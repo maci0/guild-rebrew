@@ -29,7 +29,7 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_NotifyOfficeSwap",
+      "function": "msg_SesselVertauschen",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x005b2900",
@@ -242,7 +242,7 @@
         "ret = 1"
       ],
       "calls": [
-        "amt_NotifyOfficeSwap"
+        "msg_SesselVertauschen"
       ],
       "returns": "1",
       "doc": "The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text.",

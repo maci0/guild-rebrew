@@ -140,7 +140,7 @@
         "cm_RequestChangeAttribute",
         "gs_ClearTargetStraftaten",
         "cm_RequestMoveCredits",
-        "he_NotifyAblassPurchase",
+        "msg_AblassKauf",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
         "io_sprintf",

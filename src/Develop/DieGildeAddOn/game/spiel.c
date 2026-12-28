@@ -7170,7 +7170,7 @@ void gm_KillSpieler(unsigned int index, int removeMode)
 /* Per-slot id list at slot + 0x5c: GOLDDETL lea edi,[ebp+0x79cd9c] at 0x4f1feb,
  * GOLDTL lea edi,[ebp+0x7f4cfc] at 0x506c6b, GOLD and GOLDDE lea edi,[ebp+0x770bdc]
  * at 0x503e1b. gm_EntitySlotTable + 0x5c + v12 is scheduled differently. */
-void he_NotifyStraftatExpired(void*, void*);
+void msg_BeweisKilled(void*, void*);
 
 /* ADDRESS: GOLDTL 0x00506ab0 */
 /* ADDRESS: GOLD 0x00503c60 */
@@ -7235,7 +7235,7 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 			cursor = (int*) ((char*) cursor + 0x2d);
 		} while ((int) cursor < (int) ((char*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords) + 0x5a16));
 		if (expired_count != 0 && e != 0 && e != ent) {
-			he_NotifyStraftatExpired(e, ent);
+			msg_BeweisKilled(e, ent);
 		}
 	}
 	gm_FreeObjectListRecursive((LinkedNode**) (ent + 0x178));

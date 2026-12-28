@@ -135,7 +135,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "cm_SendSetHE",
-        "he_NotifyObjektMessage"
+        "msg_PamphletFault"
       ],
       "src": "he_StartPamphlet:23",
       "doc": "Too many pamphlet campaigns are active at once; this one is cancelled and the actor is notified."
@@ -160,7 +160,7 @@
         "gm_GetEntitySkill",
         "gm_HasActiveSpecialObject",
         "cm_SendSetHE",
-        "he_NotifyAction0x35Blocked"
+        "msg_PamphletSchutzkreutz"
       ],
       "doc": "The target owns an item that protects against pamphlets. The actor has already paid and committed the crime, but the campaign is cancelled and both sides are notified.",
       "src": "he_StartPamphlet:74"
@@ -183,7 +183,7 @@
         "gm_RandomMod",
         "gm_GetEntitySkill",
         "gm_HasActiveSpecialObject",
-        "he_NotifyAction0x35Success",
+        "msg_PamphletTarget",
         "cm_SendSetHE"
       ],
       "src": "he_StartPamphlet:84",

@@ -45,7 +45,7 @@ stateDiagram-v2
 | 0 | Free | add | `duplicate` | Free | The witness already has this evidence. The scan returns -2 and nothing is stored. | `ret = 0`<br>returns `0` |  | `gs_AllocEvidenceSlot:21` |
 | 1 | Free | add | `table_full` | Free | All 2048 pairs are in use, so the witness gets no evidence. | `ret = 0`<br>returns `0` |  | `gs_AllocEvidenceSlot:27` |
 | 2 | Free | add |  | Evidence held | The first free pair is filled with the witness and the crime id. | `ret = 1`<br>returns `1` |  | `gs_AddBeweis:8` |
-| 3 | Evidence held | crime-removed |  | Free | The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced. |  | `he_NotifyStraftatExpired` | `gs_RemoveStraftat:40` |
+| 3 | Evidence held | crime-removed |  | Free | The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced. |  | `msg_BeweisKilled` | `gs_RemoveStraftat:40` |
 | 4 | Evidence held | evidence-spent |  | Free | The first pair with this owner and crime id is released. The crime record itself stays. |  |  | `cm_ExKillBeweis:8` |
 | 5 | Evidence held | culprit-killed |  | Free | The evidence disappears together with the crimes of the dead culprit. |  |  | `gm_KillSpieler:48` |
 | 6 | any state | reset |  | Free | Owner and key of every pair are set to -1. |  |  | `cm_InitCrimeRecords:13` |

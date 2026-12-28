@@ -215,7 +215,7 @@
       ],
       "calls": [
         "cm_RequestCopyEntityData",
-        "he_NotifyFeudDeclared"
+        "msg_RevengeWar"
       ],
       "doc": "The feud is declared: the enemy id, the current relation delta and the feud length are stored and both parties are notified. Harder difficulty gives longer feuds.",
       "src": "0x0047d2a0"
@@ -232,7 +232,7 @@
       ],
       "calls": [
         "cm_RequestCopyEntityData",
-        "he_NotifyFeudEnded"
+        "msg_RevengePeace"
       ],
       "doc": "The feud ends: one side lost its standing or is gone, or the cool-down ran out. All feud fields are cleared, and if the enemy still exists both are told the feud is over.",
       "src": "0x0047d2a0"
@@ -273,7 +273,7 @@
       ],
       "calls": [
         "cm_RequestCopyEntityData",
-        "he_NotifyFeudEnded"
+        "msg_RevengePeace"
       ],
       "doc": "The feud ends: one side lost its standing or is gone, or the cool-down ran out. All feud fields are cleared, and if the enemy still exists both are told the feud is over.",
       "src": "0x0047d2a0"
@@ -314,7 +314,7 @@
       ],
       "calls": [
         "cm_RequestCopyEntityData",
-        "he_NotifyFeudEnded"
+        "msg_RevengePeace"
       ],
       "doc": "The feud ends: one side lost its standing or is gone, or the cool-down ran out. All feud fields are cleared, and if the enemy still exists both are told the feud is over.",
       "src": "0x0047d2a0"
@@ -405,7 +405,7 @@
         "ret = 1"
       ],
       "calls": [
-        "he_NotifyFeudDeclared"
+        "msg_RevengeWar"
       ],
       "doc": "The build-up is over. The feud escalates, the parties are notified, and the enemy is returned for the first time. Byte +0x217 is copied to +0x218.",
       "src": "0x0047d2a0"

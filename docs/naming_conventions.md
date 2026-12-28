@@ -20,6 +20,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `ahm_`, `gv_`, `sim_`, `amt_`, `ls_`, `plt_` | Alchemy, graveyards, simulation, offices and AI method tools, persistence, plants |
 | `m_`, `err_`, `vfs_`, `srv_` | Allocation, diagnostics, virtual files, server |
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
+| `msg_` | Game notifications |
 | `ain_`, `aimp_`, `aip_` | Instant AI decisions, privilege dispatch and purchases |
 | `pf_` | Grid pathfinding |
 | `cfg_`, `ctr_`, `bc_` | Registry settings, controls, broadcast discovery |
@@ -40,6 +41,7 @@ Prefix witnesses in the current source tree:
 | `am_` | `am_Open1` score and start callback registrations in Base `Develop/F3/f3_ai_method1.c` and Gold `DieGildeAddOn/ai/ai_methoden.c` |
 | `amt_` | Base `Develop/F3/f3_ai_mtools.c` method tools, including the shared score callback in Gold `DieGildeAddOn/ai/ai_objekte.c` |
 | `amt_` | Base `Develop/F3/f3_amt.c` office requests and slot lookups, retained in Gold `DieGildeAddOn/game/aemter.c` |
+| `msg_` | Base `Develop/F3/f3_messages.c` names 18 notifications. Gold retains their order and format-ID families in `DieGildeAddOn/windows/notify.c`. |
 | `aimp_`, `aip_` | Base `Develop/F3/f3_ai_politician.c` privilege dispatch and purchase helpers in Gold `DieGildeAddOn/ai/ai_privilegien.c` |
 | `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
 | `evt_Console` | Base v1.01 console pointer. Gold retains the four-byte slot that `evt_Open` sets and `evt_Close` clears in `Units/script/script.c`. |

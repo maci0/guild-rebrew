@@ -161,7 +161,7 @@
     "reason": "Builds one message (text 0x13ac) listing the offices a character may apply for and posts it. One guard on the active byte, no state written."
   },
   {
-    "functions": ["amt_NotifyOfficeSwap"],
+    "functions": ["msg_SesselVertauschen"],
     "verdict": "part-of",
     "machine": "amt-office-swap"
   },

@@ -383,7 +383,6 @@ Game functions cited as the source of a machine.
 | `amt_NominateSpecialOfficeCandidates` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_NominateSpecialOfficeCandidates` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_NominateSpecialOfficeCandidates` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
-| `amt_NotifyOfficeSwap` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_PossblUseEhrenamtLevel3` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_ProcessOfficeElections` | [Daily office election round](machines/offices/amt-office-election-round.md) | source | EXACT |
 | `amt_ProcessOfficeElections` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
@@ -3058,6 +3057,7 @@ Game functions cited as the source of a machine.
 | `main_WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
 | `MakeAnimCacheSpace` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
 | `mDDEnumCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
+| `msg_SesselVertauschen` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `msx_CloseWaveStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_Exit` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `msx_Fade` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |

@@ -852,7 +852,7 @@ instruction, and edition differences.
 ### [Plague event (action 89)](machines/actions/action-plague-event.md)
 
 - cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine changes the state at once; in the game it changes when that queued command is applied (by code outside these files).
-- Infection step in state 2 (only when the building has an owner slot): the residents of kind 0 in the building are listed (16 at most); a random share of them, at least one, goes through gm_ApplyPlagueInfection; a kind 1 entity in the building is infected with chance 1 in 8 and the owner with 1 in 256; he_NotifyPlagueInfection runs when anyone was hit and he_ResolveAccidentOutcome for each score below 1000.
+- Infection step in state 2 (only when the building has an owner slot): the residents of kind 0 in the building are listed (16 at most); a random share of them, at least one, goes through gm_ApplyPlagueInfection; a kind 1 entity in the building is infected with chance 1 in 8 and the owner with 1 in 256; msg_PestEvent runs when anyone was hit and he_ResolveAccidentOutcome for each score below 1000.
 - The 's2 -> s3' transition folds the case 'origin does not resolve' (cm_SendSetHE(-1)) into the following s3 tick.
 - The function writes -1 itself; -2 and outside writes of -1 are the cancel event.
 - GOLDTL 0x005522d0 is RELOC. GOLDDETL 0x00538680 has the same size (1740 bytes); disassembled, its 575 instructions equal GOLDTL apart from addresses and the _ftol call, and its constants 0.8, 1.0 and 1000.0 have the same values, so the machine holds for GOLDDETL too. No GOLD entry for he_RunEvtPest; he_RunPlagueSpread exists in all three editions with 652 bytes.
@@ -2949,7 +2949,7 @@ instruction, and edition differences.
 - The group check cm_ChkElectionOrTrade (cm_ChkElectionOrTrade:1) rejects 'cler' when years <= 1, rejects 'buy ' when no slot matches, and rejects every other code. It reads the year as ushort pointer + 0x14 (cm_ChkElectionOrTrade:11) and the handler as byte offset 0x28 (cm_ExElectionOrTrade:22); both are the same field.
 - The check queries prototype 300 and the handler 0x12c, the same number.
 - The names 'election' and 'trade' are inherited and do not fit. Object 0x12c is the evidence offer of a Dunkle Ecke: he_ClearDunkleEcke (GOLDTL 0x005475c0, RELOC) walks the buildings of type 0x16, finds object 0x120 and its child 0x12c and sends 'cler' (log text clear dunkle ecke); d2_ShowDunkleEcke (0x005a2970, RELOC, log text buy dunkle ecke) and aip_ExecDunkleEcke (0x004ab3e0, RELOC) send 'buy ' together with cm_RequestLinkEvidence and the payment to the owner.
-- Client handler cm_ClientExElectionOrTrade (cm_ClientExElectionOrTrade:1, GOLDTL 0x004ccf10, RELOC) has the same tests and writes, with two differences: it measures the year with the first word of gm_GameTime instead of gm_CurrentYear, and after a 'buy ' on the machine of the dark corner's owner it posts message 0x20bc (buyer, building, price) through he_NotifyPlotSlotPurchase.
+- Client handler cm_ClientExElectionOrTrade (cm_ClientExElectionOrTrade:1, GOLDTL 0x004ccf10, RELOC) has the same tests and writes, with two differences: it measures the year with the first word of gm_GameTime instead of gm_CurrentYear, and after a 'buy ' on the machine of the dark corner's owner it posts message 0x20bc (buyer, building, price) through msg_DunkleEckeKauf.
 
 ### [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md)
 
@@ -4724,7 +4724,7 @@ instruction, and edition differences.
 ### [Abbitte action](machines/game-rules/abbitte-action.md)
 
 - OK with a failing sv_CompareSpielerAps leaves the dialog open (gm_HandleAbbitte:37).
-- gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get he_NotifyStraftatExpired (gs_ClearTargetStraftaten:16-44). It returns the count, which the player's message shows.
+- gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get msg_BeweisKilled (gs_ClearTargetStraftaten:16-44). It returns the count, which the player's message shows.
 
 ### [AI building slot upgrade](machines/game-rules/ai-slot-upgrade.md)
 
@@ -5545,7 +5545,7 @@ instruction, and edition differences.
 
 ### [Apply office assignment](machines/offices/amt-office-assignment-apply.md)
 
-- The server body (SERVER 0x1000b4d0, SERVER.amt_ApplyOfficeAssignment:1) performs the same updates and never calls he_NotifyOfficeAction.
+- The server body (SERVER 0x1000b4d0, SERVER.amt_ApplyOfficeAssignment:1) performs the same updates and never calls msg_AntragAbsetzen.
 - The old holder is found through the slot before the new holder is written. If his id equals the first id of the request, nothing is stripped.
 - The emptied old city slot gets status 4, not 3, so it does not accept applications until the next daily synchronisation.
 - Ruler flags 0x1000 and 0x2000 are set by amt_InitRulerEntity, not here.
@@ -7325,7 +7325,7 @@ instruction, and edition differences.
 ### [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md)
 
 - d2_IsPrivilegeMessageEnabled reads the id in GOLDTL (0x0057de80) and GOLDDETL (0x00563c70); GOLD has the same body (0x00575900), reading main_MessageFilterMask. io_SaveMessageFilterMask (GOLDTL 0x0057de00) writes the mask back to the ini file.
-- The nine message types by their senders in the recovered C (all pass the id to he_MessageBoxQuickjump or a similar message call): 0x605 law changes (he_NotifyLawChange); 0x606 warehouse extension finished (he_RunLagerErweitern), building upgrade (he_RunUpgradeDummy); 0x607 house construction (gm_HandleHausbau, he_RunGebUpgraden); 0x608 transport arrival (he_RunTransport, he_TransportStadtStadt, he_StepTransportCart); 0x609 carrier transport steps (he_StepTransportCarrier, he_StepTransportEntry); 0x60a accidents and aging of persons (he_HandleAccidentOutcome, gm_AgeAndUpdateEntity); 0x60b building repair and upgrade messages used instead of 0x5f6 or 0x606 when the building owner has bit 0 of entity byte +0x1b4 set (he_RunGebRenovieren, he_RunGebUpgraden, he_RunLagerErweitern, he_RunUpgradeDummy, ai_MeisterLagerBauen); 0x60c worker hiring (he_RunArbeiterEinstellen); 0x60d production messages used instead of 0x5f1 under the same owner bit (he_RunProduktion). The check box texts are in ui-d2-message-filter-dialog.
+- The nine message types by their senders in the recovered C (all pass the id to he_MessageBoxQuickjump or a similar message call): 0x605 law changes (msg_ChangeGesetz); 0x606 warehouse extension finished (he_RunLagerErweitern), building upgrade (he_RunUpgradeDummy); 0x607 house construction (gm_HandleHausbau, he_RunGebUpgraden); 0x608 transport arrival (he_RunTransport, he_TransportStadtStadt, he_StepTransportCart); 0x609 carrier transport steps (he_StepTransportCarrier, he_StepTransportEntry); 0x60a accidents and aging of persons (he_HandleAccidentOutcome, gm_AgeAndUpdateEntity); 0x60b building repair and upgrade messages used instead of 0x5f6 or 0x606 when the building owner has bit 0 of entity byte +0x1b4 set (he_RunGebRenovieren, he_RunGebUpgraden, he_RunLagerErweitern, he_RunUpgradeDummy, ai_MeisterLagerBauen); 0x60c worker hiring (he_RunArbeiterEinstellen); 0x60d production messages used instead of 0x5f1 under the same owner bit (he_RunProduktion). The check box texts are in ui-d2-message-filter-dialog.
 
 ### [Mine interior HUD loop](machines/ui/ui-d2-mine-interior-hud.md)
 

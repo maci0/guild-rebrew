@@ -828,13 +828,13 @@
     "reason": "Converts the action's found objects at +0xc8 into sales or price credit added to +0xac, pays +0xac to the owner and posts the yield message."
   },
   {
-    "functions": ["he_BroadcastPlagueOutbreak"],
+    "functions": ["msg_PestStart"],
     "verdict": "part-of",
     "machine": "action-plague-event",
     "reason": "Posts a random plague outbreak message to every dynasty member (kind 6 or 7)."
   },
   {
-    "functions": ["he_BroadcastReaperEvent"],
+    "functions": ["msg_PestEnd"],
     "verdict": "part-of",
     "machine": "evt-sensenmann",
     "reason": "Posts a random reaper message to every kind 6 entity."
@@ -1231,19 +1231,19 @@
     "reason": "Builds a kind 0x11 message packet with optional contact name and second text and sends it; shared by many machines."
   },
   {
-    "functions": ["he_NotifyAblassPurchase"],
+    "functions": ["msg_AblassKauf"],
     "verdict": "part-of",
     "machine": "ui-d2-ablass-dialog",
     "reason": "Posts the indulgence purchase message, chosen by side and date, to a dynasty member recipient."
   },
   {
-    "functions": ["he_NotifyAction0x35Blocked"],
+    "functions": ["msg_PamphletSchutzkreutz"],
     "verdict": "part-of",
     "machine": "action-0x35-pamphlet",
     "reason": "Posts the pamphlet-blocked messages 0x20bf and 0x20c0 to both entities."
   },
   {
-    "functions": ["he_NotifyAction0x35Success"],
+    "functions": ["msg_PamphletTarget"],
     "verdict": "part-of",
     "machine": "action-0x35-pamphlet",
     "reason": "Posts pamphlet success message 0x20be to a dynasty member recipient."
@@ -1261,7 +1261,7 @@
     "reason": "Posts the essence message 0x4074 with a quick jump to the actor's home to a dynasty member."
   },
   {
-    "functions": ["he_NotifyConfession"],
+    "functions": ["msg_Beichte"],
     "verdict": "part-of",
     "machine": "ui-d2-beichte-dialog",
     "reason": "Posts confession message 0x20ba naming the confessor and church to a dynasty member."
@@ -1273,7 +1273,7 @@
     "reason": "Posts contract message 0x4151 with count, singular or plural text and total to a dynasty member."
   },
   {
-    "functions": ["he_NotifyCrimeRecorded"],
+    "functions": ["msg_Beweise"],
     "verdict": "part-of",
     "machine": "cm-straftat-record-state",
     "reason": "Posts message 0x20c6 naming the offender to a dynasty member when cm_ExAddStraftat records a crime."
@@ -1315,13 +1315,13 @@
     "reason": "Posts building status message 0x4070 with variant 0 to 2, called from gm_NotifyDomizilCallback, the default cannon slot impact callback."
   },
   {
-    "functions": ["he_NotifyFeudDeclared"],
+    "functions": ["msg_RevengeWar"],
     "verdict": "part-of",
     "machine": "ai-entity-feud",
     "reason": "Posts a random feud declaration message naming the initiator to a dynasty member recipient."
   },
   {
-    "functions": ["he_NotifyFeudWarning"],
+    "functions": ["msg_RevengeWarning"],
     "verdict": "part-of",
     "machine": "ai-entity-feud",
     "reason": "Posts a random feud warning message naming the initiator to a dynasty member recipient."

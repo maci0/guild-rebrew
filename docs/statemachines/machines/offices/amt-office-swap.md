@@ -61,7 +61,7 @@ stateDiagram-v2
 | 5 | Swap command sent | execute |  | Execution check | The command runs on all machines. |  |  | `amt_ExSwapAemter:11` |
 | 6 | Execution check | automatic | `points < 6` | Refused | The initiator cannot pay the 6 action points. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_ExSwapAemter:15` |
 | 7 | Execution check | automatic | `!holders_alive` | Refused | A seat or its holder vanished since the request. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_ExSwapAemter:25` |
-| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `amt_ExSwapAemter:46` |
+| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `msg_SesselVertauschen` | `amt_ExSwapAemter:46` |
 
 ## Events
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 | `amt_RequestSwapAemter` | C source | EXACT | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ExSwapAemter` | C source | EXACT | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SendAndWaitOfficeCommand` | C source | EXACT | GOLDTL `0x005d75d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `amt_NotifyOfficeSwap` | C source | EXACT | GOLDTL `0x005b2900` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
+| `msg_SesselVertauschen` | C source | EXACT | GOLDTL `0x005b2900` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
 | `amt_SwapOfficeHolders` | C source | EXACT | SERVER `0x1000b880` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `cm_ExSimCommand` | C source | EXACT | GOLDTL `0x004cd750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 

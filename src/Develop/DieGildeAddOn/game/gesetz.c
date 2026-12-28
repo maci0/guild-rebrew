@@ -203,7 +203,7 @@ int aig_eval_Raeubertum(char*, int, int*);
 int aig_eval_Entfuehrung(char*, int, int*);
 int ai_EvalStrafrechtLaw1b(char*, int, int*);
 int ai_EvaluateLaw0x1c(char*, int, int*);
-void he_NotifyLawChange(char* o, char* buf);
+void msg_ChangeGesetz(char* o, char* buf);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int cm_RequestSetLaw(CM_SET_LAW_BODY* body);
 int vfs_fwrite(void*, int, int, int);
@@ -349,7 +349,7 @@ int gm_ApplyLawChange(char* msg)
 		entity = (char*) gm_LookupEntityRecordById(body->entity_id);
 		if (entity != 0) {
 			gm_FormatLawName(buf, body->law_id);
-			he_NotifyLawChange(entity, buf);
+			msg_ChangeGesetz(entity, buf);
 		}
 	}
 	return 1;
@@ -1183,7 +1183,7 @@ int gs_RemoveStraftat(int key, int force)
 					(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
 						   .entity_id) &&
 				targetEntity != 0 && force == 0) {
-				he_NotifyStraftatExpired(
+				msg_BeweisKilled(
 					((Obj_gs_RemoveStraftat*) &(
 						(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[gm_LocalPlayerSlot]),
@@ -1469,7 +1469,7 @@ int gs_ClearTargetStraftaten(int target, int max)
 	}
 	for (r = 0; r < m; r++) {
 		if (flag[r] != 0) {
-			he_NotifyStraftatExpired(who[r], p);
+			msg_BeweisKilled(who[r], p);
 		}
 	}
 	return n;
@@ -1529,7 +1529,7 @@ int gs_ClearStraftatenByIds(int target, int count, int* ids)
 	}
 	for (r = 0; r < m; r++) {
 		if (flag[r] != 0) {
-			he_NotifyStraftatExpired(who[r], p);
+			msg_BeweisKilled(who[r], p);
 		}
 	}
 	return n;

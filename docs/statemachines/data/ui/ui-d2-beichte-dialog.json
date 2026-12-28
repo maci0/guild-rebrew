@@ -150,7 +150,7 @@
         "d2_GetControlValue",
         "sv_CompareSpielerAps",
         "gm_ModifyHealth",
-        "he_NotifyConfession",
+        "msg_Beichte",
         "gs_ClearTargetStraftaten",
         "sv_MessageBox"
       ],

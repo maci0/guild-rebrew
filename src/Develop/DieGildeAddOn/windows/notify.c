@@ -34,7 +34,7 @@ char he_NotifyDetailBuf[1024] = {0};
 
 /* ADDRESS: GOLDDETL 0x00596b50 */
 /* ADDRESS: GOLDDE 0x005a8b80 */
-void he_NotifyAblassPurchase(void* entity, ENTITY_SLOT* recipient, int church, int payout, int cost)
+void msg_AblassKauf(void* entity, ENTITY_SLOT* recipient, int church, int payout, int cost)
 {
 	char t;
 	int tag;
@@ -54,7 +54,7 @@ void he_NotifyAblassPurchase(void* entity, ENTITY_SLOT* recipient, int church, i
 
 /* ADDRESS: GOLDDETL 0x00596bd0 */
 /* ADDRESS: GOLDDE 0x005a8c00 */
-void he_NotifyConfession(void* entity, void* recipient, int church)
+void msg_Beichte(void* entity, void* recipient, int church)
 {
 	char t;
 
@@ -67,7 +67,7 @@ void he_NotifyConfession(void* entity, void* recipient, int church)
 
 /* ADDRESS: GOLDDETL 0x00596c20 */
 /* ADDRESS: GOLDDE 0x005a8c50 */
-void he_NotifyPlotSlotPurchase(ENTITY_SLOT* buyer, ENTITY_SLOT* recipient, int building, int slotInfo)
+void msg_DunkleEckeKauf(ENTITY_SLOT* buyer, ENTITY_SLOT* recipient, int building, int slotInfo)
 {
 	char t;
 
@@ -80,7 +80,7 @@ void he_NotifyPlotSlotPurchase(ENTITY_SLOT* buyer, ENTITY_SLOT* recipient, int b
 
 /* ADDRESS: GOLDDETL 0x00596c80 */
 /* ADDRESS: GOLDDE 0x005a8cb0 */
-void he_NotifyOfficeAction(ENTITY_SLOT* setter, ENTITY_SLOT* recipient)
+void msg_AntragAbsetzen(ENTITY_SLOT* setter, ENTITY_SLOT* recipient)
 {
 	char t;
 
@@ -94,7 +94,7 @@ void he_NotifyOfficeAction(ENTITY_SLOT* setter, ENTITY_SLOT* recipient)
 /* ADDRESS: GOLD 0x005a8e50 */
 /* ADDRESS: GOLDDETL 0x00596cd0 */
 /* ADDRESS: GOLDDE 0x005a8d00 */
-void he_NotifyObjektMessage(ENTITY_SLOT* noticeEntity)
+void msg_PamphletFault(ENTITY_SLOT* noticeEntity)
 {
 	char entityKind;
 
@@ -107,7 +107,7 @@ void he_NotifyObjektMessage(ENTITY_SLOT* noticeEntity)
 
 /* ADDRESS: GOLDDETL 0x00596d10 */
 /* ADDRESS: GOLDDE 0x005a8d40 */
-void he_NotifyAction0x35Success(ENTITY_SLOT* recipient)
+void msg_PamphletTarget(ENTITY_SLOT* recipient)
 {
 	char t;
 
@@ -120,7 +120,7 @@ void he_NotifyAction0x35Success(ENTITY_SLOT* recipient)
 
 /* ADDRESS: GOLDDETL 0x00596d50 */
 /* ADDRESS: GOLDDE 0x005a8d80 */
-void he_NotifyAction0x35Blocked(void* firstEntity, ENTITY_SLOT* secondEntity)
+void msg_PamphletSchutzkreutz(void* firstEntity, ENTITY_SLOT* secondEntity)
 {
 	char t;
 
@@ -138,7 +138,7 @@ void he_NotifyAction0x35Blocked(void* firstEntity, ENTITY_SLOT* secondEntity)
 
 /* ADDRESS: GOLDDETL 0x00596de0 */
 /* ADDRESS: GOLDDE 0x005a8e10 */
-void he_NotifyThemaPredigt(char* preacher, char* target, int topicBuilding)
+void msg_Gottesdienst(char* preacher, char* target, int topicBuilding)
 {
 	int i;
 
@@ -173,7 +173,7 @@ void he_NotifyThemaPredigt(char* preacher, char* target, int topicBuilding)
 
 /* ADDRESS: GOLDDETL 0x00596eb0 */
 /* ADDRESS: GOLDDE 0x005a8ee0 */
-void he_NotifyFeudEnded(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
+void msg_RevengePeace(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
 {
 	char t;
 
@@ -194,7 +194,7 @@ void he_NotifyFeudEnded(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
 
 /* ADDRESS: GOLDDETL 0x00596f60 */
 /* ADDRESS: GOLDDE 0x005a8f90 */
-void he_NotifyFeudWarning(ENTITY_SLOT* initiator, void* recipient)
+void msg_RevengeWarning(ENTITY_SLOT* initiator, void* recipient)
 {
 	char buf[0x200];
 	char t;
@@ -216,7 +216,7 @@ void he_NotifyFeudWarning(ENTITY_SLOT* initiator, void* recipient)
 
 /* ADDRESS: GOLDDETL 0x00597020 */
 /* ADDRESS: GOLDDE 0x005a9050 */
-void he_NotifyFeudDeclared(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
+void msg_RevengeWar(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
 {
 	char buf[0x200];
 	char t;
@@ -238,7 +238,7 @@ void he_NotifyFeudDeclared(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
 
 /* ADDRESS: GOLDDETL 0x005970e0 */
 /* ADDRESS: GOLDDE 0x005a9110 */
-void he_NotifyLawChange(ENTITY_SLOT* noticeEntity, int lawName)
+void msg_ChangeGesetz(ENTITY_SLOT* noticeEntity, int lawName)
 {
 	if (noticeEntity->entity_index.u16 != *(unsigned short*) ((char*) &gm_LocalPlayerSlot)) {
 		io_sprintf(io_MessageFormatBuf, 0x20c5, noticeEntity->entity_index.u16, lawName);
@@ -256,7 +256,7 @@ void he_NotifyLawChange(ENTITY_SLOT* noticeEntity, int lawName)
 
 /* ADDRESS: GOLDDETL 0x00597140 */
 /* ADDRESS: GOLDDE 0x005a9170 */
-void he_NotifyCrimeRecorded(ENTITY_SLOT* offender, ENTITY_SLOT* recipient)
+void msg_Beweise(ENTITY_SLOT* offender, ENTITY_SLOT* recipient)
 {
 	char t;
 
@@ -269,7 +269,7 @@ void he_NotifyCrimeRecorded(ENTITY_SLOT* offender, ENTITY_SLOT* recipient)
 
 /* ADDRESS: GOLDDETL 0x00597190 */
 /* ADDRESS: GOLDDE 0x005a91c0 */
-void he_BroadcastPlagueOutbreak(void)
+void msg_PestStart(void)
 {
 	char buf[0x100];
 	int id;
@@ -289,7 +289,7 @@ void he_BroadcastPlagueOutbreak(void)
 
 /* ADDRESS: GOLDDETL 0x00597210 */
 /* ADDRESS: GOLDDE 0x005a9240 */
-void he_NotifyPlagueInfection(ENTITY_SLOT* recipient)
+void msg_PestEvent(ENTITY_SLOT* recipient)
 {
 	char buf[0x40];
 	int id;
@@ -306,7 +306,7 @@ void he_NotifyPlagueInfection(ENTITY_SLOT* recipient)
 
 /* ADDRESS: GOLDDETL 0x00597280 */
 /* ADDRESS: GOLDDE 0x005a92b0 */
-void he_BroadcastReaperEvent(void)
+void msg_PestEnd(void)
 {
 	char buf[0x40];
 	int id;
@@ -326,7 +326,7 @@ void he_BroadcastReaperEvent(void)
 
 /* ADDRESS: GOLDDETL 0x00597300 */
 /* ADDRESS: GOLDDE 0x005a9330 */
-void amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* third)
+void msg_SesselVertauschen(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* third)
 {
 	if (second->entity_state.c == 6) {
 		io_sprintf(io_MessageFormatBuf, 0x1dcc, first->entity_index.u16, third->entity_index.u16);
@@ -360,7 +360,7 @@ void amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* 
 
 /* ADDRESS: GOLDDETL 0x00597400 */
 /* ADDRESS: GOLDDE 0x005a9430 */
-void he_NotifyStraftatExpired(void* recipientRecord, void* messageSubject)
+void msg_BeweisKilled(void* recipientRecord, void* messageSubject)
 {
 	io_sprintf(io_MessageFormatBuf, 0x1747, *(unsigned short*) messageSubject);
 	he_PostEntityMessage(*(int*) ((char*) recipientRecord + 4), -1, io_MessageFormatBuf, 0, 0x5fa, "");

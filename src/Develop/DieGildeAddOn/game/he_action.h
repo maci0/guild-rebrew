@@ -46,7 +46,7 @@ void he_InitPoliticians(char* o);
 void he_InitSimulateWirtshaus(char* e);
 void he_InitTrainieren(char* u);
 void he_NotifyContractDefault(void* recipient, int entryName);
-void he_NotifyThemaPredigt(char* preacher, char* target, int topicBuilding);
+void msg_Gottesdienst(char* preacher, char* target, int topicBuilding);
 void he_RunAction0x17(char* e);
 int he_RunAction0x52(int* action);
 void he_RunSideChange(char* rec);
@@ -104,7 +104,7 @@ void he_RunAction0x90(char* o);
 int he_RunAction0x9f(int* event);
 void he_RunAhmRefineRecipe(char* u);
 #endif
-void he_NotifyConfession(void* entity, void* recipient, int church);
+void msg_Beichte(void* entity, void* recipient, int church);
 
 #ifndef REBREW_SERVER
 void he_ChargeOrCurseZigeuner(char* o, int lvl);

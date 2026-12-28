@@ -665,7 +665,7 @@ int gm_GetMsgField(char* g, char* s);
 char* gm_AddObjekt(void);
 int gm_HasActiveSpecialObject(void*, int);
 void gs_ClearTargetStraftaten(int target, int max);
-void he_NotifyAblassPurchase(int entity, char* recipient, int church, int payout, int cost);
+void msg_AblassKauf(int entity, char* recipient, int church, int payout, int cost);
 void gm_ModifyHealth(int id, int amount);
 int ai_SelectDrohenTarget(char* e, void* a, void* b);
 int aip_ExecDrohen(int actor, int unused_request, int target_request);
@@ -5311,7 +5311,7 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 			computedAmount
 		);
 		gs_ClearTargetStraftaten(*(int*) (entityArg + 4), *(float*) (purchaseReq + 0x14));
-		he_NotifyAblassPurchase(
+		msg_AblassKauf(
 			entityArg,
 			(char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[rec->slot_index.u16],
 			(int) rec,
@@ -5334,7 +5334,7 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 					 4),
 			1
 		);
-		he_NotifyConfession(
+		msg_Beichte(
 			(void*) entityArg,
 			&((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[rec->slot_index.u16],
 			(int) rec

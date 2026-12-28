@@ -290,7 +290,7 @@ int amt_IsNextRoleStep(unsigned char* entity, int role);
 extern char* gm_CityEntity;
 int cm_SendExecuteOffice(char*);
 int cm_SendSwapOfficeOccupants(CM_SWAP_OFFICE_BODY*);
-void amt_NotifyOfficeSwap(char*, char*, char*);
+void msg_SesselVertauschen(char*, char*, char*);
 int amt_GetAmtInstByType(int type, Rec18_68da68* out);
 int amt_GetAmtInstById(unsigned char key, void* dst);
 int amt_CollectOfficeSlotsByGroup(int group, int max, OFFICE_SLOT* out);
@@ -314,7 +314,7 @@ void he_PostEntityMessage(int id, int message_arg, void* p, int flags, int messa
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 char* gm_AddObjekt(void);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-void he_NotifyOfficeAction(void* setter, void* recipient);
+void msg_AntragAbsetzen(void* setter, void* recipient);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int packet);
 int d3_SelectUniverse(int, int);
@@ -1578,7 +1578,7 @@ int amt_ApplyOfficeAssignment(char* requestData)
 	if (setter != 0 && ent != 0 &&
 		*(int*) ((unsigned long) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) +
 				 *(unsigned short*) &gm_LocalPlayerSlot * 0x21c) == *(int*) (ent + 4)) {
-		he_NotifyOfficeAction(setter, ent);
+		msg_AntragAbsetzen(setter, ent);
 	}
 	return 1;
 }
@@ -1801,7 +1801,7 @@ int amt_ExSwapAemter(unsigned char* request)
 	if (w2 == 0) {
 		return 0;
 	}
-	amt_NotifyOfficeSwap(e, w1, w2);
+	msg_SesselVertauschen(e, w1, w2);
 	w1[0x166] = p2->slot;
 	w2[0x166] = p1->slot;
 	savedId = p1->id;

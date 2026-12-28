@@ -165,9 +165,9 @@ void cm_AppendPacketFieldValue(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 void cm_RequestCopyEntityData(int, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int he_NotifyFeudWarning(void*, void*);
-void* he_NotifyFeudDeclared(void*, void*);
-void he_NotifyFeudEnded(void*, void*);
+int msg_RevengeWarning(void*, void*);
+void* msg_RevengeWar(void*, void*);
+void msg_RevengePeace(void*, void*);
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg);
 int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
@@ -524,7 +524,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 				0,
 				2
 			);
-			he_NotifyFeudWarning(entity, &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[best]);
+			msg_RevengeWarning(entity, &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[best]);
 		}
 		return 0;
 	}
@@ -569,7 +569,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		cm_RequestChangeAttribute();
 		if (other != 0) {
 			cm_RequestCopyEntityData(entity->patrol_target, entity->entity_id.s32, 0x3c, 2);
-			he_NotifyFeudEnded(entity, other);
+			msg_RevengePeace(entity, other);
 		}
 		goto zero;
 	}
@@ -609,7 +609,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		}
 		cm_RequestChangeAttribute();
 		if (entity->f_215.u8 + b > 3) {
-			he_NotifyFeudDeclared(entity, other);
+			msg_RevengeWar(entity, other);
 		}
 		else {
 			other = 0;

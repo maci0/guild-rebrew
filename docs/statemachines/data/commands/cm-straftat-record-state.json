@@ -225,7 +225,7 @@
       ],
       "calls": [
         "cm_SubtractCrimeGrid",
-        "he_NotifyStraftatExpired"
+        "msg_BeweisKilled"
       ],
       "src": "gs_RemoveStraftat:44",
       "doc": "The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless."

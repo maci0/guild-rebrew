@@ -91,7 +91,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "1 after he_NotifyAction0x35Blocked."
+      "doc": "1 after msg_PamphletSchutzkreutz."
     }
   ],
   "events": [
@@ -170,7 +170,7 @@
       "guard": "too_many",
       "calls": [
         "cm_SendSetHE",
-        "he_NotifyObjektMessage"
+        "msg_PamphletFault"
       ],
       "src": "he_StartPamphlet:26",
       "doc": "Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told."
@@ -187,7 +187,7 @@
         "gm_ModifyHealth",
         "gm_TryRecordCrime",
         "cm_SendSetHE",
-        "he_NotifyAction0x35Blocked"
+        "msg_PamphletSchutzkreutz"
       ],
       "doc": "The owner still pays 1 action point and crime 3 is recorded.",
       "src": "he_StartPamphlet:76"
@@ -202,7 +202,7 @@
       "calls": [
         "gm_ModifyHealth",
         "gm_TryRecordCrime",
-        "he_NotifyAction0x35Success",
+        "msg_PamphletTarget",
         "cm_SendSetHE"
       ],
       "src": "he_StartPamphlet:85",

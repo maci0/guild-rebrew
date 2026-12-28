@@ -357,7 +357,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_NotifyThemaPredigt",
+        "msg_Gottesdienst",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "gm_ApplyPredigtCollection",
@@ -367,7 +367,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "The sermon ends, the players hear about it and the church collects its donations. he_NotifyThemaPredigt sends the messages and the sermon object is reset (+0x22 = 0, +0x1c and +0x1d = 0xff, +0x1e = -1). When the collection succeeds the owner gets the credits, a player owner also message 0x19a7 (icon 0x5ff), and the total goes to building field 0x69. The next morning check: due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
+      "doc": "The sermon ends, the players hear about it and the church collects its donations. msg_Gottesdienst sends the messages and the sermon object is reset (+0x22 = 0, +0x1c and +0x1d = 0xff, +0x1e = -1). When the collection succeeds the owner gets the credits, a player owner also message 0x19a7 (icon 0x5ff), and the total goes to building field 0x69. The next morning check: due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
       "src": "0x0054a78f"
     },
     {

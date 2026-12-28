@@ -415,7 +415,7 @@ void gm_GenerateShuffledIndices(int, int*);
 unsigned int gm_RandomMod(int);
 char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);
-void he_NotifyAction0x35Blocked(char*, char*);
+void msg_PamphletSchutzkreutz(char*, char*);
 int gm_ff_Objekt(int container_id, int arg_count, ...);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
 int sv_CompareSpielerAps(char*, int);
@@ -1646,7 +1646,7 @@ int gm_ObjTriggerAction0x35(char* e)
 
 	for (p = he_StartHandlungSearch(1, 0, 0x35); p != 0; p = he_fn_Handlung()) {
 		if (*(int*) (e + 4) == ((HE_ACTION_RECORD*) p)->f_bc) {
-			he_NotifyAction0x35Blocked(
+			msg_PamphletSchutzkreutz(
 				e,
 				((char*) &(
 					(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)

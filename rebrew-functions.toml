@@ -327499,12 +327499,12 @@ measured_at = "2026-12-26T17:04:33+00:00"
 ["GOLD.0x005a8cd0"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyAblassPurchase"
+symbol = "_msg_AblassKauf"
 kind = "FUNCTION"
-name = "he_NotifyAblassPurchase"
+name = "msg_AblassKauf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAblassPurchase.c"
 
@@ -327533,12 +327533,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a8d50"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyConfession"
+symbol = "_msg_Beichte"
 kind = "FUNCTION"
-name = "he_NotifyConfession"
+name = "msg_Beichte"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyConfession.c"
 
@@ -327567,12 +327567,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a8da0"]
 size = 84
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyPlotSlotPurchase"
+symbol = "_msg_DunkleEckeKauf"
 kind = "FUNCTION"
-name = "he_NotifyPlotSlotPurchase"
+name = "msg_DunkleEckeKauf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyPlotSlotPurchase.c"
 
@@ -327601,12 +327601,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a8e00"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyOfficeAction"
+symbol = "_msg_AntragAbsetzen"
 kind = "FUNCTION"
-name = "he_NotifyOfficeAction"
+name = "msg_AntragAbsetzen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyOfficeAction.c"
 
@@ -327635,11 +327635,11 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a8e50"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyObjektMessage"
-symbol = "_he_NotifyObjektMessage"
+name = "msg_PamphletFault"
+symbol = "_msg_PamphletFault"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyObjektMessage.c"
@@ -327799,12 +327799,12 @@ kind = "FUNCTION"
 ["GOLD.0x005a8e90"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyAction0x35Success"
+symbol = "_msg_PamphletTarget"
 kind = "FUNCTION"
-name = "he_NotifyAction0x35Success"
+name = "msg_PamphletTarget"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Success.c"
 
@@ -327833,12 +327833,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a8ed0"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyAction0x35Blocked"
+symbol = "_msg_PamphletSchutzkreutz"
 kind = "FUNCTION"
-name = "he_NotifyAction0x35Blocked"
+name = "msg_PamphletSchutzkreutz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Blocked.c"
 
@@ -327867,12 +327867,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a8f60"]
 size = 201
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyThemaPredigt"
+symbol = "_msg_Gottesdienst"
 kind = "FUNCTION"
-name = "he_NotifyThemaPredigt"
+name = "msg_Gottesdienst"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyThemaPredigt.c"
 
@@ -327901,12 +327901,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a9030"]
 size = 162
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudEnded"
+symbol = "_msg_RevengePeace"
 kind = "FUNCTION"
-name = "he_NotifyFeudEnded"
+name = "msg_RevengePeace"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c"
 
@@ -327936,11 +327936,11 @@ measured_at = "2026-12-27T14:12:38+00:00"
 size = 180
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:43+00:00"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudWarning"
+symbol = "_msg_RevengeWarning"
 kind = "FUNCTION"
-name = "he_NotifyFeudWarning"
+name = "msg_RevengeWarning"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c"
 
@@ -327970,11 +327970,11 @@ measured_at = "2026-12-27T14:12:38+00:00"
 size = 180
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:51+00:00"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudDeclared"
+symbol = "_msg_RevengeWar"
 kind = "FUNCTION"
-name = "he_NotifyFeudDeclared"
+name = "msg_RevengeWar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c"
 
@@ -328003,12 +328003,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a9260"]
 size = 95
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyLawChange"
+symbol = "_msg_ChangeGesetz"
 kind = "FUNCTION"
-name = "he_NotifyLawChange"
+name = "msg_ChangeGesetz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyLawChange.c"
 
@@ -328037,12 +328037,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a92c0"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyCrimeRecorded"
+symbol = "_msg_Beweise"
 kind = "FUNCTION"
-name = "he_NotifyCrimeRecorded"
+name = "msg_Beweise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyCrimeRecorded.c"
 
@@ -328071,12 +328071,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a9310"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_BroadcastPlagueOutbreak"
+symbol = "_msg_PestStart"
 kind = "FUNCTION"
-name = "he_BroadcastPlagueOutbreak"
+name = "msg_PestStart"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_BroadcastPlagueOutbreak.c"
 
@@ -328105,12 +328105,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a9390"]
 size = 112
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyPlagueInfection"
+symbol = "_msg_PestEvent"
 kind = "FUNCTION"
-name = "he_NotifyPlagueInfection"
+name = "msg_PestEvent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyPlagueInfection.c"
 
@@ -328139,12 +328139,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a9400"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_BroadcastReaperEvent"
+symbol = "_msg_PestEnd"
 kind = "FUNCTION"
-name = "he_BroadcastReaperEvent"
+name = "msg_PestEnd"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_BroadcastReaperEvent.c"
 
@@ -328173,12 +328173,12 @@ measured_at = "2026-12-27T14:12:38+00:00"
 ["GOLD.0x005a9480"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_amt_NotifyOfficeSwap"
+symbol = "_msg_SesselVertauschen"
 kind = "FUNCTION"
-name = "amt_NotifyOfficeSwap"
+name = "msg_SesselVertauschen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyOfficeSwap.c"
 
@@ -328219,12 +328219,12 @@ updated_by = "test"
 ["GOLD.0x005a9580"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyStraftatExpired"
+symbol = "_msg_BeweisKilled"
 kind = "FUNCTION"
-name = "he_NotifyStraftatExpired"
+name = "msg_BeweisKilled"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 
@@ -525048,12 +525048,12 @@ measured_at = "2026-12-26T17:05:15+00:00"
 ["GOLDDE.0x005a8b80"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyAblassPurchase"
+name = "msg_AblassKauf"
 kind = "FUNCTION"
-symbol = "_he_NotifyAblassPurchase"
+symbol = "_msg_AblassKauf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAblassPurchase.c"
 
@@ -525082,12 +525082,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a8c00"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyConfession"
+name = "msg_Beichte"
 kind = "FUNCTION"
-symbol = "_he_NotifyConfession"
+symbol = "_msg_Beichte"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyConfession.c"
 
@@ -525116,12 +525116,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a8c50"]
 size = 84
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyPlotSlotPurchase"
+name = "msg_DunkleEckeKauf"
 kind = "FUNCTION"
-symbol = "_he_NotifyPlotSlotPurchase"
+symbol = "_msg_DunkleEckeKauf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyPlotSlotPurchase.c"
 
@@ -525150,12 +525150,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a8cb0"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyOfficeAction"
+name = "msg_AntragAbsetzen"
 kind = "FUNCTION"
-symbol = "_he_NotifyOfficeAction"
+symbol = "_msg_AntragAbsetzen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyOfficeAction.c"
 
@@ -525184,12 +525184,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a8d00"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyObjektMessage"
+name = "msg_PamphletFault"
 kind = "FUNCTION"
-symbol = "_he_NotifyObjektMessage"
+symbol = "_msg_PamphletFault"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyObjektMessage.c"
 
@@ -525218,12 +525218,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a8d40"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyAction0x35Success"
+name = "msg_PamphletTarget"
 kind = "FUNCTION"
-symbol = "_he_NotifyAction0x35Success"
+symbol = "_msg_PamphletTarget"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Success.c"
 
@@ -525252,12 +525252,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a8d80"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyAction0x35Blocked"
+name = "msg_PamphletSchutzkreutz"
 kind = "FUNCTION"
-symbol = "_he_NotifyAction0x35Blocked"
+symbol = "_msg_PamphletSchutzkreutz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Blocked.c"
 
@@ -525286,12 +525286,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a8e10"]
 size = 201
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyThemaPredigt"
+name = "msg_Gottesdienst"
 kind = "FUNCTION"
-symbol = "_he_NotifyThemaPredigt"
+symbol = "_msg_Gottesdienst"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyThemaPredigt.c"
 
@@ -525320,12 +525320,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a8ee0"]
 size = 162
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudEnded"
+name = "msg_RevengePeace"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudEnded"
+symbol = "_msg_RevengePeace"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c"
 
@@ -525355,11 +525355,11 @@ measured_at = "2026-12-27T14:14:33+00:00"
 size = 180
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:43+00:00"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudWarning"
+name = "msg_RevengeWarning"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudWarning"
+symbol = "_msg_RevengeWarning"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c"
 
@@ -525389,11 +525389,11 @@ measured_at = "2026-12-27T14:14:33+00:00"
 size = 180
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:51+00:00"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudDeclared"
+name = "msg_RevengeWar"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudDeclared"
+symbol = "_msg_RevengeWar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c"
 
@@ -525422,12 +525422,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a9110"]
 size = 95
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyLawChange"
+name = "msg_ChangeGesetz"
 kind = "FUNCTION"
-symbol = "_he_NotifyLawChange"
+symbol = "_msg_ChangeGesetz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyLawChange.c"
 
@@ -525456,12 +525456,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a9170"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyCrimeRecorded"
+name = "msg_Beweise"
 kind = "FUNCTION"
-symbol = "_he_NotifyCrimeRecorded"
+symbol = "_msg_Beweise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyCrimeRecorded.c"
 
@@ -525490,12 +525490,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a91c0"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_BroadcastPlagueOutbreak"
+name = "msg_PestStart"
 kind = "FUNCTION"
-symbol = "_he_BroadcastPlagueOutbreak"
+symbol = "_msg_PestStart"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_BroadcastPlagueOutbreak.c"
 
@@ -525524,12 +525524,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a9240"]
 size = 112
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyPlagueInfection"
+name = "msg_PestEvent"
 kind = "FUNCTION"
-symbol = "_he_NotifyPlagueInfection"
+symbol = "_msg_PestEvent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyPlagueInfection.c"
 
@@ -525558,12 +525558,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a92b0"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_BroadcastReaperEvent"
+name = "msg_PestEnd"
 kind = "FUNCTION"
-symbol = "_he_BroadcastReaperEvent"
+symbol = "_msg_PestEnd"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_BroadcastReaperEvent.c"
 
@@ -525592,12 +525592,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a9330"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "amt_NotifyOfficeSwap"
+name = "msg_SesselVertauschen"
 kind = "FUNCTION"
-symbol = "_amt_NotifyOfficeSwap"
+symbol = "_msg_SesselVertauschen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyOfficeSwap.c"
 
@@ -525626,12 +525626,12 @@ measured_at = "2026-12-27T14:14:33+00:00"
 ["GOLDDE.0x005a9430"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyStraftatExpired"
+name = "msg_BeweisKilled"
 kind = "FUNCTION"
-symbol = "_he_NotifyStraftatExpired"
+symbol = "_msg_BeweisKilled"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 
@@ -694376,12 +694376,12 @@ measured_at = "2026-12-26T17:05:55+00:00"
 ["GOLDDETL.0x00596b50"]
 size = 123
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyAblassPurchase"
+name = "msg_AblassKauf"
 kind = "FUNCTION"
-symbol = "_he_NotifyAblassPurchase"
+symbol = "_msg_AblassKauf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAblassPurchase.c"
 
@@ -694410,12 +694410,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00596bd0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyConfession"
+name = "msg_Beichte"
 kind = "FUNCTION"
-symbol = "_he_NotifyConfession"
+symbol = "_msg_Beichte"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyConfession.c"
 
@@ -694444,12 +694444,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00596c20"]
 size = 84
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyPlotSlotPurchase"
+name = "msg_DunkleEckeKauf"
 kind = "FUNCTION"
-symbol = "_he_NotifyPlotSlotPurchase"
+symbol = "_msg_DunkleEckeKauf"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyPlotSlotPurchase.c"
 
@@ -694478,12 +694478,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00596c80"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyOfficeAction"
+name = "msg_AntragAbsetzen"
 kind = "FUNCTION"
-symbol = "_he_NotifyOfficeAction"
+symbol = "_msg_AntragAbsetzen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyOfficeAction.c"
 
@@ -694512,12 +694512,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00596cd0"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyObjektMessage"
+name = "msg_PamphletFault"
 kind = "FUNCTION"
-symbol = "_he_NotifyObjektMessage"
+symbol = "_msg_PamphletFault"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyObjektMessage.c"
 
@@ -694546,12 +694546,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00596d10"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyAction0x35Success"
+name = "msg_PamphletTarget"
 kind = "FUNCTION"
-symbol = "_he_NotifyAction0x35Success"
+symbol = "_msg_PamphletTarget"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Success.c"
 
@@ -694580,12 +694580,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00596d50"]
 size = 133
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyAction0x35Blocked"
+name = "msg_PamphletSchutzkreutz"
 kind = "FUNCTION"
-symbol = "_he_NotifyAction0x35Blocked"
+symbol = "_msg_PamphletSchutzkreutz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Blocked.c"
 
@@ -694614,12 +694614,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00596de0"]
 size = 201
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyThemaPredigt"
+name = "msg_Gottesdienst"
 kind = "FUNCTION"
-symbol = "_he_NotifyThemaPredigt"
+symbol = "_msg_Gottesdienst"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyThemaPredigt.c"
 
@@ -694648,12 +694648,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00596eb0"]
 size = 162
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudEnded"
+name = "msg_RevengePeace"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudEnded"
+symbol = "_msg_RevengePeace"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c"
 
@@ -694683,11 +694683,11 @@ measured_at = "2026-12-27T14:09:58+00:00"
 size = 180
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:43+00:00"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudWarning"
+name = "msg_RevengeWarning"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudWarning"
+symbol = "_msg_RevengeWarning"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c"
 
@@ -694717,11 +694717,11 @@ measured_at = "2026-12-27T14:09:58+00:00"
 size = 180
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:29:51+00:00"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyFeudDeclared"
+name = "msg_RevengeWar"
 kind = "FUNCTION"
-symbol = "_he_NotifyFeudDeclared"
+symbol = "_msg_RevengeWar"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c"
 
@@ -694750,12 +694750,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x005970e0"]
 size = 95
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyLawChange"
+name = "msg_ChangeGesetz"
 kind = "FUNCTION"
-symbol = "_he_NotifyLawChange"
+symbol = "_msg_ChangeGesetz"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyLawChange.c"
 
@@ -694784,12 +694784,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00597140"]
 size = 74
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyCrimeRecorded"
+name = "msg_Beweise"
 kind = "FUNCTION"
-symbol = "_he_NotifyCrimeRecorded"
+symbol = "_msg_Beweise"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyCrimeRecorded.c"
 
@@ -694818,12 +694818,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00597190"]
 size = 127
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_BroadcastPlagueOutbreak"
+name = "msg_PestStart"
 kind = "FUNCTION"
-symbol = "_he_BroadcastPlagueOutbreak"
+symbol = "_msg_PestStart"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_BroadcastPlagueOutbreak.c"
 
@@ -694852,12 +694852,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00597210"]
 size = 112
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyPlagueInfection"
+name = "msg_PestEvent"
 kind = "FUNCTION"
-symbol = "_he_NotifyPlagueInfection"
+symbol = "_msg_PestEvent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyPlagueInfection.c"
 
@@ -694886,12 +694886,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00597280"]
 size = 119
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_BroadcastReaperEvent"
+name = "msg_PestEnd"
 kind = "FUNCTION"
-symbol = "_he_BroadcastReaperEvent"
+symbol = "_msg_PestEnd"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_BroadcastReaperEvent.c"
 
@@ -694920,12 +694920,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00597300"]
 size = 253
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "amt_NotifyOfficeSwap"
+name = "msg_SesselVertauschen"
 kind = "FUNCTION"
-symbol = "_amt_NotifyOfficeSwap"
+symbol = "_msg_SesselVertauschen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyOfficeSwap.c"
 
@@ -694954,12 +694954,12 @@ measured_at = "2026-12-27T14:09:58+00:00"
 ["GOLDDETL.0x00597400"]
 size = 61
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-name = "he_NotifyStraftatExpired"
+name = "msg_BeweisKilled"
 kind = "FUNCTION"
-symbol = "_he_NotifyStraftatExpired"
+symbol = "_msg_BeweisKilled"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 
@@ -964512,12 +964512,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2150"]
 size = 123
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyAblassPurchase"
+symbol = "_msg_AblassKauf"
 kind = "FUNCTION"
-name = "he_NotifyAblassPurchase"
+name = "msg_AblassKauf"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAblassPurchase.c"
 
 ["GOLDTL.0x005b2150".verification]
@@ -964547,12 +964547,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b21d0"]
 size = 79
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:26+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyConfession"
+symbol = "_msg_Beichte"
 kind = "FUNCTION"
-name = "he_NotifyConfession"
+name = "msg_Beichte"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyConfession.c"
 
 ["GOLDTL.0x005b21d0".verification]
@@ -964582,12 +964582,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2220"]
 size = 84
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyPlotSlotPurchase"
+symbol = "_msg_DunkleEckeKauf"
 kind = "FUNCTION"
-name = "he_NotifyPlotSlotPurchase"
+name = "msg_DunkleEckeKauf"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyPlotSlotPurchase.c"
 
 ["GOLDTL.0x005b2220".verification]
@@ -964617,12 +964617,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2280"]
 size = 74
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyOfficeAction"
+symbol = "_msg_AntragAbsetzen"
 kind = "FUNCTION"
-name = "he_NotifyOfficeAction"
+name = "msg_AntragAbsetzen"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyOfficeAction.c"
 
 ["GOLDTL.0x005b2280".verification]
@@ -964652,12 +964652,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b22d0"]
 size = 64
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyObjektMessage"
+symbol = "_msg_PamphletFault"
 kind = "FUNCTION"
-name = "he_NotifyObjektMessage"
+name = "msg_PamphletFault"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyObjektMessage.c"
 
 ["GOLDTL.0x005b22d0".verification]
@@ -964687,12 +964687,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2310"]
 size = 64
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyAction0x35Success"
+symbol = "_msg_PamphletTarget"
 kind = "FUNCTION"
-name = "he_NotifyAction0x35Success"
+name = "msg_PamphletTarget"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Success.c"
 
 ["GOLDTL.0x005b2310".verification]
@@ -964722,12 +964722,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2350"]
 size = 133
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyAction0x35Blocked"
+symbol = "_msg_PamphletSchutzkreutz"
 kind = "FUNCTION"
-name = "he_NotifyAction0x35Blocked"
+name = "msg_PamphletSchutzkreutz"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Blocked.c"
 
 ["GOLDTL.0x005b2350".verification]
@@ -964757,12 +964757,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b23e0"]
 size = 201
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyThemaPredigt"
+symbol = "_msg_Gottesdienst"
 kind = "FUNCTION"
-name = "he_NotifyThemaPredigt"
+name = "msg_Gottesdienst"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyThemaPredigt.c"
 
 ["GOLDTL.0x005b23e0".verification]
@@ -964792,12 +964792,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b24b0"]
 size = 162
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudEnded"
+symbol = "_msg_RevengePeace"
 kind = "FUNCTION"
-name = "he_NotifyFeudEnded"
+name = "msg_RevengePeace"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c"
 
 ["GOLDTL.0x005b24b0".verification]
@@ -964827,12 +964827,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2560"]
 size = 180
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudWarning"
+symbol = "_msg_RevengeWarning"
 kind = "FUNCTION"
-name = "he_NotifyFeudWarning"
+name = "msg_RevengeWarning"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c"
 
 ["GOLDTL.0x005b2560".verification]
@@ -964862,12 +964862,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2620"]
 size = 180
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyFeudDeclared"
+symbol = "_msg_RevengeWar"
 kind = "FUNCTION"
-name = "he_NotifyFeudDeclared"
+name = "msg_RevengeWar"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c"
 
 ["GOLDTL.0x005b2620".verification]
@@ -964897,12 +964897,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b26e0"]
 size = 95
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyLawChange"
+symbol = "_msg_ChangeGesetz"
 kind = "FUNCTION"
-name = "he_NotifyLawChange"
+name = "msg_ChangeGesetz"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyLawChange.c"
 
 ["GOLDTL.0x005b26e0".verification]
@@ -964932,12 +964932,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2740"]
 size = 74
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyCrimeRecorded"
+symbol = "_msg_Beweise"
 kind = "FUNCTION"
-name = "he_NotifyCrimeRecorded"
+name = "msg_Beweise"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyCrimeRecorded.c"
 
 ["GOLDTL.0x005b2740".verification]
@@ -964967,12 +964967,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2790"]
 size = 127
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_BroadcastPlagueOutbreak"
+symbol = "_msg_PestStart"
 kind = "FUNCTION"
-name = "he_BroadcastPlagueOutbreak"
+name = "msg_PestStart"
 moved_from = "src/Develop/DieGildeAddOn/game/he_BroadcastPlagueOutbreak.c"
 
 ["GOLDTL.0x005b2790".verification]
@@ -965002,12 +965002,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2810"]
 size = 112
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyPlagueInfection"
+symbol = "_msg_PestEvent"
 kind = "FUNCTION"
-name = "he_NotifyPlagueInfection"
+name = "msg_PestEvent"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyPlagueInfection.c"
 
 ["GOLDTL.0x005b2810".verification]
@@ -965037,12 +965037,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2880"]
 size = 119
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_BroadcastReaperEvent"
+symbol = "_msg_PestEnd"
 kind = "FUNCTION"
-name = "he_BroadcastReaperEvent"
+name = "msg_PestEnd"
 moved_from = "src/Develop/DieGildeAddOn/game/he_BroadcastReaperEvent.c"
 
 ["GOLDTL.0x005b2880".verification]
@@ -965072,12 +965072,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2900"]
 size = 253
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_amt_NotifyOfficeSwap"
+symbol = "_msg_SesselVertauschen"
 kind = "FUNCTION"
-name = "amt_NotifyOfficeSwap"
+name = "msg_SesselVertauschen"
 moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyOfficeSwap.c"
 
 ["GOLDTL.0x005b2900".verification]
@@ -965119,12 +965119,12 @@ updated_by = "verify"
 ["GOLDTL.0x005b2a00"]
 size = 61
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T17:10:27+00:00"
 file = "src/Develop/DieGildeAddOn/windows/notify.c"
-symbol = "_he_NotifyStraftatExpired"
+symbol = "_msg_BeweisKilled"
 kind = "FUNCTION"
-name = "he_NotifyStraftatExpired"
+name = "msg_BeweisKilled"
 moved_from = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 
 ["GOLDTL.0x005b2a00".verification]

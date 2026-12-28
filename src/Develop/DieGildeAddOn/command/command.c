@@ -722,7 +722,7 @@ void gm_UpdateCityEconomyStats(void*);
 void gm_UpdateResidenceOwnerDecor(unsigned char*);
 void ch_AssignHeadIcon(unsigned short*);
 int* gm_FindOrCreateEntitySlot(char*, char*);
-void he_NotifyPlotSlotPurchase(ENTITY_SLOT*, ENTITY_SLOT*, int, int);
+void msg_DunkleEckeKauf(ENTITY_SLOT*, ENTITY_SLOT*, int, int);
 void gm_HandleAllianceCommand(int a, int b, int c, int d);
 void cut_SyncEntityTransform(ENTITY_SLOT*, float*, float*, int);
 void cut_CancelActorActions(void*);
@@ -870,7 +870,7 @@ void gm_IncrementMissionActionCount(char*, int);
 void gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
 void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
 HE_ACTION* he_fn_Handlung(void);
-void he_NotifyCrimeRecorded(char*, char*);
+void msg_Beweise(char*, char*);
 /* Execution handler: resolves a building by ID, deallocates its contents with gm_FreeGebaeude and
  * removes it from the game world. */
 void lc_GetBauplatzPrefix(int id, char* dst);
@@ -10706,7 +10706,7 @@ int cm_ExAddStraftat(char* src, char* out)
 				px = (char*) gm_LookupEntityRecordById(*(int*) ((char*) ent + 0xc4));
 				if (px != 0) {
 					slot = *(unsigned short*) ((char*) ent + 8);
-					he_NotifyCrimeRecorded(
+					msg_Beweise(
 						px,
 						((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slot])
 					);
@@ -14014,7 +14014,7 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 		}
 		*(int*) ((char*) entity + 0x1c + i * 4) = -1;
 		if (gm_LocalPlayerSlot == site->slot_index.u16) {
-			he_NotifyPlotSlotPurchase(
+			msg_DunkleEckeKauf(
 				(ENTITY_SLOT*) rec,
 				(ENTITY_SLOT*) &(
 					(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)

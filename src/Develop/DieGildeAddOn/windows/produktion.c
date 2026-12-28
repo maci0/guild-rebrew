@@ -1802,7 +1802,7 @@ int amt_PossblUseEhrenamtLevel3(char*);
 void gs_ClearTargetStraftaten(int a, int b);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_HasActiveSpecialObject(char*, int);
-void he_NotifyAblassPurchase(char*, char*, char*, int, int);
+void msg_AblassKauf(char*, char*, char*, int, int);
 int cm_PollCommandQueue(void);
 int cm_ExecCommand(void);
 int cm_RequestAllocThemaPredigt(int entity_id, tag7 key);
@@ -16991,7 +16991,7 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 					gm_ActiveTownIndex,
 					val
 				);
-				he_NotifyAblassPurchase(
+				msg_AblassKauf(
 					(char*) rec,
 					(char*) ABLASS_ENTITY((((BUILDING_RECORD*) churchBuilding)->slot_index.u16)),
 					(char*) churchBuilding,
@@ -17388,7 +17388,7 @@ void d2_OpenBeichteDialog(unsigned char* e)
 								.entity_id,
 							1
 						);
-						he_NotifyConfession(
+						msg_Beichte(
 							((ENTITY_RECORD*) &(
 								(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 							)[gm_LocalPlayerSlot]),

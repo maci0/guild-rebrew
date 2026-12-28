@@ -61,7 +61,7 @@ stateDiagram-v2
 | 7 | Walking to the target | run | `move == 2` | Ending | After the walk out (visit count below 0), or with no suitable building left, the event ends. |  |  | `he_RunSensenmann:61` |
 | 8 | Walking to the target | run |  | Ending | The walk failed, so the event ends. | `delay = 2` |  | `he_RunSensenmann:102` |
 | 9 | Turning to the next target | run | `aim_ok` | Walking to the target | He is turned toward the new target and starts walking. | `delay = 2` | `he_AimSensenmann` | `he_RunSensenmann:107` |
-| 10 | Turning to the next target | run |  | Ending | He cannot be aimed at the target (a model is missing): a plague catastrophe message (text 0x20cd or 0x20ce, sound KATASTROPHE_PEST_HS_18 or _19, chosen by gm_RandomMod(2)) is posted to every entity of type 6, and the event ends. | `delay = 2` | `he_BroadcastReaperEvent` | `he_RunSensenmann:110` |
+| 10 | Turning to the next target | run |  | Ending | He cannot be aimed at the target (a model is missing): a plague catastrophe message (text 0x20cd or 0x20ce, sound KATASTROPHE_PEST_HS_18 or _19, chosen by gm_RandomMod(2)) is posted to every entity of type 6, and the event ends. | `delay = 2` | `msg_PestEnd` | `he_RunSensenmann:110` |
 
 ## Events
 

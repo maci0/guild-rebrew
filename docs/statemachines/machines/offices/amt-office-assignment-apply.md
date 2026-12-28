@@ -81,7 +81,7 @@ stateDiagram-v2
 | 10 | City office (roles 1 to 0x1b) | automatic |  | Write slot | If the character already holds a city office, his old slot is emptied (holder -1, setter -1, status 4, count 0). The highest office byte +0x167 takes the role when its rank is not lower than the old one. +0x166 takes the role. +0x168 is cleared when it equals the role. Roles 0xf, 0x15 and 0x1b set bits 0x40, 0x80 and 0x100. For a role with two seats the other seat, if it has status 3 and a nonzero count, loses one applicant and closes (status 4) when its count reaches 0. | `set_bits = role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))` |  | `amt_ApplyOfficeAssignment:80` |
 | 11 | Council office (roles 0x1c to 0x22) | automatic |  | Write slot | If the character holds a council office, every council slot with that role and his id loses its holder. +0x169 takes the new role. |  |  | `amt_ApplyOfficeAssignment:128` |
 | 12 | Title or ruler slot (roles 0x23 to 0x27) | automatic |  | Write slot | Bits 0xe00 are cleared, then the bit of the new title is set. The matching nomination bit is cleared on every character. Roles 0x26 and 0x27 set no bit here. | `set_bits = role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0))`<br>`nomination_cleared = role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : (role == 0x25 ? 0x10000 : 0))` |  | `amt_ApplyOfficeAssignment:131` |
-| 13 | Write slot | automatic | `has_setter && has_entity && local_player` | Done | Slot holder, setter and status are written. Status 3 also zeroes the applicant count. The local player is told when the request named a second character. | `ret = 1`<br>returns `1` | `he_NotifyOfficeAction` | `amt_ApplyOfficeAssignment:162` |
+| 13 | Write slot | automatic | `has_setter && has_entity && local_player` | Done | Slot holder, setter and status are written. Status 3 also zeroes the applicant count. The local player is told when the request named a second character. | `ret = 1`<br>returns `1` | `msg_AntragAbsetzen` | `amt_ApplyOfficeAssignment:162` |
 | 14 | Write slot | automatic |  | Done | The office is updated without a notification, for example when it is vacated or filled by the system. | `ret = 1`<br>returns `1` |  | `amt_ApplyOfficeAssignment:156` |
 
 ## Events
@@ -118,7 +118,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The server body (SERVER 0x1000b4d0, SERVER.amt_ApplyOfficeAssignment:1) performs the same updates and never calls he_NotifyOfficeAction.
+- The server body (SERVER 0x1000b4d0, SERVER.amt_ApplyOfficeAssignment:1) performs the same updates and never calls msg_AntragAbsetzen.
 - The old holder is found through the slot before the new holder is written. If his id equals the first id of the request, nothing is stripped.
 - The emptied old city slot gets status 4, not 3, so it does not accept applications until the next daily synchronisation.
 - Ruler flags 0x1000 and 0x2000 are set by amt_InitRulerEntity, not here.

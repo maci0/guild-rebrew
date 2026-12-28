@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
-| Indulgence bought |  | normal | Money moved from the character to the church owner, crimes cleared, and the owner was notified (he_NotifyAblassPurchase). |  |
+| Indulgence bought |  | normal | Money moved from the character to the church owner, crimes cleared, and the owner was notified (msg_AblassKauf). |  |
 | Confessed |  | normal | Crimes cleared for action points: the sinner loses the stated points, the church owner gains 1. |  |
 
 ## Transitions
@@ -45,8 +45,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `o1_kind != 4 \|\| !church_ok` | Rejected | The character stays burdened with its crimes, because there is no church to go to. The first order does not name a church, or the church has no owner. | `ret = 0`<br>returns `0` |  | `ai_RunAblassKaufen:9` |
-| 1 | any state | run | `o2_kind == 0x12` | Indulgence bought | The character pays for absolution: the amount is added to its wealth field and paid out, and the church owner receives amount / log10(amount). The saved drive effects of method 0x26 (am_Methods record, 0x1009b8c to 0x1009b9c) are set to its base effects times the bought weight. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestTransferCurrencyNoKill` `gs_ClearTargetStraftaten` `he_NotifyAblassPurchase` | `ai_RunAblassKaufen:21` |
-| 2 | any state | run | `o2_kind == 0x0f && priest` | Confessed | The character confesses to the priest instead of paying. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gs_ClearTargetStraftaten` `gm_ModifyHealth` `he_NotifyConfession` | `ai_RunAblassKaufen:56` |
+| 1 | any state | run | `o2_kind == 0x12` | Indulgence bought | The character pays for absolution: the amount is added to its wealth field and paid out, and the church owner receives amount / log10(amount). The saved drive effects of method 0x26 (am_Methods record, 0x1009b8c to 0x1009b9c) are set to its base effects times the bought weight. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestTransferCurrencyNoKill` `gs_ClearTargetStraftaten` `msg_AblassKauf` | `ai_RunAblassKaufen:21` |
+| 2 | any state | run | `o2_kind == 0x0f && priest` | Confessed | The character confesses to the priest instead of paying. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gs_ClearTargetStraftaten` `gm_ModifyHealth` `msg_Beichte` | `ai_RunAblassKaufen:56` |
 | 3 | any state | run |  | Rejected | Unknown second order, or confession without a priest. | `ret = 0`<br>returns `0` |  | `ai_RunAblassKaufen:71` |
 
 ## Events

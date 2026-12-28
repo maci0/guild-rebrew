@@ -808,11 +808,11 @@ int d3snd_PlaySoundEffect(int, int, char*, int);
 int gm_CompareGameTime(void* first_time, void* second_time);
 int gm_ResolveDinnerParty(Party*, int);
 int ai_CheckFavorRankAcceptance(unsigned short*, unsigned short*);
-void he_NotifyObjektMessage(void* noticeEntity);
+void msg_PamphletFault(void* noticeEntity);
 void gm_ModifyHealth(int id, int amount);
 int gm_HasActiveSpecialObject(char* entity, int objId);
-void he_NotifyAction0x35Blocked(void* firstEntity, void* secondEntity);
-void he_NotifyAction0x35Success(void* recipient);
+void msg_PamphletSchutzkreutz(void* firstEntity, void* secondEntity);
+void msg_PamphletTarget(void* recipient);
 void cm_RequestChangeFloat(int, int, float);
 int gv_FindEntityGraveSlot(int, unsigned char**, void**);
 int gv_SendSetGraveOwner(int*, char*, int, int);
@@ -856,7 +856,7 @@ int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, const char*);
 float gm_RandomFloat01Squared(void);
 int gm_IsEntityAtBuilding(void* a, void* b);
-void he_NotifyPlagueInfection(char* a1, char* a2);
+void msg_PestEvent(char* a1, char* a2);
 int gm_FindBuildingOwner(int);
 int gm_AccumulateTyped2(int);
 void d3snd_QueueSound(int a, int b, char* name, int c, int d);
@@ -1651,7 +1651,7 @@ void he_RunPredigt(int action)
 			preacher = (int) gm_LookupEntityRecordById(*(int*) &((OBJECT_INSTANCE*) preaching_object)->f_1c.c[2]);
 			if (preacher) {
 				collection.preacher = (PREDIGT_ENTITY*) preacher;
-				he_NotifyThemaPredigt(
+				msg_Gottesdienst(
 					(char*) &(
 						(PredigtEntityRecord*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[((BUILDING_RECORD*) building_record)->slot_index.u16],
@@ -2599,8 +2599,8 @@ void he_StartPamphlet(u8* action)
 			clockPtr = action + 0x52;
 			*(pos14_7f4c00*) clockPtr = gm_ClockTimestampNow;
 			*((u32*) (action + 0x84)) = cm_SendSetHE(-1, action);
-			return he_NotifyObjektMessage((void*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
-												   540 * (u32) * (u16*) (action + 8)));
+			return msg_PamphletFault((void*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
+											  540 * (u32) * (u16*) (action + 8)));
 		}
 	}
 
@@ -2649,14 +2649,14 @@ void he_StartPamphlet(u8* action)
 	if (gm_HasActiveSpecialObject(target, 0x15c) != 0) {
 		*(pos14_7f4c00*) clockPtr = gm_ClockTimestampNow;
 		*((u32*) (action + 0x84)) = cm_SendSetHE(-1, action);
-		he_NotifyAction0x35Blocked(
+		msg_PamphletSchutzkreutz(
 			target,
 			(void*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 540 * (u32) * (u16*) (action + 8))
 		);
 		return;
 	}
 
-	he_NotifyAction0x35Success(target);
+	msg_PamphletTarget(target);
 	*((u32*) (action + 0x84)) = cm_SendSetHE(0, action);
 }
 
@@ -5732,7 +5732,7 @@ void he_RunPlagueSpread(Order_551f90* o)
 			o->player = p->id;
 			gm_AddTime(&o->stamp, 0, 1, 0);
 			o->event = ((int (*)(int, Order_551f90*)) cm_SendSetHE)(0, o);
-			he_BroadcastPlagueOutbreak();
+			msg_PestStart();
 			return;
 		}
 		n--;
@@ -5941,7 +5941,7 @@ void he_RunEvtPest(char* ev)
 				gm_ApplyPlagueInfection(slot);
 			}
 			if (left) {
-				he_NotifyPlagueInfection(slot, (char*) rec);
+				msg_PestEvent(slot, (char*) rec);
 			}
 			for (n = 0; n < count; n++) {
 				if (scores[n] < 1000.0f) {
@@ -9698,7 +9698,7 @@ void he_RunSensenmann(char* e)
 			((HE_ACTION_RECORD*) e)->action_state = 0;
 			return;
 		}
-		he_BroadcastReaperEvent();
+		msg_PestEnd();
 		((HE_ACTION_RECORD*) e)->action_state = -1;
 		return;
 	}

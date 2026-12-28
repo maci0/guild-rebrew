@@ -303,7 +303,7 @@
         "ret = 1"
       ],
       "calls": [
-        "he_NotifyOfficeAction"
+        "msg_AntragAbsetzen"
       ],
       "returns": "1",
       "doc": "Slot holder, setter and status are written. Status 3 also zeroes the applicant count. The local player is told when the request named a second character.",
@@ -321,7 +321,7 @@
     }
   ],
   "notes": [
-    "The server body (SERVER 0x1000b4d0, SERVER.amt_ApplyOfficeAssignment:1) performs the same updates and never calls he_NotifyOfficeAction.",
+    "The server body (SERVER 0x1000b4d0, SERVER.amt_ApplyOfficeAssignment:1) performs the same updates and never calls msg_AntragAbsetzen.",
     "The old holder is found through the slot before the new holder is written. If his id equals the first id of the request, nothing is stripped.",
     "The emptied old city slot gets status 4, not 3, so it does not accept applications until the next daily synchronisation.",
     "Ruler flags 0x1000 and 0x2000 are set by amt_InitRulerEntity, not here."
