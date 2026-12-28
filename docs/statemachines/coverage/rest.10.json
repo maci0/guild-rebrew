@@ -62,7 +62,7 @@
     "reason": "Maps a scene event id to its entry in the eight-entry d3_SceneEvents name table, falling back to the entry past the table."
   },
   {
-    "functions": ["d3_FindFloorTileCacheEntry"],
+    "functions": ["fltx_CacheFind"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-cache",
     "reason": "Hashes a 5x5 height patch plus the context index and returns the matching GOLD floor tile cache entry, refreshing its last-use tick at entry+4."
@@ -73,7 +73,7 @@
     "reason": "Searches walkable super-map cells in growing diamonds around a node and returns the nearest or farthest cell more than 30 units away."
   },
   {
-    "functions": ["d3_FindMappedVertex"],
+    "functions": ["GetWaterPoint"],
     "verdict": "stateless",
     "reason": "Load-time helper of PrepareFloorWater that maps a position of a given kind to a vertex address through the range table at +0x34, filling the entry's unset (0xff) byte with the given value."
   },
@@ -250,12 +250,12 @@
     "reason": "Returns the address of d3_HandleEventNone."
   },
   {
-    "functions": ["d3_GetFloorHeight", "d3_PickProjectedFloorPoint"],
+    "functions": ["d3fl_Project", "d3fl_GetIndex"],
     "verdict": "stateless",
-    "reason": "Bilinear triangle interpolation of the terrain height map at a world point, choosing the coarse grid of the block's LOD when asked; the GOLD part also holds d3_PickProjectedFloorPoint, which scores already projected floor vertices against the cursor."
+    "reason": "Bilinear triangle interpolation of the terrain height map at a world point, choosing the coarse grid of the block's LOD when asked; the GOLD part also holds d3fl_GetIndex, which scores already projected floor vertices against the cursor."
   },
   {
-    "functions": ["d3_GetFloorWaterType"],
+    "functions": ["d3fl_GetWaterRegionIndex"],
     "verdict": "lookup",
     "reason": "Returns the water type of the run in the block's water table that contains the grid cell, -1 when none."
   },
@@ -402,22 +402,22 @@
     "reason": "For a kind 6 object fills zero rate fields of its seven light records and of the object from the neighbouring range values once; a load-time default fill."
   },
   {
-    "functions": ["d3_InitFloorGeometryBuffers"],
+    "functions": ["d3fl_Inflate"],
     "verdict": "part-of",
     "machine": "d3-floor-render-mode",
-    "reason": "GOLD rebuild step that d3_SetFloorRenderMode runs when the mode changes: allocates missing light and mip masks, reinitializes the 64 chunk geometries for the new mode, rebuilds the geometry and sets the floor dirty bit 0 of renderFlags."
+    "reason": "GOLD rebuild step that d3fl_ChangeLOD runs when the mode changes: allocates missing light and mip masks, reinitializes the 64 chunk geometries for the new mode, rebuilds the geometry and sets the floor dirty bit 0 of renderFlags."
   },
   {
-    "functions": ["d3_InitFloorTileCache"],
+    "functions": ["fltx_Init"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-cache",
     "reason": "Allocates the GOLD floor tile cache with count 68-byte entries, all empty (texture 0, tick 0, extent 0, patch cleared), builds the three blend weight tables and picks the 16-bit or default row blitter."
   },
   {
-    "functions": ["d3_InitFloorTileRenderer"],
+    "functions": ["d3fl_Init"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-cache",
-    "reason": "GOLD floor tile renderer setup: pixel channel tables, d3_InitFloorTileCache(count), texture resolution, mode bytes 0x63373c/0x63373d and atlas coordinates."
+    "reason": "GOLD floor tile renderer setup: pixel channel tables, fltx_Init(count), texture resolution, mode bytes 0x63373c/0x63373d and atlas coordinates."
   },
   {
     "functions": ["d3_InitGateNodeFlags"],
@@ -459,7 +459,7 @@
     "reason": "Unless cutscenes are skipped, creates the cutscene sky dome as the active sky, adds one cloud layer and starts its transition to alpha 0xff over 10 units."
   },
   {
-    "functions": ["d3_InitializeFloorGrid"],
+    "functions": ["PrepFloorAlloc"],
     "verdict": "part-of",
     "machine": "d3-floor-chunk-lod",
     "reason": "GOLD floor setup: allocates the subdivision, light and offset maps, zeroes all 64 chunk records (so no chunk has a previous LOD step) before initializing their geometry, rebuilds geometry and light mask and sets dirty bit 0 of renderFlags. Native GOLD 0x00441f50 has the same calls and writes."
@@ -494,10 +494,10 @@
     "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFogMode and records slotA in d3_ActiveFogPaletteIndex; d3_UpdateDaylightPhase calls it every phase step."
   },
   {
-    "functions": ["d3_InvalidateFloorChunks"],
+    "functions": ["d3fl_ForceRedraw"],
     "verdict": "part-of",
     "machine": "d3-floor-chunk-lod",
-    "reason": "Sets the floor dirty bit 0 of renderFlags and marks every chunk's previous LOD step as -1 (0xff), so d3_SelectFloorChunkLod takes the new step at once instead of waiting eight calls."
+    "reason": "Sets the floor dirty bit 0 of renderFlags and marks every chunk's previous LOD step as -1 (0xff), so rd2s takes the new step at once instead of waiting eight calls."
   },
   {
     "functions": ["InvalidateObject"],
@@ -523,10 +523,10 @@
     "reason": "Inverts a 4x4 matrix by cofactors, falling back to the transpose when the determinant is near zero."
   },
   {
-    "functions": ["d3_BuildFloorGeometry", "d3_IsFloorBlockUniform"],
+    "functions": ["d3fl_CalcDivision", "is_simple"],
     "verdict": "part-of",
     "machine": "d3-floor-geometry-dirty",
-    "reason": "d3_IsFloorBlockUniform tests whether a terrain block uses one texture layer; d3_BuildFloorGeometry in the same file computes diagonal split and uniform bits, water, per-chunk height bounds and then sets the floor dirty bit 0 of renderFlags."
+    "reason": "is_simple tests whether a terrain block uses one texture layer; d3fl_CalcDivision in the same file computes diagonal split and uniform bits, water, per-chunk height bounds and then sets the floor dirty bit 0 of renderFlags."
   },
   {
     "functions": ["vInterpolate"],
@@ -567,7 +567,7 @@
     "reason": "Reads the stream header and, on token 0x2e, hands the stream to LoadBFHelper with the seven-entry floor info chunk table."
   },
   {
-    "functions": ["d3_LoadFloorTextureMipmaps"],
+    "functions": ["d3fl_LoadTexture"],
     "verdict": "stateless",
     "reason": "GOLD: picks a free or given floor texture slot (max 8), stores the name and loads the base and two _high source bitmaps into fresh buffers."
   },
@@ -612,7 +612,7 @@
   {
     "functions": ["d3_MapWaterRangeIndex"],
     "verdict": "stateless",
-    "reason": "GOLDTL twin of d3_FindMappedVertex: maps a position in a water range table at +0x1b8 to a vertex index, filling an unset (0xff) tag byte; used while water geometry is built."
+    "reason": "GOLDTL twin of GetWaterPoint: maps a position in a water range table at +0x1b8 to a vertex index, filling an unset (0xff) tag byte; used while water geometry is built."
   },
   {
     "functions": ["d3_MarkFloorUniformBlocks"],
@@ -1123,7 +1123,7 @@
     "reason": "Releases the back buffer surface interface held at +0x24 of the screen surface and clears the pointer."
   },
   {
-    "functions": ["d3_ReleaseFloorGeometryBuffers"],
+    "functions": ["d3fl_Shrink"],
     "verdict": "part-of",
     "machine": "d3-universe-state-flags",
     "reason": "GOLD: frees the floor's mask and mip buffers and the raw geometry of all 64 chunks, clearing their counters, when floor geometry is released."
@@ -1189,7 +1189,7 @@
     "reason": "Releases the shared vertex buffer interface and clears its pointer during the device reset."
   },
   {
-    "functions": ["d3_ReloadFloorTextureSlot"],
+    "functions": ["d3fl_ReplaceTexture"],
     "verdict": "part-of",
     "machine": "d3-floor-geometry-dirty",
     "reason": "Clears one floor texture name, loads the new texture into that slot and on success marks the floor chunks dirty (season change)."
@@ -1317,7 +1317,7 @@
     "reason": "GOLD applies the flicker strength between the start and target value to the vertex colours and starts the next period."
   },
   {
-    "functions": ["d3_BlitWeightedFloorRows16NoMMX"],
+    "functions": ["fltx_CreateTile"],
     "verdict": "stateless",
     "reason": "Writes one weighted 16 bit floor tile; no state is kept."
   },

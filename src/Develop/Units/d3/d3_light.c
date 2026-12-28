@@ -1278,7 +1278,7 @@ void d3l_Calc(unsigned char mode)
 
 lDone:
 	if (d3_CurrentFloor != 0) {
-		d3_UpdateFloorLighting((char*) d3_CurrentFloor);
+		d3fl_CalcLight((char*) d3_CurrentFloor);
 	}
 
 	d3_SceneRenderLock = d3_SceneRenderLock - 1;
@@ -1383,7 +1383,7 @@ void d3l_Calc(unsigned char flag)
 {
 	d3_SceneRenderLock++;
 	if (d3_CurrentFloor != 0) {
-		((void (*)(int)) d3_UpdateFloorLighting)(d3_CurrentFloor);
+		((void (*)(int)) d3fl_CalcLight)(d3_CurrentFloor);
 	}
 	d3_SceneRenderLock--;
 }

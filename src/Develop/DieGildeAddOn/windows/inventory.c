@@ -9848,8 +9848,8 @@ void d3l_CalcObject(int object);
 #endif
 
 #if defined(REBREW_GOLD)
-int d3_PickProjectedFloorPoint(char* a, int b, int c, float d, float* out);
-#define d3_PickFloorPoint d3_PickProjectedFloorPoint
+int d3fl_GetIndex(char* a, int b, int c, float d, float* out);
+#define d3_PickFloorPoint d3fl_GetIndex
 #endif
 
 /* ADDRESS: GOLDTL 0x005c5310 */

@@ -1941,7 +1941,7 @@ void d3_ApplyGraphicsOptions(void)
 	}
 
 	if (d3_FloorMipmapEnabled != (*(Byte*) &io_GameOptions.d3_OptFloorMipmapping)) {
-		d3_SetFloorTextureMode((*(Byte*) &io_GameOptions.d3_OptFloorMipmapping));
+		d3fl_SetMipMap((*(Byte*) &io_GameOptions.d3_OptFloorMipmapping));
 	}
 
 	context = d3_CurrentContextIndex;

@@ -1554,8 +1554,6 @@ Game functions cited as the source of a machine.
 | `d2_WaitHistoryMissionDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
 | `d3_AcquireCachedShadowTexture` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
 | `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
-| `d3_AcquireFloorTextureCacheSlot` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
-| `d3_AcquireFloorTileTexture` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
 | `d3_AcquireModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_AcquireModel` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_AcquireSlot170` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
@@ -1589,9 +1587,6 @@ Game functions cited as the source of a machine.
 | `d3_BindEntitySceneObject` | [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md) | source | EXACT |
 | `d3_BindEntitySceneObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_BindShadowMapTexture` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | EXACT |
-| `d3_BuildFloorGeometry` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_BuildFloorTileTextures` | [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md) | native | RELOC |
-| `d3_BuildFloorTileTextures` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
 | `d3_BuildTextureMipMaps` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | native | RELOC |
 | `d3_BuildTextureMipMaps` | [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md) | native | RELOC |
 | `d3_CalculateFogValues` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
@@ -1646,7 +1641,6 @@ Game functions cited as the source of a machine.
 | `d3_FillCameCoordObject` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_FinalizeBinMeshSection` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
 | `d3_FinalizeMeshSection` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
-| `d3_FindFloorTileCacheEntry` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
 | `d3_FreeEventGfxSlot` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
 | `d3_GetActiveLOD` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | EXACT |
 | `d3_GetAnimMemorySize` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
@@ -1671,9 +1665,6 @@ Game functions cited as the source of a machine.
 | `d3_Init` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | native | EXACT |
 | `d3_Init` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
 | `d3_Init` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
-| `d3_InitFloorGeometryBuffers` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
-| `d3_InitFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
-| `d3_InitializeFloorGrid` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
 | `d3_InitRenderVertexBuffer` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
 | `d3_InitRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
 | `d3_InitSceneLevel` | [d3_SelectSceneContext call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | EXACT |
@@ -1683,7 +1674,6 @@ Game functions cited as the source of a machine.
 | `d3_InitSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_InitTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
 | `d3_InvalidateAll` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_InvalidateFloorChunks` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `d3_LinkSubObject2Dummy` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | source | EXACT |
 | `d3_LoadAndRegisterBinaryAnim` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
 | `d3_LoadCachedModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
@@ -1719,13 +1709,9 @@ Game functions cited as the source of a machine.
 | `d3_ReloadAllTextures` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
-| `d3_ReloadFloorTextureSlot` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3_RenderFloor` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | native | RELOC |
-| `d3_RenderFloor` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | RELOC |
 | `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
 | `d3_RenderSceneCameras` | [Viewport and debug camera dispatch](machines/engine3d/d3-render-scene-cameras.md) | source | EXACT |
 | `d3_ResetDeviceObjects` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
-| `d3_ResetFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
 | `d3_ResetMemoryCountFlags` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `d3_ResetMemoryCountFlags` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_ResetRenderStates` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | EXACT |
@@ -1734,16 +1720,11 @@ Game functions cited as the source of a machine.
 | `d3_ResetWorldSceneState` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | EXACT |
 | `d3_ScheduleActionTimer` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | EXACT |
 | `d3_SelectDebugLightAxis` | [Debug object mouse drag](machines/engine3d/d3-debug-object-drag.md) | source | EXACT |
-| `d3_SelectFloorChunkLod` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
-| `d3_SelectFloorChunkLod` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
-| `d3_SelectFloorChunkLod` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_SelectSceneContext` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
 | `d3_SelectSceneContext` | [d3_SelectSceneContext call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | EXACT |
 | `d3_SelectSceneContext` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | EXACT |
 | `d3_SelectSceneContext` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
 | `d3_SetAnimFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
-| `d3_SetFloorRenderMode` | [GOLD floor render mode switch](machines/engine3d/d3-floor-render-mode.md) | source | RELOC |
-| `d3_SetFloorTextureMode` | [GOLD floor texture mode switch](machines/engine3d/d3-floor-texture-mode.md) | source | RELOC |
 | `d3_SetFogMode` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_SetFogMode` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
 | `d3_SetFogMode` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | EXACT |
@@ -1787,7 +1768,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateAndRenderEffect` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
 | `d3_UpdateAndRenderEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | native | EXACT |
 | `d3_UpdateAndRenderEffect` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | native | EXACT |
-| `d3_UpdateAnimatedFloorMaterials` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
 | `d3_UpdateBuildingInteriorState` | [Building interior room switch](machines/engine3d/d3-building-interior-room-switch.md) | source | EXACT |
 | `d3_UpdateBuildingSceneScripts` | [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) | source | EXACT |
 | `d3_UpdateBuildingSlotVisibility` | [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) | source | EXACT |
@@ -1821,8 +1801,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateDriftEmitter` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | EXACT |
 | `d3_UpdateDriftEmitter` | [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md) | source | EXACT |
 | `d3_UpdateDriftEmitter` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | EXACT |
-| `d3_UpdateFloorChunkLods` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | RELOC |
-| `d3_UpdateFloorLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
 | `d3_UpdateFloorVisibility` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
 | `d3_UpdateFreeCameraInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | native | EXACT |
 | `d3_UpdateLensFlareParticles` | [Spark burst particles](machines/engine3d/d3-lens-flare-particles.md) | native | EXACT |
@@ -1874,6 +1852,18 @@ Game functions cited as the source of a machine.
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | EXACT |
 | `d3e_RegisterSceneEvent` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
+| `d3fl_CalcDivision` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
+| `d3fl_CalcLight` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
+| `d3fl_ChangeLOD` | [GOLD floor render mode switch](machines/engine3d/d3-floor-render-mode.md) | source | RELOC |
+| `d3fl_DetermineLOD` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | RELOC |
+| `d3fl_Draw` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | native | RELOC |
+| `d3fl_Draw` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | RELOC |
+| `d3fl_ForceRedraw` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
+| `d3fl_Inflate` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
+| `d3fl_Precache` | [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md) | native | RELOC |
+| `d3fl_Precache` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
+| `d3fl_ReplaceTexture` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
+| `d3fl_SetMipMap` | [GOLD floor texture mode switch](machines/engine3d/d3-floor-texture-mode.md) | source | RELOC |
 | `d3l_AdvanceRandom` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
 | `d3l_Calc` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3l_Calc` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
@@ -2038,6 +2028,11 @@ Game functions cited as the source of a machine.
 | `Exit` | [Server thread lifecycle (Init, Exit)](machines/server/server-thread-lifecycle.md) | source | EXACT |
 | `FadeMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `FadeMasterVolume` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `fltx_CacheFind` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
+| `fltx_CacheGet` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
+| `fltx_CacheGetFree` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
+| `fltx_CacheInvalidate` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
+| `fltx_Init` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
 | `FreeObjectMemory` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | EXACT |
 | `FreeObjectMemory` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `FreeOneLOD` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
@@ -3181,6 +3176,7 @@ Game functions cited as the source of a machine.
 | `PrepareFloorWater` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `PrepareFloorWater` | [Floor tile water build](machines/runtime/runtime-d3-floor-water-prepare.md) | native | EXACT |
 | `PrepareFloorWater` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
+| `PrepFloorAlloc` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
 | `ProcessActiveContexts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | EXACT |
 | `ProcessSendData` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
 | `ProcessSendData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |
@@ -3191,6 +3187,9 @@ Game functions cited as the source of a machine.
 | `rd_ConnectBuildingToSupermap` | [Connect building to the city path map](machines/characters/rd-connect-building-to-supermap.md) | native | EXACT |
 | `rd_object` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `rd_object` | [Scene object record reader (rd_object)](machines/characters/rd-object-reader.md) | source | EXACT |
+| `rd2s` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
+| `rd2s` | [Floor chunk LOD step with hysteresis](machines/engine3d/d3-floor-chunk-lod.md) | source | EXACT |
+| `rd2s` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `RegisterStatusText` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | EXACT |
 | `ReleaseVideoInterfaces` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `ReportError` | [Error report dispatch](machines/runtime/runtime-err-report-dispatch.md) | source | EXACT |
@@ -3446,6 +3445,7 @@ Game functions cited as the source of a machine.
 | `txt_ReleaseTextBanks` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_ReloadTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_ResetHistoryTextBanks` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
+| `UpdateWaterRegions` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
 | `vfs_Done` | [Virtual file system lifecycle](machines/runtime/runtime-vfs-lifecycle.md) | source | EXACT |
 | `vfs_EvictOldestCacheEntry` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
 | `vfs_fclose` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | EXACT |

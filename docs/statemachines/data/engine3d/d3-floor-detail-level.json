@@ -253,7 +253,7 @@
   ],
   "notes": [
     "Which option label (low, medium, high) the player sees for setting 0, 1, 2 is not in this file. The code makes 0 the coarsest and 2 the finest mesh.",
-    "Gold 0x005135c0 has the same decisions and also sets the floor tile texture resolution: 0x80 at step 4, else 0x40 (d3_SetFloorTextureResolution), and calls d3_SetFloorRenderMode instead.",
+    "Gold 0x005135c0 has the same decisions and also sets the floor tile texture resolution: 0x80 at step 4, else 0x40 (d3fl_SetTextureSize), and calls d3fl_ChangeLOD instead.",
     "The initial state step-1 is a placeholder. The real initial mode comes from the loaded floor."
   ]
 }

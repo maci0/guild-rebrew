@@ -5,11 +5,11 @@
   "parent": "map-engine3d-terrain",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "GOLD d3_BuildFloorTileTextures prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).",
+  "summary": "GOLD d3fl_Precache prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).",
   "stateVar": "description +0x40 (built), resource +0x68 bit 0x80 (cached)",
   "sources": [
     {
-      "function": "d3_BuildFloorTileTextures",
+      "function": "d3fl_Precache",
       "module": "GOLD",
       "va": "0x00446180",
       "status": "RELOC",
@@ -49,7 +49,7 @@
   "events": [
     {
       "id": "build-pass",
-      "label": "d3_BuildFloorTileTextures(floor)",
+      "label": "d3fl_Precache(floor)",
       "doc": "The floor code walks the tile textures of a floor to make them drawable."
     }
   ],
@@ -91,7 +91,7 @@
         "cached_bit = 1"
       ],
       "calls": [
-        "d3_AcquireFloorTileTexture",
+        "fltx_CacheGet",
         "d3_EnsureTextureSurface",
         "dd_LockSurfaceFlags",
         "d3_PrecacheTexture"
@@ -104,10 +104,10 @@
       "to": "built",
       "event": "build-pass",
       "calls": [
-        "d3_AcquireFloorTileTexture",
+        "fltx_CacheGet",
         "d3_EnsureTextureSurface",
         "dd_LockSurfaceFlags",
-        "d3_BlitFloorTileCells",
+        "fltx_CreateTexture",
         "dd_UnlockSurface",
         "d3_BuildTextureMipMaps"
       ],
@@ -120,10 +120,10 @@
       "to": "built",
       "event": "build-pass",
       "calls": [
-        "d3_AcquireFloorTileTexture",
+        "fltx_CacheGet",
         "d3_EnsureTextureSurface",
         "dd_LockSurfaceFlags",
-        "d3_BlitFloorTileCells",
+        "fltx_CreateTexture",
         "dd_UnlockSurface"
       ],
       "doc": "A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile and the surface is unlocked (0x004462f3); with floor mipmapping off no mip chain is built.",
@@ -160,7 +160,7 @@
   "notes": [
     "Read from Europa1400Gold.exe 0x00446180. The detail step comes from tile +0x5e, or when that is 0 from bits 0x1c of the floor render flags (shifted right by 2), else 1.",
     "What clears the built flag again (for example a floor texture reload) is outside this function.",
-    "The pass first calls d3_UpdateFloorChunkLods (0x004461c2) and then walks 8 x 8 floor chunks; in each it asks d3_AcquireFloorTileTexture (0x00446297) for the texture of every tile at the detail step and skips a result that is null or whose name does not start with '*' (0x004462a9). The surface is created by d3_EnsureTextureSurface(texture) when texture +0x60 is null (0x004462cb), locked with flags 0x20, and the picture is copied by one call to d3_BlitFloorTileCells(locked bits, description +0x10) (0x004462ea, RELOC); the copy loop lives in that function. The return value is the number of textures drawn in this pass.",
+    "The pass first calls d3fl_DetermineLOD (0x004461c2) and then walks 8 x 8 floor chunks; in each it asks fltx_CacheGet (0x00446297) for the texture of every tile at the detail step and skips a result that is null or whose name does not start with '*' (0x004462a9). The surface is created by d3_EnsureTextureSurface(texture) when texture +0x60 is null (0x004462cb), locked with flags 0x20, and the picture is copied by one call to fltx_CreateTexture(locked bits, description +0x10) (0x004462ea, RELOC); the copy loop lives in that function. The return value is the number of textures drawn in this pass.",
     "The built flag sits in the texture description (+0x4c, then +0x40) and the cache bit in the texture resource; a texture whose description is already built skips the drawing and only goes through the cache check (0x004462ba to 0x0044631f)."
   ]
 }

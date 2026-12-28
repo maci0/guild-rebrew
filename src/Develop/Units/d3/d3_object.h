@@ -252,11 +252,11 @@ extern const float d3_BasisUpZ;
 void d3_BeginSelectionBox(void);
 extern int d3_BinaryChunkDepth;
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
-void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned char** sources, unsigned int rows);
+void fltx_MMXCreateTile(char* output, unsigned char* weights, unsigned char** sources, unsigned int rows);
 void vMatCalculateRotation(float* a, float* m);
-void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size);
-void d3_BuildFloorGeometry(int* floor);
-void d3_BuildFloorTileAtlasCoordinates(float* output);
+void fltx_CalcAlphaTable(unsigned char* output, unsigned int size);
+void d3fl_CalcDivision(int* floor);
+void UpdateFakeBuildingPolyTable(float* output);
 int d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count);
 extern signed char d3_BuildingCategorySceneIndices[];
 extern int* d3_CachedTerrainMap;
@@ -330,7 +330,7 @@ char d3_DeflateUniverse(int flags);
 void d3_DestroyAllEffects(void);
 void d3_FreeMeshObject(char* object);
 void d3_DestroyEntityWimpelNodes(char* e);
-void d3_DestroyFloor(char* scene);
+void d3fl_Dispose(char* scene);
 void d3_DestroySceneRain(void);
 void d3_DestroySceneSlotObjects(void);
 void d3sky_Delete(char* owner);
@@ -343,7 +343,7 @@ void d3_EndCameraAndUiMode(void);
 void d3_EndScenePass(void);
 float Hermite(float p0, float p1, float m0, float m1, float t);
 void d3_FillFlatTriangleRows(int rows);
-void d3_FillWaterRegion(
+void DoFloodFill(
 	unsigned char* regionen,
 	int breite,
 	int x,
@@ -379,7 +379,7 @@ void d3_GetAnimFrameOffset(char* obj, char* data, int idx, int unused, float* ou
 int d3_GetAnimMemorySize(char* a);
 int d3_GetAnimSize(char* o);
 void* d3_GetDefaultParticleColor(void);
-int d3_GetFloorWaterType(int* g, int x, int y);
+int d3fl_GetWaterRegionIndex(int* g, int x, int y);
 int d3_GetFormatBpp(int format);
 int d3_GetMeshMemorySize(char* a);
 float d3_GetModelRadius(int unused, char* node);
@@ -390,7 +390,7 @@ void* lb_GetSessionState(void);
 void d3_HandleCameraLevelKey(void);
 char d3_HandleDebugCameraHotkeys(void);
 void d3_InflateObject(char* object);
-void d3_InitFloorTileCache(unsigned int count);
+void fltx_Init(unsigned int count);
 void d3_InitOctreeTables(void);
 void d3_InitRenderVertexBuffer(void);
 void ResetObject(char* o);
@@ -401,14 +401,14 @@ void d3_InitTextures(int textures, int hicol, int flags, int mode);
 #else
 void d3_InitTextures(unsigned int n, int levels);
 #endif
-void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1);
+void DrawHeightStrip(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1);
 char d3_InterpolateObjectSlotCallback(int obj, float* slotPos);
 void d3_InvalidateDeviceResources(void);
-void d3_InvalidateFloorChunks(char* obj);
+void d3fl_ForceRedraw(char* obj);
 char InvalidateObject(char* p, char clearBit);
-char d3_IsFloorBlockUniform(int* img, int x, int y, int n);
+char is_simple(int* img, int x, int y, int n);
 void vInterpolate(float* start, float* end, float t, float* out);
-int d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot);
+int d3fl_LoadTexture(char* floor, char* name, int slot);
 char* d3_LoadObjectAnim(char* path, char* object, char loop);
 char d3_LoadSavedDisplayConfig(unsigned int* adapter, int* mode);
 int d3_LoadSceneAndTerrain(void* stream);
@@ -468,7 +468,7 @@ char d3_ReloadTexture(char* a);
 void d3_RemoveObjectAnimation(char* o, char* name);
 extern void* d3_RenderNodePool;
 void d3_ResetActionTimers(void);
-void d3_ResetFloorTileCache(void);
+void fltx_CacheInvalidate(void);
 void d3_ResetSceneAuxSlots(void);
 void d3_ResetWorldSceneState(void);
 int d3_RestoreDeviceResources(void);
@@ -535,8 +535,8 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx);
 void d3_SetupRightEdgeStep(int topIdx, int botIdx);
 void d3_Close(void);
 void d3_ShutdownFinalNoop(void);
-void d3_ShutdownFloorTileCache(void);
-void d3_ShutdownFloorTiles(void);
+void fltx_Done(void);
+void d3fl_Done(void);
 void d3_ShutdownNoop(void);
 void d3_ShutdownSurfaceCache(void);
 void d3_ShutdownTextures(void);
@@ -582,7 +582,7 @@ void d3_UpdateCannonAimMatrices(char* obj);
 void d3_UpdateConquerFlag(int* orderRecord);
 void d3_UpdateDaylightPhase(char* now);
 #if !defined(REBREW_GOLD)
-void d3_UpdateFloorLighting(char* floor_data);
+void d3fl_CalcLight(char* floor_data);
 #endif
 int d3_UpdateMineExplosions(void);
 void d3l_CalcObjectTree(char* a);
@@ -682,13 +682,13 @@ int ecmd_NewCameraFlight(
 int ecmd_RenameObject(int* destinationNameRef, int* sourceNameRef);
 int SelectAllTextureSets(char** args, char* pflag);
 void d3_FillVertexRecordValues(int val, int n, int* out);
-int d3_FindMappedVertex(char* p, int position, int kind, unsigned char value);
+int GetWaterPoint(char* p, int position, int kind, unsigned char value);
 void d3t_Close(void);
 void d3_RefreshFloorTexturesIfPresent(int a);
 unsigned char d3_RefreshObjectEffects(int obj, int* pair);
 void ResetObjData(unsigned char* a, int b);
-void d3_SetFloorTextureMode(unsigned char c);
-void d3_SetFloorTextureResolution(unsigned int n);
+void d3fl_SetMipMap(unsigned char c);
+void d3fl_SetTextureSize(unsigned int n);
 void dd_UnColword(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2);
 #endif
 
@@ -804,7 +804,7 @@ extern int d3_LastStormHour;
 extern D3_SCENE_VECTOR4 d3_LightAttenBase;
 extern D3_SCENE_VECTOR4 d3_LightAttenScale;
 extern void* d3_LineVertexBuffer;
-void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag);
+void d3fl_ChangeLOD(int obj, unsigned char tag, unsigned char flag);
 struct LB_SESSION_STATE;
 extern int d3_MaxGeometryUpdateVerts;
 extern int d3_MaxLightingUpdateVerts;
@@ -829,7 +829,7 @@ extern char d3_QuadViewEnabled;
 extern void* d3_QuadtreeLinkPool;
 extern void* d3_QuadtreeNodePool;
 extern char d3_ReflectionPassActive;
-void d3_ReloadFloorTextureMipmaps(char* floor);
+void d3fl_ReloadTextures(char* floor);
 extern char d3_RenderAmbientOnly;
 extern int d3_RenderVertexBufferCapacity;
 extern int d3_RenderVertexBufferCursor;

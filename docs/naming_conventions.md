@@ -46,6 +46,7 @@ Prefix witnesses in the current source tree:
 | `d3t_` | Base `Units/d3_tools/d3_tools.c` and Gold's scene-slot, camera, terrain and particle call sequences. Preserve attested helpers such as `iHermite` and `HighlightColoredHelper`. |
 | `d3r_`, `vMat` | Base `Units/d3/d3_rotate.c` and `d3_math.c`. Match coordinate spaces and matrix operations. `vMatInverse` transposes the matrix. `vMatInverseReal` computes the general inverse. |
 | `d3l_`, `d3sky_` | Base `Units/d3/d3_light.c` and `d3_sky.c`. Corroborate lighting updates, sky mesh fields and layer transitions within each renderer. Preserve helper spellings such as `calclight` and `CreateLightCacheHelper`. |
+| `d3fl_`, `fltx_` | Base floor geometry, LOD, water-region lookup and software tile cache, corroborated by Gold's call sequences and run records. Preserve the scalar `fltx_CreateTile` and MMX `fltx_MMXCreateTile` dispatch entries in Gold's `Units/d3/d3_floor.c`. |
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
 | `tb_` | Base `Units/timebase/timebase.c` names all seven timer routines. Gold retains their order and the 32-slot callback table. |
 | `cfg_`, `ctr_` | Base `Units/config/config.c` and `Units/controls/controls.c`. Check registry modes, key translation, queue stride and mouse state against Gold. |

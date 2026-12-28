@@ -410,7 +410,7 @@ char* ch_ActionCallback(char*, void (*)(), unsigned char, int, ...);
 void evt_LogScriptError(char*, int, const char*);
 
 void d3_SetObjectAngle(void* obj, void* rot);
-void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
+void d3fl_Project(char*, float*, int, int*, int*, float*);
 
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateObject(char*, int);
@@ -1142,7 +1142,7 @@ void ch_InflateCharacter(char*);
 char* ch_ActionCallback(char*, void (*)(), unsigned char, int, ...);
 void evt_LogScriptError(char*, int, const char*);
 
-void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
+void d3fl_Project(char*, float*, int, int*, int*, float*);
 
 void vfs_ConvertSlashes(char*);
 
@@ -1598,7 +1598,7 @@ void ch_UpdateTransport(char* obj, unsigned char force)
 			goto cache_position;
 		}
 		if (*(char**) (*(char**) (obj + 0x88) + 0xac) != 0) {
-			d3_GetFloorHeight(
+			d3fl_Project(
 				*(char**) (*(char**) (obj + 0x88) + 0xac),
 				(float*) (attachment + 0x4c),
 				1,
@@ -2500,7 +2500,7 @@ int ch_UpdateCharacterHeight(void* object, int force)
 			cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
 			if (force != 0 || (cell != 0 && cell != 0xd)) {
 				if (*(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
-					d3_GetFloorHeight(*(char**) (*(char**) (obj + 0x88) + 0xac), pos, 1, &col, &row, &height);
+					d3fl_Project(*(char**) (*(char**) (obj + 0x88) + 0xac), pos, 1, &col, &row, &height);
 				}
 				if (d3t_GetUniverseByPtr(*(void**) (obj + 0x88)) == 0) {
 					pos[1] = height + 3.0f;
@@ -4094,7 +4094,7 @@ int ch_SetCharacterHeight(char* ev)
 			if ((cell != 0 && cell != 0xd) || *(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
 				node = *(char**) (obj + 0x34);
 				if (*(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
-					d3_GetFloorHeight(
+					d3fl_Project(
 						(char*) *(int*) (*(char**) (obj + 0x88) + 0xac),
 						(float*) (node + 0x4c),
 						1,

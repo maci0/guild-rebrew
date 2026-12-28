@@ -70,7 +70,7 @@ stateDiagram-v2
 | `reset-on-land` | update starts, camera cell is land | The camera cell has no water or an id above 3. |
 | `probe-water` | ring probe hits water | The probe point of this direction lies on a cell with a water id. |
 | `probe-land` | ring probe hits land | The probe point lies on the map but not on water. |
-| `probe-off-map` | ring probe leaves the map | d3_GetFloorHeight fails for the probe point. |
+| `probe-off-map` | ring probe leaves the map | d3fl_Project fails for the probe point. |
 
 ## Variables
 

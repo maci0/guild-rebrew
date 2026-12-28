@@ -3562,7 +3562,7 @@ void d3_SetProjectionDistance(float v)
 
 /* --- d3_SetHardwareStatus.c --- */
 #ifdef REBREW_GOLD
-void d3_ResetFloorTileCache(void);
+void fltx_CacheInvalidate(void);
 void d3sky_Invalidate(char*, char);
 void d3l_Calc(unsigned char);
 
@@ -3586,7 +3586,7 @@ void d3_SetHardwareStatus(int enabled)
 				(void (*)(char*)) d3_CleanupObjectAuxSlots
 			);
 		}
-		d3_ResetFloorTileCache();
+		fltx_CacheInvalidate();
 		if (d3_ActiveSky != 0) {
 			d3sky_Invalidate((char*) d3_ActiveSky, 1);
 		}
@@ -3651,7 +3651,7 @@ char dd_CreateDD(int mode, int driver, int a2, int a3);
 char dd_Init(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags);
 void dd_SetClippingWindow(int x0, int y0, int x1, int y1);
 void d3l_Init(int count, int lights);
-void d3_InitFloorTileRenderer(int a, unsigned int b, unsigned char c, unsigned char d);
+void d3fl_Init(int a, unsigned int b, unsigned char c, unsigned char d);
 void d3_InitShadowSystem(int bpp, int a, int b, int c, int d, int e, int f);
 void AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o);
 void AllocateObjectMemory(char* geometry);
@@ -3869,7 +3869,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 			d3_TextureMipSkip = (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b3c;
 		}
 	}
-	d3_InitFloorTileRenderer(
+	d3fl_Init(
 		0x400,
 		0x40 >> (*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).tileShift,
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).b38,
@@ -4260,11 +4260,11 @@ extern void* d3_SceneResourceTable;
 #ifdef REBREW_GOLD
 void d3_SelectSceneContext(int, int);
 void d3_FreeMeshObject(char*);
-void d3_DestroyFloor(char*);
+void d3fl_Dispose(char*);
 void d3sky_Delete(char*);
 void d3_DestroyAllEffects(void);
 void d3sky_Done(void);
-void d3_ShutdownFloorTiles(void);
+void d3fl_Done(void);
 void d3l_Done(void);
 void d3d_ReleaseRenderDevice(void);
 void dd_Close(void);
@@ -4302,7 +4302,7 @@ void d3_Close(void)
 			}
 			temp = (char*) d3_CurrentFloor;
 			if (temp != 0) {
-				d3_DestroyFloor(temp);
+				d3fl_Dispose(temp);
 				d3_CurrentFloor = 0;
 			}
 			temp = (char*) d3_ActiveSky;
@@ -4328,7 +4328,7 @@ void d3_Close(void)
 	}
 	temp = (char*) d3_CurrentFloor;
 	if (temp != 0) {
-		d3_DestroyFloor(temp);
+		d3fl_Dispose(temp);
 		d3_CurrentFloor = 0;
 	}
 	temp = (char*) d3_ActiveSky;
@@ -4360,7 +4360,7 @@ void d3_Close(void)
 	d3_PolyList2 = 0;
 	d3sky_Done();
 	d3_ShutdownShadowSystem();
-	d3_ShutdownFloorTiles();
+	d3fl_Done();
 	d3_ReleaseAllRenderTextures();
 	d3l_Done();
 	d3_ObjectBasePathDir = 0;
@@ -4482,10 +4482,10 @@ void d3_ChangeDetailSettings(
 		d3d_UsedZBufferFormat.applied.shadows = shadows;
 		d3_EnumObjectsUniverseNoUserData(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) d3_ClearAuxSlotState);
 	}
-	d3_SetFloorTextureMode(floorMode);
-	d3_SetFloorTextureResolution(resolution & 255);
+	d3fl_SetMipMap(floorMode);
+	d3fl_SetTextureSize(resolution & 255);
 	if (d3_TextureMipSkip != detail) {
-		d3_ResetFloorTileCache();
+		fltx_CacheInvalidate();
 		d3_TextureMipSkip = detail;
 		d3_ReloadAllTextures(1, progress);
 	}
@@ -6128,7 +6128,7 @@ void d3_DeflateObject(char* object)
 
 int sprintf(char*, const char*, ...);
 #ifdef REBREW_GOLD
-void d3_ReleaseFloorGeometryBuffers(char* p);
+void d3fl_Shrink(char* p);
 /* forward decl removed: d3_EnumObjectsUniverseNoUserData defined above */
 void d3_DeflateObject(char* object);
 #else
@@ -6154,7 +6154,7 @@ char d3_DeflateUniverse(int flags)
 	);
 #ifdef REBREW_GOLD
 	if ((flags & 2) != 0 && d3_CurrentFloor != 0) {
-		d3_ReleaseFloorGeometryBuffers((char*) d3_CurrentFloor);
+		d3fl_Shrink((char*) d3_CurrentFloor);
 	}
 	if ((flags & 1) != 0) {
 		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 0x1ff, (void*) d3_DeflateObject);
@@ -6369,7 +6369,7 @@ void d3_InflateObject(char* object)
 extern int* d3_InteriorSupermap;
 
 #ifdef REBREW_GOLD
-void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor);
+void d3fl_Inflate(D3_FLOOR_GOLD* floor);
 /* forward decl removed: d3_EnumObjectsUniverseNoUserData defined above */
 /* forward decl removed: d3_InflateObject defined above */
 #else
@@ -6396,7 +6396,7 @@ char d3_InflateUniverse(int flags)
 	);
 #ifdef REBREW_GOLD
 	if ((flags & 2) != 0 && d3_CurrentFloor != 0) {
-		d3_InitFloorGeometryBuffers((D3_FLOOR_GOLD*) d3_CurrentFloor);
+		d3fl_Inflate((D3_FLOOR_GOLD*) d3_CurrentFloor);
 	}
 	if ((flags & 1) != 0) {
 		d3_EnumObjectsUniverseNoUserData((char*) d3_ActiveScene, 0, 0x1ff, (void (*)(char*)) d3_InflateObject);
@@ -6649,7 +6649,7 @@ void d3_IncrementScenePass(char a)
 #endif
 
 /* --- d3_Draw.c --- */
-float d3_CalcFloorFogDistance();
+float d3fl_GetCameraDistance();
 void d3_CalculateFogValues(float, float);
 
 typedef void (*MaterialStateFn)(unsigned char, unsigned char, int, unsigned char, unsigned char);
@@ -6659,7 +6659,7 @@ typedef void (*BeginPassFn)(unsigned char, int, char);
 void d3_ClearViewport(void);
 void dd_EraseBack(void*, unsigned char, unsigned char, unsigned char);
 typedef struct FLOOR FLOOR;
-void d3_RenderFloor(FLOOR* floor, unsigned char animate);
+void d3fl_Draw(FLOOR* floor, unsigned char animate);
 void d3_CollectFlaggedObjects(void);
 char d3_AddObject2DrawingQueue(char*, void*);
 char HandleMirror(char*, void*);
@@ -6719,7 +6719,7 @@ void d3_Draw(unsigned int pass, int overlay)
 	if ((void*) d3_CurrentFloor) {
 		if (d3_FogEnabled && d3_FloorFogClampEnabled) {
 			object = d3_ActiveCamera;
-			distance = d3_CalcFloorFogDistance((void*) d3_CurrentFloor, object + 0x4c, object + 0x18c);
+			distance = d3fl_GetCameraDistance((void*) d3_CurrentFloor, object + 0x4c, object + 0x18c);
 			if (distance < d3_FrameDepthBuffers.d3_SceneFogEnd) {
 				density =
 					(1.0f - (d3_FrameDepthBuffers.d3_SceneFogEnd - distance) / d3_FrameDepthBuffers.d3_SceneFogEnd) *
@@ -6730,7 +6730,7 @@ void d3_Draw(unsigned int pass, int overlay)
 				d3_CalculateFogValues(d3_ScanHeadStorage.d3_SceneFogStart, d3_FrameDepthBuffers.d3_SceneFogEnd);
 			}
 		}
-		d3_RenderFloor((FLOOR*) d3_CurrentFloor, overlay);
+		d3fl_Draw((FLOOR*) d3_CurrentFloor, overlay);
 	}
 	d3_MirrorObject = 0;
 	d3_CollectFlaggedObjects();
@@ -6858,7 +6858,7 @@ void d3_Draw(unsigned int pass, int update_animated_materials)
 		}
 		if (*(int*) &d3_CurrentFloor) {
 			if (d3_FogEnabled && d3_FloorFogClampEnabled) {
-				fogDistance = d3_CalcFloorFogDistance(
+				fogDistance = d3fl_GetCameraDistance(
 					*(int*) &d3_CurrentFloor,
 					*(int*) &d3_ActiveCamera + 0x4c,
 					*(int*) &d3_ActiveCamera + 0x18c

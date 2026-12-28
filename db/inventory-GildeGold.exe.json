@@ -4880,42 +4880,42 @@
   {
     "va": 4450992,
     "size": 704,
-    "name": "d3_BlitWeightedFloorRows16NoMMX"
+    "name": "fltx_CreateTile"
   },
   {
     "va": 4451696,
     "size": 382,
-    "name": "fcn.0043ed70"
+    "name": "fltx_MMXCreateTile"
   },
   {
     "va": 4452080,
     "size": 391,
-    "name": "fcn.0043eef0"
+    "name": "fltx_CreateTexture"
   },
   {
     "va": 4452480,
     "size": 254,
-    "name": "fcn.0043f080"
+    "name": "fltx_CalcAlphaTable"
   },
   {
     "va": 4452736,
     "size": 239,
-    "name": "fcn.0043f180"
+    "name": "fltx_Init"
   },
   {
     "va": 4452976,
     "size": 130,
-    "name": "fcn.0043f270"
+    "name": "fltx_Done"
   },
   {
     "va": 4453120,
     "size": 1429,
-    "name": "fcn.0043f300"
+    "name": "UpdateFakeBuildingPolyTable"
   },
   {
     "va": 4454560,
     "size": 104,
-    "name": "fcn.0043f8a0"
+    "name": "d3fl_SetTextureSize"
   },
   {
     "va": 4454672,
@@ -4925,67 +4925,67 @@
   {
     "va": 4454704,
     "size": 89,
-    "name": "fcn.0043f930"
+    "name": "d3fl_SetMipMap"
   },
   {
     "va": 4454800,
     "size": 264,
-    "name": "fcn.0043f990"
+    "name": "fltx_CacheInvalidate"
   },
   {
     "va": 4455072,
     "size": 96,
-    "name": "fcn.0043faa0"
+    "name": "fltx_CacheGetFree"
   },
   {
     "va": 4455168,
     "size": 261,
-    "name": "fcn.0043fb00"
+    "name": "fltx_CacheFind"
   },
   {
     "va": 4455440,
     "size": 496,
-    "name": "fcn.0043fc10"
+    "name": "fltx_CacheGet"
   },
   {
     "va": 4455936,
     "size": 203,
-    "name": "fcn.0043fe00"
+    "name": "d3fl_Init"
   },
   {
     "va": 4456144,
     "size": 16,
-    "name": "fcn.0043fed0"
+    "name": "d3fl_Done"
   },
   {
     "va": 4456160,
     "size": 176,
-    "name": "fcn.0043fee0"
+    "name": "rd2s"
   },
   {
     "va": 4456336,
     "size": 427,
-    "name": "fcn.0043ff90"
+    "name": "d3fl_Dispose"
   },
   {
     "va": 4456768,
     "size": 47,
-    "name": "fcn.00440140"
+    "name": "d3fl_ForceRedraw"
   },
   {
     "va": 4456816,
     "size": 268,
-    "name": "fcn.00440170"
+    "name": "DoFloodFill"
   },
   {
     "va": 4457088,
     "size": 100,
-    "name": "fcn.00440280"
+    "name": "GetWaterPoint"
   },
   {
     "va": 4457200,
     "size": 105,
-    "name": "fcn.004402f0"
+    "name": "DrawHeightStrip"
   },
   {
     "va": 4457312,
@@ -5004,117 +5004,117 @@
   {
     "va": 4461168,
     "size": 144,
-    "name": "fcn.00441270"
+    "name": "is_simple"
   },
   {
     "va": 4461312,
     "size": 852,
-    "name": "fcn.00441300"
+    "name": "d3fl_CalcDivision"
   },
   {
     "va": 4462176,
     "size": 498,
-    "name": "fcn.00441660"
+    "name": "d3fl_LightCalcHelper"
   },
   {
     "va": 4462688,
     "size": 1008,
-    "name": "fcn.00441860"
+    "name": "d3fl_CalcLight"
   },
   {
     "va": 4463696,
     "size": 346,
-    "name": "fcn.00441c50"
+    "name": "d3fl_AllocTile"
   },
   {
     "va": 4464048,
     "size": 229,
-    "name": "fcn.00441db0"
+    "name": "d3fl_Shrink"
   },
   {
     "va": 4464288,
     "size": 162,
-    "name": "fcn.00441ea0"
+    "name": "d3fl_Inflate"
   },
   {
     "va": 4464464,
     "size": 300,
-    "name": "fcn.00441f50"
+    "name": "PrepFloorAlloc"
   },
   {
     "va": 4464768,
     "size": 390,
-    "name": "fcn.00442080"
+    "name": "d3fl_LoadTexture"
   },
   {
     "va": 4465168,
     "size": 108,
-    "name": "fcn.00442210"
+    "name": "d3fl_ReplaceTexture"
   },
   {
     "va": 4465280,
     "size": 259,
-    "name": "fcn.00442280"
+    "name": "d3fl_ReloadTextures"
   },
   {
     "va": 4465552,
     "size": 1832,
-    "name": "fcn.00442390"
+    "name": "d3fl_Create"
   },
   {
     "va": 4467392,
     "size": 1028,
-    "name": "fcn.00442ac0"
+    "name": "d3fl_GetTileBBox"
   },
   {
     "va": 4468432,
     "size": 492,
-    "name": "fcn.00442ed0"
+    "name": "UpdateWaterRegions"
   },
   {
     "va": 4468928,
     "size": 1825,
-    "name": "fcn.004430c0"
+    "name": "DrawFloorWater"
   },
   {
     "va": 4470768,
     "size": 494,
-    "name": "fcn.004437f0"
+    "name": "d3fl_DetermineLOD"
   },
   {
     "va": 4471264,
     "size": 10143,
-    "name": "fcn.004439e0"
+    "name": "d3fl_Draw"
   },
   {
     "va": 4481408,
     "size": 550,
-    "name": "fcn.00446180"
+    "name": "d3fl_Precache"
   },
   {
     "va": 4481968,
     "size": 920,
-    "name": "fcn.004463b0"
+    "name": "d3fl_Project"
   },
   {
     "va": 4482896,
     "size": 440,
-    "name": "fcn.00446750"
+    "name": "d3fl_GetIndex"
   },
   {
     "va": 4483344,
     "size": 128,
-    "name": "fcn.00446910"
+    "name": "d3fl_GetWaterRegionIndex"
   },
   {
     "va": 4483472,
     "size": 1067,
-    "name": "fcn.00446990"
+    "name": "d3fl_GetCameraDistance"
   },
   {
     "va": 4484544,
     "size": 78,
-    "name": "fcn.00446dc0"
+    "name": "d3fl_ChangeLOD"
   },
   {
     "va": 4484624,

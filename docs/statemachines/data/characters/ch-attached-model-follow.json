@@ -148,7 +148,7 @@
         "d3_ComputeYawToTarget",
         "d3_SetObjectAngle",
         "d3sm_3D2SuperMap",
-        "d3_GetFloorHeight"
+        "d3fl_Project"
       ],
       "src": "ch_UpdateTransport:75",
       "doc": "A forced update places the model and snaps it to the floor height at once."
@@ -166,7 +166,7 @@
         "d3_ComputeYawToTarget",
         "d3_SetObjectAngle",
         "d3sm_3D2SuperMap",
-        "d3_GetFloorHeight"
+        "d3fl_Project"
       ],
       "src": "ch_UpdateTransport:85",
       "doc": "The model is placed behind the character and its height eases toward the floor."

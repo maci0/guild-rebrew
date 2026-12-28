@@ -4959,10 +4959,10 @@ void d3_UpdateTerrainSeasonTextures(void)
 			}
 			sprintf(name, "%s_SNOW", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
-				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, (int) name, i);
+				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
-				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, (int) buf, i);
+				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) buf, i);
 			}
 		}
 		return;
@@ -5002,10 +5002,10 @@ void d3_UpdateTerrainSeasonTextures(void)
 			}
 			sprintf(name, "%s_HERBST", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
-				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, (int) name, i);
+				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
-				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, (int) buf, i);
+				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) buf, i);
 			}
 		}
 		return;
@@ -5045,10 +5045,10 @@ void d3_UpdateTerrainSeasonTextures(void)
 			}
 			sprintf(name, "%s_FRUEHLING", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
-				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, (int) name, i);
+				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
-				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, (int) buf, i);
+				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) buf, i);
 			}
 		}
 		return;
@@ -5088,7 +5088,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 			if (q != 0) {
 				*q = 0;
 				if (d3_ResolveTexturePath(buf) != 0) {
-					d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, (int) buf, i);
+					d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) buf, i);
 				}
 			}
 		}
@@ -5491,10 +5491,10 @@ void d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 		resolution = 0x40;
 	}
 	if (resolution != current || force != 0) {
-		d3_SetFloorTextureResolution(resolution);
+		d3fl_SetTextureSize(resolution);
 	}
 	if (oldmode != ((((D3_FLOOR_GOLD*) scene)->renderFlags.u8 >> 2) & 7) || force != 0) {
-		d3_SetFloorRenderMode((int) scene, (unsigned char) (unit >> 1), 1);
+		d3fl_ChangeLOD((int) scene, (unsigned char) (unit >> 1), 1);
 	}
 }
 

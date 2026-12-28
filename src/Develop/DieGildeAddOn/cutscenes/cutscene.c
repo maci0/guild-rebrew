@@ -5897,7 +5897,7 @@ void d3_FinalizeLodDebugInfoNoop(void)
 #define CUT_FLOOR D3_FLOOR_GOLD
 #define FLOOR_FLAGS renderFlags.u8
 #define CUT_BACK_SURFACE (*(int*) &d2_GoldUiDrawingSurface)
-void d3_SetFloorTextureResolution(unsigned int resolution);
+void d3fl_SetTextureSize(unsigned int resolution);
 #else
 #include "Develop/Units/d3/d3_floor.h"
 #define CUT_FLOOR D3_FLOOR_TL
@@ -5938,18 +5938,18 @@ void cut_StartSceneCutscene(char* sceneName)
 			n = 2;
 			((CUT_FLOOR*) d3_CurrentFloor)->FLOOR_FLAGS = (((CUT_FLOOR*) d3_CurrentFloor)->FLOOR_FLAGS & 0xeb) | 8;
 #ifdef REBREW_GOLD
-			d3_SetFloorTextureResolution(0x40);
+			d3fl_SetTextureSize(0x40);
 #endif
 		}
 		else {
 			n = 1;
 			((CUT_FLOOR*) d3_CurrentFloor)->FLOOR_FLAGS = (((CUT_FLOOR*) d3_CurrentFloor)->FLOOR_FLAGS & 0xe7) | 4;
 #ifdef REBREW_GOLD
-			d3_SetFloorTextureResolution(0x40);
+			d3fl_SetTextureSize(0x40);
 #endif
 		}
 #ifdef REBREW_GOLD
-		d3_SetFloorRenderMode((int) d3_CurrentFloor, n >> 1, 1);
+		d3fl_ChangeLOD((int) d3_CurrentFloor, n >> 1, 1);
 #else
 		d3_SetFloorDetailLevel(((char*) d3_CurrentFloor), n >> 1, 1);
 #endif

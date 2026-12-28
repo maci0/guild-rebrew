@@ -1225,7 +1225,7 @@
     "category": "odd",
     "machine": "map-engine3d-terrain",
     "text": "The floor lookup adds 0.5 before truncating to a grid index. In fine-grid mode, the chosen cell can start beyond the sample point, so its height plane is evaluated with a negative fractional coordinate.",
-    "evidence": ["GOLDTL 0x00441720", "d3_GetFloorHeight:35", "d3_GetFloorHeight:56"],
+    "evidence": ["GOLDTL 0x00441720", "d3fl_Project:35", "d3fl_Project:56"],
     "basis": "source"
   },
   {

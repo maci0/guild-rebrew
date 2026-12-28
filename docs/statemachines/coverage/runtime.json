@@ -58,7 +58,7 @@
   {
     "functions": [
       "PrepareFloorWater",
-      "d3_InterpolateByteSpan"
+      "DrawHeightStrip"
     ],
     "verdict": "machine",
     "machine": "runtime-d3-floor-water-prepare"

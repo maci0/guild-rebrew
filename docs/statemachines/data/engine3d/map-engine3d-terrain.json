@@ -20,13 +20,13 @@
       "basis": "native"
     },
     {
-      "function": "d3_SelectFloorChunkLod",
+      "function": "rd2s",
       "module": "GOLDTL",
       "va": "0x0043bc30",
       "basis": "source"
     },
     {
-      "function": "d3_BuildFloorTileTextures",
+      "function": "d3fl_Precache",
       "module": "GOLD",
       "va": "0x00446180",
       "status": "RELOC",
@@ -162,13 +162,13 @@
     {
       "id": "d3-floor-chunk-lod",
       "label": "Floor chunk LOD step with hysteresis",
-      "doc": "Each of the 64 floor chunks draws at LOD step 1, 2 or 4. d3_SelectFloorChunkLod derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls.",
+      "doc": "Each of the 64 floor chunks draws at LOD step 1, 2 or 4. rd2s derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls.",
       "machine": "d3-floor-chunk-lod"
     },
     {
       "id": "d3-gold-floor-tile-texture-build",
       "label": "Floor tile texture build",
-      "doc": "GOLD d3_BuildFloorTileTextures prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).",
+      "doc": "GOLD d3fl_Precache prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).",
       "machine": "d3-gold-floor-tile-texture-build"
     },
     {

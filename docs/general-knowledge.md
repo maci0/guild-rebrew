@@ -178,7 +178,7 @@ Embedded paths (`D:\Develop\DieGildeAddOnServer\server.c`, `D:\Develop\DieGildeA
 | `GildeGold_TL.exe` | ~3,400 | ~1,500 | ~2,200 | as GoldTL |
 | both `server.dll` | 0 | 1 `movups` (unattributed) | 0 | unattributed |
 
-DirectDraw clients select floor blitters at runtime: `d3_InitFloorTileCache` (Gold `0x0043f180`) stores `d3_BlitWeightedFloorRows16` (`0x0043ed70`, MMX loop `pcmpeqb`/`psrlw`/`punpcklbw`/`pmaddwd`/`movd`/`movq` across all 8 MMX regs) into `0x005fb970` when flag byte `0x00631220` (presumed MMX capability, writer unidentified) is set, else plain blitter `0x0043eab0`. `d3_BlitFloorTileCells` (`0x0043eef0`) emits `emms` (`_mm_empty()` in reconstruction) when set.
+DirectDraw clients select floor blitters at runtime: `fltx_Init` (Gold `0x0043f180`) stores `fltx_MMXCreateTile` (`0x0043ed70`, MMX loop `pcmpeqb`/`psrlw`/`punpcklbw`/`pmaddwd`/`movd`/`movq` across all 8 MMX regs) into `0x005fb970` when flag byte `0x00631220` (presumed MMX capability, writer unidentified) is set, otherwise `fltx_CreateTile` (`0x0043eab0`). `fltx_CreateTexture` (`0x0043eef0`) emits `emms` (`_mm_empty()` in reconstruction) when set.
 
 **Why developers had it (inferred):** No binary instruction strictly requires Processor Pack (plain VC6 inline asm accepts MMX, [Q154853](https://jeffpar.github.io/kbarchive/kb/154/Q154853), and the MMX loop looks hand-written; `_mm_empty()`/intrinsics would need its headers). Plausible causes (unproven): intrinsics in unshipped code, standard team D3D setup, or preferring the newer code generator.
 

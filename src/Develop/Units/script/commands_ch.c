@@ -61,7 +61,7 @@ void d3l_CalcObject(char*);
 #endif
 int d3t_GetUniverseByPtr(void*);
 char* ch_GetSupermap(char*);
-void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
+void d3fl_Project(char*, float*, int, int*, int*, float*);
 char d3_SetObjectVisible(char*, char);
 int d3t_KillAllAnimations(char*);
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);

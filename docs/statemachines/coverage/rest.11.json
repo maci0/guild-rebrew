@@ -39,7 +39,7 @@
     "reason": "Releases device-bound buffers for every scene context, resets the Direct3D device and, when the cooperative level test passes, recreates buffers, floors, sky domes and shadow textures and relights; the result tells the window activation code whether the device came back."
   },
   {
-    "functions": ["d3_ResetFloorTileCache"],
+    "functions": ["fltx_CacheInvalidate"],
     "verdict": "machine",
     "machine": "d3-gold-floor-tile-cache",
     "reason": "Releases every Gold floor tile cache slot, clears its built flag at +0x40 and counters, and invalidates the floor chunks of the current and all stored floors so the tile textures are built again."
@@ -244,7 +244,7 @@
     "reason": "Stores a floor's cell scale in its X and (negated) Y axis fields and rebuilds the floor geometry."
   },
   {
-    "functions": ["d3_SetFloorTextureResolution"],
+    "functions": ["d3fl_SetTextureSize"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "Gold function that derives the tile atlas size, shift and quality level from a resolution of 4..256, rebuilds the atlas coordinates and resets the floor tile cache so every tile texture is built again."
@@ -421,16 +421,16 @@
     "reason": "Empty function body."
   },
   {
-    "functions": ["d3_ShutdownFloorTileCache"],
+    "functions": ["fltx_Done"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "Gold function that releases every floor tile cache slot and its texture references, frees the slot table, sets the capacity to 0 and restores the default tile builder pointer."
   },
   {
-    "functions": ["d3_ShutdownFloorTiles"],
+    "functions": ["d3fl_Done"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-cache",
-    "reason": "Calls d3_ShutdownFloorTileCache, which releases and empties every slot of the floor tile cache at 0x63374c, then clears d3_FloorTileTexResolution. It does not touch the built or cached flags of d3-gold-floor-tile-texture-build."
+    "reason": "Calls fltx_Done, which releases and empties every slot of the floor tile cache at 0x63374c, then clears d3_FloorTileTexResolution. It does not touch the built or cached flags of d3-gold-floor-tile-texture-build."
   },
   {
     "functions": ["d3_ShutdownNoop"],
@@ -675,7 +675,7 @@
     "reason": "Gold d3_ClearViewport clears the depth and target buffers unless the per frame cleared flags at 0x00631222/0x00631223 are already set and then sets both; the file also has texture precache helpers, d3d_EndScene and d3d_SetBlendAndAlphaState, which only issues render state changes when the cached blend, additive and alpha test bytes 0x0063342e..0x00633431 differ."
   },
   {
-    "functions": ["d3_FillWaterRegion"],
+    "functions": ["DoFloodFill"],
     "verdict": "stateless",
     "reason": "Recursive four-way flood fill that renumbers one water region in the region map."
   },

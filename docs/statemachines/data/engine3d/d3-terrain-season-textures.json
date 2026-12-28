@@ -87,7 +87,7 @@
       "guard": "has_floor && season == 3",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
       "src": "d3_UpdateTerrainSeasonTextures:52"
@@ -99,7 +99,7 @@
       "guard": "has_floor && season == 3",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
       "src": "d3_UpdateTerrainSeasonTextures:52"
@@ -111,7 +111,7 @@
       "guard": "has_floor && season == 3",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
       "src": "d3_UpdateTerrainSeasonTextures:52"
@@ -123,7 +123,7 @@
       "guard": "has_floor && season == 2",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "Autumn began: each slot is reloaded as name_HERBST.",
       "src": "d3_UpdateTerrainSeasonTextures:95"
@@ -135,7 +135,7 @@
       "guard": "has_floor && season == 2",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "Autumn began: each slot is reloaded as name_HERBST.",
       "src": "d3_UpdateTerrainSeasonTextures:95"
@@ -147,7 +147,7 @@
       "guard": "has_floor && season == 2",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to autumn (for example after loading): each slot is reloaded as name_HERBST.",
       "src": "d3_UpdateTerrainSeasonTextures:95"
@@ -159,7 +159,7 @@
       "guard": "has_floor && season == 0",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to spring: each slot is reloaded as name_FRUEHLING.",
       "src": "d3_UpdateTerrainSeasonTextures:138"
@@ -171,7 +171,7 @@
       "guard": "has_floor && season == 0",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to spring: each slot is reloaded as name_FRUEHLING.",
       "src": "d3_UpdateTerrainSeasonTextures:138"
@@ -183,7 +183,7 @@
       "guard": "has_floor && season == 0",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "The snow melts: each slot is reloaded as name_FRUEHLING.",
       "src": "d3_UpdateTerrainSeasonTextures:138"
@@ -195,7 +195,7 @@
       "guard": "has_floor && season == 1",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "Summer began: the suffix is cut off and the base texture is loaded if it exists.",
       "src": "d3_UpdateTerrainSeasonTextures:181"
@@ -207,7 +207,7 @@
       "guard": "has_floor && season == 1",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists.",
       "src": "d3_UpdateTerrainSeasonTextures:181"
@@ -219,7 +219,7 @@
       "guard": "has_floor && season == 1",
       "calls": [
         "d3_ResolveTexturePath",
-        "d3_ReloadFloorTextureSlot"
+        "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists.",
       "src": "d3_UpdateTerrainSeasonTextures:181"

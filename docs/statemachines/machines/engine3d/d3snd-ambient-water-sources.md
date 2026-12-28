@@ -47,7 +47,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | update | `!gate \|\| scene_changed` | Voices released | Ambience is off, there is no outdoor map, or the player changed scene: water sounds are cut and their voices given back. The new scene is remembered. | `voices = 0` | `sb_Stop` `sb_LockSample` | `0x00419bf9` |
-| 1 | any state | update | `on_floor` | Probe result | The camera is over the map, so water is searched around it. Camera height above ground (capped at 2000) scales all volumes down to zero. |  | `d3t_GetFloorHeight` `d3_GetFloorHeight` `d3_GetFloorWaterType` | `0x00419a55` |
+| 1 | any state | update | `on_floor` | Probe result | The camera is over the map, so water is searched around it. Camera height above ground (capped at 2000) scales all volumes down to zero. |  | `d3t_GetFloorHeight` `d3fl_Project` `d3fl_GetWaterRegionIndex` | `0x00419a55` |
 | 2 | Probe result | automatic | `found == 0` | No water in range | Nothing to hear: both voices are stopped. | `voices = 0` | `sb_Stop` | `0x0041a25c` |
 | 3 | Probe result | automatic | `found == 1` | One water source | The single source gets a voice with its volume and pan, and the voice in the other slot is stopped. | `voices = 1` | `d3sndw_GetHandleForWaterSound` `sb_SetVolume` `sb_SetPan` `d3snd_Play` `sb_Stop` | `0x0041a170` |
 | 4 | Probe result | automatic |  | Two water sources | Each of the two sources gets one of the two voice slots. | `voices = 2` | `d3sndw_GetHandleForWaterSound` `sb_SetVolume` `sb_SetPan` `d3snd_Play` | `0x0041a204` |
@@ -64,7 +64,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `gate` | input | bool | 1 |  | Floor loaded, probe table allocated, camera present and d3snd_AmbientEnabled set. |
 | `scene_changed` | input | bool | 0 |  | d3_ActiveScene differs from the remembered scene d3snd_AmbientLastScene. |
-| `on_floor` | input | bool | 1 |  | The camera position maps to a terrain cell (d3_GetFloorHeight). |
+| `on_floor` | input | bool | 1 |  | The camera position maps to a terrain cell (d3fl_Project). |
 | `found` | input | int | 0 | 0..2 | Number of water sources found by the probe, after merging. |
 | `voices` | output | int | 0 |  | Number of ambient voices that are driven. |
 

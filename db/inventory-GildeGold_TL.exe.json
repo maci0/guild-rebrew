@@ -4897,12 +4897,12 @@
   {
     "va": 4410336,
     "size": 49,
-    "name": "fcn.00434be0"
+    "name": "d3fl_ForceRedraw"
   },
   {
     "va": 4410400,
     "size": 268,
-    "name": "fcn.00434c20"
+    "name": "DoFloodFill"
   },
   {
     "va": 4410672,
@@ -4912,17 +4912,17 @@
   {
     "va": 4410768,
     "size": 105,
-    "name": "fcn.00434d90"
+    "name": "DrawHeightStrip"
   },
   {
     "va": 4410880,
     "size": 144,
-    "name": "fcn.00434e00"
+    "name": "is_simple"
   },
   {
     "va": 4411024,
     "size": 889,
-    "name": "fcn.00434e90"
+    "name": "d3fl_CalcDivision"
   },
   {
     "va": 4411920,
@@ -4946,12 +4946,12 @@
   {
     "va": 4421888,
     "size": 495,
-    "name": "fcn.00437900"
+    "name": "d3fl_LightCalcHelper"
   },
   {
     "va": 4422384,
     "size": 1814,
-    "name": "fcn.00437af0"
+    "name": "d3fl_CalcLight"
   },
   {
     "va": 4424208,
@@ -4971,7 +4971,7 @@
   {
     "va": 4425024,
     "size": 63,
-    "name": "fcn.00438540",
+    "name": "d3fl_ReplaceTexture",
     "extent_history": [
       {
         "old_size": 128,
@@ -5004,7 +5004,7 @@
   {
     "va": 4427824,
     "size": 508,
-    "name": "fcn.00439030"
+    "name": "UpdateWaterRegions"
   },
   {
     "va": 4428336,
@@ -5029,7 +5029,7 @@
   {
     "va": 4432032,
     "size": 912,
-    "name": "fcn.0043a0a0"
+    "name": "d3fl_Project"
   },
   {
     "va": 4432944,
@@ -5039,12 +5039,12 @@
   {
     "va": 4434064,
     "size": 128,
-    "name": "fcn.0043a890"
+    "name": "d3fl_GetWaterRegionIndex"
   },
   {
     "va": 4434192,
     "size": 1040,
-    "name": "fcn.0043a910"
+    "name": "d3fl_GetCameraDistance"
   },
   {
     "va": 4435232,

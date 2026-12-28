@@ -78,7 +78,7 @@
       ],
       "calls": [
         "d3_EnumObjectsUniverseNoUserData(d3_CleanupObjectAuxSlots)",
-        "d3_ResetFloorTileCache",
+        "fltx_CacheInvalidate",
         "d3sky_Invalidate",
         "d3_InvalidateAll",
         "d3_ReloadAllTextures",
@@ -94,7 +94,7 @@
       "guard": "device && enabled",
       "calls": [
         "d3_EnumObjectsUniverseNoUserData(d3_CleanupObjectAuxSlots)",
-        "d3_ResetFloorTileCache",
+        "fltx_CacheInvalidate",
         "d3sky_Invalidate"
       ],
       "doc": "A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change.",

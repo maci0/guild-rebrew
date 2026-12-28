@@ -17945,7 +17945,7 @@
   {
     "va": 4439088,
     "size": 189,
-    "name": "fcn.0043bc30",
+    "name": "rd2s",
     "extent_history": [
       {
         "old_size": 192,
@@ -17980,7 +17980,7 @@
   {
     "va": 4439840,
     "size": 49,
-    "name": "fcn.0043bf20",
+    "name": "d3fl_ForceRedraw",
     "extent_history": [
       {
         "old_size": 49,
@@ -18001,7 +18001,7 @@
   {
     "va": 4439904,
     "size": 268,
-    "name": "fcn.0043bf60",
+    "name": "DoFloodFill",
     "extent_history": [
       {
         "old_size": 268,
@@ -18036,7 +18036,7 @@
   {
     "va": 4440272,
     "size": 105,
-    "name": "fcn.0043c0d0",
+    "name": "DrawHeightStrip",
     "extent_history": [
       {
         "old_size": 105,
@@ -18057,7 +18057,7 @@
   {
     "va": 4440384,
     "size": 137,
-    "name": "fcn.0043c140",
+    "name": "is_simple",
     "extent_history": [
       {
         "old_size": 144,
@@ -18092,7 +18092,7 @@
   {
     "va": 4440768,
     "size": 889,
-    "name": "fcn.0043c2c0",
+    "name": "d3fl_CalcDivision",
     "extent_history": [
       {
         "old_size": 889,
@@ -18148,7 +18148,7 @@
   {
     "va": 4451632,
     "size": 495,
-    "name": "fcn.0043ed30",
+    "name": "d3fl_LightCalcHelper",
     "extent_history": [
       {
         "old_size": 496,
@@ -18176,7 +18176,7 @@
   {
     "va": 4452128,
     "size": 1814,
-    "name": "fcn.0043ef20",
+    "name": "d3fl_CalcLight",
     "extent_history": [
       {
         "old_size": 1814,
@@ -18288,7 +18288,7 @@
   {
     "va": 4454800,
     "size": 63,
-    "name": "fcn.0043f990",
+    "name": "d3fl_ReplaceTexture",
     "extent_history": [
       {
         "old_size": 128,
@@ -18372,7 +18372,7 @@
   {
     "va": 4458096,
     "size": 508,
-    "name": "fcn.00440670",
+    "name": "UpdateWaterRegions",
     "extent_history": [
       {
         "old_size": 508,
@@ -18505,7 +18505,7 @@
   {
     "va": 4462368,
     "size": 902,
-    "name": "fcn.00441720",
+    "name": "d3fl_Project",
     "extent_history": [
       {
         "old_size": 912,
@@ -18582,7 +18582,7 @@
   {
     "va": 4464400,
     "size": 117,
-    "name": "fcn.00441f10",
+    "name": "d3fl_GetWaterRegionIndex",
     "extent_history": [
       {
         "old_size": 128,
@@ -18617,7 +18617,7 @@
   {
     "va": 4465856,
     "size": 1031,
-    "name": "fcn.004424c0",
+    "name": "d3fl_GetCameraDistance",
     "extent_history": [
       {
         "old_size": 1040,

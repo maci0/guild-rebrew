@@ -9,35 +9,35 @@
   "stateVar": "entries with texture != 0 in *0x63374c against capacity 0x633744",
   "sources": [
     {
-      "function": "d3_InitFloorTileCache",
+      "function": "fltx_Init",
       "module": "GOLD",
       "va": "0x0043f180",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_FindFloorTileCacheEntry",
+      "function": "fltx_CacheFind",
       "module": "GOLD",
       "va": "0x0043fb00",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_AcquireFloorTextureCacheSlot",
+      "function": "fltx_CacheGetFree",
       "module": "GOLD",
       "va": "0x0043faa0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_AcquireFloorTileTexture",
+      "function": "fltx_CacheGet",
       "module": "GOLD",
       "va": "0x0043fc10",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_ResetFloorTileCache",
+      "function": "fltx_CacheInvalidate",
       "module": "GOLD",
       "va": "0x0043f990",
       "status": "RELOC",
@@ -59,7 +59,7 @@
       "type": "int",
       "init": 4,
       "min": 0,
-      "doc": "Number of entries, the count passed to d3_InitFloorTileCache by d3_InitFloorTileRenderer."
+      "doc": "Number of entries, the count passed to fltx_Init by d3fl_Init."
     },
     {
       "name": "hit",
@@ -79,17 +79,17 @@
   "events": [
     {
       "id": "init",
-      "label": "d3_InitFloorTileCache(count)",
+      "label": "fltx_Init(count)",
       "doc": "The floor tile renderer is set up; the entry array is allocated with every entry empty and the blend weight tables built."
     },
     {
       "id": "request",
-      "label": "d3_AcquireFloorTileTexture",
+      "label": "fltx_CacheGet",
       "doc": "Floor drawing needs the blended texture for one tile patch."
     },
     {
       "id": "reset",
-      "label": "d3_ResetFloorTileCache",
+      "label": "fltx_CacheInvalidate",
       "doc": "Texture resolution, quality or hardware mode changed, a floor texture layer was rebuilt, or the floor was destroyed."
     }
   ],
@@ -128,7 +128,7 @@
       ],
       "calls": [
         "m_alloc",
-        "d3_BuildFloorBlendWeights"
+        "fltx_CalcAlphaTable"
       ],
       "doc": "68 bytes per entry are allocated; texture, tick, extent and patch are cleared.",
       "src": "0x0043f1a3"
@@ -157,11 +157,11 @@
         "filled++"
       ],
       "calls": [
-        "d3_AcquireFloorTextureCacheSlot",
+        "fltx_CacheGetFree",
         "d3_CreateHardwareTexture"
       ],
       "doc": "Miss: the first entry without a texture is stamped, gets the patch, key and position, and a new texture named after the extent.",
-      "src": "d3_AcquireFloorTextureCacheSlot:16"
+      "src": "fltx_CacheGetFree:16"
     },
     {
       "from": "full",
@@ -169,10 +169,10 @@
       "event": "request",
       "guard": "older",
       "calls": [
-        "d3_AcquireFloorTextureCacheSlot"
+        "fltx_CacheGetFree"
       ],
       "doc": "Miss on a full cache: the entry with the oldest tick is taken, its texture's +0x58 is cleared and the texture is renamed and refilled for the new patch.",
-      "src": "d3_AcquireFloorTextureCacheSlot:25"
+      "src": "fltx_CacheGetFree:25"
     },
     {
       "from": "full",
@@ -180,20 +180,20 @@
       "event": "request",
       "returns": "0",
       "doc": "Every entry was used in this tick, so no texture is returned for the tile.",
-      "src": "d3_AcquireFloorTileTexture:67"
+      "src": "fltx_CacheGet:60"
     },
     {
       "from": "after-fill",
       "to": "full",
       "guard": "filled >= capacity",
       "doc": "The last empty entry was filled.",
-      "src": "d3_AcquireFloorTextureCacheSlot:16"
+      "src": "fltx_CacheGetFree:16"
     },
     {
       "from": "after-fill",
       "to": "has-empty",
       "doc": "Empty entries remain.",
-      "src": "d3_AcquireFloorTextureCacheSlot:16"
+      "src": "fltx_CacheGetFree:16"
     },
     {
       "from": "has-empty",
@@ -204,10 +204,10 @@
       ],
       "calls": [
         "d3_ReleaseTexture",
-        "d3_InvalidateFloorChunks"
+        "d3fl_ForceRedraw"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",
-      "src": "d3_ResetFloorTileCache:10"
+      "src": "fltx_CacheInvalidate:10"
     },
     {
       "from": "full",
@@ -218,16 +218,16 @@
       ],
       "calls": [
         "d3_ReleaseTexture",
-        "d3_InvalidateFloorChunks"
+        "d3fl_ForceRedraw"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",
-      "src": "d3_ResetFloorTileCache:10"
+      "src": "fltx_CacheInvalidate:10"
     }
   ],
   "notes": [
     "Entry layout: +0 texture, +4 last use tick, +8 extent, +0xc key, +0x10 arg6, +0x14 x, +0x18 y, +0x1c texture size, +0x20 extent, +0x24 5x5 patch, +0x40 built flag (cleared on fill).",
     "The key is bio_crc32 of the patch plus d3_CurrentContextIndex (0x633444), so the same patch in another scene context gets its own entry.",
-    "An entry's texture records its entry at texture+0x4c (d3_AcquireFloorTileTexture:63).",
-    "d3_InitFloorTileCache and d3_FindFloorTileCacheEntry were read from native code (0x0043f180, 0x0043fb00); both follow the C bodies. Native init stores the 16-bit row blitter 0x43ed70 and replaces it with 0x43eab0 when byte 0x631220 is 0."
+    "An entry's texture records its entry at texture+0x4c (fltx_CacheGet:56).",
+    "fltx_Init and fltx_CacheFind were read from native code (0x0043f180, 0x0043fb00); both follow the C bodies. Native init stores the 16-bit row blitter 0x43ed70 and replaces it with 0x43eab0 when byte 0x631220 is 0."
   ]
 }

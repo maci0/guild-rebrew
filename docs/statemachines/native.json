@@ -125,7 +125,7 @@
   "va": "0x0043eab0",
   "size": 704,
   "verdict": "stateless",
-  "reason": "Blends one row of a floor tile from four textures by weight. It keeps nothing between calls. Processors with MMX use d3_BlitWeightedFloorRows16 instead."
+  "reason": "Blends one row of a floor tile from four textures by weight. It keeps nothing between calls. Processors with MMX use fltx_MMXCreateTile instead."
  },
  {
   "module": "GOLD",

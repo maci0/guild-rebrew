@@ -132,11 +132,11 @@
       "calls": [
         "d3_UniverseCleanupNoop",
         "d3_ReleaseTerrainSurfaces",
-        "d3_ReleaseFloorGeometryBuffers",
+        "d3fl_Shrink",
         "d3_EnumObjectsUniverseNoUserData",
         "d3_DeflateObject"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_DeflateObject (d3_DeflateUniverse:15-29). The argument is stored unmasked.",
+      "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3fl_Shrink, bit 1 visits all nodes (mask 0x1ff) with d3_DeflateObject (d3_DeflateUniverse:15-29). The argument is stored unmasked.",
       "src": "d3_DeflateUniverse:29"
     },
     {
@@ -150,12 +150,12 @@
         "d3_RebuildFloorMeshes",
         "d3_UniverseFloorInitNoop",
         "d3sm_Rebuild",
-        "d3_InitFloorGeometryBuffers",
+        "d3fl_Inflate",
         "d3_EnumObjectsUniverseNoUserData",
         "d3_InflateObject",
         "d3sm_Rebuild"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InflateUniverse:15-29). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InflateUniverse:30-31).",
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3fl_Inflate, bit 1 visits all nodes with d3_InflateObject (d3_InflateUniverse:15-29). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InflateUniverse:30-31).",
       "src": "d3_InflateUniverse:29"
     },
     {

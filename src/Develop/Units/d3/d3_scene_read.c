@@ -878,9 +878,9 @@ int bio_rd_vec4(char*, void*);
 int d3_LoadOrReuseTexture(char* name, FLOOR_COLOR_BITS style, unsigned char flags, unsigned int control);
 #ifdef REBREW_GOLD
 #define vfs_ReadDwordTL bio_rd_int
-char* d3_LoadFloorPatchFromSpec(char*);
+char* d3fl_Create(char*);
 #define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
-#define d3_LoadFloorPatch d3_LoadFloorPatchFromSpec
+#define d3_LoadFloorPatch d3fl_Create
 #else
 #define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture)
 char* d3_LoadFloorPatch(char*);

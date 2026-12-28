@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | d3_InitShadowSystem() | Engine start. The only call (Gold 0x0043bfc0, inside the function inventoried as d2_RunCharacterDebugDialog, right after d3_InitFloorTileRenderer) passes minSize from 0x00fe7420 and constants for the rest: maxSize 0x80, cache count 0x40, cache age 0x20, gridSize 0x40, gridParam 0x20; flag comes from register ebx. |
+| `init` | d3_InitShadowSystem() | Engine start. The only call (Gold 0x0043bfc0, inside the function inventoried as d2_RunCharacterDebugDialog, right after d3fl_Init) passes minSize from 0x00fe7420 and constants for the rest: maxSize 0x80, cache count 0x40, cache age 0x20, gridSize 0x40, gridParam 0x20; flag comes from register ebx. |
 | `shutdown` | d3_ShutdownShadowSystem() | Engine shutdown (called from d3_Close). |
 
 ## Variables

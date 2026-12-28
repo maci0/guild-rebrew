@@ -532,7 +532,7 @@ typedef struct {
 } D3_TEXTURE_CORNER_BOUNDS;
 
 int d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
-int d3_BuildFloorTileTextures(int);
+int d3fl_Precache(int);
 void d3_ClearViewport(void*);
 void dd_EraseBack(void*, unsigned char, unsigned char, unsigned char);
 void d3l_FreeRandomData(void);
@@ -1142,7 +1142,7 @@ void d3_ClearSceneState(void)
 	}
 	if (d3_CurrentFloor != 0) {
 #ifdef REBREW_GOLD
-		d3_DestroyFloor((char*) d3_CurrentFloor);
+		d3fl_Dispose((char*) d3_CurrentFloor);
 #else
 		d3_ReleaseRenderDeviceContext((char*) d3_CurrentFloor);
 #endif
@@ -1528,7 +1528,7 @@ void d3_PrecacheAllSceneTextures(char buildFloor)
 	d3_EnumObjectsUniverseNoUserData((int) d3_ActiveScene, 0, 0x40, (void*) d3_PrecacheObjectTextures);
 	obj = *(void**) &d3_CurrentFloor;
 	if (obj != 0 && buildFloor != 0) {
-		d3_BuildFloorTileTextures((int) obj);
+		d3fl_Precache((int) obj);
 	}
 	obj = d3d_Device;
 	((method_t) (*(void**) (*(char**) obj + 0x28)))(obj);
@@ -1916,7 +1916,7 @@ char d3_DisposeSceneContext(int idx)
 				}
 				if (d3_CurrentFloor != 0) {
 #ifdef REBREW_GOLD
-					d3_DestroyFloor((char*) d3_CurrentFloor);
+					d3fl_Dispose((char*) d3_CurrentFloor);
 #else
 					((void (*)(int)) d3_ReleaseRenderDeviceContext)(d3_CurrentFloor);
 #endif

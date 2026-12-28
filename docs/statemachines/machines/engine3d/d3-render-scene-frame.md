@@ -91,7 +91,7 @@ stateDiagram-v2
 | Shadows enabled? |  | choice | Checks the shadow bits of the graphics quality setting. With shadows switched off in the options no shadow textures are built this frame. |  |
 | Build shadows |  | normal | d3_BuildSceneShadows. |  |
 | Floor fog? |  | choice | Decides how the fog range is set for this frame. Only outdoor scenes with terrain get distance fog tied to the visible floor. |  |
-| Floor fog range |  | normal | With fog and the floor clamp on, the fog range follows d3_CalcFloorFogDistance. The fog start and end render states 0x24 and 0x25 are written for any floor. |  |
+| Floor fog range |  | normal | With fog and the floor clamp on, the fog range follows d3fl_GetCameraDistance. The fog start and end render states 0x24 and 0x25 are written for any floor. |  |
 | Begin scene pass |  | normal | Render state 0x8b = -1, d3_BeginScenePass. |  |
 | Sky present? |  | choice | Checks whether a sky dome is attached. Interiors have none, so the sky stage is skipped. |  |
 | Sky |  | normal | The sky dome and its cloud layers are drawn first so that everything else covers them. Details are in the sky dome machine. | [Sky dome update and draw](d3-sky-dome-update.md) |
@@ -104,7 +104,7 @@ stateDiagram-v2
 | Shadows enabled? |  | choice | Checks the shadow quality bits a second time before the shadow textures built earlier are laid over the ground. |  |
 | Shadow patches |  | normal | d3_RenderShadowPatches. |  |
 | Floor present? |  | choice | Checks for terrain before drawing the water cells, which must come after solid geometry because they are transparent. |  |
-| Water cells |  | normal | d3_RenderWaterFloorCells. The second argument selects whether d3_UpdateAnimatedFloorMaterials advances texture frames, scroll and wave phases. |  |
+| Water cells |  | normal | d3_RenderWaterFloorCells. The second argument selects whether UpdateWaterRegions advances texture frames, scroll and wave phases. |  |
 | Scene list and end pass |  | normal | Render node pool cleared, alpha list emptied, d3_RenderSceneList, d3_EndScenePass, frame statistics copied. |  |
 
 ## Transitions
@@ -122,7 +122,7 @@ stateDiagram-v2
 | 8 | Shadows enabled? | automatic | `shadows` | Build shadows | Shadows are enabled in the options: build the shadow textures for the visible objects. |  | `d3_BuildSceneShadows` | `0x0043ade7` |
 | 9 | Shadows enabled? | automatic |  | Floor fog? | Shadows are disabled in the options: skip shadow building. |  |  | `0x0043ade5` |
 | 10 | Build shadows | step |  | Floor fog? | Shadow textures are ready; next set the fog distance. |  |  | `0x0043adec` |
-| 11 | Floor fog? | automatic | `has_floor && fog_clamp` | Floor fog range | Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the farthest visible floor so the map edge fades out. |  | `d3_CalcFloorFogDistance` `d3_CalculateFogValues` | `0x0043ae1d` |
+| 11 | Floor fog? | automatic | `has_floor && fog_clamp` | Floor fog range | Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the farthest visible floor so the map edge fades out. |  | `d3fl_GetCameraDistance` `d3_CalculateFogValues` | `0x0043ae1d` |
 | 12 | Floor fog? | automatic | `has_floor` | Floor fog range | Only the fog start and end render states are written. |  |  | `0x0043ae84` |
 | 13 | Floor fog? | automatic |  | Begin scene pass | No terrain: the fog settings stay as the scene set them and drawing starts. |  | `d3_BeginScenePass` | `0x0043aec5` |
 | 14 | Floor fog range | step |  | Begin scene pass | Fog range is set; open the Direct3D scene pass. |  | `d3_BeginScenePass` | `0x0043aec5` |
@@ -141,7 +141,7 @@ stateDiagram-v2
 | 27 | Shadows enabled? | automatic | `shadows` | Shadow patches | Lay the projected shadow textures over the ground and objects. |  | `d3_RenderShadowPatches` | `0x0043b0b0` |
 | 28 | Shadows enabled? | automatic |  | Floor present? | Shadows are off: nothing to overlay. |  |  | `0x0043b0a8` |
 | 29 | Shadow patches | step |  | Floor present? | Shadow patches are drawn; water is next. |  |  | `0x0043b0b8` |
-| 30 | Floor present? | automatic | `has_floor` | Water cells | Draw rivers and the sea. The second call argument decides whether waves and scrolling textures advance this frame. |  | `d3_RenderWaterFloorCells` `d3_UpdateAnimatedFloorMaterials` | `0x0043b0c7` |
+| 30 | Floor present? | automatic | `has_floor` | Water cells | Draw rivers and the sea. The second call argument decides whether waves and scrolling textures advance this frame. |  | `d3_RenderWaterFloorCells` `UpdateWaterRegions` | `0x0043b0c7` |
 | 31 | Floor present? | automatic |  | Scene list and end pass | No terrain, so no water: finish the frame. |  | `m_pool_clear` `d3_RenderSceneList` `d3_EndScenePass` | `0x0043b0e2` |
 | 32 | Water cells | step |  | Scene list and end pass | Water is drawn: flush the remaining queued geometry and close the pass. |  | `m_pool_clear` `d3_RenderSceneList` `d3_EndScenePass` | `0x0043b0e2` |
 | 33 | Scene list and end pass | step |  | Idle | The frame is complete. The render lock is given back so the next frame, or a nested viewport, may draw. | `lock = lock - 1`<br>`frames++` |  | `0x0043b159` |
@@ -174,9 +174,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_Draw` | native disassembly | EXACT | GOLDTL `0x0043ad20` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_Draw` | C source | EXACT | GOLD `0x0043e200` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
-| `d3_RenderFloor` | native disassembly | RELOC | GOLD `0x004439e0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3fl_Draw` | native disassembly | RELOC | GOLD `0x004439e0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_UpdateFloorVisibility` | native disassembly | EXACT | GOLDTL `0x00441050` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
-| `d3_UpdateAnimatedFloorMaterials` | C source | EXACT | GOLDTL `0x00440670` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `UpdateWaterRegions` | C source | EXACT | GOLDTL `0x00440670` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Sub-machines
 
@@ -190,6 +190,6 @@ stateDiagram-v2
 ## Notes
 
 - GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.
-- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3sky_Draw, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
-- GOLD d3_RenderFloor is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3_UpdateFloorChunkLods, d3_AcquireFloorTileTexture, ClipObject, d3_UpdateAnimatedFloorMaterials, then d3_EnsureTextureSurface, dd_LockSurfaceFlags, d3_BlitFloorTileCells, dd_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and d3_PrepareFloorWaterBatch. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
+- GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3fl_Draw, d3_CollectFlaggedObjects, scene objects through d3_EnumObjectsUniverse, the effect list through d3_UpdateAndRenderEffect, d3sky_Draw, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
+- GOLD d3fl_Draw is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3fl_DetermineLOD, fltx_CacheGet, ClipObject, UpdateWaterRegions, then d3_EnsureTextureSurface, dd_LockSurfaceFlags, fltx_CreateTexture, dd_UnlockSurface and d3_BuildTextureMipMaps for the tile texture, and DrawFloorWater. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
 - d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells.

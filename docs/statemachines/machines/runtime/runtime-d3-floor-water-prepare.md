@@ -65,8 +65,8 @@ stateDiagram-v2
 | 1 | Find the water texture slot | automatic | `!water` | Free the work buffers | The tile has no water texture slot, so there is nothing to build. |  |  | `0x0043dc23` |
 | 2 | Find the water texture slot | automatic |  | Build the water mask | The tile has a water slot. A mask of side * side bytes is allocated and filled. |  | `m_alloc` | `0x0043dc3a` |
 | 3 | Build the water mask | automatic | `!mask_has_water` | Free the work buffers | The water texture covers no sample of the tile. The slot index is set to 0xff, marking it as dry, and the mask is freed. | `water = 0` | `m_free_debug` | `0x0043dc53` |
-| 4 | Build the water mask | automatic |  | Build the water height map | Water exists. The height map is allocated if missing and filled by interpolating along rows and columns. |  | `m_alloc` `d3_InterpolateByteSpan` | `0x0043de61` |
-| 5 | Build the water height map | automatic |  | Label connected water regions | A label buffer is allocated and every unlabeled water sample starts a fill that numbers its whole region. |  | `m_alloc` `d3_FillWaterRegion` | `0x0043e0da` |
+| 4 | Build the water mask | automatic |  | Build the water height map | Water exists. The height map is allocated if missing and filled by interpolating along rows and columns. |  | `m_alloc` `DrawHeightStrip` | `0x0043de61` |
+| 5 | Build the water height map | automatic |  | Label connected water regions | A label buffer is allocated and every unlabeled water sample starts a fill that numbers its whole region. |  | `m_alloc` `DoFloodFill` | `0x0043e0da` |
 | 6 | Label connected water regions | automatic | `regions_changed` | Rebuild the region table | The region count changed. A new table is allocated, old records are carried over and new ones get the texture EF_WASS_06A_2T_W_AN0. |  | `m_alloc` `m_free_debug` `d3_FindTextureByName` `d3_LoadOrReuseTexture` `d3_AddRefTexture` | `0x0043e217` |
 | 7 | Label connected water regions | automatic |  | Build per cell strips and triangles | The region count is unchanged and the existing table is kept. |  |  | `0x0043e1f9` |
 | 8 | Rebuild the region table | automatic |  | Build per cell strips and triangles | Every body of water on the tile has its record; now its visible surface is built cell by cell. |  |  | `0x0043e375` |
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `prepare` | PrepareFloorWater(floor) | The terrain code rebuilds a tile, called from the function in d3_BuildFloorGeometry:51. |
+| `prepare` | PrepareFloorWater(floor) | The terrain code rebuilds a tile, called from the function in d3fl_CalcDivision:51. |
 
 ## Variables
 
@@ -101,6 +101,6 @@ stateDiagram-v2
 ## Notes
 
 - PrepareFloorWater has 4.5 KB of native code. Verified there: the order of the phases and their entry addresses, every allocation and free, the dry tile paths (0x0043dc23, 0x0043dc53) and the final flag write at 0x0043ecf1.
-- Unverified remainder: the per sample arithmetic of the mask build (0x0043dc53 to 0x0043de00), the diagonal case switch at 0x0043e07b, the fill routine d3_FillWaterRegion, and the per cell strip and triangle loops from 0x0043e42e to 0x0043ebce. They were read in the C source only, and the C source is not byte exact.
+- Unverified remainder: the per sample arithmetic of the mask build (0x0043dc53 to 0x0043de00), the diagonal case switch at 0x0043e07b, the fill routine DoFloodFill, and the per cell strip and triangle loops from 0x0043e42e to 0x0043ebce. They were read in the C source only, and the C source is not byte exact.
 - The cleanup state includes the label and mask frees at 0x0043ebd8 and 0x0043ebed and the cell cleanup at 0x0043ec0b to 0x0043ec76.
 - GOLD has its own version at 0x00440360 (GOLD.PrepareFloorWater:1) whose tiles own raw point and polygon arrays instead of strip tables. GOLDDETL: 0x00436740. Neither was compared with the GOLDTL code.

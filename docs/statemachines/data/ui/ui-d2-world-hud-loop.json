@@ -161,7 +161,7 @@
       "calls": [
         "gm_GetSeason",
         "d3_ResetWorldSceneState",
-        "d3_BuildFloorGeometry",
+        "d3fl_CalcDivision",
         "d2_ChooseWappen",
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",

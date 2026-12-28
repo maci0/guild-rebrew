@@ -1523,8 +1523,8 @@ int d3_UpdateMineExplosions(void)
 									   ((D3_MINE_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].z *
 										   *(int*) d3_CurrentFloor +
 									   *(int*) (0x14 + d3_CurrentFloor)) = 0;
-					d3_BuildFloorGeometry((int*) d3_CurrentFloor);
-					d3_UpdateFloorLighting((char*) d3_CurrentFloor);
+					d3fl_CalcDivision((int*) d3_CurrentFloor);
+					d3fl_CalcLight((char*) d3_CurrentFloor);
 				}
 				sb_PlayByName((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, 0, 0);
 				q = (int*) hud_State.ch_ContextCharacters;

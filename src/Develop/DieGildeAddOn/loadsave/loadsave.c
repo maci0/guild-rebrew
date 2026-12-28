@@ -3050,7 +3050,7 @@ struct D3_FLOOR_HEADER_GOLD {
 };
 struct D3SM* d3sm_CreateMap(int, int, int);
 char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*));
-void d3_SetFloorTextureResolution(unsigned int);
+void d3fl_SetTextureSize(unsigned int);
 
 /* Gold has a smaller floor layout and explicitly refreshes texture resolution. */
 /* ADDRESS: GOLD 0x0051d300 */
@@ -3079,7 +3079,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectSceneContext(0, 0);
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor) != 0) {
 		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
-		d3_SetFloorTextureResolution(0x80);
+		d3fl_SetTextureSize(0x80);
 	}
 	d3_EnumObjectsUniverseNoUserData(
 		*(char**) &d3_ActiveScene,

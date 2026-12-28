@@ -3468,18 +3468,18 @@ void d3t_DeleteSnow(D3_SNOW* snow)
 		}
 		p += 0x80;
 	}
-	d3_ResetFloorTileCache();
+	fltx_CacheInvalidate();
 	i = 0;
 	fp = (unsigned char*) (d3_SceneCtxData.d3_Universes + 0xac);
 	do {
 		if (i != d3_CurrentContextIndex && *(int*) (fp - 0x2c) != 0 && *(void**) fp != 0) {
-			d3_ReloadFloorTextureMipmaps(*(char**) fp);
+			d3fl_ReloadTextures(*(char**) fp);
 		}
 		fp += 0x3e0;
 		i++;
 	} while ((int) fp < ((int) d3_SceneCtxData.d3_AnimListSentinel + 0xc));
 	if (d3_CurrentFloor != 0) {
-		d3_ReloadFloorTextureMipmaps((char*) d3_CurrentFloor);
+		d3fl_ReloadTextures((char*) d3_CurrentFloor);
 	}
 	m_free_debug(snow);
 }

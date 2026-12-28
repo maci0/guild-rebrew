@@ -117,7 +117,7 @@ struct Corner* d3q_GetBBox(struct Box* b, float* o, float* m);
 
 int d3_FreeRenderVertexBuffers(void);
 char d3t_CheckName(int scene_object, int search_name);
-int d3_ReloadFloorTextureSlot(char* floor, int name, int idx);
+int d3fl_ReplaceTexture(char* floor, int name, int idx);
 void d3_SetHighlightMode(unsigned char a);
 void d3_SetTextureRootPath(int path);
 char d3_SpawnCombatFlagObjects(char* dummy);

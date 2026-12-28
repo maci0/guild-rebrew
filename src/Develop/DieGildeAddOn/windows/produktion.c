@@ -5767,7 +5767,7 @@ void d2_RunWorldHudLoop(void)
 	d3_ActiveSelectionSlot = -1;
 	d3_ResetWorldSceneState();
 	if (d3_FloorGeometryDirty) {
-		d3_BuildFloorGeometry((int*) d3_CurrentFloor);
+		d3fl_CalcDivision((int*) d3_CurrentFloor);
 		d3_FloorGeometryDirty = 0;
 	}
 	savedRight = io_MouseRightBound;
@@ -15122,14 +15122,14 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
 					(*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xe7) | 4;
 #if defined(REBREW_GOLD)
-				d3_SetFloorTextureResolution(0x40);
+				d3fl_SetTextureSize(0x40);
 #endif
 			}
 			else {
 				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
 					(*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xeb) | 8;
 #if defined(REBREW_GOLD)
-				d3_SetFloorTextureResolution(0x40);
+				d3fl_SetTextureSize(0x40);
 #endif
 			}
 		}

@@ -37,15 +37,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Textures match mode | set | `c != mode` | Refreshing floors | The option changed: terrain textures are reloaded for the town map in view and for every other loaded scene context. | `mode = c`<br>`refreshes++` | `d3_ReloadFloorTextureSlot` `d3_RefreshFloorTexturesIfPresent` | `d3_SetFloorTextureMode:11` |
-| 1 | Textures match mode | set |  | Textures match mode | The option is unchanged: nothing is reloaded. |  |  | `d3_SetFloorTextureMode:7` |
-| 2 | Refreshing floors | automatic |  | Textures match mode | All floors have their textures in the new mode. |  |  | `d3_SetFloorTextureMode:22` |
+| 0 | Textures match mode | set | `c != mode` | Refreshing floors | The option changed: terrain textures are reloaded for the town map in view and for every other loaded scene context. | `mode = c`<br>`refreshes++` | `d3fl_ReplaceTexture` `d3_RefreshFloorTexturesIfPresent` | `d3fl_SetMipMap:11` |
+| 1 | Textures match mode | set |  | Textures match mode | The option is unchanged: nothing is reloaded. |  |  | `d3fl_SetMipMap:7` |
+| 2 | Refreshing floors | automatic |  | Textures match mode | All floors have their textures in the new mode. |  |  | `d3fl_SetMipMap:22` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `set` | d3_SetFloorTextureMode(c) | The floor mipmapping option was applied from the options menu or at startup. |
+| `set` | d3fl_SetMipMap(c) | The floor mipmapping option was applied from the options menu or at startup. |
 
 ## Variables
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetFloorTextureMode` | C source | RELOC | GOLD `0x0043f930` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3fl_SetMipMap` | C source | RELOC | GOLD `0x0043f930` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Notes
 

@@ -368,13 +368,13 @@
     "reason": "Calls the Direct3D device method at vtable +0x40 to fetch back buffer 0 into the screen surface record."
   },
   {
-    "functions": ["d3_AcquireFloorTextureCacheSlot"],
+    "functions": ["fltx_CacheGetFree"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "GOLD floor texture cache: returns the first empty slot or else the least recently stamped one, restamping it and clearing +0x58 of the texture it held, so the tile is rebuilt by the texture build pass."
   },
   {
-    "functions": ["d3_AcquireFloorTileTexture"],
+    "functions": ["fltx_CacheGet"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "GOLD: returns the cached texture for a terrain patch or fills a reclaimed cache slot with the patch cells, creating the texture on first use and clearing the built flag at slot +0x40 so the build pass draws it again."
@@ -559,12 +559,12 @@
     "reason": "Blends lighting preset slot and slot+1 by t into object lights, ambient color, light vector, fog palette and sky color, calls d3l_Calc and stores the slot at 0x67a95c; rejects slot >= 7 or t outside 0..1."
   },
   {
-    "functions": ["d3_BlitFloorTileCells"],
+    "functions": ["fltx_CreateTexture"],
     "verdict": "stateless",
     "reason": "GOLD: draws each cell of a floor tile by blending the four corner terrain textures through the active blitter and setting the blit stride globals."
   },
   {
-    "functions": ["d3_BlitWeightedFloorRows16"],
+    "functions": ["fltx_MMXCreateTile"],
     "verdict": "stateless",
     "reason": "GOLD: writes 16 bit floor pixels as a weighted mix of four source textures, or a straight color lookup when all four sources are the same."
   },
@@ -579,7 +579,7 @@
     "reason": "Builds a 4x4 rotation matrix from three Euler angles."
   },
   {
-    "functions": ["d3_BuildFloorTileAtlasCoordinates", "d3_RotateAtlasPoint"],
+    "functions": ["UpdateFakeBuildingPolyTable", "d3_RotateAtlasPoint"],
     "verdict": "stateless",
     "reason": "GOLD: writes one inset base record and 63 randomly placed, rotated and scaled texture coordinate records for the floor tile atlas."
   },
@@ -620,7 +620,7 @@
     "reason": "Returns the camera position plus the camera view matrix applied to an offset scaled by amount."
   },
   {
-    "functions": ["d3_CalcFloorFogDistance"],
+    "functions": ["d3fl_GetCameraDistance"],
     "verdict": "stateless",
     "reason": "Intersects the camera frustum corner rays with the floor quad's planes and returns the nearest positive crossing as the fog distance."
   },
@@ -780,7 +780,7 @@
     "reason": "GOLD: zeroes the collected count at 0xfb9264 and runs the collector at 0x45c9b0 over scene objects of mask 0x10 for this frame."
   },
   {
-    "functions": ["d3_CollectFloorLightCallback"],
+    "functions": ["d3fl_LightCalcHelper"],
     "verdict": "part-of",
     "machine": "d3-gold-scene-lighting-update",
     "reason": "Floor light mask builder: remembers the first flagged sun light and marks with bit 0x80 every floor cell inside the circle a point light casts on the ground."
@@ -1021,7 +1021,7 @@
     "reason": "Collects all pennant nodes under an entity's scene object, removes each from the scene cell tree and destroys it."
   },
   {
-    "functions": ["d3_DestroyFloor"],
+    "functions": ["d3fl_Dispose"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "GOLD floor destructor that frees the tile layer buffers, the 8x8 patch records, water region textures and side tables, resets the floor tile cache and frees the floor."

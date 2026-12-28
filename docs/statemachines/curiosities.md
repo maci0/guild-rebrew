@@ -1122,7 +1122,7 @@ Machine: [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md)
 
 The floor lookup adds 0.5 before truncating to a grid index. In fine-grid mode, the chosen cell can start beyond the sample point, so its height plane is evaluated with a negative fractional coordinate.
 
-Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00441720`, `d3_GetFloorHeight:35`, `d3_GetFloorHeight:56` · Basis: byte-verified C source
+Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00441720`, `d3fl_Project:35`, `d3fl_Project:56` · Basis: byte-verified C source
 
 ### An AI profession change grants eight action points
 

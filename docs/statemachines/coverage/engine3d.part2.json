@@ -47,7 +47,7 @@
     "machine": "d3-texture-bank-reload"
   },
   {
-    "functions": ["copy0", "copy0_d3_RenderFloor", "d3_RenderFloor"],
+    "functions": ["copy0", "copy0_d3_RenderFloor", "d3fl_Draw"],
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "GOLD floor draw stage of the scene pass. Only the entry guards were read, see the machine notes."
@@ -100,7 +100,7 @@
     "reason": "Writes the display options to the registry; the switch only maps the fill mode value 1..3 to a stored setting."
   },
   {
-    "functions": ["d3_SelectFloorChunkLod"],
+    "functions": ["rd2s"],
     "verdict": "machine",
     "machine": "d3-floor-chunk-lod"
   },
@@ -110,12 +110,12 @@
     "machine": "d3-object-lod-select"
   },
   {
-    "functions": ["d3_SetFloorRenderMode"],
+    "functions": ["d3fl_ChangeLOD"],
     "verdict": "machine",
     "machine": "d3-floor-render-mode"
   },
   {
-    "functions": ["d3_SetFloorTextureMode"],
+    "functions": ["d3fl_SetMipMap"],
     "verdict": "machine",
     "machine": "d3-floor-texture-mode"
   },
@@ -208,7 +208,7 @@
     "machine": "d3-particle-effect-lifecycle"
   },
   {
-    "functions": ["d3_UpdateAnimatedFloorMaterials"],
+    "functions": ["UpdateWaterRegions"],
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "Advances floor texture frames, scroll and wave phases inside the water stage; phases are derived from elapsed ticks."
@@ -344,12 +344,12 @@
     "reason": "Maps the entity id to a texture variant index (modulo the variant count) and applies it."
   },
   {
-    "functions": ["d3_UpdateFloorChunkLods"],
+    "functions": ["d3fl_DetermineLOD"],
     "verdict": "machine",
     "machine": "d3-floor-chunk-lod-smoothing"
   },
   {
-    "functions": ["d3_UpdateFloorLighting", "fill0_d3_UpdateFloorLighting"],
+    "functions": ["d3fl_CalcLight", "fill0_d3_UpdateFloorLighting"],
     "verdict": "stateless",
     "reason": "Rebuilds the whole floor light byte map and the vertex colours from the lights in one pass, only when floor render flag 2 is clear and the floor has a light mask. Native GOLDTL 0x0043ef20 checked: no global writes."
   },

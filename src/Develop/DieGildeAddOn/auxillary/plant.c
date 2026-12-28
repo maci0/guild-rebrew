@@ -1009,7 +1009,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		}
 #if defined(REBREW_GOLD)
 		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
-			d3_BuildFloorGeometry((int*) SUPERMAP->scene);
+			d3fl_CalcDivision((int*) SUPERMAP->scene);
 		}
 #else
 		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {

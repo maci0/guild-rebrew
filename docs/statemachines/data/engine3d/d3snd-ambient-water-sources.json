@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The camera position maps to a terrain cell (d3_GetFloorHeight)."
+      "doc": "The camera position maps to a terrain cell (d3fl_Project)."
     },
     {
       "name": "found",
@@ -117,8 +117,8 @@
       "guard": "on_floor",
       "calls": [
         "d3t_GetFloorHeight",
-        "d3_GetFloorHeight",
-        "d3_GetFloorWaterType"
+        "d3fl_Project",
+        "d3fl_GetWaterRegionIndex"
       ],
       "doc": "The camera is over the map, so water is searched around it. Camera height above ground (capped at 2000) scales all volumes down to zero.",
       "src": "0x00419a55"

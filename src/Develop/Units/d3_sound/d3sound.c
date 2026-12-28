@@ -91,7 +91,7 @@ unsigned int vfs_FlushStream(int, int);
 void d3snd_LockSample(int, unsigned int);
 int vfs_CloseStream(void*);
 int vfs_ReadUint32BE(int);
-unsigned char d3_GetFloorHeight(
+unsigned char d3fl_Project(
 	int* world,
 	float* pos,
 	unsigned int flag,
@@ -945,7 +945,7 @@ void d3sndw_WaterUpdate(void)
 	if (hint > 2000) {
 		hint = 2000;
 	}
-	if (!d3_GetFloorHeight(((int*) d3_CurrentFloor), center, 1, &raw_x, &raw_y, &height)) {
+	if (!d3fl_Project(((int*) d3_CurrentFloor), center, 1, &raw_x, &raw_y, &height)) {
 		return;
 	}
 	{
@@ -966,7 +966,7 @@ void d3sndw_WaterUpdate(void)
 		dir[2] = d3_UnitAxisVectors[0] * matrix[0][2] +
 				 (d3_UnitAxisVectors[1] * matrix[1][2] + d3_UnitAxisVectors[2] * matrix[2][2]);
 		vNormalize(dir);
-		run = d3_GetFloorWaterType(((int*) d3_CurrentFloor), raw_x, raw_y);
+		run = d3fl_GetWaterRegionIndex(((int*) d3_CurrentFloor), raw_x, raw_y);
 		if (run < 0) {
 			goto fill_one;
 		}
@@ -996,8 +996,8 @@ void d3sndw_WaterUpdate(void)
 			pos[2] = dir[2] * radius + center[2];
 			for (slot = 0; slot < SLOT_COUNT; slot++) {
 				if (((int*) d3sndw_SlotStates)[slot] != 0) {
-					if (d3_GetFloorHeight(((int*) d3_CurrentFloor), pos, 0, &cell_x, &cell_y, &height)) {
-						run = d3_GetFloorWaterType(((int*) d3_CurrentFloor), cell_x, cell_y);
+					if (d3fl_Project(((int*) d3_CurrentFloor), pos, 0, &cell_x, &cell_y, &height)) {
+						run = d3fl_GetWaterRegionIndex(((int*) d3_CurrentFloor), cell_x, cell_y);
 						if (run >= 0) {
 							((int*) d3sndw_SlotWaterIds)[slot] =
 								(*(Cell_419990**) ((char*) ((int*) d3_CurrentFloor) +
