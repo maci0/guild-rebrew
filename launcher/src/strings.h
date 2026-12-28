@@ -83,6 +83,10 @@ typedef enum {
 	S_E_WRITE,
 	S_E_ALREADY,
 	S_HOLE,
+	S_COPY_CODE,
+	S_COPY,
+	S_COPIED,
+	S_RETRY,
 	S_COUNT
 } StringId;
 

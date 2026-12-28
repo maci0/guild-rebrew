@@ -1,5 +1,6 @@
 #include "charter.h"
 
+#include "arms.h"
 #include "text.h"
 
 #include <math.h>
@@ -609,5 +610,48 @@ void charter_hand(Gfx* g, float x, float y, float s, u32 color)
 	gfx_stroke(g, 0.9f, color);
 	gfx_rect(g, -21.4f, -2.6f, 3.6f, 10.4f);
 	gfx_fill(g, color);
+	g->m = keep;
+}
+/* A pair of curled leaves flanking a gold rim. Draw at a shield width of 48. */
+void charter_mantling(Gfx* g, float x, float y, float width)
+{
+	Matrix keep = g->m;
+	float scale = width / 48;
+	int side;
+
+	gfx_translate(g, x, y);
+	gfx_scale(g, scale, scale);
+	for (side = 0; side < 2; side++) {
+		gfx_scale(g, -1, 1);
+		gfx_move(g, 1, 62);
+		gfx_cubic(g, 23, 56, 42, 43, 37, 19);
+		gfx_cubic(g, 34, 3, 49, 1, 46, 12);
+		gfx_cubic(g, 45, 16, 40, 15, 42, 10);
+		gfx_pen(g, 0.4f, 1.4f, 0.7f, INK_);
+		gfx_move(g, 36, 35);
+		gfx_cubic(g, 40, 26, 47, 28, 47, 18);
+		gfx_quad(g, 50, 26, 44, 32);
+		gfx_quad(g, 48, 32, 49, 30);
+		gfx_cubic(g, 47, 39, 36, 35, 29, 48);
+		gfx_quad(g, 34, 41, 36, 35);
+		gfx_fill_linear(g, 36, 20, HEX(0x427fa9), 41, 40, LAPIS);
+		gfx_move(g, 33, 42);
+		gfx_quad(g, 37, 35, 43, 30);
+		gfx_pen(g, 0.4f, 1, 0.2f, PARCHMENT);
+		gfx_move(g, 22, 53);
+		gfx_cubic(g, 33, 41, 42, 49, 46, 39);
+		gfx_cubic(g, 44, 51, 30, 49, 22, 53);
+		gfx_move(g, 33, 33);
+		gfx_quad(g, 25, 25, 31, 14);
+		gfx_quad(g, 36, 23, 33, 33);
+		gfx_fill_linear(g, 30, 19, GOLD, 44, 48, HEX(0xb47616));
+		gfx_ellipse(g, 31, 8, 2, 2);
+		gfx_ellipse(g, 31, 55, 1.7f, 1.7f);
+		gfx_fill(g, RUBRIC);
+	}
+	shield_path(g, -27, -3, 54);
+	gfx_fill(g, INK_);
+	shield_path(g, -26, -2, 52);
+	gfx_fill_linear(g, -20, 0, HEX(0xffdf7a), 23, 53, HEX(0xb47b14));
 	g->m = keep;
 }

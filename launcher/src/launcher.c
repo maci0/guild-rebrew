@@ -457,11 +457,36 @@ static void watch_game(void)
 	}
 }
 
+/* The five letters and digits of the seal fit the system code page. */
+static int copy_code(void)
+{
+	const char* code = ui_rules_code();
+	HGLOBAL data = GlobalAlloc(GMEM_MOVEABLE, strlen(code) + 1);
+	char* out = data ? (char*) GlobalLock(data) : 0;
+	int ok = 0;
+
+	if (out) {
+		strcpy(out, code);
+		GlobalUnlock(data);
+		if (OpenClipboard(app.window)) {
+			ok = EmptyClipboard() && SetClipboardData(CF_TEXT, data) != NULL;
+			CloseClipboard();
+		}
+	}
+	if (!ok && data) {
+		GlobalFree(data);
+	}
+	return ok;
+}
+
 static void obey(Command command)
 {
 	char path[MAX_PATH];
 
 	switch (command) {
+	case CMD_COPY_CODE:
+		ui_copy_result(copy_code());
+		break;
 	case CMD_PLAY:
 		play();
 		break;
@@ -570,6 +595,10 @@ static int press_key(WPARAM code)
 
 	if (code == VK_TAB) {
 		obey(ui_key(control ? (shift ? KEY_LAST_PAGE : KEY_NEXT_PAGE) : (shift ? KEY_BACKTAB : KEY_TAB)));
+		return 1;
+	}
+	if (control && code == 'C' && (ui.page == PAGE_PLAY || ui.page == PAGE_FIXES) && ui_rules_code()[0]) {
+		obey(CMD_COPY_CODE);
 		return 1;
 	}
 	if ((control && code == 'V') || (shift && code == VK_INSERT)) {

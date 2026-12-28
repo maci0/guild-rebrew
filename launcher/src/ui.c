@@ -49,6 +49,7 @@ enum {
 	ID_ADD = 40,
 	ID_SEARCH,
 	ID_SCROLL,
+	ID_COPY,
 	ID_FIX = 64,
 	ID_GAME = 128,
 	ID_OPEN = 144,
@@ -75,6 +76,8 @@ static struct {
 	Arms arms;
 	u32 rules;
 	char code[6];
+	float copy_time;
+	int copied;
 	Spot spot[TOP_SPOTS + 96];
 	int spots;
 	/* Hover and choice of each control, moving toward their targets. */
@@ -187,6 +190,7 @@ static void read_rules(void)
 		return;
 	}
 	u.rules = rules;
+	u.copy_time = 0;
 	arms_make(&u.arms, rules);
 	arms_code(rules, u.code);
 	sprintf(legend, "SIGILLVM · GILDAE · %s · ANNO · MCD · ", u.code);
@@ -366,6 +370,53 @@ static void card(Gfx* g, float x, float y, float size, int classic)
 	g->m = keep;
 }
 
+const char* ui_rules_code(void)
+{
+	return u.code;
+}
+
+void ui_copy_result(int success)
+{
+	u.copied = success;
+	u.copy_time = 2;
+	u.sheet_old = 1;
+	if (success) {
+		sound_play(SOUND_TICK, 0.45f, -0.3f);
+		if (ui.motion) {
+			fx_gold(ui.page == PAGE_PLAY ? 180.0f : 559.0f, ui.page == PAGE_PLAY ? 524.0f : 204.0f, 12, 38);
+		}
+	}
+}
+
+static void rule_seal(Gfx* g, int compact)
+{
+	float cx = compact ? 559.0f : 180.0f;
+	float y = compact ? 173.0f : 508.0f;
+	float w = compact ? 32.0f : 48.0f;
+	float baseline = compact ? 235.0f : 518.0f;
+	float x = COL;
+	float action = 387;
+	int label = compact ? S_COPY : S_COPY_CODE;
+	const char* word;
+
+	if (u.copy_time > 0) {
+		label = u.copied ? S_COPIED : S_RETRY;
+	}
+	word = tr(label);
+	charter_mantling(g, cx, y, w);
+	arms_draw(g, &u.arms, cx - w / 2, y, w, HEX(0xffffff), 0);
+	if (compact) {
+		x = cx;
+		action = cx - text_width(g, FACE_BODY, 15, word) / 2;
+	}
+	else {
+		text_draw(g, FACE_LABEL, 19, COL, baseline, ALIGN_LEFT, RUBRIC, tr(S_RULES));
+		x += text_width(g, FACE_LABEL, 19, tr(S_RULES)) + 13;
+	}
+	text_draw(g, FACE_BOLD, compact ? 16.0f : 19.0f, x, baseline, compact ? ALIGN_CENTER : ALIGN_LEFT, INK_, u.code);
+	link_(g, ID_COPY, FACE_BODY, 15, action, baseline + (compact ? 20 : 0), word);
+}
+
 static void page_play(Gfx* g)
 {
 	static const char* const sizes[3] = {"800 × 600", "1024 × 768", "1152 × 864"};
@@ -427,20 +478,19 @@ static void page_play(Gfx* g)
 		x = option(g, ID_SIZE + i, x, 474, sizes[i], ui.set[SET_SIZE] == i, 0) - 4;
 	}
 
-	heading(g, 512, S_RULES);
+	rule_seal(g, 0);
 	{
 		char blazon[200];
 		int lines;
 
-		text_draw(g, FACE_BOLD, 17, COL, 512, ALIGN_LEFT, INK_, u.code);
 		arms_blazon(&u.arms, ui.german, blazon);
-		lines = text_block(g, FACE_ITALIC, 16, COL, 531, 250, 18, INK_, blazon, 1);
+		lines = text_block(g, FACE_ITALIC, 16, COL, 539, 250, 18, INK_, blazon, 1);
 		text_block(
 			g,
 			FACE_BODY,
 			14.5f,
 			COL,
-			533 + (float) lines * 18,
+			541 + (float) lines * 18,
 			250,
 			16.5f,
 			FADED,
@@ -563,6 +613,7 @@ static void page_fixes(Gfx* g)
 	x = link_(g, ID_RECOMMENDED, FACE_BODY, 16, x, 134, tr(S_RECOMMENDED));
 	x = link_(g, ID_ALL, FACE_BODY, 16, x, 134, tr(S_ALL));
 	link_(g, ID_NO_FIX, FACE_BODY, 16, x, 134, tr(S_NONE));
+	rule_seal(g, 1);
 
 	gfx_clip(g, 118, LIST_TOP - 10, 490, LIST_LOW - LIST_TOP + 10);
 	y = LIST_TOP + 14 - u.scroll;
@@ -1389,6 +1440,10 @@ int ui_tick(float seconds)
 	Point to;
 
 	seconds = clampf(seconds, 0, 0.1f);
+	if (u.copy_time > 0) {
+		u.copy_time -= seconds;
+		sheet = u.copy_time <= 0;
+	}
 	/* The page may have moved under a mouse that stands still. */
 	if (u.inside && !u.down) {
 		u.hover = find(u.mouse.x, u.mouse.y);
@@ -1712,6 +1767,8 @@ static Command activate(int id)
 		return CMD_SAVE;
 	case ID_MINIMIZE:
 		return CMD_MINIMIZE;
+	case ID_COPY:
+		return CMD_COPY_CODE;
 	case ID_CLOSE:
 		return CMD_CLOSE;
 	case ID_PLAY:

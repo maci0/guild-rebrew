@@ -29,7 +29,7 @@ const char* const strings[S_COUNT][2] = {
 	/* S_SIZE */ {"Size", "Größe"},
 	/* S_RULES */ {"Seal", "Siegel"},
 	/* S_RULES_TEXT */
-	{"Same arms mean the same rules in a network game.", "Gleiches Wappen heißt gleiche Regeln im Netzwerkspiel."},
+	{"Match this code with other players to use the same rules.", "Gleicher Code, gleiche Regeln im Netzwerkspiel."},
 	/* S_RULES_NONE */ {"The rules of 2002, unchanged.", "Die Regeln von 2002, unverändert."},
 	/* S_PLAY */ {"Play", "Spielen"},
 	/* S_READY_ONE */ {"Ready, with one fix.", "Bereit, mit einer Korrektur."},
@@ -112,4 +112,8 @@ const char* const strings[S_COUNT][2] = {
 	/* S_E_ALREADY */ {"The game is already running.", "Das Spiel läuft bereits."},
 	/* S_HOLE */
 	{"A minute up there, a whole night down here.", "Dort oben eine Minute, hier unten eine ganze Nacht."},
+	/* S_COPY_CODE */ {"Copy code", "Code kopieren"},
+	/* S_COPY */ {"Copy", "Kopieren"},
+	/* S_COPIED */ {"Copied", "Kopiert"},
+	/* S_RETRY */ {"Retry", "Erneut"},
 };

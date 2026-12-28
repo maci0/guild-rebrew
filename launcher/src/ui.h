@@ -78,7 +78,8 @@ typedef enum {
 	CMD_SELECT, /* another game became active: read its game.ini into ui.set and ui.field */
 	CMD_DRAG,
 	CMD_MINIMIZE,
-	CMD_CLOSE
+	CMD_CLOSE,
+	CMD_COPY_CODE
 } Command;
 
 typedef enum {
@@ -165,5 +166,7 @@ const Game* ui_game(void);
 int ui_module(void);
 int ui_fix_active(int fix);
 void ui_notice(int string, int bad);
+const char* ui_rules_code(void);
+void ui_copy_result(int success);
 
 #endif

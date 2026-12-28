@@ -36,5 +36,7 @@ void charter_flourish(Gfx* g, float x, float y, float w, float t, u32 color);
 void charter_rule(Gfx* g, float x, float y, float w);
 /* A pointing hand, as scribes drew in margins. */
 void charter_hand(Gfx* g, float x, float y, float s, u32 color);
+/* Gilded foliage around a shield centered at x, its top edge at y. */
+void charter_mantling(Gfx* g, float x, float y, float width);
 
 #endif
