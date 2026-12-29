@@ -101,7 +101,7 @@
         "active = 0"
       ],
       "doc": "The object type has no duration at all, so a stray active flag is cleared.",
-      "src": "ob_UpdatePotions:85"
+      "src": "ob_UpdatePotions:84"
     },
     {
       "from": "running",
@@ -113,7 +113,7 @@
         "active = 0"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "io_sprintf",
         "he_PostEntityMessage",
         "gm_StartFilteredEntitySearch",
@@ -122,7 +122,7 @@
         "cm_SendSellObjekt"
       ],
       "doc": "Time is up. An owner of kind 6 gets the message \"the effect of ... has ended\" (text 0x1bc9), object 0x178 (Stink Bomb) also clears mask 0x20 of the 2-byte field +0x5a of its target building, and the object is sold off (removed) only when the owner is simulated on this machine and is not of kind 7.",
-      "src": "ob_UpdatePotions:43"
+      "src": "ob_UpdatePotions:42"
     },
     {
       "from": "running",
@@ -132,9 +132,9 @@
         "left -= elapsed"
       ],
       "doc": "The elapsed minutes are subtracted and the stamp is set to now.",
-      "src": "ob_UpdatePotions:37",
+      "src": "ob_UpdatePotions:36",
       "calls": [
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ]
     }
   ],

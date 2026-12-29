@@ -71,13 +71,13 @@ stateDiagram-v2
 | 5 | 0 Start | tick |  | 1 Producing | The first call only starts the order; production begins on the next call. |  |  | `0x005718f9` |
 | 6 | 1 Producing | tick | `!has_workers` | 2 No workers | Both worker counts are 0 or less. |  |  | `0x005718f9` |
 | 7 | 1 Producing | tick | `has_workers && cmd_pending` | 1 Producing | A ProdObjekt or SellObjekt command is still in flight. |  | `cm_GetCommandStatus` | `0x00571922` |
-| 8 | 1 Producing | tick | `has_workers && !cmd_pending && !building_found` | -1 Abort | Building gone (also written at 0x571948 on the command result path). |  | `gm_ResolveEntityById` | `0x00571d56` |
-| 9 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && !store_valid` | Freed | The workshop has no usable store for its goods (object missing or of the wrong type), so the order ends at once and the record is freed directly. |  | `gm_ResolveEntityById` `he_FreeHandlungsEinheit` | `0x0057207a` |
+| 8 | 1 Producing | tick | `has_workers && !cmd_pending && !building_found` | -1 Abort | Building gone (also written at 0x571948 on the command result path). |  | `gm_FindById` | `0x00571d56` |
+| 9 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && !store_valid` | Freed | The workshop has no usable store for its goods (object missing or of the wrong type), so the order ends at once and the record is freed directly. |  | `gm_FindById` `he_FreeHandlungsEinheit` | `0x0057207a` |
 | 10 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && store_valid` | 1 Producing | One pass of the work cycle (child machine). |  | `gm_CalcElapsedWorkMinutes` `cm_SendProdObjekt` `cm_SendSellObjekt` `gm_AddTime` | `0x0057260d` |
 | 11 | 2 No workers | tick | `has_workers` | 1 Producing | Workers have returned to the order, so production continues. |  |  | `0x005726c1` |
 | 12 | 2 No workers | tick | `!has_workers && !building_found` | -1 Abort | The workshop building vanished while the order was idle, so the order is aborted. |  |  | `0x00572655` |
 | 13 | 2 No workers | tick | `!has_workers && building_found` | Freed | Rebinds every entity whose assigned action (+0x17c) is this record to the building with no action, updates the building smoke and frees the record. |  | `he_AssignActionSlot` `cm_RequestUpdateBuildingSmoke` `he_FreeHandlungsEinheit` | `0x005726ad` |
-| 14 | -1 Abort | tick |  | Freed | Updates the building smoke if the building exists, unbinds every entity assigned to this record, frees it. |  | `gm_ResolveEntityById` `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x0057272e` |
+| 14 | -1 Abort | tick |  | Freed | Updates the building smoke if the building exists, unbinds every entity assigned to this record, frees it. |  | `gm_FindById` `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x0057272e` |
 | 15 | -2 Cancelled | tick |  | Freed | Same cleanup as -1 (shared jump table target 0x5726d2). |  | `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x0057272e` |
 | 16 | 0 Start | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 17 | 1 Producing | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
@@ -98,8 +98,8 @@ stateDiagram-v2
 | `house_valid` | input | bool | 1 |  | The house index at +0x08 is not 0xffff. Checked before the switch on every call. |
 | `has_workers` | input | bool | 1 |  | f_14 (+0x14) > 0 or f_18 (+0x18) > 0. The output formula weighs them as f_14 * 1.3 + f_18; gm_CountBuildingWorkers refreshes them. |
 | `cmd_pending` | input | bool | 0 |  | State 1: +0xc4 is not -1 and cm_GetCommandStatus(+0xc4) == 0. |
-| `building_found` | input | bool | 1 |  | gm_ResolveEntityById finds the workshop building +0xbc. |
-| `store_valid` | input | bool | 1 |  | State 1: gm_ResolveEntityById finds the store object +0xc0 and its type is 0x2a or 0x116. |
+| `building_found` | input | bool | 1 |  | gm_FindById finds the workshop building +0xbc. |
+| `store_valid` | input | bool | 1 |  | State 1: gm_FindById finds the store object +0xc0 and its type is 0x2a or 0x116. |
 
 ## Sources
 

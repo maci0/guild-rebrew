@@ -107,7 +107,7 @@
       "doc": "No recipient or not a goods order.",
       "src": "am_ExecObjektKaufen:30",
       "calls": [
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_SearchTable67",
         "gm_LookupEntityRecordById"
       ]
@@ -125,7 +125,7 @@
       "src": "am_ExecObjektKaufen:39",
       "calls": [
         "gm_GetSeasonPrice",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ]
     },
     {
@@ -138,7 +138,7 @@
       ],
       "calls": [
         "gm_GetSeasonPrice",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_RequestMoveCredits",
         "cm_SendSellObjekt"
       ],

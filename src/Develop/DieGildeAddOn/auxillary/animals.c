@@ -29,7 +29,7 @@ typedef struct {
 	int n;
 } pickctx;
 
-int gm_GetSeason(char*);
+int gm_time_GetRealSeason(char*);
 void d3_SelectUniverse(int, int);
 unsigned short gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);
@@ -114,7 +114,7 @@ void anm_Update(void)
 	AMBIENT_ANIMAL_SLOT* animal_slot;
 
 	saved = d3_CurrentContextIndex;
-	season = gm_GetSeason(((char*) (&gm_ClockTimestampNow)));
+	season = gm_time_GetRealSeason(((char*) (&gm_ClockTimestampNow)));
 	d3_SelectUniverse(0, 1);
 	if (io_GameOptions.d3_GfxDetails == 0) {
 		lim = 0;

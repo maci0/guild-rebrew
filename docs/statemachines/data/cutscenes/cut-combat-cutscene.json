@@ -206,7 +206,7 @@
       "doc": "A cart is gone or empty, the building is gone or the aggressor has no fighter left.",
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_CalcEntityInventoryStats",
         "gm_StartFilteredEntitySearch"
       ]

@@ -56,7 +56,7 @@ stateDiagram-v2
 | 3 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
 | 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunBuildingDamageEvent:43` |
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The called-off event does no damage, but its record is never removed. The handler returns without freeing. |  |  | `he_RunBuildingDamageEvent:11` |
-| 6 | 0 Waiting for due time | tick | `candidates > 0` | Record freed | Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunBuildingDamageEvent:22` |
+| 6 | 0 Waiting for due time | tick | `candidates > 0` | Record freed | Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ChangeGebaeudeZustand` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunBuildingDamageEvent:22` |
 | 7 | 0 Waiting for due time | tick |  | Record freed | No category 6 building: nothing happens. |  | `he_FreeHandlungsEinheit` | `he_RunBuildingDamageEvent:43` |
 
 ## Events
@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `roll_drop` | input | bool | 0 |  | gm_RandomMod(2) != 0 in the create handler. |
 | `candidates` | input | int | 1 | 0..16 | Number of category 6 buildings of the house found (at most 16). |
-| `damaged` | output | bool | 0 |  | gm_AdjustGebaeudeCondition(building, -0x32) ran. |
+| `damaged` | output | bool | 0 |  | gm_ChangeGebaeudeZustand(building, -0x32) ran. |
 
 ## Sources
 

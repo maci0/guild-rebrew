@@ -101,7 +101,7 @@ stateDiagram-v2
 | 11 | Who owns it now? | automatic | `owner_gone` | Does it decay? | A service building of a vanished owner goes to the city without a sale. |  | `cm_SendSetGebBesitzer` | `0x005426b3` |
 | 12 | Who owns it now? | automatic | `city_slot` | Does it decay? | A building that belongs to the city is offered for sale at its value. | `sent_action = 0x1b` | `gm_CalculateGebaeudeValue` `cm_SendCopyEntityData` | `0x00542668` |
 | 13 | Who owns it now? | automatic |  | Does it decay? | The building stays with its owner. |  |  | `0x005427b5` |
-| 14 | Does it decay? | automatic | `wear_roll > 30 && can_wear` | Going through the buildings | The building loses 2 to 4 points of condition (the machine uses 2). | `condition_loss = 2` | `gm_AdjustGebaeudeCondition` | `0x005427f8` |
+| 14 | Does it decay? | automatic | `wear_roll > 30 && can_wear` | Going through the buildings | The building loses 2 to 4 points of condition (the machine uses 2). | `condition_loss = 2` | `gm_ChangeGebaeudeZustand` | `0x005427f8` |
 | 15 | Does it decay? | automatic |  | Going through the buildings | The building came through the year undamaged. |  |  | `0x00542801` |
 | 16 | Going through the buildings | scan-end |  | Going through the businesses | All buildings are maintained; next come the wages. |  | `gm_StartFilteredEntitySearch` | `0x00542862` |
 | 17 | Going through the businesses | business |  | Residence or own staff? | The next business is settled. |  |  | `0x005428b6` |

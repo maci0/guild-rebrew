@@ -99,16 +99,16 @@ MSVC6 may change caller codegen (e.g., keeping registers live across calls) when
 | Caller | Needs the body of | GOLDTL | GOLD |
 | --- | --- | --- | --- |
 | `gm_CalcActionCompletionTime` | `gm_AddTime` | 0x507540, 0x500bb0 | 0x504510, 0x4fe140 |
-| `gm_CalcActionCompletionTime` | `gm_GetElapsedMinutes` | 0x507540, 0x500d20 | 0x504510, 0x4fe280 |
-| `gm_CalcPersonBirthDate` | `gm_PackGameTime` | 0x509120, 0x500d60 | 0x5060d0, 0x4fe2c0 |
-| `gm_AllocObjekt` | `gm_ResolveEntityById` | 0x502fe0, 0x5015e0 | 0x500190, 0x4fea50 |
-| `gm_SubObjectNoKill` | `gm_ResolveEntityById` | 0x503930, 0x5015e0 | 0x500ae0, 0x4fea50 |
+| `gm_CalcActionCompletionTime` | `gm_time_DeltaTime` | 0x507540, 0x500d20 | 0x504510, 0x4fe280 |
+| `gm_CalcPersonBirthDate` | `gm_time_Real2Pseudo` | 0x509120, 0x500d60 | 0x5060d0, 0x4fe2c0 |
+| `gm_AllocObjekt` | `gm_FindById` | 0x502fe0, 0x5015e0 | 0x500190, 0x4fea50 |
+| `gm_SubObjectNoKill` | `gm_FindById` | 0x503930, 0x5015e0 | 0x500ae0, 0x4fea50 |
 | `gm_TransferDynastyEstate` | `gm_GetOppositeStatIndex` | 0x509620, 0x507d10 | 0x5064d0, 0x504ce0 |
 | `gm_TransferEntityBuildings` | `gm_FindNextFilteredEntity` | 0x5099e0, 0x503e80 | 0x506890, 0x501030 |
 | `gm_TransferEntityBuildings` | `gm_GetBuildingTypeCategory` | 0x5099e0, 0x504bd0 | 0x506890, 0x501d80 |
 | `gm_GetFreeStorageSlotCapacity` | `gm_GetStorageSlotCapacity` | 0x50e170, 0x50dfd0 | 0x50acf0, 0x50ab50 |
 | `d2_BuildDependencyDiagram` | `d2_CalculateDependencyDepth` | 0x50e830, 0x50e780 | 0x50b3a0, 0x50b2f0 |
-| `d2_UpdateDependencyDiagram` | `gm_GetElapsedMinutes` | 0x50ee80, 0x500d20 | 0x50b9f0, 0x4fe280 |
+| `gm_TechTreeSetStatus` | `gm_time_DeltaTime` | 0x50ee80, 0x500d20 | 0x50b9f0, 0x4fe280 |
 | `gm_GetHireWage` | `gm_MapBuildingCatToGuildSlot` | 0x5101e0, 0x507910 | 0x50cd40, 0x5048e0 |
 | `gm_CalcBuildingProductivity` | `gm_FindBuildingOwner` | 0x510260, 0x50dc90 | 0x50cdc0, 0x50a810 |
 
@@ -118,8 +118,17 @@ directly, up to 0x510550 and 0x50d0b0; no pair stands behind them.
 
 A body can also have to stay out of sight. The server function
 `gm_DaytimeMinutesBetween` has its 515 bytes only without the body of
-`sim_SetSyncParams` in `spiel.c` (506 with it), so that function stays at the
+`gm_SetTime` in `spiel.c` (506 with it), so that function stays at the
 end of `sim.c`.
+
+### Spiel startup declarations
+
+The client and server each define `gm_Open` and `gm_InitObjektHersteller` in
+`game/spiel.c`. The client include order in `main.c` and `spiel.c` keeps the
+early declaration under `gm_InitGameData`. The client manufacturer declaration
+uses `init_BuildObjectProducerTables` in the early slot and
+`gm_InitObjektHersteller` in the late slot. These slots preserve MSVC 6 object
+layout. The atlas qualifies the server references where the names overlap.
 
 ### Functions with two bodies
 

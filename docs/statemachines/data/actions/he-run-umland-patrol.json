@@ -250,7 +250,7 @@
       "guard": "!hold && patrol_over",
       "calls": [
         "gm_AddTime",
-        "gm_CompareGameTime",
+        "gm_VergleicheDatum",
         "cm_SendSetHE"
       ],
       "doc": "The duty period is over without incident and the patrol turns for home. Due = now + 2 minutes, cm_SendSetHE(5).",

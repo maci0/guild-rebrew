@@ -50,10 +50,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Start | tick |  | 1 Extending | The first scheduler call only arms the action; building work starts on the next call. |  |  | `he_RunLagerErweitern:14` |
 | 1 | 1 Extending | tick | `!due` | 1 Extending | Next update time not reached. |  |  | `he_RunLagerErweitern:26` |
-| 2 | 1 Extending | tick | `due && !lager_found` | Freed | Reports "he_RunLagerErweitern():Wrong LagerID..." and frees the action. |  | `gm_ResolveEntityById` `err_Inform` `he_FreeHandlungsEinheit` | `he_RunLagerErweitern:89` |
+| 2 | 1 Extending | tick | `due && !lager_found` | Freed | Reports "he_RunLagerErweitern():Wrong LagerID..." and frees the action. |  | `gm_FindById` `err_Inform` `he_FreeHandlungsEinheit` | `he_RunLagerErweitern:89` |
 | 3 | 1 Extending | tick | `due && lager_found && steps_left > 1` | 1 Extending | The warehouse grows by one capacity unit and the extension continues. The next unit follows 15 minutes after the current game time: gm_AddTime(t, 0, 0xf, 0). | `steps_left--`<br>`units_added++` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunLagerErweitern:83` |
-| 4 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && building_found` | Freed | Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action. | `steps_left--`<br>`units_added++`<br>`message_id = owner_flag ? 0x60b : 0x606` | `gm_ResolveEntityById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunLagerErweitern:41` |
-| 5 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && !building_found` | Freed | Last unit, building not found: frees the action without a message. | `steps_left--`<br>`units_added++` | `gm_ResolveEntityById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `he_FreeHandlungsEinheit` | `he_RunLagerErweitern:94` |
+| 4 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && building_found` | Freed | Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action. | `steps_left--`<br>`units_added++`<br>`message_id = owner_flag ? 0x60b : 0x606` | `gm_FindById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunLagerErweitern:41` |
+| 5 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && !building_found` | Freed | Last unit, building not found: frees the action without a message. | `steps_left--`<br>`units_added++` | `gm_FindById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `he_FreeHandlungsEinheit` | `he_RunLagerErweitern:94` |
 | 6 | -1 / -2 Cancelled | tick |  | Freed | A cancelled extension is dropped without a message and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunLagerErweitern:21` |
 | 7 | 0 Start | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunLagerErweitern:19` |
 | 8 | 1 Extending | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunLagerErweitern:19` |
@@ -69,8 +69,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `due` | input | bool | 0 |  | gm_CompareGameTime(action+0x52, gm_GameTime) < 0: the next update time has passed. |
-| `lager_found` | input | bool | 1 |  | gm_ResolveEntityById found the warehouse object named by +0xac. |
+| `due` | input | bool | 0 |  | gm_VergleicheDatum(action+0x52, gm_GameTime) < 0: the next update time has passed. |
+| `lager_found` | input | bool | 1 |  | gm_FindById found the warehouse object named by +0xac. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) found the building. Only read when the counter reaches 0. |
 | `owner_flag` | input | bool | 0 |  | The building owner exists and bit 0 of its +0x1b4 byte is set. Selects message 0x60b instead of 0x606 (see character-script-flag). |
 | `steps_left` | internal | int | 3 | 0.. | f_b0 (+0xb0): remaining capacity units. The code that creates the action sets the start value; 3 is a simulator default. |

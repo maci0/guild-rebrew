@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-terrain-season-textures.json`](../../data/engi
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md)
 
-The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.
+The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_time_GetRealSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-terrain-season-textures)
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_floor` | input | bool | 1 |  | d3_CurrentFloor is set. |
-| `season` | input | int | 1 | 0 = spring (_FRUEHLING), 1 = summer (no suffix), 2 = autumn (_HERBST), 3 = winter (_SNOW) | gm_GetSeason(gm_GameTime). |
+| `season` | input | int | 1 | 0 = spring (_FRUEHLING), 1 = summer (no suffix), 2 = autumn (_HERBST), 3 = winter (_SNOW) | gm_time_GetRealSeason(gm_GameTime). |
 
 ## Sources
 

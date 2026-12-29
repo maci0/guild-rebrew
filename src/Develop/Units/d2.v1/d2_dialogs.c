@@ -8172,7 +8172,7 @@ typedef struct {
 } Loc;
 
 int d2_MeasureTextWidth(char*, int);
-void gm_PackGameTime(int*, char*);
+void gm_time_Real2Pseudo(int*, char*);
 
 /* ADDRESS: GOLD 0x005c7ac0 */
 /* ADDRESS: GOLDTL 0x005d3d90 */
@@ -8254,7 +8254,7 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 	loc.src[1] = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
 	loc.src[2] = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 	*(short*) ((char*) loc.src + 0xc) = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
-	gm_PackGameTime(loc.src, loc.out);
+	gm_time_Real2Pseudo(loc.src, loc.out);
 	if (loc.out[1] == 1) {
 		io_sprintf(loc.buf, (int) "%i", *(short*) (loc.out + 2));
 		d = d2_MeasureTextWidth(loc.buf, 0x55);
@@ -8262,7 +8262,7 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].width) = d;
 	}
 	loc.src[0]--;
-	gm_PackGameTime(loc.src, loc.out);
+	gm_time_Real2Pseudo(loc.src, loc.out);
 	for (i = 0xf; i > 0; i--) {
 		n = step * i + 0x2d;
 		d2_Line(n, h - 0x13, n, h - 0x10, 0x10, 0x10, 0x10);
@@ -8274,7 +8274,7 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 			d2_Line(n, h - 0x13, n, h - 0xd, 0x10, 0x10, 0x10);
 		}
 		loc.src[0]--;
-		gm_PackGameTime(loc.src, loc.out);
+		gm_time_Real2Pseudo(loc.src, loc.out);
 	}
 	if (loc.out[1] == 1) {
 		io_sprintf(loc.buf, (int) "%i", *(short*) (loc.out + 2));
@@ -11745,7 +11745,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 				 amt_SelectBuilding)(e, 2, f, 0.0f, 100.0f, &found) == 0) {
 			return;
 		}
-		gm_ResolveEntityById((void**) &ent, 0, 0, found);
+		gm_FindById((void**) &ent, 0, 0, found);
 		best =
 			&((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((BUILDING_RECORD*) ent)->slot_index.u16];
 		v = gm_CalcPersonWealth(best->entity_index);
@@ -11807,7 +11807,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 				 amt_SelectBuilding)(e, 2, f, 0.0f, 100.0f, &found) == 0) {
 			return;
 		}
-		gm_ResolveEntityById((void**) &ent, 0, 0, found);
+		gm_FindById((void**) &ent, 0, 0, found);
 		best =
 			&((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((BUILDING_RECORD*) ent)->slot_index.u16];
 		delta = (ent[0x5c] - gm_RandomMod(0x10) - 10);
@@ -11903,7 +11903,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		}
 		v = gm_RandomMod(5) + 3;
 		score = ((float) v * bv * 0.01f);
-		gm_ResolveEntityById((void**) &ent, 0, 0, id);
+		gm_FindById((void**) &ent, 0, 0, id);
 		cm_RequestTransferCurrencyNoKill(best->entity_id, -1, gm_ActiveTownIndex, score);
 		io_sprintf(t1, 0x1dff, best->entity_index, ent, best->entity_index, score);
 		strcat(msg, t1);

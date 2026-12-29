@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `due` | input | bool | 0 |  | gm_CompareGameTime(+0x52, gm_GameTime) < 0. |
+| `due` | input | bool | 0 |  | gm_VergleicheDatum(+0x52, gm_GameTime) < 0. |
 | `building_found` | input | bool | 1 |  | The Gebaeude at +0x10 resolves. |
 | `cmd_done` | input | bool | 0 |  | cm_GetCommandStatus(+0xb4) is nonzero. |
 | `cmd_result` | input | bool | 1 |  | cm_GetCommandResult(+0xb4) is not null. |

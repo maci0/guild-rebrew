@@ -202,7 +202,7 @@
     "functions": ["he_StartAction0x93"],
     "verdict": "part-of",
     "machine": "action-0x93-friedhof-worker-cycle",
-    "reason": "Create handler of kind 0x93, called once by he_AllocHandlungsEinheit. due = now aligned with sim_SetSyncParams(6,0,0), copied to +0x60. action_state stays 0."
+    "reason": "Create handler of kind 0x93, called once by he_AllocHandlungsEinheit. due = now aligned with gm_SetTime(6,0,0), copied to +0x60. action_state stays 0."
   },
   {
     "functions": ["he_StartAction0x9a"],
@@ -462,7 +462,7 @@
     "functions": ["he_StartMarktSupervisor"],
     "verdict": "part-of",
     "machine": "action-markt-supervisor",
-    "reason": "Create handler of kind 0x3b, called once by he_AllocHandlungsEinheit. due = now aligned with sim_SetSyncParams(5,0,0), copied to +0x60, then + gm_AddTime(1,0,0). action_state stays 0."
+    "reason": "Create handler of kind 0x3b, called once by he_AllocHandlungsEinheit. due = now aligned with gm_SetTime(5,0,0), copied to +0x60, then + gm_AddTime(1,0,0). action_state stays 0."
   },
   {
     "functions": ["he_StartMeisterpruefung"],

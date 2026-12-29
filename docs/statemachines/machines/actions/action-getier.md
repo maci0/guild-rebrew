@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `due` | input | bool | 0 |  | gm_CompareGameTime(+0x52, gm_GameTime) < 0: the delay has passed. |
+| `due` | input | bool | 0 |  | gm_VergleicheDatum(+0x52, gm_GameTime) < 0: the delay has passed. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) finds the building. |
 | `storage_found` | input | bool | 1 |  | gm_ff_Objekt(object list, 2, 6, 0, 0x2a) finds the target object. |
 | `notify` | input | bool | 1 |  | The house slot has state 6 or 7 and the building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). |

@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById(f_b0) finds the building."
+      "doc": "gm_FindById(f_b0) finds the building."
     },
     {
       "name": "credited",
@@ -142,7 +142,7 @@
       "event": "step",
       "guard": "!building_ok",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "doc": "The workers' building no longer exists, so the search ends without goods. action_state = -1, handled on the next call.",
       "src": "he_RunVorkommenSuchen:22"
@@ -155,7 +155,7 @@
         "credited = 1"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_RandomMod",
         "cm_SendSellObjekt",
         "io_sprintf",

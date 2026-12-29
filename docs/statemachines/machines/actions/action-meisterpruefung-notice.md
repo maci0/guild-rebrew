@@ -79,7 +79,7 @@ stateDiagram-v2
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 enters the building, 1 closes the popup. |
-| `due` | input | bool | 1 |  | gm_CompareGameTime(gm_GameTime, action+0x52) >= 0. he_InitMeisterpruefungNotice sets +0x52 to the creation time. |
+| `due` | input | bool | 1 |  | gm_VergleicheDatum(gm_GameTime, action+0x52) >= 0. he_InitMeisterpruefungNotice sets +0x52 to the creation time. |
 | `in_building` | input | bool | 1 |  | The character's current_building pointer is nonzero when accept is pressed. |
 | `entered` | output | bool | 0 |  | d2_EnterBuildingObjekt was called. |
 

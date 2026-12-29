@@ -1001,7 +1001,6 @@ Game functions cited as the source of a machine.
 | `d2_Open` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `d2_OpenAngriffDialog` | [Angriff (attack) order dialog from the city map](machines/ui/ui-d2-taschendiebstahl-order-dialog.md) | source | EXACT |
 | `d2_OpenBlutracheDialog` | [Betteln (begging tour) order dialog, action 0xa1](machines/ui/ui-d2-blutrache-order-dialog.md) | source | EXACT |
-| `d2_OpenDependencyDiagram` | [Dependency diagram open](machines/ui/ui-d2-dependency-diagram-open.md) | source | EXACT |
 | `d2_OpenDunkleEcke` | [Dunkle Ecke (dark corner) entry](machines/ui/ui-d2-dunkle-ecke-open.md) | source | EXACT |
 | `d2_OpenEntityStatusPopup` | [Entity status popup slot](machines/ui/ui-d2-entity-status-popup-open.md) | source | EXACT |
 | `d2_OpenEntityStatusPopup` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
@@ -1407,8 +1406,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateCombatUnitHud` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | EXACT |
 | `d2_UpdateDealSummaryLog` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | EXACT |
 | `d2_UpdateDealSummaryLog` | [Hit result log box](machines/ui/ui-d2-deal-summary-log.md) | source | EXACT |
-| `d2_UpdateDependencyDiagram` | [Books and lists](machines/ui/map-ui-books.md) | native | EXACT |
-| `d2_UpdateDependencyDiagram` | [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md) | native | EXACT |
 | `d2_UpdateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | EXACT |
 | `d2_UpdateHoverSlotDialogs` | [Action popup focus](machines/ui/ui-d2-action-popup-focus.md) | source | RELOC |
 | `d2_UpdateHudVisibility` | [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md) | source | EXACT |
@@ -1962,9 +1959,7 @@ Game functions cited as the source of a machine.
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
-| `gm_CleanupAllEntities` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
-| `gm_CleanupObjectEntities` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
-| `gm_CleanupObjectEntities` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
+| `gm_Close` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
 | `gm_CollectCardGameAnte` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
 | `gm_ComputeCannonShot` | [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) | source | EXACT |
 | `gm_ComputeCannonShot` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | EXACT |
@@ -2003,7 +1998,6 @@ Game functions cited as the source of a machine.
 | `gm_GenerateLoanOffers` | [Money lender offer cache](machines/game-rules/bank-loan-offer-cache.md) | source | EXACT |
 | `gm_GetEntitySkill` | [Entity defect levels](machines/game-rules/entity-defect-flags.md) | source | EXACT |
 | `gm_GetEntityTableEntry` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
-| `gm_GetSeason` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `gm_HandleAbbitte` | [Abbitte action](machines/game-rules/abbitte-action.md) | source | EXACT |
 | `gm_HandleAllianceCommand` | [Alliance command dispatch](machines/game-rules/alliance-command-dispatch.md) | source | EXACT |
 | `gm_HandleAllianceCommand` | [Game rules overview](machines/game-rules/game-rules-overview.md) | source | EXACT |
@@ -2045,6 +2039,10 @@ Game functions cited as the source of a machine.
 | `gm_InitDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
 | `gm_InitObjektHersteller` | [gm_Open load sequence](machines/game-core/gm-open-load-sequence.md) | source | EXACT |
 | `gm_InitWeatherWave` | [Daily weather roll](machines/game-rules/weather-day.md) | source | EXACT |
+| `gm_KillAllGebaeude` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
+| `gm_KillAllGebaeude` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
+| `gm_KillAllObjekte` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
+| `gm_KillAllObjekte` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | source | EXACT |
@@ -2059,19 +2057,20 @@ Game functions cited as the source of a machine.
 | `gm_NextCyclicShuffledIndex` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | EXACT |
 | `gm_NextQueryItemMatch` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | UNKNOWN |
 | `gm_NextRandMod` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | EXACT |
+| `gm_ObjectsAvailable` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | native | EXACT |
+| `gm_ObjectsAvailable` | [Foreign town goods availability](machines/game-rules/market-foreign-slot.md) | native | EXACT |
+| `gm_ObjectsAvailable` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | native | EXACT |
 | `gm_ObjectsAvailble` | [Market availability refresh (gm_ObjectsAvailble)](machines/game-core/gm-market-availability-refresh.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [Market availability refresh (gm_ObjectsAvailble)](machines/game-core/gm-market-availability-refresh.md) | source | EXACT |
 | `gm_ObjectsAvailble` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
 | `gm_Open` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
 | `gm_Open` | [gm_Open load sequence](machines/game-core/gm-open-load-sequence.md) | source | EXACT |
 | `gm_Open` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
-| `gm_PackGameTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
+| `gm_OpenTechTree` | [Dependency diagram open](machines/ui/ui-d2-dependency-diagram-open.md) | source | EXACT |
 | `gm_PrivilegeHandlers` | [Privileg handler dispatch](machines/game-rules/privilege-dispatch.md) | native | UNKNOWN |
 | `gm_RemoveLinkedNodeById` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_RemoveObjectByType` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_ReplaceCardSlot` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
-| `gm_ResetAllEntities` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
-| `gm_ResetAllEntities` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_ResetCardGameRound` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_ResetCardGameRound` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
 | `gm_ResetHistoricalCursors` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
@@ -2089,6 +2088,7 @@ Game functions cited as the source of a machine.
 | `gm_SearchStruct` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_SendPlayerMorningEvents` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `gm_SetBuildingWorkerLimits` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
+| `gm_SetTime` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_SettleCardGameRound` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
 | `gm_SetupEntityQuery` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
@@ -2105,6 +2105,10 @@ Game functions cited as the source of a machine.
 | `gm_StepCityPopulation` | [City population drift](machines/game-rules/city-population.md) | source | EXACT |
 | `gm_SubObjectNoKill` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_SubObjekt` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
+| `gm_TechTreeSetStatus` | [Books and lists](machines/ui/map-ui-books.md) | native | EXACT |
+| `gm_TechTreeSetStatus` | [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md) | native | EXACT |
+| `gm_time_GetRealSeason` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
+| `gm_time_Real2Pseudo` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `gm_TransferDynastyEstate` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
 | `gm_TransferEntityBuildings` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
 | `gm_TryRecordCrime` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | EXACT |
@@ -2124,9 +2128,6 @@ Game functions cited as the source of a machine.
 | `gm_UpdateEconomyStats` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
 | `gm_UpdateEntityPregnancy` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `gm_UpdateEntityPregnancy` | [Pregnancy and birth](machines/game-rules/pregnancy-cycle.md) | source | EXACT |
-| `gm_UpdateMarketStockSlots` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | native | EXACT |
-| `gm_UpdateMarketStockSlots` | [Foreign town goods availability](machines/game-rules/market-foreign-slot.md) | native | EXACT |
-| `gm_UpdateMarketStockSlots` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | native | EXACT |
 | `gm_UpdateTownSeasonPrices` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | native | EXACT |
 | `gm_UpdateWeatherAndSky` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | EXACT |
 | `gm_UpdateWeatherAndSky` | [Daily weather roll](machines/game-rules/weather-day.md) | source | EXACT |
@@ -3310,7 +3311,6 @@ Game functions cited as the source of a machine.
 | `sim_NextServiceBuilding` | [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) | source | UNKNOWN |
 | `sim_Religion` | [Faith law tick](machines/game-rules/faith-law-tick.md) | source | EXACT |
 | `sim_SetResidence` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
-| `sim_SetSyncParams` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |
 | `sim_UpdateHealth` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | EXACT |
 | `sim_UpdateHealth` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | EXACT |
 | `sim_UpdateHealth` | [Round change update](machines/game-rules/round-update.md) | native | EXACT |

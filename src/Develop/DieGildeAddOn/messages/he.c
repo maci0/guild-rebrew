@@ -474,7 +474,7 @@ struct msg_he_RestartAction0xa6 {
 void d2_NoOp(void);
 #endif
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
-int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
+int gm_VergleicheDatum(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 int d2_LoadForm(D2_COORD, D2_COORD, int);
 void d2_CenterForm(int, int);
@@ -865,7 +865,7 @@ unsigned int d2_EvictOldestActionPopupSlot(void)
 	foundi = -1;
 	for (i = 0, r = d2_ActionPopupSlots; (int) r < (int) (d2_ActionPopupSlots + 16); r++, i++) {
 		if (r->p != 0 && r->h != -1) {
-			if (gm_CompareGameTime((pos14_7f4c00*) (r->p + 0x44), &pos) < 0) {
+			if (gm_VergleicheDatum((pos14_7f4c00*) (r->p + 0x44), &pos) < 0) {
 				p = r->p;
 				foundi = i;
 				pos = *(pos14_7f4c00*) (p + 0x44);
@@ -2086,7 +2086,7 @@ void he_Update(void)
 	for (i = 0; i <= he_LastEventSlot && i < 1024; i++) {
 		if (he_State.he_ActionSlots[i].kind != 0 && (he_State.he_ActionSlots[i].flags & 0x18) == 0) {
 			he_CheckForNewGfxInfo(&he_State.he_ActionSlots[i]);
-			if (gm_CompareGameTime(
+			if (gm_VergleicheDatum(
 					(pos14_7f4c00*) &gm_ClockTimestampNow,
 					(pos14_7f4c00*) he_State.he_ActionSlots[i].due_time
 				) > 0 &&

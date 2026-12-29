@@ -214,7 +214,7 @@
       "to": "fade-out",
       "guard": "cut_ready && !summary_shown",
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_QuerySeason",
         "ahm_DealPlayerPrototypes",
         "d2_StartScreenFade"
@@ -226,7 +226,7 @@
       "from": "prepare",
       "to": "sync-a",
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_QuerySeason",
         "ahm_DealPlayerPrototypes"
       ],

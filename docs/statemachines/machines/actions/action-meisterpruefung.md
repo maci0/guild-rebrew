@@ -77,7 +77,7 @@ stateDiagram-v2
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 renews the lease, 1 gives the plot back. |
-| `deadline_passed` | input | bool | 0 |  | gm_CompareGameTime(gm_GameTime, action+0x52) > 0. |
+| `deadline_passed` | input | bool | 0 |  | gm_VergleicheDatum(gm_GameTime, action+0x52) > 0. |
 | `result` | output | int | 0 | 0 = none, 1 = renewed (he_ApplyAction0x92Favor), 2 = ended (he_RemoveAction0x92Favor) | What happened to the lease before the record was freed. |
 
 ## Sources

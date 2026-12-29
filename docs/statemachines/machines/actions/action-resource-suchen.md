@@ -54,8 +54,8 @@ stateDiagram-v2
 | 0 | Created | start |  | 0 Start | The workers are sent to search and return in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52. |  | `gm_RandomMod` `gm_AddTime` | `he_AllocNeueVorkommenSuchen:5` |
 | 1 | 0 Start | tick |  | 1 Searching | The first scheduler call does no work; the search only starts counting from the second call. |  |  | `he_RunResourceSuchen:17` |
 | 2 | 1 Searching | tick | `!has_workers` | Freed | Both worker counts are 0: frees the record at once without releasing slots. |  | `he_FreeHandlungsEinheit` | `he_RunResourceSuchen:105` |
-| 3 | 1 Searching | tick | `has_workers && !due` | 1 Searching | The workers are still searching. The due time is not reached. |  | `gm_CompareGameTime` | `he_RunResourceSuchen:21` |
-| 4 | 1 Searching | tick | `has_workers && due && !building_found` | -1 / -2 Aborted | Building id at +0xac no longer resolves. |  | `gm_ResolveEntityById` | `he_RunResourceSuchen:26` |
+| 3 | 1 Searching | tick | `has_workers && !due` | 1 Searching | The workers are still searching. The due time is not reached. |  | `gm_VergleicheDatum` | `he_RunResourceSuchen:21` |
+| 4 | 1 Searching | tick | `has_workers && due && !building_found` | -1 / -2 Aborted | Building id at +0xac no longer resolves. |  | `gm_FindById` | `he_RunResourceSuchen:26` |
 | 5 | 1 Searching | tick | `has_workers && due && building_found && item_found` | Freed | Sells one unit of the found item out of the storage, sells 3 of every collected trade item whose ingredients are all present with at least 2 units, then credits (rand(v*30) + v*30) * (f_14 + f_18) units of the found item (v = prototype value_036) to the object at +0xb4 and shows text 0x1bb8. | `found_message = 1`<br>`slots_released = 1` | `gm_ff_Objekt` `gm_fn_Objekt` `cm_SendSellObjekt` `gm_CollectTradeItemsByKind` `gm_RandomMod` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunResourceSuchen:38` |
 | 6 | 1 Searching | tick | `has_workers && due && building_found && !item_found` | Freed | Nothing to find: releases the slots and frees the record without a message. | `slots_released = 1` | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunResourceSuchen:95` |
 | 7 | -1 / -2 Aborted | tick |  | Freed | The search was broken off and the workers are free. The action slot of every entity that points at this record is cleared, then the record is freed. | `slots_released = 1` | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunResourceSuchen:108` |
@@ -75,8 +75,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_workers` | input | bool | 1 |  | f_14 (+0x14) or f_18 (+0x18) is nonzero. Their sum multiplies the amount. |
-| `due` | input | bool | 0 |  | gm_CompareGameTime(obj+0x52, gm_GameTime) < 0: the due time has passed. |
-| `building_found` | input | bool | 1 |  | gm_ResolveEntityById resolved the building id at +0xac. |
+| `due` | input | bool | 0 |  | gm_VergleicheDatum(obj+0x52, gm_GameTime) < 0: the due time has passed. |
+| `building_found` | input | bool | 1 |  | gm_FindById resolved the building id at +0xac. |
 | `item_found` | input | bool | 1 |  | The storage object at +0xb0 holds a child item of kind 0x17 with quantity 1. |
 | `found_message` | output | bool | 0 |  | Text 0x1bb8 was shown to the building owner (he_MessageBoxQuickjump, icon 0x5f1, voice _NACHRICHTEN_HS_08). |
 | `slots_released` | output | bool | 0 |  | he_AssignActionSlot was called for every entity slot whose +0x17c points at this record. |

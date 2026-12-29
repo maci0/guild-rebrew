@@ -63980,7 +63980,7 @@
   {
     "va": 5246032,
     "size": 41,
-    "name": "fcn.00500c50",
+    "name": "gm_SetTime",
     "extent_history": [
       {
         "old_size": 41,
@@ -64022,7 +64022,7 @@
   {
     "va": 5246128,
     "size": 111,
-    "name": "fcn.00500cb0",
+    "name": "gm_VergleicheDatum",
     "extent_history": [
       {
         "old_size": 112,
@@ -64036,7 +64036,7 @@
   {
     "va": 5246240,
     "size": 58,
-    "name": "fcn.00500d20",
+    "name": "gm_time_DeltaTime",
     "extent_history": [
       {
         "old_size": 58,
@@ -64057,7 +64057,7 @@
   {
     "va": 5246304,
     "size": 66,
-    "name": "fcn.00500d60",
+    "name": "gm_time_Real2Pseudo",
     "extent_history": [
       {
         "old_size": 66,
@@ -64099,7 +64099,7 @@
   {
     "va": 5246432,
     "size": 29,
-    "name": "fcn.00500de0",
+    "name": "gm_time_GetNextEvent",
     "extent_history": [
       {
         "old_size": 29,
@@ -64120,7 +64120,7 @@
   {
     "va": 5246464,
     "size": 23,
-    "name": "fcn.00500e00",
+    "name": "gm_time_GetSeason",
     "extent_history": [
       {
         "old_size": 23,
@@ -64141,7 +64141,7 @@
   {
     "va": 5246496,
     "size": 19,
-    "name": "fcn.00500e20",
+    "name": "gm_time_GetRealSeason",
     "extent_history": [
       {
         "old_size": 19,
@@ -64162,7 +64162,7 @@
   {
     "va": 5246528,
     "size": 508,
-    "name": "fcn.00500e40",
+    "name": "gm_InitObjektHersteller",
     "extent_history": [
       {
         "old_size": 508,
@@ -64183,7 +64183,7 @@
   {
     "va": 5247040,
     "size": 623,
-    "name": "fcn.00501040",
+    "name": "gm_Open",
     "extent_history": [
       {
         "old_size": 624,
@@ -64197,7 +64197,7 @@
   {
     "va": 5247664,
     "size": 57,
-    "name": "fcn.005012b0",
+    "name": "gm_KillAllGebaeude",
     "extent_history": [
       {
         "old_size": 57,
@@ -64218,7 +64218,7 @@
   {
     "va": 5247728,
     "size": 194,
-    "name": "fcn.005012f0",
+    "name": "gm_KillAllObjekte",
     "extent_history": [
       {
         "old_size": 194,
@@ -64253,7 +64253,7 @@
   {
     "va": 5248144,
     "size": 58,
-    "name": "fcn.00501490",
+    "name": "gm_GetObjektByName",
     "extent_history": [
       {
         "old_size": 64,
@@ -64281,7 +64281,7 @@
   {
     "va": 5248272,
     "size": 55,
-    "name": "fcn.00501510",
+    "name": "gm_FindObjektById",
     "extent_history": [
       {
         "old_size": 64,
@@ -64295,7 +64295,7 @@
   {
     "va": 5248336,
     "size": 135,
-    "name": "fcn.00501550",
+    "name": "gm_Close",
     "extent_history": [
       {
         "old_size": 135,
@@ -64316,7 +64316,7 @@
   {
     "va": 5248480,
     "size": 211,
-    "name": "fcn.005015e0",
+    "name": "gm_FindById",
     "extent_history": [
       {
         "old_size": 224,
@@ -64372,7 +64372,7 @@
   {
     "va": 5248928,
     "size": 1407,
-    "name": "fcn.005017a0",
+    "name": "gm_ObjectsAvailable",
     "extent_history": [
       {
         "old_size": 1408,
@@ -64876,7 +64876,7 @@
   {
     "va": 5258832,
     "size": 41,
-    "name": "fcn.00503e50",
+    "name": "gm_GetKontor",
     "extent_history": [
       {
         "old_size": 41,
@@ -65336,7 +65336,7 @@
   {
     "va": 5266976,
     "size": 465,
-    "name": "fcn.00505e20",
+    "name": "gm_GebaeudeKaufen",
     "extent_history": [
       {
         "old_size": 465,
@@ -65855,7 +65855,7 @@
   {
     "va": 5274128,
     "size": 157,
-    "name": "fcn.00507a10",
+    "name": "gm_GetORGAKasseByGebaeude",
     "extent_history": [
       {
         "old_size": 160,
@@ -67804,7 +67804,7 @@
   {
     "va": 5303936,
     "size": 2251,
-    "name": "fcn.0050ee80",
+    "name": "gm_TechTreeSetStatus",
     "extent_history": [
       {
         "old_size": 2256,
@@ -67853,7 +67853,7 @@
   {
     "va": 5306240,
     "size": 381,
-    "name": "fcn.0050f780",
+    "name": "gm_OpenTechTree",
     "extent_history": [
       {
         "old_size": 384,
@@ -67982,7 +67982,7 @@
   {
     "va": 5308272,
     "size": 377,
-    "name": "fcn.0050ff70",
+    "name": "gm_ChangeGebaeudeZustand",
     "extent_history": [
       {
         "old_size": 377,

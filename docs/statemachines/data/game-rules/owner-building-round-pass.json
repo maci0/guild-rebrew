@@ -449,7 +449,7 @@
         "condition_loss = 2"
       ],
       "calls": [
-        "gm_AdjustGebaeudeCondition"
+        "gm_ChangeGebaeudeZustand"
       ],
       "doc": "The building loses 2 to 4 points of condition (the machine uses 2).",
       "src": "0x005427f8"

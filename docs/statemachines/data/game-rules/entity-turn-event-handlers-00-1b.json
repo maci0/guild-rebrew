@@ -915,7 +915,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit and is declined with code 0x400. It only happens when amt_SelectBuilding finds another person, whom the message names, and gm_ResolveEntityById resolves it.",
+      "doc": "The event does not fit and is declined with code 0x400. It only happens when amt_SelectBuilding finds another person, whom the message names, and gm_FindById resolves it.",
       "src": "rndm_ExLieder:22"
     },
     {

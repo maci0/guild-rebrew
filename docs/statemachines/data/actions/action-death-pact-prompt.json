@@ -88,7 +88,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0x52) > 0: the deadline set by the create handler has passed (6 hours after creation, or 12:00 of the next day when created at hour 23)."
+      "doc": "gm_VergleicheDatum(gm_GameTime, +0x52) > 0: the deadline set by the create handler has passed (6 hours after creation, or 12:00 of the next day when created at hour 23)."
     },
     {
       "name": "prompt_active",

@@ -83,7 +83,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(now, +0x52) > 0."
+      "doc": "gm_VergleicheDatum(now, +0x52) > 0."
     },
     {
       "name": "prompt_active",
@@ -282,7 +282,7 @@
       "guard": "f_cut && !cut_due",
       "calls": [
         "cut_FindCutsceneById",
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "src": "0x0055f956",
       "doc": "A cutscene invitation whose cutscene has not started yet. Only the buttons are checked."
@@ -294,7 +294,7 @@
       "guard": "f_cut && cut_flag80",
       "calls": [
         "cut_FindCutsceneById",
-        "gm_CompareGameTime",
+        "gm_VergleicheDatum",
         "he_CloseForm",
         "he_FreeHandlungsEinheit"
       ],
@@ -308,7 +308,7 @@
       "guard": "f_cut",
       "calls": [
         "cut_FindCutsceneById",
-        "gm_CompareGameTime",
+        "gm_VergleicheDatum",
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant"
       ],
@@ -324,7 +324,7 @@
         "result = 3"
       ],
       "calls": [
-        "gm_CompareGameTime",
+        "gm_VergleicheDatum",
         "he_CloseForm",
         "he_FreeHandlungsEinheit"
       ],

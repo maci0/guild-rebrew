@@ -96,7 +96,7 @@ stateDiagram-v2
 | `parties_ok` | input | bool | 1 |  | The records of the denigrated, the denigrator and the decider all resolve. |
 | `decider_human` | input | bool | 1 |  | entity_state of the decider is 6 or 7. |
 | `popup_ok` | input | bool | 1 |  | he_OpenForm filled the slot pointer at +0x74. |
-| `deadline_passed` | input | bool | 0 |  | gm_CompareGameTime(now, due at +0x52) > 0. |
+| `deadline_passed` | input | bool | 0 |  | gm_VergleicheDatum(now, due at +0x52) > 0. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the id of this popup. |
 | `button` | input | int | -1 | 1 = does not believe the denigrator, 2 = believes the denigrator, -1 = none yet | d2_DialogButtonAction. |
 | `roll_wins` | input | bool | 0 |  | gm_RandomFloat01() + gm_CalcSkillDuelScore(attacker, defender, 4) >= 1.0. |

@@ -189,7 +189,7 @@ int d2_ActiveCannonUiState[8];
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern Set_ls_LoadRenderSlots gm_CannonTowerSlotStates[8];
 void d3_SelectUniverse(int, int);
-int gm_GetElapsedMinutes(char*, char*);
+int gm_time_DeltaTime(char*, char*);
 int d3_StepBallisticProjectile(Sefde0Entry*);
 int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj);
 char* d3_CreateObject(int, float*, float*, char*);
@@ -690,7 +690,7 @@ void d3_UpdateCannonProjectiles(void)
 	int runs;
 	float step;
 
-	elapsed = gm_GetElapsedMinutes((char*) &gm_CannonLastUpdateTime, (char*) &gm_ClockTimestampNow);
+	elapsed = gm_time_DeltaTime((char*) &gm_CannonLastUpdateTime, (char*) &gm_ClockTimestampNow);
 	if (elapsed < 0) {
 		elapsed = 0;
 	}
@@ -1001,7 +1001,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 			if (out.slot[i].id == -1) {
 				continue;
 			}
-			gm_ResolveEntityById((void**) &ent, 0, 0, out.slot[i].id);
+			gm_FindById((void**) &ent, 0, 0, out.slot[i].id);
 			p = ent;
 			if (p == 0) {
 				continue;
@@ -1273,7 +1273,7 @@ void gm_PruneInvalidEntitySlots(void)
 
 	for (i = 0; i < 8; i++) {
 		if (((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id != -1) {
-			gm_ResolveEntityById((void**) (&r), 0, 0, ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id);
+			gm_FindById((void**) (&r), 0, 0, ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id);
 			if ((r == 0 && ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].flags == 0) ||
 				(((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*r].category != 0x1e &&
 				 ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].flags == 0)) {

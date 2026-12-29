@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById resolves the building id at +0xb0."
+      "doc": "gm_FindById resolves the building id at +0xb0."
     },
     {
       "name": "cmd_done",
@@ -101,7 +101,7 @@
         "aborted = 1"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "Building gone: free. The function does not return here; see notes.",

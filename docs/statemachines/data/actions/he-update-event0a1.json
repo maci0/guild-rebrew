@@ -177,7 +177,7 @@
       "event": "step",
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_SetupEntityQuery",
         "he_AssignActionSlot",
         "cm_SendCancelCharacterActions",
@@ -202,7 +202,7 @@
       "guard": "!all_arrived",
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_IsEntityAtBuilding",
         "gm_AddTime"
       ],
@@ -216,7 +216,7 @@
       "guard": "remaining <= 0",
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_IsEntityAtBuilding",
         "he_AssignActionSlot",
         "he_AwardEvent0a1Yield"
@@ -230,7 +230,7 @@
       "event": "step",
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_IsEntityAtBuilding",
         "gm_AddTime",
         "gm_RandomMod",
@@ -256,7 +256,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendCancelCharacterActions",
         "he_AccumulateEvent0a1Yield"
       ],

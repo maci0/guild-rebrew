@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 1 Find site | tick | `!open` | 1 Find site | Closed hours: push +0x52 by 5 and return. |  | `gm_GetSeason` `gm_AddTime` | `0x0056032b` |
+| 0 | 1 Find site | tick | `!open` | 1 Find site | Closed hours: push +0x52 by 5 and return. |  | `gm_time_GetRealSeason` `gm_AddTime` | `0x0056032b` |
 | 1 | 2 Walking to site | tick | `!open` | 2 Walking to site | Closed hours: the workers pause and the action checks again in 5 minutes. |  | `gm_AddTime` | `0x0056032b` |
 | 2 | 3 Send back | tick | `!open` | 3 Send back | Closed hours: the workers pause and the action checks again in 5 minutes. |  | `gm_AddTime` | `0x0056032b` |
 | 3 | 4 Walking back | tick | `!open` | 4 Walking back | Closed hours: the workers pause and the action checks again in 5 minutes. |  | `gm_AddTime` | `0x0056032b` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | 17 | 4 Walking back | tick | `!building_found` | Freed | The home building is gone, so the herbs are lost and the record is freed. |  | `he_FreeHandlungsEinheit` | `0x005605ae` |
 | 18 | 4 Walking back | tick | `building_found && !all_arrived` | 4 Walking back | A worker is still on the way: retry in 5 minutes (shared block at 0x0056058e). |  | `gm_IsEntityAtBuilding` `gm_AddTime` | `0x005605e1` |
 | 19 | 4 Walking back | tick | `building_found && all_arrived && !storage_found` | Freed | Workers are released from the action; no storage object, so nothing is stored. |  | `he_AssignActionSlot` `gm_ff_Objekt` `he_FreeHandlungsEinheit` | `0x00560650` |
-| 20 | 4 Walking back | tick | `building_found && all_arrived && storage_found` | Freed | Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). Free. | `stored = amount`<br>`text_id = amount ? 0x1802 : 0x1804` | `he_AssignActionSlot` `gm_GetSeason` `gm_GetBuildingTechEffect` `gm_RandomMod` `gm_eval_SlotVoll` `gm_FindBuildingOwner` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `0x00560882` |
+| 20 | 4 Walking back | tick | `building_found && all_arrived && storage_found` | Freed | Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). Free. | `stored = amount`<br>`text_id = amount ? 0x1802 : 0x1804` | `he_AssignActionSlot` `gm_time_GetRealSeason` `gm_GetBuildingTechEffect` `gm_RandomMod` `gm_eval_SlotVoll` `gm_FindBuildingOwner` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `0x00560882` |
 | 21 | 1 Find site | cancel |  | -1 / -2 Ending | The trip is called off before the workers leave. Outside code writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone). |  |  | `0x00560317` |
 | 22 | 2 Walking to site | cancel |  | -1 / -2 Ending | The trip is called off while the workers walk to the site. Outside code writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone). |  |  | `0x00560317` |
 | 23 | 3 Send back | cancel |  | -1 / -2 Ending | The trip is called off while the workers gather. Outside code writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `0x00560317` |

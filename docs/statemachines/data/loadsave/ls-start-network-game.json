@@ -484,7 +484,7 @@
       ],
       "calls": [
         "init_MarktStartAngebot",
-        "gm_UpdateMarketStockSlots",
+        "gm_ObjectsAvailable",
         "cm_SendRandomMarktSlotDelta",
         "cm_SetGameSpeedSetting",
         "mis_ShowMissionForPlayer"

@@ -577,7 +577,7 @@ int d3snd_AttachSoundH(void*, void*, int, float);
 int d3snd_Play(int, int, int, int);
 void d3snd_DisposalUpdate(int);
 int sb_PlayByName(int, int, int, int, int, int, int);
-void gm_GetSeason(char*);
+void gm_time_GetRealSeason(char*);
 void sb_Stop(int, int);
 int d3_ResolveTexturePath(char*);
 void ch_AniPreload(char* view, int n, ...);
@@ -3400,7 +3400,7 @@ int init_Manual(char* map)
 		gm_InitTownGoodsTable(i);
 	}
 	cm_BeginCommandSync();
-	gm_UpdateMarketStockSlots((unsigned char) ((char) gm_ActiveTownIndex));
+	gm_ObjectsAvailable((unsigned char) ((char) gm_ActiveTownIndex));
 	cm_EndCommandSync();
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_StepCommandQueue();
@@ -3601,7 +3601,7 @@ int init_NetworkGame(char* path)
 			if (*p == 0) {
 				break;
 			}
-			gm_UpdateMarketStockSlots(town_index);
+			gm_ObjectsAvailable(town_index);
 			cm_SendRandomMarktSlotDelta(town_index);
 			p += 0x2f4;
 			town_index++;
@@ -4400,7 +4400,7 @@ void init_SetObjectVisible(char* record)
 		}
 	}
 	if (strncmp(record, "no_", 3) == 0) {
-		idx = gm_FindObjektPrototypeByName(record + 6);
+		idx = gm_GetObjektByName(record + 6);
 		if (idx != -1) {
 			if (lpObjektePROT[idx * 65] == 2) {
 				if (gm_ff_Objekt(*(int*) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0) {
@@ -4631,7 +4631,7 @@ void init_SetObjectVisible(char* record)
 		}
 	}
 	if (strncmp(record, "no_", 3) == 0) {
-		idx = gm_FindObjektPrototypeByName(record + 6);
+		idx = gm_GetObjektByName(record + 6);
 		if (idx != -1) {
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[idx].kind == 2) {
 				if (gm_ff_Objekt(*(int*) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0) {
@@ -4872,7 +4872,7 @@ void d3snd_PlayAmbientVoice(int soundName, int volume, int pitch)
 /* ADDRESS: GOLDDE 0x00512840 */
 void d3snd_PlayBuildingAmbient(unsigned char* building_entity)
 {
-	gm_GetSeason(((char*) &gm_ClockTimestampNow));
+	gm_time_GetRealSeason(((char*) &gm_ClockTimestampNow));
 	if (building_entity != 0 && gm_CheckEntityType((Player*) building_entity) &&
 		*(short*) (building_entity + 0x29) == 0xfd && *building_entity == 0x1e) {
 		d3snd_PlayAmbientVoice((int) "AesteKnacken_s", 0x50, 0x1f40);
@@ -4908,7 +4908,7 @@ void init_SelectFloorTextures(void)
 	unsigned int offset;
 	char byte;
 
-	mode = ((int (*)(char*)) gm_GetSeason)(((char*) &gm_ClockTimestampNow));
+	mode = ((int (*)(char*)) gm_time_GetRealSeason)(((char*) &gm_ClockTimestampNow));
 	if (d3_CurrentFloor == 0) {
 		return;
 	}
@@ -5198,7 +5198,7 @@ void init_PrepareLocation(unsigned char* building, int queryId)
 	unsigned char* obj;
 	unsigned char** p;
 
-	mode = ((int (*)(char*)) gm_GetSeason)(&(*(char*) &gm_ClockTimestampNow));
+	mode = ((int (*)(char*)) gm_time_GetRealSeason)(&(*(char*) &gm_ClockTimestampNow));
 	gm_GetBuildingTypeCategory(*building);
 	rec = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*building];
 	entity = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, queryId);
@@ -5583,7 +5583,7 @@ void init_PrepareCity(void)
 	View* view;
 	int i;
 
-	mode = ((int (*)(char*)) gm_GetSeason)(&(*(char*) &gm_ClockTimestampNow));
+	mode = ((int (*)(char*)) gm_time_GetRealSeason)(&(*(char*) &gm_ClockTimestampNow));
 	if (d3_CurrentContextIndex != 0) {
 		return;
 	}

@@ -94,7 +94,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Condition points removed through gm_AdjustGebaeudeCondition."
+      "doc": "Condition points removed through gm_ChangeGebaeudeZustand."
     },
     {
       "name": "effects",
@@ -274,7 +274,7 @@
       ],
       "calls": [
         "gm_CalcWorkMinutesBetween",
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "snd_SpeechQueued",
         "gm_AddTime",
         "gm_StartFilteredEntitySearch",
@@ -298,7 +298,7 @@
       ],
       "calls": [
         "gm_CalcWorkMinutesBetween",
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "snd_SpeechQueued",
         "gm_AddTime",
         "gm_LookupEntityRecordById",
@@ -320,7 +320,7 @@
       ],
       "calls": [
         "gm_CalcWorkMinutesBetween",
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "snd_SpeechQueued",
         "gm_AddTime",
         "gm_LookupEntityRecordById",

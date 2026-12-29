@@ -25034,47 +25034,47 @@
   {
     "va": 5235168,
     "size": 41,
-    "name": "fcn.004fe1e0"
+    "name": "gm_SetTime"
   },
   {
     "va": 5235216,
     "size": 112,
-    "name": "fcn.004fe210"
+    "name": "gm_VergleicheDatum"
   },
   {
     "va": 5235328,
     "size": 58,
-    "name": "fcn.004fe280"
+    "name": "gm_time_DeltaTime"
   },
   {
     "va": 5235392,
     "size": 66,
-    "name": "fcn.004fe2c0"
+    "name": "gm_time_Real2Pseudo"
   },
   {
     "va": 5235472,
     "size": 29,
-    "name": "fcn.004fe310"
+    "name": "gm_time_GetNextEvent"
   },
   {
     "va": 5235504,
     "size": 23,
-    "name": "fcn.004fe330"
+    "name": "gm_time_GetSeason"
   },
   {
     "va": 5235536,
     "size": 19,
-    "name": "fcn.004fe350"
+    "name": "gm_time_GetRealSeason"
   },
   {
     "va": 5235568,
     "size": 508,
-    "name": "fcn.004fe370"
+    "name": "gm_InitObjektHersteller"
   },
   {
     "va": 5236080,
     "size": 625,
-    "name": "fcn.004fe570",
+    "name": "gm_Open",
     "extent_history": [
       {
         "old_size": 640,
@@ -25088,17 +25088,17 @@
   {
     "va": 5236720,
     "size": 57,
-    "name": "fcn.004fe7f0"
+    "name": "gm_KillAllGebaeude"
   },
   {
     "va": 5236784,
     "size": 194,
-    "name": "fcn.004fe830"
+    "name": "gm_KillAllObjekte"
   },
   {
     "va": 5236992,
     "size": 64,
-    "name": "fcn.004fe900"
+    "name": "gm_GetObjektByName"
   },
   {
     "va": 5237056,
@@ -25108,17 +25108,17 @@
   {
     "va": 5237120,
     "size": 64,
-    "name": "fcn.004fe980"
+    "name": "gm_FindObjektById"
   },
   {
     "va": 5237184,
     "size": 135,
-    "name": "fcn.004fe9c0"
+    "name": "gm_Close"
   },
   {
     "va": 5237328,
     "size": 224,
-    "name": "fcn.004fea50"
+    "name": "gm_FindById"
   },
   {
     "va": 5237552,
@@ -25133,7 +25133,7 @@
   {
     "va": 5237776,
     "size": 1407,
-    "name": "fcn.004fec10",
+    "name": "gm_ObjectsAvailable",
     "extent_history": [
       {
         "old_size": 1408,
@@ -25316,7 +25316,7 @@
   {
     "va": 5246976,
     "size": 41,
-    "name": "fcn.00501000"
+    "name": "gm_GetKontor"
   },
   {
     "va": 5247024,
@@ -25513,7 +25513,7 @@
   {
     "va": 5255120,
     "size": 465,
-    "name": "fcn.00502fd0"
+    "name": "gm_GebaeudeKaufen"
   },
   {
     "va": 5255600,
@@ -25664,7 +25664,7 @@
   {
     "va": 5261792,
     "size": 160,
-    "name": "fcn.005049e0"
+    "name": "gm_GetORGAKasseByGebaeude"
   },
   {
     "va": 5261952,
@@ -26457,7 +26457,7 @@
   {
     "va": 5290480,
     "size": 2330,
-    "name": "fcn.0050b9f0",
+    "name": "gm_TechTreeSetStatus",
     "extent_history": [
       {
         "old_size": 2336,
@@ -26476,7 +26476,7 @@
   {
     "va": 5292864,
     "size": 387,
-    "name": "fcn.0050c340",
+    "name": "gm_OpenTechTree",
     "extent_history": [
       {
         "old_size": 400,
@@ -26534,7 +26534,7 @@
   {
     "va": 5294800,
     "size": 377,
-    "name": "fcn.0050cad0"
+    "name": "gm_ChangeGebaeudeZustand"
   },
   {
     "va": 5295184,

@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for the next tick | tick |  | Time gate | A game tick arrives. The difficulty factors are refreshed from gm_DifficultyLevel on every call. | `visited = 0` | `gm_GetElapsedMinutes` | `ai_UpdateNPCS:13` |
+| 0 | Waiting for the next tick | tick |  | Time gate | A game tick arrives. The difficulty factors are refreshed from gm_DifficultyLevel on every call. | `visited = 0` | `gm_time_DeltaTime` | `ai_UpdateNPCS:13` |
 | 1 | Time gate | automatic | `minutes <= 0 \|\| hour > 0x16 \|\| hour < 6` | Waiting for the next tick | No game time has passed, or it is night: nobody takes a turn. |  |  | `ai_UpdateNPCS:18` |
 | 2 | Time gate | automatic | `new_day` | Waiting for the next tick | The saved timestamp is from an earlier day. It is set to now and the turns resume with the next tick. |  |  | `ai_UpdateNPCS:22` |
 | 3 | Time gate | automatic |  | How many slots this tick? | Daytime and time has passed, so slots are scheduled. |  |  | `ai_UpdateNPCS:26` |
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 5 | How many slots this tick? | automatic | `carry5 + (minutes * 64) % 5 >= 5` | Visit slots | 12.8 slots per minute. The fractional rest has added up to a whole slot, which is visited now. | `visited = minutes * 64 / 5 + 1`<br>`carry5 = carry5 + (minutes * 64) % 5 - 5` |  | `ai_UpdateNPCS:33` |
 | 6 | How many slots this tick? | automatic |  | Visit slots | 12.8 slots per minute. The fractional rest is carried to the next tick. | `visited = minutes * 64 / 5`<br>`carry5 = carry5 + (minutes * 64) % 5` |  | `ai_UpdateNPCS:32` |
 | 7 | Visit slots | automatic |  | Waiting for the next tick | Every visited slot in use is processed and the cursor is saved for the next tick. An entity gets a decision turn only between hour 7 and 21, outside client mode flag 0x80, and for kinds other than 5 only when its id parity matches the hour. | `cursor = (cursor + visited) % 0x300` | `ai_RepairMeisterObjects` `ai_CalcNPC` `ai_IsNPCActive` `cm_RequestChangeAttribute` | `ai_UpdateNPCS:47` |
-| 8 | any state | init |  | Waiting for the next tick | The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and sim_SetSyncParams(6, 0, 0). | `cursor = 0`<br>`carry5 = 0` | `sim_SetSyncParams` `am_Open` | `ai_Open:3` |
+| 8 | any state | init |  | Waiting for the next tick | The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and gm_SetTime(6, 0, 0). | `cursor = 0`<br>`carry5 = 0` | `gm_SetTime` `am_Open` | `ai_Open:3` |
 
 ## Events
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `minutes` | input | int | 5 | 0.. | gm_GetElapsedMinutes(ai_LastTurnTimestamp, now). |
+| `minutes` | input | int | 5 | 0.. | gm_time_DeltaTime(ai_LastTurnTimestamp, now). |
 | `hour` | input | int | 10 | 0..23 | Hour of gm_GameTime. |
 | `new_day` | input | bool | 0 |  | ai_LastTurnTimestamp.unit_0 < now.unit_0: the saved timestamp is from an earlier time unit (day). |
 | `cursor` | internal | int | 0 | 0..767 | ai_NextTurnEntityIndex: next entity slot to visit. |

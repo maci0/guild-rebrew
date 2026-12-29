@@ -64,6 +64,9 @@ uv run --frozen python scripts/refresh_readme_status.py
 
 </details>
 
+The startup and world-table names restored from Base v1.01 retain their Gold
+and server definitions. See the [source layout notes](docs/source-layout.md#spiel-startup-declarations).
+
 ## Work on a function
 
 ```sh

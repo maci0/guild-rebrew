@@ -210,7 +210,7 @@
       "event": "step",
       "guard": "gm_open_ok",
       "calls": [
-        "gm_Open"
+        "SERVER.gm_Open"
       ],
       "src": "srv_Init:13",
       "doc": "The game data directory was found."

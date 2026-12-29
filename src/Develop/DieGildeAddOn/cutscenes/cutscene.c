@@ -111,7 +111,7 @@ void d3_SetLightSet(int, int, float, int);
 void* evt_FindById(int);
 void* evt_OpenScript();
 int gm_FindPlayerById(int);
-int gm_GetSeason(int*);
+int gm_time_GetRealSeason(int*);
 int gm_ff_Objekt();
 unsigned short gm_RandomMod(int);
 #endif
@@ -1229,7 +1229,7 @@ void d3_SetLightSet(int, int, float, int);
 void* evt_FindById(int);
 void* evt_OpenScript();
 int gm_FindPlayerById(int);
-int gm_GetSeason(int*);
+int gm_time_GetRealSeason(int*);
 int gm_ff_Objekt();
 unsigned short gm_RandomMod(int);
 #endif
@@ -3527,7 +3527,7 @@ void cut_MainDuell(char* event_slot)
 	cut_StartSceneCutscene(scene[lvl]);
 	cut_InitShufflePool(0xa);
 	d3_UpdateSeasonTextures();
-	sel = gm_GetSeason((int*) &gm_ClockTimestampNow);
+	sel = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	if (sel == 3) {
 		sel = 0;
 	}
@@ -5531,7 +5531,7 @@ void cut_MainFest(char* event)
 	m = (int*) event;
 	fallback = 0;
 	msx_StartMusicIfAllowed(0);
-	gm_ResolveEntityById(&dyn, 0, 0, m[5]);
+	gm_FindById(&dyn, 0, 0, m[5]);
 	if (dyn != 0) {
 		cut_SwitchEntityScene(dyn, 0x17);
 	}
@@ -5958,7 +5958,7 @@ void cut_StartSceneCutscene(char* sceneName)
 		);
 #endif
 	}
-	if (gm_GetSeason(&(*(int*) &gm_ClockTimestampNow)) == 3) {
+	if (gm_time_GetRealSeason(&(*(int*) &gm_ClockTimestampNow)) == 3) {
 		sv_ExchangeLightSet();
 	}
 	evt_ActiveContextId = -2;
@@ -6387,7 +6387,7 @@ void init_SelectBuildingSet(void);
 /* ADDRESS: GOLDDE 0x004e3650 */
 void d3_UpdateSeasonTextures(void)
 {
-	gm_GetSeason((int*) &gm_ClockTimestampNow);
+	gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, init_SelectVegetationSet);
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, init_SelectBuildingSet);
 	init_SelectFloorTextures();
@@ -7507,7 +7507,7 @@ typedef struct {
 /* SIZE 0x14 */
 
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
-int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
+int gm_VergleicheDatum(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
 /* ADDRESS: GOLDTL 0x004e6650 */
 /* ADDRESS: GOLDDETL 0x004d2ea0 */
@@ -7530,7 +7530,7 @@ int cut_UpdateCutscenes(void)
 			if (*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c) ==
 					((CutsceneUpdEnt*) cut_Cutscenes)[i].key &&
 				((CutsceneUpdEnt*) cut_Cutscenes)[i].busy == 0 &&
-				gm_CompareGameTime(&(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow), &t) > 0) {
+				gm_VergleicheDatum(&(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow), &t) > 0) {
 				r = cut_CutsceneReady((int*) &((CutsceneUpdEnt*) cut_Cutscenes)[i]);
 				if (r == -1) {
 					gm_AddTime(&((CutsceneUpdEnt*) cut_Cutscenes)[i].t, 0, 5, 0);
@@ -7556,13 +7556,13 @@ int cut_UpdateCutscenes(void)
 			}
 			if (((Kind*) (cutscene_Workspace.he_EventCallbacks + 0x10))[((CutsceneUpdEnt*) cut_Cutscenes)[i].type].fn ==
 					0 &&
-				gm_CompareGameTime(
+				gm_VergleicheDatum(
 					&(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow),
 					&((CutsceneUpdEnt*) cut_Cutscenes)[i].t
 				) > 0) {
 				((CutsceneUpdEnt*) cut_Cutscenes)[i].done = 1;
 			}
-			if (gm_CompareGameTime(
+			if (gm_VergleicheDatum(
 					&(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow),
 					&((CutsceneUpdEnt*) cut_Cutscenes)[i].t
 				) > 0 &&
@@ -7588,7 +7588,7 @@ int cut_UpdateCutscenes(void)
 					cut_FreeCutscene(((CutsceneUpdEnt*) cut_Cutscenes)[i].id);
 				}
 			}
-			if (gm_CompareGameTime(&(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow), &t) > 0 &&
+			if (gm_VergleicheDatum(&(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow), &t) > 0 &&
 				((CutsceneUpdEnt*) cut_Cutscenes)[i].done != 0) {
 				d2_InsideBuildingActive.active = 0;
 				cut_ExecuteCutscene((int*) &((CutsceneUpdEnt*) cut_Cutscenes)[i]);

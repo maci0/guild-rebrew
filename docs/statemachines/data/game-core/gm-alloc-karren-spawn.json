@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The walk up the parent ids meets an id that gm_ResolveEntityById resolves to a character slot."
+      "doc": "The walk up the parent ids meets an id that gm_FindById resolves to a character slot."
     },
     {
       "name": "indoor_type",
@@ -148,7 +148,7 @@
       "event": "step",
       "guard": "char_ancestor",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "doc": "A cart created under a character: the walk id is not changed for a character slot and the loop repeats forever.",
       "src": "gm_AllocObjekt:167"
@@ -158,7 +158,7 @@
       "to": "load-object",
       "event": "step",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "doc": "The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1.",
       "src": "gm_AllocObjekt:160"

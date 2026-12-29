@@ -282,7 +282,7 @@
       "guard": "!target_found",
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "returns": "0",
       "src": "am_PssblBuergermeisterKerker:33",
@@ -293,7 +293,7 @@
       "to": "c-treasury",
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "src": "am_PssblBuergermeisterKerker:33",
       "doc": "This test is passed and the evaluation moves on to the next question."

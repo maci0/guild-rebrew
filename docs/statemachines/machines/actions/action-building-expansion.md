@@ -84,8 +84,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `due` | input | bool | 1 |  | gm_CompareGameTime(action+0x52, gm_GameTime) < 0. |
-| `object_found` | input | bool | 1 |  | gm_ResolveEntityById found the object named by +0xac. |
+| `due` | input | bool | 1 |  | gm_VergleicheDatum(action+0x52, gm_GameTime) < 0. |
+| `object_found` | input | bool | 1 |  | gm_FindById found the object named by +0xac. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) found the building. |
 | `steps_a` | internal | int | 2 | 0..255 | Counter at +0xb0: remaining steps for size byte +0x1c. |
 | `steps_b` | internal | int | 1 | 0..255 | Counter at +0xb4: remaining steps for size byte +0x1d. |

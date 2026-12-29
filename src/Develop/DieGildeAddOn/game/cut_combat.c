@@ -463,7 +463,7 @@ int d3_PreloadStockObject(char*, char*);
 void cm_StepCommandQueue(void);
 void d3_EnumObjectsUniverseNoUserData(int, int, int, int);
 void gm_ShuffleBytes(unsigned char, unsigned char*);
-OBJECT_INSTANCE* gm_FindRecordById(int);
+OBJECT_INSTANCE* gm_FindObjektById(int);
 int d3_LoadObjectGroup(char* path, void* stream, char* parent);
 void d3_SetObjectPosition(int, void*);
 void d3sm_Update(int, int);
@@ -3798,7 +3798,7 @@ void cmb_Init(COMBAT_CUTSCENE_DLG* arg)
 			if (*p != -1) {
 				ent = (int) gm_ff_Objekt(0, 2, 7, 1, *p);
 				if (ent == 0) {
-					gm_FindRecordById(*p);
+					gm_FindObjektById(*p);
 					*p = -1;
 					i++;
 					goto next_cart;
@@ -5752,7 +5752,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 int gm_MapBuildingCatToGuildSlot(int);
 int gm_CheckStatLevel(int, int);
-void gm_AdjustGebaeudeCondition(char*, int);
+void gm_ChangeGebaeudeZustand(char*, int);
 void he_SendCmdMessage(char*, char*, char*, char*);
 int cut_getrandseed(void);
 void cut_randseed(int);
@@ -6105,7 +6105,7 @@ unsigned int cmb_Begin(int dialogState)
 		i = 3;
 		do {
 			if (*p != -1) {
-				sel = (int) gm_FindRecordById(*p);
+				sel = (int) gm_FindObjektById(*p);
 				if (sel) {
 					gm_CalcEntityInventoryStats((char*) sel, (int*) &items);
 					sel = 0;
@@ -6767,7 +6767,7 @@ void cmb_Finished(COMBAT_CUTSCENE_DLG* ctx)
 			d2_ShowMessageBox(text_buf, 0);
 			if (*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c) ==
 				cut_CombatActive) {
-				gm_AdjustGebaeudeCondition(entity, 0x14 - cut_rnd(0x14));
+				gm_ChangeGebaeudeZustand(entity, 0x14 - cut_rnd(0x14));
 			}
 		}
 		else if (choice == 1) {
@@ -6854,7 +6854,7 @@ int cut_NotifyCombatCutscene(char* event)
 				targetIds++;
 			}
 			else {
-				entry = (char*) gm_FindRecordById(id);
+				entry = (char*) gm_FindObjektById(id);
 				if (entry == 0) {
 				ret_false:
 					return 0;
@@ -6972,7 +6972,7 @@ void cut_RunCombatCutscene(char* event)
 	if (p->flags & 1) {
 		for (i = 0; i < 3; i++) {
 			if (p->list_c[i] != -1) {
-				e = (int) gm_FindRecordById(p->list_c[i]);
+				e = (int) gm_FindObjektById(p->list_c[i]);
 				if (e == 0 || (gm_CalcEntityInventoryStats((char*) e, (int*) &q), q.total <= 0)) {
 					flag = 2;
 				}

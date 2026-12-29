@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(due at +0x52, now) is not 1."
+      "doc": "gm_VergleicheDatum(due at +0x52, now) is not 1."
     },
     {
       "name": "valid",

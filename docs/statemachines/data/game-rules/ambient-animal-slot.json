@@ -35,7 +35,7 @@
       "init": 0,
       "min": 0,
       "max": 3,
-      "doc": "gm_GetSeason(gm_GameTime); 3 is winter."
+      "doc": "gm_time_GetRealSeason(gm_GameTime); 3 is winter."
     },
     {
       "name": "limit",

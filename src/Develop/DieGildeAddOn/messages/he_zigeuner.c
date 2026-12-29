@@ -689,7 +689,7 @@ void he_AwardEvent0a0Bonus(char* action)
 	ENTITY_SLOT* ent;
 	char* p;
 
-	gm_ResolveEntityById(&handle, 0, 0, ((HE_ACTION_RECORD*) action)->f_10);
+	gm_FindById(&handle, 0, 0, ((HE_ACTION_RECORD*) action)->f_10);
 	if (handle == 0) {
 		return;
 	}
@@ -879,7 +879,7 @@ void he_AwardEvent0a1Yield(char* entity)
 	if (ownerRec == 0) {
 		return;
 	}
-	gm_ResolveEntityById(&resolvedTarget, 0, 0, ((HE_ACTION_RECORD*) entity)->f_10);
+	gm_FindById(&resolvedTarget, 0, 0, ((HE_ACTION_RECORD*) entity)->f_10);
 	if (resolvedTarget == 0) {
 		return;
 	}
@@ -999,7 +999,7 @@ void he_UpdateEvent0a1(char* entity)
 				((HE_ACTION_RECORD*) entity)->f_bc = ((HE_ACTION_RECORD*) entity)->f_bc + 1;
 			}
 			else {
-				gm_ResolveEntityById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->f_10);
+				gm_FindById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->f_10);
 				flag = 0;
 				if (found != 0) {
 					q = (char*) gm_SetupEntityQuery((unsigned char*) found);
@@ -1025,7 +1025,7 @@ void he_UpdateEvent0a1(char* entity)
 			gm_AddTime(entity + 0x52, 0, 10, 0);
 			return;
 		}
-		gm_ResolveEntityById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->f_d0.s32);
+		gm_FindById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->f_d0.s32);
 		if (found == 0) {
 			((HE_ACTION_RECORD*) entity)->action_state = -1;
 			*(pos14_7f4c00*) (entity + 0x52) = gm_ClockTimestampNow;
@@ -1131,7 +1131,7 @@ void he_AccumulateEvent0a1Yield(char* u, int count)
 	if (h == 0) {
 		return;
 	}
-	gm_ResolveEntityById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
+	gm_FindById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
 	if (found == 0) {
 		return;
 	}

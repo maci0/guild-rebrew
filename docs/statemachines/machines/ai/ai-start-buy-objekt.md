@@ -74,10 +74,10 @@ stateDiagram-v2
 | 5 | Object can be bought this way? | automatic | `proto_flag != 0 \|\| proto_kind == 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00497067` |
 | 6 | Object can be bought this way? | automatic |  | switch (target type) | This test is passed and the evaluation moves on to the next question. |  |  | `0x00497076` |
 | 7 | switch (target type) | automatic | `target_type != 1 && target_type != 4 && target_type != 7` | Rejected (returns 0) | The purchase is refused because the request does not name a room, a building or a person as target (types 1, 4 and 7). | returns `0` |  | `0x004972a4` |
-| 8 | switch (target type) | automatic | `!target_found` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_FindRecordById` `gm_SearchTable67` `gm_LookupEntityRecordById` | `0x004970a6` |
+| 8 | switch (target type) | automatic | `!target_found` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_FindObjektById` `gm_SearchTable67` `gm_LookupEntityRecordById` | `0x004970a6` |
 | 9 | switch (target type) | automatic | `target_type == 7` | Who pays, and is it enough? | A person receives the object and pays for it. |  | `gm_LookupEntityRecordById` | `0x004972b8` |
-| 10 | switch (target type) | automatic | `target_type == 1 && container_kind != 2 && container_kind != 6` | Who pays, and is it enough? | The container is neither a room nor kind 6, so no component rules apply. |  | `gm_FindRecordById` | `0x004970c7` |
-| 11 | switch (target type) | automatic |  | Object fits the building? | A room or building is the target, so the building type's component list decides. |  | `gm_FindRecordById` `gm_SearchTable67` | `0x004970cd` |
+| 10 | switch (target type) | automatic | `target_type == 1 && container_kind != 2 && container_kind != 6` | Who pays, and is it enough? | The container is neither a room nor kind 6, so no component rules apply. |  | `gm_FindObjektById` | `0x004970c7` |
+| 11 | switch (target type) | automatic |  | Object fits the building? | A room or building is the target, so the building type's component list decides. |  | `gm_FindObjektById` `gm_SearchTable67` | `0x004970cd` |
 | 12 | Object fits the building? | automatic | `already_there` | Rejected (returns 0) | The object is already installed. | returns `0` | `gm_ff_Objekt` `gm_SearchTable67` | `0x004970e3` |
 | 13 | Object fits the building? | automatic | `!listed` | Rejected (returns 0) | This building type cannot hold the object. | returns `0` |  | `0x00497147` |
 | 14 | Object fits the building? | automatic | `!prereq_ok` | Rejected (returns 0) | An object this one builds on is still missing. | returns `0` | `gm_ff_Objekt` | `0x004971a7` |

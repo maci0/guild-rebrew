@@ -300,7 +300,7 @@
       "label": "0x3d Relaxing walk",
       "value": "0x3d",
       "kind": "choice",
-      "doc": "Random event that needs: affliction_flags is nonzero. Effect: Posts message 0x603 with the season text id gm_GetSeasonFromDate + 0x4c."
+      "doc": "Random event that needs: affliction_flags is nonzero. Effect: Posts message 0x603 with the season text id gm_time_GetSeason + 0x4c."
     },
     {
       "id": "op-3e",
@@ -980,12 +980,12 @@
         "ret = 0"
       ],
       "calls": [
-        "gm_PackGameTime",
-        "gm_GetSeasonFromDate",
+        "gm_time_Real2Pseudo",
+        "gm_time_GetSeason",
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event takes effect and the player is told. Posts message 0x603 with the season text id gm_GetSeasonFromDate + 0x4c.",
+      "doc": "The event takes effect and the player is told. Posts message 0x603 with the season text id gm_time_GetSeason + 0x4c.",
       "src": "rndm_GesundheitPlus2:18"
     },
     {

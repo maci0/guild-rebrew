@@ -41,9 +41,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Available | frame | `installed` | Installed | The room now exists in the building, so the row is marked as installed. | `enabled = 0` | `gm_ff_Objekt` `d2_SetLabelText` | `0x005c3034` |
-| 1 | Available | frame | `action_running` | In progress | A build order for this room is running, so the row turns into a progress display. | `enabled = 0` | `d2_SetLabelText` `gm_GetElapsedMinutes` | `0x005c2f6e` |
+| 1 | Available | frame | `action_running` | In progress | A build order for this room is running, so the row turns into a progress display. | `enabled = 0` | `d2_SetLabelText` `gm_time_DeltaTime` | `0x005c2f6e` |
 | 2 | In progress | frame | `installed` | Installed | Construction finished and the room now exists in the building. |  | `gm_ff_Objekt` `d2_SetLabelText` | `0x005c3034` |
-| 3 | In progress | frame | `action_running` | In progress | Construction continues and the progress bar grows. The gauge value is updated. |  | `gm_GetElapsedMinutes` | `0x005c2fd2` |
+| 3 | In progress | frame | `action_running` | In progress | Construction continues and the progress bar grows. The gauge value is updated. |  | `gm_time_DeltaTime` | `0x005c2fd2` |
 
 ## Events
 

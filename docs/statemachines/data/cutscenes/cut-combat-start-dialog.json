@@ -277,7 +277,7 @@
         "gm_SearchTable67",
         "gm_GetScaledEntitySkill",
         "d2_DrawPartyStoreItems",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_CalcEntityInventoryStats",
         "gm_GetSeasonPrice",
         "d2_SetSlotVisibility"

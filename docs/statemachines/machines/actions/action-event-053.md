@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Pending | tick |  | Freed | The town festival takes place: every dynasty that qualifies receives 2 to 5 percent of its wealth and the players are told. Then the record is freed. | `paid_slots = 1` | `io_sprintf` `gm_RandomMod` `amt_SelectBuilding` `gm_ResolveEntityById` `he_PostEntityMessage` `gm_CalcPersonWealth` `cm_RequestTransferCurrencyNoKill` `he_FreeHandlungsEinheit` | `he_RunEvent053:52` |
+| 0 | 0 Pending | tick |  | Freed | The town festival takes place: every dynasty that qualifies receives 2 to 5 percent of its wealth and the players are told. Then the record is freed. | `paid_slots = 1` | `io_sprintf` `gm_RandomMod` `amt_SelectBuilding` `gm_FindById` `he_PostEntityMessage` `gm_CalcPersonWealth` `cm_RequestTransferCurrencyNoKill` `he_FreeHandlungsEinheit` | `he_RunEvent053:52` |
 | 1 | -2 Cancelled | tick |  | Freed | The cancelled event is released without paying anyone. |  | `he_FreeHandlungsEinheit` | `he_RunEvent053:17` |
 | 2 | 0 Pending | cancel |  | -2 Cancelled | The town festival (kind 0x53 is HE_EVT_STADTFEST in he_ActionNames) is called off before any money moves. Other code writes -2. |  |  | `he_RunEvent053:16` |
 

@@ -88,8 +88,8 @@ stateDiagram-v2
 | 11 | Cost within 22% of treasury? | automatic |  | Target found? | The actor can afford it and looks for a target. |  | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblZunftAufruhr:20` |
 | 12 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `amt_SelectBuilding` `gm_RandomMod` | `am_PssblZunftAufruhr:26` |
 | 13 | Target found? | automatic |  | Target record resolved? | A target id was found and is now resolved to its record. |  | `amt_SelectBuilding` `gm_RandomMod` | `am_PssblZunftAufruhr:26` |
-| 14 | Target record resolved? | automatic | `!target_resolved` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_ResolveEntityById` | `am_PssblZunftAufruhr:30` |
-| 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_ResolveEntityById` | `am_PssblZunftAufruhr:30` |
+| 14 | Target record resolved? | automatic | `!target_resolved` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_FindById` | `am_PssblZunftAufruhr:30` |
+| 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_FindById` | `am_PssblZunftAufruhr:30` |
 | 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `am_PssblZunftAufruhr:39` |
 | 17 | Any entity belongs to the target? | automatic |  | Selected (returns 0x37) | The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}. | `cost = max(wealth / 100, 160)`<br>`ret = 0x37` |  | `am_PssblZunftAufruhr:42` |
 | 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `amt_ExecUseEhrenamtLevel2` | `am_ExecZunftAufruhr:6` |
@@ -112,7 +112,7 @@ stateDiagram-v2
 | `wealth` | input | int | 20000 |  | gm_CalcPersonWealth(entity). |
 | `treasury` | input | int | 5000 |  | gm_GetSeasonTreasury(entity, active town). |
 | `target_found` | input | bool | 1 |  | amt_SelectBuilding(kind 6, filter 0x807d4190/1, range 0..gm_RandomMod(0x20)+0x20) finds an entity. |
-| `target_resolved` | input | bool | 1 |  | gm_ResolveEntityById returns a record. |
+| `target_resolved` | input | bool | 1 |  | gm_FindById returns a record. |
 | `members` | input | int | 1 | 0.. | Number of entity slots whose +0x16c pointer equals the target. |
 | `rec_type` | input | int | 4 |  | First byte of the stored argument record at run time. |
 | `cost` | output | int | 0 |  | max(wealth * 0.01, 160), written to out+0x10. |

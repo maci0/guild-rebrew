@@ -244,7 +244,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_TryRecordCrime",
-        "gm_AdvanceGameTime",
+        "gm_time_GetNextEvent",
         "cm_SendCopyEntityData",
         "gm_AddTime",
         "cm_SendSetHE",

@@ -193,7 +193,7 @@ int gm_AmountToUnits(int, char);
 int gm_GetSeasonTreasury(int, char);
 void* gm_StartFilteredEntitySearch(int, ...);
 void* gm_FindNextFilteredEntity(void);
-int gm_GetElapsedMinutes(void*, void*);
+int gm_time_DeltaTime(void*, void*);
 void* gm_ff_Objekt(int, int, int, int, int);
 char* gm_AddObjekt(void);
 double gm_GetCityStatsSummary(float*);
@@ -414,7 +414,7 @@ void mis_SetCooperativeMission(int entityId, int missionOp)
 	(*(int*) gm_mission_Storage.gm_MissionJobs) = missionOp;
 	(*(int*) ((char*) gm_mission_Storage.gm_MissionJobs + 0x4)) = entityId;
 	(*(int*) ((char*) gm_mission_Storage.gm_MissionJobs + 0x8)) = 0;
-	((void (*)(void*, int, int, int)) sim_SetSyncParams)(((int*) (gm_mission_Storage.gm_MissionJobs + 0x8)), 0, 0, 0);
+	((void (*)(void*, int, int, int)) gm_SetTime)(((int*) (gm_mission_Storage.gm_MissionJobs + 0x8)), 0, 0, 0);
 	(*(char*) ((char*) gm_mission_Storage.gm_MissionJobs + 0x20)) = 0;
 }
 
@@ -463,8 +463,7 @@ rec24* mis_CreateMission(int entityId, int missionId)
 		((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f0 = missionId;
 		((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f4 = entityId;
 		((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f8 = 0;
-		((void (*)(int*, int, int, int))
-			 sim_SetSyncParams)(&((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f8, 0, 0, 0);
+		((void (*)(int*, int, int, int)) gm_SetTime)(&((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f8, 0, 0, 0);
 		((rec24*) gm_mission_Storage.gm_MissionJobs)[0].f20 = 0;
 		return &((rec24*) gm_mission_Storage.gm_MissionJobs)[0];
 	}
@@ -473,8 +472,7 @@ rec24* mis_CreateMission(int entityId, int missionId)
 			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f0 = missionId;
 			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f4 = entityId;
 			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f8 = 0;
-			((void (*)(int*, int, int, int))
-				 sim_SetSyncParams)(&((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f8, 0, 0, 0);
+			((void (*)(int*, int, int, int)) gm_SetTime)(&((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f8, 0, 0, 0);
 			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f20 = 0;
 			return &((rec24*) gm_mission_Storage.gm_MissionJobs)[i];
 		}
@@ -992,7 +990,7 @@ int mis_ChkBauherr(ENTITY_SLOT* key, char* x)
 	e = gm_StartFilteredEntitySearch(2, 4, key->entity_index.u16, 5, 2);
 	while (e != 0) {
 		if (*e >= 5 && ((BUILDING_RECORD*) e)->f_65.s32 == key->entity_id.s32 &&
-			gm_GetElapsedMinutes(e + 0x69, ((char*) &gm_ClockTimestampNow)) > *(int*) (x + 0x18)) {
+			gm_time_DeltaTime(e + 0x69, ((char*) &gm_ClockTimestampNow)) > *(int*) (x + 0x18)) {
 			return 1;
 		}
 		e = gm_FindNextFilteredEntity();
@@ -1426,17 +1424,17 @@ int mis_UpdateTime(holder* p, int flag, int limit)
 	if (flag != 0) {
 		if (p->st.unit_0 == 0 && p->st.hour == 0 && p->st.minute == 0 && p->st.second == 0) {
 			p->st.unit_0 = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).unit_0;
-			((void (*)(GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned char)) sim_SetSyncParams)(
+			((void (*)(GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned char)) gm_SetTime)(
 				&p->st,
 				(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).hour,
 				(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).minute,
 				(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).second
 			);
 		}
-		return gm_GetElapsedMinutes(&p->st, ((GAME_TIMESTAMP*) &gm_ClockTimestampNow)) >= limit;
+		return gm_time_DeltaTime(&p->st, ((GAME_TIMESTAMP*) &gm_ClockTimestampNow)) >= limit;
 	}
 	p->st.unit_0 = 0;
-	((void (*)(GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned char)) sim_SetSyncParams)(&p->st, 0, 0, 0);
+	((void (*)(GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned char)) gm_SetTime)(&p->st, 0, 0, 0);
 	return 0;
 }
 

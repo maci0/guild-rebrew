@@ -180,7 +180,7 @@
     {
       "id": "damage-msg",
       "label": "Message 0x11a6: damaged",
-      "doc": "The message says the winner damaged the building. The code then passes a positive amount to gm_AdjustGebaeudeCondition, which raises the condition (see the transition out of this state)."
+      "doc": "The message says the winner damaged the building. The code then passes a positive amount to gm_ChangeGebaeudeZustand, which raises the condition (see the transition out of this state)."
     },
     {
       "id": "spare-msg",
@@ -461,11 +461,11 @@
       "to": "closed",
       "event": "ok",
       "calls": [
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "io_ClearInputButtonFlags",
         "d2_DestroyForm"
       ],
-      "doc": "Only on the client of cut_CombatActive: gm_AdjustGebaeudeCondition gets 0x14 - cut_rnd(0x14), a positive 1 to 20. Damage callers of that function pass negative amounts and the repair action a positive one, so this choice raises the building condition by 1 to 20 points (capped at 100) instead of lowering it.",
+      "doc": "Only on the client of cut_CombatActive: gm_ChangeGebaeudeZustand gets 0x14 - cut_rnd(0x14), a positive 1 to 20. Damage callers of that function pass negative amounts and the repair action a positive one, so this choice raises the building condition by 1 to 20 points (capped at 100) instead of lowering it.",
       "src": "0x004d7400"
     },
     {

@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById(+0x10) finds the church."
+      "doc": "gm_FindById(+0x10) finds the church."
     },
     {
       "name": "has_owner",
@@ -170,7 +170,7 @@
       "event": "start",
       "guard": "!building_found",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "he_AllocGottesdienst:16",
@@ -219,7 +219,7 @@
       "event": "tick",
       "guard": "!building_found",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "doc": "Church gone: cm_SendSetHE(-1).",
@@ -231,7 +231,7 @@
       "event": "tick",
       "guard": "!building_found",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "doc": "Church gone: cm_SendSetHE(-1).",
@@ -243,7 +243,7 @@
       "event": "tick",
       "guard": "!building_found",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "doc": "Church gone: cm_SendSetHE(-1).",

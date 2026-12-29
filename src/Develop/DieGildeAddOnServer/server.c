@@ -706,7 +706,7 @@ send_start_commands:
 
 			sent_bytes = *(unsigned int*) &gm_ClockTimestampNow + 1;
 			*(unsigned int*) &gm_ClockTimestampNow = sent_bytes;
-			sim_SetSyncParams((int) &gm_ClockTimestampNow, 6, 0, 0);
+			gm_SetTime((int) &gm_ClockTimestampNow, 6, 0, 0);
 		}
 
 		*(unsigned int*) &srv_NextSimulationTickTime += *(unsigned int*) &cm_SimulationTickIntervalMs;
@@ -875,9 +875,9 @@ void srv_CleanupSockets(void)
 	closesocket(srv_ListenSocket);
 	WSACleanup();
 	gm_KillAllSpieler();
-	gm_ResetAllEntities();
-	gm_CleanupObjectEntities();
-	gm_CleanupAllEntities();
+	gm_KillAllGebaeude();
+	gm_KillAllObjekte();
+	gm_Close();
 	m_done_debug();
 	err_Close();
 }

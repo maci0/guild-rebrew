@@ -124,7 +124,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetElapsedMinutes(start time +0x44, now) > 0x5a0."
+      "doc": "gm_time_DeltaTime(start time +0x44, now) > 0x5a0."
     },
     {
       "name": "spy_found",
@@ -673,7 +673,7 @@
         "assassin_removed = 1"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime",
         "cm_RequestKillSpieler",
         "cm_SendSetHE"

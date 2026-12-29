@@ -55,7 +55,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "gm_AdjustGebaeudeCondition(building, -0x32) ran."
+      "doc": "gm_ChangeGebaeudeZustand(building, -0x32) ran."
     }
   ],
   "events": [
@@ -175,7 +175,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_GetBuildingTypeCategory",
         "gm_RandomMod",
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "he_MessageBoxQuickjump",
         "he_FreeHandlungsEinheit"
       ],

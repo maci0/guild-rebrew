@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `due` | input | bool | 0 |  | gm_CompareGameTime(+0x52, gm_GameTime) < 0. |
+| `due` | input | bool | 0 |  | gm_VergleicheDatum(+0x52, gm_GameTime) < 0. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) finds the building. |
 | `can_pay` | input | bool | 1 |  | gm_GetHireWage(slot, building type, job, -1) <= gm_AccumulateTyped2(slot). |
 | `cmd_done` | input | bool | 0 |  | cm_GetCommandStatus(+0xb8) != 0. |

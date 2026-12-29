@@ -56,7 +56,7 @@ stateDiagram-v2
 | 2 | 1 Wait for create command | tick | `cmd_status == 2` | Freed | The server refused to create the object, so the order is dropped without result. |  | `he_FreeHandlungsEinheit` | `he_RunObjektBauen:24` |
 | 3 | 1 Wait for create command | tick | `cmd_status == 1` | 2 Building | The object now exists. The action remembers its id and starts checking its build progress once per minute. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunObjektBauen:27` |
 | 4 | 1 Wait for create command | tick |  | 1 Wait for create command | The create request is still travelling to the server and back. |  |  | `he_RunObjektBauen:21` |
-| 5 | 2 Building | tick | `progress_done` | Freed | The build counter passed its limit of 0x20 (32). The finished object would be shown in the scene and the order would end, but no code raises the counter, so this never happens. | `bound = 1` | `gm_ResolveEntityById` `init_RegisterObject` `he_FreeHandlungsEinheit` | `he_RunObjektBauen:41` |
+| 5 | 2 Building | tick | `progress_done` | Freed | The build counter passed its limit of 0x20 (32). The finished object would be shown in the scene and the order would end, but no code raises the counter, so this never happens. | `bound = 1` | `gm_FindById` `init_RegisterObject` `he_FreeHandlungsEinheit` | `he_RunObjektBauen:41` |
 | 6 | 2 Building | tick |  | 2 Building | The object is still under construction. The action looks again one game minute later: due_time advances by 1 minute per loop pass. |  | `gm_AddTime` | `he_RunObjektBauen:40` |
 | 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x0c is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 8 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunObjektBauen:51` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `start_due` | input | bool | 1 |  | gm_CompareGameTime(action+0x52, gm_GameTime) <= 0: the start time (creation + 1 minute) has passed. |
+| `start_due` | input | bool | 1 |  | gm_VergleicheDatum(action+0x52, gm_GameTime) <= 0: the start time (creation + 1 minute) has passed. |
 | `cmd_status` | input | int | 0 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus(f_c8): 0 pending, 1 done, 2 failed. |
 | `progress_done` | input | bool | 0 |  | f_c4 (+0xc4) > f_c0 (+0xc0, set to 0x20). |
 | `bound` | output | bool | 0 |  | 1 after init_RegisterObject showed the finished object. |

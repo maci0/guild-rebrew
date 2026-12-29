@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The object named by +0xac resolves (gm_ResolveEntityById in the start handler, gm_ff_Objekt(0, 2, 7, 1, id) in state 0)."
+      "doc": "The object named by +0xac resolves (gm_FindById in the start handler, gm_ff_Objekt(0, 2, 7, 1, id) in state 0)."
     },
     {
       "name": "already_busy",
@@ -132,7 +132,7 @@
       "event": "start",
       "guard": "object_found && already_busy",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The object is already under repair.",
@@ -148,7 +148,7 @@
       ],
       "calls": [
         "gm_AddTime",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_RequestChangeBits"
       ],
       "doc": "The repair begins and the object is reserved: the busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes.",
@@ -172,7 +172,7 @@
       "event": "tick",
       "guard": "condition < target",
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_ChangeObjektZustand",
         "gm_AddTime"
       ],
@@ -196,7 +196,7 @@
         "busy_bit = 0"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
@@ -215,7 +215,7 @@
         "busy_bit = 0"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_RequestChangeBits",
         "he_FreeHandlungsEinheit"
       ],
@@ -239,7 +239,7 @@
   ],
   "notes": [
     "he_AllocReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).",
-    "State 1 does not check the result of gm_ResolveEntityById.",
+    "State 1 does not check the result of gm_FindById.",
     "The start handler lives in he_AllocReparatur and is registered for kind 0x10 in he_Open2.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "he_RunReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each."

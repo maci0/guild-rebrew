@@ -74,7 +74,7 @@ stateDiagram-v2
 | 1 | 0 Show invitation | tick | `variant > 1` | Freed | The record has an unknown invitation variant and is freed. When this can happen is not clear from the code. |  | `he_FreeHandlungsEinheit` | `0x0054bd4c` |
 | 2 | 1 Waiting for answer | tick | `variant > 1` | Freed | The record has an unknown invitation variant and is freed. When this can happen is not clear from the code. |  | `he_FreeHandlungsEinheit` | `0x0054bd4c` |
 | 3 | 2 Automatic answer | tick | `variant > 1` | Freed | The record has an unknown invitation variant and is freed. When this can happen is not clear from the code. |  | `he_FreeHandlungsEinheit` | `0x0054bd4c` |
-| 4 | 0 Show invitation | tick | `!host_valid` | Freed | The host or its guest list is gone, so the invitation is dropped. |  | `gm_ResolveEntityById` `gm_ff_Objekt` `he_ff_Handlung` `he_CloseForm` `he_FreeHandlungsEinheit` | `0x0054bd25` |
+| 4 | 0 Show invitation | tick | `!host_valid` | Freed | The host or its guest list is gone, so the invitation is dropped. |  | `gm_FindById` `gm_ff_Objekt` `he_ff_Handlung` `he_CloseForm` `he_FreeHandlungsEinheit` | `0x0054bd25` |
 | 5 | 1 Waiting for answer | tick | `!host_valid` | Freed | The host or its guest list is gone, so the popup is closed and the invitation is dropped. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `0x0054bd25` |
 | 6 | 2 Automatic answer | tick | `!host_valid` | Freed | The host or its guest list is gone, so the invitation is dropped. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `0x0054bd25` |
 | 7 | 0 Show invitation | tick | `!guest_is_player` | 2 Automatic answer (same call) | The guest is not a human player, so no popup is shown and the game answers for the guest. action_state = 2. |  |  | `0x0054bdad` |
@@ -82,7 +82,7 @@ stateDiagram-v2
 | 9 | 0 Show invitation | tick | `!popup_created` | Freed | The popup could not be created, so the invitation is dropped without an answer. |  | `he_OpenForm` `he_FreeHandlungsEinheit` | `0x0054c147` |
 | 10 | 0 Show invitation | tick | `variant == 1 && popup_created` | Invitation faults | The party invitation tries to read a building that was never resolved for this variant. The popup text cannot be built when address 0x27 is unmapped. |  | `he_OpenForm` `d2_SetForm` | `0x0054c1ad` |
 | 11 | 0 Show invitation | tick | `variant == 0 && popup_created` | 1 Waiting for answer | Popup with template "Berufe\Messagebox_Meisterpruefung", message class 0x5ec, text 0x1770 (variant 0). +0x44 = now, +0x52 = now + 24 hours, sound _NACHRICHTEN_HS_28, action_state++. |  | `he_OpenForm` `d2_SetForm` `io_Text` `gm_AddTime` `snd_Speech` | `0x0054c232` |
-| 12 | 1 Waiting for answer | tick | `expired` | 2 Automatic answer | Deadline passed: close the popup, action_state++. |  | `gm_CompareGameTime` `he_CloseForm` | `0x0054bf8c` |
+| 12 | 1 Waiting for answer | tick | `expired` | 2 Automatic answer | Deadline passed: close the popup, action_state++. |  | `gm_VergleicheDatum` `he_CloseForm` | `0x0054bf8c` |
 | 13 | 1 Waiting for answer | tick | `!prompt_active \|\| button == -1` | 1 Waiting for answer | Popup not active or no button pressed yet. |  |  | `0x0054bfa6` |
 | 14 | 1 Waiting for answer | tick | `button == 2` | Freed | Accept: when the guest is on the list the host gets text 0x1785 (message 0x5ec). Close the popup, free. | `answer = on_list` | `io_sprintf` `he_PostEntityMessage` `he_CloseForm` `he_FreeHandlungsEinheit` | `0x0054c112` |
 | 15 | 1 Waiting for answer | tick | `button == 1` | Freed | Decline: when on the list, write -1 into the entry (attribute change at +0x1c + 4 * index for variant 0; direct write at +0xac + 4 * index of the host action plus cm_SendSetHE(0, action) for variant 1) and send text 0x1786 to the host. Close the popup, free. | `answer = on_list ? 2 : 0`<br>`removed = on_list` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendSetHE` `io_sprintf` `he_PostEntityMessage` `he_CloseForm` `he_FreeHandlungsEinheit` | `0x0054c112` |
@@ -110,7 +110,7 @@ stateDiagram-v2
 | `host_valid` | input | bool | 1 |  | The host building, guest list object and host slot (variant 0) or the host action (variant 1) were found. |
 | `guest_is_player` | input | bool | 1 |  | The guest house slot kind is 6 or 7. |
 | `popup_created` | input | bool | 1 |  | he_OpenForm left a popup slot at +0x74. |
-| `expired` | input | bool | 0 |  | gm_CompareGameTime(gm_GameTime, +0x52) > 0. |
+| `expired` | input | bool | 0 |  | gm_VergleicheDatum(gm_GameTime, +0x52) > 0. |
 | `prompt_active` | input | bool | 1 |  | The popup's actor id equals he_ActivePromptActorId. |
 | `button` | input | int | -1 | 1 = decline, 2 = accept, -1 = none | d2_DialogButtonAction. |
 | `ai_accepts` | input | bool | 1 |  | ai_CheckFavorRankAcceptance(host, guest) == 1. |

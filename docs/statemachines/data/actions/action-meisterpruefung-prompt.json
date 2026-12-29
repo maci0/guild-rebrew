@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(gm_GameTime, action+0x44) is not -1."
+      "doc": "gm_VergleicheDatum(gm_GameTime, action+0x44) is not -1."
     },
     {
       "name": "favor_delta",

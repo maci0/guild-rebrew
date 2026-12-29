@@ -143,7 +143,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_RandomMod",
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared.",

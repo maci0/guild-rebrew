@@ -530,7 +530,7 @@ extern void d2_RunFriedhofKapelleMenu(char* e);
 unsigned int lc_HandleProduktion();
 void ob_Lager(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(char*);
-int gm_GetSeason(pos14_7f4c00*);
+int gm_time_GetRealSeason(pos14_7f4c00*);
 int gm_MapBuildingCatToGuildSlot(int);
 char* gm_FindBuildingOwner(int);
 int evt_FindById(int);
@@ -3470,7 +3470,7 @@ void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 	int k;
 
 	hh = 0;
-	st = gm_GetSeason(&gm_ClockTimestampNow);
+	st = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 	if (sv_MeisterAktiv((int) who) != 0) {
 		return;
 	}

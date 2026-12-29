@@ -138,7 +138,7 @@
       "calls": [
         "gm_GetLawEntry",
         "gm_LookupEntityRecordById",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "doc": "A deed is reported to the law.",
       "src": "gm_TryRecordCrime:1"

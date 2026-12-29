@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetSeason differs from the season remembered in d3snd_RainLastSeason."
+      "doc": "gm_time_GetRealSeason differs from the season remembered in d3snd_RainLastSeason."
     },
     {
       "name": "count",
@@ -131,7 +131,7 @@
         "drip_ms = 0"
       ],
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "sb_Stop"
       ],
       "doc": "No outdoor map, ambience off, or the season just changed: every rain voice is stopped and the new season is remembered. The wind gust check is skipped too.",

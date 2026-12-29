@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Waiting for worker | tick | `!target_found` | Freed | Building gone: free. The function does not return here; see notes. | `aborted = 1` | `gm_ResolveEntityById` `he_FreeHandlungsEinheit` | `he_RunRandomGeselle:16` |
+| 0 | 0 Waiting for worker | tick | `!target_found` | Freed | Building gone: free. The function does not return here; see notes. | `aborted = 1` | `gm_FindById` `he_FreeHandlungsEinheit` | `he_RunRandomGeselle:16` |
 | 1 | 0 Waiting for worker | tick | `target_found && !cmd_done` | 0 Waiting for worker | The new journeyman has not been created yet, so the building keeps waiting. The assign worker command at +0xbc is still pending; the next check is 4 minutes later. |  | `gm_AddTime` `cm_GetCommandStatus` | `he_RunRandomGeselle:18` |
 | 2 | 0 Waiting for worker | tick | `target_found && cmd_done` | Freed | If a worker record came back it walks to the building (ch_StartMovement, tag "RndGeselle") and the message is posted. The record is freed in both cases. | `message_shown = worker_created` | `cm_GetCommandResult` `ch_StartMovement` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunRandomGeselle:44` |
 | 3 | -2 Aborted | tick |  | Freed | The hire was aborted from outside; the record is freed and no journeyman message is shown. | `aborted = 1` | `he_FreeHandlungsEinheit` | `he_RunRandomGeselle:16` |
@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `target_found` | input | bool | 1 |  | gm_ResolveEntityById resolves the building id at +0xb0. |
+| `target_found` | input | bool | 1 |  | gm_FindById resolves the building id at +0xb0. |
 | `cmd_done` | input | bool | 0 |  | cm_GetCommandStatus(+0xbc) != 0: the assign worker request has completed. |
 | `worker_created` | input | bool | 1 |  | cm_GetCommandResult(+0xbc) returns a record. |
 | `message_shown` | output | bool | 0 |  | Quickjump message 0x5ec (sound _NACHRICHTEN_HS_00) was posted to the entity at +0xac. |

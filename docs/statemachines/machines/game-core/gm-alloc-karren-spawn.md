@@ -60,8 +60,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Set owner id | step |  | Walk up to building | The cart is credited to the dynasty that owns the building or object it was created in. |  | `gm_ResolveParentEntity` | `gm_AllocObjekt:149` |
-| 1 | Walk up to building | step | `char_ancestor` | Endless walk | A cart created under a character: the walk id is not changed for a character slot and the loop repeats forever. |  | `gm_ResolveEntityById` | `gm_AllocObjekt:167` |
-| 2 | Walk up to building | step |  | Alloc load object 0x1dd | The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1. |  | `gm_ResolveEntityById` | `gm_AllocObjekt:160` |
+| 1 | Walk up to building | step | `char_ancestor` | Endless walk | A cart created under a character: the walk id is not changed for a character slot and the loop repeats forever. |  | `gm_FindById` | `gm_AllocObjekt:167` |
+| 2 | Walk up to building | step |  | Alloc load object 0x1dd | The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1. |  | `gm_FindById` | `gm_AllocObjekt:160` |
 | 3 | Alloc load object 0x1dd | step | `is_client` | Select building scene | The cart gets its load space. Small, medium and large carts get capacity 1, 2 or 3. The client then builds the visible cart. | `load_amount = type - 0x133` | `gm_AllocObjekt` | `gm_AllocObjekt:186` |
 | 4 | Alloc load object 0x1dd | step | `!is_client` | Break | The cart gets its load space. Servers have no scene, so they are done. | `load_amount = type - 0x133` | `gm_AllocObjekt` | `gm_AllocObjekt:186` |
 | 5 | Select building scene | step |  | Create puller character | The client switches to the scene the cart will appear in: the building's interior or the town. |  | `gm_StartFilteredEntitySearch` `gm_CheckEntityType` `init_GetGebaeudeUniverse` `d3_SelectUniverse` | `0x005032db` |
@@ -82,7 +82,7 @@ stateDiagram-v2
 | `type` | input | int | 308 | 308..310 | 0x134 small, 0x135 medium, 0x136 large. |
 | `is_client` | input | bool | 1 |  | Client build (not REBREW_SERVER). |
 | `in_building` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, parent id) finds a building, that is the cart's direct parent is a building record. When it is not, the client reads field +0x61 of a null record (gm_AllocObjekt:203, 0x00503333). |
-| `char_ancestor` | input | bool | 0 |  | The walk up the parent ids meets an id that gm_ResolveEntityById resolves to a character slot. |
+| `char_ancestor` | input | bool | 0 |  | The walk up the parent ids meets an id that gm_FindById resolves to a character slot. |
 | `indoor_type` | input | bool | 0 |  | gm_CheckEntityType(building) is true. |
 | `load_amount` | output | int | 0 |  | Amount of the 0x1dd child object. |
 | `visible` | output | bool | 1 |  | Puller character visible. |

@@ -47,11 +47,11 @@ stateDiagram-v2
 | 0 | No window (id below 0) | refresh | `in_range && active` | Panel shown with progress overlay | First refresh with a running production: build the panel and add the progress overlay. | `badge = 0x750 + (missing ? 2 : (low ? 1 : 0))` | `d2_CreateChildWindow` `d2_AddElementToWindow` `d2_AddWindowImage` `he_ff_Handlung` | `0x00594e84` |
 | 1 | No window (id below 0) | refresh | `in_range` | Panel shown, no production | First refresh: build the panel window, product icon, ingredient images and detail window. | `badge = 0x750 + (missing ? 2 : (low ? 1 : 0))` | `d2_CreateChildWindow` `d2_AddElementToWindow` `d2_AddWindowImage` | `0x00594e84` |
 | 2 | Panel shown, no production | refresh | `!in_range` | No window (id below 0) | Panel index is past the count: destroy the window and reset all element ids to -1. | `badge = 0` | `d2_DestroyElement` | `0x005952f2` |
-| 3 | Panel shown, no production | refresh | `active` | Panel shown with progress overlay | Production started: add the progress overlay 0x4fd and write the progress ratio. | `badge = 0x750 + (missing ? 2 : (low ? 1 : 0))` | `d2_AddElementToWindow` `gm_GetElapsedMinutes` | `0x00595165` |
+| 3 | Panel shown, no production | refresh | `active` | Panel shown with progress overlay | Production started: add the progress overlay 0x4fd and write the progress ratio. | `badge = 0x750 + (missing ? 2 : (low ? 1 : 0))` | `d2_AddElementToWindow` `gm_time_DeltaTime` | `0x00595165` |
 | 4 | Panel shown, no production | refresh |  | Panel shown, no production | No production: refresh the ingredient overlays, the badge and the text. | `badge = 0x750 + (missing ? 2 : (low ? 1 : 0))` |  | `0x0059510d` |
 | 5 | Panel shown with progress overlay | refresh | `!in_range` | No window (id below 0) | Panel index is past the count: destroy the window and reset all element ids to -1. | `badge = 0` | `d2_DestroyElement` | `0x005952f2` |
 | 6 | Panel shown with progress overlay | refresh | `!active` | Panel shown, no production | Overlay destroyed, progress field written 0. | `badge = 0x750 + (missing ? 2 : (low ? 1 : 0))` | `d2_DestroyElement` | `0x0059521c` |
-| 7 | Panel shown with progress overlay | refresh |  | Panel shown with progress overlay | Production continues: update the progress ratio, the badge and the text. | `badge = 0x750 + (missing ? 2 : (low ? 1 : 0))` | `gm_GetElapsedMinutes` | `0x005951c8` |
+| 7 | Panel shown with progress overlay | refresh |  | Panel shown with progress overlay | Production continues: update the progress ratio, the badge and the text. | `badge = 0x750 + (missing ? 2 : (low ? 1 : 0))` | `gm_time_DeltaTime` | `0x005951c8` |
 
 ## Events
 

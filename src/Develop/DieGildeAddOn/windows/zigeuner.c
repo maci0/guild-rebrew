@@ -163,7 +163,7 @@ extern char* d2_CurrentWindow;
 void gm_AddTime(void*, int, int, int);
 int gm_RandomMod(int);
 int he_HasActiveAction0xa0(char*);
-int gm_GetElapsedMinutes(void*, void*);
+int gm_time_DeltaTime(void*, void*);
 
 #if defined(REBREW_GOLD)
 #endif
@@ -793,8 +793,8 @@ void d2_ShowBlutracheDialog(char* participant)
 			if (entity != 0) {
 				st = *(GAME_TIMESTAMP*) (entity + 0x52);
 				st.hour += *(int*) (entity + 0x70) ? 0 : 2;
-				value = gm_GetElapsedMinutes(entity + 0x44, (void*) ((int) &gm_ClockTimestampNow));
-				n = gm_GetElapsedMinutes(entity + 0x44, &st);
+				value = gm_time_DeltaTime(entity + 0x44, (void*) ((int) &gm_ClockTimestampNow));
+				n = gm_time_DeltaTime(entity + 0x44, &st);
 				d2_SetElementValue(
 					timer1,
 					0,

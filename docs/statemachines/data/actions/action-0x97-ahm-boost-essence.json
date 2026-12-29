@@ -223,7 +223,7 @@
         "minutes_left = 0"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime"
       ],
       "src": "he_RunAhmBoostEssence:43",
@@ -237,7 +237,7 @@
         "minutes_left -= 5"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime"
       ],
       "src": "he_RunAhmBoostEssence:38",

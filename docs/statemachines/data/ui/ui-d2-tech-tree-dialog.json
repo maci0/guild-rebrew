@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_OpenDependencyDiagram returned a form index >= 0."
+      "doc": "gm_OpenTechTree returned a form index >= 0."
     },
     {
       "name": "tutEvent",
@@ -183,7 +183,7 @@
     {
       "id": "open",
       "label": "Diagram techtree\\TechTree open",
-      "doc": "Loop flags 0x657c7. d2_UpdateDependencyDiagram runs at the end of every frame."
+      "doc": "Loop flags 0x657c7. gm_TechTreeSetStatus runs at the end of every frame."
     },
     {
       "id": "effects",
@@ -258,7 +258,7 @@
       "event": "call",
       "guard": "!diagramOk",
       "calls": [
-        "d2_OpenDependencyDiagram",
+        "gm_OpenTechTree",
         "sv_MessageBox"
       ],
       "src": "0x0059aace",
@@ -277,7 +277,7 @@
       "event": "call",
       "calls": [
         "d2_DispatchTutorialInput",
-        "d2_OpenDependencyDiagram",
+        "gm_OpenTechTree",
         "gm_CollectGebaeudeUpgrades"
       ],
       "src": "0x0059ab14",
@@ -475,7 +475,7 @@
       "event": "wait-frame",
       "guard": "acked",
       "calls": [
-        "d2_UpdateDependencyDiagram"
+        "gm_TechTreeSetStatus"
       ],
       "src": "0x0059af4e",
       "doc": "The server confirmed the upgrade and the tree is redrawn."

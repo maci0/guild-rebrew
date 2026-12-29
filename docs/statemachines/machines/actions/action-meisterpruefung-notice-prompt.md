@@ -77,7 +77,7 @@ stateDiagram-v2
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 accepts, 1 declines. |
-| `deadline_passed` | input | bool | 0 |  | gm_CompareGameTime(gm_GameTime, action+0x52) > 0. |
+| `deadline_passed` | input | bool | 0 |  | gm_VergleicheDatum(gm_GameTime, action+0x52) > 0. |
 | `accepted` | output | bool | 0 |  | The kind 0x7f record's f_b0 was set to 1. |
 
 ## Sources

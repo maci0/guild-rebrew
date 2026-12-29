@@ -55,7 +55,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetElapsedMinutes(+0x44, now) > 0x1e0."
+      "doc": "gm_time_DeltaTime(+0x44, now) > 0x1e0."
     },
     {
       "name": "waypoints",
@@ -563,7 +563,7 @@
       "guard": "elapsed_over",
       "calls": [
         "cm_SendSetHE",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime"
       ],
       "doc": "More than 480 minutes (8 hours) since the start time at +0x44.",
@@ -579,7 +579,7 @@
       ],
       "calls": [
         "cm_SendSetHE",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_StartFilteredEntitySearch",
         "gm_AddTime"
       ],
@@ -598,7 +598,7 @@
         "ch_StartMovement",
         "cm_RequestPlayAnimation",
         "cm_SendSetHE",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
         "he_AssignActionSlot",
@@ -619,7 +619,7 @@
       ],
       "calls": [
         "cm_SendSetHE",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime"
       ],
       "doc": "Waypoints used up: next lap starts at the target again.",

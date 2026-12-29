@@ -41,9 +41,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | use |  | Effect running | The owner uses the object (outside this file). | `active = 1` |  | `ob_UpdatePotions:33` |
-| 1 | Effect running | sweep | `!has_duration` | Not running | The object type has no duration at all, so a stray active flag is cleared. | `active = 0` |  | `ob_UpdatePotions:85` |
-| 2 | Effect running | sweep | `left - elapsed < 0` | Expired | Time is up. An owner of kind 6 gets the message "the effect of ... has ended" (text 0x1bc9), object 0x178 (Stink Bomb) also clears mask 0x20 of the 2-byte field +0x5a of its target building, and the object is sold off (removed) only when the owner is simulated on this machine and is not of kind 7. | `left -= elapsed`<br>`active = 0` | `gm_GetElapsedMinutes` `io_sprintf` `he_PostEntityMessage` `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `ai_IsNPCActive` `cm_SendSellObjekt` | `ob_UpdatePotions:43` |
-| 3 | Effect running | sweep |  | Effect running | The elapsed minutes are subtracted and the stamp is set to now. | `left -= elapsed` | `gm_GetElapsedMinutes` | `ob_UpdatePotions:37` |
+| 1 | Effect running | sweep | `!has_duration` | Not running | The object type has no duration at all, so a stray active flag is cleared. | `active = 0` |  | `ob_UpdatePotions:84` |
+| 2 | Effect running | sweep | `left - elapsed < 0` | Expired | Time is up. An owner of kind 6 gets the message "the effect of ... has ended" (text 0x1bc9), object 0x178 (Stink Bomb) also clears mask 0x20 of the 2-byte field +0x5a of its target building, and the object is sold off (removed) only when the owner is simulated on this machine and is not of kind 7. | `left -= elapsed`<br>`active = 0` | `gm_time_DeltaTime` `io_sprintf` `he_PostEntityMessage` `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `ai_IsNPCActive` `cm_SendSellObjekt` | `ob_UpdatePotions:42` |
+| 3 | Effect running | sweep |  | Effect running | The elapsed minutes are subtracted and the stamp is set to now. | `left -= elapsed` | `gm_time_DeltaTime` | `ob_UpdatePotions:36` |
 
 ## Events
 

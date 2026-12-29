@@ -64,7 +64,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_CleanupObjectEntities",
+      "function": "gm_KillAllObjekte",
       "module": "GOLDTL",
       "va": "0x005012f0",
       "basis": "source"
@@ -76,7 +76,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById finds the parent id as building, object or character slot."
+      "doc": "gm_FindById finds the parent id as building, object or character slot."
     },
     {
       "name": "slot_free",
@@ -147,7 +147,7 @@
     },
     {
       "id": "wipe",
-      "label": "gm_CleanupObjectEntities()",
+      "label": "gm_KillAllObjekte()",
       "doc": "All objects are removed, for example before a new game is loaded."
     }
   ],
@@ -210,7 +210,7 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_AllocateObjectSlot"
       ],
       "doc": "List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented.",
@@ -364,7 +364,7 @@
         "count--"
       ],
       "doc": "The world reset deletes the object.",
-      "src": "gm_CleanupObjectEntities:30"
+      "src": "gm_KillAllObjekte:30"
     },
     {
       "from": "orphaned",
@@ -375,7 +375,7 @@
         "count--"
       ],
       "doc": "A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case.",
-      "src": "gm_CleanupObjectEntities:36"
+      "src": "gm_KillAllObjekte:36"
     }
   ],
   "notes": [

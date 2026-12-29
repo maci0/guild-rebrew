@@ -76,7 +76,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `demand_ok` | input | bool | 1 |  | The demanding action (he_ff_Handlung on f_ac) and its target building (f_b0 of that action) both still exist. |
 | `popup_ok` | input | bool | 1 |  | he_OpenForm filled the slot pointer at +0x74. |
-| `deadline_passed` | input | bool | 0 |  | gm_CompareGameTime(now, due at +0x52) > 0. |
+| `deadline_passed` | input | bool | 0 |  | gm_VergleicheDatum(now, due at +0x52) > 0. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the id of this popup. |
 | `button` | input | int | -1 | 1 = refuse, 2 = pay, -1 = none yet | d2_DialogButtonAction. |
 | `answer` | output | int | -1 | 0 = refused, 1 = paid, -1 = no answer written | f_b8 written to the demanding action. |

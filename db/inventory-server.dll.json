@@ -2253,7 +2253,7 @@
   {
     "va": 268523152,
     "size": 41,
-    "name": "fcn.10015690"
+    "name": "gm_SetTime"
   },
   {
     "va": 268523200,
@@ -2282,17 +2282,17 @@
   {
     "va": 268524720,
     "size": 57,
-    "name": "fcn.10015cb0"
+    "name": "gm_KillAllGebaeude"
   },
   {
     "va": 268524784,
     "size": 194,
-    "name": "fcn.10015cf0"
+    "name": "gm_KillAllObjekte"
   },
   {
     "va": 268524992,
     "size": 55,
-    "name": "fcn.10015dc0",
+    "name": "gm_FindObjektById",
     "extent_history": [
       {
         "old_size": 64,
@@ -2306,7 +2306,7 @@
   {
     "va": 268525056,
     "size": 135,
-    "name": "fcn.10015e00"
+    "name": "gm_Close"
   },
   {
     "va": 268525191,
@@ -2316,7 +2316,7 @@
   {
     "va": 268525200,
     "size": 211,
-    "name": "fcn.10015e90"
+    "name": "gm_FindById"
   },
   {
     "va": 268525411,

@@ -54,8 +54,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form loaded, first refresh pending | refresh | `active && started` | Action running | On opening, the action is already under way, so the player only sees its progress. | `textId = 0x41f9` | `he_HasActiveAction0xa0` `gm_GetElapsedMinutes` `d2_SetElementValue` | `d2_ShowBlutracheDialog:95` |
-| 1 | Form loaded, first refresh pending | refresh | `active` | Action scheduled, not started | On opening, the action is booked but has not begun; the player sees the planned time. | `textId = 0x41f8` | `he_HasActiveAction0xa0` `gm_GetElapsedMinutes` `d2_SetElementValue` | `d2_ShowBlutracheDialog:92` |
+| 0 | Form loaded, first refresh pending | refresh | `active && started` | Action running | On opening, the action is already under way, so the player only sees its progress. | `textId = 0x41f9` | `he_HasActiveAction0xa0` `gm_time_DeltaTime` `d2_SetElementValue` | `d2_ShowBlutracheDialog:95` |
+| 1 | Form loaded, first refresh pending | refresh | `active` | Action scheduled, not started | On opening, the action is booked but has not begun; the player sees the planned time. | `textId = 0x41f8` | `he_HasActiveAction0xa0` `gm_time_DeltaTime` `d2_SetElementValue` | `d2_ShowBlutracheDialog:92` |
 | 2 | Form loaded, first refresh pending | refresh |  | Choosing an option | On opening, nothing is booked, so the player can pick an option with the slider. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` | `d2_GetControlValue` `io_Text` | `d2_ShowBlutracheDialog:99` |
 | 3 | Choosing an option | refresh | `active && started` | Action running | The booked action has begun since the last refresh. | `textId = 0x41f9` | `he_HasActiveAction0xa0` | `d2_ShowBlutracheDialog:95` |
 | 4 | Choosing an option | refresh | `active` | Action scheduled, not started | An action was booked since the last refresh, so the choice is locked. | `textId = 0x41f8` | `he_HasActiveAction0xa0` | `d2_ShowBlutracheDialog:92` |

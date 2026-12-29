@@ -627,7 +627,7 @@ void cm_RequestMoveCredits(int, int, unsigned char, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 extern int amt_SelectOfficeCandidates(char* who, int n, OFFICE_PICK* picks);
 extern int ai_SelectPrivilegeAction(int a1, int e, int a3, void* in, void* out);
-void* gm_FindRecordById(unsigned int);
+void* gm_FindObjektById(unsigned int);
 void* gm_SearchTable67(unsigned int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
@@ -635,7 +635,7 @@ int amt_CalcBuildingRepairCost(char*, int);
 void* gm_StartFilteredEntitySearch(int, ...);
 void* gm_FindNextFilteredEntity(void);
 int gm_CalculateGebaeudeValue(char*, int);
-int gm_BuyBuilding(int, int, int, char*, int);
+int gm_GebaeudeKaufen(int, int, int, char*, int);
 int gm_CalcBuildingCost(short*, int);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 /* SIZE 0x18 */
@@ -1809,7 +1809,7 @@ int am_PssblObjektKaufen(int actionKind, int unused, int argCount, char* itemCmd
 	ent = 0;
 	owner = 0;
 	if (*targetCmd == 1) {
-		rec = gm_FindRecordById(*(unsigned int*) (targetCmd + 4));
+		rec = gm_FindObjektById(*(unsigned int*) (targetCmd + 4));
 		if (rec == 0) {
 			return 0;
 		}
@@ -1941,7 +1941,7 @@ int am_ExecObjektKaufen(int unused, Msg* m, Msg* ev)
 
 	id = -1;
 	if (ev->type == 1) {
-		r = gm_FindRecordById(ev->a);
+		r = gm_FindObjektById(ev->a);
 		if (r == 0) {
 			return 0;
 		}
@@ -1969,7 +1969,7 @@ int am_ExecObjektKaufen(int unused, Msg* m, Msg* ev)
 	}
 	if (m->d == 0x39) {
 		n = gm_GetSeasonPrice(m->a, gm_ActiveTownIndex);
-		gm_ResolveEntityById(0, (void**) (&home), 0, m->c);
+		gm_FindById(0, (void**) (&home), 0, m->c);
 		if (home == 0) {
 			return 0;
 		}
@@ -2367,7 +2367,7 @@ int am_ExecWohnsitzKaufen(int actor, char* request)
 	if (t == 0) {
 		return 0;
 	}
-	gm_BuyBuilding(*(int*) (request + 4), *(int*) (actor + 4), t->f_b0, (char*) t, 1);
+	gm_GebaeudeKaufen(*(int*) (request + 4), *(int*) (actor + 4), t->f_b0, (char*) t, 1);
 	return 0x10;
 }
 
@@ -2984,7 +2984,7 @@ int am_ExecBetriebBauen(char* actor, char* building_spec, char* target_arg)
 		if (owner_building == 0) {
 			return 0;
 		}
-		gm_BuyBuilding(
+		gm_GebaeudeKaufen(
 			*(int*) (building_spec + 4),
 			*(int*) (actor + 4),
 			((HE_ACTION_RECORD*) owner_building)->f_b0,
@@ -3066,7 +3066,7 @@ int am_PssblUpgradeBetriebCredits(int actionKind, char* actor, int busy, Blk24* 
 			 amt_SelectBuilding)(actor, 4, f, 0, 100.0f, &found) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&building), 0, 0, found);
+	gm_FindById((void**) (&building), 0, 0, found);
 	if (((int (*)(int* a, int* b, char* q, int c))
 			 amt_GetUpgrade)(&upgrade_item_id, &upgrade_container_id, building, 0) == 0) {
 		return 0;
@@ -3227,7 +3227,7 @@ int am_PssblSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* 
 		if (id != -1 ||
 			((int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out))
 				 amt_SelectBuilding)(entity, 6, target_filter, 0, (float) gm_RandomMod(0x20) + 19.0f, &id) != 0) {
-			gm_ResolveEntityById((void**) &targetRec, 0, 0, id);
+			gm_FindById((void**) &targetRec, 0, 0, id);
 			if (targetRec != 0) {
 				if (((BUILDING_RECORD*) targetRec)->slot_index.u16 != 0xffff) {
 					if (he_HasNoActiveAction0x88(
@@ -3726,7 +3726,7 @@ int am_PssblUseObjMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos*
 		f.b = 0;
 		if (((int (*)(char* p, int kind, F8_ai_StartUseObjectMilitary f, int c, float r, int* out))
 				 amt_SelectBuilding)(e, 4, f, 0, 100.0f, &found) != 0) {
-			((void (*)(char**, int, int, int)) gm_ResolveEntityById)(&p, 0, 0, found);
+			((void (*)(char**, int, int, int)) gm_FindById)(&p, 0, 0, found);
 			if (p != 0) {
 				count = 0;
 				sum = 0;
@@ -6117,7 +6117,7 @@ int am_PssblBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24*
 	do {
 		if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
 				 amt_SelectBuilding)(e, 2, f, 0, 100.0f, &found) != 0) {
-			gm_ResolveEntityById((void**) (&target), 0, 0, found);
+			gm_FindById((void**) (&target), 0, 0, found);
 			if (target != 0 &&
 				((int (*)(int* a, int* b, char* q, int c)) amt_GetUpgrade)(&v[0], &v[1], target, 0) != 0) {
 				b1.kind = 2;
@@ -6188,7 +6188,7 @@ int am_PssblBuergermeisterRathaus(
 			 amt_SelectBuilding)(actor, 2, building_filter, 0, 100.0f, &method_or_building_id) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) &q, 0, 0, method_or_building_id);
+	gm_FindById((void**) &q, 0, 0, method_or_building_id);
 	if (q == 0) {
 		return 0;
 	}
@@ -6358,7 +6358,7 @@ int am_PssblBuergermeisterKerker(
 			 amt_SelectBuilding)(actor, 2, building_filter, 0, 100.0f, &target_entity_id) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) &targetEntity, 0, 0, target_entity_id);
+	gm_FindById((void**) &targetEntity, 0, 0, target_entity_id);
 	if (targetEntity == 0) {
 		return 0;
 	}
@@ -6938,9 +6938,9 @@ int am_ExecKreditNehmen(char* actor, char* action, char* terms)
 	credit_action = (AI_CREDIT_ACTION*) action;
 	credit_terms = (AI_CREDIT_TERMS*) terms;
 	if (credit_action->kind == 4 && credit_terms->kind == 0x14) {
-		gm_ResolveEntityById((void**) (&p1), 0, 0, credit_action->lender_building_id);
+		gm_FindById((void**) (&p1), 0, 0, credit_action->lender_building_id);
 		if (p1 != 0) {
-			gm_ResolveEntityById((void**) (&p2), 0, 0, credit_action->loan_target_building_id);
+			gm_FindById((void**) (&p2), 0, 0, credit_action->loan_target_building_id);
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x23;
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
@@ -7603,7 +7603,7 @@ int am_PssblZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 			 amt_SelectBuilding)(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&target), 0, 0, targetId);
+	gm_FindById((void**) (&target), 0, 0, targetId);
 	if (target == 0) {
 		return 0;
 	}
@@ -8172,7 +8172,7 @@ int am_ExecUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 	char msg[0xf8];
 
 	if (*primary_order == 1 && *secondary_order == 0x12 && *(unsigned int*) (secondary_order + 8) > 0) {
-		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (primary_order + 4));
+		gm_FindById(0, (void**) (&resolved), 0, *(int*) (primary_order + 4));
 		if (resolved == 0) {
 			return 0;
 		}
@@ -8185,11 +8185,11 @@ int am_ExecUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 		return 0x39;
 	}
 	if (*primary_order == 4 && *secondary_order == 1) {
-		gm_ResolveEntityById((void**) (&other), 0, 0, *(int*) (primary_order + 0xc));
+		gm_FindById((void**) (&other), 0, 0, *(int*) (primary_order + 0xc));
 		if (other == 0) {
 			return 0;
 		}
-		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (secondary_order + 4));
+		gm_FindById(0, (void**) (&resolved), 0, *(int*) (secondary_order + 4));
 		if (resolved == 0) {
 			return 0;
 		}

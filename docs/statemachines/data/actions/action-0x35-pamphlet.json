@@ -68,7 +68,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(+0xac, gm_GameTime) != 1: the end time (creation + 24 hours) has passed."
+      "doc": "gm_VergleicheDatum(+0xac, gm_GameTime) != 1: the end time (creation + 24 hours) has passed."
     },
     {
       "name": "remaining",

@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Assign | `0` | initial | First due at 6:00 (sim_SetSyncParams(due_time, 6, 0, 0) in he_StartAction0x93). |  |
+| 0 Assign | `0` | initial | First due at 6:00 (gm_SetTime(due_time, 6, 0, 0) in he_StartAction0x93). |  |
 | 1 Release | `1` | normal | Workers flagged in the previous phase are at their scripted task. This phase sends some of them back to normal work. |  |
 | 2 Pause A | `2` | normal | First half hour of rest before the cycle starts again. Nothing happens to the workers. |  |
 | 3 Pause B | `3` | normal | Second half hour of rest. The next dispatch starts a new round of assignments. |  |

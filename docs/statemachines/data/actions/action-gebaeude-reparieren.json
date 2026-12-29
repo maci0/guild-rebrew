@@ -64,7 +64,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Total points passed to gm_AdjustGebaeudeCondition."
+      "doc": "Total points passed to gm_ChangeGebaeudeZustand."
     },
     {
       "name": "repair_bit",
@@ -142,8 +142,8 @@
         "repaired += step"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
-        "gm_AdjustGebaeudeCondition",
+        "gm_time_DeltaTime",
+        "gm_ChangeGebaeudeZustand",
         "gm_AddTime"
       ],
       "doc": "Apply the points, store now in +0x60 and schedule the next call 10 minutes later.",
@@ -160,7 +160,7 @@
         "message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0"
       ],
       "calls": [
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "gm_FindBuildingOwner",
         "io_sprintf",
         "he_MessageBoxQuickjump"

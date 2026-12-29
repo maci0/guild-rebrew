@@ -76,7 +76,7 @@ int init_ReadStadtFromProfile(char* name, int idx)
 	GetPrivateProfileStringA("A - ALLGEMEIN", "HistorieEnde", "1400", buf, 0x100, datei);
 	*(int*) (p + 0x50) = atoi(buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Waehrung", "ob_GOLDGULDEN", buf, 0x100, datei);
-	*(unsigned short*) (p + 0x54) = gm_FindObjektPrototypeByName((buf + 3));
+	*(unsigned short*) (p + 0x54) = gm_GetObjektByName((buf + 3));
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Land", "0", buf, 0x100, datei);
 	p[0x60] = (unsigned char) atoi(buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Sprache", "0", buf, 0x100, datei);
@@ -149,7 +149,7 @@ int init_ReadStadtFromProfile(char* name, int idx)
 				q[0] = (unsigned char) atoi(tok);
 			}
 			else {
-				*(unsigned short*) (p + 0x142 + i * 0x12 + k * 2) = gm_FindObjektPrototypeByName((tok + 3));
+				*(unsigned short*) (p + 0x142 + i * 0x12 + k * 2) = gm_GetObjektByName((tok + 3));
 			}
 			tok = strtok(0, ",");
 			k++;
@@ -180,7 +180,7 @@ int init_ReadStadtFromProfile(char* name, int idx)
 			while (isspace(*tok)) {
 				tok++;
 			}
-			((unsigned short*) (p + 0x2ac))[k] = gm_FindObjektPrototypeByName((tok + 3));
+			((unsigned short*) (p + 0x2ac))[k] = gm_GetObjektByName((tok + 3));
 			tok = strtok(0, sep);
 			k++;
 		}
@@ -198,7 +198,7 @@ int init_ReadStadtFromProfile(char* name, int idx)
 			while (isspace(*tok)) {
 				tok++;
 			}
-			((unsigned short*) (p + 0x2cc))[k] = gm_FindObjektPrototypeByName((tok + 3));
+			((unsigned short*) (p + 0x2cc))[k] = gm_GetObjektByName((tok + 3));
 			tok = strtok(0, sep);
 			k++;
 		}

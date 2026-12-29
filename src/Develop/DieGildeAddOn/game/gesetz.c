@@ -717,7 +717,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 	gm_LookupEntityRecordById(targetId);
 	{
 		char* ent;
-		gm_ResolveEntityById((void**) &ent, 0, 0, locationId);
+		gm_FindById((void**) &ent, 0, 0, locationId);
 	}
 	switch (rec.comparison) {
 	case 1:
@@ -899,7 +899,7 @@ int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 	ENTITY_SLOT* victim;
 	int formatOffset = (count <= 1);
 
-	gm_ResolveEntityById((void**) (&buildingName), 0, 0, *(int*) ((char*) &request + 0x21));
+	gm_FindById((void**) (&buildingName), 0, 0, *(int*) ((char*) &request + 0x21));
 	if (buildingName != 0) {
 		io_sprintf(name, (int) "%1G", buildingName);
 	}

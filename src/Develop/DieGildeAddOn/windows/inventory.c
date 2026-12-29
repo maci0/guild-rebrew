@@ -2556,7 +2556,7 @@ int ob_CheckTransporterNearLocation(BUILDING_RECORD* building, OBJECT_INSTANCE* 
 	}
 	id = target->parent_entity_id.s32;
 	while (id != -1) {
-		if (gm_ResolveEntityById((void**) (&owner), (void**) (&next), (void**) (&last), id) == 0) {
+		if (gm_FindById((void**) (&owner), (void**) (&next), (void**) (&last), id) == 0) {
 			return 0;
 		}
 		if (owner != 0) {
@@ -2995,7 +2995,7 @@ void sv_ZoomOut(void);
 float gm_GetSeasonPrice(int, unsigned char);
 float gm_RandomFloat01(void);
 
-int gm_PackGameTime(int, int);
+int gm_time_Real2Pseudo(int, int);
 
 float eval_ObjektPreis2Credits(int, char);
 
@@ -4798,7 +4798,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 							/* 0x5bd32c: the 0x7f4c00 box record and its text */
 							memcpy(&panel.repair_time_start, &gm_ClockTimestampNow, 14);
 							gm_AddTime((pos14_7f4c00*) &panel.repair_time_start, 0, max_loss * 4, 0);
-							gm_PackGameTime((int) &panel.repair_time_start, (int) &panel.packed_repair_time);
+							gm_time_Real2Pseudo((int) &panel.repair_time_start, (int) &panel.packed_repair_time);
 							io_sprintf(
 								(char*) (dialog_workspace + 0x348),
 								0xdd,
@@ -5786,7 +5786,7 @@ void d2_SetOverlayAnimation(int a, int b);
 int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int layer);
 void d2_InitWindowBounds(int i);
 
-int gm_GetElapsedMinutes(void*, void*);
+int gm_time_DeltaTime(void*, void*);
 
 /* ADDRESS: GOLDTL 0x005bebe0 */
 /* ADDRESS: GOLD 0x005b3280 */
@@ -5955,9 +5955,9 @@ void ob_TalentTrainieren(int unused1, int unused2, int broadcastSlot)
 
 			t = *(Tbebe*) (slot + 0x44);
 			gm_AddTime(&t, 5, 0, 0);
-			dur = gm_GetElapsedMinutes(slot + 0x44, slot + 0x52);
+			dur = gm_time_DeltaTime(slot + 0x44, slot + 0x52);
 			*(float*) (((char*) &((D2_GUI_CONTROL*) d2_GuiElementTable)[found].value_1f4)) =
-				(float) gm_GetElapsedMinutes(slot + 0x44, &gm_ClockTimestampNow) / dur;
+				(float) gm_time_DeltaTime(slot + 0x44, &gm_ClockTimestampNow) / dur;
 		}
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 && tp_d2_SelectedControl == 0) {
 			d2_DialogCloseRequested = 1;
@@ -8015,7 +8015,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 
 /* --- d2_ShowRenovationDialog.c --- */
 
-char* gm_FindBuildingTreasury(char*);
+char* gm_GetORGAKasseByGebaeude(char*);
 
 int sv_CompareInventarBarvermoegen(char*, int, int, char);
 
@@ -8112,7 +8112,7 @@ void ob_GebaeudeRenovieren(unsigned char* eArg)
 				if (*(unsigned short*) (e + 0x27) == *(unsigned short*) gm_CityEntity) {
 					char* q;
 
-					q = gm_FindBuildingTreasury(e);
+					q = gm_GetORGAKasseByGebaeude(e);
 					if (q != 0 && sv_CompareInventarBarvermoegen(q, *(int*) (q + 0x14), val, gm_ActiveTownIndex) != 0) {
 						*(int*) (msg + 0x5c) = dur;
 						cm_SendLogAction((int) "renovieren");
@@ -8406,9 +8406,9 @@ void ob_GebaeudeRaumErweitern(unsigned char* productionBuilding)
 						room_slots[room_index * 3 + 2],
 						(char*) (*(int*) ((int) txt_TextTable.txt_TextEntries + 0x5f44))
 					);
-					duration_minutes = gm_GetElapsedMinutes(r + 0x44, r + 0x52);
+					duration_minutes = gm_time_DeltaTime(r + 0x44, r + 0x52);
 					duration = (float) duration_minutes;
-					elapsed_minutes = gm_GetElapsedMinutes(r + 0x44, (char*) &gm_ClockTimestampNow);
+					elapsed_minutes = gm_time_DeltaTime(r + 0x44, (char*) &gm_ClockTimestampNow);
 					((D2_GUI_CONTROL*) (d2_GuiElementTable))[room_button_id].value_1f4.real =
 						(float) elapsed_minutes / duration;
 					break;
@@ -8603,7 +8603,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 		return;
 	}
 	else {
-		m = (int) gm_FindBuildingTreasury((unsigned char*) buildingEntry);
+		m = (int) gm_GetORGAKasseByGebaeude((unsigned char*) buildingEntry);
 		if (sv_MessageBox((int) buf, 0x11) == 0) {
 			return;
 		}
@@ -9004,7 +9004,7 @@ void cm_BeginPacketFieldDelta(char* ent, int id);
 
 void cm_SendCopyEntityData(void* msg);
 void cm_SendSetGebBesitzer(int a, int b, int c);
-void gm_BuyBuilding(int a, int b, int c, int d, int e);
+void gm_GebaeudeKaufen(int a, int b, int c, int d, int e);
 
 void d2_RunTechTreeDialog(char* a0, int a1);
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
@@ -9308,7 +9308,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 						)[(unsigned int) gm_LocalPlayerSlot]) > *(int*) (v.other + 0xb0)) {
 						io_sprintf(text2, 0x17db, ent->owner_slot_index.u16, (int) ent, *(int*) (v.other + 0xb0));
 						if (sv_MessageBox((int) text2, 1) != 0) {
-							gm_BuyBuilding(
+							gm_GebaeudeKaufen(
 								ent->entity_id.s32,
 								*(int*) ((char*) &(
 											 (ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -10703,7 +10703,7 @@ void ob_UpdatePotions(void)
 	if (gm_LocalPlayerSlot >= 0x300) {
 		return;
 	}
-	gm_GetElapsedMinutes(&g_6f2f68, &gm_ClockTimestampNow);
+	gm_time_DeltaTime(&g_6f2f68, &gm_ClockTimestampNow);
 
 	n = g_6f2f78;
 	if (g_6f2f78 < g_6f2f78 + 0x20) {
@@ -10724,8 +10724,7 @@ void ob_UpdatePotions(void)
 						if (*(int*) ((char*) obj + 4) > 0) {
 							if (*(int*) ((char*) item + 0x21) != 0) {
 								stamp = (char*) item + 0x2d;
-								left =
-									*(int*) ((char*) item + 0x1c) - gm_GetElapsedMinutes(stamp, &gm_ClockTimestampNow);
+								left = *(int*) ((char*) item + 0x1c) - gm_time_DeltaTime(stamp, &gm_ClockTimestampNow);
 								*(int*) ((char*) item + 0x1c) = left;
 								*(int*) stamp = ((pos14_7f4c00*) &gm_ClockTimestampNow)->a;
 								*(int*) (stamp + 4) = ((pos14_7f4c00*) &gm_ClockTimestampNow)->b;

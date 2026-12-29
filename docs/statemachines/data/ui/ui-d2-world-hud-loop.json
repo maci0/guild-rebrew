@@ -159,7 +159,7 @@
         "inHud = 1"
       ],
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "init_PrepareCity",
         "d3fl_CalcDivision",
         "ob_ChooseWappenInGame",

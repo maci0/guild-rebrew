@@ -159,7 +159,7 @@ stateDiagram-v2
 | `patrol_detected` | input | bool | 0 |  | he_DetectNearbyPatrolAction found a patrol action near the building (radius constant 0x457a0000 = 4000.0f). |
 | `arrest_valid` | input | bool | 1 |  | State 8: the building +0xac exists, the patrol action +0xd4 exists, its +0xd4 equals this action's serial and +0xcc is not -1. |
 | `patrol_holds` | input | int | 1 | 0 = released, 1 = still holding, 2 = gone | State 9: 1 = patrol action exists and its +0xd4 still equals this serial, 0 = it exists but points elsewhere, 2 = patrol action no longer exists. |
-| `due` | input | bool | 0 |  | gm_CompareGameTime(action+0x52, gm_GameTime) < 0: the wait time has passed. |
+| `due` | input | bool | 0 |  | gm_VergleicheDatum(action+0x52, gm_GameTime) < 0: the wait time has passed. |
 | `target_has_2c0` | input | bool | 0 |  | ob_PotionActive(victim, 0x2c0): the beating backfires. |
 | `target_has_17c` | input | bool | 0 |  | ob_PotionActive(victim, 0x17c): the beating has no effect. |
 | `skill_win` | input | bool | 0 |  | gm_EvalSkill3PrivilegeCheck(house entity, victim) returned nonzero: the beating succeeds. |

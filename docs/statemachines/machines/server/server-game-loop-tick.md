@@ -81,7 +81,7 @@ stateDiagram-v2
 | 11 | Tick due? | automatic | `hold \|\| next_tick > now` | Network and commands | It is not yet time for the next game minute, or clients wait at a sync point. |  |  | `ServerMainThread:447` |
 | 12 | Tick due? | automatic |  | Advance clock | The tick interval has passed and one game minute goes by. |  |  | `ServerMainThread:451` |
 | 13 | Advance clock | automatic | `!put_ok` | cleanup_and_exit | The new clock time could not be queued to a client. |  |  | `ServerMainThread:471` |
-| 14 | Advance clock | automatic | `hour >= 0x17` | Network and commands | Round end. Every connected slot gets command 0x20 sub 2. The dword at +0x11 is 1 for the first connected slot and 0 for the others. gm_CurrentYear is incremented and sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0) sets the hour word to 6. | `synced = 0`<br>`year++`<br>`next_tick += tick_ms` | `srv_PutConnSCommand` `sim_SetSyncParams` | `ServerMainThread:478` |
+| 14 | Advance clock | automatic | `hour >= 0x17` | Network and commands | Round end. Every connected slot gets command 0x20 sub 2. The dword at +0x11 is 1 for the first connected slot and 0 for the others. gm_CurrentYear is incremented and gm_SetTime(&gm_CurrentYear, 6, 0, 0) sets the hour word to 6. | `synced = 0`<br>`year++`<br>`next_tick += tick_ms` | `srv_PutConnSCommand` `gm_SetTime` | `ServerMainThread:478` |
 | 15 | Advance clock | automatic |  | Network and commands | A normal minute within the day. The next tick is scheduled. | `next_tick += tick_ms` |  | `ServerMainThread:508` |
 | 16 | Network and commands | automatic | `io_fail` | cleanup_and_exit | Network transfer or command execution failed. |  | `srv_LoadBuf` `ProcessSendData` `cm_ProcessCommandQueue` | `ServerMainThread:511` |
 | 17 | Network and commands | automatic | `synced` | Clock running | The pass ends with the clock running. |  | `srv_LoadBuf` `ProcessSendData` `cm_ProcessCommandQueue` | `ServerMainThread:521` |
@@ -119,7 +119,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ServerMainThread` | C source | EXACT | SERVER `0x100093a0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 | `sim_AdvanceGameClock` | C source | EXACT | SERVER `0x100155c0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `sim_SetSyncParams` | C source | EXACT | SERVER `0x10015690` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_SetTime` | C source | EXACT | SERVER `0x10015690` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `cm_ExSysMessage` | C source | EXACT | SERVER `0x1000efb0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

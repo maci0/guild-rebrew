@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `game_day` | input | int | 8 | 0..64 | First dword of gm_GameTime, the round counter (gm_GetSeason takes it modulo 4, so one round is one season). Events are ignored while it is below 8, the first two years. |
+| `game_day` | input | int | 8 | 0..64 | First dword of gm_GameTime, the round counter (gm_time_GetRealSeason takes it modulo 4, so one round is one season). Events are ignored while it is below 8, the first two years. |
 | `msg_null` | input | bool | 0 |  | The message pointer is null. |
 | `entity_found` | input | bool | 1 |  | gm_LookupEntityRecordById(msg->who) returned a record. |
 | `x1b1` | input | int | 0 | 0..255 | Entity byte +0x1b1: rounds the person is still away (in jail, kidnapped or held for ransom), 0 while present. Command 0x5B (cm_ExModifyStamina, cm_ExModifyStamina:10) adds to it, clamped to 0..255, and each round start takes one off. Any value above 0 blocks the event. |

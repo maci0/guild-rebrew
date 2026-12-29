@@ -154,7 +154,7 @@ void gm_ModifyHealth(int, int);
 int gm_ConvertUnitsToAmount(int a, char b);
 void* he_ff_Handlung(int, int, int);
 void* he_fn_Handlung(void);
-char* gm_FindRecordById(int);
+char* gm_FindObjektById(int);
 int gm_CheckEntityType(char*);
 int __ftol(void);
 void cm_AppendPacketFieldDelta(int, int, int, char*);
@@ -168,7 +168,7 @@ char* gm_FindBuildingPrimarySlot(unsigned char*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 int rndu_HandleLagerMinus(unsigned short*, int*, float);
-void gm_PackGameTime(pos14_7f4c00*, void*);
+void gm_time_Real2Pseudo(pos14_7f4c00*, void*);
 int gm_ApplyRandomEntityDefect(int*);
 int gm_ConsumeRandomEntitySlotBit(char*);
 int gm_ClearRandomSicknessBit(char*);
@@ -955,7 +955,7 @@ int rndm_ExLieder(int* request)
 		0) {
 		return 0x400;
 	}
-	if (gm_ResolveEntityById((void**) &y, 0, 0, x) == 0) {
+	if (gm_FindById((void**) &y, 0, 0, x) == 0) {
 		return 0x400;
 	}
 	d = (double) (gm_RandomMod(3) & 0xffff) + 1.0;
@@ -1664,10 +1664,10 @@ int rndm_ExFernUnwetter(int* msg)
 		return 0x400;
 	}
 	for (e = he_ff_Handlung(1, 0, 0xf); e != 0 && n < 8; e = he_fn_Handlung()) {
-		r = gm_FindRecordById(*(int*) (e + 0xac));
+		r = gm_FindObjektById(*(int*) (e + 0xac));
 		if (r != 0 && *(int*) (r + 0xa) == p->entity_index.u16) {
-			gm_ResolveEntityById((void**) (&a), 0, 0, *(int*) (e + 0xb4));
-			gm_ResolveEntityById((void**) (&b), 0, 0, *(int*) (e + 0xb0));
+			gm_FindById((void**) (&a), 0, 0, *(int*) (e + 0xb4));
+			gm_FindById((void**) (&b), 0, 0, *(int*) (e + 0xb0));
 			if ((a != 0 && gm_CheckEntityType(a) != 0) || (b != 0 && gm_CheckEntityType(b) != 0)) {
 				if ((b != 0 && a != 0 && *b == 0x47) || *a == 0x47) {
 					ents[n] = e;
@@ -1683,8 +1683,8 @@ int rndm_ExFernUnwetter(int* msg)
 	k = gm_RandomMod(n);
 	e = ents[k];
 	r = recs[k];
-	gm_ResolveEntityById((void**) (&b), 0, 0, *(int*) (e + 0xb0));
-	gm_ResolveEntityById((void**) (&a), 0, 0, *(int*) (e + 0xb4));
+	gm_FindById((void**) (&b), 0, 0, *(int*) (e + 0xb0));
+	gm_FindById((void**) (&a), 0, 0, *(int*) (e + 0xb4));
 	val = (*(unsigned char*) (r + 0x12) * ((gm_RandomMod(0x23) + 0x3c) * 0.01f));
 	cm_BeginPacketFieldDelta(r, *(int*) (r + 2));
 	cm_AppendPacketFieldDelta(1, 1, 0x12, &val);
@@ -1738,10 +1738,10 @@ int rndm_ExFernBrichtZusammen(int* msg)
 		return 0x400;
 	}
 	for (task = he_ff_Handlung(1, 0, 0xf); task != 0 && n < 8; task = he_fn_Handlung()) {
-		item = (char*) gm_FindRecordById(*(int*) (task + 0xac));
+		item = (char*) gm_FindObjektById(*(int*) (task + 0xac));
 		if (item != 0 && *(int*) (item + 0xa) == victim->entity_index.u16) {
-			gm_ResolveEntityById((void**) (&a), 0, 0, *(int*) (task + 0xb4));
-			gm_ResolveEntityById((void**) (&b), 0, 0, *(int*) (task + 0xb0));
+			gm_FindById((void**) (&a), 0, 0, *(int*) (task + 0xb4));
+			gm_FindById((void**) (&b), 0, 0, *(int*) (task + 0xb0));
 			if ((a != 0 && gm_CheckEntityType(a) != 0) || (b != 0 && gm_CheckEntityType(b) != 0)) {
 				if ((b != 0 && a != 0 && *b == 0x47) || *a == 0x47) {
 					ents[n] = task;
@@ -1768,8 +1768,8 @@ int rndm_ExFernBrichtZusammen(int* msg)
 	*(pos14_7f4c00*) (task + 0x52) = gm_ClockTimestampNow;
 	cm_SendRemoveLinkedObject(-1, -1, *(int*) (item + 2));
 	cm_SendSetHE(-1, task);
-	gm_ResolveEntityById((void**) (&b), 0, 0, *(int*) (task + 0xb0));
-	gm_ResolveEntityById((void**) (&a), 0, 0, *(int*) (task + 0xb4));
+	gm_FindById((void**) (&b), 0, 0, *(int*) (task + 0xb0));
+	gm_FindById((void**) (&a), 0, 0, *(int*) (task + 0xb4));
 	if (b != 0 && a != 0) {
 		if (*b == 0x47) {
 			io_sprintf(
@@ -1828,11 +1828,11 @@ int rndm_ExFernBauern(char* request)
 		if (n >= 8) {
 			break;
 		}
-		gm_ResolveEntityById(0, (void**) &resolvedObject, 0, it->f_ac.s32);
+		gm_FindById(0, (void**) &resolvedObject, 0, it->f_ac.s32);
 		obj = (char*) resolvedObject;
 		if (obj != 0 && *(int*) (obj + 0xa) == e->entity_index.u16) {
-			gm_ResolveEntityById((void**) &resolved_second_participant, 0, 0, it->f_b4.s32);
-			gm_ResolveEntityById((void**) &resolved_first_participant, 0, 0, it->f_b0);
+			gm_FindById((void**) &resolved_second_participant, 0, 0, it->f_b4.s32);
+			gm_FindById((void**) &resolved_first_participant, 0, 0, it->f_b0);
 			if ((resolved_second_participant != 0 && gm_CheckEntityType((char*) resolved_second_participant) != 0) ||
 				(resolved_first_participant != 0 && gm_CheckEntityType((char*) resolved_first_participant) != 0)) {
 				if ((*(char*) resolved_first_participant == 0x47) || *(char*) resolved_second_participant == 0x47) {
@@ -1850,8 +1850,8 @@ int rndm_ExFernBauern(char* request)
 	r = (int) gm_RandomMod(n) & 0xffff;
 	obj = cand[r];
 	resolvedObject = ids[r];
-	gm_ResolveEntityById((void**) &resolved_first_participant, 0, 0, *(int*) (obj + 0xb0));
-	gm_ResolveEntityById((void**) &resolved_second_participant, 0, 0, *(int*) (obj + 0xb4));
+	gm_FindById((void**) &resolved_first_participant, 0, 0, *(int*) (obj + 0xb0));
+	gm_FindById((void**) &resolved_second_participant, 0, 0, *(int*) (obj + 0xb4));
 	o1 = (char*) resolved_first_participant;
 	o2 = (char*) resolved_second_participant;
 	if (*o1 == 0x47) {
@@ -1909,10 +1909,10 @@ int rndm_ExFernAchsenbruch(Cmd* cmd)
 		if (n >= 8) {
 			break;
 		}
-		gm_ResolveEntityById(0, (void**) (&house), 0, o->home);
+		gm_FindById(0, (void**) (&house), 0, o->home);
 		if (house != 0 && *(int*) (house + 0xa) == e->id) {
-			gm_ResolveEntityById((void**) (&work), 0, 0, o->shop);
-			gm_ResolveEntityById((void**) (&shop), 0, 0, o->work);
+			gm_FindById((void**) (&work), 0, 0, o->shop);
+			gm_FindById((void**) (&shop), 0, 0, o->work);
 			if ((work != 0 && gm_CheckEntityType(work) != 0) || (shop != 0 && gm_CheckEntityType(shop) != 0)) {
 				if ((shop != 0 && work != 0 && *shop == 'G') || *work == 'G') {
 					objs[n] = o;
@@ -1931,8 +1931,8 @@ int rndm_ExFernAchsenbruch(Cmd* cmd)
 	k = gm_RandomMod(n) & 0xffff;
 	o = objs[k];
 	house = houses[k];
-	gm_ResolveEntityById((void**) (&shop), 0, 0, o->work);
-	gm_ResolveEntityById((void**) (&work), 0, 0, o->shop);
+	gm_FindById((void**) (&shop), 0, 0, o->work);
+	gm_FindById((void**) (&work), 0, 0, o->shop);
 	if (shop != 0 && work != 0) {
 		if (*shop == 'G') {
 			io_sprintf(text, cmd->text + 0x12e7, ((Player*) gm_TownBaseBlock.gm_TownTable)[0].name);
@@ -1977,10 +1977,10 @@ int rndm_ExUmlandRadbruch(int* request)
 		return 0x400;
 	}
 	for (s = he_ff_Handlung(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
-		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
+		gm_FindById(0, (void**) (&y), 0, *(int*) (s + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == e->entity_index.u16) {
-			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
-			gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
+			gm_FindById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
+			gm_FindById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
 			if ((x1 != 0 && gm_CheckEntityType(x1) != 0) || (x2 != 0 && gm_CheckEntityType(x2) != 0)) {
 				if ((x2 != 0 && x1 != 0 && *x2 != 'G') || *x1 != 'G') {
 					ss[n] = s;
@@ -1997,8 +1997,8 @@ int rndm_ExUmlandRadbruch(int* request)
 	r = gm_RandomMod(n);
 	s = ss[r];
 	y = ys[r];
-	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
-	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
+	gm_FindById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
+	gm_FindById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 	if (x2 != 0 && x1 != 0) {
 		io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, x2, x1, cnt);
 		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x5ef, 0);
@@ -2030,10 +2030,10 @@ int rndm_ExUmlandGuteWege(int* request)
 		return 1;
 	}
 	for (action = he_ff_Handlung(1, 0, 0xf); action != 0 && count < 8; action = he_fn_Handlung()) {
-		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (action + 0xac));
+		gm_FindById(0, (void**) (&y), 0, *(int*) (action + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == entity->entity_index.u16) {
-			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (action + 0xb4));
-			gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (action + 0xb0));
+			gm_FindById((void**) (&x1), 0, 0, *(int*) (action + 0xb4));
+			gm_FindById((void**) (&x2), 0, 0, *(int*) (action + 0xb0));
 			if ((x1 != 0 && gm_CheckEntityType(x1) != 0) || (x2 != 0 && gm_CheckEntityType(x2) != 0)) {
 				if (*x2 != 'G' || *x1 != 'G') {
 					ss[count] = action;
@@ -2050,8 +2050,8 @@ int rndm_ExUmlandGuteWege(int* request)
 	index = gm_RandomMod(count);
 	action = ss[index];
 	y = ys[index];
-	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (action + 0xb0));
-	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (action + 0xb4));
+	gm_FindById((void**) (&x2), 0, 0, *(int*) (action + 0xb0));
+	gm_FindById((void**) (&x1), 0, 0, *(int*) (action + 0xb4));
 	if (x2 != 0 && x1 != 0) {
 		io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, x2, x1, days);
 		he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x5ef, 0);
@@ -2103,10 +2103,10 @@ int rndm_ExFernVerfahren(int* msg)
 		return 0x400;
 	}
 	for (s = he_ff_Handlung(1, 0, 0xf); s != 0 && count < 8; s = he_fn_Handlung()) {
-		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
+		gm_FindById(0, (void**) (&y), 0, *(int*) (s + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == *e) {
-			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
-			gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
+			gm_FindById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
+			gm_FindById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
 			if ((x1 != 0 && gm_CheckEntityType((char*) x1) != 0) || (x2 != 0 && gm_CheckEntityType(x2) != 0)) {
 				if ((x1 != 0 && x2 != 0 && *x2 == 'G') || x1->type.c == 'G') {
 					ss[count] = s;
@@ -2124,8 +2124,8 @@ int rndm_ExFernVerfahren(int* msg)
 	index = gm_RandomMod(count);
 	s = ss[index];
 	y = ys[index];
-	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
-	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
+	gm_FindById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
+	gm_FindById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 	if (x2 != 0 && x1 != 0) {
 		if (*x2 == 'G') {
 			io_sprintf(
@@ -2183,10 +2183,10 @@ int rndm_ExFernWinde(int* msg)
 		return 1;
 	}
 	for (s = he_ff_Handlung(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
-		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
+		gm_FindById(0, (void**) (&y), 0, *(int*) (s + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == e->entity_index.u16) {
-			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
-			gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
+			gm_FindById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
+			gm_FindById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
 			if ((x1 != 0 && gm_CheckEntityType((char*) x1) != 0) || (x2 != 0 && gm_CheckEntityType(x2) != 0)) {
 				if (*x2 == 'G' || x1->type.c == 'G') {
 					ss[n] = s;
@@ -2203,8 +2203,8 @@ int rndm_ExFernWinde(int* msg)
 	choice = gm_RandomMod(n);
 	s = ss[choice];
 	y = ys[choice];
-	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
-	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
+	gm_FindById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
+	gm_FindById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 	if (*x2 == 'G') {
 		io_sprintf(
 			buf,
@@ -3100,8 +3100,8 @@ int rndm_GesundheitPlus2(int* msg)
 		return 0x400;
 	}
 	st = (*&gm_ClockTimestampNow);
-	gm_PackGameTime(&st, &d);
-	io_sprintf(buf, *(unsigned short*) (msg + 1) + 0x12e7, gm_GetSeasonFromDate((char*) &d) + 0x4c);
+	gm_time_Real2Pseudo(&st, &d);
+	io_sprintf(buf, *(unsigned short*) (msg + 1) + 0x12e7, gm_time_GetSeason((char*) &d) + 0x4c);
 	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

@@ -225,7 +225,7 @@
       "to": "rejected",
       "guard": "!upgrade_found",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "amt_GetUpgrade"
       ],
       "returns": "0",
@@ -236,7 +236,7 @@
       "from": "c-upgrade",
       "to": "c-target",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "amt_GetUpgrade"
       ],
       "src": "am_PssblUpgradeBetriebCredits:33",

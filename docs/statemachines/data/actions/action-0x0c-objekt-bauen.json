@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) <= 0: the start time (creation + 1 minute) has passed."
+      "doc": "gm_VergleicheDatum(action+0x52, gm_GameTime) <= 0: the start time (creation + 1 minute) has passed."
     },
     {
       "name": "cmd_status",
@@ -167,7 +167,7 @@
         "bound = 1"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "init_RegisterObject",
         "he_FreeHandlungsEinheit"
       ],

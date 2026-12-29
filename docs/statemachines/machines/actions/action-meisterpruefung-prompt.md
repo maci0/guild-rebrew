@@ -76,7 +76,7 @@ stateDiagram-v2
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 pays, 1 declines. |
-| `started` | input | bool | 1 |  | gm_CompareGameTime(gm_GameTime, action+0x44) is not -1. |
+| `started` | input | bool | 1 |  | gm_VergleicheDatum(gm_GameTime, action+0x44) is not -1. |
 | `favor_delta` | output | int | 0 |  | Argument of gm_AdjustOfficeHoldersFavor: 8 after paying, -6 after declining. |
 | `paid` | output | bool | 0 |  | cm_RequestMoveCredits sent wealth * 0.03 from the house to the city. |
 

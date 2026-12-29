@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindRecordById(+0xac) finds the transporter. Without it the stepper returns at once."
+      "doc": "gm_FindObjektById(+0xac) finds the transporter. Without it the stepper returns at once."
     },
     {
       "name": "idle",
@@ -94,7 +94,7 @@
       "guard": "transport_found",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
@@ -113,7 +113,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "vCmp",
         "gm_IsWarehouse",
@@ -135,7 +135,7 @@
       "guard": "!(transport_found && idle && (at_target || ticks_over_6))",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers"
       ],
       "doc": "The cart is still driving, busy with a character action, or the transporter is gone, so nothing is booked yet.",

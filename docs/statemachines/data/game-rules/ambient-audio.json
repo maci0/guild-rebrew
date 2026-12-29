@@ -30,7 +30,7 @@
       "init": 1,
       "min": 0,
       "max": 3,
-      "doc": "gm_GetSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter."
+      "doc": "gm_time_GetRealSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter."
     },
     {
       "name": "season_changed",

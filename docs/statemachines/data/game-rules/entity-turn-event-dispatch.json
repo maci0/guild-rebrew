@@ -41,7 +41,7 @@
       "init": 8,
       "min": 0,
       "max": 64,
-      "doc": "First dword of gm_GameTime, the round counter (gm_GetSeason takes it modulo 4, so one round is one season). Events are ignored while it is below 8, the first two years."
+      "doc": "First dword of gm_GameTime, the round counter (gm_time_GetRealSeason takes it modulo 4, so one round is one season). Events are ignored while it is below 8, the first two years."
     },
     {
       "name": "msg_null",

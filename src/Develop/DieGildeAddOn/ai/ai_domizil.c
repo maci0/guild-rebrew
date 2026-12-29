@@ -781,7 +781,7 @@ int ai_StartCannonTower(int action, char* actor, int busy, char* firstAction, ch
 			 amt_SelectBuilding)(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) &actor, 0, 0, out);
+	gm_FindById((void**) &actor, 0, 0, out);
 	if (actor == 0) {
 		return 0;
 	}
@@ -809,11 +809,11 @@ int ai_RunCannonTower(int actor, char* cannon_entry, char* secondary_entry)
 	if (cannon_entry[0] != 4 || secondary_entry[0] != 4) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&cannon), 0, 0, *(int*) (cannon_entry + 4));
+	gm_FindById((void**) (&cannon), 0, 0, *(int*) (cannon_entry + 4));
 	if (!cannon) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&secondary_entity), 0, 0, *(int*) (secondary_entry + 4));
+	gm_FindById((void**) (&secondary_entity), 0, 0, *(int*) (secondary_entry + 4));
 	if (!secondary_entity) {
 		return 0;
 	}

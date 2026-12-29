@@ -408,7 +408,7 @@ int dd_Colword(char a, char b, char c);
 #endif
 int gm_CalcPersonWealth(unsigned short);
 int gm_AmountToUnits(int, unsigned char);
-int gm_FindRecordById(int);
+int gm_FindObjektById(int);
 int gm_SearchTable67(int);
 int cut_FindCutsceneById(int);
 
@@ -679,7 +679,7 @@ void ls_RebindSavedSceneRefs(void)
 			}
 			if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].f1 == 3) {
 				command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result =
-					gm_FindRecordById(command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result);
+					gm_FindObjektById(command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result);
 			}
 			if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].f1 == 2) {
 				command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result =
@@ -3139,7 +3139,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 #endif
 #endif
 
-void gm_CleanupObjectEntities(void);
+void gm_KillAllObjekte(void);
 /* ADDRESS: GOLD 0x0051d400 */
 /* ADDRESS: GOLDTL 0x00522390 */
 /* ADDRESS: GOLDDETL 0x0050b660 */
@@ -3152,7 +3152,7 @@ int ls_LoadObjects(void* stream_ctx)
 	int i;
 	unsigned char* record_cursor;
 
-	gm_CleanupObjectEntities();
+	gm_KillAllObjekte();
 	if (!ls_memread(&count, 4, 1, stream_ctx)) {
 		return 0;
 	}
@@ -3240,7 +3240,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 	int legacyData;
 	register int invalid_value;
 
-	gm_ResetAllEntities();
+	gm_KillAllGebaeude();
 
 	if (!ls_memread(&entityCount, 4, 1, stream)) {
 		return 0;
@@ -3522,7 +3522,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 	int dummy;
 	register int neg1;
 
-	gm_ResetAllEntities();
+	gm_KillAllGebaeude();
 
 	if (!ls_memread(&entity_count, 4, 1, stream_ctx)) {
 		return 0;
@@ -5904,13 +5904,13 @@ unsigned int ls_ID2Ptr(void)
 			*(int*) (rec + 0x16c) = 0;
 		}
 		else {
-			gm_ResolveEntityById((void**) (rec + 0x16c), 0, 0, *(int*) (rec + 0x16c));
+			gm_FindById((void**) (rec + 0x16c), 0, 0, *(int*) (rec + 0x16c));
 		}
 		if (*(int*) (rec + 0x170) == -1) {
 			*(int*) (rec + 0x170) = 0;
 		}
 		else {
-			gm_ResolveEntityById((void**) (rec + 0x170), 0, 0, *(int*) (rec + 0x170));
+			gm_FindById((void**) (rec + 0x170), 0, 0, *(int*) (rec + 0x170));
 		}
 	}
 	for (i = 0; i < gm_ActiveObjectCount; i++) {
@@ -5920,7 +5920,7 @@ unsigned int ls_ID2Ptr(void)
 			*(int*) (record_cursor + 0x24) = 0;
 		}
 		if (*(int*) (record_cursor + 6) != -1) {
-			if (!gm_ResolveEntityById(
+			if (!gm_FindById(
 					(void**) &dynamic_entity,
 					(void**) &existing_entity,
 					(void**) &static_entity,
@@ -6041,13 +6041,13 @@ unsigned int gm_RebuildLoadedReferences(void)
 				e->f16c = 0;
 			}
 			else {
-				gm_ResolveEntityById((void**) &e->f16c, 0, 0, e->f16c);
+				gm_FindById((void**) &e->f16c, 0, 0, e->f16c);
 			}
 			if (e->f170 == -1) {
 				e->f170 = 0;
 			}
 			else {
-				gm_ResolveEntityById((void**) &e->f170, 0, 0, e->f170);
+				gm_FindById((void**) &e->f170, 0, 0, e->f170);
 			}
 			if (e->f17c == -1) {
 				e->f17c = 0;
@@ -6066,7 +6066,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 		if (object->parent_entity_id.s32 != -1) {
 			int static_entity;
 
-			if (gm_ResolveEntityById(
+			if (gm_FindById(
 					(void**) &dynamic_entity,
 					(void**) &existing_instance,
 					(void**) &static_entity,
@@ -6136,13 +6136,13 @@ unsigned int gm_RebuildLoadedReferences(void)
 			else if (action->kind == 0xd) {
 				int building;
 
-				gm_ResolveEntityById((void**) &building, 0, 0, *(int*) ((char*) action + 0xb8));
+				gm_FindById((void**) &building, 0, 0, *(int*) ((char*) action + 0xb8));
 				if (building) {
 					he_UpdateBuildingSide((char*) action);
 				}
 			}
 			else if (action->kind == 0xf) {
-				record = gm_FindRecordById(action->target_entity_id);
+				record = gm_FindObjektById(action->target_entity_id);
 				if (record) {
 					*(int*) (record + 0x24) = (int) action;
 				}
@@ -6174,7 +6174,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 			}
 			if (*((char*) &command_StatusBlock.cm_CommandStatusQueue[i] + 1) == 3) {
 				command_StatusBlock.cm_CommandStatusQueue[i].result =
-					gm_FindRecordById(command_StatusBlock.cm_CommandStatusQueue[i].result);
+					gm_FindObjektById(command_StatusBlock.cm_CommandStatusQueue[i].result);
 			}
 			if (*((char*) &command_StatusBlock.cm_CommandStatusQueue[i] + 1) == 2) {
 				command_StatusBlock.cm_CommandStatusQueue[i].result =

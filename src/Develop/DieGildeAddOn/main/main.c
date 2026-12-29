@@ -31,7 +31,9 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#define gm_Open gm_InitGameData
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#undef gm_Open
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -468,7 +470,7 @@ void d2_PositionControl(int, int, int);
 #endif
 void nt_InitTCP(int, int);
 void cm_ResetCommandQueue(void);
-void gm_InitGameData(char*);
+void gm_Open(char*);
 void sfx_Init(void);
 int sb_Init(int, int, int, int, int);
 void d3sndw_Init(int);
@@ -628,7 +630,7 @@ void gm_BuildDealSummary(int, void*);
 int gm_GetBuildingTechEffect(int, int, int);
 void* gm_FindNextFilteredEntity(void);
 int he_GetApCosts(int);
-int gm_GetSeason(int*);
+int gm_time_GetRealSeason(int*);
 void sv_WaitForNetworkSync(int);
 void sv_CloseScrollPerga(void);
 void* cm_RequestSysMessage(int, void*);
@@ -658,7 +660,7 @@ void msx_FadeMasterVolumeIfTrackActive(float, int);
 int gm_CalcBuildingRoundBalance(void*, int, int*);
 void he_FreeHandlungsEinheit(HE_ACTION*);
 void d3_SetObjectAngle(char*, void*);
-void gm_PackGameTime(void*, void*);
+void gm_time_Real2Pseudo(void*, void*);
 int sim_BillPlayerTaxes(unsigned short, int*, int);
 void sb_PlayByName(char*, char*, int, int, int, int, int);
 void sv_UpdateScrollPerga(void);
@@ -670,7 +672,7 @@ void main_CheckMeister(int);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 void cm_RequestFreeEntity(int);
 void cm_SendSetGebBesitzer(int, int, int);
-void gm_AdjustGebaeudeCondition(char*, int);
+void gm_ChangeGebaeudeZustand(char*, int);
 unsigned char* gm_FindBuildingOwner(unsigned char*);
 unsigned char* ahm_GetWorkshopOwner(unsigned char*);
 BUILDING_RECORD* gm_SearchTable67(int);
@@ -748,7 +750,7 @@ void htk_SetPreSettings(void);
 void init_PrepareScene(void);
 void init_Quadtree(void);
 void opt_SetGameOptions(void);
-int gm_FindRecordById(int);
+int gm_FindObjektById(int);
 void init_LoadObjektScene(int);
 void init_LoadGebaeudeScene(int);
 void d2_EnterBuildingObjekt(char*, int, char*);
@@ -869,7 +871,7 @@ void main_CloseGameEngine(void)
 	}
 	io_SaveMessageFilterMask();
 	io_CloseText();
-	gm_CleanupAllEntities();
+	gm_Close();
 	ls_FreeProdSettings();
 	ahm_FreeAlchemyPrototypes();
 	gm_FreeHistoricalTable();
@@ -1625,7 +1627,7 @@ int main_OpenGameEngine(void)
 	cm_ResetCommandQueue();
 	hlp_Init();
 	sprintf(path, "%sdata\\", main_GamePath);
-	gm_InitGameData(path);
+	gm_Open(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
 	ls_FreeProdSettings();
@@ -1782,7 +1784,7 @@ int main_OpenGameEngine(void)
 	cm_ResetCommandQueue();
 	hlp_Init();
 	sprintf(path, "%sdata\\", main_GamePath);
-	gm_InitGameData(path);
+	gm_Open(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
 	ls_FreeProdSettings();
@@ -2000,8 +2002,8 @@ void main_CreateCity(char* name, int net)
 	(*(int*) ((char*) &gm_ClockTimestampNow + 0x6)) = 0;
 	ls_SaveGame(path, "city", 2);
 	gm_KillAllSpieler();
-	gm_ResetAllEntities();
-	gm_CleanupObjectEntities();
+	gm_KillAllGebaeude();
+	gm_KillAllObjekte();
 	init_KickGameScenes();
 	d3_SelectUniverse(0, 0);
 	d3_KickScene();
@@ -6554,8 +6556,8 @@ void main_CloseGame(void)
 	he_Close();
 	d2_DestroyAllHudPanels();
 	gm_KillAllSpieler();
-	gm_ResetAllEntities();
-	gm_CleanupObjectEntities();
+	gm_KillAllGebaeude();
+	gm_KillAllObjekte();
 	for (entry = (int*) &ch_Storage.ch_CharacterStock; (int) entry < ((int) &ch_Storage.ch_CharacterStock + 0xc00);
 		 entry++) {
 		if (*entry != 0) {
@@ -6801,7 +6803,7 @@ void main_RundenBeginnSpieler(void)
 	lokaler_spieler =
 		(ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(*(unsigned int*) &(*(int*) &gm_LocalPlayerSlot) & 0xffff));
 	fade_overlay = 0;
-	gm_GetSeason((int*) &gm_ClockTimestampNow);
+	gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	uhr_pos.clock.a = gm_ClockTimestampNow.a;
 	uhr_pos.clock.b = gm_ClockTimestampNow.b;
 	uhr_pos.clock.c = gm_ClockTimestampNow.c;
@@ -7607,7 +7609,7 @@ void main_RundenEndeSpieler(void)
 	);
 	d2_SetForm(dlg, 2);
 	io_Text((char*) (0x7d));
-	gm_PackGameTime(SUMMARY_GAME_TIME, date);
+	gm_time_Real2Pseudo(SUMMARY_GAME_TIME, date);
 	d2_SetForm(dlg, 1);
 	io_Text((char*) (0x2007));
 	runningTotal = *(int*) ((((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c + SUMMARY_RECEIVED) -
@@ -8230,7 +8232,7 @@ void main_CheckBetriebe(unsigned int arg)
 			if (gm_RandomMod(100) > 0x1e && *def != 0xd && *def != 0xc && *def != 0xb && *def != 0x10 &&
 				(rec[0x5a] & 1) == 0 && *def != 0xa) {
 				wert_v = (gm_RandomMod(3) & 0xffff) + 2;
-				gm_AdjustGebaeudeCondition((char*) rec, -wert_v);
+				gm_ChangeGebaeudeZustand((char*) rec, -wert_v);
 				anzahl++;
 			}
 		}
@@ -8605,9 +8607,9 @@ void main_RundenEnde(void)
 		d2_SetForm(tmpVal, 1);
 		io_Text((char*) (0x7d));
 #if defined(REBREW_GOLD)
-		gm_PackGameTime(&(*(int*) (&gm_ClockTimestampNow)), timeBuf);
+		gm_time_Real2Pseudo(&(*(int*) (&gm_ClockTimestampNow)), timeBuf);
 #else
-		gm_PackGameTime(&gm_ClockTimestampNow, timeBuf);
+		gm_time_Real2Pseudo(&gm_ClockTimestampNow, timeBuf);
 #endif
 		d2_SetForm(tmpVal, 0);
 		d2_DestroyForm(tmpVal);
@@ -9124,7 +9126,7 @@ void main_PlayGame(int skipBuildingInit)
 	if (gm_ClientModeFlags & 1) {
 		if (!(gm_ClientModeFlags & 4)) {
 			(r[2]).x = 0;
-			sim_SetSyncParams((int) &2 [r], 6, 0, 0);
+			gm_SetTime((int) &2 [r], 6, 0, 0);
 			x = (int) cm_RequestSysMessage(3, &r[2]);
 			if (cm_GetCommandStatus(x) == 0) {
 				do {
@@ -9184,7 +9186,7 @@ void main_PlayGame(int skipBuildingInit)
 		gm_UpdateWeatherAndSky(&gm_ClockTimestampNow, 0);
 		if ((*(int*) ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x70)) != -1) {
 			base = (void*) gm_SearchTable67((*(int*) ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x70)));
-			x = gm_FindRecordById((*(int*) ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x74)));
+			x = gm_FindObjektById((*(int*) ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x74)));
 			d2_SceneOverlayModalCount = 2;
 			if ((base) && (x != 0)) {
 				init_LoadObjektScene(*(unsigned short*) x);
@@ -9272,7 +9274,7 @@ void main_PlayGame(int skipBuildingInit)
 			r[2].y = *(int*) ((int) (((char*) &gm_ClockTimestampNow) + 4));
 			r[2].w = *(int*) ((int) (((char*) &gm_ClockTimestampNow) + 8));
 			r[2].h = *(short*) ((int) (((char*) &gm_ClockTimestampNow) + 12));
-			sim_SetSyncParams((int) &r[2], 6, 0, 0);
+			gm_SetTime((int) &r[2], 6, 0, 0);
 			x = (int) cm_RequestSysMessage(3, &r[2]);
 		_loop_276:
 			if (!(cm_GetCommandStatus(x) == 0)) {
@@ -9398,7 +9400,7 @@ void main_PlayGame(int skipBuildingInit)
 				}
 			}
 			gm_AddTime((pos14_7f4c00*) &r[0], 0x18, 0, 0);
-			sim_SetSyncParams((int) &r[0], 6, 0, 0);
+			gm_SetTime((int) &r[0], 6, 0, 0);
 			cm_RequestUpdateGameTime(&r[0]);
 			tb_PauseFunction((TIMER_CALLBACK) LOOP_PAUSE_CALLBACK, 0);
 		}

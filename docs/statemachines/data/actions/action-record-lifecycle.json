@@ -368,7 +368,7 @@
       "guard": "!in_active_list && !flagged && due",
       "calls": [
         "he_CheckForNewGfxInfo",
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "doc": "The game clock moved forward and this record's due time has passed, so the timed pass picks it up. Records in the popup list or with the round flag are skipped here.",
       "src": "he_Update:7"
@@ -396,7 +396,7 @@
       "guard": "!in_active_list && !flagged && due",
       "calls": [
         "he_CheckForNewGfxInfo",
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "doc": "The game clock moved forward and this record's due time has passed, so the timed pass picks it up. Records in the popup list or with the round flag are skipped here.",
       "src": "he_Update:7"

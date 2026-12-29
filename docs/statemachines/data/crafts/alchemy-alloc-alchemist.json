@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById found the building named in the command."
+      "doc": "gm_FindById found the building named in the command."
     },
     {
       "name": "is_lab",

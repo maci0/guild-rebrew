@@ -5,7 +5,7 @@
   "parent": "map-engine3d-terrain",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.",
+  "summary": "The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_time_GetRealSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.",
   "stateVar": "suffix of floor->textureNames[i]",
   "sources": [
     {
@@ -42,7 +42,7 @@
         "2": "autumn (_HERBST)",
         "3": "winter (_SNOW)"
       },
-      "doc": "gm_GetSeason(gm_GameTime)."
+      "doc": "gm_time_GetRealSeason(gm_GameTime)."
     }
   ],
   "events": [

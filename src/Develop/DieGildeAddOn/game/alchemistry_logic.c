@@ -151,7 +151,7 @@ __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 unsigned int vfs_fread(char* buf, unsigned int size, unsigned int count, void* f);
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);
-int gm_FindObjektPrototypeByName(char* name);
+int gm_GetObjektByName(char* name);
 HE_ACTION_RECORD* he_ff_Handlung(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
@@ -909,7 +909,7 @@ no_file:
 int ahm_FindObjektByObName(char* name)
 {
 	name += 3;
-	return gm_FindObjektPrototypeByName(name);
+	return gm_GetObjektByName(name);
 }
 
 /* ADDRESS: GOLDTL 0x004edce0 */
@@ -1219,7 +1219,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 #endif
 
 	building_id = *(int*) (cmd_payload + 8);
-	gm_ResolveEntityById(&dynamic, 0, 0, building_id);
+	gm_FindById(&dynamic, 0, 0, building_id);
 	if (dynamic == 0) {
 #if defined(REBREW_SERVER)
 		err_DoLog(

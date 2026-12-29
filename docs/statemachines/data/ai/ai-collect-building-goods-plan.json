@@ -229,7 +229,7 @@
       "calls": [
         "he_ff_Handlung",
         "he_fn_Handlung",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_CalcEntityInventoryStats"
       ],
       "src": "ai_CollectBuildingGoodsPlan:241",

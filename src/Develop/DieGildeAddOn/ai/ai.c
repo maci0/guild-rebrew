@@ -170,7 +170,7 @@ void* msg_RevengeWar(void*, void*);
 void msg_RevengePeace(void*, void*);
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg);
-int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
+int gm_time_DeltaTime(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
 void ai_RepairMeisterObjects(char* e);
 #endif
 
@@ -214,7 +214,7 @@ int ai_Open(void)
 {
 	ai_NextTurnEntityIndex.entity_index = 0;
 	ai_NextTurnEntityIndex.last_timestamp.unit_0 = 0;
-	sim_SetSyncParams(((int) &ai_NextTurnEntityIndex.last_timestamp), 6, 0, 0);
+	gm_SetTime(((int) &ai_NextTurnEntityIndex.last_timestamp), 6, 0, 0);
 	ai_NextTurnEntityIndex.carry_accumulator = 0;
 	if (am_Open() == 0) {
 		return 0;
@@ -241,7 +241,7 @@ int ai_Open(void)
 {
 	ai_NextTurnEntityIndex.entity_index = 0;
 	ai_NextTurnEntityIndex.last_timestamp.unit_0 = 0;
-	((void (*)(void*, int, int, int)) sim_SetSyncParams)(&ai_NextTurnEntityIndex.last_timestamp, 6, 0, 0);
+	((void (*)(void*, int, int, int)) gm_SetTime)(&ai_NextTurnEntityIndex.last_timestamp, 6, 0, 0);
 	ai_NextTurnEntityIndex.carry_accumulator = 0;
 	if (!am_Open()) {
 		return 0;
@@ -728,7 +728,7 @@ void ai_UpdateNPCS(void)
 	int idx;
 
 	now = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow);
-	d = gm_GetElapsedMinutes(&ai_NextTurnEntityIndex.last_timestamp, &now);
+	d = gm_time_DeltaTime(&ai_NextTurnEntityIndex.last_timestamp, &now);
 	f = d * 12.8f;
 	n = f;
 	ai_DifficultyFactor = gm_DifficultyLevel;

@@ -1779,7 +1779,7 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 		if (e == 0) {
 			return 0;
 		}
-		gm_ResolveEntityById((void**) (&q), 0, 0, arg[2]);
+		gm_FindById((void**) (&q), 0, 0, arg[2]);
 		if (q == 0) {
 			return 0;
 		}
@@ -1846,7 +1846,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 		}
 	}
 	else {
-		gm_ResolveEntityById((void**) &recordAddr, 0, 0, *(int*) (action + 4));
+		gm_FindById((void**) &recordAddr, 0, 0, *(int*) (action + 4));
 		if (recordAddr == 0) {
 			return 0;
 		}

@@ -298,7 +298,7 @@
       "calls": [
         "amt_SelectBuilding",
         "gm_RandomMod",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "returns": "0",
       "src": "ai_StartCannonTower:48",
@@ -310,7 +310,7 @@
       "calls": [
         "amt_SelectBuilding",
         "gm_RandomMod",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "src": "ai_StartCannonTower:48",
       "doc": "A target building is chosen."

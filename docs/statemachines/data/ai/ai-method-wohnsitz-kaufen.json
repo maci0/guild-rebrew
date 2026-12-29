@@ -171,7 +171,7 @@
     {
       "id": "bought",
       "label": "Bought",
-      "doc": "gm_BuyBuilding was called and the run callback returned 0x10."
+      "doc": "gm_GebaeudeKaufen was called and the run callback returned 0x10."
     }
   ],
   "transitions": [
@@ -324,7 +324,7 @@
       ],
       "calls": [
         "he_ff_Handlung",
-        "gm_BuyBuilding"
+        "gm_GebaeudeKaufen"
       ],
       "src": "am_ExecWohnsitzKaufen:15",
       "doc": "The sale offer for the ordered building is still there, so the building is bought at the offered price."
@@ -346,6 +346,6 @@
     "Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors at 0x00664178, 0x00664158 and 0x006628bc, where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25, are 0.66, -0.5 and 0.25 in the GOLDTL image. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.",
     "The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.",
     "For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.",
-    "am_ExecWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_BuyBuilding."
+    "am_ExecWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_GebaeudeKaufen."
   ]
 }

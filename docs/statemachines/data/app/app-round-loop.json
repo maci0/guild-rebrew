@@ -142,7 +142,7 @@
     {
       "id": "time-sync",
       "label": "Time sync message",
-      "doc": "Without mode bits 0x46: sim_SetSyncParams(time, 6, 0, 0), cm_RequestSysMessage(3) and wait for the command."
+      "doc": "Without mode bits 0x46: gm_SetTime(time, 6, 0, 0), cm_RequestSysMessage(3) and wait for the command."
     },
     {
       "id": "begin-turn",
@@ -275,7 +275,7 @@
       "to": "begin-turn",
       "event": "step",
       "calls": [
-        "sim_SetSyncParams",
+        "gm_SetTime",
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
@@ -417,7 +417,7 @@
       "calls": [
         "tb_PauseFunction",
         "gm_AddTime",
-        "sim_SetSyncParams",
+        "gm_SetTime",
         "cm_RequestUpdateGameTime",
         "amt_ProcessOfficeElections",
         "cm_EnqueueStagedPacket",

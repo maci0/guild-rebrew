@@ -16920,62 +16920,62 @@
   {
     "va": 5161920,
     "size": 41,
-    "name": "fcn.004ec3c0"
+    "name": "gm_SetTime"
   },
   {
     "va": 5161968,
     "size": 112,
-    "name": "fcn.004ec3f0"
+    "name": "gm_VergleicheDatum"
   },
   {
     "va": 5162080,
     "size": 58,
-    "name": "fcn.004ec460"
+    "name": "gm_time_DeltaTime"
   },
   {
     "va": 5162144,
     "size": 66,
-    "name": "fcn.004ec4a0"
+    "name": "gm_time_Real2Pseudo"
   },
   {
     "va": 5162224,
     "size": 29,
-    "name": "fcn.004ec4f0"
+    "name": "gm_time_GetNextEvent"
   },
   {
     "va": 5162256,
     "size": 23,
-    "name": "fcn.004ec510"
+    "name": "gm_time_GetSeason"
   },
   {
     "va": 5162288,
     "size": 19,
-    "name": "fcn.004ec530"
+    "name": "gm_time_GetRealSeason"
   },
   {
     "va": 5162320,
     "size": 508,
-    "name": "fcn.004ec550"
+    "name": "gm_InitObjektHersteller"
   },
   {
     "va": 5162832,
     "size": 624,
-    "name": "fcn.004ec750"
+    "name": "gm_Open"
   },
   {
     "va": 5163456,
     "size": 57,
-    "name": "fcn.004ec9c0"
+    "name": "gm_KillAllGebaeude"
   },
   {
     "va": 5163520,
     "size": 194,
-    "name": "fcn.004eca00"
+    "name": "gm_KillAllObjekte"
   },
   {
     "va": 5163728,
     "size": 64,
-    "name": "fcn.004ecad0"
+    "name": "gm_GetObjektByName"
   },
   {
     "va": 5163792,
@@ -16985,17 +16985,17 @@
   {
     "va": 5163856,
     "size": 64,
-    "name": "fcn.004ecb50"
+    "name": "gm_FindObjektById"
   },
   {
     "va": 5163920,
     "size": 135,
-    "name": "fcn.004ecb90"
+    "name": "gm_Close"
   },
   {
     "va": 5164064,
     "size": 224,
-    "name": "fcn.004ecc20"
+    "name": "gm_FindById"
   },
   {
     "va": 5164288,
@@ -17010,7 +17010,7 @@
   {
     "va": 5164512,
     "size": 1408,
-    "name": "fcn.004ecde0"
+    "name": "gm_ObjectsAvailable"
   },
   {
     "va": 5165920,
@@ -17130,7 +17130,7 @@
   {
     "va": 5173712,
     "size": 41,
-    "name": "fcn.004ef1d0"
+    "name": "gm_GetKontor"
   },
   {
     "va": 5173760,
@@ -17291,7 +17291,7 @@
   {
     "va": 5181856,
     "size": 465,
-    "name": "fcn.004f11a0"
+    "name": "gm_GebaeudeKaufen"
   },
   {
     "va": 5182336,
@@ -17424,7 +17424,7 @@
   {
     "va": 5188528,
     "size": 160,
-    "name": "fcn.004f2bb0"
+    "name": "gm_GetORGAKasseByGebaeude"
   },
   {
     "va": 5188688,
@@ -17976,7 +17976,7 @@
   {
     "va": 5217216,
     "size": 2256,
-    "name": "fcn.004f9bc0"
+    "name": "gm_TechTreeSetStatus"
   },
   {
     "va": 5219472,
@@ -17986,7 +17986,7 @@
   {
     "va": 5219520,
     "size": 384,
-    "name": "fcn.004fa4c0"
+    "name": "gm_OpenTechTree"
   },
   {
     "va": 5219904,
@@ -18035,7 +18035,7 @@
   {
     "va": 5221440,
     "size": 377,
-    "name": "fcn.004fac40"
+    "name": "gm_ChangeGebaeudeZustand"
   },
   {
     "va": 5221824,

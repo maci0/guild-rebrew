@@ -285,12 +285,12 @@ extern int gm_CalcScaledWealthValue(char*);
 extern int gm_AmountToUnits(int, unsigned char);
 extern void cm_SendCopyEntityData(void*);
 void cm_RequestChangeBits(int, int, int, int, int);
-int gm_CompareGameTime(void* first_time, void* second_time);
+int gm_VergleicheDatum(void* first_time, void* second_time);
 int he_OpenForm(char*, int, int, char*, int);
 void snd_SpeechQueued(int, int, char*, int, int);
 void* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
-extern int gm_GetSeason(int* p);
-extern int gm_GetElapsedMinutes(void* p, void* v);
+extern int gm_time_GetRealSeason(int* p);
+extern int gm_time_DeltaTime(void* p, void* v);
 extern int gm_GetBuildingTechEffect(void* p, int a, int b);
 extern char* gm_FindBuildingOwner(void* p);
 extern int gm_eval_SlotVoll(int a, int b, int c);
@@ -1045,7 +1045,7 @@ void he_HandleDeathPactPrompt(char* u)
 		((HE_ACTION_RECORD*) u)->action_state = 1;
 		break;
 	case 1:
-		if (gm_CompareGameTime(&gm_ClockTimestampNow, u + 0x52) > 0) {
+		if (gm_VergleicheDatum(&gm_ClockTimestampNow, u + 0x52) > 0) {
 			he_DeclineDeathPactPayment(
 				p,
 				&((struct house*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
@@ -1159,7 +1159,7 @@ void he_RunRohstoffsuchen(char* event)
 	float fvalue;
 	float increment;
 	float accumulated_search_yield;
-	handle = gm_GetSeason(((int*) &gm_ClockTimestampNow));
+	handle = gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow));
 	search = 0;
 	param = 0;
 	fvalue = (float) (0xffff & (*(int*) ((char*) &gm_ClockTimestampNow + 0x4)));
@@ -1207,7 +1207,7 @@ void he_RunRohstoffsuchen(char* event)
 		if (((HE_ACTION_RECORD*) event)->action_state == 0) {
 			int elapsed;
 			p8c = (unsigned int*) (event + 0xb8);
-			elapsed = gm_GetElapsedMinutes((char*) p8c, &gm_ClockTimestampNow);
+			elapsed = gm_time_DeltaTime((char*) p8c, &gm_ClockTimestampNow);
 			if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1d) {
 				fvalue = (float) gm_GetBuildingTechEffect(search, 0x12, 1) * 0.01f;
 			}
@@ -1388,7 +1388,7 @@ void he_RunGrabpflege(char* action)
 	int row;
 	float f;
 
-	win = gm_GetSeason((int*) &gm_ClockTimestampNow);
+	win = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	value = *&gm_ClockTimestampNow.b & 0xffff;
 	if (((float) value >= gm_BuildingCloseHours[win] || (float) value < gm_BuildingOpenHours[win]) &&
 		((Place579*) action)->status != -1 && ((Place579*) action)->status != -2) {
@@ -1416,7 +1416,7 @@ void he_RunGrabpflege(char* action)
 		place->status = -1;
 	}
 	if (place->status == 0) {
-		v = gm_GetElapsedMinutes(&place->posBC, &gm_ClockTimestampNow);
+		v = gm_time_DeltaTime(&place->posBC, &gm_ClockTimestampNow);
 		f = (float) v * (4 - slot->f_0) * 0.1f;
 		if ((entity->role_id.c == 0x1b || entity->role_id.c == 0x1c) && (entity->f_1b4.u8 & 1)) {
 			f *= 0.25f;
@@ -1581,7 +1581,7 @@ void he_RunUpgraden(char* e)
 	case 0:
 		who = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (who != 0 && (unsigned char) who[((HE_ACTION_RECORD*) e)->f_b0 + 0x80] < 252.0f &&
-			gm_CompareGameTime(&gm_ClockTimestampNow, (pos14_7f4c00*) (e + 0xb8)) < 0) {
+			gm_VergleicheDatum(&gm_ClockTimestampNow, (pos14_7f4c00*) (e + 0xb8)) < 0) {
 			unsigned char add;
 			float skill;
 			double months;
@@ -2121,7 +2121,7 @@ void he_RunMeisterpruefung(char* a)
 	}
 	switch (state) {
 	case 1:
-		if (gm_CompareGameTime((void*) &gm_ClockTimestampNow, a + 0x52) > 0) {
+		if (gm_VergleicheDatum((void*) &gm_ClockTimestampNow, a + 0x52) > 0) {
 			goto activate;
 		}
 		if (*(int*) (a + 0x74) == 0) {
@@ -2170,7 +2170,7 @@ void he_RunMeisterpruefung(char* a)
 void he_StartAction0x93(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_ClockTimestampNow);
-	((void (*)(char*, int, int, int)) sim_SetSyncParams)(e + 0x52, 6, 0, 0);
+	((void (*)(char*, int, int, int)) gm_SetTime)(e + 0x52, 6, 0, 0);
 	*(pos14_7f4c00*) (e + 0x60) = *(pos14_7f4c00*) (e + 0x52);
 }
 

@@ -488,9 +488,9 @@
       "event": "tick",
       "guard": "!due",
       "calls": [
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
-      "doc": "The moment of the sabotage has not come yet. gm_CompareGameTime(+0x52, now) >= 0.",
+      "doc": "The moment of the sabotage has not come yet. gm_VergleicheDatum(+0x52, now) >= 0.",
       "src": "0x0056182e"
     },
     {

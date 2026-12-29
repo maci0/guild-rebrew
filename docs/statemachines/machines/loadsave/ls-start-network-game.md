@@ -110,7 +110,7 @@ stateDiagram-v2
 | 21 | First sync | step |  | Local data and second sync | All clients are at the same point and build their local data. |  | `init_UpdateNetworkInit` `init_LocalData` | `init_NetworkGame:133` |
 | 22 | Local data and second sync | step | `!synced` | Local data and second sync | Not every client finished its local data. |  | `sv_WaitForNetworkSync` | `init_NetworkGame:135` |
 | 23 | Local data and second sync | step |  | Host stocks the markets | All clients are ready to play. |  |  | `init_NetworkGame:136` |
-| 24 | Host stocks the markets | automatic | `is_host` | Game started | The host fills everybody's markets, sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `init_MarktStartAngebot` `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` `cm_SetGameSpeedSetting` `mis_ShowMissionForPlayer` | `init_NetworkGame:136` |
+| 24 | Host stocks the markets | automatic | `is_host` | Game started | The host fills everybody's markets, sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `init_MarktStartAngebot` `gm_ObjectsAvailable` `cm_SendRandomMarktSlotDelta` `cm_SetGameSpeedSetting` `mis_ShowMissionForPlayer` | `init_NetworkGame:136` |
 | 25 | Host stocks the markets | automatic |  | Game started | A joining client has nothing more to prepare and shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `mis_ShowMissionForPlayer` | `init_NetworkGame:151` |
 
 ## Events

@@ -263,7 +263,7 @@
       "guard": "!target_found",
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "returns": "0",
       "src": "am_PssblBuergermeisterRathaus:28",
@@ -276,7 +276,7 @@
         "gm_ff_Objekt",
         "gm_SumQueryEntryValues",
         "amt_SelectBuilding",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "src": "am_PssblBuergermeisterRathaus:35",
       "doc": "The town hall exists and its funds are read."

@@ -442,7 +442,7 @@ int ai_StartGraveyardOwner(int action, char* e, int busy, Blk24* o1, Blk24* o2)
 			 amt_SelectBuilding)(e, 4, f, 0, 100.0f, &targetId) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&target), 0, 0, targetId);
+	gm_FindById((void**) (&target), 0, 0, targetId);
 	if (target == 0) {
 		return 0;
 	}
@@ -473,7 +473,7 @@ int ai_RunGraveyardOwner(char* e, Msg* m, Msg* out)
 	{
 		char* home;
 
-		gm_ResolveEntityById((void**) (&home), 0, 0, m->c);
+		gm_FindById((void**) (&home), 0, 0, m->c);
 		if (home != 0) {
 			switch (m->d) {
 			case 0:
@@ -612,7 +612,7 @@ int ai_RunHandleGrave(int actor_id, char* action_request, char* related_request)
 {
 	int target_entity;
 
-	gm_ResolveEntityById((void**) (&target_entity), 0, 0, *(int*) (action_request + 0xc));
+	gm_FindById((void**) (&target_entity), 0, 0, *(int*) (action_request + 0xc));
 	if (!target_entity) {
 		return 0;
 	}

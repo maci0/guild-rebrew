@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 4 && both_exist && fired` | Volley fired | The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired. | `ret = 0x42`<br>returns `0x42` | `gm_ResolveEntityById` `ai_FireCannonVolley` | `ai_RunCannonTower:17` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 4 && both_exist && fired` | Volley fired | The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired. | `ret = 0x42`<br>returns `0x42` | `gm_FindById` `ai_FireCannonVolley` | `ai_RunCannonTower:17` |
 | 1 | any state | run |  | Rejected | Tower or target missing, or the tower could not fire. | `ret = 0`<br>returns `0` |  | `ai_RunCannonTower:6` |
 
 ## Events

@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `season` | input | int | 0 | 0..3 | gm_GetSeason(gm_GameTime); 3 is winter. |
+| `season` | input | int | 0 | 0..3 | gm_time_GetRealSeason(gm_GameTime); 3 is winter. |
 | `limit` | input | int | 32 | 0 = details off, 16 = medium, 32 = high | Animal budget from the graphics detail setting: 0, 16 or 32. |
 | `spawn_due` | input | bool | 0 |  | More than 0x15e (350) ticks passed since the last spawn attempt. |
 | `spawn_roll` | input | int | 0 | -32..31 | gm_RandomMod(limit * 2) - limit; must exceed the active count. |

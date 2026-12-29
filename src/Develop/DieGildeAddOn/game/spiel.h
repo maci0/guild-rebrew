@@ -17,7 +17,7 @@ short* gm_GetEntityTableEntry(char* entity);
 #endif
 
 /* Shared entity lookup and type classification. */
-int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
+int gm_FindById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 int gm_GetBuildingTypeCategory(int type);
 
 /* Reconstructed entity byte-access contracts; original spellings are unproved. */
@@ -403,7 +403,7 @@ int mis_UpdateTime(void* p, int flag, int limit);
 
 #ifndef REBREW_SERVER
 int am_CalcZunftLevel3ForSchmiedTischler(void* entity);
-int gm_FindObjektPrototypeByName(char* name);
+int gm_GetObjektByName(char* name);
 void main_ExitToGameLoop(void* fn);
 #endif
 

@@ -5,7 +5,7 @@
   "parent": "game-core-overview",
   "subsystem": "game-core",
   "kind": "fsm",
-  "summary": "The game clock is a 14-byte block: round counter, hour, minute, second. Adding time carries seconds into minutes, minutes into hours and hours into the round counter. The round counter modulo 4 is the season, and gm_PackGameTime shows the counter as the year 1400 + n with month 1, 4, 7 or 10.",
+  "summary": "The game clock is a 14-byte block: round counter, hour, minute, second. Adding time carries seconds into minutes, minutes into hours and hours into the round counter. The round counter modulo 4 is the season, and gm_time_Real2Pseudo shows the counter as the year 1400 + n with month 1, 4, 7 or 10.",
   "stateVar": "gm_CurrentYear % 4",
   "sources": [
     {
@@ -21,11 +21,11 @@
       "basis": "source"
     },
     {
-      "function": "gm_GetSeason",
+      "function": "gm_time_GetRealSeason",
       "basis": "source"
     },
     {
-      "function": "gm_PackGameTime",
+      "function": "gm_time_Real2Pseudo",
       "basis": "source"
     },
     {
@@ -102,7 +102,7 @@
       "role": "output",
       "type": "int",
       "init": 1400,
-      "doc": "Displayed year from gm_PackGameTime: round counter + 0x578."
+      "doc": "Displayed year from gm_time_Real2Pseudo: round counter + 0x578."
     }
   ],
   "events": [
@@ -171,33 +171,33 @@
       "to": "season-0",
       "guard": "day % 4 == 0",
       "doc": "The round counter is a multiple of four.",
-      "src": "gm_GetSeason:3"
+      "src": "gm_time_GetRealSeason:3"
     },
     {
       "from": "carry",
       "to": "season-1",
       "guard": "day % 4 == 1",
       "doc": "The round counter is one past a multiple of four, the second quarter of the cycle.",
-      "src": "gm_GetSeason:3"
+      "src": "gm_time_GetRealSeason:3"
     },
     {
       "from": "carry",
       "to": "season-2",
       "guard": "day % 4 == 2",
       "doc": "The round counter is two past a multiple of four, the third quarter of the cycle.",
-      "src": "gm_GetSeason:3"
+      "src": "gm_time_GetRealSeason:3"
     },
     {
       "from": "carry",
       "to": "season-3",
       "doc": "The round counter is three past a multiple of four, the fourth quarter of the cycle.",
-      "src": "gm_GetSeason:3"
+      "src": "gm_time_GetRealSeason:3"
     }
   ],
   "notes": [
     "The clients use gm_AddTime with two while loops (gm_AddTime:12-19). SERVER divides once and loops over the carry (sim_AdvanceGameClock:55-68), SERVERDE uses a loop for the carry and one division for the borrow (sim_AdvanceGameClock:37-46). All three give the same result.",
     "Seconds and minutes are assumed non-negative by the code: the C remainder of a negative sum stays negative.",
-    "spiel.c compiles gm_GetSeason and gm_PackGameTime for all targets, but only the clients have rows for them, all EXACT. gm_GetSeason (year % 4): GOLD 0x004fe350, GOLDDE 0x004fe350, GOLDTL 0x00500e20 and GOLDDETL 0x004ec530. gm_PackGameTime (year + 0x578 with month season * 3 + 1): GOLD 0x004fe2c0, GOLDDE 0x004fe2c0, GOLDTL 0x00500d60 and GOLDDETL 0x004ec4a0.",
+    "spiel.c compiles gm_time_GetRealSeason and gm_time_Real2Pseudo for all targets, but only the clients have rows for them, all EXACT. gm_time_GetRealSeason (year % 4): GOLD 0x004fe350, GOLDDE 0x004fe350, GOLDTL 0x00500e20 and GOLDDETL 0x004ec530. gm_time_Real2Pseudo (year + 0x578 with month season * 3 + 1): GOLD 0x004fe2c0, GOLDDE 0x004fe2c0, GOLDTL 0x00500d60 and GOLDDETL 0x004ec4a0.",
     "gm_DaytimeMinutesBetween (gm_DaytimeMinutesBetween:1) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.",
     "Buildings of prototype 4 to 7 store a copy of the clock block when they are created (gm_AllocGebaeude:427)."
   ]

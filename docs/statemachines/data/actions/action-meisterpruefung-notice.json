@@ -69,7 +69,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(gm_GameTime, action+0x52) >= 0. he_InitMeisterpruefungNotice sets +0x52 to the creation time."
+      "doc": "gm_VergleicheDatum(gm_GameTime, action+0x52) >= 0. he_InitMeisterpruefungNotice sets +0x52 to the creation time."
     },
     {
       "name": "in_building",

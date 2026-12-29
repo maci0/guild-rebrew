@@ -148,7 +148,7 @@
       "id": "c-47",
       "label": "0x47",
       "value": "0x47",
-      "doc": "Prototype 0x47: field +0x30 starts at 80000. gm_FindKind47ByOwner treats this prototype as the per town building looked up by owner town."
+      "doc": "Prototype 0x47: field +0x30 starts at 80000. gm_GetKontor treats this prototype as the per town building looked up by owner town."
     },
     {
       "id": "c-48",

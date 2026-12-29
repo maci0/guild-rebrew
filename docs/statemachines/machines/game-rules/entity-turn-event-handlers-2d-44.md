@@ -153,7 +153,7 @@ stateDiagram-v2
 | 0x3a Talent improves | `0x3a` | choice | Random event that needs: Skill byte +0x80 + rand(5) is below 0xfc. Effect: Raises that skill by rand(17) + 8. MIN(room, roll) evaluates gm_RandomMod twice, so the cap 0xfc - skill is compared with one roll and a second roll is applied; the skill can pass 0xfc. |  |
 | 0x3b Talent drops | `0x3b` | choice | Random event that needs: Skill byte +0x80 + rand(5) is above 0. Effect: Lowers that skill by rand(12) + 6. When the skill is below a first roll the whole skill is taken; otherwise a second roll is applied, which can exceed the skill. |  |
 | 0x3c Quack doctor's potion | `0x3c` | choice | A quack doctor sells the entity a potion: it pays (rand(4) + 1) percent of gm_CalcPersonWealth. Needs affliction_flags nonzero. |  |
-| 0x3d Relaxing walk | `0x3d` | choice | Random event that needs: affliction_flags is nonzero. Effect: Posts message 0x603 with the season text id gm_GetSeasonFromDate + 0x4c. |  |
+| 0x3d Relaxing walk | `0x3d` | choice | Random event that needs: affliction_flags is nonzero. Effect: Posts message 0x603 with the season text id gm_time_GetSeason + 0x4c. |  |
 | 0x3e Infected by a sick girl | `0x3e` | choice | The entity gives money to a sick girl and catches a disease (gm_ApplyRandomEntityDefect); it pays gm_ConvertUnitsToAmount(rand(5) + 1). |  |
 | 0x3f Coming down with a disease | `0x3f` | choice | Random event that needs: gm_ApplyRandomAffliction succeeds. Effect: Posts message 0x603. |  |
 | 0x40 Healed by faith | `0x40` | choice | Random event that needs: gm_ConsumeRandomEntitySlotBit succeeds. Effect: Posts message 0x603. |  |
@@ -225,7 +225,7 @@ stateDiagram-v2
 | 52 | Route by op | automatic | `op == 0x3d` | 0x3d Relaxing walk | Event number 0x3d selects rndm_GesundheitPlus2 from the handler table. |  |  | `0x006811b8` |
 | 53 | 0x3d Relaxing walk | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `rndm_GesundheitPlus2:9` |
 | 54 | 0x3d Relaxing walk | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: affliction_flags is nonzero. | `ret = 0x400`<br>returns `0x400` |  | `rndm_GesundheitPlus2:12` |
-| 55 | 0x3d Relaxing walk | automatic |  | Returned | The event takes effect and the player is told. Posts message 0x603 with the season text id gm_GetSeasonFromDate + 0x4c. | `ret = 0`<br>returns `0` | `gm_PackGameTime` `gm_GetSeasonFromDate` `he_PostEntityMessage` | `rndm_GesundheitPlus2:18` |
+| 55 | 0x3d Relaxing walk | automatic |  | Returned | The event takes effect and the player is told. Posts message 0x603 with the season text id gm_time_GetSeason + 0x4c. | `ret = 0`<br>returns `0` | `gm_time_Real2Pseudo` `gm_time_GetSeason` `he_PostEntityMessage` | `rndm_GesundheitPlus2:18` |
 | 56 | Route by op | automatic | `op == 0x3e` | 0x3e Infected by a sick girl | Event number 0x3e selects rndm_Krankheit1 from the handler table. |  |  | `0x006811b8` |
 | 57 | 0x3e Infected by a sick girl | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `rndm_Krankheit1:10` |
 | 58 | 0x3e Infected by a sick girl | automatic | `shielded` | Returned | The person holds an active special object 0x290, which protects against this misfortune, so the event is declined. | `ret = 0x400`<br>returns `0x400` |  | `rndm_Krankheit1:13` |

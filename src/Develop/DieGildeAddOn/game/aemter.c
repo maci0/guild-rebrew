@@ -4933,7 +4933,7 @@ int amt_ExecUseEhrenamtLevel2(char* e, int* msg)
 	if (msg[0] != 2) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&h), 0, 0, msg[1]);
+	gm_FindById((void**) (&h), 0, 0, msg[1]);
 	if (h == 0) {
 		return 0;
 	}

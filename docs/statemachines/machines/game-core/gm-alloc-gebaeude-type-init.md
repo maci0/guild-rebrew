@@ -73,7 +73,7 @@ stateDiagram-v2
 | 0x1e PlantMap | `0x1e` | normal | The building gets 64 empty planting plots, owned by nobody. m_alloc(0x600, 'f3_gm:PlantMap') is stored at +0x71: 0x40 entries of 0x18 bytes with byte +0xd = 0xff and dword +0x14 = 0. Falls through to the next case. |  |
 | 0x1f, 0x20 | `0x1f` | normal | Prototypes 0x1f and 0x20 (and 0x1e by fall through): field +0x30 starts at 100 and the trade price multiplier at 0.8. |  |
 | 0x35..0x37 | `0x35` | normal | Prototypes 0x35 to 0x37: the type data at +0x65 to +0x70 is cleared. Its use is not visible in this file. |  |
-| 0x47 | `0x47` | normal | Prototype 0x47: field +0x30 starts at 80000. gm_FindKind47ByOwner treats this prototype as the per town building looked up by owner town. |  |
+| 0x47 | `0x47` | normal | Prototype 0x47: field +0x30 starts at 80000. gm_GetKontor treats this prototype as the per town building looked up by owner town. |  |
 | 0x48..0x4a graveyard | `0x48` | normal | The graveyard gets its plots, and up to three free graves are filled with invented people at once. +0x65 = gv_AllocGraveyardField(geb). Then gv_SpawnEntities(geb, 3) on the servers, gm_AssignBuildingResidents(geb, 3) on the clients. |  |
 | 0x4b..0x4d AHM_INFO | `0x4b` | normal | The alchemist's building gets an empty laboratory record without an alchemist. m_alloc(0x3c, 'AHM_INFO') is stored at +0x65, first dword -1. |  |
 | default |  | normal | All other prototypes need no kind specific data. |  |

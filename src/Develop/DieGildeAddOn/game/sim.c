@@ -410,7 +410,7 @@ void gm_AddNeighborhoodLawEffect(int key, unsigned char kind, int* ox, int* oy)
 	int j;
 
 	gm_GetLawEntry(kind, &offer);
-	gm_ResolveEntityById((void**) (&p), 0, 0, key);
+	gm_FindById((void**) (&p), 0, 0, key);
 	x = (unsigned short) gm_RandomMod(8);
 	y = (unsigned short) gm_RandomMod(8);
 	if (p != 0 && p->scene_object.p != 0) {
@@ -452,7 +452,7 @@ void cm_SubtractCrimeGrid(int key, unsigned char kind)
 	int j;
 
 	gm_GetLawEntry(kind, &offer);
-	gm_ResolveEntityById((void**) (&entity), 0, 0, key);
+	gm_FindById((void**) (&entity), 0, 0, key);
 	x = (unsigned short) gm_RandomMod(8);
 	y = (unsigned short) gm_RandomMod(8);
 	if (entity != 0 && entity->scene_object.p != 0) {
@@ -1879,7 +1879,7 @@ void gm_PostPeriodicCityReport(void)
 /* clang-format on */
 /* clang-format off */
 /* clang-format on */
-int gm_GetElapsedMinutes(Blob14* a, Blob14* b);
+int gm_time_DeltaTime(Blob14* a, Blob14* b);
 
 /* ADDRESS: GOLDDETL 0x004e7dd0 */
 /* ADDRESS: GOLDDE 0x004f9c00 */
@@ -1888,7 +1888,7 @@ void gm_StepCityPopulation(void)
 	int r;
 	double lim;
 
-	r = gm_GetElapsedMinutes(&(*(Blob14*) (&sim_Globals.gm_LastCityPopTime)), &(*(Blob14*) &gm_ClockTimestampNow));
+	r = gm_time_DeltaTime(&(*(Blob14*) (&sim_Globals.gm_LastCityPopTime)), &(*(Blob14*) &gm_ClockTimestampNow));
 	if (r == 0) {
 		(*(Blob14*) (&sim_Globals.gm_LastCityPopTime)) = (*(Blob14*) &gm_ClockTimestampNow);
 		return;
@@ -6148,7 +6148,7 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int hours_to_add, int minutes_to_add
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x100140c0 */
-void sim_SetSyncParams(int target, unsigned char hour, unsigned int minute, unsigned int second)
+void gm_SetTime(int target, unsigned char hour, unsigned int minute, unsigned int second)
 {
 	*(unsigned int*) (target + 10) = second & 0xff;
 	*(unsigned short*) (target + 4) = (unsigned short) hour;

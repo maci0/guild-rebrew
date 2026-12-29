@@ -61,7 +61,7 @@
       "role": "input",
       "type": "int",
       "init": 5,
-      "doc": "gm_GetElapsedMinutes(+0xbc, gm_GameTime).",
+      "doc": "gm_time_DeltaTime(+0xbc, gm_GameTime).",
       "min": 0,
       "max": 600
     },
@@ -152,7 +152,7 @@
       "event": "tick",
       "guard": "!open",
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_AddTime"
       ],
       "doc": "Cemetery closed: store now in +0xbc, push +0x52 by 5 and return.",
@@ -208,7 +208,7 @@
       "calls": [
         "he_AssignActionSlot",
         "gv_GetSlotEntry",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime"
       ],
       "doc": "The gravedigger tends the grave and its condition improves a little. Add care, schedule the next call 5 minutes later, store now in +0xbc.",

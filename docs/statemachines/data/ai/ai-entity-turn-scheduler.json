@@ -37,7 +37,7 @@
       "type": "int",
       "init": 5,
       "min": 0,
-      "doc": "gm_GetElapsedMinutes(ai_LastTurnTimestamp, now)."
+      "doc": "gm_time_DeltaTime(ai_LastTurnTimestamp, now)."
     },
     {
       "name": "hour",
@@ -129,7 +129,7 @@
         "visited = 0"
       ],
       "calls": [
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "A game tick arrives. The difficulty factors are refreshed from gm_DifficultyLevel on every call.",
       "src": "ai_UpdateNPCS:13"
@@ -209,11 +209,11 @@
         "carry5 = 0"
       ],
       "calls": [
-        "sim_SetSyncParams",
+        "gm_SetTime",
         "am_Open"
       ],
       "src": "ai_Open:3",
-      "doc": "The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and sim_SetSyncParams(6, 0, 0)."
+      "doc": "The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and gm_SetTime(6, 0, 0)."
     }
   ],
   "notes": [

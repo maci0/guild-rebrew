@@ -105,7 +105,7 @@
         "d2_SetForm",
         "d2_AddElementToWindow",
         "he_ff_Handlung",
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "The building is renovated (work mask 4) and its Handlung record was found: add the marker and write the progress.",
       "src": "0x0052ec14"
@@ -122,7 +122,7 @@
         "d2_SetForm",
         "d2_AddElementToWindow",
         "he_ff_Handlung",
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "The building is built (work mask 1) and its Handlung record was found: add the marker and write the progress.",
       "src": "0x0052ecc1"
@@ -139,7 +139,7 @@
         "d2_SetForm",
         "d2_AddElementToWindow",
         "he_ff_Handlung",
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "The building is upgraded (work mask 0x40) and its Handlung record was found: add the marker and write the progress.",
       "src": "0x0052edad"
@@ -156,7 +156,7 @@
         "d2_SetForm",
         "d2_AddElementToWindow",
         "he_ff_Handlung",
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "The building is getting a room upgrade (work mask 0x80) and its Handlung record was found: add the marker and write the progress.",
       "src": "0x0052ee78"

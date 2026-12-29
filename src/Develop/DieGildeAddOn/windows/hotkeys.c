@@ -92,7 +92,7 @@ int d2_AddElementToWindow(int, int, int, int);
 #endif
 void d2_AddToRadioGroup(int, int);
 void* gm_SearchTable67(int);
-void* gm_FindRecordById(int);
+void* gm_FindObjektById(int);
 int io_sprintf(char*, int, ...);
 #if !defined(REBREW_GOLD)
 int d2_ShowTxt(int, int, char*, int);
@@ -131,7 +131,7 @@ void htk_ValidateGebKeys(void)
 				d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
 			}
 			else {
-				r = (int) gm_FindRecordById(main_CameraBookmarks[i].c);
+				r = (int) gm_FindObjektById(main_CameraBookmarks[i].c);
 				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 				if (r == 0 && main_CameraBookmarks[i].c != -1) {
 					d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
@@ -165,7 +165,7 @@ void htk_CheckForQJ(void)
 				htk_ValidateGebKeys();
 				if (main_CameraBookmarks[i].b != -1) {
 					x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
-					r = gm_FindRecordById(main_CameraBookmarks[i].c);
+					r = gm_FindObjektById(main_CameraBookmarks[i].c);
 					if (r != 0) {
 						d2_EnterBuildingObjekt((char*) x, r->entity_id.s32, "");
 						return;
@@ -325,7 +325,7 @@ void htk_Show(void)
 					building = gm_SearchTable67(((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3 - 1]);
 				}
 				if (((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3] != -1) {
-					entity_type = gm_FindRecordById(((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3]);
+					entity_type = gm_FindObjektById(((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3]);
 				}
 				if (building != 0) {
 					d2_AddElementToWindow(0x60, (i * 0x38 + 9) - 9, building->type.u8 + 0x427, *&d2_CurrentWindowId);

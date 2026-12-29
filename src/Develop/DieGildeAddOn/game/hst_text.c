@@ -1467,7 +1467,7 @@ int hchk_BestesWirtshaus(int mode, int tbl, int idx, char* token_text, int text_
 		return 0;
 	}
 	if (mode == 1) {
-		gm_ResolveEntityById((void**) (&entity), 0, 0, *(int*) ((char*) tbl + idx * 8 + 4));
+		gm_FindById((void**) (&entity), 0, 0, *(int*) ((char*) tbl + idx * 8 + 4));
 		if (entity == 0) {
 			return 0;
 		}
@@ -2823,7 +2823,7 @@ int hexc_AmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 	}
 	s += 3;
 	tolower((int) (s + 1));
-	objId = gm_FindObjektPrototypeByName(s);
+	objId = gm_GetObjektByName(s);
 	if (objId == 0) {
 		return 0;
 	}
@@ -3645,7 +3645,7 @@ int hexc_InventarPlus(char* tbl, int idx, char* arg)
 		if (strlen(s) >= 4) {
 			s += 3;
 			tolower((int) (s + 1));
-			r = gm_FindObjektPrototypeByName(s);
+			r = gm_GetObjektByName(s);
 			if (r != 0) {
 				cm_SendSellObjekt(e->entity_id.s32, -1, r, 1, gm_ActiveTownIndex, 0);
 				return 1;

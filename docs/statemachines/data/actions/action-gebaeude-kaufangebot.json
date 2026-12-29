@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0."
+      "doc": "gm_VergleicheDatum(action+0x52, gm_GameTime) < 0."
     },
     {
       "name": "offer_high_enough",
@@ -160,7 +160,7 @@
       "event": "tick",
       "guard": "lookups_ok && !owner_is_player && !due",
       "calls": [
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "src": "0x005644ee",
       "doc": "The AI owner has not reached its decision time yet, so the offer stays open."

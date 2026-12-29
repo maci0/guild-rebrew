@@ -79,7 +79,7 @@
     {
       "id": "bought",
       "label": "Business bought",
-      "doc": "The character now owns the business that was for sale. gm_BuyBuilding transferred the building to it."
+      "doc": "The character now owns the business that was for sale. gm_GebaeudeKaufen transferred the building to it."
     },
     {
       "id": "rejected",
@@ -109,7 +109,7 @@
       ],
       "calls": [
         "he_ff_Handlung",
-        "gm_BuyBuilding"
+        "gm_GebaeudeKaufen"
       ],
       "returns": "0x13",
       "doc": "The character takes over a business offered for sale.",

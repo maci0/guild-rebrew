@@ -78,7 +78,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(+0x52, gm_GameTime) < 0."
+      "doc": "gm_VergleicheDatum(+0x52, gm_GameTime) < 0."
     },
     {
       "name": "unit_done",
@@ -258,7 +258,7 @@
         "gm_CalcElapsedWorkMinutes",
         "cm_SendProdObjekt",
         "gm_AddTime",
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "doc": "Per elapsed work minute: progress -= minutes * (f_14 * 1.3 + f_18) * output factor. Finished units are sent with cm_SendProdObjekt(store, product, count); the command id goes to +0xc4. Last work time = due time, due time + 1 minute, repeated until the due time is ahead of the game time.",
       "src": "0x0057236a"

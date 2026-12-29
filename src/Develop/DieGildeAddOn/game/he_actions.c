@@ -90,21 +90,21 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void gm_AddTime(void*, int, int, int);
 int gm_CalculateGebaeudeValue(void*, int);
 int gm_CheckEntityType(void*);
-int gm_CompareGameTime(void*, void*);
+int gm_VergleicheDatum(void*, void*);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 int gm_EvalEntityInventoryValue(void*, int*);
 void* gm_FindBuildingOwner(int);
 void* gm_FindBuildingPrimarySlot(void*);
 void* gm_FindNextFilteredEntity(void);
-void* gm_FindRecordById(int);
+void* gm_FindObjektById(int);
 void gm_GenerateShuffledIndices(unsigned char, void*);
 int gm_GetBuildingTechEffect(void*, int, int);
 void* gm_GetChainNodeAtIndex(int, int);
-int gm_GetElapsedMinutes(void*, void*);
+int gm_time_DeltaTime(void*, void*);
 int gm_GetEntityRelation(int, int);
 float gm_GetHireWage(void*, int, int, int);
 int gm_GetMsgField(void*, void*);
-int gm_GetSeason(void*);
+int gm_time_GetRealSeason(void*);
 float gm_GetSeasonPrice(int, unsigned char);
 int gm_GetSeasonTreasury(void*, char);
 int ob_PotionActive(void*, int);
@@ -116,7 +116,7 @@ void* gm_fn_Objekt(void);
 void* gm_ff_Objekt(int, int, ...);
 float gm_RandomFloat01(void);
 unsigned short gm_RandomMod(unsigned short);
-int gm_ResolveEntityById(void**, void**, void**, int);
+int gm_FindById(void**, void**, void**, int);
 void* gm_SearchTable67(int);
 void* gm_SetupEntityQuery(void*);
 void* gm_StartFilteredEntitySearch(int, ...);
@@ -467,7 +467,7 @@ void he_RunUpgradeDummy(char* o)
 		((HE_ACTION_RECORD*) o)->action_state = 1;
 		break;
 	case 1:
-		if (gm_CompareGameTime(o + 0x52, (char*) ((int) &gm_ClockTimestampNow)) < 0) {
+		if (gm_VergleicheDatum(o + 0x52, (char*) ((int) &gm_ClockTimestampNow)) < 0) {
 			e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_10);
 			if (e == 0) {
 				he_FreeHandlungsEinheit(o);
@@ -688,7 +688,7 @@ void he_RunArbeiterEinstellen(char* ctx)
 		((HE_ACTION_RECORD*) ctx)->action_state = state + 1;
 		return;
 	case 1:
-		if (gm_CompareGameTime(ctx + 0x52, &gm_ClockTimestampNow) >= 0) {
+		if (gm_VergleicheDatum(ctx + 0x52, &gm_ClockTimestampNow) >= 0) {
 			return;
 		}
 		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ctx)->f_10);
@@ -920,7 +920,7 @@ void he_RunMeisterEinstellen(char* self)
 	state = ((HE_ACTION_RECORD*) self)->action_state;
 	switch (state) {
 	case 1:
-		if (gm_CompareGameTime(self + 0x52, (char*) &gm_ClockTimestampNow) >= 0) {
+		if (gm_VergleicheDatum(self + 0x52, (char*) &gm_ClockTimestampNow) >= 0) {
 			return;
 		}
 		packet = (S55cc80Packet*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) self)->f_10);
@@ -1161,7 +1161,7 @@ void he_AllocTransport(char* action)
 		he_FreeHandlungsEinheit((void*) action);
 		return;
 	}
-	gm_ResolveEntityById(0, (void**) &query, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+	gm_FindById(0, (void**) &query, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 	if (query == 0) {
 		he_FreeHandlungsEinheit((void*) action);
 		return;
@@ -1455,7 +1455,7 @@ void he_StepTransportCart(char* action)
 		(HE_18_Level*) (gm_QueryBaseRegistry.lpGebaeudePROT + origin_building->type.u8 * sizeof(HE_18_Level));
 	destination_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 	saved_context_index = d3_CurrentContextIndex;
-	transport = (OBJECT_INSTANCE*) gm_FindRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	transport = (OBJECT_INSTANCE*) gm_FindObjektById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 	if (transport == 0) {
 		return;
 	}
@@ -1617,7 +1617,7 @@ void he_StepTransportCarrier(char* e)
 	b = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 	c = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
 	saved = d3_CurrentContextIndex;
-	r = (OBJECT_INSTANCE*) gm_FindRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
+	r = (OBJECT_INSTANCE*) gm_FindObjektById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 	if (r == 0) {
 		return;
 	}
@@ -1808,7 +1808,7 @@ void he_TransportStadtStadt(char* transportEvent)
 				gm_ff_Objekt(*(int*) (source_building + 0x5d), 1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		}
 		if (!transporter) {
-			transporter = gm_FindRecordById(((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
+			transporter = gm_FindObjektById(((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		}
 		if (transporter) {
 			loc.scene_object = *(int*) (transporter + 0x3b);
@@ -2002,7 +2002,7 @@ void he_StepTransportEntry(char* ev)
 	src_building = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb0));
 	dst_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ev)->f_b4.u32);
 	saved_ctx = d3_CurrentContextIndex;
-	e = gm_FindRecordById(((HE_ACTION_RECORD*) ev)->f_ac.s32);
+	e = gm_FindObjektById(((HE_ACTION_RECORD*) ev)->f_ac.s32);
 	if (!e) {
 		return;
 	}
@@ -2206,7 +2206,7 @@ void he_RunTransport(char* action)
 	if (transit_building == 0 || q == 0 || destination_building == 0 || required_type45_building == 0) {
 		((HE_ACTION_RECORD*) action)->action_state = -1;
 	}
-	transport = gm_FindRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	transport = gm_FindObjektById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 	if (transport == 0) {
 		goto ret190;
 	}
@@ -2225,7 +2225,7 @@ void he_RunTransport(char* action)
 			break;
 		}
 		r = action + 0x52;
-		if (gm_CompareGameTime(r, &(gm_ClockTimestampNow)) >= 0) {
+		if (gm_VergleicheDatum(r, &(gm_ClockTimestampNow)) >= 0) {
 			break;
 		}
 		n = ((HE_ACTION_RECORD*) action)->f_ec;
@@ -2259,7 +2259,7 @@ void he_RunTransport(char* action)
 		*(pos14_7f4c00*) r = (gm_ClockTimestampNow);
 		gm_AddTime(r, 0, 5, 0);
 		if (((HE_ACTION_RECORD*) action)->f_d4 == 5) {
-			gm_ResolveEntityById(0, (void**) &q, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+			gm_FindById(0, (void**) &q, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 			if (gm_RandomMod(0x1e) > *(unsigned char*) (q + 0x12)) {
 				io_sprintf(message_buffer + 0x68, 0x1c46, *(unsigned short*) q * 2 + TXT_OBJEKT_NAMES);
 				he_PostEntityMessage(
@@ -2285,7 +2285,7 @@ void he_RunTransport(char* action)
 			return;
 		}
 		condition_chance_percent = 0.0f;
-		gm_ResolveEntityById(0, (void**) &q, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+		gm_FindById(0, (void**) &q, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		r = gm_SearchTable67(*(int*) (q + 0x1c));
 		if (r != 0) {
 			condition_chance_percent = (float) gm_GetBuildingTechEffect(r, 2, 1) + (100.0f);
@@ -2458,7 +2458,7 @@ void he_AllocReparatur(char* action)
 	);
 	*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) (action + 0x44);
 	gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 0, 1);
-	gm_ResolveEntityById(0, (void**) (&subentity), 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+	gm_FindById(0, (void**) (&subentity), 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 	if (subentity != 0) {
 		if ((subentity->f_13.u8 & 0x20) != 0) {
 			he_FreeHandlungsEinheit((void*) action);
@@ -2493,7 +2493,7 @@ void he_RunReparatur(char* e)
 	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		msg = (int*) (e + 0x60);
-		i = gm_GetElapsedMinutes(msg, &gm_ClockTimestampNow);
+		i = gm_time_DeltaTime(msg, &gm_ClockTimestampNow);
 		item = gm_ff_Objekt(0, 2, 7, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (item == 0) {
 			item = gm_ff_Objekt(0, 2, 7, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
@@ -2514,7 +2514,7 @@ void he_RunReparatur(char* e)
 		*(unsigned short*) (msg + 3) = *(unsigned short*) ((char*) &gm_ClockTimestampNow + 0xc);
 		return;
 	case 1:
-		gm_ResolveEntityById(0, &item, 0, ((HE_ACTION_RECORD*) e)->f_ac.s32);
+		gm_FindById(0, &item, 0, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (((HE_ACTION_RECORD*) e)->f_d8 != 0) {
 			io_sprintf(buf, 0x1c49, (((OBJECT_INSTANCE*) item)->type.u16) * 2 + TXT_OBJEKT_NAMES);
 			p = (int*) gm_FindBuildingPrimarySlot((unsigned char*) gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_10));
@@ -2556,7 +2556,7 @@ void he_RunReparatur(char* e)
 		return;
 	case -2:
 	case -1:
-		gm_ResolveEntityById(0, &item, 0, ((HE_ACTION_RECORD*) e)->f_ac.s32);
+		gm_FindById(0, &item, 0, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (item != 0) {
 			cm_RequestChangeBits(((OBJECT_INSTANCE*) item)->entity_id.s32, 0x13, 1, 0, 0x20);
 		}
@@ -2710,7 +2710,7 @@ void he_RunMessageBox(char* e)
 				((HE_ACTION_RECORD*) e)->action_state = -1;
 				goto tail;
 			}
-			if (gm_CompareGameTime(&gm_ClockTimestampNow, rec + 0x18) <= 0) {
+			if (gm_VergleicheDatum(&gm_ClockTimestampNow, rec + 0x18) <= 0) {
 				goto tail;
 			}
 			if (*(unsigned char*) (rec + 0x26) & 0x80) {
@@ -2737,7 +2737,7 @@ void he_RunMessageBox(char* e)
 			((HE_ACTION_RECORD*) e)->action_state = -1;
 			goto tail;
 		}
-		else if (gm_CompareGameTime(&gm_ClockTimestampNow, e + 0x52) > 0) {
+		else if (gm_VergleicheDatum(&gm_ClockTimestampNow, e + 0x52) > 0) {
 			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
 				if (!(gm_ClientModeFlags & 4)) {
 					*(int*) &tb_TimerPaused = 0;
@@ -2923,10 +2923,10 @@ void he_RunLagerslotsBauen(char* u)
 		((HE_ACTION_RECORD*) u)->action_state += 1;
 		return;
 	case 1:
-		if (gm_CompareGameTime((pos14_7f4c00*) (u + 0x52), &gm_ClockTimestampNow) >= 0) {
+		if (gm_VergleicheDatum((pos14_7f4c00*) (u + 0x52), &gm_ClockTimestampNow) >= 0) {
 			return;
 		}
-		gm_ResolveEntityById(0, (void**) (&h), 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
+		gm_FindById(0, (void**) (&h), 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h == 0) {
 			goto kill;
 		}
@@ -3065,11 +3065,11 @@ void he_RunLagerErweitern(char* action)
 	default:
 		return;
 	}
-	if (gm_CompareGameTime(next_update_time, (char*) &gm_ClockTimestampNow) >= 0) {
+	if (gm_VergleicheDatum(next_update_time, (char*) &gm_ClockTimestampNow) >= 0) {
 		return;
 	}
 	warehouse_object_and_quantity[1] = 1;
-	gm_ResolveEntityById(0, (void**) warehouse_object_and_quantity, 0, *(unsigned int*) (action + 0xac));
+	gm_FindById(0, (void**) warehouse_object_and_quantity, 0, *(unsigned int*) (action + 0xac));
 	if (warehouse_object_and_quantity[0]) {
 		cm_BeginPacketFieldDelta(
 			(char*) warehouse_object_and_quantity[0],
@@ -3187,7 +3187,7 @@ void he_RunKraeuterSammeln(char* action)
 	BUILDING_RECORD* nearest;
 	int rec;
 
-	win = gm_GetSeason(&gm_ClockTimestampNow);
+	win = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 	value = *(int*) ((char*) &gm_ClockTimestampNow + 0x4) & 0xffff;
 	nearest = 0;
 	if ((!(gm_BuildingCloseHours[win] <= (float) value) && !((float) value < gm_BuildingOpenHours[win])) ||
@@ -3325,7 +3325,7 @@ void he_RunKraeuterSammeln(char* action)
 				if (!q) {
 					break;
 				}
-				season = gm_GetSeason(&gm_ClockTimestampNow);
+				season = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 				if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*target_building].category == 0x20) {
 					amount =
 						((double) gm_GetBuildingTechEffect(target_building, 0x1e, 1) * 0.011111111111111112 + 1.0) *
@@ -3538,7 +3538,7 @@ void he_RunGetierFangen(char* jobState)
 		return;
 	}
 	/* state 1: wait for the delay, then spawn the object */
-	if (gm_CompareGameTime(jobState + 0x52, &gm_ClockTimestampNow) >= 0) {
+	if (gm_VergleicheDatum(jobState + 0x52, &gm_ClockTimestampNow) >= 0) {
 		return;
 	}
 	rec = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) jobState)->f_10);
@@ -3699,7 +3699,7 @@ void he_RunSpielerTrainieren(char* e)
 			if (q == 0) {
 				break;
 			}
-			if (gm_CompareGameTime(&gm_ClockTimestampNow, (pos14_7f4c00*) (e + 0xb8)) < 0) {
+			if (gm_VergleicheDatum(&gm_ClockTimestampNow, (pos14_7f4c00*) (e + 0xb8)) < 0) {
 				n = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*))
 						 gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), &gm_ClockTimestampNow, q);
 			}
@@ -4058,7 +4058,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 		int worked;
 
 		time = ((pos14_7f4c00*) &(action)->due_year);
-		if (gm_CompareGameTime(time, &gm_ClockTimestampNow) >= 0) {
+		if (gm_VergleicheDatum(time, &gm_ClockTimestampNow) >= 0) {
 			break;
 		}
 		(((unsigned char*) &(action)->f_c0)[2]) = 0;
@@ -4368,7 +4368,7 @@ void he_AllocSpionage(char* u)
 			count++;
 		}
 	}
-	gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
+	gm_FindById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (o == 0) {
 		((int (*)(House* h, int kind, __int64 f, int c, float r, int* out)) amt_SelectBuilding)(
 			&((House*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((HE_ACTION_RECORD*) u)->house],
@@ -4378,7 +4378,7 @@ void he_AllocSpionage(char* u)
 			100.0f,
 			(int*) (u + 0xac)
 		);
-		gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
+		gm_FindById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (o == 0) {
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			return;
@@ -4533,7 +4533,7 @@ void he_RunSpionage(char* ctx)
 		return;
 	}
 	case 2:
-		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_b4.s32);
+		gm_FindById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_b4.s32);
 		gm_AddTime(ctx + 0x52, 0, 5, 0);
 		if (hit == 0) {
 			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
@@ -4551,9 +4551,9 @@ void he_RunSpionage(char* ctx)
 			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(2, ctx);
 			return;
 		}
-		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_ac.s32);
+		gm_FindById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_ac.s32);
 		if (hit != 0 && hit->slot_index.u16 != 0xffff) {
-			if (gm_CompareGameTime(ctx + 0xc8, &gm_ClockTimestampNow) == -1) {
+			if (gm_VergleicheDatum(ctx + 0xc8, &gm_ClockTimestampNow) == -1) {
 				cm_SendCancelCharacterActions(*(int*) (ent + 4));
 				ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32, -1, 0, 1, "Spionage");
 				((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(3, ctx);
@@ -4566,7 +4566,7 @@ void he_RunSpionage(char* ctx)
 		return;
 	case 3:
 		gm_AddTime(ctx + 0x52, 0, 5, 0);
-		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_ac.s32);
+		gm_FindById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_ac.s32);
 		if (hit != 0 && hit->slot_index.u16 != 0xffff) {
 			ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) ctx)->f_d8);
 			if (ent != 0 && gm_IsEntityAtBuilding(ent, hit) == 0) {
@@ -4816,7 +4816,7 @@ void he_RunPruegel(int eventCursor)
 		*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 		return;
 	case 4:
-		if (0 <= gm_CompareGameTime((void*) (eventBase + 0x52), &gm_ClockTimestampNow)) {
+		if (0 <= gm_VergleicheDatum((void*) (eventBase + 0x52), &gm_ClockTimestampNow)) {
 			return;
 		}
 		actionHouseEntity = (ENTITY_SLOT*) (*(unsigned short*) (eventBase + 8) * 0x21c +
@@ -5164,7 +5164,7 @@ void he_AllocGebRenovieren(struct unit* u)
 
 /* --- he_RunGebRenovieren.c --- */
 
-void gm_AdjustGebaeudeCondition(void*, int);
+void gm_ChangeGebaeudeZustand(void*, int);
 
 /* ADDRESS: GOLD 0x0055b780 */
 /* ADDRESS: GOLDTL 0x005639a0 */
@@ -5191,10 +5191,10 @@ void he_RunGebRenovieren(int a)
 			he_FreeHandlungsEinheit((void*) a);
 			return;
 		}
-		t = gm_GetElapsedMinutes((void*) (a + 0x60), &gm_ClockTimestampNow);
+		t = gm_time_DeltaTime((void*) (a + 0x60), &gm_ClockTimestampNow);
 		t = ((double) t * 0.1 + 0.5);
 		((HE_ACTION_RECORD*) a)->f_b0 -= t;
-		gm_AdjustGebaeudeCondition(r, t);
+		gm_ChangeGebaeudeZustand(r, t);
 		if (((HE_ACTION_RECORD*) a)->f_b0 > 0) {
 			*(pos14_7f4c00*) (a + 0x60) = *(pos14_7f4c00*) &gm_ClockTimestampNow;
 			*(pos14_7f4c00*) (a + 0x52) = *(pos14_7f4c00*) &gm_ClockTimestampNow;
@@ -5676,7 +5676,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 			((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
 			return;
 		}
-		if (gm_CompareGameTime((int*) (e + 0x52), &gm_ClockTimestampNow) >= 0) {
+		if (gm_VergleicheDatum((int*) (e + 0x52), &gm_ClockTimestampNow) >= 0) {
 			return;
 		}
 		f = 15.0f;
@@ -6118,7 +6118,7 @@ void he_RunMeisterPruefungMsg(char* u)
 	int text;
 	OBJECT_INSTANCE* q;
 
-	if (gm_CompareGameTime(&gm_ClockTimestampNow, u + 0x52) < 0) {
+	if (gm_VergleicheDatum(&gm_ClockTimestampNow, u + 0x52) < 0) {
 		return;
 	}
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
@@ -6234,7 +6234,7 @@ void he_RunMeisterBestanden(int action)
 	if (!gm_InWorldHud) {
 		return;
 	}
-	if (0 < gm_CompareGameTime((void*) (action + 0x44), (void*) &gm_ClockTimestampNow)) {
+	if (0 < gm_VergleicheDatum((void*) (action + 0x44), (void*) &gm_ClockTimestampNow)) {
 		return;
 	}
 	if (!*(unsigned char*) (action + 0xb1)) {
@@ -7330,7 +7330,7 @@ void he_RunCaptiveReleaseOffer(int action)
 		return;
 	}
 	if (b->entity_state.c != 6 && b->entity_state.c != 7) {
-		if (gm_CompareGameTime((char*) action + 0x52, &gm_ClockTimestampNow) > 0) {
+		if (gm_VergleicheDatum((char*) action + 0x52, &gm_ClockTimestampNow) > 0) {
 			return;
 		}
 		((HE_ACTION_RECORD*) action)->action_state = 2;
@@ -7407,10 +7407,10 @@ void he_StartSimPersonal(char* h)
 {
 	*(int*) (h + 0xb0) = 3;
 	*(int*) (h + 0xac) = 0;
-	gm_GetSeason((int*) &gm_ClockTimestampNow);
+	gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	*(pos14_7f4c00*) (h + 0x52) = gm_ClockTimestampNow;
 	*(pos14_7f4c00*) (h + 0x44) = gm_ClockTimestampNow;
-	sim_SetSyncParams((int) (h + 0x52), 6, 0xf, 0);
+	gm_SetTime((int) (h + 0x52), 6, 0xf, 0);
 }
 
 /* ADDRESS: GOLDDETL 0x0054d070 */
@@ -7510,7 +7510,7 @@ int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 			return 0;
 		}
 		if (out3 != 0) {
-			r = gm_FindRecordById(*out2);
+			r = gm_FindObjektById(*out2);
 			if (gm_CheckEntityType(e) != 0) {
 				*out3 = init_GetGebaeudeUniverse(e);
 				return 1;
@@ -7653,7 +7653,7 @@ void he_RunSimPersonal(char* action)
 	float current_building_world_position[4];
 
 	home_building_or_move_count = 0;
-	hour = gm_GetSeason((int*) &gm_ClockTimestampNow);
+	hour = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		for (idx = 0; idx < 768; idx++) {
@@ -7797,7 +7797,7 @@ void he_RunSimPersonal(char* action)
 				}
 			}
 			*(pos14_7f4c00*) (action + 0x52) = gm_ClockTimestampNow;
-			sim_SetSyncParams((int) (action + 0x52), gm_BuildingCloseHours[hour], 0, 0);
+			gm_SetTime((int) (action + 0x52), gm_BuildingCloseHours[hour], 0, 0);
 			((HE_ACTION_RECORD*) action)->action_state = 1;
 			((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		}
@@ -8112,7 +8112,7 @@ void he_StartMarktSupervisor(char* o)
 
 	p = (pos14_7f4c00*) (o + 0x52);
 	*p = gm_ClockTimestampNow;
-	sim_SetSyncParams((int) p, 5, 0, 0);
+	gm_SetTime((int) p, 5, 0, 0);
 	*(pos14_7f4c00*) (o + 0x60) = *p;
 	gm_AddTime(p, 1, 0, 0);
 }
@@ -8150,7 +8150,7 @@ typedef struct {
 
 char* gm_FindCityItemHolder(int);
 int cm_SendMarktSlotDelta(MarktSlot*, unsigned char);
-char* gm_FindKind47ByOwner(int);
+char* gm_GetKontor(int);
 int gm_eval_SlotVoll(char*, int, int);
 
 /* ADDRESS: GOLDTL 0x00568060 */
@@ -8185,7 +8185,7 @@ void he_RunMarktSupervisor(char* action)
 		he_FreeHandlungsEinheit((void*) action);
 		return;
 	}
-	v = gm_GetElapsedMinutes((action + 0x60), &gm_ClockTimestampNow);
+	v = gm_time_DeltaTime((action + 0x60), &gm_ClockTimestampNow);
 	if ((unsigned short) gm_ClockTimestampNow.b > 0x14) {
 		he_FreeHandlungsEinheit((void*) action);
 		return;
@@ -8392,7 +8392,7 @@ void he_RunMarktSupervisor(char* action)
 			if (gm_TownBaseBlock.gm_TownTable[i * 0x2f4] == 0) {
 				break;
 			}
-			hall = gm_FindKind47ByOwner(i);
+			hall = gm_GetKontor(i);
 			if (hall == 0) {
 				continue;
 			}
@@ -9035,7 +9035,7 @@ void he_RunLoesegeld(char* action)
 	if (hostage != 0 && ransom_payer != 0) {
 		if (hostage->entity_state.c != 6 && hostage->entity_state.c != 7) {
 			if (((HE_ACTION_RECORD*) action)->action_state == 0 || ((HE_ACTION_RECORD*) action)->action_state == 2) {
-				if (gm_CompareGameTime(action + 0x52, (char*) &gm_ClockTimestampNow) > 0) {
+				if (gm_VergleicheDatum(action + 0x52, (char*) &gm_ClockTimestampNow) > 0) {
 					return;
 				}
 				((HE_ACTION_RECORD*) action)->action_state = 2;
@@ -10251,7 +10251,7 @@ check_raid_proximity:
 					 prev == *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c +
 									  (unsigned long) &((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)[0]))) {
 					r = 0;
-					cur = gm_FindRecordById(*(int*) (ent + 0xac));
+					cur = gm_FindObjektById(*(int*) (ent + 0xac));
 					if (cur == 0) {
 						goto next;
 					}
@@ -10381,7 +10381,7 @@ check_raid_proximity:
 			return;
 		}
 	}
-	if (gm_CompareGameTime(&gm_ClockTimestampNow, (pos14_7f4c00*) (obj + 0xcc)) < 0) {
+	if (gm_VergleicheDatum(&gm_ClockTimestampNow, (pos14_7f4c00*) (obj + 0xcc)) < 0) {
 		*(pos14_7f4c00*) (obj + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, (gm_RandomMod(5) & 0xffff) + 10, 0);
 		return;
@@ -11176,7 +11176,7 @@ void he_RunEvtBrand(char* action)
 					f = 1.0 + dtmp * 0.7;
 				}
 				((HE_ACTION_RECORD*) action)->f_b0 = ((float) ((HE_ACTION_RECORD*) action)->f_b0 - i * f);
-				gm_AdjustGebaeudeCondition((char*) e, -i);
+				gm_ChangeGebaeudeZustand((char*) e, -i);
 				if (e->slot_index.u16 == gm_LocalPlayerSlot &&
 					(unsigned int) tb_TimerTicks > ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d) {
 					d = e->condition_percent.c - i;
@@ -11347,7 +11347,7 @@ void he_RunEvtWirbelsturm(char* p)
 					e = gm_StartFilteredEntitySearch(1, 1, ((int*) (p + 0xac))[i]);
 					if (e != 0) {
 						d = gm_RandomMod(5) + 5;
-						gm_AdjustGebaeudeCondition(e, -d);
+						gm_ChangeGebaeudeZustand(e, -d);
 					}
 				}
 			}
@@ -11376,7 +11376,7 @@ void he_AllocHeilen(char* u)
 	h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
 	t = gm_SearchTable67(*(int*) (u + 0x10));
 	if (*(int*) (u + 0xc4) != -1) {
-		rec = gm_FindRecordById(*(int*) (u + 0xc4));
+		rec = gm_FindObjektById(*(int*) (u + 0xc4));
 	}
 	he_AssignActionSlot((struct BUILDING_RECORD*) t, rec, h->entity_index.u16, (unsigned char*) u);
 	*(int*) (u + 0xb0) = 200;
@@ -11406,7 +11406,7 @@ void he_RunHeilen(char* u)
 		if (h == 0) {
 			break;
 		}
-		x = gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0x60), &gm_ClockTimestampNow) * 0.1f;
+		x = gm_time_DeltaTime((pos14_7f4c00*) (u + 0x60), &gm_ClockTimestampNow) * 0.1f;
 		x *= 5.0f;
 		r = sim_GetPlayerHealthRatio((char*) h) * 100.0;
 		if (*(unsigned int*) (u + 0xb0) > 0 && x + r < 100.0f) {
@@ -11864,7 +11864,7 @@ void he_StartNightWatchmanAnnouncements(char* action)
 	*(pos14_7f4c00*) (action + 0x44) = gm_ClockTimestampNow;
 	*(int*) (action + 0xac) = (int) gm_RandomMod(5) - 5;
 	*(unsigned short*) (action + 0x56) =
-		(int) *(float*) (gm_GetSeason((char*) &gm_ClockTimestampNow) * 4 + (int) &gm_BuildingOpenHours);
+		(int) *(float*) (gm_time_GetRealSeason((char*) &gm_ClockTimestampNow) * 4 + (int) &gm_BuildingOpenHours);
 	*(int*) (action + 0x58) = 0;
 }
 
@@ -11883,7 +11883,7 @@ void he_RunNachtwaechter(char* action)
 		he_FreeHandlungsEinheit((void*) action);
 		return;
 	}
-	idx = gm_GetSeason((char*) &gm_ClockTimestampNow);
+	idx = gm_time_GetRealSeason((char*) &gm_ClockTimestampNow);
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		w = *(int*) ((char*) &gm_ClockTimestampNow + 0x4) & 0xffff;

@@ -53,14 +53,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindRecordById(+0xac) finds the transporter object."
+      "doc": "gm_FindObjektById(+0xac) finds the transporter object."
     },
     {
       "name": "due",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(+0x52, gm_GameTime) < 0, the due time has passed."
+      "doc": "gm_VergleicheDatum(+0x52, gm_GameTime) < 0, the due time has passed."
     },
     {
       "name": "move_status",
@@ -264,7 +264,7 @@
         "result = 2"
       ],
       "calls": [
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart or carrier record is missing, so the transport order is freed silently, without the -1 cleanup.",
@@ -338,7 +338,7 @@
       "to": "m1",
       "guard": "ticks == 5 && lost_roll",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_RandomMod",
         "he_PostEntityMessage",
         "cm_SendKillTransporter",

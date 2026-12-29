@@ -54,14 +54,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById finds the workshop building +0xbc."
+      "doc": "gm_FindById finds the workshop building +0xbc."
     },
     {
       "name": "store_valid",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "State 1: gm_ResolveEntityById finds the store object +0xc0 and its type is 0x2a or 0x116."
+      "doc": "State 1: gm_FindById finds the store object +0xc0 and its type is 0x2a or 0x116."
     }
   ],
   "events": [
@@ -209,7 +209,7 @@
       "event": "tick",
       "guard": "has_workers && !cmd_pending && !building_found",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "doc": "Building gone (also written at 0x571948 on the command result path).",
       "src": "0x00571d56"
@@ -220,7 +220,7 @@
       "event": "tick",
       "guard": "has_workers && !cmd_pending && building_found && !store_valid",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The workshop has no usable store for its goods (object missing or of the wrong type), so the order ends at once and the record is freed directly.",
@@ -274,7 +274,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_RequestUpdateBuildingSmoke",
         "he_AssignActionSlot",
         "he_FreeHandlungsEinheit"

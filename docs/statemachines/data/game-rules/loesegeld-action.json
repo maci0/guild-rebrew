@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(action +0x52, gm_GameTime) <= 0."
+      "doc": "gm_VergleicheDatum(action +0x52, gm_GameTime) <= 0."
     },
     {
       "name": "prompt_active",

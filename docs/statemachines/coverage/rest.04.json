@@ -397,7 +397,7 @@
   {
     "functions": ["gm_QuerySeason"],
     "verdict": "stateless",
-    "reason": "Wrapper that returns gm_GetSeason for the given clock."
+    "reason": "Wrapper that returns gm_time_GetRealSeason for the given clock."
   },
   {
     "functions": ["gm_RebuildCrimeGrid"],

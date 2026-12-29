@@ -79,8 +79,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | call |  | Season and prototypes | The first round of the game begins for the player. |  |  | `0x00540020` |
 | 1 | Turn running | call |  | Season and prototypes | A new round begins for the player. |  |  | `0x00540020` |
-| 2 | Season and prototypes | automatic | `cut_ready && !summary_shown` | Fade to black | The screen is still lit, so it fades to black first. |  | `gm_GetSeason` `gm_QuerySeason` `ahm_DealPlayerPrototypes` `d2_StartScreenFade` | `0x00540106` |
-| 3 | Season and prototypes | automatic |  | First network sync | No fade: cut_ready is zero or the round summary already darkened the screen. |  | `gm_GetSeason` `gm_QuerySeason` `ahm_DealPlayerPrototypes` | `0x005400c2` |
+| 2 | Season and prototypes | automatic | `cut_ready && !summary_shown` | Fade to black | The screen is still lit, so it fades to black first. |  | `gm_time_GetRealSeason` `gm_QuerySeason` `ahm_DealPlayerPrototypes` `d2_StartScreenFade` | `0x00540106` |
+| 3 | Season and prototypes | automatic |  | First network sync | No fade: cut_ready is zero or the round summary already darkened the screen. |  | `gm_time_GetRealSeason` `gm_QuerySeason` `ahm_DealPlayerPrototypes` | `0x005400c2` |
 | 4 | Fade to black | fade-done |  | First network sync | The screen is black. The round backdrop picture (resource 0x79d) is put up and faded in. |  | `d2_SetBackdropResource` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` | `0x00540130` |
 | 5 | First network sync | automatic | `net_game` | Waiting for network sync | A network game waits for the other players. |  | `sv_WaitForNetworkSync` | `0x0054016a` |
 | 6 | First network sync | automatic |  | Round summary and sys message 0 | A single player game goes straight on: deal summary, daylight for the season, richest person, and the round start message to the host. |  | `gm_BuildDealSummary` `gm_UpdateDaylightSchedule` `gm_QuerySeason` `sim_eval_ReichsterEinwohner` `cm_RequestSysMessage` | `0x00540187` |

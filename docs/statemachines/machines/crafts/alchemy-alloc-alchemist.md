@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `building` | input | bool | 1 |  | gm_ResolveEntityById found the building named in the command. |
+| `building` | input | bool | 1 |  | gm_FindById found the building named in the command. |
 | `is_lab` | input | bool | 1 |  | The building is an alchemy laboratory (prototype category 0x1e). |
 | `free_entry` | input | bool | 1 |  | A character table entry with id 0xffff exists. |
 | `dead_entry` | input | bool | 0 |  | An entry of kind 0xf (dead character) exists. |

@@ -106,7 +106,7 @@
         "paid_out = 1"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendLogAction",
         "cm_RequestMoveCredits",
         "cm_SendCopyEntityData",
@@ -130,7 +130,7 @@
         "paid_out = 1"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendLogAction",
         "cm_RequestMoveCredits",
         "cm_SendCopyEntityData",

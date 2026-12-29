@@ -94,7 +94,7 @@
       "guard": "has_action && action_kind == 4 && in_open_hours && !held",
       "calls": [
         "he_ff_Handlung",
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "d2_AddElementToWindow"
       ],
       "doc": "The order for this good is being worked on right now.",
@@ -138,7 +138,7 @@
       "guard": "has_action && action_kind == 4 && in_open_hours && !held",
       "calls": [
         "he_ff_Handlung",
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "d2_AddElementToWindow"
       ],
       "doc": "The order for this good is being worked on right now. The icon is already right and is kept.",
@@ -182,7 +182,7 @@
       "guard": "has_action && action_kind == 4 && in_open_hours && !held",
       "calls": [
         "he_ff_Handlung",
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "d2_AddElementToWindow"
       ],
       "doc": "The order for this good is being worked on right now. The old icon is removed first.",
@@ -226,7 +226,7 @@
       "guard": "has_action && action_kind == 4 && in_open_hours && !held",
       "calls": [
         "he_ff_Handlung",
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "d2_AddElementToWindow"
       ],
       "doc": "The order for this good is being worked on right now. The old icon is removed first.",

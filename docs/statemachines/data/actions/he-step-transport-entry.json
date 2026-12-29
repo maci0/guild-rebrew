@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindRecordById(+0xac) finds the transporter. Without it the stepper returns at once."
+      "doc": "gm_FindObjektById(+0xac) finds the transporter. Without it the stepper returns at once."
     },
     {
       "name": "near_door",
@@ -80,7 +80,7 @@
       "guard": "transport_found",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
@@ -96,7 +96,7 @@
       "guard": "transport_found && near_door",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "ch_IsEntityNearBuildingDoor",
         "cm_RequestMoveObjekt",
@@ -136,7 +136,7 @@
       "guard": "!(transport_found && (near_door || stalled))",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "ch_IsEntityNearBuildingDoor"
       ],

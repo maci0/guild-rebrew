@@ -234,7 +234,7 @@
       "calls": [
         "he_ff_Handlung",
         "he_fn_Handlung",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_ff_Objekt",
         "d2_SetLabelText",
         "io_Text"

@@ -98,7 +98,7 @@
     {
       "id": "gm-world-tables-lifecycle",
       "label": "Game world tables lifecycle",
-      "doc": "Tracks the four heap tables every spiel.c function depends on: building prototypes (lpGebaeudePROT), building instances (lpGebaeudeINST), object prototypes (lpObjektePROT) and object instances (lpObjekteINST). gm_Open allocates and loads them, the reset functions empty them, gm_CleanupAllEntities frees them.",
+      "doc": "Tracks the four heap tables every spiel.c function depends on: building prototypes (lpGebaeudePROT), building instances (lpGebaeudeINST), object prototypes (lpObjektePROT) and object instances (lpObjekteINST). gm_Open allocates and loads them, the reset functions empty them, gm_Close frees them.",
       "machine": "gm-world-tables-lifecycle"
     },
     {

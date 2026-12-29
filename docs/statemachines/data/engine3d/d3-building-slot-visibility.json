@@ -186,7 +186,7 @@
         "result = 4"
       ],
       "calls": [
-        "gm_FindObjektPrototypeByName",
+        "gm_GetObjektByName",
         "gm_ff_Objekt",
         "d3_SetObjectTreeVisible"
       ],

@@ -98,7 +98,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `both_found` | input | bool | 1 |  | gm_LookupEntityRecordById found the prisoner A (+0xac) and the jailer B (+0xb0). |
 | `b_is_player` | input | bool | 1 |  | The jailer B is a human player: entity state 6 or 7. |
-| `due` | input | bool | 1 |  | gm_CompareGameTime(action+0x52, gm_GameTime) <= 0. |
+| `due` | input | bool | 1 |  | gm_VergleicheDatum(action+0x52, gm_GameTime) <= 0. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's dialog id (slot+8). |
 | `selection` | input | int | -1 | 0 = accept in GOLD, 1 = refuse, 2 = accept in GoldTL and GoldDETL, -1 = none yet | d2_DialogButtonAction, the button the player pressed in the popup. GOLD uses 0 for accept, GoldTL and GoldDETL use 2. The machine follows GoldTL. |
 | `favor_roll` | input | bool | 0 |  | gm_RollFavorRatioCheck(A index, B index, +0xb4, A->f_1b1 * 16000) != 0: the jailer takes the bribe. The chance rises with the amount and B's favor and falls with the prisoner's remaining block counter. |

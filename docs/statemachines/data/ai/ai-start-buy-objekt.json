@@ -255,7 +255,7 @@
       "to": "rejected",
       "guard": "!target_found",
       "calls": [
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_SearchTable67",
         "gm_LookupEntityRecordById"
       ],
@@ -278,7 +278,7 @@
       "to": "c-pay",
       "guard": "target_type == 1 && container_kind != 2 && container_kind != 6",
       "calls": [
-        "gm_FindRecordById"
+        "gm_FindObjektById"
       ],
       "doc": "The container is neither a room nor kind 6, so no component rules apply.",
       "src": "0x004970c7"
@@ -287,7 +287,7 @@
       "from": "c-target",
       "to": "c-fit",
       "calls": [
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_SearchTable67"
       ],
       "doc": "A room or building is the target, so the building type's component list decides.",

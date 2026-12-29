@@ -100,7 +100,7 @@
     {
       "id": "tables",
       "label": "Network stub and game tables",
-      "doc": "The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_InitTCP(0, 0), cm_ResetCommandQueue, gm_InitGameData, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da."
+      "doc": "The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_InitTCP(0, 0), cm_ResetCommandQueue, gm_Open, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da."
     },
     {
       "id": "sound",
@@ -183,7 +183,7 @@
         "nt_InitTCP",
         "cm_ResetCommandQueue",
         "hlp_Init",
-        "gm_InitGameData",
+        "GOLDTL.gm_Open",
         "gm_ResetSlot170Table",
         "init_LoadCharacterNames",
         "ls_FreeProdSettings",

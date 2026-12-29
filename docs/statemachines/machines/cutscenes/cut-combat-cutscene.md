@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Validate participants | automatic | `!participants_ok` | Rejected | A cart is gone or empty, the building is gone or the aggressor has no fighter left. | `outcome = 1` | `gm_LookupEntityRecordById` `gm_FindRecordById` `gm_CalcEntityInventoryStats` `gm_StartFilteredEntitySearch` | `cut_RunCombatCutscene:46` |
+| 0 | Validate participants | automatic | `!participants_ok` | Rejected | A cart is gone or empty, the building is gone or the aggressor has no fighter left. | `outcome = 1` | `gm_LookupEntityRecordById` `gm_FindObjektById` `gm_CalcEntityInventoryStats` `gm_StartFilteredEntitySearch` | `cut_RunCombatCutscene:46` |
 | 1 | Validate participants | automatic | `skip_mode` | Auto resolve | The cutscene is not shown, so the fight is rolled. |  |  | `cut_RunCombatCutscene:49` |
 | 2 | Validate participants | automatic |  | Load arena | The fight is shown. The arena timer is set to 200 and the fight is marked active. |  | `cmb_Init` `cut_RefreshCombatContextCharacters` | `cut_RunCombatCutscene:50` |
 | 3 | Auto resolve | advance |  | Auto resolved | Rolls the winner and hands out the spoils if party one won. | `outcome = 2` | `gm_LookupEntityRecordById` `gm_CalcCombatStrength` `gm_RandomMod` `gm_ApplyEntityHealthDelta` `cmb_CheckWeaponUse` `gm_StartFilteredEntitySearch` `gm_TransferAndSellAssets` `cut_PlunderBuildingCarts` | `cut_RunCombatCutscene:133` |

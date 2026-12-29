@@ -82,7 +82,7 @@ stateDiagram-v2
 | `duel_valid` | input | bool | 1 |  | he_ff_Handlung(1, 1, +0xac) found the kind 0x47 record and both of its duelists exist. |
 | `duel_found` | input | bool | 1 |  | The kind 0x47 record itself was found (needed to send it -1 on abort). |
 | `popup_created` | input | bool | 1 |  | he_OpenForm left a slot pointer at +0x74. |
-| `deadline_passed` | input | bool | 0 |  | gm_CompareGameTime(gm_GameTime, +0x52) > 0: more than 2 hours since the popup opened. |
+| `deadline_passed` | input | bool | 0 |  | gm_VergleicheDatum(gm_GameTime, +0x52) > 0: more than 2 hours since the popup opened. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals this popup's dialog id (slot + 8). |
 | `button` | input | int | -1 | 0 = other, 1 = decline, 2 = accept, -1 = none | d2_DialogButtonAction. The accept button is 2 in GoldTL and GoldDETL, 0 in Gold. |
 | `answer` | output | int | 0 | 0 = none, 1 = accepted, 2 = declined, 3 = aborted | What was reported to the kind 0x47 record. |

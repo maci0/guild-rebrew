@@ -95,7 +95,7 @@ char* gm_FindBuildingPrimarySlot(void*);
 char* gm_FindCityItemHolder(int who);
 void* gm_FindNextFilteredEntity(void);
 #if !defined(REBREW_GOLDDETL)
-char* gm_FindRecordById(int id);
+char* gm_FindObjektById(int id);
 #endif
 #if !defined(REBREW_GOLDDETL)
 char* gm_FindSlotById(int a, int b);
@@ -2615,7 +2615,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 
 	lager = 0;
 	for (objekt = gm_ff_Objekt(HOME->object_list_head.s32, 2, 6, 0, 0x116); !lager && objekt; objekt = gm_fn_Objekt()) {
-		if (gm_ResolveEntityById(0, (void**) &besitzer, 0, objekt->parent_entity_id.s32) &&
+		if (gm_FindById(0, (void**) &besitzer, 0, objekt->parent_entity_id.s32) &&
 			((OBJECT_PROTOTYPE*) lpObjektePROT)[besitzer->type.u16].kind == 2) {
 			lager = objekt;
 		}
@@ -3086,7 +3086,7 @@ int gm_CalculateGebaeudeValue(int, int);
 int gm_CheckBuildingCategoryForItem(void*, int);
 int gm_CollectBuildingStock(void* o, void* out, int producers);
 char* gm_FindBuildingPrimarySlot(void*);
-char* gm_FindRecordById(int id);
+char* gm_FindObjektById(int id);
 char* gm_FindSlotById(int a, int b);
 int gm_GetBuildingTechEffect(void*, int, int);
 int gm_GetEntityMood(void* e);
@@ -4916,7 +4916,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 
 	for (action = he_ff_Handlung(2, 0, 0xb, 3, *(int*) (entity->home_building.p + 1)); action != 0;
 		 action = he_fn_Handlung()) {
-		actor = gm_FindRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+		actor = gm_FindObjektById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (actor == 0) {
 			continue;
 		}
@@ -5124,7 +5124,7 @@ void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 		}
 	}
 	for (e = he_ff_Handlung(2, 0, 0xb, 3, *(int*) (a->home_building.p + 1)); e != 0; e = he_fn_Handlung()) {
-		r = gm_FindRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
+		r = gm_FindObjektById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (r == 0) {
 			continue;
 		}
@@ -5437,7 +5437,7 @@ void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 	}
 	rec = he_ff_Handlung(2, 0, 0xb, 3, *(int*) (actor->home_building.p + 1));
 	while (rec) {
-		recs2 = gm_FindRecordById(*(int*) (rec + 0xac));
+		recs2 = gm_FindObjektById(*(int*) (rec + 0xac));
 		if (recs2) {
 			gm_CalcEntityInventoryStats((void*) (int) recs2, rb.recs);
 			for (k = 0; k < rb.recs[0]; k++) {
@@ -7630,7 +7630,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 				id = *(int*) (slot + 6);
 				found = 0;
 				while (found == 0 && id != -1) {
-					if (!gm_ResolveEntityById((void**) &found, (void**) &out2, 0, id)) {
+					if (!gm_FindById((void**) &found, (void**) &out2, 0, id)) {
 						id = -1;
 					}
 					else if (out2 != 0) {

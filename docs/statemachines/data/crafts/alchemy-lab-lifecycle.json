@@ -142,7 +142,7 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_RandomMod",
         "gm_RandomQuadratic",
         "gm_ff_Objekt",

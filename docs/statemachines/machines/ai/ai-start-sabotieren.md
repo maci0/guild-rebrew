@@ -89,7 +89,7 @@ stateDiagram-v2
 | 12 | Law 0x18 deterrent roll? | automatic |  | Incoming request empty? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:56` |
 | 13 | Incoming request empty? | automatic | `out1_kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblSabotieren:59` |
 | 14 | Incoming request empty? | automatic |  | Target building? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:59` |
-| 15 | Target building? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_SelectBuilding` `gm_ResolveEntityById` `he_HasNoActiveAction0x88` | `am_PssblSabotieren:67` |
+| 15 | Target building? | automatic | `!target_ok` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_SelectBuilding` `gm_FindById` `he_HasNoActiveAction0x88` | `am_PssblSabotieren:67` |
 | 16 | Target building? | automatic |  | Cost within 44% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSabotieren:67` |
 | 17 | Cost within 44% of treasury? | automatic | `treasury * 44 / 100 < cost` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalculateGebaeudeValue` `gm_CalcPersonWealth` `prv_EvalPriv` | `am_PssblSabotieren:88` |
 | 18 | Cost within 44% of treasury? | automatic |  | Skill roll | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `am_PssblSabotieren:89` |

@@ -126,7 +126,7 @@
       "id": "c69",
       "label": "0x69 cm_ExClearObjektResources",
       "value": "0x69",
-      "doc": "Frees the route of an object record (gm_FindRecordById) and sets its route pointer to 0. Returns -1 when the record is missing. Client handler: cm_ExClearObjektResources. Server handler: cm_ChainNoop."
+      "doc": "Frees the route of an object record (gm_FindObjektById) and sets its route pointer to 0. Returns -1 when the record is missing. Client handler: cm_ExClearObjektResources. Server handler: cm_ChainNoop."
     }
   ],
   "transitions": [

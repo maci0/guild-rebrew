@@ -89,7 +89,7 @@ stateDiagram-v2
 | `already_paid` | input | bool | 0 |  | Flag bit 0x1 of the byte at +0x1cc of the owner's slot: the pact was paid before. |
 | `popup_ok` | input | bool | 1 |  | he_OpenForm produced a popup slot (+0x74 nonzero). |
 | `popup_lost` | input | bool | 0 |  | +0x74 is zero again while waiting in state 1. |
-| `timed_out` | input | bool | 0 |  | gm_CompareGameTime(gm_GameTime, +0x52) > 0: the deadline set by the create handler has passed (6 hours after creation, or 12:00 of the next day when created at hour 23). |
+| `timed_out` | input | bool | 0 |  | gm_VergleicheDatum(gm_GameTime, +0x52) > 0: the deadline set by the create handler has passed (6 hours after creation, or 12:00 of the next day when created at hour 23). |
 | `prompt_active` | input | bool | 1 |  | he_ActivePromptActorId equals the dialog id of this popup. |
 | `button` | input | int | -1 | 0 = button 0 (accept in GOLD), 1 = decline, 2 = accept (GoldTL, GoldDETL), -1 = none | d2_DialogButtonAction. |
 | `delay_hours` | output | int | 0 |  | Hours until the deadline set by the create handler: 6, or 24 when the hour is 23. |

@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | deed |  | Is it against the law? | A deed is reported to the law. |  | `gm_GetLawEntry` `gm_LookupEntityRecordById` `gm_ResolveEntityById` | `gm_TryRecordCrime:1` |
+| 0 | Idle | deed |  | Is it against the law? | A deed is reported to the law. |  | `gm_GetLawEntry` `gm_LookupEntityRecordById` `gm_FindById` | `gm_TryRecordCrime:1` |
 | 1 | Straftat recorded | deed |  | Is it against the law? | Somebody has done another deed that may be a crime, and it is judged anew. |  | `gm_GetLawEntry` | `gm_TryRecordCrime:1` |
 | 2 | Nothing recorded | deed |  | Is it against the law? | Somebody has done another deed that may be a crime. That the last one had no consequences does not matter for it. |  | `gm_GetLawEntry` | `gm_TryRecordCrime:1` |
 | 3 | Is it against the law? | automatic | `!law_found \|\| cmp < 1 \|\| cmp > 7` | Nothing recorded | No law covers this kind of deed. |  |  | `gm_TryRecordCrime:8` |

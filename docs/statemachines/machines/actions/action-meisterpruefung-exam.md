@@ -81,8 +81,8 @@ stateDiagram-v2
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 pays the stake, 1 declines. |
-| `started` | input | bool | 1 |  | gm_CompareGameTime(gm_GameTime, action+0x44) is not -1: the start time is reached. |
-| `deadline_passed` | input | bool | 0 |  | gm_CompareGameTime(gm_GameTime, action+0x52) > 0. he_InitMeisterpruefDialog sets +0x52 to the start time plus 3 hours. |
+| `started` | input | bool | 1 |  | gm_VergleicheDatum(gm_GameTime, action+0x44) is not -1: the start time is reached. |
+| `deadline_passed` | input | bool | 0 |  | gm_VergleicheDatum(gm_GameTime, action+0x52) > 0. he_InitMeisterpruefDialog sets +0x52 to the start time plus 3 hours. |
 | `paid` | output | bool | 0 |  | cm_RequestTransferCurrencyNoKill sent f_b0 (the stake) from the house to the city. |
 
 ## Sources

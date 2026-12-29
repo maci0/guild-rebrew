@@ -54,7 +54,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0x52) > 0: more than 2 hours since the popup opened."
+      "doc": "gm_VergleicheDatum(gm_GameTime, +0x52) > 0: more than 2 hours since the popup opened."
     },
     {
       "name": "prompt_active",

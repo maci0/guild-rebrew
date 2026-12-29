@@ -85,7 +85,7 @@ stateDiagram-v2
 | 9 | Who pays? | automatic |  | Player pays | All other buildings are paid by the player. |  |  | `0x005c3364` |
 | 10 | Player pays | automatic | `confirm && can_pay && slot_ok` | Upgrade requested | Credits move from the local player. A final message box (text 0x17da, style 4) confirms. | `sent = 1` | `sv_MessageBox` `sv_CompareSpielerWaehrung` `gm_SearchTable67` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c33c0` |
 | 11 | Player pays | automatic |  | No request | The player declined, cannot pay (sv_CompareSpielerWaehrung shows text 0x75), gm_SearchTable67 found nothing for the building, or its state flags have mask 0x400. The meaning of the last two tests was not traced. |  |  | `0x005c336e` |
-| 12 | Guild or treasury pays | automatic | `confirm && can_pay && (kind == 3 \|\| treasury)` | Upgrade requested | Kind 3 pays from the guild hall entity, kind 5 from the building treasury. No closing message box on this path. | `sent = 1` | `gm_GetGuildHall` `gm_ff_Objekt` `gm_FindBuildingTreasury` `sv_MessageBox` `sv_CompareInventarBarvermoegen` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c352f` |
+| 12 | Guild or treasury pays | automatic | `confirm && can_pay && (kind == 3 \|\| treasury)` | Upgrade requested | Kind 3 pays from the guild hall entity, kind 5 from the building treasury. No closing message box on this path. | `sent = 1` | `gm_GetGuildHall` `gm_ff_Objekt` `gm_GetORGAKasseByGebaeude` `sv_MessageBox` `sv_CompareInventarBarvermoegen` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c352f` |
 | 13 | Guild or treasury pays | automatic |  | No request | The player declined or the paying fund is missing or too small. |  |  | `0x005c3506` |
 
 ## Events
@@ -106,7 +106,7 @@ stateDiagram-v2
 | `confirm` | input | bool | 1 |  | Answer to the cost message box (text 0x17d5, style 0x11). |
 | `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung (kinds other than 3 and 5) or sv_CompareInventarBarvermoegen (kinds 3 and 5). |
 | `slot_ok` | input | bool | 1 |  | gm_SearchTable67(building id) is nonzero and the building state flags (+0x5a) do not have mask 0x400. |
-| `treasury` | input | bool | 1 |  | Kind 5 only: gm_FindBuildingTreasury found an entity. |
+| `treasury` | input | bool | 1 |  | Kind 5 only: gm_GetORGAKasseByGebaeude found an entity. |
 | `sent` | output | bool | 0 |  | The upgrade request (message type 0x1e) was sent. |
 
 ## Sources

@@ -68,7 +68,7 @@
       "id": "s0",
       "label": "0 Assign",
       "value": "0",
-      "doc": "First due at 6:00 (sim_SetSyncParams(due_time, 6, 0, 0) in he_StartAction0x93)."
+      "doc": "First due at 6:00 (gm_SetTime(due_time, 6, 0, 0) in he_StartAction0x93)."
     },
     {
       "id": "s1",

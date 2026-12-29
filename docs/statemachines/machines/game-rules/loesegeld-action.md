@@ -82,7 +82,7 @@ stateDiagram-v2
 | `victim_found` | input | bool | 1 |  | Entity +0xac resolves. It pays the ransom and is released. |
 | `receiver_found` | input | bool | 1 |  | Entity +0xb0 resolves. It receives the ransom. |
 | `victim_is_player` | input | bool | 1 |  | Kind byte of the +0xac entity is 6 or 7. |
-| `due` | input | bool | 1 |  | gm_CompareGameTime(action +0x52, gm_GameTime) <= 0. |
+| `due` | input | bool | 1 |  | gm_VergleicheDatum(action +0x52, gm_GameTime) <= 0. |
 | `prompt_active` | input | bool | 1 |  | he_ActivePromptActorId equals the popup of this action. |
 | `button` | input | int | -1 | 1 = refuse, 2 = pay (0 in Gold), -1 = none | d2_DialogButtonAction. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, action +0x10) finds the guild building. |

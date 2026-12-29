@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById found the building named by +0xac."
+      "doc": "gm_FindById found the building named by +0xac."
     },
     {
       "name": "room_found",
@@ -62,7 +62,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 lies in the future. Every writer sets it to now + 24 hours and then overwrites its hour (+0xb4) with gm_RandomMod(4) + 0x13 and its minute and second words (+0xb6) with 0, so the deadline is the next day at 19:00, 20:00, 21:00 or 22:00. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, sim.c), and the native call at 0x0054a3c7 passes gm_GameTime as start."
+      "doc": "gm_time_DeltaTime(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 lies in the future. Every writer sets it to now + 24 hours and then overwrites its hour (+0xb4) with gm_RandomMod(4) + 0x13 and its minute and second words (+0xb6) with 0, so the deadline is the next day at 19:00, 20:00, 21:00 or 22:00. gm_time_DeltaTime(start, end) returns end - start in minutes (EXACT, sim.c), and the native call at 0x0054a3c7 passes gm_GameTime as start."
     },
     {
       "name": "command",
@@ -163,7 +163,7 @@
       "guard": "!building_found || !room_found",
       "doc": "Building (0x54a27c) or room 0x12d (0x54a2b7) missing: gm_AddTime(+0x52, 0, 5, 0) (5 minutes), cm_SendSetHE(-1, action), return.",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ff_Objekt",
         "gm_AddTime",
         "cm_SendSetHE"
@@ -177,7 +177,7 @@
       "guard": "!building_found || !room_found",
       "doc": "Same retry path as in phase 1.",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ff_Objekt",
         "gm_AddTime",
         "cm_SendSetHE"
@@ -208,7 +208,7 @@
       "guard": "owner_valid && deadline_open",
       "doc": "Deadline not reached: gm_AddTime(+0x52, 1, 0, 0) (1 hour), cm_SendSetHE(0, action).",
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime",
         "cm_SendSetHE"
       ],

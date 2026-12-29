@@ -275,7 +275,7 @@
         "gm_AddTime",
         "he_ff_Handlung",
         "he_fn_Handlung",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ff_Objekt",
         "cm_SendSetHE"
       ],
@@ -295,7 +295,7 @@
         "gm_AddTime",
         "he_ff_Handlung",
         "he_fn_Handlung",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ff_Objekt",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
@@ -404,7 +404,7 @@
       "event": "tick",
       "guard": "!replica && cmd_done && !target_exists",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "0x005576f5",
@@ -494,7 +494,7 @@
       "guard": "!replica && cmd_done && !home_valid",
       "calls": [
         "gm_AddTime",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "0x00557b38",
@@ -539,7 +539,7 @@
       "event": "tick",
       "guard": "!replica && cmd_done && !home_valid",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "0x00557b38",

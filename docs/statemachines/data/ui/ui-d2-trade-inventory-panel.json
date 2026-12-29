@@ -457,7 +457,7 @@
       "calls": [
         "eval_ObjektPreis2Credits",
         "gm_AddTime",
-        "gm_PackGameTime",
+        "gm_time_Real2Pseudo",
         "sv_MessageBox"
       ],
       "doc": "The repair price and finishing time for the marked carts are worked out and shown for confirmation.",

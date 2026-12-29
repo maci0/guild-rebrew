@@ -1586,11 +1586,11 @@ int d2_AddElementToWindow(short x, short y, int image, int window);
 int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
-int gm_GetElapsedMinutes(void* a, void* b);
+int gm_time_DeltaTime(void* a, void* b);
 
 void d2_SetControlText(int, int);
 void d2_SetElementFont(int, int);
-int gm_GetSeason(int*);
+int gm_time_GetRealSeason(int*);
 extern int d2_SelectedEntityUiFlags;
 int gm_GetStorageSlotCapacity(char*, int);
 int cm_AppendCommandSyncField(int, int, int, int*);
@@ -1662,11 +1662,11 @@ void d3_FocusCameraOnEntity(int entity);
 int gm_IsWarehouse(void* building);
 void d2_SetMouseTooltip(char* a);
 void ctr_SetMouse(int x, int y);
-int d2_OpenDependencyDiagram(char*, char*, void*);
+int gm_OpenTechTree(char*, char*, void*);
 void ob_GebaeudeAuswirkungen(char*);
-void d2_UpdateDependencyDiagram(char*, char*);
+void gm_TechTreeSetStatus(char*, char*);
 float eval_ObjektPreis2Credits(int, int);
-char* gm_FindBuildingTreasury(char*);
+char* gm_GetORGAKasseByGebaeude(char*);
 void cm_RequestMoveCredits(int, int, char, int);
 void d2_RunTechTreeDialog(char* a0, int a1);
 void d2_OpenMeisterbriefDialog(int);
@@ -2600,10 +2600,10 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg,
 				);
 			}
 			amount = row->f_14 + row->f_18;
-			t1 = gm_GetElapsedMinutes(((char*) row + 0x44), ((char*) row + 0x52));
+			t1 = gm_time_DeltaTime(((char*) row + 0x44), ((char*) row + 0x52));
 			D2_CTL_V1F4_REAL(
 				(*(Panel_d2_UpdateProduktionPanels(*)[16]) produktion_Storage.d2_ProductionPanels)[i].element_ids[2]
-			) = gm_GetElapsedMinutes(((char*) row + 0x44), ((char*) &gm_ClockTimestampNow)) / t1;
+			) = gm_time_DeltaTime(((char*) row + 0x44), ((char*) &gm_ClockTimestampNow)) / t1;
 		}
 		else {
 			if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) produktion_Storage.d2_ProductionPanels)[i].element_ids[3] !=
@@ -2846,7 +2846,7 @@ void lc_DrawProdSlotInfo(int windowId, int formId, int rowCount, int filterId, i
 
 		if (found != 0 && (found->f_14 || found->f_18)) {
 			state = 0;
-			idx = gm_GetSeason(((int*) &gm_ClockTimestampNow));
+			idx = gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow));
 			key = *(int*) ((char*) &gm_ClockTimestampNow + 0x4) & 0xffff;
 			if ((float) key >= gm_BuildingOpenHours[idx] && (float) key < gm_BuildingCloseHours[idx] &&
 				found->kind.c == 4 && found->f_c8.s32 == 0) {
@@ -5763,7 +5763,7 @@ void d2_RunWorldHudLoop(void)
 	int i;
 	char c;
 
-	season = gm_GetSeason((int*) (char*) &gm_ClockTimestampNow);
+	season = gm_time_GetRealSeason((int*) (char*) &gm_ClockTimestampNow);
 	d3_ActiveSelectionSlot = -1;
 	init_PrepareCity();
 	if (d3_FloorGeometryDirty) {
@@ -6040,7 +6040,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 			return;
 		}
 	}
-	h = d2_OpenDependencyDiagram("techtree\\TechTree", building, q);
+	h = gm_OpenTechTree("techtree\\TechTree", building, q);
 	if (h < 0) {
 		sv_MessageBox((int) txt_TextTable.txt_TextEntries[30], 0);
 		return;
@@ -6124,7 +6124,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 								io_sprintf(buf, 0x1a, amount, building, sel * 2 + TXT_OBJEKT_NAMES);
 							}
 							else {
-								p = gm_FindBuildingTreasury(building);
+								p = gm_GetORGAKasseByGebaeude(building);
 								if (((int (*)(char*, int, int, char)) sv_CompareInventarBarvermoegen)(
 										p,
 										*(int*) (p + 0x14),
@@ -6157,7 +6157,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 									}
 								}
 								else {
-									p = gm_FindBuildingTreasury(building);
+									p = gm_GetORGAKasseByGebaeude(building);
 									if (p) {
 										cm_RequestTransferCurrencyNoKill(
 											-1,
@@ -6213,7 +6213,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 			}
 		}
 	tail:
-		d2_UpdateDependencyDiagram(building, (void*) q);
+		gm_TechTreeSetStatus(building, (void*) q);
 	}
 	d2_CloseDependencyDiagram();
 	d2_HudTreasuryCitySlot = 0;

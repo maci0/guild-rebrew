@@ -194,7 +194,7 @@
       ],
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "amt_GetUpgrade",
         "ai_SelectBestMethod"
       ],
@@ -210,7 +210,7 @@
       ],
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "amt_GetUpgrade",
         "ai_SelectBestMethod"
       ],
@@ -222,7 +222,7 @@
       "to": "rejected",
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "amt_GetUpgrade",
         "ai_SelectBestMethod"
       ],

@@ -76,9 +76,9 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `building_found` | input | bool | 1 |  | gm_ResolveEntityById found the building named by +0xb8. |
+| `building_found` | input | bool | 1 |  | gm_FindById found the building named by +0xb8. |
 | `workers` | input | int | 1 | 0..8 | f_14 + f_18 (+0x14, +0x18): assigned worker counts. The work rate is f_18 + 2 * f_14. |
-| `due` | input | bool | 1 |  | gm_CompareGameTime(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending. |
+| `due` | input | bool | 1 |  | gm_VergleicheDatum(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending. |
 | `deposit_found` | input | bool | 1 |  | gm_ff_Objekt found ware +0xac in the source object +0xbc. |
 | `work_left` | internal | int | 3 | 0.. | f_b0 (+0xb0): work units left for the current batch. Reloaded from the ware prototype value_022. The simulator burns one unit per step. |
 | `batches` | output | int | 0 |  | Batches booked with cm_SendSellObjekt. |

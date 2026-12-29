@@ -2871,7 +2871,7 @@
   {
     "va": 268517568,
     "size": 41,
-    "name": "fcn.100140c0"
+    "name": "gm_SetTime"
   },
   {
     "va": 268517616,
@@ -2918,27 +2918,27 @@
   {
     "va": 268518768,
     "size": 57,
-    "name": "fcn.10014570"
+    "name": "gm_KillAllGebaeude"
   },
   {
     "va": 268518832,
     "size": 194,
-    "name": "fcn.100145b0"
+    "name": "gm_KillAllObjekte"
   },
   {
     "va": 268519040,
     "size": 64,
-    "name": "fcn.10014680"
+    "name": "gm_FindObjektById"
   },
   {
     "va": 268519104,
     "size": 135,
-    "name": "fcn.100146c0"
+    "name": "gm_Close"
   },
   {
     "va": 268519248,
     "size": 211,
-    "name": "fcn.10014750"
+    "name": "gm_FindById"
   },
   {
     "va": 268519472,

@@ -84,7 +84,7 @@
       "init": 5,
       "min": 0,
       "max": 120,
-      "doc": "gm_GetElapsedMinutes since the last update time at +0xb8."
+      "doc": "gm_time_DeltaTime since the last update time at +0xb8."
     },
     {
       "name": "tech_pct",
@@ -230,7 +230,7 @@
       "event": "tick",
       "guard": "closed",
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_AddTime"
       ],
       "doc": "Outside opening hours: pushes the time at +0x52 on by 5 minutes and returns.",
@@ -273,7 +273,7 @@
         "time_left -= elapsed"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_GetBuildingTechEffect",
         "gm_AddTime"
       ],
@@ -289,7 +289,7 @@
         "time_left -= elapsed"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_GetBuildingTechEffect",
         "gm_AddTime"
       ],

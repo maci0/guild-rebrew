@@ -65,7 +65,7 @@
       "event": "update",
       "guard": "due && pending && has_targets",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "io_Text",
         "d2_SetFormVisibility"
       ],

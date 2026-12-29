@@ -321,7 +321,7 @@
       "event": "tick",
       "guard": "!target_alive",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "he_RunEvtPest:109",
@@ -372,7 +372,7 @@
         "gm_ApplyPlagueInfection",
         "msg_PestEvent",
         "he_ResolveAccidentOutcome",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "ch_StartMovement",
         "gm_AddTime",
         "cm_SendSetHE"
@@ -387,7 +387,7 @@
       "guard": "!target_alive || all_arrived",
       "calls": [
         "gm_AddTime",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_IsEntityAtBuilding",
         "cm_SendSetHE"
       ],

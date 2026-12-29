@@ -67,14 +67,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `suspended` | Created | The record is created on hold, so no sermon cycle is set up. What sets the hold flag was not traced. |  |  | `he_AllocGottesdienst:7` |
-| 1 | Created | start | `!building_found` | -1 / -2 Ended | The church building does not exist, so the sermon cycle ends before it begins. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_AllocGottesdienst:16` |
+| 1 | Created | start | `!building_found` | -1 / -2 Ended | The church building does not exist, so the sermon cycle ends before it begins. |  | `gm_FindById` `cm_SendSetHE` | `he_AllocGottesdienst:16` |
 | 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_ff_Objekt` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocGottesdienst:26` |
 | 3 | 0 Morning check | tick | `suspended \|\| cmd_pending` | 0 Morning check | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 4 | 1 Sermon starts | tick | `suspended \|\| cmd_pending` | 1 Sermon starts | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 5 | 2 Sermon ends | tick | `suspended \|\| cmd_pending` | 2 Sermon ends | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
-| 6 | 0 Morning check | tick | `!building_found` | -1 / -2 Ended | Church gone: cm_SendSetHE(-1). |  | `gm_ResolveEntityById` `cm_SendSetHE` | `0x0054a71a` |
-| 7 | 1 Sermon starts | tick | `!building_found` | -1 / -2 Ended | Church gone: cm_SendSetHE(-1). |  | `gm_ResolveEntityById` `cm_SendSetHE` | `0x0054a71a` |
-| 8 | 2 Sermon ends | tick | `!building_found` | -1 / -2 Ended | Church gone: cm_SendSetHE(-1). |  | `gm_ResolveEntityById` `cm_SendSetHE` | `0x0054a71a` |
+| 6 | 0 Morning check | tick | `!building_found` | -1 / -2 Ended | Church gone: cm_SendSetHE(-1). |  | `gm_FindById` `cm_SendSetHE` | `0x0054a71a` |
+| 7 | 1 Sermon starts | tick | `!building_found` | -1 / -2 Ended | Church gone: cm_SendSetHE(-1). |  | `gm_FindById` `cm_SendSetHE` | `0x0054a71a` |
+| 8 | 2 Sermon ends | tick | `!building_found` | -1 / -2 Ended | Church gone: cm_SendSetHE(-1). |  | `gm_FindById` `cm_SendSetHE` | `0x0054a71a` |
 | 9 | 0 Morning check | tick | `!has_owner` | 0 Morning check | Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054a735` |
 | 10 | 1 Sermon starts | tick | `!has_owner` | 0 Morning check | Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054a735` |
 | 11 | 2 Sermon ends | tick | `!has_owner` | 0 Morning check | Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `0x0054a735` |
@@ -104,7 +104,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `suspended` | input | bool | 0 |  | Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus still returns 0. The function waits. |
-| `building_found` | input | bool | 1 |  | gm_ResolveEntityById(+0x10) finds the church. |
+| `building_found` | input | bool | 1 |  | gm_FindById(+0x10) finds the church. |
 | `has_owner` | input | bool | 1 |  | The building's slot_index (+0x27) is not 0xffff. |
 | `player_owned` | input | bool | 1 |  | The owner's kind byte is 6 or 7. |
 | `sermon_object` | input | bool | 1 |  | gm_ff_Objekt(objects, 1, 0, 0x1b5) finds the sermon object. |

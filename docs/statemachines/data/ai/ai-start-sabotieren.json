@@ -343,7 +343,7 @@
       "guard": "!target_ok",
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "he_HasNoActiveAction0x88"
       ],
       "returns": "0",

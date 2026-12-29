@@ -76,7 +76,7 @@
         "io_sprintf",
         "gm_RandomMod",
         "amt_SelectBuilding",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "he_PostEntityMessage",
         "gm_CalcPersonWealth",
         "cm_RequestTransferCurrencyNoKill",

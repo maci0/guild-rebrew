@@ -273,10 +273,10 @@
       "event": "start",
       "guard": "!duplicate && !cart_ok",
       "calls": [
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_FreeHandlungsEinheit"
       ],
-      "doc": "The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails.",
+      "doc": "The cart for the route does not exist, so the trade route never starts. gm_FindObjektById(+0xac) fails.",
       "src": "he_AllocAiWatchTransport:45"
     },
     {
@@ -330,7 +330,7 @@
       "event": "tick",
       "guard": "!cart_ok",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The cart or the current stop no longer exists, so the route ends.",

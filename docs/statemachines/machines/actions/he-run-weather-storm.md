@@ -52,7 +52,7 @@ stateDiagram-v2
 | 1 | any state | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunEvtWirbelsturm:36` |
 | 2 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeHandlungsEinheit` | `he_RunEvtWirbelsturm:38` |
 | 3 | 0 Raise storm | step |  | 1 Apply damage | The storm breaks: hourly weather slots hour+1..hour+3 get strength 1000 and variant 3, a strong storm for three hours. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly. |  |  | `he_RunEvtWirbelsturm:9` |
-| 4 | 1 Apply damage | step | `authority && damage_armed` | Freed | In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_FreeHandlungsEinheit` | `he_RunEvtWirbelsturm:22` |
+| 4 | 1 Apply damage | step | `authority && damage_armed` | Freed | In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `gm_ChangeGebaeudeZustand` `he_FreeHandlungsEinheit` | `he_RunEvtWirbelsturm:22` |
 | 5 | 1 Apply damage | step |  | Freed | The storm ends without damage, because this machine does not apply it or the damage was already applied. |  | `he_FreeHandlungsEinheit` | `he_RunEvtWirbelsturm:34` |
 
 ## Events

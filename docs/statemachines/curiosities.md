@@ -96,15 +96,15 @@ Machine: [Zigeuner Blutrache (curse) dialog](machines/ui/ui-d2-blutrache-curse-d
 
 ### Damaging a conquered building repairs it
 
-After a won fight, choosing to damage the conquered building raises its condition by 1 to 20 points. The choice passes 20 minus a roll of 0 to 19, a positive number, to gm_AdjustGebaeudeCondition, which adds it; the game's real damage events pass negative numbers.
+After a won fight, choosing to damage the conquered building raises its condition by 1 to 20 points. The choice passes 20 minus a roll of 0 to 19, a positive number, to gm_ChangeGebaeudeZustand, which adds it; the game's real damage events pass negative numbers.
 
-Machine: [Combat end cutscene (result pages and spoils)](machines/ui/ui-d2-combat-end-cutscene.md) · Evidence: `GOLDTL 0x004d73f0`, `gm_AdjustGebaeudeCondition` · Basis: read in the shipped program's code
+Machine: [Combat end cutscene (result pages and spoils)](machines/ui/ui-d2-combat-end-cutscene.md) · Evidence: `GOLDTL 0x004d73f0`, `gm_ChangeGebaeudeZustand` · Basis: read in the shipped program's code
 
 ### Spring music outstays the spring
 
 The outdoor music track is stopped when the season changes, except when spring ends. The code treats a stored season of 0 as "not known yet" and only records the new season, but 0 is spring.
 
-Machine: [Background music scheduler](machines/audio/music-scheduler.md) · Evidence: `snd_UpdateMsx:23`, `gm_GetSeason` · Basis: byte-verified C source
+Machine: [Background music scheduler](machines/audio/music-scheduler.md) · Evidence: `snd_UpdateMsx:23`, `gm_time_GetRealSeason` · Basis: byte-verified C source
 
 ### Half of the won carts never arrive
 
@@ -260,7 +260,7 @@ Machine: [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-ru
 
 The condition update requests a collapse only for building categories below 0x17, with additional exclusions among those categories. Buildings outside that range can reach zero condition without a collapse request from this routine.
 
-Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x0050ff70`, `gm_AdjustGebaeudeCondition:19` · Basis: byte-verified C source
+Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x0050ff70`, `gm_ChangeGebaeudeZustand:19` · Basis: byte-verified C source
 
 ### A departed worker's equipment buttons stay in the row cache
 
@@ -356,7 +356,7 @@ Machine: [Transport tick counter, loss roll and wear roll](machines/actions/he-r
 
 The prototype lookup returns 0 for an unknown name. The inverse visibility handler skips only -1, so it queries type 0 and shows the subtree if that query finds nothing.
 
-Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x00501490`, `GOLDTL 0x005156a0`, `gm_FindObjektPrototypeByName:10`, `init_SetObjectVisible:198` · Basis: byte-verified C source
+Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x00501490`, `GOLDTL 0x005156a0`, `gm_GetObjektByName:10`, `init_SetObjectVisible:198` · Basis: byte-verified C source
 
 ### The sabotage prompt and receipt use different ownership fields
 

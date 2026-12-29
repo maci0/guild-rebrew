@@ -21,14 +21,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0: the next update time has passed."
+      "doc": "gm_VergleicheDatum(action+0x52, gm_GameTime) < 0: the next update time has passed."
     },
     {
       "name": "lager_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById found the warehouse object named by +0xac."
+      "doc": "gm_FindById found the warehouse object named by +0xac."
     },
     {
       "name": "building_found",
@@ -134,7 +134,7 @@
       "guard": "due && !lager_found",
       "doc": "Reports \"he_RunLagerErweitern():Wrong LagerID...\" and frees the action.",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "err_Inform",
         "he_FreeHandlungsEinheit"
       ],
@@ -170,7 +170,7 @@
       ],
       "doc": "Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action.",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
@@ -194,7 +194,7 @@
       ],
       "doc": "Last unit, building not found: frees the action without a message.",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",

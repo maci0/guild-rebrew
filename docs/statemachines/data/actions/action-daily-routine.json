@@ -44,7 +44,7 @@
       "init": 7,
       "min": 0,
       "max": 23,
-      "doc": "gm_BuildingOpenHours[season] (float table at 0x696540, index from gm_GetSeason)."
+      "doc": "gm_BuildingOpenHours[season] (float table at 0x696540, index from gm_time_GetRealSeason)."
     },
     {
       "name": "close_hour",
@@ -162,10 +162,10 @@
       "to": "s0",
       "event": "create",
       "calls": [
-        "gm_GetSeason",
-        "sim_SetSyncParams"
+        "gm_time_GetRealSeason",
+        "gm_SetTime"
       ],
-      "doc": "A new working day is prepared; the first workers leave home from 06:15. +0xb0 = 3, +0xac = 0, start time +0x44 = now, due = today at sim_SetSyncParams(6, 0xf, 0).",
+      "doc": "A new working day is prepared; the first workers leave home from 06:15. +0xb0 = 3, +0xac = 0, start time +0x44 = now, due = today at gm_SetTime(6, 0xf, 0).",
       "src": "he_StartSimPersonal:8"
     },
     {
@@ -206,7 +206,7 @@
         "cm_RequestCancelEntityEvent",
         "cm_RequestChrMoveToUniverse",
         "cm_RequestChrWalkToDummy",
-        "sim_SetSyncParams"
+        "gm_SetTime"
       ],
       "doc": "The shops open, and every worker not yet there is put straight at the workplace entrance. Applies to every worker without flag 0x1000 whose return target differs from the current place; each is placed at dummy_EINGANG of the workplace and flagged. due = today at the closing hour, action_state = 1, +0xac = 0.",
       "src": "0x0056795d"

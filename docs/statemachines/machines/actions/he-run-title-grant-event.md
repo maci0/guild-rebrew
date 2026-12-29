@@ -84,7 +84,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `is_local` | input | bool | 1 |  | gm_LocalPlayerSlot equals the record's house. |
 | `in_world` | input | bool | 1 |  | gm_InWorldHud is nonzero. |
-| `due` | input | bool | 1 |  | gm_CompareGameTime(due at +0x52, now) is not 1. |
+| `due` | input | bool | 1 |  | gm_VergleicheDatum(due at +0x52, now) is not 1. |
 | `valid` | input | bool | 1 |  | The house slot has a valid index and character f_b0 resolves. |
 | `popup_ok` | input | bool | 1 |  | The slot pointer at +0x74 is set after he_OpenForm. |
 | `popup_lost` | input | bool | 0 |  | In state 1 the slot pointer at +0x74 is zero. |

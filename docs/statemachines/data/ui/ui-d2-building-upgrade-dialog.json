@@ -79,7 +79,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Kind 5 only: gm_FindBuildingTreasury found an entity."
+      "doc": "Kind 5 only: gm_GetORGAKasseByGebaeude found an entity."
     },
     {
       "name": "sent",
@@ -297,7 +297,7 @@
       "calls": [
         "gm_GetGuildHall",
         "gm_ff_Objekt",
-        "gm_FindBuildingTreasury",
+        "gm_GetORGAKasseByGebaeude",
         "sv_MessageBox",
         "sv_CompareInventarBarvermoegen",
         "cm_SendLogAction",

@@ -404,7 +404,7 @@
         "d3_SetObjectVisible",
         "gm_ShuffleBytes",
         "gm_ff_Objekt",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_fn_Objekt",
         "d3r_World",
         "d3_LoadObjectGroup",

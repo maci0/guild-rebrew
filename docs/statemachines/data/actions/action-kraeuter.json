@@ -157,7 +157,7 @@
       "event": "tick",
       "guard": "!open",
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_AddTime"
       ],
       "doc": "Closed hours: push +0x52 by 5 and return.",
@@ -389,7 +389,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_GetBuildingTechEffect",
         "gm_RandomMod",
         "gm_eval_SlotVoll",

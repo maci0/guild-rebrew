@@ -8,7 +8,7 @@
   "summary": "Opens the diagram showing which goods or buildings another one needs. It loads and centers the form, writes the title, lets d2_BuildDependencyDiagram lay out the nodes and draws a line from every parent node to its child.",
   "sources": [
     {
-      "function": "d2_OpenDependencyDiagram",
+      "function": "gm_OpenTechTree",
       "module": "GOLDTL",
       "va": "0x0050f780",
       "status": "RELOC",
@@ -41,7 +41,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_OpenDependencyDiagram(form, a, b)",
+      "label": "gm_OpenTechTree(form, a, b)",
       "doc": "The player asks what is needed to make a good or to build a building."
     }
   ],
@@ -83,7 +83,7 @@
         "d2_BuildDependencyDiagram"
       ],
       "doc": "The diagram form opens in the screen center. The game tick is remembered and the title names the building or the good.",
-      "src": "d2_OpenDependencyDiagram:7"
+      "src": "gm_OpenTechTree:7"
     },
     {
       "from": "build",
@@ -96,17 +96,17 @@
         "d2_DestroyForm"
       ],
       "doc": "The node layout cannot be built, for example because nothing depends on the item. The form is removed at once.",
-      "src": "d2_OpenDependencyDiagram:22"
+      "src": "gm_OpenTechTree:22"
     },
     {
       "from": "build",
       "to": "shown",
       "calls": [
-        "d2_UpdateDependencyDiagram",
+        "gm_TechTreeSetStatus",
         "d2_DrawDependencyLine"
       ],
       "doc": "The node states are refreshed and a line is drawn from each node to the nodes that list it as first or second parent.",
-      "src": "d2_OpenDependencyDiagram:51"
+      "src": "gm_OpenTechTree:51"
     }
   ],
   "notes": [

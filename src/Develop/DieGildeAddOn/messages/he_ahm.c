@@ -24,8 +24,8 @@ int ahm_CalcUnlockDuration(char*, int*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_ff_Objekt(int, int, int, int, int);
 void he_FreeHandlungsEinheit(char*);
-int gm_GetSeason(pos14_7f4c00*);
-int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
+int gm_time_GetRealSeason(pos14_7f4c00*);
+int gm_time_DeltaTime(pos14_7f4c00*, pos14_7f4c00*);
 char* ahm_FindRecipeSlot(char*, int);
 void he_NotifyDomizil03(void* recipient, void* subject, void* targetObj, int recipeId);
 void ahm_RequestSetMatchingSlotValue(char*, int, float);
@@ -105,7 +105,7 @@ void he_RunAhmUnlockRecipe(char* u)
 	int q;
 	int t;
 
-	k = gm_GetSeason(&gm_ClockTimestampNow);
+	k = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0) {
 		((HE_ACTION_RECORD*) u)->action_state = -2;
@@ -132,8 +132,7 @@ void he_RunAhmUnlockRecipe(char* u)
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b4.s32 -=
-				gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xbc), &gm_ClockTimestampNow);
+			((HE_ACTION_RECORD*) u)->f_b4.s32 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xbc), &gm_ClockTimestampNow);
 			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
@@ -192,7 +191,7 @@ void he_RunAhmRefineRecipe(char* u)
 	int q;
 	int t;
 
-	k = gm_GetSeason(&gm_ClockTimestampNow);
+	k = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 	s = 0;
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0 || (s = ahm_FindRecipeSlot(h, ((HE_ACTION_RECORD*) u)->f_b0)) == 0) {
@@ -224,7 +223,7 @@ void he_RunAhmRefineRecipe(char* u)
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
 			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
@@ -280,7 +279,7 @@ void he_RunAhmBoostEssence(char* u)
 	int t;
 	float f;
 
-	k = gm_GetSeason(&gm_ClockTimestampNow);
+	k = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 	f = 0.0f;
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0 || (f = ahm_GetEssenceValue(h, ((HE_ACTION_RECORD*) u)->f_b0)) <= 0.0f) {
@@ -308,7 +307,7 @@ void he_RunAhmBoostEssence(char* u)
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
 			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
@@ -375,7 +374,7 @@ void he_RunAhmAction0x98(char* e)
 	int s;
 	float v;
 
-	k = (gm_GetSeason(&gm_ClockTimestampNow) + 1) % 4;
+	k = (gm_time_GetRealSeason(&gm_ClockTimestampNow) + 1) % 4;
 	o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->owner);
 	if (((HE_ACTION_RECORD*) e)->action_state == -1 || ((HE_ACTION_RECORD*) e)->action_state == -2) {
 		he_FreeHandlungsEinheit(e);

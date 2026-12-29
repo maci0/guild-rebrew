@@ -164,8 +164,8 @@
     "title": "Damaging a conquered building repairs it",
     "category": "bug",
     "machine": "ui-d2-combat-end-cutscene",
-    "text": "After a won fight, choosing to damage the conquered building raises its condition by 1 to 20 points. The choice passes 20 minus a roll of 0 to 19, a positive number, to gm_AdjustGebaeudeCondition, which adds it; the game's real damage events pass negative numbers.",
-    "evidence": ["GOLDTL 0x004d73f0", "gm_AdjustGebaeudeCondition"],
+    "text": "After a won fight, choosing to damage the conquered building raises its condition by 1 to 20 points. The choice passes 20 minus a roll of 0 to 19, a positive number, to gm_ChangeGebaeudeZustand, which adds it; the game's real damage events pass negative numbers.",
+    "evidence": ["GOLDTL 0x004d73f0", "gm_ChangeGebaeudeZustand"],
     "basis": "native"
   },
   {
@@ -173,7 +173,7 @@
     "category": "bug",
     "machine": "music-scheduler",
     "text": "The outdoor music track is stopped when the season changes, except when spring ends. The code treats a stored season of 0 as \"not known yet\" and only records the new season, but 0 is spring.",
-    "evidence": ["snd_UpdateMsx:23", "gm_GetSeason"],
+    "evidence": ["snd_UpdateMsx:23", "gm_time_GetRealSeason"],
     "basis": "source"
   },
   {
@@ -619,7 +619,7 @@
     "category": "bug",
     "machine": "ai-start-upgrade-zunft",
     "text": "The condition update requests a collapse only for building categories below 0x17, with additional exclusions among those categories. Buildings outside that range can reach zero condition without a collapse request from this routine.",
-    "evidence": ["GOLDTL 0x0050ff70", "gm_AdjustGebaeudeCondition:19"],
+    "evidence": ["GOLDTL 0x0050ff70", "gm_ChangeGebaeudeZustand:19"],
     "basis": "source"
   },
   {
@@ -852,7 +852,7 @@
     "evidence": [
       "GOLDTL 0x00501490",
       "GOLDTL 0x005156a0",
-      "gm_FindObjektPrototypeByName:10",
+      "gm_GetObjektByName:10",
       "init_SetObjectVisible:198"
     ],
     "basis": "source"

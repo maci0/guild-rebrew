@@ -91,7 +91,7 @@
       "src": "0x005c2f6e",
       "calls": [
         "d2_SetLabelText",
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "A build order for this room is running, so the row turns into a progress display."
     },
@@ -114,7 +114,7 @@
       "guard": "action_running",
       "src": "0x005c2fd2",
       "calls": [
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "Construction continues and the progress bar grows. The gauge value is updated."
     }

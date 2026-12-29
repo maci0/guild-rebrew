@@ -131,7 +131,7 @@
         "budget -= step"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "sim_GetPlayerHealthRatio",
         "gm_ApplyEntityHealthDelta",
         "gm_AddTime"

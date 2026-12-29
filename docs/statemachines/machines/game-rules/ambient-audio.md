@@ -84,7 +84,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `outdoor` | input | bool | 1 |  | A terrain floor is loaded (d3_CurrentFloor) and ambient sound is enabled. |
-| `season` | input | int | 1 | 0..3 | gm_GetSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter. |
+| `season` | input | int | 1 | 0..3 | gm_time_GetRealSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter. |
 | `season_changed` | input | bool | 0 |  | The season differs from gm_AmbientLastSeason. |
 | `rain` | input | int | 0 | 0..1000 | Strength of the rain effect, 0 without rain. |
 | `cricket_due` | input | bool | 0 |  | The cricket timer of the season row ran out (base interval plus up to 2000 ticks) and rain is below 100. |

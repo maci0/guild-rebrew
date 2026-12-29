@@ -77,7 +77,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0xcc) < 0."
+      "doc": "gm_VergleicheDatum(gm_GameTime, +0xcc) < 0."
     },
     {
       "name": "packet_done",

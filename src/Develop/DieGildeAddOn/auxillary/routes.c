@@ -162,7 +162,7 @@ void d2_BuildCityScrollMap(void*);
 int d2_InitLandkarteDialog(void*);
 void d2_UpdateCityScrollMap(void*);
 void* gm_SearchTable67(int);
-char* gm_FindRecordById(int);
+char* gm_FindObjektById(int);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 char* gm_ff_Objekt(int, int, int, ...);
@@ -921,7 +921,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	selected_ware_id = 0;
 	node = 0;
 	tbl = gm_SearchTable67(route_point->target_table_id);
-	rec = gm_FindRecordById(route_point->owner_entity_id);
+	rec = gm_FindObjektById(route_point->owner_entity_id);
 	if (rec == 0 || tbl == 0) {
 		return;
 	}
@@ -1773,7 +1773,7 @@ int ls_LoadRoutePoints(int streamHandle)
 	recordIndex = 0;
 	while (recordIndex < recordCount) {
 		routeRecord = &savedRouteRecords[recordIndex];
-		ownerEntity = (OBJECT_INSTANCE*) gm_FindRecordById(routeRecord->owner_entity_id);
+		ownerEntity = (OBJECT_INSTANCE*) gm_FindObjektById(routeRecord->owner_entity_id);
 		ownerEntity->route_points.s32 = 0;
 		do {
 			routePointNode = rt_AllocRoutePoint((ROUTING_NODE*) ownerEntity->route_points.s32);

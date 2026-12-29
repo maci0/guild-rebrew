@@ -140,7 +140,7 @@
         "announced += hud"
       ],
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "snd_SpeechQueued",
         "gm_RandomMod"
       ],
@@ -166,7 +166,7 @@
         "announced += hud"
       ],
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "snd_SpeechQueued",
         "gm_RandomMod"
       ],

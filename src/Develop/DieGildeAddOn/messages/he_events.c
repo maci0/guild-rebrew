@@ -793,7 +793,7 @@ float sim_GetPlayerVitality(void* e);
 void he_FreeHandlungsEinheit(char*);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 void* gm_ff_Objekt(int, int, int, int, int);
-int gm_GetElapsedMinutes(void*, void*);
+int gm_time_DeltaTime(void*, void*);
 void cm_RequestRegularsTableAction(int*);
 void cm_RequestAllocThemaPredigt(int, struct target7);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
@@ -805,7 +805,7 @@ float gm_RandomFloat01(void);
 int he_OpenForm(void*, int, int, char*, int);
 int snd_Speech(int, int, char*, int);
 
-int gm_CompareGameTime(void* first_time, void* second_time);
+int gm_VergleicheDatum(void* first_time, void* second_time);
 int gm_ResolveDinnerParty(Party*, int);
 int ai_CheckFavorRankAcceptance(unsigned short*, unsigned short*);
 void msg_PamphletFault(void* noticeEntity);
@@ -836,7 +836,7 @@ void amt_ChangeGunstInKammer(unsigned char*, int, int);
 extern char* d2_CurrentWindow;
 void sb_PlayByName(char*, char*, int, int, int, int, int);
 int d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
-int gm_AdvanceGameTime(char* clock, int unused, int hours, int minutes, int seconds);
+int gm_time_GetNextEvent(char* clock, int unused, int hours, int minutes, int seconds);
 int cm_RequestAssignWorker(void* player, char assignment_flag, int role_id, int worker_kind);
 int amt_SelectBuilding(
 	unsigned short* entity,
@@ -849,7 +849,7 @@ int amt_SelectBuilding(
 );
 int gm_GetMsgField(char*, char*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void gm_AdjustGebaeudeCondition(unsigned char*, int);
+void gm_ChangeGebaeudeZustand(unsigned char*, int);
 void he_RegisterApEvent(int, char*, int, int);
 int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
 
@@ -1498,7 +1498,7 @@ void he_RunStammtisch(char* o)
 		}
 	}
 	((HE_ACTION_RECORD*) o)->pending_command_id = none;
-	gm_ResolveEntityById((void**) &action, 0, 0, *(int*) (o + 0xac));
+	gm_FindById((void**) &action, 0, 0, *(int*) (o + 0xac));
 	if (action == 0) {
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 5, 0);
 		cm_SendSetHE(none, o);
@@ -1529,7 +1529,7 @@ void he_RunStammtisch(char* o)
 				cm_SendSetHE(0, o);
 				return;
 			}
-			if (gm_GetElapsedMinutes(&gm_ClockTimestampNow, (pos14_7f4c00*) (o + 0xb0)) > 0) {
+			if (gm_time_DeltaTime(&gm_ClockTimestampNow, (pos14_7f4c00*) (o + 0xb0)) > 0) {
 				gm_AddTime((pos14_7f4c00*) (o + 0x52), 1, 0, 0);
 				cm_SendSetHE(0, o);
 				return;
@@ -1581,7 +1581,7 @@ void he_AllocGottesdienst(char* u)
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
 	((HE_ACTION_RECORD*) u)->due_hour.s16 = 7;
 	((HE_ACTION_RECORD*) u)->due_minute = 0;
-	gm_ResolveEntityById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
+	gm_FindById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
 	if (found == 0) {
 		cm_SendSetHE(-1, u);
 		return;
@@ -1624,7 +1624,7 @@ void he_RunGottesdienst(int action)
 		return;
 	}
 	((HE_ACTION_RECORD*) action_id)->pending_command_id = 0xffffffff;
-	gm_ResolveEntityById((void**) &building_record, 0, 0, ((HE_ACTION_RECORD*) action_id)->f_10);
+	gm_FindById((void**) &building_record, 0, 0, ((HE_ACTION_RECORD*) action_id)->f_10);
 	if (!building_record) {
 		((int (*)(int, int)) cm_SendSetHE)(0xffffffff, action_id);
 		return;
@@ -2100,7 +2100,7 @@ void he_RunSkillDuelEvent(char* action_record)
 		(((HE_ACTION_RECORD*) duel_action)->action_state)++;
 		return;
 	case 1:
-		if (gm_CompareGameTime(&gm_ClockTimestampNow, action_record + 0x52) > 0) {
+		if (gm_VergleicheDatum(&gm_ClockTimestampNow, action_record + 0x52) > 0) {
 			he_CloseForm(duel_action);
 			((HE_ACTION_RECORD*) duel_action)->action_state = 2;
 			return;
@@ -2237,7 +2237,7 @@ void he_RunFest(Order* o)
 	if (o->flags & 4) {
 		return;
 	}
-	gm_ResolveEntityById((void**) (&pl), 0, 0, o->owner);
+	gm_FindById((void**) (&pl), 0, 0, o->owner);
 	if (pl != 0) {
 		g = ((Group * (*)(int, int, int, int) ) gm_ff_Objekt)(pl->home, 1, 0, 0x17);
 		if (g == 0) {
@@ -2375,7 +2375,7 @@ void he_RunFestMsg(char* action)
 		return;
 	}
 	if (((HE_ACTION_RECORD*) invitation_action)->f_bc == 0) {
-		gm_ResolveEntityById((void**) &host_building, 0, 0, *(unsigned int*) (invitation_action + 0x10));
+		gm_FindById((void**) &host_building, 0, 0, *(unsigned int*) (invitation_action + 0x10));
 		if (host_building == 0 ||
 			(guest_list_object = ((
 				 char* (*)(int, ...)
@@ -2450,7 +2450,7 @@ void he_RunFestMsg(char* action)
 		(((HE_ACTION_RECORD*) invitation_action)->action_state)++;
 		return;
 	case 1:
-		if (gm_CompareGameTime((char*) &gm_ClockTimestampNow, invitation_action + 0x52) > 0) {
+		if (gm_VergleicheDatum((char*) &gm_ClockTimestampNow, invitation_action + 0x52) > 0) {
 			he_CloseForm(invitation_action);
 			(((HE_ACTION_RECORD*) invitation_action)->action_state)++;
 			return;
@@ -2724,7 +2724,7 @@ void he_RunPamphlet(char* e)
 	}
 	((HE_ACTION_RECORD*) e)->f_c4.s32 = idx;
 	*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-	if (gm_CompareGameTime(e + 0xac, &gm_ClockTimestampNow) == 1) {
+	if (gm_VergleicheDatum(e + 0xac, &gm_ClockTimestampNow) == 1) {
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 1, 0, 0);
 		return;
 	}
@@ -3417,7 +3417,7 @@ void he_RunStreife(char* action)
 	case 3:
 		i = ((HE_ACTION_RECORD*) action)->f_d8;
 		if (i <= 3 && *(int*) (action + 0xb4 + i * 4) != -1) {
-			if (gm_GetElapsedMinutes(action + 0x44, (char*) &gm_ClockTimestampNow) > 0x1e0) {
+			if (gm_time_DeltaTime(action + 0x44, (char*) &gm_ClockTimestampNow) > 0x1e0) {
 				*(pos14_7f4c00*) (action + 0x52) = gm_ClockTimestampNow;
 				gm_AddTime(action + 0x52, 0, 2, 0);
 				((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
@@ -3459,7 +3459,7 @@ void he_RunStreife(char* action)
 			sprintf(text, "GOTO_NEXT: %i", ent->entity_id.s32);
 			return;
 		}
-		if (gm_GetElapsedMinutes(action + 0x44, (char*) &gm_ClockTimestampNow) > 0x1e0) {
+		if (gm_time_DeltaTime(action + 0x44, (char*) &gm_ClockTimestampNow) > 0x1e0) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime(action + 0x52, 0, 2, 0);
 			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
@@ -4113,7 +4113,7 @@ void he_RunDuellIntro(char* o)
 	if (state != -1 && state != -2 && duel_action != 0 && second_duelist != 0 && first_duelist != 0) {
 		switch (state) {
 		case 1:
-			if (gm_CompareGameTime(&gm_ClockTimestampNow, o + 0x52) > 0) {
+			if (gm_VergleicheDatum(&gm_ClockTimestampNow, o + 0x52) > 0) {
 				he_DeclineDuell(duel_action, (void*) first_duelist, (void*) second_duelist);
 				he_CloseForm(o);
 				he_FreeHandlungsEinheit(o);
@@ -4299,7 +4299,7 @@ big:
 		((HE_MESSAGE_HEADER*) blk)->f_4.u8 = 0x46;
 		*((unsigned char*) blk + 0x36) = 9;
 		blk[0x16] = ((HE_ACTION_RECORD*) action)->serial;
-		gm_AdvanceGameTime((char*) &blk[10], target->entity_index.u16, 6, 0, 0);
+		gm_time_GetNextEvent((char*) &blk[10], target->entity_index.u16, 6, 0, 0);
 		cm_SendCopyEntityData(blk);
 		*(pos14_7f4c00*) (action + 0x52) = gm_ClockTimestampNow;
 
@@ -4407,7 +4407,7 @@ void he_AllocRndGeselle(char* o)
 	BUILDING_PROTOTYPE* t;
 
 	e = 0;
-	gm_ResolveEntityById((void**) (&e), 0, 0, ((HE_ACTION_RECORD*) o)->f_b0);
+	gm_FindById((void**) (&e), 0, 0, ((HE_ACTION_RECORD*) o)->f_b0);
 	if (e == 0) {
 		he_FreeHandlungsEinheit(o);
 	}
@@ -4431,8 +4431,8 @@ void he_RunRandomGeselle(char* action)
 	target_id = 0;
 	*(pos14_7f4c00*) (action + 0x52) = gm_ClockTimestampNow;
 	gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 4, 0);
-	gm_ResolveEntityById((void**) (&target_id), 0, 0, ((HE_ACTION_RECORD*) action)->f_b0);
-	gm_ResolveEntityById(0, 0, (void**) (&caller_id), ((HE_ACTION_RECORD*) action)->f_ac.s32);
+	gm_FindById((void**) (&target_id), 0, 0, ((HE_ACTION_RECORD*) action)->f_b0);
+	gm_FindById(0, 0, (void**) (&caller_id), ((HE_ACTION_RECORD*) action)->f_ac.s32);
 	if (((HE_ACTION_RECORD*) action)->action_state == -2 || target_id == 0) {
 		he_FreeHandlungsEinheit(action);
 	}
@@ -4620,7 +4620,7 @@ void he_RunEvent053(int a)
 		if (*(unsigned short*) p != 0xffff && *(unsigned char*) (p + 8) >= 2 && (p[2] == 6 || p[2] == 7 || p[2] == 5)) {
 			if (((int (*)(unsigned short*, int, HE_FAVOR_FILTER, int, float, int*))
 					 amt_SelectBuilding)((unsigned short*) p, 4, f, 0, 100.0f, &found)) {
-				gm_ResolveEntityById((void**) &id, 0, 0, found);
+				gm_FindById((void**) &id, 0, 0, found);
 			}
 			if (p[2] == 6 || p[2] == 7) {
 				he_PostEntityMessage(*(int*) (p + 4), -1, buf, 0x20, 0x601, 0);
@@ -4660,7 +4660,7 @@ void he_RunMeisterpruefungPrompt(char* u)
 	int v;
 
 	if (((HE_ACTION_RECORD*) u)->action_state != -1 && ((HE_ACTION_RECORD*) u)->action_state != -2) {
-		if (gm_CompareGameTime(&gm_ClockTimestampNow, u + 0x44) == -1) {
+		if (gm_VergleicheDatum(&gm_ClockTimestampNow, u + 0x44) == -1) {
 			return;
 		}
 		switch (((HE_ACTION_RECORD*) u)->action_state) {
@@ -4737,7 +4737,7 @@ void he_RunMeisterpruefungExam(char* u)
 		he_FreeHandlungsEinheit(u);
 		return;
 	}
-	if (gm_CompareGameTime(&gm_ClockTimestampNow, (pos14_7f4c00*) (u + 0x44)) == -1) {
+	if (gm_VergleicheDatum(&gm_ClockTimestampNow, (pos14_7f4c00*) (u + 0x44)) == -1) {
 		return;
 	}
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
@@ -4758,7 +4758,7 @@ void he_RunMeisterpruefungExam(char* u)
 		((HE_ACTION_RECORD*) u)->action_state = 1;
 		break;
 	case 1:
-		if (gm_CompareGameTime(&gm_ClockTimestampNow, (pos14_7f4c00*) (u + 0x52)) > 0) {
+		if (gm_VergleicheDatum(&gm_ClockTimestampNow, (pos14_7f4c00*) (u + 0x52)) > 0) {
 			he_CloseForm(u);
 			he_FreeHandlungsEinheit(u);
 			return;
@@ -5015,7 +5015,7 @@ void he_RunBuildingDamageEvent(char* u)
 		if (n != 0) {
 			e = cand[gm_RandomMod(n)];
 			if (e != 0) {
-				gm_AdjustGebaeudeCondition(e, -0x32);
+				gm_ChangeGebaeudeZustand(e, -0x32);
 			}
 			if (((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[((HE_ACTION_RECORD*) u)->house]
 					.entity_state == 6) {
@@ -5873,7 +5873,7 @@ void he_RunEvtPest(char* ev)
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
 		break;
 	case 2:
-		gm_ResolveEntityById((void**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_cc.u32);
+		gm_FindById((void**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_cc.u32);
 		gm_AddTime(ev + 0x52, 0, 5, 0);
 		if (!rec) {
 			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
@@ -5963,7 +5963,7 @@ void he_RunEvtPest(char* ev)
 	after_scan:
 		state = --((HE_ACTION_RECORD*) ev)->f_ac.s32;
 		if (state <= 0) {
-			gm_ResolveEntityById((void**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
+			gm_FindById((void**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 			if (!rec) {
 				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 				return;
@@ -5985,7 +5985,7 @@ void he_RunEvtPest(char* ev)
 		break;
 	case 3: /* wait at target */
 		gm_AddTime(ev + 0x52, 0, 5, 0);
-		gm_ResolveEntityById((void**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
+		gm_FindById((void**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 		if (!rec) {
 			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 			return;
@@ -6054,7 +6054,7 @@ void he_RunTaschendieb(int event)
 	int i;
 
 	elapsed_minutes_or_credit_amount =
-		gm_GetElapsedMinutes((pos14_7f4c00*) ((char*) event + 0xc4), (pos14_7f4c00*) ((int) &gm_ClockTimestampNow));
+		gm_time_DeltaTime((pos14_7f4c00*) ((char*) event + 0xc4), (pos14_7f4c00*) ((int) &gm_ClockTimestampNow));
 	victim_entity_or_total_yield = 0;
 	thief_index_or_remaining_count = 0;
 	thief_entity_or_converted_amount = 0;
@@ -6350,7 +6350,7 @@ void he_RunSchutzgeldMsg(int dlg, int unused1, int unused2)
 	{
 		HePos14 t;
 
-		n = gm_CompareGameTime(&gm_ClockTimestampNow, (int*) (dlg + 0x52));
+		n = gm_VergleicheDatum(&gm_ClockTimestampNow, (int*) (dlg + 0x52));
 		if (n > 0) {
 			he_CloseForm((void*) dlg);
 			((void (*)(int)) he_FreeHandlungsEinheit)(dlg);
@@ -6847,7 +6847,7 @@ void he_RunUmlandPatrol(char* obj)
 		case 2:
 			stamp = *(pos14_7f4c00*) (obj + 0x44);
 			gm_AddTime(&stamp, 0x18, 0, 0);
-			if (gm_CompareGameTime(&gm_ClockTimestampNow, &stamp) > 0) {
+			if (gm_VergleicheDatum(&gm_ClockTimestampNow, &stamp) > 0) {
 				gm_AddTime(time, 0, 2, 0);
 				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(5, obj);
 				return;
@@ -7322,7 +7322,7 @@ void he_RunTitelVergabe(char* obj)
 		return;
 	}
 	name = obj + 0x52;
-	if (gm_CompareGameTime(name, ((char*) &gm_ClockTimestampNow)) == 1) {
+	if (gm_VergleicheDatum(name, ((char*) &gm_ClockTimestampNow)) == 1) {
 		return;
 	}
 	p = (ENTITY_RECORD_VIEW*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b0);
@@ -7836,7 +7836,7 @@ void he_RunTalentStufe(HePanel* p)
 	if (gm_InWorldHud == 0) {
 		return;
 	}
-	if (gm_CompareGameTime(p->name, (char*) &gm_ClockTimestampNow) == 1) {
+	if (gm_VergleicheDatum(p->name, (char*) &gm_ClockTimestampNow) == 1) {
 		return;
 	}
 	if (p->state == -2 || p->state == -1) {
@@ -8629,7 +8629,7 @@ void he_AllocDunkleEcke(char* u)
 		}
 	}
 	if (e == 0) {
-		gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_b0);
+		gm_FindById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0) {
 			q = gm_ff_Objekt(o->object_list_head.s32, 2, 6, 0, 0x12c);
 			if (q != 0) {
@@ -8753,7 +8753,7 @@ void he_RunDunkleEcke(char* dlg)
 		char* e;
 		float f;
 
-		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg_local)->f_b8);
+		gm_FindById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg_local)->f_b8);
 		gm_AddTime((int*) (dlg_local + 0x52), 0, 5, 0);
 		if (hit == 0) {
 			((HE_ACTION_RECORD*) dlg_local)->pending_command_id = cm_SendSetHE(-1, dlg_local);
@@ -8782,7 +8782,7 @@ void he_RunDunkleEcke(char* dlg)
 		if (((HE_ACTION_RECORD*) dlg_local)->f_c0 > 2) {
 			((HE_ACTION_RECORD*) dlg_local)->f_bc = 0;
 		}
-		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg_local)->f_b0);
+		gm_FindById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg_local)->f_b0);
 		if (hit == 0 || hit->slot_index.u16 == 0xffff) {
 			goto fail;
 		}
@@ -8813,7 +8813,7 @@ void he_RunDunkleEcke(char* dlg)
 		int j;
 
 		gm_AddTime((int*) (dlg_local + 0x52), 0, 5, 0);
-		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg_local)->f_b0);
+		gm_FindById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg_local)->f_b0);
 		if (hit != 0 && hit->slot_index.u16 != 0xffff) {
 			e = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) dlg_local)->f_ac.s32);
 			if (e != 0 && gm_IsEntityAtBuilding(e, (char*) hit) == 0) {
@@ -8842,7 +8842,7 @@ void he_RunDunkleEcke(char* dlg)
 						gesetz_Storage.cm_CrimeRecords[idx].state == 1 &&
 						gesetz_Storage.cm_CrimeRecords[idx].target_id !=
 							*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + hit->slot_index.u16 * 0x21c + 4) &&
-						gm_CompareGameTime(dlg_local + 0x44, gesetz_Storage.cm_CrimeRecords[idx].timestamp) != 1) {
+						gm_VergleicheDatum(dlg_local + 0x44, gesetz_Storage.cm_CrimeRecords[idx].timestamp) != 1) {
 						found[i] = gesetz_Storage.cm_CrimeRecords[idx].id;
 						i++;
 					}
@@ -8920,7 +8920,7 @@ void he_RunDunkleEcke(char* dlg)
 		int k;
 		float f;
 
-		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg_local)->f_b0);
+		gm_FindById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg_local)->f_b0);
 		if (hit != 0 && hit->slot_index.u16 != 0xffff) {
 			((HE_ACTION_RECORD*) dlg_local)->f_c0 = 0;
 			k = 3;
@@ -8946,7 +8946,7 @@ void he_RunDunkleEcke(char* dlg)
 						gesetz_Storage.cm_CrimeRecords[idx].state == 1 &&
 						gesetz_Storage.cm_CrimeRecords[idx].target_id !=
 							*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + hit->slot_index.u16 * 0x21c + 4) &&
-						gm_CompareGameTime(dlg_local + 0x44, gesetz_Storage.cm_CrimeRecords[idx].timestamp) != 1) {
+						gm_VergleicheDatum(dlg_local + 0x44, gesetz_Storage.cm_CrimeRecords[idx].timestamp) != 1) {
 						found[i] = gesetz_Storage.cm_CrimeRecords[idx].id;
 						i++;
 					}
@@ -9024,7 +9024,7 @@ void he_AllocSmokeEffect(char* o)
 	BUILDING_RECORD* e;
 	char* t;
 
-	gm_ResolveEntityById((void**) (&e), 0, 0, ((HE_ACTION_RECORD*) o)->f_ac.s32);
+	gm_FindById((void**) (&e), 0, 0, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 	if (e != 0 && e->scene_object.s32 != 0) {
 		t = ob_ObjectIsPotion(*(unsigned short*) (o + 0xc2));
 		if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->f_4 != 0) {
@@ -9083,7 +9083,7 @@ void he_RunTimedEffectAction(char* action)
 
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
-		gm_ResolveEntityById((void**) (&target), 0, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+		gm_FindById((void**) (&target), 0, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (target == 0 || ((BUILDING_RECORD*) target)->scene_object.p == 0) {
 			goto kill;
 		}
@@ -9099,7 +9099,7 @@ void he_RunTimedEffectAction(char* action)
 		((HE_ACTION_RECORD*) action)->action_state = *(char**) (action + 0xb0) != 0 ? 1 : -1;
 		break;
 	case 1:
-		if (gm_CompareGameTime(&gm_ClockTimestampNow, action + 0xb4) == 1) {
+		if (gm_VergleicheDatum(&gm_ClockTimestampNow, action + 0xb4) == 1) {
 			if (*(char**) (action + 0xb0) != 0 && m_is_valid_ptr(*(char**) (action + 0xb0)) != 0) {
 				*(int*) (*(char**) (action + 0xb0) + 0x24) = 0;
 			}
@@ -9116,7 +9116,7 @@ void he_RunTimedEffectAction(char* action)
 		break;
 	case -2:
 	case -1:
-		gm_ResolveEntityById((void**) (&target), 0, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+		gm_FindById((void**) (&target), 0, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (*(char**) (action + 0xb0) != 0 && m_is_valid_ptr(*(char**) (action + 0xb0)) != 0) {
 			saved_ctx = d3_CurrentContextIndex;
 			d3_SelectUniverse(0, 1);
@@ -9190,7 +9190,7 @@ void he_RunPotionUnkendunk(char* obj)
 	}
 	*(pos14_7f4c00*) (obj + 0x52) = gm_ClockTimestampNow;
 	gm_AddTime(obj + 0x52, 0, 0x1e, 0);
-	if (gm_CompareGameTime(&gm_ClockTimestampNow, obj + 0xb0) == 1) {
+	if (gm_VergleicheDatum(&gm_ClockTimestampNow, obj + 0xb0) == 1) {
 		he_FreeHandlungsEinheit(obj);
 	}
 }
@@ -9216,7 +9216,7 @@ int he_SpawnSensenmann(char* action)
 	savedContext = d3_CurrentContextIndex;
 	d3_SelectUniverse(0, 1);
 	action_addr = (int) action;
-	gm_ResolveEntityById(&out, 0, 0, ((HE_ACTION_RECORD*) action_addr)->f_b0);
+	gm_FindById(&out, 0, 0, ((HE_ACTION_RECORD*) action_addr)->f_b0);
 	obj = (int) out;
 	if (obj == 0) {
 		goto fail;
@@ -9228,7 +9228,7 @@ int he_SpawnSensenmann(char* action)
 
 	{
 		src_obj = obj;
-		gm_ResolveEntityById(&out, 0, 0, ((HE_ACTION_RECORD*) action_addr)->f_b4.s32);
+		gm_FindById(&out, 0, 0, ((HE_ACTION_RECORD*) action_addr)->f_b4.s32);
 		obj = (int) out;
 		if (obj == 0) {
 			goto fail;
@@ -9324,7 +9324,7 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 	if (block != 0) {
 		rec = *(int*) (block + 0x1cc);
 		if (rec != 0 && *(int*) (rec + SENS_MODEL_OFS) != 0) {
-			gm_ResolveEntityById((void**) &handle, 0, 0, action->f_b4.s32);
+			gm_FindById((void**) &handle, 0, 0, action->f_b4.s32);
 			if (handle != 0) {
 				rec = ((BUILDING_RECORD*) handle)->scene_object.s32;
 				if (rec != 0) {
@@ -9432,7 +9432,7 @@ int he_AimSensenmann(HE_ACTION_RECORD* u)
 	d3_SelectUniverse(0, 1);
 	c = u->f_c8.p;
 	if (c != 0 && *(char**) (c + 0x1cc) != 0 && *(char**) (*(char**) (c + 0x1cc) + SENS_MODEL_OFS) != 0) {
-		gm_ResolveEntityById((void**) (&x), 0, 0, u->f_b4.s32);
+		gm_FindById((void**) (&x), 0, 0, u->f_b4.s32);
 		if (x != 0 && x->scene_object.p != 0 && *(char**) (x->scene_object.p + 0x1cc) != 0 &&
 			*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENS_MODEL_OFS) != 0) {
 			d3r_World(x->scene_object.p, x->scene_object.p + 0x4c, &a);
@@ -9489,7 +9489,7 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	if (*(int*) (view + SENS_MODEL_OFS) == 0) {
 		goto fail;
 	}
-	gm_ResolveEntityById((void**) &ent, 0, 0, eventRecord->f_b4.s32);
+	gm_FindById((void**) &ent, 0, 0, eventRecord->f_b4.s32);
 
 	if (ent == 0) {
 		goto fail;
@@ -9830,7 +9830,7 @@ int he_ReturnPoliticianFromJob(struct slot* s)
 		if (o == 0) {
 			goto clear;
 		}
-		gm_ResolveEntityById((void**) (&r), 0, 0, s->item);
+		gm_FindById((void**) (&r), 0, 0, s->item);
 		if (r == 0) {
 			if (o->shown != 0) {
 				cm_SendEntityLookup(s->id);
@@ -9939,7 +9939,7 @@ int he_TryDispatchNpcAction(char* s, int n, int m)
 	if (!(gm_RandomFloat01() > n * 0.1f)) {
 		goto fail;
 	}
-	gm_ResolveEntityById((void**) (&n), 0, 0, tgt);
+	gm_FindById((void**) (&n), 0, 0, tgt);
 	if (n != 0) {
 		idx = (n - (*(int*) &spiel_BuildingStateData.lpGebaeudeINST)) / 0xa9;
 		cm_RequestChangeBits(h->handle, 0x1c8, 4, 0x40000000, 0);
@@ -10015,7 +10015,7 @@ void gm_SimulatePoliticians(struct job* job)
 		job->pada[2] = 0xff;
 		return;
 	}
-	gm_ResolveEntityById((void**) &state.record, 0, 0, job->item);
+	gm_FindById((void**) &state.record, 0, 0, job->item);
 	state.found = 0;
 	if (state.record != 0) {
 		int divisor;
@@ -10371,7 +10371,7 @@ void he_RunMeisterpruefungNoticePrompt(char* u)
 			((HE_ACTION_RECORD*) u)->action_state = 1;
 			break;
 		case 1:
-			if (gm_CompareGameTime(&gm_ClockTimestampNow, u + 0x52) > 0) {
+			if (gm_VergleicheDatum(&gm_ClockTimestampNow, u + 0x52) > 0) {
 				he_CloseForm(u);
 				he_FreeHandlungsEinheit(u);
 				return;
@@ -10806,7 +10806,7 @@ void d2_ShowTitleAward(char* o)
 	if (gm_InWorldHud == 0) {
 		return;
 	}
-	if (gm_CompareGameTime(o + 0x52, &gm_ClockTimestampNow) == 1) {
+	if (gm_VergleicheDatum(o + 0x52, &gm_ClockTimestampNow) == 1) {
 		return;
 	}
 	g = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_bc);

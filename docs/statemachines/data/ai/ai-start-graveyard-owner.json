@@ -284,7 +284,7 @@
       "guard": "!target_found",
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "returns": "0",
       "src": "ai_StartGraveyardOwner:31",

@@ -65,7 +65,7 @@ stateDiagram-v2
 | Entry checks |  | initial | The player opens the upgrade tree of a building. |  |
 | Returned without a form |  | final | The upgrade tree cannot be shown for this building. |  |
 | Message txt_TextEntries[0x1e]: diagram could not be opened |  | normal | The player is told that the upgrade tree could not be opened. |  |
-| Diagram techtree\TechTree open |  | normal | Loop flags 0x657c7. d2_UpdateDependencyDiagram runs at the end of every frame. |  |
+| Diagram techtree\TechTree open |  | normal | Loop flags 0x657c7. gm_TechTreeSetStatus runs at the end of every frame. |  |
 | In ob_GebaeudeAuswirkungen |  | normal | The player reads the list of what the upgrades do. |  |
 | Node clicked |  | choice | The player clicked an upgrade in the tree and the game decides what that click means. |  |
 | Yes/no box: buy for money |  | normal | Text 0x1a for a private building, 0x1c for a city building. Price is eval_ObjektPreis2Credits(type, 100) * (difficulty * 0.25 + 0.5). |  |
@@ -81,9 +81,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry checks | call | `visited && !tutFlag` | Returned without a form | The tutorial does not allow upgrades yet. |  | `d2_TutorialAllowsFlag` | `0x0059aa2d` |
 | 1 | Entry checks | call | `!haveRoot` | Returned without a form | The building has no upgrade root object. |  | `d2_DispatchTutorialInput` `gm_ff_Objekt` | `0x0059aa98` |
-| 2 | Entry checks | call | `!diagramOk` | Message txt_TextEntries[0x1e]: diagram could not be opened | The diagram form could not be created. |  | `d2_OpenDependencyDiagram` `sv_MessageBox` | `0x0059aace` |
+| 2 | Entry checks | call | `!diagramOk` | Message txt_TextEntries[0x1e]: diagram could not be opened | The diagram form could not be created. |  | `gm_OpenTechTree` `sv_MessageBox` | `0x0059aace` |
 | 3 | Message txt_TextEntries[0x1e]: diagram could not be opened | answer |  | Returned without a form | The player closes the error message. |  |  | `0x0059aace` |
-| 4 | Entry checks | call |  | Diagram techtree\TechTree open | The upgrade tree is drawn with the upgrades the building already has. |  | `d2_DispatchTutorialInput` `d2_OpenDependencyDiagram` `gm_CollectGebaeudeUpgrades` | `0x0059ab14` |
+| 4 | Entry checks | call |  | Diagram techtree\TechTree open | The upgrade tree is drawn with the upgrades the building already has. |  | `d2_DispatchTutorialInput` `gm_OpenTechTree` `gm_CollectGebaeudeUpgrades` | `0x0059ab14` |
 | 5 | Diagram techtree\TechTree open | rmb |  | Diagram closed | The player right clicks to close the upgrade tree. |  | `d2_CloseDependencyDiagram` | `0x0059ab2f` |
 | 6 | Diagram techtree\TechTree open | btn-effects |  | In ob_GebaeudeAuswirkungen | The player asks for the description of the upgrade effects. |  | `ob_GebaeudeAuswirkungen` | `0x0059ab52` |
 | 7 | In ob_GebaeudeAuswirkungen | returned |  | Diagram techtree\TechTree open | The player has closed the list of effects and sees the upgrade diagram again. |  |  | `0x0059ab52` |
@@ -101,7 +101,7 @@ stateDiagram-v2
 | 19 | Yes/no box: buy for action points | answer |  | Waiting for command status | The player agreed; the action points are spent and the upgrade order is sent. | `bought++`<br>`points -= apCost` | `cm_SendLogAction` `cm_RequestModifyHealth` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x0059af30` |
 | 20 | Message 0x74: not enough action points | answer |  | Diagram techtree\TechTree open | The player closes the notice. |  |  | `0x0059af08` |
 | 21 | Waiting for command status | wait-frame | `!acked` | Waiting for command status | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `MASTER` | `0x0059af64` |
-| 22 | Waiting for command status | wait-frame | `acked` | Diagram techtree\TechTree open | The server confirmed the upgrade and the tree is redrawn. |  | `d2_UpdateDependencyDiagram` | `0x0059af4e` |
+| 22 | Waiting for command status | wait-frame | `acked` | Diagram techtree\TechTree open | The server confirmed the upgrade and the tree is redrawn. |  | `gm_TechTreeSetStatus` | `0x0059af4e` |
 
 ## Events
 
@@ -122,7 +122,7 @@ stateDiagram-v2
 | `visited` | input | bool | 0 |  | The building is d2_VisitedBuilding (tutorial tracking applies). |
 | `tutFlag` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x200) != 0. |
 | `haveRoot` | input | bool | 1 |  | gm_ff_Objekt found the root object (type a1, or fallback class 4 type 2). |
-| `diagramOk` | input | bool | 1 |  | d2_OpenDependencyDiagram returned a form index >= 0. |
+| `diagramOk` | input | bool | 1 |  | gm_OpenTechTree returned a form index >= 0. |
 | `tutEvent` | input | bool | 1 |  | d2_DispatchTutorialEvent(0x2b, building, 0, node) != 0. |
 | `built` | input | bool | 0 |  | The clicked upgrade already exists in the building. |
 | `apCost` | input | int | 0 | 0..20 | Prototype byte +0x40 of the upgrade: action point price, 0 for a money price. |

@@ -84,7 +84,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "msx_LastMusicSeason != 0. The code treats 0 as no season recorded, but season 0 is also spring (gm_GetSeason is game time % 4), so the value is 0 both before the first record and through all of spring. A change of season away from spring therefore only records the new season."
+      "doc": "msx_LastMusicSeason != 0. The code treats 0 as no season recorded, but season 0 is also spring (gm_time_GetRealSeason is game time % 4), so the value is 0 both before the first record and through all of spring. A change of season away from spring therefore only records the new season."
     },
     {
       "name": "to_spring",
@@ -109,7 +109,7 @@
     },
     {
       "id": "season-change",
-      "label": "frame: gm_GetSeason differs from msx_LastMusicSeason",
+      "label": "frame: gm_time_GetRealSeason differs from msx_LastMusicSeason",
       "doc": "The game calendar moved to another season since the last frame."
     },
     {

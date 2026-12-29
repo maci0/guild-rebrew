@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById found the building named by +0xb8."
+      "doc": "gm_FindById found the building named by +0xb8."
     },
     {
       "name": "workers",
@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending."
+      "doc": "gm_VergleicheDatum(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending."
     },
     {
       "name": "deposit_found",

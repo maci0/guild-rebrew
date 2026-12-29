@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
-| Business bought |  | normal | The character now owns the business that was for sale. gm_BuyBuilding transferred the building to it. |  |
+| Business bought |  | normal | The character now owns the business that was for sale. gm_GebaeudeKaufen transferred the building to it. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
 | Business upgraded |  | normal | Upgrade action 0x1e sent, 30 percent of the type value paid by the character. |  |
 | Business built |  | normal | A new building was placed and bit 0x1000000 of f_1c8 set on the character. |  |
@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 8 && sale_open` | Business bought | The character takes over a business offered for sale. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `he_ff_Handlung` `gm_BuyBuilding` | `am_ExecBetriebBauen:6` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 8 && sale_open` | Business bought | The character takes over a business offered for sale. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `he_ff_Handlung` `gm_GebaeudeKaufen` | `am_ExecBetriebBauen:6` |
 | 1 | any state | run | `o1_kind == 4 && o2_kind == 8` | Rejected | The sale was withdrawn or completed by someone else. | `ret = 0`<br>returns `0` | `he_ff_Handlung` | `am_ExecBetriebBauen:8` |
 | 2 | any state | run | `o2_kind == 4` | Business upgraded | The character extends an existing business. | `ret = 0x13`<br>`msg = 0x1e`<br>returns `0x13` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `am_ExecBetriebBauen:20` |
 | 3 | any state | run | `built` | Business built | The character builds a new business on the chosen site. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` | `am_ExecBetriebBauen:42` |

@@ -54,7 +54,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0xb8) < 0."
+      "doc": "gm_VergleicheDatum(gm_GameTime, +0xb8) < 0."
     },
     {
       "name": "owner_muted",

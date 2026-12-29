@@ -1045,7 +1045,7 @@ void d2_UpdateDealSummaryLog(char* w)
 		}
 		d2_DealSummaryDirty = 1;
 		for (j = 0; j < 3; j++) {
-			gm_ResolveEntityById((void**) (&o), 0, 0, ((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].e[j].id);
+			gm_FindById((void**) (&o), 0, 0, ((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].e[j].id);
 			if (o == 0) {
 				break;
 			}

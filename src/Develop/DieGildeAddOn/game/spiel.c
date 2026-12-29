@@ -26,7 +26,11 @@
 
 typedef int (*ALLOCFN)(int, int, int);
 
+#if defined(REBREW_SERVER)
 void gm_InitObjektHersteller(void);
+#else
+void init_BuildObjectProducerTables(void);
+#endif
 void gm_KillAllSpieler(void);
 
 extern int gm_FilterTextDest;
@@ -36,7 +40,11 @@ extern int gm_FilterSearchCount;
 extern unsigned char* gm_FilterCursor;
 #include "../../game_structs.h"
 #include "entity.h"
+#if !defined(REBREW_SERVER)
+#define gm_Open gm_InitGameData
+#endif
 #include "game_data.h"
+#undef gm_Open
 
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -129,7 +137,7 @@ void cm_StepCommandQueue(void);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_ConvertUnitsToAmount(int value, unsigned char index);
 char* gm_FindCityItemHolder(int id);
-void* gm_FindKind47ByOwner(int owner);
+void* gm_GetKontor(int owner);
 int gm_FindHeadIconIndex(char* name);
 char* gm_GetGuildHall(int guild);
 int gm_GetBuildingUiFlags(void* player, void* building, void* object);
@@ -328,7 +336,7 @@ void gm_AddTime(GAME_TIMESTAMP* clock, int hours_to_add, int minutes_to_add, int
 /* ADDRESS: GOLD 0x004fe1e0 */
 /* ADDRESS: GOLDDETL 0x004ec3c0 */
 /* ADDRESS: GOLDDE 0x004fe1e0 */
-void sim_SetSyncParams(int target, unsigned char hour, unsigned int minute, unsigned int second)
+void gm_SetTime(int target, unsigned char hour, unsigned int minute, unsigned int second)
 {
 	*(unsigned int*) (target + 10) = second & 0xff;
 	*(unsigned short*) (target + 4) = (unsigned short) hour;
@@ -345,7 +353,7 @@ void gm_CopyGameTime(pos14_7f4c00* out)
 #endif /* !REBREW_SERVER */
 
 #if defined(REBREW_SERVER)
-int gm_CompareGameTime(char* a, char* b)
+int gm_VergleicheDatum(char* a, char* b)
 {
 	int ta;
 	int tb;
@@ -368,7 +376,7 @@ int gm_CompareGameTime(char* a, char* b)
 /* ADDRESS: GOLD 0x004fe210 */
 /* ADDRESS: GOLDDETL 0x004ec3f0 */
 /* ADDRESS: GOLDDE 0x004fe210 */
-int gm_CompareGameTime(GAME_TIMESTAMP* first_time, GAME_TIMESTAMP* second_time)
+int gm_VergleicheDatum(GAME_TIMESTAMP* first_time, GAME_TIMESTAMP* second_time)
 {
 	int first_seconds;
 	int second_seconds;
@@ -399,7 +407,7 @@ int gm_GameTimeMinutesBetween(char* a, char* b)
 /* ADDRESS: GOLD 0x004fe280 */
 /* ADDRESS: GOLDDETL 0x004ec460 */
 /* ADDRESS: GOLDDE 0x004fe280 */
-int gm_GetElapsedMinutes(GAME_TIMESTAMP* start, GAME_TIMESTAMP* end)
+int gm_time_DeltaTime(GAME_TIMESTAMP* start, GAME_TIMESTAMP* end)
 {
 	return ((end->unit_0 - start->unit_0) * 24 - start->hour + end->hour) * 60 - start->minute + end->minute;
 }
@@ -408,7 +416,7 @@ int gm_GetElapsedMinutes(GAME_TIMESTAMP* start, GAME_TIMESTAMP* end)
 /* ADDRESS: GOLDTL 0x00500d60 */
 /* ADDRESS: GOLDDETL 0x004ec4a0 */
 /* ADDRESS: GOLDDE 0x004fe2c0 */
-void gm_PackGameTime(int* src, char* dst)
+void gm_time_Real2Pseudo(int* src, char* dst)
 {
 	*(short*) (dst + 2) = (short) *src + 0x578;
 	dst[1] = (char) (*src % 4) * 3 + 1;
@@ -440,7 +448,7 @@ void gm_UnpackGameTimestamp(char* p, char* q)
 #endif
 
 #if defined(REBREW_SERVER)
-void gm_AdvanceGameTime(void* clock, int unused, int hours, int minutes, int seconds)
+void gm_time_GetNextEvent(void* clock, int unused, int hours, int minutes, int seconds)
 {
 	void sim_AdvanceGameClock(void* clock, int arg2, int arg3, int arg4);
 
@@ -450,7 +458,7 @@ void gm_AdvanceGameTime(void* clock, int unused, int hours, int minutes, int sec
 #else
 /* ADDRESS: GOLDDETL 0x004ec4f0 */
 /* ADDRESS: GOLDDE 0x004fe310 */
-void gm_AdvanceGameTime(GAME_TIMESTAMP* clock, int unused, int hours, int minutes, int seconds)
+void gm_time_GetNextEvent(GAME_TIMESTAMP* clock, int unused, int hours, int minutes, int seconds)
 {
 	gm_AddTime(clock, hours, minutes, seconds);
 }
@@ -462,11 +470,11 @@ int gm_GetPackedSeason(char* packed)
 	return *(short*) (packed + 2) % 4;
 }
 #else
-/* gm_GetSeasonFromDate: (short)a[1] % 4. */
+/* gm_time_GetSeason: (short)a[1] % 4. */
 /* ADDRESS: GOLDTL 0x00500e00 */
 /* ADDRESS: GOLDDETL 0x004ec510 */
 /* ADDRESS: GOLDDE 0x004fe330 */
-int gm_GetSeasonFromDate(char* date)
+int gm_time_GetSeason(char* date)
 {
 	return *(short*) (date + 2) % 4;
 }
@@ -475,7 +483,7 @@ int gm_GetSeasonFromDate(char* date)
 /* ADDRESS: GOLDTL 0x00500e20 */
 /* ADDRESS: GOLDDETL 0x004ec530 */
 /* ADDRESS: GOLDDE 0x004fe350 */
-int gm_GetSeason(int* time)
+int gm_time_GetRealSeason(int* time)
 {
 	return *time % 4;
 }
@@ -990,7 +998,7 @@ void gm_InitObjektHersteller(void)
 /* ADDRESS: GOLDDE 0x004fe370 */
 /* ADDRESS: GOLDTL 0x00500e40 */
 /* ADDRESS: GOLDDETL 0x004ec550 */
-void init_BuildObjectProducerTables(void)
+void gm_InitObjektHersteller(void)
 {
 	int kind;
 	int i;
@@ -1294,7 +1302,7 @@ int gm_Open(char* map_id)
 /* ADDRESS: GOLDDE 0x004fe570 */
 /* ADDRESS: GOLDTL 0x00501040 */
 /* ADDRESS: GOLDDETL 0x004ec750 */
-int gm_InitGameData(char* dir)
+int gm_Open(char* dir)
 {
 	unsigned int* src;
 	unsigned int* dst;
@@ -1356,7 +1364,7 @@ int gm_InitGameData(char* dir)
 	}
 	fread(lpObjektePROT, 0x41, 0x2dc, f);
 	fclose(f);
-	init_BuildObjectProducerTables();
+	gm_InitObjektHersteller();
 	gm_KillAllSpieler();
 	row = 0;
 	do {
@@ -1380,7 +1388,7 @@ int gm_InitGameData(char* dir)
 			left--;
 		} while (left != 0);
 #if defined(REBREW_GOLD)
-		/* GOLD/GOLDDE need the esi/edi flip (625B) after sim_SetSyncParams moved here. */
+		/* GOLD/GOLDDE need the esi/edi flip (625B) after gm_SetTime moved here. */
 		((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[row].count_021 += count;
 #else
 		proto = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[row];
@@ -1391,7 +1399,7 @@ int gm_InitGameData(char* dir)
 	srv_SeedRandomWithTime();
 	return 0;
 }
-/* The registers of gm_InitGameData depend on the number of names declared above it: new declarations go here. */
+/* The registers of gm_Open depend on the number of names declared above it: new declarations go here. */
 #if defined(REBREW_GOLDDETL)
 int amt_GetAmtProtByAmtType(int idx, Rec18_68da68* out);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
@@ -1694,7 +1702,7 @@ const InitialTraitProfile gm_InitialTraitRanges[17] = {
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x500c80, discarded): copies the game clock. The clock is the 14-byte block at
  * g_current_year, which gm_AllocGebaeude copies whole; the client keeps the same block at 0x7f4c00.
- * The client has it before gm_CompareGameTime; defined before gm_Open, any function changes gm_Open's
+ * The client has it before gm_VergleicheDatum; defined before gm_Open, any function changes gm_Open's
  * standalone compile, so it follows gm_Open. */
 void gm_GetGameTime(struct blk14* out)
 {
@@ -1705,7 +1713,7 @@ void gm_GetGameTime(struct blk14* out)
 /* ADDRESS: GOLDDETL 0x004ec9c0 */
 /* ADDRESS: SERVERDE 0x10014570 */
 /* ADDRESS: GOLDDE 0x004fe7f0 */
-void gm_ResetAllEntities(void)
+void gm_KillAllGebaeude(void)
 {
 	int i;
 	EntityQueryRecord* entity_cursor;
@@ -1728,7 +1736,7 @@ void gm_ResetAllEntities(void)
 /* ADDRESS: GOLDDETL 0x004eca00 */
 /* ADDRESS: SERVERDE 0x100145b0 */
 /* ADDRESS: GOLDDE 0x004fe830 */
-void gm_CleanupObjectEntities(void)
+void gm_KillAllObjekte(void)
 {
 	int i;
 	void* dynamic;
@@ -1738,7 +1746,7 @@ void gm_CleanupObjectEntities(void)
 
 	for (i = 0; i < 0x5008; i++) {
 		if (*(unsigned short*) ((char*) gm_QueryBaseRegistry.lpObjekteINST + i * 0x43) != 0) {
-			gm_ResolveEntityById(
+			gm_FindById(
 				&dynamic,
 				&existing,
 				&static_ptr,
@@ -1795,7 +1803,7 @@ int gm_MatchCraftedItemKind(unsigned short* id)
 
 /* ADDRESS: GOLDDETL 0x004ecad0 */
 /* ADDRESS: GOLDDE 0x004fe900 */
-int gm_FindObjektPrototypeByName(char* name)
+int gm_GetObjektByName(char* name)
 {
 	int i;
 
@@ -1841,7 +1849,7 @@ int gm_IsRawItem(int item)
 /* ADDRESS: GOLDDETL 0x004ecb50 */
 /* ADDRESS: SERVERDE 0x10014680 */
 /* ADDRESS: GOLDDE 0x004fe980 */
-Record* gm_FindRecordById(int id)
+Record* gm_FindObjektById(int id)
 {
 	int i;
 	Record* entity_cursor;
@@ -1863,7 +1871,7 @@ Record* gm_FindRecordById(int id)
 /* ADDRESS: GOLDDETL 0x004ecb90 */
 /* ADDRESS: SERVERDE 0x100146c0 */
 /* ADDRESS: GOLDDE 0x004fe9c0 */
-void gm_CleanupAllEntities(void)
+void gm_Close(void)
 {
 	int ent;
 	ent = (int) gm_StartFilteredEntitySearch(1, 6);
@@ -1896,7 +1904,7 @@ void gm_CleanupAllEntities(void)
 /* ADDRESS: GOLDDETL 0x004ecc20 */
 /* ADDRESS: SERVERDE 0x10014750 */
 /* ADDRESS: GOLDDE 0x004fea50 */
-int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id)
+int gm_FindById(void** dynamic, void** existing, void** static_ptr, int entity_id)
 {
 	EntityQueryRecord* query_cursor;
 	int i;
@@ -1999,7 +2007,7 @@ void gm_InitTownGoodsTable(int which)
 
 /* ADDRESS: GOLDTL 0x005017a0 */
 /* ADDRESS: GOLDDETL 0x004ecde0 */
-void gm_UpdateMarketStockSlots(int arg)
+void gm_ObjectsAvailable(int arg)
 {
 	typedef struct {
 		int v[32];
@@ -2135,7 +2143,7 @@ void gm_UpdateMarketStockSlots(int arg)
 		}
 	}
 	else {
-		x = (char*) gm_FindKind47ByOwner(arg);
+		x = (char*) gm_GetKontor(arg);
 		if (x == 0) {
 			return;
 		}
@@ -2302,7 +2310,7 @@ void gm_ObjectsAvailble(int season)
 	}
 }
 
-/* Client-only item-category helpers (discarded; see gm_CompareGameTime). */
+/* Client-only item-category helpers (discarded; see gm_VergleicheDatum). */
 #if !defined(REBREW_SERVER)
 #include "Units/d2.v1/d2_storage.h"
 #endif
@@ -2434,7 +2442,7 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 	OBJECT_PROTOTYPE* proto;
 	int unscaled_curve_value;
 
-	gm_PackGameTime((int*) time_source, (char*) &stamp);
+	gm_time_Real2Pseudo((int*) time_source, (char*) &stamp);
 	year = stamp.year;
 
 	for (last_curve_index = 0; last_curve_index < 9; last_curve_index++) {
@@ -2566,7 +2574,7 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 		spiel_MarketCoreArea.gm_SeasonTable[town_index].slots[slot_index].market_sold_count = 0;
 	}
 	if (nt_ClientSocket == -1) {
-		gm_UpdateMarketStockSlots(town_index);
+		gm_ObjectsAvailable(town_index);
 		cm_SendRandomMarktSlotDelta(town_index);
 	}
 }
@@ -2641,7 +2649,7 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 	def = lpObjektePROT + id * 0x41;
 	store = gm_FindCityItemHolder(id);
 	if (store == 0 && season != gm_ActiveTownIndex) {
-		e = gm_FindKind47ByOwner(season);
+		e = gm_GetKontor(season);
 		if (e != 0) {
 			store = (char*) gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 0, 0x1db, 6);
 		}
@@ -2804,7 +2812,7 @@ int gm_GetSlotProduction(int player, int slot)
 float gm_GetSlotPrice(int season, int slot)
 {
 	char* gm_FindTavernServing(int item);
-	void* gm_FindKind47ByOwner(int owner);
+	void* gm_GetKontor(int owner);
 	char* def;
 	char* store;
 	char* e;
@@ -2820,7 +2828,7 @@ float gm_GetSlotPrice(int season, int slot)
 	def = lpObjektePROT + id * 0x40 + id;
 	store = gm_FindTavernServing(id);
 	if (store == 0 && season != gm_ActiveTownIndex) {
-		e = (char*) gm_FindKind47ByOwner(season);
+		e = (char*) gm_GetKontor(season);
 		if (e != 0) {
 			store = (char*) gm_ff_Objekt(*(int*) (e + 0x5d), 2, 0, 0x1db, 6);
 		}
@@ -3828,7 +3836,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 #endif
 		return NULL;
 	}
-	if (gm_ResolveEntityById(&dynamic, &existing, &static_ptr, parent_id) == 0) {
+	if (gm_FindById(&dynamic, &existing, &static_ptr, parent_id) == 0) {
 #ifdef REBREW_SERVER
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xcb8, "gm_AllocObjekt(): Parent not found", 1);
 #endif
@@ -3931,7 +3939,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 			*(int*) (slot + 0xa) = *(int*) ((char*) static_ptr + 4);
 		}
 		walk_id = parent_id;
-		while (gm_ResolveEntityById(&dynamic, &existing, &static_ptr, walk_id) != 0) {
+		while (gm_FindById(&dynamic, &existing, &static_ptr, walk_id) != 0) {
 			if (dynamic != NULL) {
 				break;
 			}
@@ -4106,7 +4114,7 @@ int gm_AddObjekt(int parent_entity_id, int object_type, int amount)
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xdf4, "gm_AddObjekt(): obj == ob_NULL", 1);
 		return 0;
 	}
-	if (!gm_ResolveEntityById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
+	if (!gm_FindById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
 		char buf[0x200];
 		sprintf(buf, "gm_AddObjekt(): Parent not found. ObjProt:%i Menge:%i", object_type, amount);
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xdfd, buf, 8);
@@ -4148,7 +4156,7 @@ int gm_AddObjekt(int parent_entity_id, int object_type, int amount)
 	if (object_type == 0) {
 		return 0;
 	}
-	if (!gm_ResolveEntityById(
+	if (!gm_FindById(
 			(void**) (&dynamic_record),
 			(void**) (&existing_object),
 			(void**) (&static_slot),
@@ -4186,7 +4194,7 @@ int gm_SubObjekt(int a, int b, int c)
 	void* sta;
 	OBJECT_INSTANCE* r;
 
-	if (!gm_ResolveEntityById((void**) &a, (&exi), (&sta), a)) {
+	if (!gm_FindById((void**) &a, (&exi), (&sta), a)) {
 		return 0;
 	}
 	if (a != 0) {
@@ -4229,7 +4237,7 @@ int gm_SubObjekt(int parent_entity_id, int object_type, int amount)
 	void* existing_or_matching_object;
 	void* static_slot;
 
-	if (!gm_ResolveEntityById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
+	if (!gm_FindById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xe2d, "gm_SubObjekt(): Parent not found", 1);
 		return 0;
 	}
@@ -4278,7 +4286,7 @@ int gm_SubObjectNoKill(int parent_entity_id, int object_type, int amount)
 	void* dynamic_record;
 	void* static_slot;
 
-	if (!gm_ResolveEntityById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
+	if (!gm_FindById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
 #if defined(REBREW_SERVER)
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xe5c, "gm_SubObjectNoKill(): Parent not found", 1);
 #endif
@@ -4491,7 +4499,7 @@ char* gm_FindTavernServing(int item)
 
 /* ADDRESS: GOLDDETL 0x004ef1d0 */
 /* ADDRESS: GOLDDE 0x00501000 */
-void* gm_FindKind47ByOwner(int owner)
+void* gm_GetKontor(int owner)
 {
 	void* entry;
 
@@ -6500,7 +6508,7 @@ typedef struct {
 
 /* ADDRESS: GOLDDETL 0x004f11a0 */
 /* ADDRESS: GOLDDE 0x00502fd0 */
-void gm_BuyBuilding(int search, int buyer, int price, Order* o, int notify)
+void gm_GebaeudeKaufen(int search, int buyer, int price, Order* o, int notify)
 {
 	BUILDING_PROTOTYPE* office;
 	char msg[0x100];
@@ -8175,9 +8183,9 @@ float gm_CalcActionCompletionTime(int entity_slot_index, int* completion_time)
 		current_hour = gm_ClockTimestampNow.b;
 		current_time.unit_0 = d;
 		current_time.hour = current_hour;
-		if (gm_CompareGameTime(&current_time, &duration_time) < 0) {
-			n = gm_GetElapsedMinutes(&zero_time, &current_time);
-			fd = gm_GetElapsedMinutes(&zero_time, &duration_time);
+		if (gm_VergleicheDatum(&current_time, &duration_time) < 0) {
+			n = gm_time_DeltaTime(&zero_time, &current_time);
+			fd = gm_time_DeltaTime(&zero_time, &duration_time);
 			ratio = n / fd;
 			gm_AddTime(&duration_time, gm_ClockTimestampNow.a * 24 + current_hour, 0, 0);
 			gm_AddTime(&duration_time, -current_hour - d * 24, 0, 0);
@@ -8345,7 +8353,7 @@ int gm_HasGuildHall(int guild)
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004f2bb0 */
 /* ADDRESS: GOLDDE 0x005049e0 */
-void* gm_FindBuildingTreasury(unsigned char* e)
+void* gm_GetORGAKasseByGebaeude(unsigned char* e)
 {
 	void* r;
 	int t;
@@ -9824,7 +9832,7 @@ typedef struct {
  * the current year once +8 is set) less its +0xa word, with day and month drawn from its +0x30 seed. */
 void gm_GetEntityDate(char* entity, PACKED_TIME* out)
 {
-	void gm_PackGameTime(int* src, char* dst);
+	void gm_time_Real2Pseudo(int* src, char* dst);
 	struct blk14 time;
 	PACKED_TIME packed;
 	unsigned int seed;
@@ -9837,7 +9845,7 @@ void gm_GetEntityDate(char* entity, PACKED_TIME* out)
 	}
 	year -= *(unsigned short*) (entity + 0xa);
 	time.a = year;
-	gm_PackGameTime(&time.a, (char*) &packed);
+	gm_time_Real2Pseudo(&time.a, (char*) &packed);
 	seed = *(unsigned int*) (entity + 0x30) ^ packed.year;
 	packed.month = (unsigned char) (((seed >> 3) % 13 + year % 11) % 12 + 1);
 	packed.day = (unsigned char) ((seed >> 5) % 28 + 1);
@@ -9862,7 +9870,7 @@ void gm_GetEntityDate(ENTITY_SLOT* entity, PACKED_TIME* out)
 	}
 	year -= entity->profession_type;
 	time.a = year;
-	gm_PackGameTime(&time.a, (char*) &packed);
+	gm_time_Real2Pseudo(&time.a, (char*) &packed);
 	seed = entity->f_30 ^ packed.year;
 	packed.month = (((seed >> 3) % 13 + year % 11) % 12 + 1);
 	packed.day = ((seed >> 5) % 28 + 1);
@@ -9873,7 +9881,7 @@ void gm_GetEntityDate(ENTITY_SLOT* entity, PACKED_TIME* out)
 #if defined(REBREW_SERVER)
 int gm_GetBirthday(char* entity, unsigned char* out)
 {
-	void gm_PackGameTime(int* src, char* dst);
+	void gm_time_Real2Pseudo(int* src, char* dst);
 	int time[4];
 	char packed[12];
 	unsigned int seed;
@@ -9886,7 +9894,7 @@ int gm_GetBirthday(char* entity, unsigned char* out)
 	}
 	age = *(short*) (entity + 0x28);
 	time[0] = age;
-	gm_PackGameTime(time, packed);
+	gm_time_Real2Pseudo(time, packed);
 	seed = *(unsigned int*) (entity + 0x30) ^ *(short*) (packed + 2);
 	out[1] = (unsigned char) (((seed >> 3) % 7 + age % 19) % 12 + 1);
 	out[0] = (unsigned char) ((seed >> 5) % 28 + 1);
@@ -9917,7 +9925,7 @@ int gm_CalcPersonBirthDate(ENTITY_SLOT* person, char* outDate)
 	}
 	gameTime[0] = person->season_born;
 	age = gameTime[0];
-	gm_PackGameTime(gameTime, packed);
+	gm_time_Real2Pseudo(gameTime, packed);
 	seed = *(short*) (packed + 2) ^ person->f_30;
 	packed[1] = (((seed >> 3) % 7 + age % 0x13) % 0xc + 1);
 	packed[0] = ((seed >> 5) % 0x1c + 1);
@@ -13646,18 +13654,18 @@ int gm_CalcElapsedWorkMinutes(GAME_TIMESTAMP* start, GAME_TIMESTAMP* end, char* 
 	int full_days_remaining;
 	int elapsed_work_minutes;
 
-	idx = gm_GetSeason((int*) start);
+	idx = gm_time_GetRealSeason((int*) start);
 	building_open_hour = gm_BuildingOpenHours[idx];
 	building_close_hour = gm_BuildingCloseHours[idx];
 	if ((gm_ClientModeFlags & 0x80) != 0) {
-		return gm_GetElapsedMinutes(start, end);
+		return gm_time_DeltaTime(start, end);
 	}
 	if (building != 0) {
 		if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) building].category == 0x1d) {
-			return gm_GetElapsedMinutes(start, end);
+			return gm_time_DeltaTime(start, end);
 		}
 	}
-	if (gm_CompareGameTime(start, end) > 0) {
+	if (gm_VergleicheDatum(start, end) > 0) {
 		return 0;
 	}
 	t = *start;
@@ -13669,7 +13677,7 @@ int gm_CalcElapsedWorkMinutes(GAME_TIMESTAMP* start, GAME_TIMESTAMP* end, char* 
 			 (float) (int)
 				 CLAMPF((float) (t.minute + t.hour * 60), building_open_hour * 60.0f, building_close_hour * 60.0f));
 		++t.unit_0;
-		sim_SetSyncParams((int) &t, (int) building_open_hour, 0, 0);
+		gm_SetTime((int) &t, (int) building_open_hour, 0, 0);
 		cursor_day = t.unit_0;
 	}
 	else {
@@ -13699,16 +13707,16 @@ int gm_CalcElapsedWorkMinutes(GAME_TIMESTAMP* start, GAME_TIMESTAMP* end, char* 
 #if defined(REBREW_SERVER)
 int gm_DaytimeMinutesBetween(char* from, char* to)
 {
-	int gm_CompareGameTime(char* a, char* b);
+	int gm_VergleicheDatum(char* a, char* b);
 #ifndef __clang__
-	void sim_SetSyncParams(void* target, unsigned char hour, unsigned int minute, unsigned int second);
+	void gm_SetTime(void* target, unsigned char hour, unsigned int minute, unsigned int second);
 #endif
 	char cur[14];
 	float m;
 	int total;
 	int days;
 
-	if (gm_CompareGameTime(from, to) > 0) {
+	if (gm_VergleicheDatum(from, to) > 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\spiel.c",
@@ -13728,9 +13736,9 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 		total = (int) (1380.0f - (int) m);
 		(*(int*) cur)++;
 #ifdef __clang__
-		sim_SetSyncParams((int) cur, 6, 0, 0);
+		gm_SetTime((int) cur, 6, 0, 0);
 #else
-		sim_SetSyncParams(cur, 6, 0, 0);
+		gm_SetTime(cur, 6, 0, 0);
 #endif
 	}
 	else {
@@ -13760,7 +13768,7 @@ int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
 	int cursor_minute;
 	int days;
 
-	if (gm_CompareGameTime((GAME_TIMESTAMP*) startTime, (GAME_TIMESTAMP*) endTime) > 0) {
+	if (gm_VergleicheDatum((GAME_TIMESTAMP*) startTime, (GAME_TIMESTAMP*) endTime) > 0) {
 		return 0;
 	}
 	cur = *(pos14_7f4c00*) startTime;
@@ -13771,7 +13779,7 @@ int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
 		minute = (__min(__max(360.0f, (minute)), 1380.0f));
 		minutes = 1380.0f - minute;
 		cur.a = cursor_day + 1;
-		sim_SetSyncParams((int) &cur, 6, 0, 0);
+		gm_SetTime((int) &cur, 6, 0, 0);
 		cursor_day = cur.a;
 	}
 	else {
@@ -14415,7 +14423,7 @@ short* gm_ResolveEntityRecord(short* entity)
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	err_DoLog("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 6552, "gm_ResolveEntityRecord(): enter", 1);
-	gm_ResolveEntityById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
+	gm_FindById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
 	if (entity == (short*) 0) {
 		if (dynamic_ent != (void*) 0 && *(unsigned short*) ((char*) dynamic_ent + 0x25) != 0xffff) {
 			return (short*) (spiel_ActorSlots.gm_EntitySlotTable +
@@ -14432,7 +14440,7 @@ short* gm_ResolveEntityOwnerBuilding(short* entity)
 {
 	BUILDING_RECORD* dynamic_ent;
 
-	gm_ResolveEntityById((void**) (&dynamic_ent), (void**) 0, (void**) &entity, *(int*) (entity + 5));
+	gm_FindById((void**) (&dynamic_ent), (void**) 0, (void**) &entity, *(int*) (entity + 5));
 	if (entity == (short*) 0) {
 		if (dynamic_ent != 0 && dynamic_ent->owner_slot_index.u16 != 0xffff) {
 			return (short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
@@ -14454,7 +14462,7 @@ short* gm_ResolveParentEntity(short* entity)
 {
 	void* dynamic_ent;
 
-	gm_ResolveEntityById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
+	gm_FindById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
 	if (entity == (short*) 0) {
 		if (dynamic_ent != (void*) 0 && *(unsigned short*) ((int) dynamic_ent + 0x27) != 0xffff) {
 			return (short*) ((char*) spiel_ActorSlots.gm_EntitySlotTable +
@@ -14470,7 +14478,7 @@ unsigned short gm_ResolveEntitySlot(short* entity)
 {
 	void* dynamic_ent;
 
-	gm_ResolveEntityById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
+	gm_FindById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
 	if (entity != (short*) 0) {
 		return *entity;
 	}
@@ -14492,7 +14500,7 @@ unsigned short gm_GetEntityType(short* entity)
 {
 	void* dynamic_ent;
 
-	gm_ResolveEntityById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
+	gm_FindById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
 	if (entity != (short*) 0) {
 		return *entity;
 	}
@@ -14516,7 +14524,7 @@ int gm_EntityAccumulate(void* entity)
 
 	entity_id = *(int*) ((int) entity + 6);
 	while (entity_id != -1) {
-		result = gm_ResolveEntityById((void**) &entity, &static_ent, &existing_ent, entity_id);
+		result = gm_FindById((void**) &entity, &static_ent, &existing_ent, entity_id);
 		if (result == 0) {
 			return 0;
 		}
@@ -16111,7 +16119,7 @@ int d2_BuildDependencyDiagram(unsigned char* building, unsigned short* target_it
 /* ADDRESS: GOLD 0x0050b9f0 */
 /* ADDRESS: GOLDDETL 0x004f9bc0 */
 /* ADDRESS: GOLDDE 0x0050b9f0 */
-void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
+void gm_TechTreeSetStatus(unsigned char* a, OBJECT_INSTANCE* b)
 {
 	DEPENDENCY_DIAGRAM_NODE* p;
 	HE_ACTION_RECORD* q;
@@ -16457,14 +16465,10 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 			if (ia == 1) {
 				int elapsed;
 				float duration;
-				elapsed = gm_GetElapsedMinutes(
-					(GAME_TIMESTAMP*) (((char*) q) + 0x44),
-					(GAME_TIMESTAMP*) &gm_ClockTimestampNow
-				);
-				duration = gm_GetElapsedMinutes(
-					(GAME_TIMESTAMP*) (((char*) q) + 0x44),
-					(GAME_TIMESTAMP*) (((char*) q) + 0x52)
-				);
+				elapsed =
+					gm_time_DeltaTime((GAME_TIMESTAMP*) (((char*) q) + 0x44), (GAME_TIMESTAMP*) &gm_ClockTimestampNow);
+				duration =
+					gm_time_DeltaTime((GAME_TIMESTAMP*) (((char*) q) + 0x44), (GAME_TIMESTAMP*) (((char*) q) + 0x52));
 				*(float*) (&(
 								(D2_CONTROL_TL*) d2_GuiElementTable
 				)[((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_id]
@@ -16490,7 +16494,7 @@ void d2_DrawDependencyLine(int x0, int y0, int x1, int y1)
 
 /* ADDRESS: GOLDDETL 0x004fa4c0 */
 /* ADDRESS: GOLDDE 0x0050c340 */
-int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
+int gm_OpenTechTree(int arg, unsigned char* a, unsigned short* b)
 {
 	DIAGRAM_WINDOW* s;
 	int i;
@@ -16514,7 +16518,7 @@ int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
 		d2_DestroyForm(d2_DepGraphPanel);
 		return -1;
 	}
-	d2_UpdateDependencyDiagram(a, (OBJECT_INSTANCE*) b);
+	gm_TechTreeSetStatus(a, (OBJECT_INSTANCE*) b);
 	for (i = 0; i < d2_DepTreeCount; i++) {
 		for (j = 0; j < i; j++) {
 			if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].item_id ==
@@ -16848,7 +16852,7 @@ void gm_ChangeObjektZustand(int id, int delta)
 
 /* ADDRESS: GOLDDETL 0x004fac40 */
 /* ADDRESS: GOLDDE 0x0050cad0 */
-void gm_AdjustGebaeudeCondition(char* o, int delta)
+void gm_ChangeGebaeudeZustand(char* o, int delta)
 {
 	char d;
 	char other[0x400];
@@ -17230,7 +17234,7 @@ int gm_GetBuildingOptionCount(char* building)
 #if !defined(REBREW_SERVER)
 /* Client initialised .data tables in exact native spiel.c order
  * (GOLDTL 0x00696540..0x006996f0, 0x31b0 bytes, identical across all four clients).
- * Placed after gm_InitGameData so declaration counts above it stay unchanged. */
+ * Placed after gm_Open so declaration counts above it stay unchanged. */
 
 /* ADDRESS: GOLDTL 0x00696540 */
 /* ADDRESS: GOLD 0x00617810 */

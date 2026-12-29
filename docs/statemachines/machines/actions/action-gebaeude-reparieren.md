@@ -43,8 +43,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Repairing | tick | `!building_found` | Freed | Building is gone: free at once. The repair bit is not cleared on this path. |  | `gm_StartFilteredEntitySearch` `he_FreeHandlungsEinheit` | `he_RunGebRenovieren:19` |
-| 1 | 0 Repairing | tick | `building_found && work_left - step > 0` | 0 Repairing | Apply the points, store now in +0x60 and schedule the next call 10 minutes later. | `work_left -= step`<br>`repaired += step` | `gm_GetElapsedMinutes` `gm_AdjustGebaeudeCondition` `gm_AddTime` | `he_RunGebRenovieren:27` |
-| 2 | 0 Repairing | tick | `building_found && work_left - step <= 0` | -1 / -2 Ending | The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1. | `work_left -= step`<br>`repaired += step`<br>`message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0` | `gm_AdjustGebaeudeCondition` `gm_FindBuildingOwner` `io_sprintf` `he_MessageBoxQuickjump` | `he_RunGebRenovieren:55` |
+| 1 | 0 Repairing | tick | `building_found && work_left - step > 0` | 0 Repairing | Apply the points, store now in +0x60 and schedule the next call 10 minutes later. | `work_left -= step`<br>`repaired += step` | `gm_time_DeltaTime` `gm_ChangeGebaeudeZustand` `gm_AddTime` | `he_RunGebRenovieren:27` |
+| 2 | 0 Repairing | tick | `building_found && work_left - step <= 0` | -1 / -2 Ending | The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1. | `work_left -= step`<br>`repaired += step`<br>`message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0` | `gm_ChangeGebaeudeZustand` `gm_FindBuildingOwner` `io_sprintf` `he_MessageBoxQuickjump` | `he_RunGebRenovieren:55` |
 | 3 | -1 / -2 Ending | tick |  | Freed | The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free. | `repair_bit = building_found ? 0 : repair_bit` | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` `he_FreeHandlungsEinheit` | `he_RunGebRenovieren:62` |
 | 4 | 0 Repairing | cancel |  | -1 / -2 Ending | The repair is broken off; the condition gained so far stays. Other code writes -1 or -2. |  |  | `he_RunGebRenovieren:13` |
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | `house_is_player` | input | bool | 1 |  | action->house is not 0xffff and the house entity slot has state 6 or 7. Gates the completion message. |
 | `owner_flag` | input | bool | 0 |  | Building owner exists, its byte +2 is 1 and bit 0 of +0x1b4 is set. Selects message 0x60b instead of 0x5f6 (see character-script-flag). |
 | `work_left` | internal | int | 30 |  | f_b0 (+0xb0): remaining repair points. The start value is set by the code that creates the action; 30 is a simulator default. |
-| `repaired` | output | int | 0 |  | Total points passed to gm_AdjustGebaeudeCondition. |
+| `repaired` | output | int | 0 |  | Total points passed to gm_ChangeGebaeudeZustand. |
 | `repair_bit` | output | bool | 1 |  | Mask 4 of building attribute 0x5a. Set by he_AllocGebRenovieren, cleared when the action ends. |
 | `message_id` | output | int | 0 | 0 = none, 1526 = 0x5f6, 1547 = 0x60b | Message id of the completion box. |
 

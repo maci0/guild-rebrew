@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(+0x52, gm_GameTime) < 0."
+      "doc": "gm_VergleicheDatum(+0x52, gm_GameTime) < 0."
     },
     {
       "name": "building_found",

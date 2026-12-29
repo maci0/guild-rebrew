@@ -21,7 +21,7 @@
 
 /* Entity resolution and lookup */
 extern int cm_ResolveSpecialEntityId(char* packet, int value_or_selector);
-extern int gm_ResolveEntityById(void**, void**, void**, int);
+extern int gm_FindById(void**, void**, void**, int);
 extern int gm_LookupEntityRecordById(int);
 /* NOTE (round 183): this declaration is WRONG and is kept deliberately. The original's second
  * parameter is a BYTE: all four reference call sites push it bare with no zero-extend (0x1000cd8d
@@ -47,7 +47,7 @@ extern void gm_RemoveEntityLink(int);
 extern int gm_CheckInventoryCapacity(char*, unsigned int, int);
 extern int gm_GetMsgField(int, int);
 #include "../game/spiel.h"
-extern void* gm_FindRecordById(int);
+extern void* gm_FindObjektById(int);
 
 /* CRT / thread */
 

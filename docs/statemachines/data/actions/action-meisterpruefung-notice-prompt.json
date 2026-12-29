@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, action+0x52) > 0."
+      "doc": "gm_VergleicheDatum(gm_GameTime, action+0x52) > 0."
     },
     {
       "name": "accepted",

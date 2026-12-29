@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0xb0) == 1."
+      "doc": "gm_VergleicheDatum(gm_GameTime, +0xb0) == 1."
     },
     {
       "name": "ticks",
@@ -115,7 +115,7 @@
         "cm_RequestCancelEntityEvent",
         "ch_StartMovement",
         "gm_AddTime",
-        "gm_CompareGameTime",
+        "gm_VergleicheDatum",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The effect has run its time; it ends after one last round, because the pass over the slots runs before the expiry test.",

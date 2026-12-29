@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0x52) > 0."
+      "doc": "gm_VergleicheDatum(gm_GameTime, +0x52) > 0."
     },
     {
       "name": "prompt_active",
@@ -223,7 +223,7 @@
       "event": "tick",
       "guard": "!host_valid",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ff_Objekt",
         "he_ff_Handlung",
         "he_CloseForm",
@@ -317,7 +317,7 @@
       "event": "tick",
       "guard": "expired",
       "calls": [
-        "gm_CompareGameTime",
+        "gm_VergleicheDatum",
         "he_CloseForm"
       ],
       "doc": "Deadline passed: close the popup, action_state++.",

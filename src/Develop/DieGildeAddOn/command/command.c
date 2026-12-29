@@ -653,7 +653,7 @@ extern int nt_Socket;
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
 void cm_RequestSysMessage(char kind, char* data);
 extern void main_PlayGame(int skipBuildingInit);
-int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
+int gm_VergleicheDatum(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -711,7 +711,7 @@ void d3q_RemoveObjectTree(int, int*);
 EVT_SCRIPT_RECORD* evt_OpenScript(int);
 void evt_RunScriptWithCommandline(char*, int, ...);
 void sv_SetBuildingFlags(void* p);
-int gm_GetSeason(char*);
+int gm_time_GetRealSeason(char*);
 void init_SelectBuildingSet(int);
 char d3_EnumObjectsUniverseNoUserData(char*, char*, unsigned int, void (*)(char*));
 void d3_EnumObjectsUniverse(int a, int b, int c, int d, void* out);
@@ -3527,7 +3527,7 @@ void cm_BeginPacketFieldDelta(char* src, int id)
 	command_FrontStore.cm_AttributePacketData.count = 0;
 	memset(command_FrontStore.cm_AttributePacketData.data, 0, sizeof(command_FrontStore.cm_AttributePacketData.data));
 	command_FrontStore.cm_AttributePacketBytes = 0;
-	if (gm_ResolveEntityById(&l1, &l0, &static_ptr, id) != 0) {
+	if (gm_FindById(&l1, &l0, &static_ptr, id) != 0) {
 		cm_AttrDeltaBase = src;
 	}
 }
@@ -4617,7 +4617,7 @@ int cm_RequestUpdateGameTime(pos14_7f4c00* stamp)
 {
 	char buf[0x9c];
 
-	if (gm_CompareGameTime(stamp, (pos14_7f4c00*) CM_GAME_CLOCK) == 0) {
+	if (gm_VergleicheDatum(stamp, (pos14_7f4c00*) CM_GAME_CLOCK) == 0) {
 		return -1;
 	}
 	buf[0] = 0x1e;
@@ -5925,7 +5925,7 @@ int cm_ChkMoveCredits(int cmd, char* result)
 	if (*(int*) (cmd + 0x14) != -1) {
 		field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = field;
-		if (gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field) == 0) {
+		if (gm_FindById((void**) &resolved, &entity_or_node, &ent_c, field) == 0) {
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 				0x22f9,
@@ -5974,7 +5974,7 @@ int cm_ChkMoveCredits(char* x)
 
 	if (*(int*) (x + 0x14) != -1) {
 		*(int*) (x + 0x14) = cm_ResolveSpecialEntityId((char*) x, *(int*) (x + 0x14));
-		if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x14)) == 0) {
+		if (gm_FindById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x14)) == 0) {
 			return 1;
 		}
 		if (e1 != 0) {
@@ -6011,12 +6011,8 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	if (request->source_owner_id != -1) {
 		resolved_owner_id = cm_ResolveSpecialEntityId((char*) request, request->source_owner_id);
 		request->source_owner_id = resolved_owner_id;
-		if (gm_ResolveEntityById(
-				(void**) &source_building,
-				(void**) &owner_object,
-				(void**) &owner_slot,
-				resolved_owner_id
-			) == 0) {
+		if (gm_FindById((void**) &source_building, (void**) &owner_object, (void**) &owner_slot, resolved_owner_id) ==
+			0) {
 			return 1;
 		}
 		if (source_building != 0) {
@@ -6039,12 +6035,8 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	if (request->target_owner_id != -1) {
 		resolved_owner_id = cm_ResolveSpecialEntityId((char*) request, request->target_owner_id);
 		request->target_owner_id = resolved_owner_id;
-		if (gm_ResolveEntityById(
-				(void**) &target_building,
-				(void**) &owner_object,
-				(void**) &owner_slot,
-				resolved_owner_id
-			) == 0) {
+		if (gm_FindById((void**) &target_building, (void**) &owner_object, (void**) &owner_slot, resolved_owner_id) ==
+			0) {
 			return 1;
 		}
 		if (target_building != 0) {
@@ -6100,7 +6092,7 @@ int cm_ValidateAttributeDelta(unsigned char* packet)
 	unsigned int j;
 
 	*(int*) (packet + 0x10) = cm_ResolveSpecialEntityId((char*) packet, *(int*) (packet + 0x10));
-	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), *(int*) (packet + 0x10)) == 0) {
+	if (gm_FindById((void**) (&dyn), (void**) (&exist), (void**) (&stat), *(int*) (packet + 0x10)) == 0) {
 		return 1;
 	}
 	if (dyn != 0) {
@@ -6169,7 +6161,7 @@ int cm_ChkSellObjekt(char* cmd)
 
 	if (*(int*) (cmd + 0x14) != -1) {
 		*(int*) (cmd + 0x14) = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x14));
-		if (!gm_ResolveEntityById((void**) &t_b, (void**) &t_d, (void**) &t_a, *(int*) (cmd + 0x14))) {
+		if (!gm_FindById((void**) &t_b, (void**) &t_d, (void**) &t_a, *(int*) (cmd + 0x14))) {
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 				0x236b,
@@ -6201,7 +6193,7 @@ int cm_ChkSellObjekt(char* cmd)
 	}
 	if (*(int*) (cmd + 0x10) != -1) {
 		*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x10));
-		if (!gm_ResolveEntityById((void**) &t_c, (void**) &t_d, (void**) &t_a, *(int*) (cmd + 0x10))) {
+		if (!gm_FindById((void**) &t_c, (void**) &t_d, (void**) &t_a, *(int*) (cmd + 0x10))) {
 			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 				0x23ab,
@@ -6285,7 +6277,7 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 	int partner_entity_id;
 
 	*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
-	if (!gm_ResolveEntityById(
+	if (!gm_FindById(
 			(void**) &dynamic_record,
 			(void**) &existing_record,
 			(void**) &static_record,
@@ -6378,7 +6370,7 @@ int cm_ChkChangeBits(int cmd, char* result)
 	(void) result;
 	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = field;
-	if (gm_ResolveEntityById(&ent_a, &entity_or_node, &ent_c, field) == 0) {
+	if (gm_FindById(&ent_a, &entity_or_node, &ent_c, field) == 0) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x250d, "cm_ChkChangeBits() Invalid Id", 1);
 		return 1;
 	}
@@ -6411,7 +6403,7 @@ int cm_ChkChangeBits(char* cmd)
 	char* target;
 
 	*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
-	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (cmd + 0x10)) == 0) {
+	if (gm_FindById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (cmd + 0x10)) == 0) {
 		return 1;
 	}
 	target = e1 != 0 ? e1 : (e2 != 0 ? e2 : e3);
@@ -7394,7 +7386,7 @@ int cm_ExFreeEntity(void* e, char* flag)
 
 	id = cm_ResolveSpecialEntityId((char*) e, ((CM_FREE_ENTITY_CMD*) e)->entity_id);
 	((CM_FREE_ENTITY_CMD*) e)->entity_id = id;
-	if (!gm_ResolveEntityById(&e, &existing, &stat, id)) {
+	if (!gm_FindById(&e, &existing, &stat, id)) {
 		return 1;
 	}
 	if (e != 0) {
@@ -7503,7 +7495,7 @@ int cm_ExFree(int cmd, char* result)
 	field = cm_ResolveSpecialEntityId((char*) cmd, (unsigned short) *(unsigned short*) (cmd + 0x10));
 	*(unsigned short*) (cmd + 0x10) = (unsigned short) field;
 	field &= 0xffff;
-	rc = gm_ResolveEntityById(&dyn, &exist, &static_rec, field);
+	rc = gm_FindById(&dyn, &exist, &static_rec, field);
 	if (rc == 0) {
 		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -7622,7 +7614,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
  * reference; changing one moves the linked residue):
  *  - Error sites call err_DoLog(...) and return 1 inline; msvc6
  *    tail-merges them into the reference's shared call tail at 0x1000e00e.
- *  - The dest gm_ResolveEntityById call reuses the source's
+ *  - The dest gm_FindById call reuses the source's
  *    resolved_dynamic out-param, so the dest block re-checks the DEST's
  *    dynamic entity (semantic: the other order fails symbolic proving).
  *  - The source-weight check is ONE expression with both calls in it.
@@ -7714,7 +7706,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	if (*(int*) (cmd + 0x14) != -1) {
 		resolve_result = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = resolve_result;
-		resolve_result = gm_ResolveEntityById(
+		resolve_result = gm_FindById(
 			&source_existing_entity,
 			(void**) &resolved_dynamic,
 			(void**) &source_static_entity,
@@ -7806,7 +7798,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	if (*(int*) (cmd + 0x10) != -1) {
 		resolve_result = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = resolve_result;
-		resolve_result = gm_ResolveEntityById(
+		resolve_result = gm_FindById(
 			(void**) &dest_existing_entity,
 			(void**) &resolved_dynamic,
 			(void**) &source_static_entity,
@@ -8108,7 +8100,7 @@ write_sale_result:
 	if (*(int*) (cmd + 0x14) != -1) {
 		resolve_result = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = resolve_result;
-		if (gm_ResolveEntityById(
+		if (gm_FindById(
 				(void**) &source_existing_entity,
 				(void**) &resolved_dynamic,
 				(void**) &source_static_entity,
@@ -8182,7 +8174,7 @@ write_sale_result:
 	if (*(int*) (cmd + 0x10) != -1) {
 		resolve_result = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = resolve_result;
-		if (gm_ResolveEntityById(
+		if (gm_FindById(
 				(void**) &dest_existing_entity,
 				(void**) &resolved_dynamic,
 				(void**) &source_static_entity,
@@ -8444,7 +8436,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	*(int*) (msg + 0x1a) = gm_NextEntityId;
 	quantity = cm_ResolveSpecialEntityId((char*) msg, *(int*) (msg + 0x10));
 	*(int*) (msg + 0x10) = quantity;
-	quantity = gm_ResolveEntityById((void**) 0, (void**) &lager, (void**) 0, quantity);
+	quantity = gm_FindById((void**) 0, (void**) &lager, (void**) 0, quantity);
 	if (quantity == 0) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2f3b, "cm_ExProdObjekt() Invalid 'lager_id'", 1);
 		return 1;
@@ -8616,7 +8608,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	}
 	quantity = cm_ResolveSpecialEntityId((char*) msg, packet->building_id);
 	packet->building_id = quantity;
-	quantity = gm_ResolveEntityById((void**) 0, (void**) &lager, (void**) 0, quantity);
+	quantity = gm_FindById((void**) 0, (void**) &lager, (void**) 0, quantity);
 	if (quantity == 0) {
 		return 1;
 	}
@@ -8742,7 +8734,7 @@ int cm_ExMoveObjekt(int cmd, char* result)
 
 	object_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 	*(int*) (cmd + 0x14) = object_id;
-	if (gm_ResolveEntityById(&ent_a, (void**) &entity_or_node, &ent_c, object_id) == 0) {
+	if (gm_FindById(&ent_a, (void**) &entity_or_node, &ent_c, object_id) == 0) {
 		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x30a1,
@@ -8764,7 +8756,7 @@ int cm_ExMoveObjekt(int cmd, char* result)
 
 	object_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = object_id;
-	if (gm_ResolveEntityById(&ent_a, (void**) &entity_or_node, &ent_c, object_id) == 0) {
+	if (gm_FindById(&ent_a, (void**) &entity_or_node, &ent_c, object_id) == 0) {
 		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x30bd,
@@ -8842,7 +8834,7 @@ int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
 	int key;
 
 	command->source_owner_id = cm_ResolveSpecialEntityId((char*) command, command->source_owner_id);
-	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->source_owner_id) == 0) {
+	if (gm_FindById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->source_owner_id) == 0) {
 		return 1;
 	}
 	if (dyn != 0) {
@@ -8855,8 +8847,7 @@ int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
 		src = (char**) (stat + 0x178);
 	}
 	command->destination_owner_id = cm_ResolveSpecialEntityId((char*) command, command->destination_owner_id);
-	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->destination_owner_id) ==
-		0) {
+	if (gm_FindById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->destination_owner_id) == 0) {
 		return 1;
 	}
 	if (dyn != 0) {
@@ -8905,7 +8896,7 @@ int cm_ExClearStorageSlot(CM_CLEAR_STORAGE_SLOT_CMD* request, char* result)
 	OBJECT_INSTANCE* stored_object;
 
 	request->entity_id = cm_ResolveSpecialEntityId((char*) request, request->entity_id);
-	if (gm_ResolveEntityById(0, (void**) (&container_object), 0, request->entity_id) == 0) {
+	if (gm_FindById(0, (void**) (&container_object), 0, request->entity_id) == 0) {
 		return 1;
 	}
 	if (container_object->type.s16 != 0x2a && container_object->type.s16 != 0x116) {
@@ -8973,7 +8964,7 @@ int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
 	{
 		char* building_record;
 
-		if (gm_ResolveEntityById(
+		if (gm_FindById(
 				(void**) (&building_record),
 				(void**) (&object_record),
 				(void**) (&entity_slot),
@@ -9037,7 +9028,7 @@ int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
  * Byte-match note: same Finding 7-family allocator fixed-point as the
  * other resolve-with-&cmd handlers; the reference keeps the short*
  * base in esi and folds `mov [esi+0x10],eax`, passing &cmd in the
- * middle of gm_ResolveEntityById(0, &cmd, 0, field); every C shape
+ * middle of gm_FindById(0, &cmd, 0, field); every C shape
  * either CSE-hoists `lea esi,[eax+0x10]` (extra edi push, archived docs/
  * msvc6-allocator.md Finding 42) or reloads the param from its home
  * slot for the store.  The remainder (type checks, query call,
@@ -9052,7 +9043,7 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 
 	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 8));
 	*(int*) (cmd + 8) = field;
-	field = gm_ResolveEntityById(0, (void**) &resolved, 0, field);
+	field = gm_FindById(0, (void**) &resolved, 0, field);
 	if (field == 0) {
 		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -9144,7 +9135,7 @@ int cm_ExChangeAttribute(int cmd, char* result)
 
 	base = cmd;
 	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
-	ok = gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field);
+	ok = gm_FindById((void**) &resolved, &entity_or_node, &ent_c, field);
 	if (ok == 0) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x31f7, "cm_ExChangeAttribute() Invalid Id", 1);
 		return 1;
@@ -9231,7 +9222,7 @@ int cm_ExSetAttribute(int cmd, char* result)
 	base = cmd;
 	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (base + 0x10) = field;
-	ok = gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field);
+	ok = gm_FindById((void**) &resolved, &entity_or_node, &ent_c, field);
 	if (ok == 0) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x32ed, "cm_ExSetAttribute() Invalid Id", 1);
 		return 1;
@@ -9321,7 +9312,7 @@ int cm_ExSetAttribute(char* x, char* out)
 
 	v = cm_ResolveSpecialEntityId((char*) x, *(int*) (x + 0x10));
 	*(int*) (x + 0x10) = v;
-	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), v) == 0) {
+	if (gm_FindById((void**) (&e1), (void**) (&e2), (void**) (&e3), v) == 0) {
 		return 1;
 	}
 	p = e1 != 0 ? e1 : (e2 != 0 ? e2 : e3);
@@ -9410,7 +9401,7 @@ int cm_ExChangeDesire(uchar* cmd, uchar* result)
 
 	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = field;
-	ok = gm_ResolveEntityById(0, 0, (void**) &resolved, field);
+	ok = gm_FindById(0, 0, (void**) &resolved, field);
 	if (ok == 0) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x33af, "cm_ExChangeDesire() Invalid Id", 1);
 		return 1;
@@ -9465,7 +9456,7 @@ int cm_ExChangeDesire(char* x, char* out)
 	unsigned int i;
 
 	*(int*) (x + 0x10) = cm_ResolveSpecialEntityId((char*) x, *(int*) (x + 0x10));
-	if (gm_ResolveEntityById(0, 0, (void**) (&e), *(int*) (x + 0x10)) == 0) {
+	if (gm_FindById(0, 0, (void**) (&e), *(int*) (x + 0x10)) == 0) {
 		return 1;
 	}
 	q = (unsigned char*) x + 0x15;
@@ -9497,7 +9488,7 @@ int cm_ExModifyEntityFieldBits(char* x, char* out)
 	char* p;
 
 	*(int*) (x + 0x10) = cm_ResolveSpecialEntityId(x, *(int*) (x + 0x10));
-	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x10)) == 0) {
+	if (gm_FindById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x10)) == 0) {
 		return 1;
 	}
 	p = e1 != 0 ? e1 : (e2 != 0 ? e2 : e3);
@@ -9547,7 +9538,7 @@ int cm_ExChangeBits(int cmd, char* result)
 	base = cmd;
 	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = field;
-	field = gm_ResolveEntityById((void**) &resolved, &ent_a, &ent_c, field);
+	field = gm_FindById((void**) &resolved, &ent_a, &ent_c, field);
 	if (field == 0) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x340d, "cm_ExChangeBits() Invalid Id", 1);
 		return 1;
@@ -9599,7 +9590,7 @@ int cm_ClientExChangeFloat(char* m, char* out)
 	char* p;
 
 	*(int*) (m + 0x10) = cm_ResolveSpecialEntityId((char*) m, *(int*) (m + 0x10));
-	if (gm_ResolveEntityById(&dyn, &ex, &st, *(int*) (m + 0x10)) == 0) {
+	if (gm_FindById(&dyn, &ex, &st, *(int*) (m + 0x10)) == 0) {
 		return 1;
 	}
 	p = st;
@@ -9861,7 +9852,7 @@ int cm_ExChangeFloat(int cmd, char* result)
 	cmd_base = cmd;
 	object_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = object_id;
-	object_id = gm_ResolveEntityById(&ent_c, &ent_a, (void**) &resolved, object_id);
+	object_id = gm_FindById(&ent_c, &ent_a, (void**) &resolved, object_id);
 	if (object_id == 0) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x347f, "cm_ExChangeFloat() Invalid Id", 1);
 		return 1;
@@ -10201,7 +10192,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 	int slot_index;
 	ENTITY_RECORD_VIEW* slot;
 
-	if (gm_CompareGameTime(
+	if (gm_VergleicheDatum(
 			(pos14_7f4c00*) &(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow),
 			(pos14_7f4c00*) (GAME_TIMESTAMP*) (packet + 0x10)
 		) < 0) {
@@ -10608,7 +10599,7 @@ int cm_ExAddStraftat(char* src, char* out)
 			}
 		}
 		gm_AddNeighborhoodLawEffect(taeter, *(char*) (src + 0x2c), &grid_cell_x, &grid_cell_y);
-		gm_ResolveEntityById((void**) &p, 0, 0, taeter);
+		gm_FindById((void**) &p, 0, 0, taeter);
 		if (p == 0) {
 			cm_CrimeGridCellToWorld(grid_cell_x, grid_cell_y, &area);
 		}
@@ -10909,7 +10900,7 @@ int cm_ExKillObjekt(int cmd, char* status_ptr)
 		*statusOut = '\x02';
 	}
 	result = cmd;
-	gm_ResolveEntityById((void**) &cmd, (void**) &status_ptr, &dynEntity, *(int*) (result + 0x10));
+	gm_FindById((void**) &cmd, (void**) &status_ptr, &dynEntity, *(int*) (result + 0x10));
 	/* Each arm spells out its own gm_RemoveLinkedNodeById call; the compiler tail-merges them onto
 	 * the shared push/call, emitting the target's per-branch `push <nodeId>` followed by `jmp` into
 	 * the merge point. A hand-written goto merge with a shared nodeId local parks the id in esi and
@@ -11279,7 +11270,7 @@ int cm_ExChrWalkToDummy(char* command, char* result)
 		return 1;
 	}
 	if (*(int*) (command + 0x18) != -1) {
-		s = (char*) gm_FindRecordById(*(int*) (command + 0x18));
+		s = (char*) gm_FindObjektById(*(int*) (command + 0x18));
 	}
 	else {
 		r = (char*) gm_SearchTable67(*(int*) (command + 0x14));
@@ -12168,7 +12159,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		if (h != 0) {
 			float f;
 
-			res = gm_GetSeason((char*) &(*(int*) (&gm_ClockTimestampNow)));
+			res = gm_time_GetRealSeason((char*) &(*(int*) (&gm_ClockTimestampNow)));
 			if (res ==
 				1) { /* NOLINT(bugprone-branch-clone): The native comparison chain preserves the measured extent. */
 				(*(unsigned char*) &d3_CurrentSeason) = res;
@@ -12339,7 +12330,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		if (h != 0) {
 			float f;
 
-			res = gm_GetSeason((char*) &(*(int*) (&gm_ClockTimestampNow)));
+			res = gm_time_GetRealSeason((char*) &(*(int*) (&gm_ClockTimestampNow)));
 			/* NOLINTNEXTLINE(bugprone-branch-clone): the native code has these equal branches */
 			if (res == 1) {
 				d3_CurrentSeason = res;
@@ -13292,7 +13283,7 @@ int cm_ExAllocCharacter(int cmd, char* result)
 		return 1;
 	}
 	if (*(int*) (cmd + 0x1b) != -1) {
-		gm_FindRecordById(*(int*) (cmd + 0x1b));
+		gm_FindObjektById(*(int*) (cmd + 0x1b));
 	}
 	idx = entity * 0x21c;
 	((unsigned int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x16c))[entity * 0x87] = 0;
@@ -13353,7 +13344,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 	if (id == 0xffff) {
 		return 1;
 	}
-	if (*(int*) (request + 0x1b) != -1 && (r = (OBJECT_INSTANCE*) gm_FindRecordById(*(int*) (request + 0x1b))) != 0) {
+	if (*(int*) (request + 0x1b) != -1 && (r = (OBJECT_INSTANCE*) gm_FindObjektById(*(int*) (request + 0x1b))) != 0) {
 		sim_CreateCharacter(
 			(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_id),
 			e->entity_id.s32,
@@ -13400,7 +13391,7 @@ int cm_ExKillTransporter(int cmd, char* result)
 {
 	void* record;
 
-	record = gm_FindRecordById(*(int*) (cmd + 0x10));
+	record = gm_FindObjektById(*(int*) (cmd + 0x10));
 	if (record == (void*) 0x0) {
 		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -13431,7 +13422,7 @@ int cm_ExKillTransporter(char* input, char* response)
 {
 	char* p;
 
-	p = gm_FindRecordById(*(int*) (input + 0x10));
+	p = gm_FindObjektById(*(int*) (input + 0x10));
 	if (p == 0) {
 		return 1;
 	}
@@ -15261,7 +15252,7 @@ int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* u
 		response[1] = 0;
 		*(int*) (response + 6) = 0;
 	}
-	object_record = gm_FindRecordById(*(int*) (command + 0x10));
+	object_record = gm_FindObjektById(*(int*) (command + 0x10));
 	if (object_record == 0) {
 		return -1;
 	}
@@ -15301,7 +15292,7 @@ int cm_ExClearObjektResources(char* packet, char* reply)
 		reply[1] = 0;
 		*(int*) (reply + 6) = 0;
 	}
-	record = gm_FindRecordById(*(int*) (packet + 0x10));
+	record = gm_FindObjektById(*(int*) (packet + 0x10));
 	node = (OBJECT_INSTANCE*) record;
 	if (node == 0) {
 		return -1;

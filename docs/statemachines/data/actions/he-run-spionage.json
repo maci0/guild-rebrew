@@ -358,10 +358,10 @@
       "event": "step",
       "guard": "time_up",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_AddTime",
         "gm_IsEntityAtBuilding",
-        "gm_CompareGameTime",
+        "gm_VergleicheDatum",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "cm_SendSetHE"
@@ -374,10 +374,10 @@
       "to": "s1",
       "event": "step",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_AddTime",
         "gm_IsEntityAtBuilding",
-        "gm_CompareGameTime",
+        "gm_VergleicheDatum",
         "cm_SendSetHE"
       ],
       "doc": "Time left: pick the next building, due 5 minutes after the previous due time.",

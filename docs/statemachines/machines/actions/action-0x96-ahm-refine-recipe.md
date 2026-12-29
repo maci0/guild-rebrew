@@ -63,8 +63,8 @@ stateDiagram-v2
 | 7 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmRefineRecipe:21` |
 | 8 | 1 Work done | tick | `lab_busy` | 1 Work done | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmRefineRecipe:21` |
 | 9 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_ff_Objekt` `he_NotifyDomizil03` `ahm_RequestSetMatchingSlotValue` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAhmRefineRecipe:36` |
-| 10 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmRefineRecipe:47` |
-| 11 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmRefineRecipe:42` |
+| 10 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_time_DeltaTime` `gm_AddTime` | `he_RunAhmRefineRecipe:47` |
+| 11 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_time_DeltaTime` `gm_AddTime` | `he_RunAhmRefineRecipe:42` |
 
 ## Events
 

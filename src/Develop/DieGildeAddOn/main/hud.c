@@ -284,7 +284,7 @@ extern int ch_SelectedCharacter;
 extern char cm_SaveRequestTitle[];
 extern int gm_AllEntitiesControllable;
 extern char* gm_CityEntity;
-extern int gm_GetSeason(int*);
+extern int gm_time_GetRealSeason(int*);
 extern char gm_InWorldHud;
 extern void* gm_fn_Objekt(void);
 extern void* gm_ff_Objekt(int, ...);
@@ -2876,9 +2876,9 @@ void shp_SetClipping(int, int, int, int);
 int d2_DrawSprite(int, int, int, int);
 /* removed dup: void d2_UpdateBuildingGroundplan(int); */
 /* removed conflicting: char* d2_SelectFont(int); */
-void gm_PackGameTime(int*, char*);
+void gm_time_Real2Pseudo(int*, char*);
 int main_GetLanguage(void);
-int gm_GetSeasonFromDate(char*);
+int gm_time_GetSeason(char*);
 void d2_DrawDefaultFontText(int, int, int, char*, int);
 void* d2_GetResourceData(int);
 /* removed dup: int d2_DrawSpriteFromSet(int, int, int, void*, int); */
@@ -3147,12 +3147,12 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 
 		d2_UpdateBuildingGroundplan(groundplanId);
 		d2_SelectFont(0x55);
-		gm_PackGameTime((int*) &gm_ClockTimestampNow, date);
+		gm_time_Real2Pseudo((int*) &gm_ClockTimestampNow, date);
 		if (main_GetLanguage() == 2) {
 			sprintf(
 				text,
 				"%s A.D.%i",
-				txt_TextTable.txt_TextEntries[0x4c + gm_GetSeasonFromDate(date)],
+				txt_TextTable.txt_TextEntries[0x4c + gm_time_GetSeason(date)],
 				*(short*) (date + 2)
 			);
 			d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x181, 0x17, d2_ScreenSurface, text, 0);
@@ -3161,7 +3161,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			sprintf(
 				text,
 				"%s A.D.%i",
-				txt_TextTable.txt_TextEntries[0x4c + gm_GetSeasonFromDate(date)],
+				txt_TextTable.txt_TextEntries[0x4c + gm_time_GetSeason(date)],
 				*(short*) (date + 2)
 			);
 			d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x195, 0x17, d2_ScreenSurface, text, 0);
@@ -3628,7 +3628,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		else {
 			contextIdx = init_GetGebaeudeUniverse((unsigned char*) activeRec);
 		}
-		cls = gm_GetSeason((int*) &gm_ClockTimestampNow);
+		cls = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 		tick = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) & 0xffff;
 		if ((((float) (int) tick < gm_BuildingCloseHours[cls] && gm_BuildingOpenHours[cls] <= (float) (int) tick) ||
 			 rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d) &&
@@ -4405,7 +4405,7 @@ void d2_RestoreHudAfterDialog(void)
 }
 
 /* --- gm_QuerySeason.c --- */
-int gm_GetSeason(int* clock);
+int gm_time_GetRealSeason(int* clock);
 
 /* ADDRESS: GOLDTL 0x0052a310 */
 /* ADDRESS: GOLD 0x005254c0 */
@@ -4413,7 +4413,7 @@ int gm_GetSeason(int* clock);
 /* ADDRESS: GOLDDETL 0x00513520 */
 int gm_QuerySeason(int* clock)
 {
-	return gm_GetSeason(clock);
+	return gm_time_GetRealSeason(clock);
 }
 
 /* --- d3_ApplyLightingVectorsToObject.c --- */
@@ -4498,7 +4498,7 @@ typedef struct {
 	char pad30[D3_CONTEXT_SLOT_SIZE - 0x30];
 } D3_CONTEXT_SLOT;
 
-void gm_PackGameTime(int*, char*);
+void gm_time_Real2Pseudo(int*, char*);
 /* removed conflicting: unsigned short gm_RandomMod(int); */
 int rand(void);
 /* removed conflicting: float gm_RandomFloat01(void); */
@@ -4567,7 +4567,7 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	int player;
 	Col col;
 
-	gm_PackGameTime(now, buf);
+	gm_time_Real2Pseudo(now, buf);
 	mode = gm_QuerySeason(now);
 	hud_State.gm_TownWeatherChance = ((int*) (gm_TownBaseBlock.gm_TownTable + 0x108))[gm_ActiveTownIndex * 189 + mode];
 	(*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4)).snow_probability =
@@ -4819,7 +4819,7 @@ const int gm_DaylightScheduleTable[4][6] = {
 	{480, 600, 690, 960, 1020, 1140}
 };
 
-/* removed dup: int gm_GetSeason(int); */
+/* removed dup: int gm_time_GetRealSeason(int); */
 
 /* ADDRESS: GOLDDETL 0x00513aa0 */
 /* ADDRESS: GOLDDE 0x00525a00 */
@@ -4828,7 +4828,7 @@ void gm_UpdateDaylightSchedule(int date)
 	int season;
 	int i;
 
-	season = gm_GetSeason((int*) date);
+	season = gm_time_GetRealSeason((int*) date);
 	for (i = 0; i < 6; i++) {
 		gm_DaylightPhaseSchedule[i].h = gm_DaylightScheduleTable[season][i] / 60;
 		gm_DaylightPhaseSchedule[i].m = gm_DaylightScheduleTable[season][i] - gm_DaylightPhaseSchedule[i].h * 60;
@@ -6756,7 +6756,7 @@ typedef struct {
 	unsigned char pad[0x24c];
 } H63_BUILDING_PROTOTYPE;
 
-int gm_GetSeason(int*);
+int gm_time_GetRealSeason(int*);
 /* removed conflicting char d3_SelectSceneContext(int, int); */
 /* removed conflicting: char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName); */
 /* removed conflicting: void* evt_LoadGfxScript(char*); */
@@ -6779,7 +6779,7 @@ void gm_UpdateBuildingSmokeEffect(unsigned char* b)
 	float ft;
 	float v[4];
 
-	season = gm_GetSeason((int*) &gm_ClockTimestampNow);
+	season = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	if (((H63_BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*b].category == 7 || *(int*) (b + 0x61) == 0) {
 		return;
 	}
@@ -7512,7 +7512,7 @@ typedef D2_CONTROL_GOLD D2_CONTROL_TL;
 int io_Text(char*, ...);
 void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
 /* removed conflicting: char* he_ff_Handlung(int a, int b, int c, int d, int e); */
-int gm_GetElapsedMinutes(void* a, void* b);
+int gm_time_DeltaTime(void* a, void* b);
 void gm_AddTime(void* p, int a, int b, int c);
 /* removed conflicting: int d2_AddElementToWindow(short x, short y, int kind, int owner); */
 int d2_ClearWindowChildren(int win, int keep);
@@ -7582,8 +7582,8 @@ void sv_UpdateInfoForm(void)
 			if (e == 0) {
 				return;
 			}
-			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0xb8);
-			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+			elapsed = (float) gm_time_DeltaTime(e + 0x44, e + 0xb8);
+			ratio = (float) gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 			((D2_CONTROL_TL*) (d2_GuiElementTable))[*buildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
@@ -7620,8 +7620,8 @@ void sv_UpdateInfoForm(void)
 			if (e == 0) {
 				return;
 			}
-			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0x52);
-			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+			elapsed = (float) gm_time_DeltaTime(e + 0x44, e + 0x52);
+			ratio = (float) gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 			((D2_CONTROL_TL*) (d2_GuiElementTable))[*buildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
@@ -7639,8 +7639,8 @@ void sv_UpdateInfoForm(void)
 			if (e == 0) {
 				return;
 			}
-			elapsed = (float) gm_GetElapsedMinutes(e + 0x44, e + 0x52);
-			ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+			elapsed = (float) gm_time_DeltaTime(e + 0x44, e + 0x52);
+			ratio = (float) gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 			((D2_CONTROL_TL*) (d2_GuiElementTable))[*buildingIconId].SELECTION_PROGRESS.real = ratio;
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
@@ -7695,15 +7695,15 @@ void sv_UpdateInfoForm(void)
 				c = *p;
 				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 				if (c == 0x8f) {
-					elapsed = (float) gm_GetElapsedMinutes(p + 0x44, p + 0xb8);
+					elapsed = (float) gm_time_DeltaTime(p + 0x44, p + 0xb8);
 					if (elapsed != 0.0f) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+						ratio = (float) gm_time_DeltaTime(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 					}
 				}
 				else if (c == 0x16) {
-					elapsed = (float) gm_GetElapsedMinutes(p + 0x44, p + 0xb8);
+					elapsed = (float) gm_time_DeltaTime(p + 0x44, p + 0xb8);
 					if (elapsed != 0.0f) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+						ratio = (float) gm_time_DeltaTime(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 					}
 				}
 				else if (c == 0x40) {
@@ -7711,26 +7711,26 @@ void sv_UpdateInfoForm(void)
 						ratio = 0.01f;
 					}
 					else if (*(int*) (p + 0x70) == 2) {
-						elapsed = (float) gm_GetElapsedMinutes(p + 0x44, p + 0x52);
+						elapsed = (float) gm_time_DeltaTime(p + 0x44, p + 0x52);
 						if (elapsed != 0.0f) {
-							ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+							ratio = (float) gm_time_DeltaTime(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 						}
 					}
 				}
 				else if (c == 0x61) {
 					pos = *(pos14_7f4c00*) (p + 0xc4);
 					gm_AddTime(&pos, 8, 0, 0);
-					elapsed = (float) gm_GetElapsedMinutes(p + 0xc4, &pos);
+					elapsed = (float) gm_time_DeltaTime(p + 0xc4, &pos);
 					if (elapsed != 0.0f) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0xc4, (char*) &gm_ClockTimestampNow) / elapsed;
+						ratio = (float) gm_time_DeltaTime(p + 0xc4, (char*) &gm_ClockTimestampNow) / elapsed;
 					}
 				}
 				else if (c == 0x43) {
 					pos = *(pos14_7f4c00*) (p + 0x44);
 					gm_AddTime(&pos, 0x18, 0, 0);
-					elapsed = (float) gm_GetElapsedMinutes(p + 0x44, &pos);
+					elapsed = (float) gm_time_DeltaTime(p + 0x44, &pos);
 					if (elapsed != 0.0f) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+						ratio = (float) gm_time_DeltaTime(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 					}
 				}
 				else if (c == 0x62) {
@@ -7740,9 +7740,9 @@ void sv_UpdateInfoForm(void)
 					else if (*(int*) (p + 0x70) == 4) {
 						pos = *(pos14_7f4c00*) (p + 0x44);
 						gm_AddTime(&pos, 0x60, 0, 0);
-						elapsed = (float) gm_GetElapsedMinutes(p + 0x44, &pos);
+						elapsed = (float) gm_time_DeltaTime(p + 0x44, &pos);
 						if (elapsed != 0.0f) {
-							ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+							ratio = (float) gm_time_DeltaTime(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 						}
 					}
 				}
@@ -7753,9 +7753,9 @@ void sv_UpdateInfoForm(void)
 					else {
 						pos = *(pos14_7f4c00*) (p + 0x44);
 						gm_AddTime(&pos, 0x18, 0, 0);
-						elapsed = (float) gm_GetElapsedMinutes(p + 0x44, &pos);
+						elapsed = (float) gm_time_DeltaTime(p + 0x44, &pos);
 						if (elapsed != 0.0f) {
-							ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+							ratio = (float) gm_time_DeltaTime(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 						}
 					}
 				}
@@ -7764,16 +7764,16 @@ void sv_UpdateInfoForm(void)
 						ratio = 0.01f;
 					}
 					else if (*(int*) (p + 0x70) == 1) {
-						elapsed = (float) gm_GetElapsedMinutes(p + 0x44, p + 0xcc);
+						elapsed = (float) gm_time_DeltaTime(p + 0x44, p + 0xcc);
 						if (elapsed != 0.0f) {
-							ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+							ratio = (float) gm_time_DeltaTime(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 						}
 					}
 				}
 				else if (c == 0x6c) {
-					elapsed = (float) gm_GetElapsedMinutes(p + 0x44, p + 0xb4);
+					elapsed = (float) gm_time_DeltaTime(p + 0x44, p + 0xb4);
 					if (elapsed != 0.0f) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
+						ratio = (float) gm_time_DeltaTime(p + 0x44, (char*) &gm_ClockTimestampNow) / elapsed;
 					}
 				}
 				((D2_CONTROL_TL*) (d2_GuiElementTable))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.real = ratio;
@@ -8800,7 +8800,7 @@ typedef struct {
 	char pad18[8];
 } Job;
 
-int gm_GetSeason(int* stamp);
+int gm_time_GetRealSeason(int* stamp);
 
 /* ADDRESS: GOLDDETL 0x005194a0 */
 /* ADDRESS: GOLDDE 0x0052b3c0 */
@@ -8810,7 +8810,7 @@ int he_FindActionMetaName(char* ent, int owner, char* out)
 	int i;
 	float t;
 
-	hour = gm_GetSeason(&(*(int*) &gm_ClockTimestampNow));
+	hour = gm_time_GetRealSeason(&(*(int*) &gm_ClockTimestampNow));
 	for (i = 0; ((Job*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].kind != 0; i++) {
 		if (((Job*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].kind == *(unsigned char*) (ent + 0x180)) {
 			if ((*(unsigned int*) (ent + 0x1cc) & 0x1000000) != 0) {
@@ -8864,7 +8864,7 @@ typedef struct JobProto {
 
 /* removed conflicting: extern int vfs_RootDir; */
 
-int gm_GetSeason(int*);
+int gm_time_GetRealSeason(int*);
 /* removed conflicting: int cm_GetCommandStatus(unsigned int); */
 /* removed conflicting: int evt_FindScriptById(int); */
 /* removed conflicting: void evt_RequestScriptExit(void*); */
@@ -8921,7 +8921,7 @@ void sv_HandleScripts(unsigned char* building)
 		}
 		d3_LastSceneScriptTick = gm_GameTicks;
 	}
-	hour = gm_GetSeason((int*) &gm_ClockTimestampNow);
+	hour = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	i = 0;
 	do {
 		ent = hud_State.ch_ContextCharacters[i];

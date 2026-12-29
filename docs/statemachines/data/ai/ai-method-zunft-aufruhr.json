@@ -70,7 +70,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById returns a record."
+      "doc": "gm_FindById returns a record."
     },
     {
       "name": "members",
@@ -338,7 +338,7 @@
       "to": "rejected",
       "guard": "!target_resolved",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "returns": "0",
       "src": "am_PssblZunftAufruhr:30",
@@ -348,7 +348,7 @@
       "from": "c-resolve",
       "to": "c-members",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "src": "am_PssblZunftAufruhr:30",
       "doc": "The target exists. The actor checks that someone belongs to it."

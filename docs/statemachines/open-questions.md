@@ -726,7 +726,7 @@ instruction, and edition differences.
 ### [Markt supervisor (market stock and price tick)](machines/actions/action-markt-supervisor.md)
 
 - he_RunMarktSupervisor has 3459 bytes in all three editions. Gates, state tests and state writes were read from GOLDTL 0x00568060.
-- he_StartMarktSupervisor does not write action_state; he_AllocHandlungsEinheit:14 (RELOC, GOLDTL 0x00545fe0) sets it to 0 before calling the create handler, so the record starts at 0. The create handler sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60. The only creator is he_MarktSupervisor (GOLDTL 0x00549130), which frees an existing kind 0x3b record and requests a new one with flags 1 and the local player's entity as owner.
+- he_StartMarktSupervisor does not write action_state; he_AllocHandlungsEinheit:14 (RELOC, GOLDTL 0x00545fe0) sets it to 0 before calling the create handler, so the record starts at 0. The create handler sets the due time through gm_SetTime(t, 5, 0, 0) plus one hour and copies it to +0x60. The only creator is he_MarktSupervisor (GOLDTL 0x00549130), which frees an existing kind 0x3b record and requests a new one with flags 1 and the local player's entity as owner.
 - The negative state comes from he_CancelInvalidBuildingAction (RELOC, GOLDTL 0x00546be0), which runs before every dispatch: it writes -2 when the owner slot no longer holds the owning entity (the local player who created the record) or that entity has type 0xf. Kind 0x3b is not in its list for a dead owner. he_RunMarktSupervisor then binds the record to the city entity. No writer of -1 for kind 0x3b was found: only he_MarktSupervisor searches for this kind.
 
 ### [Markt supervisor: phases of one market pass](machines/actions/action-markt-supervisor-pass.md)
@@ -767,7 +767,7 @@ instruction, and edition differences.
 
 ### [Mission check action (0x4c)](machines/actions/action-mission-check.md)
 
-- job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when mis_CreateMission:11/35 creates a job, when mis_Invalidate (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by mis_MissionCompleteSingleplayer:21 (single player mission end, through mis_MissionComplete) or by gm_ClearMissionJobs and gm_ClearMissionTable. gs_fio_LoadMissions restores it from a save game.
+- job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when mis_CreateMission:10/35 creates a job, when mis_Invalidate (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by mis_MissionCompleteSingleplayer:21 (single player mission end, through mis_MissionComplete) or by gm_ClearMissionJobs and gm_ClearMissionTable. gs_fio_LoadMissions restores it from a save game.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - GOLD 0x0056d0e0 and GOLDDETL 0x0055b440 have the same size (524 bytes).
 
@@ -803,7 +803,7 @@ instruction, and edition differences.
 ### [Objekt Reparatur (object repair) action](machines/actions/action-objekt-reparatur.md)
 
 - he_AllocReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).
-- State 1 does not check the result of gm_ResolveEntityById.
+- State 1 does not check the result of gm_FindById.
 - The start handler lives in he_AllocReparatur and is registered for kind 0x10 in he_Open2.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - he_RunReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each.
@@ -1012,7 +1012,7 @@ instruction, and edition differences.
 ### [Special offices daily cycle (Amt = office)](machines/actions/he-run-special-offices.md)
 
 - The handler has no cancel case and never frees the record.
-- sim_SetSyncParams(t, hour, minute, second) (EXACT, GOLDTL 0x00500c50) writes the hour word +4, the minute +6 and the second +0xa of the timestamp and keeps the day. The daily cycle is therefore 10:00 retire, 12:00 historical holders, 14:00 nominate, 22:00 vacate, 06:05 next day assign, 10:00 retire. The create handler he_InitSpecialOffices (RELOC, GOLDTL 0x0057ba50) is not covered by a transition: unless flag 4 is set, a record created while the hour is above 10 (11:00 or later) gets the due time 10:00:00 of the next day and action_state 0; one created before 11:00 keeps the request time.
+- gm_SetTime(t, hour, minute, second) (EXACT, GOLDTL 0x00500c50) writes the hour word +4, the minute +6 and the second +0xa of the timestamp and keeps the day. The daily cycle is therefore 10:00 retire, 12:00 historical holders, 14:00 nominate, 22:00 vacate, 06:05 next day assign, 10:00 retire. The create handler he_InitSpecialOffices (RELOC, GOLDTL 0x0057ba50) is not covered by a transition: unless flag 4 is set, a record created while the hour is above 10 (11:00 or later) gets the due time 10:00:00 of the next day and action_state 0; one created before 11:00 keeps the request time.
 
 ### [Spende (donation) request, kind 0x54 (HE_EVT_SPENDE)](machines/actions/action-meisterpruefung-prompt.md)
 
@@ -1102,7 +1102,7 @@ instruction, and edition differences.
 
 - he_RunRouteSupervisor lives in he_ProcessTradeCartRoute: GOLD 0x005684c0, GOLDDE 0x00568220, GOLDTL 0x00570870 and GOLDDETL 0x00556830. he_StartTradeCartRoutes: GOLD 0x005681a0, GOLDDE 0x00567f00, GOLDTL 0x00570550 and GOLDDETL 0x00556510.
 - States below -2 and above 0 are ignored: the handler returns without freeing or sweeping.
-- The create handler (he_StartTradeCartRoutes, RELOC) copies gm_GameTime to the due time at +0x52, then stores 6 in the hour word at +0x56 and 0 in the minute field at +0x58 (layout from gm_CompareGameTime, EXACT, GOLDTL 0x00500cb0: day +0, hour +4, minute +6, second +0xa). The first due time is today at 06:00 with the current seconds, so a supervisor created after 06:00 is already due on the next tick and one created earlier waits until 06:00.
+- The create handler (he_StartTradeCartRoutes, RELOC) copies gm_GameTime to the due time at +0x52, then stores 6 in the hour word at +0x56 and 0 in the minute field at +0x58 (layout from gm_VergleicheDatum, EXACT, GOLDTL 0x00500cb0: day +0, hour +4, minute +6, second +0xa). The first due time is today at 06:00 with the current seconds, so a supervisor created after 06:00 is already due on the next tick and one created earlier waits until 06:00.
 
 ### [Trainieren (skill training) job](machines/actions/he-run-trainieren-skill.md)
 
@@ -1324,7 +1324,7 @@ instruction, and edition differences.
 - Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors at 0x00664178, 0x00664158 and 0x006628bc, where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25, are 0.66, -0.5 and 0.25 in the GOLDTL image. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.
 - The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.
 - For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.
-- am_ExecWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_BuyBuilding.
+- am_ExecWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_GebaeudeKaufen.
 
 ### [AI method 0x11 Wohnsitz bauen](machines/ai/ai-method-wohnsitz-bauen.md)
 
@@ -1332,7 +1332,7 @@ instruction, and edition differences.
 - am_ExecWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.
 - When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.
 - The upgrade branch prices the actor's own decision with gm_CalcBuildingCost, a requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.
-- House types in A_Geb.dat (lpGebaeudePROT, 0x24d bytes per type, read by gm_InitGameData:45) with name text id*14+0x48e from Text_D_Gebaeude.res: 4 Haus "House" (0x4c6), 5 Buergerhaus "Townhouse" (0x4d4), 6 Villa "Villa" (0x4e2), 7 Palazzo "Palace" (0x4f0). The level byte at prototype +0x247 is 1, 2, 3 and 4 for these types.
+- House types in A_Geb.dat (lpGebaeudePROT, 0x24d bytes per type, read by gm_Open:45) with name text id*14+0x48e from Text_D_Gebaeude.res: 4 Haus "House" (0x4c6), 5 Buergerhaus "Townhouse" (0x4d4), 6 Villa "Villa" (0x4e2), 7 Palazzo "Palace" (0x4f0). The level byte at prototype +0x247 is 1, 2, 3 and 4 for these types.
 
 ### [AI method 0x12 Wohnsitz upgraden (Credits)](machines/ai/ai-method-wohnsitz-upgraden.md)
 
@@ -1974,7 +1974,7 @@ instruction, and edition differences.
 
 ### [Run: handle a family grave](machines/ai/ai-run-handle-grave.md)
 
-- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (gv_RentGravePlot:42) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_PackGameTime:3) plus that term in plot field +0xa. gv_UpdateGraveyardPlots:117 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave:58 passes the same 10.
+- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (gv_RentGravePlot:42) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_time_Real2Pseudo:3) plus that term in plot field +0xa. gv_UpdateGraveyardPlots:117 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave:58 passes the same 10.
 
 ### [Run: Kanonenturm (fire cannon tower)](machines/ai/ai-run-cannon-tower.md)
 
@@ -2125,7 +2125,7 @@ instruction, and edition differences.
 
 ### [Dialog text directives (io_Text)](machines/app/app-io-append-text-directives.md)
 
-- The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51aea4, targets at 0x51ae3c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source. For every jump target the named calls of the native handler were compared in order with the C case and agree: C d2_ClearWindowChildren; S and s io_GetCase, io_GetDigitString and main_GetLanguage; T d2_FormatCurrencyString; w io_GetCase; i itoa, sprintf and err_Inform; I and a two sprintf each; f itoa and sprintf; W strncat and d2_SetForm; N io_SpielerName; r err_Inform and gm_RandomMod; D gm_PackGameTime, gm_GetSeasonFromDate and sprintf; G io_GetCase, sprintf and main_GetLanguage. Constants and branches inside a handler were not compared.
+- The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51aea4, targets at 0x51ae3c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source. For every jump target the named calls of the native handler were compared in order with the C case and agree: C d2_ClearWindowChildren; S and s io_GetCase, io_GetDigitString and main_GetLanguage; T d2_FormatCurrencyString; w io_GetCase; i itoa, sprintf and err_Inform; I and a two sprintf each; f itoa and sprintf; W strncat and d2_SetForm; N io_SpielerName; r err_Inform and gm_RandomMod; D gm_time_Real2Pseudo, gm_time_GetSeason and sprintf; G io_GetCase, sprintf and main_GetLanguage. Constants and branches inside a handler were not compared.
 - Returns -1 when no text engine is loaded (0x1052de0), when the window has no text buffer, or when the text entry is missing or too long.
 - The C handler for C also clears the window's parameter list and child controls.
 - After the loop the expanded text is appended to the window text and the window is marked for redraw (value 2 at +0x10161b8). Only when a parameter directive (l, t, m or an i icon code) was seen is the window drawn: d2_RenderAndPresentFrame with an X directive, else d2_RenderFormToTextures when the form's +0x198 is set, else d2_DrawWindow. Without such a directive only X causes a redraw (d2_RenderAndPresentFrame). Checked in native code at 0x0051ad5d to 0x0051ae33.
@@ -2332,7 +2332,7 @@ instruction, and edition differences.
 
 ### [Text formatting directives (io_sprintf)](machines/app/app-io-format-text-directives.md)
 
-- The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51c7e4, targets at 0x51c78c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source. For every jump target the named calls of the native handler were compared in order with the C case and agree: S and s and G io_GetCase, sprintf, io_GetDigitString and main_GetLanguage; i three sprintf; I itoa and sprintf (the two sprintf(num, "%i") calls of the C share one call at 0x0051b81a); T d2_FormatCurrencyString; w io_GetCase; f itoa and sprintf; a two sprintf; N io_SpielerName; D gm_PackGameTime, gm_GetSeasonFromDate and sprintf; r err_Inform and gm_RandomMod; C, F, v and the article letters call only library string functions. Constants and branches inside a handler were not compared.
+- The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51c7e4, targets at 0x51c78c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source. For every jump target the named calls of the native handler were compared in order with the C case and agree: S and s and G io_GetCase, sprintf, io_GetDigitString and main_GetLanguage; i three sprintf; I itoa and sprintf (the two sprintf(num, "%i") calls of the C share one call at 0x0051b81a); T d2_FormatCurrencyString; w io_GetCase; f itoa and sprintf; a two sprintf; N io_SpielerName; D gm_time_Real2Pseudo, gm_time_GetSeason and sprintf; r err_Inform and gm_RandomMod; C, F, v and the article letters call only library string functions. Constants and branches inside a handler were not compared.
 - The function does nothing when hst_CommandlineErrorFlag is 0, when the text entry is missing or longer than 0x17c0 characters. Several handlers return early when the result would exceed 0x17cb characters.
 - The article handling is detailed in app-io-format-text-article.
 - The same function exists at GoldDETL 0x505970 and Gold 0x517700 with the same size (6455 bytes).
@@ -4587,19 +4587,19 @@ instruction, and edition differences.
 
 - The clients use gm_AddTime with two while loops (gm_AddTime:12-19). SERVER divides once and loops over the carry (sim_AdvanceGameClock:55-68), SERVERDE uses a loop for the carry and one division for the borrow (sim_AdvanceGameClock:37-46). All three give the same result.
 - Seconds and minutes are assumed non-negative by the code: the C remainder of a negative sum stays negative.
-- spiel.c compiles gm_GetSeason and gm_PackGameTime for all targets, but only the clients have rows for them, all EXACT. gm_GetSeason (year % 4): GOLD 0x004fe350, GOLDDE 0x004fe350, GOLDTL 0x00500e20 and GOLDDETL 0x004ec530. gm_PackGameTime (year + 0x578 with month season * 3 + 1): GOLD 0x004fe2c0, GOLDDE 0x004fe2c0, GOLDTL 0x00500d60 and GOLDDETL 0x004ec4a0.
+- spiel.c compiles gm_time_GetRealSeason and gm_time_Real2Pseudo for all targets, but only the clients have rows for them, all EXACT. gm_time_GetRealSeason (year % 4): GOLD 0x004fe350, GOLDDE 0x004fe350, GOLDTL 0x00500e20 and GOLDDETL 0x004ec530. gm_time_Real2Pseudo (year + 0x578 with month season * 3 + 1): GOLD 0x004fe2c0, GOLDDE 0x004fe2c0, GOLDTL 0x00500d60 and GOLDDETL 0x004ec4a0.
 - gm_DaytimeMinutesBetween (gm_DaytimeMinutesBetween:1) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
 - Buildings of prototype 4 to 7 store a copy of the clock block when they are created (gm_AllocGebaeude:427).
 
 ### [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md)
 
-- Only the servers have rows for gm_Open (SERVER 0x10015950 and SERVERDE 0x100142f0).
+- The server definitions of gm_Open have bindings at SERVER 0x10015950 and SERVERDE 0x100142f0. The client definition has four separate bindings.
 - Pure lookup switches in spiel.c that hold no state and are not modelled: gm_GetBuildingTypeCategory (gm_GetBuildingTypeCategory:3), gm_EntityClassCheck (4207), gm_GetGuildBuildingKind (4317), gm_GetStatBuildingKind (4358), gm_GetRangeBuildingKind (4400), gm_GetRangeStatId (4492), gm_GetKindStatRange (4559), gm_MapEntityStatRange (4627), gm_MapItemPairRange (4747), gm_GetBuildingLevel (6507), gm_GetTypeGuild (7729). gm_GetGuildHall (7697) maps a guild number to a building filter search by prototype category.
-- fail_step 2 (building instance table allocation failed) cannot return -2: gm_Open runs memset(g_entity_ptr, 0, 0xa900) before the null test (gm_Open:59-63, SERVER EXACT), so a failed allocation writes through a null pointer. The -2 value in the partial transition is only the code value; this out-of-memory path faults.
+- fail_step 2 (building instance table allocation failed) cannot return -2: gm_Open runs memset(g_entity_ptr, 0, 0xa900) before the null test (SERVER.gm_Open:59-63, SERVER EXACT), so a failed allocation writes through a null pointer. The -2 value in the partial transition is only the code value; this out-of-memory path faults.
 
 ### [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md)
 
-- gm_FreeGebaeude has one body for the servers and one for the clients, where gm_ResetAllEntities calls it (GoldTL 0x005012c1). The client body also drops the building from the production overview (hp_RemoveProdEntry) when the owner slot has state 6.
+- gm_FreeGebaeude has one body for the servers and one for the clients, where gm_KillAllGebaeude calls it (GoldTL 0x005012c1). The client body also drops the building from the production overview (hp_RemoveProdEntry) when the owner slot has state 6.
 - gm_ChangePlayerIdentityImpl hands every residence of the old character to the town entity through gm_AssignBuildingOwner (gm_ChangePlayerIdentityImpl:39).
 - gm_AllocGebaeude was read from Gold 0x00501580. GoldTL 0x005043d0 (gm_AllocGebaeude) has the same 519 instructions with every operand equal after a consistent one to one address mapping (for example the jump table 0x00501ad8 is 0x00504928), and GoldDETL 0x004ef750 differs from Gold only by two alignment nops after the function (0x00501b4e).
 - Type specific init, Gold jump table at 0x00501ad8 indexed by type - 4: 4..7 store the game time in +0x69 and the owner's entity id (or -1) in +0x65; 0x0b..0x0d set +0x65 to -1; 0x0e..0x10 set +0x65, +0x69, +0x6d to 10, 3, 5; 0x14..0x16 add object 0x1b5; 0x1e allocates a 0x600 byte plant map and falls into 0x1f, 0x20 (+0x30 = 100, price factor 0.8); 0x35..0x37 clear +0x65..+0x6d; 0x47 sets +0x30 to 80000; 0x48..0x4a allocate the graveyard field and assign 3 residents; 0x4b..0x4d allocate AHM_INFO.
@@ -4901,12 +4901,12 @@ instruction, and edition differences.
 
 ### [Foreign town goods availability](machines/game-rules/market-foreign-slot.md)
 
-- gm_UpdateMarketStockSlots: GoldTL 0x005017a0. The foreign town branch (0x00501bbc to 0x00501cfd) was read natively and agrees with the C body: seed with rand(0xff) when the counter is 0, else add (byte) rand(8) + 0x18, active = value <= 0x80.
+- gm_ObjectsAvailable: GoldTL 0x005017a0. The foreign town branch (0x00501bbc to 0x00501cfd) was read natively and agrees with the C body: seed with rand(0xff) when the counter is 0, else add (byte) rand(8) + 0x18, active = value <= 0x80.
 - A seed or wrap that lands exactly on 0 makes the slot look unseeded again (on offer, since 0 <= 0x80) and it is seeded anew on the next update.
 - With a mean step of 27.5 a full cycle takes about nine updates, a little more than half of them on offer.
 - The branch for the active town (0x00501835 to 0x00501bba) was read natively too and agrees with C: it marks a slot active when some production building of the town holds the good or a good made from it, creates or removes the matching sale objects at the market building, and trims the counters of the market stands 0x92 to 0x97 and 0x2db.
 - Changed slots are sent with cm_SendUpdateSlot80 inside a command sync block.
-- If the town has no trading post (gm_FindKind47ByOwner) or either goods list object 0x1db or 0x1dc is missing, the function returns before the loop and no slot changes.
+- If the town has no trading post (gm_GetKontor) or either goods list object 0x1db or 0x1dc is missing, the function returns before the loop and no slot changes.
 
 ### [Frieden stiften action](machines/game-rules/frieden-stiften-action.md)
 
@@ -5028,7 +5028,7 @@ instruction, and edition differences.
 
 - Since 0.06875 * 32 = 2.2, a cached price equals the first computed price at the same percentage apart from int truncation, except that the subtype 3 surcharge is not applied on the first, computing call.
 - Ingredient prices are added at the caller's percentage before caching, so a product's cached base depends on the percentage of the first query that reached it.
-- No C code clears price_cache; it returns to the file value only when gm_InitGameData reloads the prototypes from A_Obj.dat.
+- No C code clears price_cache; it returns to the file value only when gm_Open reloads the prototypes from A_Obj.dat.
 - The producing building comes from the per-item table built by gm_InitItemBuildingMap (GOLD 0x919f80, GOLDTL g_99e0a0). Both builds multiply by 896 * 0.0013888888888888887, which is 896 / 720.
 - When the computed price times 0.06875 truncates to 0 (a price below about 14.5) the cache stays 0 and every query recomputes the price; the model's move to cached does not cover that case (eval_ObjektPreis2Credits:60).
 - Ingredient amounts are divided by the raw divisor +0x36, not by the corrected divisor used for the capacity, so an object with ingredients and divisor 0 divides by zero (eval_ObjektPreis2Credits:49).
@@ -5299,7 +5299,7 @@ instruction, and edition differences.
 - The GoldTL native code of gm_UpdateTownSeasonPrices (0x005020e0, 866 bytes) was read in full and agrees with the C body.
 - Reading row field +0 as the town size comes from gm_CalcTownSlotTargetStock, which uses it where town 0 uses gm_CityPopulation. Row field +8 (GoldTL 0x0085ab88 plus town times 0x2a90) is written here from the second curve and read back by ls_LoadTownData (0x00524088). A byte search of the GoldTL executable finds the absolute address 0x0085ab88 only in this function (0x005022b9 to 0x00502383) and in ls_LoadTownData; a reader through a row pointer plus 8 was not found. The curves are the town's yearly points from its gamedata/cities/<town>.ini, loaded by init_ReadStadtFromProfile into gm_TownTable rows of 0x2f4 bytes (init_ReadStadtFromProfile:58-71): the first curve is section A - EINWOHNER (year, inhabitants), the second section A - PRUNK, commented in the game's city files as year and Reichtum (wealth) in percent. Row field +0 is therefore the population and row field +8 the town's splendour (Prunk) percent scaled by factor +0xc. Which code reads field +8 later was not found.
 - The price is computed before the basis stock is replaced by the supply, so a new basis affects the price one round later.
-- How the offer of a foreign town changes is in market-foreign-slot. For the active town gm_UpdateMarketStockSlots marks a good when a building of the town holds it or a good made from it, then adds or removes it at the market stands.
+- How the offer of a foreign town changes is in market-foreign-slot. For the active town gm_ObjectsAvailable marks a good when a building of the town holds it or a good made from it, then adds or removes it at the market stands.
 - gm_UpdateTownSeasonPrices: GOLD 0x004ff550, GOLDDE 0x004ff550, GOLDTL 0x005020e0 and GOLDDETL 0x004ed720.
 
 ### [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md)
@@ -6827,7 +6827,7 @@ instruction, and edition differences.
 
 - A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - A skill click for which d2_SendFriedhofUpgradeWorkerCmd returns 0 leaves the dialog open; that case has no transition because nothing changes.
-- The names of skills 1, 2 and 4 are not in this file. Which season number 2 is depends on gm_GetSeason. Loop flags 0x677c7.
+- The names of skills 1, 2 and 4 are not in this file. Which season number 2 is depends on gm_time_GetRealSeason. Loop flags 0x677c7.
 
 ### [Friedhof interior menu](machines/ui/ui-d2-friedhof-interior-hud.md)
 
@@ -7284,7 +7284,7 @@ instruction, and edition differences.
 
 - RELOC in GOLDTL and GOLDDETL (0x00588840, 734 bytes). No GOLD row exists for this function.
 - The opened panels run inside the call. Their states stand for the time the callee is on screen.
-- The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_ff_Objekt(market object list, 1, 0, type) and runs ob_Transport(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_ProducerInitDataTable (gm_ProducerInitDataTable:1-87) names its stall in the target field, and gm_UpdateMarketStockSlots:64-76 puts the good into that stall object (so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock.
+- The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_ff_Objekt(market object list, 1, 0, type) and runs ob_Transport(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_ProducerInitDataTable (gm_ProducerInitDataTable:1-87) names its stall in the target field, and gm_ObjectsAvailable:64-76 puts the good into that stall object (so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock.
 
 ### [Market square object clicks](machines/ui/ui-d2-marktplatz-click-dispatch.md)
 
@@ -8303,7 +8303,7 @@ instruction, and edition differences.
 
 - The function has 6048 bytes in GOLDTL, the only edition with a row for it. Scanner in the GOLDTL listing: trigger test up to 0x0051c9be, dispatch at 0x0051ca00 through the jump table at 0x0051df28 with index bytes at 0x0051df88 for characters 0x25 to 0x77.
 - Native case targets: C 0x51ca07, S and s 0x51ca43, F 0x51caa2, t 0x51ceb0, l 0x51ced4, T 0x51cef8, w 0x51cf9f, i 0x51cfe2, I 0x51d39f, m 0x51d491, W 0x51d523, u 0x51d63e, U 0x51d674, b 0x51d6bd, B 0x51d715, e 0x51d76d, E 0x51d777, N 0x51d7ef, a 0x51d890, r 0x51d96d, D 0x51da9f, G 0x51db24, percent 0x51de36, all others 0x51c9af. The set of letters matches the C switch.
-- Entry checks read natively: return -1 when the dword 0x1052de0 (C name hst_CommandlineErrorFlag) is 0 (0x0051c8a0), when the current window has no text storage (+0x10161d0, 0x0051c8ee), when a text id below 0x4800 has no entry in txt_TextEntries (0x0051c929) or its text is longer than 0x17c0 (0x0051c947); an empty text skips to the end (0x0051c999). The scanner triggers on '%', '$' and '{' (0x0051c9b6..0x0051c9be) and takes one following digit as argument (0x0051c9c6..0x0051c9dc). The final length test (cmp with 0x17cf at 0x0051debd) was read from the listing. The letter case bodies were compared with the binary by named calls per case: C d2_ClearWindowChildren; s and S io_GetCase, io_GetDigitString and main_GetLanguage for the three gender pairs (native 0x0051cbe4, 0x0051ccaa, 0x0051cd79 pass 4 or 8 to one merged call where the C has two calls); w io_GetCase; i err_Inform (more than 0x40 icon slots); W d2_SetForm; r err_Inform and gm_RandomMod; D gm_PackGameTime and gm_GetSeasonFromDate; G io_GetCase and main_GetLanguage. Order and arguments agree; the remaining constant differences are stack offsets and inlined memset counts. The buffer arithmetic inside each case was not compared instruction by instruction.
+- Entry checks read natively: return -1 when the dword 0x1052de0 (C name hst_CommandlineErrorFlag) is 0 (0x0051c8a0), when the current window has no text storage (+0x10161d0, 0x0051c8ee), when a text id below 0x4800 has no entry in txt_TextEntries (0x0051c929) or its text is longer than 0x17c0 (0x0051c947); an empty text skips to the end (0x0051c999). The scanner triggers on '%', '$' and '{' (0x0051c9b6..0x0051c9be) and takes one following digit as argument (0x0051c9c6..0x0051c9dc). The final length test (cmp with 0x17cf at 0x0051debd) was read from the listing. The letter case bodies were compared with the binary by named calls per case: C d2_ClearWindowChildren; s and S io_GetCase, io_GetDigitString and main_GetLanguage for the three gender pairs (native 0x0051cbe4, 0x0051ccaa, 0x0051cd79 pass 4 or 8 to one merged call where the C has two calls); w io_GetCase; i err_Inform (more than 0x40 icon slots); W d2_SetForm; r err_Inform and gm_RandomMod; D gm_time_Real2Pseudo and gm_time_GetSeason; G io_GetCase and main_GetLanguage. Order and arguments agree; the remaining constant differences are stack offsets and inlined memset counts. The buffer arithmetic inside each case was not compared instruction by instruction.
 - Grouping letters into substitution and icon classes is a reading aid of this model; the code has a case for each letter.
 
 ### [Theater interior HUD](machines/ui/ui-d2-theater-interior-hud.md)

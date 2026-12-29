@@ -73,7 +73,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `frame` | snd_UpdateMsx() | Frame call with no season change and a running track that is not due for a location check. |
-| `season-change` | frame: gm_GetSeason differs from msx_LastMusicSeason | The game calendar moved to another season since the last frame. |
+| `season-change` | frame: gm_time_GetRealSeason differs from msx_LastMusicSeason | The game calendar moved to another season since the last frame. |
 | `track-ended` | frame: current track is neither active nor queued | The current piece finished and nothing is queued behind it. |
 | `location-change` | frame: location check due | More than 40000 ms since msx_LastLocationCheckTick, the current track is not the override track, and the visited or interior building differs from msx_LastVisitedBuilding. Also taken when the selected building changed and the last visited building has category 2. |
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `roll` | input | int | 0 | 0..127 | gm_RandomMod(0x80) for the interrupt decision. |
 | `score` | input | int | 30 |  | score of the active track group. See music-group-score. |
 | `covered` | input | bool | 0 |  | The new location id is one of the ids of the active group, so the running track already fits. |
-| `season_known` | internal | bool | 0 |  | msx_LastMusicSeason != 0. The code treats 0 as no season recorded, but season 0 is also spring (gm_GetSeason is game time % 4), so the value is 0 both before the first record and through all of spring. A change of season away from spring therefore only records the new season. |
+| `season_known` | internal | bool | 0 |  | msx_LastMusicSeason != 0. The code treats 0 as no season recorded, but season 0 is also spring (gm_time_GetRealSeason is game time % 4), so the value is 0 both before the first record and through all of spring. A change of season away from spring therefore only records the new season. |
 | `to_spring` | input | bool | 0 |  | The new season is spring (0). Recording it sets msx_LastMusicSeason back to 0. |
 | `paused` | output | bool | 0 |  | The scheduler is inside the silent pause between two pieces (msx_PauseStartTime is set). |
 

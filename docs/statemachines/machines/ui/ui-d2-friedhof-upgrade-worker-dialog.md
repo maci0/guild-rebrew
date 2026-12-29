@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Possible now? | The owner clicks the improve helpers contact. | `skill = 0` | `gm_GetSeason` `sv_MeisterAktiv` `he_ff_Handlung` | `d2_RunFriedhofUpgradeWorkerDialog:15` |
+| 0 | Not open | open |  | Possible now? | The owner clicks the improve helpers contact. | `skill = 0` | `gm_time_GetRealSeason` `sv_MeisterAktiv` `he_ff_Handlung` | `d2_RunFriedhofUpgradeWorkerDialog:15` |
 | 1 | Possible now? | automatic | `owner_blocked` | Not opened | The building's master runs the business, so the function returns at once: no message box and no end of the camera mode. |  |  | `d2_RunFriedhofUpgradeWorkerDialog:16` |
 | 2 | Possible now? | automatic | `!season_ok \|\| running` | Not opened | Wrong season (message 0x413b, skipped when gm_AllEntitiesControllable is set) or an upgrade action 0x8f already runs for this building (message 0x413c). The message is shown and the camera mode ends. |  | `sv_MessageBox` `sv_ZoomOut` | `d2_RunFriedhofUpgradeWorkerDialog:19` |
 | 3 | Possible now? | automatic |  | Skill choice shown | Owner, season and running action allow it, so the player can pick a helper and a skill to improve. |  | `d2_LoadForm` `d2_InitPlayerBar` | `d2_RunFriedhofUpgradeWorkerDialog:31` |
@@ -80,7 +80,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv(who) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
-| `season_ok` | input | bool | 1 |  | gm_GetSeason is 2, or gm_AllEntitiesControllable is set. |
+| `season_ok` | input | bool | 1 |  | gm_time_GetRealSeason is 2, or gm_AllEntitiesControllable is set. |
 | `running` | input | bool | 0 |  | A Handlung of type 0x8f already exists for this building. |
 | `helper_selected` | input | bool | 1 |  | An entity slot has its selected flag set (chosen on the player bar). |
 | `cmd_ok` | input | bool | 1 |  | d2_SendFriedhofUpgradeWorkerCmd returned nonzero. |
@@ -99,4 +99,4 @@ stateDiagram-v2
 
 - A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - A skill click for which d2_SendFriedhofUpgradeWorkerCmd returns 0 leaves the dialog open; that case has no transition because nothing changes.
-- The names of skills 1, 2 and 4 are not in this file. Which season number 2 is depends on gm_GetSeason. Loop flags 0x677c7.
+- The names of skills 1, 2 and 4 are not in this file. Which season number 2 is depends on gm_time_GetRealSeason. Loop flags 0x677c7.

@@ -61,8 +61,8 @@ stateDiagram-v2
 | 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmBoostEssence:48` |
 | 7 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_ff_Objekt` `he_NotifyAlchemistEssence` `ahm_RequestApplyColorComponent` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAhmBoostEssence:27` |
 | 8 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmBoostEssence:32` |
-| 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmBoostEssence:43` |
-| 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmBoostEssence:38` |
+| 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_time_DeltaTime` `gm_AddTime` | `he_RunAhmBoostEssence:43` |
+| 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_time_DeltaTime` `gm_AddTime` | `he_RunAhmBoostEssence:38` |
 
 ## Events
 

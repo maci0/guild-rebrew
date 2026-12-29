@@ -513,7 +513,7 @@
       "calls": [
         "gm_AccumulateTyped2",
         "sv_MessageBox",
-        "gm_BuyBuilding"
+        "gm_GebaeudeKaufen"
       ],
       "doc": "The player has more cash than the asking price and confirms question 0x17db, so the building is bought.",
       "src": "0x005c47f6"

@@ -277,7 +277,7 @@
         "he_DeleteApEvents",
         "d2_LoadForm",
         "io_Text",
-        "gm_PackGameTime",
+        "gm_time_Real2Pseudo",
         "d2_DestroyForm"
       ],
       "doc": "No check this round, or the disc is present. In a network game the machines wait for each other first (sync 0x24087). The round start form is shown only when the round forms may be shown.",

@@ -34,14 +34,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(obj+0x52, gm_GameTime) < 0: the due time has passed."
+      "doc": "gm_VergleicheDatum(obj+0x52, gm_GameTime) < 0: the due time has passed."
     },
     {
       "name": "building_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById resolved the building id at +0xac."
+      "doc": "gm_FindById resolved the building id at +0xac."
     },
     {
       "name": "item_found",
@@ -150,7 +150,7 @@
       "event": "tick",
       "guard": "has_workers && !due",
       "calls": [
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "doc": "The workers are still searching. The due time is not reached.",
       "src": "he_RunResourceSuchen:21"
@@ -161,7 +161,7 @@
       "event": "tick",
       "guard": "has_workers && due && !building_found",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "doc": "Building id at +0xac no longer resolves.",
       "src": "he_RunResourceSuchen:26"

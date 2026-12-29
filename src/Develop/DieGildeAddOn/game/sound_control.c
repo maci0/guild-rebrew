@@ -90,7 +90,7 @@ int sb_Play(char**, int, int);
 int sb_IsSamplePlaying(char**);
 
 #define gm_GameTimeHour (*(int*) &(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)))
-int gm_GetSeason(int* p);
+int gm_time_GetRealSeason(int* p);
 int* sb_PlayByName(char* bank, char* name, int loop, int pan, int vol, int a, int b);
 int sb_SetVolume(int* voice, int vol);
 void sb_Stop(int* voice, int fade);
@@ -541,7 +541,7 @@ void snd_UpdateWeatherSfx(void)
 	int wind_name_index;
 
 	if (d3_CurrentFloor != 0 && (*(char*) &d3snd_AmbientEnabled) != 0 &&
-		d3snd_RainLastSeason == gm_GetSeason(((int*) &gm_ClockTimestampNow))) {
+		d3snd_RainLastSeason == gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow))) {
 		scaled_rain_effect_count = 0;
 		camera_height_above_terrain =
 			*(float*) (d3_ActiveCamera + 0x50) - d3t_GetFloorHeight((float*) (d3_ActiveCamera + 0x4c));
@@ -899,7 +899,7 @@ void snd_UpdateWeatherSfx(void)
 		}
 	}
 	else {
-		d3snd_RainLastSeason = gm_GetSeason(((int*) &gm_ClockTimestampNow));
+		d3snd_RainLastSeason = gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow));
 		if (d3snd_RainLastUpdateTime.heavy_far_voice != 0) {
 			sb_Stop(d3snd_RainLastUpdateTime.heavy_far_voice, 0);
 			d3snd_RainLastUpdateTime.heavy_far_voice = 0;
@@ -948,8 +948,8 @@ void snd_UpdateAmbientSfx(void)
 	if (((char*) d3_CurrentFloor) != 0 && d3snd_AmbientEnabled != 0) {
 		metric = 0;
 		tickOrOffset = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
-		if (gm_AmbientLastSeason != gm_GetSeason(((int*) &gm_ClockTimestampNow))) {
-			gm_AmbientLastSeason = gm_GetSeason(((int*) &gm_ClockTimestampNow));
+		if (gm_AmbientLastSeason != gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow))) {
+			gm_AmbientLastSeason = gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow));
 			if (gm_AmbientPrimaryVoice != 0) {
 				sb_Stop(gm_AmbientPrimaryVoice, 0);
 				*(int*) ((char*) gm_AmbientPrimaryVoice + 0x18) = 0;
@@ -1181,8 +1181,8 @@ void snd_UpdateAmbientSfx(void)
 	}
 	else {
 		metric = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
-		if (gm_AmbientLastSeason != gm_GetSeason(((int*) &gm_ClockTimestampNow))) {
-			gm_AmbientLastSeason = gm_GetSeason(((int*) &gm_ClockTimestampNow));
+		if (gm_AmbientLastSeason != gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow))) {
+			gm_AmbientLastSeason = gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow));
 		}
 		if (gm_AmbientSecondaryVoice != 0) {
 			sprintf(
@@ -1294,7 +1294,7 @@ void snd_TriggerLocationMsx(void)
 	}
 	group_id_index = 0;
 	building_category = ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*selected_building].category;
-	current_season = gm_GetSeason((int*) &gm_ClockTimestampNow);
+	current_season = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	previous_group_index = msx_FindActiveGroup();
 	if (previous_group_index >= 0) {
 		msx_LocationTrackGroups[previous_group_index].active = group_id_index;
@@ -1399,7 +1399,7 @@ void snd_TriggerSeasonMsx(void)
 	int slot;
 	int roll;
 
-	season = gm_GetSeason((int*) &gm_ClockTimestampNow);
+	season = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 	slot = msx_FindActiveGroup();
 	if (slot >= 0) {
 		msx_LocationTrackGroups[slot].score -= 0x1e;
@@ -1573,10 +1573,10 @@ void snd_UpdateMsx(void)
 	if (!(msx_MusicFrequency > 0.0f)) {
 		return;
 	}
-	if (msx_LastMusicSeason != gm_GetSeason((int*) &gm_ClockTimestampNow)) {
+	if (msx_LastMusicSeason != gm_time_GetRealSeason((int*) &gm_ClockTimestampNow)) {
 		if (msx_LastMusicSeason != 0) {
 			group_index = snd_GetTrackByGebType(0x2694);
-			msx_LastMusicSeason = gm_GetSeason((int*) &gm_ClockTimestampNow);
+			msx_LastMusicSeason = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 			if (group_index < 0) {
 				return;
 			}
@@ -1606,7 +1606,7 @@ void snd_UpdateMsx(void)
 			}
 			return;
 		}
-		msx_LastMusicSeason = gm_GetSeason((int*) &gm_ClockTimestampNow);
+		msx_LastMusicSeason = gm_time_GetRealSeason((int*) &gm_ClockTimestampNow);
 		return;
 	}
 	current_track = tp_msx_CurrentTrack;

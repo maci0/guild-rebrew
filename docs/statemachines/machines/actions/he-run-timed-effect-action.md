@@ -81,7 +81,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `target_ok` | input | bool | 1 |  | The building f_ac resolves and has a scene object. |
 | `spawn_ok` | input | bool | 1 |  | The spawn function returned an effect object (stored at +0xb0). False also when the type word at +0xc2 is neither 0x177 nor 0x178. |
-| `expired` | input | bool | 0 |  | gm_CompareGameTime(now, end at +0xb4) == 1. |
+| `expired` | input | bool | 0 |  | gm_VergleicheDatum(now, end at +0xb4) == 1. |
 | `effect_ptr` | internal | bool | 0 |  | The effect pointer at +0xb0 is nonzero. |
 | `effect_done` | input | bool | 0 |  | Bit 0x02 (bit 1) of the effect object's byte +0x20 is set. |
 

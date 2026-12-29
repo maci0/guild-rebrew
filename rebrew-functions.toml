@@ -235565,11 +235565,11 @@ updated_by = "test"
 ["GOLD.0x004fe1e0"]
 size = 41
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T08:21:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "sim_SetSyncParams"
-symbol = "_sim_SetSyncParams"
+name = "gm_SetTime"
+symbol = "_gm_SetTime"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
@@ -235670,12 +235670,12 @@ kind = "FUNCTION"
 ["GOLD.0x004fe210"]
 size = 111
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_CompareGameTime"
+symbol = "_gm_VergleicheDatum"
 kind = "FUNCTION"
-name = "gm_CompareGameTime"
+name = "gm_VergleicheDatum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -235716,12 +235716,12 @@ updated_by = "verify"
 ["GOLD.0x004fe280"]
 size = 58
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_GetElapsedMinutes"
+symbol = "_gm_time_DeltaTime"
 kind = "FUNCTION"
-name = "gm_GetElapsedMinutes"
+name = "gm_time_DeltaTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -235750,11 +235750,11 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fe2c0"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_PackGameTime"
-symbol = "_gm_PackGameTime"
+name = "gm_time_Real2Pseudo"
+symbol = "_gm_time_Real2Pseudo"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
@@ -235849,11 +235849,11 @@ kind = "FUNCTION"
 ["GOLD.0x004fe310"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_AdvanceGameTime"
-symbol = "_gm_AdvanceGameTime"
+name = "gm_time_GetNextEvent"
+symbol = "_gm_time_GetNextEvent"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
@@ -235932,11 +235932,11 @@ kind = "FUNCTION"
 ["GOLD.0x004fe330"]
 size = 23
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_GetSeasonFromDate"
-symbol = "_gm_GetSeasonFromDate"
+name = "gm_time_GetSeason"
+symbol = "_gm_time_GetSeason"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
@@ -236031,11 +236031,11 @@ kind = "FUNCTION"
 ["GOLD.0x004fe350"]
 size = 19
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_GetSeason"
-symbol = "_gm_GetSeason"
+name = "gm_time_GetRealSeason"
+symbol = "_gm_time_GetRealSeason"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
@@ -236130,11 +236130,11 @@ kind = "FUNCTION"
 ["GOLD.0x004fe370"]
 size = 508
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "init_BuildObjectProducerTables"
-symbol = "_init_BuildObjectProducerTables"
+name = "gm_InitObjektHersteller"
+symbol = "_gm_InitObjektHersteller"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitItemBuildingMap.c"
@@ -236242,11 +236242,11 @@ updated_by = "test"
 ["GOLD.0x004fe570"]
 size = 625
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_InitGameData"
-symbol = "_gm_InitGameData"
+name = "gm_Open"
+symbol = "_gm_Open"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c"
@@ -236354,12 +236354,12 @@ updated_by = "test"
 ["GOLD.0x004fe7f0"]
 size = 57
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-09-25T19:47:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_ResetAllEntities"
+symbol = "_gm_KillAllGebaeude"
 kind = "FUNCTION"
-name = "gm_ResetAllEntities"
+name = "gm_KillAllGebaeude"
 similarity = 100.0
 
 ["GOLD.0x004fe7f0".verification]
@@ -236387,12 +236387,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fe830"]
 size = 194
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-09-25T11:30:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_CleanupObjectEntities"
+symbol = "_gm_KillAllObjekte"
 kind = "FUNCTION"
-name = "gm_CleanupObjectEntities"
+name = "gm_KillAllObjekte"
 similarity = 100.0
 
 ["GOLD.0x004fe830".verification]
@@ -236420,12 +236420,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fe900"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_FindObjektPrototypeByName"
+symbol = "_gm_GetObjektByName"
 kind = "FUNCTION"
-name = "gm_FindObjektPrototypeByName"
+name = "gm_GetObjektByName"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
 
@@ -236500,12 +236500,12 @@ updated_by = "verify"
 ["GOLD.0x004fe980"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-09-25T19:47:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_FindRecordById"
+symbol = "_gm_FindObjektById"
 kind = "FUNCTION"
-name = "gm_FindRecordById"
+name = "gm_FindObjektById"
 similarity = 100.0
 
 ["GOLD.0x004fe980".verification]
@@ -236533,12 +236533,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fe9c0"]
 size = 135
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-09-25T11:33:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_CleanupAllEntities"
+symbol = "_gm_Close"
 kind = "FUNCTION"
-name = "gm_CleanupAllEntities"
+name = "gm_Close"
 similarity = 100.0
 
 ["GOLD.0x004fe9c0".verification]
@@ -236566,12 +236566,12 @@ measured_at = "2026-12-27T14:12:28+00:00"
 ["GOLD.0x004fea50"]
 size = 211
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-10-10T21:34:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_ResolveEntityById"
+symbol = "_gm_FindById"
 kind = "FUNCTION"
-name = "gm_ResolveEntityById"
+name = "gm_FindById"
 similarity = 100.0
 
 ["GOLD.0x004fea50".verification]
@@ -236751,11 +236751,11 @@ kind = "FUNCTION"
 ["GOLD.0x004fec10"]
 size = 1407
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_UpdateMarketStockSlots"
-symbol = "_gm_UpdateMarketStockSlots"
+name = "gm_ObjectsAvailable"
+symbol = "_gm_ObjectsAvailable"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c"
@@ -238429,11 +238429,11 @@ updated_by = "test"
 ["GOLD.0x00501000"]
 size = 41
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-25T17:02:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindKind47ByOwner"
-symbol = "_gm_FindKind47ByOwner"
+name = "gm_GetKontor"
+symbol = "_gm_GetKontor"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -239878,12 +239878,12 @@ kind = "FUNCTION"
 ["GOLD.0x00502fd0"]
 size = 465
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_BuyBuilding"
+symbol = "_gm_GebaeudeKaufen"
 kind = "FUNCTION"
-name = "gm_BuyBuilding"
+name = "gm_GebaeudeKaufen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
 
@@ -241289,12 +241289,12 @@ measured_at = "2026-12-27T14:12:29+00:00"
 ["GOLD.0x005049e0"]
 size = 157
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_FindBuildingTreasury"
+symbol = "_gm_GetORGAKasseByGebaeude"
 kind = "FUNCTION"
-name = "gm_FindBuildingTreasury"
+name = "gm_GetORGAKasseByGebaeude"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBuildingTreasury.c"
 
@@ -247554,11 +247554,11 @@ updated_by = "test"
 ["GOLD.0x0050b9f0"]
 size = 2330
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "d2_UpdateDependencyDiagram"
-symbol = "_d2_UpdateDependencyDiagram"
+name = "gm_TechTreeSetStatus"
+symbol = "_gm_TechTreeSetStatus"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
@@ -247737,11 +247737,11 @@ kind = "FUNCTION"
 ["GOLD.0x0050c340"]
 size = 387
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "d2_OpenDependencyDiagram"
-symbol = "_d2_OpenDependencyDiagram"
+name = "gm_OpenTechTree"
+symbol = "_gm_OpenTechTree"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
@@ -248159,12 +248159,12 @@ measured_at = "2026-12-27T14:12:29+00:00"
 ["GOLD.0x0050cad0"]
 size = 377
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_AdjustGebaeudeCondition"
+symbol = "_gm_ChangeGebaeudeZustand"
 kind = "FUNCTION"
-name = "gm_AdjustGebaeudeCondition"
+name = "gm_ChangeGebaeudeZustand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdjustGebaeudeCondition.c"
 
@@ -477343,12 +477343,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe1e0"]
 size = 41
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T08:22:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "sim_SetSyncParams"
+name = "gm_SetTime"
 kind = "FUNCTION"
-symbol = "_sim_SetSyncParams"
+symbol = "_gm_SetTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -477377,12 +477377,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe210"]
 size = 111
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_CompareGameTime"
+name = "gm_VergleicheDatum"
 kind = "FUNCTION"
-symbol = "_gm_CompareGameTime"
+symbol = "_gm_VergleicheDatum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -477411,12 +477411,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe280"]
 size = 58
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_GetElapsedMinutes"
+name = "gm_time_DeltaTime"
 kind = "FUNCTION"
-symbol = "_gm_GetElapsedMinutes"
+symbol = "_gm_time_DeltaTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -477445,12 +477445,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe2c0"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_PackGameTime"
+name = "gm_time_Real2Pseudo"
 kind = "FUNCTION"
-symbol = "_gm_PackGameTime"
+symbol = "_gm_time_Real2Pseudo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
@@ -477479,12 +477479,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe310"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_AdvanceGameTime"
+name = "gm_time_GetNextEvent"
 kind = "FUNCTION"
-symbol = "_gm_AdvanceGameTime"
+symbol = "_gm_time_GetNextEvent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
 
@@ -477513,12 +477513,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe330"]
 size = 23
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_GetSeasonFromDate"
+name = "gm_time_GetSeason"
 kind = "FUNCTION"
-symbol = "_gm_GetSeasonFromDate"
+symbol = "_gm_time_GetSeason"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
 
@@ -477547,12 +477547,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe350"]
 size = 19
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_GetSeason"
+name = "gm_time_GetRealSeason"
 kind = "FUNCTION"
-symbol = "_gm_GetSeason"
+symbol = "_gm_time_GetRealSeason"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
 
@@ -477581,12 +477581,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe370"]
 size = 508
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "init_BuildObjectProducerTables"
+name = "gm_InitObjektHersteller"
 kind = "FUNCTION"
-symbol = "_init_BuildObjectProducerTables"
+symbol = "_gm_InitObjektHersteller"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitItemBuildingMap.c"
 
@@ -477621,12 +477621,12 @@ updated_by = "test"
 ["GOLDDE.0x004fe570"]
 size = 625
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_InitGameData"
+name = "gm_Open"
 kind = "FUNCTION"
-symbol = "_gm_InitGameData"
+symbol = "_gm_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c"
 
@@ -477655,12 +477655,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe7f0"]
 size = 57
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_ResetAllEntities"
+name = "gm_KillAllGebaeude"
 kind = "FUNCTION"
-symbol = "_gm_ResetAllEntities"
+symbol = "_gm_KillAllGebaeude"
 similarity = 100.0
 
 ["GOLDDE.0x004fe7f0".verification]
@@ -477688,12 +477688,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe830"]
 size = 194
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_CleanupObjectEntities"
+name = "gm_KillAllObjekte"
 kind = "FUNCTION"
-symbol = "_gm_CleanupObjectEntities"
+symbol = "_gm_KillAllObjekte"
 similarity = 100.0
 
 ["GOLDDE.0x004fe830".verification]
@@ -477721,12 +477721,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe900"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindObjektPrototypeByName"
+name = "gm_GetObjektByName"
 kind = "FUNCTION"
-symbol = "_gm_FindObjektPrototypeByName"
+symbol = "_gm_GetObjektByName"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
 
@@ -477789,12 +477789,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe980"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindRecordById"
+name = "gm_FindObjektById"
 kind = "FUNCTION"
-symbol = "_gm_FindRecordById"
+symbol = "_gm_FindObjektById"
 similarity = 100.0
 
 ["GOLDDE.0x004fe980".verification]
@@ -477822,12 +477822,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fe9c0"]
 size = 135
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_CleanupAllEntities"
+name = "gm_Close"
 kind = "FUNCTION"
-symbol = "_gm_CleanupAllEntities"
+symbol = "_gm_Close"
 similarity = 100.0
 
 ["GOLDDE.0x004fe9c0".verification]
@@ -477855,12 +477855,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x004fea50"]
 size = 211
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_ResolveEntityById"
+name = "gm_FindById"
 kind = "FUNCTION"
-symbol = "_gm_ResolveEntityById"
+symbol = "_gm_FindById"
 similarity = 100.0
 
 ["GOLDDE.0x004fea50".verification]
@@ -477962,12 +477962,12 @@ updated_by = "test"
 ["GOLDDE.0x004fec10"]
 size = 1407
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_UpdateMarketStockSlots"
+name = "gm_ObjectsAvailable"
 kind = "FUNCTION"
-symbol = "_gm_UpdateMarketStockSlots"
+symbol = "_gm_ObjectsAvailable"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c"
 
@@ -478803,12 +478803,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x00501000"]
 size = 41
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindKind47ByOwner"
+name = "gm_GetKontor"
 kind = "FUNCTION"
-symbol = "_gm_FindKind47ByOwner"
+symbol = "_gm_GetKontor"
 similarity = 100.0
 
 ["GOLDDE.0x00501000".verification]
@@ -479653,12 +479653,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x00502fd0"]
 size = 465
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_BuyBuilding"
+name = "gm_GebaeudeKaufen"
 kind = "FUNCTION"
-symbol = "_gm_BuyBuilding"
+symbol = "_gm_GebaeudeKaufen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
 
@@ -480453,12 +480453,12 @@ measured_at = "2026-12-27T14:14:29+00:00"
 ["GOLDDE.0x005049e0"]
 size = 157
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindBuildingTreasury"
+name = "gm_GetORGAKasseByGebaeude"
 kind = "FUNCTION"
-symbol = "_gm_FindBuildingTreasury"
+symbol = "_gm_GetORGAKasseByGebaeude"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBuildingTreasury.c"
 
@@ -483748,12 +483748,12 @@ updated_by = "test"
 ["GOLDDE.0x0050b9f0"]
 size = 2330
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "d2_UpdateDependencyDiagram"
+name = "gm_TechTreeSetStatus"
 kind = "FUNCTION"
-symbol = "_d2_UpdateDependencyDiagram"
+symbol = "_gm_TechTreeSetStatus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -483828,12 +483828,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0050c340"]
 size = 387
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "d2_OpenDependencyDiagram"
+name = "gm_OpenTechTree"
 kind = "FUNCTION"
-symbol = "_d2_OpenDependencyDiagram"
+symbol = "_gm_OpenTechTree"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
 
@@ -484100,12 +484100,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x0050cad0"]
 size = 377
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_AdjustGebaeudeCondition"
+name = "gm_ChangeGebaeudeZustand"
 kind = "FUNCTION"
-symbol = "_gm_AdjustGebaeudeCondition"
+symbol = "_gm_ChangeGebaeudeZustand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdjustGebaeudeCondition.c"
 
@@ -644751,12 +644751,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ec3c0"]
 size = 41
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T08:22:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "sim_SetSyncParams"
+name = "gm_SetTime"
 kind = "FUNCTION"
-symbol = "_sim_SetSyncParams"
+symbol = "_gm_SetTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -644785,12 +644785,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ec3f0"]
 size = 111
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_CompareGameTime"
+name = "gm_VergleicheDatum"
 kind = "FUNCTION"
-symbol = "_gm_CompareGameTime"
+symbol = "_gm_VergleicheDatum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -644819,12 +644819,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ec460"]
 size = 58
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_GetElapsedMinutes"
+name = "gm_time_DeltaTime"
 kind = "FUNCTION"
-symbol = "_gm_GetElapsedMinutes"
+symbol = "_gm_time_DeltaTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -644853,12 +644853,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ec4a0"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_PackGameTime"
+name = "gm_time_Real2Pseudo"
 kind = "FUNCTION"
-symbol = "_gm_PackGameTime"
+symbol = "_gm_time_Real2Pseudo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
@@ -644887,12 +644887,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ec4f0"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_AdvanceGameTime"
+name = "gm_time_GetNextEvent"
 kind = "FUNCTION"
-symbol = "_gm_AdvanceGameTime"
+symbol = "_gm_time_GetNextEvent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
 
@@ -644921,12 +644921,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ec510"]
 size = 23
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_GetSeasonFromDate"
+name = "gm_time_GetSeason"
 kind = "FUNCTION"
-symbol = "_gm_GetSeasonFromDate"
+symbol = "_gm_time_GetSeason"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
 
@@ -644955,12 +644955,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ec530"]
 size = 19
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_GetSeason"
+name = "gm_time_GetRealSeason"
 kind = "FUNCTION"
-symbol = "_gm_GetSeason"
+symbol = "_gm_time_GetRealSeason"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
 
@@ -644989,12 +644989,12 @@ measured_at = "2026-12-27T14:09:41+00:00"
 ["GOLDDETL.0x004ec550"]
 size = 508
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "init_BuildObjectProducerTables"
+name = "gm_InitObjektHersteller"
 kind = "FUNCTION"
-symbol = "_init_BuildObjectProducerTables"
+symbol = "_gm_InitObjektHersteller"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c"
 
@@ -645035,12 +645035,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ec750"]
 size = 623
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_InitGameData"
+name = "gm_Open"
 kind = "FUNCTION"
-symbol = "_gm_InitGameData"
+symbol = "_gm_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitGameData.c"
 
@@ -645075,12 +645075,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ec9c0"]
 size = 57
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_ResetAllEntities"
+name = "gm_KillAllGebaeude"
 kind = "FUNCTION"
-symbol = "_gm_ResetAllEntities"
+symbol = "_gm_KillAllGebaeude"
 similarity = 100.0
 
 ["GOLDDETL.0x004ec9c0".verification]
@@ -645108,12 +645108,12 @@ measured_at = "2026-12-27T14:09:42+00:00"
 ["GOLDDETL.0x004eca00"]
 size = 194
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_CleanupObjectEntities"
+name = "gm_KillAllObjekte"
 kind = "FUNCTION"
-symbol = "_gm_CleanupObjectEntities"
+symbol = "_gm_KillAllObjekte"
 similarity = 100.0
 
 ["GOLDDETL.0x004eca00".verification]
@@ -645141,12 +645141,12 @@ measured_at = "2026-12-27T14:09:42+00:00"
 ["GOLDDETL.0x004ecad0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindObjektPrototypeByName"
+name = "gm_GetObjektByName"
 kind = "FUNCTION"
-symbol = "_gm_FindObjektPrototypeByName"
+symbol = "_gm_GetObjektByName"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
 
@@ -645209,12 +645209,12 @@ measured_at = "2026-12-27T14:09:42+00:00"
 ["GOLDDETL.0x004ecb50"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindRecordById"
+name = "gm_FindObjektById"
 kind = "FUNCTION"
-symbol = "_gm_FindRecordById"
+symbol = "_gm_FindObjektById"
 similarity = 100.0
 
 ["GOLDDETL.0x004ecb50".verification]
@@ -645242,12 +645242,12 @@ measured_at = "2026-12-27T14:09:42+00:00"
 ["GOLDDETL.0x004ecb90"]
 size = 135
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_CleanupAllEntities"
+name = "gm_Close"
 kind = "FUNCTION"
-symbol = "_gm_CleanupAllEntities"
+symbol = "_gm_Close"
 similarity = 100.0
 
 ["GOLDDETL.0x004ecb90".verification]
@@ -645275,12 +645275,12 @@ measured_at = "2026-12-27T14:09:42+00:00"
 ["GOLDDETL.0x004ecc20"]
 size = 211
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_ResolveEntityById"
+name = "gm_FindById"
 kind = "FUNCTION"
-symbol = "_gm_ResolveEntityById"
+symbol = "_gm_FindById"
 similarity = 100.0
 
 ["GOLDDETL.0x004ecc20".verification]
@@ -645382,12 +645382,12 @@ updated_by = "test"
 ["GOLDDETL.0x004ecde0"]
 size = 1407
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_UpdateMarketStockSlots"
+name = "gm_ObjectsAvailable"
 kind = "FUNCTION"
-symbol = "_gm_UpdateMarketStockSlots"
+symbol = "_gm_ObjectsAvailable"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c"
 
@@ -646235,12 +646235,12 @@ measured_at = "2026-12-27T14:09:42+00:00"
 ["GOLDDETL.0x004ef1d0"]
 size = 41
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindKind47ByOwner"
+name = "gm_GetKontor"
 kind = "FUNCTION"
-symbol = "_gm_FindKind47ByOwner"
+symbol = "_gm_GetKontor"
 similarity = 100.0
 
 ["GOLDDETL.0x004ef1d0".verification]
@@ -647109,12 +647109,12 @@ updated_by = "test"
 ["GOLDDETL.0x004f11a0"]
 size = 465
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_BuyBuilding"
+name = "gm_GebaeudeKaufen"
 kind = "FUNCTION"
-symbol = "_gm_BuyBuilding"
+symbol = "_gm_GebaeudeKaufen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
 
@@ -647909,12 +647909,12 @@ measured_at = "2026-12-27T14:09:42+00:00"
 ["GOLDDETL.0x004f2bb0"]
 size = 157
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindBuildingTreasury"
+name = "gm_GetORGAKasseByGebaeude"
 kind = "FUNCTION"
-symbol = "_gm_FindBuildingTreasury"
+symbol = "_gm_GetORGAKasseByGebaeude"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBuildingTreasury.c"
 
@@ -651384,12 +651384,12 @@ updated_by = "test"
 ["GOLDDETL.0x004f9bc0"]
 size = 2251
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "d2_UpdateDependencyDiagram"
+name = "gm_TechTreeSetStatus"
 kind = "FUNCTION"
-symbol = "_d2_UpdateDependencyDiagram"
+symbol = "_gm_TechTreeSetStatus"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -651458,12 +651458,12 @@ measured_at = "2026-12-27T14:09:44+00:00"
 ["GOLDDETL.0x004fa4c0"]
 size = 381
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "d2_OpenDependencyDiagram"
+name = "gm_OpenTechTree"
 kind = "FUNCTION"
-symbol = "_d2_OpenDependencyDiagram"
+symbol = "_gm_OpenTechTree"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
 
@@ -651736,12 +651736,12 @@ measured_at = "2026-12-27T14:09:44+00:00"
 ["GOLDDETL.0x004fac40"]
 size = 377
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_AdjustGebaeudeCondition"
+name = "gm_ChangeGebaeudeZustand"
 kind = "FUNCTION"
-symbol = "_gm_AdjustGebaeudeCondition"
+symbol = "_gm_ChangeGebaeudeZustand"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdjustGebaeudeCondition.c"
 
@@ -898645,12 +898645,12 @@ updated_by = "test"
 ["GOLDTL.0x00500c50"]
 size = 41
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T08:21:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_sim_SetSyncParams"
+symbol = "_gm_SetTime"
 kind = "FUNCTION"
-name = "sim_SetSyncParams"
+name = "gm_SetTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -898720,12 +898720,12 @@ updated_by = "verify"
 ["GOLDTL.0x00500cb0"]
 size = 111
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_CompareGameTime"
+symbol = "_gm_VergleicheDatum"
 kind = "FUNCTION"
-name = "gm_CompareGameTime"
+name = "gm_VergleicheDatum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -898754,12 +898754,12 @@ measured_at = "2026-12-27T14:07:19+00:00"
 ["GOLDTL.0x00500d20"]
 size = 58
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_GetElapsedMinutes"
+symbol = "_gm_time_DeltaTime"
 kind = "FUNCTION"
-name = "gm_GetElapsedMinutes"
+name = "gm_time_DeltaTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -898788,12 +898788,12 @@ measured_at = "2026-12-27T14:07:19+00:00"
 ["GOLDTL.0x00500d60"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_PackGameTime"
+symbol = "_gm_time_Real2Pseudo"
 kind = "FUNCTION"
-name = "gm_PackGameTime"
+name = "gm_time_Real2Pseudo"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
@@ -898856,12 +898856,12 @@ measured_at = "2026-12-27T14:07:19+00:00"
 ["GOLDTL.0x00500de0"]
 size = 29
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_AdvanceGameTime"
+symbol = "_gm_time_GetNextEvent"
 kind = "FUNCTION"
-name = "gm_AdvanceGameTime"
+name = "gm_time_GetNextEvent"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
 
 ["GOLDTL.0x00500de0".verification]
@@ -898903,12 +898903,12 @@ updated_by = "verify"
 ["GOLDTL.0x00500e00"]
 size = 23
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_GetSeasonFromDate"
+symbol = "_gm_time_GetSeason"
 kind = "FUNCTION"
-name = "gm_GetSeasonFromDate"
+name = "gm_time_GetSeason"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
 
@@ -898937,12 +898937,12 @@ measured_at = "2026-12-27T14:07:19+00:00"
 ["GOLDTL.0x00500e20"]
 size = 19
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:04:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_GetSeason"
+symbol = "_gm_time_GetRealSeason"
 kind = "FUNCTION"
-name = "gm_GetSeason"
+name = "gm_time_GetRealSeason"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
 
@@ -898983,11 +898983,11 @@ updated_by = "verify"
 ["GOLDTL.0x00500e40"]
 size = 508
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_init_BuildObjectProducerTables"
-name = "init_BuildObjectProducerTables"
+symbol = "_gm_InitObjektHersteller"
+name = "gm_InitObjektHersteller"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c"
 
@@ -899036,12 +899036,12 @@ updated_by = "verify"
 ["GOLDTL.0x00501040"]
 size = 623
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_InitGameData"
+symbol = "_gm_Open"
 kind = "FUNCTION"
-name = "gm_InitGameData"
+name = "gm_Open"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_InitGameData.c"
 
 ["GOLDTL.0x00501040".verification]
@@ -899083,12 +899083,12 @@ updated_by = "verify"
 ["GOLDTL.0x005012b0"]
 size = 57
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_ResetAllEntities"
+symbol = "_gm_KillAllGebaeude"
 kind = "FUNCTION"
-name = "gm_ResetAllEntities"
+name = "gm_KillAllGebaeude"
 
 ["GOLDTL.0x005012b0".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -899117,12 +899117,12 @@ updated_by = "verify"
 ["GOLDTL.0x005012f0"]
 size = 194
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_CleanupObjectEntities"
+symbol = "_gm_KillAllObjekte"
 kind = "FUNCTION"
-name = "gm_CleanupObjectEntities"
+name = "gm_KillAllObjekte"
 
 ["GOLDTL.0x005012f0".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -899186,12 +899186,12 @@ updated_by = "verify"
 ["GOLDTL.0x00501490"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_FindObjektPrototypeByName"
+symbol = "_gm_GetObjektByName"
 kind = "FUNCTION"
-name = "gm_FindObjektPrototypeByName"
+name = "gm_GetObjektByName"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
 
 ["GOLDTL.0x00501490".verification]
@@ -899256,12 +899256,12 @@ updated_by = "verify"
 ["GOLDTL.0x00501510"]
 size = 55
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_FindRecordById"
+symbol = "_gm_FindObjektById"
 kind = "FUNCTION"
-name = "gm_FindRecordById"
+name = "gm_FindObjektById"
 
 ["GOLDTL.0x00501510".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -899302,12 +899302,12 @@ updated_by = "verify"
 ["GOLDTL.0x00501550"]
 size = 135
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_CleanupAllEntities"
+symbol = "_gm_Close"
 kind = "FUNCTION"
-name = "gm_CleanupAllEntities"
+name = "gm_Close"
 
 ["GOLDTL.0x00501550".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -899336,12 +899336,12 @@ updated_by = "verify"
 ["GOLDTL.0x005015e0"]
 size = 211
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_ResolveEntityById"
+symbol = "_gm_FindById"
 kind = "FUNCTION"
-name = "gm_ResolveEntityById"
+name = "gm_FindById"
 
 ["GOLDTL.0x005015e0".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -899476,11 +899476,11 @@ updated_by = "verify"
 ["GOLDTL.0x005017a0"]
 size = 1407
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_UpdateMarketStockSlots"
-name = "gm_UpdateMarketStockSlots"
+symbol = "_gm_ObjectsAvailable"
+name = "gm_ObjectsAvailable"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c"
 
@@ -900727,11 +900727,11 @@ updated_by = "verify"
 ["GOLDTL.0x00503e50"]
 size = 41
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindKind47ByOwner"
-symbol = "_gm_FindKind47ByOwner"
+name = "gm_GetKontor"
+symbol = "_gm_GetKontor"
 kind = "FUNCTION"
 
 ["GOLDTL.0x00503e50".verification]
@@ -901919,12 +901919,12 @@ updated_by = "verify"
 ["GOLDTL.0x00505e20"]
 size = 465
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_BuyBuilding"
+symbol = "_gm_GebaeudeKaufen"
 kind = "FUNCTION"
-name = "gm_BuyBuilding"
+name = "gm_GebaeudeKaufen"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
 
 ["GOLDTL.0x00505e20".verification]
@@ -903419,12 +903419,12 @@ updated_by = "verify"
 ["GOLDTL.0x00507a10"]
 size = 157
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_FindBuildingTreasury"
+symbol = "_gm_GetORGAKasseByGebaeude"
 kind = "FUNCTION"
-name = "gm_FindBuildingTreasury"
+name = "gm_GetORGAKasseByGebaeude"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_FindBuildingTreasury.c"
 
 ["GOLDTL.0x00507a10".verification]
@@ -908357,11 +908357,11 @@ updated_by = "verify"
 ["GOLDTL.0x0050ee80"]
 size = 2251
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_d2_UpdateDependencyDiagram"
-name = "d2_UpdateDependencyDiagram"
+symbol = "_gm_TechTreeSetStatus"
+name = "gm_TechTreeSetStatus"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
@@ -908439,12 +908439,12 @@ updated_by = "verify"
 ["GOLDTL.0x0050f780"]
 size = 381
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_d2_OpenDependencyDiagram"
+symbol = "_gm_OpenTechTree"
 kind = "FUNCTION"
-name = "d2_OpenDependencyDiagram"
+name = "gm_OpenTechTree"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
 
 ["GOLDTL.0x0050f780".verification]
@@ -908816,12 +908816,12 @@ updated_by = "verify"
 ["GOLDTL.0x0050ff70"]
 size = 377
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_AdjustGebaeudeCondition"
+symbol = "_gm_ChangeGebaeudeZustand"
 kind = "FUNCTION"
-name = "gm_AdjustGebaeudeCondition"
+name = "gm_ChangeGebaeudeZustand"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_AdjustGebaeudeCondition.c"
 
 ["GOLDTL.0x0050ff70".verification]
@@ -1285901,12 +1285901,12 @@ measured_at = "2026-12-27T14:00:18+00:00"
 ["SERVER.0x10015690"]
 size = 41
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T08:24:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_sim_SetSyncParams"
+symbol = "_gm_SetTime"
 kind = "FUNCTION"
-name = "sim_SetSyncParams"
+name = "gm_SetTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/spiel.c"
 
@@ -1288646,12 +1288646,12 @@ updated_by = "verify"
 ["SERVER.0x10015cb0"]
 size = 57
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T07:55:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_ResetAllEntities"
+symbol = "_gm_KillAllGebaeude"
 kind = "FUNCTION"
-name = "gm_ResetAllEntities"
+name = "gm_KillAllGebaeude"
 
 ["SERVER.0x10015cb0".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1289995,12 +1289995,12 @@ updated_by = "verify"
 size = 194
 status = "EXACT"
 note = "SIZE 193/194 (1B short): target materializes the gm_NoopRet2 arg with lea ecx,[esi+eax] (3B) vs our add eax,esi (2B); branch displacements shift by that byte. near-diag RELOC (53% of delta), 10/10 blocks, 100% edge sim. Reshape attempts 2026-08-30: operand order, do-while, temp char* slot — all byte-identical or worse; msvc6 register-role fixed point. prove path-explodes (gm_ResolveEntityById stub branches per iteration over the 0x53c86-iteration loop; LB 3/20 no terminal states). Semantics verified identical by hand."
-updated_by = "verify"
-updated_at = "2026-12-24T07:55:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_CleanupObjectEntities"
+symbol = "_gm_KillAllObjekte"
 kind = "FUNCTION"
-name = "gm_CleanupObjectEntities"
+name = "gm_KillAllObjekte"
 
 ["SERVER.0x10015cf0".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1291343,12 +1291343,12 @@ updated_by = "verify"
 ["SERVER.0x10015dc0"]
 size = 55
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T07:55:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_FindRecordById"
+symbol = "_gm_FindObjektById"
 kind = "FUNCTION"
-name = "gm_FindRecordById"
+name = "gm_FindObjektById"
 
 ["SERVER.0x10015dc0".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1292691,12 +1292691,12 @@ updated_by = "verify"
 ["SERVER.0x10015e00"]
 size = 135
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T07:55:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_CleanupAllEntities"
+symbol = "_gm_Close"
 kind = "FUNCTION"
-name = "gm_CleanupAllEntities"
+name = "gm_Close"
 
 ["SERVER.0x10015e00".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1294039,12 +1294039,12 @@ updated_by = "verify"
 ["SERVER.0x10015e90"]
 size = 211
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T07:55:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-symbol = "_gm_ResolveEntityById"
+symbol = "_gm_FindById"
 kind = "FUNCTION"
-name = "gm_ResolveEntityById"
+name = "gm_FindById"
 
 ["SERVER.0x10015e90".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1390017,12 +1390017,12 @@ updated_by = "verify"
 ["SERVERDE.0x100140c0"]
 size = 41
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T08:24:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "sim_SetSyncParams"
+name = "gm_SetTime"
 kind = "FUNCTION"
-symbol = "_sim_SetSyncParams"
+symbol = "_gm_SetTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/spiel.c"
 
@@ -1390251,12 +1390251,12 @@ measured_at = "2026-12-27T14:01:02+00:00"
 ["SERVERDE.0x10014570"]
 size = 57
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_ResetAllEntities"
+name = "gm_KillAllGebaeude"
 kind = "FUNCTION"
-symbol = "_gm_ResetAllEntities"
+symbol = "_gm_KillAllGebaeude"
 
 ["SERVERDE.0x10014570".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1390333,12 +1390333,12 @@ updated_by = "verify"
 ["SERVERDE.0x100145b0"]
 size = 194
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_CleanupObjectEntities"
+name = "gm_KillAllObjekte"
 kind = "FUNCTION"
-symbol = "_gm_CleanupObjectEntities"
+symbol = "_gm_KillAllObjekte"
 
 ["SERVERDE.0x100145b0".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1390415,12 +1390415,12 @@ updated_by = "verify"
 ["SERVERDE.0x10014680"]
 size = 55
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_FindRecordById"
+name = "gm_FindObjektById"
 kind = "FUNCTION"
-symbol = "_gm_FindRecordById"
+symbol = "_gm_FindObjektById"
 
 ["SERVERDE.0x10014680".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1390497,12 +1390497,12 @@ updated_by = "verify"
 ["SERVERDE.0x100146c0"]
 size = 135
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_CleanupAllEntities"
+name = "gm_Close"
 kind = "FUNCTION"
-symbol = "_gm_CleanupAllEntities"
+symbol = "_gm_Close"
 
 ["SERVERDE.0x100146c0".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"
@@ -1390579,12 +1390579,12 @@ updated_by = "verify"
 ["SERVERDE.0x10014750"]
 size = 211
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:25:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "gm_ResolveEntityById"
+name = "gm_FindById"
 kind = "FUNCTION"
-symbol = "_gm_ResolveEntityById"
+symbol = "_gm_FindById"
 
 ["SERVERDE.0x10014750".verification]
 source_hash = "ef8c8110df33d16990f8dd46d4ddd24305e43f98cd95a0a668ea7953dbe54dab"

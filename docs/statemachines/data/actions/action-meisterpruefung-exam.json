@@ -63,14 +63,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(gm_GameTime, action+0x44) is not -1: the start time is reached."
+      "doc": "gm_VergleicheDatum(gm_GameTime, action+0x44) is not -1: the start time is reached."
     },
     {
       "name": "deadline_passed",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, action+0x52) > 0. he_InitMeisterpruefDialog sets +0x52 to the start time plus 3 hours."
+      "doc": "gm_VergleicheDatum(gm_GameTime, action+0x52) > 0. he_InitMeisterpruefDialog sets +0x52 to the start time plus 3 hours."
     },
     {
       "name": "paid",

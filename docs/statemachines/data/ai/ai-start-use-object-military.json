@@ -199,7 +199,7 @@
       "guard": "!building_found",
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "returns": "0",
       "src": "am_PssblUseObjMilitary:23",
@@ -210,7 +210,7 @@
       "to": "c-need",
       "calls": [
         "amt_SelectBuilding",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "src": "am_PssblUseObjMilitary:23",
       "doc": "This test is passed and the evaluation moves on to the next question."

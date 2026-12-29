@@ -137,7 +137,7 @@
       ],
       "calls": [
         "he_HasActiveAction0xa0",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "d2_SetElementValue"
       ],
       "src": "d2_ShowBlutracheDialog:95",
@@ -153,7 +153,7 @@
       ],
       "calls": [
         "he_HasActiveAction0xa0",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "d2_SetElementValue"
       ],
       "src": "d2_ShowBlutracheDialog:92",

@@ -52,7 +52,7 @@ int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 char* cm_GetCommandResult(int);
 char* gm_LookupEntityRecordById(int);
 char* gm_StartFilteredEntitySearch(int, int, int);
-int gm_GetElapsedMinutes(char*, char*);
+int gm_time_DeltaTime(char*, char*);
 int ch_StartMovement(int, int, int, char*, int, char*);
 int amt_SelectBuilding(
 	unsigned short* entity,
@@ -278,7 +278,7 @@ void he_RunAssassinAction(char* e)
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 4, 0);
 			break;
 		}
-		n = gm_GetElapsedMinutes(e + 0x44, (char*) &gm_ClockTimestampNow);
+		n = gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow);
 		switch (((HE_ACTION_RECORD*) e)->f_bc) {
 		case 1:
 			c = 0x5a0;
@@ -304,7 +304,7 @@ void he_RunAssassinAction(char* e)
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		break;
 	case 6:
-		n = gm_GetElapsedMinutes(e + 0x44, (char*) &gm_ClockTimestampNow);
+		n = gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow);
 		if (n > 0x5a0) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(4, e);
@@ -341,7 +341,7 @@ void he_RunAssassinAction(char* e)
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(6, e);
 		break;
 	case 7:
-		n = gm_GetElapsedMinutes(e + 0x44, (char*) &gm_ClockTimestampNow);
+		n = gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow);
 		q = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b8);
 		if (q == 0) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
@@ -666,7 +666,7 @@ char* he_FindNearestAction0x18(ENTITY_SLOT* who, ENTITY_SLOT* self, int skip)
 	e = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x18);
 	while (e != 0) {
 		if (e->action_state != -1 && e->action_state != -2 && skip != e->serial && e->f_c4.s32 == who->entity_id.s32) {
-			gm_ResolveEntityById((void**) (&r), 0, 0, e->f_b4.s32);
+			gm_FindById((void**) (&r), 0, 0, e->f_b4.s32);
 			if (r != 0) {
 				m = r->scene_object.p;
 				t = *(float*) (m + 0x4c);

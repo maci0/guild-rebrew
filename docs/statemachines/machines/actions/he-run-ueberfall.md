@@ -87,7 +87,7 @@ stateDiagram-v2
 | `cutscene_busy` | input | bool | 0 |  | cut_FindCutscene(3, -1) != 0. |
 | `attack_roll` | input | bool | 0 |  | gm_RandomMod(100) > limit. limit is 0x1e when an action of kind 0x51 exists, else 0x50, and 0 when gm_AllEntitiesControllable is set. |
 | `home_found` | input | bool | 1 |  | The Gebaeude at +0x10 resolves. |
-| `before_deadline` | input | bool | 1 |  | gm_CompareGameTime(gm_GameTime, +0xcc) < 0. |
+| `before_deadline` | input | bool | 1 |  | gm_VergleicheDatum(gm_GameTime, +0xcc) < 0. |
 | `packet_done` | input | bool | 0 |  | cm_GetCommandStatus(+0xdc) is nonzero. |
 | `packet_result` | input | bool | 1 |  | cm_GetCommandResult(+0xdc) is not null. |
 | `cutscene_running` | input | bool | 1 |  | cut_FindCutsceneById(+0xe0) != 0. |
