@@ -1,11 +1,11 @@
-<p align="center"><img src="docs/assets/header.webp" alt="Guild Rebrew" width="100%"></p>
+<p align="center"><img src="docs/assets/header.webp" alt="Guild Rebrew: a timber-framed guild house at night, one wing dissolving into green machine code" width="100%"></p>
 
 # guild-rebrew
 
 [![Decompiled](https://decompilati.onl/badge/europa-1400-the-guild.svg)](https://decompilati.onl/projects/europa-1400-the-guild)
 [![Matching](https://decompilati.onl/badge/europa-1400-the-guild/matching.svg)](https://decompilati.onl/projects/europa-1400-the-guild)
 
-C89 source reconstruction of **Europa 1400: The Guild** (2002; trade, family and town politics) Gold Edition 2.06, rebuilt with MSVC 6.0. Both servers and the English D3D8 client build byte-identically from [one C89 tree](src/README.md) + stock SDK/CRT libs with zero postlink patches ([goal.md](goal.md), [German targets](docs/de/README.md)).
+C89 source reconstruction of **Europa 1400: The Guild** (2002) Gold Edition 2.06, a game of learning a trade, running workshops, marrying well, and bribing, suing and scheming into town offices, rebuilt with MSVC 6.0. All six programs build from [one C89 tree](src/README.md) and stock SDK/CRT libs, without postlink patches ([goal.md](goal.md), [German targets](docs/de/README.md)).
 
 <p><a href="https://maci0.github.io/guild-rebrew/"><img src="docs/assets/open-atlas.svg" alt="Open the state machine atlas" width="330"></a></p>
 
@@ -15,16 +15,16 @@ C89 source reconstruction of **Europa 1400: The Guild** (2002; trade, family and
 
 ## State machine atlas
 
-The [interactive simulator](https://maci0.github.io/guild-rebrew/) runs the game's rules with source/VA citations ([all systems](https://maci0.github.io/guild-rebrew/#/m/game-systems), press `/` to search): [graph](https://maci0.github.io/guild-rebrew/#/graph), [Markdown](docs/statemachines/README.md), [functions](docs/statemachines/functions.md), [glossary](docs/statemachines/GLOSSARY.md), [curiosities](docs/statemachines/curiosities.md), [open questions](docs/statemachines/open-questions.md), [coverage](docs/statemachines/coverage.md) (counts ruled functions, not verified steps).
+The [interactive simulator](https://maci0.github.io/guild-rebrew/) draws the game's rules (weather, courtship, becoming a master) as diagrams: set inputs, fire events, watch the state change. Most steps cite a C line or native address ([all systems](https://maci0.github.io/guild-rebrew/#/m/game-systems), press `/` to search): [graph](https://maci0.github.io/guild-rebrew/#/graph), [Markdown](docs/statemachines/README.md), [functions](docs/statemachines/functions.md), [glossary](docs/statemachines/GLOSSARY.md), [curiosities](docs/statemachines/curiosities.md) (bugs, exploits, dead code, with evidence), [open questions](docs/statemachines/open-questions.md) (unverified steps, differences between C and original), [coverage](docs/statemachines/coverage.md) (counts ruled functions, not verified steps).
 
 <p><a href="https://maci0.github.io/guild-rebrew/#/m/weather-day"><img src="docs/assets/atlas-machine.webp" alt="Daily weather state machine simulator" width="100%"></a></p>
 
 ## Status
 
-Identical: `server.dll` (EN), `server_de.dll` (DE), `Europa1400Gold_TL.exe` (EN D3D8). Links (not yet identical): `Europa1400Gold.exe` (EN DirectDraw), `GildeGold_TL.exe` (DE D3D8), `GildeGold.exe` (DE DirectDraw). Measures are separate: a function can match while its file differs. See [docs/status.md](docs/status.md) for data, names, open work, and refresh instructions.
+Identical: `server.dll` (EN), `server_de.dll` (DE), `Europa1400Gold_TL.exe` (EN D3D8). Links, not identical: `Europa1400Gold.exe` (EN DirectDraw), `GildeGold_TL.exe` (DE D3D8), `GildeGold.exe` (DE DirectDraw). Measures are separate: a function can match while its file differs. See [docs/status.md](docs/status.md) for data, names, open work, and refresh instructions.
 
 <p><img src="docs/assets/reconstruction-status.svg" alt="Code, C function, and file byte match per target" width="100%"></p>
-<p><img src="docs/assets/function-map.svg" alt="Function match map in address order" width="100%"></p>
+<p><img src="docs/assets/function-map.svg" alt="Function map in address order: exact C, C with masked addresses, library or not matched" width="100%"></p>
 
 ## Build
 
@@ -54,7 +54,7 @@ uv run --frozen rebrew test 0x00499950 --no-promote --json
 
 Replace the example address. Check library provenance and native evidence before editing C ([workflow checks](docs/workflow-traps.md)); update atlas definitions on logic edits ([AUTHORING.md](docs/statemachines/AUTHORING.md)).
 
-Layout: [src/Develop/](src/README.md) (shared C), [stubs/](stubs/README.md) (client `.rc`/`.ico`), `references/` (vendor/SDKs), `db/inventory-*.json`, `layout/`, `rebrew-*.toml`, [tools/fsm-atlas/](docs/statemachines/README.md), [launcher/](launcher/README.md) (original-client launcher + runtime bug fixes), [docs/](docs/README.md).
+Layout: [src/Develop/](src/README.md) (shared C), [stubs/](stubs/README.md) (client `.rc`/`.ico`), `references/` (vendor/SDKs), `db/inventory-*.json` (native functions), `layout/` (link order), `rebrew-*.toml` (configuration, metadata), [tools/fsm-atlas/](docs/statemachines/README.md), [launcher/](launcher/README.md) (original-game launcher: edition, language, settings, in-memory bug fixes), [docs/](docs/README.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Never commit game binaries or compilers.
 
