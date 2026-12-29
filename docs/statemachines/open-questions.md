@@ -3954,7 +3954,7 @@ instruction, and edition differences.
 - While d3snd_VoiceQueuePaused is set the function returns at once (snd_QueueManager:8). It is written by d3snd_SetVoiceQueuePaused, not covered by this machine.
 - d3snd_FanfareActive is also cleared by d3snd_StopTrackedVoices (found by grep, not modeled).
 - The queue clock is gm_GameTicks * 13 (snd_QueueManager:11).
-- The callers confirm the MausclickLinks entry as an end marker: he_RunMeisterBestanden (0x00565350, RELOC, he_RunMeisterBestanden:119), he_RunTitelVergabe:98,129, d2_ShowTitleAward (0x0055b020, RELOC, d2_ShowTitleAward:144) and he_RunTalentStufe (0x00555a80, RELOC, he_RunTalentStufe:78) queue MausclickLinks_s_01 with snd_SpeechQueued(-7, ...) as the last entry after a fanfare and the spoken announcement. The queue drops it unplayed, so the sample itself is never heard; nothing in the code says why this sample name was chosen.
+- The callers confirm the MausclickLinks entry as an end marker: he_RunMeisterBestanden (0x00565350, RELOC, he_RunMeisterBestanden:119), he_RunTitelVergabe:98,129, d2_ShowTitleAward (0x0055b020, RELOC, d2_ShowTitleAward:144) and he_RunTalentStufe (0x00555a80, RELOC, he_RunTalentStufe:89) queue MausclickLinks_s_01 with snd_SpeechQueued(-7, ...) as the last entry after a fanfare and the spoken announcement. The queue drops it unplayed, so the sample itself is never heard; nothing in the code says why this sample name was chosen.
 - Gold 0x004c02e0 and GOLDDETL 0x004ae660 share the body.
 
 ### [Rain effect option list](machines/engine3d/d3-rain-effect-options.md)
@@ -7089,7 +7089,7 @@ instruction, and edition differences.
 ### [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md)
 
 - Slot 0 is never handed out: the first allocation returns 1.
-- d2_ProcessMouseInput:134 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
+- d2_ProcessMouseInput:142 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
 - The allocator writes the new count into sv_ActiveSceneDialogId (io_OpenMouseWatch:12). What that global means here is not established.
 
 ### [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md)
@@ -7615,7 +7615,7 @@ instruction, and edition differences.
 ### [Per frame mouse click dispatch](machines/ui/ui-d2-mouse-click-dispatch.md)
 
 - Matches the C body; read from GOLDTL native code to the end at 0x00475214. Transitions without a known instruction address cite the C line.
-- After the click handling the function also scans 32 hot rectangles for hover and press (d2_ProcessMouseInput:115-144) and moves the scrollbar thumb of a window with flag 0x20 while the left button is held (d2_ProcessMouseInput:146-161). Both were read natively: rectangle loop up to 0x100f504 with the click test of 0x14ce8d8 (0x00475133..0x00475170), held button 0x14ce8d0 and window flag 0x20 at 0x00475188..0x004751a2, thumb position and line stores at 0x004751d0..0x004751f9, d2_WindowScrollChangedNoop at 0x00475207 when the position changed. They match the C body.
+- After the click handling the function also scans 32 hot rectangles for hover and press (d2_ProcessMouseInput:123-152) and moves the scrollbar thumb of a window with flag 0x20 while the left button is held (d2_ProcessMouseInput:154-169). Both were read natively: rectangle loop up to 0x100f504 with the click test of 0x14ce8d8 (0x00475133..0x00475170), held button 0x14ce8d0 and window flag 0x20 at 0x00475188..0x004751a2, thumb position and line stores at 0x004751d0..0x004751f9, d2_WindowScrollChangedNoop at 0x00475207 when the position changed. They match the C body.
 - The control offsets given are the GOLDTL ones (+0x58, +0x5c, +0x38, +0x3c). GOLD uses +0x48, +0x4c, +0x28.
 
 ### [Person marker on the city map](machines/ui/ui-d2-city-map-person-marker.md)

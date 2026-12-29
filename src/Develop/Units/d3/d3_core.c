@@ -20,10 +20,11 @@
 #include "Develop/Units/d3/client_d3_dialog.h"
 #include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_texture_formats.h"
-#include "Develop/Units/dd_vesa/dd_vesa.h"
-#if !defined(REBREW_GOLD)
-#include "Develop/Units/vfs/vfs.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/dd_vesa/dd_device.h"
 #endif
+#include "Develop/Units/dd_vesa/dd_vesa.h"
+#include "Develop/Units/vfs/vfs.h"
 #include <windows.h>
 #include "Develop/Units/d3/d3_sorted_triangles.h"
 /* clang-format on */

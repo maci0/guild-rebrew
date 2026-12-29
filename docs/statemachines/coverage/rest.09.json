@@ -968,7 +968,7 @@
     "functions": ["d3a_CreateMorph"],
     "verdict": "part-of",
     "machine": "ch-ani-morph",
-    "reason": "Builds a two frame morph animation from a source frame to a target model or animation frame (point and bone deltas, quantized) and links it into the animation list."
+    "reason": "Builds and registers a two-frame morph from quantized point and bone deltas. Both DirectDraw editions verify RELOC."
   },
   {
     "functions": ["d3_CreateObjectMesh"],

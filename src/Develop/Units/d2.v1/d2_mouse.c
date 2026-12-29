@@ -2114,8 +2114,8 @@ typedef GOLD_GUI_WINDOW M_WIN_T;
 #define M_RADIO ((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))
 #define M_SCROLL_CB d2_NoOp
 #define M_FORM_ID d2_mouse_TailRegistry.he_ActivePromptActorId
-#define M_X d2_CursorScreenX
-#define M_Y d2_CursorScreenY
+#define M_X mouse_x
+#define M_Y mouse_y
 #else
 #define M_OFF(g, t) (t)
 typedef int M_DIM_T;
@@ -2142,6 +2142,10 @@ void d2_ProcessMouseInput(void)
 	unsigned int* form_record;
 	int* hitWindow;
 	MouseRect* rect;
+#if defined(REBREW_GOLD)
+	short mouse_y;
+	short mouse_x;
+#endif
 
 #if !defined(REBREW_GOLD)
 	if (CursorOsBypass != 0) {
@@ -2245,6 +2249,10 @@ void d2_ProcessMouseInput(void)
 		d2_MouseInputTables.tp_d2_HoveredControl = 0;
 		d2_MouseInputTables.d2_MousePressedChildId = -1;
 	}
+#if defined(REBREW_GOLD)
+	mouse_y = *(volatile short*) &d2_CursorScreenY;
+	mouse_x = *(volatile short*) &d2_CursorScreenX;
+#endif
 	d2_MousePressedRectId = -1;
 	sv_ActiveSceneDialogId = -1;
 #if !defined(REBREW_GOLD)

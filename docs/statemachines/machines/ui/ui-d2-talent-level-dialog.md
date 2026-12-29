@@ -50,15 +50,15 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Not announced yet | tick | `!(is_local && in_world && due)` | 0 Not announced yet | Only the local player in the world view gets the popup, and only once the action is due. |  |  | `he_RunTalentStufe:9` |
 | 1 | 1 Popup waiting for the player | tick | `!(is_local && in_world && due)` | 1 Popup waiting for the player | Not the right moment to handle the popup. |  |  | `he_RunTalentStufe:9` |
-| 2 | 0 Not announced yet | tick | `cancelled` | Action freed | The action was cancelled or its character is gone before the popup appeared. | `freed = 1` | `he_FreeHandlungsEinheit` | `he_RunTalentStufe:83` |
-| 3 | 1 Popup waiting for the player | tick | `cancelled` | Action freed | The action was cancelled or its character is gone. The popup is removed. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:84` |
-| 4 | 0 Not announced yet | tick | `!popup_ok` | Action freed | No popup slot could be created (all 16 in use), so the notice is dropped. | `freed = 1` | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:59` |
-| 5 | 0 Not announced yet | tick |  | 1 Popup waiting for the player | The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level). |  | `he_OpenForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `snd_SpeechQueued` | `he_RunTalentStufe:56` |
+| 2 | 0 Not announced yet | tick | `cancelled` | Action freed | The action was cancelled or its character is gone before the popup appeared. | `freed = 1` | `he_FreeHandlungsEinheit` | `he_RunTalentStufe:94` |
+| 3 | 1 Popup waiting for the player | tick | `cancelled` | Action freed | The action was cancelled or its character is gone. The popup is removed. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:95` |
+| 4 | 0 Not announced yet | tick | `!popup_ok` | Action freed | No popup slot could be created (all 16 in use), so the notice is dropped. | `freed = 1` | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:70` |
+| 5 | 0 Not announced yet | tick |  | 1 Popup waiting for the player | The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level). |  | `he_OpenForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `snd_SpeechQueued` | `he_RunTalentStufe:67` |
 | 6 | 1 Popup waiting for the player | tick | `!popup_ok` | 0 Not announced yet | The popup slot was lost. The notice starts over. |  |  | `he_RunTalentStufe:32` |
-| 7 | 1 Popup waiting for the player | tick | `!touched` | 1 Popup waiting for the player | The player has not interacted with the popup. |  |  | `he_RunTalentStufe:36` |
-| 8 | 1 Popup waiting for the player | tick | `ok_pressed` | Action freed | The player pressed the accept button of the popup. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:40` |
-| 9 | 1 Popup waiting for the player | tick | `modal_dismiss` | Action freed | The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:51` |
-| 10 | 1 Popup waiting for the player | tick |  | 1 Popup waiting for the player | Some other button or popup was involved. This one keeps waiting. |  |  | `he_RunTalentStufe:45` |
+| 7 | 1 Popup waiting for the player | tick | `!touched` | 1 Popup waiting for the player | The player has not interacted with the popup. |  |  | `he_RunTalentStufe:46` |
+| 8 | 1 Popup waiting for the player | tick | `ok_pressed` | Action freed | The player pressed the accept button of the popup. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:51` |
+| 9 | 1 Popup waiting for the player | tick | `modal_dismiss` | Action freed | The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:62` |
+| 10 | 1 Popup waiting for the player | tick |  | 1 Popup waiting for the player | Some other button or popup was involved. This one keeps waiting. |  |  | `he_RunTalentStufe:56` |
 
 ## Events
 

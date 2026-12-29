@@ -349,7 +349,7 @@
     "functions": ["he_RunTalentStufe"],
     "verdict": "machine",
     "machine": "ui-d2-talent-level-dialog",
-    "reason": "Primary source of ui-d2-talent-level-dialog."
+    "reason": "Runs the talent dialog. DirectDraw reads the modal flag before testing the button action in the first guard after validating the dialog handle."
   },
   {
     "functions": ["d2_HandleTextInput"],

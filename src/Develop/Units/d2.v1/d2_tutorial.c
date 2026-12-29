@@ -1082,7 +1082,8 @@ void d2_InitTutCh2GildeStep(int mode)
 	}
 }
 
-#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+/* ADDRESS: GOLD 0x00576d40 */
 /* ADDRESS: GOLDDETL 0x005650b0 */
 /* ADDRESS: GOLDDE 0x00576a80 */
 void d2_FocusTutorialBuilding0x0a(int step)
@@ -1119,9 +1120,8 @@ int d2_UpdateTutCh2Node13Step(int* m)
 	return 3;
 }
 
-#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0057f3b0 */
-/* ADDRESS: GOLD 0x00576d40 */
 void d2_FocusTutorialBuilding0x0a(int step)
 {
 	void* entry;

@@ -345,7 +345,7 @@
     "functions": ["d2_FocusTutorialBuilding0x0a"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
-    "reason": "Chapter callback of a tutorial lesson: on step 1 enters the first building of category 0x0a found by the filtered search."
+    "reason": "On step 1, enters the first category 0x0a building from the filtered search. The English DirectDraw callback precedes d2_UpdateTutCh2Node13Step at its native address."
   },
   {
     "functions": ["d2_FocusTutorialBuilding0x12"],

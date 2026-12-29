@@ -7857,10 +7857,21 @@ void he_RunTalentStufe(HePanel* p)
 		p->state = 0;
 		return;
 	}
+#if defined(REBREW_GOLD)
+	{
+		char modal_active = d2_UiActionModalActive;
+
+		if (d2_mouse_TailRegistry.he_ActivePromptActorId != *(int*) (p->handle + 8) &&
+			(modal_active == 0 && d2_MouseInputTables.d2_DialogButtonAction == -1)) {
+			return;
+		}
+	}
+#else
 	if ((d2_mouse_TailRegistry.he_ActivePromptActorId != *(int*) (p->handle + 8) && d2_UiActionModalActive == 0) &&
 		d2_MouseInputTables.d2_DialogButtonAction == -1) {
 		return;
 	}
+#endif
 	if (d2_MouseInputTables.d2_DialogButtonAction == ACCEPT_ACTION) {
 		he_CloseForm((void*) p);
 		((void (*)(HePanel*)) he_FreeHandlungsEinheit)(p);

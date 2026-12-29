@@ -324,7 +324,7 @@
     "functions": ["d2_ProcessMouseInput"],
     "verdict": "machine",
     "machine": "ui-d2-mouse-click-dispatch",
-    "reason": "Primary source of ui-d2-mouse-click-dispatch and of ui-dialog-button-action (the d2_DialogButtonAction value it writes each frame); also a source of ui-dialog-loop."
+    "reason": "Handles mouse dispatch and writes d2_DialogButtonAction each frame. DirectDraw reads cursor Y then X before resetting the rectangle IDs and reuses those coordinates for hit tests and dragging."
   },
   {
     "functions": ["d2_RenderAllElements"],

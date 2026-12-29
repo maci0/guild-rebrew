@@ -137,7 +137,7 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled or its character is gone before the popup appeared.",
-      "src": "he_RunTalentStufe:83"
+      "src": "he_RunTalentStufe:94"
     },
     {
       "from": "s1",
@@ -152,7 +152,7 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled or its character is gone. The popup is removed.",
-      "src": "he_RunTalentStufe:84"
+      "src": "he_RunTalentStufe:95"
     },
     {
       "from": "s0",
@@ -167,7 +167,7 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "No popup slot could be created (all 16 in use), so the notice is dropped.",
-      "src": "he_RunTalentStufe:59"
+      "src": "he_RunTalentStufe:70"
     },
     {
       "from": "s0",
@@ -181,7 +181,7 @@
         "snd_SpeechQueued"
       ],
       "doc": "The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level).",
-      "src": "he_RunTalentStufe:56"
+      "src": "he_RunTalentStufe:67"
     },
     {
       "from": "s1",
@@ -197,7 +197,7 @@
       "event": "tick",
       "guard": "!touched",
       "doc": "The player has not interacted with the popup.",
-      "src": "he_RunTalentStufe:36"
+      "src": "he_RunTalentStufe:46"
     },
     {
       "from": "s1",
@@ -212,7 +212,7 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The player pressed the accept button of the popup.",
-      "src": "he_RunTalentStufe:40"
+      "src": "he_RunTalentStufe:51"
     },
     {
       "from": "s1",
@@ -227,14 +227,14 @@
         "he_FreeHandlungsEinheit"
       ],
       "doc": "The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared.",
-      "src": "he_RunTalentStufe:51"
+      "src": "he_RunTalentStufe:62"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "doc": "Some other button or popup was involved. This one keeps waiting.",
-      "src": "he_RunTalentStufe:45"
+      "src": "he_RunTalentStufe:56"
     }
   ],
   "notes": [
