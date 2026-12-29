@@ -8063,12 +8063,12 @@
   {
     "va": 4625024,
     "size": 39,
-    "name": "fcn.00469280"
+    "name": "shp_Init"
   },
   {
     "va": 4625072,
     "size": 64,
-    "name": "fcn.004692b0",
+    "name": "shp_SetShapeColor",
     "extent_history": [
       {
         "old_size": 208,
@@ -8092,17 +8092,17 @@
   {
     "va": 4625216,
     "size": 360,
-    "name": "fcn.00469340"
+    "name": "shp_Timer"
   },
   {
     "va": 4625584,
     "size": 128,
-    "name": "fcn.004694b0"
+    "name": "shp_OpenAnimation"
   },
   {
     "va": 4625712,
     "size": 36,
-    "name": "fcn.00469530"
+    "name": "shp_CloseAnimation"
   },
   {
     "va": 4625760,

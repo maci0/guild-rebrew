@@ -99,7 +99,7 @@ stateDiagram-v2
 | Rendered frame counter |  | normal | d2_RenderAllElements counts every rendered 2D frame in d2_RenderedFrameCounter (0x77251c). | [Rendered frame counter](ui-d2-frame-rate-counter.md) |
 | Scaled shape draw from a shape bank |  | normal | Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and by the sign of the scale argument. | [Scaled shape draw from a shape bank](ui-shp-scaled-shape-draw.md) |
 | Shape draw with forced mode 2 |  | normal | Draws one shape of a bank with its mode byte temporarily forced to 2. The original mode byte is saved before the blit and written back after it. | [Shape draw with forced mode 2](ui-shp-mode2-override.md) |
-| Shape renderer state flags |  | normal | shp_InitRenderState stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size. | [Shape renderer state flags](ui-shp-render-state-flags.md) |
+| Shape renderer state flags |  | normal | shp_Init stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size. | [Shape renderer state flags](ui-shp-render-state-flags.md) |
 | Sprite capture from a surface by pixel |  | normal | Builds a shape (sprite) from a rectangle of a surface. The alpha argument and the surface bit depth pick one of five grab routines. A successful grab is stamped with a format kind and the mode argument. | [Sprite capture from a surface by pixel format](ui-shp-create-sprite-from-surface.md) |
 | Surface creation by storage flags and |  | normal | Allocates a 0x40 byte surface record from a template and gives it pixel storage. | [Surface creation by storage flags and pixel format](ui-gfx-create-surface.md) |
 | Surface pixel write by bit depth |  | normal | Writes one RGB pixel into a software surface. The call is rejected outside the surface clip rectangle, then the surface bit depth selects the storage format. | [Surface pixel write by bit depth](ui-surface-pixel-write.md) |
@@ -193,10 +193,10 @@ stateDiagram-v2
 | `OpenMovieWindow` | native disassembly | EXACT | GOLDTL `0x0041e680` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
 | `d2_Plot` | C source | EXACT | GOLDTL `0x00472960` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_FrameTimerCallback` | C source | EXACT | GOLDTL `0x00470080` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `shp_ShowScaledShapeFromBank` | C source | EXACT | GOLDTL `0x00479c30` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
-| `shp_ShowShapeFromBankMode2` | C source | EXACT | GOLDTL `0x00479d70` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
-| `shp_InitRenderState` | C source | EXACT | GOLDTL `0x00477520` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
-| `shp_CreateSpriteFromSurface` | C source | EXACT | GOLDTL `0x004788b0` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_ShowShapeScaled` | C source | EXACT | GOLDTL `0x00479c30` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_ShowShadowFromBank` | C source | EXACT | GOLDTL `0x00479d70` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_Init` | C source | EXACT | GOLDTL `0x00477520` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_GrabShape` | C source | EXACT | GOLDTL `0x004788b0` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `gfx_CreateSurface` | native disassembly | EXACT | GOLD `0x00478cb0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `gfx_Plot` | C source | EXACT | GOLDTL `0x00476b10` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
 | `d2_RenderAllElements` | native disassembly | EXACT | GOLDTL `0x0046a110` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
@@ -218,7 +218,7 @@ stateDiagram-v2
 - [Rendered frame counter](ui-d2-frame-rate-counter.md): d2_RenderAllElements counts every rendered 2D frame in d2_RenderedFrameCounter (0x77251c). The timer callback d2_FrameTimerCallback copies that count into 0x772520 and starts counting again from 0, so 0x772520 holds the number of frames drawn during the last timer period.
 - [Scaled shape draw from a shape bank](ui-shp-scaled-shape-draw.md): Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and the sign of the scale argument. It also records the last shape's scaled size.
 - [Shape draw with forced mode 2](ui-shp-mode2-override.md): Draws one shape of a bank with its mode byte temporarily forced to 2. The original mode byte is saved before the blit and written back after it.
-- [Shape renderer state flags](ui-shp-render-state-flags.md): shp_InitRenderState stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size.
+- [Shape renderer state flags](ui-shp-render-state-flags.md): shp_Init stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size.
 - [Sprite capture from a surface by pixel format](ui-shp-create-sprite-from-surface.md): Builds a shape (sprite) from a rectangle of a surface. The alpha argument and the surface bit depth pick one of five grab routines. A successful grab is stamped with a format kind and the mode argument.
 - [Surface creation by storage flags and pixel format](ui-gfx-create-surface.md): Allocates a 0x40 byte surface record from a template and gives it pixel storage. The flags argument routes the call: plain heap memory, an existing DirectDraw surface that the template already carries, or a new DirectDraw offscreen surface whose pixel format comes from the screen or from the requested bit depth.
 - [Surface pixel write by bit depth](ui-surface-pixel-write.md): Writes one RGB pixel into a software surface. The call is rejected outside the surface clip rectangle, then the surface bit depth selects the storage format.

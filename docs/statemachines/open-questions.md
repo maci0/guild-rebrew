@@ -6201,7 +6201,7 @@ instruction, and edition differences.
 - GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop and free rules are the same; a forward stop shows the last picture there (frames[count * 8 - 8]) where GOLDTL shows frame 0.
 - An odd no-op in GOLDTL (frame == 0x19 assigns 0x19) is kept in the C and has no effect.
 - How slots are bound and restarted is in d2_SetControlAnimationState and related functions (see ui-d2-control-animation-state).
-- The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (d2_UpdateAnimations:123,139). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call.
+- The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (shp_Timer:123,139). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call.
 
 ### [2D resource cache entry](machines/ui/ui-d2-resource-cache.md)
 
@@ -6977,7 +6977,7 @@ instruction, and edition differences.
 ### [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md)
 
 - The slot limit test cannot reject. d2_FindFreeElementSlot scans slots 0 to 0x3fe and returns -1 when all are used (GOLDTL 0x0046593e); d2_AllocateElement passes the -1 on (0x0046989a). d2_CreateElementCore then compares the index with 0x400 signed (cmp and jl at 0x004699fa), so -1 passes and the control is written to index -1, the 0x2f4 bytes before d2_Controls, and the call returns -1. With a full table the caller still gets -1, but memory before the table is overwritten.
-- d2_CreateElementCore was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The kind switch was read from the GOLDTL jump table at 0x00469bfc: kind 1 to 0x469ad0, 4 to 0x469af3, 5 and 8 to 0x469b7e, 17 to 0x469b45, all others to 0x469bf2. The field writes were checked in the GOLDTL listing and match the C body: the common part 0x00469a1e to 0x00469ab5 (+8, +0xc, kind +0x20, position, clip +0x28 to +0x34, +0x24 = 2, font +0x84, +0x5c = 1 for kind 8, +0x1e4 = -1, +0x1e8 = +0x1ec = 0), kind 1 and 4 size from header +6 and +8 (4 also gets d2_AllocAnimationSlot(x, y, data, 0) in +0x88), kind 17 size from signed +0xc and +0xe and +0x88 = 2, kind 5 and 8 +0x88 = d2_ResourceOffset, size from the bank entry +2 and +6, +0x1dc = +0x1e0 = -1, +0x1d4 and +0x1d8 from header +6 and +8, bytes +0x7c and +0x7d = 8.
+- d2_CreateElementCore was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The kind switch was read from the GOLDTL jump table at 0x00469bfc: kind 1 to 0x469ad0, 4 to 0x469af3, 5 and 8 to 0x469b7e, 17 to 0x469b45, all others to 0x469bf2. The field writes were checked in the GOLDTL listing and match the C body: the common part 0x00469a1e to 0x00469ab5 (+8, +0xc, kind +0x20, position, clip +0x28 to +0x34, +0x24 = 2, font +0x84, +0x5c = 1 for kind 8, +0x1e4 = -1, +0x1e8 = +0x1ec = 0), kind 1 and 4 size from header +6 and +8 (4 also gets shp_OpenAnimation(x, y, data, 0) in +0x88), kind 17 size from signed +0xc and +0xe and +0x88 = 2, kind 5 and 8 +0x88 = d2_ResourceOffset, size from the bank entry +2 and +6, +0x1dc = +0x1e0 = -1, +0x1d4 and +0x1d8 from header +6 and +8, bytes +0x7c and +0x7d = 8.
 - GOLD twin of the create path is d2_CreateGuiElement (0x0046cb10, 608 bytes). The GOLD listing has the same guards and kind switch (jump table 0x0046cd40, same kind map) with 0x2ec byte controls and a slot limit of 0x300. The fields differ in layout: 16 bit x, y, width and height at +0x10 to +0x16, clip words +0x1e to +0x24, kind at +0x18, mode +0x1c = 2, clickable +0x4c for kind 8, payload at +0x78; picture and animation sizes come from header +0x2c and +0x2e, the shape bank size from entry +6 and +0xa.
 - In GOLD the d2_AddDirtyRect that d2_DestroyElement calls for a control without an active window (0x0046e899) is the per page repair list adder at GOLD 0x00468ea0 (machine ui-d2-gold-dirty-rect-pages; the GOLD branch of d2_AddDirtyRect), not the owner list function of the add-on editions. The GOLD body was compared with the native code: same 0x300 capacity test, clipping, even left edge and skip of the area 0x00fb9060..0x00fb906c.
 - In d2_DestroyElement every kind case continues into the common tail (GOLD.d2_DestroyElement:54-99). The model shows the tail only on the default row.
@@ -7401,7 +7401,7 @@ instruction, and edition differences.
 ### [Mouse overlay animation slot](machines/ui/ui-d2-overlay-animation.md)
 
 - Most dialogs in this slice call d2_SetOverlayAnimation(0, 0) when they open, which drops any drag overlay and resets the cursor.
-- d2_AllocAnimationSlot can itself return -1; that case would leave the machine in the no overlay state and is not modelled.
+- shp_OpenAnimation can itself return -1; that case would leave the machine in the no overlay state and is not modelled.
 
 ### [Movie playback client](machines/ui/ui-video-client-lifecycle.md)
 
@@ -8062,8 +8062,8 @@ instruction, and edition differences.
 
 ### [Shape renderer state flags](machines/ui/ui-shp-render-state-flags.md)
 
-- A scan of the GOLDTL image for the two addresses finds every direct reference. shp_SuppressDraw (0x100ef80) is written only by shp_InitRenderState (0x00477539) and read by shp_ShowShape (0x00478fc1, nonzero skips the draw), d2_DrawGrayscaleShapeFrame (0x00479bc2) and shp_ShowScaledShapeFromBank (0x00479c8a), all RELOC. shp_ShapeBlendMode (0x100f1bc) is written only by shp_InitRenderState (0x00477529) and read only by shp_ShowShape (0x00479087), where a nonzero value makes kind 0 shapes use shp_ShowShapeBit8OnBit16 instead of shp_ShowShapeBit8.
-- shp_SuppressDraw lies in .bss (rebrew-data.toml; beyond the raw data of the section starting 0x675000), so it is 0 before the first shp_InitRenderState call, as the model assumes.
+- A scan of the GOLDTL image for the two addresses finds every direct reference. shp_SuppressDraw (0x100ef80) is written only by shp_Init (0x00477539) and read by shp_ShowShape (0x00478fc1, nonzero skips the draw), shp_ShowShapeFromBankGrayed (0x00479bc2) and shp_ShowShapeScaled (0x00479c8a), all RELOC. shp_ShapeBlendMode (0x100f1bc) is written only by shp_Init (0x00477529) and read only by shp_ShowShape (0x00479087), where a nonzero value makes kind 0 shapes use shp_ShowShapeBit8OnBit16 instead of shp_ShowShapeBit8.
+- shp_SuppressDraw lies in .bss (rebrew-data.toml; beyond the raw data of the section starting 0x675000), so it is 0 before the first shp_Init call, as the model assumes.
 - GOLD (0x00479de0) does more: when suppressDraw is 0 it first calls shp_InitLightTable(0x30), then builds the half-brightness mask from the screen's channel shifts and widths instead of the constant 0xbdef, stores it as a word and as a doubled dword, and formats a debug string. GOLDTL and GOLDDETL use the fixed mask 0xbdef.
 
 ### [Shared texture surface reference count](machines/ui/ui-d2-texture-surface-refcount.md)
@@ -8127,7 +8127,7 @@ instruction, and edition differences.
 
 - All grabbers receive the origin, the size, the surface pixel pointer (+0x1c), the mode and the row stride.
 - The GOLD body (0x0047b210) has the same switch and the same five grabbers. The row stride is read as a 16 bit value at surface +0x04 and passed as short. GOLDTL reads a 32 bit value at +0x04.
-- The kind byte matches the shape type byte tested by shp_ShowScaledShapeFromBank at shape +0x0c. That link is by offset only.
+- The kind byte matches the shape type byte tested by shp_ShowShapeScaled at shape +0x0c. That link is by offset only.
 
 ### [Spy cabinet dialog](machines/ui/ui-d2-spy-cabinet-dialog.md)
 

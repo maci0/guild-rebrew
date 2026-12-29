@@ -54,7 +54,7 @@ stateDiagram-v2
 | 1 | 0 Slot free | destroy |  | 0 Slot free | The slot holds no control, so nothing is destroyed. |  |  | `d2_DestroyElement:11` |
 | 2 | Slot in use | destroy |  | switch (kind) | Slot in use: read the kind and enter the switch. | `teardown = 0`<br>`resourceReleased = 0`<br>`selectionCleared = 0` |  | `d2_DestroyElement:14` |
 | 3 | switch (kind) | automatic | `kind == 0x43` | Common release | Text control: free the buffer at +0x88 when present. | `teardown = 1` | `m_free_debug` | `d2_DestroyElement:16` |
-| 4 | switch (kind) | automatic | `kind == 4` | Common release | Animation control: release the animation slot in +0x88. | `teardown = 2` | `d2_ClearAnimationSlot` | `d2_DestroyElement:21` |
+| 4 | switch (kind) | automatic | `kind == 4` | Common release | Animation control: release the animation slot in +0x88. | `teardown = 2` | `shp_CloseAnimation` | `d2_DestroyElement:21` |
 | 5 | switch (kind) | automatic | `kind == 0x40` | Common release | Window control: destroy the window with index +0x88. | `teardown = 3` | `d2_DestroyWindow` | `d2_DestroyElement:24` |
 | 6 | switch (kind) | automatic | `kind == 0x41` | Common release | An input field is removed, and the player can no longer type into it. If its record d2_UiFields[+0x88] is the selected control, the selection is cleared. The record's definition reference is dropped unless it is -1, and the record is zeroed. | `teardown = 4`<br>`selectionCleared = isSelectedField` | `d2_SubRefcount` | `d2_DestroyElement:27` |
 | 7 | switch (kind) | automatic | `kind == 9` | Common release | Text button: field +0x3c4 of the parent window is set to 0. | `teardown = 5` |  | `d2_DestroyElement:38` |

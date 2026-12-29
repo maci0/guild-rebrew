@@ -167,7 +167,7 @@
         "teardown = 2"
       ],
       "calls": [
-        "d2_ClearAnimationSlot"
+        "shp_CloseAnimation"
       ],
       "doc": "Animation control: release the animation slot in +0x88.",
       "src": "d2_DestroyElement:21"

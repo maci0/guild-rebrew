@@ -1334,7 +1334,7 @@
     "category": "bug",
     "machine": "ui-d2-animation-slot",
     "text": "The animation updater uses one flag for its entire scan. When an earlier slot wraps or ends, a later slot can advance its frame counter without updating the sprite it displays on that pass.",
-    "evidence": ["GOLDTL 0x0047a090", "d2_UpdateAnimations:83", "d2_UpdateAnimations:108", "d2_UpdateAnimations:141"],
+    "evidence": ["GOLDTL 0x0047a090", "shp_Timer:83", "shp_Timer:108", "shp_Timer:141"],
     "basis": "source"
   },
   {

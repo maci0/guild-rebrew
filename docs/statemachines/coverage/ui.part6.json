@@ -208,7 +208,7 @@
     "reason": "Loops over the eight badge slots."
   },
   {
-    "functions": ["d2_UpdateAnimations"],
+    "functions": ["shp_Timer"],
     "verdict": "machine",
     "machine": "ui-d2-animation-slot"
   },
@@ -579,19 +579,19 @@
     "reason": "Guards two calls (stop tracked voices, override music track) with cut_SkipMode == 0. It keeps no state and dispatches nothing."
   },
   {
-    "functions": ["shp_InitRenderState"],
+    "functions": ["shp_Init"],
     "verdict": "machine",
     "machine": "ui-shp-render-state-flags",
     "reason": "Writes the suppress draw flag and blend mode that gate shape drawing."
   },
   {
-    "functions": ["shp_ShowScaledShapeFromBank"],
+    "functions": ["shp_ShowShapeScaled"],
     "verdict": "machine",
     "machine": "ui-shp-scaled-shape-draw",
     "reason": "Dispatch on shape type and scale sign, gated by shp_SuppressDraw. Also the reader in ui-shp-render-state-flags."
   },
   {
-    "functions": ["shp_ShowShapeFromBankMode2"],
+    "functions": ["shp_ShowShadowFromBank"],
     "verdict": "machine",
     "machine": "ui-shp-mode2-override",
     "reason": "Save, force and restore of the shape mode byte around one blit."
@@ -609,10 +609,10 @@
     "reason": "Fills a free slot."
   },
   {
-    "functions": ["shp_CreateShapeFromSurface"],
+    "functions": ["GOLD.shp_GrabShape"],
     "verdict": "part-of",
     "machine": "ui-shp-create-sprite-from-surface",
-    "reason": "GOLD only twin of shp_CreateSpriteFromSurface. Differences are in the machine notes."
+    "reason": "GOLD only twin of shp_GrabShape. Differences are in the machine notes."
   },
   {
     "functions": ["d2_DestroyElement"],
@@ -650,7 +650,7 @@
     "reason": "Slot lifecycle: scheduled, element shown, expired."
   },
   {
-    "functions": ["shp_CreateSpriteFromSurface"],
+    "functions": ["shp_GrabShape"],
     "verdict": "machine",
     "machine": "ui-shp-create-sprite-from-surface",
     "reason": "Grabber dispatch on alpha and bit depth."

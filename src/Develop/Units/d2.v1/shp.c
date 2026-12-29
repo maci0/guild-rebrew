@@ -1,8 +1,8 @@
 /* clang-format off */
 
 #if defined(REBREW_GOLD)
-#define d2_SetActiveTextColor d2_SetActiveTextColor_in_header
-#define shp_EncodeSpriteBlock shp_EncodeSpriteBlock_in_header
+#define shp_SetShapeColor d2_SetActiveTextColor_in_header
+#define shp_GrabBit16 shp_EncodeSpriteBlock_in_header
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Units/d2.v1/d2_storage.h"
@@ -20,8 +20,8 @@
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object.h"
-#undef d2_SetActiveTextColor
-#undef shp_EncodeSpriteBlock
+#undef shp_SetShapeColor
+#undef shp_GrabBit16
 #else
 #include "Develop/client_types.h"
 #endif
@@ -216,7 +216,7 @@ extern unsigned char shp_ActivePalette[1024];
 int shp_AddShapeToBank(Shape_d2_SetShapeBankPalette* shape, Bank_d2_SetShapeBankPalette* bank);
 
 extern volatile int tb_AnimationTicks;
-void d2_ClearAnimationSlot(int index);
+void shp_CloseAnimation(int index);
 
 #if defined(REBREW_GOLD)
 extern unsigned char dd_RedLoss;
@@ -257,7 +257,7 @@ unsigned short shp_LoadedPalette16[256];
 #if !defined(REBREW_GOLD)
 void dd_UnColword(int, unsigned char*, unsigned char*, unsigned char*);
 int d2_DrawAlternateScaledSpriteNoop(int x, int y, char* surface, char* entry, int scale);
-unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned short* spr, unsigned int zoom);
+unsigned int shp_ShowShapeDownScaled16Bit(int x, unsigned int y, char* s, unsigned short* spr, unsigned int zoom);
 #endif
 
 unsigned int shp_KeyColorRedMask = 0xff0000;
@@ -358,7 +358,7 @@ int shp_AcceptRenderState(void)
 /* ADDRESS: GOLDDETL 0x00469280 */
 /* ADDRESS: GOLD 0x00479de0 */
 /* ADDRESS: GOLDDE 0x00479df0 */
-int shp_InitRenderState(int suppressDraw, int blendMode)
+int shp_Init(int suppressDraw, int blendMode)
 {
 #if defined(REBREW_GOLD)
 	char message[132];
@@ -392,7 +392,7 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLDDE 0x00479ee0 */
-void d2_FreeSpriteRemapLut(void)
+void shp_Close(void)
 {
 	int h;
 	if (shp_SuppressDraw != 0) {
@@ -688,7 +688,7 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 /* ADDRESS: GOLD 0x0047a7c0 */
 /* ADDRESS: GOLDTL 0x00477e70 */
 /* ADDRESS: GOLDDE 0x0047a7d0 */
-char* shp_EncodeSpriteBlock(
+char* shp_GrabBit16(
 	int originX,
 	int originY,
 	int width,
@@ -974,7 +974,7 @@ char* shp_EncodeSpriteBlock(
 /* ADDRESS: GOLD 0x0047ab20 */
 /* ADDRESS: GOLDTL 0x004781e0 */
 /* ADDRESS: GOLDDE 0x0047ab30 */
-unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, char flags, int srcPitch)
+unsigned int* shp_GrabBit16NoRS(int x, int y, int width, int height, int srcBuf, char flags, int srcPitch)
 {
 	char* shapeBuf;
 	unsigned int* result;
@@ -1270,15 +1270,7 @@ unsigned int* shp_GrabBit8(
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047b210 */
 /* ADDRESS: GOLDDE 0x0047b220 */
-Img0047b210* shp_CreateShapeFromSurface(
-	int originX,
-	int originY,
-	int width,
-	int height,
-	Surf0047b210* s,
-	int mode,
-	char alpha
-)
+Img0047b210* shp_GrabShape(int originX, int originY, int width, int height, Surf0047b210* s, int mode, char alpha)
 {
 	Img0047b210* r;
 	int kind;
@@ -1293,7 +1285,7 @@ Img0047b210* shp_CreateShapeFromSurface(
 			break;
 		case 0x10:
 			r = ((Img0047b210 * (*)(int, int, int, int, int, int, short) )
-					 shp_EncodeSpriteBlock)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
+					 shp_GrabBit16)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
 			kind = 1;
 			break;
 		case 8:
@@ -1314,7 +1306,7 @@ Img0047b210* shp_CreateShapeFromSurface(
 			break;
 		case 0x10:
 			r = ((Img0047b210 * (*)(int, int, int, int, int, int, short) )
-					 shp_GrabBit16)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
+					 shp_GrabBit16NoRS)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
 			kind = 1;
 			break;
 		default:
@@ -1330,7 +1322,7 @@ Img0047b210* shp_CreateShapeFromSurface(
 
 /* ADDRESS: GOLD 0x0047b340 */
 /* ADDRESS: GOLDDE 0x0047b350 */
-int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
+int shp_ShowShapeDownScaled16Bit(int x, int y, int* surface, char* sprite, int factor)
 {
 	unsigned int* line_count;
 	unsigned int* run;
@@ -1426,7 +1418,7 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 
 /* ADDRESS: GOLD 0x0047b630 */
 /* ADDRESS: GOLDDE 0x0047b640 */
-int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int factor)
+int shp_ShowShapeDownScaled16BitHighlighted(int x, int y, int* surface, char* sprite, int factor)
 {
 	unsigned int* line_count;
 	unsigned int* run;
@@ -1513,7 +1505,7 @@ int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int
 }
 #else
 /* ADDRESS: GOLDTL 0x004788b0 */
-Img* shp_CreateSpriteFromSurface(int originX, int originY, int width, int height, Surf* surface, int mode, char alpha)
+Img* shp_GrabShape(int originX, int originY, int width, int height, Surf* surface, int mode, char alpha)
 {
 	Img* imageResult;
 	int kind;
@@ -1527,15 +1519,8 @@ Img* shp_CreateSpriteFromSurface(int originX, int originY, int width, int height
 			kind = 2;
 			break;
 		case 0x10:
-			imageResult = (Img*) shp_EncodeSpriteBlock(
-				originX,
-				originY,
-				width,
-				height,
-				surface->source_pixels,
-				mode,
-				surface->row_stride
-			);
+			imageResult = (Img*)
+				shp_GrabBit16(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 1;
 			break;
 		case 8:
@@ -1563,7 +1548,7 @@ Img* shp_CreateSpriteFromSurface(int originX, int originY, int width, int height
 			break;
 		case 0x10:
 			imageResult = (Img*)
-				shp_GrabBit16(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
+				shp_GrabBit16NoRS(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 1;
 			break;
 		default:
@@ -1578,7 +1563,7 @@ Img* shp_CreateSpriteFromSurface(int originX, int originY, int width, int height
 }
 
 /* ADDRESS: GOLDTL 0x004789e0 */
-unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned short* spr, unsigned int zoom)
+unsigned int shp_ShowShapeDownScaled16Bit(int x, unsigned int y, char* s, unsigned short* spr, unsigned int zoom)
 {
 	unsigned short* dst;
 	unsigned int* line;
@@ -1737,7 +1722,7 @@ void d2_DrawRleShape16(int x, int y, D2_GFX_SURFACE16* surf, unsigned char* spr)
 /* ADDRESS: GOLDDE 0x0047b900 */
 /* The rows start at 0x32: a segment count, then per segment the byte offset
    to skip, the pixel count and the pixels. */
-void d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
+void shp_ShowShapeGrayed16Bit(int x, int y, Surf16* s, Block* b)
 {
 	unsigned short* base;
 	unsigned short* p;
@@ -2389,7 +2374,7 @@ void* shp_ConvertShapeBank(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00479830 */
-int d2_LoadPackedPalette16(unsigned char* src)
+int shp_GetPalette(unsigned char* src)
 {
 	unsigned short* out;
 	unsigned short* end;
@@ -2480,7 +2465,7 @@ int shp_ShowShapeFromBank(int a, int b, int c, char* shape, unsigned char frame)
 }
 
 /* ADDRESS: GOLDDE 0x0047c770 */
-int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx)
+int shp_ShowShapeFromBankGrayed(int x, int y, void* surf, void* bank, unsigned int frameIdx)
 {
 	int savedPitch;
 	int entry;
@@ -2503,7 +2488,7 @@ int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int
 		case 0:
 			return 0;
 		case 1:
-			d2_DrawGrayscaleRleSprite(x, y, surf, (Block*) entry);
+			shp_ShowShapeGrayed16Bit(x, y, surf, (Block*) entry);
 			break;
 		case 2:
 			break;
@@ -2516,7 +2501,7 @@ int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int
 }
 
 /* ADDRESS: GOLDDE 0x0047c830 */
-int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt)
+int shp_ShowShapeScaled(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt)
 {
 	char buf[0x80];
 	char* e;
@@ -2542,10 +2527,10 @@ int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned c
 		case 1:
 			if (scale < 0) {
 				if (alt != 0) {
-					r = d2_DrawScaledRemappedRleSprite(x, y, (int*) context, e, abs(scale));
+					r = shp_ShowShapeDownScaled16BitHighlighted(x, y, (int*) context, e, abs(scale));
 				}
 				else {
-					r = d2_DrawScaledRleSprite(x, y, (int*) context, e, abs(scale));
+					r = shp_ShowShapeDownScaled16Bit(x, y, (int*) context, e, abs(scale));
 				}
 			}
 			return r;
@@ -2641,7 +2626,7 @@ int shp_ShowShapeFromBank(int x, int y, int surface, Bank_d2_SetShapeBankPalette
 }
 
 /* ADDRESS: GOLDTL 0x00479b70 */
-int d2_DrawGrayscaleShapeFrame(int x, int y, Tex* tex, Bank_d2_SetShapeBankPalette* bank, int idx)
+int shp_ShowShapeFromBankGrayed(int x, int y, Tex* tex, Bank_d2_SetShapeBankPalette* bank, int idx)
 {
 	char msg[0x80];
 	char* shape;
@@ -2662,7 +2647,7 @@ int d2_DrawGrayscaleShapeFrame(int x, int y, Tex* tex, Bank_d2_SetShapeBankPalet
 		case 0:
 			return 0;
 		case 1:
-			d2_DrawGrayscaleRleSprite(x, y, (Surf16*) tex, (Block*) shape);
+			shp_ShowShapeGrayed16Bit(x, y, (Surf16*) tex, (Block*) shape);
 			break;
 		case 2:
 			break;
@@ -2674,7 +2659,7 @@ int d2_DrawGrayscaleShapeFrame(int x, int y, Tex* tex, Bank_d2_SetShapeBankPalet
 	return 1;
 }
 
-int shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int shapeIndex, char scale, int alt)
+int shp_ShowShapeScaled(int x, int y, char* surface, char* bank, int shapeIndex, char scale, int alt)
 {
 	char buf[0x80];
 	char* entry;
@@ -2703,7 +2688,7 @@ int shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int sha
 					result = d2_DrawAlternateScaledSpriteNoop(x, y, surface, entry, abs(scale));
 				}
 				else {
-					result = d2_DrawScaledRleSprite(x, y, surface, (unsigned short*) entry, abs(scale));
+					result = shp_ShowShapeDownScaled16Bit(x, y, surface, (unsigned short*) entry, abs(scale));
 				}
 			}
 			return result;
@@ -2721,7 +2706,7 @@ int shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int sha
 
 /* ADDRESS: GOLDTL 0x00479d70 */
 /* ADDRESS: GOLDDE 0x0047c970 */
-int shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank_d2_SetShapeBankPalette* bank, int idx)
+int shp_ShowShadowFromBank(int x, int y, int surface, Bank_d2_SetShapeBankPalette* bank, int idx)
 {
 	char msg[0x80];
 	char* sh;
@@ -2764,7 +2749,7 @@ int shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank_d2_SetShapeBankPa
 /* ADDRESS: GOLDTL 0x00479e00 */
 /* ADDRESS: GOLDDETL 0x004692b0 */
 /* ADDRESS: GOLDDE 0x0047ca10 */
-void d2_SetActiveTextColor(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT b)
+void shp_SetShapeColor(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT b)
 {
 	int packed_color;
 
@@ -2781,7 +2766,7 @@ void d2_SetActiveTextColor(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT
 
 /* ADDRESS: GOLDTL 0x00479e40 */
 /* ADDRESS: GOLDDE 0x0047ca40 */
-int shp_ShowShapeFromBankWithMode(void* x, void* y, int surface, char* record, int entryIndex)
+int shp_ShowColoredShapeFromBank(void* x, void* y, int surface, char* record, int entryIndex)
 {
 	char buf[0x80];
 	char* entry;
@@ -2956,7 +2941,7 @@ char* d2_GetShapeListEntry(char* p, int i)
 /* ADDRESS: GOLDTL 0x0047a090 */
 /* ADDRESS: GOLDDETL 0x00469340 */
 /* ADDRESS: GOLDDE 0x0047cb90 */
-void d2_UpdateAnimations(void)
+void shp_Timer(void)
 {
 #if defined(REBREW_GOLD)
 	int delta;
@@ -3005,7 +2990,7 @@ void d2_UpdateAnimations(void)
 			if (obj[0x42] == 3) {
 				p[0] = 0;
 				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
-				d2_ClearAnimationSlot(index);
+				shp_CloseAnimation(index);
 			}
 			flag = 0;
 		}
@@ -3023,7 +3008,7 @@ void d2_UpdateAnimations(void)
 			if (obj[0x42] == 3) {
 				p[0] = 0;
 				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
-				d2_ClearAnimationSlot(index);
+				shp_CloseAnimation(index);
 			}
 			flag = 0;
 		}
@@ -3076,7 +3061,7 @@ void d2_UpdateAnimations(void)
 			if (obj[0x14] == 3) {
 				d2_AnimationSlots[index].frame = 0;
 				d2_AnimationSlots[index].w6 = 0;
-				d2_ClearAnimationSlot(index);
+				shp_CloseAnimation(index);
 			}
 			ebp = 0;
 		}
@@ -3092,7 +3077,7 @@ void d2_UpdateAnimations(void)
 			if (obj[0x14] == 3) {
 				d2_AnimationSlots[index].frame = 0;
 				d2_AnimationSlots[index].w6 = 0;
-				d2_ClearAnimationSlot(index);
+				shp_CloseAnimation(index);
 			}
 			ebp = 0;
 		}
@@ -3112,7 +3097,7 @@ void d2_UpdateAnimations(void)
 /* ADDRESS: GOLDTL 0x0047a200 */
 /* ADDRESS: GOLDDETL 0x004694b0 */
 /* ADDRESS: GOLDDE 0x0047cd20 */
-int d2_AllocAnimationSlot(short x, short y, unsigned char* img, unsigned char flag)
+int shp_OpenAnimation(short x, short y, unsigned char* img, unsigned char flag)
 {
 	int i;
 
@@ -3142,7 +3127,7 @@ int d2_AllocAnimationSlot(short x, short y, unsigned char* img, unsigned char fl
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047cda0 */
 /* ADDRESS: GOLDDE 0x0047cdb0 */
-void d2_DrawAnimSlotFrame(int slot, int dst)
+void shp_UpdateAnimation(int slot, int dst)
 {
 	short x;
 	short y;
@@ -3151,7 +3136,7 @@ void d2_DrawAnimSlotFrame(int slot, int dst)
 		x = d2_AnimationSlots[slot].x;
 		y = d2_AnimationSlots[slot].y;
 		if (d2_AnimationSlots[slot].looping != 0) {
-			((void (*)(int, int, int, void*, unsigned char)) shp_ShowShapeFromBankMode2)(
+			((void (*)(int, int, int, void*, unsigned char)) shp_ShowShadowFromBank)(
 				x + 6,
 				y + 6,
 				dst,
@@ -3175,7 +3160,7 @@ void d2_OffsetAnimationSlot(unsigned short firstDelta, unsigned short secondDelt
 /* ADDRESS: GOLDDE 0x0047ce30 */
 /* ADDRESS: GOLDTL 0x0047a2b0 */
 /* ADDRESS: GOLDDETL 0x00469530 */
-void d2_ClearAnimationSlot(int index)
+void shp_CloseAnimation(int index)
 {
 	memset(&d2_AnimationSlots[index], 0, sizeof(d2_AnimationSlots[index]));
 }

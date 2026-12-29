@@ -1566,7 +1566,7 @@ void m_free_debug(void* ptr);
 /* removed conflicting: int gfx_LockSurface(char* surface); */
 int gfx_Clear(char* surface);
 int d2_DrawSpriteFromSet(int x, int y, int surface, void* shape, unsigned char frame);
-void* shp_CreateShapeFromSurface(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
+void* shp_GrabShape(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
 /* removed conflicting: int gfx_UnlockSurface(void* surface); */
 char* gfx_CreateSurface(int* desc, int type);
 int d2_CreateElement(short a, short b, int c);
@@ -1596,7 +1596,7 @@ void sv_OpenPanel(int resource_id)
 		SHP_KEY_COLOR.r = 0;
 		SHP_KEY_COLOR.g = 0;
 		SHP_KEY_COLOR.b = 0;
-		d2_HudRightBarSurface = (int) shp_CreateShapeFromSurface(
+		d2_HudRightBarSurface = (int) shp_GrabShape(
 			d3_ViewportLeft_2,
 			d3_ViewportTop_2,
 			d3_ViewportRight_2 - d3_ViewportLeft_2 + 1,
@@ -8191,7 +8191,7 @@ void sv_HandleCursorAnis(void)
 			d2_mouse_TailRegistry.d2_HoverTextBuffer[0] = 0;
 		}
 		if (d2_OverlayAnimSlotId != -1) {
-			d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+			shp_CloseAnimation(d2_OverlayAnimSlotId);
 			d2_OverlayAnimSlotId = -1;
 			sv_SceneHoverTimer = -1;
 		}
@@ -8458,7 +8458,7 @@ void sv_HandleCursorAnis(void)
 	}
 done:
 	if (d2_OverlayAnimSlotId != -1) {
-		d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+		shp_CloseAnimation(d2_OverlayAnimSlotId);
 		d2_OverlayAnimSlotId = -1;
 		sv_SceneHoverTimer = 0;
 	}

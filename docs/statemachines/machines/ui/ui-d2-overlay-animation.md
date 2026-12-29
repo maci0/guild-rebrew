@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No overlay (slot id -1) | set |  | Overlay slot allocated | Game code attaches an animation to the mouse pointer. |  | `d2_GetResourceData` `d2_AllocAnimationSlot` | `d2_SetOverlayAnimation:9` |
-| 1 | Overlay slot allocated | set |  | Overlay slot allocated | The old slot is cleared first. |  | `d2_ClearAnimationSlot` `d2_AllocAnimationSlot` | `d2_SetOverlayAnimation:4` |
-| 2 | Overlay slot allocated | clear |  | No overlay (slot id -1) | The pointer animation is removed and the pointer returns to the normal cursor. | `cursor = 0` | `d2_ClearAnimationSlot` | `d2_SetOverlayAnimation:12` |
+| 0 | No overlay (slot id -1) | set |  | Overlay slot allocated | Game code attaches an animation to the mouse pointer. |  | `d2_GetResourceData` `shp_OpenAnimation` | `d2_SetOverlayAnimation:9` |
+| 1 | Overlay slot allocated | set |  | Overlay slot allocated | The old slot is cleared first. |  | `shp_CloseAnimation` `shp_OpenAnimation` | `d2_SetOverlayAnimation:4` |
+| 2 | Overlay slot allocated | clear |  | No overlay (slot id -1) | The pointer animation is removed and the pointer returns to the normal cursor. | `cursor = 0` | `shp_CloseAnimation` | `d2_SetOverlayAnimation:12` |
 | 3 | No overlay (slot id -1) | clear |  | No overlay (slot id -1) | There was nothing to remove; the cursor is still reset to the normal one. | `cursor = 0` |  | `d2_SetOverlayAnimation:16` |
 | 4 | No overlay (slot id -1) | cursor |  | No overlay (slot id -1) | Game code selects a different mouse cursor shape. | `cursor = newCursor` |  | `d2_SetMouseCursor:3` |
 | 5 | Overlay slot allocated | cursor |  | Overlay slot allocated | Game code selects a different mouse cursor shape while the overlay stays. | `cursor = newCursor` |  | `d2_SetMouseCursor:3` |
@@ -72,4 +72,4 @@ stateDiagram-v2
 ## Notes
 
 - Most dialogs in this slice call d2_SetOverlayAnimation(0, 0) when they open, which drops any drag overlay and resets the cursor.
-- d2_AllocAnimationSlot can itself return -1; that case would leave the machine in the no overlay state and is not modelled.
+- shp_OpenAnimation can itself return -1; that case would leave the machine in the no overlay state and is not modelled.

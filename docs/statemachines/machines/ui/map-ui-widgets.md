@@ -217,7 +217,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateAnimations` | C source | EXACT | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_Timer` | C source | EXACT | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `d2_SetControlAnimationState` | C source | EXACT | GOLDTL `0x00473030` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_PositionControl` | C source | EXACT | GOLDTL `0x00469c40` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_UpdateProgressBar` | C source | EXACT | GOLDTL `0x004e6e20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

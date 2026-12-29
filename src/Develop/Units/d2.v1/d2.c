@@ -196,11 +196,11 @@ int d2_ScreenHalfHeight;
 extern int d2_ScreenHalfHeight;
 #endif
 
-int d2_AllocAnimationSlot(int, int, void*, int);
+int shp_OpenAnimation(int, int, void*, int);
 void* d2_GetResourceBankEntry(void*, unsigned short);
 int gfx_ClearRect(int, int, int, int, char*);
 void gfx_CopySurface(int, int, int, int, int, int, int, int);
-void d2_BlitClippedRegion(int, int, int, int, int);
+void shp_ShadeBox(int, int, int, int, int);
 void gfx_DrawBox(int, int, int, int, unsigned char, unsigned char, unsigned char, int);
 void shp_SetClipping(int, int, int, int);
 int gfx_CopySurfaceFX(int, int, int, int, int, int, int, int, int);
@@ -715,7 +715,7 @@ void vfs_ShutdownResources(void)
 		gfx_KillSurface(d2_WhiteSurface);
 		d2_WhiteSurface = 0;
 	}
-	d2_FreeSpriteRemapLut();
+	shp_Close();
 	if (d2_BlackTexture != 0) {
 		d3_DoneTransparency((SCENE_RESOURCE*) d2_BlackTexture);
 		d2_BlackTexture = 0;
@@ -1533,7 +1533,7 @@ extern int d2_TooltipTargetElement;
 int d2_MeasureTextWidth(char* s, int font);
 void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags);
 #if defined(REBREW_GOLD)
-void shp_ShowShapeFromBankMode2(int x, int y, int surf, void* bank, unsigned char c);
+void shp_ShowShadowFromBank(int x, int y, int surf, void* bank, unsigned char c);
 #else
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, int c);
 #endif
@@ -1683,13 +1683,13 @@ void d2_DrawField(int idx, int surf)
 			((D2_FIELD_ENT_GOLD*) d2_GuiElementTable)[f->ent].img_w = *(unsigned short*) (font + 0x2c);
 			((D2_FIELD_ENT_GOLD*) d2_GuiElementTable)[f->ent].img_h = *(unsigned short*) (font + 0x2e);
 			if (((D2_FIELD_ENT_GOLD*) d2_GuiElementTable)[f->ent].shadow != 0) {
-				shp_ShowShapeFromBankMode2(f->x + 8, f->y + 8, d2_ScreenSurface, font, d2_ResourceOffset);
+				shp_ShowShadowFromBank(f->x + 8, f->y + 8, d2_ScreenSurface, font, d2_ResourceOffset);
 			}
 			((void (*)(int, int, int, void*, unsigned char))
 				 d2_DrawSpriteFromSet)(f->x, f->y, surf, font, (unsigned char) d2_ResourceOffset);
 			if (((D2_FIELD_ENT_GOLD*) d2_GuiElementTable)[f->ent].dimmed != 0 &&
 				((D2_FIELD_ENT_GOLD*) d2_GuiElementTable)[f->ent].progress == 0.0f) {
-				shp_ShowShapeFromBankMode2(f->x, f->y, surf, font, d2_ResourceOffset);
+				shp_ShowShadowFromBank(f->x, f->y, surf, font, d2_ResourceOffset);
 			}
 			if (((D2_FIELD_ENT_GOLD*) d2_GuiElementTable)[f->ent].progress != 0.0f) {
 				e = &((D2_FIELD_ENT_GOLD*) d2_GuiElementTable)[f->ent];
@@ -1699,7 +1699,7 @@ void d2_DrawField(int idx, int surf)
 					y = d2_ClipBottom;
 				}
 				shp_SetClipping(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
-				shp_ShowShapeFromBankMode2(f->x, f->y, d2_ScreenSurface, font, d2_ResourceOffset);
+				shp_ShowShadowFromBank(f->x, f->y, d2_ScreenSurface, font, d2_ResourceOffset);
 				shp_SetClipping(d2_ClipLeft, d2_ClipTop, d2_ClipRight, bottom);
 				if (d2_CurrentElementId != e->id) {
 					width =
@@ -3394,7 +3394,7 @@ void d2_GetValueGaugeStepLabel(int slot, int n, char* out);
 int d2_MeasureTextWidth(char* text, int font);
 void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags);
 int d2_DrawWordWrappedText(int, int, int, int, int, void*, int);
-void d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b);
+void shp_SetShapeColor(unsigned char r, unsigned char g, unsigned char b);
 int sprintf(char* buf, const char* fmt, ...);
 char* itoa(int value, char* buf, int radix);
 
@@ -3599,7 +3599,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				D2_25_col.g = 0xdc - (int) ((ratio - 1.0) * 135.0);
 				D2_25_col.b = (int) ((ratio - 1.0) * 0.0);
 			}
-			d2_SetActiveTextColor(D2_25_col.r, D2_25_col.g, D2_25_col.b);
+			shp_SetShapeColor(D2_25_col.r, D2_25_col.g, D2_25_col.b);
 
 			/* 0x46802e: background quad, then the filled part */
 			quad = (int) d2_QueueTexturedQuad(
@@ -5118,7 +5118,7 @@ void d2_SubRefcount(int i)
 /* --- d2_CreateElementCore.c --- */
 #if !defined(REBREW_GOLD)
 int d2_ResolveResourceEntry(int, void**, int*);
-int d2_AllocAnimationSlot(int, int, int, int);
+int shp_OpenAnimation(int, int, int, int);
 void* d2_GetBankEntry(char* p, int i);
 /* ADDRESS: GOLDTL 0x004699c0 */
 /* ADDRESS: GOLDDETL 0x0045d2e0 */
@@ -5172,7 +5172,7 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 		return idx;
 	case 4:
 		*&((D2_CONTROL_TL*) d2_GuiElementTable)[idx].value_088 =
-			d2_AllocAnimationSlot(x, y, *(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[idx].data, 0);
+			shp_OpenAnimation(x, y, *(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[idx].data, 0);
 		tp = (char*) *(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[idx].data;
 		*&((D2_CONTROL_TL*) d2_GuiElementTable)[idx].width = *(unsigned short*) (tp + 6);
 		*&((D2_CONTROL_TL*) d2_GuiElementTable)[idx].height = *(unsigned short*) (tp + 8);
@@ -5249,7 +5249,7 @@ int d2_CreateGuiElement(int x, int y, int type)
 		s->f16 = *(short*) (resource + 0x2e);
 		return id;
 	case 4:
-		handle = d2_AllocAnimationSlot(x, y, (*(GuiEnt**) (&d2_GuiElementTable))[id].data, 0);
+		handle = shp_OpenAnimation(x, y, (*(GuiEnt**) (&d2_GuiElementTable))[id].data, 0);
 		(*(GuiEnt**) (&d2_GuiElementTable))[id].bild_offset = handle;
 		resource = (*(GuiEnt**) (&d2_GuiElementTable))[id].data;
 		(*(GuiEnt**) (&d2_GuiElementTable))[id].w = *(short*) (resource + 0x2c);
@@ -5809,7 +5809,7 @@ extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
 
 void shp_SetClipping(int left, int top, int right, int bottom);
-void shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char idx);
+void shp_ShowShadowFromBank(int x, int y, int surface, void* bank, unsigned char idx);
 void* d2_GetResourceBankEntry(void* obj, unsigned short idx);
 int d2_FindResourceByName(const char* name);
 void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
@@ -5862,7 +5862,7 @@ void d2_RenderAllElements(void)
 	i = 0;
 	d2_TooltipTargetElemId = 0;
 	d2_TooltipTargetElement = 0;
-	d2_UpdateAnimations();
+	shp_Timer();
 	for (; d2_ZOrderStack[i] && i < 0x2fe; i++) {
 		e = (D2_CONTROL_VIEW_GOLD*) d2_ZOrderStack[i];
 		x = e->x;
@@ -5932,15 +5932,15 @@ void d2_RenderAllElements(void)
 				}
 				if (e->scale != 0 && e->scale != 1 && e->scale != -1) {
 					if (e->f_2c) {
-						d2_DrawOrMeasureSpriteFrame(x, y, (char*) d2_ScreenSurface, e->data.p, 0, e->scale, 1);
+						shp_ShowShapeScaled(x, y, (char*) d2_ScreenSurface, e->data.p, 0, e->scale, 1);
 					}
 					else {
-						d2_DrawOrMeasureSpriteFrame(x, y, (char*) d2_ScreenSurface, e->data.p, 0, e->scale, 0);
+						shp_ShowShapeScaled(x, y, (char*) d2_ScreenSurface, e->data.p, 0, e->scale, 0);
 					}
 				}
 				else {
 					if (e->f_44) {
-						shp_ShowShapeFromBankMode2(x + e->pad_6c[0], y + e->pad_6c[1], d2_ScreenSurface, e->data.vp, 0);
+						shp_ShowShadowFromBank(x + e->pad_6c[0], y + e->pad_6c[1], d2_ScreenSurface, e->data.vp, 0);
 					}
 					if (!e->f_58) {
 						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data.p, 0);
@@ -5950,10 +5950,10 @@ void d2_RenderAllElements(void)
 					}
 					else if (e->f_58) {
 						((int (*)(int, int, void*, void*, unsigned char))
-							 d2_DrawShapeFrameDispatch)(x, y, (void*) d2_ScreenSurface, e->data.vp, 0);
+							 shp_ShowShapeFromBankGrayed)(x, y, (void*) d2_ScreenSurface, e->data.vp, 0);
 					}
 					else if (e->f_50) {
-						shp_ShowShapeFromBankMode2(x, y, d2_ScreenSurface, e->data.vp, 0);
+						shp_ShowShadowFromBank(x, y, d2_ScreenSurface, e->data.vp, 0);
 					}
 				}
 				if (!e->parent.s32) {
@@ -5972,7 +5972,7 @@ void d2_RenderAllElements(void)
 				}
 				break;
 			case 4:
-				d2_DrawAnimSlotFrame(e->f_78.s32, d2_ScreenSurface);
+				shp_UpdateAnimation(e->f_78.s32, d2_ScreenSurface);
 				if (!e->parent.s32) {
 					if (*(int*) ((char*) d2_AnimationSlots + e->f_78.s32 * 0x11 + 8)) {
 						d2_AddDirtyRect(x, y, e->width + 8, e->height + 8);
@@ -6004,31 +6004,15 @@ void d2_RenderAllElements(void)
 				}
 				if (e->scale != 0 && e->scale != 1 && e->scale != -1) {
 					if (e->f_2c) {
-						d2_DrawOrMeasureSpriteFrame(
-							x,
-							y,
-							(char*) d2_ScreenSurface,
-							e->data.p,
-							e->f_78.s32,
-							e->scale,
-							1
-						);
+						shp_ShowShapeScaled(x, y, (char*) d2_ScreenSurface, e->data.p, e->f_78.s32, e->scale, 1);
 					}
 					else {
-						d2_DrawOrMeasureSpriteFrame(
-							x,
-							y,
-							(char*) d2_ScreenSurface,
-							e->data.p,
-							e->f_78.s32,
-							e->scale,
-							0
-						);
+						shp_ShowShapeScaled(x, y, (char*) d2_ScreenSurface, e->data.p, e->f_78.s32, e->scale, 0);
 					}
 				}
 				else {
 					if (e->f_44) {
-						shp_ShowShapeFromBankMode2(
+						shp_ShowShadowFromBank(
 							x + e->pad_6c[0],
 							y + e->pad_6c[1],
 							d2_ScreenSurface,
@@ -6055,7 +6039,7 @@ void d2_RenderAllElements(void)
 						}
 					}
 					else if (e->f_58) {
-						((int (*)(int, int, void*, void*, unsigned char)) d2_DrawShapeFrameDispatch)(
+						((int (*)(int, int, void*, void*, unsigned char)) shp_ShowShapeFromBankGrayed)(
 							x,
 							y,
 							(void*) d2_ScreenSurface,
@@ -6064,7 +6048,7 @@ void d2_RenderAllElements(void)
 						);
 					}
 					else if (e->f_50 && e->f_1e4 == 0.0f) {
-						shp_ShowShapeFromBankMode2(x, y, d2_ScreenSurface, e->data.vp, e->f_78.s32);
+						shp_ShowShadowFromBank(x, y, d2_ScreenSurface, e->data.vp, e->f_78.s32);
 					}
 					if (e->f_1e4 != 0.0f) {
 						data = e->data.p;
@@ -6073,7 +6057,7 @@ void d2_RenderAllElements(void)
 							split = bottom;
 						}
 						shp_SetClipping(left, top, right, split);
-						shp_ShowShapeFromBankMode2(x, y, d2_ScreenSurface, data, e->f_78.s32);
+						shp_ShowShadowFromBank(x, y, d2_ScreenSurface, data, e->f_78.s32);
 						shp_SetClipping(left, top, right, bottom);
 						if (d2_CurrentElementId != e->id) {
 							sprintf(buf, "%i%%", (int) ((e->f_1e4 > 1.0 ? 1.0 : e->f_1e4) * 100.0));
@@ -6354,7 +6338,7 @@ void d2_RenderAllElements(int clearAll)
 	i = 0;
 	d2_TooltipTargetElemId = 0;
 	d2_TooltipTargetElement = 0;
-	d2_UpdateAnimations();
+	shp_Timer();
 	viewport.x = 0;
 	viewport.y = 0;
 	viewport.width = d2_ViewportWidth;
@@ -7361,7 +7345,7 @@ typedef struct Control {
 	char pad9c[0x250];
 } Control;
 
-void d2_ClearAnimationSlot(int);
+void shp_CloseAnimation(int);
 int d2_DestroyElementWindow(int);
 void d2_SubRefcount(int);
 void gfx_KillSurface(void*);
@@ -7393,7 +7377,7 @@ void d2_DestroyElement(int slot)
 		}
 		break;
 	case 4:
-		d2_ClearAnimationSlot(element->data);
+		shp_CloseAnimation(element->data);
 		break;
 	case 0x40:
 		d2_DestroyElementWindow(element->data);
@@ -7536,7 +7520,7 @@ void d2_DestroyElement(int id)
 		}
 		break;
 	case 4:
-		d2_ClearAnimationSlot((*(D2_CONTROL_TL*) e).value_088);
+		shp_CloseAnimation((*(D2_CONTROL_TL*) e).value_088);
 		break;
 	case 0x40:
 		d2_DestroyWindow((*(D2_CONTROL_TL*) e).value_088);
@@ -7726,7 +7710,7 @@ typedef struct {
 
 #if defined(REBREW_GOLD)
 void d2_SetTextColor(unsigned char, unsigned char, unsigned char);
-int shp_ShowShapeFromBankWithMode(int, int, int, void*, unsigned char);
+int shp_ShowColoredShapeFromBank(int, int, int, void*, unsigned char);
 int d2_DrawShapeFrameHighlighted(int, int, int, char*, unsigned char);
 typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, unsigned char);
 
@@ -7738,7 +7722,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, unsigned char);
 #define MARKUP_TOKEN(i) (&((D2_67_D2_MARKUP_TOKEN*) d2_MarkupTokens)[i])
 #define MARKUP_GLYPH(bank, index) ((D2_MARKUP_GLYPH*) d2_GetResourceBankEntry((void*) (bank), (index)))
 #define MARKUP_DRAW_PLAIN ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
-#define MARKUP_DRAW_COLORED shp_ShowShapeFromBankWithMode
+#define MARKUP_DRAW_COLORED shp_ShowColoredShapeFromBank
 #define MARKUP_DRAW_HIGHLIGHT ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
 #else
 typedef D2_WIN D2_67_D2_MARKUP_WINDOW;
@@ -8052,14 +8036,14 @@ void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char fl
 			if (c != ' ') {
 #if defined(REBREW_GOLD)
 				if (flags & 4) {
-					shp_ShowShapeFromBankMode2(x + 6, y + 6, surf, DEFAULT_FONT_BANK, c);
+					shp_ShowShadowFromBank(x + 6, y + 6, surf, DEFAULT_FONT_BANK, c);
 				}
 				((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)(x, y, surf, DEFAULT_FONT_BANK, c);
 				if (flags & 2) {
 					d2_DrawShapeFrameHighlighted(x, y, surf, DEFAULT_FONT_BANK, c);
 				}
 				if (flags & 1) {
-					shp_ShowShapeFromBankMode2(x, y, surf, DEFAULT_FONT_BANK, c);
+					shp_ShowShadowFromBank(x, y, surf, DEFAULT_FONT_BANK, c);
 				}
 #else
 				if (flags & 2) {
@@ -8094,7 +8078,7 @@ void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char fl
 /* ADDRESS: GOLDDE 0x0046f180 */
 void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b)
 {
-	d2_SetActiveTextColor(r, g, b);
+	shp_SetShapeColor(r, g, b);
 }
 
 /* --- d2_DrawWordWrappedText.c --- */
@@ -8112,15 +8096,15 @@ int d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
 #define WRAP_FONT_HEIGHT 0x2e
 #define WRAP_FRAME unsigned char
 #define WRAP_LENGTH(s) strlen(s)
-#define WRAP_DRAW_COLORED shp_ShowShapeFromBankWithMode
+#define WRAP_DRAW_COLORED shp_ShowColoredShapeFromBank
 #define WRAP_DRAW_PLAIN ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
 #define WRAP_GLYPH_OVERLAP(glyph) (*(unsigned short*) ((char*) (glyph) + 0x16))
 #define WRAP_GLYPH_ADVANCE(glyph) (*(unsigned short*) ((char*) (glyph) + 0x1a))
 #define WRAP_GET_GLYPH(bank, c) ((D2_SHAPE_ENTRY*) d2_GetResourceBankEntry(bank, c))
 void* d2_GetResourceBankEntry(void* bank, unsigned short c);
 char d3_Transparency(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
-void shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char c);
-int shp_ShowShapeFromBankWithMode(int x, int y, int surface, void* bank, unsigned char c);
+void shp_ShowShadowFromBank(int x, int y, int surface, void* bank, unsigned char c);
+int shp_ShowColoredShapeFromBank(int x, int y, int surface, void* bank, unsigned char c);
 int gfx_UnlockSurface(void* surface);
 #else
 #define WRAP_FONT_HEIGHT 8
@@ -8353,20 +8337,14 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, voi
 								if (surface) {
 #ifdef REBREW_GOLD
 									if (flags & 4) {
-										shp_ShowShapeFromBankMode2(
-											draw_x + 6,
-											draw_y + 6,
-											surface,
-											d2_CurrentFontBank,
-											c
-										);
+										shp_ShowShadowFromBank(draw_x + 6, draw_y + 6, surface, d2_CurrentFontBank, c);
 									}
 									draw(draw_x, draw_y, surface, d2_CurrentFontBank, c);
 									if (flags & 2) {
 										d2_DrawShapeFrameHighlighted(draw_x, draw_y, surface, d2_CurrentFontBank, c);
 									}
 									else if (flags & 1) {
-										shp_ShowShapeFromBankMode2(draw_x, draw_y, surface, d2_CurrentFontBank, c);
+										shp_ShowShadowFromBank(draw_x, draw_y, surface, d2_CurrentFontBank, c);
 									}
 #else
 									if (flags & 2) {
@@ -9755,13 +9733,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 			gfx_LockSurface((char*) d2_ScreenSurface);
 		}
 		else {
-			d2_BlitClippedRegion(
-				*(short*) (rec + 4),
-				*(short*) (rec + 6),
-				*(short*) (rec + 8),
-				*(short*) (rec + 0xa),
-				surf
-			);
+			shp_ShadeBox(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
 		}
 		if ((*(int*) (rec + 0xc) & 0x1000) != 0) {
 			gfx_CopySurface(
@@ -9792,13 +9764,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 			gfx_LockSurface((char*) d2_ScreenSurface);
 		}
 		else {
-			d2_BlitClippedRegion(
-				*(short*) (rec + 4),
-				*(short*) (rec + 6),
-				*(short*) (rec + 8),
-				*(short*) (rec + 0xa),
-				surf
-			);
+			shp_ShadeBox(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
 		}
 	}
 
@@ -12777,7 +12743,7 @@ extern int d2_DefaultShapeSurfaceFmt;
 
 int d2_Show(int idx, char* path);
 void d2_InitQuadVertexBuffer(void);
-int shp_InitRenderState(int windowHandle, int screenWidth);
+int shp_Init(int windowHandle, int screenWidth);
 void* gfx_CreateSurface(int* info, int kind);
 void d2_GetSurfaceDesc(int win, char* buf);
 int gfx_LockSurface(void* win);
@@ -12862,7 +12828,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		fread(d2_FileObjTable + i * 0x54, 0x54, 1, d2_ResourceFile);
 	}
 	fclose(d2_ResourceFile);
-	shp_InitRenderState(0, 1);
+	shp_Init(0, 1);
 	for (i = 0; i < d2_ResourceCount; i++) {
 		if ((*(unsigned char*) (d2_FileObjTable + i * 0x54 + 0x44) & 1) &&
 			*(int*) (d2_FileObjTable + i * 0x54 + 0x38)) {
@@ -13077,7 +13043,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		} while (!(*(unsigned char*) ((char*) d2_ResourceFile + 0xc) & 0x10));
 		fclose(d2_ResourceFile);
 	}
-	shp_InitRenderState(0, 1);
+	shp_Init(0, 1);
 	for (i = 0; i < d2_ResourceCount; i++) {
 		if ((*(unsigned char*) (d2_FileObjTable + i * 0x54 + 0x44) & 1) &&
 			*(int*) (d2_FileObjTable + i * 0x54 + 0x38)) {
@@ -14071,7 +14037,7 @@ void d2_RestoreOwnerDirtyRects(struct D2_DIRTY_OWNER* form);
 int gfx_LockSurface(void* surface);
 int gfx_UnlockSurface(void* surface);
 void d2_QueueDirtyRect(int x, int y, int w, int h, void* form);
-void shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char index);
+void shp_ShowShadowFromBank(int x, int y, int surface, void* bank, unsigned char index);
 char* ts_Find(char* name);
 int gfx_CopySurface2DD(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
 
@@ -14140,7 +14106,7 @@ void d2_RenderFormToTextures(int slot)
 					}
 					break;
 				case 4:
-					d2_DrawAnimSlotFrame(obj->value_078, surf);
+					shp_UpdateAnimation(obj->value_078, surf);
 					if (obj->parent == 0) {
 						d2_QueueDirtyRect(x, y, d2_LastDrawnShapeWidth, d2_LastDrawnShapeHeight, (Window*) form);
 					}
@@ -14159,13 +14125,7 @@ void d2_RenderFormToTextures(int slot)
 						}
 					}
 					if (obj->drop_shadow != 0) {
-						shp_ShowShapeFromBankMode2(
-							x + 8,
-							y + 8,
-							surf,
-							(char*) obj->data,
-							(unsigned char) obj->value_078
-						);
+						shp_ShowShadowFromBank(x + 8, y + 8, surf, (char*) obj->data, (unsigned char) obj->value_078);
 					}
 					((void (*)(int, int, int, char*, unsigned char))
 						 d2_DrawSpriteFromSet)(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);

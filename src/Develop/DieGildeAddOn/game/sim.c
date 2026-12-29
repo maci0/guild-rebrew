@@ -726,7 +726,7 @@ int gm_GetEntityRelation(int a, int i);
 char* sim_CreateCharacter(int, int, int, int, int);
 int gfx_GetBMP24Size(const char* name);
 int gfx_LoadBMP24(char* path);
-int shp_CreateSpriteFromSurface(int originX, int originY, int width, int height, int surface, int mode, int alpha);
+int shp_GrabShape(int originX, int originY, int width, int height, int surface, int mode, int alpha);
 typedef struct Shape Shape;
 typedef struct Bank Bank;
 int shp_AddShapeToBank(Shape* shape, Bank* bank);
@@ -5926,7 +5926,7 @@ void sim_LoadBmpShape(char* path)
 	if (surface == 0) {
 		return;
 	}
-	sprite = shp_CreateSpriteFromSurface(0, 0, packed_dimensions & 0xffff, packed_dimensions >> 16, surface, 0, 1);
+	sprite = shp_GrabShape(0, 0, packed_dimensions & 0xffff, packed_dimensions >> 16, surface, 0, 1);
 	if (sprite != 0) {
 		shp_AddShapeToBank((Shape*) sprite, (Bank*) gm_ShapeBankIndex);
 		m_free_debug((void*) sprite);

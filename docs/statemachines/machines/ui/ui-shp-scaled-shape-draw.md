@@ -48,23 +48,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | show | `!hasBank` | Idle | There is no shape bank, so nothing is drawn. Returns 0. | `ret = 0`<br>`drawn = 0`<br>`sizeRecorded = 0` |  | `shp_ShowScaledShapeFromBank:10` |
-| 1 | Idle | show | `!indexValid` | Idle | Index above the bank count: an error text with the bank name (+0x0a) is formatted into a local buffer and dropped. | `ret = 0`<br>`drawn = 0`<br>`sizeRecorded = 0` | `sprintf` | `shp_ShowScaledShapeFromBank:13` |
-| 2 | Idle | show | `suppress` | Record scaled size | Drawing suppressed: only the size is recorded. | `drawn = 0`<br>`ret = 1` |  | `shp_ShowScaledShapeFromBank:18` |
-| 3 | Idle | show |  | switch (shape type) | d2_RenderSurfaceWidth is saved and replaced by the surface width (+0x10). | `drawn = 0`<br>`ret = 1`<br>`widthSwapped = 1` |  | `shp_ShowScaledShapeFromBank:19` |
-| 4 | switch (shape type) | automatic | `shapeType == 0` | Idle | A shape of type 0 is not drawn. Returns 0. | `ret = 0`<br>`sizeRecorded = 0` |  | `shp_ShowScaledShapeFromBank:23` |
-| 5 | switch (shape type) | automatic | `shapeType == 1 && scale < 0 && alt` | Idle | The return value is the blitter's result. | `drawn = 2`<br>`sizeRecorded = 0` | `d2_DrawAlternateScaledSpriteNoop` | `shp_ShowScaledShapeFromBank:27` |
-| 6 | switch (shape type) | automatic | `shapeType == 1 && scale < 0` | Idle | Type 1 RLE shape drawn at 1/abs(scale). The return value is the blitter's result. | `drawn = 1`<br>`sizeRecorded = 0` | `d2_DrawScaledRleSprite` | `shp_ShowScaledShapeFromBank:30` |
-| 7 | switch (shape type) | automatic | `shapeType == 1` | Idle | A type 1 shape can only be drawn with a negative scale, so with scale >= 0 nothing appears. Returns 1. | `sizeRecorded = 0` |  | `shp_ShowScaledShapeFromBank:33` |
-| 8 | switch (shape type) | automatic | `shapeType == 2` | Idle | Type 2: nothing is drawn, return 1. | `sizeRecorded = 0` |  | `shp_ShowScaledShapeFromBank:35` |
-| 9 | switch (shape type) | automatic |  | Record scaled size | Any other type: d2_RenderSurfaceWidth is restored. | `widthSwapped = 0` |  | `shp_ShowScaledShapeFromBank:37` |
-| 10 | Record scaled size | automatic |  | Idle | Width and height divided by abs(scale). A scale of 0 would divide by zero here. | `sizeRecorded = 1` |  | `shp_ShowScaledShapeFromBank:39` |
+| 0 | Idle | show | `!hasBank` | Idle | There is no shape bank, so nothing is drawn. Returns 0. | `ret = 0`<br>`drawn = 0`<br>`sizeRecorded = 0` |  | `shp_ShowShapeScaled:10` |
+| 1 | Idle | show | `!indexValid` | Idle | Index above the bank count: an error text with the bank name (+0x0a) is formatted into a local buffer and dropped. | `ret = 0`<br>`drawn = 0`<br>`sizeRecorded = 0` | `sprintf` | `shp_ShowShapeScaled:13` |
+| 2 | Idle | show | `suppress` | Record scaled size | Drawing suppressed: only the size is recorded. | `drawn = 0`<br>`ret = 1` |  | `shp_ShowShapeScaled:18` |
+| 3 | Idle | show |  | switch (shape type) | d2_RenderSurfaceWidth is saved and replaced by the surface width (+0x10). | `drawn = 0`<br>`ret = 1`<br>`widthSwapped = 1` |  | `shp_ShowShapeScaled:19` |
+| 4 | switch (shape type) | automatic | `shapeType == 0` | Idle | A shape of type 0 is not drawn. Returns 0. | `ret = 0`<br>`sizeRecorded = 0` |  | `shp_ShowShapeScaled:23` |
+| 5 | switch (shape type) | automatic | `shapeType == 1 && scale < 0 && alt` | Idle | The return value is the blitter's result. | `drawn = 2`<br>`sizeRecorded = 0` | `d2_DrawAlternateScaledSpriteNoop` | `shp_ShowShapeScaled:27` |
+| 6 | switch (shape type) | automatic | `shapeType == 1 && scale < 0` | Idle | Type 1 RLE shape drawn at 1/abs(scale). The return value is the blitter's result. | `drawn = 1`<br>`sizeRecorded = 0` | `shp_ShowShapeDownScaled16Bit` | `shp_ShowShapeScaled:30` |
+| 7 | switch (shape type) | automatic | `shapeType == 1` | Idle | A type 1 shape can only be drawn with a negative scale, so with scale >= 0 nothing appears. Returns 1. | `sizeRecorded = 0` |  | `shp_ShowShapeScaled:33` |
+| 8 | switch (shape type) | automatic | `shapeType == 2` | Idle | Type 2: nothing is drawn, return 1. | `sizeRecorded = 0` |  | `shp_ShowShapeScaled:35` |
+| 9 | switch (shape type) | automatic |  | Record scaled size | Any other type: d2_RenderSurfaceWidth is restored. | `widthSwapped = 0` |  | `shp_ShowShapeScaled:37` |
+| 10 | Record scaled size | automatic |  | Idle | Width and height divided by abs(scale). A scale of 0 would divide by zero here. | `sizeRecorded = 1` |  | `shp_ShowShapeScaled:39` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `show` | shp_ShowScaledShapeFromBank(x, y, surface, bank, index, scale, alt) | The game draws a sprite at a reduced size. |
+| `show` | shp_ShowShapeScaled(x, y, surface, bank, index, scale, alt) | The game draws a sprite at a reduced size. |
 
 ## Variables
 
@@ -72,11 +72,11 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `hasBank` | input | bool | 1 |  | The bank pointer is not null. |
 | `indexValid` | input | bool | 1 |  | shapeIndex <= bank shape count (word at bank +0x2a). |
-| `suppress` | input | bool | 0 |  | shp_SuppressDraw, set by shp_InitRenderState. |
+| `suppress` | input | bool | 0 |  | shp_SuppressDraw, set by shp_Init. |
 | `shapeType` | input | int | 1 | 0..255 | Byte at shape +0x0c. |
 | `scale` | input | int | -2 | -128..127 | Signed char scale argument. Only negative values draw. The divisor is abs(scale). |
 | `alt` | input | bool | 0 |  | Last argument. Selects the alternate blitter, which is a no-op in this build. |
-| `drawn` | output | int | 0 | 0 = nothing, 1 = d2_DrawScaledRleSprite, 2 = d2_DrawAlternateScaledSpriteNoop | Blitter called. |
+| `drawn` | output | int | 0 | 0 = nothing, 1 = shp_ShowShapeDownScaled16Bit, 2 = d2_DrawAlternateScaledSpriteNoop | Blitter called. |
 | `sizeRecorded` | output | bool | 0 |  | d2_LastDrawnShapeWidth and d2_LastDrawnShapeHeight were written with shape width (+0x06) and height (+0x0a) divided by abs(scale). |
 | `widthSwapped` | output | bool | 0 |  | d2_RenderSurfaceWidth still holds the target surface width (+0x10) after the call because the early returns skip the restore. |
 | `ret` | output | int | 0 |  | Return value. |
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `shp_ShowScaledShapeFromBank` | C source | EXACT | GOLDTL `0x00479c30` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_ShowShapeScaled` | C source | EXACT | GOLDTL `0x00479c30` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 
 ## Notes
 

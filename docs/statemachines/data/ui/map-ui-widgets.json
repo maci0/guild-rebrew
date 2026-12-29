@@ -8,7 +8,7 @@
   "summary": "Windows and controls: the 25 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d2_UpdateAnimations",
+      "function": "shp_Timer",
       "module": "GOLDTL",
       "va": "0x0047a090",
       "basis": "source"

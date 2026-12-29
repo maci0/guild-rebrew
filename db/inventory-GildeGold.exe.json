@@ -8162,12 +8162,12 @@
   {
     "va": 4693488,
     "size": 226,
-    "name": "fcn.00479df0"
+    "name": "shp_Init"
   },
   {
     "va": 4693728,
     "size": 38,
-    "name": "fcn.00479ee0"
+    "name": "shp_Close"
   },
   {
     "va": 4693776,
@@ -8187,12 +8187,12 @@
   {
     "va": 4696016,
     "size": 858,
-    "name": "fcn.0047a7d0"
+    "name": "shp_GrabBit16"
   },
   {
     "va": 4696880,
     "size": 527,
-    "name": "fcn.0047ab30"
+    "name": "shp_GrabBit16NoRS"
   },
   {
     "va": 4697408,
@@ -8202,22 +8202,22 @@
   {
     "va": 4698656,
     "size": 295,
-    "name": "fcn.0047b220"
+    "name": "shp_GrabShape"
   },
   {
     "va": 4698960,
     "size": 741,
-    "name": "fcn.0047b350"
+    "name": "shp_ShowShapeDownScaled16Bit"
   },
   {
     "va": 4699712,
     "size": 699,
-    "name": "fcn.0047b640"
+    "name": "shp_ShowShapeDownScaled16BitHighlighted"
   },
   {
     "va": 4700416,
     "size": 345,
-    "name": "fcn.0047b900"
+    "name": "shp_ShowShapeGrayed16Bit"
   },
   {
     "va": 4700768,
@@ -8267,27 +8267,27 @@
   {
     "va": 4704112,
     "size": 192,
-    "name": "fcn.0047c770"
+    "name": "shp_ShowShapeFromBankGrayed"
   },
   {
     "va": 4704304,
     "size": 320,
-    "name": "fcn.0047c830"
+    "name": "shp_ShowShapeScaled"
   },
   {
     "va": 4704624,
     "size": 149,
-    "name": "fcn.0047c970"
+    "name": "shp_ShowShadowFromBank"
   },
   {
     "va": 4704784,
     "size": 37,
-    "name": "fcn.0047ca10"
+    "name": "shp_SetShapeColor"
   },
   {
     "va": 4704832,
     "size": 149,
-    "name": "fcn.0047ca40"
+    "name": "shp_ShowColoredShapeFromBank"
   },
   {
     "va": 4704992,
@@ -8307,27 +8307,27 @@
   {
     "va": 4705168,
     "size": 389,
-    "name": "fcn.0047cb90"
+    "name": "shp_Timer"
   },
   {
     "va": 4705568,
     "size": 140,
-    "name": "fcn.0047cd20"
+    "name": "shp_OpenAnimation"
   },
   {
     "va": 4705712,
     "size": 120,
-    "name": "fcn.0047cdb0"
+    "name": "shp_UpdateAnimation"
   },
   {
     "va": 4705840,
     "size": 33,
-    "name": "fcn.0047ce30"
+    "name": "shp_CloseAnimation"
   },
   {
     "va": 4705888,
     "size": 105,
-    "name": "fcn.0047ce60"
+    "name": "shp_ShadeBox"
   },
   {
     "va": 4706000,

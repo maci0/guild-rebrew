@@ -221,7 +221,7 @@
     "reason": "Draws charts from history data."
   },
   {
-    "functions": ["d2_DrawGrayscaleShapeFrame"],
+    "functions": ["shp_ShowShapeFromBankGrayed"],
     "verdict": "lookup",
     "reason": "Switch over the shape type (0, 1, 2) that picks the grayscale blitter."
   },
@@ -241,7 +241,7 @@
     "reason": "Draws one graph from history data."
   },
   {
-    "functions": ["d2_DrawOrMeasureSpriteFrame"],
+    "functions": ["GOLD.shp_ShowShapeScaled"],
     "verdict": "lookup",
     "reason": "GOLD: switch over the frame format byte (0, 1, 2) that picks draw or measure code."
   },
@@ -266,7 +266,7 @@
     "reason": "16-bit scaled copy with 8.8 fixed point steps; transparent mode skips pixel 0. Native GOLDTL 0x00478eb0 checked: no global access and no calls."
   },
   {
-    "functions": ["d2_DrawShapeFrameDispatch"],
+    "functions": ["GOLD.shp_ShowShapeFromBankGrayed"],
     "verdict": "lookup",
     "reason": "GOLD: switch over the frame kind (0, 1, 2) that picks the blitter."
   },

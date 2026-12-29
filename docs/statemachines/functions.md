@@ -1388,9 +1388,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateActionPopupFocus` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_UpdateActionPopupFocus` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
 | `d2_UpdateAllRoutePointImages` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | EXACT |
-| `d2_UpdateAnimations` | [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) | source | EXACT |
-| `d2_UpdateAnimations` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
-| `d2_UpdateAnimations` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_UpdateBuildingGroundplan` | [Building floor plan widget](machines/ui/ui-d2-building-groundplan.md) | native | EXACT |
 | `d2_UpdateBuildingGroundplan` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `d2_UpdateBuildingWorkerSlots` | [Building panel worker row](machines/ui/ui-d2-building-worker-row.md) | native | EXACT |
@@ -3266,16 +3263,19 @@ Game functions cited as the source of a machine.
 | `sfx_StartStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `sfx_StopSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | EXACT |
 | `sfx_TempReleaseDigOutput` | [Wave driver slot](machines/audio/msx-wave-driver.md) | source | EXACT |
-| `shp_CreateShapeFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | RELOC |
-| `shp_CreateSpriteFromSurface` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | EXACT |
-| `shp_CreateSpriteFromSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
-| `shp_InitRenderState` | [Shape renderer state flags](machines/ui/ui-shp-render-state-flags.md) | source | EXACT |
-| `shp_InitRenderState` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
-| `shp_ShowScaledShapeFromBank` | [Scaled shape draw from a shape bank](machines/ui/ui-shp-scaled-shape-draw.md) | source | EXACT |
-| `shp_ShowScaledShapeFromBank` | [Shape renderer state flags](machines/ui/ui-shp-render-state-flags.md) | source | EXACT |
-| `shp_ShowScaledShapeFromBank` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
-| `shp_ShowShapeFromBankMode2` | [Shape draw with forced mode 2](machines/ui/ui-shp-mode2-override.md) | source | EXACT |
-| `shp_ShowShapeFromBankMode2` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `shp_GrabShape` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | EXACT |
+| `shp_GrabShape` | [Sprite capture from a surface by pixel format](machines/ui/ui-shp-create-sprite-from-surface.md) | source | EXACT |
+| `shp_GrabShape` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `shp_Init` | [Shape renderer state flags](machines/ui/ui-shp-render-state-flags.md) | source | EXACT |
+| `shp_Init` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `shp_ShowShadowFromBank` | [Shape draw with forced mode 2](machines/ui/ui-shp-mode2-override.md) | source | EXACT |
+| `shp_ShowShadowFromBank` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `shp_ShowShapeScaled` | [Scaled shape draw from a shape bank](machines/ui/ui-shp-scaled-shape-draw.md) | source | EXACT |
+| `shp_ShowShapeScaled` | [Shape renderer state flags](machines/ui/ui-shp-render-state-flags.md) | source | EXACT |
+| `shp_ShowShapeScaled` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `shp_Timer` | [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) | source | EXACT |
+| `shp_Timer` | [User interface overview](machines/ui/ui-overview.md) | source | EXACT |
+| `shp_Timer` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `ShutdownVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | EXACT |
 | `sim_AdvanceGameClock` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `sim_AdvanceGameClock` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |

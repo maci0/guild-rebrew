@@ -76,25 +76,25 @@
       "basis": "source"
     },
     {
-      "function": "shp_ShowScaledShapeFromBank",
+      "function": "shp_ShowShapeScaled",
       "module": "GOLDTL",
       "va": "0x00479c30",
       "basis": "source"
     },
     {
-      "function": "shp_ShowShapeFromBankMode2",
+      "function": "shp_ShowShadowFromBank",
       "module": "GOLDTL",
       "va": "0x00479d70",
       "basis": "source"
     },
     {
-      "function": "shp_InitRenderState",
+      "function": "shp_Init",
       "module": "GOLDTL",
       "va": "0x00477520",
       "basis": "source"
     },
     {
-      "function": "shp_CreateSpriteFromSurface",
+      "function": "shp_GrabShape",
       "module": "GOLDTL",
       "va": "0x004788b0",
       "basis": "source"
@@ -328,7 +328,7 @@
     {
       "id": "ui-shp-render-state-flags",
       "label": "Shape renderer state flags",
-      "doc": "shp_InitRenderState stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size.",
+      "doc": "shp_Init stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size.",
       "machine": "ui-shp-render-state-flags"
     },
     {

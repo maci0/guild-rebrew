@@ -31334,7 +31334,7 @@
   {
     "va": 4683040,
     "size": 39,
-    "name": "fcn.00477520",
+    "name": "shp_Init",
     "extent_history": [
       {
         "old_size": 39,
@@ -31439,7 +31439,7 @@
   {
     "va": 4685424,
     "size": 865,
-    "name": "fcn.00477e70",
+    "name": "shp_GrabBit16",
     "extent_history": [
       {
         "old_size": 865,
@@ -31460,7 +31460,7 @@
   {
     "va": 4686304,
     "size": 536,
-    "name": "fcn.004781e0",
+    "name": "shp_GrabBit16NoRS",
     "extent_history": [
       {
         "old_size": 536,
@@ -31502,7 +31502,7 @@
   {
     "va": 4688048,
     "size": 290,
-    "name": "fcn.004788b0",
+    "name": "shp_GrabShape",
     "extent_history": [
       {
         "old_size": 290,
@@ -31523,7 +31523,7 @@
   {
     "va": 4688352,
     "size": 707,
-    "name": "fcn.004789e0",
+    "name": "shp_ShowShapeDownScaled16Bit",
     "extent_history": [
       {
         "old_size": 720,
@@ -31593,7 +31593,7 @@
   {
     "va": 4689232,
     "size": 347,
-    "name": "fcn.00478d50",
+    "name": "shp_ShowShapeGrayed16Bit",
     "extent_history": [
       {
         "old_size": 347,
@@ -31768,7 +31768,7 @@
   {
     "va": 4692016,
     "size": 83,
-    "name": "fcn.00479830",
+    "name": "shp_GetPalette",
     "extent_history": [
       {
         "old_size": null,
@@ -31866,7 +31866,7 @@
   {
     "va": 4692848,
     "size": 186,
-    "name": "fcn.00479b70",
+    "name": "shp_ShowShapeFromBankGrayed",
     "extent_history": [
       {
         "old_size": 192,
@@ -31880,7 +31880,7 @@
   {
     "va": 4693040,
     "size": 307,
-    "name": "fcn.00479c30",
+    "name": "shp_ShowShapeScaled",
     "extent_history": [
       {
         "old_size": 320,
@@ -31894,7 +31894,7 @@
   {
     "va": 4693360,
     "size": 140,
-    "name": "fcn.00479d70",
+    "name": "shp_ShowShadowFromBank",
     "extent_history": [
       {
         "old_size": 144,
@@ -31908,7 +31908,7 @@
   {
     "va": 4693504,
     "size": 64,
-    "name": "fcn.00479e00",
+    "name": "shp_SetShapeColor",
     "extent_history": [
       {
         "old_size": 208,
@@ -31922,7 +31922,7 @@
   {
     "va": 4693568,
     "size": 140,
-    "name": "fcn.00479e40",
+    "name": "shp_ShowColoredShapeFromBank",
     "extent_history": [
       {
         "old_size": null,
@@ -32034,7 +32034,7 @@
   {
     "va": 4694160,
     "size": 360,
-    "name": "fcn.0047a090",
+    "name": "shp_Timer",
     "extent_history": [
       {
         "old_size": 360,
@@ -32055,7 +32055,7 @@
   {
     "va": 4694528,
     "size": 123,
-    "name": "fcn.0047a200",
+    "name": "shp_OpenAnimation",
     "extent_history": [
       {
         "old_size": 128,
@@ -32090,7 +32090,7 @@
   {
     "va": 4694704,
     "size": 36,
-    "name": "fcn.0047a2b0",
+    "name": "shp_CloseAnimation",
     "extent_history": [
       {
         "old_size": 36,

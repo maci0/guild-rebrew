@@ -57,7 +57,7 @@ unsigned char shp_ActivePalette[1024];
 
 /* ADDRESS: GOLD 0x0047ce50 */
 /* ADDRESS: GOLDDE 0x0047ce60 */
-void d2_BlitClippedRegion(int x, int y, int width, int height, char* surface)
+void shp_ShadeBox(int x, int y, int width, int height, char* surface)
 {
 	int saved_surface_width;
 

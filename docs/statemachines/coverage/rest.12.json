@@ -381,7 +381,7 @@
     "reason": "Converts an 8-bit palette shape into a 16-bit shape for the current pixel format, halving colors in mode 1."
   },
   {
-    "functions": ["shp_EncodeSpriteBlock"],
+    "functions": ["shp_GrabBit16"],
     "verdict": "stateless",
     "reason": "Crops a 16-bit pixel block to its non-key bounds and run-length encodes the rows into a shape."
   },
@@ -391,7 +391,7 @@
     "reason": "Writes a shape block of the size stored at +0x30 to a file."
   },
   {
-    "functions": ["shp_Convert24To16", "shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS"],
+    "functions": ["shp_Convert24To16", "shp_GrabBit16NoRS", "shp_GrabBit24", "shp_GrabBit24NoRS"],
     "verdict": "stateless",
     "reason": "shp_GrabBit24 and shp_GrabBit24NoRS crop 24-bit pixel blocks against the key color, apply the marker colors and encode the rows into shapes."
   },

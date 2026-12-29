@@ -343,7 +343,7 @@ extern int d2_ExtraSymbolsResourceId;
 extern int d2_MouseCursorResourceId;
 void shp_SetClipping(int, int, int, int);
 int d2_FindResourceByName(const char* name);
-int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
+int shp_OpenAnimation(short x, short y, void* img, int a4);
 extern int d2_HoverWheelWindow;
 void gfx_KillSurface(void* p);
 extern int d2_HitWindowResult;
@@ -616,7 +616,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	else {
 		d2_AnimationSlots[d2_OverlayAnimSlotId].x = x;
 		d2_AnimationSlots[d2_OverlayAnimSlotId].y = y;
-		d2_DrawAnimSlotFrame(d2_OverlayAnimSlotId, (int) obj);
+		shp_UpdateAnimation(d2_OverlayAnimSlotId, (int) obj);
 	}
 	old_font = d2_CurrentFont;
 	d2_SelectFont(d2_DefaultFontId + 1);
@@ -628,7 +628,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 			px = x + *(short*) (d2_FileObjTable + d2_MouseCursorResourceId * 84 + 80) + index % 3 * 26;
 			py = (d2_LineMetricSpan + 26) * (index / 3) + y;
 			resource = (char*) d2_GetResourceData(*entry);
-			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, d2_ResourceOffset, -2, 0)) {
+			if (shp_ShowShapeScaled(px, py, obj, resource, d2_ResourceOffset, -2, 0)) {
 				font = entry[1];
 				if (*entry >= 0xdf && *entry < 0x3bb) {
 					if (font != -1) {
@@ -782,15 +782,15 @@ void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 {
 	if (resource_id) {
 		if (d2_OverlayAnimSlotId != -1) {
-			d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+			shp_CloseAnimation(d2_OverlayAnimSlotId);
 			d2_OverlayAnimSlotId = -1;
 		}
 		d2_OverlayAnimSlotId =
-			d2_AllocAnimationSlot(d2_CursorScreenX, d2_CursorScreenY, d2_GetResourceData(resource_id), 0);
+			shp_OpenAnimation(d2_CursorScreenX, d2_CursorScreenY, d2_GetResourceData(resource_id), 0);
 	}
 	else {
 		if (d2_OverlayAnimSlotId != -1) {
-			d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+			shp_CloseAnimation(d2_OverlayAnimSlotId);
 			d2_OverlayAnimSlotId = -1;
 		}
 		d2_CursorStateId = 0;

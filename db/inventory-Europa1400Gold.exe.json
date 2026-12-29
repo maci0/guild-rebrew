@@ -12044,12 +12044,12 @@
   {
     "va": 4693472,
     "size": 226,
-    "name": "fcn.00479de0"
+    "name": "shp_Init"
   },
   {
     "va": 4693712,
     "size": 38,
-    "name": "fcn.00479ed0"
+    "name": "shp_Close"
   },
   {
     "va": 4693760,
@@ -12069,12 +12069,12 @@
   {
     "va": 4696000,
     "size": 858,
-    "name": "fcn.0047a7c0"
+    "name": "shp_GrabBit16"
   },
   {
     "va": 4696864,
     "size": 527,
-    "name": "fcn.0047ab20"
+    "name": "shp_GrabBit16NoRS"
   },
   {
     "va": 4697392,
@@ -12084,12 +12084,12 @@
   {
     "va": 4698640,
     "size": 295,
-    "name": "fcn.0047b210"
+    "name": "shp_GrabShape"
   },
   {
     "va": 4698944,
     "size": 741,
-    "name": "fcn.0047b340",
+    "name": "shp_ShowShapeDownScaled16Bit",
     "extent_history": [
       {
         "old_size": 752,
@@ -12103,7 +12103,7 @@
   {
     "va": 4699696,
     "size": 699,
-    "name": "fcn.0047b630",
+    "name": "shp_ShowShapeDownScaled16BitHighlighted",
     "extent_history": [
       {
         "old_size": 704,
@@ -12117,7 +12117,7 @@
   {
     "va": 4700400,
     "size": 345,
-    "name": "fcn.0047b8f0"
+    "name": "shp_ShowShapeGrayed16Bit"
   },
   {
     "va": 4700752,
@@ -12185,17 +12185,17 @@
   {
     "va": 4704096,
     "size": 192,
-    "name": "fcn.0047c760"
+    "name": "shp_ShowShapeFromBankGrayed"
   },
   {
     "va": 4704288,
     "size": 320,
-    "name": "fcn.0047c820"
+    "name": "shp_ShowShapeScaled"
   },
   {
     "va": 4704608,
     "size": 149,
-    "name": "fcn.0047c960",
+    "name": "shp_ShowShadowFromBank",
     "extent_history": [
       {
         "old_size": 160,
@@ -12209,12 +12209,12 @@
   {
     "va": 4704768,
     "size": 37,
-    "name": "fcn.0047ca00"
+    "name": "shp_SetShapeColor"
   },
   {
     "va": 4704816,
     "size": 149,
-    "name": "fcn.0047ca30",
+    "name": "shp_ShowColoredShapeFromBank",
     "extent_history": [
       {
         "old_size": 160,
@@ -12243,12 +12243,12 @@
   {
     "va": 4705152,
     "size": 389,
-    "name": "fcn.0047cb80"
+    "name": "shp_Timer"
   },
   {
     "va": 4705552,
     "size": 140,
-    "name": "fcn.0047cd10",
+    "name": "shp_OpenAnimation",
     "extent_history": [
       {
         "old_size": 144,
@@ -12262,17 +12262,17 @@
   {
     "va": 4705696,
     "size": 120,
-    "name": "fcn.0047cda0"
+    "name": "shp_UpdateAnimation"
   },
   {
     "va": 4705824,
     "size": 33,
-    "name": "fcn.0047ce20"
+    "name": "shp_CloseAnimation"
   },
   {
     "va": 4705872,
     "size": 105,
-    "name": "fcn.0047ce50"
+    "name": "shp_ShadeBox"
   },
   {
     "va": 4705984,

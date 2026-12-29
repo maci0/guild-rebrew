@@ -335,7 +335,7 @@ int d2_ChooseProfession(int flags);
 int d2_ChooseTutorial(void);
 void ob_ChooseWappenInGame(void);
 void d2_ClearActionPopupSlots(void);
-void d2_ClearAnimationSlot(int i);
+void shp_CloseAnimation(int i);
 void d2_ClearBookmarkSlot(char* p);
 void d2_ClearCombatHudSlots(void);
 #if defined(REBREW_GOLD)
@@ -419,7 +419,7 @@ void d2_UpdateAllFades(void);
 #else
 void d2_DrawAllSprites(void);
 #endif
-void d2_DrawAnimSlotFrame(int slot, int dst);
+void shp_UpdateAnimation(int slot, int dst);
 void d2_DrawAnimationSlot(int i, int tex);
 void d2_DrawBitmapElement(int slot, int surface);
 void d2_DrawCityCoatOfArms(void);
@@ -431,7 +431,11 @@ void d2_DrawField(int idx, int surf);
 void d2_DrawFieldSliderPopup(char* f, int surf);
 int d2_DrawMouseCursor(int x, int y);
 void d2_DrawNetLobbyPlayerInfo(void);
+#if defined(REBREW_GOLD)
+int shp_ShowShapeScaled(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
+#else
 int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
+#endif
 int d2_DrawPartyStoreItems(int x, int y, int mode);
 int d2_DrawPricedItemSlot(int x, int y, int layer, int itemId, int a5);
 #if defined(REBREW_GOLD)
@@ -441,7 +445,11 @@ int d2_DrawResource(int x, int y, int idx, int surface);
 #endif
 int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, float scale, int tint);
 void d2_DrawSegmentedBar(int x0, int y, int len, int t);
+#if defined(REBREW_GOLD)
+int shp_ShowShapeFromBankGrayed(int x, int y, void* surf, void* bank, unsigned int frameIdx);
+#else
 int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
+#endif
 void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar);
 void d2_UpdateButton(int slotIndex, int surface);
 void d2_DrawTexturedQuad(int a1, int a2, int a3, int a4, int tex, float alpha);
@@ -462,10 +470,10 @@ void d2_FreeAllSprites(void);
 #else
 void d2_DestroyAllFades(void);
 #endif
-void d2_ClearAnimationSlot(int index);
+void shp_CloseAnimation(int index);
 void io_CloseMouseWatch(int i);
 void d2_DestroyFade(void* node);
-void d2_FreeSpriteRemapLut(void);
+void shp_Close(void);
 void d2_DestroyForm(int index);
 unsigned short lr_ResolveRandomLabel(unsigned short a0, unsigned short a1);
 char* lb_GetFirstChatRecord(void);
@@ -679,7 +687,7 @@ void d2_SelectClickedCombatWorker(void);
 void d2_SelectRadioGroup(int g, int sel);
 void d2_SelectSchutzgeldTarget(char* building);
 int d2_SendAlchemyResearch(char* e, int* list);
-void d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b);
+void shp_SetShapeColor(unsigned char r, unsigned char g, unsigned char b);
 void d2_SetDisplayCounter(int id, int val);
 void d2_SetValueGaugeStepLabels(int index, int count, ...);
 void d2_SetElementScale(int id, int scale);
@@ -760,7 +768,7 @@ void d2_UpdateAllScreenFades(void);
 #else
 void d2_UpdateAllFades(void);
 #endif
-void d2_UpdateAnimations(void);
+void shp_Timer(void);
 void d2_UpdateBuildingWorkerSlots(char* building);
 void d2_UpdateCardGameBetGauge(int show);
 void d2_UpdateCombatUnitHud(void);
@@ -790,7 +798,7 @@ extern short io_CursorXGold;
 extern short io_CursorYGold;
 extern short io_PolledCursorX;
 extern char str_d2_fadeinfo[];
-int shp_InitRenderState(int suppressDraw, int blendMode);
+int shp_Init(int suppressDraw, int blendMode);
 extern unsigned char shp_KeyColorBlue[3];
 extern unsigned int shp_KeyColorRedMask;
 extern int shp_SuppressDraw;

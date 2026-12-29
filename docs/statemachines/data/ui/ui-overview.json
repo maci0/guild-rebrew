@@ -75,7 +75,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateAnimations",
+      "function": "shp_Timer",
       "module": "GOLDTL",
       "va": "0x0047a090",
       "basis": "source"

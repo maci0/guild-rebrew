@@ -138,7 +138,7 @@
     "reason": "When called with 0 and amt_ProcessOfficeElections reports pending elections, queues a kind 1 message with flags 0xa0 listing all entities of types 6 and 7."
   },
   {
-    "functions": ["d2_SetActiveTextColor"],
+    "functions": ["shp_SetShapeColor"],
     "verdict": "stateless",
     "reason": "Packs an RGB color for the pixel format, stores it twice in d2_ActiveTextColorPacked16 and keeps the RGB bytes in d2_ActiveTextColorRgb; a plain color setter read by text drawing."
   },
@@ -308,7 +308,7 @@
   {
     "functions": ["d2_SetTextColor"],
     "verdict": "stateless",
-    "reason": "Forwards the RGB color to d2_SetActiveTextColor."
+    "reason": "Forwards the RGB color to shp_SetShapeColor."
   },
   {
     "functions": ["d2_SetValueGaugeFlags"],

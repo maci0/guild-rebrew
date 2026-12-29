@@ -6,7 +6,7 @@
     "reason": "Draws the slider popup frame and value label and stores the thumb position in d2_SliderCaptureX/Y, which d2_HandleSliderInput and d2_HitTestRenderableForm read back for dragging."
   },
   {
-    "functions": ["d2_DrawGrayscaleRleSprite"],
+    "functions": ["shp_ShowShapeGrayed16Bit"],
     "verdict": "stateless",
     "reason": "Walks the RLE rows of a sprite block and writes each pixel as a luminance gray (0.2 R + 0.59 G + 0.2 B) into the 16 bit surface."
   },
@@ -112,12 +112,12 @@
     "reason": "Copies the opaque runs of an RLE sprite row by row into a 16 bit surface at x, y."
   },
   {
-    "functions": ["d2_DrawScaledRemappedRleSprite"],
+    "functions": ["shp_ShowShapeDownScaled16BitHighlighted"],
     "verdict": "stateless",
     "reason": "GOLD: draws an RLE sprite shrunk by an integer factor, mapping each source pixel through the palette remap table at 0x6f0460 and clipping at the top and bottom limits."
   },
   {
-    "functions": ["d2_DrawScaledRleSprite"],
+    "functions": ["shp_ShowShapeDownScaled16Bit"],
     "verdict": "stateless",
     "reason": "Draws an RLE sprite shrunk by an integer zoom factor into a 16 bit surface, skipping sprites fully outside the clip rectangle and clipping rows above the top limit."
   },
@@ -392,10 +392,10 @@
     "reason": "Releases every overlay sprite still held in the 32 d2_OverlaySprites slots and clears the slots."
   },
   {
-    "functions": ["d2_FreeSpriteRemapLut"],
+    "functions": ["shp_Close"],
     "verdict": "part-of",
     "machine": "ui-shp-render-state-flags",
-    "reason": "GOLD shutdown step: unless shape drawing is suppressed, frees the light table at 0x6f0460 that shp_InitRenderState built and clears the pointer."
+    "reason": "GOLD shutdown step: unless shape drawing is suppressed, frees the light table at 0x6f0460 that shp_Init built and clears the pointer."
   },
   {
     "functions": ["d2_GetBankEntry"],
@@ -670,7 +670,7 @@
     "reason": "Sets the one-shot flag that makes the next d2_LoadForm take the name as a full path, then loads the form."
   },
   {
-    "functions": ["d2_LoadPackedPalette16"],
+    "functions": ["shp_GetPalette"],
     "verdict": "stateless",
     "reason": "Copies a 256 entry palette to the global palette buffer and converts it into the 16 bit pixel format table."
   },

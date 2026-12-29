@@ -494,7 +494,7 @@ Machine: [Kreditfreigabe dialog](machines/ui/ui-d2-kredit-freigabe-dialog.md) ·
 
 The animation updater uses one flag for its entire scan. When an earlier slot wraps or ends, a later slot can advance its frame counter without updating the sprite it displays on that pass.
 
-Machine: [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) · Evidence: `GOLDTL 0x0047a090`, `d2_UpdateAnimations:83`, `d2_UpdateAnimations:108`, `d2_UpdateAnimations:141` · Basis: byte-verified C source
+Machine: [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) · Evidence: `GOLDTL 0x0047a090`, `shp_Timer:83`, `shp_Timer:108`, `shp_Timer:141` · Basis: byte-verified C source
 
 ### Unticking every worker leaves the last graveyard upgrade target selected
 

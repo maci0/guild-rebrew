@@ -38,16 +38,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Shape has its own mode | show | `!hasBank` | Shape has its own mode | There is no shape bank, so nothing is drawn. Returns 0. | `ret = 0`<br>`mode = origMode` |  | `shp_ShowShapeFromBankMode2:7` |
-| 1 | Shape has its own mode | show | `!indexValid` | Shape has its own mode | An error text with the bank name is formatted and dropped. | `ret = 0`<br>`mode = origMode` | `sprintf` | `shp_ShowShapeFromBankMode2:11` |
-| 2 | Shape has its own mode | show |  | 2 Mode forced | The shape is found through the offset table at bank +0x45 + idx * 4. | `saved = origMode`<br>`mode = 2` | `shp_ShowShape` | `shp_ShowShapeFromBankMode2:28` |
-| 3 | 2 Mode forced | automatic |  | Shape has its own mode | The shape is drawn and its saved mode byte written back, so later draws look normal. The call returns 1. | `mode = saved`<br>`ret = 1` |  | `shp_ShowShapeFromBankMode2:37` |
+| 0 | Shape has its own mode | show | `!hasBank` | Shape has its own mode | There is no shape bank, so nothing is drawn. Returns 0. | `ret = 0`<br>`mode = origMode` |  | `shp_ShowShadowFromBank:7` |
+| 1 | Shape has its own mode | show | `!indexValid` | Shape has its own mode | An error text with the bank name is formatted and dropped. | `ret = 0`<br>`mode = origMode` | `sprintf` | `shp_ShowShadowFromBank:11` |
+| 2 | Shape has its own mode | show |  | 2 Mode forced | The shape is found through the offset table at bank +0x45 + idx * 4. | `saved = origMode`<br>`mode = 2` | `shp_ShowShape` | `shp_ShowShadowFromBank:28` |
+| 3 | 2 Mode forced | automatic |  | Shape has its own mode | The shape is drawn and its saved mode byte written back, so later draws look normal. The call returns 1. | `mode = saved`<br>`ret = 1` |  | `shp_ShowShadowFromBank:37` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `show` | shp_ShowShapeFromBankMode2(x, y, surface, bank, idx) | The game draws a sprite that must use draw mode 2 this one time. |
+| `show` | shp_ShowShadowFromBank(x, y, surface, bank, idx) | The game draws a sprite that must use draw mode 2 this one time. |
 
 ## Variables
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `shp_ShowShapeFromBankMode2` | C source | EXACT | GOLDTL `0x00479d70` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_ShowShadowFromBank` | C source | EXACT | GOLDTL `0x00479d70` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 
 ## Notes
 

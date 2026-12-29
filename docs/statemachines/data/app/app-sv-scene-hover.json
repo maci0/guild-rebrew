@@ -135,7 +135,7 @@
       ],
       "calls": [
         "d3_GetObject",
-        "d2_ClearAnimationSlot"
+        "shp_CloseAnimation"
       ],
       "doc": "The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip.",
       "src": "0x0052fecd"

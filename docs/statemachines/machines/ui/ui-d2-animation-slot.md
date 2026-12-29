@@ -47,23 +47,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Slot empty | assign |  | Playing | An animation starts at its first frame. | `frame = 0`<br>`tick = 0` |  | `d2_UpdateAnimations:90` |
-| 1 | Playing | tick | `tick + 1 <= 1` | Playing | Less than two ticks have passed since the last frame change, so the picture stays. | `tick++` |  | `d2_UpdateAnimations:95` |
-| 2 | Playing | tick | `dir == 0 && frame + 1 >= frame_count && end_mode == 0` | Playing | Forward, loop mode: after the last frame the animation starts again at frame 0. | `frame = 0`<br>`tick = 0` |  | `d2_UpdateAnimations:110` |
-| 3 | Playing | tick | `dir == 0 && frame + 1 >= frame_count && end_mode == 1` | Stopped | Forward, stop mode: after the last frame the slot stops. | `frame = -1`<br>`tick = 0` |  | `d2_UpdateAnimations:114` |
-| 4 | Playing | tick | `dir == 0 && frame + 1 >= frame_count && end_mode == 3` | Slot empty | Forward, play once mode: after the last frame the slot is freed for reuse. | `frame = 0`<br>`tick = 0` | `d2_ClearAnimationSlot` | `d2_UpdateAnimations:118` |
-| 5 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 0` | Playing | Backward, loop mode: before the first frame the animation jumps to frame count minus 2. | `frame = frame_count - 2`<br>`tick = 0` |  | `d2_UpdateAnimations:126` |
-| 6 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 1` | Stopped | Backward, stop mode: before the first frame the slot stops. | `frame = -1`<br>`tick = 0` |  | `d2_UpdateAnimations:130` |
-| 7 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 3` | Slot empty | Backward, play once mode: before the first frame the slot is freed. | `frame = 0`<br>`tick = 0` | `d2_ClearAnimationSlot` | `d2_UpdateAnimations:134` |
-| 8 | Playing | tick | `dir == 1 && frame - 1 < 0` | Stopped | Backward with an end mode that has no branch (2 or above 3): the index stays at -1, so from the next call the slot is skipped like a stopped one. | `frame = -1`<br>`tick = 0` |  | `d2_UpdateAnimations:125` |
-| 9 | Playing | tick |  | Playing | The next frame in the slot's direction is shown. | `frame = dir == 0 ? frame + 1 : frame - 1`<br>`tick = 0` |  | `d2_UpdateAnimations:98` |
-| 10 | Stopped | tick |  | Stopped | The animation has ended and its picture stands still. Stopped slots are skipped by the update. |  |  | `d2_UpdateAnimations:91` |
+| 0 | Slot empty | assign |  | Playing | An animation starts at its first frame. | `frame = 0`<br>`tick = 0` |  | `shp_Timer:90` |
+| 1 | Playing | tick | `tick + 1 <= 1` | Playing | Less than two ticks have passed since the last frame change, so the picture stays. | `tick++` |  | `shp_Timer:95` |
+| 2 | Playing | tick | `dir == 0 && frame + 1 >= frame_count && end_mode == 0` | Playing | Forward, loop mode: after the last frame the animation starts again at frame 0. | `frame = 0`<br>`tick = 0` |  | `shp_Timer:110` |
+| 3 | Playing | tick | `dir == 0 && frame + 1 >= frame_count && end_mode == 1` | Stopped | Forward, stop mode: after the last frame the slot stops. | `frame = -1`<br>`tick = 0` |  | `shp_Timer:114` |
+| 4 | Playing | tick | `dir == 0 && frame + 1 >= frame_count && end_mode == 3` | Slot empty | Forward, play once mode: after the last frame the slot is freed for reuse. | `frame = 0`<br>`tick = 0` | `shp_CloseAnimation` | `shp_Timer:118` |
+| 5 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 0` | Playing | Backward, loop mode: before the first frame the animation jumps to frame count minus 2. | `frame = frame_count - 2`<br>`tick = 0` |  | `shp_Timer:126` |
+| 6 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 1` | Stopped | Backward, stop mode: before the first frame the slot stops. | `frame = -1`<br>`tick = 0` |  | `shp_Timer:130` |
+| 7 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 3` | Slot empty | Backward, play once mode: before the first frame the slot is freed. | `frame = 0`<br>`tick = 0` | `shp_CloseAnimation` | `shp_Timer:134` |
+| 8 | Playing | tick | `dir == 1 && frame - 1 < 0` | Stopped | Backward with an end mode that has no branch (2 or above 3): the index stays at -1, so from the next call the slot is skipped like a stopped one. | `frame = -1`<br>`tick = 0` |  | `shp_Timer:125` |
+| 9 | Playing | tick |  | Playing | The next frame in the slot's direction is shown. | `frame = dir == 0 ? frame + 1 : frame - 1`<br>`tick = 0` |  | `shp_Timer:98` |
+| 10 | Stopped | tick |  | Stopped | The animation has ended and its picture stands still. Stopped slots are skipped by the update. |  |  | `shp_Timer:91` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | d2_UpdateAnimations() | Called every frame; acts when tb_AnimationTicks moved since the last call. |
+| `tick` | shp_Timer() | Called every frame; acts when tb_AnimationTicks moved since the last call. |
 | `assign` | slot assigned | Code elsewhere binds an animation to the slot. |
 
 ## Variables
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateAnimations` | C source | EXACT | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_Timer` | C source | EXACT | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 
 ## Notes
 
@@ -89,4 +89,4 @@ stateDiagram-v2
 - GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop and free rules are the same; a forward stop shows the last picture there (frames[count * 8 - 8]) where GOLDTL shows frame 0.
 - An odd no-op in GOLDTL (frame == 0x19 assigns 0x19) is kept in the C and has no effect.
 - How slots are bound and restarted is in d2_SetControlAnimationState and related functions (see ui-d2-control-animation-state).
-- The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (d2_UpdateAnimations:123,139). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call.
+- The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (shp_Timer:123,139). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call.

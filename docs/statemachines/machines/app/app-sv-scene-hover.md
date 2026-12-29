@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `!cursor_busy && (!in_view \|\| kind == 0)` | Nothing hovered | The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip. | `cursor = 0` | `d3_GetObject` `d2_ClearAnimationSlot` | `0x0052fecd` |
+| 0 | any state | frame | `!cursor_busy && (!in_view \|\| kind == 0)` | Nothing hovered | The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip. | `cursor = 0` | `d3_GetObject` `shp_CloseAnimation` | `0x0052fecd` |
 | 1 | any state | frame | `!cursor_busy && pick_on && kind == 1 && usable` | Objekt hovered | The player can enter or use the item. The tooltip adds the hint text txt_TextEntries[0x83] and the cursor changes to the use shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530193` |
 | 2 | any state | frame | `!cursor_busy && pick_on && kind == 1` | Objekt hovered | An item the player can only look at or pick as a target; the cursor takes the item shape. | `cursor = 0x16` | `gm_GetEntityUiFlags` | `0x005301bd` |
 | 3 | any state | frame | `!cursor_busy && pick_on && kind == 2 && usable` | Gebaeude hovered | The hovered building is the selected one and may be entered, so the cursor shows the enter shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530214` |

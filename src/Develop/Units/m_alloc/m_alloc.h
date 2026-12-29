@@ -140,7 +140,7 @@ int sb_UnloadSampleBank(char* a0);
 int sbs_DeleteSampleFromVariation(char* set, char* name);
 int shp_Convert24To16(char* raw);
 int shp_Convert8To16(char* raw);
-char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
+char* shp_GrabBit16(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
 void sb_UnloadAll(void);
 extern char str_ch_Create_Character[20];
 int tr_startup(unsigned short count);

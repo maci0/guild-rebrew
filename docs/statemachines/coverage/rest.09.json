@@ -215,7 +215,7 @@
     "reason": "DirectDraw shape-bank dispatch validates the frame and passes its backing shape to shp_ShowShape."
   },
   {
-    "functions": ["shp_ShowShapeFromBankWithMode"],
+    "functions": ["shp_ShowColoredShapeFromBank"],
     "verdict": "stateless",
     "reason": "Blits a bank shape with its draw mode byte temporarily set to 5 and restored afterwards."
   },
