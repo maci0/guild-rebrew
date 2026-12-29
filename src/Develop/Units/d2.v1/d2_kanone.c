@@ -56,7 +56,7 @@ struct deal {
 
 typedef struct {
 	float f00, f04, f08;
-} CANNON_ROW_588AA0;
+} D2_CANNON_SHOT_PARAM;
 
 typedef struct {
 	float x;
@@ -1441,7 +1441,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 /* ADDRESS: GOLDDE 0x00580160 */
 void d2_FireKanone(Emitter* emitter, char* building)
 {
-	CANNON_ROW_588AA0* row;
+	D2_CANNON_SHOT_PARAM* row;
 	Particle p0;
 	Particle p1;
 	Particle p2;
@@ -1495,7 +1495,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 	}
 	gm_CalcArtillerySpread(building, &spread, &scale);
 	k = gm_GetCannonPowerScale(building);
-	row = (CANNON_ROW_588AA0*) ((int) gm_CannonShotParameters) + slot0;
+	row = (D2_CANNON_SHOT_PARAM*) ((int) gm_CannonShotParameters) + slot0;
 	speed = (k * row->f04 - row->f00) * ((float) slot1 * 0.01f) + row->f00;
 	b = row->f08;
 	d2_ResetKanoneHitTable();

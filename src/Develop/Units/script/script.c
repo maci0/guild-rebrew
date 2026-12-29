@@ -136,7 +136,7 @@ typedef struct {
 } EVT_CALL_FRAME;
 
 /* A loaded script. EVT_SCRIPT_RECORD is the view other units have. SIZE 0xc98 */
-typedef struct script_427b40 {
+typedef struct EVT_SCRIPT_STATE {
 	char name[0x100];
 	int id;
 	int context;
@@ -154,7 +154,7 @@ typedef struct script_427b40 {
 	int* line_offsets;
 	char* stack;
 	char* stack_top;
-	struct script_427b40* children[8];
+	struct EVT_SCRIPT_STATE* children[8];
 	EVT_COMMAND* waiting_command;
 	EVT_COMMAND_FUNCTION wait;
 	int args[8];

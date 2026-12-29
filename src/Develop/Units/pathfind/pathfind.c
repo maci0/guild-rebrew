@@ -102,7 +102,7 @@ float ch_PathHeuristicScale;
 /* ADDRESS: GOLDTL 0x00421350 */
 /* ADDRESS: GOLDDETL 0x0041e220 */
 /* ADDRESS: GOLDDE 0x00424f30 */
-unsigned short pf_FindPath(struct path_421350* path, char* map, int x0, int y0, int x1, int y1, int flags)
+unsigned short pf_FindPath(struct PF_PATH* path, char* map, int x0, int y0, int x1, int y1, int flags)
 {
 	unsigned short r;
 	unsigned short c;

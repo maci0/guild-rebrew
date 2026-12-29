@@ -465,7 +465,7 @@ typedef struct {
 	int count;
 	char* text;
 	char pad6c[8];
-} TextBank_42bf20;
+} TXT_COMPILE_BANK;
 
 extern int txt_LabelCount;
 
@@ -476,7 +476,7 @@ char* itoa(int value, char* buf, int radix);
 /* The scratch buffer holds 0x4800 texts of 0x1000 bytes each. */
 #define TEXT_TABLE ((char (*)[0x4800][0x1000]) txt_TextBuffer)
 
-#define BANK(i) ((TextBank_42bf20*) text_FullTables.txt_TextBanks)[i]
+#define BANK(i) ((TXT_COMPILE_BANK*) text_FullTables.txt_TextBanks)[i]
 
 /* Inferred name: compiles text definitions, resources and their C header. */
 
@@ -1116,7 +1116,7 @@ typedef struct {
 	int count;
 	char* text;
 	char pad6c[8];
-} TextBank_42bf20;
+} TXT_COMPILE_BANK;
 
 extern int txt_LabelCount;
 
@@ -1125,7 +1125,7 @@ void m_free_debug(void* p);
 /* Reads the stdio EOF flag at FILE+0xc. */
 #define STREAM_FLAG(f) (*(int*) ((char*) (f) + 0xc))
 
-#define BANK(i) ((TextBank_42bf20*) text_FullTables.txt_TextBanks)[i]
+#define BANK(i) ((TXT_COMPILE_BANK*) text_FullTables.txt_TextBanks)[i]
 
 /* The text buffer holds 0x4800 rows of 0x1000 bytes. */
 #define TEXT_ROWS ((char (*)[0x4800][0x1000]) txt_TextBuffer)

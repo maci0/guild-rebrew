@@ -172,7 +172,7 @@
         "d3a_DeleteObject"
       ],
       "doc": "Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set.",
-      "src": "d3_DisposeObject:31"
+      "src": "d3_DisposeObject:32"
     },
     {
       "from": "detached",
@@ -185,7 +185,7 @@
         "m_free_debug"
       ],
       "doc": "List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed.",
-      "src": "d3_DisposeObject:40"
+      "src": "d3_DisposeObject:41"
     },
     {
       "from": "unlinked",
@@ -195,7 +195,7 @@
         "d3_DisposeObject"
       ],
       "doc": "Recursive calls for the child (has_child) and for the next sibling (has_free_sibling).",
-      "src": "d3_DisposeObject:53"
+      "src": "d3_DisposeObject:54"
     },
     {
       "from": "subtree-freed",
@@ -211,7 +211,7 @@
         "d3_SelectUniverse"
       ],
       "doc": "The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe.",
-      "src": "d3_DisposeObject:59"
+      "src": "d3_DisposeObject:60"
     }
   ],
   "notes": [

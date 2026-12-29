@@ -246,7 +246,7 @@ extern IO_KEYUPBLOCK io_KeyUpBlock;
 
 typedef struct CH_STORAGE {
 	void* ch_CharacterStock[768];
-	struct path_421350 ch_Path;
+	struct PF_PATH ch_Path;
 	unsigned char reserved_c0c[20];
 	CH_ACTION_DECLARATION ch_Functions[64];
 	int ch_SmapBackupCity[65536];

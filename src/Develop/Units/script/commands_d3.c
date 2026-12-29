@@ -73,7 +73,7 @@ typedef struct {
 } Query_AttachAnimLoopedToAll;
 
 /* SIZE 0xcc */
-struct query_40f400 {
+struct ECMD_FIND_OBJECT_QUERY {
 	char name[0x40];
 	char found[0x80];
 	int count;
@@ -82,7 +82,7 @@ struct query_40f400 {
 };
 
 /* SIZE 0xcc */
-struct query_40f4b0 {
+struct ECMD_FIND_ENTITY_QUERY {
 	char name[0x40];
 	char found[0x80];
 	int count;
@@ -168,13 +168,13 @@ typedef struct {
 	char pad[0x216];
 	unsigned char b0 : 2;
 	unsigned char b2 : 1;
-} S40fe00;
+} ECMD_BLOCKED_FLAG_VIEW;
 
 /* SIZE 0x217 */
 typedef struct {
 	char pad[0x216];
 	unsigned char b0 : 2;
-} S40fe50;
+} ECMD_TRANSIENT_FLAG_VIEW;
 
 #endif
 typedef struct EMITTER_CONFIG EMITTER_CONFIG;
@@ -245,7 +245,7 @@ typedef struct {
 	char pad[0xcc];
 	unsigned char b0 : 6;
 	unsigned char b6 : 1;
-} S410600;
+} ECMD_EMITTER_REBIRTH_VIEW;
 
 #endif
 #pragma pack(push, 1)
@@ -283,7 +283,7 @@ typedef struct {
 	unsigned char pad_000[EMITTER_FLAGS_OFFSET];
 	unsigned char rest : 7;
 	unsigned char f7 : 1;
-} H_4106b0;
+} ECMD_EMITTER_FLAG7_VIEW;
 
 #if !defined(REBREW_GOLD)
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* cb, void* context);
@@ -1038,7 +1038,7 @@ char ecmd_DetachAnimFromAllHelper(int a, int b)
 /* ADDRESS: GOLDDE 0x0040e4f0 */
 int ecmd_DetachAnimFromAll(char** args)
 {
-	struct query_40f400 q;
+	struct ECMD_FIND_OBJECT_QUERY q;
 
 	strcpy(q.name, *args);
 	strcpy(q.found, "");
@@ -1073,7 +1073,7 @@ char SelectAllTextureSetsHelper(void* self, void* other)
 /* ADDRESS: GOLD 0x0040e5a0 */
 int SelectAllTextureSets(char** args, char* pflag)
 {
-	struct query_40f4b0 q;
+	struct ECMD_FIND_ENTITY_QUERY q;
 
 	strcpy(q.name, *args);
 	q.found[0] = ""[0];
@@ -1525,9 +1525,9 @@ int ecmd_SetTransient(int* slot, unsigned char* tag)
 #else
 /* ADDRESS: GOLDTL 0x0040fe00 */
 /* ADDRESS: GOLDDETL 0x0040ec00 */
-int ecmd_SetBlocked(S40fe00** object, char* blocked)
+int ecmd_SetBlocked(ECMD_BLOCKED_FLAG_VIEW** object, char* blocked)
 {
-	S40fe00* p;
+	ECMD_BLOCKED_FLAG_VIEW* p;
 
 	p = *object;
 	if (p == 0) {
@@ -1544,9 +1544,9 @@ int ecmd_SetBlocked(S40fe00** object, char* blocked)
 
 /* ADDRESS: GOLDTL 0x0040fe50 */
 /* ADDRESS: GOLDDETL 0x0040ec50 */
-int ecmd_SetTransient(S40fe50** object, char* value)
+int ecmd_SetTransient(ECMD_TRANSIENT_FLAG_VIEW** object, char* value)
 {
-	S40fe50* obj;
+	ECMD_TRANSIENT_FLAG_VIEW* obj;
 
 	obj = *object;
 	if (obj == 0) {
@@ -2073,9 +2073,9 @@ int SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 
 /* ADDRESS: GOLD 0x0040f6f0 */
 /* ADDRESS: GOLDDE 0x0040f6f0 */
-int SetEmitterRebirthFill(S410600** objectRef, char* flag)
+int SetEmitterRebirthFill(ECMD_EMITTER_REBIRTH_VIEW** objectRef, char* flag)
 {
-	S410600* p;
+	ECMD_EMITTER_REBIRTH_VIEW* p;
 
 	p = *objectRef;
 	if (m_is_valid_ptr(p) == 0) {
@@ -2225,10 +2225,10 @@ int SetEmitterTextureMode(char** objectRef, unsigned char* textureMode)
 /* ADDRESS: GOLDDE 0x0040f7a0 */
 int SetEmitterIsTrigger(int* o, unsigned char* p)
 {
-	H_4106b0* h;
+	ECMD_EMITTER_FLAG7_VIEW* h;
 	int* g;
 
-	h = (H_4106b0*) o[0];
+	h = (ECMD_EMITTER_FLAG7_VIEW*) o[0];
 	if (m_is_valid_ptr(h) == 0) {
 		g = (int*) evt_CurrentScript;
 		evt_ScriptError(g, *(int*) ((char*) g + 0x118), (int) "SetEmitterIsTrigger: invalid handle...");

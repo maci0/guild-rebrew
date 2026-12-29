@@ -49,8 +49,8 @@ int evt_GetScriptMemory(void* s);
 int evt_RunScript(char* script);
 
 #ifndef REBREW_SERVER
-struct script_427b40;
-int evt_ExitFunction(struct script_427b40* s);
+struct EVT_SCRIPT_STATE;
+int evt_ExitFunction(struct EVT_SCRIPT_STATE* s);
 #endif
 
 #endif

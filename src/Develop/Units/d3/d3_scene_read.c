@@ -1468,7 +1468,7 @@ float d3_FreeCameraScaleDiscarded(float a, float b)
 typedef struct {
 	char pad_000[0x1fc];
 	void* kinder;
-} ITEM_448a00;
+} D3_SCENE_ITEM_VIEW;
 typedef unsigned char u8;
 typedef struct STEP_VEC4 {
 	float x;
@@ -1513,10 +1513,10 @@ float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
 void vMatGetAngle(float*, float*);
 
 /* ADDRESS: GOLDTL 0x00448a00 */
-void SaveGroup(void* name, int count, ITEM_448a00** list)
+void SaveGroup(void* name, int count, D3_SCENE_ITEM_VIEW** list)
 {
 	void* cont;
-	ITEM_448a00* p;
+	D3_SCENE_ITEM_VIEW* p;
 	int i;
 	char found;
 	void* kinder;

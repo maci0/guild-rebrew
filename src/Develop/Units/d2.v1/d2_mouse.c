@@ -272,13 +272,13 @@ typedef struct Pair {
 } Pair;
 
 #else
-typedef struct List0474cf0 {
+typedef struct D2_DROPDOWN_ID_LIST {
 	char pad0[0x28];
 	int* ids;
 	int count;
-} List0474cf0;
+} D2_DROPDOWN_ID_LIST;
 
-typedef struct Item0474cf0 {
+typedef struct D2_DROPDOWN_ITEM {
 	int pad0;
 	int x;
 	int y;
@@ -293,21 +293,21 @@ typedef struct Item0474cf0 {
 	char pad130[4];
 	int slot;
 	int font;
-} Item0474cf0;
+} D2_DROPDOWN_ITEM;
 
-typedef struct Pair0474cf0 {
+typedef struct D2_DROPDOWN_PAIR {
 	int count;
-	Item0474cf0* item;
-} Pair0474cf0;
+	D2_DROPDOWN_ITEM* item;
+} D2_DROPDOWN_PAIR;
 
-typedef struct Slot0474cf0 {
+typedef struct D2_DROPDOWN_SLOT {
 	char pad0[0xc];
-	Item0474cf0* item;
+	D2_DROPDOWN_ITEM* item;
 	char pad10[0x2c];
 	int active;
-	List0474cf0* list;
+	D2_DROPDOWN_ID_LIST* list;
 	char pad44[0x2b0];
-} Slot0474cf0;
+} D2_DROPDOWN_SLOT;
 
 #endif
 
@@ -2048,23 +2048,24 @@ void io_SetCurrentInput(int slot)
 /* ADDRESS: GOLDDETL 0x004679f0 */
 void io_SetCurrentInput(int slot)
 {
-	Item0474cf0* it;
-	Item0474cf0* p;
-	List0474cf0* list;
+	D2_DROPDOWN_ITEM* it;
+	D2_DROPDOWN_ITEM* p;
+	D2_DROPDOWN_ID_LIST* list;
 	int i;
-	Pair0474cf0 pair;
+	D2_DROPDOWN_PAIR pair;
 
-	it = (((*(Slot0474cf0**) &d2_GuiElementTable)[slot]).item);
-	if ((*(Item0474cf0**) &tp_d2_SelectedControl) == it) {
+	it = (((*(D2_DROPDOWN_SLOT**) &d2_GuiElementTable)[slot]).item);
+	if ((*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl) == it) {
 		return;
 	}
-	if ((*(Item0474cf0**) &tp_d2_SelectedControl) != 0) {
-		(((*(Slot0474cf0**) &d2_GuiElementTable)[(*(Item0474cf0**) &tp_d2_SelectedControl)->slot]).active) = 0;
+	if ((*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl) != 0) {
+		(((*(D2_DROPDOWN_SLOT**) &d2_GuiElementTable)[(*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl)->slot]).active) =
+			0;
 	}
-	(*(Item0474cf0**) &tp_d2_SelectedControl) = it;
-	(((*(Slot0474cf0**) &d2_GuiElementTable)[it->slot]).active) = 1;
-	p = (*(Item0474cf0**) &tp_d2_SelectedControl);
-	list = (((*(Slot0474cf0**) &d2_GuiElementTable)[p->slot]).list);
+	(*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl) = it;
+	(((*(D2_DROPDOWN_SLOT**) &d2_GuiElementTable)[it->slot]).active) = 1;
+	p = (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl);
+	list = (((*(D2_DROPDOWN_SLOT**) &d2_GuiElementTable)[p->slot]).list);
 	i = 0;
 	while (list != 0 && i < list->count) {
 		if (list->ids[i] == it->slot) {
@@ -2073,21 +2074,21 @@ void io_SetCurrentInput(int slot)
 		i++;
 	}
 	if ((p->flags & 0x40) != 0 && p->x18 == 0 && p->x1c == 0) {
-		pair = ((Pair0474cf0 (*)(void)) CountDisplayCounters)();
+		pair = ((D2_DROPDOWN_PAIR (*)(void)) CountDisplayCounters)();
 		p = pair.item;
 		if (pair.count == 0 && p->x12c == 0) {
 			p->x12c = -1;
-			p = (*(Item0474cf0**) &tp_d2_SelectedControl);
+			p = (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl);
 		}
 	}
 	if ((p->flags & 2) != 0 && p->x18 != 0) {
 		p->x12c = 1;
-		p = (*(Item0474cf0**) &tp_d2_SelectedControl);
+		p = (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl);
 	}
 	if ((p->flags & 1) != 0) {
 		d2_mouse_TailRegistry.d2_EditCursorPosX = ((int (*)(char*, int)) d2_MeasureTextWidth)(p->text, p->font) +
-												  (*(Item0474cf0**) &tp_d2_SelectedControl)->x;
-		d2_mouse_TailRegistry.d2_EditCursorPosY = (*(Item0474cf0**) &tp_d2_SelectedControl)->y;
+												  (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl)->x;
+		d2_mouse_TailRegistry.d2_EditCursorPosY = (*(D2_DROPDOWN_ITEM**) &tp_d2_SelectedControl)->y;
 		if (d2_TextCaretElementId == -1) {
 			d2_TextCaretElementId = d2_CreateElement(
 				(short) d2_mouse_TailRegistry.d2_EditCursorPosX,

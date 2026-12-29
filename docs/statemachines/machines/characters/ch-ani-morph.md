@@ -92,7 +92,7 @@ stateDiagram-v2
 | 21 | Clip playing, next stream pending | finish-ani | `morph_ok` | Morph running toward the pending stream | The clip is ended while a motion waits: the morph to the rest pose starts and the waiting motion is attached when that morph finishes. |  | `d3a_CreateMorph` `d3a_Attach` `d3a_UpdateObject` `d3a_Detach` | `ch_CreateMorph:39` |
 | 22 | Clip playing, next stream pending | finish-ani |  | Pending stream waits for attach | The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check. |  | `d3a_UpdateObject` `d3a_Detach` | `ch_CreateMorph:55` |
 | 23 | any state | walk-start | `attach_ok` | Clip playing | Pending stream and morph are dropped before the walk clip is attached. |  | `d3a_Detach` `d3a_Delete` `d3t_KillAllAnimations` `ch_AttachAni` | `ch_WalkOnPathAttachAni:9` |
-| 24 | any state | walk-start |  | No clip | The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8. |  |  | `ch_WalkOnPathAttachAni:27` |
+| 24 | any state | walk-start |  | No clip | The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8. |  |  | `ch_WalkOnPathAttachAni:29` |
 
 ## Events
 

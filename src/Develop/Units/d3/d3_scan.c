@@ -43,10 +43,10 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx);
 #define RASTERIZE_ROWS d3_RasterizeTriangleSpans
 #define STEP_Z d3_ModelListTables.d3_RasterLeftZStep
 
-typedef struct Cell0455e60 {
+typedef struct D3_RASTER_CELL_VIEW {
 	int kind;
 	char pad4[0x1c - 4];
-} Cell0455e60;
+} D3_RASTER_CELL_VIEW;
 
 typedef struct DiamondCell {
 	int val;
@@ -59,7 +59,7 @@ void d3_RasterizeHeightSpanAndMarkGrid(
 	int kind,
 	int n,
 	unsigned char* heights,
-	Cell0455e60* grid,
+	D3_RASTER_CELL_VIEW* grid,
 	int cx,
 	int cy,
 	int size,
@@ -193,7 +193,7 @@ void d3_RasterizeHeightSpanAndMarkGrid(
 	int kind,
 	int n,
 	unsigned char* heights,
-	Cell0455e60* grid,
+	D3_RASTER_CELL_VIEW* grid,
 	int cx,
 	int cy,
 	int size,

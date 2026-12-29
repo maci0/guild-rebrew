@@ -76,5 +76,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_ResetScene:56 and d3_Close:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.
+- d3_ResetScene:56 and d3_Close:58 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.
 - Because a cache hit in d3_PreloadStockObject does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachStockHelper (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachStockObject for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record).

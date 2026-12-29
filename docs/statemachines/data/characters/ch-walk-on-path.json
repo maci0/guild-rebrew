@@ -279,7 +279,7 @@
         "ch_WalkOnPathAttachAni",
         "ch_DeleteAction"
       ],
-      "src": "ch_WalkOnPathAttachAni:35",
+      "src": "ch_WalkOnPathAttachAni:37",
       "doc": "The walk animation could not be started, so the walk is given up."
     },
     {
@@ -354,7 +354,7 @@
       "calls": [
         "ch_WalkOnPathAttachAni"
       ],
-      "src": "ch_WalkOnPathAttachAni:35",
+      "src": "ch_WalkOnPathAttachAni:37",
       "doc": "A new path was found but the walk animation could not be restarted, so the walk ends."
     },
     {

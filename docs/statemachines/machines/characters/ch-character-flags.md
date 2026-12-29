@@ -152,7 +152,7 @@ stateDiagram-v2
 - Mask 0x0400 is set by cmb_ActConquerField:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.
 - Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:131 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:189 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPathRC:47 clears 0x0008 when that walk starts.
 - Bit 0x0002 is also set and cleared by ch_PlayAni:12,18 and set by ch_ChangeMesh:11, bit 0x0004 by ch_PauseCharacter:14. Those files are outside this slice's candidate list.
-- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:32,101,130, ch_WalkOnPathHandlePath:89,166, ch_WalkOnPathAttachAni:29, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.
+- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:32,101,130, ch_WalkOnPathHandlePath:89,166, ch_WalkOnPathAttachAni:31, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.
 - In ch_ApplyCharacterSeparation the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.

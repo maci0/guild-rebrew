@@ -3,7 +3,7 @@
 
 /* A path over the cells of a scene map: two bytes per cell, column and row. */
 /* SIZE 0xc */
-struct path_421350 {
+struct PF_PATH {
 	int n;
 	int max;
 	unsigned char* cells;

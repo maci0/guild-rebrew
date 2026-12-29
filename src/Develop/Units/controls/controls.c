@@ -65,31 +65,31 @@ typedef struct {
 	int f28;
 	int f2c;
 	int rest[7];
-} T411f90;
+} CTR_MOUSE_SWAP_BUF;
 
 #if defined(REBREW_GOLD)
-typedef struct Pt410F20 {
+typedef struct CTR_CURSOR_POINT {
 	long x;
 	long y;
-} Pt410F20;
+} CTR_CURSOR_POINT;
 
-typedef struct DI_OBJDATA_410F20 {
+typedef struct CTR_DI_DEVICE_OBJECT_DATA {
 	int dwOfs;
 	int dwData;
 	int dwTimeStamp;
 	int dwSequence;
-} DI_OBJDATA_410F20;
+} CTR_DI_DEVICE_OBJECT_DATA;
 
-typedef int(__stdcall* GetDeviceDataFn410F20)(void*, unsigned long, void*, unsigned long*, unsigned long);
+typedef int(__stdcall* CTR_GET_DEVICE_DATA_FN)(void*, unsigned long, void*, unsigned long*, unsigned long);
 
-typedef struct MouseVtbl410F20 {
+typedef struct CTR_DI_MOUSE_VTBL {
 	void* dummy[10];
-	GetDeviceDataFn410F20 GetDeviceData;
-} MouseVtbl410F20;
+	CTR_GET_DEVICE_DATA_FN GetDeviceData;
+} CTR_DI_MOUSE_VTBL;
 
-typedef struct MouseDevice410F20 {
-	MouseVtbl410F20* vtbl;
-} MouseDevice410F20;
+typedef struct CTR_DI_MOUSE_DEVICE {
+	CTR_DI_MOUSE_VTBL* vtbl;
+} CTR_DI_MOUSE_DEVICE;
 
 #else
 typedef struct {
@@ -98,7 +98,7 @@ typedef struct {
 	int dwTimeStamp;
 	int dwSequence;
 	int uAppData;
-} DI_OBJDATA_411FE0;
+} CTR_DI_DEVICE_OBJECT_DATA;
 
 #endif
 
@@ -213,9 +213,9 @@ extern volatile int tb_TimerTicks;
 #define io_ActiveInputMiddlePressed (control_ButtonStore.ctr_MouseTmp[15])
 #define io_ActiveInputWheelUp (control_ButtonStore.ctr_MouseTmp[16])
 #define io_ActiveInputWheelDown (control_ButtonStore.ctr_MouseTmp[17])
-__declspec(dllimport) int __stdcall GetCursorPos(Pt410F20*);
-__declspec(dllimport) int __stdcall ScreenToClient(void*, Pt410F20*);
-__declspec(dllimport) int __stdcall ClientToScreen(void*, Pt410F20*);
+__declspec(dllimport) int __stdcall GetCursorPos(CTR_CURSOR_POINT*);
+__declspec(dllimport) int __stdcall ScreenToClient(void*, CTR_CURSOR_POINT*);
+__declspec(dllimport) int __stdcall ClientToScreen(void*, CTR_CURSOR_POINT*);
 __declspec(dllimport) int __stdcall SetCursorPos(int, int);
 #endif
 
@@ -824,14 +824,16 @@ void ctr_MouseButtonEvent(void)
 /* ADDRESS: GOLDDE 0x00410ed0 */
 void ctr_SwapButtons(void)
 {
-	T411f90 t;
+	CTR_MOUSE_SWAP_BUF t;
 
 	if (ctr_SwapMouseButtons != 0) {
-		t = (*(T411f90*) control_ButtonStore.ctr_MouseTmp);
-		(*(T411f90*) control_ButtonStore.ctr_MouseTmp).f0c = (*(T411f90*) control_ButtonStore.ctr_MouseTmp).f20;
-		(*(T411f90*) control_ButtonStore.ctr_MouseTmp).f18 = (*(T411f90*) control_ButtonStore.ctr_MouseTmp).f2c;
-		(*(T411f90*) control_ButtonStore.ctr_MouseTmp).f2c = t.f18;
-		(*(T411f90*) control_ButtonStore.ctr_MouseTmp).f20 = t.f0c;
+		t = (*(CTR_MOUSE_SWAP_BUF*) control_ButtonStore.ctr_MouseTmp);
+		(*(CTR_MOUSE_SWAP_BUF*) control_ButtonStore.ctr_MouseTmp).f0c =
+			(*(CTR_MOUSE_SWAP_BUF*) control_ButtonStore.ctr_MouseTmp).f20;
+		(*(CTR_MOUSE_SWAP_BUF*) control_ButtonStore.ctr_MouseTmp).f18 =
+			(*(CTR_MOUSE_SWAP_BUF*) control_ButtonStore.ctr_MouseTmp).f2c;
+		(*(CTR_MOUSE_SWAP_BUF*) control_ButtonStore.ctr_MouseTmp).f2c = t.f18;
+		(*(CTR_MOUSE_SWAP_BUF*) control_ButtonStore.ctr_MouseTmp).f20 = t.f0c;
 	}
 }
 
@@ -841,7 +843,7 @@ void ctr_SwapButtons(void)
 void ctr_GetMouse(void)
 {
 	DWORD count;
-	DI_OBJDATA_410F20 ev;
+	CTR_DI_DEVICE_OBJECT_DATA ev;
 	int v;
 
 	count = 1;
@@ -955,7 +957,7 @@ void ctr_GetMouse(void)
 		CursorY2 = (short) io_MouseBottomBound;
 	}
 	if (io_MouseAcquireFlags & 4) {
-		Pt410F20 pt;
+		CTR_CURSOR_POINT pt;
 
 		GetCursorPos(&pt);
 		ScreenToClient((void*) io_InputHwnd, &pt);
@@ -981,7 +983,7 @@ void ctr_GetMouse(void)
 void ctr_GetMouse(void)
 {
 	DWORD count;
-	DI_OBJDATA_411FE0 ev;
+	CTR_DI_DEVICE_OBJECT_DATA ev;
 	int v;
 
 	count = 1;
@@ -1003,7 +1005,7 @@ void ctr_GetMouse(void)
 		control_ButtonStore.ctr_MouseTmp[17] = 0;
 		if (io_MouseTable.io_MouseDevice->vtbl->GetDeviceData(
 				io_MouseTable.io_MouseDevice,
-				sizeof(DI_OBJDATA_411FE0),
+				sizeof(CTR_DI_DEVICE_OBJECT_DATA),
 				(LPDIDEVICEOBJECTDATA) &ev,
 				&count,
 				0

@@ -2548,7 +2548,7 @@ instruction, and edition differences.
 - Mask 0x0400 is set by cmb_ActConquerField:19 on the character of the entity that conquered a flag; the reconstructed C contains no reader, so its effect is unknown.
 - Other writers outside this slice's candidate list: d2_DispatchDebugHotkey:131 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel:189 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPathRC:47 clears 0x0008 when that walk starts.
 - Bit 0x0002 is also set and cleared by ch_PlayAni:12,18 and set by ch_ChangeMesh:11, bit 0x0004 by ch_PauseCharacter:14. Those files are outside this slice's candidate list.
-- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:32,101,130, ch_WalkOnPathHandlePath:89,166, ch_WalkOnPathAttachAni:29, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.
+- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath:32,101,130, ch_WalkOnPathHandlePath:89,166, ch_WalkOnPathAttachAni:31, ch_WalkOnPathInit:48,115, ch_WalkOnPathRC:122,164,175,256.
 - In ch_ApplyCharacterSeparation the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.
@@ -3371,7 +3371,7 @@ instruction, and edition differences.
 
 ### [3D engine initialized flag](machines/engine3d/d3-engine-init.md)
 
-- d3_Close (GOLDTL, d3_Close:1-72) was read in full; d3_ShutdownNoop and d3_ShutdownFinalNoop do nothing.
+- d3_Close (GOLDTL, d3_Close:1-73) was read in full; d3_ShutdownNoop and d3_ShutdownFinalNoop do nothing.
 - GOLD reads the flag under the name d3_GoldInitialized (GOLD.d3_Close:8).
 - GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is d3_Init. main_OpenGfxEngine calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_temp_init when it returns nonzero, as GOLDTL main_OpenGfxEngine does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Close (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (ResetObject twice, d3sky_Init, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareStatus with the byte at 0x0063345c, which holds the result of d3d_Use3DHardware when a Direct3D device was chosen and 0 otherwise (d3_Init:84-89,191).
 
@@ -3479,7 +3479,7 @@ instruction, and edition differences.
 
 ### [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md)
 
-- d3_ResetScene:56 and d3_Close:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.
+- d3_ResetScene:56 and d3_Close:58 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.
 - Because a cache hit in d3_PreloadStockObject does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachStockHelper (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachStockObject for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record).
 
 ### [Camera and view](machines/engine3d/map-engine3d-camera.md)
@@ -6365,7 +6365,7 @@ instruction, and edition differences.
 
 ### [Beweise sichten (review evidence) dialog](machines/ui/ui-d2-beweise-sichten-dialog.md)
 
-- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:102-184) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:121), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:182).
+- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:102-185) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:121), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:183).
 - The details dialog sets d2_DialogCloseRequested to 3 when a trial starts, which also ends this loop on the next frame loop call.
 - GOLD body of the Alt variant: 0x005ce2f0.
 

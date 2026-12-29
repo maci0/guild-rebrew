@@ -400,7 +400,7 @@
       "from": "*",
       "to": "idle",
       "event": "walk-start",
-      "src": "ch_WalkOnPathAttachAni:27",
+      "src": "ch_WalkOnPathAttachAni:29",
       "doc": "The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8."
     }
   ],

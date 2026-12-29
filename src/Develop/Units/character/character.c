@@ -160,15 +160,15 @@ typedef struct {
 	unsigned char b5 : 1;
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
-} Bits8_4027b0;
+} CH_FADE_KEY_BITS;
 /* SIZE 0x1 */
 
 typedef struct {
 	unsigned char id;
 	unsigned char b;
-	Bits8_4027b0 f;
+	CH_FADE_KEY_BITS f;
 	unsigned char d;
-} Key4_4027b0;
+} CH_FADE_COLOR_KEY;
 /* SIZE 0x4 */
 
 typedef struct {
@@ -176,10 +176,10 @@ typedef struct {
 	char fade_in;
 	char pad5[3];
 	int start;
-} Fade_4027b0;
+} CH_FADE_ENTRY;
 /* SIZE 0xc */
 
-void d3_ChangeObjectTransparency(char* node, char* m, Key4_4027b0 k);
+void d3_ChangeObjectTransparency(char* node, char* m, CH_FADE_COLOR_KEY k);
 void ch_SetVisible(char* obj, int shown);
 
 /* Steps every running fade: writes the alpha key and ends the fade at 0 or 255. */
@@ -191,14 +191,14 @@ void ch_HandleFades(void)
 	char* obj;
 	float t;
 	float a;
-	Key4_4027b0 k;
+	CH_FADE_COLOR_KEY k;
 	int i;
 
 	for (i = 0; i < 16; i++) {
-		obj = ((Fade_4027b0*) ch_Storage.ch_FadeInfo)[i].obj;
+		obj = ((CH_FADE_ENTRY*) ch_Storage.ch_FadeInfo)[i].obj;
 		if (obj != 0) {
-			t = ((float) ch_Timer - ((Fade_4027b0*) ch_Storage.ch_FadeInfo)[i].start) * 0.02f;
-			if (!((Fade_4027b0*) ch_Storage.ch_FadeInfo)[i].fade_in) {
+			t = ((float) ch_Timer - ((CH_FADE_ENTRY*) ch_Storage.ch_FadeInfo)[i].start) * 0.02f;
+			if (!((CH_FADE_ENTRY*) ch_Storage.ch_FadeInfo)[i].fade_in) {
 				t = 1.0f - t;
 			}
 			if (!(t > 0.0f)) {
@@ -238,7 +238,7 @@ void ch_HandleFades(void)
 				else if (a == 255.0f) {
 					ch_SetVisible(obj, 1);
 				}
-				((Fade_4027b0*) ch_Storage.ch_FadeInfo)[i].obj = 0;
+				((CH_FADE_ENTRY*) ch_Storage.ch_FadeInfo)[i].obj = 0;
 			}
 		}
 	}
@@ -251,7 +251,7 @@ typedef struct {
 	char* e;
 	char b;
 	int c;
-} E402950;
+} CH_START_FADE_ENTRY;
 
 /* SIZE 0x4 */
 typedef struct {
@@ -260,36 +260,36 @@ typedef struct {
 	unsigned char f0 : 1;
 	unsigned char f1 : 7;
 	unsigned char x;
-} V402950;
+} CH_FADE_TRANSPARENCY;
 
 void ch_SetVisible(char* e, int on);
 
 void ch_StartFade(char* e, char b)
 {
 	int i;
-	V402950 v;
+	CH_FADE_TRANSPARENCY v;
 	char* o;
 
 	for (i = 0; i < 16; i++) {
-		if (((E402950*) ch_Storage.ch_FadeInfo)[i].e == 0) {
+		if (((CH_START_FADE_ENTRY*) ch_Storage.ch_FadeInfo)[i].e == 0) {
 			break;
 		}
 	}
 	if (i >= 16) {
 		return;
 	}
-	((E402950*) ch_Storage.ch_FadeInfo)[i].e = e;
-	((E402950*) ch_Storage.ch_FadeInfo)[i].b = b;
-	((E402950*) ch_Storage.ch_FadeInfo)[i].c = ch_Timer - 1;
+	((CH_START_FADE_ENTRY*) ch_Storage.ch_FadeInfo)[i].e = e;
+	((CH_START_FADE_ENTRY*) ch_Storage.ch_FadeInfo)[i].b = b;
+	((CH_START_FADE_ENTRY*) ch_Storage.ch_FadeInfo)[i].c = ch_Timer - 1;
 	ch_SetVisible(e, 1);
 	*(int*) &v = 0;
 	v.r = 0xff;
 	v.f0 = 0;
 	o = *(char**) (e + 0x34);
-	d3_ChangeObjectTransparency(o, (char*) *(int*) (o + 0x1cc), *(Key4_4027b0*) &v);
+	d3_ChangeObjectTransparency(o, (char*) *(int*) (o + 0x1cc), *(CH_FADE_COLOR_KEY*) &v);
 	if (*(char***) (e + 0x124) != 0) {
 		o = **(char***) (e + 0x124);
-		d3_ChangeObjectTransparency(o, (char*) *(int*) (o + 0x1cc), *(Key4_4027b0*) &v);
+		d3_ChangeObjectTransparency(o, (char*) *(int*) (o + 0x1cc), *(CH_FADE_COLOR_KEY*) &v);
 	}
 	*(short*) (e + 0x8c) |= 0x40;
 }
@@ -1444,7 +1444,7 @@ int ch_MoveCharacter2Universe(char* obj, void* universe)
 /* --- ch_AttachTransport.c --- */
 #if defined(REBREW_GOLD)
 /* SIZE 0x214 */
-struct node_403ce0 {
+struct CH_TRANSPORT_NODE {
 	char pad0[0x211];
 	unsigned char pad211_0 : 1;
 	unsigned char shown : 1;
@@ -1458,7 +1458,7 @@ struct node_403ce0 {
 };
 #else
 /* SIZE 0x218 */
-struct node_403ce0 {
+struct CH_TRANSPORT_NODE {
 	char pad0[0x214];
 	unsigned char pad214 : 7;
 	unsigned char shown : 1;
@@ -1471,8 +1471,8 @@ struct node_403ce0 {
 #endif
 
 /* SIZE 0x18 */
-struct link_403ce0 {
-	struct node_403ce0* node;
+struct CH_TRANSPORT_LINK {
+	struct CH_TRANSPORT_NODE* node;
 	char pad[0x10];
 	int next;
 };
@@ -1486,12 +1486,12 @@ typedef struct D3_OBJECT D3_OBJECT;
 /* ADDRESS: GOLDDE 0x004034e0 */
 void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 {
-	struct node_403ce0* node = (struct node_403ce0*) node_arg;
-	struct link_403ce0* link;
+	struct CH_TRANSPORT_NODE* node = (struct CH_TRANSPORT_NODE*) node_arg;
+	struct CH_TRANSPORT_LINK* link;
 	char* n;
 	float pos[4];
 
-	link = (struct link_403ce0*) m_alloc(0x18, "ch:ch_AttachTransport");
+	link = (struct CH_TRANSPORT_LINK*) m_alloc(0x18, "ch:ch_AttachTransport");
 	n = *(char**) (obj + 0x34);
 	pos[0] =
 		(*(float*) (n + 0x19c) + *(float*) (n + 0x18c)) * 0.0f - *(float*) (n + 0x1ac) * 70.0f + *(float*) (n + 0x1bc);
@@ -1505,7 +1505,7 @@ void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 	node->attached = 1;
 	node->detached = 0;
 	node->shown = 0;
-	*(struct link_403ce0**) (obj + 0x124) = link;
+	*(struct CH_TRANSPORT_LINK**) (obj + 0x124) = link;
 	link->next = 0;
 	link->node = node;
 	return link;
@@ -1626,7 +1626,7 @@ cache_position:
 /* --- ch_AttachMotion.c --- */
 
 /* SIZE 0x4c */
-struct kind_404150 {
+struct CH_MOTION_KIND_ENTRY {
 	char pad[5];
 	char name[0x47];
 };
@@ -1648,10 +1648,10 @@ char* ch_AttachMotion(char* obj, int kind)
 		path,
 		"character/%s/%s_%s.baf",
 		obj + 0x130,
-		((struct kind_404150*) ch_Storage.ch_Functions)[kind].name,
+		((struct CH_MOTION_KIND_ENTRY*) ch_Storage.ch_Functions)[kind].name,
 		obj + 0x130
 	);
-	sprintf(ani, "%s_%s", ((struct kind_404150*) ch_Storage.ch_Functions)[kind].name, obj + 0x130);
+	sprintf(ani, "%s_%s", ((struct CH_MOTION_KIND_ENTRY*) ch_Storage.ch_Functions)[kind].name, obj + 0x130);
 	vfs_ConvertSlashes(ani);
 	if (path[0] != 0) {
 		memset(&opt, 0, sizeof(opt));
@@ -3249,7 +3249,7 @@ char* ch_PlayAnimationSpeed(int actor, char* s, int param, float speed)
 /* Inferred version selector; original animation-block offsets differ. */
 
 /* SIZE 0x76 */
-struct anim_406410 {
+struct CH_SIT_ANIM_STATE {
 	char pad0[0x6c];
 	char started;
 	unsigned char pad6d0 : 4;
@@ -3266,7 +3266,7 @@ void d3_SetAnimFrame(int object, char* animState, int index);
 void ch_SittingDown(char* ev)
 {
 	char* obj;
-	struct anim_406410* a;
+	struct CH_SIT_ANIM_STATE* a;
 	int saved;
 
 	obj = *(char**) (ev + 0x14);
@@ -3274,21 +3274,21 @@ void ch_SittingDown(char* ev)
 		if (ev[0xf0] != 0 && *(int*) (*(char**) (*(char**) (obj + 0x34) + 0x1cc) + ANIMATION_BLOCK_OFFSET) == 0) {
 			*(short*) (obj + 0x8c) |= 2;
 			if (ev[0x18c] & 1) {
-				a = (struct anim_406410*) ch_AttachAni(*(char**) (ev + 0x14), ev + 0xf0, 1);
-				*(struct anim_406410**) (obj + 0x70) = a;
-				*(struct anim_406410**) (obj + 0x74) = a;
-				((void (*)(int h, struct anim_406410* a, int n)) d3_SetAnimFrame)(*(int*) (obj + 0x34), a, -1);
+				a = (struct CH_SIT_ANIM_STATE*) ch_AttachAni(*(char**) (ev + 0x14), ev + 0xf0, 1);
+				*(struct CH_SIT_ANIM_STATE**) (obj + 0x70) = a;
+				*(struct CH_SIT_ANIM_STATE**) (obj + 0x74) = a;
+				((void (*)(int h, struct CH_SIT_ANIM_STATE* a, int n)) d3_SetAnimFrame)(*(int*) (obj + 0x34), a, -1);
 			}
 			else {
-				a = (struct anim_406410*) ch_AttachAni(*(char**) (ev + 0x14), ev + 0xf0, 1);
-				*(struct anim_406410**) (obj + 0x70) = a;
-				*(struct anim_406410**) (obj + 0x74) = a;
+				a = (struct CH_SIT_ANIM_STATE*) ch_AttachAni(*(char**) (ev + 0x14), ev + 0xf0, 1);
+				*(struct CH_SIT_ANIM_STATE**) (obj + 0x70) = a;
+				*(struct CH_SIT_ANIM_STATE**) (obj + 0x74) = a;
 			}
 		}
-		if (*(struct anim_406410**) (obj + 0x70) != 0) {
-			(*(struct anim_406410**) (obj + 0x70))->started = 1;
-			(*(struct anim_406410**) (obj + 0x70))->flags &= ~3;
-			(*(struct anim_406410**) (obj + 0x70))->looping = 1;
+		if (*(struct CH_SIT_ANIM_STATE**) (obj + 0x70) != 0) {
+			(*(struct CH_SIT_ANIM_STATE**) (obj + 0x70))->started = 1;
+			(*(struct CH_SIT_ANIM_STATE**) (obj + 0x70))->flags &= ~3;
+			(*(struct CH_SIT_ANIM_STATE**) (obj + 0x70))->looping = 1;
 		}
 	}
 	else if (ch_UpdateAni(ev) == -1) {
@@ -3429,7 +3429,7 @@ int ch_GetUp(char* p, char* s)
 /* --- ch_UsingGate.c --- */
 
 /* SIZE 0x3dc */
-struct room_4066d0 {
+struct CH_GATE_ROOM_VIEW {
 	char* map;
 	char pad[0x3d8];
 };
@@ -3442,7 +3442,7 @@ void d3r_World(char*, char*, float*);
 char* d3_FindObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 #else
 #define GATE_SCENE_MAP(room)                                                                                           \
-	(((struct room_4066d0*) ((char*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0)))[room].map)
+	(((struct CH_GATE_ROOM_VIEW*) ((char*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0)))[room].map)
 #endif
 
 /* Steps a change-room event: puts the character's exit object into the new
@@ -3812,13 +3812,13 @@ void ch_LookAt(char* ev)
 }
 
 /* --- ch_ChangeMesh.c --- */
-typedef struct OWNER_406e70 OWNER_406e70;
-struct OWNER_406e70 {
+typedef struct CH_MESH_OWNER_VIEW CH_MESH_OWNER_VIEW;
+struct CH_MESH_OWNER_VIEW {
 	unsigned char pad_000[0x6c];
 	unsigned char f6c;
 	unsigned char f6d;
 	unsigned char pad_06e[2];
-	OWNER_406e70* f70;
+	CH_MESH_OWNER_VIEW* f70;
 	unsigned char pad_074[0x18];
 	unsigned char f8c;
 };
@@ -3829,17 +3829,17 @@ struct OWNER_406e70 {
 /* ADDRESS: GOLDDE 0x004062d0 */
 void ch_ChangeMesh(char* task)
 {
-	OWNER_406e70* owner;
-	OWNER_406e70* ani;
+	CH_MESH_OWNER_VIEW* owner;
+	CH_MESH_OWNER_VIEW* ani;
 
-	owner = *(OWNER_406e70**) (task + 0x14);
+	owner = *(CH_MESH_OWNER_VIEW**) (task + 0x14);
 	if (*(int*) (task + 0xc) == 0) {
-		ani = (OWNER_406e70*) ch_AttachAni((char*) owner, task + 0xf0, 1);
+		ani = (CH_MESH_OWNER_VIEW*) ch_AttachAni((char*) owner, task + 0xf0, 1);
 		owner->f70 = ani;
 		if (ani != 0) {
 			*(unsigned short*) ((char*) owner + 0x8c) |= 2;
 			ani->f6c = 1;
-			owner->f70->f70 = (OWNER_406e70*) ((unsigned int) owner->f70->f70 & 0xfffffffc);
+			owner->f70->f70 = (CH_MESH_OWNER_VIEW*) ((unsigned int) owner->f70->f70 & 0xfffffffc);
 			owner->f70->f6d |= 0x10;
 			return;
 		}
@@ -4240,7 +4240,7 @@ void ch_Null(struct CH_ACTION* task)
 
 typedef struct {
 	float v[4];
-} VEC4_4079f0;
+} TURN_VEC4;
 
 typedef struct {
 	float v[3];
@@ -4277,7 +4277,7 @@ void ch_Drehen(char* task)
 	if (*(int*) (task + 0xc) == 0) {
 		angle = (float) *(int*) (task + 0x30) * 0.017453292f;
 		if (*(int*) (task + 0x34) != 0) {
-			VEC4_4079f0 dir;
+			TURN_VEC4 dir;
 
 			d3r_WorldNormal(*(char**) (owner + 0x34), d3_UnitAxisVectors, dir.v);
 			angle = -vGetYAngleBetweenOneWay(d3_UnitAxisVectors, dir.v) - angle;
@@ -5665,7 +5665,7 @@ void ch_WalkOnPathSound(char* obj, int surface)
 /* --- ch_WalkOnPathAttachAni.c --- */
 
 /* SIZE 0x75 */
-struct anim_409ae0 {
+struct CH_WALK_ANIM_STATE {
 	char pad0[0x5c];
 	float speed;
 	char pad60[0xd];
@@ -5706,12 +5706,14 @@ int ch_WalkOnPathAttachAni(char* ev, char* step)
 		ch_InflateCharacter(obj);
 	}
 	if (*(int*) (obj + 0x124) != 0) {
-		*(struct anim_409ae0**) (obj + 0x70) = (struct anim_409ae0*) ch_AttachAni(obj, "bewegung/karren_ziehen", 1);
+		*(struct CH_WALK_ANIM_STATE**) (obj + 0x70) =
+			(struct CH_WALK_ANIM_STATE*) ch_AttachAni(obj, "bewegung/karren_ziehen", 1);
 	}
 	else {
-		*(struct anim_409ae0**) (obj + 0x70) = (struct anim_409ae0*) ch_AttachAni(obj, "bewegung/gehen", 1);
+		*(struct CH_WALK_ANIM_STATE**) (obj + 0x70) =
+			(struct CH_WALK_ANIM_STATE*) ch_AttachAni(obj, "bewegung/gehen", 1);
 	}
-	if (*(struct anim_409ae0**) (obj + 0x70) == 0) {
+	if (*(struct CH_WALK_ANIM_STATE**) (obj + 0x70) == 0) {
 		if (ch_SceneDebugSwitch != 0) {
 			(*(char**) (ev + 0x14))[0x8c] |= 8;
 		}
@@ -5722,26 +5724,27 @@ int ch_WalkOnPathAttachAni(char* ev, char* step)
 		ch_DeleteAction(ev);
 		return 0;
 	}
-	(*(struct anim_409ae0**) (obj + 0x70))->looping = 0;
-	(*(struct anim_409ae0**) (obj + 0x70))->flags = (*(struct anim_409ae0**) (obj + 0x70))->flags & ~2 | 1;
+	(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->looping = 0;
+	(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->flags =
+		(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->flags & ~2 | 1;
 	if (*(int*) (obj + 4) & 8) {
-		(*(struct anim_409ae0**) (obj + 0x70))->speed = 30.0f;
+		(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->speed = 30.0f;
 	}
 	else if (*(int*) (obj + 4) & 0x10) {
-		(*(struct anim_409ae0**) (obj + 0x70))->speed = 60.0f;
+		(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->speed = 60.0f;
 	}
 	else {
-		(*(struct anim_409ae0**) (obj + 0x70))->speed = 15.0f;
+		(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->speed = 15.0f;
 	}
 	scale = 50.0f / ((D3SM_MAP_RECORD*) step)->step_x;
 	if (2.0f < scale) {
 		scale = 2.0f;
 	}
-	(*(struct anim_409ae0**) (obj + 0x70))->speed *= scale;
-	(*(struct anim_409ae0**) (obj + 0x70))->walk = 1;
-	(*(struct anim_409ae0**) (obj + 0x70))->stop = 0;
-	(*(struct anim_409ae0**) (obj + 0x70))->turn = 1;
-	(*(struct anim_409ae0**) (obj + 0x70))->paused = 0;
+	(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->speed *= scale;
+	(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->walk = 1;
+	(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->stop = 0;
+	(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->turn = 1;
+	(*(struct CH_WALK_ANIM_STATE**) (obj + 0x70))->paused = 0;
 	*(int*) (ev + 0x104) = 1;
 	return 1;
 }
@@ -6958,20 +6961,20 @@ void ch_Fade(Fade* f)
 		d3_ChangeObjectTransparency(
 			*(char**) (e + 0x34),
 			(char*) *(int*) (*(char**) (e + 0x34) + 0x1cc),
-			*(Key4_4027b0*) &col
+			*(CH_FADE_COLOR_KEY*) &col
 		);
 		if (*(char***) (e + 0x124) != 0) {
 			d3_ChangeObjectTransparency(
 				**(char***) (e + 0x124),
 				(char*) *(int*) (**(char***) (e + 0x124) + 0x1cc),
-				*(Key4_4027b0*) &col
+				*(CH_FADE_COLOR_KEY*) &col
 			);
 		}
 		if (*(char**) (e + 0x22c) != 0) {
 			d3_ChangeObjectTransparency(
 				*(char**) (e + 0x22c),
 				(char*) *(int*) (*(char**) (e + 0x22c) + 0x1cc),
-				*(Key4_4027b0*) &col
+				*(CH_FADE_COLOR_KEY*) &col
 			);
 		}
 		f->start = (ch_Timer - 1);
@@ -6999,20 +7002,20 @@ void ch_Fade(Fade* f)
 		d3_ChangeObjectTransparency(
 			*(char**) (e + 0x34),
 			(char*) *(int*) (*(char**) (e + 0x34) + 0x1cc),
-			*(Key4_4027b0*) &col
+			*(CH_FADE_COLOR_KEY*) &col
 		);
 		if (*(char***) (e + 0x124) != 0) {
 			d3_ChangeObjectTransparency(
 				**(char***) (e + 0x124),
 				(char*) *(int*) (**(char***) (e + 0x124) + 0x1cc),
-				*(Key4_4027b0*) &col
+				*(CH_FADE_COLOR_KEY*) &col
 			);
 		}
 		if (*(char**) (e + 0x22c) != 0) {
 			d3_ChangeObjectTransparency(
 				*(char**) (e + 0x22c),
 				(char*) *(int*) (*(char**) (e + 0x22c) + 0x1cc),
-				*(Key4_4027b0*) &col
+				*(CH_FADE_COLOR_KEY*) &col
 			);
 		}
 	}
@@ -7023,20 +7026,20 @@ void ch_Fade(Fade* f)
 		d3_ChangeObjectTransparency(
 			*(char**) (e + 0x34),
 			(char*) *(int*) (*(char**) (e + 0x34) + 0x1cc),
-			*(Key4_4027b0*) &col
+			*(CH_FADE_COLOR_KEY*) &col
 		);
 		if (*(char***) (e + 0x124) != 0) {
 			d3_ChangeObjectTransparency(
 				**(char***) (e + 0x124),
 				(char*) *(int*) (**(char***) (e + 0x124) + 0x1cc),
-				*(Key4_4027b0*) &col
+				*(CH_FADE_COLOR_KEY*) &col
 			);
 		}
 		if (*(char**) (e + 0x22c) != 0) {
 			d3_ChangeObjectTransparency(
 				*(char**) (e + 0x22c),
 				(char*) *(int*) (*(char**) (e + 0x22c) + 0x1cc),
-				*(Key4_4027b0*) &col
+				*(CH_FADE_COLOR_KEY*) &col
 			);
 		}
 		if (alpha == 0.0f) {
@@ -7340,7 +7343,7 @@ typedef struct {
 	char pad2[0xa];
 	char* owner;
 	char pad3[0x17c];
-} T40c300;
+} CH_CALLBACK_SLOT;
 
 /* ADDRESS: GOLDDETL 0x0040b200 */
 /* ADDRESS: GOLDDE 0x0040b4d0 */
@@ -7349,10 +7352,11 @@ void ch_KillCallbacks(int key)
 	int i;
 
 	for (i = 0; i < 2000; i++) {
-		if (((T40c300*) ch_ActionQueue)[i].on != 0 && ((T40c300*) ch_ActionQueue)[i].a != 0 &&
-			((T40c300*) ch_ActionQueue)[i].owner != 0 && *(int*) (((T40c300*) ch_ActionQueue)[i].owner + 0x88) == key &&
-			((T40c300*) ch_ActionQueue)[i].b != 0) {
-			((T40c300*) ch_ActionQueue)[i].b = 0;
+		if (((CH_CALLBACK_SLOT*) ch_ActionQueue)[i].on != 0 && ((CH_CALLBACK_SLOT*) ch_ActionQueue)[i].a != 0 &&
+			((CH_CALLBACK_SLOT*) ch_ActionQueue)[i].owner != 0 &&
+			*(int*) (((CH_CALLBACK_SLOT*) ch_ActionQueue)[i].owner + 0x88) == key &&
+			((CH_CALLBACK_SLOT*) ch_ActionQueue)[i].b != 0) {
+			((CH_CALLBACK_SLOT*) ch_ActionQueue)[i].b = 0;
 		}
 	}
 }

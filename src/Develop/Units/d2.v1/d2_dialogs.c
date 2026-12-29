@@ -446,14 +446,14 @@ typedef struct {
 	int out2;
 	int ids[32];
 	char tail[0x180];
-} Rec_5c9850;
+} D2_BUILDING_LIST_STATE;
 
 int d2_GetFormWindow(int, int);
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 /* ADDRESS: GOLDTL 0x005c9850 */
 void d2_ShowGebaeudeList(void)
 {
-	Rec_5c9850 rec;
+	D2_BUILDING_LIST_STATE rec;
 	char* table;
 	int obj;
 	int n;
@@ -3278,9 +3278,9 @@ typedef struct {
 	/* Both functions read their arguments through views of their own. */
 	int (*create)();
 	int (*present)();
-} TabRec_5ccca0;
+} D2_SELECTION_TAB_ENTRY;
 
-extern TabRec_5ccca0 d2_SelectionDialogTabs[8];
+extern D2_SELECTION_TAB_ENTRY d2_SelectionDialogTabs[8];
 
 /* ADDRESS: GOLD 0x005c0a00 */
 /* ADDRESS: GOLDTL 0x005ccbe0 */
@@ -3341,7 +3341,7 @@ typedef struct {
 	int key1;
 	int key2;
 	char pad0c[0x2c];
-} SelRow_5ccca0;
+} D2_SELECTION_ROW;
 
 int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int windowId);
 #if defined(REBREW_GOLD)
@@ -3356,7 +3356,7 @@ int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, int text, int
 /* ADDRESS: GOLDDE 0x005c0970 */
 int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 {
-	SelRow_5ccca0 rows[16];
+	D2_SELECTION_ROW rows[16];
 	void* cur;
 	int h;
 	int i;
@@ -3651,7 +3651,7 @@ int d2_LayoutScrolledItemDialog(int, int, int, unsigned int, D2_SUBFORM_ITEM*);
 /* ADDRESS: GOLDDETL 0x00656400 */
 /* ADDRESS: GOLD 0x0062d148 */
 /* ADDRESS: GOLDDE 0x0062d148 */
-TabRec_5ccca0 d2_SelectionDialogTabs[8] = {
+D2_SELECTION_TAB_ENTRY d2_SelectionDialogTabs[8] = {
 	{0, 0, -1, d2_CollectDynastyCandidates, d2_LayoutDynastyCandidateList},
 	{1, 0, -1, d2_CollectHighFavorEntities, d2_LayoutFavorCandidateList},
 #if defined(REBREW_GOLD)
@@ -12520,7 +12520,7 @@ typedef struct DLG_84_Row {
 } DLG_84_Row;
 
 /* SIZE 0x3cc */
-struct s_1015f4c {
+struct D2_DIALOG_WIN_EXTENT {
 	int x;
 	int y;
 	char pad[0x3c4];
@@ -12591,7 +12591,9 @@ int d2_RunBeweiseSichtenDialog(char* e, char* targetEntity)
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, (int*) &rows[i], 1);
 			d2_CreateRightAlignedText(
 				(int) text,
-				((struct s_1015f4c*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows + 0xc)))[d2_CurrentWindowId].x -
+				((struct D2_DIALOG_WIN_EXTENT*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows +
+															   0xc)))[d2_CurrentWindowId]
+						.x -
 					0xf,
 				i * 0x69 + 10 + 0x2d,
 				0xc8,
@@ -12764,7 +12766,7 @@ typedef struct DLG_86_Row {
 } DLG_86_Row;
 
 /* SIZE 0x3cc */
-struct s_1015f4c_alt {
+struct D2_DIALOG_WIN_EXTENT_ALT {
 	int x;
 	int y;
 	char pad[0x3c4];
@@ -12929,7 +12931,8 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, (int*) &rows[i], 1);
 			d2_CreateRightAlignedText(
 				(int) text,
-				(((struct s_1015f4c_alt*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows + 0xc)))[d2_CurrentWindowId]
+				(((struct D2_DIALOG_WIN_EXTENT_ALT*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows +
+																	0xc)))[d2_CurrentWindowId]
 					 .x) -
 					0xf,
 				i * 0x69 + 10 + 0x2d,

@@ -1932,19 +1932,19 @@ typedef struct {
 	int f268;
 	char pad26c[0x35];
 	unsigned char f2a1;
-} Mesh4385e0;
+} D3_RENDER_MESH_VIEW;
 typedef struct {
 	char pad0[0x280];
 	char f280[0x90];
 	int f310;
 	int f314;
-	Mesh4385e0* mesh;
+	D3_RENDER_MESH_VIEW* mesh;
 	int* f31c;
 	int pad320;
 	int f324;
 	char pad328[0x174];
 	int f49c;
-} Obj4385e0;
+} D3_RENDER_OBJECT_VIEW;
 typedef struct {
 	int f00;
 	int f04;
@@ -1957,7 +1957,7 @@ typedef struct {
 	int f20;
 	int f24;
 	int f28;
-} Particle4385e0;
+} D3_RENDER_PARTICLE_VIEW;
 /* forward decl removed: d3_GetObjectMesh defined above */
 void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
@@ -1965,18 +1965,18 @@ void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 /* ADDRESS: GOLDDETL 0x00431830 */
 unsigned char d3_RenderRootSceneObjects(int scene_object)
 {
-	Obj4385e0* render_object;
-	Mesh4385e0* m;
+	D3_RENDER_OBJECT_VIEW* render_object;
+	D3_RENDER_MESH_VIEW* m;
 	int drawable_mesh;
 	int alpha_chain_anchor;
 	int slotIndex;
 	float light_radius;
 	float light_scale;
 	int* rec;
-	Particle4385e0* p;
+	D3_RENDER_PARTICLE_VIEW* p;
 	unsigned char flag;
 
-	render_object = *(Obj4385e0**) (scene_object + 0x1cc);
+	render_object = *(D3_RENDER_OBJECT_VIEW**) (scene_object + 0x1cc);
 	if (render_object->mesh == 0 || render_object->mesh->f264 == 0 || *(int*) (scene_object + 0x1ec) == 0) {
 		goto tail;
 	}
@@ -4334,10 +4334,10 @@ void d3_Close(void)
 typedef struct {
 	int used;
 	char pad4[0x3d8];
-} Slot_439490;
+} D3_CLOSE_UNIVERSE_SLOT;
 /* SIZE 0x3dc */
 
-typedef void (*node_fn_439490)(char* node);
+typedef void (*D3_NODE_VISITOR_FN)(char* node);
 
 void d3_SelectUniverse(int a, int b);
 void d3ps_Delete(char* p);
@@ -4363,7 +4363,8 @@ void d3_Close(void)
 	d3_Initialized = 0;
 	for (i = 0; i < 64; i++) {
 		if (i != saved &&
-			((Slot_439490*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80)))[i].used != 0) {
+			((D3_CLOSE_UNIVERSE_SLOT*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes + 0x80)))[i]
+					.used != 0) {
 			d3_SelectUniverse(i, 1);
 			while ((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)) !=
 				   d3_RootData.d3_SceneRootSentinel) {
@@ -4408,8 +4409,8 @@ void d3_Close(void)
 		*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 	}
 	while ((*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)) != D3_MODEL_LIST_SENTINEL) {
-		(*(node_fn_439490*) ((*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)) +
-							 0x1ec))((*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)));
+		(*(D3_NODE_VISITOR_FN*) ((*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)) +
+								 0x1ec))((*(char**) ((char*) D3_MODEL_LIST_END_SENTINEL + 0x1f8)));
 	}
 	while ((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) != d3_SceneCtxData.d3_AnimListSentinel) {
 		d3a_Delete((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
@@ -4671,7 +4672,7 @@ void d3_ClearObject(D3_OBJECT_VIEW_TL* o)
 
 /* --- d3_DisposeObject.c --- */
 
-typedef void (*dispose_fn_4398d0)(char* obj);
+typedef void (*D3_DISPOSE_OBJECT_FN)(char* obj);
 
 /* Kept to preserve MSVC6 stack-slot parity in GOLDDETL 0x00433050 (d3_CloneObject). */
 void d3a_DeleteObject(char* obj);
@@ -4703,8 +4704,9 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		idx = (unsigned int) (u - (char*) ((char (*)[992])(&d3_SceneCtxData.d3_Universes))) / 0x3e0;
 		d3_SelectUniverse(idx, 1);
 	}
-	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
-		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
+	if (*(D3_DISPOSE_OBJECT_FN**) (((char*) obj) + 0x1ec) != 0 &&
+		**(D3_DISPOSE_OBJECT_FN**) (((char*) obj) + 0x1ec) != 0) {
+		(**(D3_DISPOSE_OBJECT_FN**) (((char*) obj) + 0x1ec))((char*) obj);
 	}
 	if (obj->eventTable.vp != 0) {
 		m_free_debug(obj->eventTable.vp);
@@ -4796,8 +4798,9 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 		idx = (unsigned int) (u - (char*) ((char (*)[992])(&d3_SceneCtxData.d3_Universes))) / 0x3dc;
 		d3_SelectUniverse(idx, 1);
 	}
-	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
-		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
+	if (*(D3_DISPOSE_OBJECT_FN**) (((char*) obj) + 0x1ec) != 0 &&
+		**(D3_DISPOSE_OBJECT_FN**) (((char*) obj) + 0x1ec) != 0) {
+		(**(D3_DISPOSE_OBJECT_FN**) (((char*) obj) + 0x1ec))((char*) obj);
 	}
 	if (obj->eventTable.vp != 0) {
 		m_free_debug(obj->eventTable.vp);
@@ -5022,8 +5025,8 @@ typedef struct {
 	unsigned char f0 : 1;
 	unsigned char f1 : 7;
 	unsigned char x;
-} V43a3f0;
-void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c);
+} D3_TRANSPARENCY_PARAM;
+void d3_ChangeObjectTransparency(char* a, char* b, D3_TRANSPARENCY_PARAM c);
 
 /* ADDRESS: GOLD 0x0043cc90 */
 /* ADDRESS: GOLDTL 0x00439c90 */
@@ -5039,7 +5042,7 @@ void FreeOneLOD(char* part)
 		*(int*) &color = 0;
 		color.c = 0;
 		color.a = 0xff;
-		d3_ChangeObjectTransparency(*(char**) (part + PART_MATERIAL), part, *(V43a3f0*) &color);
+		d3_ChangeObjectTransparency(*(char**) (part + PART_MATERIAL), part, *(D3_TRANSPARENCY_PARAM*) &color);
 	}
 #ifdef REBREW_GOLD
 	if (*(int*) (part + 8) > 0 && *(void**) part != 0) {
@@ -5606,11 +5609,11 @@ Obj* d3_CloneObject(Obj* src)
 }
 
 /* --- d3_ChangeObjectTransparency.c --- */
-/* V43a3f0 defined above */
+/* D3_TRANSPARENCY_PARAM defined above */
 
 typedef struct Tex Tex;
 void* ts_Unclone(Tex* t, char all);
-int ts_MakeTransparent(int h, V43a3f0 c, int flag);
+int ts_MakeTransparent(int h, D3_TRANSPARENCY_PARAM c, int flag);
 
 /* forward decl removed: m_alloc from m_alloc.h */
 void m_free_debug(void*);
@@ -5618,7 +5621,7 @@ void d3l_UpdateAlphaValues();
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d430 */
 /* ADDRESS: GOLDDE 0x0043d430 */
-void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
+void d3_ChangeObjectTransparency(char* a, char* b, D3_TRANSPARENCY_PARAM c)
 {
 	int* tbl;
 	int n;
@@ -5636,8 +5639,8 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 		tbl = (int*) m_alloc(*(int*) (*(char**) (b + 0x10) + 0x1e0) * 8, "!d3:ChangeObjectTransparency()");
 		a[0x211] &= 0x7f;
 		*(int*) (b + 0x190) = 0;
-		((V43a3f0*) (b + 0x190))->r = 0xff;
-		((V43a3f0*) (b + 0x190))->f0 = 0;
+		((D3_TRANSPARENCY_PARAM*) (b + 0x190))->r = 0xff;
+		((D3_TRANSPARENCY_PARAM*) (b + 0x190))->f0 = 0;
 		n = 0;
 		for (i = 0; i < *(int*) (b + 0xc); i++) {
 			tex = *(int*) (*(char**) (b + 4) + i * 0x28 + 0x14);
@@ -5659,7 +5662,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 		d3l_UpdateAlphaValues(a, b, 0, c);
 		return;
 	}
-	if (((V43a3f0*) (b + 0x190))->r == 0xff && !((V43a3f0*) (b + 0x190))->f0) {
+	if (((D3_TRANSPARENCY_PARAM*) (b + 0x190))->r == 0xff && !((D3_TRANSPARENCY_PARAM*) (b + 0x190))->f0) {
 		a[0x211] |= 0x80;
 		tbl = (int*) m_alloc(*(int*) (*(char**) (b + 0x10) + 0x1e0) << 3, "!d3:ChangeObjectTransparency()");
 		n = 0;
@@ -5681,23 +5684,23 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 		}
 		m_free_debug(tbl);
 	}
-	*(V43a3f0*) (b + 0x190) = c;
+	*(D3_TRANSPARENCY_PARAM*) (b + 0x190) = c;
 	d3l_UpdateAlphaValues(a, b, 1, c);
 }
 #else
 /* ADDRESS: GOLDTL 0x0043a3f0 */
 /* ADDRESS: GOLDDETL 0x00433300 */
-void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
+void d3_ChangeObjectTransparency(char* a, char* b, D3_TRANSPARENCY_PARAM c)
 {
 	int i;
 	int x;
-	V43a3f0* v;
+	D3_TRANSPARENCY_PARAM* v;
 	int* h;
 
 	if (a == 0 || b == 0 || *(int*) (*(char**) (b + 0x318) + 0x1e4) < 0) {
 		return;
 	}
-	v = (V43a3f0*) (b + 0x49c);
+	v = (D3_TRANSPARENCY_PARAM*) (b + 0x49c);
 	if (c.r >= 0xff && !c.f0) {
 		a[0x215] &= ~0x20;
 		*(int*) v = 0;
@@ -5734,7 +5737,11 @@ char ChangeTreeTransparencyHelper(char* a, int* v)
 
 	if (*(char**) (a + 0x1ec) != 0) {
 		for (i = 0; i < *(unsigned char*) (*(char**) (a + 0x1ec) + CLONE_EXT_PARTS); i++) {
-			d3_ChangeObjectTransparency(a, *(char**) (a + 0x1ec) + i * D3_COLOR_OBJ_STRIDE + 0xf4, *(V43a3f0*) v);
+			d3_ChangeObjectTransparency(
+				a,
+				*(char**) (a + 0x1ec) + i * D3_COLOR_OBJ_STRIDE + 0xf4,
+				*(D3_TRANSPARENCY_PARAM*) v
+			);
 		}
 	}
 	return 1;
@@ -6051,7 +6058,7 @@ void d3_DeflateObject(char* object)
 	int i;
 	char* bank;
 	unsigned char changed;
-	V43a3f0 transparency;
+	D3_TRANSPARENCY_PARAM transparency;
 	if (object == 0 || ((D3_OBJECT*) object)->zeichendaten == 0) {
 		return;
 	}

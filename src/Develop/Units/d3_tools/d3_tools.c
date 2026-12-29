@@ -193,7 +193,7 @@ typedef struct {
 	float f10;
 	float rot[3];
 	char pad20[0x38];
-} Ent4cf450;
+} D3_ANIM_KEYFRAME_VIEW;
 
 /* SIZE 0xc */
 typedef struct {
@@ -208,7 +208,7 @@ typedef struct {
 	unsigned char e : 1;
 	unsigned char r3 : 6;
 	unsigned char pad9[3];
-} Flags4cf450;
+} D3_ANIM_OPTION_FLAGS;
 
 /* The native keyframe stride is 0x58; this builder leaves the tail fields zero. */
 typedef struct D3_FLIGHT_KEYFRAME {
@@ -409,7 +409,7 @@ typedef struct {
 	unsigned char bit_8_1 : 1;
 	unsigned char unbekannt_8_rest : 6;
 	unsigned char unbekannt_009[3];
-} flags_00412900;
+} D3_CAMERA_ANIM_FLAGS;
 
 typedef struct {
 	int unbekannt_000;
@@ -417,7 +417,7 @@ typedef struct {
 	char unbekannt_010[4];
 	float drehung[3];
 	char unbekannt_020[0x58 - 0x20];
-} frame_00412900;
+} D3_CAMERA_ANIM_FRAME;
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
@@ -576,8 +576,8 @@ SNOW_SURFACE_DESC d3_SnowMips32[9];
 /* ADDRESS: GOLDTL 0x00412900 */
 int* d3_StartCameraAnimation(char* obj, float* pos, int id)
 {
-	flags_00412900 flags;
-	frame_00412900 frames[5];
+	D3_CAMERA_ANIM_FLAGS flags;
+	D3_CAMERA_ANIM_FRAME frames[5];
 	unsigned char* r;
 
 	*(unsigned int*) &flags = 0;
@@ -614,7 +614,7 @@ int* d3_StartCameraAnimation(char* obj, float* pos, int id)
 	frames[4].drehung[0] = pos[0] - *(float*) (d3_ActiveCamera + 0x84);
 	frames[4].drehung[1] = pos[1] - *(float*) (d3_ActiveCamera + 0x88);
 	frames[4].drehung[2] = pos[2] - *(float*) (d3_ActiveCamera + 0x8c);
-	r = (unsigned char*) ((int* (*)(char*, flags_00412900, int, frame_00412900*) )
+	r = (unsigned char*) ((int* (*)(char*, D3_CAMERA_ANIM_FLAGS, int, D3_CAMERA_ANIM_FRAME*) )
 							  d3a_CreateObject)(d3_ActiveCamera, flags, 5, frames);
 	d3_CameraAnimating = 1;
 	d3_ActiveCameraAnimation = (int) r;
@@ -2412,10 +2412,10 @@ void d3t_HighlightObjectTreeColored(char* e, unsigned char r, unsigned char g, u
 /* ADDRESS: GOLDDE 0x004136d0 */
 int d3t_CameraFly(int duration, int count, ...)
 {
-	Ent4cf450 keyframes[64];
+	D3_ANIM_KEYFRAME_VIEW keyframes[64];
 	char waypoint_name[0x60];
 	char* waypoint_objects[16];
-	Flags4cf450 animation_flags;
+	D3_ANIM_OPTION_FLAGS animation_flags;
 	int resolved_waypoint_count;
 	int waypoint_index;
 	int keyframe_index;
@@ -2584,7 +2584,7 @@ int d3t_CameraFly(int duration, int count, ...)
 	}
 	keyframes[keyframe_index].type = 0;
 	d3_ActiveCameraAnimation = ((
-		int (*)(char*, Flags4cf450, int, void*)
+		int (*)(char*, D3_ANIM_OPTION_FLAGS, int, void*)
 	) d3a_CreateObject)((char*) active_camera, animation_flags, resolved_waypoint_count + 1, keyframes);
 	d3_CameraAnimating = 1;
 	return 1;

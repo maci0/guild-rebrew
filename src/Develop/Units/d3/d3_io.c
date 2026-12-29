@@ -542,7 +542,7 @@ typedef struct {
 	float window_near_z;   /* 0x4c */
 	float window_far_z;    /* 0x50 */
 	float viewdistance;    /* 0x54 */
-} D3dRegCfg_44c940;
+} D3_REGISTRY_CONFIG;
 
 struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
 int vfs_TFindFileName(char*, int, int, char*);
@@ -2639,7 +2639,7 @@ void d3_WriteRegistrySettings(
 /* Reads the Direct3D screen and window options from the registry over the
  * defaults. */
 /* ADDRESS: GOLDTL 0x0044c940 */
-char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c940* def)
+char d3_ReadRegistryConfig(D3_REGISTRY_CONFIG* cfg, const char* key, D3_REGISTRY_CONFIG* def)
 {
 	int v;
 	int n;
@@ -2647,7 +2647,7 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 	char mode[0x100];
 
 	if (cfg != def) {
-		n = sizeof(D3dRegCfg_44c940);
+		n = sizeof(D3_REGISTRY_CONFIG);
 		/* align-up block copy: recorded C probes did not emit it
 		 * (archived docs/codegen-walls.md 6b) */
 #ifdef NOASM

@@ -51,14 +51,14 @@ typedef struct {
 	unsigned char bpp;
 	char p15[7];
 	int source_pixels;
-} Surf0047b210;
+} SHP_SURFACE_VIEW;
 
 /* SIZE 0x20 */
 typedef struct {
 	char p0[0xc];
 	char kind;
 	char mode;
-} Img0047b210;
+} SHP_IMAGE_HEADER_VIEW;
 #else
 #define SHP_PITCH(p) (p)
 /* The text color as a pair of 16-bit pixels; T&L keeps the components too. */
@@ -1271,26 +1271,34 @@ unsigned int* shp_GrabBit8(
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047b210 */
 /* ADDRESS: GOLDDE 0x0047b220 */
-Img0047b210* shp_GrabShape(int originX, int originY, int width, int height, Surf0047b210* s, int mode, char alpha)
+SHP_IMAGE_HEADER_VIEW* shp_GrabShape(
+	int originX,
+	int originY,
+	int width,
+	int height,
+	SHP_SURFACE_VIEW* s,
+	int mode,
+	char alpha
+)
 {
-	Img0047b210* r;
+	SHP_IMAGE_HEADER_VIEW* r;
 	int kind;
 
 	r = 0;
 	if (alpha) {
 		switch (s->bpp) {
 		case 0x18:
-			r = ((Img0047b210 * (*)(int, int, int, int, int, int, short) )
+			r = ((SHP_IMAGE_HEADER_VIEW * (*)(int, int, int, int, int, int, short) )
 					 shp_GrabBit24)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
 			kind = 2;
 			break;
 		case 0x10:
-			r = ((Img0047b210 * (*)(int, int, int, int, int, int, short) )
+			r = ((SHP_IMAGE_HEADER_VIEW * (*)(int, int, int, int, int, int, short) )
 					 shp_GrabBit16)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
 			kind = 1;
 			break;
 		case 8:
-			r = ((Img0047b210 * (*)(int, int, int, int, int, int, short) )
+			r = ((SHP_IMAGE_HEADER_VIEW * (*)(int, int, int, int, int, int, short) )
 					 shp_GrabBit8)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
 			kind = 0;
 			break;
@@ -1301,12 +1309,12 @@ Img0047b210* shp_GrabShape(int originX, int originY, int width, int height, Surf
 	else {
 		switch (s->bpp) {
 		case 0x18:
-			r = ((Img0047b210 * (*)(int, int, int, int, int, int, short) )
+			r = ((SHP_IMAGE_HEADER_VIEW * (*)(int, int, int, int, int, int, short) )
 					 shp_GrabBit24NoRS)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
 			kind = 2;
 			break;
 		case 0x10:
-			r = ((Img0047b210 * (*)(int, int, int, int, int, int, short) )
+			r = ((SHP_IMAGE_HEADER_VIEW * (*)(int, int, int, int, int, int, short) )
 					 shp_GrabBit16NoRS)(originX, originY, width, height, s->source_pixels, mode, s->row_stride);
 			kind = 1;
 			break;

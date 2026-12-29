@@ -31,44 +31,44 @@ enum {
 #define D3_AMBIENT_SLOT_B ((int) d3sndw_WaterSamples[1].name)
 #define d3snd_AmbientVoiceSlotA (*(int*) &d3sndw_WaterSamples[0].voice)
 #define d3snd_AmbientVoiceSlotB (*(int*) &d3sndw_WaterSamples[1].voice)
-#define AMBIENT_SLOTS ((Slot_419990*) &d3sndw_WaterSamples[0].voice)
+#define AMBIENT_SLOTS ((D3SND_AMBIENT_SLOT*) &d3sndw_WaterSamples[0].voice)
 #define SLOT_COUNT ((unsigned short) *(int*) &d3sndw_SlotCount)
 /* Water-flow sound marker ring. Samples world points around the camera,
  * projects them into the grid, and turns the covered water cells into the
  * flowing-water and splash voices of the per-slot target list. */
-typedef struct Vec3_419990 {
+typedef struct D3SND_VEC3 {
 	float x;
 	float y;
 	float z;
-} Vec3_419990;
+} D3SND_VEC3;
 
-typedef struct Vec4_419990 {
+typedef struct D3SND_VEC4 {
 	float x;
 	float y;
 	float z;
 	float w;
-} Vec4_419990;
+} D3SND_VEC4;
 
-typedef struct Voice_419990 {
+typedef struct D3SND_VOICE_VIEW {
 	char pad[0x34];
 	char* handle;
-} Voice_419990;
+} D3SND_VOICE_VIEW;
 
-typedef struct Entry_419990 {
+typedef struct D3SND_TARGET_ENTRY {
 	int id;
 	int volume;
 	int pan;
-} Entry_419990;
+} D3SND_TARGET_ENTRY;
 
-typedef struct Cell_419990 {
+typedef struct D3SND_WATER_CELL {
 	char pad[0x154];
 	int type;
-} Cell_419990;
+} D3SND_WATER_CELL;
 
-typedef struct Slot_419990 {
+typedef struct D3SND_AMBIENT_SLOT {
 	int id;
 	char pad[0x50];
-} Slot_419990;
+} D3SND_AMBIENT_SLOT;
 
 void sb_Stop(void*, int);
 int sb_IsSamplePlaying(char*);
@@ -911,11 +911,11 @@ void d3sndw_WaterUpdate(void)
 	float center[4];
 	float pos[4];
 	float dir[4];
-	Vec4_419990 rotated;
+	D3SND_VEC4 rotated;
 	float matrix[4][4];
-	Vec4_419990 rel;
+	D3SND_VEC4 rel;
 	float sum;
-	Voice_419990* voice;
+	D3SND_VOICE_VIEW* voice;
 
 	if (((int*) d3_CurrentFloor) == 0 || d3snd_ProbeSinTable == 0 || d3_ActiveCamera == 0 ||
 		d3snd_AmbientEnabled == 0) {
@@ -951,7 +951,7 @@ void d3sndw_WaterUpdate(void)
 	{
 		int count;
 		float radius;
-		Entry_419990 entries[2];
+		D3SND_TARGET_ENTRY entries[2];
 
 		entries[1].pan = 0;
 		count = 0;
@@ -970,7 +970,7 @@ void d3sndw_WaterUpdate(void)
 		if (run < 0) {
 			goto fill_one;
 		}
-		id = (*(Cell_419990**) ((char*) ((int*) d3_CurrentFloor) + D3_AMBIENT_TERRAIN_CELLS_OFFSET))[run].type;
+		id = (*(D3SND_WATER_CELL**) ((char*) ((int*) d3_CurrentFloor) + D3_AMBIENT_TERRAIN_CELLS_OFFSET))[run].type;
 		if (id <= 3 && id != 0) {
 			entries[0].id = id;
 			entries[0].volume =
@@ -1000,8 +1000,8 @@ void d3sndw_WaterUpdate(void)
 						run = d3fl_GetWaterRegionIndex(((int*) d3_CurrentFloor), cell_x, cell_y);
 						if (run >= 0) {
 							((int*) d3sndw_SlotWaterIds)[slot] =
-								(*(Cell_419990**) ((char*) ((int*) d3_CurrentFloor) +
-												   D3_AMBIENT_TERRAIN_CELLS_OFFSET))[run]
+								(*(D3SND_WATER_CELL**) ((char*) ((int*) d3_CurrentFloor) +
+														D3_AMBIENT_TERRAIN_CELLS_OFFSET))[run]
 									.type;
 						}
 						else {
@@ -1108,7 +1108,7 @@ void d3sndw_WaterUpdate(void)
 				}
 				return;
 			case 1:
-				voice = (Voice_419990*) d3sndw_GetHandleForWaterSound(entries[0].id, &which);
+				voice = (D3SND_VOICE_VIEW*) d3sndw_GetHandleForWaterSound(entries[0].id, &which);
 				if (voice != 0) {
 					if (voice->handle != 0) {
 						sb_SetVolume(voice->handle, entries[0].volume);
@@ -1118,14 +1118,14 @@ void d3sndw_WaterUpdate(void)
 						d3snd_Play((char*) voice, 0, 0, 0);
 					}
 				}
-				id = ((Slot_419990*) &d3snd_AmbientVoiceSlotA)[which == 0].id;
+				id = ((D3SND_AMBIENT_SLOT*) &d3snd_AmbientVoiceSlotA)[which == 0].id;
 				if (id != 0) {
 					sb_Stop((int*) id, 0);
 				}
 			case 2:
 				which = -1;
 				for (slot_or_entry_index = 0; slot_or_entry_index < count; slot_or_entry_index++) {
-					voice = (Voice_419990*) d3sndw_GetHandleForWaterSound(entries[slot_or_entry_index].id, &which);
+					voice = (D3SND_VOICE_VIEW*) d3sndw_GetHandleForWaterSound(entries[slot_or_entry_index].id, &which);
 					if (voice != 0) {
 						if (voice->handle != 0) {
 							sb_SetVolume(voice->handle, entries[slot_or_entry_index].volume);
