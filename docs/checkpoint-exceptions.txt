@@ -1,9 +1,7 @@
 # Reviewed exceptions for rebrew metadata checkpoint, one per line:
 # MODULE 0xVA reason
 GOLD 0x00476ff0 RELOC to NEAR_MATCHING. Mouse anchor updates improve graded similarity from 97.989949 to 98.869346 and reduce the instruction difference from 12 to 10.
-GOLD 0x00481790 RELOC to NEAR_MATCHING. Grid initialization improves graded similarity from 99.207415 to 99.785061 and reduces the instruction difference from 10 to 2.
 GOLDDE 0x00477000 RELOC to NEAR_MATCHING. Mouse anchor updates improve graded similarity from 97.989949 to 98.869346 and reduce the instruction difference from 12 to 10.
-GOLDDE 0x004817a0 RELOC to NEAR_MATCHING. Grid initialization improves graded similarity from 99.207415 to 99.785061 and reduces the instruction difference from 10 to 2.
 GOLDDE 0x004033c0 EXACT to RELOC. Object code still matches; linked address operands moved with the /OPT:ICF choice that raises linked EXACT rows from 1,616 to 2,201.
 GOLDDE 0x00403950 EXACT to RELOC. Object code still matches; linked address operands moved with the /OPT:ICF choice that raises linked EXACT rows from 1,616 to 2,201.
 GOLDDE 0x00403dc0 EXACT to RELOC. Object code still matches; linked address operands moved with the /OPT:ICF choice that raises linked EXACT rows from 1,616 to 2,201.

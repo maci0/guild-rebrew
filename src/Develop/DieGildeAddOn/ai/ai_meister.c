@@ -2281,8 +2281,8 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 	int r;
 	Cell99ef80* cell;
 	float v;
-	int a;
-	int b;
+	int x;
+	int y;
 	char* cand;
 	char* p;
 	char* q;
@@ -2314,19 +2314,15 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 		fmax = 0.0f;
 		n = 8;
 #if defined(REBREW_GOLD)
-		b = a = n;
-		row = (unsigned short*) ((int) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid)) + 0x2);
-#else
-		a = n;
-		row = (unsigned short*) ((int) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid)) + 0x2);
-		b = n;
+		/* MSVC6 Gold stack-slot order: reference y before x so y takes [esp+0x2c] and x takes [esp+0x24]. */
+		y = n;
 #endif
+		x = n;
+		row = (unsigned short*) ((int) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid)) + 0x2);
+		y = n;
 		for (; (int) row < ((int) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid)) + 0xc2); row += 12) {
 			for (n = 8, pc = row; n != 0; n--, pc += 96) {
-				/* pc walks the supply words; demand is pc[-1] */
 				v = (float) pc[-1] * 0.125f + pc[0];
-				/* native compares as !(fmax > v) (C3|C0 test), not the
-				   NaN-safe <= form */
 				if (!(fmax > v)) {
 					fmax = v;
 				}
@@ -2361,8 +2357,8 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 			if (he_HasNoActiveAction0x62(p) == 0) {
 				continue;
 			}
-			if (*(int*) (p + 0x61) != 0 && sim_Supermap2Tile(*(int*) (p + 0x61) + 0x4c, &a, &b) != 0) {
-				r = (b + a * 8) * 0x18;
+			if (*(int*) (p + 0x61) != 0 && sim_Supermap2Tile(*(int*) (p + 0x61) + 0x4c, &x, &y) != 0) {
+				r = (y + x * 8) * 0x18;
 				w = 1.0f -
 					((float) *(unsigned short*) ((char*) &((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid))[0] + r) *
 						 0.125f +
