@@ -49,7 +49,7 @@
     {
       "id": "set",
       "label": "d3_SetHardwareStatus(enabled)",
-      "doc": "A caller asks for hardware or software rendering. The only caller found in source is the character debug dialog (call at 0x0043c0ae in d2_RunCharacterDebugDialog)."
+      "doc": "Gold engine initialization selects hardware or software rendering through the call at 0x0043c0ae in GOLD.d3_Init."
     }
   ],
   "initial": "software",

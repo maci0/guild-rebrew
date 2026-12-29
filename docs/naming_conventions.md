@@ -112,6 +112,8 @@ panel or mesh tokens.
 Use an earlier build's symbol spelling after matching the routine by behavior,
 call relationships and native order. Prefer an attested Gold spelling when it
 differs. Strip Watcom name decoration and resolve the Gold address independently.
+Keep `d2_ShowPlayerObjektCounts` for the Gold debug window. It counts a broader
+special-object category than Base `misc_ShowPotions`, which tests `ob_ObjectIsPotion`.
 Base `d3_InitObjectDir_` supplies the DirectDraw setter spelling. Gold T&L
 keeps its separate `d3_SetObjectBasePath` name.
 A shared declaration spelling changes the English DirectDraw HUD instruction

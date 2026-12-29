@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `set` | d3_SetHardwareStatus(enabled) | A caller asks for hardware or software rendering. The only caller found in source is the character debug dialog (call at 0x0043c0ae in d2_RunCharacterDebugDialog). |
+| `set` | d3_SetHardwareStatus(enabled) | Gold engine initialization selects hardware or software rendering through the call at 0x0043c0ae in GOLD.d3_Init. |
 
 ## Variables
 
