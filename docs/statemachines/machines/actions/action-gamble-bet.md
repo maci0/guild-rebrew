@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-gamble-bet.json`](../../data/actions/action-gamble-bet.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A player has put money into a venture and now learns the result. Kind 0x56 (86), HE_EVT_BETEILIGUNG (taking a share) in he_ActionNames, created by the prompt of kind 0x55 when the player accepts. The first call comes 24 hours after creation. The byte at +0xac counts down one per call (the prompt sets 4). When it is 0 the result is rolled: gm_RandomMod(0x100) < slot byte (unk_07c[4]) * 0.5 + 64 pays twice the stake at +0xb0 (text 0x10b5), otherwise half the stake is paid back (text 0x10b6). The record is then freed.
 
@@ -36,23 +36,23 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Waiting / rolling | `0` | initial | Other nonzero states except -2 make the handler return. |  |
 | -2 Cancelled | `-2` | normal | Only -2 is tested. The next call frees the record. |  |
-| Freed |  | final | The stake is paid out or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The stake is paid out or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Waiting / rolling | tick | `delay > 0` | 0 Waiting / rolling | The venture has no result yet: the call counter drops by one and the player sees nothing. | `delay--` |  | `he_RunGambleBet:12` |
-| 1 | 0 Waiting / rolling | tick | `delay == 0 && win` | Freed | The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (he_RunGambleBet:61). | `payout_x2 = 4` | `gm_RandomMod` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `he_FreeAction` | `he_RunGambleBet:21` |
-| 2 | 0 Waiting / rolling | tick | `delay == 0 && !win` | Freed | The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (he_RunGambleBet:61). | `payout_x2 = 1` | `gm_RandomMod` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `he_FreeAction` | `he_RunGambleBet:41` |
-| 3 | -2 Cancelled | tick |  | Freed | The cancelled share is released without a payout or a message. |  | `he_FreeAction` | `he_RunGambleBet:61` |
+| 1 | 0 Waiting / rolling | tick | `delay == 0 && win` | Freed | The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeHandlungsEinheit (he_RunGambleBet:61). | `payout_x2 = 4` | `gm_RandomMod` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `he_FreeHandlungsEinheit` | `he_RunGambleBet:21` |
+| 2 | 0 Waiting / rolling | tick | `delay == 0 && !win` | Freed | The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeHandlungsEinheit (he_RunGambleBet:61). | `payout_x2 = 1` | `gm_RandomMod` `io_sprintf` `he_PostEntityMessage` `cm_RequestMoveCredits` `he_FreeHandlungsEinheit` | `he_RunGambleBet:41` |
+| 3 | -2 Cancelled | tick |  | Freed | The cancelled share is released without a payout or a message. |  | `he_FreeHandlungsEinheit` | `he_RunGambleBet:61` |
 | 4 | 0 Waiting / rolling | cancel |  | -2 Cancelled | The share is called off and nothing is paid out. Other code writes -2. |  |  | `he_RunGambleBet:5` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunGambleBet(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunGambleBet(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x2e: the mayor (Buergermeister, office code 0xf) develops the town's category 1 buildings from the town funds. When a city statistic exceeds a limit derived from the mayor's float at +0x100 he upgrades or builds one, otherwise he has the most damaged one repaired.",
   "sources": [
     {
-      "function": "ai_StartBuergermeister",
+      "function": "am_PssblBuergermeister",
       "module": "GOLDTL",
       "va": "0x0049d300",
       "status": "RELOC",
@@ -128,13 +128,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBuergermeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBuergermeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBuergermeister()",
+      "label": "am_PssblBuergermeister()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],

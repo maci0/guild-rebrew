@@ -46,7 +46,7 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Top-level call? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
-| Target found? |  | choice | The target is the feud target when it passes filter 0xf00500, otherwise the next candidate of the entity ring whose score lies between 0 and the random limit 10..34 (ai_SelectRankedCandidates). |  |
+| Target found? |  | choice | The target is the feud target when it passes filter 0xf00500, otherwise the next candidate of the entity ring whose score lies between 0 and the random limit 10..34 (amt_SelectPlayerCsh). |  |
 | Price within 22% of treasury? |  | choice | The spy's fee is 0.5% of both parties' wealth times a random factor. The actor spends at most 22% of its treasury. |  |
 | No spying action active? |  | choice | Only one spying action (action 0x18, HE_SPIONAGE) may run per actor. |  |
 | Selected (returns 0x25) | `0x25` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
@@ -55,41 +55,41 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSpionage:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSpionage:1` |
-| 2 | Selected (returns 0x25) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSpionage:1` |
-| 3 | Top-level call? | automatic | `zero != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` | `gm_RandomMod` `gm_GetSeasonTreasury` | `ai_StartSpionage:14` |
-| 4 | Top-level call? | automatic |  | Target found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:14` |
-| 5 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartSpionage:18` |
-| 6 | Target found? | automatic |  | Price within 22% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:18` |
-| 7 | Price within 22% of treasury? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` | `ai_StartSpionage:27` |
-| 8 | Price within 22% of treasury? | automatic |  | No spying action active? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSpionage:27` |
-| 9 | No spying action active? | automatic | `active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` | `ai_StartSpionage:30` |
-| 10 | No spying action active? | automatic |  | Selected (returns 0x25) | The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed. | `ret = 0x25` |  | `ai_StartSpionage:33` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSpionage:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSpionage:1` |
+| 2 | Selected (returns 0x25) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblSpionage:1` |
+| 3 | Top-level call? | automatic | `zero != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` | `gm_RandomMod` `gm_GetSeasonTreasury` | `am_PssblSpionage:14` |
+| 4 | Top-level call? | automatic |  | Target found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSpionage:14` |
+| 5 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `amt_SelectPlayerCsh` `gm_RandomMod` | `am_PssblSpionage:17` |
+| 6 | Target found? | automatic |  | Price within 22% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSpionage:17` |
+| 7 | Price within 22% of treasury? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` | `am_PssblSpionage:26` |
+| 8 | Price within 22% of treasury? | automatic |  | No spying action active? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSpionage:26` |
+| 9 | No spying action active? | automatic | `active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_ff_Handlung` | `am_PssblSpionage:29` |
+| 10 | No spying action active? | automatic |  | Selected (returns 0x25) | The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed. | `ret = 0x25` |  | `am_PssblSpionage:32` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartSpionage() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblSpionage() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `zero` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `target_found` | input | bool | 1 |  | ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x19)+10) finds a target. |
+| `target_found` | input | bool | 1 |  | amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x19)+10) finds a target. |
 | `price` | input | int | 500 |  | (0.005 * wealth(actor) + 0.005 * wealth(target)) * (gm_RandomMod(3) * 0.33 + 1). |
 | `treasury` | input | int | 10000 |  | gm_GetSeasonTreasury(actor, active town). |
 | `active` | input | bool | 0 |  | An active action 0x18 of the actor exists. |
-| `ret` | output | int | 0 |  | Return value of ai_StartSpionage. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblSpionage. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartSpionage` | C source | EXACT | GOLDTL `0x0049bfa0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblSpionage` | C source | EXACT | GOLDTL `0x0049bfa0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested.
+- am_PssblSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested.

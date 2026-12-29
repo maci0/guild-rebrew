@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-scene-tooltip.json`](../../data/ui/ui-d2-scene-to
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-The single hover tooltip form. Called once per frame from main_RunFrameLoop. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person. Leaving the hover or releasing the button destroys it.
+The single hover tooltip form. Called once per frame from MASTER. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person. Leaving the hover or releasing the button destroys it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-scene-tooltip)
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | 5 | Scene object test | automatic |  | Element hover test | No new scene object this frame. |  |  | `0x00590743` |
 | 6 | Element hover test | automatic | `hover != -1 && hover != last_hover` | Open tooltip | Resolve the element under the cursor. | `target = target == 0 ? elem_target : (elem_target == 0 ? target : min(target, elem_target))`<br>`scene_latch = 0` |  | `0x00590887` |
 | 7 | Element hover test | automatic |  | Open tooltip | The hover is unchanged or absent. |  |  | `0x00590891` |
-| 8 | Open tooltip | automatic | `target != 0 && create_ok` | Overlay flag | An open form is destroyed first (0x005908b3), then the constructor for the target kind runs. | `form_open = 1`<br>`last_hover = hover`<br>`cursor_bypass = mid ? 0 : cursor_bypass` | `d2_DestroyForm` `d2_OpenObjektUpgradeTooltip` `d2_ShowObjectTooltip` `d2_CreateGebaeudeTooltip` `d2_ShowContactTooltip` `d2_ShowPersonTooltip` | `0x00590952` |
+| 8 | Open tooltip | automatic | `target != 0 && create_ok` | Overlay flag | An open form is destroyed first (0x005908b3), then the constructor for the target kind runs. | `form_open = 1`<br>`last_hover = hover`<br>`cursor_bypass = mid ? 0 : cursor_bypass` | `d2_DestroyForm` `hlp_ObjekteUpgrades` `hlp_ObjekteHandelsgut` `hlp_Gebaeude` `hlp_Contact` `d2_ShowPersonTooltip` | `0x00590952` |
 | 9 | Open tooltip | automatic | `target != 0` | Overlay flag | The constructor returned -1. | `form_open = 0`<br>`last_hover = -1`<br>`scene_latch = 0` | `d2_DestroyForm` | `0x005909a5` |
 | 10 | Open tooltip | automatic |  | Overlay flag | No target this frame: the form is kept as it is. |  |  | `0x0059097e` |
 | 11 | Overlay flag | automatic | `form_open` | Tooltip form open | A form is open: suppress the overlay and bring the form to the front. | `suppress_overlay = 1`<br>`overlay_flag = 1` | `d2_BringFormToFront` | `0x00590989` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | d2_UpdateSceneTooltip() | One call per frame. |
+| `frame` | hlp_Check() | One call per frame. |
 
 ## Variables
 
@@ -99,13 +99,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSceneTooltip` | native disassembly | EXACT | GOLDTL `0x00590670` | [`tooltip.c`](../../../../src/Develop/DieGildeAddOn/windows/tooltip.c) |
+| `hlp_Check` | native disassembly | EXACT | GOLDTL `0x00590670` | [`tooltip.c`](../../../../src/Develop/DieGildeAddOn/windows/tooltip.c) |
 
 ## Notes
 
 - The whole function (862 bytes) was read from the GOLDTL bytes; it agrees with the C.
 - Element resolution (0x0059075e to 0x00590883): the control's associated object pointer (+0x2f0) is classified by address range: 0x7f4ca0 to 0x85a09f person (dropped when its first word is 0xffff), the Gebaeude instance block (0xa900 bytes, type byte below 0x58), the Gebaeude prototype block (0xca78 bytes, index = offset / 0x24d), the Objekt instance block (0x14f218 bytes, type word below 0x2dc) and the Objekt prototype block (0xb9dc bytes, index = offset / 0x41). Without a pointer the hover id range decides.
-- Item tooltips: prototype kind bytes 0x20, 0x17, 0x25 and 0x27 use d2_ShowObjectTooltip, all others d2_OpenObjektUpgradeTooltip (0x005908e7).
+- Item tooltips: prototype kind bytes 0x20, 0x17, 0x25 and 0x27 use hlp_ObjekteHandelsgut, all others hlp_ObjekteUpgrades (0x005908e7).
 - The close path at 0x005906b7 calls d2_DestroyForm even when the form id is already -1 (hover ended while no form was open but 0x6a99ec was still set).
 - Mouse hover code outside this file (io_WindowHandler and others) writes d2_HoverLatchedFlag.
 - GOLD calls d2_CreatePersonTooltip instead of d2_ShowPersonTooltip and uses a 684 byte form stride (700 on GOLDTL and GOLDDETL).

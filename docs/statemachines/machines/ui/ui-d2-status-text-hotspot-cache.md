@@ -2,9 +2,9 @@
 
 Generated from [`data/ui/ui-d2-status-text-hotspot-cache.json`](../../data/ui/ui-d2-status-text-hotspot-cache.json). Do not edit.
 
-[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [Client program overview](../app/app-overview.md) / [Frame loop body (main_RunFrameLoop)](../app/app-frame-loop.md) / [Scene hover target and cursor (sv_UpdateSceneHover)](../app/app-sv-scene-hover.md)
+[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [Client program overview](../app/app-overview.md) / [Frame loop body (MASTER)](../app/app-frame-loop.md) / [Scene hover target and cursor (sv_HandleCursorAnis)](../app/app-sv-scene-hover.md)
 
-d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_UpdateSceneHover shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.
+d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_HandleCursorAnis shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-status-text-hotspot-cache)
 
@@ -73,6 +73,6 @@ stateDiagram-v2
 
 ## Notes
 
-- RegisterStatusText's local struct names the field at +0x44 arg and the one at +0x48 path. sv_UpdateSceneHover copies +0x48 into d2_HoverTextBuffer and +0x44 into d2_CursorStateId, so they are the hover text and the cursor shape.
+- RegisterStatusText's local struct names the field at +0x44 arg and the one at +0x48 path. sv_HandleCursorAnis copies +0x48 into d2_HoverTextBuffer and +0x44 into d2_CursorStateId, so they are the hover text and the cursor shape.
 - d2_DrawBuildingUpgradeLabels draws the slot text only when the object field +0x1cc is nonzero or +0x218 is zero and the object has a screen rectangle; the GOLD build also marks the text rectangle dirty. The meaning of those two object fields is not established.
-- The loop of sv_UpdateSceneHover over the 32 slots was read from C only.
+- The loop of sv_HandleCursorAnis over the 32 slots was read from C only.

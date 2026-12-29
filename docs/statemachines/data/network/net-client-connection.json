@@ -6,7 +6,7 @@
   "subsystem": "network",
   "kind": "lifecycle",
   "summary": "The game client's single TCP connection to the game server. nt_InitTCP opens it at game start, nt_Recv and nt_Send close it on a socket error or when the server closes, and nt_Exit closes it at shutdown. The command layer tests nt_ClientSocket and nt_ConnectionClosed to tell single player, connected and lost.",
-  "stateVar": "nt_ClientSocket, nt_ConnectionClosed, nt_WsaInitialized",
+  "stateVar": "nt_Conn.socket, nt_Conn.closed, nt_WsaInitialized",
   "sources": [
     {
       "function": "nt_InitTCP",
@@ -68,12 +68,12 @@
     {
       "id": "connect-none",
       "label": "nt_InitTCP(0, 0)",
-      "doc": "The game starts without a server (main_RunGameLoop:93)."
+      "doc": "The game starts without a server (main_PlayGame:93)."
     },
     {
       "id": "connect-host",
       "label": "nt_InitTCP(host, port)",
-      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop:89)."
+      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_PlayGame:89)."
     },
     {
       "id": "peer-closed",
@@ -88,7 +88,7 @@
     {
       "id": "close",
       "label": "nt_Exit()",
-      "doc": "Called at game shutdown (gm_ShutdownGameRuntime:82) and by the command layer."
+      "doc": "Called at game shutdown (main_CloseGame:82) and by the command layer."
     }
   ],
   "initial": "offline",

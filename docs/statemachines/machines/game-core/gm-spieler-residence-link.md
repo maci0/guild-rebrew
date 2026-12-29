@@ -48,10 +48,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No home | move-in | `has_room` | Has a home | The citizen moves into a house with a free place. | `residents++` |  | `sim_PriorityUpdate:14` |
-| 1 | No home | move-in |  | No home | The house is full, nothing changes. |  |  | `sim_PriorityUpdate:7` |
-| 2 | Has a home | move-in | `has_room` | Has a home | The citizen moves house. The old house loses a resident and the new one gains one. |  |  | `sim_PriorityUpdate:8` |
-| 3 | Has a home | move-in |  | Has a home | The new house is full, the citizen stays. |  |  | `sim_PriorityUpdate:7` |
+| 0 | No home | move-in | `has_room` | Has a home | The citizen moves into a house with a free place. | `residents++` |  | `sim_SetResidence:14` |
+| 1 | No home | move-in |  | No home | The house is full, nothing changes. |  |  | `sim_SetResidence:7` |
+| 2 | Has a home | move-in | `has_room` | Has a home | The citizen moves house. The old house loses a resident and the new one gains one. |  |  | `sim_SetResidence:8` |
+| 3 | Has a home | move-in |  | Has a home | The new house is full, the citizen stays. |  |  | `sim_SetResidence:7` |
 | 4 | No home | spawn-at |  | Has a home | A person created in a category 1 building lives there from the start, without raising the resident counter. |  |  | `gm_AllocSpieler:220` |
 | 5 | No home | set-wohnsitz | `is_house && !has_room` | No home | The house is full, so the command is refused with the log line "Residence is full" and nothing changes. |  |  | `cm_ExSetWohnsitz:34` |
 | 6 | Has a home | set-wohnsitz | `is_house && !has_room` | Has a home | The new house is full, so the command is refused and the character keeps his home. |  |  | `cm_ExSetWohnsitz:34` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `move-in` | sim_PriorityUpdate(character, house) | A citizen is assigned a house, for example when hired. |
+| `move-in` | sim_SetResidence(character, house) | A citizen is assigned a house, for example when hired. |
 | `spawn-at` | gm_AllocSpieler(..., location) | A person is created inside a given house. |
 | `set-wohnsitz` | cm_ExSetWohnsitz(building, resident) | The server executes the set residence command: a character is given a new home building. |
 | `own-residence` | gm_AssignBuildingOwner(residence) | The character's dynasty receives a residence. |
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_room` | input | bool | 1 |  | The house's resident count is below the limit from gm_GetBuildingSlotLimits. |
+| `has_room` | input | bool | 1 |  | The house's resident count is below the limit from sim_GetGBSpec. |
 | `better` | input | bool | 1 |  | The residence offered has a prototype index at least as high as the current one. |
 | `is_house` | input | bool | 1 |  | The building named by the set residence command is a category 1 house. Only houses have a resident limit and counter; any other building is accepted without a check. |
 | `residents` | output | int | 0 |  | Resident count of the current house, as far as this character changed it. |
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sim_PriorityUpdate` | C source | EXACT | GOLDTL `0x005001e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_SetResidence` | C source | EXACT | GOLDTL `0x005001e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_AllocSpieler` | C source | EXACT | SERVER `0x10018850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AssignBuildingOwner` | C source | EXACT | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_KillSpieler` | C source | EXACT | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |

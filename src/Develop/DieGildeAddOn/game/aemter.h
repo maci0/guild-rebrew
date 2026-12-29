@@ -35,18 +35,18 @@ typedef struct {
 
 extern OFFICE_ROLE_TEMPLATE amt_OfficeRoleTemplates[40];
 
-int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_out);
+int amt_GetAmtByPlayer(unsigned char* entity, void* role_out, void* slot_out);
 int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_out);
-int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out);
+int amt_AmtPossible(unsigned char* entity, int role, float* out);
 
 /* Reconstructed byte-access contracts; original declarations are unproved. */
 int amt_RequestSetAmtInst(unsigned char id, unsigned char* ea, unsigned char* eb, int x1, int x2);
 int amt_RequestKickAmtstraeger(unsigned char* a1, unsigned char* a2);
-int amt_FindOfficeSlotsByKind(int kind, int max, OFFICE_SLOT* out);
+int amt_GetAmtGroupByClass(int kind, int max, OFFICE_SLOT* out);
 
 #ifndef REBREW_SERVER
 struct ENTITY_RECORD;
-struct ENTITY_RECORD* ai_PickOfficeRival(struct ENTITY_RECORD* subject);
+struct ENTITY_RECORD* am_CalcZunftLevel3ForParfuemer(struct ENTITY_RECORD* subject);
 #endif
 
 #ifndef REBREW_SERVER

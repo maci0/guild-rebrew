@@ -27,13 +27,13 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateDependencyDiagram",
+      "function": "gm_TechTreeSetStatus",
       "module": "GOLDTL",
       "va": "0x0050ee80",
       "basis": "native"
     },
     {
-      "function": "d2_RunMeisterListeDialog",
+      "function": "ob_PlayerStatsMeisterOpen",
       "module": "GOLDTL",
       "va": "0x005c89a0",
       "status": "RELOC",

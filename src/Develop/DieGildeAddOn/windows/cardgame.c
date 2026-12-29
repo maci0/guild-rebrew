@@ -185,7 +185,7 @@ float gm_RandomFloat01(void);
 int gm_RandomMod(unsigned short);
 void io_sprintf(char*, int, ...);
 int io_Text(char*, ...);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 int d2_OpenPokerDialog(void);
 int gm_InitCardGame(char*, void*);
 unsigned short gm_StepCardGameRound(void);
@@ -661,7 +661,7 @@ int d2_RunCardGameDialog(void)
 				}
 				break;
 			}
-		} while (main_RunFrameLoop((void*) d2_RunCardGameDialog, 0x777c7));
+		} while (MASTER((void*) d2_RunCardGameDialog, 0x777c7));
 		d2_DestroyCardGameForm();
 		return 1;
 	}
@@ -672,7 +672,7 @@ int d2_RunCardGameDialog(void)
 	d2_CenterDialogWindows(d2_CardGameFormId.form_id);
 	io_sprintf(text_buf, 0x4239, 0x4238);
 	io_Text(text_buf);
-	while (main_RunFrameLoop((void*) d2_RunCardGameDialog, 0x777c7)) {
+	while (MASTER((void*) d2_RunCardGameDialog, 0x777c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) ||
 			(*(unsigned char*) ((char*) &control_QueueBuffers.ctr_KeyDown + 0x1))) {
 			d2_DialogCloseRequested = 1;
@@ -922,7 +922,7 @@ void d2_ShowPokerHandsDialog(void)
 		if ((d2_MouseInputTables.d2_DialogButtonAction != -1) && (d2_CurrentElementId == close_button_id)) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));
+	} while (MASTER((void*) d2_ShowPokerHandsDialog, 0x777c7));
 	d2_DestroyForm(window_id);
 }
 #undef d2_ShowTxt
@@ -1091,7 +1091,7 @@ void d2_ShowPokerHandsDialog(void)
 		if ((d2_MouseInputTables.d2_DialogButtonAction != -1) && ((d2_CurrentElementId) == close_button_id)) {
 			(d2_DialogCloseRequested) = 1;
 		}
-	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));
+	} while (MASTER((void*) d2_ShowPokerHandsDialog, 0x777c7));
 	d2_DestroyForm(dialog_id);
 }
 

@@ -106,20 +106,20 @@ stateDiagram-v2
 | 0 weather day and RNG seed | `0` | normal | At the start of a round every client gets the same weather and random numbers. Calls srv_SeedRandom with +0x15 and gm_UpdateWeatherAndSky with day +0x11. |  |
 | 1 no client action | `1` | normal | The server sets flag 0x20 of the sender's connection slot. |  |
 | 2 net sync flags | `2` | normal | The server announces that the day is over and tells each client whether it is the one that runs the night's calculations. Sets the round end flag at 0xfb5744 (ai_SysMessageRoundFlag) to 1. Payload nonzero: nt_NetSyncFlags = (flags & ~0x10) \| 8. Payload zero: (flags & ~8) \| 0x10. |  |
-| 3 set game time | `3` | normal | Pauses the gm_AdvanceGameClock callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback. |  |
-| 4 refresh building view | `4` | normal | Looks up the Gebaeude by id +0x11 and calls d3_UpdateBuildingView with the object found for +0x15, or 0xfd when none is found. |  |
+| 3 set game time | `3` | normal | Pauses the main_TimerEvent callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback. |  |
+| 4 refresh building view | `4` | normal | Looks up the Gebaeude by id +0x11 and calls init_PrepareLocation with the object found for +0x15, or 0xfd when none is found. |  |
 | 5 reseed RNG | `5` | normal | All clients get the same random numbers before a due history scroll is shown, and may then show it. Calls srv_SeedRandom with +0x11 and clears hst_DueHistoryScrollActive, for which hst_ShowDueHistoryScroll waits. |  |
 | 6 store byte 0x6a375c | `6` | normal | Stores bits 8..15 of the dword at +0x10. |  |
 | 7 store dword 0x14cbcb4 | `7` | normal | Stores the dword at +0x11. |  |
 | 8 begin mission entity | `8` | normal | Accepted only when gm_ActiveMissionEntityId is -1 and the entity exists. Stores the id. |  |
 | 9 store mode byte 0x6a3440 | `9` | normal | Stores bits 8..15 at 0x6a3440 and the dword +0x15 at 0x7e1f60. |  |
-| 10 end mission entity | `10` | normal | Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls gm_SetFirstMissionJob. |  |
+| 10 end mission entity | `10` | normal | Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls mis_SetCooperativeMission. |  |
 | 11 no client action | `11` | normal | Sub type 11 does nothing on the client. Its purpose is unknown. |  |
 | 12 rebuild scene | `12` | normal | Selects scene context 0, calls d3sm_Update, restores the context and clears the pointer at 0x6b5c54. |  |
-| 13 refresh Wimpel textures | `13` | normal | d3_UpdateBuildingWimpelTextures with +0x11. Wimpel is the building pennant. |  |
+| 13 refresh Wimpel textures | `13` | normal | sv_ChangeWappen with +0x11. Wimpel is the building pennant. |  |
 | 14 sync marker, no client action | `14` | normal | The server sets flag 0x40 of the sender's slot and keeps the packet instead of relaying it. |  |
 | 15 store id and text | `15` | normal | Dword +0x11 to 0x774980, zero terminated string +0x15 to 0x774988. |  |
-| 16 append id pair | `16` | normal | A player reports during a network save that his client has its save header ready. The entity id (+0x11) and the header checksum (+0x15) go into the first free entry (first dword -1) of the 8 entry table at 0x7f3ac0; ls_SaveNetworkGame waits until all players are in it. |  |
+| 16 append id pair | `16` | normal | A player reports during a network save that his client has its save header ready. The entity id (+0x11) and the header checksum (+0x15) go into the first free entry (first dword -1) of the 8 entry table at 0x7f3ac0; opt_MakeNetworkSave waits until all players are in it. |  |
 | 17 count foreign event | `17` | normal | If a local player slot exists and its field +0x20c differs from +0x11, or +0x11 is -1, increments the counter at 0x772e84. |  |
 | 18 game speed | `18` | normal | Clamps +0x11 to 4, stores the index at 0x68a9cc and the tick interval from the table at 0x664ea8 at 0x68a9c8, shows a banner and applies the settings. |  |
 | 19 store dword 0x68a9dc | `19` | normal | Stores the dword at +0x11. |  |
@@ -140,7 +140,7 @@ stateDiagram-v2
 | 5 | 2 net sync flags | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 6 | Idle | exec-client | `sub == 3` | 3 set game time | All clients set their game clock to the host's time. | `status = 1` | `tb_FunctionPaused` `tb_PauseFunction` | `0x004c960a` |
 | 7 | 3 set game time | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 8 | Idle | exec-client | `sub == 4` | 4 refresh building view | A building's appearance has changed and its view is refreshed. | `status = 1` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `d3_UpdateBuildingView` | `0x004c9698` |
+| 8 | Idle | exec-client | `sub == 4` | 4 refresh building view | A building's appearance has changed and its view is refreshed. | `status = 1` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `init_PrepareLocation` | `0x004c9698` |
 | 9 | 4 refresh building view | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 10 | Idle | exec-client | `sub == 5` | 5 reseed RNG | All clients restart their random numbers from the same seed, and hst_ShowDueHistoryScroll stops waiting and may show the due history scroll. | `status = 1` | `srv_SeedRandom` | `0x004c96ef` |
 | 11 | 5 reseed RNG | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
@@ -152,23 +152,23 @@ stateDiagram-v2
 | 17 | 8 begin mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 18 | Idle | exec-client | `sub == 9` | 9 store mode byte 0x6a3440 | A mode byte and a value are distributed. Mode 5 is tested when a mission ends; the rest is unknown. | `status = 1` |  | `0x004c9747` |
 | 19 | 9 store mode byte 0x6a3440 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 20 | Idle | exec-client | `sub == 10 && id_match` | 10 end mission entity | The active mission ends. It can also end the running game. | `status = 1` | `gm_SetFirstMissionJob` | `0x004c975c` |
+| 20 | Idle | exec-client | `sub == 10 && id_match` | 10 end mission entity | The active mission ends. It can also end the running game. | `status = 1` | `mis_SetCooperativeMission` | `0x004c975c` |
 | 21 | 10 end mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 22 | Idle | exec-client | `sub == 11` | 11 no client action | Sub type 11 has no client code. Jump table slot points at the common exit 0x004c98e9. | `status = 1` |  | `0x004c994c` |
 | 23 | 11 no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 24 | Idle | exec-client | `sub == 12` | 12 rebuild scene | The 3D scene is rebuilt, for example after a load. | `status = 1` | `d3_SelectUniverse` `d3sm_Update` | `0x004c97c6` |
 | 25 | 12 rebuild scene | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 26 | Idle | exec-client | `sub == 13` | 13 refresh Wimpel textures | The pennants on a player's buildings get new textures, for example after a change of coat of arms. | `status = 1` | `d3_UpdateBuildingWimpelTextures` | `0x004c9801` |
+| 26 | Idle | exec-client | `sub == 13` | 13 refresh Wimpel textures | The pennants on a player's buildings get new textures, for example after a change of coat of arms. | `status = 1` | `sv_ChangeWappen` | `0x004c9801` |
 | 27 | 13 refresh Wimpel textures | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 28 | Idle | exec-client | `sub == 14` | 14 sync marker, no client action | The sync report is for the server only. Clients ignore it. Jump table slot points at the common exit 0x004c98e9. | `status = 1` |  | `0x004c9958` |
 | 29 | 14 sync marker, no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 30 | Idle | exec-client | `sub == 15` | 15 store id and text | An id and a text are stored for later display. Where they are shown is unknown. | `status = 1` |  | `0x004c9810` |
 | 31 | 15 store id and text | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 32 | Idle | exec-client | `sub == 16` | 16 append id pair | A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all are used, nothing is stored. | `status = 1` |  | `0x004c9830` |
+| 32 | Idle | exec-client | `sub == 16` | 16 append id pair | A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that opt_MakeNetworkSave waits on. When all are used, nothing is stored. | `status = 1` |  | `0x004c9830` |
 | 33 | 16 append id pair | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 34 | Idle | exec-client | `sub == 17` | 17 count foreign event | Counts an event that concerns another player's cutscene. The exact use is unknown. | `status = 1` |  | `0x004c9864` |
 | 35 | 17 count foreign event | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 36 | Idle | exec-client | `sub == 18` | 18 game speed | The game speed changes for everybody. The player sees a banner with the new speed. | `status = 1` | `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `0x004c989a` |
+| 36 | Idle | exec-client | `sub == 18` | 18 game speed | The game speed changes for everybody. The player sees a banner with the new speed. | `status = 1` | `d2_ShowStatusBanner` `opt_SetGameOptions` | `0x004c989a` |
 | 37 | 18 game speed | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 38 | Idle | exec-client | `sub == 19` | 19 store dword 0x68a9dc | A four byte value is distributed. Its game meaning is unknown. | `status = 1` |  | `0x004c98d0` |
 | 39 | 19 store dword 0x68a9dc | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

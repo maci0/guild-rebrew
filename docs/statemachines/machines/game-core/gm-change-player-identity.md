@@ -73,7 +73,7 @@ stateDiagram-v2
 | 2 | Hand residences to the town | step |  | Find the heir | The residences are with the town for the moment. |  | `gm_GetBuildingTypeCategory` `gm_AssignBuildingOwner` `gm_CalcPersonWealth` | `gm_ChangePlayerIdentityImpl:33` |
 | 3 | Find the heir | step | `!to_found` | Error returned | The heir is unknown. The residences have already gone to the town. | `ret = -2` |  | `gm_ChangePlayerIdentityImpl:50` |
 | 4 | Find the heir | step |  | Clear offices | The heir is found and takes over from the old head. |  | `gm_LookupEntityRecordById` | `gm_ChangePlayerIdentityImpl:49` |
-| 5 | Clear offices | step |  | Build both records | Offices do not pass to the heir. |  | `amt_ClearEntityOffices` | `gm_ChangePlayerIdentityImpl:57` |
+| 5 | Clear offices | step |  | Build both records | Offices do not pass to the heir. |  | `amt_GarbageAmt` | `gm_ChangePlayerIdentityImpl:57` |
 | 6 | Build both records | step |  | Write both slots | Both records are ready in local buffers. |  | `gm_MapEntityStatRange` `gm_GetEntityTableEntry` `gm_CheckStatLevel` `gm_GetOppositeStatIndex` | `gm_ChangePlayerIdentityImpl:59` |
 | 7 | Write both slots | step |  | Fix inventory owners | The two people have changed places in the table. |  |  | `gm_ChangePlayerIdentityImpl:90` |
 | 8 | Fix inventory owners | step |  | Swap family references | Inventories point at the right owner again. |  |  | `gm_ChangePlayerIdentityImpl:93` |

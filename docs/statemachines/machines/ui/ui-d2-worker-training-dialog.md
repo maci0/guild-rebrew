@@ -49,25 +49,25 @@ stateDiagram-v2
 | Form open |  | initial | Each frame recounts the running actions 0x16 (per kind) and 0x6c of the building and prints the three counters. The background alpha fades in to 0.4. Loop flags 0x677c7. |  |
 | Message txt_TextEntries[0x1a49]: nobody could be assigned |  | normal | The player is told that nobody suitable is selected. |  |
 | Message 0x1a4a: limit of 3 |  | normal | The player is told that only three people can train at once. |  |
-| Form destroyed |  | final | d2_RestoreHudAfterDialog, d2_DestroyForm, d3_EndCameraAndUiMode, then the selection is cleared. |  |
+| Form destroyed |  | final | d2_RestoreHudAfterDialog, d2_DestroyForm, sv_ZoomOut, then the selection is cleared. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Form open | rmb | `selected != 0` | Form open | With workers selected the right click only clears the selection. | `selected = 0` | `CountDisplayCounters` `sv_ClearObjectSelection` | `0x005c7bfc` |
-| 1 | Form open | rmb |  | Form destroyed | With nobody selected, the right click closes the training dialog. |  | `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` `sv_ClearObjectSelection` | `0x005c7bf0` |
+| 1 | Form open | rmb |  | Form destroyed | With nobody selected, the right click closes the training dialog. |  | `d2_RestoreHudAfterDialog` `d2_DestroyForm` `sv_ZoomOut` `sv_ClearObjectSelection` | `0x005c7bf0` |
 | 2 | Form open | row0 | `row0 && selected != 0 && !workersSel && busy == 0` | Message txt_TextEntries[0x1a49]: nobody could be assigned | The counter is 0 after the loop: nothing was running and no entity record had its selected byte set. | `sent = 0`<br>`textId = 0` | `sv_MessageBox` | `0x005c7f1c` |
-| 3 | Form open | row0 | `row0 && selected != 0 && workersSel && busy + selected > 3` | Message 0x1a4a: limit of 3 | The loop stops with the counter forced to 4 when the limit of 3 is reached before all selected workers are assigned. | `sent = max(0, 3 - busy)`<br>`textId = 0x1a4a`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` `sv_MessageBox` | `0x005c7eeb` |
-| 4 | Form open | row0 | `row0 && selected != 0` | Form open | Command 0x16 with kind byte 2 for each selected worker. | `sent = workersSel ? selected : 0`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` | `0x005c7eeb` |
-| 5 | Form open | row0 | `row0` | Form open | No selection: every worker in training kind 2 gets its selected byte +0x188 set. |  | `he_StartHandlungSearch` `gm_LookupEntityRecordById` | `0x005c7fd4` |
+| 3 | Form open | row0 | `row0 && selected != 0 && workersSel && busy + selected > 3` | Message 0x1a4a: limit of 3 | The loop stops with the counter forced to 4 when the limit of 3 is reached before all selected workers are assigned. | `sent = max(0, 3 - busy)`<br>`textId = 0x1a4a`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `snd_WorkerComment` `sv_ClearObjectSelection` `sv_MessageBox` | `0x005c7eeb` |
+| 4 | Form open | row0 | `row0 && selected != 0` | Form open | Command 0x16 with kind byte 2 for each selected worker. | `sent = workersSel ? selected : 0`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `snd_WorkerComment` `sv_ClearObjectSelection` | `0x005c7eeb` |
+| 5 | Form open | row0 | `row0` | Form open | No selection: every worker in training kind 2 gets its selected byte +0x188 set. |  | `he_ff_Handlung` `gm_LookupEntityRecordById` | `0x005c7fd4` |
 | 6 | Form open | row1 | `row1 && selected != 0 && !workersSel && busy == 0` | Message txt_TextEntries[0x1a49]: nobody could be assigned | The counter is 0 after the loop: nothing was running and no entity record had its selected byte set. | `sent = 0`<br>`textId = 0` | `sv_MessageBox` | `0x005c7f1c` |
-| 7 | Form open | row1 | `row1 && selected != 0 && workersSel && busy + selected > 3` | Message 0x1a4a: limit of 3 | The loop stops with the counter forced to 4 when the limit of 3 is reached before all selected workers are assigned. | `sent = max(0, 3 - busy)`<br>`textId = 0x1a4a`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` `sv_MessageBox` | `0x005c7eeb` |
-| 8 | Form open | row1 | `row1 && selected != 0` | Form open | Command 0x16 with kind byte 3 for each selected worker. | `sent = workersSel ? selected : 0`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` | `0x005c7eeb` |
-| 9 | Form open | row1 | `row1` | Form open | No selection: every worker in training kind 3 gets its selected byte +0x188 set. |  | `he_StartHandlungSearch` `gm_LookupEntityRecordById` | `0x005c7fd4` |
+| 7 | Form open | row1 | `row1 && selected != 0 && workersSel && busy + selected > 3` | Message 0x1a4a: limit of 3 | The loop stops with the counter forced to 4 when the limit of 3 is reached before all selected workers are assigned. | `sent = max(0, 3 - busy)`<br>`textId = 0x1a4a`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `snd_WorkerComment` `sv_ClearObjectSelection` `sv_MessageBox` | `0x005c7eeb` |
+| 8 | Form open | row1 | `row1 && selected != 0` | Form open | Command 0x16 with kind byte 3 for each selected worker. | `sent = workersSel ? selected : 0`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `snd_WorkerComment` `sv_ClearObjectSelection` | `0x005c7eeb` |
+| 9 | Form open | row1 | `row1` | Form open | No selection: every worker in training kind 3 gets its selected byte +0x188 set. |  | `he_ff_Handlung` `gm_LookupEntityRecordById` | `0x005c7fd4` |
 | 10 | Form open | row2 | `row2 && selected != 0 && !workersSel && busy == 0` | Message txt_TextEntries[0x1a49]: nobody could be assigned | The regeneration row was clicked but no worker is selected. | `sent = 0`<br>`textId = 0` | `sv_MessageBox` | `0x005c7f1c` |
-| 11 | Form open | row2 | `row2 && selected != 0` | Form open | Command 0x6c per selected worker until the counter reaches 3, carrying the selected building id unless its first word is 0xfd. No limit message on this row unless the counter was already above 3. | `sent = workersSel ? min(selected, max(0, 3 - busy)) : 0`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` | `0x005c7de1` |
-| 12 | Form open | row2 | `row2` | Form open | No selection: every worker in action 0x6c gets selected. |  | `he_StartHandlungSearch` `gm_LookupEntityRecordById` | `0x005c801d` |
+| 11 | Form open | row2 | `row2 && selected != 0` | Form open | Command 0x6c per selected worker until the counter reaches 3, carrying the selected building id unless its first word is 0xfd. No limit message on this row unless the counter was already above 3. | `sent = workersSel ? min(selected, max(0, 3 - busy)) : 0`<br>`selected = 0` | `he_AssignActionSlot` `cm_SendCopyEntityData` `snd_WorkerComment` `sv_ClearObjectSelection` | `0x005c7de1` |
+| 12 | Form open | row2 | `row2` | Form open | No selection: every worker in action 0x6c gets selected. |  | `he_ff_Handlung` `gm_LookupEntityRecordById` | `0x005c801d` |
 | 13 | Message txt_TextEntries[0x1a49]: nobody could be assigned | ok |  | Form open | The player acknowledges the message and the flow moves on. |  |  | `0x005c7f1c` |
 | 14 | Message 0x1a4a: limit of 3 | ok |  | Form open | The player acknowledges the message and the flow moves on. |  |  | `0x005c7f6d` |
 
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunWorkerTrainingDialog` | C source | EXACT | GOLDTL `0x005c79a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_HandleTraining` | C source | EXACT | GOLDTL `0x005c79a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

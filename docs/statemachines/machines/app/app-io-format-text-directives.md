@@ -131,7 +131,7 @@ stateDiagram-v2
 | 3 | Article case 4 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051be50` |
 | 4 | Copy plain text | directive | `ch == 0x43` | Clear | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051b01c` |
 | 5 | Clear | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051b01c` |
-| 6 | Copy plain text | directive | `ch == 0x44` | Season of a date | The letter after the marker and optional digit selects this handler through the jump table. |  | `gm_PackGameTime` `gm_GetSeasonFromDate` | `0x0051c078` |
+| 6 | Copy plain text | directive | `ch == 0x44` | Season of a date | The letter after the marker and optional digit selects this handler through the jump table. |  | `gm_time_Real2Pseudo` `gm_time_GetSeason` | `0x0051c078` |
 | 7 | Season of a date | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051c078` |
 | 8 | Copy plain text | directive | `ch == 0x45` | Article case 6 | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051bef1` |
 | 9 | Article case 6 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051bef1` |
@@ -198,7 +198,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51c7e4, targets at 0x51c78c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source. For every jump target the named calls of the native handler were compared in order with the C case and agree: S and s and G io_GetCase, sprintf, io_GetDigitString and main_GetLanguage; i three sprintf; I itoa and sprintf (the two sprintf(num, "%i") calls of the C share one call at 0x0051b81a); T d2_FormatCurrencyString; w io_GetCase; f itoa and sprintf; a two sprintf; N io_SpielerName; D gm_PackGameTime, gm_GetSeasonFromDate and sprintf; r err_Inform and gm_RandomMod; C, F, v and the article letters call only library string functions. Constants and branches inside a handler were not compared.
+- The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51c7e4, targets at 0x51c78c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source. For every jump target the named calls of the native handler were compared in order with the C case and agree: S and s and G io_GetCase, sprintf, io_GetDigitString and main_GetLanguage; i three sprintf; I itoa and sprintf (the two sprintf(num, "%i") calls of the C share one call at 0x0051b81a); T d2_FormatCurrencyString; w io_GetCase; f itoa and sprintf; a two sprintf; N io_SpielerName; D gm_time_Real2Pseudo, gm_time_GetSeason and sprintf; r err_Inform and gm_RandomMod; C, F, v and the article letters call only library string functions. Constants and branches inside a handler were not compared.
 - The function does nothing when hst_CommandlineErrorFlag is 0, when the text entry is missing or longer than 0x17c0 characters. Several handlers return early when the result would exceed 0x17cb characters.
 - The article handling is detailed in app-io-format-text-article.
 - The same function exists at GoldDETL 0x505970 and Gold 0x517700 with the same size (6455 bytes).

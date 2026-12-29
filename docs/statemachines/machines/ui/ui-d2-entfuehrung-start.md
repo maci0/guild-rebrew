@@ -47,11 +47,11 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not started | start |  | Preconditions | The action button was pressed. |  |  | `d2_StartEntfuehrungDialog:8` |
 | 1 | Preconditions | automatic | `blocked` | Not started | The building's owner is blocked now, so no kidnapping can be started. sv_MeisterAktiv shows a message saying so. |  |  | `d2_StartEntfuehrungDialog:8` |
-| 2 | Preconditions | automatic | `kidnap_running` | Refusal message | This building is already carrying out a kidnapping. |  | `he_StartHandlungSearch` `sv_MessageBox` | `d2_StartEntfuehrungDialog:12` |
-| 3 | Preconditions | automatic | `holds_prisoner` | Refusal message | This building still holds a captive. Holding actions of this building met earlier in the search whose victim is gone or no longer captive have already been cancelled with cm_SendSetHE; the cancellation is not undone. |  | `he_StartHandlungSearch` `gm_LookupEntityRecordById` `cm_SendSetHE` `sv_MessageBox` | `d2_StartEntfuehrungDialog:20` |
+| 2 | Preconditions | automatic | `kidnap_running` | Refusal message | This building is already carrying out a kidnapping. |  | `he_ff_Handlung` `sv_MessageBox` | `d2_StartEntfuehrungDialog:12` |
+| 3 | Preconditions | automatic | `holds_prisoner` | Refusal message | This building still holds a captive. Holding actions of this building met earlier in the search whose victim is gone or no longer captive have already been cancelled with cm_SendSetHE; the cancellation is not undone. |  | `he_ff_Handlung` `gm_LookupEntityRecordById` `cm_SendSetHE` `sv_MessageBox` | `d2_StartEntfuehrungDialog:20` |
 | 4 | Refusal message | automatic |  | Not started | After the message the action ends. |  |  | `d2_StartEntfuehrungDialog:14` |
-| 5 | Preconditions | automatic |  | Person picker | Holding actions whose victim is no longer captive are cancelled on the server, the player bar is set up and the picker opens with title text 0x19b8. |  | `he_StartHandlungSearch` `gm_LookupEntityRecordById` `cm_SendSetHE` `io_sprintf` `d2_InitPlayerBar` `d2_OpenTargetPicker` `d2_RunEntfuehrungDialog` | `d2_StartEntfuehrungDialog:36` |
-| 6 | Person picker | picker-closed |  | Not started | The HUD is restored and camera and UI mode end. |  | `d2_RestoreHudAfterDialog` `d3_EndCameraAndUiMode` | `d2_StartEntfuehrungDialog:37` |
+| 5 | Preconditions | automatic |  | Person picker | Holding actions whose victim is no longer captive are cancelled on the server, the player bar is set up and the picker opens with title text 0x19b8. |  | `he_ff_Handlung` `gm_LookupEntityRecordById` `cm_SendSetHE` `io_sprintf` `d2_InitPlayerBar` `d2_OpenTargetPicker` `d2_RunEntfuehrungDialog` | `d2_StartEntfuehrungDialog:36` |
+| 6 | Person picker | picker-closed |  | Not started | The HUD is restored and camera and UI mode end. |  | `d2_RestoreHudAfterDialog` `sv_ZoomOut` | `d2_StartEntfuehrungDialog:37` |
 
 ## Events
 

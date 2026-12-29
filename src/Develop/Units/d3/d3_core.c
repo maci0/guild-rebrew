@@ -1067,7 +1067,7 @@ char d3a_AdvanceObject(char* o, void* ctx)
 	if ((*(char**) ((o) + 0x1ec)) != 0) {
 		if (!keep_textures && *(int*) (o + 0x1cc) != 0 && !(PART_FLAGS((*(char**) ((o) + 0x1ec))) & 0x40) &&
 			(*(int*) ((o) + 0x218)) == 4) {
-			d3_UpdateAnimatedTextures(o, now);
+			ts_AdvanceObjectAnim(o, now);
 		}
 		for (i = 0; i < PART_COUNT((*(char**) ((o) + 0x1ec))); i++) {
 			if ((((*(char**) ((o) + 0x1ec)))[(i) *PART_STRIDE + PART_SLOTS_OFFSET + 0x178]) != 0) {

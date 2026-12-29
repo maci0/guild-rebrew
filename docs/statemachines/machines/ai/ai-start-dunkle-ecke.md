@@ -52,22 +52,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke:1` |
-| 1 | Rejected (returns 0) | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke:1` |
-| 2 | Selected (returns 0x32) | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke:1` |
-| 3 | Parent 0, 0x25 or 0x32 and busy == 0? | automatic | `(action != 0x32 && action != 0x25 && action != 0) \|\| busy != 0` | Rejected (returns 0) | The parent method is not 0 (the top-level loop), 0x25 (Spionage) or 0x32 (this method), or a request code is pending. The method is not offered. | returns `0` | `gm_CheckStatLevel` | `ai_StartDunkleEcke:14` |
-| 4 | Parent 0, 0x25 or 0x32 and busy == 0? | automatic |  | Skilled enough for an own informant? | The parent method is 0, 0x25 or 0x32 and no request code is pending, so the stat checks follow. |  | `gm_GetOppositeStatIndex` | `ai_StartDunkleEcke:17` |
-| 5 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && first_type == 4 && second_type == 1` | Selected (returns 0x32) | Preset request is accepted unchanged. | `ret = 0x32`<br>returns `0x32` |  | `ai_StartDunkleEcke:19` |
-| 6 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && target_ok` | Selected (returns 0x32) | The actor is skilled and can send an informant out from its own tavern. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeTarget` | `ai_StartDunkleEcke:22` |
-| 7 | Skilled enough for an own informant? | automatic |  | Evidence on sale? | No informant can be sent, so the actor looks for evidence on sale instead. |  |  | `ai_StartDunkleEcke:27` |
-| 8 | Evidence on sale? | automatic | `crime_ok` | Selected (returns 0x32) | The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the crime evidence offered there, otherwise it only notes the visit. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeStraftat` | `ai_StartDunkleEcke:28` |
-| 9 | Evidence on sale? | automatic |  | Rejected (returns 0) | Neither an informant nor evidence on sale is available. | returns `0` |  | `ai_StartDunkleEcke:33` |
+| 0 | Not evaluated | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblDunkleEcke:1` |
+| 1 | Rejected (returns 0) | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblDunkleEcke:1` |
+| 2 | Selected (returns 0x32) | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblDunkleEcke:1` |
+| 3 | Parent 0, 0x25 or 0x32 and busy == 0? | automatic | `(action != 0x32 && action != 0x25 && action != 0) \|\| busy != 0` | Rejected (returns 0) | The parent method is not 0 (the top-level loop), 0x25 (Spionage) or 0x32 (this method), or a request code is pending. The method is not offered. | returns `0` | `gm_CheckStatLevel` | `am_PssblDunkleEcke:14` |
+| 4 | Parent 0, 0x25 or 0x32 and busy == 0? | automatic |  | Skilled enough for an own informant? | The parent method is 0, 0x25 or 0x32 and no request code is pending, so the stat checks follow. |  | `gm_GetOppositeStatIndex` | `am_PssblDunkleEcke:17` |
+| 5 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && first_type == 4 && second_type == 1` | Selected (returns 0x32) | Preset request is accepted unchanged. | `ret = 0x32`<br>returns `0x32` |  | `am_PssblDunkleEcke:19` |
+| 6 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && target_ok` | Selected (returns 0x32) | The actor is skilled and can send an informant out from its own tavern. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeTarget` | `am_PssblDunkleEcke:22` |
+| 7 | Skilled enough for an own informant? | automatic |  | Evidence on sale? | No informant can be sent, so the actor looks for evidence on sale instead. |  |  | `am_PssblDunkleEcke:27` |
+| 8 | Evidence on sale? | automatic | `crime_ok` | Selected (returns 0x32) | The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the crime evidence offered there, otherwise it only notes the visit. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeStraftat` | `am_PssblDunkleEcke:28` |
+| 9 | Evidence on sale? | automatic |  | Rejected (returns 0) | Neither an informant nor evidence on sale is available. | returns `0` |  | `am_PssblDunkleEcke:33` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartDunkleEcke() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblDunkleEcke() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -81,13 +81,13 @@ stateDiagram-v2
 | `second_type` | input | int | 0 |  | Type byte of the incoming second record. |
 | `target_ok` | input | bool | 1 |  | ai_FindDunkleEckeTarget returns nonzero. |
 | `crime_ok` | input | bool | 0 |  | ai_FindDunkleEckeStraftat returns nonzero. |
-| `ret` | output | int | 0 |  | Return value of ai_StartDunkleEcke. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblDunkleEcke. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartDunkleEcke` | C source | EXACT | GOLDTL `0x0049e750` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblDunkleEcke` | C source | EXACT | GOLDTL `0x0049e750` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

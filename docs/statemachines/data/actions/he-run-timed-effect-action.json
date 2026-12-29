@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(now, end at +0xb4) == 1."
+      "doc": "gm_VergleicheDatum(now, end at +0xb4) == 1."
     },
     {
       "name": "effect_ptr",
@@ -98,7 +98,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -121,7 +121,7 @@
         "m_is_valid_ptr",
         "d3_SelectUniverse",
         "d3ps_Delete",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunTimedEffectAction:49",
       "doc": "The effect object is removed from the scene if it still exists and the record is released."
@@ -152,7 +152,7 @@
       "event": "step",
       "guard": "!target_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunTimedEffectAction:10",
       "doc": "The building is gone or not in the scene, so there is nothing to attach the effect to."

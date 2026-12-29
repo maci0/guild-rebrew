@@ -83,6 +83,6 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - cm_RequestMoveCredits(treasury id, player id, town, amount) sends cmdt_MOVE_CREDITS with the treasury as destination and the player as source. The server handler cm_ExMoveCredits (SERVER 0x1000d7f0, EXACT) calls gm_SubObjekt on the source and gm_AddObjekt on the destination with the town currency kind, so the money goes from the player into the treasury. sv_CompareSpielerWaehrung (GOLDTL 0x00526010, RELOC) compares gm_QueryEntitySum(player +0x178, town) with the amount and shows text 0x75 when it is smaller.
 - Loop flags 0x677c7.

@@ -36,7 +36,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Offer shown |  | normal | Form Locations\Friedhof\Friedhof with text 0x40f6. |  |
-| Closed |  | final | d2_DestroyForm, d2_RestoreHudAfterDialog, sv_ClearObjectSelection, d3_EndCameraAndUiMode. |  |
+| Closed |  | final | d2_DestroyForm, d2_RestoreHudAfterDialog, sv_ClearObjectSelection, sv_ZoomOut. |  |
 
 ## Transitions
 
@@ -72,6 +72,6 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The scan bound g_entity_base + 0x188 is 0x85a228 (native compare at 0x0058fcb5). g_entity_base (0x85a0a0) ends the entity slot table that starts at 0x7f4ca0, so the scan reads byte +0x188 of all 768 slots.
 - GoldTL and GoldDETL only. Loop flags 0x677c7.

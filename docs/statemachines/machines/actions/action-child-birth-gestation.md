@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-child-birth-gestation.json`](../../data/actions/action-child-birth-gestation.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Child birth cycle (kind 0x5d)](action-child-birth.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Child birth cycle (kind 0x5d)](action-child-birth.md)
 
 Counts the dispatches of the pregnant state of action kind 0x5d in the float at +0xac. Each dispatch below 3.0 adds 1.0; the dispatch that finds 3.0 or more requests the child and resets the value. Kind 0x5d is HE_NACHWUCHS (offspring) in he_ActionNames.
 
@@ -54,13 +54,13 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `step` | state 1 dispatch | One dispatch of he_RunChildBirth with action_state 1 and a living couple. |
+| `step` | state 1 dispatch | One dispatch of he_RunNachwuchs with action_state 1 and a living couple. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunChildBirth` | native disassembly | EXACT | GOLDTL `0x005513d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunNachwuchs` | native disassembly | EXACT | GOLDTL `0x005513d0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 

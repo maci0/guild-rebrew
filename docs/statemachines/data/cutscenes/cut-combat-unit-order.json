@@ -155,7 +155,7 @@
       "to": "attack",
       "guard": "task == 0",
       "calls": [
-        "gm_GetEquippedCombatGear"
+        "cmb_GetPlayerWeapon"
       ],
       "src": "cut_AssignCombatUnitOrder:11",
       "doc": "Task: attack."
@@ -168,7 +168,7 @@
         "order = 3"
       ],
       "calls": [
-        "d3_FindNearestEscapeNode",
+        "cmb_GetNearestEscape",
         "gm_IssueEscapeOrder"
       ],
       "src": "cut_AssignCombatUnitOrder:46",
@@ -182,7 +182,7 @@
         "order = 6"
       ],
       "calls": [
-        "d3_FindNearestEnemyWare",
+        "cmb_GetBestGood",
         "he_QueueTradeWareCommand"
       ],
       "src": "cut_AssignCombatUnitOrder:53",
@@ -196,7 +196,7 @@
         "order = 4"
       ],
       "calls": [
-        "d3_FindNearestConquerNode",
+        "cmb_GetBestConquerField",
         "cut_AssignConquerTarget"
       ],
       "src": "cut_AssignCombatUnitOrder:60",

@@ -40,7 +40,7 @@
       "init": 0,
       "min": 0,
       "max": 100000,
-      "doc": "The bonus sum the player entered in the amount dialog (d2_RunBonusAmountDialog); 0 means the player cancelled."
+      "doc": "The bonus sum the player entered in the amount dialog (ob_PersonalbuchBonus); 0 means the player cancelled."
     },
     {
       "name": "can_afford",
@@ -77,7 +77,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A manager hire for this building is already in progress: he_StartHandlungSearch(2, 0, 7, 3, building id) found an action whose byte +0xac is 0."
+      "doc": "A manager hire for this building is already in progress: he_ff_Handlung(2, 0, 7, 3, building id) found an action whose byte +0xac is 0."
     },
     {
       "name": "manager_left",
@@ -189,7 +189,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One rendered frame has passed (mask 0x677c7)."
     }
   ],
@@ -225,7 +225,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The staff book is closed. Radio group cleared, book closed with sv_CloseBook, tail jump to d3_EndCameraAndUiMode."
+      "doc": "The staff book is closed. Radio group cleared, book closed with sv_CloseBook, tail jump to sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -265,7 +265,7 @@
       "calls": [
         "d2_ClearRadioGroup",
         "sv_CloseBook",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The book closes and the camera and UI return to the normal building view."
     },
@@ -309,7 +309,7 @@
       ],
       "src": "0x005b8dda",
       "calls": [
-        "d2_RunBonusAmountDialog",
+        "ob_PersonalbuchBonus",
         "gm_ConvertUnitsToAmount",
         "sv_CompareSpielerWaehrung",
         "cm_SendLogAction",
@@ -443,7 +443,7 @@
       ],
       "src": "0x005b8dda",
       "calls": [
-        "d2_RunBonusAmountDialog",
+        "ob_PersonalbuchBonus",
         "gm_ConvertUnitsToAmount",
         "sv_CompareSpielerWaehrung",
         "cm_SendLogAction",
@@ -577,7 +577,7 @@
       ],
       "src": "0x005b8dda",
       "calls": [
-        "d2_RunBonusAmountDialog",
+        "ob_PersonalbuchBonus",
         "gm_ConvertUnitsToAmount",
         "sv_CompareSpielerWaehrung",
         "cm_SendLogAction",
@@ -711,7 +711,7 @@
       ],
       "src": "0x005b8dda",
       "calls": [
-        "d2_RunBonusAmountDialog",
+        "ob_PersonalbuchBonus",
         "gm_ConvertUnitsToAmount",
         "sv_CompareSpielerWaehrung",
         "cm_SendLogAction",
@@ -801,7 +801,7 @@
       "src": "0x005b91be",
       "calls": [
         "gm_FindBuildingOwner",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_CheckEntityType",
         "cm_SendCopyEntityData",
@@ -893,6 +893,6 @@
     "gm_FindBuildingOwner (GOLDTL 0x0050dc90, RELOC) returns the first entity record of the 768 slots whose byte +0x164 is nonzero, whose dword +0x16c is this building and whose kind byte +2 is 1, 2, 6 or 7 (6 and 7 are player characters). Byte +8 is the record's active/health byte (entity_record.h). The gauge row therefore shows an active person assigned to the workshop who is not the local player; calling that person the manager follows the hire and fire texts and is an interpretation.",
     "gm_ApplyEntityHealthDelta(worker, -1000) brings the real health to zero or below, which creates action 0x72 (HE_KILL_PLAYER). A dismissed worker is therefore removed like a dead character.",
     "GOLDDETL 0x0059b0b0 was read: its 1213 instructions equal GOLDTL after masking addresses (only trailing padding differs); the two label strings come from 0x1450b10 and 0x1450b34 as the C macros say.",
-    "d2_ShowPersonalbuch (GOLDTL 0x005b6300, 5499 bytes; the workshop book the ledger assigns to this machine) was compared with its C body: the 152 native calls come in the C call order apart from argument evaluation order, the duplicated main_RunFrameLoop loop test, the two sv_OpenBook calls merged into one (form Buch\\Personalbuch_1 or Buch\\Personalbuch_1_Diebesgilde), the two io_sprintf calls for texts 0x1a28 and 0x1a29 merged into one, and inline memset/strcpy; every native immediate other than stack offsets and branch targets also occurs in the C."
+    "ob_Personalbuch (GOLDTL 0x005b6300, 5499 bytes; the workshop book the ledger assigns to this machine) was compared with its C body: the 152 native calls come in the C call order apart from argument evaluation order, the duplicated MASTER loop test, the two sv_OpenBook calls merged into one (form Buch\\Personalbuch_1 or Buch\\Personalbuch_1_Diebesgilde), the two io_sprintf calls for texts 0x1a28 and 0x1a29 merged into one, and inline memset/strcpy; every native immediate other than stack offsets and branch targets also occurs in the C."
   ]
 }

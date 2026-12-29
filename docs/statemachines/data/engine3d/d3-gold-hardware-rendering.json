@@ -49,7 +49,7 @@
     {
       "id": "set",
       "label": "d3_SetHardwareStatus(enabled)",
-      "doc": "A caller asks for hardware or software rendering. The only caller found in source is the character debug dialog (call at 0x0043c0ae in d2_RunCharacterDebugDialog)."
+      "doc": "Gold engine initialization selects hardware or software rendering through the call at 0x0043c0ae in GOLD.d3_Init."
     }
   ],
   "initial": "software",
@@ -81,7 +81,7 @@
         "fltx_CacheInvalidate",
         "d3sky_Invalidate",
         "d3_InvalidateAll",
-        "d3_ReloadAllTextures",
+        "ts_ValidateAll",
         "d3l_Calc"
       ],
       "doc": "Hardware rendering is switched on. Object aux slots are cleaned when the engine is up, the floor tile cache and the active sky's dome vertices are reset, and because the value changed the scene cache, textures and lighting are rebuilt when the engine is initialised.",
@@ -110,7 +110,7 @@
       ],
       "calls": [
         "d3_InvalidateAll",
-        "d3_ReloadAllTextures",
+        "ts_ValidateAll",
         "d3l_Calc"
       ],
       "doc": "Hardware rendering is switched off, or no device exists. When the engine is initialised the scene cache, textures and lighting are rebuilt for the software path.",

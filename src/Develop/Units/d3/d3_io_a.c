@@ -99,7 +99,7 @@ typedef struct {
 	int count;
 } D3_TEXT_TOKEN;
 
-char* d3_ResolveTexturePath(int tex);
+char* ts_FindOnDisk(int tex);
 
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void* stream, void* dst);
@@ -229,7 +229,7 @@ int d3_ValidateTextureDimensions(int tex, char verbose)
 	int ok;
 	char msg[256];
 
-	name = d3_ResolveTexturePath(tex);
+	name = ts_FindOnDisk(tex);
 	if (name != 0) {
 		ok = ((unsigned char (*)(char*, int*, int*, int)) bmp_GetSize)(name, &w, &h, 0);
 	}

@@ -487,7 +487,7 @@ typedef struct {
 	Hook* hook;
 } Scene_d3_ResetWorldSceneState;
 
-/* d3_DetachEntitySceneSubtree -- notify the helper while a global handle is live. */
+/* init_ObjectDestroyCallback -- notify the helper while a global handle is live. */
 void d3q_RemoveObjectTree(int, int);
 void d3_SetObjectTreeVisible(char*, int);
 void d3_SelectUniverse(int, int);
@@ -518,7 +518,7 @@ int cm_RequestCopyEntityData(int, int, int, int);
 int amt_GetAmtProtByAmtType(int i, void* out);
 int amt_GetAmtInstByType(int i, void* out);
 int amt_RequestSetNewAmtstraeger(unsigned char a, void* p, int b);
-void gm_SetEntityAge(void* p, unsigned short h);
+void sim_SetPlayersAge(void* p, unsigned short h);
 int gm_GetRangeStatId(int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
@@ -537,20 +537,20 @@ int cm_RequestCreateGeb(int entity_id, int building_kind, char* position, float*
 void gm_UpdateEconomyStats(void);
 int gm_FindNearestEligibleEntity(unsigned char*, int);
 int gm_CalculateGebaeudeValue(unsigned char*, int);
-int lc_GetBauplatzPrefix(int, char*);
-int d3_CollectUnusedSceneObjects(char*, char**);
+int lc_GetGebaeudeBauklasse(int, char*);
+int lc_GetBauplatzObjects(char*, char**);
 void d3_ComputeObjectYawToTarget(float*, int);
 void d3_RegisterObject(char* o);
 void d3_SetObjectPosition(char* o, float* pos);
 void d3_SetObjectAngle(char* o, float* rot);
-char d3_LoadCityScene(const char*);
-void srv_InitBuildingTypeTable(void);
-void gm_BindBuildingSceneObjects(int sceneObject);
+char init_LoadStadtScene(const char*);
+void amt_Open(void);
+void init_AllocGebaeude(int sceneObject);
 void cm_RequestAllocRaum(int, int, int, int);
 void gm_AssignBuildingOwner(void*, int, int);
 void d2_SetForm(int, int);
 int io_Text(char*, ...);
-void gm_RestockTownMarket(int town_index);
+void init_MarktStartAngebot(int town_index);
 int ls_WaitAndLoadNetSave(void);
 void main_PumpWindowMessages(void);
 void sv_WaitForNetworkSync(int id);
@@ -577,20 +577,20 @@ int d3snd_AttachSoundH(void*, void*, int, float);
 int d3snd_Play(int, int, int, int);
 void d3snd_DisposalUpdate(int);
 int sb_PlayByName(int, int, int, int, int, int, int);
-void gm_GetSeason(char*);
+void gm_time_GetRealSeason(char*);
 void sb_Stop(int, int);
-int d3_ResolveTexturePath(char*);
+int ts_FindOnDisk(char*);
 void ch_AniPreload(char* view, int n, ...);
-void d3_ShowPflanzenMapEntries(int);
+void plt_InitPlantMap(int);
 void gm_UpdateResidenceOwnerDecor(char*);
 int d3t_GetUniverseByPtr(int);
 void ch_SetVisible(char*, int);
 void d3_UpdateEntityTextureVariant(char*);
 void ch_AssignHeadIcon(char*);
 void ch_UpdateTransport(char*, int);
-void d3_UpdateBuildingSlotVisibility();
+void init_SetObjectVisible();
 void d3_SetObjectVisible(Contact*, int);
-int gm_InitCityAndTradeState(int variant);
+int init_Stadt(int variant);
 
 extern unsigned char* gm_CityEntity;
 
@@ -598,20 +598,20 @@ extern unsigned char* gm_CityEntity;
 extern signed char gm_SelectedMissionIndex;
 extern unsigned char d3_FloorTextureMipLevel;
 void d3q_Delete(int);
-int main_RunFrameLoop(int, int);
-unsigned char* d2_StartScreenFade(int, int, int, int, int, int, int);
+int MASTER(int, int);
+unsigned char* d2_CreateFade(int, int, int, int, int, int, int);
 int tb_FunctionPaused(int);
 void tb_PauseFunction(int, int);
 int d3sm_Create(Device*, int, int);
 int gm_GetEntityUiFlags(int a, char* table, char* record, int mode);
 int evt_RunScriptWithCommandline(void* handle, int a, ...);
 #else
-int main_RunFrameLoop(void*, int);
-char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
+int MASTER(void*, int);
+char* d2_CreateFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int evt_RunScriptWithCommandline(char* handle, int a, ...);
-int init_AllocateGebaeudeSceneSlot(unsigned char* e);
+int init_GetGebaeudeUniverse(unsigned char* e);
 void d3snd_StopSceneObjectSfxVoice(int record);
 #endif
 
@@ -620,7 +620,7 @@ float d3snd_AmbientVolumeScale = 0.7f;
 int evt_ShopIntroScriptId = -1;
 
 #if !defined(REBREW_GOLD)
-void d2_ShowChooseProfessionDialog(int);
+void main_ChooseProfession(int);
 #endif
 
 /* ADDRESS: GOLDTL 0x00699b18 */
@@ -927,7 +927,7 @@ char init_SceneContextIndices[736];
 
 /* ADDRESS: GOLDDETL 0x004fb270 */
 /* ADDRESS: GOLDDE 0x0050d100 */
-int d3_ResolveSceneObjectProtoId(char* obj)
+int init_SetObjectType(char* obj)
 {
 	char tail[128];
 	char base[256];
@@ -978,7 +978,7 @@ int d3_ResolveSceneObjectProtoId(char* obj)
 /* ADDRESS: GOLDTL 0x005107f0 */
 /* ADDRESS: GOLDDETL 0x004fb4c0 */
 /* ADDRESS: GOLDDE 0x0050d350 */
-void d3_DetachEntitySceneSubtree(int sceneSlotId)
+void init_ObjectDestroyCallback(int sceneSlotId)
 {
 	int handle;
 
@@ -992,7 +992,7 @@ void d3_DetachEntitySceneSubtree(int sceneSlotId)
 /* ADDRESS: GOLD 0x0050d380 */
 /* ADDRESS: GOLDDETL 0x004fb4f0 */
 /* ADDRESS: GOLDDE 0x0050d380 */
-void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
+void init_RegisterObject(char* obj, unsigned char* ent, int kind)
 {
 	unsigned char* t;
 	void** p;
@@ -1018,11 +1018,11 @@ void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 		((D3_OBJECT*) obj)->scene_kind = 4;
 		break;
 	}
-	d3_ResolveSceneObjectProtoId(obj);
+	init_SetObjectType(obj);
 	*(unsigned char**) ((D3_OBJECT*) obj)->unbekannt_nach_kinder = ent;
 	p = *(void***) (obj + 0x1ec);
 	if (p != 0) {
-		*p = (void*) d3_DetachEntitySceneSubtree;
+		*p = (void*) init_ObjectDestroyCallback;
 	}
 }
 
@@ -1030,7 +1030,7 @@ void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 /* ADDRESS: GOLDTL 0x00510900 */
 /* ADDRESS: GOLDDETL 0x004fb5d0 */
 /* ADDRESS: GOLDDE 0x0050d460 */
-char d3_ResetSceneContextIndices(void)
+char init_Open(void)
 {
 	int i;
 
@@ -1046,7 +1046,7 @@ char d3_ResetSceneContextIndices(void)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0050d490 */
 /* ADDRESS: GOLDDE 0x0050d490 */
-void d3_ClearAllSceneContexts(void)
+void init_KickGameScenes(void)
 {
 	int i;
 
@@ -1082,7 +1082,7 @@ void d3_ClearAllSceneContexts(void)
 
 #else
 /* ADDRESS: GOLDDETL 0x004fb600 */
-void d3_ClearAllSceneContexts(void)
+void init_KickGameScenes(void)
 {
 	int i;
 
@@ -1119,7 +1119,7 @@ void d3_ClearAllSceneContexts(void)
 /* ADDRESS: GOLDTL 0x005109f0 */
 /* ADDRESS: GOLDDETL 0x004fb6c0 */
 /* ADDRESS: GOLDDE 0x0050d550 */
-void gm_BindBuildingSceneObjects(int sceneObject)
+void init_AllocGebaeude(int sceneObject)
 {
 	char name[128];
 	char buf[256];
@@ -1129,7 +1129,7 @@ void gm_BindBuildingSceneObjects(int sceneObject)
 	char* p;
 	int kind;
 
-	if (d3_ResolveSceneObjectProtoId((char*) sceneObject) == 0) {
+	if (init_SetObjectType((char*) sceneObject) == 0) {
 		return;
 	}
 	kind = 0;
@@ -1197,7 +1197,7 @@ void d3_InheritSceneNodeData(D3_OBJECT* n)
 /* ADDRESS: GOLDDETL 0x004fb840 */
 /* ADDRESS: GOLD 0x0050d6d0 */
 /* ADDRESS: GOLDDE 0x0050d6d0 */
-char d3_LoadCityScene(const char* name)
+char init_LoadStadtScene(const char* name)
 {
 	char path[256];
 
@@ -1262,7 +1262,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		unsigned char* fadeSprite;
 
 		flags = ((unsigned int) hud_State.main_LoopFlags & 0xfffffff7) | 0x100080;
-		fadeSprite = d2_StartScreenFade(
+		fadeSprite = d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -1272,14 +1272,14 @@ void init_LoadObjektScene(int objectTypeIndex)
 			1
 		);
 		while ((*fadeSprite & 4) == 0) {
-			main_RunFrameLoop(0, flags);
+			MASTER(0, flags);
 		}
-		d2_ReleaseOverlaySprite(fadeSprite);
+		d2_DestroyFade(fadeSprite);
 		d2_ClearScreen();
 		progressCallback = (int) sv_HandleLoadingProgress;
 	}
-	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((int) gm_AdvanceGameClock)) {
-		tb_PauseFunction((int) gm_AdvanceGameClock, 1);
+	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((int) main_TimerEvent)) {
+		tb_PauseFunction((int) main_TimerEvent, 1);
 		clockPausedHere = 1;
 	}
 	if (((signed char*) init_SceneContextIndices)[objectTypeIndex] == -1) {
@@ -1292,12 +1292,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		strupr(path);
 		if (((char (*)(char*, int, int)) d3_LoadScene)(path, 0, progressCallback)) {
 			d3_SelectUniverse(d3_CurrentContextIndex, 0);
-			d3_EnumObjectsUniverseNoUserData(
-				(int) (*(char**) &d3_ActiveScene),
-				0,
-				0x1e0,
-				(void*) d3_ResolveSceneObjectProtoId
-			);
+			d3_EnumObjectsUniverseNoUserData((int) (*(char**) &d3_ActiveScene), 0, 0x1e0, (void*) init_SetObjectType);
 			d3_EnumObjectsUniverseNoUserData(
 				(int) (*(char**) &d3_ActiveScene),
 				0,
@@ -1308,7 +1303,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 			d3_SelectUniverse(savedContext, 0);
 		}
 		if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
-			tb_PauseFunction((int) gm_AdvanceGameClock, 0);
+			tb_PauseFunction((int) main_TimerEvent, 0);
 		}
 		return;
 	}
@@ -1329,7 +1324,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 					(int) (*(char**) &d3_ActiveScene),
 					0,
 					0x1e0,
-					(void*) d3_ResolveSceneObjectProtoId
+					(void*) init_SetObjectType
 				);
 				d3_EnumObjectsUniverseNoUserData(
 					(int) (*(char**) &d3_ActiveScene),
@@ -1373,7 +1368,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		}
 	}
 	if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
-		tb_PauseFunction((int) gm_AdvanceGameClock, 0);
+		tb_PauseFunction((int) main_TimerEvent, 0);
 	}
 }
 
@@ -1402,7 +1397,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		unsigned char* fadeSprite;
 
 		flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x100080;
-		fadeSprite = (unsigned char*) d2_StartScreenFade(
+		fadeSprite = (unsigned char*) d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -1412,13 +1407,13 @@ void init_LoadObjektScene(int objectTypeIndex)
 			1
 		);
 		while ((*fadeSprite & 4) == 0) {
-			main_RunFrameLoop(0, flags);
+			MASTER(0, flags);
 		}
-		d2_ReleaseOverlaySprite((char*) fadeSprite);
+		d2_DestroyFade((char*) fadeSprite);
 		progressCallback = (int) sv_HandleLoadingProgress;
 	}
-	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((TIMER_CALLBACK) gm_AdvanceGameClock)) {
-		tb_PauseFunction((TIMER_CALLBACK) gm_AdvanceGameClock, 1);
+	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((TIMER_CALLBACK) main_TimerEvent)) {
+		tb_PauseFunction((TIMER_CALLBACK) main_TimerEvent, 1);
 		clockPausedHere = 1;
 	}
 	if (init_SceneContextIndices[objectTypeIndex] == -1) {
@@ -1431,13 +1426,13 @@ void init_LoadObjektScene(int objectTypeIndex)
 		strupr(path);
 		if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
 			d3_SelectUniverse(d3_CurrentContextIndex, 0);
-			d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1e0, (void (*)(void)) d3_ResolveSceneObjectProtoId);
+			d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1e0, (void (*)(void)) init_SetObjectType);
 			d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
 			init_SceneContextIndices[objectTypeIndex] = contextIndex;
 			d3_SelectUniverse(savedContext, 0);
 		}
 		if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
-			tb_PauseFunction((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
+			tb_PauseFunction((TIMER_CALLBACK) main_TimerEvent, 0);
 		}
 		return;
 	}
@@ -1454,12 +1449,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				*(int*) (d3_ActiveScene + 0xb0) = 0;
 				ch_GetSupermapForUniverse((char*) d3_ActiveScene);
 				d3sm_Update((char*) *(int*) (d3_ActiveScene + 0xb0), d3_CurrentFloor);
-				d3_EnumObjectsUniverseNoUserData(
-					d3_ActiveScene,
-					0,
-					0x1e0,
-					(void (*)(void)) d3_ResolveSceneObjectProtoId
-				);
+				d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1e0, (void (*)(void)) init_SetObjectType);
 				d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
 				characterSlot = ch_Storage.ch_CharacterStock;
 				do {
@@ -1497,7 +1487,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		}
 	}
 	if ((gm_ClientModeFlags & 8) != 0 && clockPausedHere != 0) {
-		tb_PauseFunction((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
+		tb_PauseFunction((TIMER_CALLBACK) main_TimerEvent, 0);
 	}
 }
 
@@ -1542,8 +1532,8 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	saved = d3_CurrentContextIndex;
 	progress = 0;
 	restore = 0;
-	if ((gm_ClientModeFlags & 8) != 0 && !((int (*)(void*)) tb_FunctionPaused)((void*) ((int) gm_AdvanceGameClock))) {
-		((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 1);
+	if ((gm_ClientModeFlags & 8) != 0 && !((int (*)(void*)) tb_FunctionPaused)((void*) ((int) main_TimerEvent))) {
+		((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) main_TimerEvent), 1);
 		restore = 1;
 	}
 	p = (char*) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[prototypeIndex].category +
@@ -1551,7 +1541,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if (*p == (char) 0xff) {
 		if (gm_InWorldHud != 0 && (d2_SceneOverlayModalCount <= 0 || d2_InsideBuildingActive.active != 0)) {
 			flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x80;
-			mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)(
+			mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_CreateFade)(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -1561,10 +1551,10 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 				1
 			);
 			while (!(*mode & 4)) {
-				main_RunFrameLoop(0, flags);
+				MASTER(0, flags);
 			}
 			d2_ClearScreen();
-			d2_ReleaseOverlaySprite(mode);
+			d2_DestroyFade(mode);
 			progress = ((int) sv_HandleLoadingProgress);
 		}
 		v = d3t_GetFreeUniverse();
@@ -1579,7 +1569,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
 			d3_SelectUniverse(saved, 0);
 			if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-				((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
+				((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) main_TimerEvent), 0);
 			}
 			return;
 		}
@@ -1588,24 +1578,24 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			d3_UpdateSceneDetailLevel((*(char**) &d3_CurrentFloor), 1);
 		}
 		d3_SelectUniverse(d3_CurrentContextIndex, 0);
-		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
+		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) init_SetObjectType));
 		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
 		*p = v;
 		d3_SelectUniverse(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
+			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) main_TimerEvent), 0);
 		}
 		return;
 	}
 	if (!d3_SceneCtxData.d3_Universes[*p * 0x3e0 + 0x3d5]) {
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
+			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) main_TimerEvent), 0);
 		}
 		return;
 	}
 	if (gm_InWorldHud != 0 && d2_SceneOverlayModalCount <= 0) {
 		flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x80;
-		mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)(
+		mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_CreateFade)(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -1615,10 +1605,10 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			1
 		);
 		while (!(*mode & 4)) {
-			main_RunFrameLoop(0, flags);
+			MASTER(0, flags);
 		}
 		d2_ClearScreen();
-		d2_ReleaseOverlaySprite(mode);
+		d2_DestroyFade(mode);
 		progress = ((int) sv_HandleLoadingProgress);
 	}
 	obj = *p;
@@ -1629,7 +1619,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
 		d3_SelectUniverse(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
+			((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) main_TimerEvent), 0);
 		}
 		return;
 	}
@@ -1641,7 +1631,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	ch_GetSupermapForUniverse((char*) d3_ActiveScene);
 	((void (*)(int, int)) d3sm_Update)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) init_SetObjectType));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
 	for (v = ((int) ch_Storage.ch_CharacterStock); v < ((int) ch_Storage.ch_CharacterStock + 0xc00); v += 4) {
 		char* e = *(char**) v;
@@ -1666,7 +1656,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	d3_SceneCtxData.d3_Universes[*p * 0x3e0 + 0x3d5] = 0;
 	d3_SelectUniverse(saved, 0);
 	if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-		((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) gm_AdvanceGameClock), 0);
+		((int (*)(void*, int)) tb_PauseFunction)((void*) ((int) main_TimerEvent), 0);
 	}
 }
 
@@ -1691,8 +1681,8 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	saved = d3_CurrentContextIndex;
 	progress = 0;
 	restore = 0;
-	if ((gm_ClientModeFlags & 8) != 0 && !tb_FunctionPaused((void*) ((int) gm_AdvanceGameClock))) {
-		tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 1);
+	if ((gm_ClientModeFlags & 8) != 0 && !tb_FunctionPaused((void*) ((int) main_TimerEvent))) {
+		tb_PauseFunction((void*) ((int) main_TimerEvent), 1);
 		restore = 1;
 	}
 	p = (char*) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[prototypeIndex].category +
@@ -1700,7 +1690,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if (*p == (char) 0xff) {
 		if (gm_InWorldHud != 0 && (d2_SceneOverlayModalCount <= 0 || d2_InsideBuildingActive.active != 0)) {
 			flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x80;
-			mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)(
+			mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_CreateFade)(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -1710,9 +1700,9 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 				1
 			);
 			while (!(*mode & 4)) {
-				main_RunFrameLoop(0, flags);
+				MASTER(0, flags);
 			}
-			d2_ReleaseOverlaySprite(mode);
+			d2_DestroyFade(mode);
 			progress = ((int) sv_HandleLoadingProgress);
 		}
 		v = d3t_GetFreeUniverse();
@@ -1727,7 +1717,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
 			d3_SelectUniverse(saved, 0);
 			if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-				tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
+				tb_PauseFunction((void*) ((int) main_TimerEvent), 0);
 			}
 			return;
 		}
@@ -1736,24 +1726,24 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			d3_UpdateSceneDetailLevel((*(char**) &d3_CurrentFloor), 1);
 		}
 		d3_SelectUniverse(d3_CurrentContextIndex, 0);
-		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
+		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) init_SetObjectType));
 		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
 		*p = v;
 		d3_SelectUniverse(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
+			tb_PauseFunction((void*) ((int) main_TimerEvent), 0);
 		}
 		return;
 	}
 	if (!d3_SceneCtxData.d3_Universes[*p * 0x3dc + 0x3d5]) {
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
+			tb_PauseFunction((void*) ((int) main_TimerEvent), 0);
 		}
 		return;
 	}
 	if (gm_InWorldHud != 0 && d2_SceneOverlayModalCount <= 0) {
 		flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x80;
-		mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)(
+		mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_CreateFade)(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -1763,9 +1753,9 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			1
 		);
 		while (!(*mode & 4)) {
-			main_RunFrameLoop(0, flags);
+			MASTER(0, flags);
 		}
-		d2_ReleaseOverlaySprite(mode);
+		d2_DestroyFade(mode);
 		progress = ((int) sv_HandleLoadingProgress);
 	}
 	obj = *p;
@@ -1776,7 +1766,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if (!((char (*)(char*, void*, int)) d3_LoadScene)(name, 0, progress)) {
 		d3_SelectUniverse(saved, 0);
 		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-			tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
+			tb_PauseFunction((void*) ((int) main_TimerEvent), 0);
 		}
 		return;
 	}
@@ -1788,7 +1778,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	ch_GetSupermapForUniverse((char*) d3_ActiveScene);
 	((void (*)(int, int)) d3sm_Update)(*(int*) (d3_ActiveScene + 0xb0), (int) (*(char**) &d3_CurrentFloor));
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) d3_ResolveSceneObjectProtoId));
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x160, (void*) ((int) init_SetObjectType));
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 6, (void*) ((int) d3_InitBuildingSceneAnimRates));
 	for (v = ((int) ch_Storage.ch_CharacterStock); v < ((int) ch_Storage.ch_CharacterStock + 0xc00); v += 4) {
 		char* e = *(char**) v;
@@ -1813,7 +1803,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	d3_SceneCtxData.d3_Universes[*p * 0x3dc + 0x3d5] = 0;
 	d3_SelectUniverse(saved, 0);
 	if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-		tb_PauseFunction((void*) ((int) gm_AdvanceGameClock), 0);
+		tb_PauseFunction((void*) ((int) main_TimerEvent), 0);
 	}
 }
 
@@ -1828,7 +1818,7 @@ void init_FinalizeBuildingSceneLoadNoop(void)
 #endif
 /* ADDRESS: GOLDDETL 0x004fc240 */
 /* ADDRESS: GOLDDE 0x0050e0d0 */
-void gm_InitCityOfficialsAndCitizens(void)
+void init_NPCs(void)
 {
 	int flag;
 	int money;
@@ -2048,7 +2038,7 @@ void amt_CalcOfficeHolderAges(int n, int* dst, int* src)
 	j = gm_RandomMod(15);
 	for (i = 0; i < n; i++) {
 		amt_GetAmtInstById(src[i], buf);
-		dst[i] = t[j] - amt_GetRoleLevel((unsigned char) buf[8]) / 2;
+		dst[i] = t[j] - amt_GetLevelOfAmt((unsigned char) buf[8]) / 2;
 		j = (j + 1) % 15;
 	}
 }
@@ -2056,7 +2046,7 @@ void amt_CalcOfficeHolderAges(int n, int* dst, int* src)
 /* ADDRESS: GOLDTL 0x00511c60 */
 /* ADDRESS: GOLDDETL 0x004fc800 */
 /* ADDRESS: GOLDDE 0x0050e690 */
-int amt_InitOfficeHolders(void)
+int init_Stadtaemter(void)
 {
 	int age_rank_credit_defaults[30];
 	int rank_seeds[10];
@@ -2129,7 +2119,7 @@ int amt_InitOfficeHolders(void)
 		if (found >= 0xc) {
 			break;
 		}
-		if (gm_IsNpcEntityState(p) != 0) {
+		if (ai_IsSimulated(p) != 0) {
 			if (((ENTITY_SLOT*) p)->entity_state.u8 != 5) {
 				office_holder_slots[found] = (int) p;
 				found++;
@@ -2223,7 +2213,7 @@ int amt_InitOfficeHolders(void)
 			}
 		}
 		cm_RequestChangeAttribute();
-		gm_SetEntityAge(p, age);
+		sim_SetPlayersAge(p, age);
 		k = amt_RequestSetNewAmtstraeger((unsigned char) shuffledIds[i], p, 0xff);
 		if (k != -1) {
 			while (1) {
@@ -2403,7 +2393,7 @@ int amt_InitOfficeHolders(void)
 
 /* ADDRESS: GOLDDETL 0x004fd220 */
 /* ADDRESS: GOLDDE 0x0050f0b0 */
-void gm_InitChurchAndGuildStocks(void)
+void init_Kontor(void)
 {
 	int kinds[4];
 	int ids[8];
@@ -2509,7 +2499,7 @@ void gm_InitChurchAndGuildStocks(void)
 
 /* ADDRESS: GOLDDETL 0x004fd4b0 */
 /* ADDRESS: GOLDDE 0x0050f340 */
-void gm_InitializeShopInventory(void)
+void init_LagerBestand(void)
 {
 	Estate* s;
 	int count;
@@ -2712,7 +2702,7 @@ void init_SetupBetriebWorkers(Player* p)
 /* ADDRESS: GOLDTL 0x00512ee0 */
 /* ADDRESS: GOLDDETL 0x004fda80 */
 /* ADDRESS: GOLDDE 0x0050f910 */
-void gm_InitStartingEntitiesAndRelations(void)
+void init_Besitz(void)
 {
 	int i;
 	int gesamt = 0;
@@ -2800,8 +2790,8 @@ void gm_InitStartingEntitiesAndRelations(void)
 			} while (building_instance_offset < 0xa900);
 			if (!done) {
 				building_kind = gm_JobToBuildingType(*(unsigned char*) (entity_zeiger + 0x164));
-				if (lc_GetBauplatzPrefix(building_kind, building_lot_prefix) &&
-					(res = d3_CollectUnusedSceneObjects(building_lot_prefix, (char**) scene_object_candidates)) != 0) {
+				if (lc_GetGebaeudeBauklasse(building_kind, building_lot_prefix) &&
+					(res = lc_GetBauplatzObjects(building_lot_prefix, (char**) scene_object_candidates)) != 0) {
 					j = 0;
 					while (j < res) {
 						if (scene_object_candidates[j]) {
@@ -2827,7 +2817,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 			}
 		}
 
-		d2_SetProgressPercent(0, 0x55);
+		main_UpdateLoadingForm(0, 0x55);
 		for (i = 0; i < gesamt; i++) {
 			entity_zeiger = (char*) initial_entity_records[i];
 			if (entity_zeiger == 0) {
@@ -2882,7 +2872,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 			}
 		}
 
-		d2_SetProgressPercent(0, 0x5a);
+		main_UpdateLoadingForm(0, 0x5a);
 		for (k = 0xb; k <= 0xd; k++) {
 			int building_value;
 
@@ -2925,7 +2915,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 			building_counts_by_category[k]++;
 		}
 
-		d2_SetProgressPercent(0, 0x5f);
+		main_UpdateLoadingForm(0, 0x5f);
 		entity_zeiger = (char*) ((unsigned short* (*)(int, ...)) gm_StartFilteredEntitySearch)(2, 4, 0xffff, 5, 0x10);
 		if (entity_zeiger) {
 			h = cm_RequestAssignWorker(
@@ -3132,7 +3122,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 			cm_PollCommandQueue();
 			cm_ExecCommand();
 		}
-		((void (*)(int)) amt_InitOfficeHolders)(0);
+		((void (*)(int)) init_Stadtaemter)(0);
 		gm_UpdateEconomyStats();
 		gebaeude = (Gebaeude*) ((unsigned short* (*)(int, ...)) gm_StartFilteredEntitySearch)(1, 6);
 		while (gebaeude) {
@@ -3174,10 +3164,10 @@ void gm_InitStartingEntitiesAndRelations(void)
 			msg[0x36] = 1;
 			cm_SendCopyEntityData((int) msg);
 		}
-		he_EnsureAction0x6d();
-		he_EnsureAction0x6b();
-		he_EnsureAction0x7a();
-		he_EnsureCityBuilding0x2bActions();
+		he_SupervisorEinwanderung();
+		he_SupervisorBarde();
+		he_SupervisorRunPoliticians();
+		he_SupervisorKirche();
 		for (i = 0; i < 0x2ff; i++) {
 			entity_zeiger = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * sizeof(ENTITY_RECORD) + 2;
 			if (*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5 || *entity_zeiger == 3 ||
@@ -3214,7 +3204,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 
 /* ADDRESS: GOLDDETL 0x004fe8a0 */
 /* ADDRESS: GOLDDE 0x00510730 */
-int d3_CollectMatchingSceneObjects(char* name, int* list)
+int init_ObjectToDummyHelper(char* name, int* list)
 {
 	if (strstr(name, (char*) list + 0x804)) {
 		list[list[0] + 1] = (int) name;
@@ -3226,7 +3216,7 @@ int d3_CollectMatchingSceneObjects(char* name, int* list)
 /* ADDRESS: GOLDTL 0x00513d40 */
 /* ADDRESS: GOLDDETL 0x004fe8e0 */
 /* ADDRESS: GOLDDE 0x00510770 */
-void d3_PlaceBuildingProxyBoxes(char* name)
+void init_ObjectToDummy(char* name)
 {
 	char* c;
 	char* next;
@@ -3241,7 +3231,7 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 
 	memset(&q, 0, sizeof(q));
 	strcpy(q.path, name);
-	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x1c0, d3_CollectMatchingSceneObjects, &q);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x1c0, init_ObjectToDummyHelper, &q);
 	if (q.count == 0) {
 		return;
 	}
@@ -3317,7 +3307,7 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 
 /* ADDRESS: GOLDDETL 0x004fecc0 */
 /* ADDRESS: GOLDDE 0x00510ad0 */
-int gm_LoadCityMap(char* map)
+int init_Manual(char* map)
 {
 	void* folder;
 	int h;
@@ -3325,12 +3315,12 @@ int gm_LoadCityMap(char* map)
 	void* s;
 
 	gm_NextEntityId = 1;
-	gm_LoadCityIniData(map, 0);
+	init_ReadStadtFromProfile(map, 0);
 	d3_SelectUniverse(0, 0);
-	if (d3_LoadCityScene(map) == 0) {
+	if (init_LoadStadtScene(map) == 0) {
 		return 1;
 	}
-	srv_InitBuildingTypeTable();
+	amt_Open();
 	cm_InitCrimeRecords();
 #if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 	/* The German build removes no language folder from the city scene. */
@@ -3344,25 +3334,25 @@ int gm_LoadCityMap(char* map)
 		d3_KillObject((folder));
 	}
 #endif
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x140, gm_BindBuildingSceneObjects);
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x40, d3_ResolveSceneObjectProtoId);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x140, init_AllocGebaeude);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x40, init_SetObjectType);
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x20, d3_InheritSceneNodeData);
-	d3_PlaceBuildingProxyBoxes("bk_BRUNNEN");
-	d3_PlaceBuildingProxyBoxes("bk_GEFAENGNIS");
-	d3_PlaceBuildingProxyBoxes("bk_HANDWERK");
-	d3_PlaceBuildingProxyBoxes("bk_KIRCHE_KL");
-	d3_PlaceBuildingProxyBoxes("bk_KIRCHE_MT");
-	d3_PlaceBuildingProxyBoxes("bk_KIRCHE_GR");
-	d3_PlaceBuildingProxyBoxes("bk_RATHAUS");
-	d3_PlaceBuildingProxyBoxes("bk_STADTWACHE");
-	d3_PlaceBuildingProxyBoxes("bk_WIRTSHAUS_KL");
-	d3_PlaceBuildingProxyBoxes("bk_WIRTSHAUS_GR");
-	d3_PlaceBuildingProxyBoxes("bk_WOHNSITZ_KL");
-	d3_PlaceBuildingProxyBoxes("bk_WOHNSITZ_GR");
-	d3_PlaceBuildingProxyBoxes("bk_ZUNFTHAUS");
-	d3_PlaceBuildingProxyBoxes("bk_RAUBRITTERFESTE");
-	d3_PlaceBuildingProxyBoxes("bk_DOMIZIL");
-	d3_PlaceBuildingProxyBoxes("bk_STATUEN");
+	init_ObjectToDummy("bk_BRUNNEN");
+	init_ObjectToDummy("bk_GEFAENGNIS");
+	init_ObjectToDummy("bk_HANDWERK");
+	init_ObjectToDummy("bk_KIRCHE_KL");
+	init_ObjectToDummy("bk_KIRCHE_MT");
+	init_ObjectToDummy("bk_KIRCHE_GR");
+	init_ObjectToDummy("bk_RATHAUS");
+	init_ObjectToDummy("bk_STADTWACHE");
+	init_ObjectToDummy("bk_WIRTSHAUS_KL");
+	init_ObjectToDummy("bk_WIRTSHAUS_GR");
+	init_ObjectToDummy("bk_WOHNSITZ_KL");
+	init_ObjectToDummy("bk_WOHNSITZ_GR");
+	init_ObjectToDummy("bk_ZUNFTHAUS");
+	init_ObjectToDummy("bk_RAUBRITTERFESTE");
+	init_ObjectToDummy("bk_DOMIZIL");
+	init_ObjectToDummy("bk_STATUEN");
 	cm_BeginCommandSync();
 	cm_RequestAllocRaum(0x44, -1, 0, 0);
 	cm_RequestAllocRaum(0x45, -1, 0, 0);
@@ -3388,9 +3378,9 @@ int gm_LoadCityMap(char* map)
 			cm_RequestMoveCredits((*(Figure_gm_LoadCityMap**) &gm_CityEntity)->id, -1, i, 200000000);
 		}
 	}
-	gm_InitChurchAndGuildStocks();
+	init_Kontor();
 	cm_BeginCommandSync();
-	gm_InitializeShopInventory();
+	init_LagerBestand();
 	cm_EndCommandSync();
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_StepCommandQueue();
@@ -3410,7 +3400,7 @@ int gm_LoadCityMap(char* map)
 		gm_InitTownGoodsTable(i);
 	}
 	cm_BeginCommandSync();
-	gm_UpdateMarketStockSlots((unsigned char) ((char) gm_ActiveTownIndex));
+	gm_ObjectsAvailable((unsigned char) ((char) gm_ActiveTownIndex));
 	cm_EndCommandSync();
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_StepCommandQueue();
@@ -3439,8 +3429,8 @@ int d2_RunCreatePlayerWizard(char* p, char* s)
 	strcpy(((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0xa), p + 0x30);
 	strcpy(((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x2a), s);
 	strcpy(app_RuntimeRecords.d2_SelectedPlayerName, "Eurer Stadt");
-	d2_RunChoosePlayerDialog(0xc6, 1);
-	d2_ShowChooseProfessionDialog(0xc6);
+	main_ChoosePlayerSlow(0xc6, 1);
+	main_ChooseProfession(0xc6);
 	strcpy(p + 0x30, ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0xa));
 	strcpy(s, ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x2a));
 	*(short*) (p + 0xa) = 0x12;
@@ -3456,7 +3446,7 @@ int d2_RunCreatePlayerWizard(char* p, char* s)
 /* ADDRESS: GOLDTL 0x00514570 */
 /* ADDRESS: GOLDDETL 0x004ff010 */
 /* ADDRESS: GOLDDE 0x00510e20 */
-void d2_ShowNetworkLoadStatus(unsigned int message)
+void init_UpdateNetworkInit(unsigned int message)
 {
 	d2_SetForm(*&app_RuntimeRecords.d2_LoadingScreenFormId, 2);
 	io_Text((char*) ((int) &str_dollar_C));
@@ -3468,7 +3458,7 @@ void d2_ShowNetworkLoadStatus(unsigned int message)
 /* ADDRESS: GOLDTL 0x005145a0 */
 /* ADDRESS: GOLDDETL 0x004ff040 */
 /* ADDRESS: GOLDDE 0x00510e50 */
-int ls_StartNetworkGame(char* path)
+int init_NetworkGame(char* path)
 {
 	char text[512];
 	char file[260];
@@ -3482,7 +3472,7 @@ int ls_StartNetworkGame(char* path)
 	char* p;
 
 	sprintf(text, txt_TextTable.txt_TextEntries[7352], *&gm_PlayerCount);
-	d2_ShowNetworkLoadStatus((unsigned int) text);
+	init_UpdateNetworkInit((unsigned int) text);
 	*&nt_NetSyncFlags = 0;
 	do {
 		main_PumpWindowMessages();
@@ -3492,13 +3482,13 @@ int ls_StartNetworkGame(char* path)
 		if (*path == 0) {
 			sprintf(path, "%s/AUGSBURG.NET", main_CitiesDataPath);
 		}
-		d2_ShowNetworkLoadStatus((unsigned int) txt_TextTable.txt_TextEntries[7348]);
+		init_UpdateNetworkInit((unsigned int) txt_TextTable.txt_TextEntries[7348]);
 		if (ls_SendGame(path) == 0) {
 			return 1;
 		}
 	}
 	is_host = *&nt_NetSyncFlags & 1;
-	d2_ShowNetworkLoadStatus((unsigned int) txt_TextTable.txt_TextEntries[7349]);
+	init_UpdateNetworkInit((unsigned int) txt_TextTable.txt_TextEntries[7349]);
 	if (ls_WaitAndLoadNetSave() == 0) {
 		return 2;
 	}
@@ -3573,7 +3563,7 @@ int ls_StartNetworkGame(char* path)
 		if (*(unsigned char*) &gm_SelectedMissionIndex != 5) {
 			app_RuntimeRecords.gm_RandomSeed = timeGetTime();
 		}
-		gm_AllocRandomMissionJob(*(int*) (player_entity_record + 4), *&gm_SelectedMissionIndex, 1);
+		mis_GetRandMission(*(int*) (player_entity_record + 4), *&gm_SelectedMissionIndex, 1);
 	}
 	if (main_PostInitMenuFlag != 0) {
 		cm_RequestMoveCredits(
@@ -3596,22 +3586,22 @@ int ls_StartNetworkGame(char* path)
 		cm_StepCommandQueue();
 	}
 	if (is_host != 0) {
-		d2_ShowNetworkLoadStatus((unsigned int) txt_TextTable.txt_TextEntries[7350]);
-		gm_InitCityAndTradeState(*&gm_ActiveTownIndex);
+		init_UpdateNetworkInit((unsigned int) txt_TextTable.txt_TextEntries[7350]);
+		init_Stadt(*&gm_ActiveTownIndex);
 	}
 	sv_WaitForNetworkSync(0x24087);
-	d2_ShowNetworkLoadStatus((unsigned int) txt_TextTable.txt_TextEntries[7351]);
+	init_UpdateNetworkInit((unsigned int) txt_TextTable.txt_TextEntries[7351]);
 	init_LocalData();
 	sv_WaitForNetworkSync(0x24087);
 	if (is_host != 0) {
-		gm_RestockTownMarket(*&gm_ActiveTownIndex);
+		init_MarktStartAngebot(*&gm_ActiveTownIndex);
 		town_index = 0;
 		p = (char*) &gm_TownBaseBlock.gm_TownTable;
 		do {
 			if (*p == 0) {
 				break;
 			}
-			gm_UpdateMarketStockSlots(town_index);
+			gm_ObjectsAvailable(town_index);
 			cm_SendRandomMarktSlotDelta(town_index);
 			p += 0x2f4;
 			town_index++;
@@ -3624,7 +3614,7 @@ int ls_StartNetworkGame(char* path)
 		session = d3t_GetFreeUniverse();
 		d3_SelectUniverse(session, 0);
 		d3_LoadScene("scenes/*network.ed3", 0, 0);
-		d2_ShowMissionForEntity(*(int*) (player_entity_record + 4));
+		mis_ShowMissionForPlayer(*(int*) (player_entity_record + 4));
 		d3_KickScene();
 		d3_SelectUniverse(previous_scene_context_index, 0);
 	}
@@ -3635,7 +3625,7 @@ int ls_StartNetworkGame(char* path)
 /* ADDRESS: GOLDTL 0x00514a20 */
 /* ADDRESS: GOLDDETL 0x004ff4c0 */
 /* ADDRESS: GOLDDE 0x005112d0 */
-int ls_LoadNetworkGame(char* name)
+int init_LoadNetworkGame(char* name)
 {
 	Msg_ls_LoadNetworkGame msg;
 	char save[260];
@@ -3644,7 +3634,7 @@ int ls_LoadNetworkGame(char* name)
 
 	sprintf(path, "gamedata/network/%s.SAV", name);
 	sprintf(text, txt_TextTable.txt_TextEntries[7352], gm_PlayerCount);
-	d2_ShowNetworkLoadStatus((unsigned int) text);
+	init_UpdateNetworkInit((unsigned int) text);
 	nt_NetSyncFlags = 0;
 	do {
 		main_PumpWindowMessages();
@@ -3652,7 +3642,7 @@ int ls_LoadNetworkGame(char* name)
 	} while (nt_NetSyncFlags == 0);
 	if (nt_NetSyncFlags & 1) {
 		sprintf(save, "gamedata/network/%s.SRV", name);
-		d2_ShowNetworkLoadStatus((unsigned int) txt_TextTable.txt_TextEntries[7348]);
+		init_UpdateNetworkInit((unsigned int) txt_TextTable.txt_TextEntries[7348]);
 		if (ls_SendGame(save) == 0) {
 			return 1;
 		}
@@ -3667,7 +3657,7 @@ int ls_LoadNetworkGame(char* name)
 	}
 	((int (*)(char*, int)) ls_LoadGame)(path, 5);
 	sv_WaitForNetworkSync(0x24087);
-	d2_ShowNetworkLoadStatus((unsigned int) txt_TextTable.txt_TextEntries[7351]);
+	init_UpdateNetworkInit((unsigned int) txt_TextTable.txt_TextEntries[7351]);
 	init_LocalData();
 	d2_SuppressOverlay = 0;
 	return 0;
@@ -3675,7 +3665,7 @@ int ls_LoadNetworkGame(char* name)
 
 /* ADDRESS: GOLDDETL 0x004ff5f0 */
 /* ADDRESS: GOLDDE 0x00511400 */
-int gm_InitCityAndTradeState(int variant)
+int init_Stadt(int variant)
 {
 	int wares[8];
 	int* p;
@@ -3688,7 +3678,7 @@ int gm_InitCityAndTradeState(int variant)
 	if (nt_ClientSocket == -1) {
 		srand(timeGetTime());
 	}
-	((void (*)(int)) gm_InitCityOfficialsAndCitizens)(0);
+	((void (*)(int)) init_NPCs)(0);
 	if (gm_TradeRouteInitGateFlag != 0) {
 		for (i = 0; i < 768; i++) {
 			if (((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_state == 6) {
@@ -3771,7 +3761,7 @@ int gm_InitCityAndTradeState(int variant)
 			wares
 		);
 	}
-	gm_InitStartingEntitiesAndRelations();
+	init_Besitz();
 	pl = gm_GetGuildHall(1);
 	if (pl != 0) {
 		u = gm_ff_Objekt(pl->home, 2, 6, 0, 0x115);
@@ -3795,7 +3785,7 @@ void d3_RegisterFackelSlot(char* nodeName)
 /* ADDRESS: GOLDDETL 0x004ff7a0 */
 /* ADDRESS: GOLD 0x005115e0 */
 /* ADDRESS: GOLDDE 0x005115b0 */
-char d3_CollectFackelObjects(char* name, FACKEL_LIST* list)
+char SearchTorchHelper(char* name, FACKEL_LIST* list)
 {
 	if (strstr(name, "ub_FACKEL_") != 0) {
 		list->items[list->count] = (unsigned int) name;
@@ -3807,7 +3797,7 @@ char d3_CollectFackelObjects(char* name, FACKEL_LIST* list)
 /* ADDRESS: GOLDDETL 0x004ff7f0 */
 /* ADDRESS: GOLD 0x00511630 */
 /* ADDRESS: GOLDDE 0x00511600 */
-void d3_ReparentFackelLights(int x)
+void init_RemoveTorchHelper(int x)
 {
 	struct FACKEL_OBJ_LIST l;
 	char* o;
@@ -3815,7 +3805,7 @@ void d3_ReparentFackelLights(int x)
 	int i;
 
 	l.n = 0;
-	d3_EnumObjectsUniverse(d3_ActiveScene, x, 0x2c0, (void*) d3_CollectFackelObjects, &l);
+	d3_EnumObjectsUniverse(d3_ActiveScene, x, 0x2c0, (void*) SearchTorchHelper, &l);
 	for (i = 0; i < l.n; i++) {
 		for (o = *(char**) (l.a[i] + D3_OBJ_CHILD_OFF); o != 0; o = next) {
 			next = *(char**) (o + D3_OBJ_NEXT_OFF);
@@ -3832,7 +3822,7 @@ void d3_ReparentFackelLights(int x)
 /* ADDRESS: GOLDDE 0x005116b0 */
 void d3_RebuildSceneQuadtreeAndLighting(void)
 {
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void (*)(void)) d3_ReparentFackelLights);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, (void (*)(void)) init_RemoveTorchHelper);
 	if (d3_SceneCellTree) {
 		((void (*)(int)) d3q_Delete)(d3_SceneCellTree);
 		d3_SceneCellTree = d3q_Create(0, 0x40, 8, 7);
@@ -3874,7 +3864,7 @@ char d3_ClassifyBuildingSceneObject(char* o)
 
 /* ADDRESS: GOLDDETL 0x004ff980 */
 /* ADDRESS: GOLDDE 0x00511790 */
-void d3_RebuildWorldScene(void)
+void init_PrepareScene(void)
 {
 	char* e;
 	char* o;
@@ -3890,7 +3880,7 @@ void d3_RebuildWorldScene(void)
 	}
 	d3_EnumObjectsUniverse((int) d3_ActiveScene, 0, 0x40, (void*) d3_ClassifyBuildingSceneObject, 0);
 	d3_RebuildSceneQuadtreeAndLighting();
-	d3_ReleaseUnusedSceneObjects();
+	lc_ValidateBauplatzAll();
 	d3sm_Update((char*) *(int*) (((char*) d3_ActiveScene) + 0xb0), d3_CurrentFloor);
 }
 
@@ -3898,7 +3888,7 @@ void d3_RebuildWorldScene(void)
 /* ADDRESS: GOLDTL 0x00514f90 */
 /* ADDRESS: GOLDDETL 0x004ffa00 */
 /* ADDRESS: GOLDDE 0x00511810 */
-void d3_MarkSceneObjectForQuadtree(char* a)
+void init_QuadtreeHelper(char* a)
 {
 	int t;
 	t = ((D3_OBJECT*) a)->scene_kind;
@@ -3915,20 +3905,20 @@ void d3_MarkSceneObjectForQuadtree(char* a)
 /* ADDRESS: GOLD 0x00511870 */
 /* ADDRESS: GOLDTL 0x00514fc0 */
 /* ADDRESS: GOLDDE 0x00511840 */
-void d3_RebuildSceneQuadtree(void)
+void init_Quadtree(void)
 {
 	if (d3_SceneCellTree) {
 		((void (*)(int)) d3q_Delete)(d3_SceneCellTree);
 		d3_SceneCellTree = 0;
 	}
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x40, d3_MarkSceneObjectForQuadtree);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x40, init_QuadtreeHelper);
 	d3_SceneCellTree = d3q_Create(0, 0x40, 8, 7);
 }
 
 /* ADDRESS: GOLDTL 0x00515010 */
 /* ADDRESS: GOLDDETL 0x004ffa80 */
 /* ADDRESS: GOLDDE 0x00511890 */
-void init_AssignBuildingNames(void)
+void init_RandomizeGebNames(void)
 {
 	char tmp[0x200];
 	char tbl[12][0x40];
@@ -4038,7 +4028,7 @@ void init_LocalData(void)
 		err_Inform("init_LocalData(): gm_RichterEvangelisch==NULL");
 	}
 	if ((gm_ClientModeFlags & 0x44) == 0) {
-		init_AssignBuildingNames();
+		init_RandomizeGebNames();
 	}
 	gm_ResetWarehouseStock();
 }
@@ -4047,7 +4037,7 @@ void init_LocalData(void)
 /* ADDRESS: GOLDDETL 0x004ffdb0 */
 /* ADDRESS: GOLDDE 0x00511bc0 */
 /* ADDRESS: GOLD 0x00511bf0 */
-void gm_RestockTownMarket(int idx)
+void init_MarktStartAngebot(int idx)
 {
 	char* rec;
 	char* p;
@@ -4084,7 +4074,7 @@ void gm_RestockTownMarket(int idx)
 
 /* ADDRESS: GOLDDETL 0x004ffe60 */
 /* ADDRESS: GOLDDE 0x00511c70 */
-void gm_InitStartingBuildingsAndWorkers(void)
+void init_HandwerksMeister(void)
 {
 	int i;
 	ENTITY_RECORD* ent;
@@ -4130,7 +4120,7 @@ void gm_InitStartingBuildingsAndWorkers(void)
 /* ADDRESS: GOLDTL 0x00515540 */
 /* ADDRESS: GOLDDETL 0x004fffb0 */
 /* ADDRESS: GOLDDE 0x00511dc0 */
-int init_EnsureObjektSceneContext(char* object)
+int init_GetObjectUniverse(char* object)
 {
 	int index;
 
@@ -4158,7 +4148,7 @@ int init_EnsureObjektSceneContext(char* object)
 /* Twin of GOLDTL 0x5155e0; the GOLD slot records are 0x3e0 bytes, not 0x3dc. */
 /* ADDRESS: GOLD 0x00511e90 */
 /* ADDRESS: GOLDDE 0x00511e60 */
-int init_AllocateGebaeudeSceneSlot(unsigned char* e)
+int init_GetGebaeudeUniverse(unsigned char* e)
 {
 	int k;
 	int r;
@@ -4187,7 +4177,7 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 #else
 /* ADDRESS: GOLDTL 0x005155e0 */
 /* ADDRESS: GOLDDETL 0x00500050 */
-int init_AllocateGebaeudeSceneSlot(unsigned char* e)
+int init_GetGebaeudeUniverse(unsigned char* e)
 {
 	int k;
 	int r;
@@ -4217,7 +4207,7 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00511f50 */
-void d3_UpdateBuildingSlotVisibility(char* record)
+void init_SetObjectVisible(char* record)
 {
 	char* list;
 	unsigned char* entry;
@@ -4410,7 +4400,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		}
 	}
 	if (strncmp(record, "no_", 3) == 0) {
-		idx = gm_FindObjektPrototypeByName(record + 6);
+		idx = gm_GetObjektByName(record + 6);
 		if (idx != -1) {
 			if (lpObjektePROT[idx * 65] == 2) {
 				if (gm_ff_Objekt(*(int*) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0) {
@@ -4443,7 +4433,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 /* ADDRESS: GOLDTL 0x005156a0 */
 /* ADDRESS: GOLDDE 0x00511f20 */
 /* ADDRESS: GOLDDETL 0x00500110 */
-void d3_UpdateBuildingSlotVisibility(char* record)
+void init_SetObjectVisible(char* record)
 {
 	char* list;
 	unsigned char* entry;
@@ -4641,7 +4631,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		}
 	}
 	if (strncmp(record, "no_", 3) == 0) {
-		idx = gm_FindObjektPrototypeByName(record + 6);
+		idx = gm_GetObjektByName(record + 6);
 		if (idx != -1) {
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[idx].kind == 2) {
 				if (gm_ff_Objekt(*(int*) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0) {
@@ -4673,12 +4663,12 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 #endif
 /* ADDRESS: GOLDDETL 0x005006b0 */
 /* ADDRESS: GOLDDE 0x005124d0 */
-void init_AllocateKind0bSceneSlot(void)
+void init_Waldstueck(void)
 {
 	int r;
 	r = (int) gm_StartFilteredEntitySearch(1, 5, 0xb);
 	if (r != 0) {
-		init_AllocateGebaeudeSceneSlot((unsigned char*) r);
+		init_GetGebaeudeUniverse((unsigned char*) r);
 	}
 }
 
@@ -4686,7 +4676,7 @@ void init_AllocateKind0bSceneSlot(void)
 /* ADDRESS: GOLDTL 0x00515c60 */
 /* ADDRESS: GOLDDETL 0x005006d0 */
 /* ADDRESS: GOLDDE 0x005124f0 */
-void evt_StartShopIntroScript(Player_evt_StartShopIntroScript* building, OBJECT_INSTANCE* visitor)
+void init_StartPurchaseScript(Player_evt_StartShopIntroScript* building, OBJECT_INSTANCE* visitor)
 {
 	int zv[2];
 	char owner_scene_name[48];
@@ -4738,7 +4728,7 @@ found:
 			sprintf(
 				path,
 				"%slocations\\%s\\Einkauf_%s.esc",
-				evt_ScriptPath,
+				evt_Path,
 				owner_prototype_or_script,
 				owner_prototype_or_script
 			);
@@ -4748,7 +4738,7 @@ found:
 			sprintf(
 				path,
 				"%slocations\\%s\\Einkauf_%s.esc",
-				evt_ScriptPath,
+				evt_Path,
 				owner_prototype_or_script,
 				owner_prototype_or_script
 			);
@@ -4772,7 +4762,7 @@ found:
 			(void*) (char*) script_file_or_instance,
 			2,
 			*(int*) (context_character + 0x184),
-			(int) d3snd_PlayShopFavorGreeting
+			(int) snd_IntroductionCallback
 		);
 		*(int*) (script_file_or_instance + 0xc94) = *(int*) (context_character + 0x184);
 		*(int*) (*(int*) (context_character + 0x184) + 0x28) = *(int*) (script_file_or_instance + 0x100);
@@ -4787,7 +4777,7 @@ found:
 /* ADDRESS: GOLDTL 0x00515e10 */
 /* ADDRESS: GOLDDETL 0x00500880 */
 /* ADDRESS: GOLDDE 0x005126a0 */
-void d3snd_PlayNamedSceneSound(char* scene_object)
+void init_CreateSoundEmitter(char* scene_object)
 {
 	char sample_name[0x100];
 	void* voice;
@@ -4882,7 +4872,7 @@ void d3snd_PlayAmbientVoice(int soundName, int volume, int pitch)
 /* ADDRESS: GOLDDE 0x00512840 */
 void d3snd_PlayBuildingAmbient(unsigned char* building_entity)
 {
-	gm_GetSeason(((char*) &gm_ClockTimestampNow));
+	gm_time_GetRealSeason(((char*) &gm_ClockTimestampNow));
 	if (building_entity != 0 && gm_CheckEntityType((Player*) building_entity) &&
 		*(short*) (building_entity + 0x29) == 0xfd && *building_entity == 0x1e) {
 		d3snd_PlayAmbientVoice((int) "AesteKnacken_s", 0x50, 0x1f40);
@@ -4905,7 +4895,7 @@ void d3snd_StopAllAmbientVoices(void)
 /* ADDRESS: GOLDTL 0x00516040 */
 /* ADDRESS: GOLDDETL 0x00500ab0 */
 /* ADDRESS: GOLDDE 0x005128d0 */
-void d3_UpdateTerrainSeasonTextures(void)
+void init_SelectFloorTextures(void)
 {
 	char buf[0x80];
 	char name[0x80];
@@ -4918,7 +4908,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 	unsigned int offset;
 	char byte;
 
-	mode = ((int (*)(char*)) gm_GetSeason)(((char*) &gm_ClockTimestampNow));
+	mode = ((int (*)(char*)) gm_time_GetRealSeason)(((char*) &gm_ClockTimestampNow));
 	if (d3_CurrentFloor == 0) {
 		return;
 	}
@@ -4956,7 +4946,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 				*q = 0;
 			}
 			sprintf(name, "%s_SNOW", buf);
-			if (d3_ResolveTexturePath(name) != 0) {
+			if (ts_FindOnDisk(name) != 0) {
 				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
@@ -4999,7 +4989,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 				*q = 0;
 			}
 			sprintf(name, "%s_HERBST", buf);
-			if (d3_ResolveTexturePath(name) != 0) {
+			if (ts_FindOnDisk(name) != 0) {
 				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
@@ -5042,7 +5032,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 				*q = 0;
 			}
 			sprintf(name, "%s_FRUEHLING", buf);
-			if (d3_ResolveTexturePath(name) != 0) {
+			if (ts_FindOnDisk(name) != 0) {
 				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
@@ -5085,7 +5075,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 			}
 			if (q != 0) {
 				*q = 0;
-				if (d3_ResolveTexturePath(buf) != 0) {
+				if (ts_FindOnDisk(buf) != 0) {
 					d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) buf, i);
 				}
 			}
@@ -5095,7 +5085,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 
 /* ADDRESS: GOLDDETL 0x00500fc0 */
 /* ADDRESS: GOLDDE 0x00512de0 */
-void d3_ApplyVegetationTextureSet(char* obj)
+void init_SelectVegetationSet(char* obj)
 {
 	if (!strncmp(obj, "pfl_", 4) || !strncmp(obj, "vg_", 3) || strncmp(obj, "!vg_", 4) == 0) {
 		d3_SelectTextureSet(obj, *(int*) (obj + 0x1cc), (*(char*) &d3_CurrentSeason), 1);
@@ -5104,7 +5094,7 @@ void d3_ApplyVegetationTextureSet(char* obj)
 
 /* ADDRESS: GOLDDETL 0x00501020 */
 /* ADDRESS: GOLDDE 0x00512e40 */
-char d3_ApplySeasonTextureSet(char* obj)
+char init_SelectBuildingSet(char* obj)
 {
 	int scene_kind;
 
@@ -5122,7 +5112,7 @@ char d3_ApplySeasonTextureSet(char* obj)
 
 /* ADDRESS: GOLDDETL 0x00501060 */
 /* ADDRESS: GOLDDE 0x00512e80 */
-char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent)
+char init_SelectUpgradeSet(char* obj, unsigned char* ent)
 {
 	BUILDING_PROTOTYPE* proto;
 	int max_level;
@@ -5148,7 +5138,7 @@ char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent)
 
 /* ADDRESS: GOLDDETL 0x00501110 */
 /* ADDRESS: GOLDDE 0x00512f30 */
-void ch_PreloadBuildingMotions(unsigned char* home)
+void init_AnimationPreload(unsigned char* home)
 {
 	BuildingMotionSet* s;
 	int k;
@@ -5197,7 +5187,7 @@ void ch_PreloadBuildingMotions(unsigned char* home)
 /* ADDRESS: GOLDTL 0x005167c0 */
 /* ADDRESS: GOLDDETL 0x00501230 */
 /* ADDRESS: GOLDDE 0x00513050 */
-void d3_UpdateBuildingView(unsigned char* building, int queryId)
+void init_PrepareLocation(unsigned char* building, int queryId)
 {
 	int mode;
 	int type;
@@ -5208,7 +5198,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 	unsigned char* obj;
 	unsigned char** p;
 
-	mode = ((int (*)(char*)) gm_GetSeason)(&(*(char*) &gm_ClockTimestampNow));
+	mode = ((int (*)(char*)) gm_time_GetRealSeason)(&(*(char*) &gm_ClockTimestampNow));
 	gm_GetBuildingTypeCategory(*building);
 	rec = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*building];
 	entity = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, queryId);
@@ -5260,15 +5250,15 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 	d3_FogDistanceScale = 1.0f;
 	d3_MaxLightingUpdateVerts = 0x800;
 	if (gm_CheckEntityType((Player*) (char*) building)) {
-		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, d3_ApplyVegetationTextureSet);
-		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, d3_ApplySeasonTextureSet);
+		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, init_SelectVegetationSet);
+		d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0xc0, init_SelectBuildingSet);
 	}
 	if (*building == 0x1e && queryId == 0xfd) {
-		d3_ShowPflanzenMapEntries(*(int*) (building + 0x71));
+		plt_InitPlantMap(*(int*) (building + 0x71));
 	}
 	scene_Globals.d3_ViewedBuildingRecord = (char*) building;
 	ch_CollectContextCharacters((char*) building);
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1e0, d3_UpdateBuildingSlotVisibility);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x1e0, init_SetObjectVisible);
 	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x20, d3_InitGateNodeFlags);
 	gm_UpdateResidenceOwnerDecor((char*) building);
 	i = 0;
@@ -5372,7 +5362,7 @@ void d3_SetExteriorLightingDefaults(void)
 #endif
 /* ADDRESS: GOLDDETL 0x005016c0 */
 /* ADDRESS: GOLDDE 0x00513400 */
-void d3_SetupInteriorScene(Player_d3_SetupInteriorScene* p, void* unit)
+void init_Location(Player_d3_SetupInteriorScene* p, void* unit)
 {
 	Office_d3_SetupInteriorScene* o;
 	Contact* c;
@@ -5400,22 +5390,22 @@ void d3_SetupInteriorScene(Player_d3_SetupInteriorScene* p, void* unit)
 		}
 		else {
 			d3_SetObjectVisible(c, 1);
-			evt_StartShopIntroScript((Player_evt_StartShopIntroScript*) p, unit);
+			init_StartPurchaseScript((Player_evt_StartShopIntroScript*) p, unit);
 		}
 		c->shown = 1;
 	}
 	else if (o->kind == 5 && p->slot != gm_LocalPlayerSlot) {
-		evt_StartShopIntroScript((Player_evt_StartShopIntroScript*) p, unit);
+		init_StartPurchaseScript((Player_evt_StartShopIntroScript*) p, unit);
 	}
-	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x20, d3snd_PlayNamedSceneSound);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 0x20, init_CreateSoundEmitter);
 	d3snd_PlayBuildingAmbient((unsigned char*) p);
 	if (gm_CheckEntityType((Player*) p) == 0) {
-		d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0xc0, d3_ApplyBuildingTextureSet, p);
+		d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0xc0, init_SelectUpgradeSet, p);
 	}
 	d3_UpdateSceneDetailLevel((char*) d3_CurrentFloor, 0);
-	d3_UpdateTerrainSeasonTextures();
+	init_SelectFloorTextures();
 	d3_PrecacheTextures(0);
-	d3_ApplySceneLightingPreset();
+	sv_ExchangeLightSet();
 }
 
 #if defined(REBREW_GOLD)
@@ -5565,7 +5555,7 @@ void d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 /* ADDRESS: GOLDDETL 0x00501940 */
 /* ADDRESS: GOLD 0x005136e0 */
 /* ADDRESS: GOLDDE 0x005136b0 */
-void d3_CleanupBuildingScene(void)
+void init_UnprepareLocation(void)
 {
 	char* p;
 
@@ -5587,13 +5577,13 @@ void d3_CleanupBuildingScene(void)
 
 /* ADDRESS: GOLDDETL 0x005019d0 */
 /* ADDRESS: GOLDDE 0x00513740 */
-void d3_ResetWorldSceneState(void)
+void init_PrepareCity(void)
 {
 	int mode;
 	View* view;
 	int i;
 
-	mode = ((int (*)(char*)) gm_GetSeason)(&(*(char*) &gm_ClockTimestampNow));
+	mode = ((int (*)(char*)) gm_time_GetRealSeason)(&(*(char*) &gm_ClockTimestampNow));
 	if (d3_CurrentContextIndex != 0) {
 		return;
 	}
@@ -5602,12 +5592,12 @@ void d3_ResetWorldSceneState(void)
 	);
 	if (view != 0 && view->zoom != -1.0f) {
 		d3_SetObjectPosition((char*) ((Camera*) d3_ActiveCamera), (float*) view->pos);
-		d3_SetCameraHeightFraction(view->zoom);
+		sv_InitCityCam(view->zoom);
 		((Camera*) d3_ActiveCamera)->angle = view->angle;
 		d3_SetObjectAngle((char*) ((Camera*) d3_ActiveCamera), (float*) ((Camera*) d3_ActiveCamera)->pos);
 	}
 	else {
-		d3_SetCameraHeightFraction(0.33f);
+		sv_InitCityCam(0.33f);
 	}
 	for (i = 0; i < 768; i++) {
 		if (((Entity_d3_ResetWorldSceneState*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].obj != 0 &&
@@ -5649,13 +5639,13 @@ void d3_ResetWorldSceneState(void)
 		(int) (*(Scene_d3_ResetWorldSceneState**) &d3_ActiveScene),
 		0,
 		0xe0,
-		d3_ApplyVegetationTextureSet
+		init_SelectVegetationSet
 	);
 	d3_EnumObjectsUniverseNoUserData(
 		(int) (*(Scene_d3_ResetWorldSceneState**) &d3_ActiveScene),
 		0,
 		0xc0,
-		d3_ApplySeasonTextureSet
+		init_SelectBuildingSet
 	);
 #if !defined(REBREW_GOLD)
 	d3_SetExteriorLightingDefaults();
@@ -5671,12 +5661,12 @@ void d3_ResetWorldSceneState(void)
 				0
 			);
 	}
-	d3_UpdateTerrainSeasonTextures();
+	init_SelectFloorTextures();
 	((void (*)(int, int)) d3_UpdateSceneDetailLevel)(d3_CurrentFloor, 0);
 	d3_FloorFogClampEnabled = 1;
 	evt_ActiveContextId = 0;
 	d3_FogDistanceScale = 1.0f - (unsigned char) (*(int*) (&io_GameOptions.d3_FogDensitySetting)) * 0.01f;
-	d3_UpdateDaylightPhase(&(*(char*) &gm_ClockTimestampNow));
+	sv_SetLightByTime(&(*(char*) &gm_ClockTimestampNow));
 	if (d3_SceneContextSwitched != 0) {
 		d3_PrecacheTextures(0);
 	}

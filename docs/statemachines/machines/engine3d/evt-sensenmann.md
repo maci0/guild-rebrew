@@ -51,8 +51,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Ending | run |  | Removed | Cleanup run: the reaper disappears and the plague music stops. |  | `d3_KillObject` `msx_RestoreMusicIfAllowed` `he_FreeAction` | `he_RunSensenmann:12` |
-| 1 | any state | run | `!has_obj && !spawn_ok` | Removed | The figure does not exist yet and cannot be created, so the event is dropped. |  | `he_SpawnSensenmann` `he_FreeAction` `msx_RestoreMusicIfAllowed` | `he_RunSensenmann:23` |
+| 0 | Ending | run |  | Removed | Cleanup run: the reaper disappears and the plague music stops. |  | `d3_KillObject` `msx_RestoreMusicIfAllowed` `he_FreeHandlungsEinheit` | `he_RunSensenmann:12` |
+| 1 | any state | run | `!has_obj && !spawn_ok` | Removed | The figure does not exist yet and cannot be created, so the event is dropped. |  | `he_SpawnSensenmann` `he_FreeHandlungsEinheit` `msx_RestoreMusicIfAllowed` | `he_RunSensenmann:23` |
 | 2 | Walking to the target | run | `move == 1` | Walking to the target | He has not arrived yet; check again in 2 game minutes. | `delay = 2` | `he_StepSensenmannMove` | `he_RunSensenmann:42` |
 | 3 | Walking to the target | run | `move == 2 && visits == 0 && cam_ok` | Turning to the next target | All visits are done: the stored start place (+0xac) becomes the last target, so he walks back out. | `visits = -1`<br>`delay = 15` | `he_PlaceSensenmannCamera` | `he_RunSensenmann:53` |
 | 4 | Walking to the target | run | `move == 2 && visits > 0 && target_found && cam_ok` | Turning to the next target | A next building was found by scanning up to 256 building slots in steps of +0xbc for one that is placed and whose category is in the mask 0x807c4110 or is 32. Which building kinds those categories are was not looked up. | `visits -= 1`<br>`delay = 15` | `he_PlaceSensenmannCamera` | `he_RunSensenmann:94` |
@@ -61,7 +61,7 @@ stateDiagram-v2
 | 7 | Walking to the target | run | `move == 2` | Ending | After the walk out (visit count below 0), or with no suitable building left, the event ends. |  |  | `he_RunSensenmann:61` |
 | 8 | Walking to the target | run |  | Ending | The walk failed, so the event ends. | `delay = 2` |  | `he_RunSensenmann:102` |
 | 9 | Turning to the next target | run | `aim_ok` | Walking to the target | He is turned toward the new target and starts walking. | `delay = 2` | `he_AimSensenmann` | `he_RunSensenmann:107` |
-| 10 | Turning to the next target | run |  | Ending | He cannot be aimed at the target (a model is missing): a plague catastrophe message (text 0x20cd or 0x20ce, sound KATASTROPHE_PEST_HS_18 or _19, chosen by gm_RandomMod(2)) is posted to every entity of type 6, and the event ends. | `delay = 2` | `he_BroadcastReaperEvent` | `he_RunSensenmann:110` |
+| 10 | Turning to the next target | run |  | Ending | He cannot be aimed at the target (a model is missing): a plague catastrophe message (text 0x20cd or 0x20ce, sound KATASTROPHE_PEST_HS_18 or _19, chosen by gm_RandomMod(2)) is posted to every entity of type 6, and the event ends. | `delay = 2` | `msg_PestEnd` | `he_RunSensenmann:110` |
 
 ## Events
 

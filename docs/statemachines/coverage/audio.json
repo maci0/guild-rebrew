@@ -63,12 +63,12 @@
     "machine": "music-override"
   },
   {
-    "functions": ["msx_SelectOutdoorTrack"],
+    "functions": ["snd_TriggerSeasonMsx"],
     "verdict": "machine",
     "machine": "music-outdoor-track-select"
   },
   {
-    "functions": ["msx_StartLocationTrack"],
+    "functions": ["snd_TriggerLocationMsx"],
     "verdict": "machine",
     "machine": "music-location-track-start"
   },
@@ -138,7 +138,7 @@
     "reason": "Read in full. One pass over the root samples and every set that stores each sample's file size and the byte totals, replacing %lang in the path. Returns -1 on the first missing file. Compares no value across calls and dispatches nothing."
   },
   {
-    "functions": ["msx_StopOutdoorTrackOnSeason"],
+    "functions": ["snd_UpdateMsx"],
     "verdict": "machine",
     "machine": "music-scheduler"
   },

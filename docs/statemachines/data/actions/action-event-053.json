@@ -34,7 +34,7 @@
     {
       "id": "tick",
       "label": "he_RunEvent053(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -59,7 +59,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The town festival has taken place or was called off. he_FreeAction released the record.",
+      "doc": "The town festival has taken place or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -75,12 +75,12 @@
       "calls": [
         "io_sprintf",
         "gm_RandomMod",
-        "ai_FindEntityInFavorRange",
-        "gm_ResolveEntityById",
+        "amt_SelectBuilding",
+        "gm_FindById",
         "he_PostEntityMessage",
         "gm_CalcPersonWealth",
         "cm_RequestTransferCurrencyNoKill",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEvent053:52"
     },
@@ -89,7 +89,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEvent053:17",
       "doc": "The cancelled event is released without paying anyone."

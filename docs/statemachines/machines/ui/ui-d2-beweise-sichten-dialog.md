@@ -84,7 +84,7 @@ stateDiagram-v2
 | `target_ok` | input | bool | 1 |  | The requested target record exists and its byte +0x166 is not 0xd. |
 | `evidence_count` | input | int | 1 | 0.. | gs_CollectEvidenceIndicesForTarget result. |
 | `trial_result` | input | int | 32 |  | Value returned by gs_StartCourtTrial on the AI path, or by d2_RunBeweiseDetailsTrialDialog on the player path. The details dialog returns 0 when it was shown or the slot is invalid and 0x60 without evidence; it drops the gs_StartCourtTrial result. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `result` | output | int | 32 |  | Return code: 0x20 by default, 0x60 when the AI path has no case, the gs_StartCourtTrial result on the AI path, and after a card click the details dialog result (0 or 0x60). |
 
 ## Sources

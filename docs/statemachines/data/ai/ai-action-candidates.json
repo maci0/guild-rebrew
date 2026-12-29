@@ -5,11 +5,11 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "ai_BuildActionCandidates clears the 32 entry table ai_ActionCandidates and fills it with the people the character has a political reason to deal with. Each entry gets role flags and the relation score gm_CalcEntityFavor. Who is collected depends on whether the character holds an office (Amt, byte +0x166), which office group and level it is, and whether it applies for an office (byte +0x168). Finally the iteration ring used by the target pickers is seeded.",
+  "summary": "amt_GenTargets4Plr clears the 32 entry table ai_ActionCandidates and fills it with the people the character has a political reason to deal with. Each entry gets role flags and the relation score gm_CalcEntityFavor. Who is collected depends on whether the character holds an office (Amt, byte +0x166), which office group and level it is, and whether it applies for an office (byte +0x168). Finally the iteration ring used by the target pickers is seeded.",
   "stateVar": "gm_EntityCandidateCount",
   "sources": [
     {
-      "function": "ai_BuildActionCandidates",
+      "function": "amt_GenTargets4Plr",
       "module": "GOLDTL",
       "va": "0x004a3530",
       "basis": "native"
@@ -39,7 +39,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Role level of the office from amt_GetRoleLevel.",
+      "doc": "Role level of the office from amt_GetLevelOfAmt.",
       "min": 0,
       "max": 8
     },
@@ -98,7 +98,7 @@
   "events": [
     {
       "id": "build",
-      "label": "ai_BuildActionCandidates(entity)",
+      "label": "amt_GenTargets4Plr(entity)",
       "doc": "Called once per AI turn of a living character."
     },
     {
@@ -183,8 +183,8 @@
         "count = min(32, found)"
       ],
       "calls": [
-        "amt_CollectOfficeSlotsByGroup",
-        "amt_GetRoleLevel",
+        "amt_GetUsedAmtGroupByClass",
+        "amt_GetLevelOfAmt",
         "gm_CalcEntityFavor"
       ],
       "doc": "The character holds no office.",
@@ -198,9 +198,9 @@
         "phase_flags = 0x10"
       ],
       "calls": [
-        "amt_GetRoleLevel",
+        "amt_GetLevelOfAmt",
         "amt_GetAmtProtByAmtType",
-        "amt_CollectOfficeSlotsByGroup"
+        "amt_GetUsedAmtGroupByClass"
       ],
       "doc": "The character holds an office; its group and level decide whom it deals with.",
       "src": "0x004a3764"
@@ -213,7 +213,7 @@
         "phase_flags = 1"
       ],
       "calls": [
-        "amt_CollectOfficeSlotsByGroup"
+        "amt_GetUsedAmtGroupByClass"
       ],
       "doc": "After the colleagues come the related groups.",
       "src": "0x004a38c9"
@@ -227,8 +227,8 @@
         "phase_flags = 0x40"
       ],
       "calls": [
-        "amt_CollectOfficeSlotsByGroup",
-        "amt_GetRoleLevel"
+        "amt_GetUsedAmtGroupByClass",
+        "amt_GetLevelOfAmt"
       ],
       "doc": "Level 3 and 6 offices also watch the next office level up.",
       "src": "0x004a39f5"
@@ -242,8 +242,8 @@
         "phase_flags = 0x80"
       ],
       "calls": [
-        "amt_CollectOfficeSlotsByGroup",
-        "amt_GetRoleLevel"
+        "amt_GetUsedAmtGroupByClass",
+        "amt_GetLevelOfAmt"
       ],
       "doc": "Level 4 and 7 offices watch the next level down in up to three groups.",
       "src": "0x004a3b9b"
@@ -415,9 +415,9 @@
   ],
   "notes": [
     "GOLD 0x004a3af0, GOLDTL 0x004a3530, GOLDDETL 0x00491f60. The block order, the flag constants (0x40, 0x10, 1, 0x80, 2), the level tests (3, 6, 4, 7) and the callee order were confirmed in the GOLDTL disassembly; src refs are native addresses.",
-    "The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match ai_BuildActionCandidates:81-113.",
-    "In the voter block the score of a new voter entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the voter's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the voter pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates:254) does the same, so this is original behaviour.",
-    "Flag meanings (maintainer's reading of the native code, consistent with the blocks above): 0x10 holder in the own office group; 0x01 holder in the neighbouring groups, or any dynasty member (kinds 5 to 7) when the searcher is kind 5; 0x40 next level up, also used for a searcher without office; 0x80 next level down; 0x02 voter for the office applied for; 0x04 person whose held office equals the one applied for. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.",
+    "The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match amt_GenTargets4Plr:81-113.",
+    "In the voter block the score of a new voter entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the voter's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the voter pointer is only stored as the entry's entity at 0x004a3eb4. The C (amt_GenTargets4Plr:254) does the same, so this is original behaviour.",
+    "Flag meanings (maintainer's reading of the native code, consistent with the blocks above): 0x10 holder in the own office group; 0x01 holder in the neighbouring groups, or any dynasty member (kinds 5 to 7) when the searcher is kind 5; 0x40 next level up, also used for a searcher without office; 0x80 next level down; 0x02 voter for the office applied for; 0x04 person whose held office equals the one applied for. Their consumers (amt_SelectPlayerCsh and the privilege target pickers) belong to part 2.",
     "In the no office branch the native loops have no test against 32 entries; three groups of at most 6 holders cannot overflow the table."
   ]
 }

@@ -123,7 +123,7 @@
       "calls": [
         "d3_KillObject",
         "msx_RestoreMusicIfAllowed",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Cleanup run: the reaper disappears and the plague music stops.",
       "src": "he_RunSensenmann:12"
@@ -135,7 +135,7 @@
       "guard": "!has_obj && !spawn_ok",
       "calls": [
         "he_SpawnSensenmann",
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "msx_RestoreMusicIfAllowed"
       ],
       "doc": "The figure does not exist yet and cannot be created, so the event is dropped.",
@@ -248,7 +248,7 @@
         "delay = 2"
       ],
       "calls": [
-        "he_BroadcastReaperEvent"
+        "msg_PestEnd"
       ],
       "doc": "He cannot be aimed at the target (a model is missing): a plague catastrophe message (text 0x20cd or 0x20ce, sound KATASTROPHE_PEST_HS_18 or _19, chosen by gm_RandomMod(2)) is posted to every entity of type 6, and the event ends.",
       "src": "he_RunSensenmann:110"

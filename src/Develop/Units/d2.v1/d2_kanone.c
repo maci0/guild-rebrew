@@ -174,11 +174,11 @@ extern const float gm_CannonShotParameters[5][3];
 void* memset(void*, int, unsigned int);
 int gm_LookupSlot170ByKey(int);
 int cm_SendSlotAddNCta(char*);
-int main_RunFrameLoop(int, unsigned int);
+int MASTER(int, unsigned int);
 void gm_SetSlotCallback(int, void*, void*);
 void d2_SetOverlayAnimation(int, int);
 void sv_ClearObjectSelection(void);
-void* d2_StartScreenFade(int, int, int, int, int, int, int);
+void* d2_CreateFade(int, int, int, int, int, int, int);
 void d3_SetViewVolume(float, float, float, float, float, float, float, int, int);
 void d3_SelectUniverse(int, char);
 void d3sky_Invalidate(char*, char);
@@ -360,7 +360,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 			do {
 				i = cm_GetCommandStatus(id);
 				if (i == 0) {
-					main_RunFrameLoop(i, 0x20007);
+					MASTER(i, 0x20007);
 				}
 			} while (i == 0);
 		}
@@ -395,7 +395,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d2_ResetUiInputAndBounds();
 	d2_InsideBuildingActive.active = 0;
 	d2_mouse_TailRegistry.d2_HoverTextBuffer[0] = 0;
-	sp = d2_StartScreenFade(
+	sp = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -405,7 +405,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		1
 	);
 	while (!(*(u8*) sp & 4)) {
-		main_RunFrameLoop(0, flags | 0x100);
+		MASTER(0, flags | 0x100);
 	}
 
 	count = 0;
@@ -523,11 +523,11 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	*(u8*) (S_record->f_9c + 0x214) &= 0x7f;
 #endif
 	gfx_Clear((void*) d2_ScreenSurface);
-	main_RunFrameLoop(0, 0x86);
+	MASTER(0, 0x86);
 	gfx_Clear((void*) d2_ScreenSurface);
-	d2_ReleaseOverlaySprite(sp);
+	d2_DestroyFade(sp);
 
-	sp = d2_StartScreenFade(
+	sp = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -552,7 +552,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x70) = -1;
 	*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x38) = -1;
 	*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x0) = -1;
-	while (main_RunFrameLoop((int) d2_RunKanoneUI, 0x2656c7)) {
+	while (MASTER((int) d2_RunKanoneUI, 0x2656c7)) {
 		d2_UpdateHudVisibility(0);
 		S_record->f_6c.u32 = gm_GameTicks;
 		elapsedTicks = S_record->f_6c.u32 - S_record->f_68.u32;
@@ -591,7 +591,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	}
 
 	d2_ShowStatusBanner("");
-	sp = d2_StartScreenFade(
+	sp = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -601,7 +601,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 		1
 	);
 	while (!(*(u8*) sp & 4)) {
-		main_RunFrameLoop(0, flags);
+		MASTER(0, flags);
 	}
 	d2_DestroyForm(S_record->f_a4);
 	d2_DestroyForm(S_record->f_c0);
@@ -653,8 +653,8 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d3_SetObjectAngle((char*) d3_ActiveCamera, v);
 	d3_UpdateSceneDetailLevel((int) d3_CurrentFloor, 0);
 	d3_PrecacheTextures(1);
-	d2_ReleaseOverlaySprite(sp);
-	d2_StartScreenFade(
+	d2_DestroyFade(sp);
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -1045,7 +1045,7 @@ void d2_UpdateDealSummaryLog(char* w)
 		}
 		d2_DealSummaryDirty = 1;
 		for (j = 0; j < 3; j++) {
-			gm_ResolveEntityById((void**) (&o), 0, 0, ((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].e[j].id);
+			gm_FindById((void**) (&o), 0, 0, ((struct deal*) d2_kanone_Storage.d2_KanoneHitTable)[i].e[j].id);
 			if (o == 0) {
 				break;
 			}
@@ -1352,7 +1352,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 	if (selectedIndex == state->f_a0 || selectedIndex > state->f_dc) {
 		return;
 	}
-	while (main_RunFrameLoop((int) d2_SwitchKanoneMode, loopMask) != 0) {
+	while (MASTER((int) d2_SwitchKanoneMode, loopMask) != 0) {
 		d2_UpdateKanoneDialog((char*) obj, state, (char*) res);
 		if ((float) ((unsigned int) gm_GameTicks - start) > flt_90_0) {
 			d2_DialogCloseRequested = 1;
@@ -1390,7 +1390,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 	d3_SetObjectVisible((char*) *(int*) (((int) state) + 0x8c + selectedIndex * 4), 1);
 	state->f_a0 = selectedIndex;
 	start = gm_GameTicks;
-	while (main_RunFrameLoop((int) d2_SwitchKanoneMode, loopMask) != 0) {
+	while (MASTER((int) d2_SwitchKanoneMode, loopMask) != 0) {
 		d2_UpdateKanoneDialog((char*) obj, state, (char*) res);
 		if ((float) ((unsigned int) gm_GameTicks - start) > flt_90_0) {
 			d2_DialogCloseRequested = 1;
@@ -1652,7 +1652,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		return;
 	}
 	while (h != -1 && !cm_GetCommandStatus(h)) {
-		main_RunFrameLoop(0, 0x20007);
+		MASTER(0, 0x20007);
 	}
 	if (barrels == 0) {
 		return;

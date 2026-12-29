@@ -80,17 +80,17 @@
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleOffice0x0bPrivilege"],
+    "functions": ["prvc_Pachtanteil"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleOfficeAppealPrivilege"],
+    "functions": ["prvc_BilligeNiedertracht"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleOfficeIncomePrivilege"],
+    "functions": ["prvc_Amtseinkommen"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -105,17 +105,17 @@
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandlePrimaryLawPrivilege"],
+    "functions": ["prvc_Gesetz1"],
     "verdict": "part-of",
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_HandlePrivilege24"],
+    "functions": ["prvc_BilligesKampfTraining"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandlePrivilege25"],
+    "functions": ["prvc_BilligesRhetorikTraining"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -130,12 +130,12 @@
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandlePrivilegeSlot23"],
+    "functions": ["prvc_BilligesNachtUndNebelTraining"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandlePrivilegeSlot32"],
+    "functions": ["prvc_BilligesBauen"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -145,7 +145,7 @@
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleRank5DomizilPrivilege"],
+    "functions": ["prvc_WohnsitzPalazzo"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -160,37 +160,37 @@
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleRankBelow3Privilege"],
+    "functions": ["prvc_WohnsitzHaus"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleResidence3Privilege"],
+    "functions": ["prvc_WohnsitzVilla"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleSecondaryLawPrivilege"],
+    "functions": ["prvc_Gesetz2"],
     "verdict": "part-of",
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_HandleSeniorGegenspionagePrivilege"],
+    "functions": ["prvc_SesselVertauschen"],
     "verdict": "part-of",
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_HandleSkill3Rank4Privilege"],
+    "functions": ["prvc_Leibwarchter_1"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleSkill3Rank5Privilege"],
+    "functions": ["prvc_Leibwarchter_2"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleSpionageDurationPrivilege"],
+    "functions": ["prvc_SpitzelMeister"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
@@ -205,12 +205,12 @@
     "machine": "entity-turn-event-handlers-2d-44"
   },
   {
-    "functions": ["gm_HandleTrialImmunityPrivilege"],
+    "functions": ["prvc_Immunitaet"],
     "verdict": "part-of",
     "machine": "privilege-info-handler"
   },
   {
-    "functions": ["gm_HandleUnterschlagungPrivilege"],
+    "functions": ["prva_UniqueUnterschlagung"],
     "verdict": "machine",
     "machine": "privilege-action-handler"
   },
@@ -240,12 +240,12 @@
     "machine": "wunder-action"
   },
   {
-    "functions": ["gm_HandleWunderPrivilege"],
+    "functions": ["prvc_WunderWirken"],
     "verdict": "part-of",
     "machine": "privilege-action-handler"
   },
   {
-    "functions": ["gm_IncrementMissionActionCount"],
+    "functions": ["mis_Notify"],
     "verdict": "machine",
     "machine": "mission-action-counter"
   },
@@ -255,12 +255,12 @@
     "machine": "card-game-session"
   },
   {
-    "functions": ["gm_InitChurchAndGuildStocks"],
+    "functions": ["init_Kontor"],
     "verdict": "stateless",
     "reason": "One time stock fill for buildings of type 0x1e to 0x20."
   },
   {
-    "functions": ["gm_InitGameSession"],
+    "functions": ["main_InitGame"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Sets up the session; the app slice machine already covers this step."
@@ -316,7 +316,7 @@
     "machine": "card-deck-slot"
   },
   {
-    "functions": ["gm_ResetDynastySlot"],
+    "functions": ["main_HotseatCleanUp"],
     "verdict": "part-of",
     "machine": "entity-kind-lifecycle"
   },
@@ -332,7 +332,7 @@
     "reason": "Computes favor and cost of a banquet in one call."
   },
   {
-    "functions": ["gm_ResolveDuelHit"],
+    "functions": ["cmb_AttackCallback"],
     "verdict": "machine",
     "machine": "duel-hit-resolution",
     "reason": "Primary source of duel-hit-resolution. Also a source of cut-combat-poison-countdown."
@@ -358,18 +358,18 @@
     "reason": "Empty function body, called once from the round update."
   },
   {
-    "functions": ["gm_RunRoundUpdate"],
+    "functions": ["main_RundenEnde"],
     "verdict": "machine",
     "machine": "round-update"
   },
   {
-    "functions": ["gm_ShutdownGameRuntime"],
+    "functions": ["main_CloseGame"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Tears the session down; the app slice machine already covers this step."
   },
   {
-    "functions": ["gm_StartGroundCollectAction"],
+    "functions": ["cmb_ActRobTakeGood"],
     "verdict": "part-of",
     "machine": "loot-carry-phase",
     "reason": "Starts the pick up animation of phase 1."
@@ -397,7 +397,7 @@
     "reason": "Advances the ring that the machine seeds and returns the current candidate."
   },
   {
-    "functions": ["gm_TickStampedItems"],
+    "functions": ["ob_UpdatePotions"],
     "verdict": "machine",
     "machine": "timed-object-expiry"
   },
@@ -412,7 +412,7 @@
     "machine": "crime-report-attempt"
   },
   {
-    "functions": ["gm_UpdateActiveEntities"],
+    "functions": ["sim_UpdateHealth"],
     "verdict": "machine",
     "machine": "entity-kind-lifecycle"
   },
@@ -423,17 +423,17 @@
     "reason": "Holds gm_UpdateAllTitles, the loop that calls gm_AdvanceTitle for every character."
   },
   {
-    "functions": ["gm_UpdateAmbientAnimals"],
+    "functions": ["anm_Update"],
     "verdict": "machine",
     "machine": "ambient-animal-slot"
   },
   {
-    "functions": ["gm_UpdateAmbientAudio"],
+    "functions": ["snd_UpdateAmbientSfx"],
     "verdict": "machine",
     "machine": "ambient-audio"
   },
   {
-    "functions": ["gm_UpdateBuildingGridStats"],
+    "functions": ["sim_UpdateTileStats"],
     "verdict": "part-of",
     "machine": "round-update",
     "reason": "First step of the round change."
@@ -481,7 +481,7 @@
     "reason": "Round step that moves the population figures toward their target."
   },
   {
-    "functions": ["gm_UpdateEntityAgingAndTraining"],
+    "functions": ["main_CheckMeister"],
     "verdict": "machine",
     "machine": "meisterpruefung-trigger"
   },
@@ -496,12 +496,12 @@
     "reason": "Recomputes +0x20 on every graveyard object without reading the old value: clears it and sets value 1 (bit 0) when a role 1 character of that object has bit 0 of +0x1b4 set."
   },
   {
-    "functions": ["gm_UpdateOwnerBuildings"],
+    "functions": ["main_CheckBetriebe"],
     "verdict": "machine",
     "machine": "owner-building-round-pass"
   },
   {
-    "functions": ["gm_UpdateTaskProgress"],
+    "functions": ["cmb_ExecuteCommandsMaster"],
     "verdict": "machine",
     "machine": "combat-unit-task"
   },
@@ -529,7 +529,7 @@
   {
     "functions": [
       "gm_DisableDisasterState",
-      "gm_DispatchDisasterCommand",
+      "sim_ExSimDesaster",
       "gm_EnableDisasterState",
       "gm_InitDisasterState"
     ],
@@ -555,7 +555,7 @@
     "reason": "Clears a timer callback slot."
   },
   {
-    "functions": ["gm_AllocAmbientAnimalSlot"],
+    "functions": ["anm_CreateAnimal"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot"
   },

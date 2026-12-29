@@ -107,7 +107,7 @@
       "to": "freed",
       "event": "start",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartWorkerQuitAction:10",
       "doc": "The person is gone or of a class that cannot quit, so nothing happens."
@@ -124,7 +124,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunPersonalKuendigen:92",
       "doc": "A cancelled action is dropped without doing anything more."
@@ -149,7 +149,7 @@
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The employee quits, likes the employer a little less, and the employer is told. Clears the person's action and event, writes 0 to the workplace field +0x16c, walks the person to a fallback public building (tag \"Entlassen\"), changes the relation by -5 and posts text 0x1bac (code 0x5f2, _NACHRICHTEN_HS_01) to the employer.",
       "src": "he_RunPersonalKuendigen:18"
@@ -159,7 +159,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The employee is gone, has no job, or is not unhappy enough any more, so nobody quits. Person gone, unemployed or relation better than -26.",
       "src": "he_RunPersonalKuendigen:16"

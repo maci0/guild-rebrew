@@ -72,19 +72,19 @@
     "reason": "Load-time helper of PrepareFloorWater that maps a position of a given kind to a vertex address through the range table at +0x34, filling the entry's unset (0xff) byte with the given value."
   },
   {
-    "functions": ["d3_FindNearestConquerNode", "gm_EntitiesDifferByOwnerPtr"],
+    "functions": ["cmb_GetBestConquerField", "gm_EntitiesDifferByOwnerPtr"],
     "verdict": "part-of",
     "machine": "cut-combat-unit-order",
     "reason": "Collects conquer nodes and returns the nearest one, weighting distance by whether its owner is an enemy or the same party, and drops a node the entity already owns; cut-combat-unit-order calls it to pick a target."
   },
   {
-    "functions": ["d3_FindNearestEnemyWare"],
+    "functions": ["cmb_GetBestGood"],
     "verdict": "part-of",
     "machine": "cut-combat-unit-order",
-    "reason": "Collects enemy ware nodes through d3_CollectEnemyWareNode and returns the one nearest the entity's character; a target query of cut-combat-unit-order."
+    "reason": "Collects enemy ware nodes through cmb_GetBestGoodHelper and returns the one nearest the entity's character; a target query of cut-combat-unit-order."
   },
   {
-    "functions": ["d3_FindNearestEscapeNode"],
+    "functions": ["cmb_GetNearestEscape"],
     "verdict": "part-of",
     "machine": "cut-combat-unit-order",
     "reason": "Collects escape point nodes and returns the one nearest the entity's character; cut-combat-unit-order and cut-combat-team-ai call it for retreating units."
@@ -139,7 +139,7 @@
     "functions": ["d3_FocusObjectAndRunInterior"],
     "verdict": "part-of",
     "machine": "d3-camera-control",
-    "reason": "Animates the camera toward the clicked object, runs frame loops while d3_CameraAnimating is set, runs the default building interior, then restores the saved camera transform with d3_AnimateCameraToStoredTransform."
+    "reason": "Animates the camera toward the clicked object, runs frame loops while d3_CameraAnimating is set, runs the default building interior, then restores the saved camera transform with sv_SetStandardCamera."
   },
   {
     "functions": ["d3_GetObjLODName"],
@@ -359,7 +359,7 @@
     "reason": "Converts a height grid cell to a world point, 0 when out of range."
   },
   {
-    "functions": ["d3_HideSubtreeEntries"],
+    "functions": ["plt_ClearPlantMap"],
     "verdict": "stateless",
     "reason": "Hides the subtree of every used entry (state not 0xff) of a 64-entry slot table; the visibility change belongs to the caller."
   },
@@ -406,7 +406,7 @@
     "functions": ["d3_InitGateNodeFlags"],
     "verdict": "part-of",
     "machine": "d3-scene-view-context",
-    "reason": "Visitor that d3_UpdateBuildingView runs over the scene: a node named with \"gate\" becomes pickable (pick_mask 1, bit 0x40 of +0x214 cleared), every other node gets pick_mask 0."
+    "reason": "Visitor that init_PrepareLocation runs over the scene: a node named with \"gate\" becomes pickable (pick_mask 1, bit 0x40 of +0x214 cleared), every other node gets pick_mask 0."
   },
   {
     "functions": ["d3_InitMeshFaces"],
@@ -468,7 +468,7 @@
     "functions": ["d3_SetFogSet"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
-    "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFogMode and records slotA in d3_ActiveFogPaletteIndex; d3_UpdateDaylightPhase calls it every phase step."
+    "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFogMode and records slotA in d3_ActiveFogPaletteIndex; sv_SetLightByTime calls it every phase step."
   },
   {
     "functions": ["d3fl_ForceRedraw"],
@@ -528,7 +528,7 @@
     "reason": "Token-driven parser of a binary animation file: reads header, frame, vertex, UV and attachment chunks into a new animation record, converts positions to per-frame deltas and packs them into bytes; all state is local to the call."
   },
   {
-    "functions": ["d3_LoadCityScene"],
+    "functions": ["init_LoadStadtScene"],
     "verdict": "stateless",
     "reason": "Loads scenes/*stadt_<name>.ed3 through d3_LoadScene and fills default light rates of its kind 6 objects."
   },
@@ -598,16 +598,16 @@
     "reason": "Sets or clears the uniform bit 0x40 of every block in the three subdivision maps and sets the floor dirty bit 0 of renderFlags so the geometry is rebuilt."
   },
   {
-    "functions": ["d3_MarkSceneObjectForQuadtree"],
+    "functions": ["init_QuadtreeHelper"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
-    "reason": "Visitor of d3_RebuildSceneQuadtree that flags objects of scene kind 0, 1, 3 or 4 for the cell tree (bit 0 of +0x217, GOLD bit 2 of +0x213)."
+    "reason": "Visitor of init_Quadtree that flags objects of scene kind 0, 1, 3 or 4 for the cell tree (bit 0 of +0x217, GOLD bit 2 of +0x213)."
   },
   {
-    "functions": ["d3_MatchObjectByNameAndPos"],
+    "functions": ["rd_FindBK"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
-    "reason": "Visitor of rd_ConnectBuildingToSupermap: stores the first object whose name matches and that lies within 100 units of the wanted position, and stops the walk."
+    "reason": "Visitor of rd_SetRoad: stores the first object whose name matches and that lies within 100 units of the wanted position, and stops the walk."
   },
   {
     "functions": ["d3t_CheckName"],
@@ -810,12 +810,12 @@
     "reason": "Intersects the view ray through a screen point with the quad spanned by an object's four screen corners and returns the texture UV hit, if any."
   },
   {
-    "functions": ["d3_PickRandomSceneObjectByName"],
+    "functions": ["anm_GetRandomStartDummy"],
     "verdict": "stateless",
     "reason": "Collects up to 32 scene objects with a name and returns a random one."
   },
   {
-    "functions": ["d3_PlaceBuildingProxyBoxes"],
+    "functions": ["init_ObjectToDummy"],
     "verdict": "stateless",
     "reason": "City load step: for bk_ names records the bounding box once in the append-only gm_AuxEntityBuffer list, then replaces every matching scene object with a freshly spawned proxy object that takes over its parent, pose and children."
   },
@@ -1029,7 +1029,7 @@
     "reason": "Reparents Fackel lights, frees and rebuilds the scene quad tree the visibility walk uses, then relights the scene."
   },
   {
-    "functions": ["d3_RebuildWorldScene"],
+    "functions": ["init_PrepareScene"],
     "verdict": "part-of",
     "machine": "d3sm-mesh-draw-gate",
     "reason": "After a load or game loop request, resets the supermap exclusion bits of every building object, reclassifies gb_ objects, rebuilds the quad tree, drops unused objects and rebuilds the supermap."
@@ -1056,7 +1056,7 @@
     "reason": "Reduce step: merges the heap's smallest octree node into its parent until no more than the limit of colors remain."
   },
   {
-    "functions": ["d3_RefreshBuildingPennants"],
+    "functions": ["sv_SetAllBuildingFlags"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "In the town context, destroys and recreates the ownership pennant of every building whose owner slot is a kind 5, 6 or 7 entity other than the city."
@@ -1148,7 +1148,7 @@
     "reason": "Frees the least recently used unreferenced animations until the cached bytes fit the budget; fails when none is left to free."
   },
   {
-    "functions": ["d3_ReleaseUnusedSceneObjects"],
+    "functions": ["lc_ValidateBauplatzAll"],
     "verdict": "part-of",
     "machine": "bauplatz-vegetation-visibility",
     "reason": "Collects up to 256 unused scene object ids and reruns the building site vegetation check for each."

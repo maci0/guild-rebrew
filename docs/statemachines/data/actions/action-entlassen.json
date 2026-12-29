@@ -67,12 +67,12 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest()",
+      "label": "he_AllocHandlungsEinheit()",
       "doc": "The create handler runs once with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions()",
+      "label": "dispatch from he_Update()",
       "doc": "One call of the dispatch handler after due_time (+0x52) has passed."
     },
     {
@@ -158,7 +158,7 @@
         "cm_RequestCancelEntityEvent",
         "gm_FindFallbackPublicBuilding",
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The worker loses the job. Clears the worker's home_building (+0x16c) by attribute command. If the relation to the employer is above -30 it requests the difference down to -30. Then clears the assigned action, cancels the entity event and starts the walk tagged 'Entlassen'.",
       "src": "he_RunEntlassen:19"
@@ -176,7 +176,7 @@
         "cm_RequestCancelEntityEvent",
         "gm_FindFallbackPublicBuilding",
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building.",
       "src": "he_RunEntlassen:44"
@@ -186,7 +186,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEntlassen:58",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
@@ -196,7 +196,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEntlassen:58",
       "doc": "The ended action is removed: its data is released and the slot is cleared."

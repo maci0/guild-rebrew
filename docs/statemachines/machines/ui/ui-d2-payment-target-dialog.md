@@ -69,7 +69,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player dismisses the parchment without paying. |
 | `accept` | Accept button | The player confirms the amount shown in the amount control. |
 | `cancel` | Cancel button | The player clicks the cancel line (text 0x174e). |
-| `frame` | main_RunFrameLoop returns | One rendered frame has passed. |
+| `frame` | MASTER returns | One rendered frame has passed. |
 
 ## Variables
 
@@ -91,4 +91,4 @@ stateDiagram-v2
 ## Notes
 
 - The GOLDTL listing of 0x005c02a0 was read in full and has the same control flow as the C body.
-- The payment is a bribe (Bestechung): ai_RunBestechung, the AI method am_METHOD_BESTECHUNG, does the same steps with the same factors, cm_RequestMoveCredits to the recipient, cm_RequestCopyEntityData(payer, recipient, value, 1) with the factor flt_6 or flt_4 by payer flag 0x800 in +0x1cc, and message 0x1751 / type 0x5fb to recipients of kind 6 or 7. On the server, cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT) mode 1 adds the value to g_relationship_matrix_primary[payer slot * 0x300 + recipient slot] (clamped to -127..127) and half of the result to the same entry of g_relationship_matrix_secondary, so the payment raises that relation entry. Crime type 0x10 is therefore the bribe offence recorded by gm_TryRecordCrime. The evidence dialogs name crime kind n with txt_TextEntries[0x13fd + n * 5] (d2_ShowBeweiseDetails:35), the same table as the town laws; kind 0x10 is text 0x144d 'Bribery' (key _STADTGESETZE_BESTECHUNG_NAME in the game's text data).
+- The payment is a bribe (Bestechung): am_ExecBestechung, the AI method am_METHOD_BESTECHUNG, does the same steps with the same factors, cm_RequestMoveCredits to the recipient, cm_RequestCopyEntityData(payer, recipient, value, 1) with the factor flt_6 or flt_4 by payer flag 0x800 in +0x1cc, and message 0x1751 / type 0x5fb to recipients of kind 6 or 7. On the server, cm_ExCopyEntityData (SERVER 0x1000ec00, EXACT) mode 1 adds the value to g_relationship_matrix_primary[payer slot * 0x300 + recipient slot] (clamped to -127..127) and half of the result to the same entry of g_relationship_matrix_secondary, so the payment raises that relation entry. Crime type 0x10 is therefore the bribe offence recorded by gm_TryRecordCrime. The evidence dialogs name crime kind n with txt_TextEntries[0x13fd + n * 5] (d2_ShowBeweiseDetails:35), the same table as the town laws; kind 0x10 is text 0x144d 'Bribery' (key _STADTGESETZE_BESTECHUNG_NAME in the game's text data).

@@ -30,10 +30,10 @@
     "reason": "Draws and expires the labels."
   },
   {
-    "functions": ["d2_ResetBuildingUiSlots", "d2_RunMetalProduktionDialog"],
+    "functions": ["lc_InitSlotInfo", "d2_RunMetalProduktionDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-produktion-stock-slot",
-    "reason": "Resets the 16 stock slots (d2_ResetBuildingUiSlots:46-59). The rest of the file was not ruled on."
+    "reason": "Resets the 16 stock slots (lc_InitSlotInfo:46-59). The rest of the file was not ruled on."
   },
   {
     "functions": ["d2_ResetTrainingRows"],
@@ -53,7 +53,7 @@
     "machine": "ui-d2-person-speech-label"
   },
   {
-    "functions": ["d2_ShowSoundOptions"],
+    "functions": ["opt_SfxOptions"],
     "verdict": "machine",
     "machine": "ui-d2-sound-options-dialog"
   },
@@ -63,7 +63,7 @@
     "machine": "ui-d2-status-banner"
   },
   {
-    "functions": ["d2_ShowSupermap"],
+    "functions": ["misc_ShowSupermap"],
     "verdict": "machine",
     "machine": "ui-d2-supermap-dialog"
   },
@@ -73,7 +73,7 @@
     "machine": "ui-d2-tabbed-selection-dialog"
   },
   {
-    "functions": ["d2_ShowTechTreeEffects"],
+    "functions": ["ob_GebaeudeAuswirkungen"],
     "verdict": "machine",
     "machine": "ui-d2-tech-tree-effects-dialog"
   },
@@ -114,7 +114,7 @@
     "reason": "Grabpflege variant with the graveyard picker."
   },
   {
-    "functions": ["d2_StartLocalSessionSetup"],
+    "functions": ["main_NewNetworkGame"],
     "verdict": "machine",
     "machine": "ui-d2-new-game-city-entry"
   },
@@ -125,7 +125,7 @@
     "reason": "Raubzug variant of the launcher."
   },
   {
-    "functions": ["d2_StartSinglePlayerChooseCity"],
+    "functions": ["main_ChooseGame"],
     "verdict": "part-of",
     "machine": "ui-d2-new-game-city-entry",
     "reason": "Single player entry into the same city choice."
@@ -153,7 +153,7 @@
     "machine": "ui-d2-zunft-level2-start"
   },
   {
-    "functions": ["d2_StepFadeOverlay"],
+    "functions": ["d2_XFadeUpdate"],
     "verdict": "machine",
     "machine": "ui-d2-image-crossfade-gold"
   },
@@ -197,7 +197,7 @@
     "machine": "ui-d2-action-popup-focus"
   },
   {
-    "functions": ["d2_UpdateActiveItemSlots"],
+    "functions": ["ob_UpdateInventory"],
     "verdict": "machine",
     "machine": "ui-d2-inventory-item-slot"
   },
@@ -208,12 +208,12 @@
     "reason": "Loops over the eight badge slots."
   },
   {
-    "functions": ["d2_UpdateAnimations"],
+    "functions": ["shp_Timer"],
     "verdict": "machine",
     "machine": "ui-d2-animation-slot"
   },
   {
-    "functions": ["d2_UpdateBuildingCameraAndUi"],
+    "functions": ["sv_GameInterface"],
     "verdict": "machine",
     "machine": "ui-d2-building-view-right-click"
   },
@@ -266,7 +266,7 @@
     "reason": "GOLD build of d2_UpdateActionPopupFocus."
   },
   {
-    "functions": ["d2_UpdateHoverTooltip"],
+    "functions": ["sv_HandleCitizenComments"],
     "verdict": "machine",
     "machine": "ui-d2-person-speech-click"
   },
@@ -351,13 +351,13 @@
     "machine": "ui-d2-trade-route-stop-number"
   },
   {
-    "functions": ["d2_UpdateSceneLoadProgress"],
+    "functions": ["main_HandleLoadingProgress"],
     "verdict": "part-of",
     "machine": "ui-d2-progress-overlay",
     "reason": "Second progress reporter with a last percent cache; described in the notes."
   },
   {
-    "functions": ["d2_UpdateSceneTooltip"],
+    "functions": ["hlp_Check"],
     "verdict": "machine",
     "machine": "ui-d2-scene-tooltip",
     "reason": "Native evidence, GOLDTL 0x00590670."
@@ -375,13 +375,13 @@
     "reason": "Starts and continues the spin drag (d2_ActiveDragState)."
   },
   {
-    "functions": ["d2_UpdateSelectionPanel"],
+    "functions": ["sv_UpdateInfoForm"],
     "verdict": "machine",
     "machine": "ui-d2-selection-panel-refresh",
     "reason": "Native evidence, GOLDTL 0x0052ea30. Also primary source of ui-d2-building-panel-work-icon."
   },
   {
-    "functions": ["d2_UpdateSelectionPanels"],
+    "functions": ["sv_HandleInfoForm"],
     "verdict": "machine",
     "machine": "ui-d2-selection-info-panel",
     "reason": "Native evidence, GOLDTL 0x0052f7b0. Also primary source of ui-d2-selection-panel-buttons."
@@ -540,10 +540,10 @@
       "d2_CreateGauge",
       "d2_InitWorkerOverlaySlots",
       "d2_PopulateBookActionGauge",
-      "d2_RunBonusAmountDialog",
+      "ob_PersonalbuchBonus",
       "d2_RunPersonalbuchDialog",
       "d2_RunSoeldnerbuchDialog",
-      "d2_ShowPersonalbuch",
+      "ob_Personalbuch",
       "d2_UpdateGauge",
       "d2_UpdateWorkerOverlaySlots"
     ],
@@ -558,7 +558,7 @@
     "reason": "d2_ShowMessageBox modal loop with lock byte. d2_UpdateProgressBar in the same file is the primary source of ui-progress-bar-countdown."
   },
   {
-    "functions": ["d2_UpdateAllScreenFades", "d2_UpdateScreenFade"],
+    "functions": ["d2_UpdateAllFades", "d2_UpdateFade"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Advances and draws the fades."
@@ -579,19 +579,19 @@
     "reason": "Guards two calls (stop tracked voices, override music track) with cut_SkipMode == 0. It keeps no state and dispatches nothing."
   },
   {
-    "functions": ["shp_InitRenderState"],
+    "functions": ["shp_Init"],
     "verdict": "machine",
     "machine": "ui-shp-render-state-flags",
     "reason": "Writes the suppress draw flag and blend mode that gate shape drawing."
   },
   {
-    "functions": ["shp_ShowScaledShapeFromBank"],
+    "functions": ["shp_ShowShapeScaled"],
     "verdict": "machine",
     "machine": "ui-shp-scaled-shape-draw",
     "reason": "Dispatch on shape type and scale sign, gated by shp_SuppressDraw. Also the reader in ui-shp-render-state-flags."
   },
   {
-    "functions": ["shp_ShowShapeFromBankMode2"],
+    "functions": ["shp_ShowShadowFromBank"],
     "verdict": "machine",
     "machine": "ui-shp-mode2-override",
     "reason": "Save, force and restore of the shape mode byte around one blit."
@@ -609,10 +609,10 @@
     "reason": "Fills a free slot."
   },
   {
-    "functions": ["shp_CreateShapeFromSurface"],
+    "functions": ["GOLD.shp_GrabShape"],
     "verdict": "part-of",
     "machine": "ui-shp-create-sprite-from-surface",
-    "reason": "GOLD only twin of shp_CreateSpriteFromSurface. Differences are in the machine notes."
+    "reason": "GOLD only twin of shp_GrabShape. Differences are in the machine notes."
   },
   {
     "functions": ["d2_DestroyElement"],
@@ -633,24 +633,24 @@
     "reason": "Book record creation with per page form loop and failure exits."
   },
   {
-    "functions": ["d2_ReleaseOverlaySprite"],
+    "functions": ["d2_DestroyFade"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Frees an overlay and its slot."
   },
   {
-    "functions": ["d2_StartScreenFade"],
+    "functions": ["d2_CreateFade"],
     "verdict": "machine",
     "machine": "ui-d2-screen-fade-overlay"
   },
   {
-    "functions": ["d2_UpdateFloatingStatTexts"],
+    "functions": ["cmb_UpdateHitInfos"],
     "verdict": "machine",
     "machine": "ui-floating-stat-text",
     "reason": "Slot lifecycle: scheduled, element shown, expired."
   },
   {
-    "functions": ["shp_CreateSpriteFromSurface"],
+    "functions": ["shp_GrabShape"],
     "verdict": "machine",
     "machine": "ui-shp-create-sprite-from-surface",
     "reason": "Grabber dispatch on alpha and bit depth."

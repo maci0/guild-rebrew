@@ -90,7 +90,7 @@
   "events": [
     {
       "id": "turn",
-      "label": "gm_BeginPlayerTurn -> ahm_DealPlayerPrototypes()",
+      "label": "main_RundenBeginnSpieler -> ahm_DealPlayerPrototypes()",
       "doc": "A player turn begins and new candidates are dealt."
     },
     {

@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3snd-interior-ambient-voices.json`](../../data/e
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Sounds in the 3D world](map-engine3d-sound.md)
 
-Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from d3_CleanupBuildingScene when the player leaves, stops every recorded voice and empties the list.
+Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from init_UnprepareLocation when the player leaves, stops every recorded voice and empties the list.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3snd-interior-ambient-voices)
 
@@ -49,8 +49,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `play` | d3snd_PlayAmbientVoice(name, volume, pitch) | Interior setup starts an ambient sound, for example the crackling branches (AesteKnacken_s) that d3snd_PlayBuildingAmbient plays from d3_SetupInteriorScene. |
-| `stop-all` | d3snd_StopAllAmbientVoices() | d3_CleanupBuildingScene tears the interior down. |
+| `play` | d3snd_PlayAmbientVoice(name, volume, pitch) | Interior setup starts an ambient sound, for example the crackling branches (AesteKnacken_s) that d3snd_PlayBuildingAmbient plays from init_Location. |
+| `stop-all` | d3snd_StopAllAmbientVoices() | init_UnprepareLocation tears the interior down. |
 
 ## Variables
 

@@ -142,7 +142,7 @@ int gm_LookupEntityRecordById(int);
 void gm_KillSpieler(int index, int param);
 void* gm_fn_Objekt(void);
 extern unsigned char ahm_AvatarTable[];
-int* gm_LookupWeaponSpec(int);
+int* cmb_GetWeaponDesc(int);
 
 #if !defined(REBREW_SERVER)
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
@@ -151,8 +151,8 @@ __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 unsigned int vfs_fread(char* buf, unsigned int size, unsigned int count, void* f);
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);
-int gm_FindObjektPrototypeByName(char* name);
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+int gm_GetObjektByName(char* name);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
 int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
@@ -163,7 +163,7 @@ int ahm_CountActiveSlots(char* entity);
 #endif
 unsigned short* gm_ff_Objekt(int, int, ...);
 extern void gm_RemoveObjectByType(int*, int);
-void init_SpawnBuildingCharacter(int, int, int, int, int);
+void sim_CreateCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
 
 #if !defined(REBREW_SERVER)
@@ -564,7 +564,7 @@ int he_GetActionProgress(char* e, int* owner, float* frac, int want_idle)
 {
 	HE_ACTION_RECORD* p;
 
-	for (p = he_StartHandlungSearch(1, 3, *(int*) (e + 1)); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 3, *(int*) (e + 1)); p != 0; p = he_fn_Handlung()) {
 		switch (p->kind.u8) {
 		case 149:
 			*frac = ((float) p->f_b8 - p->f_b4.s32) / p->f_b8;
@@ -600,7 +600,7 @@ void he_CancelErforschenActions(char* object)
 {
 	HE_ACTION_RECORD* p;
 
-	for (p = he_StartHandlungSearch(1, 3, *(int*) (object + 1)); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 3, *(int*) (object + 1)); p != 0; p = he_fn_Handlung()) {
 		if (p->kind.u8 >= 0x95 && p->kind.u8 <= 0x97) {
 			*(pos14_7f4c00*) &p->due_year = gm_ClockTimestampNow;
 			cm_SendSetHE(-2, (unsigned char*) p);
@@ -909,7 +909,7 @@ no_file:
 int ahm_FindObjektByObName(char* name)
 {
 	name += 3;
-	return gm_FindObjektPrototypeByName(name);
+	return gm_GetObjektByName(name);
 }
 
 /* ADDRESS: GOLDTL 0x004edce0 */
@@ -1219,7 +1219,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 #endif
 
 	building_id = *(int*) (cmd_payload + 8);
-	gm_ResolveEntityById(&dynamic, 0, 0, building_id);
+	gm_FindById(&dynamic, 0, 0, building_id);
 	if (dynamic == 0) {
 #if defined(REBREW_SERVER)
 		err_DoLog(
@@ -1450,7 +1450,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	 * releases the query record; the server reference has neither the query nor
 	 * the two calls, and its body is 80 bytes shorter. */
 	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
-	init_SpawnBuildingCharacter(
+	sim_CreateCharacter(
 		*(int*) (slot + 4),
 		*(int*) ((char*) dynamic + 1),
 		query_result != 0 ? *(int*) ((char*) query_result + 2) : -1,

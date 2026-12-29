@@ -22,7 +22,7 @@
       "status": "RELOC"
     },
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source",
@@ -36,7 +36,7 @@
       "status": "RELOC"
     },
     {
-      "function": "main_WindowProc",
+      "function": "WindowProc",
       "module": "GOLDTL",
       "va": "0x00538250",
       "basis": "source",
@@ -93,7 +93,7 @@
     {
       "id": "to-app-frame-loop",
       "label": "Frame loop body",
-      "doc": "A modal loop asks for the next frame: Frame loop body (main_RunFrameLoop)."
+      "doc": "A modal loop asks for the next frame: Frame loop body (MASTER)."
     },
     {
       "id": "to-app-init-scene-context",
@@ -103,7 +103,7 @@
     {
       "id": "to-app-window-messages",
       "label": "Main window message dispatch",
-      "doc": "Windows sends a message to the game window: Main window message dispatch (main_WindowProc)."
+      "doc": "Windows sends a message to the game window: Main window message dispatch (WindowProc)."
     },
     {
       "id": "to-app-io-input-frame-poll",
@@ -158,7 +158,7 @@
     {
       "id": "app-frame-loop",
       "label": "Frame loop body",
-      "doc": "One call of main_RunFrameLoop(handler, flags) is one client frame. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word.",
+      "doc": "One call of MASTER(handler, flags) is one client frame. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word.",
       "machine": "app-frame-loop"
     },
     {

@@ -399,7 +399,7 @@ typedef struct {
 
 void d3_SetObjectPosition(char*, int*);
 void d3l_CalcObject(void*);
-unsigned char d3_SetTextureColorKey(SCENE_RESOURCE* texture, unsigned char enabled);
+unsigned char ts_SetFormat(SCENE_RESOURCE* texture, unsigned char enabled);
 #else
 typedef struct {
 	unsigned char unbekannt_000;
@@ -511,8 +511,8 @@ typedef struct {
 
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, int context);
 void d3_BeginScenePass(int, int, int);
-int d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
-void d3_LoadTextureSurface(int texture);
+int ts_LoadBMP(const char* name, unsigned int style, unsigned char flags, unsigned char control);
+void ts_Validate(int texture);
 void d3_SetObjectPosition(char*, float*);
 int d3t_KillAllAnimations(char* p);
 int d3t_IntersectObjects(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node);
@@ -3413,12 +3413,12 @@ int* d3t_CreateSnow(int count)
 	/* clang-format on */
 #endif
 	flags.bytes.c |= 2;
-	s->texture = (int) d3_LoadOrReuseTexture("Schneeflocke", flags.value, 0, 0);
+	s->texture = (int) ts_LoadBMP("Schneeflocke", flags.value, 0, 0);
 	if (s->texture != 0) {
 #if defined(REBREW_GOLD)
-		d3_LoadTextureSurface((SCENE_RESOURCE*) s->texture, 0);
+		ts_Validate((SCENE_RESOURCE*) s->texture, 0);
 #else
-		d3_LoadTextureSurface(s->texture);
+		ts_Validate(s->texture);
 #endif
 	}
 	return (int*) s;
@@ -3438,7 +3438,7 @@ void d3t_DeleteSnow(D3_SNOW* snow)
 	if (snow == 0) {
 		return;
 	}
-	d3_ReleaseTexture((SCENE_RESOURCE*) snow->texture);
+	ts_Delete((SCENE_RESOURCE*) snow->texture);
 	if (snow->flakes != 0) {
 		m_free_debug(snow->flakes);
 		snow->flakes = 0;
@@ -3453,8 +3453,8 @@ void d3t_DeleteSnow(D3_SNOW* snow)
 				else {
 					ck = 0;
 				}
-				if (!d3_SetTextureColorKey((SCENE_RESOURCE*) p, ck)) {
-					d3_ReloadTexture((char*) p);
+				if (!ts_SetFormat((SCENE_RESOURCE*) p, ck)) {
+					ts_ReloadFromDisk((char*) p);
 				}
 				*(int*) (p + 0x58) = 0;
 			}
@@ -3484,7 +3484,7 @@ void d3t_DeleteSnow(D3_SNOW* snow)
 	if (snow == 0) {
 		return;
 	}
-	d3_ReleaseTexture(snow->texture);
+	ts_Delete(snow->texture);
 	if (snow->flakes != 0) {
 		m_free_debug(snow->flakes);
 		snow->flakes = 0;
@@ -4863,14 +4863,14 @@ void d3t_Open(void)
 	float negative_minimum;
 	float scale;
 	float value;
-	texture = d3_LoadOrReuseTexture("snow_256_ns", 0, 0, 0);
+	texture = ts_LoadBMP("snow_256_ns", 0, 0, 0);
 	palette_object = 0;
 	if (texture != 0) {
-		d3_SetTextureColorKey(texture, 1);
-		d3_LoadTextureSurface(texture, 0);
+		ts_SetFormat(texture, 1);
+		ts_Validate(texture, 0);
 		surface = texture->com60;
 		if (surface == 0) {
-			d3_ReleaseTexture(texture);
+			ts_Delete(texture);
 			texture = 0;
 			goto allocate_source;
 		}
@@ -4928,7 +4928,7 @@ void d3t_Open(void)
 				"snow_tex->surf->lpVtbl->Lock(snow_tex->surf, 0, &snow_ddsd, DDLOCK_WAIT|DDLOCK_READONLY, NULL)"
 			);
 			if (d3d_LastResult != 0) {
-				d3_ReleaseTexture(texture);
+				ts_Delete(texture);
 				texture = 0;
 				goto allocate_source;
 			}
@@ -4952,7 +4952,7 @@ void d3t_Open(void)
 							"snow_tex->surf->lpVtbl->Unlock(snow_tex->surf, NULL)"
 						);
 					}
-					d3_ReleaseTexture(texture);
+					ts_Delete(texture);
 					texture = 0;
 					goto allocate_source;
 				}
@@ -5086,7 +5086,7 @@ source_ready:
 				"snow_tex->surf->lpVtbl->Unlock(snow_tex->surf, NULL)"
 			);
 		}
-		d3_ReleaseTexture(texture);
+		ts_Delete(texture);
 	}
 	else {
 		m_free_debug(descriptor.pixels);

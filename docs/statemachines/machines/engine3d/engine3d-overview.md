@@ -100,7 +100,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_BeginScenePass` | C source | EXACT | GOLDTL `0x00437160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3a_Delete` | C source | EXACT | GOLDTL `0x00434760` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_UpdateDaylightPhase` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_SetLightByTime` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_UpdateCannonProjectiles` | C source | EXACT | GOLDTL `0x004efde0` | [`cannon.c`](../../../../src/Develop/DieGildeAddOn/game/cannon.c) |
 | `d3sndw_WaterUpdate` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 | `StartObjectTransformAnimation` | C source | EXACT | GOLDTL `0x00412d30` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |

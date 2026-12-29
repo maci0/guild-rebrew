@@ -136,7 +136,7 @@
       "to": "refused",
       "guard": "!has_owner",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The building has no owner, so the action ends silently and the camera mode ends.",
       "src": "d2_RunEhrerbietungDialog:20"
@@ -165,7 +165,7 @@
       "to": "refused",
       "guard": "!target_picked",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player picked nobody to pay homage to, so the dialog does not open.",
       "src": "d2_RunEhrerbietungDialog:37"
@@ -222,7 +222,7 @@
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "The points are action points (+0x194): sv_CompareSpielerAps tests them and gm_ModifyHealth takes them off.",
     "GoldTL and GoldDETL at these addresses; GOLD has its own copy (0x005d96f0). Loop flags 0x677c7."
   ]

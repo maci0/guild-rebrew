@@ -156,7 +156,7 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_LoadTextureSurface",
+        "ts_Validate",
         "d3_SetObjectPosition",
         "d3_SetObjectAngle",
         "d3_RegisterObject"

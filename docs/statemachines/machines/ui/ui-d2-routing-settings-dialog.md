@@ -67,7 +67,7 @@ stateDiagram-v2
 | `press-clear` | Button ids[1] pressed | The player presses the button that deletes the planned route points. |
 | `press-toggle` | Button ids[2] pressed | The player presses the mode switch button. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
-| `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7. |
+| `frame` | MASTER returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7. |
 
 ## Variables
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `mode33` | internal | bool | 0 |  | Byte p+0x33: whether the route is active. Selects the mode text 0x42ec + value and the toggle button label txt_TextEntries[0x42ee + value]. The dialog only sends the inverted value. The record changes when the command is applied. |
 | `gauge_changed` | input | bool | 0 |  | d2_GetControlValue(list) differs from the route frequency byte p+0x31 (0 to 4) when the loop ends. |
-| `close_requested` | internal | int | 0 | 0..2 | d2_DialogCloseRequested. main_RunFrameLoop treats it as the number of nested frame loops to end, one per call. The clear button writes 2. |
+| `close_requested` | internal | int | 0 | 0..2 | d2_DialogCloseRequested. MASTER treats it as the number of nested frame loops to end, one per call. The clear button writes 2. |
 | `route_cleared` | output | bool | 0 |  | The route point list was freed and rebuilt with one point. |
 | `toggle_sent` | output | int | 0 |  | Number of set attribute commands sent for p+0x33. |
 | `gauge_sent` | output | bool | 0 |  | A set attribute command for p+0x31 was sent on exit. |
@@ -88,6 +88,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop is a while loop: main_RunFrameLoop runs before the first input check.
+- The loop is a while loop: MASTER runs before the first input check.
 - GOLD includes d2_gold_gauge_calls.h for the gauge helpers. The control flow in the source is the same for GOLD, GOLDDETL and GOLDTL, all RELOC.
 - Byte p+0x31 of the cart is the route's frequency, 0 to 4, and p+0x33 tells whether the route is active. The labels come from txt_TextEntries[0x42e5] to [0x42e9] and [0x42ee] on.

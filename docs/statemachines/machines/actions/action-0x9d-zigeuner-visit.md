@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x9d-zigeuner-visit.json`](../../data/actions/action-0x9d-zigeuner-visit.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x9d, registered by he_RegisterZigeunerHandlers (Zigeuner: the travelling fortune teller of the add-on). Creation records crime 0x1c against the target (+0xb0). The first dispatch delivers the chosen service (+0xac) with he_DispatchZigeunerEvent, the second, next day between 6:05 and 6:50, runs he_ChargeOrCurseZigeuner and ends the action.
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 | 1 Settlement pending | `1` | normal | The service has been delivered and the customer must settle for it the next morning. due_time = next day, 6:00 plus 5 + 15 * gm_RandomMod(4) minutes. |  |
 | -1 Finished or cancelled | `-1` | normal | The visit is settled, or the target was gone. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The customer no longer exists, so the visit ends without settlement. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The visit to the Zigeuner (fortune teller) is over. he_FreeAction cleared the record. |  |
+| Freed |  | final | The visit to the Zigeuner (fortune teller) is over. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -66,15 +66,15 @@ stateDiagram-v2
 | 7 | 0 Service pending | tick |  | 1 Settlement pending | The Zigeuner delivers the chosen service to the customer and target. The bill comes tomorrow morning. | `served = 1` | `he_DispatchZigeunerEvent` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `he_RunAction0x9d:31` |
 | 8 | 1 Settlement pending | tick |  | -1 Finished or cancelled | The morning after: the customer is charged or, depending on he_ChargeOrCurseZigeuner, cursed. The visit is over. | `settled = 1` | `he_ChargeOrCurseZigeuner` `cm_SendSetHE` | `he_RunAction0x9d:35` |
 | 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9d is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 10 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d:40` |
-| 11 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d:40` |
+| 10 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x9d:40` |
+| 11 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x9d:40` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartAction0x9d | Create handler, run once by he_CreateEventFromRequest. |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `create` | he_StartAction0x9d | Create handler, run once by he_AllocHandlungsEinheit. |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-event0a0.json`](../../data/actions/he-update-event0a0.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Run handler of action kind 0xa0. State 0 announces the performance at the Zirkuszelt (circus tent) and starts its gfx script, state 1 awards the bonus and asks for the end of the action.
 
@@ -41,18 +41,18 @@ stateDiagram-v2
 | 0 Announce and start show | `0` | initial | A theatre performance at the Zirkuszelt (circus tent) is due. The owner gets a quick-jump message and the stage show script starts. |  |
 | 1 Award bonus | `1` | normal | The show is running. When its time is up the owner receives the bonus for the performance. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
-| Freed |  | final | The performance is over. he_FreeAction released the record. |  |
+| Freed |  | final | The performance is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Announce and start show | step | `!cmd_done` | 0 Announce and start show | The previous state change has not been confirmed by the server yet, so the show does not start. |  |  | `he_UpdateEvent0a0:14` |
-| 1 | 0 Announce and start show | step |  | 1 Award bonus | The theatre performance starts, the owner is told, and the show runs for two hours. gm_AddTime(+0x52, 2, 0, 0). The message 0x4205 and the script locations/zirkuszelt/theaterauffuehrung.esc are only used when stage_found. |  | `gm_SearchTable67` `gm_ff_Objekt` `gm_AddTime` `io_sprintf` `he_MessageBoxQuickjump` `init_EnsureObjektSceneContext` `d3_SelectUniverse` `evt_OpenScript` `evt_RunScriptWithCommandline` | `he_UpdateEvent0a0:54` |
+| 1 | 0 Announce and start show | step |  | 1 Award bonus | The theatre performance starts, the owner is told, and the show runs for two hours. gm_AddTime(+0x52, 2, 0, 0). The message 0x4205 and the script locations/zirkuszelt/theaterauffuehrung.esc are only used when stage_found. |  | `gm_SearchTable67` `gm_ff_Objekt` `gm_AddTime` `io_sprintf` `he_MessageBoxQuickjump` `init_GetObjectUniverse` `d3_SelectUniverse` `evt_OpenScript` `evt_RunScriptWithCommandline` | `he_UpdateEvent0a0:54` |
 | 2 | 1 Award bonus | step | `!cmd_done \|\| hold` | 1 Award bonus | The state change is still unconfirmed or the record is on hold: the bonus waits. |  |  | `he_UpdateEvent0a0:14` |
 | 3 | 1 Award bonus | step |  | -1 / -2 End requested | The show is over and the owner gets the money it brought in. he_AwardEvent0a0Bonus pays, then cm_SendSetHE(-1). |  | `he_AwardEvent0a0Bonus` `cm_SendSetHE` | `he_UpdateEvent0a0:59` |
 | 4 | -1 / -2 End requested | step | `!cmd_done` | -1 / -2 End requested | The end request has not been confirmed yet. |  |  | `he_UpdateEvent0a0:14` |
-| 5 | -1 / -2 End requested | step |  | Freed | The performance is over and its record is removed. |  | `he_FreeAction` | `he_UpdateEvent0a0:17` |
+| 5 | -1 / -2 End requested | step |  | Freed | The performance is over and its record is removed. |  | `he_FreeHandlungsEinheit` | `he_UpdateEvent0a0:17` |
 | 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateEvent0a0:16` |
 
 ## Events

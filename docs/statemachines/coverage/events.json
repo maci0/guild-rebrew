@@ -131,7 +131,7 @@
     "machine": "script-run-line"
   },
   {
-    "functions": ["evt_StartShopIntroScript"],
+    "functions": ["init_StartPurchaseScript"],
     "verdict": "machine",
     "machine": "shop-intro-script-start"
   },

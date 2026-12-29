@@ -52,8 +52,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `mark` | d2_MarkDialogFormControls(1) | Called from sv_HandleLoadingProgress:66 and d2_EnterMenuScreen:24. |
-| `restore` | d2_MarkDialogFormControls(0) | Called from sv_HandleLoadingProgress:104, d2_RestoreHudAfterPause:35 and d2_RestoreHudAfterPause:34. |
+| `mark` | d2_MarkDialogFormControls(1) | Called from sv_HandleLoadingProgress:66 and opt_CreateOptionBackground:24. |
+| `restore` | d2_MarkDialogFormControls(0) | Called from sv_HandleLoadingProgress:104, opt_ReleaseOptionBackground:35 and opt_ReleaseOptionBackground:34. |
 
 ## Variables
 

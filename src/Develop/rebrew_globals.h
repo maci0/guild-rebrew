@@ -194,7 +194,7 @@ extern int g_alloc_root_size_total;
 extern int g_alloc_root_count_max;
 extern int g_alloc_root_size_max;
 extern int g_alloc_root_spare;
-/* No g_alloc_root_name int: m_AllocRoot (40 B) owns the base; name fields are its members. */
+/* No g_alloc_root_name int: m_groups (40 B) owns the base; name fields are its members. */
 extern int g_alloc_root_name_4;
 
 #endif /* REBREW_GLOBALS_H */

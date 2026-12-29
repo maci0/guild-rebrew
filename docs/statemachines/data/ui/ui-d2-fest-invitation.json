@@ -8,7 +8,7 @@
  "summary": "Plans a feast at the player's residence in three steps: pick the menu, pick a musician if the residence has object 0x18 (Music Room), then choose up to four guests and send the invitations. If a feast (action 0x37) is already planned for the residence, only its summary is shown.",
  "sources": [
   {
-   "function": "d2_ShowFestInvitation",
+   "function": "ob_Fest",
    "module": "GOLDTL",
    "va": "0x005c18e0",
    "basis": "native"
@@ -164,7 +164,7 @@
    "event": "call",
    "guard": "planned",
    "calls": [
-    "he_StartHandlungSearch",
+    "he_ff_Handlung",
     "gm_LookupEntityRecordById",
     "gm_ResolveDinnerParty"
    ],
@@ -176,7 +176,7 @@
    "to": "option1",
    "event": "call",
    "calls": [
-    "he_StartHandlungSearch",
+    "he_ff_Handlung",
     "gm_ff_Objekt",
     "d2_LoadForm"
    ],
@@ -189,7 +189,7 @@
    "event": "rmb",
    "calls": [
     "d2_DestroyForm",
-    "d3_EndCameraAndUiMode"
+    "sv_ZoomOut"
    ],
    "doc": "The player right clicks and gives up planning the feast.",
    "src": "0x005c1adc"
@@ -230,7 +230,7 @@
    "event": "rmb",
    "calls": [
     "d2_DestroyForm",
-    "d3_EndCameraAndUiMode"
+    "sv_ZoomOut"
    ],
    "doc": "The player right clicks and gives up planning the feast.",
    "src": "0x005c1c48"
@@ -320,7 +320,7 @@
    "event": "btn-cancel",
    "calls": [
     "d2_DestroyForm",
-    "d3_EndCameraAndUiMode"
+    "sv_ZoomOut"
    ],
    "doc": "The player drops the guest list; no feast is scheduled, although the option choices were already stored.",
    "src": "0x005c2174"
@@ -331,7 +331,7 @@
    "event": "rmb",
    "calls": [
     "d2_DestroyForm",
-    "d3_EndCameraAndUiMode"
+    "sv_ZoomOut"
    ],
    "doc": "A right click closes the guest list without scheduling a feast, but only in a frame where a dialog button action is also pending: the right button test sits inside that branch (0x005c1f2e).",
    "src": "0x005c1f49"
@@ -342,7 +342,7 @@
    "event": "rmb",
    "calls": [
     "d2_DestroyForm",
-    "d3_EndCameraAndUiMode"
+    "sv_ZoomOut"
    ],
    "doc": "The player right clicks to put the feast summary away.",
    "src": "0x005c2369"

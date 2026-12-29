@@ -65,7 +65,7 @@ void d2_AddElementToWindow(int, int, int, int);
 int gm_CalcBuildingCost(void*, int);
 /* 0x007746c8 */
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
-int* gm_LookupWeaponSpec(int);
+int* cmb_GetWeaponDesc(int);
 void d2_PositionControl(D2_COORD, D2_COORD, int);
 float eval_ObjektPreis2Credits(int, int);
 float gm_GetSeasonPrice(int, unsigned char);
@@ -76,11 +76,11 @@ int txt_FindEntryIndex(char*);
 int d2_BuildPersonStatusDesc(struct sel*);
 float gm_GetEntityAge(unsigned short);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void io_sprintf(char*, char*, ...);
-int main_RunFrameLoop(void*, int);
-int d2_ShowContactTooltip(char* name);
+int MASTER(void*, int);
+int hlp_Contact(char* name);
 
 #if defined(REBREW_GOLD)
 extern unsigned short* sv_HoveredObjekt;
@@ -102,7 +102,7 @@ char d2_InteractionScratchTable[16384];
 /* ADDRESS: GOLDDETL 0x00576300 */
 /* ADDRESS: GOLD 0x005880b0 */
 /* ADDRESS: GOLDDE 0x00587de0 */
-void main_ClearStartupBuffer(void)
+void hlp_Init(void)
 {
 	memset(d2_InteractionScratchTable, 0, 0x4000);
 }
@@ -110,7 +110,7 @@ void main_ClearStartupBuffer(void)
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDETL 0x00576320 */
 /* ADDRESS: GOLDDE 0x00587e00 */
-void d2_UpdateSceneTooltip(void)
+void hlp_Check(void)
 {
 	int building_id;
 	int contact_id;
@@ -212,17 +212,17 @@ void d2_UpdateSceneTooltip(void)
 		if (object_id != 0) {
 			def = ((unsigned char*) lpObjektePROT) + object_id * 0x41;
 			if (*def == 0x20 || *def == 0x17 || *def == 0x25 || *def == 0x27) {
-				d2_SceneTooltipFormId = d2_ShowObjectTooltip(object_id);
+				d2_SceneTooltipFormId = hlp_ObjekteHandelsgut(object_id);
 			}
 			else {
-				d2_SceneTooltipFormId = d2_OpenObjektUpgradeTooltip(object_id);
+				d2_SceneTooltipFormId = hlp_ObjekteUpgrades(object_id);
 			}
 		}
 		else if (building_id != 0) {
-			d2_SceneTooltipFormId = d2_CreateGebaeudeTooltip(building_id);
+			d2_SceneTooltipFormId = hlp_Gebaeude(building_id);
 		}
 		else if (contact_id != 0) {
-			d2_SceneTooltipFormId = d2_ShowContactTooltip((char*) contact_id);
+			d2_SceneTooltipFormId = hlp_Contact((char*) contact_id);
 		}
 		else if (p != 0) {
 #if defined(REBREW_GOLD)
@@ -258,7 +258,7 @@ void d2_UpdateSceneTooltip(void)
 
 /* ADDRESS: GOLDDETL 0x00576680 */
 /* ADDRESS: GOLDDE 0x00588160 */
-int d2_CreateGebaeudeTooltip(int i)
+int hlp_Gebaeude(int i)
 {
 	char roman[7][4] = {"", "I", "II", "III", "IV", "V", "VI"};
 	char* rec;
@@ -296,7 +296,7 @@ int d2_CreateGebaeudeTooltip(int i)
 /* ADDRESS: GOLDTL 0x00590b80 */
 /* ADDRESS: GOLDDETL 0x00576830 */
 /* ADDRESS: GOLDDE 0x00588310 */
-int d2_ShowObjectTooltip(int itemId)
+int hlp_ObjekteHandelsgut(int itemId)
 {
 	int arr[32];
 	char* def;
@@ -316,7 +316,7 @@ int d2_ShowObjectTooltip(int itemId)
 	float quality;
 	float bonus;
 
-	rec = gm_LookupWeaponSpec(itemId);
+	rec = cmb_GetWeaponDesc(itemId);
 	def = lpObjektePROT + itemId * 0x41;
 	if (rec != 0 && *rec != 0) {
 		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Waffen");
@@ -461,7 +461,7 @@ int d2_ShowObjectTooltip(int itemId)
 
 /* ADDRESS: GOLDDETL 0x00576e40 */
 /* ADDRESS: GOLDDE 0x00588950 */
-int d2_OpenObjektUpgradeTooltip(int id)
+int hlp_ObjekteUpgrades(int id)
 {
 	int dlg;
 	D2_WIN* p;
@@ -533,7 +533,7 @@ int d2_OpenObjektUpgradeTooltip(int id)
 
 /* ADDRESS: GOLDDETL 0x00577090 */
 /* ADDRESS: GOLDDE 0x00588bb0 */
-int d2_ShowContactTooltip(char* name)
+int hlp_Contact(char* name)
 {
 	char base[0x80];
 	char path[0x100];
@@ -654,7 +654,7 @@ int d2_CreatePersonTooltip(ENTITY_SLOT* entity)
 			io_Text((char*) (0x30), target->entity_index.u16);
 		}
 		else {
-			for (action = he_StartHandlungSearch(1, 0, 0x41); action != 0; action = he_fn_Handlung()) {
+			for (action = he_ff_Handlung(1, 0, 0x41); action != 0; action = he_fn_Handlung()) {
 				if (action->f_ac.s32 == entity->entity_id.s32) {
 					break;
 				}
@@ -745,7 +745,7 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 		io_Text((char*) (0x30), q->entity_index.u16);
 	}
 	else {
-		for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
+		for (e = he_ff_Handlung(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 			if (e->f_ac.s32 == w->entity_id.s32) {
 				break;
 			}
@@ -780,7 +780,7 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(ShowPersonTooltip, 0x677c7) != 0);
+	} while (MASTER(ShowPersonTooltip, 0x677c7) != 0);
 	d2_ResetUiInputAndBounds();
 	d2_DestroyForm(h);
 }
@@ -883,7 +883,7 @@ int d2_ShowPersonTooltip(ENTITY_SLOT* w)
 			io_Text((char*) (0x30), q->entity_index.u16);
 		}
 		else {
-			for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
+			for (e = he_ff_Handlung(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 				if (e->f_ac.s32 == w->entity_id.s32) {
 					break;
 				}
@@ -975,7 +975,7 @@ void d2_RunPersonDialog(ENTITY_SLOT* w)
 		io_Text((char*) (0x30), q->entity_index.u16);
 	}
 	else {
-		for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
+		for (e = he_ff_Handlung(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 			if (e->f_ac.s32 == w->entity_id.s32) {
 				break;
 			}
@@ -1010,7 +1010,7 @@ void d2_RunPersonDialog(ENTITY_SLOT* w)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(d2_RunPersonDialog, 0x677c7) != 0);
+	} while (MASTER(d2_RunPersonDialog, 0x677c7) != 0);
 	d2_ResetUiInputAndBounds();
 	d2_DestroyForm(h);
 }

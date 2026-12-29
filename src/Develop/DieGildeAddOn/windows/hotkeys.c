@@ -49,7 +49,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00591c40 */
 /* ADDRESS: GOLDDETL 0x005778f0 */
 /* ADDRESS: GOLDDE 0x00589410 */
-void d2_ResetBookmarkSlots(void)
+void htk_Init(void)
 {
 	int i;
 
@@ -73,7 +73,7 @@ typedef struct DialogItem {
 	char pad88[0x1a4 - 0x88];
 	int f1a4;
 } DialogItem;
-void d2_PruneBookmarkSlots(void);
+void htk_ValidateGebKeys(void);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
@@ -92,17 +92,17 @@ int d2_AddElementToWindow(int, int, int, int);
 #endif
 void d2_AddToRadioGroup(int, int);
 void* gm_SearchTable67(int);
-void* gm_FindRecordById(int);
+void* gm_FindObjektById(int);
 int io_sprintf(char*, int, ...);
 #if !defined(REBREW_GOLD)
 int d2_ShowTxt(int, int, char*, int);
 #endif
 void d2_SelectRadioGroup(int, int);
-void d2_SaveBookmarkSlot(int);
+void htk_SetGebKey(int);
 void d2_UpdateRadioGroup(int);
 void d2_SetElementEnabled(int, int);
-void d2_FocusBookmarkSlot(void);
-int main_RunFrameLoop(int, int);
+void htk_CheckForQJ(void);
+int MASTER(int, int);
 void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_GuiElementTable)
@@ -110,7 +110,7 @@ void d2_DestroyForm(int);
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))
 #endif
 #define BOOKMARK_FORM_NAME ((int) "special\\geb_hotkeys")
-/* --- d2_PruneBookmarkSlots.c --- */
+/* --- htk_ValidateGebKeys.c --- */
 /* SIZE 0xc */
 typedef Slot_779d00 Slot;
 
@@ -118,7 +118,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 
 /* ADDRESS: GOLDDETL 0x00577930 */
 /* ADDRESS: GOLDDE 0x00589450 */
-void d2_PruneBookmarkSlots(void)
+void htk_ValidateGebKeys(void)
 {
 	int i;
 	int x;
@@ -131,7 +131,7 @@ void d2_PruneBookmarkSlots(void)
 				d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
 			}
 			else {
-				r = (int) gm_FindRecordById(main_CameraBookmarks[i].c);
+				r = (int) gm_FindObjektById(main_CameraBookmarks[i].c);
 				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 				if (r == 0 && main_CameraBookmarks[i].c != -1) {
 					d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[i]);
@@ -144,7 +144,7 @@ void d2_PruneBookmarkSlots(void)
 	}
 }
 
-/* --- d2_FocusBookmarkSlot.c --- */
+/* --- htk_CheckForQJ.c --- */
 /* SIZE 0xc */
 typedef Slot_779d00 Slot;
 
@@ -152,7 +152,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 
 /* ADDRESS: GOLDDETL 0x005779b0 */
 /* ADDRESS: GOLDDE 0x005894d0 */
-void d2_FocusBookmarkSlot(void)
+void htk_CheckForQJ(void)
 {
 	int i;
 	int x;
@@ -162,10 +162,10 @@ void d2_FocusBookmarkSlot(void)
 		for (i = 0; i < 11; i++) {
 			if ((char) main_CameraBookmarks[i].a == (char) io_LastKeyCode &&
 				(*((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
-				d2_PruneBookmarkSlots();
+				htk_ValidateGebKeys();
 				if (main_CameraBookmarks[i].b != -1) {
 					x = (int) gm_SearchTable67(main_CameraBookmarks[i].b);
-					r = gm_FindRecordById(main_CameraBookmarks[i].c);
+					r = gm_FindObjektById(main_CameraBookmarks[i].c);
 					if (r != 0) {
 						d2_EnterBuildingObjekt((char*) x, r->entity_id.s32, "");
 						return;
@@ -178,7 +178,7 @@ void d2_FocusBookmarkSlot(void)
 	}
 }
 
-/* --- d2_SaveBookmarkSlot.c --- */
+/* --- htk_SetGebKey.c --- */
 typedef struct {
 	int x0;
 	int x4;
@@ -191,7 +191,7 @@ void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDDETL 0x00577a50 */
 /* ADDRESS: GOLDDE 0x00589570 */
-void d2_SaveBookmarkSlot(int index)
+void htk_SetGebKey(int index)
 {
 	char buf[0x100];
 	char* e;
@@ -239,7 +239,7 @@ void d2_SaveBookmarkSlot(int index)
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDETL 0x00577b50 */
 /* ADDRESS: GOLDDE 0x00589670 */
-void d2_RunGebHotkeysDialog(void)
+void htk_Show(void)
 {
 	int action_buttons[2];
 	int text_control_id;
@@ -271,7 +271,7 @@ void d2_RunGebHotkeysDialog(void)
 	radio_group_id = -1;
 #endif
 	redraw = 1;
-	d2_PruneBookmarkSlots();
+	htk_ValidateGebKeys();
 	form_id = d2_LoadForm(0, 0, (char*) BOOKMARK_FORM_NAME);
 	item = form_id;
 	d2_CenterDialogWindows(form_id);
@@ -325,7 +325,7 @@ void d2_RunGebHotkeysDialog(void)
 					building = gm_SearchTable67(((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3 - 1]);
 				}
 				if (((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3] != -1) {
-					entity_type = gm_FindRecordById(((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3]);
+					entity_type = gm_FindObjektById(((int*) ((int) ((char*) main_CameraBookmarks + 8)))[i * 3]);
 				}
 				if (building != 0) {
 					d2_AddElementToWindow(0x60, (i * 0x38 + 9) - 9, building->type.u8 + 0x427, *&d2_CurrentWindowId);
@@ -374,9 +374,8 @@ void d2_RunGebHotkeysDialog(void)
 			if (d2_CurrentElementId == action_buttons[0]) {
 				if (*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset) !=
 					-1) {
-					d2_SaveBookmarkSlot(
-						*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset)
-					);
+					htk_SetGebKey(*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) +
+										   group_offset));
 					redraw = 1;
 				}
 			}
@@ -395,13 +394,13 @@ void d2_RunGebHotkeysDialog(void)
 		else {
 			d2_SetElementEnabled(action_buttons[0], 1);
 		}
-		d2_FocusBookmarkSlot();
-	} while (main_RunFrameLoop((int) d2_RunGebHotkeysDialog, 0x657c7));
+		htk_CheckForQJ();
+	} while (MASTER((int) htk_Show, 0x657c7));
 	d2_ClearRadioGroup(radio_group_id);
 	d2_DestroyForm(form_id);
 }
 
-/* --- ls_SaveCameraBookmarks.c --- */
+/* --- htk_Save.c --- */
 /* SIZE 0xc */
 typedef struct {
 	unsigned char hotkey_scancode;
@@ -414,7 +413,7 @@ unsigned int vfs_fwrite(void*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00577f90 */
 /* ADDRESS: GOLDDE 0x00589aa0 */
-int ls_SaveCameraBookmarks(int saveStream)
+int htk_Save(int saveStream)
 {
 	int slotCount;
 	int bookmarkIndex;
@@ -452,14 +451,14 @@ int ls_SaveCameraBookmarks(int saveStream)
 	return 1;
 }
 
-/* --- ls_LoadCameraBookmarks.c --- */
+/* --- htk_Load.c --- */
 
 extern int d2_ScreenshotIndex;
 /* ADDRESS: GOLD 0x00589e00 */
 /* ADDRESS: GOLDTL 0x00592370 */
 /* ADDRESS: GOLDDETL 0x00578020 */
 /* ADDRESS: GOLDDE 0x00589b30 */
-int ls_LoadCameraBookmarks(void* saveStream)
+int htk_Load(void* saveStream)
 {
 	int slotCount;
 	int bookmarkIndex;
@@ -497,7 +496,7 @@ int ls_LoadCameraBookmarks(void* saveStream)
 	return 1;
 }
 
-/* --- d2_SaveScreenshot.c --- */
+/* --- htk_GrabScreen.c --- */
 extern char main_GfxPath[];
 extern void* dd_LockedPixels;
 
@@ -516,14 +515,14 @@ char bmp_Save24Bit(char*, int, int, unsigned char*); /* GOLD 0x00401b90 SaveBMP2
 /* ADDRESS: GOLDDETL 0x005780b0 */
 /* ADDRESS: GOLD 0x00589e90 */
 /* ADDRESS: GOLDDE 0x00589bc0 */
-void d2_SaveScreenshot(void)
+void htk_GrabScreen(void)
 {
 	char buf[0x80];
 #if defined(REBREW_GOLD)
 	void* p;
 
 	d2_ShowStatusBanner("");
-	main_RunFrameLoop(0, hud_State.main_LoopFlags);
+	MASTER(0, hud_State.main_LoopFlags);
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", d2_ScreenshotIndex++);
 	p = m_alloc((d2_ViewportWidth) * ((*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight))) * 3, "f3_sv_t:d");
 	dd_StartDrawing();
@@ -548,18 +547,18 @@ void d2_SaveScreenshot(void)
 	d2_ShowStatusBanner(*(char**) ((char*) txt_TextTable.txt_TextEntries + 0x10bf4));
 #else
 	d2_ShowStatusBanner("");
-	main_RunFrameLoop(0, hud_State.main_LoopFlags);
+	MASTER(0, hud_State.main_LoopFlags);
 	sprintf(buf, "%sgamedata/screenshots/gilde%04i.bmp", main_GfxPath, d2_ScreenshotIndex++);
 	D3DXSaveSurfaceToFileA(buf, 0, *(int*) (((char*) d2_ScreenSurface) + 0x24), 0, 0);
 	d2_ShowStatusBanner(txt_TextTable.txt_TextEntries[17149]);
 #endif
 }
 
-/* --- main_ProcessGameHotkeys.c --- */
+/* --- htk_Handle.c --- */
 
 /* ADDRESS: GOLDDETL 0x00578120 */
 /* ADDRESS: GOLDDE 0x00589c90 */
-void main_ProcessGameHotkeys(void)
+void htk_Handle(void)
 {
 	char c;
 	int i;
@@ -568,27 +567,27 @@ void main_ProcessGameHotkeys(void)
 	c = *(&io_LastKeyCode);
 	if (c != 0 && *(int*) ((char*) &d2_InsideBuildingActive.active) != 1) {
 		if (c == 0x58) {
-			d2_RunGebHotkeysDialog();
+			htk_Show();
 		}
-		d2_FocusBookmarkSlot();
+		htk_CheckForQJ();
 		i = 0;
 		for (e = ((char*) main_CameraBookmarks); (int) e < (int) main_CameraBookmarks + 0x84; e += 12) {
 			if (*e == (char) *(&io_LastKeyCode) && *((char*) control_QueueBuffers.ctr_KeyDown + 0x2a) != 0) {
-				d2_SaveBookmarkSlot(i);
+				htk_SetGebKey(i);
 			}
 			i++;
 		}
 	}
 }
 
-/* --- main_HandleHotkeyAction.c --- */
+/* --- htk_HandleSpecial.c --- */
 extern int tp_d2_SelectedControl;
 
 void d2_ShowStatusBanner(char* a);
 
 /* ADDRESS: GOLDDETL 0x00578180 */
 /* ADDRESS: GOLDDE 0x00589cf0 */
-void main_HandleHotkeyAction(void)
+void htk_HandleSpecial(void)
 {
 	int lvl;
 
@@ -597,10 +596,10 @@ void main_HandleHotkeyAction(void)
 		return;
 	}
 	if (io_LastKeyCode == 0x1f) {
-		d2_SaveScreenshot();
+		htk_GrabScreen();
 	}
 	if (io_LastKeyCode == 0x10 && tp_d2_SelectedControl == 0 && (hud_State.main_LoopFlags & 0x10000) == 0) {
-		ls_QuickSave();
+		opt_MakeQuicksave();
 	}
 	if ((gm_ClientModeFlags & 4) == 0) {
 		if (io_LastKeyCode == 0x4e) {
@@ -608,14 +607,14 @@ void main_HandleHotkeyAction(void)
 			if (lvl < 4) {
 				lvl++;
 				io_GameOptions.io_OptGameSpeed = lvl * 40;
-				gm_ApplyGameSettings();
+				opt_SetGameOptions();
 			}
 		}
 		if (io_LastKeyCode == 0x4a) {
 			cm_SendDecreaseGameSpeed();
 			if (lvl > 0) {
 				io_GameOptions.io_OptGameSpeed = (lvl - 1) * 40;
-				gm_ApplyGameSettings();
+				opt_SetGameOptions();
 			}
 		}
 	}
@@ -632,14 +631,14 @@ void main_HandleHotkeyAction(void)
 	}
 }
 
-/* --- d2_SetBookmarkSlotEntity.c --- */
+/* --- htk_CreateGebKey.c --- */
 
 char* gm_FindBuildingPrimarySlot(char*);
 char* gm_SetupEntityQuery(char*);
 
 /* ADDRESS: GOLDDETL 0x00578290 */
 /* ADDRESS: GOLDDE 0x00589e00 */
-void d2_SetBookmarkSlotEntity(int idx, char* e)
+void htk_CreateGebKey(int idx, char* e)
 {
 	char* r;
 
@@ -658,7 +657,7 @@ void d2_SetBookmarkSlotEntity(int idx, char* e)
 	*(int*) (((char*) main_CameraBookmarks) + 8 + idx * 12) = -1;
 }
 
-/* --- d2_InitDefaultBookmarks.c --- */
+/* --- htk_SetPreSettings.c --- */
 
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
@@ -666,7 +665,7 @@ unsigned char* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDETL 0x005782e0 */
 /* ADDRESS: GOLDDE 0x00589e50 */
-void d2_InitDefaultBookmarks(void)
+void htk_SetPreSettings(void)
 {
 	int i;
 	int n;
@@ -678,19 +677,19 @@ void d2_InitDefaultBookmarks(void)
 		}
 	}
 	n = 1;
-	d2_SetBookmarkSlotEntity(0, (*(char**) &gm_MarketEntity));
+	htk_CreateGebKey(0, (*(char**) &gm_MarketEntity));
 	e = gm_StartFilteredEntitySearch(1, 5, 0xf);
 	if (e != 0) {
 		n = 2;
-		d2_SetBookmarkSlotEntity(1, (char*) e);
+		htk_CreateGebKey(1, (char*) e);
 	}
 	if (*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 0x170) != 0) {
-		d2_SetBookmarkSlotEntity(n, *(char**) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 0x170));
+		htk_CreateGebKey(n, *(char**) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + i * 540 + 0x170));
 	}
 	n = 3;
 	for (e = gm_StartFilteredEntitySearch(1, 4, i); e != 0; e = gm_FindNextFilteredEntity()) {
 		if (((char) (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e].category)) != 2) {
-			d2_SetBookmarkSlotEntity(n++, (char*) e);
+			htk_CreateGebKey(n++, (char*) e);
 		}
 	}
 }

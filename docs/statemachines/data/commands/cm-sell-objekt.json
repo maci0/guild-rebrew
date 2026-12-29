@@ -297,7 +297,7 @@
       "to": "dst",
       "calls": [
         "cm_ResolveSpecialEntityId",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ResolveParentEntity",
         "gm_ff_Objekt",
         "gm_GetMsgField",
@@ -351,7 +351,7 @@
       "to": "limits",
       "calls": [
         "cm_ResolveSpecialEntityId",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_eval_SlotVoll",
         "gm_ResolveParentEntity",
         "gm_ff_Objekt",

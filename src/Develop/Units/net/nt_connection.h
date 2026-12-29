@@ -17,15 +17,15 @@ typedef struct NT_CONNECTION {
 	unsigned int local_shard_index;
 } NT_CONNECTION;
 
-extern NT_CONNECTION nt_Connection;
+extern NT_CONNECTION nt_Conn;
 
-#define nt_ClientSocket (nt_Connection.socket)
-#define nt_RecvBuffer (nt_Connection.recv_buffer)
-#define nt_SendBuffer (nt_Connection.send_buffer)
-#define nt_RecvOffset (nt_Connection.recv_offset)
-#define nt_SendOffset (nt_Connection.send_offset)
-#define nt_ConnectionClosed (nt_Connection.closed)
-#define nt_LocalShardIndex (nt_Connection.local_shard_index)
+#define nt_ClientSocket (nt_Conn.socket)
+#define nt_RecvBuffer (nt_Conn.recv_buffer)
+#define nt_SendBuffer (nt_Conn.send_buffer)
+#define nt_RecvOffset (nt_Conn.recv_offset)
+#define nt_SendOffset (nt_Conn.send_offset)
+#define nt_ConnectionClosed (nt_Conn.closed)
+#define nt_LocalShardIndex (nt_Conn.local_shard_index)
 
 #endif
 

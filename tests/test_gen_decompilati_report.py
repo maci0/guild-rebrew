@@ -21,8 +21,9 @@ def test_committed_status_builds_a_valid_combined_report() -> None:
     assert [area["name"] for area in report["areas"]] == list(gen.BINARIES)
     matching = report["code"]["matching"]
     total = report["code"]["total"]
-    percent = 100.0 * matching / total
-    assert 99.94 <= percent <= 99.96
+    assert 0 < matching <= total
+    assert matching == sum(area["code"]["matching"] for area in report["areas"])
+    assert total == sum(area["code"]["total"] for area in report["areas"])
     assert report["code"]["linked"] >= matching
     assert report["code"]["matching"] + report["code"]["non_matching"] <= total
     assert report["functions"]["matching"] <= report["functions"]["total"]

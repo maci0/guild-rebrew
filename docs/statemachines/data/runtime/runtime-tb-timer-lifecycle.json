@@ -35,7 +35,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "tb_TimeCaps[0], the smallest period the device supports."
+      "doc": "tb_TimerCaps[0], the smallest period the device supports."
     },
     {
       "name": "oneshot",

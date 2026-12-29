@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_OpenDependencyDiagram returned a form index >= 0."
+      "doc": "gm_OpenTechTree returned a form index >= 0."
     },
     {
       "name": "tutEvent",
@@ -183,11 +183,11 @@
     {
       "id": "open",
       "label": "Diagram techtree\\TechTree open",
-      "doc": "Loop flags 0x657c7. d2_UpdateDependencyDiagram runs at the end of every frame."
+      "doc": "Loop flags 0x657c7. gm_TechTreeSetStatus runs at the end of every frame."
     },
     {
       "id": "effects",
-      "label": "In d2_ShowTechTreeEffects",
+      "label": "In ob_GebaeudeAuswirkungen",
       "doc": "The player reads the list of what the upgrades do."
     },
     {
@@ -214,7 +214,7 @@
     {
       "id": "wait",
       "label": "Waiting for command status",
-      "doc": "Runs main_RunFrameLoop(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1."
+      "doc": "Runs MASTER(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1."
     },
     {
       "id": "object",
@@ -258,7 +258,7 @@
       "event": "call",
       "guard": "!diagramOk",
       "calls": [
-        "d2_OpenDependencyDiagram",
+        "gm_OpenTechTree",
         "sv_MessageBox"
       ],
       "src": "0x0059aace",
@@ -277,7 +277,7 @@
       "event": "call",
       "calls": [
         "d2_DispatchTutorialInput",
-        "d2_OpenDependencyDiagram",
+        "gm_OpenTechTree",
         "gm_CollectGebaeudeUpgrades"
       ],
       "src": "0x0059ab14",
@@ -298,7 +298,7 @@
       "to": "effects",
       "event": "btn-effects",
       "calls": [
-        "d2_ShowTechTreeEffects"
+        "ob_GebaeudeAuswirkungen"
       ],
       "src": "0x0059ab52",
       "doc": "The player asks for the description of the upgrade effects."
@@ -464,7 +464,7 @@
       "event": "wait-frame",
       "guard": "!acked",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "0x0059af64",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
@@ -475,7 +475,7 @@
       "event": "wait-frame",
       "guard": "acked",
       "calls": [
-        "d2_UpdateDependencyDiagram"
+        "gm_TechTreeSetStatus"
       ],
       "src": "0x0059af4e",
       "doc": "The server confirmed the upgrade and the tree is redrawn."

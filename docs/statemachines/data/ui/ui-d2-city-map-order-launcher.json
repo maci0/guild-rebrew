@@ -98,9 +98,9 @@
       "to": "closed",
       "guard": "owner_blocked || !has_building",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
-      "doc": "The owner is blocked or, for the Razzia only, no building was given. Nothing opens. The Ueberfall and graveyard helper launchers do not test the building, and the latter still calls d3_EndCameraAndUiMode on this exit.",
+      "doc": "The owner is blocked or, for the Razzia only, no building was given. Nothing opens. The Ueberfall and graveyard helper launchers do not test the building, and the latter still calls sv_ZoomOut on this exit.",
       "src": "d2_OpenRazziaDialog:24"
     },
     {
@@ -128,7 +128,7 @@
   "notes": [
     "d2_OpenRazziaDialog:5-23: map mode 1 with callback d2_RunStadtwacheDispatchDialog.",
     "d2_OpenUeberfallDialog (d2_OpenUeberfallDialog:3-8): map mode 4 without a query, callback d2_ConfirmUeberfall.",
-    "d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog:3-12): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with d3_EndCameraAndUiMode instead of restoring the HUD.",
-    "Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog:10); d2_OpenUeberfallDialog:3 and d2_OpenFriedhofGehilfenDialog:3-12 test only the owner, and the graveyard helper launcher calls d3_EndCameraAndUiMode on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant."
+    "d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog:3-12): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with sv_ZoomOut instead of restoring the HUD.",
+    "Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog:10); d2_OpenUeberfallDialog:3 and d2_OpenFriedhofGehilfenDialog:3-12 test only the owner, and the graveyard helper launcher calls sv_ZoomOut on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant."
   ]
 }

@@ -47,7 +47,7 @@ typedef struct Cell {
 
 Corner d3_TransformedBoundsCorners[8] = {0};
 void* d3_QuadtreeNodePool = 0;
-void* d3_QuadtreeLinkPool = 0;
+void* d3q_marker_root = 0;
 
 void d3_UpdateObjectMatrices(char* e, char* cam, int f);
 char* d3r_BoundingBox(char* e, int h, char* p);
@@ -71,7 +71,7 @@ void d3q_Delete(char** n)
 		p = n[0xf];
 		while (p != 0) {
 			nx = *(char**) (p + 4);
-			m_pool_free(&d3_QuadtreeLinkPool, p);
+			m_pool_free(&d3q_marker_root, p);
 			p = nx;
 		}
 		for (i = 0; i < 4; i++) {
@@ -100,7 +100,7 @@ char d3q_AddObject2Node(char* e, char* ctx)
 #endif
 	if (D3Q_HAS_ACTIVE_MESH) {
 		(((D3_QUADTREE_RECORD*) ctx)->object_count)++;
-		n = m_pool_alloc(&d3_QuadtreeLinkPool, 8, 0x80);
+		n = m_pool_alloc(&d3q_marker_root, 8, 0x80);
 		n->e = e;
 		if (*(Link**) (ctx + 0x40) != 0) {
 			(*(Link**) (ctx + 0x40))->next = n;
@@ -439,7 +439,7 @@ char d3q_RemoveObject(char* e, Cell* c)
 		c->tail = prev;
 	}
 	c->count--;
-	m_pool_free(&d3_QuadtreeLinkPool, l);
+	m_pool_free(&d3q_marker_root, l);
 	for (i = 0; i < 4; i++) {
 		ch = c->child[i];
 		if (ch != 0) {

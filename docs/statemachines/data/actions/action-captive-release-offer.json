@@ -59,7 +59,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) <= 0."
+      "doc": "gm_VergleicheDatum(action+0x52, gm_GameTime) <= 0."
     },
     {
       "name": "prompt_active",
@@ -107,13 +107,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -203,7 +203,7 @@
       "event": "tick",
       "guard": "!both_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCaptiveReleaseOffer:14",
       "doc": "The prisoner or the jailer no longer exists, so the bribe is dropped."
@@ -259,7 +259,7 @@
         "gm_RollFavorRatioCheck",
         "he_PostEntityMessage",
         "cm_SendBlockCharacter",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCaptiveReleaseOffer:71",
       "doc": "The jailer takes the bribe. The prisoner A gets text 0x19b3 and walks free: cm_SendBlockCharacter(A, -f_1b1) brings the block counter down to 0."
@@ -274,7 +274,7 @@
         "gm_RollFavorRatioCheck",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The jailer refuses the bribe. The prisoner A gets text 0x19b4 and stays locked up. cm_RequestCopyEntityData(A, B, 10, 1) also changes the favor between the two by 10.",
       "src": "he_RunCaptiveReleaseOffer:76"
@@ -284,7 +284,7 @@
       "to": "s1",
       "event": "tick",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
         "io_Text"
       ],
@@ -310,8 +310,8 @@
       "calls": [
         "he_PostEntityMessage",
         "cm_SendBlockCharacter",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player B, the jailer who was offered a bribe (kind 0x39, HE_KERKER_MEISTER_BESTECHEN, bribe the jailer, in he_ActionNames), accepts. A is told with text 0x19b3 and walks free: cm_SendBlockCharacter(A, -f_1b1) brings A's block counter +0x1b1 down to 0. GoldTL and GoldDETL test selection == 2, GOLD selection == 0.",
       "src": "he_RunCaptiveReleaseOffer:47"
@@ -326,8 +326,8 @@
       ],
       "calls": [
         "he_PostEntityMessage",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The jailer, a human player, refuses the bribe. Only text 0x19b4 is sent; no cm_RequestCopyEntityData on this path.",
       "src": "he_RunCaptiveReleaseOffer:51"
@@ -340,8 +340,8 @@
         "result = 3"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCaptiveReleaseOffer:54",
       "doc": "The popup was closed with a button that is neither accept nor refuse. The bribe ends without any message."
@@ -351,8 +351,8 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCaptiveReleaseOffer:59",
       "doc": "The cancelled action is removed and its record slot released."
@@ -362,8 +362,8 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunCaptiveReleaseOffer:59",
       "doc": "The cancelled action is removed and its record slot released."

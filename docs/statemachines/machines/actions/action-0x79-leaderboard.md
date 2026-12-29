@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x79-leaderboard.json`](../../data/actions/action-0x79-leaderboard.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 World event of kind 0x79 that ranks the players (gm_RankPlayers) and broadcasts the ranking with wealth (Vermoegen) and victory points (Gewinnpunkte) through bc_Send on each step during the day, pausing over night.
 
@@ -49,8 +49,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_InitAction0x79Report() | Create handler, called once from he_CreateEventFromRequest. |
-| `tick` | he_RunBroadcast() | Run handler, called by he_RunDueActions when the due time has passed. |
+| `create` | he_InitAction0x79Report() | Create handler, called once from he_AllocHandlungsEinheit. |
+| `tick` | he_RunBroadcast() | Run handler, called by he_Update when the due time has passed. |
 
 ## Variables
 
@@ -68,6 +68,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The handler has no case for -1 or -2 and never calls he_FreeAction, so this record lives until the action table is reset. The framework can still write -2, after which every call does nothing.
-- bc_Send sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_RunGameLoop:86, bc_Init:12-28); on every other client the call does nothing. The only listener in the game is the server browser (bc_LookupServer), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN. The header comment of he_RunBroadcast (trade or shop inventory page) is wrong.
-- The kind 0x79 handler pair is registered in he_RegisterEventHandlers (121, he_InitAction0x79Report, he_RunBroadcast).
+- The handler has no case for -1 or -2 and never calls he_FreeHandlungsEinheit, so this record lives until the action table is reset. The framework can still write -2, after which every call does nothing.
+- bc_Send sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_PlayGame:86, bc_Init:12-28); on every other client the call does nothing. The only listener in the game is the server browser (bc_LookupServer), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN. The header comment of he_RunBroadcast (trade or shop inventory page) is wrong.
+- The kind 0x79 handler pair is registered in he_Open1 (121, he_InitAction0x79Report, he_RunBroadcast).

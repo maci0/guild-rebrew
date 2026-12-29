@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-sabotage-effect-counter.json`](../../data/actions/action-sabotage-effect-counter.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Sabotage action](action-sabotage.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Sabotage action](action-sabotage.md)
 
 Byte at +0xc2 of the Sabotage action record. State 4 clears it, state 5 plays the explosion once and increments it, and the next state 5 call sees it at 1 and moves on to state 6. Kind 0x19 is HE_SABOTAGE (sabotage) in he_ActionNames.
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1408 2252" width="1408" height="2252" role="img" aria-labelledby="t d" data-machine="app-io-append-text-directives" data-key="78ee93b6bdc7" data-body="0 74 1408 2178">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1408 2252" width="1408" height="2252" role="img" aria-labelledby="t d" data-machine="app-io-append-text-directives" data-key="74bc294758a1" data-body="0 74 1408 2178">
 <title id="t">Dialog text directives (io_Text)</title><desc id="d">io_Text(text, ...) expands a game text like io_sprintf and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it. It knows the same directives plus four that act on the window: W, X, l or t, and m.</desc>
 <style>
 .fa-bg{fill:#0a1130}

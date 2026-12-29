@@ -9,21 +9,21 @@
   "stateVar": "amt_OfficeSlots[i].status (OFFICE_SLOT +0x10)",
   "sources": [
     {
-      "function": "amt_ApplyOfficeAssignment",
+      "function": "amt_ExSetAmtInst",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8360",
       "status": "RELOC"
     },
     {
-      "function": "amt_ClearEntityOffices",
+      "function": "amt_GarbageAmt",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8940",
       "status": "RELOC"
     },
     {
-      "function": "amt_ReleaseEntityOffices",
+      "function": "amt_GarbageInJail",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e89e0",
@@ -51,21 +51,21 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_ApplyOfficeAssignment",
+      "function": "amt_ExSetAmtInst",
       "basis": "source",
       "module": "SERVER",
       "va": "0x1000b4d0",
       "status": "EXACT"
     },
     {
-      "function": "amt_ClearEntityOffices",
+      "function": "amt_GarbageAmt",
       "basis": "source",
       "module": "SERVER",
       "va": "0x1000b990",
       "status": "EXACT"
     },
     {
-      "function": "amt_ReleaseEntityOffices",
+      "function": "amt_GarbageInJail",
       "basis": "source",
       "module": "SERVER",
       "va": "0x1000ba30",
@@ -159,7 +159,7 @@
     {
       "id": "holder-released",
       "label": "Holder loses all offices",
-      "doc": "amt_ClearEntityOffices, or amt_ReleaseEntityOffices with a nonzero flag."
+      "doc": "amt_GarbageAmt, or amt_GarbageInJail with a nonzero flag."
     },
     {
       "id": "holder-took-other-office",
@@ -183,7 +183,7 @@
       "id": "s0",
       "label": "0 Reset",
       "value": "0",
-      "doc": "Value after the table reset. No code tests for 0. City slots leave it when amt_InitOfficeHolders appoints the first holders."
+      "doc": "Value after the table reset. No code tests for 0. City slots leave it when init_Stadtaemter appoints the first holders."
     },
     {
       "id": "s1",
@@ -220,7 +220,7 @@
         "setter = 0"
       ],
       "doc": "Slot holder = character or -1, setter = second id of the request, status = request byte 5. The applicant count is kept.",
-      "src": "amt_ApplyOfficeAssignment:156"
+      "src": "amt_ExSetAmtInst:156"
     },
     {
       "from": "s1",
@@ -243,7 +243,7 @@
         "pcount = 0"
       ],
       "doc": "Status 3 also zeroes the applicant count.",
-      "src": "amt_ApplyOfficeAssignment:159"
+      "src": "amt_ExSetAmtInst:159"
     },
     {
       "from": "*",
@@ -254,7 +254,7 @@
         "setter = 0"
       ],
       "doc": "The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (amt_ProcessOfficeElections:28).",
-      "src": "amt_ApplyOfficeAssignment:158"
+      "src": "amt_ExSetAmtInst:158"
     },
     {
       "from": "s3",
@@ -276,7 +276,7 @@
         "pcount = 0"
       ],
       "doc": "The count drops to 0 and the slot closes.",
-      "src": "amt_ApplyOfficeAssignment:103"
+      "src": "amt_ExSetAmtInst:103"
     },
     {
       "from": "s3",
@@ -287,7 +287,7 @@
         "pcount--"
       ],
       "doc": "One of several applicants got the twin seat. The remaining applicants keep competing for this seat.",
-      "src": "amt_ApplyOfficeAssignment:101"
+      "src": "amt_ExSetAmtInst:101"
     },
     {
       "from": "*",
@@ -300,7 +300,7 @@
         "pcount = 0"
       ],
       "doc": "Status becomes 3 up to hour 11.",
-      "src": "amt_ClearEntityOffices:17"
+      "src": "amt_GarbageAmt:17"
     },
     {
       "from": "*",
@@ -313,7 +313,7 @@
         "pcount = 0"
       ],
       "doc": "After hour 11 the slot closes for the day.",
-      "src": "amt_ClearEntityOffices:17"
+      "src": "amt_GarbageAmt:17"
     },
     {
       "from": "*",
@@ -326,7 +326,7 @@
         "pcount = 0"
       ],
       "doc": "When a character who already holds a city office is appointed to another one, the old slot is emptied with status 4.",
-      "src": "amt_ApplyOfficeAssignment:64"
+      "src": "amt_ExSetAmtInst:64"
     },
     {
       "from": "*",
@@ -337,7 +337,7 @@
         "setter = 0"
       ],
       "doc": "A slot whose setter is released goes back to status 1 and loses the setter.",
-      "src": "amt_ClearEntityOffices:22"
+      "src": "amt_GarbageAmt:22"
     },
     {
       "from": "s1",
@@ -348,7 +348,7 @@
         "pcount--"
       ],
       "doc": "An applicant counted on a held seat is withdrawn. Normally a held seat has no applicants, the count is only lowered when above 0.",
-      "src": "amt_ClearEntityOffices:30"
+      "src": "amt_GarbageAmt:30"
     },
     {
       "from": "s2",
@@ -359,7 +359,7 @@
         "pcount--"
       ],
       "doc": "An applicant counted on a seat under a dismissal motion is withdrawn.",
-      "src": "amt_ClearEntityOffices:30"
+      "src": "amt_GarbageAmt:30"
     },
     {
       "from": "s3",
@@ -370,7 +370,7 @@
         "pcount--"
       ],
       "doc": "Every slot whose role equals the applied role of the released character loses one applicant. The status is not changed here.",
-      "src": "amt_ClearEntityOffices:30"
+      "src": "amt_GarbageAmt:30"
     },
     {
       "from": "s4",
@@ -381,7 +381,7 @@
         "pcount--"
       ],
       "doc": "An applicant counted on a closed seat is withdrawn.",
-      "src": "amt_ClearEntityOffices:30"
+      "src": "amt_GarbageAmt:30"
     },
     {
       "from": "s2",
@@ -462,9 +462,9 @@
     }
   ],
   "notes": [
-    "amt_ApplyOfficeAssignment copies request byte 5 into the status without a range check. The game code in this slice only sends 1, 2, 3 and 4.",
-    "amt_ReleaseEntityOffices with flag 0 keeps the holder: only setter references and the application of the character are dropped. cm_ExBlockCharacter passes the flag.",
-    "amt_ClearEntityOffices has one body for the servers, GOLD and GOLDDE (GOLD.amt_ClearEntityOffices:1) and one for GOLDTL and GOLDDETL (amt_ClearEntityOffices:1). Both walk amt_OfficeSlots and write the same values.",
+    "amt_ExSetAmtInst copies request byte 5 into the status without a range check. The game code in this slice only sends 1, 2, 3 and 4.",
+    "amt_GarbageInJail with flag 0 keeps the holder: only setter references and the application of the character are dropped. cm_ExBlockCharacter passes the flag.",
+    "amt_GarbageAmt has one body for the servers, GOLD and GOLDDE (GOLD.amt_GarbageAmt:1) and one for GOLDTL and GOLDDETL (amt_GarbageAmt:1). Both walk amt_OfficeSlots and write the same values.",
     "The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.",
     "The daily synchronisation never touches slots 30 to 41 (council, title and ruler slots). Only commands change their status.",
     "The transitions of amt_SyncAllOfficeSlots and amt_ExecBewerbung were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."

@@ -399,18 +399,18 @@ void cm_SendCopyEntityData(void*);
 void cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 int gm_AccumulateTyped2(char*);
-float gm_GetEntityHealth(char*);
+float sim_GetPlayerHealth(char*);
 void cm_AppendPacketFieldValue(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int amt_GetAmtInstByType(int, void*);
-WEAPON_SPEC* gm_LookupWeaponSpec(int);
+WEAPON_SPEC* cmb_GetWeaponDesc(int);
 float eval_ObjektPreis2Credits(int, int);
 int hst_ParseDate(int key, int flags, int* out, char* text);
 void d2_SetOverlayAnimation(int, int);
 int d2_SetForm(int k, int i);
 int io_Text(char*, ...);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 void cm_RequestSysMessage(int, int*);
 void cm_StepCommandQueue(void);
@@ -1467,7 +1467,7 @@ int hchk_BestesWirtshaus(int mode, int tbl, int idx, char* token_text, int text_
 		return 0;
 	}
 	if (mode == 1) {
-		gm_ResolveEntityById((void**) (&entity), 0, 0, *(int*) ((char*) tbl + idx * 8 + 4));
+		gm_FindById((void**) (&entity), 0, 0, *(int*) ((char*) tbl + idx * 8 + 4));
 		if (entity == 0) {
 			return 0;
 		}
@@ -2684,7 +2684,7 @@ int hexc_KillPlayer(char* record, int index)
 	if (record != 0 && index < 8) {
 		p = gm_LookupEntityRecordById(*(int*) (record + index * 8 + 4));
 		if (p != 0) {
-			gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) p)->entity_index.s16, -(gm_GetEntityHealth(p) + 1.0f));
+			gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) p)->entity_index.s16, -(sim_GetPlayerHealth(p) + 1.0f));
 			return 1;
 		}
 	}
@@ -2823,7 +2823,7 @@ int hexc_AmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 	}
 	s += 3;
 	tolower((int) (s + 1));
-	objId = gm_FindObjektPrototypeByName(s);
+	objId = gm_GetObjektByName(s);
 	if (objId == 0) {
 		return 0;
 	}
@@ -3179,7 +3179,7 @@ int hexc_Nachfrage(int unused1, int unused2, char* argumentText)
 					if (((MARKET_STOCK_SLOT*) row)->active == 0) {
 						continue;
 					}
-					p = gm_LookupWeaponSpec(((MARKET_STOCK_SLOT*) row)->objekt_id);
+					p = cmb_GetWeaponDesc(((MARKET_STOCK_SLOT*) row)->objekt_id);
 					if (p == 0 || p->f_0 == 0) {
 						continue;
 					}
@@ -3645,7 +3645,7 @@ int hexc_InventarPlus(char* tbl, int idx, char* arg)
 		if (strlen(s) >= 4) {
 			s += 3;
 			tolower((int) (s + 1));
-			r = gm_FindObjektPrototypeByName(s);
+			r = gm_GetObjektByName(s);
 			if (r != 0) {
 				cm_SendSellObjekt(e->entity_id.s32, -1, r, 1, gm_ActiveTownIndex, 0);
 				return 1;
@@ -5352,7 +5352,7 @@ void hst_ShowDueTextScroll(void)
 				io_Text((char*) ((int) "$C$Z$[%s$]"), name);
 			}
 		}
-	} while (main_RunFrameLoop(hst_ShowDueTextScroll, 0x66087) != 0);
+	} while (MASTER(hst_ShowDueTextScroll, 0x66087) != 0);
 	sv_CloseScrollPerga();
 }
 
@@ -5629,7 +5629,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 				io_Text((char*) ((int) "$C$Z$[%s$]"), name);
 			}
 		}
-	} while (main_RunFrameLoop(d2_ShowHistoryScrollDialog, 0x66087) != 0);
+	} while (MASTER(d2_ShowHistoryScrollDialog, 0x66087) != 0);
 	sv_CloseScrollPerga();
 }
 #else
@@ -5852,7 +5852,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 					io_Text("$C$Z$[%s$]", name);
 				}
 			}
-		} while (main_RunFrameLoop((void*) d2_ShowHistoryScrollDialog, 0x66087) != 0);
+		} while (MASTER((void*) d2_ShowHistoryScrollDialog, 0x66087) != 0);
 		sv_CloseScrollPerga();
 	}
 }

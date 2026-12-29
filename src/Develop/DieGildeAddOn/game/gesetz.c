@@ -203,16 +203,16 @@ int aig_eval_Raeubertum(char*, int, int*);
 int aig_eval_Entfuehrung(char*, int, int*);
 int ai_EvalStrafrechtLaw1b(char*, int, int*);
 int ai_EvaluateLaw0x1c(char*, int, int*);
-void he_NotifyLawChange(char* o, char* buf);
+void msg_ChangeGesetz(char* o, char* buf);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int cm_RequestSetLaw(CM_SET_LAW_BODY* body);
 int vfs_fwrite(void*, int, int, int);
 int gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
 float gm_RandomFloat01(void);
-int gm_HasActiveSpecialObject(char* entity, int objId);
+int ob_PotionActive(char* entity, int objId);
 void io_sprintf(void*, int, ...);
-/* he_StartHandlungSearch and cm_StepCommandQueue have no header declaration. */
-char* he_StartHandlungSearch(int a1, int a2, int a3);
+/* he_ff_Handlung and cm_StepCommandQueue have no header declaration. */
+char* he_ff_Handlung(int a1, int a2, int a3);
 void cm_StepCommandQueue(void);
 
 #if !defined(REBREW_GOLD)
@@ -223,7 +223,7 @@ void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void cm_SendCopyEntityData(char*);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
-int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
+int amt_GetAmtByPlayer(unsigned char*, void*, void*);
 int amt_RequestSetAmtInst(unsigned char, int, int, int, int);
 extern unsigned short* gm_ff_Objekt(int, int, ...);
 extern void cm_RequestChangeBits(int, int, int, int, int);
@@ -349,7 +349,7 @@ int gm_ApplyLawChange(char* msg)
 		entity = (char*) gm_LookupEntityRecordById(body->entity_id);
 		if (entity != 0) {
 			gm_FormatLawName(buf, body->law_id);
-			he_NotifyLawChange(entity, buf);
+			msg_ChangeGesetz(entity, buf);
 		}
 	}
 	return 1;
@@ -717,7 +717,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 	gm_LookupEntityRecordById(targetId);
 	{
 		char* ent;
-		gm_ResolveEntityById((void**) &ent, 0, 0, locationId);
+		gm_FindById((void**) &ent, 0, 0, locationId);
 	}
 	switch (rec.comparison) {
 	case 1:
@@ -762,7 +762,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 	if (gm_RandomFloat01() < f) {
 		goto fail;
 	}
-	if (gm_HasActiveSpecialObject(h1, 0x22a) != 0) {
+	if (ob_PotionActive(h1, 0x22a) != 0) {
 		if (gm_RandomFloat01() > 0.5) {
 			goto fail;
 		}
@@ -899,7 +899,7 @@ int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 	ENTITY_SLOT* victim;
 	int formatOffset = (count <= 1);
 
-	gm_ResolveEntityById((void**) (&buildingName), 0, 0, *(int*) ((char*) &request + 0x21));
+	gm_FindById((void**) (&buildingName), 0, 0, *(int*) ((char*) &request + 0x21));
 	if (buildingName != 0) {
 		io_sprintf(name, (int) "%1G", buildingName);
 	}
@@ -1074,7 +1074,7 @@ void cm_PruneCompletedStraftaten(void)
 			count++;
 		}
 		else if (gesetz_Storage.cm_CrimeRecords[i].state > 1) {
-			if (he_StartHandlungSearch(1, 1, gesetz_Storage.cm_CrimeRecords[i].state) == 0) {
+			if (he_ff_Handlung(1, 1, gesetz_Storage.cm_CrimeRecords[i].state) == 0) {
 				handle = cm_SendRemoveStraftat(gesetz_Storage.cm_CrimeRecords[i].id, 1);
 				count++;
 			}
@@ -1183,7 +1183,7 @@ int gs_RemoveStraftat(int key, int force)
 					(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
 						   .entity_id) &&
 				targetEntity != 0 && force == 0) {
-				he_NotifyStraftatExpired(
+				msg_BeweisKilled(
 					((Obj_gs_RemoveStraftat*) &(
 						(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[gm_LocalPlayerSlot]),
@@ -1469,7 +1469,7 @@ int gs_ClearTargetStraftaten(int target, int max)
 	}
 	for (r = 0; r < m; r++) {
 		if (flag[r] != 0) {
-			he_NotifyStraftatExpired(who[r], p);
+			msg_BeweisKilled(who[r], p);
 		}
 	}
 	return n;
@@ -1529,7 +1529,7 @@ int gs_ClearStraftatenByIds(int target, int count, int* ids)
 	}
 	for (r = 0; r < m; r++) {
 		if (flag[r] != 0) {
-			he_NotifyStraftatExpired(who[r], p);
+			msg_BeweisKilled(who[r], p);
 		}
 	}
 	return n;
@@ -2108,7 +2108,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 			pkt[0x26] = 0xa2;
 		}
 		cm_EnqueueStagedPacket(pkt);
-		if (srv_GetEntityOfficeSlot((unsigned char*) entity, b9 + 0x12c, b9) == 0) {
+		if (amt_GetAmtByPlayer((unsigned char*) entity, b9 + 0x12c, b9) == 0) {
 			return;
 		}
 		amt_RequestSetAmtInst(*(int*) b9, 0, 0, 3, 0xff);

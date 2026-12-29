@@ -89,7 +89,7 @@ int am_Open(void)
 		GetModuleFileNameA(*(HMODULE*) app_RuntimeRecords.main_AppInstance, am_MethodIniPath, 0x104);
 		strrchr(am_MethodIniPath, '\\')[1] = 0;
 		strcat(am_MethodIniPath, "ai_method_addon.ini");
-		if (am_RegisterGameMethods(am_MethodInitScriptBuffer) == 0) {
+		if (am_Open1(am_MethodInitScriptBuffer) == 0) {
 			goto bad;
 		}
 		if (ai_RegisterGraveyardMethods(am_MethodInitScriptBuffer) == 0) {
@@ -194,8 +194,7 @@ int am_Open(void)
 	if (in == 0) {
 		goto bad;
 	}
-	if (am_RegisterGameMethods(am_MethodInitScriptBuffer) == 0 ||
-		ai_RegisterGraveyardMethods(am_MethodInitScriptBuffer) == 0 ||
+	if (am_Open1(am_MethodInitScriptBuffer) == 0 || ai_RegisterGraveyardMethods(am_MethodInitScriptBuffer) == 0 ||
 		ai_RegisterDomizilMethods(am_MethodInitScriptBuffer) == 0 ||
 		ai_RegisterSocialMethods(am_MethodInitScriptBuffer) == 0) {
 		vfs_fclose(in);

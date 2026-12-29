@@ -48,7 +48,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ReloadAllTextures",
+      "function": "ts_ValidateAll",
       "module": "GOLDTL",
       "va": "0x0045cfa0",
       "basis": "source"
@@ -155,7 +155,7 @@
     {
       "id": "d3-texture-bank-reload",
       "label": "Texture bank reload and shutdown",
-      "doc": "The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank.",
+      "doc": "The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; ts_Reset releases every reference and clears the bank.",
       "machine": "d3-texture-bank-reload"
     },
     {

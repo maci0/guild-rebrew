@@ -10,7 +10,7 @@ Per animation slot run flag of a control of kind 4. Mode 0 rewinds and stops the
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| flags | 4 (Micro) | 2 | 2 | `d2_AnimationSlots[control.value_088].running` |
+| flags | 4 (Micro) | 2 | 2 | `shp_Animation[control.value_088].running` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `slotOk` | input | bool | 1 |  | Control index is at most 0x400 and the control kind is 4. |
 | `lastFrame` | input | int | 9 | 0..255 | seq[0x16] - 1 of the animation slot. |
-| `frame` | output | int | 0 |  | d2_AnimationSlots[n].frame. |
+| `frame` | output | int | 0 |  | shp_Animation[n].frame. |
 
 ## Sources
 

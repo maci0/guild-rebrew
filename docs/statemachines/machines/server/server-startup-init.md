@@ -69,7 +69,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Thread and runtime |  | initial | The server gets its priority, its log and its memory. SetThreadPriority(current, 2), err_Init(srv_CleanupSockets, 0, 0, 3), m_init(0x7fa6). |  |
 | Open game files |  | normal | The server loads the same building and object data as the clients. gm_Open on srv_GameDataPath + "data\\". |  |
-| Reset world |  | normal | gm_KillAllSpieler removes all characters and srv_InitBuildingTypeTable resets the table of public offices, which empties the world. |  |
+| Reset world |  | normal | gm_KillAllSpieler removes all characters and amt_Open resets the table of public offices, which empties the world. |  |
 | Reset 8 slots |  | normal | For the 8 player slots: flags = 0, socket = -1. The ninth (overflow) slot is not touched. |  |
 | WSAStartup(0x101) |  | normal | Winsock is started and the TCP socket is created. |  |
 | SO_REUSEADDR |  | normal | The port may be reused right after a restart. |  |
@@ -89,9 +89,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Thread and runtime | step |  | Open game files | The server thread raises its priority and starts logging and memory management. |  | `SetThreadPriority` `err_Init` `m_init` | `srv_Init:7` |
-| 1 | Open game files | step | `gm_open_ok` | Reset world | The game data directory was found. |  | `gm_Open` | `srv_Init:13` |
+| 1 | Open game files | step | `gm_open_ok` | Reset world | The game data directory was found. |  | `SERVER.gm_Open` | `srv_Init:13` |
 | 2 | Open game files | step |  | Game files missing | The game data directory is missing, so the server has no world rules and opens no socket. |  |  | `srv_Init:14` |
-| 3 | Reset world | step |  | Reset 8 slots | Old players are removed and the table of public offices (amt_OfficeSlots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table. |  | `gm_KillAllSpieler` `srv_InitBuildingTypeTable` | `srv_Init:18` |
+| 3 | Reset world | step |  | Reset 8 slots | Old players are removed and the table of public offices (amt_OfficeSlots) is rebuilt. Despite its name, amt_Open fills the office table. |  | `gm_KillAllSpieler` `amt_Open` | `srv_Init:18` |
 | 4 | Reset 8 slots | step |  | WSAStartup(0x101) | All player seats are marked free. |  |  | `srv_CreateListenSocket:9` |
 | 5 | WSAStartup(0x101) | step | `socket_ok` | SO_REUSEADDR | The network library is up and a TCP socket exists. |  | `WSAStartup` `socket` | `srv_CreateListenSocket:18` |
 | 6 | WSAStartup(0x101) | step |  | Socket setup failed | Windows gave no socket, so the server cannot accept players. | `listen_socket = -1` | `WSACleanup` | `srv_CreateListenSocket:21` |

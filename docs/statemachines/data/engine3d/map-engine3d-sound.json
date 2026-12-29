@@ -27,13 +27,13 @@
       "basis": "source"
     },
     {
-      "function": "d3snd_UpdateVoiceQueue",
+      "function": "snd_QueueManager",
       "module": "GOLDTL",
       "va": "0x004c0b40",
       "basis": "source"
     },
     {
-      "function": "d3snd_UpdateRainSoundTier",
+      "function": "snd_UpdateWeatherSfx",
       "module": "GOLDTL",
       "va": "0x004c0cd0",
       "basis": "source"
@@ -88,7 +88,7 @@
     {
       "id": "d3snd-interior-ambient-voices",
       "label": "Interior ambient voice list",
-      "doc": "Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from d3_CleanupBuildingScene when the player leaves, stops every recorded voice and empties the list.",
+      "doc": "Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from init_UnprepareLocation when the player leaves, stops every recorded voice and empties the list.",
       "machine": "d3snd-interior-ambient-voices"
     },
     {

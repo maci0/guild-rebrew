@@ -32,7 +32,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateMineExplosions",
+      "function": "cmb_UpdateGranats",
       "module": "GOLDTL",
       "va": "0x004cf6b0",
       "basis": "native"
@@ -63,7 +63,7 @@
       "basis": "source"
     },
     {
-      "function": "cut_UpdateActiveBombs",
+      "function": "cmb_UpdateBombs",
       "module": "GOLDTL",
       "va": "0x004cf180",
       "status": "RELOC",
@@ -162,7 +162,7 @@
     {
       "id": "d3-mine-explosion",
       "label": "Pot grenade slot fuse and explosion",
-      "doc": "d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but it looks up the pot grenade. Each slot holds a grenade object whose fuse is an object animation.",
+      "doc": "cmb_UpdateGranats watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but it looks up the pot grenade. Each slot holds a grenade object whose fuse is an object animation.",
       "machine": "d3-mine-explosion"
     },
     {
@@ -192,7 +192,7 @@
     {
       "id": "cut-active-bombs",
       "label": "Thrown bomb slot",
-      "doc": "A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
+      "doc": "A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cmb_UpdateBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
       "machine": "cut-active-bombs"
     }
   ],

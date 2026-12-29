@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(+0x52, gm_GameTime) < 0."
+      "doc": "gm_VergleicheDatum(+0x52, gm_GameTime) < 0."
     },
     {
       "name": "building_found",
@@ -145,7 +145,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The worker order is filled, failed or was cancelled. he_FreeAction released the record.",
+      "doc": "The worker order is filled, failed or was cancelled. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -172,7 +172,7 @@
       "guard": "due && !building_found",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building no longer exists, so the hire is dropped.",
       "src": "he_RunArbeiterEinstellen:27"
@@ -190,7 +190,7 @@
         "gm_AccumulateTyped2",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Quickjump message 0x5f2 with text 0x1a40 to the building slot entity.",
       "src": "he_RunArbeiterEinstellen:47"
@@ -201,7 +201,7 @@
       "event": "tick",
       "guard": "due && building_found && can_pay && to_hire <= 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No hire is wanted any more, so the action ends.",
       "src": "he_RunArbeiterEinstellen:58"
@@ -240,7 +240,7 @@
       "calls": [
         "cm_GetCommandResult",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Message 0x5f2 with the string at s_6a625c to the house.",
       "src": "he_RunArbeiterEinstellen:84"
@@ -251,7 +251,7 @@
       "event": "tick",
       "guard": "cmd_done && worker_created && !building_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The worker was created but the building is gone, so the action ends without paying.",
       "src": "he_RunArbeiterEinstellen:90"
@@ -275,7 +275,7 @@
       "event": "tick",
       "guard": "!building_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building no longer exists, so the action ends without paying.",
       "src": "he_RunArbeiterEinstellen:112"
@@ -318,7 +318,7 @@
         "he_MessageBoxQuickjump",
         "cm_RequestTransferCurrencyNoKill",
         "gm_GetEntityTableEntry",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Last hire: the same payment, report and +0x4c bookkeeping as above, then free.",
       "src": "he_RunArbeiterEinstellen:184"
@@ -341,7 +341,7 @@
       "event": "tick",
       "guard": "building_found && !worker_found && to_hire <= 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The worker record is missing and no hire is wanted any more, so the action ends.",
       "src": "he_RunArbeiterEinstellen:184"
@@ -351,7 +351,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The hire was cancelled from outside; the record is freed.",
       "src": "he_RunArbeiterEinstellen:198"

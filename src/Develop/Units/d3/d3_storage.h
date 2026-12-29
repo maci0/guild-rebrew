@@ -30,15 +30,13 @@ typedef char
 	check_d3_tex_StatusData_d3_TextureRootDir_off[offsetof(D3_TEX_STATUSDATA, d3_TextureRootDir) == 24 ? 1 : -1];
 
 typedef struct TS_TEXTURE_GLOBALS {
-	float d3_TextureScrollUOffsets[32];
-	float d3_TextureScrollVOffsets[32];
+	float ts_TexScrollY[32];
+	float ts_TexScrollX[32];
 	D3_TEX_STATUSDATA status;
 } TS_TEXTURE_GLOBALS;
 typedef char check_ts_texture_Globals_size[sizeof(TS_TEXTURE_GLOBALS) == 284 ? 1 : -1];
-typedef char check_ts_texture_Globals_d3_TextureScrollUOffsets_off
-	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollUOffsets) == 0 ? 1 : -1];
-typedef char check_ts_texture_Globals_d3_TextureScrollVOffsets_off
-	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollVOffsets) == 128 ? 1 : -1];
+typedef char check_ts_texture_Globals_ts_TexScrollY_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollY) == 0 ? 1 : -1];
+typedef char check_ts_texture_Globals_ts_TexScrollX_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollX) == 128 ? 1 : -1];
 typedef char check_ts_texture_Globals_status_off[offsetof(TS_TEXTURE_GLOBALS, status) == 256 ? 1 : -1];
 extern unsigned int d3_TextureBankCount;
 #define D3_TEXTURE_BANK_COUNT d3_TextureBankCount
@@ -50,15 +48,13 @@ typedef struct TS_TEXTURE_GLOBALS {
 	unsigned int d3_TextureBankCount;
 	unsigned char reserved_4[28];
 #endif
-	float d3_TextureScrollUOffsets[32];
-	float d3_TextureScrollVOffsets[32];
+	float ts_TexScrollY[32];
+	float ts_TexScrollX[32];
 } TS_TEXTURE_GLOBALS;
 #if defined(REBREW_GOLDDETL)
 typedef char check_ts_texture_Globals_size[sizeof(TS_TEXTURE_GLOBALS) == 256 ? 1 : -1];
-typedef char check_ts_texture_Globals_d3_TextureScrollUOffsets_off
-	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollUOffsets) == 0 ? 1 : -1];
-typedef char check_ts_texture_Globals_d3_TextureScrollVOffsets_off
-	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollVOffsets) == 128 ? 1 : -1];
+typedef char check_ts_texture_Globals_ts_TexScrollY_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollY) == 0 ? 1 : -1];
+typedef char check_ts_texture_Globals_ts_TexScrollX_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollX) == 128 ? 1 : -1];
 typedef struct D3_TEXTURE_BANK_STATE {
 	void* bank;
 	unsigned int count;
@@ -72,10 +68,8 @@ extern D3_TEXTURE_BANK_STATE d3_TextureBankState;
 typedef char check_ts_texture_Globals_size[sizeof(TS_TEXTURE_GLOBALS) == 288 ? 1 : -1];
 typedef char
 	check_ts_texture_Globals_d3_TextureBankCount_off[offsetof(TS_TEXTURE_GLOBALS, d3_TextureBankCount) == 0 ? 1 : -1];
-typedef char check_ts_texture_Globals_d3_TextureScrollUOffsets_off
-	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollUOffsets) == 32 ? 1 : -1];
-typedef char check_ts_texture_Globals_d3_TextureScrollVOffsets_off
-	[offsetof(TS_TEXTURE_GLOBALS, d3_TextureScrollVOffsets) == 160 ? 1 : -1];
+typedef char check_ts_texture_Globals_ts_TexScrollY_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollY) == 32 ? 1 : -1];
+typedef char check_ts_texture_Globals_ts_TexScrollX_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollX) == 160 ? 1 : -1];
 #define D3_TEXTURE_BANK_COUNT ts_texture_Globals.d3_TextureBankCount
 #endif
 extern TS_TEXTURE_GLOBALS ts_texture_Globals;
@@ -140,12 +134,12 @@ extern D3_SCAN_STORAGE d3_scan_Storage;
 #endif
 
 typedef struct D3_PARTICLE_STORAGE {
-	char d3_SceneRenderListTailSentinel[796];
+	char d3ps_Tail[796];
 	void* tp_d3_RenderVertexBuffer;
 } D3_PARTICLE_STORAGE;
 typedef char check_d3_particle_Storage_size[sizeof(D3_PARTICLE_STORAGE) == 800 ? 1 : -1];
 typedef char check_d3_particle_Storage_d3_SceneRenderListTailSentinel_off
-	[offsetof(D3_PARTICLE_STORAGE, d3_SceneRenderListTailSentinel) == 0 ? 1 : -1];
+	[offsetof(D3_PARTICLE_STORAGE, d3ps_Tail) == 0 ? 1 : -1];
 typedef char check_d3_particle_Storage_tp_d3_RenderVertexBuffer_off
 	[offsetof(D3_PARTICLE_STORAGE, tp_d3_RenderVertexBuffer) == 796 ? 1 : -1];
 extern D3_PARTICLE_STORAGE d3_particle_Storage;

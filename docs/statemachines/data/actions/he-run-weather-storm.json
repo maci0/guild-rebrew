@@ -8,13 +8,13 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_RunWeatherStorm",
+      "function": "he_RunEvtWirbelsturm",
       "module": "GOLDTL",
       "va": "0x0056da20",
       "basis": "source"
     },
     {
-      "function": "he_StartWeatherStorm",
+      "function": "he_AllocEvtWirbelsturm",
       "module": "GOLDTL",
       "va": "0x0056d8c0",
       "basis": "source"
@@ -46,7 +46,7 @@
   "events": [
     {
       "id": "start",
-      "label": "he_StartWeatherStorm()",
+      "label": "he_AllocEvtWirbelsturm()",
       "doc": "Start handler call for a new record."
     },
     {
@@ -106,13 +106,13 @@
         "vCmp"
       ],
       "doc": "The storm picks a center building and the neighbours within its radius to damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now.",
-      "src": "he_StartWeatherStorm:12"
+      "src": "he_AllocEvtWirbelsturm:12"
     },
     {
       "from": "*",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWeatherStorm:36",
+      "src": "he_RunEvtWirbelsturm:36",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -120,9 +120,9 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunWeatherStorm:38",
+      "src": "he_RunEvtWirbelsturm:38",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -130,7 +130,7 @@
       "to": "s1",
       "event": "step",
       "doc": "The storm breaks: hourly weather slots hour+1..hour+3 get strength 1000 and variant 3, a strong storm for three hours. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly.",
-      "src": "he_RunWeatherStorm:9"
+      "src": "he_RunEvtWirbelsturm:9"
     },
     {
       "from": "s1",
@@ -143,26 +143,26 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_RandomMod",
-        "gm_AdjustGebaeudeCondition",
-        "he_FreeAction"
+        "gm_ChangeGebaeudeZustand",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared.",
-      "src": "he_RunWeatherStorm:22"
+      "src": "he_RunEvtWirbelsturm:22"
     },
     {
       "from": "s1",
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunWeatherStorm:34",
+      "src": "he_RunEvtWirbelsturm:34",
       "doc": "The storm ends without damage, because this machine does not apply it or the damage was already applied."
     }
   ],
   "notes": [
     "RELOC in GOLD, GOLDTL (0x0056da20, start 0x0056d8c0) and GOLDDETL.",
-    "he_StartWeatherStorm indexes its candidate list with gm_RandomMod(n) without testing n for 0.",
+    "he_AllocEvtWirbelsturm indexes its candidate list with gm_RandomMod(n) without testing n for 0.",
     "The cancel event is modeled from every state including the new record; in the code it only matters once the Run handler is called."
   ],
   "subsystem": "actions"

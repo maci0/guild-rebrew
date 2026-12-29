@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartBuergermeister() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblBuergermeister() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -113,13 +113,13 @@ stateDiagram-v2
 | `rnd32` | input | int | 0 | 0..31 | gm_RandomMod(0x20). |
 | `repair_ret` | input | int | 15 |  | Return value of ai_SelectBestMethod(0xf, actor, 0, ...). |
 | `target_type` | output | int | 0 | 1 = 1 new building, 2 = 2 upgrade, 3 = 3 upgrade | Building type written to the order. |
-| `ret` | output | int | 0 |  | Return value of ai_StartBuergermeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblBuergermeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBuergermeister` | C source | EXACT | GOLDTL `0x0049d300` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblBuergermeister` | C source | EXACT | GOLDTL `0x0049d300` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

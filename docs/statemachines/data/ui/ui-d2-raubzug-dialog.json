@@ -44,7 +44,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "sent",
@@ -164,7 +164,7 @@
       "calls": [
         "cm_SendCopyEntityData",
         "gm_ModifyHealth",
-        "d3snd_PlayWorkerOrderVoice"
+        "snd_WorkerComment"
       ],
       "doc": "The player confirms with characters selected. The raid order is sent, the player loses 1 action point and a worker voice acknowledges.",
       "src": "d2_OpenRaubzugDialog:50"

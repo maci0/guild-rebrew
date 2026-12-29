@@ -51,7 +51,7 @@ stateDiagram-v2
 | Message 0x1756: no evidence |  | normal | The player is told that there is no evidence against this person. |  |
 | Form misc_perga_rolle open |  | normal | Text 0x1759 with the evidence count. d2_DrawLawCandidateStatus draws the target. Loop flags 0x677c7. |  |
 | Result message box |  | normal | Text 0x175b when the duel was won and command 0x2e was sent, else 0x175c. |  |
-| Form destroyed |  | final | The dialog for accusing someone of a Straftat (crime) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The dialog for accusing someone of a Straftat (crime) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

@@ -23,9 +23,9 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ahm_CalcUnlockDuration(char*, int*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_ff_Objekt(int, int, int, int, int);
-void he_FreeAction(char*);
-int gm_GetSeason(pos14_7f4c00*);
-int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
+void he_FreeHandlungsEinheit(char*);
+int gm_time_GetRealSeason(pos14_7f4c00*);
+int gm_time_DeltaTime(pos14_7f4c00*, pos14_7f4c00*);
 char* ahm_FindRecipeSlot(char*, int);
 void he_NotifyDomizil03(void* recipient, void* subject, void* targetObj, int recipeId);
 void ahm_RequestSetMatchingSlotValue(char*, int, float);
@@ -88,11 +88,11 @@ void he_StartAhmUnlockRecipe(char* u)
 				h->entity_index.u16,
 				u
 			);
-			d3snd_PlayWorkerOrderVoice();
+			snd_WorkerComment();
 			return;
 		}
 	}
-	he_FreeAction(u);
+	he_FreeHandlungsEinheit(u);
 }
 
 /* ADDRESS: GOLDDETL 0x0055b9e0 */
@@ -105,7 +105,7 @@ void he_RunAhmUnlockRecipe(char* u)
 	int q;
 	int t;
 
-	k = gm_GetSeason(&gm_ClockTimestampNow);
+	k = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0) {
 		((HE_ACTION_RECORD*) u)->action_state = -2;
@@ -121,7 +121,7 @@ void he_RunAhmUnlockRecipe(char* u)
 				}
 				ahm_UnlockSlotRecipe(h, ((HE_ACTION_RECORD*) u)->f_b0);
 				he_AssignActionSlot(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
-				he_FreeAction(u);
+				he_FreeHandlungsEinheit(u);
 				return;
 			}
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
@@ -132,8 +132,7 @@ void he_RunAhmUnlockRecipe(char* u)
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b4.s32 -=
-				gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xbc), &gm_ClockTimestampNow);
+			((HE_ACTION_RECORD*) u)->f_b4.s32 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xbc), &gm_ClockTimestampNow);
 			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
@@ -146,7 +145,7 @@ void he_RunAhmUnlockRecipe(char* u)
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
 		return;
 	}
-	he_FreeAction(u);
+	he_FreeHandlungsEinheit(u);
 }
 
 /* ADDRESS: GOLDDETL 0x0055bc20 */
@@ -173,12 +172,12 @@ void he_StartAhmRefineRecipe(char* u)
 					h->entity_index.u16,
 					(unsigned char*) u
 				);
-				d3snd_PlayWorkerOrderVoice();
+				snd_WorkerComment();
 				return;
 			}
 		}
 	}
-	he_FreeAction(u);
+	he_FreeHandlungsEinheit(u);
 }
 
 /* ADDRESS: GOLDDETL 0x0055bd40 */
@@ -192,7 +191,7 @@ void he_RunAhmRefineRecipe(char* u)
 	int q;
 	int t;
 
-	k = gm_GetSeason(&gm_ClockTimestampNow);
+	k = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 	s = 0;
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0 || (s = ahm_FindRecipeSlot(h, ((HE_ACTION_RECORD*) u)->f_b0)) == 0) {
@@ -218,13 +217,13 @@ void he_RunAhmRefineRecipe(char* u)
 					((HE_ACTION_RECORD*) u)->f_b4.f32 + *(float*) (s + 4)
 				);
 				he_AssignActionSlot(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
-				he_FreeAction(u);
+				he_FreeHandlungsEinheit(u);
 				return;
 			}
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
 			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
@@ -237,7 +236,7 @@ void he_RunAhmRefineRecipe(char* u)
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
 		return;
 	}
-	he_FreeAction(u);
+	he_FreeHandlungsEinheit(u);
 }
 
 /* ADDRESS: GOLDDETL 0x0055bfa0 */
@@ -262,11 +261,11 @@ void he_StartAhmBoostEssence(char* u)
 				h->entity_index.u16,
 				(unsigned char*) u
 			);
-			d3snd_PlayWorkerOrderVoice();
+			snd_WorkerComment();
 			return;
 		}
 	}
-	he_FreeAction(u);
+	he_FreeHandlungsEinheit(u);
 }
 
 /* ADDRESS: GOLDDETL 0x0055c0b0 */
@@ -280,7 +279,7 @@ void he_RunAhmBoostEssence(char* u)
 	int t;
 	float f;
 
-	k = gm_GetSeason(&gm_ClockTimestampNow);
+	k = gm_time_GetRealSeason(&gm_ClockTimestampNow);
 	f = 0.0f;
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0 || (f = ahm_GetEssenceValue(h, ((HE_ACTION_RECORD*) u)->f_b0)) <= 0.0f) {
@@ -297,7 +296,7 @@ void he_RunAhmBoostEssence(char* u)
 				}
 				ahm_RequestApplyColorComponent(h, ((HE_ACTION_RECORD*) u)->f_b0, f + ((HE_ACTION_RECORD*) u)->f_b4.f32);
 				he_AssignActionSlot(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
-				he_FreeAction(u);
+				he_FreeHandlungsEinheit(u);
 				return;
 			}
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
@@ -308,7 +307,7 @@ void he_RunAhmBoostEssence(char* u)
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
 			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
@@ -321,7 +320,7 @@ void he_RunAhmBoostEssence(char* u)
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
 		return;
 	}
-	he_FreeAction(u);
+	he_FreeHandlungsEinheit(u);
 }
 
 /* ADDRESS: GOLDDETL 0x0055c330 */
@@ -375,10 +374,10 @@ void he_RunAhmAction0x98(char* e)
 	int s;
 	float v;
 
-	k = (gm_GetSeason(&gm_ClockTimestampNow) + 1) % 4;
+	k = (gm_time_GetRealSeason(&gm_ClockTimestampNow) + 1) % 4;
 	o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->owner);
 	if (((HE_ACTION_RECORD*) e)->action_state == -1 || ((HE_ACTION_RECORD*) e)->action_state == -2) {
-		he_FreeAction(e);
+		he_FreeHandlungsEinheit(e);
 		return;
 	}
 	if ((e[0x78] & 4) != 0) {

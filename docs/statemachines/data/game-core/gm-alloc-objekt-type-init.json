@@ -205,7 +205,7 @@
       ],
       "calls": [
         "gm_ResolveParentEntity",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_AllocObjekt"
       ],
       "doc": "The object is a cart (Karren), tied to its building, with a load object and, on clients, a visible model.",

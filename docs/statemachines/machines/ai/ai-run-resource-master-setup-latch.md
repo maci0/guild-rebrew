@@ -42,15 +42,15 @@ stateDiagram-v2
 | 0 | Bit 0x10 clear | pass | `category_b` | Bit 0x10 clear | Category 0xb buildings never run the setup. | `message_sent = 0`<br>`wish_allowed = 1` |  | `0x0047f850` |
 | 1 | Bit 0x10 clear | pass | `setup_item == 2` | Bit 0x10 set | The entry exists. The message with the building id, the production list id and the third store id is sent. | `message_sent = 1`<br>`wish_allowed = 1` | `cm_SendCopyEntityData` | `0x0047f938` |
 | 2 | Bit 0x10 clear | pass |  | Bit 0x10 set | No matching entry. The bit is set anyway, so the setup is not tried again, and the owner's wish is skipped in this pass. | `message_sent = 0`<br>`wish_allowed = 0` |  | `0x0047f890` |
-| 3 | Bit 0x10 set | round-change |  | Bit 0x10 clear | The new round clears the bit; the Meister may order the search again. | `message_sent = 0` |  | `gm_RunRoundUpdate:21` |
+| 3 | Bit 0x10 set | round-change |  | Bit 0x10 clear | The new round clears the bit; the Meister may order the search again. | `message_sent = 0` |  | `main_RundenEnde:21` |
 | 4 | Bit 0x10 set | pass |  | Bit 0x10 set | The master has already sent out this round's search for a new deposit, or had no reason to, so he does not do it again. | `message_sent = 0`<br>`wish_allowed = 1` |  | `0x0047f829` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `pass` | ai_RunResourceMaster pass | One planning pass of the raw material Meister. |
-| `round-change` | gm_RunRoundUpdate() | A new round (game year turn) begins. |
+| `pass` | ai_CalcMeisterMine pass | One planning pass of the raw material Meister. |
+| `round-change` | main_RundenEnde() | A new round (game year turn) begins. |
 
 ## Variables
 
@@ -65,11 +65,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunResourceMaster` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `ai_CalcMeisterMine` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `main_RundenEnde` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - The skipped wish is a side effect of register reuse: the query result stays in esi and the wish check at 0x0047f9cb tests esi for zero. An empty query result (0x0047f874) also leaves esi at zero.
-- gm_RunRoundUpdate clears bit 0x10 of f_1c8 at each round change (see round-entity-flag-reset), so the setup runs once per round.
+- main_RundenEnde clears bit 0x10 of f_1c8 at each round change (see round-entity-flag-reset), so the setup runs once per round.
 - The query gm_ff_Objekt(list, 1, 4, 0x17) (GOLDTL 0x0047f85a..0x0047f868) uses filter 4, which compares the object prototype kind byte (gm_NextQueryItemMatch:93, A_Obj.dat +0). Kind 0x17 marks the 29 raw material objects in A_Obj.dat: 0xfe Rohstoffvorkommen (deposit), woods 0x1b7..0x1b9, clay, raw stones, ores and gems 0x1ba..0x1c0, the alchemist ingredients 0x1c1..0x1c7, barley and rye 0x1c8, 0x1c9, the graveyard goods 0x225..0x227, 0x293..0x295, wool, flax and dye 0x2ae..0x2b0. Field +0xe is OBJECT_INSTANCE.quantity (OBJECT_INSTANCE:15). ai_CollectBuildingGoodsPlan only plans entries with quantity above 1, so a raw material with quantity 1 gets no plan row; for it the kind 9 message (HE_NEUE_VORKOMMEN_SUCHEN) then orders a search for new deposits.

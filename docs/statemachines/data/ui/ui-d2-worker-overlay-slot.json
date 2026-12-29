@@ -55,12 +55,12 @@
     {
       "id": "init",
       "label": "d2_InitWorkerOverlaySlots(window, building)",
-      "doc": "The Personalbuch opens (d2_RunPersonalbuchDialog, d2_ShowPersonalbuch): all overlay and label ids are set to -1, up to three of the building's carts are collected and each gets its row, label and, when elsewhere, its overlay."
+      "doc": "The Personalbuch opens (d2_RunPersonalbuchDialog, ob_Personalbuch): all overlay and label ids are set to -1, up to three of the building's carts are collected and each gets its row, label and, when elsewhere, its overlay."
     },
     {
       "id": "refresh",
       "label": "d2_UpdateWorkerOverlaySlots(book_window, current_building)",
-      "doc": "Called each frame by d2_RunPersonalbuchDialog and d2_ShowPersonalbuch."
+      "doc": "Called each frame by d2_RunPersonalbuchDialog and ob_Personalbuch."
     },
     {
       "id": "click",

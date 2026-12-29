@@ -96,7 +96,7 @@ void err_Inform(char*);
 int gm_RandomMod(int);
 void d2_DrawWindow(int, int);
 int d2_ClearWindowChildren(int, int);
-int gm_PackGameTime(int, void*);
+int gm_time_Real2Pseudo(int, void*);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int toupper(int);
 int atoi(const char*);
@@ -1372,11 +1372,11 @@ int io_Text(char* format_selector, ...)
 				}
 				break;
 			case 'D':
-				gm_PackGameTime((*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), date);
+				gm_time_Real2Pseudo((*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), date);
 				sprintf(
 					work,
 					"%s %i",
-					(txt_TextTable.txt_TextEntries + 0x4c)[gm_GetSeasonFromDate((char*) date)],
+					(txt_TextTable.txt_TextEntries + 0x4c)[gm_time_GetSeason((char*) date)],
 					date[1]
 				);
 				memmove(text + text_index - 2 + strlen(work), text + text_index, strlen(text) + 2 - text_index);
@@ -1943,11 +1943,11 @@ void io_sprintf(char* output, int format_selector, ...)
 				}
 				break;
 			case 'D':
-				gm_PackGameTime((*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), datum);
+				gm_time_Real2Pseudo((*(int*) ((arg_cursor += sizeof(int)) - sizeof(int))), datum);
 				sprintf(
 					zwischen_buf,
 					"%s %i",
-					(&txt_TextTable.txt_TextEntries[76])[gm_GetSeasonFromDate((char*) datum)],
+					(&txt_TextTable.txt_TextEntries[76])[gm_time_GetSeason((char*) datum)],
 					datum[1]
 				);
 				memmove(haupt_buf + i - 2 + strlen(zwischen_buf), haupt_buf + i, strlen(haupt_buf) + 2 - i);
@@ -2653,11 +2653,11 @@ int io_TextFake(int text_id)
 					}
 					break;
 				case 'D':
-					gm_PackGameTime((int) &spielzeit, datum);
+					gm_time_Real2Pseudo((int) &spielzeit, datum);
 					sprintf(
 						zwischen_buf,
 						"%s %i",
-						(&txt_TextTable.txt_TextEntries[76])[gm_GetSeasonFromDate((char*) datum)],
+						(&txt_TextTable.txt_TextEntries[76])[gm_time_GetSeason((char*) datum)],
 						datum[1]
 					);
 					memmove(haupt_buf + i - 2 + strlen(zwischen_buf), haupt_buf + i, strlen(haupt_buf) + 2 - i);

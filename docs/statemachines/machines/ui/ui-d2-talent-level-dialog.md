@@ -50,14 +50,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Not announced yet | tick | `!(is_local && in_world && due)` | 0 Not announced yet | Only the local player in the world view gets the popup, and only once the action is due. |  |  | `he_RunTalentStufe:9` |
 | 1 | 1 Popup waiting for the player | tick | `!(is_local && in_world && due)` | 1 Popup waiting for the player | Not the right moment to handle the popup. |  |  | `he_RunTalentStufe:9` |
-| 2 | 0 Not announced yet | tick | `cancelled` | Action freed | The action was cancelled or its character is gone before the popup appeared. | `freed = 1` | `he_FreeAction` | `he_RunTalentStufe:83` |
-| 3 | 1 Popup waiting for the player | tick | `cancelled` | Action freed | The action was cancelled or its character is gone. The popup is removed. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunTalentStufe:84` |
-| 4 | 0 Not announced yet | tick | `!popup_ok` | Action freed | No popup slot could be created (all 16 in use), so the notice is dropped. | `freed = 1` | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunTalentStufe:59` |
-| 5 | 0 Not announced yet | tick |  | 1 Popup waiting for the player | The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level). |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_QueueSound` | `he_RunTalentStufe:56` |
+| 2 | 0 Not announced yet | tick | `cancelled` | Action freed | The action was cancelled or its character is gone before the popup appeared. | `freed = 1` | `he_FreeHandlungsEinheit` | `he_RunTalentStufe:83` |
+| 3 | 1 Popup waiting for the player | tick | `cancelled` | Action freed | The action was cancelled or its character is gone. The popup is removed. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:84` |
+| 4 | 0 Not announced yet | tick | `!popup_ok` | Action freed | No popup slot could be created (all 16 in use), so the notice is dropped. | `freed = 1` | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:59` |
+| 5 | 0 Not announced yet | tick |  | 1 Popup waiting for the player | The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level). |  | `he_OpenForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `snd_SpeechQueued` | `he_RunTalentStufe:56` |
 | 6 | 1 Popup waiting for the player | tick | `!popup_ok` | 0 Not announced yet | The popup slot was lost. The notice starts over. |  |  | `he_RunTalentStufe:32` |
 | 7 | 1 Popup waiting for the player | tick | `!touched` | 1 Popup waiting for the player | The player has not interacted with the popup. |  |  | `he_RunTalentStufe:36` |
-| 8 | 1 Popup waiting for the player | tick | `ok_pressed` | Action freed | The player pressed the accept button of the popup. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunTalentStufe:40` |
-| 9 | 1 Popup waiting for the player | tick | `modal_dismiss` | Action freed | The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunTalentStufe:51` |
+| 8 | 1 Popup waiting for the player | tick | `ok_pressed` | Action freed | The player pressed the accept button of the popup. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:40` |
+| 9 | 1 Popup waiting for the player | tick | `modal_dismiss` | Action freed | The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared. | `freed = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunTalentStufe:51` |
 | 10 | 1 Popup waiting for the player | tick |  | 1 Popup waiting for the player | Some other button or popup was involved. This one keeps waiting. |  |  | `he_RunTalentStufe:45` |
 
 ## Events
@@ -78,7 +78,7 @@ stateDiagram-v2
 | `touched` | input | bool | 0 |  | The popup's form is the active prompt, or d2_UiActionModalActive is set, or a button was pressed. |
 | `ok_pressed` | input | bool | 0 |  | d2_DialogButtonAction is the accept code (2, GOLD 0). |
 | `modal_dismiss` | input | bool | 0 |  | d2_UiActionModalActive is set and this popup is the focused one. |
-| `freed` | output | bool | 0 |  | he_FreeAction was called. |
+| `freed` | output | bool | 0 |  | he_FreeHandlungsEinheit was called. |
 
 ## Sources
 
@@ -90,4 +90,4 @@ stateDiagram-v2
 
 - RELOC in GOLD (0x0054da20), GOLDDETL (0x0053be30) and GOLDTL.
 - Text ids: 0x16c8 headline, 0x16c9 + base + kind * 6 talent name, 0x16e6 + level for levels below 6, 0x16ec + kind at the top level, 0x16f1 button line.
-- State -2 is a cancel marker: he_CancelInvalidBuildingAction (0x00546be0, RELOC, called from he_RunQueuedActions and he_DispatchFlaggedEvents) writes -2 and stamps +0x52 with the game time when the action's entity (+8) no longer has the owner id (+0xc), has entity type 0xf, or, for kind 0x6a among others, has health 0 or less. The generic -1 writers read here do not cover kind 0x6a (he_AssignActionSlot only kinds 21 and 140, gm_ResetDynastySlot only its own kind lists); other -1 writers were not searched by kind. The handler frees the action on either value.
+- State -2 is a cancel marker: he_CancelInvalidBuildingAction (0x00546be0, RELOC, called from he_UpdateRealTime and he_UpdateAtRoundsEnd) writes -2 and stamps +0x52 with the game time when the action's entity (+8) no longer has the owner id (+0xc), has entity type 0xf, or, for kind 0x6a among others, has health 0 or less. The generic -1 writers read here do not cover kind 0x6a (he_AssignActionSlot only kinds 21 and 140, main_HotseatCleanUp only its own kind lists); other -1 writers were not searched by kind. The handler frees the action on either value.

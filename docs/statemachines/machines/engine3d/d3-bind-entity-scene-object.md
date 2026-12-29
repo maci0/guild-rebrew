@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-bind-entity-scene-object.json`](../../data/eng
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.
+init_RegisterObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-bind-entity-scene-object)
 
@@ -47,17 +47,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | bind | `kind == 2 && category != 10 && hidden && !ent_flag` | Bound building (scene_kind 3) | A building model that was loaded hidden, and whose building flag bit 0 is clear, is made visible with its subtree and becomes a clickable building. | `scene_kind = 3` | `d3_SetObjectTreeVisible` `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject:15` |
-| 1 | any state | bind | `kind == 2 && category != 10` | Bound building (scene_kind 3) | The model becomes a clickable building named after its building prototype. Its visibility is left as loaded. | `scene_kind = 3` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject:12` |
-| 2 | any state | bind | `kind == 2` | Bound category 10 building (scene_kind 0) | Category 10 buildings are scenery: they are shown but can never be clicked, so the pick mask is cleared. | `scene_kind = 0` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject:18` |
-| 3 | any state | bind | `kind == 1` | Bound Objekt (scene_kind 4) | The model becomes a clickable item (Objekt) named after its item prototype. | `scene_kind = 4` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject:24` |
-| 4 | any state | bind |  | Linked without kind change | Any other kind only records which game entity the model belongs to. |  | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject:27` |
+| 0 | any state | bind | `kind == 2 && category != 10 && hidden && !ent_flag` | Bound building (scene_kind 3) | A building model that was loaded hidden, and whose building flag bit 0 is clear, is made visible with its subtree and becomes a clickable building. | `scene_kind = 3` | `d3_SetObjectTreeVisible` `init_SetObjectType` | `init_RegisterObject:15` |
+| 1 | any state | bind | `kind == 2 && category != 10` | Bound building (scene_kind 3) | The model becomes a clickable building named after its building prototype. Its visibility is left as loaded. | `scene_kind = 3` | `init_SetObjectType` | `init_RegisterObject:12` |
+| 2 | any state | bind | `kind == 2` | Bound category 10 building (scene_kind 0) | Category 10 buildings are scenery: they are shown but can never be clicked, so the pick mask is cleared. | `scene_kind = 0` | `init_SetObjectType` | `init_RegisterObject:18` |
+| 3 | any state | bind | `kind == 1` | Bound Objekt (scene_kind 4) | The model becomes a clickable item (Objekt) named after its item prototype. | `scene_kind = 4` | `init_SetObjectType` | `init_RegisterObject:24` |
+| 4 | any state | bind |  | Linked without kind change | Any other kind only records which game entity the model belongs to. |  | `init_SetObjectType` | `init_RegisterObject:27` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `bind` | d3_BindEntitySceneObject(obj, ent, kind) | A freshly created scene object is tied to the game entity (building, character, cart) it shows. |
+| `bind` | init_RegisterObject(obj, ent, kind) | A freshly created scene object is tied to the game entity (building, character, cart) it shows. |
 
 ## Variables
 
@@ -73,9 +73,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_BindEntitySceneObject` | C source | EXACT | GOLDTL `0x00510820` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_RegisterObject` | C source | EXACT | GOLDTL `0x00510820` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 
-- Every path stores the entity pointer at object +0x204 and, when the +0x1ec block exists, installs d3_DetachEntitySceneSubtree as its first callback. d3_DisposeObject calls that slot.
+- Every path stores the entity pointer at object +0x204 and, when the +0x1ec block exists, installs init_ObjectDestroyCallback as its first callback. d3_DisposeObject calls that slot.
 - No GOLD address is recorded for this function.

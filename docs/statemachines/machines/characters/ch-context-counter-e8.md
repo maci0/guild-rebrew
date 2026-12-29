@@ -55,8 +55,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 4 | period |  | 3 | A period passed, so the character loses lifespan and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
-| 1 | 3 | period |  | 2 | A period passed, so the character loses lifespan again and the countdown steps down. | `damage = 1` | `gm_LookupWeaponSpec` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
+| 0 | 4 | period |  | 3 | A period passed, so the character loses lifespan and the countdown steps down. | `damage = 1` | `cmb_GetWeaponDesc` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
+| 1 | 3 | period |  | 2 | A period passed, so the character loses lifespan again and the countdown steps down. | `damage = 1` | `cmb_GetWeaponDesc` `cut_rnd` `cm_RequestFightPoisonDamage` | `0x004cf0a7` |
 | 2 | 2 | period |  | 100 (countdown off) | The decremented value 1 is overwritten with 100 and no request is sent. | `damage = 0` |  | `0x004cf054` |
 | 3 | 1 | period |  | 0 | Follows from the code for a start value of 1: stored as 0 and a request with stage 0 is sent. | `damage = 1` | `cm_RequestFightPoisonDamage` | `0x004cf04f` |
 | 4 | 100 (countdown off) | period |  | 100 (countdown off) | The countdown is switched off, so the period passes without effect. | `damage = 0` |  | `0x004cf023` |
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown.
-- The request amount is (rand(spec[6] - spec[5]) + spec[5]) * float at +0x1c of the character * the constant at 0x005ece60, with spec = gm_LookupWeaponSpec(0x16e). The third argument is the new counter value.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to cmb_UpdateHitInfos. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown.
+- The request amount is (rand(spec[6] - spec[5]) + spec[5]) * float at +0x1c of the character * the constant at 0x005ece60, with spec = cmb_GetWeaponDesc(0x16e). The third argument is the new counter value.
 - The counter is the poison countdown: weapon spec 0x16e is the Poison Dagger (A_Obj.dat Giftdolch, text 0xc84 "Poison Dagger"), the hit sets the byte to 4 and each step requests a lifespan reduction.
-- The start value 4 is written when a Poison Dagger (object 0x16e, A_Obj.dat Giftdolch) hit lands: GOLD 0x004d38d9 stores 4 at byte +8 of the hit character right after cmp [esi], 0x16e and pushes text 0x1188 "%1s %1N1 is poisoned!" (Text_K_Kampf.res). The function is gm_ResolveDuelHit (GOLD 0x004d3550, GOLDTL 0x004d4950, gm_ResolveDuelHit:117). No other writer of value 4 was found; the set event keeps any value for the other cases.
+- The start value 4 is written when a Poison Dagger (object 0x16e, A_Obj.dat Giftdolch) hit lands: GOLD 0x004d38d9 stores 4 at byte +8 of the hit character right after cmp [esi], 0x16e and pushes text 0x1188 "%1s %1N1 is poisoned!" (Text_K_Kampf.res). The function is cmb_AttackCallback (GOLD 0x004d3550, GOLDTL 0x004d4950, cmb_AttackCallback:117). No other writer of value 4 was found; the set event keeps any value for the other cases.

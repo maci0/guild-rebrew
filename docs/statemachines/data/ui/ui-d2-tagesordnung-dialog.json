@@ -8,7 +8,7 @@
   "summary": "Read only agenda of an office meeting. It lists pending dismissal votes (slot state 2) and vacant offices (slot state 3) or, from office level 8, the holders of the special office. Only a right click closes it.",
   "sources": [
     {
-      "function": "d2_RunTagesordnungDialog",
+      "function": "ob_RenderTagesordnung",
       "module": "GOLDTL",
       "va": "0x005ce110",
       "basis": "source"
@@ -22,7 +22,7 @@
       "init": 1,
       "min": 0,
       "max": 6,
-      "doc": "amt_FindOfficeSlotsByKind(a0, 6, rec)."
+      "doc": "amt_GetAmtGroupByClass(a0, 6, rec)."
     },
     {
       "name": "level",
@@ -69,12 +69,12 @@
     {
       "id": "open",
       "label": "Form special\\tagesordnung open",
-      "doc": "The player reads the agenda: window 2 lists the dismissal votes (text 0x139f per vote), window 3 the vacancies or the special office holders; both windows have scroll buttons. Loop flags 0x657c7. The loop is registered under d2_OpenTagesordnungDialog."
+      "doc": "The player reads the agenda: window 2 lists the dismissal votes (text 0x139f per vote), window 3 the vacancies or the special office holders; both windows have scroll buttons. Loop flags 0x657c7. The loop is registered under ob_Tagesordnung_Overwiev."
     },
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The Tagesordnung (council agenda) is put away and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The Tagesordnung (council agenda) is put away and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],
@@ -84,7 +84,7 @@
       "to": "none",
       "event": "call",
       "guard": "slots <= 0",
-      "src": "d2_RunTagesordnungDialog:19",
+      "src": "ob_RenderTagesordnung:19",
       "doc": "No office seats exist for this level."
     },
     {
@@ -100,7 +100,7 @@
         "io_Text"
       ],
       "doc": "Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id.",
-      "src": "d2_RunTagesordnungDialog:57"
+      "src": "ob_RenderTagesordnung:57"
     },
     {
       "from": "entry",
@@ -115,7 +115,7 @@
         "io_Text"
       ],
       "doc": "Window 3 lists up to 4 holders of the special office: id 0x24 selects mask 0x8000, 0x25 mask 0x10000, any other nonzero id mask 0x4000 in entity field +0x1cc. Id 0 matches nobody and shows text 0x139d.",
-      "src": "d2_RunTagesordnungDialog:85"
+      "src": "ob_RenderTagesordnung:85"
     },
     {
       "from": "open",
@@ -124,7 +124,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTagesordnungDialog:132",
+      "src": "ob_RenderTagesordnung:132",
       "doc": "The player right clicks to put the agenda away."
     }
   ],

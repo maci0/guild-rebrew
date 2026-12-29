@@ -5,10 +5,10 @@
   "parent": "round-update",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.",
+  "summary": "Once per round the host runs main_CheckBetriebe for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.",
   "sources": [
     {
-      "function": "gm_UpdateOwnerBuildings",
+      "function": "main_CheckBetriebe",
       "module": "GOLDTL",
       "va": "0x005422c0",
       "basis": "native"
@@ -192,7 +192,7 @@
   "events": [
     {
       "id": "owner",
-      "label": "gm_UpdateOwnerBuildings(slot)",
+      "label": "main_CheckBetriebe(slot)",
       "doc": "The round update reaches a living character."
     },
     {
@@ -449,7 +449,7 @@
         "condition_loss = 2"
       ],
       "calls": [
-        "gm_AdjustGebaeudeCondition"
+        "gm_ChangeGebaeudeZustand"
       ],
       "doc": "The building loses 2 to 4 points of condition (the machine uses 2).",
       "src": "0x005427f8"
@@ -508,7 +508,7 @@
       ],
       "calls": [
         "gm_GetTypeWageBase",
-        "init_SpawnBuildingCharacter",
+        "sim_CreateCharacter",
         "cm_RequestTransferCurrencyNoKill",
         "gm_GetEntityRelation",
         "cm_RequestCopyEntityData",

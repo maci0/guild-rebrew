@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-taschendieb-thief-cursor.json`](../../data/actions/he-run-taschendieb-thief-cursor.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Taschendieb (pickpocket) round](he-run-taschendieb.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Taschendieb (pickpocket) round](he-run-taschendieb.md)
 
 Byte +0xd2 of the Taschendieb action selects which of the six actor ids acts on a call. The scan starts at the cursor, skips ids that do not resolve and stops at the first live thief. Reaching 6 without a thief resets the cursor to 0 and ends the call. Kind 0x61 is HE_TASCHENDIEB (pickpocket) in he_ActionNames.
 

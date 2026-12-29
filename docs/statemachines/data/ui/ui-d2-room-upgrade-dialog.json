@@ -8,7 +8,7 @@
   "summary": "Modal dialog Panel_Gebaeude_Raum_Erweitern that lists the rooms a production building can add. A click on an available room pays the price and sends action 0x1f. Every frame the rows are refreshed from the running upgrade actions and from the rooms already installed. It closes on a right click, button action 1, or when the building is flagged 0x400 or no longer found.",
   "sources": [
     {
-      "function": "d2_RunRoomUpgradeDialog",
+      "function": "ob_GebaeudeRaumErweitern",
       "module": "GOLDTL",
       "va": "0x005c2a40",
       "status": "RELOC",
@@ -69,7 +69,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunRoomUpgradeDialog(productionBuilding)",
+      "label": "ob_GebaeudeRaumErweitern(productionBuilding)",
       "doc": "The player chose to extend a production building with a new room."
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7."
     }
   ],
@@ -131,7 +131,7 @@
       ],
       "src": "0x005c2b86",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_ff_Objekt",
         "d2_LoadForm",
@@ -232,9 +232,9 @@
       "event": "frame",
       "src": "0x005c30af",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_ff_Objekt",
         "d2_SetLabelText",
         "io_Text"

@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The room has an object of type 0x12d and he_StartHandlungSearch finds a type 0x2a action for the building."
+      "doc": "The room has an object of type 0x12d and he_ff_Handlung finds a type 0x2a action for the building."
     },
     {
       "name": "own_building",
@@ -82,7 +82,7 @@
       "event": "enter",
       "calls": [
         "gm_ff_Objekt",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The game looks up the Stammtisch (regulars' table) object of this room.",
       "src": "d2_OpenStammtischDialog:5"
@@ -92,7 +92,7 @@
       "to": "closed",
       "guard": "!spot_found",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The room has no usable Stammtisch (regulars' table) right now. Only the camera mode is ended.",
       "src": "d2_OpenStammtischDialog:15"
@@ -121,7 +121,7 @@
       "to": "closed",
       "event": "dialog-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The owner dialog closed. The camera returns to the room.",
       "src": "d2_OpenStammtischDialog:15"
@@ -131,7 +131,7 @@
       "to": "closed",
       "event": "dialog-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The guest dialog closed. The camera returns to the room.",
       "src": "d2_OpenStammtischDialog:15"

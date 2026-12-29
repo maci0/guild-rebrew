@@ -1,2 +1,4 @@
 # Reviewed exceptions for rebrew metadata checkpoint, one per line:
 # MODULE 0xVA reason
+GOLD 0x00481790 RELOC to NEAR_MATCHING. Grid initialization improves graded similarity from 99.207415 to 99.785061 and reduces the instruction difference from 10 to 2.
+GOLDDE 0x004817a0 RELOC to NEAR_MATCHING. Grid initialization improves graded similarity from 99.207415 to 99.785061 and reduces the instruction difference from 10 to 2.

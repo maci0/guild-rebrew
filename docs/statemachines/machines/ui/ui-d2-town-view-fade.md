@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-town-view-fade.json`](../../data/ui/ui-d2-town-vi
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-Screen transition between the 3D world HUD and the in-game options menu (called only by d2_RunPauseOptionsMenu and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until its fade is done (flag 4), swaps the screen content, then starts the opposite fade.
+Screen transition between the 3D world HUD and the in-game options menu (called only by opt_InGameOptions and opt_GameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until its fade is done (flag 4), swaps the screen content, then starts the opposite fade.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-town-view-fade)
 
@@ -46,18 +46,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | World HUD shown | to-town |  | Fading to black (to town view) | The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys. |  | `d2_StartScreenFade` `main_RunFrameLoop` | `d2_EnterMenuScreen:7` |
-| 1 | Fading to black (to town view) | fade-done |  | Options menu backdrop shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ClearScreen` `d2_SetBackdropResource` `d2_ReleaseOverlaySprite` `d2_UpdateHudVisibility` `d2_StartScreenFade` | `d2_EnterMenuScreen:19` |
-| 2 | Options menu backdrop shown | to-hud |  | Fading to black (to world HUD) | The options menu loop has ended. The screen fades to black again. |  | `d2_StartScreenFade` `main_RunFrameLoop` | `d2_RestoreHudAfterPause:5` |
-| 3 | Fading to black (to world HUD) | fade-done | `exit_game` | Game is exiting | The game is shutting down during the fade, so the HUD is not restored and six frames skip rendering. | `modal_count = 6` | `d2_ClearScreen` `d2_ReleaseOverlaySprite` | `d2_RestoreHudAfterPause:17` |
-| 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ClearScreen` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_MarkDialogFormControls` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` | `d2_RestoreHudAfterPause:27` |
+| 0 | World HUD shown | to-town |  | Fading to black (to town view) | The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys. |  | `d2_CreateFade` `MASTER` | `opt_CreateOptionBackground:7` |
+| 1 | Fading to black (to town view) | fade-done |  | Options menu backdrop shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ClearScreen` `d2_SetBackdropResource` `d2_DestroyFade` `d2_UpdateHudVisibility` `d2_CreateFade` | `opt_CreateOptionBackground:19` |
+| 2 | Options menu backdrop shown | to-hud |  | Fading to black (to world HUD) | The options menu loop has ended. The screen fades to black again. |  | `d2_CreateFade` `MASTER` | `opt_ReleaseOptionBackground:5` |
+| 3 | Fading to black (to world HUD) | fade-done | `exit_game` | Game is exiting | The game is shutting down during the fade, so the HUD is not restored and six frames skip rendering. | `modal_count = 6` | `d2_ClearScreen` `d2_DestroyFade` | `opt_ReleaseOptionBackground:17` |
+| 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ClearScreen` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_MarkDialogFormControls` `d2_DestroyFade` `d2_CreateFade` | `opt_ReleaseOptionBackground:27` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `to-town` | d2_EnterMenuScreen() | The in-game options menu opens: GOLD 0x005d78c0, which loads form menu\options, calls it first at 0x005d78e5. d2_ShowGameOptions also calls it at 0x005d7060 after rebuilding the HUD controls when byte 0x6f25ac is set. |
-| `to-hud` | d2_RestoreHudAfterPause() | The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after main_RunFrameLoop at 0x005d7c62). |
+| `to-town` | opt_CreateOptionBackground() | The in-game options menu opens: GOLD 0x005d78c0, which loads form menu\options, calls it first at 0x005d78e5. opt_GameOptions also calls it at 0x005d7060 after rebuilding the HUD controls when byte 0x6f25ac is set. |
+| `to-hud` | opt_ReleaseOptionBackground() | The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after MASTER at 0x005d7c62). |
 | `fade-done` | Overlay sprite flag 4 set | The black overlay has finished fading, so the screen content can be swapped or released. |
 
 ## Variables
@@ -73,11 +73,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_EnterMenuScreen` | C source | EXACT | GOLD `0x005d70f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
-| `d2_RestoreHudAfterPause` | C source | EXACT | GOLD `0x005d71d0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_CreateOptionBackground` | C source | EXACT | GOLD `0x005d70f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_ReleaseOptionBackground` | C source | EXACT | GOLD `0x005d71d0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 
-- d2_EnterMenuScreen: GOLD 0x005d70f0, GOLDDE 0x005d6fa0, GOLDTL 0x005e3b70 and GOLDDETL 0x005c50c0. d2_RestoreHudAfterPause: GOLD 0x005d71d0, GOLDDE 0x005d7080, GOLDTL 0x005e3c40 and GOLDDETL 0x005c5190. The instruction addresses on this page are those of GOLD.
-- The function names come from the reconstruction. GOLD has only two callers: the in-game options menu function 0x005d78c0 (fade in at 0x005d78e5, return at 0x005d7c72, so it pairs the two halves) and d2_ShowGameOptions (fade in only, at 0x005d7060). So the options menu over backdrop sprite 0x794 is between the fades, not a separate town overview.
-- d2_StartScreenFade (GOLD 0x004767c0, RELOC) stores the sixth argument as the duration in timer ticks (+0x54) and the seventh as the flags word (+0). The GOLD per frame update at 0x00476890 computes v = elapsed / duration for flag 1 (fade to black over 0x1e = 30 ticks) and 1 - elapsed / duration for flag 2, sets flag 4 when v reaches 1.0 or 0.0, and frees the sprite once flags 4 and 8 are both set (0x004769b2..0x00476a4d). So (0x32, 10) fades the black overlay out over 50 ticks and frees itself.
+- opt_CreateOptionBackground: GOLD 0x005d70f0, GOLDDE 0x005d6fa0, GOLDTL 0x005e3b70 and GOLDDETL 0x005c50c0. opt_ReleaseOptionBackground: GOLD 0x005d71d0, GOLDDE 0x005d7080, GOLDTL 0x005e3c40 and GOLDDETL 0x005c5190. The instruction addresses on this page are those of GOLD.
+- Base v1.01 supplies both fade names. GOLD has only two callers: opt_InGameOptions at 0x005d78c0 (fade in at 0x005d78e5, return at 0x005d7c72, so it pairs the two halves) and opt_GameOptions (fade in only, at 0x005d7060). So the options menu over backdrop sprite 0x794 is between the fades, not a separate town overview.
+- d2_CreateFade (GOLD 0x004767c0, RELOC) stores the sixth argument as the duration in timer ticks (+0x54) and the seventh as the flags word (+0). The GOLD per frame update at 0x00476890 computes v = elapsed / duration for flag 1 (fade to black over 0x1e = 30 ticks) and 1 - elapsed / duration for flag 2, sets flag 4 when v reaches 1.0 or 0.0, and frees the sprite once flags 4 and 8 are both set (0x004769b2..0x00476a4d). So (0x32, 10) fades the black overlay out over 50 ticks and frees itself.

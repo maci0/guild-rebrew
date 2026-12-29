@@ -11,7 +11,7 @@ int sb_UnloadSampleBank(int);
 int sb_GetHandle(int a, int b);
 int sb_Play(int o, int a, int b);
 int sb_Stop(int, int);
-int* d3snd_QueueSound(int, int, int, int, int);
+int* snd_SpeechQueued(int, int, int, int, int);
 int sb_IsSamplePlaying(int);
 int KillSampleBank();
 int PlaySampleHandle();
@@ -144,7 +144,7 @@ int* SpeechQueued(int* code, int* bank, int* sample_name, int* variation, int* d
 	if (*(int*) (*(int*) &evt_CurrentScript + 0x104) != *&evt_ActiveContextId) {
 		return 0;
 	}
-	return d3snd_QueueSound(*code, *bank, *sample_name, *variation, *delay);
+	return snd_SpeechQueued(*code, *bank, *sample_name, *variation, *delay);
 }
 
 /* ADDRESS: GOLDTL 0x004110e0 */

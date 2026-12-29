@@ -62,7 +62,7 @@ stateDiagram-v2
 | `load` | txt_loadTextFile(name) | Load a bank into the first free slot; called for each #include line of the text definition file by txt_LoadTextFileDefinition (GOLD: txt_LoadTextPointerTable from txt_LoadTextDefinitionList). |
 | `release` | io_FreeTextFile(name) | Free the string buffer of a bank found by name; txt_ResetHistoryTextBanks calls it for every history bank. |
 | `reload` | txt_ReloadTextFile(name) | Read a bank again by name into its existing slot, used by the history text reader. |
-| `release-all` | io_CloseText() | Shutdown of the game modules (main_ShutdownGameModules). |
+| `release-all` | io_CloseText() | Shutdown of the game modules (main_CloseGameEngine). |
 
 ## Variables
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 ## Notes
 
 - io_GetTextFile (io_GetTextFile:1) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).
-- txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine:20).
+- txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenGameEngine calls it after loading the text definition file (main_OpenGameEngine:20).
 - txt_LoadTextFileDefinition collects at most 0x80 #include names and stops at the first bank that fails to load, returning 0.
 - txt_ReloadTextFile always uses the "german" folder (native string confirmed at GOLDTL 0x0042d6ef); txt_loadTextFile uses main_IniLanguage. The GOLD loader txt_LoadTextPointerTable also uses "german".
 - txt_TextEntries is the shared id to string pointer table that the slots fill.

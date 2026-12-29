@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunResourceMaster` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterMine` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_PlanMasterProduction` | native disassembly | EXACT | GOLDTL `0x00483480` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_CollectBuildingGoodsPlan` | C source | EXACT | GOLDTL `0x004849b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 

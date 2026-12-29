@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartAbbau",
+      "function": "he_AllocAbbau",
       "module": "GOLDTL",
       "va": "0x00571140",
       "basis": "source"
@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById found the building named by +0xb8."
+      "doc": "gm_FindById found the building named by +0xb8."
     },
     {
       "name": "workers",
@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending."
+      "doc": "gm_VergleicheDatum(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending."
     },
     {
       "name": "deposit_found",
@@ -84,7 +84,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -99,7 +99,7 @@
       "id": "s0",
       "label": "0 Created",
       "value": "0",
-      "doc": "The mining job was just ordered, but nobody has dug yet. he_StartAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing."
+      "doc": "The mining job was just ordered, but nobody has dug yet. he_AllocAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing."
     },
     {
       "id": "s1",
@@ -122,7 +122,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "Mining has stopped and the workers are free. he_FreeAction cleared the record.",
+      "doc": "Mining has stopped and the workers are free. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -134,7 +134,7 @@
       "guard": "!building_found",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free.",
       "src": "he_RunAbbau:17"
@@ -166,7 +166,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The batch is due but the deposit holds none of the ware.",
       "src": "he_RunAbbau:86"
@@ -223,7 +223,7 @@
       "event": "tick",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:142 that would write -1 cannot run because he_RunAbbau:17 already returned.",
       "src": "he_RunAbbau:145"
@@ -241,7 +241,7 @@
       "event": "tick",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAbbau:160",
       "doc": "The action is over. Its record is released and the slot can be reused."

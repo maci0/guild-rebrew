@@ -5,16 +5,16 @@
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "sequence",
-  "summary": "rd_ConnectBuildingToSupermap draws a path from a new building to the city's walkable network. It builds a temporary path map, finds the building plot (Bauplatz), searches a path from each front corner of the plot, joins the two with a straight line, checks the door and finally paints the path cells into the city texture map. Every failure frees the temporary map and returns 0. Read from the native body.",
+  "summary": "rd_SetRoad draws a path from a new building to the city's walkable network. It builds a temporary path map, finds the building plot (Bauplatz), searches a path from each front corner of the plot, joins the two with a straight line, checks the door and finally paints the path cells into the city texture map. Every failure frees the temporary map and returns 0. Read from the native body.",
   "sources": [
     {
-      "function": "rd_ConnectBuildingToSupermap",
+      "function": "rd_SetRoad",
       "module": "GOLDTL",
       "va": "0x004bd4e0",
       "basis": "native"
     },
     {
-      "function": "rd_ConnectBuildingToSupermap",
+      "function": "rd_SetRoad",
       "module": "GOLDDETL",
       "va": "0x004ab060",
       "basis": "native"
@@ -40,7 +40,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "lc_GetBauplatzPrefix knows the building type."
+      "doc": "lc_GetGebaeudeBauklasse knows the building type."
     },
     {
       "name": "plot_found",
@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindPathFromNearestWalkable succeeded from the first corner."
+      "doc": "rd_FindPath succeeded from the first corner."
     },
     {
       "name": "path_b_ok",
@@ -102,7 +102,7 @@
   "events": [
     {
       "id": "call",
-      "label": "rd_ConnectBuildingToSupermap()",
+      "label": "rd_SetRoad()",
       "doc": "A new building was placed and needs a path to the streets of the city."
     },
     {
@@ -185,7 +185,7 @@
       ],
       "calls": [
         "d3sm_Create",
-        "rd_AddUnusedBauplatzToSupermap"
+        "rd_AllBauplatzToSupermap"
       ],
       "doc": "Node kinds default to 1 (PRUNK_WEG) and 2 (EINFACHER_WEG) when the texture names are missing.",
       "src": "0x004bd5ca"
@@ -199,7 +199,7 @@
         "ret = 0"
       ],
       "calls": [
-        "lc_GetBauplatzPrefix",
+        "lc_GetGebaeudeBauklasse",
         "d3sm_Destroy"
       ],
       "src": "0x004bd5ef",
@@ -229,7 +229,7 @@
         "d3r_WorldMember",
         "d3_EnumObjectsUniverse",
         "rd_GetBKSize",
-        "rd_ProjectWorldToSupermap"
+        "rd_CalcBK2Map"
       ],
       "src": "0x004bd6d6",
       "doc": "The plot was found and its corners are projected onto the city map."
@@ -243,7 +243,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ai_FindPathFromNearestWalkable",
+        "rd_FindPath",
         "d3sm_Destroy"
       ],
       "src": "0x004bd74a",
@@ -254,7 +254,7 @@
       "to": "path-a",
       "event": "next",
       "calls": [
-        "ai_FindPathFromNearestWalkable"
+        "rd_FindPath"
       ],
       "doc": "The found path is copied to the output buffer (0x800 bytes).",
       "src": "0x004bd737"
@@ -268,7 +268,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ai_FindPathFromNearestWalkable",
+        "rd_FindPath",
         "d3sm_Destroy"
       ],
       "src": "0x004bda50",
@@ -279,7 +279,7 @@
       "to": "path-b",
       "event": "next",
       "calls": [
-        "ai_FindPathFromNearestWalkable"
+        "rd_FindPath"
       ],
       "doc": "The shorter path wins when the first one has 5 or more cells; a path of fewer than 5 cells is extended by the second one (0x004bd7f7).",
       "src": "0x004bd795"
@@ -303,7 +303,7 @@
         "d3_FindObject",
         "d3r_World",
         "d3sm_3D2SuperMap",
-        "ai_FindPathFromNearestWalkable",
+        "rd_FindPath",
         "d3sm_Destroy"
       ],
       "src": "0x004bda50",
@@ -317,7 +317,7 @@
       "calls": [
         "d3_FindObject",
         "d3sm_3D2SuperMap",
-        "ai_FindPathFromNearestWalkable",
+        "rd_FindPath",
         "d3sm_Destroy"
       ],
       "doc": "One texture cell per path cell is set to the EINFACHER_WEG slot.",
@@ -330,7 +330,7 @@
       "calls": [
         "d3_FindObject",
         "d3sm_3D2SuperMap",
-        "ai_FindPathFromNearestWalkable",
+        "rd_FindPath",
         "d3sm_Destroy"
       ],
       "doc": "On a narrow map each path cell paints its 3 by 3 neighborhood.",
@@ -351,8 +351,8 @@
   "notes": [
     "Native evidence: GOLDTL 0x004bd4e0, 1792 bytes, decompiler output and call list. The C body agrees on every branch.",
     "The door object is the child named dummy_TUER; the building object itself is used when it is missing.",
-    "ai_FindPathFromNearestWalkable (0x004bdbe0) was treated as a black box.",
+    "rd_FindPath (0x004bdbe0) was treated as a black box.",
     "Both the merged output path and the last scratch path (the door path) are painted.",
-    "rd_ConnectBuildingToSupermap: GOLD 0x004bcc20, GOLDDE 0x004bcc20, GOLDTL 0x004bd4e0 and GOLDDETL 0x004ab060. GOLDDETL 0x004ab060 was disassembled and compared with GOLDTL 0x004bd4e0: both are 519 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (0x0064d228, 0x0064d470, 0x0066080a against 0x00605618, 0x00605860, 0x00613f56)."
+    "rd_SetRoad: GOLD 0x004bcc20, GOLDDE 0x004bcc20, GOLDTL 0x004bd4e0 and GOLDDETL 0x004ab060. GOLDDETL 0x004ab060 was disassembled and compared with GOLDTL 0x004bd4e0: both are 519 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (0x0064d228, 0x0064d470, 0x0066080a against 0x00605618, 0x00605860, 0x00613f56)."
   ]
 }

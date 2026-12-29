@@ -38,7 +38,7 @@ stateDiagram-v2
 | Not running |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Menu loop |  | normal | Each frame registers the contact texts, then tests sv_ClickedObjekt. |  |
 | d2_RunBlutracheDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
-| Loop ended |  | final | The player is no longer at the fortune teller. main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player is no longer at the fortune teller. MASTER returned 0. |  |
 
 ## Transitions
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | `open` | d2_RunFortuneTellerHud() | The menu function is called. |
 | `click-fluch` | Click contact_FLUCH_WIRKEN | The player clicks the room object registered under this contact name. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Sources
 

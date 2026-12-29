@@ -50,7 +50,7 @@ stateDiagram-v2
 | 2 | Polling loop | poll | `prev != applicants` | Polling loop | The number of applicants changed. The form and its three buttons are created on the first such frame. The cards are redrawn (text 0x1a0c when nobody applied), and the apply button is greyed out when four have applied or the player already has. | `prev = applicants`<br>`form_loaded = 1`<br>`apply_enabled = applicants < 4 && !already_applied` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `io_Text` `d2_CreateButtonRow` `d2_ClearWindowChildren` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `d2_SetElementEnabled` | `d2_RunAmtsbewerbungDialog:42` |
 | 3 | Polling loop | apply | `form_loaded` | Polling loop | The player presses apply. The application is sent, the game waits for the server and the tutorial is told. | `res = cmd_status == 1 ? 1 : res` | `amt_RequestBewerbung` `cm_StepCommandQueue` `d2_DispatchTutorialInput` | `d2_RunAmtsbewerbungDialog:88` |
 | 4 | Polling loop | list | `form_loaded` | Polling loop | The player presses the list button. The list of office holders of that office group opens on top. |  | `amt_GetAmtClassByType` `d2_RunOfficeListDialog` | `d2_RunAmtsbewerbungDialog:103` |
-| 5 | Polling loop | info | `form_loaded` | Polling loop | The player presses the info button. The description of the office opens on top. |  | `d2_ShowAmtInfo` | `d2_RunAmtsbewerbungDialog:107` |
+| 5 | Polling loop | info | `form_loaded` | Polling loop | The player presses the info button. The description of the office opens on top. |  | `ob_AmtInfo` | `d2_RunAmtsbewerbungDialog:107` |
 | 6 | Polling loop | right-click |  | Polling loop | The player right-clicks to dismiss the application dialog. | `close_requested = 1` |  | `d2_RunAmtsbewerbungDialog:84` |
 | 7 | Polling loop | automatic | `close_requested` | Returned | The dialog is removed if its form was created. Only after a successful application is the tutorial told again (d2_DispatchTutorialInput(0x2f, 0, 1, id)) and the caller's own dialog asked to close as well. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunAmtsbewerbungDialog:111` |
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 | `cmd_status` | input | int | 1 | 0..2 | cm_GetCommandStatus of the application command. |
 | `prev` | internal | int | -1 |  | Applicant count of the last redraw. |
 | `form_loaded` | internal | bool | 0 |  | The dialog form exists (handle not -1). It is created on the first frame with an office record. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `apply_enabled` | output | bool | 0 |  | d2_SetElementEnabled state of the apply button. |
 | `res` | output | bool | 0 |  | Return value: 1 when the player's application was accepted by the server. |
 

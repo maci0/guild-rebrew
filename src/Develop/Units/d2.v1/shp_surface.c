@@ -16,7 +16,7 @@
 #include <math.h>
 #include <string.h>
 #if !defined(REBREW_GOLDDETL)
-Anim d2_AnimationSlots[48];
+Anim shp_Animation[48];
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/render_quad.h"
@@ -413,8 +413,8 @@ long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, u
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void gfx_GetPixel(int, int, Tex*, RGB_COLOR*);
 void gfx_Plot(int, int, unsigned char, unsigned char, unsigned char, Tex*);
-int d3_LoadOrReuseTexture(char* name, Tint tint, int flags, int control);
-void d3_LoadTextureSurface(int texture);
+int ts_LoadBMP(char* name, Tint tint, int flags, int control);
+void ts_Validate(int texture);
 int d2_GetBankEntry(char* p, int i);
 RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src);
 RENDER_QUAD* d2_QueueClippedTexturedQuad(float u, float v, int w, int h, Tex_d2_BuildQuadVertices* tex, int x, int y);
@@ -784,7 +784,7 @@ char* d2_BuildShapeBank(char* list)
 			int w;
 			int h;
 
-			shape = (D2_SHAPE_DIMS*) d2_GetShapeListEntry(list, i);
+			shape = (D2_SHAPE_DIMS*) shp_GetShapePointer(list, i);
 			w = shape->f_6;
 			if (w > maxw) {
 				maxw = w;
@@ -822,7 +822,7 @@ char* d2_BuildShapeBank(char* list)
 			int rows;
 			int y;
 
-			shape = (D2_SHAPE_DIMS*) d2_GetShapeListEntry(list, i);
+			shape = (D2_SHAPE_DIMS*) shp_GetShapePointer(list, i);
 			sz = d2_NextPowerOfTwo(shape->f_6 < shape->f_a ? shape->f_6 : shape->f_a);
 			if (sz >= d2_MaxTextureSize) {
 				sz = d2_MaxTextureSize;
@@ -980,7 +980,7 @@ char* d2_BuildShapeBank(char* list)
 					int left = bank->width * (j % cols);
 					int top = bank->height * (j / cols);
 
-					shape = (D2_SHAPE_DIMS*) d2_GetShapeListEntry(list, x);
+					shape = (D2_SHAPE_DIMS*) shp_GetShapePointer(list, x);
 					if (d2_DefaultShapeSurfaceFmt == 0x15) {
 						d2_DrawShapeToArgbSurface(left, top, (char*) shape, (Surface*) surface);
 					}
@@ -1907,25 +1907,19 @@ void d2_DrawAnimationSlot(int i, int tex)
 	short x;
 	short y;
 
-	if (((Anim*) d2_AnimationSlots)[i].seq) {
-		x = ((Anim*) d2_AnimationSlots)[i].x;
-		y = ((Anim*) d2_AnimationSlots)[i].y;
-		if (((Anim*) d2_AnimationSlots)[i].looping) {
+	if (((Anim*) shp_Animation)[i].seq) {
+		x = ((Anim*) shp_Animation)[i].x;
+		y = ((Anim*) shp_Animation)[i].y;
+		if (((Anim*) shp_Animation)[i].looping) {
 			d2_DrawDimmedSpriteFrame(
 				x + 6,
 				y + 6,
 				tex,
-				(D2_SPRITE_FRAME_SET*) ((Anim*) d2_AnimationSlots)[i].seq,
-				((Anim*) d2_AnimationSlots)[i].w6
+				(D2_SPRITE_FRAME_SET*) ((Anim*) shp_Animation)[i].seq,
+				((Anim*) shp_Animation)[i].w6
 			);
 		}
-		d2_DrawSpriteFromSet(
-			x,
-			y,
-			tex,
-			(D2_SPRITE_SET*) ((Anim*) d2_AnimationSlots)[i].seq,
-			((Anim*) d2_AnimationSlots)[i].w6
-		);
+		d2_DrawSpriteFromSet(x, y, tex, (D2_SPRITE_SET*) ((Anim*) shp_Animation)[i].seq, ((Anim*) shp_Animation)[i].w6);
 	}
 }
 
@@ -1948,9 +1942,9 @@ int d3_LoadTextureWithDefaultTint(char* name, unsigned char force_full_resolutio
 	*(int*) &tint = 0;
 	tint.level = 0x7f;
 	tint.force_full_resolution = force_full_resolution;
-	texture = d3_LoadOrReuseTexture(name, tint, 0, 0);
+	texture = ts_LoadBMP(name, tint, 0, 0);
 	if (texture != 0) {
-		d3_LoadTextureSurface(texture);
+		ts_Validate(texture);
 	}
 	return texture;
 }
@@ -1961,7 +1955,7 @@ void d3_SafeReleaseSceneResource(int resource)
 	if (resource == 0) {
 		return;
 	}
-	d3_ReleaseTexture(resource);
+	ts_Delete(resource);
 }
 
 /* ADDRESS: GOLDTL 0x0047ce70 */

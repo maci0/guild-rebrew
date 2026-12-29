@@ -8,7 +8,7 @@
   "summary": "Shows one blow, shot or throw on every machine after the host has rolled the result. The weapon decides about the animation and whether the fighter needs a new order afterwards.",
   "sources": [
     {
-      "function": "cut_StartCombatAttack",
+      "function": "cmb_ActAttack",
       "module": "GOLDTL",
       "va": "0x004d8200",
       "basis": "source"
@@ -144,14 +144,14 @@
       "to": "route",
       "event": "attack",
       "guard": "valid",
-      "src": "cut_StartCombatAttack:16",
+      "src": "cmb_ActAttack:16",
       "doc": "The fighter carries out his attack order."
     },
     {
       "from": "ready",
       "to": "ready",
       "event": "attack",
-      "src": "cut_StartCombatAttack:19",
+      "src": "cmb_ActAttack:19",
       "doc": "The order is already gone."
     },
     {
@@ -164,7 +164,7 @@
         "gm_FindBestBalancedTile",
         "cm_RequestChTalkAction"
       ],
-      "src": "cut_StartCombatAttack:98",
+      "src": "cmb_ActAttack:98",
       "doc": "The bomb is thrown only if the host allowed it. The hosting machine at once sends the fighter to a nearby balanced tile and clears his order; if his position is off the walk map the function returns before that."
     },
     {
@@ -180,7 +180,7 @@
         "cut_rnd",
         "sb_PlayByName"
       ],
-      "src": "cut_StartCombatAttack:130",
+      "src": "cmb_ActAttack:130",
       "doc": "The target place is near enough for a throw."
     },
     {
@@ -193,12 +193,12 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "ch_ActionCallback",
         "ch_Action",
         "cut_rnd"
       ],
-      "src": "cut_StartCombatAttack:56",
+      "src": "cmb_ActAttack:56",
       "doc": "The blow hits. The health bar of the target drops at once."
     },
     {
@@ -207,18 +207,18 @@
       "guard": "weapon < 3 && in_range && idle",
       "calls": [
         "gm_RandomMod",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "ch_ActionCallback",
         "ch_Action",
         "cut_rnd"
       ],
-      "src": "cut_StartCombatAttack:70",
+      "src": "cmb_ActAttack:70",
       "doc": "The blow misses."
     },
     {
       "from": "route",
       "to": "ready",
-      "src": "cut_StartCombatAttack:44",
+      "src": "cmb_ActAttack:44",
       "doc": "The fighter is too far away or still busy, so nothing is shown."
     },
     {
@@ -226,9 +226,9 @@
       "to": "recover",
       "event": "impact",
       "calls": [
-        "gm_ResolveDuelHit"
+        "cmb_AttackCallback"
       ],
-      "src": "cut_StartCombatAttack:92",
+      "src": "cmb_ActAttack:92",
       "doc": "The target reacts with blood, a dodge or a fall."
     },
     {
@@ -239,31 +239,31 @@
         "order_kept = 0"
       ],
       "calls": [
-        "cut_FinishBombThrow"
+        "cmb_AttackBombCallback"
       ],
-      "src": "cut_StartCombatAttack:102",
+      "src": "cmb_ActAttack:102",
       "doc": "The bomb leaves the hand; the fighter waits for a new order."
     },
     {
       "from": "pot",
       "to": "recover",
       "event": "impact",
-      "src": "cut_StartCombatAttack:140",
+      "src": "cmb_ActAttack:140",
       "doc": "The pot grenade flies.",
       "calls": [
-        "cut_FinishPotThrow"
+        "cmb_AttackGranatCallback"
       ]
     },
     {
       "from": "recover",
       "to": "ready",
       "event": "recovered",
-      "src": "cut_StartCombatAttack:92",
+      "src": "cmb_ActAttack:92",
       "doc": "The fighter can strike again."
     }
   ],
   "notes": [
-    "cut_StartCombatAttack:94 reads the weapon record without the null check of cut_StartCombatAttack:29. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cut_StartCombatAttack:29,59 are therefore dead code.",
-    "Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack:25-28). Only the host clears the order of a bomb thrower (cut_StartCombatAttack:109)."
+    "cmb_ActAttack:94 reads the weapon record without the null check of cmb_ActAttack:29. That cannot crash: cmb_GetPlayerWeapon falls back to cmb_GetWeaponDesc(0), and the static weapon table cmb_WeaponDesc (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cmb_ActAttack:29,59 are therefore dead code.",
+    "Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cmb_ActAttack:25-28). Only the host clears the order of a bomb thrower (cmb_ActAttack:109)."
   ]
 }

@@ -66,7 +66,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The sentence has been served or was called off. he_FreeAction released the record.",
+      "doc": "The sentence has been served or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -82,7 +82,7 @@
       ],
       "calls": [
         "he_RegisterApEvent",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The character suffers the last daily loss and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up.",
       "src": "he_RunPeriodicApDrain:6"
@@ -108,7 +108,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunPeriodicApDrain:6",
       "doc": "The ended action is cleaned up and its record is released."

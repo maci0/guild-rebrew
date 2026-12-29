@@ -60,7 +60,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_entity` | input | bool | 0 |  | The refill put an entity record into the row: an object slot id that is not 0xffff and whose entity byte +0x164 is 0. |
-| `hire_pending` | input | bool | 0 |  | The first type 6 action that he_StartHandlungSearch(2, 0, 6, 3, building id) returns has byte +0xac equal to 0x13 and a nonzero dword at +0xb0 + 4 * row. Later type 6 actions of the building are not looked at. |
+| `hire_pending` | input | bool | 0 |  | The first type 6 action that he_ff_Handlung(2, 0, 6, 3, building id) returns has byte +0xac equal to 0x13 and a nonzero dword at +0xb0 + 4 * row. Later type 6 actions of the building are not looked at. |
 | `widgets` | output | bool | 0 |  | Portrait element and relation gauge exist for the row. |
 
 ## Sources

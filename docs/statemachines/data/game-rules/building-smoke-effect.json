@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "cm_ExDestroyBuilding",
+      "function": "cm_ExGebDestroy",
       "module": "GOLDTL",
       "va": "0x004cbc90",
       "basis": "source"
@@ -62,11 +62,11 @@
     {
       "id": "update",
       "label": "gm_UpdateBuildingSmokeEffect(building)",
-      "doc": "Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (d3_RebuildWorldScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade)."
+      "doc": "Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (init_PrepareScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade)."
     },
     {
       "id": "destroy",
-      "label": "cm_ExDestroyBuilding",
+      "label": "cm_ExGebDestroy",
       "doc": "The building is torn down; its scene object is destroyed."
     }
   ],
@@ -143,7 +143,7 @@
         "evt_ExitScript"
       ],
       "doc": "The building is destroyed: its smoke script is asked to exit and the id is cleared.",
-      "src": "cm_ExDestroyBuilding:60"
+      "src": "cm_ExGebDestroy:60"
     }
   ],
   "notes": [

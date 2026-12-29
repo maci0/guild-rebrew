@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x17: sabotage a rival building (Sabotieren). After the residence and object 0x14 preparation it picks a building through the feud target or the favor filter, prices the job, and either delegates to a preparation sub-method on a failed skill roll or selects the sabotage when no blocking action is active.",
   "sources": [
     {
-      "function": "ai_StartSabotieren",
+      "function": "am_PssblSabotieren",
       "module": "GOLDTL",
       "va": "0x00499090",
       "status": "RELOC",
@@ -128,13 +128,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartSabotieren. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblSabotieren. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartSabotieren()",
+      "label": "am_PssblSabotieren()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -212,7 +212,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSabotieren:1",
+      "src": "am_PssblSabotieren:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -222,7 +222,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSabotieren:1",
+      "src": "am_PssblSabotieren:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -232,7 +232,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSabotieren:1",
+      "src": "am_PssblSabotieren:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -243,13 +243,13 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren:17",
+      "src": "am_PssblSabotieren:17",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-home",
-      "src": "ai_StartSabotieren:19",
+      "src": "am_PssblSabotieren:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -257,14 +257,14 @@
       "to": "c-sub",
       "guard": "!has_home && !kind3",
       "doc": "Empty request, request code 1.",
-      "src": "ai_StartSabotieren:26"
+      "src": "am_PssblSabotieren:26"
     },
     {
       "from": "c-home",
       "to": "rejected",
       "guard": "kind3 && !flag_2",
       "returns": "0",
-      "src": "ai_StartSabotieren:35",
+      "src": "am_PssblSabotieren:35",
       "doc": "A kind 3 entity without mask 2 at +0x1e8 cannot sabotage."
     },
     {
@@ -275,7 +275,7 @@
         "gm_ff_Objekt"
       ],
       "doc": "Buy request {type 2, object 0x14, 1, f 0.22} for {type 4, residence id, 1}, request code 1.",
-      "src": "ai_StartSabotieren:48"
+      "src": "am_PssblSabotieren:48"
     },
     {
       "from": "c-home",
@@ -283,7 +283,7 @@
       "calls": [
         "gm_GetLawEntry"
       ],
-      "src": "ai_StartSabotieren:55",
+      "src": "am_PssblSabotieren:55",
       "doc": "The actor is equipped. The law is consulted."
     },
     {
@@ -296,14 +296,14 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "doc": "The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at ai_StartSabotieren:28,50,100.",
-      "src": "ai_StartSabotieren:27"
+      "doc": "The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at am_PssblSabotieren:28,50,99.",
+      "src": "am_PssblSabotieren:27"
     },
     {
       "from": "c-sub",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartSabotieren:31",
+      "src": "am_PssblSabotieren:31",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -314,13 +314,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren:56",
+      "src": "am_PssblSabotieren:56",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-law",
       "to": "c-req",
-      "src": "ai_StartSabotieren:56",
+      "src": "am_PssblSabotieren:56",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -328,13 +328,13 @@
       "to": "rejected",
       "guard": "out1_kind != 0",
       "returns": "0",
-      "src": "ai_StartSabotieren:59",
+      "src": "am_PssblSabotieren:59",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-req",
       "to": "c-target",
-      "src": "ai_StartSabotieren:59",
+      "src": "am_PssblSabotieren:59",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -342,18 +342,18 @@
       "to": "rejected",
       "guard": "!target_ok",
       "calls": [
-        "ai_FindEntityInFavorRange",
-        "gm_ResolveEntityById",
+        "amt_SelectBuilding",
+        "gm_FindById",
         "he_HasNoActiveAction0x88"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren:67",
+      "src": "am_PssblSabotieren:67",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-target",
       "to": "c-cost",
-      "src": "ai_StartSabotieren:67",
+      "src": "am_PssblSabotieren:67",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -363,10 +363,10 @@
       "calls": [
         "gm_CalculateGebaeudeValue",
         "gm_CalcPersonWealth",
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren:89",
+      "src": "am_PssblSabotieren:88",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -376,7 +376,7 @@
         "gm_CalcSkillDuelScore",
         "gm_RandomFloat01"
       ],
-      "src": "ai_StartSabotieren:90",
+      "src": "am_PssblSabotieren:89",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -384,7 +384,7 @@
       "to": "c-sub",
       "guard": "!roll_ok",
       "doc": "Request {type 0xe, a 2, b 1, f 0}, request code 0.",
-      "src": "ai_StartSabotieren:98"
+      "src": "am_PssblSabotieren:97"
     },
     {
       "from": "c-roll",
@@ -397,7 +397,7 @@
         "he_HasNoActiveAction0x88"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren:105",
+      "src": "am_PssblSabotieren:104",
       "doc": "Another event or action already affects the target, so sabotage is pointless now."
     },
     {
@@ -408,7 +408,7 @@
       ],
       "returns": "0x17",
       "doc": "The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}.",
-      "src": "ai_StartSabotieren:121"
+      "src": "am_PssblSabotieren:120"
     }
   ],
   "notes": [

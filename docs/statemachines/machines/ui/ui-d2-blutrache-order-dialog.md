@@ -48,7 +48,7 @@ stateDiagram-v2
 | 2 | Dialog open | confirm |  | Dialog open | The player confirms without any character selected. A message box says so and the dialog stays open for a selection. | `msgbox = 1` | `sv_MessageBox` | `d2_OpenBlutracheDialog:59` |
 | 3 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBlutracheDialog:63` |
 | 4 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBlutracheDialog:29` |
-| 5 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` `d3_EndCameraAndUiMode` | `d2_OpenBlutracheDialog:67` |
+| 5 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` `sv_ZoomOut` | `d2_OpenBlutracheDialog:67` |
 
 ## Events
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `selected_count` | input | int | 1 | 0..4 | Entity slots with the selected byte at +0x188 set, capped at 4. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `sent` | output | bool | 0 |  | cm_SendCopyEntityData was called with packet type 0xa1. |
 | `msgbox` | output | bool | 0 |  | Message box txt_TextEntries[0x41ea] (no character selected) was shown. |
 

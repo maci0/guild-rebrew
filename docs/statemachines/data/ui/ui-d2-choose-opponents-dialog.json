@@ -8,7 +8,7 @@
  "summary": "Shows one five step gauge per opponent slot, preset from cm_StartingBonusChoices. Any close writes the gauge values back.",
  "sources": [
   {
-   "function": "d2_RunChooseOpponentsDialog",
+   "function": "main_ChooseDifficulty",
    "module": "GOLDTL",
    "va": "0x0053eb60",
    "status": "RELOC",
@@ -36,7 +36,7 @@
  "events": [
   {
    "id": "open",
-   "label": "d2_RunChooseOpponentsDialog(n)",
+   "label": "main_ChooseDifficulty(n)",
    "doc": "The game calls this function."
   },
   {
@@ -86,7 +86,7 @@
     "d2_SetValueGaugeStepLabels"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseOpponentsDialog:11"
+   "src": "main_ChooseDifficulty:11"
   },
   {
    "from": "open",
@@ -100,7 +100,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player confirms the opponent settings.",
-   "src": "d2_RunChooseOpponentsDialog:40"
+   "src": "main_ChooseDifficulty:40"
   },
   {
    "from": "open",
@@ -114,7 +114,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseOpponentsDialog:39"
+   "src": "main_ChooseDifficulty:39"
   },
   {
    "from": "open",
@@ -128,12 +128,12 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseOpponentsDialog:39"
+   "src": "main_ChooseDifficulty:39"
   }
  ],
  "notes": [
-  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "There is no cancel path: every exit stores the values (d2_RunChooseOpponentsDialog:44-46).",
+  "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
+  "There is no cancel path: every exit stores the values (main_ChooseDifficulty:44-46).",
   "GOLD uses accept action 0; this machine follows the GoldTL and GoldDETL body."
  ]
 }

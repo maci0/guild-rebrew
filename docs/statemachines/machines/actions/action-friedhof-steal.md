@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-friedhof-steal.json`](../../data/actions/action-friedhof-steal.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One-shot action. If the target entity (+0xac) has a home building and its relation to the building's dynasty is -26 or lower, one random item is taken from the building's storage object (type 0x2a, else 0x116) through cm_SendSellObjekt and the acting dynasty gets text 0x414b. The record is freed in the same call in every case.
 
@@ -36,23 +36,23 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Pending | `0` | initial | Positive states make the handler return without doing anything. |  |
 | -1 / -2 Cancelled | `-1` | normal | The next call frees the record. |  |
-| Freed |  | final | The theft has been tried, with or without loot. he_FreeAction released the record. |  |
+| Freed |  | final | The theft has been tried, with or without loot. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Pending | tick | `!target_ok` | Freed | The target is gone, homeless, or not disliked enough by the building's dynasty, so nothing is taken and the record is released. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `he_FreeAction` | `he_RunFriedhofStealAction:26` |
-| 1 | 0 Pending | tick | `target_ok && item_found` | Freed | One random item disappears from the storage of the target's home building, and the acting dynasty is told. cm_SendSellObjekt(-1, storage id, item, 1, town, 0), text 0x414b (argument order depends on main_GetLanguage), quickjump message kind 0x5f2 with tag "_NACHRICHTEN_FRIEDHOF_06", then he_FreeAction (he_RunFriedhofStealAction:93). | `stolen = 1` | `gm_ff_Objekt` `gm_fn_Objekt` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunFriedhofStealAction:47` |
-| 2 | 0 Pending | tick | `target_ok && !item_found` | Freed | The building has no storage object or it is empty, so nothing is taken and the record is released. |  | `gm_ff_Objekt` `he_FreeAction` | `he_RunFriedhofStealAction:93` |
-| 3 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunFriedhofStealAction:16` |
+| 0 | 0 Pending | tick | `!target_ok` | Freed | The target is gone, homeless, or not disliked enough by the building's dynasty, so nothing is taken and the record is released. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `he_FreeHandlungsEinheit` | `he_RunFriedhofStealAction:26` |
+| 1 | 0 Pending | tick | `target_ok && item_found` | Freed | One random item disappears from the storage of the target's home building, and the acting dynasty is told. cm_SendSellObjekt(-1, storage id, item, 1, town, 0), text 0x414b (argument order depends on main_GetLanguage), quickjump message kind 0x5f2 with tag "_NACHRICHTEN_FRIEDHOF_06", then he_FreeHandlungsEinheit (he_RunFriedhofStealAction:93). | `stolen = 1` | `gm_ff_Objekt` `gm_fn_Objekt` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunFriedhofStealAction:47` |
+| 2 | 0 Pending | tick | `target_ok && !item_found` | Freed | The building has no storage object or it is empty, so nothing is taken and the record is released. |  | `gm_ff_Objekt` `he_FreeHandlungsEinheit` | `he_RunFriedhofStealAction:93` |
+| 3 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeHandlungsEinheit` | `he_RunFriedhofStealAction:16` |
 | 4 | 0 Pending | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunFriedhofStealAction:14` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunFriedhofStealAction(action) | One call from he_RunQueuedActions through the handler table. |
+| `tick` | he_RunFriedhofStealAction(action) | One call from he_UpdateRealTime through the handler table. |
 | `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
 
 ## Variables

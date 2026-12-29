@@ -104,7 +104,7 @@
     {
       "id": "call",
       "label": "ls_SendGame(path)",
-      "doc": "Called by ls_StartNetworkGame and ls_LoadNetworkGame on the host."
+      "doc": "Called by init_NetworkGame and init_LoadNetworkGame on the host."
     },
     {
       "id": "pass",

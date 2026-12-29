@@ -55,7 +55,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetElapsedMinutes(+0x44, now) > 0x1e0."
+      "doc": "gm_time_DeltaTime(+0x44, now) > 0x1e0."
     },
     {
       "name": "waypoints",
@@ -177,7 +177,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The patrol is over. he_FreeAction released the record.",
+      "doc": "The patrol is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -563,7 +563,7 @@
       "guard": "elapsed_over",
       "calls": [
         "cm_SendSetHE",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime"
       ],
       "doc": "More than 480 minutes (8 hours) since the start time at +0x44.",
@@ -579,7 +579,7 @@
       ],
       "calls": [
         "cm_SendSetHE",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_StartFilteredEntitySearch",
         "gm_AddTime"
       ],
@@ -598,7 +598,7 @@
         "ch_StartMovement",
         "cm_RequestPlayAnimation",
         "cm_SendSetHE",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
         "he_AssignActionSlot",
@@ -619,7 +619,7 @@
       ],
       "calls": [
         "cm_SendSetHE",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_AddTime"
       ],
       "doc": "Waypoints used up: next lap starts at the target again.",
@@ -669,7 +669,7 @@
       "event": "step",
       "guard": "hold",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunStreife:27",
       "doc": "The record is on hold but an abort was requested: it is removed at once."
@@ -735,7 +735,7 @@
       "event": "step",
       "calls": [
         "ch_StartMovement",
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "gm_StartFilteredEntitySearch",
         "gm_ff_Objekt",
         "gm_LookupEntityRecordById",
@@ -751,7 +751,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunStreife:20",
       "doc": "The finished patrol is removed."
@@ -772,7 +772,7 @@
     }
   ],
   "notes": [
-    "The file and function are named he_RunStreife, but the handler is registered for kind 67 together with he_AllocStreife (he_RegisterEventHandlers:77) and all its strings say Streife (patrol).",
+    "The file and function are named he_RunStreife, but the handler is registered for kind 67 together with he_AllocStreife (he_Open1:77) and all its strings say Streife (patrol).",
     "A -2 abort is handled by running state 1 with a flag that frees the record before the payment. If +0xd4 is set at that moment the abort is lost: the function overwrites action_state with 0x400 first (he_RunStreife:45-51).",
     "he_AllocStreife: GOLD 0x005458c0, GOLDDE 0x00545670, GOLDTL 0x0054d840 and GOLDDETL 0x00533ce0.",
     "The sprintf calls that build GOTO_START, GOTO_TARGET and GOTO_NEXT texts have no consumer in the function."

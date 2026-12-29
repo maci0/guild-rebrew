@@ -100,7 +100,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The work code is the local variable state. It is consumed at the top of each loop pass and set at the bottom, before main_RunFrameLoop(handler, 0x657c7).
+- The work code is the local variable state. It is consumed at the top of each loop pass and set at the bottom, before MASTER(handler, 0x657c7).
 - With a callback the result is overwritten with 0 on the next pass, so a nonzero return needs the callback itself to request the close.
 - The code name io_MiddleButtonHeld is misleading: ctr_MouseButtonEvent sets it when the right button is held.
 - A right button hold while another person is already the reference goes to the normal click handling.

@@ -46,7 +46,7 @@
     "reason": "Primary source of d3-sun-rays-fade."
   },
   {
-    "functions": ["d3_UpdateTerrainSeasonTextures"],
+    "functions": ["init_SelectFloorTextures"],
     "verdict": "machine",
     "machine": "d3-terrain-season-textures"
   },
@@ -127,7 +127,7 @@
     "machine": "d3snd-ambient-water-sources"
   },
   {
-    "functions": ["d3snd_UpdateRainSoundTier"],
+    "functions": ["snd_UpdateWeatherSfx"],
     "verdict": "machine",
     "machine": "d3snd-rain-sound-tier"
   },
@@ -137,7 +137,7 @@
     "machine": "d3snd-positional-source-voice"
   },
   {
-    "functions": ["d3snd_UpdateVoiceQueue"],
+    "functions": ["snd_QueueManager"],
     "verdict": "machine",
     "machine": "d3snd-voice-queue"
   },

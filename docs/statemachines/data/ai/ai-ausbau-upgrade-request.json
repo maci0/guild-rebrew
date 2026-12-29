@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_RunRoundUpdate",
+      "function": "main_RundenEnde",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
@@ -50,7 +50,7 @@
       "role": "input",
       "type": "int",
       "init": 10,
-      "doc": "Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x19 from the workshop, resource and production masters (ai_UpdateMeisterBuilding, ai_StartMeisterProduction, ai_PlanMasterProduction, ai_RunWorkshopMaster, ai_RunResourceMaster), 0x32 from the warehouse master.",
+      "doc": "Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x19 from the workshop, resource and production masters (ai_CalcMeisterHandwerk, ai_CalcMeisterKraut, ai_PlanMasterProduction, ai_RunWorkshopMaster, ai_CalcMeisterMine), 0x32 from the warehouse master.",
       "min": 0,
       "max": 100
     },
@@ -95,7 +95,7 @@
     },
     {
       "id": "round-change",
-      "label": "gm_RunRoundUpdate()",
+      "label": "main_RundenEnde()",
       "doc": "A new round (game year turn) begins."
     }
   ],
@@ -122,7 +122,7 @@
         "sent = 0"
       ],
       "doc": "The new round lifts the block; the master may spend again.",
-      "src": "gm_RunRoundUpdate:21"
+      "src": "main_RundenEnde:21"
     },
     {
       "from": "spent",
@@ -145,7 +145,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600).",
       "src": "ai_RequestAusbauUpgrade:5"
@@ -160,7 +160,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendLogAction",
         "cm_SendCopyEntityData",
         "cm_RequestMoveCredits",
@@ -171,7 +171,7 @@
     }
   ],
   "notes": [
-    "f_1c8 bit 8 is cleared by gm_RunRoundUpdate at each round change (see round-entity-flag-reset).",
+    "f_1c8 bit 8 is cleared by main_RundenEnde at each round change (see round-entity-flag-reset).",
     "The random test skips when roll < chance, so a higher 'chance' argument makes the upgrade less likely."
   ]
 }

@@ -12,7 +12,7 @@
     "reason": "Primary he_Run handler."
   },
   {
-    "functions": ["he_RunEntfuehrungHostage"],
+    "functions": ["he_RunSpielerEntfuehrt"],
     "verdict": "machine",
     "machine": "action-entfuehrung-hostage",
     "reason": "Primary he_Run handler."
@@ -56,7 +56,7 @@
   {
     "functions": ["he_RunFreeAction"],
     "verdict": "stateless",
-    "reason": "5-byte body that only tail-calls he_FreeAction(u). It reads no state; the action is freed on its first call."
+    "reason": "5-byte body that only tail-calls he_FreeHandlungsEinheit(u). It reads no state; the action is freed on its first call."
   },
   {
     "functions": ["he_RunFreieArbeit"],
@@ -108,7 +108,7 @@
     "machine": "action-grabpflege"
   },
   {
-    "functions": ["he_RunHandelsrouteTrade"],
+    "functions": ["he_RunAiWatchTransport"],
     "verdict": "machine",
     "machine": "action-handelsroute-trade"
   },
@@ -158,7 +158,7 @@
     "machine": "action-invitation"
   },
   {
-    "functions": ["he_RunKraeuter"],
+    "functions": ["he_RunKraeuterSammeln"],
     "verdict": "machine",
     "machine": "action-kraeuter"
   },
@@ -173,7 +173,7 @@
     "machine": "action-lager-erweitern"
   },
   {
-    "functions": ["he_RunLevelTraining"],
+    "functions": ["he_RunBerufsausbildung"],
     "verdict": "machine",
     "machine": "action-level-training"
   },
@@ -269,12 +269,12 @@
     "machine": "action-plague-event"
   },
   {
-    "functions": ["he_RunPoliticians"],
+    "functions": ["he_RunSimPoliticians"],
     "verdict": "machine",
     "machine": "action-politicians"
   },
   {
-    "functions": ["he_RunPredigt"],
+    "functions": ["he_RunGottesdienst"],
     "verdict": "machine",
     "machine": "action-predigt"
   },
@@ -291,7 +291,7 @@
     "reason": "Run handler of action kind 0x1a, switch over action_state."
   },
   {
-    "functions": ["he_RunQueuedActions"],
+    "functions": ["he_UpdateRealTime"],
     "verdict": "machine",
     "machine": "action-queued-dispatch",
     "reason": "Per-frame loop that dispatches each active action record to the handler table by kind. Also a source of action-death-pact-prompt and action-record-lifecycle."
@@ -381,7 +381,7 @@
     "reason": "Duplicate check over active kind 0x8d records."
   },
   {
-    "functions": ["he_CountActiveTradeActions"],
+    "functions": ["ai_eval_CurrentTransporterCount"],
     "verdict": "part-of",
     "machine": "action-handelsroute-trade",
     "reason": "Reader that counts kind 0xb records with +0xf1 == 0."
@@ -433,7 +433,7 @@
     "reason": "Create handler of kind 0xa registered for he_RunNeueVorkommenSuchen; its body is empty, so it sets none of the machine's fields."
   },
   {
-    "functions": ["he_StartReparatur"],
+    "functions": ["he_AllocReparatur"],
     "verdict": "part-of",
     "machine": "action-objekt-reparatur"
   },

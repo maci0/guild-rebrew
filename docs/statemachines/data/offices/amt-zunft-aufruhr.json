@@ -8,7 +8,7 @@
   "summary": "Execution of the tier 2 guild privilege. The guild master pays to incite the workers of another owner's building. Each worker's relation to the owner drops, the workers share the money, and the owner and all players are told.",
   "sources": [
     {
-      "function": "gm_ExecZunftAufruhr",
+      "function": "amt_ExecUseEhrenamtLevel2",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eb780",
@@ -72,7 +72,7 @@
   "events": [
     {
       "id": "exec",
-      "label": "gm_ExecZunftAufruhr(actor, msg)",
+      "label": "amt_ExecUseEhrenamtLevel2(actor, msg)",
       "doc": "The level 2 guild dialog or the AI action starts the unrest against a chosen building."
     }
   ],
@@ -118,28 +118,28 @@
         "share = 0"
       ],
       "doc": "The request is checked before any money moves.",
-      "src": "gm_ExecZunftAufruhr:10"
+      "src": "amt_ExecUseEhrenamtLevel2:10"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "request_kind != 2",
       "doc": "The request is not an unrest request.",
-      "src": "gm_ExecZunftAufruhr:10"
+      "src": "amt_ExecUseEhrenamtLevel2:10"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "!building_found",
       "doc": "The target building no longer exists.",
-      "src": "gm_ExecZunftAufruhr:14"
+      "src": "amt_ExecUseEhrenamtLevel2:14"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "!foreign_owned",
       "doc": "A guild master cannot incite his own workers, and an ownerless building has nobody to harm.",
-      "src": "gm_ExecZunftAufruhr:17"
+      "src": "amt_ExecUseEhrenamtLevel2:17"
     },
     {
       "from": "validate",
@@ -150,7 +150,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "doc": "The actor pays the bribe. The relation loss per worker is ((random + 1) * skill 4 * 15 + 5) * 2.55.",
-      "src": "gm_ExecZunftAufruhr:22"
+      "src": "amt_ExecUseEhrenamtLevel2:22"
     },
     {
       "from": "pay",
@@ -171,7 +171,7 @@
       ],
       "returns": "1",
       "doc": "Every worker's relation to the owner drops and each gets an equal share of the bribe plus 0x20. A player owner gets text 0x1663 with a jump to the building, other players get 0x1662, the acting player sees 0x1661.",
-      "src": "gm_ExecZunftAufruhr:38"
+      "src": "amt_ExecUseEhrenamtLevel2:38"
     },
     {
       "from": "pay",
@@ -188,7 +188,7 @@
       ],
       "returns": "1",
       "doc": "The building has no workers. The bribe is spent without effect, but the action point cost, the used mark and the news still happen.",
-      "src": "gm_ExecZunftAufruhr:53"
+      "src": "amt_ExecUseEhrenamtLevel2:53"
     }
   ],
   "notes": [

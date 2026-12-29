@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-upgrade` | Click object "UPGRADE" | The player clicks the room object or contact point object "UPGRADE". sv_ClickedObjekt is nonzero and strcmpi("UPGRADE", sv_ClickedObjekt) returns 0. |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |
 

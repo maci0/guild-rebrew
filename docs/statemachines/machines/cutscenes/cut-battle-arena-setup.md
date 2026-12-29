@@ -84,9 +84,9 @@ stateDiagram-v2
 | 11 | Load voice sets | automatic | `type_two == type_target` | Prepare map | Both buildings have the same combat type, so the five banks loaded for the building at +0x10c are reused for the other side. | `shared_voices = 1` | `sb_LoadLocalizedSampleBank` | `0x004d23a7` |
 | 12 | Load voice sets | automatic |  | Prepare map | The sides differ, so a second voice set (DIEBE, RAEUBER or SOELDNER) is loaded. | `shared_voices = 0` | `sb_LoadLocalizedSampleBank` | `0x004d23ad` |
 | 13 | Prepare map | advance | `local_is_host && (flags & 1)` | Sync raided carts | This machine owns the cutscene and the fight is a cart raid. |  | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `cm_AreQueuedCommandsDone` `cm_StepCommandQueue` | `0x004d25a9` |
-| 14 | Prepare map | advance |  | Spawn fighters | No cart bookkeeping is needed. |  | `cut_SpawnCombatActor` `d3_SelectTextureSet` | `0x004d2608` |
-| 15 | Sync raided carts | advance |  | Spawn fighters | All queued commands are confirmed. |  | `cut_SpawnCombatActor` `d3_SelectTextureSet` | `0x004d2604` |
-| 16 | Spawn fighters | advance |  | Place carts and goods | The units standing in the arena scene are collected into ch_ContextCharacters. |  | `d3_EnumObjectsUniverseNoUserData` `d3_FindObject` `d3_SetObjectVisible` `gm_ShuffleBytes` `gm_ff_Objekt` `gm_FindRecordById` `gm_fn_Objekt` `d3r_World` `d3_LoadObjectGroup` `d3_SetObjectPosition` `d3_SetObjectTreeVisible` | `0x004d270b` |
+| 14 | Prepare map | advance |  | Spawn fighters | No cart bookkeeping is needed. |  | `cmb_CopyPlayer` `d3_SelectTextureSet` | `0x004d2608` |
+| 15 | Sync raided carts | advance |  | Spawn fighters | All queued commands are confirmed. |  | `cmb_CopyPlayer` `d3_SelectTextureSet` | `0x004d2604` |
+| 16 | Spawn fighters | advance |  | Place carts and goods | The units standing in the arena scene are collected into ch_ContextCharacters. |  | `d3_EnumObjectsUniverseNoUserData` `d3_FindObject` `d3_SetObjectVisible` `gm_ShuffleBytes` `gm_ff_Objekt` `gm_FindObjektById` `gm_fn_Objekt` `d3r_World` `d3_LoadObjectGroup` `d3_SetObjectPosition` `d3_SetObjectTreeVisible` | `0x004d270b` |
 | 17 | Place carts and goods | advance |  | Block border | Carts and crates are placed. |  | `d3sm_Update` | `0x004d297a` |
 | 18 | Block border | advance |  | Arena ready | The rim is blocked. |  | `gm_GetBuildingTechEffect` | `0x004d2a21` |
 
@@ -115,11 +115,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_SetupBattleArena` | native disassembly | EXACT | GOLDTL `0x004d1ff0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_Init` | native disassembly | EXACT | GOLDTL `0x004d1ff0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
-- Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. The table resets (0x4d2170 to 0x4d21f0: start and end addresses, counts 0x20, 0x400, 0x40, 0x80, 0x10e0, strides 0x14, 0x21c and 0x20), the float constants (1.1 at 0x664ef8 for the arena scale, 1.2 at 0x6629d8, 1.4f at 0x662998 for the damage factor) and the four index formulas of the border loop (0x4d2988 to 0x4d2a1a) were also compared and agree with cut_SetupBattleArena:99-130,219,253,369,358-367.
+- Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. The table resets (0x4d2170 to 0x4d21f0: start and end addresses, counts 0x20, 0x400, 0x40, 0x80, 0x10e0, strides 0x14, 0x21c and 0x20), the float constants (1.1 at 0x664ef8 for the arena scale, 1.2 at 0x6629d8, 1.4f at 0x662998 for the damage factor) and the four index formulas of the border loop (0x4d2988 to 0x4d2a1a) were also compared and agree with cmb_Init:99-130,219,253,369,358-367.
 - Cart entity types 0x134, 0x135 and 0x136 select the small, medium and large cart model.
 - The sample bank globals are named Attacker* for the building at +0x10c and Defender* for the building at +0x14.

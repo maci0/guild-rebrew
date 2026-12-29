@@ -72,7 +72,7 @@ int ecmd_Random(int* max_ptr)
 /* ADDRESS: GOLDDE 0x0040b5a0 */
 int ecmd_GetTime(void)
 {
-	return gm_GameTicks * tb_TimerDelay;
+	return gm_GameTicks * tb_Period;
 }
 
 /* ADDRESS: GOLDDETL 0x0040b2e0 */

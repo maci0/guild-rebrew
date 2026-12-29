@@ -70,7 +70,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 6, 3, building id) found a running type 6 action for this building."
+      "doc": "he_ff_Handlung(2, 0, 6, 3, building id) found a running type 6 action for this building."
     },
     {
       "name": "dismiss_yes",
@@ -197,7 +197,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
     }
   ],
@@ -240,7 +240,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to d3_EndCameraAndUiMode."
+      "doc": "The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -336,7 +336,7 @@
       ],
       "src": "0x005b844b",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_SetForm",
         "io_Text"
       ],
@@ -352,7 +352,7 @@
       ],
       "src": "0x005b850a",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_CheckEntityType",
         "cm_SendCopyEntityData",
         "d2_SetForm",
@@ -487,7 +487,7 @@
       "calls": [
         "d2_ClearRadioGroup",
         "sv_CloseBook",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The book closes after a right click."
     },

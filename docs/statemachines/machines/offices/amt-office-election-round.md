@@ -48,7 +48,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No election round is running. |  |
-| Scanning slots of the group |  | normal | The game looks for dismissals and vacant offices to decide in this group of city offices. amt_FindOfficeSlotsByKind(group, 6) returns copies of up to 6 slots. |  |
+| Scanning slots of the group |  | normal | The game looks for dismissals and vacant offices to decide in this group of city offices. amt_GetAmtGroupByClass(group, 6) returns copies of up to 6 slots. |  |
 | Group result |  | choice | Decides whether the group needs the council session, an AI vote, or nothing. |  |
 | AI resolution |  | normal | Only reached while result is still 0. | [AI resolution of one office group](amt-office-application-resolve.md) |
 | Next group |  | choice | Moves to the next lower office group or ends the round. |  |
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | amt_ProcessOfficeElections() | Called from main_RunGameLoop when the game is not a network client or the host flag is set, and from d2_SendTutorialTownMsgA0. |
+| `start` | amt_ProcessOfficeElections() | Called from main_PlayGame when the game is not a network client or the host flag is set, and from d2_SendTutorialTownMsgA0. |
 | `scan-slot` | Scan one slot of the group | The next office of the group is inspected for a motion or applicants. |
 | `end-group` | All slots of the group scanned | All offices of the group were inspected and the group is judged. |
 | `resolved` | amt_ResolveOfficeApplications() returned | The AI votes for the group are finished and their commands were executed. |
@@ -115,6 +115,6 @@ stateDiagram-v2
 
 - Groups are processed in the fixed order 6, 5, 4, 3, 2, 1. Once one group needs a session, AI no longer resolves lower groups in this call, even if they involve no human.
 - The applicant scan walks the character table from its type byte (+2), so the tested byte is +0x168 (applied office) and the blocking byte is +0x1b1. Byte +0x1b1 is the block counter of a jailed or kidnapped character, changed by cm_SendBlockCharacter and applied by cm_ExModifyStamina (cm_ExModifyStamina:1; set by cut_ExecuteProzessPunishment:72-90 and he_RunEntfuehren:182). A nonzero value excludes the character from voting and from the human test.
-- amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_RunOfficeSessions uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (amt_GetGroupVacancyFlags:1) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and ls_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.
+- amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_MainSitzung uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (amt_GetGroupVacancyFlags:1) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and ls_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.
 - amt_IsCandidateInOffice(group, slot) applies that motion test to a single slot.
 - amt_ProcessOfficeElections: GOLD 0x004e8160, GOLDDE 0x004e8160, GOLDTL 0x004e9ee0 and GOLDDETL 0x004d6330.

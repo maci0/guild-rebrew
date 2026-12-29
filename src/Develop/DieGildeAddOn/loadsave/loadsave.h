@@ -40,12 +40,12 @@ int ls_LoadCrimeRecords(void* f);
 int ls_LoadCuts(void* fp);
 int ls_LoadHistory(void* file);
 int ls_LoadProdSettings(void* fh);
-int ls_LoadMissionJobs(void* stream);
-int ls_LoadNetworkSaveHeader(void);
+int gs_fio_LoadMissions(void* stream);
+int main_LoadNetworkGame(void);
 int ls_LoadRenderSlots(void* file, int version);
 int ls_LoadRoutePoints(int n);
-void ls_LoadSavePreview(char* name);
-int ls_LoadCameraBookmarks(void* fh);
+void opt_LoadScreenshot(char* name);
+int htk_Load(void* fh);
 int ls_LoadTabAndWeatherState(void* x);
 int ls_LoadWeatherState(void* fh);
 void ls_PrepareSavedSceneRefs(void);
@@ -59,7 +59,7 @@ extern char str_ls_tmp[];
 
 #ifndef REBREW_SERVER
 extern char gm_InWorldHud;
-int ls_LoadAvatarStates(void* file);
+int av_fio_LoadAvatar(void* file);
 #endif
 
 #endif /* LOADSAVE_H */

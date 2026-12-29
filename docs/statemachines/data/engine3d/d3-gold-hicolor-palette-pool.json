@@ -5,32 +5,32 @@
   "parent": "d3-texture-bank-reload",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "GOLD only. Software mode 8-bit textures share 256-color palettes. Each pool entry (0x308 bytes in d3_HiColorTextureBank) holds a 0x8200-byte shade table, the RGB list and a free color count starting at 256. d3_AllocateTexturePalette puts a texture's colors into the first entry with room for the colors it does not already have, opens a new entry when none fits, and fails when the pool is full. d3_InitTextures sets the capacity; d3_ReleaseAllRenderTextures frees all entries.",
+  "summary": "GOLD only. Software mode 8-bit textures share 256-color palettes. Each pool entry (0x308 bytes in d3_HiColorTextureBank) holds a 0x8200-byte shade table, the RGB list and a free color count starting at 256. MakeHiColorTable puts a texture's colors into the first entry with room for the colors it does not already have, opens a new entry when none fits, and fails when the pool is full. ts_Init sets the capacity; ts_Done frees all entries.",
   "stateVar": "d3_HiColorTextureCount (0xfb91b0) against d3_HiColorTextureCapacity (0xfb9078)",
   "sources": [
     {
-      "function": "d3_AllocateTexturePalette",
+      "function": "MakeHiColorTable",
       "module": "GOLD",
       "va": "0x0045ff60",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_AddPaletteColor",
+      "function": "AddColor",
       "module": "GOLD",
       "va": "0x0045fe00",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d3_InitTextures",
+      "function": "ts_Init",
       "module": "GOLD",
       "va": "0x0045fa70",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_ReleaseAllRenderTextures",
+      "function": "ts_Done",
       "module": "GOLD",
       "va": "0x0045fcf0",
       "basis": "source"
@@ -51,7 +51,7 @@
       "type": "int",
       "init": 4,
       "min": 0,
-      "doc": "Palette entries the bank can hold, the hicol argument of d3_InitTextures."
+      "doc": "Palette entries the bank can hold, the hicol argument of ts_Init."
     },
     {
       "name": "fits_existing",
@@ -71,17 +71,17 @@
   "events": [
     {
       "id": "init",
-      "label": "d3_InitTextures(hicol)",
+      "label": "ts_Init(hicol)",
       "doc": "Texture storage is set up; the palette bank is allocated with capacity entries and the count reset."
     },
     {
       "id": "allocate",
-      "label": "d3_AllocateTexturePalette(colors, n, remap)",
-      "doc": "d3_AddRefTexture loads a software texture and needs palette indexes for its compacted colors."
+      "label": "MakeHiColorTable(colors, n, remap)",
+      "doc": "ts_IncRefCount loads a software texture and needs palette indexes for its compacted colors."
     },
     {
       "id": "release-all",
-      "label": "d3_ReleaseAllRenderTextures",
+      "label": "ts_Done",
       "doc": "All textures are released; each entry's shade table and then the bank are freed and the count reset."
     }
   ],
@@ -118,7 +118,7 @@
         "count = 0"
       ],
       "doc": "The bank is allocated with 0x308 bytes per entry and the count is cleared.",
-      "src": "GOLD.d3_InitTextures:10"
+      "src": "GOLD.ts_Init:10"
     },
     {
       "from": "partial",
@@ -128,7 +128,7 @@
         "count = 0"
       ],
       "doc": "Storage is set up again and the count is cleared.",
-      "src": "GOLD.d3_InitTextures:10"
+      "src": "GOLD.ts_Init:10"
     },
     {
       "from": "full",
@@ -138,7 +138,7 @@
         "count = 0"
       ],
       "doc": "Storage is set up again and the count is cleared.",
-      "src": "GOLD.d3_InitTextures:10"
+      "src": "GOLD.ts_Init:10"
     },
     {
       "from": "empty",
@@ -149,7 +149,7 @@
       ],
       "calls": [
         "m_alloc",
-        "d3_AddPaletteColor"
+        "AddColor"
       ],
       "doc": "The first texture opens entry 0 with a new shade table; with fewer than 256 colors black is added first.",
       "src": "0x0045ff60"
@@ -160,7 +160,7 @@
       "event": "allocate",
       "guard": "fits_existing",
       "calls": [
-        "d3_AddPaletteColor"
+        "AddColor"
       ],
       "doc": "The texture's missing colors are appended to the first entry with room; colors already present are reused.",
       "src": "0x0045ff60"
@@ -174,7 +174,7 @@
       ],
       "calls": [
         "m_alloc",
-        "d3_AddPaletteColor"
+        "AddColor"
       ],
       "doc": "No entry has room, so a new entry is opened for the texture.",
       "src": "0x0045ff60"
@@ -186,7 +186,7 @@
       "guard": "too_many",
       "returns": "0",
       "doc": "The pool is full and the early check fails, so the texture gets no palette.",
-      "src": "d3_AllocateTexturePalette:13"
+      "src": "MakeHiColorTable:13"
     },
     {
       "from": "full",
@@ -194,7 +194,7 @@
       "event": "allocate",
       "guard": "fits_existing",
       "calls": [
-        "d3_AddPaletteColor"
+        "AddColor"
       ],
       "doc": "The colors fit an existing entry and are added there.",
       "src": "0x0045ff60"
@@ -208,7 +208,7 @@
       ],
       "calls": [
         "m_alloc",
-        "d3_AddPaletteColor"
+        "AddColor"
       ],
       "doc": "The early check passed but no open entry has room: a new entry is opened at index capacity, one past the bank, and the count grows beyond the capacity.",
       "src": "0x0045ff60"
@@ -218,13 +218,13 @@
       "to": "full",
       "guard": "count == capacity",
       "doc": "The last entry of the bank was opened.",
-      "src": "d3_AllocateTexturePalette:41"
+      "src": "MakeHiColorTable:41"
     },
     {
       "from": "opened",
       "to": "partial",
       "doc": "Entries remain for later textures.",
-      "src": "d3_AllocateTexturePalette:41"
+      "src": "MakeHiColorTable:41"
     },
     {
       "from": "partial",
@@ -234,7 +234,7 @@
         "count = 0"
       ],
       "doc": "Each entry's shade table is freed, then the bank, and the count is reset.",
-      "src": "d3_ReleaseAllRenderTextures:15"
+      "src": "ts_Done:15"
     },
     {
       "from": "full",
@@ -244,13 +244,13 @@
         "count = 0"
       ],
       "doc": "Each entry's shade table is freed, then the bank, and the count is reset.",
-      "src": "d3_ReleaseAllRenderTextures:15"
+      "src": "ts_Done:15"
     }
   ],
   "notes": [
-    "The full check (d3_AllocateTexturePalette:13) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.",
+    "The full check (MakeHiColorTable:13) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.",
     "The search counts matches over every pair of texture color and entry color, so duplicate colors in the entry raise the match count.",
-    "d3_AddPaletteColor stores the packed color and 63 shade levels (lerp from black) for each new color and decrements the free count at entry+0x304.",
-    "d3_AllocateTexturePalette and d3_AddPaletteColor were read from native code (0x0045ff60, 0x0045fe00); both follow the C bodies."
+    "AddColor stores the packed color and 63 shade levels (lerp from black) for each new color and decrements the free count at entry+0x304.",
+    "MakeHiColorTable and AddColor were read from native code (0x0045ff60, 0x0045fe00); both follow the C bodies."
   ]
 }

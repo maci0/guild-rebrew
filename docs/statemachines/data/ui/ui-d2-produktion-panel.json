@@ -97,7 +97,7 @@
         "d2_CreateChildWindow",
         "d2_AddElementToWindow",
         "d2_AddWindowImage",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "First refresh with a running production: build the panel and add the progress overlay.",
       "src": "0x00594e84"
@@ -142,7 +142,7 @@
       ],
       "calls": [
         "d2_AddElementToWindow",
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "Production started: add the progress overlay 0x4fd and write the progress ratio.",
       "src": "0x00595165"
@@ -193,7 +193,7 @@
         "badge = 0x750 + (missing ? 2 : (low ? 1 : 0))"
       ],
       "calls": [
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "Production continues: update the progress ratio, the badge and the text.",
       "src": "0x005951c8"

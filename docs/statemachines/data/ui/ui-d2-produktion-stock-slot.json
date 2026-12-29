@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_ResetBuildingUiSlots",
+      "function": "lc_InitSlotInfo",
       "module": "GOLDTL",
       "va": "0x00594340",
       "basis": "source"
@@ -72,7 +72,7 @@
     },
     {
       "id": "reset",
-      "label": "d2_ResetBuildingUiSlots()",
+      "label": "lc_InitSlotInfo()",
       "doc": "Dialog setup."
     }
   ],
@@ -176,7 +176,7 @@
         "pending = 0"
       ],
       "doc": "Dialog setup clears all 16 slots and sets their element ids to -1.",
-      "src": "d2_ResetBuildingUiSlots:47"
+      "src": "lc_InitSlotInfo:47"
     }
   ],
   "notes": [

@@ -48,14 +48,14 @@ stateDiagram-v2
 | Choosing an option |  | normal | Text 0x41f5 ("You must procure %a to supervise the rehearsals for the play. Do you want to have the play >%s< performed in %D?") with the cost and the play title 0x41fb + idx. Slider visible, gauge hidden, buttons enabled. |  |
 | Action scheduled, not started |  | normal | Text 0x41f8 ("The rehearsals for the next play >%s< in %D have already begun..."). Gauge shows elapsed minutes over the time to the planned end plus 2 hours. Buttons disabled. |  |
 | Action running |  | normal | Text 0x41f9 ("There is a play being performed right now..."). Gauge visible, buttons disabled. |  |
-| Form destroyed |  | final | d2_DestroyForm and d3_EndCameraAndUiMode. |  |
+| Form destroyed |  | final | d2_DestroyForm and sv_ZoomOut. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form loaded, first refresh pending | refresh | `active && started` | Action running | On opening, the action is already under way, so the player only sees its progress. | `textId = 0x41f9` | `he_HasActiveAction0xa0` `gm_GetElapsedMinutes` `d2_SetElementValue` | `d2_ShowBlutracheDialog:95` |
-| 1 | Form loaded, first refresh pending | refresh | `active` | Action scheduled, not started | On opening, the action is booked but has not begun; the player sees the planned time. | `textId = 0x41f8` | `he_HasActiveAction0xa0` `gm_GetElapsedMinutes` `d2_SetElementValue` | `d2_ShowBlutracheDialog:92` |
+| 0 | Form loaded, first refresh pending | refresh | `active && started` | Action running | On opening, the action is already under way, so the player only sees its progress. | `textId = 0x41f9` | `he_HasActiveAction0xa0` `gm_time_DeltaTime` `d2_SetElementValue` | `d2_ShowBlutracheDialog:95` |
+| 1 | Form loaded, first refresh pending | refresh | `active` | Action scheduled, not started | On opening, the action is booked but has not begun; the player sees the planned time. | `textId = 0x41f8` | `he_HasActiveAction0xa0` `gm_time_DeltaTime` `d2_SetElementValue` | `d2_ShowBlutracheDialog:92` |
 | 2 | Form loaded, first refresh pending | refresh |  | Choosing an option | On opening, nothing is booked, so the player can pick an option with the slider. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` | `d2_GetControlValue` `io_Text` | `d2_ShowBlutracheDialog:99` |
 | 3 | Choosing an option | refresh | `active && started` | Action running | The booked action has begun since the last refresh. | `textId = 0x41f9` | `he_HasActiveAction0xa0` | `d2_ShowBlutracheDialog:95` |
 | 4 | Choosing an option | refresh | `active` | Action scheduled, not started | An action was booked since the last refresh, so the choice is locked. | `textId = 0x41f8` | `he_HasActiveAction0xa0` | `d2_ShowBlutracheDialog:92` |
@@ -63,9 +63,9 @@ stateDiagram-v2
 | 6 | Action scheduled, not started | refresh | `active && started` | Action running | The booked action has now begun. | `textId = 0x41f9` |  | `d2_ShowBlutracheDialog:95` |
 | 7 | Action scheduled, not started | refresh | `!active` | Choosing an option | The booked action is gone, so a new choice is possible. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` |  | `d2_ShowBlutracheDialog:99` |
 | 8 | Action running | refresh | `!active` | Choosing an option | The action has finished, so a new choice is possible. | `idx = slider`<br>`cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3`<br>`textId = 0x41f5` |  | `d2_ShowBlutracheDialog:99` |
-| 9 | Choosing an option | btn-ok | `blockerOk` | Form destroyed | The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index. | `sent = 1` | `sv_CompareSpielerAps` `gm_ModifyHealth` `cm_SendCopyEntityData` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:120` |
-| 10 | Choosing an option | btn-cancel |  | Form destroyed | The player cancels with the second button. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:135` |
-| 11 | any state | rmb |  | Form destroyed | The player right clicks to leave the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_ShowBlutracheDialog:114` |
+| 9 | Choosing an option | btn-ok | `blockerOk` | Form destroyed | The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index. | `sent = 1` | `sv_CompareSpielerAps` `gm_ModifyHealth` `cm_SendCopyEntityData` `d2_DestroyForm` `sv_ZoomOut` | `d2_ShowBlutracheDialog:120` |
+| 10 | Choosing an option | btn-cancel |  | Form destroyed | The player cancels with the second button. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_ShowBlutracheDialog:135` |
+| 11 | any state | rmb |  | Form destroyed | The player right clicks to leave the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_ShowBlutracheDialog:114` |
 
 ## Events
 

@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+      "doc": "he_OpenForm left a popup slot at +0x74."
     },
     {
       "name": "slot_alive",
@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, action+0x52) > 0."
+      "doc": "gm_VergleicheDatum(gm_GameTime, action+0x52) > 0."
     },
     {
       "name": "result",
@@ -113,7 +113,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The grave lease offer was accepted, declined, lapsed or was dropped. he_FreeAction released the record.",
+      "doc": "The grave lease offer was accepted, declined, lapsed or was dropped. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -124,8 +124,8 @@
       "event": "tick",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_OpenForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player cannot be asked about the grave lease, so the offer is dropped and the lease is neither renewed nor ended here. No popup slot is available.",
       "src": "he_RunMeisterpruefung:47"
@@ -136,11 +136,11 @@
       "event": "tick",
       "guard": "popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "io_Text",
-        "d3snd_QueueSound"
+        "snd_SpeechQueued"
       ],
       "doc": "Popup filled with text 0x411c and f_b8, sound _NACHRICHTEN_FRIEDHOF_07.",
       "src": "he_RunMeisterpruefung:55"
@@ -155,8 +155,8 @@
       ],
       "calls": [
         "he_RemoveAction0x92Favor",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterpruefung:16",
       "doc": "The player did not answer in time. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot and the graveyard owner is told."
@@ -187,8 +187,8 @@
       ],
       "calls": [
         "he_ApplyAction0x92Favor",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterpruefung:29",
       "doc": "The player renews the lease: he_ApplyAction0x92Favor extends the time of the grave plot, and the graveyard owner, if he is another human player, is told his share of the payment."
@@ -203,8 +203,8 @@
       ],
       "calls": [
         "he_RemoveAction0x92Favor",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterpruefung:38",
       "doc": "The player does not renew. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot."
@@ -221,8 +221,8 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The grave lease offer was called off, so it has no effect. The popup is closed if one exists and the record is freed.",
       "src": "he_RunMeisterpruefung:6"

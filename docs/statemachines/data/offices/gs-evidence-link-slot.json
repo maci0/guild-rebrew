@@ -176,7 +176,7 @@
       "to": "free",
       "event": "crime-removed",
       "calls": [
-        "he_NotifyStraftatExpired"
+        "msg_BeweisKilled"
       ],
       "doc": "The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced.",
       "src": "gs_RemoveStraftat:40"

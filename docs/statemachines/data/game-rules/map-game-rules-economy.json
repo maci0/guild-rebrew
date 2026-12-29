@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateMarketStockSlots",
+      "function": "gm_ObjectsAvailable",
       "module": "GOLDTL",
       "va": "0x005017a0",
       "basis": "native"

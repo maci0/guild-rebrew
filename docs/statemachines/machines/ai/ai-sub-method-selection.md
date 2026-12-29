@@ -98,4 +98,4 @@ stateDiagram-v2
 
 - If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod:48); the model treats them as inputs.
 - Addresses: GOLD 0x00495a40, GOLDDE 0x00495a50, GOLDTL 0x00495400 and GOLDDETL 0x00483ec0.
-- The file also contains ai_StartBeatUp and ai_StartAnschwaerzen, which belong to part 2 machines.
+- The file also contains am_PssblVerpruegeln and am_PssblAnschwaerzen, which belong to part 2 machines.

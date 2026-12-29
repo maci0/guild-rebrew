@@ -30,7 +30,7 @@
     "machine": "cut-start-scene-cutscene"
   },
   {
-    "functions": ["cut_UpdateActiveBombs"],
+    "functions": ["cmb_UpdateBombs"],
     "verdict": "machine",
     "machine": "cut-active-bombs"
   },
@@ -50,12 +50,12 @@
     "machine": "d3-binary-chunk-dispatch"
   },
   {
-    "functions": ["d3_ApplyBuildingTextureSet"],
+    "functions": ["init_SelectUpgradeSet"],
     "verdict": "stateless",
     "reason": "Selects the texture sets for all levels of a building prototype on one object; a loop over levels with name prefix filters, no retained state."
   },
   {
-    "functions": ["d3_ApplyGraphicsOptions"],
+    "functions": ["opt_SetGfxOptions"],
     "verdict": "machine",
     "machine": "d3-graphics-options-apply"
   },
@@ -75,7 +75,7 @@
     "machine": "d3-selection-box"
   },
   {
-    "functions": ["d3_BindEntitySceneObject"],
+    "functions": ["init_RegisterObject"],
     "verdict": "machine",
     "machine": "d3-bind-entity-scene-object"
   },
@@ -180,7 +180,7 @@
     "machine": "d3-scene-context"
   },
   {
-    "functions": ["d3_EndCameraAndUiMode"],
+    "functions": ["sv_ZoomOut"],
     "verdict": "machine",
     "machine": "d3-camera-control"
   },
@@ -354,7 +354,7 @@
     "machine": "d3-camera-control"
   },
   {
-    "functions": ["d3_AnimateCameraToStoredTransform"],
+    "functions": ["sv_SetStandardCamera"],
     "verdict": "part-of",
     "machine": "d3-camera-control"
   },
@@ -369,7 +369,7 @@
     "machine": "d3-selection-box"
   },
   {
-    "functions": ["d3_DrawDragSelectionBox", "d3_UpdateControllableBoxHighlights", "d3_UpdateSelectionBoxHighlights"],
+    "functions": ["sv_DrawSelFrame", "d3_UpdateControllableBoxHighlights", "d3_UpdateSelectionBoxHighlights"],
     "verdict": "part-of",
     "machine": "d3-selection-box"
   },

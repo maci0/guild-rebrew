@@ -2,7 +2,7 @@
 
 Generated from [`data/loadsave/ls-net-sync-flags.json`](../../data/loadsave/ls-net-sync-flags.json). Do not edit.
 
-[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_StartNetworkGame: client start of a new network game](ls-start-network-game.md)
+[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [init_NetworkGame: client start of a new network game](ls-start-network-game.md)
 
 A client bit set the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client was first in the server's list at the last round end.
 
@@ -53,15 +53,15 @@ stateDiagram-v2
 | 4 | Go received | server-flags |  | Go received | Further flag commands only add bits. | `flags \|= payload` |  | `cm_OrCommandFlags:3` |
 | 5 | Go received | round-end | `leader` | Go received | This client is first in the server's list for the new round and gets bit 8. | `flags = (flags & 0xffffffef) \| 8` |  | `0x004c95dc` |
 | 6 | Go received | round-end |  | Go received | Another client is first. This client gets bit 0x10 instead of bit 8. | `flags = (flags & 0xfffffff7) \| 0x10` |  | `0x004c95f3` |
-| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame:16` |
-| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame:16` |
-| 9 | Cleared | reset |  | Cleared | The flags are already clear. | `flags = 0` |  | `ls_LoadNetworkGame:11` |
+| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `init_NetworkGame:16` |
+| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `init_NetworkGame:16` |
+| 9 | Cleared | reset |  | Cleared | The flags are already clear. | `flags = 0` |  | `init_LoadNetworkGame:11` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | Network start begins | ls_StartNetworkGame or ls_LoadNetworkGame writes 0. |
+| `reset` | Network start begins | init_NetworkGame or init_LoadNetworkGame writes 0. |
 | `server-flags` | Server flag command | cm_OrCommandFlags ORs the payload byte into the flags. |
 | `round-end` | Round end message | System message 2 from the server. |
 
@@ -78,12 +78,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_OrCommandFlags` | C source | EXACT | GOLDTL `0x004c7600` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `ls_StartNetworkGame` | C source | EXACT | GOLD `0x00510e80` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `ls_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_NetworkGame` | C source | EXACT | GOLD `0x00510e80` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `cm_ExSysMessage` | native disassembly | EXACT | GOLDTL `0x004c9550` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call gm_AdvanceRoundCounters(2), gm_RunRoundUpdate:103-159), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PostSimPersonal, he_RestartMarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
+- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in main_RundenEnde (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call sim_BillTaxes(2), main_RundenEnde:103-159), office elections and the office session cutscene in main_PlayGame (0x005445b9), the day start actions he_PersonalSupervisor, he_MarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
 - The server's type 4 command reaches cm_OrCommandFlags: cm_ExecCommand dispatches through the table at GOLDTL 0x68a9e0 indexed by the command type byte (0x004c4d01 to 0x004c4d04), and entry 4 (0x68a9f0) holds 0x004c7600, cm_OrCommandFlags.
 - The round end message is sent by the server at hour 23 (ServerMainThread:478). See server-game-loop-tick.

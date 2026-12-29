@@ -52,17 +52,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fight in progress | space | `single` | Fight paused | The player stops the fight to think. Network games cannot be paused. |  | `ch_PauseCharacter` | `cut_RunTacticalCombat:25` |
-| 1 | Fight paused | space | `single` | Fight in progress | The fight goes on. |  | `ch_PauseCharacter` | `cut_RunTacticalCombat:26` |
-| 2 | Fight paused | frame | `gave_up \|\| resolved` | Battle over | The fight was settled while it was paused. |  | `d2_ShowStatusBanner` `d2_DestroyCombatHud` | `cut_RunTacticalCombat:44` |
-| 3 | Fight paused | frame |  | Fight paused | The pause message stays on screen. |  | `d2_ShowStatusBanner` | `cut_RunTacticalCombat:39` |
-| 4 | Fight in progress | frame | `gave_up \|\| resolved` | Battle over | One side has lost, so the battle screen closes. |  | `d2_DestroyCombatHud` | `cut_RunTacticalCombat:44` |
-| 5 | Fight in progress | frame | `orders_due` | Computer parties decide | The computer-led parties reconsider their tactics. |  | `d2_UpdateCombatFrame` `gm_LookupEntityRecordById` `cut_AssignCombatTeamOrders` | `cut_RunTacticalCombat:48` |
-| 6 | Fight in progress | frame |  | Looking for a winner | A normal moment of the fight passes. |  | `d2_UpdateCombatFrame` | `cut_RunTacticalCombat:60` |
-| 7 | Computer parties decide | automatic |  | Looking for a winner | The new orders are given and the fight goes on. | `orders_due = 0` |  | `cut_RunTacticalCombat:58` |
-| 8 | Looking for a winner | automatic | `is_host && gave_up` | Battle over | The host just found a winner. |  | `cut_ResolveCombatWinner` | `cut_RunTacticalCombat:68` |
-| 9 | Looking for a winner | automatic | `is_host` | Fight in progress | Nobody is beaten yet. The host moves all fighters. |  | `cut_ResolveCombatWinner` `gm_UpdateTaskProgress` | `cut_RunTacticalCombat:64` |
-| 10 | Looking for a winner | automatic |  | Fight in progress | Other machines only show what the host reports. |  |  | `cut_RunTacticalCombat:60` |
+| 0 | Fight in progress | space | `single` | Fight paused | The player stops the fight to think. Network games cannot be paused. |  | `ch_PauseCharacter` | `cmb_CombatLoop:25` |
+| 1 | Fight paused | space | `single` | Fight in progress | The fight goes on. |  | `ch_PauseCharacter` | `cmb_CombatLoop:26` |
+| 2 | Fight paused | frame | `gave_up \|\| resolved` | Battle over | The fight was settled while it was paused. |  | `d2_ShowStatusBanner` `d2_DestroyCombatHud` | `cmb_CombatLoop:44` |
+| 3 | Fight paused | frame |  | Fight paused | The pause message stays on screen. |  | `d2_ShowStatusBanner` | `cmb_CombatLoop:39` |
+| 4 | Fight in progress | frame | `gave_up \|\| resolved` | Battle over | One side has lost, so the battle screen closes. |  | `d2_DestroyCombatHud` | `cmb_CombatLoop:44` |
+| 5 | Fight in progress | frame | `orders_due` | Computer parties decide | The computer-led parties reconsider their tactics. |  | `d2_UpdateCombatFrame` `gm_LookupEntityRecordById` `cut_AssignCombatTeamOrders` | `cmb_CombatLoop:48` |
+| 6 | Fight in progress | frame |  | Looking for a winner | A normal moment of the fight passes. |  | `d2_UpdateCombatFrame` | `cmb_CombatLoop:60` |
+| 7 | Computer parties decide | automatic |  | Looking for a winner | The new orders are given and the fight goes on. | `orders_due = 0` |  | `cmb_CombatLoop:58` |
+| 8 | Looking for a winner | automatic | `is_host && gave_up` | Battle over | The host just found a winner. |  | `cut_ResolveCombatWinner` | `cmb_CombatLoop:68` |
+| 9 | Looking for a winner | automatic | `is_host` | Fight in progress | Nobody is beaten yet. The host moves all fighters. |  | `cut_ResolveCombatWinner` `cmb_ExecuteCommandsMaster` | `cmb_CombatLoop:64` |
+| 10 | Looking for a winner | automatic |  | Fight in progress | Other machines only show what the host reports. |  |  | `cmb_CombatLoop:60` |
 
 ## Events
 
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunTacticalCombat` | C source | EXACT | GOLDTL `0x004d9f20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_CombatLoop` | C source | EXACT | GOLDTL `0x004d9f20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `cut_SkipCombatCutscene` | C source | EXACT | GOLDTL `0x004da170` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
@@ -103,5 +103,5 @@ stateDiagram-v2
 ## Notes
 
 - The movement and attack steps of a single fighter are described in combat-unit-task, the frame update in ui-d2-combat-turn-frame.
-- Before the loop the function rolls gm_RandomMod(100) to start ambient track Kampfathmo_1 (roll < 50) or Kampfathmo_2, refreshes the context characters, builds the combat HUD and clears the pause flag (cut_RunTacticalCombat:9-20). A set cut_CombatResolved ends the loop at the top of a frame before the pause key and the picture are handled (cut_RunTacticalCombat:22).
-- Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (cut_InitCutsceneRegistry), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene:3).
+- Before the loop the function rolls gm_RandomMod(100) to start ambient track Kampfathmo_1 (roll < 50) or Kampfathmo_2, refreshes the context characters, builds the combat HUD and clears the pause flag (cmb_CombatLoop:9-20). A set cut_CombatResolved ends the loop at the top of a frame before the pause key and the picture are handled (cmb_CombatLoop:22).
+- Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (cut_Open), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene:3).

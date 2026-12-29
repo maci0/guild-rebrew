@@ -1,14 +1,14 @@
 {
   "id": "app-frame-loop",
-  "title": "Frame loop body (main_RunFrameLoop)",
+  "title": "Frame loop body (MASTER)",
   "level": 2,
   "parent": "app-overview",
   "subsystem": "app",
   "kind": "sequence",
-  "summary": "One call of main_RunFrameLoop(handler, flags) is one frame of the client. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word. The phases always run in the same order; the flag bits and the modal overlay counter decide which ones do work. The return value tells the caller whether its loop may continue.",
+  "summary": "One call of MASTER(handler, flags) is one frame of the client. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word. The phases always run in the same order; the flag bits and the modal overlay counter decide which ones do work. The return value tells the caller whether its loop may continue.",
   "sources": [
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source",
@@ -118,7 +118,7 @@
     {
       "id": "simulate",
       "label": "Queued actions and commands",
-      "doc": "Bit 0x1 and no exit: he_RunQueuedActions, offline game time request, cut_UpdateCutscenes. Bit 0x20000: flush, poll and execute the command queue when gm_GameTicks passed cm_NextLocalTickDeadline, next deadline 7 ticks later."
+      "doc": "Bit 0x1 and no exit: he_UpdateRealTime, offline game time request, cut_UpdateCutscenes. Bit 0x20000: flush, poll and execute the command queue when gm_GameTicks passed cm_NextLocalTickDeadline, next deadline 7 ticks later."
     },
     {
       "id": "overlay-count",
@@ -139,7 +139,7 @@
     {
       "id": "picking",
       "label": "Hover and click picking",
-      "doc": "The game finds out what is under the cursor in the 3D scene and what the player clicked. Calls sv_UpdateSceneHover (not in alternate selection mode, bit 0x8000), then sv_HandleObjects (bit 0x10) and sv_UpdateObjectSelection (bit 0x20). The last two, and the tooltip and hover reset done without bit 0x10, are skipped while the player drags with the right button, that is while the right-drag latch (symbol io_MiddleButtonHeld) is set.",
+      "doc": "The game finds out what is under the cursor in the 3D scene and what the player clicked. Calls sv_HandleCursorAnis (not in alternate selection mode, bit 0x8000), then sv_HandleObjects (bit 0x10) and sv_UpdateObjectSelection (bit 0x20). The last two, and the tooltip and hover reset done without bit 0x10, are skipped while the player drags with the right button, that is while the right-drag latch (symbol io_MiddleButtonHeld) is set.",
       "machine": "app-sv-scene-hover"
     },
     {
@@ -196,10 +196,10 @@
         "cut_FindCutsceneById",
         "d2_ShowStatusBanner",
         "d2_ProcessMouseInput",
-        "d2_UpdateBuildingCameraAndUi"
+        "sv_GameInterface"
       ],
       "doc": "Windows messages and the oldest queued mouse snapshot are taken in, so the frame works on fresh input.",
-      "src": "main_RunFrameLoop:19"
+      "src": "MASTER:19"
     },
     {
       "from": "handlers",
@@ -209,7 +209,7 @@
         "result = handler_ok"
       ],
       "doc": "The handler stack decided whether the calling loop may continue.",
-      "src": "main_RunFrameLoop:64"
+      "src": "MASTER:64"
     },
     {
       "from": "simulate",
@@ -217,7 +217,7 @@
       "event": "step",
       "calls": [
         "d2_UpdateActionPopupFocus",
-        "he_RunQueuedActions",
+        "he_UpdateRealTime",
         "cm_RequestUpdateGameTime",
         "cut_UpdateCutscenes",
         "cm_FlushCommandQueue",
@@ -225,7 +225,7 @@
         "cm_ExecCommand"
       ],
       "doc": "Game logic that must run every frame has run: queued character actions, cutscenes and network commands.",
-      "src": "main_RunFrameLoop:99"
+      "src": "MASTER:99"
     },
     {
       "from": "overlay-count",
@@ -239,7 +239,7 @@
         "evt_ExecuteScripts"
       ],
       "doc": "The draw permission for this frame is fixed.",
-      "src": "main_RunFrameLoop:124"
+      "src": "MASTER:124"
     },
     {
       "from": "scene",
@@ -249,13 +249,13 @@
         "scene_drawn = modal == 0 && (flags & 0x40) != 0"
       ],
       "calls": [
-        "d3_UpdateDaylightPhase",
+        "sv_SetLightByTime",
         "d3q_MarkHidden",
         "d3t_Update",
         "d3_Update"
       ],
       "doc": "The town or interior was rendered, unless drawing is blocked.",
-      "src": "main_RunFrameLoop:130"
+      "src": "MASTER:130"
     },
     {
       "from": "world",
@@ -263,7 +263,7 @@
       "event": "step",
       "calls": [
         "ch_CollectContextCharacters",
-        "d3_UpdateBuildingSceneScripts",
+        "sv_HandleScripts",
         "d2_UpdateBuildingWorkerSlots",
         "ch_RestorePosition",
         "ch_Update",
@@ -271,10 +271,10 @@
         "gm_UpdateWeatherWave",
         "d3_UpdateCannonProjectiles",
         "d3_UpdateWeatherAndSkyBlend",
-        "gm_UpdateAmbientAudio",
-        "d3snd_UpdateVoiceQueue",
-        "msx_StopOutdoorTrackOnSeason",
-        "d3snd_UpdateRainSoundTier",
+        "snd_UpdateAmbientSfx",
+        "snd_QueueManager",
+        "snd_UpdateMsx",
+        "snd_UpdateWeatherSfx",
         "d3_UpdateLightningAndThunder",
         "d3t_DrawRain",
         "d3_UpdateSelectionBoxCharacters",
@@ -285,7 +285,7 @@
         "sb_SampleWatcher"
       ],
       "doc": "Characters moved, weather and sound were updated.",
-      "src": "main_RunFrameLoop:149"
+      "src": "MASTER:149"
     },
     {
       "from": "picking",
@@ -295,16 +295,16 @@
         "picked = !close_req && (flags & 0x100000) == 0"
       ],
       "calls": [
-        "sv_UpdateSceneHover",
+        "sv_HandleCursorAnis",
         "d2_SetMouseTooltip",
         "d2_SetOverlayAnimation",
         "sv_HandleObjects",
         "sv_UpdateObjectSelection",
-        "d2_UpdateHoverTooltip",
-        "d2_UpdateSceneTooltip"
+        "sv_HandleCitizenComments",
+        "hlp_Check"
       ],
       "doc": "The object under the mouse was determined and clicks on the scene were handled.",
-      "src": "main_RunFrameLoop:234"
+      "src": "MASTER:234"
     },
     {
       "from": "draw",
@@ -317,7 +317,7 @@
         "d2_RenderHoverTooltips",
         "d2_DrawBuildingUpgradeLabels",
         "d2_DrawBuildingItemLabels",
-        "d2_DrawCameraPanArrows",
+        "cmb_ShowPannings",
         "d2_DrawCameraScrollArrows",
         "d2_DrawMouseTooltip",
         "d2_DrawStatusBannerText",
@@ -327,7 +327,7 @@
         "d2_SweepFadeOverlays"
       ],
       "doc": "With a positive modal count or without bit 0x80 nothing is drawn; d2_SweepFadeOverlays runs instead when inside a building.",
-      "src": "main_RunFrameLoop:325"
+      "src": "MASTER:325"
     },
     {
       "from": "mouse",
@@ -338,7 +338,7 @@
         "d2_UpdateViewportCenter"
       ],
       "doc": "New mouse movement and button events were read from DirectInput for the next frame.",
-      "src": "main_RunFrameLoop:377"
+      "src": "MASTER:377"
     },
     {
       "from": "present",
@@ -351,7 +351,7 @@
         "d3_PresentFrame"
       ],
       "doc": "The frame is complete and is shown to the player.",
-      "src": "main_RunFrameLoop:384"
+      "src": "MASTER:384"
     },
     {
       "from": "present",
@@ -360,7 +360,7 @@
         "presented = 0"
       ],
       "doc": "Drawing was blocked or not requested, so the screen keeps its old picture.",
-      "src": "main_RunFrameLoop:383"
+      "src": "MASTER:383"
     },
     {
       "from": "hotkeys",
@@ -370,16 +370,16 @@
         "hotkeys_ran = (flags & 0x2000) != 0 && (flags & 0x100000) == 0"
       ],
       "calls": [
-        "d2_RunPauseOptionsMenu",
+        "opt_InGameOptions",
         "d2_UpdateQuickChatOverlay",
         "d2_RunChatConsole",
         "main_RunAdvanceGameDialog",
         "d2_PauseGameLoop",
-        "main_HandleHotkeyAction",
-        "main_ProcessGameHotkeys"
+        "htk_HandleSpecial",
+        "htk_Handle"
       ],
       "doc": "Keyboard shortcuts and HUD button clicks were handled.",
-      "src": "main_RunFrameLoop:387"
+      "src": "MASTER:387"
     },
     {
       "from": "round-end",
@@ -389,10 +389,10 @@
         "tb_PauseFunction",
         "sv_MessageBoxMaster",
         "main_ExitToFrameHandler",
-        "d2_ShowMissionDoneDialog"
+        "mis_MissionComplete"
       ],
       "doc": "The frame counter went up and the checks for round end and mission end ran.",
-      "src": "main_RunFrameLoop:502"
+      "src": "MASTER:502"
     },
     {
       "from": "saves",
@@ -402,16 +402,16 @@
         "modal = modal > 0 ? modal - 1 : 0"
       ],
       "calls": [
-        "ls_SaveNetworkGame",
+        "opt_MakeNetworkSave",
         "cm_SaveGameAndWait"
       ],
       "doc": "Pending saves were written and the caller learns whether its loop goes on.",
-      "src": "main_RunFrameLoop:533"
+      "src": "MASTER:533"
     }
   ],
   "notes": [
-    "Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.",
-    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:438); the simulator output shows the flag part only.",
-    "The mission overlay check at main_RunFrameLoop:525 runs d2_ShowMissionDoneDialog(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
+    "Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. MASTER holds one body with small REBREW_GOLD branches.",
+    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (MASTER:438); the simulator output shows the flag part only.",
+    "The mission overlay check at MASTER:525 runs mis_MissionComplete(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
   ]
 }

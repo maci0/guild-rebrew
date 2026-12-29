@@ -42,8 +42,8 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
-| Slot list loop |  | normal | The player can pick a slot from the list to save into. Frame mask is the saved main_LoopFlags. Header text 0x1c58, scrollbar on window 1, rows filled by d2_PopulateSaveSlotList. |  |
-| Editing slot name |  | normal | The player types the name of the save in the chosen row. The slot row is hidden and d2_EditSlotTextInput runs in its place. |  |
+| Slot list loop |  | normal | The player can pick a slot from the list to save into. Frame mask is the saved main_LoopFlags. Header text 0x1c58, scrollbar on window 1, rows filled by opt_CreateSlotList. |  |
+| Editing slot name |  | normal | The player types the name of the save in the chosen row. The slot row is hidden and opt_EnterSaveGameName runs in its place. |  |
 | Overwrite question |  | normal | The chosen slot already holds a save, so the game asks whether to replace it. Message box with text txt_TextEntries[0x1ccb] and flags 0x101. |  |
 | Closed |  | final | The save screen is gone (d2_DestroyForm). The function always returns 0, whether or not a save was written. |  |
 
@@ -51,29 +51,29 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Slot list loop | The save screen is built: title, scrollable slot list and the existing saves. The first two rows are greyed out, so the player cannot save into them (reason not visible here). | `close_requested = 0`<br>`saved_slot = -1` | `d2_LoadForm` `d2_PositionFormWindows` `d2_CenterForm` `d2_SetForm` `d2_InitWindowBounds` `io_Text` `d2_PopulateSaveSlotList` `d2_SetElementEnabled` | `d2_RunSaveGameDialog:19` |
-| 1 | Slot list loop | right-click |  | Slot list loop | The player dismisses the dialog with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `d2_RunSaveGameDialog:44` |
-| 2 | Slot list loop | click-slot | `!list_busy` | Editing slot name | The player clicks a free or used slot row. The row text is replaced by an input field for the save name. Clicks are ignored while the list is being scrolled. |  | `vfs_TFindFileAndDir` `d2_SetSlotVisibility` `d2_EditSlotTextInput` | `d2_RunSaveGameDialog:91` |
-| 3 | Editing slot name | name-cancelled |  | Slot list loop | The player aborts typing; the row is shown again with its old text, nothing is saved and the slot scan stops. |  | `d2_SetSlotVisibility` | `d2_RunSaveGameDialog:116` |
-| 4 | Editing slot name | name-entered | `file_exists` | Overwrite question | A save file for this slot already exists, so the player must confirm before it is replaced. |  | `d2_ConfirmTextIdMessageBox` | `d2_RunSaveGameDialog:119` |
-| 5 | Editing slot name | name-entered |  | Slot list loop | The slot was empty: a wait box appears, the game is written to the slot with the typed name, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `sv_AlertBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `d2_RunSaveGameDialog:120` |
-| 6 | Overwrite question | overwrite-yes |  | Slot list loop | The player accepted the overwrite: a wait box appears, the old save is replaced, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `sv_AlertBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `d2_RunSaveGameDialog:120` |
-| 7 | Overwrite question | overwrite-no |  | Slot list loop | The player kept the old save. The row is shown again and the list stays open. |  | `d2_SetSlotVisibility` | `d2_RunSaveGameDialog:128` |
-| 8 | Slot list loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSaveGameDialog:133` |
-| 9 | Slot list loop | frame |  | Slot list loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSaveGameDialog:43` |
+| 0 | Not running | enter |  | Slot list loop | The save screen is built: title, scrollable slot list and the existing saves. The first two rows are greyed out, so the player cannot save into them (reason not visible here). | `close_requested = 0`<br>`saved_slot = -1` | `d2_LoadForm` `d2_PositionFormWindows` `d2_CenterForm` `d2_SetForm` `d2_InitWindowBounds` `io_Text` `opt_CreateSlotList` `d2_SetElementEnabled` | `opt_SaveGame:19` |
+| 1 | Slot list loop | right-click |  | Slot list loop | The player dismisses the dialog with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `opt_SaveGame:44` |
+| 2 | Slot list loop | click-slot | `!list_busy` | Editing slot name | The player clicks a free or used slot row. The row text is replaced by an input field for the save name. Clicks are ignored while the list is being scrolled. |  | `vfs_TFindFileAndDir` `d2_SetSlotVisibility` `opt_EnterSaveGameName` | `opt_SaveGame:91` |
+| 3 | Editing slot name | name-cancelled |  | Slot list loop | The player aborts typing; the row is shown again with its old text, nothing is saved and the slot scan stops. |  | `d2_SetSlotVisibility` | `opt_SaveGame:116` |
+| 4 | Editing slot name | name-entered | `file_exists` | Overwrite question | A save file for this slot already exists, so the player must confirm before it is replaced. |  | `opt_MessageBox` | `opt_SaveGame:119` |
+| 5 | Editing slot name | name-entered |  | Slot list loop | The slot was empty: a wait box appears, the game is written to the slot with the typed name, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `sv_AlertBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `opt_SaveGame:120` |
+| 6 | Overwrite question | overwrite-yes |  | Slot list loop | The player accepted the overwrite: a wait box appears, the old save is replaced, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `sv_AlertBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `opt_SaveGame:120` |
+| 7 | Overwrite question | overwrite-no |  | Slot list loop | The player kept the old save. The row is shown again and the list stays open. |  | `d2_SetSlotVisibility` | `opt_SaveGame:128` |
+| 8 | Slot list loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `opt_SaveGame:133` |
+| 9 | Slot list loop | frame |  | Slot list loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `opt_SaveGame:43` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunSaveGameDialog(src) | The game opens the save game screen and passes the screenshot preview that will be stored with the save. |
+| `enter` | opt_SaveGame(src) | The game opens the save game screen and passes the screenshot preview that will be stored with the save. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
 | `click-slot` | Left button pressed on a slot row | d2_CurrentElementId or d2_HoveredWindow, or the parent of the hovered window, belongs to slots[i]. |
-| `name-entered` | d2_EditSlotTextInput returns nonzero | The player finished typing the save name and confirmed it. |
-| `name-cancelled` | d2_EditSlotTextInput returns 0 | The player aborted the name entry. |
-| `overwrite-yes` | d2_ConfirmTextIdMessageBox returns nonzero | The player agrees to overwrite the existing save in this slot. |
-| `overwrite-no` | d2_ConfirmTextIdMessageBox returns 0 | The player declines to overwrite the existing save. |
-| `frame` | main_RunFrameLoop returns | Returns 0 once d2_DialogCloseRequested is set. |
+| `name-entered` | opt_EnterSaveGameName returns nonzero | The player finished typing the save name and confirmed it. |
+| `name-cancelled` | opt_EnterSaveGameName returns 0 | The player aborted the name entry. |
+| `overwrite-yes` | opt_MessageBox returns nonzero | The player agrees to overwrite the existing save in this slot. |
+| `overwrite-no` | opt_MessageBox returns 0 | The player declines to overwrite the existing save. |
+| `frame` | MASTER returns | Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSaveGameDialog` | C source | EXACT | GOLDTL `0x005e0c50` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_SaveGame` | C source | EXACT | GOLDTL `0x005e0c50` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

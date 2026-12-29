@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartGebaeudeReparieren",
+      "function": "he_AllocGebRenovieren",
       "module": "GOLDTL",
       "va": "0x00563850",
       "basis": "source"
@@ -64,14 +64,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Total points passed to gm_AdjustGebaeudeCondition."
+      "doc": "Total points passed to gm_ChangeGebaeudeZustand."
     },
     {
       "name": "repair_bit",
       "role": "output",
       "type": "bool",
       "init": 1,
-      "doc": "Mask 4 of building attribute 0x5a. Set by he_StartGebaeudeReparieren, cleared when the action ends."
+      "doc": "Mask 4 of building attribute 0x5a. Set by he_AllocGebRenovieren, cleared when the action ends."
     },
     {
       "name": "message_id",
@@ -104,7 +104,7 @@
       "id": "s0",
       "label": "0 Repairing",
       "value": "0",
-      "doc": "The building is under repair and gains condition bit by bit. he_StartGebaeudeReparieren set the repair bit, times +0x44, +0x52 and +0x60 to now and the next call to 10 minutes later."
+      "doc": "The building is under repair and gains condition bit by bit. he_AllocGebRenovieren set the repair bit, times +0x44, +0x52 and +0x60 to now and the next call to 10 minutes later."
     },
     {
       "id": "ending",
@@ -115,7 +115,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The repair work has ended. he_FreeAction released the record.",
+      "doc": "The repair work has ended. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -127,7 +127,7 @@
       "guard": "!building_found",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Building is gone: free at once. The repair bit is not cleared on this path.",
       "src": "he_RunGebRenovieren:19"
@@ -142,8 +142,8 @@
         "repaired += step"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
-        "gm_AdjustGebaeudeCondition",
+        "gm_time_DeltaTime",
+        "gm_ChangeGebaeudeZustand",
         "gm_AddTime"
       ],
       "doc": "Apply the points, store now in +0x60 and schedule the next call 10 minutes later.",
@@ -160,7 +160,7 @@
         "message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0"
       ],
       "calls": [
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "gm_FindBuildingOwner",
         "io_sprintf",
         "he_MessageBoxQuickjump"
@@ -178,7 +178,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free.",
       "src": "he_RunGebRenovieren:62"
@@ -193,8 +193,8 @@
   ],
   "notes": [
     "action_state values below -2 or above 0 make the function return without doing anything (he_RunGebRenovieren:10,14).",
-    "he_StartGebaeudeReparieren frees the record immediately when the building is not found; in that case the machine never starts.",
-    "he_StartGebaeudeReparieren also stores an estimated end time at +0xb8, scaled by the house entity mode (0.4 for mode 9 and above, 0.6 for 8, 0.8 for 7, else 1.0). he_RunGebRenovieren does not read it.",
+    "he_AllocGebRenovieren frees the record immediately when the building is not found; in that case the machine never starts.",
+    "he_AllocGebRenovieren also stores an estimated end time at +0xb8, scaled by the house entity mode (0.4 for mode 9 and above, 0.6 for 8, 0.8 for 7, else 1.0). he_RunGebRenovieren does not read it.",
     "GOLD 0x0055b780 and GOLDDETL 0x00549b70 are the same function, status RELOC."
   ]
 }

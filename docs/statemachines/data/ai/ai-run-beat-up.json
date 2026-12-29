@@ -8,7 +8,7 @@
   "summary": "Executes method 0x18: the character has a victim beaten up. An action message of kind 0x1a (HE_PRUEGEL) is sent with the victim at +0x60, a building picked by gm_SelectRandomEntityCandidate at +0x58 (the victim's home or current building, or a random building of a fixed type list) and the order's value +0x10 at +0x84.",
   "sources": [
     {
-      "function": "ai_RunBeatUp",
+      "function": "am_ExecVerpruegeln",
       "module": "GOLDTL",
       "va": "0x00499950",
       "basis": "source"
@@ -49,7 +49,7 @@
   "events": [
     {
       "id": "run",
-      "label": "ai_RunBeatUp()",
+      "label": "am_ExecVerpruegeln()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -90,7 +90,7 @@
       ],
       "returns": "0x18",
       "doc": "The character sends thugs after the victim.",
-      "src": "ai_RunBeatUp:14"
+      "src": "am_ExecVerpruegeln:14"
     },
     {
       "from": "*",
@@ -101,7 +101,7 @@
       ],
       "returns": "0",
       "doc": "No victim named, or the victim is gone.",
-      "src": "ai_RunBeatUp:7"
+      "src": "am_ExecVerpruegeln:7"
     }
   ],
   "notes": [

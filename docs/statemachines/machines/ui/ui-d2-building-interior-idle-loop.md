@@ -38,7 +38,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not in the interior | enter |  | Interior shown | Hover texts left from the previous screen are cleared. | `frames = 0` | `d2_ClearStatusTextSlots` | `d2_RunIdleBuildingInterior0x4d:3` |
-| 1 | Interior shown | frame |  | Interior shown | The shared frame loop draws the scene and handles input. | `frames++` | `main_RunFrameLoop` | `d2_RunIdleBuildingInterior0x4d:4` |
+| 1 | Interior shown | frame |  | Interior shown | The shared frame loop draws the scene and handles input. | `frames++` | `MASTER` | `d2_RunIdleBuildingInterior0x4d:4` |
 | 2 | Interior shown | leave |  | Not in the interior | The function returns to whoever opened the interior. |  |  | `d2_RunIdleBuildingInterior0x4d:4` |
 
 ## Events
@@ -46,8 +46,8 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `enter` | function called | The player enters an interior that uses one of these handlers. |
-| `frame` | main_RunFrameLoop returns nonzero | One frame passed and the interior stays open. |
-| `leave` | main_RunFrameLoop returns 0 | A close was requested, for example by a right click handled in the shared building UI code. |
+| `frame` | MASTER returns nonzero | One frame passed and the interior stays open. |
+| `leave` | MASTER returns 0 | A close was requested, for example by a right click handled in the shared building UI code. |
 
 ## Variables
 

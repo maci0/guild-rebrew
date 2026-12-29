@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-collect-building-goods-plan-class-flags.json`](../..
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Goods plan table build](ai-collect-building-goods-plan.md)
 
-Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. Every table build resets and sets them again; ai_RunResourceMaster and ai_PlanGoodIngredients also set them.
+Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. Every table build resets and sets them again; ai_CalcMeisterMine and ai_PlanGoodIngredients also set them.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-collect-building-goods-plan-class-flags)
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `collect` | table build | ai_CollectBuildingGoodsPlan rebuilds the row. |
-| `mark-intermediate` | ai_RunResourceMaster ingredient scan | The resource pass walks every plan row's ingredients. |
+| `mark-intermediate` | ai_CalcMeisterMine ingredient scan | The resource pass walks every plan row's ingredients. |
 | `plan-ingredients` | ai_PlanGoodIngredients on a consumer | The ingredients of a chosen product are planned. |
 
 ## Variables
@@ -58,7 +58,7 @@ stateDiagram-v2
 | `building_class` | input | int | 0 | 0 = other category, 1 = category 0x0e, 0x08 or 0x20, 2 = category 0x1d or 0x1f | Building category group of the Meister's home building. |
 | `is_ingredient` | input | bool | 0 |  | The good is an ingredient of another good made in the same building. |
 | `bit2` | internal | bool | 0 |  | 0x02: a chosen product needs this good as an ingredient. The five functions covered here contain no reader. |
-| `bit4` | internal | bool | 0 |  | 0x04: not a direct product. ai_RunResourceMaster skips such rows in its ranked scan (0x0047f9fe) and fallback scan (0x0047fc80). |
+| `bit4` | internal | bool | 0 |  | 0x04: not a direct product. ai_CalcMeisterMine skips such rows in its ranked scan (0x0047f9fe) and fallback scan (0x0047fc80). |
 | `bit20` | internal | bool | 0 |  | 0x20: first special group. On requests ai_PlanResourceRestock skips them (ai_PlanResourceRestock:10). |
 | `bit40` | internal | bool | 0 |  | 0x40: the good is both made here and used here as an ingredient. No reader was found in the five functions covered here. |
 | `bit200` | internal | bool | 0 |  | 0x200: second special group. ai_PlanResourceRestock skips such requests as well. |
@@ -70,12 +70,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_CollectBuildingGoodsPlan` | C source | EXACT | GOLDTL `0x004849b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `ai_RunResourceMaster` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterMine` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_PlanGoodIngredients` | native disassembly | EXACT | GOLDTL `0x004868d0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_PlanMasterProduction` | native disassembly | EXACT | GOLDTL `0x00483480` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 
 - ai_ResourceRequests[i].flags (+0x3c) uses the same bit values for the same goods. The build sets them side by side (ai_CollectBuildingGoodsPlan:86,120,161,359).
-- Readers checked natively: ai_StartMeisterProduction (GOLDTL 0x0047ebc0) skips plan rows with bit 0x20 or 0x200 in each of its product scans (test al,0x20 / test ah,2 on 0x0100d114 + row * 0x58 at 0x0047efdd/0x0047efe5, 0x0047f153/0x0047f15b, 0x0047f323/0x0047f327, 0x0047f34e/0x0047f352 and 0x0047f56f/0x0047f5c0), as ai_StartMeisterProduction:150 says. ai_RunWorkshopMaster (GOLDTL 0x00483f20) skips rows with bit 0x400 (test ah,4 at 0x0048433d, 0x004844b0, 0x00484620, 0x00484647, 0x004848a9).
+- Readers checked natively: ai_CalcMeisterKraut (GOLDTL 0x0047ebc0) skips plan rows with bit 0x20 or 0x200 in each of its product scans (test al,0x20 / test ah,2 on 0x0100d114 + row * 0x58 at 0x0047efdd/0x0047efe5, 0x0047f153/0x0047f15b, 0x0047f323/0x0047f327, 0x0047f34e/0x0047f352 and 0x0047f56f/0x0047f5c0), as ai_CalcMeisterKraut:150 says. ai_RunWorkshopMaster (GOLDTL 0x00483f20) skips rows with bit 0x400 (test ah,4 at 0x0048433d, 0x004844b0, 0x00484620, 0x00484647, 0x004848a9).
 - ai_MeisterTrade:248 tests bit 2 of an ai_ResourceRequests record (GOLDTL 0x0100b0c0, stride 0x40, flags at +0x3c), not of a plan row: the search loop at 0x0048a263..0x0048a281 walks that table and 0x0048a295 tests byte +0x3c with 2. On requests the bit is set by ai_PlanGoodIngredients (0x00486919, an ingredient a chosen product needs) and by ai_PlanMeisterSupplies (ai_PlanMeisterSupplies:20,38,57, RELOC: weapons and armour for the building's workers). Goods without it are not unloaded into the building.

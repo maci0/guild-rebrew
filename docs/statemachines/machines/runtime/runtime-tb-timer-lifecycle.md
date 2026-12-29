@@ -59,7 +59,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `delay` | input | int | 14 | 0.. | Period in ms. The client passes 0xe. |
-| `min_period` | input | int | 1 |  | tb_TimeCaps[0], the smallest period the device supports. |
+| `min_period` | input | int | 1 |  | tb_TimerCaps[0], the smallest period the device supports. |
 | `oneshot` | input | bool | 0 |  | Second argument. The client passes 0 (periodic). |
 | `set_event_ok` | input | bool | 1 |  | timeSetEvent returns a nonzero id. |
 | `kill_ok` | input | bool | 1 |  | timeKillEvent returns 0. |

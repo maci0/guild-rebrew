@@ -27,7 +27,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateAmbientAnimals",
+      "function": "anm_Update",
       "module": "GOLDTL",
       "va": "0x004bbd70",
       "basis": "source"
@@ -39,7 +39,7 @@
       "basis": "source"
     },
     {
-      "function": "he_CreateEventFromRequest",
+      "function": "he_AllocHandlungsEinheit",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00545fe0"
@@ -71,7 +71,7 @@
       "basis": "native"
     },
     {
-      "function": "cut_RunAuction",
+      "function": "cut_MainPacht",
       "module": "GOLDTL",
       "va": "0x004e33a0",
       "basis": "native"
@@ -83,13 +83,13 @@
       "basis": "source"
     },
     {
-      "function": "plt_SetPlantMapSlot",
+      "function": "plt_SetPlantMap",
       "module": "GOLDTL",
       "va": "0x004bcda0",
       "basis": "source"
     },
     {
-      "function": "msx_StopOutdoorTrackOnSeason",
+      "function": "snd_UpdateMsx",
       "module": "GOLDTL",
       "va": "0x004c2860",
       "basis": "source"
@@ -102,13 +102,13 @@
       "basis": "source"
     },
     {
-      "function": "ls_LoadNetworkGame",
+      "function": "init_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00514a20",
       "basis": "source"
     },
     {
-      "function": "gm_HandleIncitingHatredPrivilege",
+      "function": "prvc_HassErzeugen",
       "module": "GOLD",
       "va": "0x004f6f10",
       "basis": "source"

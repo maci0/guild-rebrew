@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 719 520" width="719" height="520" role="img" aria-labelledby="t d" data-machine="d3-daylight-phase" data-key="466eca556d99" data-body="0 74 719 446">
-<title id="t">Daylight phase and scene lighting</title><desc id="d">d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. Small changes are skipped to save work, and during a lightning flash the normal lighting is frozen so the flash is not overwritten.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 719 520" width="719" height="520" role="img" aria-labelledby="t d" data-machine="d3-daylight-phase" data-key="28579c9f9129" data-body="0 74 719 446">
+<title id="t">Daylight phase and scene lighting</title><desc id="d">sv_SetLightByTime turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. Small changes are skipped to save work, and during a lightning flash the normal lighting is frozen so the flash is not overwritten.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

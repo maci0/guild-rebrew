@@ -42,20 +42,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The notice form is loaded and filled with the mission text and its button. | `close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` | `d2_RunSpecialMissionDialog:5` |
-| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the notice with the right mouse button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog:15` |
-| 2 | Dialog loop | button-2 |  | Dialog loop | The player dismisses the notice with its button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog:18` |
-| 3 | Dialog loop | frame | `close_requested` | Closed | The notice closes after the player dismissed it. |  | `d2_DestroyForm` | `d2_RunSpecialMissionDialog:22` |
-| 4 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `d2_RunSpecialMissionDialog:13` |
+| 0 | Not running | enter |  | Dialog loop | The notice form is loaded and filled with the mission text and its button. | `close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` | `mis_ShowContinueNoMission:5` |
+| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the notice with the right mouse button. | `close_requested = 1` |  | `mis_ShowContinueNoMission:15` |
+| 2 | Dialog loop | button-2 |  | Dialog loop | The player dismisses the notice with its button. | `close_requested = 1` |  | `mis_ShowContinueNoMission:18` |
+| 3 | Dialog loop | frame | `close_requested` | Closed | The notice closes after the player dismissed it. |  | `d2_DestroyForm` | `mis_ShowContinueNoMission:22` |
+| 4 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `mis_ShowContinueNoMission:13` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunSpecialMissionDialog(flags) | The game shows the special mission notice. |
+| `enter` | mis_ShowContinueNoMission(flags) | The game shows the special mission notice. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
 | `button-2` | d2_DialogButtonAction == 2 | The player presses the single button of the notice (text 0x7d, 'Continue'). |
-| `frame` | main_RunFrameLoop returns | Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 
@@ -67,9 +67,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSpecialMissionDialog` | C source | EXACT | GOLDTL `0x004b5a80` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `mis_ShowContinueNoMission` | C source | EXACT | GOLDTL `0x004b5a80` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 
-- The loop tests main_RunFrameLoop before the first input check, so a 0 return on the first frame closes the dialog without reading input.
+- The loop tests MASTER before the first input check, so a 0 return on the first frame closes the dialog without reading input.
 - Addresses: GOLD 0x004b58b0, GOLDDE 0x004b58b0, GOLDTL 0x004b5a80 and GOLDDETL 0x004a3d10.

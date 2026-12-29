@@ -9,7 +9,7 @@
   "stateVar": "d3_TextureScrollLastTick",
   "sources": [
     {
-      "function": "d3_UpdateTextureScrollOffsets",
+      "function": "ts_AdvanceAnims",
       "module": "GOLDTL",
       "va": "0x0045ccf0",
       "basis": "source"
@@ -30,7 +30,7 @@
       "type": "int",
       "init": 10,
       "min": 0,
-      "doc": "One d3_TextureScrollSpeeds entry in thousandths per tick."
+      "doc": "One ts_ScrollAdvance entry in thousandths per tick."
     },
     {
       "name": "up",
@@ -50,7 +50,7 @@
   "events": [
     {
       "id": "update",
-      "label": "d3_UpdateTextureScrollOffsets(now)",
+      "label": "ts_AdvanceAnims(now)",
       "doc": "Called once per scene update with the current game tick."
     }
   ],
@@ -79,7 +79,7 @@
         "down = down - dt * speed",
         "down = down < 0 ? down + 1000 : down"
       ],
-      "src": "d3_UpdateTextureScrollOffsets:15",
+      "src": "ts_AdvanceAnims:15",
       "doc": "A texture has scrolled across its whole width, so its offset jumps back by one full repeat. The picture does not jump because the texture tiles."
     },
     {
@@ -91,13 +91,13 @@
         "up = up + dt * speed",
         "down = down - dt * speed"
       ],
-      "src": "d3_UpdateTextureScrollOffsets:12",
+      "src": "ts_AdvanceAnims:12",
       "doc": "Time passed, so every moving texture is shifted a little further."
     }
   ],
   "notes": [
     "The wrap is one subtraction or addition, not a modulo. A step larger than 1.0 leaves the offset outside the range.",
-    "With dt == 0 the function returns at d3_UpdateTextureScrollOffsets:8 and the tick is not rewritten.",
-    "Other writers: d3_InitTextures (d3_InitTextures:8-11, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. d3_ShutdownTextures (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array."
+    "With dt == 0 the function returns at ts_AdvanceAnims:8 and the tick is not rewritten.",
+    "Other writers: ts_Init (ts_Init:8-11, RELOC) zeroes ts_TexScrollY at 0x10404c0 and ts_TexScrollX at 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. ts_Reset (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array."
   ]
 }

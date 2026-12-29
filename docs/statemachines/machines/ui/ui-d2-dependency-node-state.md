@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `refresh` | d2_UpdateDependencyDiagram() | One pass over the node. Called by d2_OpenDependencyDiagram and each frame by d2_RunTechTreeDialog. |
+| `refresh` | gm_TechTreeSetStatus() | One pass over the node. Called by gm_OpenTechTree and each frame by d2_RunTechTreeDialog. |
 
 ## Variables
 
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateDependencyDiagram` | native disassembly | EXACT | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_TechTreeSetStatus` | native disassembly | EXACT | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `d2_BuildDependencyDiagram` | native disassembly | EXACT | GOLDTL `0x0050e830` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes

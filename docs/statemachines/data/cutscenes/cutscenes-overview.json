@@ -8,13 +8,13 @@
   "summary": "Scripted scenes that take over the screen: fights, court, council, duels and the test scene.",
   "sources": [
     {
-      "function": "cut_RunAuction",
+      "function": "cut_MainPacht",
       "module": "GOLDTL",
       "va": "0x004e33a0",
       "basis": "native"
     },
     {
-      "function": "cut_RunPleiteCutscene",
+      "function": "cut_MainPleite",
       "module": "GOLDTL",
       "va": "0x004e3020",
       "basis": "source"
@@ -26,7 +26,7 @@
       "basis": "source"
     },
     {
-      "function": "cut_RunProzess",
+      "function": "cut_MainProzess",
       "module": "GOLDTL",
       "va": "0x004dcf50",
       "basis": "native"
@@ -38,7 +38,7 @@
       "basis": "source"
     },
     {
-      "function": "cut_PlayDeathCutscene",
+      "function": "cut_MainTod",
       "module": "GOLDTL",
       "va": "0x004e2b70",
       "basis": "source"
@@ -50,13 +50,13 @@
       "basis": "source"
     },
     {
-      "function": "cut_PlayHinrichtung",
+      "function": "cut_MainHinrichtung",
       "module": "GOLDTL",
       "va": "0x004e1b00",
       "basis": "source"
     },
     {
-      "function": "cut_RunTobyCutscene",
+      "function": "cut_MainTest",
       "module": "GOLDTL",
       "va": "0x004e1920",
       "basis": "source"

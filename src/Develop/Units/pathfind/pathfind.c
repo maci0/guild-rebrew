@@ -87,8 +87,8 @@ float pf_TTCstTable[6][15] = {
 	{99.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 99.0f, 1.0f, 1.0f, -1.0f, 1.0f},
 	{999.0f, 99.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 99.0f, 10.0f, 0.5f, -1.0f, 99.0f}
 };
-float ch_PathTerrainWeightA[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
-float ch_PathTerrainWeightB[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
+float pf_UpCstTable[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
+float pf_DwnCstTable[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
 int ch_PathUseForwardSearch = 0;
 PATH_WALKSTATE path_WalkState;
 unsigned short ch_PathGoalCell;
@@ -186,8 +186,8 @@ unsigned short pf_DoFindPath(PathGrid* grid, int x, int y, int goal_x, int goal_
 	grid->nodes[goal_node].frontier_prev = 0xffff;
 	grid->nodes[goal_node].path_parent = 0xffff;
 	path_WalkState.ch_PathCostTable = &pf_TTCstTable[terrain_kind][0];
-	path_WalkState.ch_PathCurrentWeightA = ch_PathTerrainWeightA[terrain_kind];
-	path_ReverseWeight = ch_PathTerrainWeightB[terrain_kind];
+	path_WalkState.ch_PathCurrentWeightA = pf_UpCstTable[terrain_kind];
+	path_ReverseWeight = pf_DwnCstTable[terrain_kind];
 	if (path_WalkState.ch_PathCostTable[grid->nodes[node].terrain_type] < 0.0 ||
 		path_WalkState.ch_PathCostTable[grid->nodes[goal_node].terrain_type] < 0.0) {
 		return 0xffff;
@@ -292,9 +292,9 @@ unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, in
 	grid->nodes[goal_node].frontier_next = 0xffff;
 	grid->nodes[goal_node].frontier_prev = 0xffff;
 	grid->nodes[goal_node].path_parent = 0xffff;
-	path_WalkState.ch_PathCurrentWeightA = ch_PathTerrainWeightA[terrain_kind];
+	path_WalkState.ch_PathCurrentWeightA = pf_UpCstTable[terrain_kind];
 	costs = pf_TTCstTable[terrain_kind];
-	path_ReverseWeight = ch_PathTerrainWeightB[terrain_kind];
+	path_ReverseWeight = pf_DwnCstTable[terrain_kind];
 	path_WalkState.ch_PathCostTable = costs;
 	if (costs[grid->nodes[node].terrain_type] < 0.0 || costs[grid->nodes[goal_node].terrain_type] < 0.0) {
 		return 0xffff;

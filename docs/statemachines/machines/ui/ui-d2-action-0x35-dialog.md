@@ -80,7 +80,7 @@ stateDiagram-v2
 | `no_action_0x88` | input | bool | 1 |  | he_HasNoActiveAction0x88(target, player) returned nonzero. |
 | `count` | input | int | 0 | 0.. | Number of matching actions already counted by he_CountEntityActions. More than 3 blocks a new one. |
 | `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, 1) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `res` | output | bool | 0 |  | Return value: 1 when the player accepted and the action was sent. |
 | `msgbox` | output | int | 0 | 0 = none, 1 = text 0x190f, 2 = text 0x409f, 3 = text 0x190e | Message box shown by a failed precheck. |
 

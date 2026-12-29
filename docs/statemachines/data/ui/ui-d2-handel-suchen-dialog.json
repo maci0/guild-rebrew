@@ -128,7 +128,7 @@
         "sent = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_LoadForm",
         "d2_AddElementToWindow",
         "d2_SyncWareProduktionSlotGrid",
@@ -152,7 +152,7 @@
         "sent++"
       ],
       "calls": [
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection",
         "cm_SendCopyEntityData"
       ],
@@ -186,14 +186,14 @@
         "sv_ClearObjectSelection",
         "d2_RestoreHudAfterDialog",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
       "src": "0x0059f13a"
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "GOLD has its own body. The native control flow of GoldTL 0x0059ecc0..0x0059f187 agrees with the C body in call order, constants and branches.",
     "The byte at offset 0x184 from 0x7f4ca4 is entity byte +0x188 (slot table base 0x7f4ca0), the selection mark: sv_ClearObjectSelection (GOLDTL 0x005305a0, EXACT) clears the same bytes 0x7f4e28..0x85a228, and this dialog calls it right after collecting the ids (0x0059f0dd). So the order goes to the selected units, at most 6 (scan 0x0059f091..0x0059f0b6). With none selected it shows txt_TextEntries[0x1801] (global 0x14ab324, 0x0059f11f), 'You must select a worker first...' in the game's text data (key _MN_KRAEUTER_KEIN_ARBEITER).",
     "The running searches are counted per good from Handlung field 0xae (good id) and byte 0xac (count).",

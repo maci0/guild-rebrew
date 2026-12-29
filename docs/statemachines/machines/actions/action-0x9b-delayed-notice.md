@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x9b-delayed-notice.json`](../../data/actions/action-0x9b-delayed-notice.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A character stabbed with a paralysing poison by a hired assassin (texts _MN_SCHLEICHENDE_LAEHMUNG, creeping paralysis) has weaker skills for two days. Kind 0x9b, registered by he_RegisterAssassinHandlers, no name in he_ActionNames. he_TryTriggerAction0x9b creates it for the victim (+0xac) after two skill checks, with the owner of the assassin's building at +0xb0. While the record exists gm_GetEntitySkill multiplies the victim's skills by 0.5, or by 0.75 with special object 0x2c4 (Antidote), and he_HasNoActiveAction0x9b blocks a second one. After 48 hours the dispatch posts text 0x4035 to the victim and text 0x4036 to the entity at +0xb0, then frees the record.
 
@@ -34,21 +34,21 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Skills halved | `0` | initial | The victim's skills count only half (three quarters with special object 0x2c4, Antidote), because gm_GetEntitySkill looks for this action. The effect lasts until due_time = creation + 48 hours, sent with cm_SendSetHE(0). |  |
 | -2 Owner invalid | `-2` | normal | The character who owns the record no longer exists, so no messages are sent. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The victim has the full skills back. he_FreeAction cleared the record. |  |
+| Freed |  | final | The victim has the full skills back. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Skills halved | tick |  | Freed | Two days have passed and the victim's skills return to normal. The victim gets text 0x4035 'Your poisoning ends!' and the other party text 0x4036 'Your attempt at poisoning!', both saying the paralysing poison has lost its effect, then the record is removed. | `notices = first_found + second_found` | `io_sprintf` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x9b:10` |
+| 0 | 0 Skills halved | tick |  | Freed | Two days have passed and the victim's skills return to normal. The victim gets text 0x4035 'Your poisoning ends!' and the other party text 0x4036 'Your attempt at poisoning!', both saying the paralysing poison has lost its effect, then the record is removed. | `notices = first_found + second_found` | `io_sprintf` `he_PostEntityMessage` `he_FreeHandlungsEinheit` | `he_RunAction0x9b:10` |
 | 1 | 0 Skills halved | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 2 | -2 Owner invalid | tick |  | Freed | Any nonzero state frees without messages. |  | `he_FreeAction` | `he_RunAction0x9b:21` |
+| 2 | -2 Owner invalid | tick |  | Freed | Any nonzero state frees without messages. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x9b:21` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

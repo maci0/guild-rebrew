@@ -58,7 +58,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 after it is set."
     },
     {
       "name": "weight_permille",
@@ -124,7 +124,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
     }
   ],
@@ -150,7 +150,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The ransom dialog is gone and the camera returns to normal play. d3_EndCameraAndUiMode then d2_DestroyForm."
+      "doc": "The ransom dialog is gone and the camera returns to normal play. sv_ZoomOut then d2_DestroyForm."
     },
     {
       "id": "rejected",
@@ -205,7 +205,7 @@
       ],
       "src": "d2_RunLoesegeldDialog:33",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "sv_MessageBox"
       ],
@@ -220,7 +220,7 @@
       ],
       "src": "d2_RunLoesegeldDialog:46",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "sv_MessageBox"
       ],
@@ -308,7 +308,7 @@
       "guard": "close_requested",
       "src": "d2_RunLoesegeldDialog:122",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."

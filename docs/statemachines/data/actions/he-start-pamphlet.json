@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_StartPamphlet",
+      "function": "he_AllocPamphlet",
       "module": "GOLDTL",
       "va": "0x0054c240",
       "status": "RELOC",
@@ -38,14 +38,14 @@
       "init": 1,
       "min": 0,
       "max": 8,
-      "doc": "Number of kind 0x35 records found by he_StartHandlungSearch, the new record included."
+      "doc": "Number of kind 0x35 records found by he_ff_Handlung, the new record included."
     },
     {
       "name": "target_protected",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(target, 0x15c) != 0."
+      "doc": "ob_PotionActive(target, 0x15c) != 0."
     },
     {
       "name": "charged",
@@ -59,14 +59,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs."
     }
   ],
   "events": [
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70)."
+      "doc": "he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70)."
     }
   ],
   "initial": "created",
@@ -74,7 +74,7 @@
     {
       "id": "created",
       "label": "Record filled, action_state 0",
-      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1."
     },
     {
       "id": "untouched",
@@ -104,7 +104,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartPamphlet:7",
+      "src": "he_AllocPamphlet:7",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -119,7 +119,7 @@
         "gm_LookupEntityRecordById",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet:12",
+      "src": "he_AllocPamphlet:12",
       "doc": "The character to be smeared no longer exists, so the campaign is cancelled."
     },
     {
@@ -132,12 +132,12 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendSetHE",
-        "he_NotifyObjektMessage"
+        "msg_PamphletFault"
       ],
-      "src": "he_StartPamphlet:23",
+      "src": "he_AllocPamphlet:23",
       "doc": "Too many pamphlet campaigns are active at once; this one is cancelled and the actor is notified."
     },
     {
@@ -151,19 +151,19 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
         "gm_ModifyHealth",
         "gm_TryRecordCrime",
         "gm_RandomMod",
         "gm_GetEntitySkill",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "cm_SendSetHE",
-        "he_NotifyAction0x35Blocked"
+        "msg_PamphletSchutzkreutz"
       ],
       "doc": "The target owns an item that protects against pamphlets. The actor has already paid and committed the crime, but the campaign is cancelled and both sides are notified.",
-      "src": "he_StartPamphlet:74"
+      "src": "he_AllocPamphlet:74"
     },
     {
       "from": "created",
@@ -175,23 +175,23 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
         "gm_ModifyHealth",
         "gm_TryRecordCrime",
         "gm_RandomMod",
         "gm_GetEntitySkill",
-        "gm_HasActiveSpecialObject",
-        "he_NotifyAction0x35Success",
+        "ob_PotionActive",
+        "msg_PamphletTarget",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet:84",
+      "src": "he_AllocPamphlet:84",
       "doc": "The actor pays 1 action point, the smear is logged as a crime and the campaign starts with a random starting point for its walk through the characters."
     }
   ],
   "notes": [
-    "Create handler registered for action kind 0x35; the per-step handler is he_RunAction53, which owns the states after this decision.",
+    "Create handler registered for action kind 0x35; the per-step handler is he_RunPamphlet, which owns the states after this decision.",
     "What special object 0x15c is has not been checked in this slice."
   ]
 }

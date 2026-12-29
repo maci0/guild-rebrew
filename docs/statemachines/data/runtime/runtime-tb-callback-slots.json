@@ -5,8 +5,8 @@
   "parent": "runtime-tb-timer-tick",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "One of the 32 entries of tb_TimerCallbacks (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_PauseFunction toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.",
-  "stateVar": "tb_TimerCallbacks[i]",
+  "summary": "One of the 32 entries of tb_Function (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_PauseFunction toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.",
+  "stateVar": "tb_Function[i]",
   "sources": [
     {
       "function": "tb_OpenFunction",

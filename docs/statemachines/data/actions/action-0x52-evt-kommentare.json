@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Kind 0x52, HE_EVT_KOMMENTARE (comment event). The record carries no behavior of its own: it exists for 24 hours and other code tests for its presence (d2_UpdateHoverTooltip searches kind 0x52). The dispatch frees it when the state is 0 or -2 and leaves any other state alone.",
+  "summary": "Kind 0x52, HE_EVT_KOMMENTARE (comment event). The record carries no behavior of its own: it exists for 24 hours and other code tests for its presence (sv_HandleCitizenComments searches kind 0x52). The dispatch frees it when the state is 0 or -2 and leaves any other state alone.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -31,7 +31,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -57,7 +57,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The comment event is no longer remembered. he_FreeAction cleared the record.",
+      "doc": "The comment event is no longer remembered. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -67,7 +67,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction0x52:7",
       "doc": "The 24 hours are over and the marker disappears. Code that looked for it (the hover tooltip) no longer finds it."
@@ -84,7 +84,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction0x52:7",
       "doc": "The action is over. Its record is released and the slot can be reused."

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-info-panel-open.json`](../../data/ui/ui-d2-info-p
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. The three open functions modelled here fill the slot only while it is empty; d2_DestroySelectionPanel empties it. d2_ShowBuildingInfoPanel and d2_ShowGebaeudeItemInfoPanel, not modelled here, also load panel\infopanel_gebaeude into the empty slot.
+The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. The three open functions modelled here fill the slot only while it is empty; sv_CloseInfoForm empties it. sv_InfopanelGebaeude and sv_InfopanelObjekte, not modelled here, also load panel\infopanel_gebaeude into the empty slot.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-info-panel-open)
 
@@ -62,37 +62,37 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No panel | open-building | `!interior && !visiting` | Standard panel | The player is on the town map, not in a building. The standard panel with the build and picker buttons appears. |  | `d2_LoadForm` `d2_CreateWindowTextButton` | `d2_OpenBuildingInfoPanel:13` |
-| 1 | No panel | open-building | `interior && own_building` | Gebaeude (building) panel | The player is inside one of their own buildings. The panel shows owner, building name, picture and a mood gauge. Building type 0x1e gets a planting button, others the picker button. |  | `gm_GetEntityMood` `d2_LoadForm` `io_Text` `d2_AddWindowValueGauge` `d2_CreateWindowTextButton` | `d2_OpenBuildingInfoPanel:23` |
-| 2 | No panel | open-building |  | No panel | The player visits a foreign building or one without interior data. No panel is shown. |  |  | `d2_OpenBuildingInfoPanel:11` |
-| 3 | No panel | open-person |  | Personen (person) panel | The player selected one or more persons. For a single person the panel shows name, health in percent, a relation gauge and the portrait. For several it shows only the count. |  | `d2_LoadForm` `gm_GetEntityRelation` `gm_GetEntityHealthRatio` `d2_AddWindowValueGauge` `d2_AddElementToWindow` | `d2_OpenPersonInfoPanel:58` |
-| 4 | No panel | open-transporter | `has_parent` | Transporter (cart) panel | The player selected a cart. The panel shows its owner, type picture and a condition gauge. The owner also gets a trade route button. |  | `gm_ResolveParentEntity` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_CreateWindowTextButton` | `d2_OpenTransporterInfoPanel:10` |
-| 5 | No panel | open-transporter |  | No panel | The cart has no owning building record, so no panel is shown. |  |  | `d2_OpenTransporterInfoPanel:9` |
-| 6 | Standard panel | open-building |  | Standard panel | A panel is already on screen (the outdoor build panel), so the request is ignored. |  |  | `d2_OpenBuildingInfoPanel:6` |
-| 7 | Standard panel | open-person |  | Standard panel | A panel is already on screen (the outdoor build panel), so the request is ignored. |  |  | `d2_OpenPersonInfoPanel:55` |
-| 8 | Standard panel | open-transporter |  | Standard panel | A panel is already on screen (the outdoor build panel), so the request is ignored. |  |  | `d2_OpenTransporterInfoPanel:7` |
-| 9 | Standard panel | destroy |  | No panel | The selection changed or was cleared. The outdoor build panel is removed and all its button ids are forgotten. |  | `d2_DestroyElement` `d2_DestroyForm` | `d2_DestroySelectionPanel:12` |
-| 10 | Gebaeude (building) panel | open-building |  | Gebaeude (building) panel | A panel is already on screen (the building panel), so the request is ignored. |  |  | `d2_OpenBuildingInfoPanel:6` |
-| 11 | Gebaeude (building) panel | open-person |  | Gebaeude (building) panel | A panel is already on screen (the building panel), so the request is ignored. |  |  | `d2_OpenPersonInfoPanel:55` |
-| 12 | Gebaeude (building) panel | open-transporter |  | Gebaeude (building) panel | A panel is already on screen (the building panel), so the request is ignored. |  |  | `d2_OpenTransporterInfoPanel:7` |
-| 13 | Gebaeude (building) panel | destroy |  | No panel | The selection changed or was cleared. The building panel is removed and all its button ids are forgotten. |  | `d2_DestroyElement` `d2_DestroyForm` | `d2_DestroySelectionPanel:12` |
-| 14 | Personen (person) panel | open-building |  | Personen (person) panel | A panel is already on screen (the person panel), so the request is ignored. |  |  | `d2_OpenBuildingInfoPanel:6` |
-| 15 | Personen (person) panel | open-person |  | Personen (person) panel | A panel is already on screen (the person panel), so the request is ignored. |  |  | `d2_OpenPersonInfoPanel:55` |
-| 16 | Personen (person) panel | open-transporter |  | Personen (person) panel | A panel is already on screen (the person panel), so the request is ignored. |  |  | `d2_OpenTransporterInfoPanel:7` |
-| 17 | Personen (person) panel | destroy |  | No panel | The selection changed or was cleared. The person panel is removed and all its button ids are forgotten. |  | `d2_DestroyElement` `d2_DestroyForm` | `d2_DestroySelectionPanel:12` |
-| 18 | Transporter (cart) panel | open-building |  | Transporter (cart) panel | A panel is already on screen (the transporter panel), so the request is ignored. |  |  | `d2_OpenBuildingInfoPanel:6` |
-| 19 | Transporter (cart) panel | open-person |  | Transporter (cart) panel | A panel is already on screen (the transporter panel), so the request is ignored. |  |  | `d2_OpenPersonInfoPanel:55` |
-| 20 | Transporter (cart) panel | open-transporter |  | Transporter (cart) panel | A panel is already on screen (the transporter panel), so the request is ignored. |  |  | `d2_OpenTransporterInfoPanel:7` |
-| 21 | Transporter (cart) panel | destroy |  | No panel | The selection changed or was cleared. The transporter panel is removed and all its button ids are forgotten. |  | `d2_DestroyElement` `d2_DestroyForm` | `d2_DestroySelectionPanel:12` |
+| 0 | No panel | open-building | `!interior && !visiting` | Standard panel | The player is on the town map, not in a building. The standard panel with the build and picker buttons appears. |  | `d2_LoadForm` `d2_CreateWindowTextButton` | `sv_InfopanelStandard:13` |
+| 1 | No panel | open-building | `interior && own_building` | Gebaeude (building) panel | The player is inside one of their own buildings. The panel shows owner, building name, picture and a mood gauge. Building type 0x1e gets a planting button, others the picker button. |  | `gm_GetEntityMood` `d2_LoadForm` `io_Text` `d2_AddWindowValueGauge` `d2_CreateWindowTextButton` | `sv_InfopanelStandard:23` |
+| 2 | No panel | open-building |  | No panel | The player visits a foreign building or one without interior data. No panel is shown. |  |  | `sv_InfopanelStandard:11` |
+| 3 | No panel | open-person |  | Personen (person) panel | The player selected one or more persons. For a single person the panel shows name, health in percent, a relation gauge and the portrait. For several it shows only the count. |  | `d2_LoadForm` `gm_GetEntityRelation` `sim_GetPlayerHealthRatio` `d2_AddWindowValueGauge` `d2_AddElementToWindow` | `sv_InfopanelPersonen:58` |
+| 4 | No panel | open-transporter | `has_parent` | Transporter (cart) panel | The player selected a cart. The panel shows its owner, type picture and a condition gauge. The owner also gets a trade route button. |  | `gm_ResolveParentEntity` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_CreateWindowTextButton` | `sv_InfopanelTransporter:10` |
+| 5 | No panel | open-transporter |  | No panel | The cart has no owning building record, so no panel is shown. |  |  | `sv_InfopanelTransporter:9` |
+| 6 | Standard panel | open-building |  | Standard panel | A panel is already on screen (the outdoor build panel), so the request is ignored. |  |  | `sv_InfopanelStandard:6` |
+| 7 | Standard panel | open-person |  | Standard panel | A panel is already on screen (the outdoor build panel), so the request is ignored. |  |  | `sv_InfopanelPersonen:55` |
+| 8 | Standard panel | open-transporter |  | Standard panel | A panel is already on screen (the outdoor build panel), so the request is ignored. |  |  | `sv_InfopanelTransporter:7` |
+| 9 | Standard panel | destroy |  | No panel | The selection changed or was cleared. The outdoor build panel is removed and all its button ids are forgotten. |  | `d2_DestroyElement` `d2_DestroyForm` | `sv_CloseInfoForm:12` |
+| 10 | Gebaeude (building) panel | open-building |  | Gebaeude (building) panel | A panel is already on screen (the building panel), so the request is ignored. |  |  | `sv_InfopanelStandard:6` |
+| 11 | Gebaeude (building) panel | open-person |  | Gebaeude (building) panel | A panel is already on screen (the building panel), so the request is ignored. |  |  | `sv_InfopanelPersonen:55` |
+| 12 | Gebaeude (building) panel | open-transporter |  | Gebaeude (building) panel | A panel is already on screen (the building panel), so the request is ignored. |  |  | `sv_InfopanelTransporter:7` |
+| 13 | Gebaeude (building) panel | destroy |  | No panel | The selection changed or was cleared. The building panel is removed and all its button ids are forgotten. |  | `d2_DestroyElement` `d2_DestroyForm` | `sv_CloseInfoForm:12` |
+| 14 | Personen (person) panel | open-building |  | Personen (person) panel | A panel is already on screen (the person panel), so the request is ignored. |  |  | `sv_InfopanelStandard:6` |
+| 15 | Personen (person) panel | open-person |  | Personen (person) panel | A panel is already on screen (the person panel), so the request is ignored. |  |  | `sv_InfopanelPersonen:55` |
+| 16 | Personen (person) panel | open-transporter |  | Personen (person) panel | A panel is already on screen (the person panel), so the request is ignored. |  |  | `sv_InfopanelTransporter:7` |
+| 17 | Personen (person) panel | destroy |  | No panel | The selection changed or was cleared. The person panel is removed and all its button ids are forgotten. |  | `d2_DestroyElement` `d2_DestroyForm` | `sv_CloseInfoForm:12` |
+| 18 | Transporter (cart) panel | open-building |  | Transporter (cart) panel | A panel is already on screen (the transporter panel), so the request is ignored. |  |  | `sv_InfopanelStandard:6` |
+| 19 | Transporter (cart) panel | open-person |  | Transporter (cart) panel | A panel is already on screen (the transporter panel), so the request is ignored. |  |  | `sv_InfopanelPersonen:55` |
+| 20 | Transporter (cart) panel | open-transporter |  | Transporter (cart) panel | A panel is already on screen (the transporter panel), so the request is ignored. |  |  | `sv_InfopanelTransporter:7` |
+| 21 | Transporter (cart) panel | destroy |  | No panel | The selection changed or was cleared. The transporter panel is removed and all its button ids are forgotten. |  | `d2_DestroyElement` `d2_DestroyForm` | `sv_CloseInfoForm:12` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open-building` | d2_OpenBuildingInfoPanel() | The HUD wants the building or standard panel. |
-| `open-person` | d2_OpenPersonInfoPanel(e) | The HUD wants the panel for the selected person or persons. |
-| `open-transporter` | d2_OpenTransporterInfoPanel(e) | The HUD wants the panel for the selected cart. |
-| `destroy` | d2_DestroySelectionPanel() | The HUD drops the current panel. |
+| `open-building` | sv_InfopanelStandard() | The HUD wants the building or standard panel. |
+| `open-person` | sv_InfopanelPersonen(e) | The HUD wants the panel for the selected person or persons. |
+| `open-transporter` | sv_InfopanelTransporter(e) | The HUD wants the panel for the selected cart. |
+| `destroy` | sv_CloseInfoForm() | The HUD drops the current panel. |
 
 ## Variables
 
@@ -107,12 +107,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenBuildingInfoPanel` | C source | EXACT | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_OpenPersonInfoPanel` | C source | EXACT | GOLDTL `0x0052e7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_OpenTransporterInfoPanel` | C source | EXACT | GOLDTL `0x0052e450` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_DestroySelectionPanel` | C source | EXACT | GOLDTL `0x0052f710` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_InfopanelStandard` | C source | EXACT | GOLDTL `0x0052e5a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_InfopanelPersonen` | C source | EXACT | GOLDTL `0x0052e7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_InfopanelTransporter` | C source | EXACT | GOLDTL `0x0052e450` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_CloseInfoForm` | C source | EXACT | GOLDTL `0x0052f710` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
 - The four panel states all store a form id in d2_InfoPanelFormId. Which panel it is follows from the function that created it.
-- References to d2_OpenPersonInfoPanel are for the GOLDTL body.
+- References to sv_InfopanelPersonen are for the GOLDTL body.

@@ -120,7 +120,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `refresh` | d2_UpdateSelectionPanel() | Called by d2_UpdateSelectionPanels each frame and after each opener. |
+| `refresh` | sv_UpdateInfoForm() | Called by sv_HandleInfoForm each frame and after each opener. |
 
 ## Variables
 
@@ -137,7 +137,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSelectionPanel` | native disassembly | EXACT | GOLDTL `0x0052ea30` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_UpdateInfoForm` | native disassembly | EXACT | GOLDTL `0x0052ea30` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

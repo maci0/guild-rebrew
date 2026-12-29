@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-countdown.json`](../../data/actions/action-countdown.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A repeat counter at +0xac that the driving peer decrements once per dispatch, moving the due time 24 hours ahead and broadcasting the record with cm_SendSetHE(0). The record is freed on the first dispatch that finds the counter at zero or below, or a negative action_state. The record stands for the days during which the guild seats lie fallow (history command GILDENSITZE_BRACH).
 
@@ -50,8 +50,8 @@ stateDiagram-v2
 | 0 | Record allocated | create | `replica` | 0 Counting | This peer only holds a copy of the countdown and gets the counter from the driving peer. Nothing is done. |  |  | `he_StartCountdownAction:3` |
 | 1 | Record allocated | create |  | 0 Counting | The fallow period of the guild seats starts and all peers are told. due time = time at +0x44, pending_command_id = cm_SendSetHE(0). | `broadcasts++` | `cm_SendSetHE` | `he_StartCountdownAction:5` |
 | 2 | 0 Counting | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x80 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 3 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunCountdownAction:4` |
-| 4 | 0 Counting | tick | `remaining <= 0` | Record freed | All repeats are used up, so the action ends. |  | `he_FreeAction` | `he_RunCountdownAction:4` |
+| 3 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeHandlungsEinheit` | `he_RunCountdownAction:4` |
+| 4 | 0 Counting | tick | `remaining <= 0` | Record freed | All repeats are used up, so the action ends. |  | `he_FreeHandlungsEinheit` | `he_RunCountdownAction:4` |
 | 5 | 0 Counting | tick | `replica` | 0 Counting | Replica waits for the driver. |  |  | `he_RunCountdownAction:7` |
 | 6 | 0 Counting | tick |  | 0 Counting | One day is counted off and the next follows in 24 hours. due = now + 24 hours, pending_command_id = cm_SendSetHE(0). | `remaining--`<br>`broadcasts++` | `gm_AddTime` `cm_SendSetHE` | `he_RunCountdownAction:11` |
 | 7 | 0 Counting | sync | `replica && remaining > 0` | 0 Counting | The broadcast payload carries the driver's decremented counter. | `remaining--` |  | `cm_ExSetHE:19` |
@@ -61,7 +61,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `create` | he_StartCountdownAction() | Create handler. |
-| `tick` | he_RunCountdownAction() | One dispatch from he_RunDueActions. |
+| `tick` | he_RunCountdownAction() | One dispatch from he_Update. |
 | `sync` | cm_ExSetHE() | A replica receives the driver's broadcast: due time and the payload at +0xac are overwritten, action_state is set to 0. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework writes action_state = -2 when the owner slot is no longer valid. |
 
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The counter is the number of days the guild seats lie fallow. The only creator is hexc_GildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hexc_GildensitzeBrach:7-31). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (amt_UpdateAllOffices:78, amt_UpdateAllOffices:78), while amt_CheckZunftTaxLaw runs amt_calc_zuenfte for them and returns 0 when such a record exists (amt_CheckZunftTaxLaw:6).
+- The counter is the number of days the guild seats lie fallow. The only creator is hexc_GildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hexc_GildensitzeBrach:7-31). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (amt_CalcEhrenamt:78, amt_CalcEhrenamt:78), while amt_ZunftExists runs amt_calc_zuenfte for them and returns 0 when such a record exists (amt_ZunftExists:6).
 - The handler does not test pending_command_id.
 - GOLD 0x00552770 and GOLDDETL 0x00540b50 are the same function (119 bytes each).

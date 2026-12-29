@@ -47,19 +47,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | k == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartErpressen:1` |
-| 1 | Rejected (returns 0) | start |  | k == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartErpressen:1` |
-| 2 | Selected (returns 0x2c) | start |  | k == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartErpressen:1` |
-| 3 | k == 0? | automatic | `k != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartErpressen:18` |
-| 4 | k == 0? | automatic |  | ai_SelectPrivTarget | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartErpressen:9` |
-| 5 | ai_SelectPrivTarget | automatic | `target_ok` | Selected (returns 0x2c) | The actor holds the privilege and a victim was found. | `ret = 0x2c`<br>returns `0x2c` | `ai_SelectPrivTarget` | `ai_StartErpressen:15` |
-| 6 | ai_SelectPrivTarget | automatic |  | Rejected (returns 0) | The actor lacks the privilege or no victim fits. | returns `0` |  | `ai_StartErpressen:18` |
+| 0 | Not evaluated | start |  | k == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblErpressung:1` |
+| 1 | Rejected (returns 0) | start |  | k == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblErpressung:1` |
+| 2 | Selected (returns 0x2c) | start |  | k == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblErpressung:1` |
+| 3 | k == 0? | automatic | `k != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `am_PssblErpressung:18` |
+| 4 | k == 0? | automatic |  | ai_SelectPrivTarget | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblErpressung:9` |
+| 5 | ai_SelectPrivTarget | automatic | `target_ok` | Selected (returns 0x2c) | The actor holds the privilege and a victim was found. | `ret = 0x2c`<br>returns `0x2c` | `ai_SelectPrivTarget` | `am_PssblErpressung:15` |
+| 6 | ai_SelectPrivTarget | automatic |  | Rejected (returns 0) | The actor lacks the privilege or no victim fits. | returns `0` |  | `am_PssblErpressung:18` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartErpressen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblErpressung() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -67,14 +67,14 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `k` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `target_ok` | input | bool | 1 |  | ai_SelectPrivTarget with request {type 0x10, id 4} returns nonzero. |
-| `ret` | output | int | 0 |  | Return value of ai_StartErpressen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblErpressung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartErpressen` | C source | EXACT | GOLDTL `0x0049d0d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblErpressung` | C source | EXACT | GOLDTL `0x0049d0d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartErpressen: GOLD 0x0049d690, GOLDDE 0x0049d6a0, GOLDTL 0x0049d0d0 and GOLDDETL 0x0048bb10.
+- am_PssblErpressung: GOLD 0x0049d690, GOLDDE 0x0049d6a0, GOLDTL 0x0049d0d0 and GOLDDETL 0x0048bb10.

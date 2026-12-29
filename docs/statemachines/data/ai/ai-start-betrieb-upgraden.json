@@ -5,10 +5,10 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x15: upgrade a workshop (Betrieb) with money. It finds an own building through the favor filter, asks ai_FindMissingBuildingUpgrade for a missing upgrade and delegates the purchase to a sub-method.",
+  "summary": "Pick callback of computer player method 0x15: upgrade a workshop (Betrieb) with money. It finds an own building through the favor filter, asks amt_GetUpgrade for a missing upgrade and delegates the purchase to a sub-method.",
   "sources": [
     {
-      "function": "ai_StartBetriebUpgraden",
+      "function": "am_PssblUpgradeBetriebCredits",
       "module": "GOLDTL",
       "va": "0x00498e20",
       "status": "RELOC",
@@ -42,21 +42,21 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindEntityInFavorRange(kind 4, filter 0xa07d7bb0/1, 0..100) finds a building."
+      "doc": "amt_SelectBuilding(kind 4, filter 0xa07d7bb0/1, 0..100) finds a building."
     },
     {
       "name": "upgrade_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindMissingBuildingUpgrade returns nonzero."
+      "doc": "amt_GetUpgrade returns nonzero."
     },
     {
       "name": "container",
       "role": "input",
       "type": "int",
       "init": -1,
-      "doc": "Container id from ai_FindMissingBuildingUpgrade. -1 means none."
+      "doc": "Container id from amt_GetUpgrade. -1 means none."
     },
     {
       "name": "sub_ret",
@@ -77,13 +77,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBetriebUpgraden. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUpgradeBetriebCredits. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBetriebUpgraden()",
+      "label": "am_PssblUpgradeBetriebCredits()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -149,7 +149,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBetriebUpgraden:1",
+      "src": "am_PssblUpgradeBetriebCredits:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -159,7 +159,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBetriebUpgraden:1",
+      "src": "am_PssblUpgradeBetriebCredits:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -169,7 +169,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBetriebUpgraden:1",
+      "src": "am_PssblUpgradeBetriebCredits:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -177,13 +177,13 @@
       "to": "rejected",
       "guard": "action_kind != 0 || kind3",
       "returns": "0",
-      "src": "ai_StartBetriebUpgraden:12",
+      "src": "am_PssblUpgradeBetriebCredits:12",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-req",
-      "src": "ai_StartBetriebUpgraden:12",
+      "src": "am_PssblUpgradeBetriebCredits:12",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -191,13 +191,13 @@
       "to": "rejected",
       "guard": "out1_kind != 0",
       "returns": "0",
-      "src": "ai_StartBetriebUpgraden:15",
+      "src": "am_PssblUpgradeBetriebCredits:15",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-req",
       "to": "c-building",
-      "src": "ai_StartBetriebUpgraden:15",
+      "src": "am_PssblUpgradeBetriebCredits:15",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -205,19 +205,19 @@
       "to": "rejected",
       "guard": "!building_found",
       "calls": [
-        "ai_FindEntityInFavorRange"
+        "amt_SelectBuilding"
       ],
       "returns": "0",
-      "src": "ai_StartBetriebUpgraden:25",
+      "src": "am_PssblUpgradeBetriebCredits:25",
       "doc": "The actor does not own the building this action needs."
     },
     {
       "from": "c-building",
       "to": "c-upgrade",
       "calls": [
-        "ai_FindEntityInFavorRange"
+        "amt_SelectBuilding"
       ],
-      "src": "ai_StartBetriebUpgraden:25",
+      "src": "am_PssblUpgradeBetriebCredits:25",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -225,21 +225,21 @@
       "to": "rejected",
       "guard": "!upgrade_found",
       "calls": [
-        "gm_ResolveEntityById",
-        "ai_FindMissingBuildingUpgrade"
+        "gm_FindById",
+        "amt_GetUpgrade"
       ],
       "returns": "0",
-      "src": "ai_StartBetriebUpgraden:30",
+      "src": "am_PssblUpgradeBetriebCredits:30",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-upgrade",
       "to": "c-target",
       "calls": [
-        "gm_ResolveEntityById",
-        "ai_FindMissingBuildingUpgrade"
+        "gm_FindById",
+        "amt_GetUpgrade"
       ],
-      "src": "ai_StartBetriebUpgraden:33",
+      "src": "am_PssblUpgradeBetriebCredits:33",
       "doc": "An upgrade is missing. A purchase request for it is built."
     },
     {
@@ -249,7 +249,7 @@
       "actions": [
         "target_type = 1"
       ],
-      "src": "ai_StartBetriebUpgraden:38",
+      "src": "am_PssblUpgradeBetriebCredits:38",
       "doc": "The item belongs into a known container of the building, so the request names that container."
     },
     {
@@ -258,7 +258,7 @@
       "actions": [
         "target_type = 4"
       ],
-      "src": "ai_StartBetriebUpgraden:44",
+      "src": "am_PssblUpgradeBetriebCredits:44",
       "doc": "The missing item has no container, so the request names the building itself (type 4, building id)."
     },
     {
@@ -271,7 +271,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBetriebUpgraden:53",
+      "src": "am_PssblUpgradeBetriebCredits:53",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -281,11 +281,11 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartBetriebUpgraden:51",
+      "src": "am_PssblUpgradeBetriebCredits:51",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     }
   ],
   "notes": [
-    "ai_StartBetriebUpgraden: GOLD 0x004993f0, GOLDDE 0x00499400, GOLDTL 0x00498e20 and GOLDDETL 0x00487870. The parent id passed to ai_SelectBestMethod is 0x15 itself, so ai_IsMethodActive blocks recursion."
+    "am_PssblUpgradeBetriebCredits: GOLD 0x004993f0, GOLDDE 0x00499400, GOLDTL 0x00498e20 and GOLDDETL 0x00487870. The parent id passed to ai_SelectBestMethod is 0x15 itself, so ai_IsMethodActive blocks recursion."
   ]
 }

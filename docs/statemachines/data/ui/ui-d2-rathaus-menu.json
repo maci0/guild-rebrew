@@ -52,9 +52,9 @@
       "values": {
         "0": "none",
         "1": "d2_OpenRathausGebInfo",
-        "2": "d2_OpenTagesordnungDialog",
-        "3": "d2_RunAmtCandidatesMenu",
-        "4": "d2_ShowTaxStatistics"
+        "2": "ob_Tagesordnung_Overwiev",
+        "3": "ob_AmtInfoMain",
+        "4": "sim_ViewTaxes"
       },
       "doc": "Last dialog started."
     }
@@ -87,7 +87,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The player leaves the room or the game closes the screen, so the frame loop ends."
     }
   ],
@@ -134,7 +134,7 @@
       ],
       "src": "d2_RunRathausMenu:28",
       "calls": [
-        "d2_ShowTaxStatistics"
+        "sim_ViewTaxes"
       ],
       "doc": "Developer shortcut: with the all entities controllable cheat on, the key with scancode 0x14 opens the tax statistics."
     },
@@ -162,7 +162,7 @@
       ],
       "src": "d2_RunRathausMenu:35",
       "calls": [
-        "d2_OpenTagesordnungDialog"
+        "ob_Tagesordnung_Overwiev"
       ],
       "doc": "Opens the agenda of the next council session."
     },
@@ -176,7 +176,7 @@
       ],
       "src": "d2_RunRathausMenu:38",
       "calls": [
-        "d2_RunAmtCandidatesMenu"
+        "ob_AmtInfoMain"
       ],
       "doc": "Opens the menu that shows the town offices and their candidates."
     },

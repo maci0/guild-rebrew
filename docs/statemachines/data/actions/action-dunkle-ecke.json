@@ -182,11 +182,11 @@
     {
       "id": "create",
       "label": "he_AllocDunkleEcke()",
-      "doc": "Create handler called from he_CreateEventFromRequest."
+      "doc": "Create handler called from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
+      "label": "dispatch from he_Update",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
     },
     {
@@ -200,7 +200,7 @@
     {
       "id": "created",
       "label": "Record allocated",
-      "doc": "The record was just allocated by he_CreateEventFromRequest and the create handler is about to run."
+      "doc": "The record was just allocated by he_AllocHandlungsEinheit and the create handler is about to run."
     },
     {
       "id": "s0",
@@ -273,9 +273,9 @@
       "calls": [
         "gm_RandomMod",
         "gm_AddTime",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ff_Objekt",
         "cm_SendSetHE"
       ],
@@ -293,9 +293,9 @@
       "calls": [
         "gm_RandomMod",
         "gm_AddTime",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ff_Objekt",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
@@ -325,7 +325,7 @@
       "calls": [
         "cm_SendCancelCharacterActions",
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The hunt is over and the informant disappears from the town. The cleanup at 0x00557de9 removes the informant if still alive (only with flags & 2), then frees the record.",
       "src": "0x00557e1c"
@@ -340,7 +340,7 @@
       "calls": [
         "cm_SendCancelCharacterActions",
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00557e1c",
       "doc": "The framework cancelled the hunt. The informant character is removed from the world and the record is released."
@@ -404,7 +404,7 @@
       "event": "tick",
       "guard": "!replica && cmd_done && !target_exists",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "0x005576f5",
@@ -494,7 +494,7 @@
       "guard": "!replica && cmd_done && !home_valid",
       "calls": [
         "gm_AddTime",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "0x00557b38",
@@ -539,7 +539,7 @@
       "event": "tick",
       "guard": "!replica && cmd_done && !home_valid",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "0x00557b38",
@@ -570,7 +570,7 @@
     "The entry checks, the jump table at 0x00557e30, every cm_SendSetHE mode and the writes to +0x70, +0xbc and +0xc0 were checked against the GOLDTL disassembly at 0x00557460 and agree with he_RunDunkleEcke. The inner record scan loops were compared by their calls and constants only.",
     "Unlike most handlers this one does not reset pending_command_id to -1 after the command completed.",
     "State 0 treats a still pending spawn command (status 0) like a failed one and goes to state 4.",
-    "he_ClearDunkleEcke (daily maintenance, he_ClearDunkleEcke) removes a corner object whose day stamp (+0x28, written by he_AllocDunkleEcke) is more than one day old. It does not touch the action record.",
-    "+0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog:152 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke:5), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, ai_RunDunkleEcke), and the debug key in d2_RunWirtshausContactMenu:74. Request +0x5c (record +0xb0) is the building."
+    "he_SupervisorDunkleEcke (daily maintenance, he_SupervisorDunkleEcke) removes a corner object whose day stamp (+0x28, written by he_AllocDunkleEcke) is more than one day old. It does not touch the action record.",
+    "+0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog:152 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke:5), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, am_ExecDunkleEcke), and the debug key in d2_RunWirtshausContactMenu:74. Request +0x5c (record +0xb0) is the building."
   ]
 }

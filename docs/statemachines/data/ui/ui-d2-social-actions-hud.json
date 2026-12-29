@@ -23,8 +23,8 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowFestInvitation",
-        "2": "d2_RunTalenteDialog(entity, mode, 3)",
+        "1": "ob_Fest",
+        "2": "ob_TalentTrainieren(entity, mode, 3)",
         "3": "d2_ShowAnschwaerzenDialog"
       },
       "doc": "Last sub dialog started."
@@ -34,7 +34,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_EndCameraAndUiMode ran after the Anschwaerzen dialog."
+      "doc": "sv_ZoomOut ran after the Anschwaerzen dialog."
     }
   ],
   "events": [
@@ -60,7 +60,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends because the player left the spot or the scene changed."
     }
   ],
@@ -107,7 +107,7 @@
       ],
       "src": "d2_RunSocialActionsHud:14",
       "calls": [
-        "d2_ShowFestInvitation"
+        "ob_Fest"
       ],
       "doc": "The player invites this person to a feast; the invitation screen opens."
     },
@@ -120,7 +120,7 @@
       ],
       "src": "d2_RunSocialActionsHud:17",
       "calls": [
-        "d2_RunTalenteDialog"
+        "ob_TalentTrainieren"
       ],
       "doc": "The Talente (talents) dialog opens on page 3 for this person, used here for the Kampf (fight) talents. The click itself starts no fight."
     },
@@ -135,7 +135,7 @@
       "src": "d2_RunSocialActionsHud:20",
       "calls": [
         "d2_ShowAnschwaerzenDialog",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player denounces this person; the Anschwaerzen dialog opens and the camera and UI mode ends afterwards."
     },

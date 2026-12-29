@@ -126,8 +126,8 @@
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "What the pending entry is (a running poison or spy action, by the contacts of the menu) is not visible in this file. The cost is in action points: gm_ModifyHealth changes field +0x194.",
-    "The wait loop calls main_RunFrameLoop(0, 0x20007). Loop flags 0x677c7."
+    "The wait loop calls MASTER(0, 0x20007). Loop flags 0x677c7."
   ]
 }

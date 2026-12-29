@@ -190,7 +190,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The raid is over on this client. he_FreeAction released the record.",
+      "doc": "The raid is over on this client. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -201,7 +201,7 @@
       "event": "tick",
       "guard": "!driver",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "An instance that does not drive the cancelled raid drops it; the driving instance handles the actors.",
       "src": "he_RunRazzia:12"
@@ -226,7 +226,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The cancelled raid sends its men home and ends. The state is forced to 1, and the record is freed in the same call.",
       "src": "he_RunRazzia:110"
@@ -507,7 +507,7 @@
       "event": "tick",
       "guard": "!driver",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The raid has ended on an instance that does not drive it, so the record is released without moving anyone.",
       "src": "he_RunRazzia:378"
@@ -522,7 +522,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Every listed actor that still exists is sent to the home building and unbound from the action slot, then the record is freed.",
       "src": "he_RunRazzia:378"
@@ -582,7 +582,7 @@
     "Cases 0 and 2 test `!e[0x78] & 2`, which is always 0, so non-driver instances also run those cases. Cases 1, 3 and -1 test `!(e[0x78] & 2)` correctly. This matches the native code (status RELOC).",
     "On a cancelled driver record the code overwrites -2 with 1 before the pending-command test. If a command is pending, that call returns with state 1 stored and the local n lost, so the later state 1 call sends SetHE(-1) instead of freeing directly. The sm2 self loop approximates this.",
     "States 4 and 5 are not guarded by the driver flag.",
-    "he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past the due time at +0x52; the +0x52 writes listed in the transitions are the delays until the next tick. That gate is not modelled here.",
+    "he_Update (he_Update:11) calls a handler only when gm_GameTime is past the due time at +0x52; the +0x52 writes listed in the transitions are the delays until the next tick. That gate is not modelled here.",
     "he_StartRazzia (creation handler): on the driver, when the target building is missing it sends SetHE(-1) and then still sends SetHE(0); pending_command_id keeps only the second command id.",
     "In state 3 the target building pointer is used without a null check.",
     "GOLD 0x00546410 and GOLDDETL 0x00534830 have the same size (2676) and status RELOC. The C reads gm_AllEntitiesControllable in all editions."

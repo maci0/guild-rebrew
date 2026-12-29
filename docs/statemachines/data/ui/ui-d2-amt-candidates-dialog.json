@@ -8,7 +8,7 @@
   "summary": "Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the right button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.",
   "sources": [
     {
-      "function": "d2_RunAmtCandidatesDialog",
+      "function": "ob_AmtInfoOverwiew",
       "module": "GOLDTL",
       "va": "0x005cd810",
       "status": "RELOC",
@@ -32,7 +32,7 @@
       "init": 1,
       "min": 0,
       "max": 8,
-      "doc": "Slots returned by amt_FindOfficeSlotsByKind or amt_CollectOfficeGroup7."
+      "doc": "Slots returned by amt_GetAmtGroupByClass or amt_GetEhrenaemter."
     },
     {
       "name": "candidate_valid",
@@ -60,13 +60,13 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     }
   ],
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunAmtCandidatesDialog(office)",
+      "label": "ob_AmtInfoOverwiew(office)",
       "doc": "Another part of the game calls this function, which starts the dialog or menu."
     },
     {
@@ -96,7 +96,7 @@
     },
     {
       "id": "info-closed",
-      "label": "d2_ShowAmtInfo returns",
+      "label": "ob_AmtInfo returns",
       "doc": "The nested dialog ended and control is back in this loop."
     }
   ],
@@ -121,7 +121,7 @@
     {
       "id": "info",
       "label": "Office info dialog",
-      "doc": "d2_ShowAmtInfo(candidate text, record). The grid is hidden."
+      "doc": "ob_AmtInfo(candidate text, record). The grid is hidden."
     },
     {
       "id": "closed",
@@ -140,21 +140,21 @@
         "d2_CenterDialogWindows"
       ],
       "doc": "The player picked an office building in the chamber overview. The card grid frame is loaded and centered.",
-      "src": "d2_RunAmtCandidatesDialog:21"
+      "src": "ob_AmtInfoOverwiew:21"
     },
     {
       "from": "rebuild",
       "to": "closed",
       "guard": "!((office > 0 && office < 7) || office == 8 || office == 7)",
       "doc": "The office group number is not one the game knows (1 to 8). Nothing is shown.",
-      "src": "d2_RunAmtCandidatesDialog:60"
+      "src": "ob_AmtInfoOverwiew:60"
     },
     {
       "from": "rebuild",
       "to": "closed",
       "guard": "candidate_count == 0",
       "doc": "Nobody holds or applies for an office in this group. Nothing is shown.",
-      "src": "d2_RunAmtCandidatesDialog:63"
+      "src": "ob_AmtInfoOverwiew:63"
     },
     {
       "from": "rebuild",
@@ -164,15 +164,15 @@
       ],
       "calls": [
         "d2_ClearWindowChildren",
-        "amt_FindOfficeSlotsByKind",
-        "amt_CollectOfficeGroup7",
-        "he_StartHandlungSearch",
-        "gm_GetEntityHealth",
+        "amt_GetAmtGroupByClass",
+        "amt_GetEhrenaemter",
+        "he_ff_Handlung",
+        "sim_GetPlayerHealth",
         "d2_DrawOfficeCandidateGrid",
         "d2_DrawPersonCardGrid"
       ],
       "doc": "The cards are filled with the current holders and candidates and their status lines.",
-      "src": "d2_RunAmtCandidatesDialog:166"
+      "src": "ob_AmtInfoOverwiew:166"
     },
     {
       "from": "shown",
@@ -184,7 +184,7 @@
         "refresh = 1"
       ],
       "doc": "The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others.",
-      "src": "d2_RunAmtCandidatesDialog:182"
+      "src": "ob_AmtInfoOverwiew:182"
     },
     {
       "from": "shown",
@@ -196,7 +196,7 @@
         "refresh = 1"
       ],
       "doc": "The player lets go of the right button. The grid switches back to the player's own point of view.",
-      "src": "d2_RunAmtCandidatesDialog:196"
+      "src": "ob_AmtInfoOverwiew:196"
     },
     {
       "from": "shown",
@@ -204,10 +204,10 @@
       "event": "info-click",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_ShowAmtInfo"
+        "ob_AmtInfo"
       ],
       "doc": "The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens.",
-      "src": "d2_RunAmtCandidatesDialog:211"
+      "src": "ob_AmtInfoOverwiew:211"
     },
     {
       "from": "info",
@@ -220,7 +220,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The office info dialog closed. The grid is shown again and refreshed.",
-      "src": "d2_RunAmtCandidatesDialog:222"
+      "src": "ob_AmtInfoOverwiew:222"
     },
     {
       "from": "shown",
@@ -230,7 +230,7 @@
         "refresh = 1"
       ],
       "doc": "The player clicked something else in the grid. The grid is refreshed.",
-      "src": "d2_RunAmtCandidatesDialog:222"
+      "src": "ob_AmtInfoOverwiew:222"
     },
     {
       "from": "shown",
@@ -240,7 +240,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAmtCandidatesDialog:168"
+      "src": "ob_AmtInfoOverwiew:168"
     },
     {
       "from": "shown",
@@ -250,12 +250,12 @@
         "d2_DestroyForm"
       ],
       "doc": "The card grid is removed and the chamber overview comes back.",
-      "src": "d2_RunAmtCandidatesDialog:226"
+      "src": "ob_AmtInfoOverwiew:226"
     }
   ],
   "notes": [
-    "Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (d2_RunAmtCandidatesDialog:72-130).",
-    "A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (d2_RunAmtCandidatesDialog:185-190).",
+    "Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (ob_AmtInfoOverwiew:72-130).",
+    "A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (ob_AmtInfoOverwiew:185-190).",
     "GOLD (0x005c1650) centers with d2_CenterDialogWindows and frees the form with d2_DestroyForm.",
     "The two early returns in the rebuild step leave the loaded form alive."
   ]

@@ -51,7 +51,7 @@ stateDiagram-v2
 | Not sent |  | final | Returns -1. No slot has the id. |  |
 | Request queued |  | normal | Request layout: byte 0 slot id, bytes 1 to 4 first character id or -1, byte 5 new status, byte 6 mode, bytes 7 to 10 second character id or -1. |  |
 | Validation |  | choice | The request is tested against the current state of the office. |  |
-| Apply assignment |  | normal | The office change is being carried out by amt_ApplyOfficeAssignment. | [Apply office assignment](amt-office-assignment-apply.md) |
+| Apply assignment |  | normal | The office change is being carried out by amt_ExSetAmtInst. | [Apply office assignment](amt-office-assignment-apply.md) |
 | Applied |  | final | The office table now shows the new holder, challenger and status. The reply code is 1. |  |
 | Rejected |  | final | The office stays as it was. The reply code is 2 and a waiting caller sees a failed command. |  |
 
@@ -67,8 +67,8 @@ stateDiagram-v2
 | 5 | Validation | automatic | `slot_status != 1 \|\| slot_has_setter` | Rejected | A user command needs a held slot without a pending motion. | `reply = 2` |  | `amt_ChkSetAmtInst:16` |
 | 6 | Validation | automatic | `!ids_exist` | Rejected | A character named in the request no longer exists, so the change is refused. | `reply = 2` |  | `amt_ChkSetAmtInst:22` |
 | 7 | Validation | automatic |  | Apply assignment | A player's dismissal motion against a held, unchallenged office is accepted for execution. |  |  | `amt_ChkSetAmtInst:28` |
-| 8 | Apply assignment | execute | `!ids_exist \|\| !slot_known` | Rejected | The office or a person named in the command does not exist, so no office changes hands. amt_ApplyOfficeAssignment returned 0. | `reply = 2` | `amt_ApplyOfficeAssignment` | `cm_ClientExExecuteOffice:4` |
-| 9 | Apply assignment | execute |  | Applied | The change was carried out and the sender is told that it succeeded. | `reply = 1` | `amt_ApplyOfficeAssignment` | `cm_ClientExExecuteOffice:4` |
+| 8 | Apply assignment | execute | `!ids_exist \|\| !slot_known` | Rejected | The office or a person named in the command does not exist, so no office changes hands. amt_ExSetAmtInst returned 0. | `reply = 2` | `amt_ExSetAmtInst` | `cm_ClientExExecuteOffice:4` |
+| 9 | Apply assignment | execute |  | Applied | The change was carried out and the sender is told that it succeeded. | `reply = 1` | `amt_ExSetAmtInst` | `cm_ClientExExecuteOffice:4` |
 
 ## Events
 
@@ -109,6 +109,6 @@ stateDiagram-v2
 ## Notes
 
 - Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_RequestSetNewAmtstraeger(id, character, mode) sends status 1. amt_RequestKickAmtstraeger(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.
-- Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and amt_InitOfficeHolders.
-- cm_ValidateGeneric (cm_ValidateGeneric:3) is the client validation entry that calls amt_ChkSetAmtInst. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).
+- Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_CalcEhrenamt and init_Stadtaemter.
+- cm_ChkSetAmt (cm_ChkSetAmt:3) is the client validation entry that calls amt_ChkSetAmtInst. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).
 - The validation tests the mode first, so a system command is accepted even for an unknown slot id. The apply step then fails on the slot lookup.

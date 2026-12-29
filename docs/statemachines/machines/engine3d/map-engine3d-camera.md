@@ -44,12 +44,12 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Between frames |  | initial | The engine has nothing to draw or load. |  |
-| Camera animation ownership |  | normal | The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. d3_EndCameraAndUiMode ends a camera focus mode and sends the camera back to its stored place. | [Camera animation ownership](d3-camera-control.md) |
+| Camera animation ownership |  | normal | The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. sv_ZoomOut ends a camera focus mode and sends the camera back to its stored place. | [Camera animation ownership](d3-camera-control.md) |
 | Camera height following the terrain |  | normal | d3_AdjustCameraHeight keeps the camera at its chosen height above the averaged terrain. Each call moves it 1/15 of the remaining difference, at most 10 units, and stops inside a 5 unit dead band. | [Camera height following the terrain](d3-camera-height-follow.md) |
 | Debug render hotkeys |  | normal | HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection. | [Debug render hotkeys](d3-debug-camera-hotkeys.md) |
-| Player camera controller |  | normal | d3_UpdateCameraController is the per frame entry for player control of the town map camera. | [Player camera controller](d3-camera-controller.md) |
+| Player camera controller |  | normal | sv_HandleScrolling is the per frame entry for player control of the town map camera. | [Player camera controller](d3-camera-controller.md) |
 | Scene context slot lifecycle |  | normal | Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DeleteUniverse. | [Scene context (universe) slot lifecycle](d3-scene-context.md) |
-| World and building view setup |  | normal | The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown. | [World and building view setup](d3-scene-view-context.md) |
+| World and building view setup |  | normal | The 3D view is prepared either for the town map or for a building. init_PrepareCity sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. init_PrepareLocation sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown. | [World and building view setup](d3-scene-view-context.md) |
 
 ## Transitions
 
@@ -87,18 +87,18 @@ stateDiagram-v2
 | `StartObjectTransformAnimation` | C source | EXACT | GOLDTL `0x00412d30` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_AdjustCameraHeight` | C source | EXACT | GOLDTL `0x0052ad70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `HandleKeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
-| `d3_UpdateCameraController` | C source | EXACT | GOLDTL `0x0052c9b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_HandleScrolling` | C source | EXACT | GOLDTL `0x0052c9b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_SelectUniverse` | C source | EXACT | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_ResetWorldSceneState` | C source | EXACT | GOLDTL `0x00516f60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_PrepareCity` | C source | EXACT | GOLDTL `0x00516f60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Sub-machines
 
-- [Camera animation ownership](d3-camera-control.md): The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. d3_EndCameraAndUiMode ends a camera focus mode and sends the camera back to its stored place.
+- [Camera animation ownership](d3-camera-control.md): The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. sv_ZoomOut ends a camera focus mode and sends the camera back to its stored place.
 - [Camera height following the terrain](d3-camera-height-follow.md): d3_AdjustCameraHeight keeps the camera at its chosen height above the averaged terrain. Each call moves it 1/15 of the remaining difference, at most 10 units, and stops inside a 5 unit dead band.
 - [Debug render hotkeys](d3-debug-camera-hotkeys.md): HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.
-- [Player camera controller](d3-camera-controller.md): d3_UpdateCameraController is the per frame entry for player control of the town map camera. With a camera present and the game timer running it reads keyboard panning, mouse dragging and the height adjustment and stores the camera pose on the local player's entity. While the timer is paused or no camera exists it drops the pan flag and gives the mouse cursor back.
+- [Player camera controller](d3-camera-controller.md): sv_HandleScrolling is the per frame entry for player control of the town map camera. With a camera present and the game timer running it reads keyboard panning, mouse dragging and the height adjustment and stores the camera pose on the local player's entity. While the timer is paused or no camera exists it drops the pan flag and gives the mouse cursor back.
 - [Scene context (universe) slot lifecycle](d3-scene-context.md): Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DeleteUniverse. Every transition is one call of the listed function.
-- [World and building view setup](d3-scene-view-context.md): The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.
+- [World and building view setup](d3-scene-view-context.md): The 3D view is prepared either for the town map or for a building. init_PrepareCity sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. init_PrepareLocation sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.
 
 ## Notes
 

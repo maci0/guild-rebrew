@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x25: spy on a rival (Spionage). It picks a ranked target, prices the job from both parties' wealth and a random factor, and rejects when the price exceeds 22% of the treasury or a spying action is already active.",
   "sources": [
     {
-      "function": "ai_StartSpionage",
+      "function": "am_PssblSpionage",
       "module": "GOLDTL",
       "va": "0x0049bfa0",
       "status": "RELOC",
@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x19)+10) finds a target."
+      "doc": "amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x19)+10) finds a target."
     },
     {
       "name": "price",
@@ -56,13 +56,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartSpionage. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblSpionage. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartSpionage()",
+      "label": "am_PssblSpionage()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -88,7 +88,7 @@
       "id": "c-target",
       "label": "Target found?",
       "kind": "choice",
-      "doc": "The target is the feud target when it passes filter 0xf00500, otherwise the next candidate of the entity ring whose score lies between 0 and the random limit 10..34 (ai_SelectRankedCandidates)."
+      "doc": "The target is the feud target when it passes filter 0xf00500, otherwise the next candidate of the entity ring whose score lies between 0 and the random limit 10..34 (amt_SelectPlayerCsh)."
     },
     {
       "id": "c-price",
@@ -117,7 +117,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSpionage:1",
+      "src": "am_PssblSpionage:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -127,7 +127,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSpionage:1",
+      "src": "am_PssblSpionage:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -137,7 +137,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSpionage:1",
+      "src": "am_PssblSpionage:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -149,13 +149,13 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartSpionage:14",
+      "src": "am_PssblSpionage:14",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-zero",
       "to": "c-target",
-      "src": "ai_StartSpionage:14",
+      "src": "am_PssblSpionage:14",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -163,17 +163,17 @@
       "to": "rejected",
       "guard": "!target_found",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartSpionage:18",
+      "src": "am_PssblSpionage:17",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
       "from": "c-target",
       "to": "c-price",
-      "src": "ai_StartSpionage:18",
+      "src": "am_PssblSpionage:17",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -184,13 +184,13 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "0",
-      "src": "ai_StartSpionage:27",
+      "src": "am_PssblSpionage:26",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-price",
       "to": "c-active",
-      "src": "ai_StartSpionage:27",
+      "src": "am_PssblSpionage:26",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -198,10 +198,10 @@
       "to": "rejected",
       "guard": "active",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "returns": "0",
-      "src": "ai_StartSpionage:30",
+      "src": "am_PssblSpionage:29",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -211,10 +211,10 @@
         "ret = 0x25"
       ],
       "doc": "The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed.",
-      "src": "ai_StartSpionage:33"
+      "src": "am_PssblSpionage:32"
     }
   ],
   "notes": [
-    "ai_StartSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested."
+    "am_PssblSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested."
   ]
 }

@@ -88,12 +88,12 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest()",
+      "label": "he_AllocHandlungsEinheit()",
       "doc": "The create handler runs once with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions()",
+      "label": "dispatch from he_Update()",
       "doc": "One call of the dispatch handler after due_time (+0x52) has passed."
     },
     {
@@ -107,7 +107,7 @@
     {
       "id": "unborn",
       "label": "Not created",
-      "doc": "Slot not yet filled by he_CreateEventFromRequest."
+      "doc": "Slot not yet filled by he_AllocHandlungsEinheit."
     },
     {
       "id": "s0",
@@ -130,7 +130,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The threat is closed. The lowered relation and the crime record stay; only the action is removed. he_FreeAction cleared the slot.",
+      "doc": "The threat is closed. The lowered relation and the crime record stay; only the action is removed. he_FreeHandlungsEinheit cleared the slot.",
       "kind": "final"
     }
   ],
@@ -185,7 +185,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_HandleAction0x2e:35",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
@@ -195,7 +195,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_HandleAction0x2e:35",
       "doc": "The ended action is removed: its data is released and the slot is cleared."

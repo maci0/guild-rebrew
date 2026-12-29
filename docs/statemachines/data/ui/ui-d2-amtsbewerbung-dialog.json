@@ -67,7 +67,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "apply_enabled",
@@ -213,7 +213,7 @@
       "event": "info",
       "guard": "form_loaded",
       "calls": [
-        "d2_ShowAmtInfo"
+        "ob_AmtInfo"
       ],
       "doc": "The player presses the info button. The description of the office opens on top.",
       "src": "d2_RunAmtsbewerbungDialog:107"

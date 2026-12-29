@@ -8,14 +8,14 @@
   "summary": "Computer player method 0x2d: use an office privilege (Privileg). The pick callback asks ai_SelectPrivTarget for a privilege and target. The run callback forwards to aimp_ExecActivePrivs.",
   "sources": [
     {
-      "function": "ai_StartUsePrivs",
+      "function": "am_PssblUsePrivs",
       "module": "GOLDTL",
       "va": "0x0049d180",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "ai_RunUsePrivs",
+      "function": "am_ExecUsePrivs",
       "module": "GOLDTL",
       "va": "0x0049d200",
       "status": "RELOC",
@@ -63,25 +63,25 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartUsePrivs. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUsePrivs. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     },
     {
       "name": "run_ret",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunUsePrivs. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecUsePrivs. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartUsePrivs()",
+      "label": "am_PssblUsePrivs()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     },
     {
       "id": "run",
-      "label": "ai_RunUsePrivs()",
+      "label": "am_ExecUsePrivs()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -142,7 +142,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs:1",
+      "src": "am_PssblUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -153,7 +153,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs:1",
+      "src": "am_PssblUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -164,7 +164,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs:1",
+      "src": "am_PssblUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -175,7 +175,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs:1",
+      "src": "am_PssblUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -186,14 +186,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs:1",
+      "src": "am_PssblUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-dispatch",
       "event": "run",
-      "src": "ai_RunUsePrivs:1",
+      "src": "am_ExecUsePrivs:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -201,13 +201,13 @@
       "to": "rejected",
       "guard": "action_kind != 0 || busy != 0",
       "returns": "0",
-      "src": "ai_StartUsePrivs:6",
+      "src": "am_PssblUsePrivs:6",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-target",
-      "src": "ai_StartUsePrivs:12",
+      "src": "am_PssblUsePrivs:12",
       "doc": "The call is top-level, so the actor looks for a privilege it holds and a target for it."
     },
     {
@@ -218,7 +218,7 @@
         "ai_SelectPrivTarget"
       ],
       "returns": "0",
-      "src": "ai_StartUsePrivs:16",
+      "src": "am_PssblUsePrivs:16",
       "doc": "The actor holds no usable privilege or no target fits, so the method is dropped."
     },
     {
@@ -232,7 +232,7 @@
       ],
       "returns": "0x2d",
       "doc": "Both 0x18 byte records are copied to the outputs.",
-      "src": "ai_StartUsePrivs:20"
+      "src": "am_PssblUsePrivs:20"
     },
     {
       "from": "r-dispatch",
@@ -245,7 +245,7 @@
         "aimp_ExecActivePrivs"
       ],
       "returns": "0x2d",
-      "src": "ai_RunUsePrivs:3",
+      "src": "am_ExecUsePrivs:3",
       "doc": "The privilege was carried out. The method counts as executed."
     },
     {
@@ -255,11 +255,11 @@
         "aimp_ExecActivePrivs"
       ],
       "returns": "0",
-      "src": "ai_RunUsePrivs:3",
+      "src": "am_ExecUsePrivs:3",
       "doc": "The dispatcher refused the stored request, so nothing happens."
     }
   ],
   "notes": [
-    "ai_RunUsePrivs: GOLD 0x0049d7c0, GOLDDE 0x0049d7d0, GOLDTL 0x0049d200 and GOLDDETL 0x0048bc40."
+    "am_ExecUsePrivs: GOLD 0x0049d7c0, GOLDDE 0x0049d7d0, GOLDTL 0x0049d200 and GOLDDETL 0x0048bc40."
   ]
 }

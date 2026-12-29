@@ -73,7 +73,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The performance is over. he_FreeAction released the record.",
+      "doc": "The performance is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -96,7 +96,7 @@
         "gm_AddTime",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "init_EnsureObjektSceneContext",
+        "init_GetObjectUniverse",
         "d3_SelectUniverse",
         "evt_OpenScript",
         "evt_RunScriptWithCommandline"
@@ -136,7 +136,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a0:17",
       "doc": "The performance is over and its record is removed."

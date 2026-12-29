@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-action0x9a.json`](../../data/actions/he-start-action0x9a.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Create handler of action kind 0x9a. When he_HasNoActiveAction0x9a allows it the record is first requested into state 0 one day ahead; a cancel request is sent in every case.
 
@@ -32,7 +32,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 requested, due in 24 hours | `0` | choice | The search did not reach any kind 0x9a record for the pair (not even this one), so this one is scheduled to live for a day. |  |
 | -1 Cancel requested | `-1` | final | The handler always ends by asking for the action to be cancelled; the action has no other behavior beyond existing. pending_command_id and the return value are the cancel command id. |  |
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `no_active_0x9a` | input | bool | 0 |  | he_HasNoActiveAction0x9a(f_ac, record of f_b0) != 0. The search walks all kind 0x9a records, including this new one, which already has kind 0x9a and the same f_ac and f_b0. It is therefore 0 unless the search never reaches the new record: he_fn_Handlung returns nothing at once when the first used slot is he_LastEventSlot, so only a new record that is the only one in slots 0 to he_LastEventSlot gives 1. |
 | `state0_sent` | output | bool | 0 |  | 1 when cm_SendSetHE(0) was sent with due time now + 24 hours. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 

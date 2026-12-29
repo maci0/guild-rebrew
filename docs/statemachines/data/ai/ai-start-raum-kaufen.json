@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0xe: buy a room extension (Raum) for a building. It only answers a nested request (code 1) for an object of prototype kind 2 in a named building and accepts when the owner can pay and the room limit, counting pending actions 0x1f, is not reached.",
   "sources": [
     {
-      "function": "ai_StartRaumKaufen",
+      "function": "am_PssblRaumKaufen",
       "module": "GOLDTL",
       "va": "0x004974e0",
       "status": "RELOC",
@@ -100,13 +100,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartRaumKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblRaumKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartRaumKaufen()",
+      "label": "am_PssblRaumKaufen()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -191,7 +191,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRaumKaufen:1",
+      "src": "am_PssblRaumKaufen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -201,7 +201,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRaumKaufen:1",
+      "src": "am_PssblRaumKaufen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -211,7 +211,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRaumKaufen:1",
+      "src": "am_PssblRaumKaufen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -219,13 +219,13 @@
       "to": "rejected",
       "guard": "kind3",
       "returns": "0",
-      "src": "ai_StartRaumKaufen:10",
+      "src": "am_PssblRaumKaufen:10",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-kind",
       "to": "c-mode",
-      "src": "ai_StartRaumKaufen:10",
+      "src": "am_PssblRaumKaufen:10",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -233,13 +233,13 @@
       "to": "rejected",
       "guard": "mode != 1",
       "returns": "0",
-      "src": "ai_StartRaumKaufen:13",
+      "src": "am_PssblRaumKaufen:13",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-mode",
       "to": "c-item",
-      "src": "ai_StartRaumKaufen:13",
+      "src": "am_PssblRaumKaufen:13",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -247,13 +247,13 @@
       "to": "rejected",
       "guard": "item_type != 2",
       "returns": "0",
-      "src": "ai_StartRaumKaufen:16",
+      "src": "am_PssblRaumKaufen:16",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-item",
       "to": "c-proto",
-      "src": "ai_StartRaumKaufen:16",
+      "src": "am_PssblRaumKaufen:16",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -261,13 +261,13 @@
       "to": "rejected",
       "guard": "proto_kind != 2",
       "returns": "0",
-      "src": "ai_StartRaumKaufen:19",
+      "src": "am_PssblRaumKaufen:19",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-proto",
       "to": "c-bld",
-      "src": "ai_StartRaumKaufen:19",
+      "src": "am_PssblRaumKaufen:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -275,13 +275,13 @@
       "to": "rejected",
       "guard": "bld_type != 4",
       "returns": "0",
-      "src": "ai_StartRaumKaufen:22",
+      "src": "am_PssblRaumKaufen:22",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-bld",
       "to": "c-building",
-      "src": "ai_StartRaumKaufen:22",
+      "src": "am_PssblRaumKaufen:22",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -292,13 +292,13 @@
         "gm_SearchTable67"
       ],
       "returns": "0",
-      "src": "ai_StartRaumKaufen:26",
+      "src": "am_PssblRaumKaufen:26",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-building",
       "to": "c-price",
-      "src": "ai_StartRaumKaufen:26",
+      "src": "am_PssblRaumKaufen:26",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -310,13 +310,13 @@
         "gm_GetSeasonPrice"
       ],
       "returns": "0",
-      "src": "ai_StartRaumKaufen:37",
+      "src": "am_PssblRaumKaufen:37",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-price",
       "to": "c-rooms",
-      "src": "ai_StartRaumKaufen:37",
+      "src": "am_PssblRaumKaufen:37",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -328,13 +328,13 @@
         "gm_fn_Objekt"
       ],
       "returns": "0",
-      "src": "ai_StartRaumKaufen:49",
+      "src": "am_PssblRaumKaufen:49",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-rooms",
       "to": "c-pending",
-      "src": "ai_StartRaumKaufen:49",
+      "src": "am_PssblRaumKaufen:49",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -342,11 +342,11 @@
       "to": "rejected",
       "guard": "rooms + pending >= limit",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "returns": "0",
-      "src": "ai_StartRaumKaufen:57",
+      "src": "am_PssblRaumKaufen:57",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -355,11 +355,11 @@
       "actions": [
         "ret = 0xe"
       ],
-      "src": "ai_StartRaumKaufen:57",
+      "src": "am_PssblRaumKaufen:57",
       "doc": "There is still space for one more room, so the purchase is offered."
     }
   ],
   "notes": [
-    "ai_StartRaumKaufen: GOLD 0x00497ae0, GOLDDE 0x00497af0, GOLDTL 0x004974e0 and GOLDDETL 0x00485f60. The request records are not modified."
+    "am_PssblRaumKaufen: GOLD 0x00497ae0, GOLDDE 0x00497af0, GOLDTL 0x004974e0 and GOLDDETL 0x00485f60. The request records are not modified."
   ]
 }

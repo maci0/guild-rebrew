@@ -22,7 +22,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateConquerFlag",
+      "function": "cmb_ActConquerField",
       "module": "GOLDTL",
       "va": "0x004d87f0",
       "basis": "native"
@@ -35,7 +35,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_UpdateBuildStageMeshes",
+      "function": "he_UpdateBuildingSide",
       "module": "GOLDTL",
       "va": "0x00573e10",
       "basis": "source"
@@ -74,7 +74,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_BindEntitySceneObject",
+      "function": "init_RegisterObject",
       "module": "GOLDTL",
       "va": "0x00510820",
       "status": "RELOC",
@@ -222,7 +222,7 @@
     {
       "id": "d3-conquer-flag",
       "label": "Battle flag point marker",
-      "doc": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
+      "doc": "In battles a flag point is a scene object named in an order record. cmb_ActConquerField keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
       "machine": "d3-conquer-flag"
     },
     {
@@ -234,7 +234,7 @@
     {
       "id": "d3-build-stage-meshes",
       "label": "Construction site stage meshes",
-      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
+      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. he_UpdateBuildingSide shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
       "machine": "d3-build-stage-meshes"
     },
     {
@@ -270,7 +270,7 @@
     {
       "id": "d3-bind-entity-scene-object",
       "label": "Scene object binding to a game entity",
-      "doc": "d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
+      "doc": "init_RegisterObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
       "machine": "d3-bind-entity-scene-object"
     },
     {

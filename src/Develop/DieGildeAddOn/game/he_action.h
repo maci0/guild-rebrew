@@ -32,7 +32,7 @@ typedef struct HE_ACTION {
 
 void he_AllocBetriebsPruefung(char* e);
 void he_AllocKillPlayer(char* e);
-void he_AllocPlagueEvent(char* o);
+void he_AllocEvtPest(char* o);
 void he_AllocSellObjekt(void* record);
 void he_FreeActionThunk(void);
 void he_HandleAction0x82SkillModifier(char* u);
@@ -43,19 +43,19 @@ void he_InitEvent0a0(char* o);
 void he_InitEvent0x84Rumors(char* action);
 void he_InitMeisterpruefDialog(char* e);
 void he_InitPoliticians(char* o);
-void he_InitSimulateWirtshaus(char* e);
-void he_InitTrainieren(char* u);
+void he_AllocSimWirtshaus(char* e);
+void he_AllocSpielerTrainieren(char* u);
 void he_NotifyContractDefault(void* recipient, int entryName);
-void he_NotifyThemaPredigt(char* preacher, char* target, int topicBuilding);
+void msg_Gottesdienst(char* preacher, char* target, int topicBuilding);
 void he_RunAction0x17(char* e);
 int he_RunAction0x52(int* action);
 void he_RunSideChange(char* rec);
 void he_RunAction0x9d(char* u);
 void he_RunAhmBoostEssence(char* u);
 void he_RunBetriebsPruefung(char* event);
-void he_RunCharacterDeath(char* eventState);
+void he_RunKillPlayer(char* eventState);
 void he_RunWerbung(char* e);
-void he_RunDeathAnimation(char* u);
+void he_RunDiePlayer(char* u);
 void he_RunStammtisch(char* action);
 void he_RunEvent0x83TextQueue(char* u);
 void he_RunEvtGrossBrand(char* a0);
@@ -69,15 +69,15 @@ void he_RunSpecialOffices(char* o);
 void he_RunUeberfall(char* obj);
 void he_RunUpgraden(char* e);
 void he_RunPersonalStehlen(char* e);
-void he_StartAction0x4b(char* u);
+void he_AllocFurchtEinfloessen(char* u);
 void he_StartAction0x90(char* u);
 void he_StartAction0x9d(char* o);
 void he_StartAhmUnlockRecipe(char* u);
 void he_StartBuildingExpansion(char* e);
-void he_StartCourtTrial(char* action);
+void he_AllocProzess(char* action);
 void he_StartDuellChallenge(char* t);
-void he_StartEntfuehren(char* o);
-void he_StartFest(char* e);
+void he_AllocEntfuehren(char* o);
+void he_AllocFest(char* e);
 void he_AllocGebVerkaufen(char* u);
 void he_StartGrabpflege(char* o);
 void he_StartHireWorkerJob(char* object);
@@ -88,14 +88,14 @@ void he_StartRazzia(char* o);
 void he_StartSellGebaeudeObjekt(char* action);
 void he_StartTalentLevelAction(void* action);
 void he_StartUeberfall(char* o);
-void he_ArrangeEntityMarkers(char* entity);
+void he_GfxInfoSetPosByParent(char* entity);
 int he_HasActiveAction0x99(int k);
 
 #ifndef REBREW_SERVER
 void he_AllocBuildingDamageEvent(char* u);
 void he_InitAction0x69(char* e);
 void he_InitEvent0a1(char* u);
-int he_InitEventSystem(void);
+int he_Open(void);
 void he_InitSpecialOffices(void* self);
 void he_NotifyAlchemistDiscovery(void* entity, void* actor, void* building, void* record);
 void he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int recipeId);
@@ -104,7 +104,7 @@ void he_RunAction0x90(char* o);
 int he_RunAction0x9f(int* event);
 void he_RunAhmRefineRecipe(char* u);
 #endif
-void he_NotifyConfession(void* entity, void* recipient, int church);
+void msg_Beichte(void* entity, void* recipient, int church);
 
 #ifndef REBREW_SERVER
 void he_ChargeOrCurseZigeuner(char* o, int lvl);
@@ -173,7 +173,7 @@ void he_StartAhmAction0x98(char* o);
 #ifndef REBREW_SERVER
 void he_StartVorkommenGefundenMsg(void);
 void he_AllocGeliebte(char* action);
-void he_StartCourtship(char* e);
+void he_AllocWerbung(char* e);
 void he_StartHauchDesVerfalls(char* e);
 void he_StartNecromancerFog(char* p);
 void he_StartPeriodicStipend(char* u);
@@ -188,7 +188,7 @@ void he_RunDuellChallenge(void* o);
 #endif
 
 #ifndef REBREW_SERVER
-void he_StartPamphlet(unsigned char* action);
+void he_AllocPamphlet(unsigned char* action);
 #endif
 int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3);
 

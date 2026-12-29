@@ -199,7 +199,7 @@
         "d2_GetWindowListItem",
         "sb_IsSamplePlaying",
         "sb_Stop",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
       "src": "d2_ShowTutorialStep:21",
@@ -218,7 +218,7 @@
         "d2_GetWindowListItem",
         "sb_IsSamplePlaying",
         "sb_Stop",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
       "src": "d2_ShowTutorialStep:21",
@@ -237,7 +237,7 @@
         "d2_GetWindowListItem",
         "sb_IsSamplePlaying",
         "sb_Stop",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
       "src": "d2_ShowTutorialStep:21",
@@ -256,7 +256,7 @@
         "d2_GetWindowListItem",
         "sb_IsSamplePlaying",
         "sb_Stop",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
       "src": "d2_ShowTutorialStep:21",
@@ -298,7 +298,7 @@
         "d2_SetForm",
         "io_Text",
         "d2_GetWindowListItem",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Side 0: the box is placed at the left edge.",
       "src": "d2_ShowTutorialStep:41",
@@ -316,7 +316,7 @@
         "d2_SetForm",
         "io_Text",
         "d2_GetWindowListItem",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Side 1: the box is placed at the right edge.",
       "src": "d2_ShowTutorialStep:44",
@@ -334,7 +334,7 @@
         "d2_SetForm",
         "io_Text",
         "d2_GetWindowListItem",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Side 2: the box is placed at the top edge.",
       "src": "d2_ShowTutorialStep:47",
@@ -351,7 +351,7 @@
         "d2_SetForm",
         "io_Text",
         "d2_GetWindowListItem",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Side 3: the box is placed at the bottom edge.",
       "src": "d2_ShowTutorialStep:50",

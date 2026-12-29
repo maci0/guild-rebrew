@@ -76,7 +76,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -151,7 +151,7 @@
       "src": "d2_RunSeanceItemsDialog:91",
       "calls": [
         "io_Text",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "The spirit does not come. The player gets nothing."
     },
@@ -167,7 +167,7 @@
         "cm_SendSellObjekt",
         "gm_IncreaseEntityStat",
         "io_Text",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2)."
     },
@@ -181,7 +181,7 @@
       "calls": [
         "cm_RequestMoveCredits",
         "io_Text",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5."
     },

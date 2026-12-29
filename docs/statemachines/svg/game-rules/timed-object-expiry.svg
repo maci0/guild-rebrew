@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 346" width="530" height="346" role="img" aria-labelledby="t d" data-machine="timed-object-expiry" data-key="74edaab23323" data-body="0 74 530 272">
-<title id="t">Timed special object expiry</title><desc id="d">Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 346" width="530" height="346" role="img" aria-labelledby="t d" data-machine="timed-object-expiry" data-key="9c885c0b2ab0" data-body="0 74 530 272">
+<title id="t">Timed special object expiry</title><desc id="d">Special objects with a duration (potions, scents, protective items in use) carry a minute counter. ob_UpdatePotions visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

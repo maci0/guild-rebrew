@@ -61,7 +61,7 @@ stateDiagram-v2
 | 5 | Rows selected | right-click |  | No row selected | The first right click only withdraws the pending selection. |  | `CountDisplayCounters` `d2_SetElementValue` `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:17` |
 | 6 | Rows selected | click-reset |  | No row selected | The reset button withdraws the pending selection. |  | `d2_SetElementValue` `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:26` |
 | 7 | No row selected | click-reset |  | No row selected | Nothing is selected, so the reset has no visible effect. |  | `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:26` |
-| 8 | No row selected | right-click |  | Closed | With nothing selected the right click leaves the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunDiebesgildeTraining:13` |
+| 8 | No row selected | right-click |  | Closed | With nothing selected the right click leaves the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunDiebesgildeTraining:13` |
 
 ## Events
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog:6-37).
 - d2_UpdateTrainingRows, not covered by this machine, maintains the rows and counters. Loop flags 0x677c7.
 - The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows:144-155), so the machine's return to clean lasts only while no item field is set.

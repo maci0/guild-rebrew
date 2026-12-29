@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-hausbrand.json`](../../data/actions/action-hausbrand.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x4f, Hausbrand (a building burns). State 0 lights one fire stage per call (three effect scripts, sounds, and on stage 1 the residents run for water) and then moves to state 1. State 1 burns: on the instance with flags bit 2 each call lowers the building condition and the fire budget at +0xb0 and steers the helpers. The fire ends through cm_SendSetHE(-1); the ending state sends helpers back, stops scripts and sound and frees the record. Kind 0x4f is HE_EVT_BRAND (event: fire) in he_ActionNames.
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | 0 Igniting | `0` | initial | One fire stage per call, 4 minutes apart. | [Hausbrand fire stage counter](action-hausbrand-stage.md) |
 | 1 Burning | `1` | normal | The building is on fire and loses condition on every call while helpers fetch water. |  |
 | -1 / -2 Ending | `-1` | normal | Written directly (he_RunEvtBrand:26), through cm_SendSetHE(-1), or from outside. |  |
-| Freed |  | final | The fire is out and the helpers have gone back. he_FreeAction released the record. |  |
+| Freed |  | final | The fire is out and the helpers have gone back. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -62,13 +62,13 @@ stateDiagram-v2
 | 4 | 0 Igniting | tick | `building_found && building_flag` | -1 / -2 Ending | The fire goes out before it takes hold because bit 0 of the building's state_flags, of unknown meaning here, is set. action_state = -1 is written directly. |  |  | `he_RunEvtBrand:26` |
 | 5 | 0 Igniting | tick | `building_found && stage >= 3` | 1 Burning | All three stages lit: action_state++. |  |  | `he_RunEvtBrand:115` |
 | 6 | 0 Igniting | tick | `building_found && stage < 3 && !has_scene && master` | -1 / -2 Ending | No scene object on the master instance: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_RunEvtBrand:102` |
-| 7 | 0 Igniting | tick | `building_found && stage < 3 && (has_scene \|\| !master)` | 0 Igniting | Light stage: sounds and effect script (see child machine), +0x52 = now + 4 minutes, +0x60 = now. On the master instance at stage 1 up to 16 residents of the building are stored at +0xb8 and sent to the nearest kind 3 building (tag str_Brand, animation str_arbeit_schoepfen). Then stage++. | `effects += has_scene`<br>`stage++` | `sb_GetHandle` `d3snd_AttachSoundH` `d3snd_PlayOnce` `d3snd_QueueSound` `he_MessageBoxQuickjump` `d3_FindObject` `evt_OpenScript` `evt_RunScriptWithCommandline` `gm_AddTime` `gm_FindNearestBuildingByKind` `cm_RequestChangePlayerHe` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_RequestPlayAnimation` | `he_RunEvtBrand:146` |
+| 7 | 0 Igniting | tick | `building_found && stage < 3 && (has_scene \|\| !master)` | 0 Igniting | Light stage: sounds and effect script (see child machine), +0x52 = now + 4 minutes, +0x60 = now. On the master instance at stage 1 up to 16 residents of the building are stored at +0xb8 and sent to the nearest kind 3 building (tag str_Brand, animation str_arbeit_schoepfen). Then stage++. | `effects += has_scene`<br>`stage++` | `sb_GetHandle` `d3snd_AttachSoundH` `d3snd_PlayOnce` `snd_SpeechQueued` `he_MessageBoxQuickjump` `d3_FindObject` `evt_OpenScript` `evt_RunScriptWithCommandline` `gm_AddTime` `gm_FindNearestBuildingByKind` `cm_RequestChangePlayerHe` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_RequestPlayAnimation` | `he_RunEvtBrand:146` |
 | 8 | 1 Burning | tick | `!master` | 1 Burning | Other instances wait for the state change from the master. |  |  | `he_RunEvtBrand:150` |
 | 9 | 1 Burning | tick | `master && (fuel <= 0 \|\| !building_found)` | -1 / -2 Ending | Budget used up or building gone: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_RunEvtBrand:227` |
-| 10 | 1 Burning | tick | `master && fuel > 0 && building_found && stage < 3 && has_helpers && fuel - burn > 0` | 0 Igniting | The same burn step as with three stages lit (condition loss, warning sounds, helpers steered, next call in 4 minutes), but because fewer than 3 stages are lit action_state goes back to 0 and the next call lights another stage. | `fuel -= burn`<br>`damage += burn` | `gm_CalcWorkMinutesBetween` `gm_AdjustGebaeudeCondition` `d3snd_QueueSound` `gm_AddTime` `gm_StartFilteredEntitySearch` `gm_FindNearestBuildingByKind` `gm_LookupEntityRecordById` `d3_FindObject` `vCmp` `ch_StartMovement` | `he_RunEvtBrand:194` |
-| 11 | 1 Burning | tick | `master && fuel > 0 && building_found && stage >= 3 && has_helpers && fuel - burn > 0` | 1 Burning | Burn step: condition -= burn, warning sound str_Brand_Zerstoert for the local owner at 25, 10 and 0 percent (at most once per 0x20d timer ticks), next call in 4 minutes. Each idle helper is sent to the building door or, when already within 80 units of it, to the nearest kind 3 building. | `fuel -= burn`<br>`damage += burn` | `gm_CalcWorkMinutesBetween` `gm_AdjustGebaeudeCondition` `d3snd_QueueSound` `gm_AddTime` `gm_LookupEntityRecordById` `d3_FindObject` `vCmp` `ch_StartMovement` | `he_RunEvtBrand:224` |
-| 12 | 1 Burning | tick | `master && fuel > 0 && building_found && (!has_helpers \|\| fuel - burn <= 0)` | -1 / -2 Ending | Burn step (helpers are still steered when any id is set), then cm_SendSetHE(-1): the budget is used up, or no helper id is set so the building pointer is not reloaded for the final test (see notes). | `fuel -= burn`<br>`damage += burn` | `gm_CalcWorkMinutesBetween` `gm_AdjustGebaeudeCondition` `d3snd_QueueSound` `gm_AddTime` `gm_LookupEntityRecordById` `d3_FindObject` `vCmp` `ch_StartMovement` `cm_SendSetHE` | `he_RunEvtBrand:227` |
-| 13 | -1 / -2 Ending | tick | `!blocked` | Freed | On the master instance send every helper back to the building. Request exit of the three brand_he_<serial>_<n> scripts, stop the looped fire voice, free. |  | `gm_StartFilteredEntitySearch` `cm_SendCancelCharacterActions` `ch_StartMovement` `evt_FindScript` `evt_ExitScript` `d3snd_DisposalUpdate` `he_FreeAction` | `he_RunEvtBrand:255` |
+| 10 | 1 Burning | tick | `master && fuel > 0 && building_found && stage < 3 && has_helpers && fuel - burn > 0` | 0 Igniting | The same burn step as with three stages lit (condition loss, warning sounds, helpers steered, next call in 4 minutes), but because fewer than 3 stages are lit action_state goes back to 0 and the next call lights another stage. | `fuel -= burn`<br>`damage += burn` | `gm_CalcWorkMinutesBetween` `gm_ChangeGebaeudeZustand` `snd_SpeechQueued` `gm_AddTime` `gm_StartFilteredEntitySearch` `gm_FindNearestBuildingByKind` `gm_LookupEntityRecordById` `d3_FindObject` `vCmp` `ch_StartMovement` | `he_RunEvtBrand:194` |
+| 11 | 1 Burning | tick | `master && fuel > 0 && building_found && stage >= 3 && has_helpers && fuel - burn > 0` | 1 Burning | Burn step: condition -= burn, warning sound str_Brand_Zerstoert for the local owner at 25, 10 and 0 percent (at most once per 0x20d timer ticks), next call in 4 minutes. Each idle helper is sent to the building door or, when already within 80 units of it, to the nearest kind 3 building. | `fuel -= burn`<br>`damage += burn` | `gm_CalcWorkMinutesBetween` `gm_ChangeGebaeudeZustand` `snd_SpeechQueued` `gm_AddTime` `gm_LookupEntityRecordById` `d3_FindObject` `vCmp` `ch_StartMovement` | `he_RunEvtBrand:224` |
+| 12 | 1 Burning | tick | `master && fuel > 0 && building_found && (!has_helpers \|\| fuel - burn <= 0)` | -1 / -2 Ending | Burn step (helpers are still steered when any id is set), then cm_SendSetHE(-1): the budget is used up, or no helper id is set so the building pointer is not reloaded for the final test (see notes). | `fuel -= burn`<br>`damage += burn` | `gm_CalcWorkMinutesBetween` `gm_ChangeGebaeudeZustand` `snd_SpeechQueued` `gm_AddTime` `gm_LookupEntityRecordById` `d3_FindObject` `vCmp` `ch_StartMovement` `cm_SendSetHE` | `he_RunEvtBrand:227` |
+| 13 | -1 / -2 Ending | tick | `!blocked` | Freed | On the master instance send every helper back to the building. Request exit of the three brand_he_<serial>_<n> scripts, stop the looped fire voice, free. |  | `gm_StartFilteredEntitySearch` `cm_SendCancelCharacterActions` `ch_StartMovement` `evt_FindScript` `evt_ExitScript` `d3snd_DisposalUpdate` `he_FreeHandlungsEinheit` | `he_RunEvtBrand:255` |
 | 14 | 0 Igniting | cancel |  | -1 / -2 Ending | The fire is stopped while it is still taking hold. Other code writes -1 or -2. |  |  | `he_RunEvtBrand:229` |
 | 15 | 1 Burning | cancel |  | -1 / -2 Ending | The burning house is put out from outside. Other code writes -1 or -2; the next call sends the helpers back. |  |  | `he_RunEvtBrand:229` |
 
@@ -90,9 +90,9 @@ stateDiagram-v2
 | `has_scene` | input | bool | 1 |  | The building has a scene object, so effects can be attached. |
 | `has_helpers` | input | bool | 1 |  | At least one of the 16 helper ids at +0xb8 is not -1. |
 | `burn` | input | int | 4 | 0..100 | Damage for this call: 2 * gm_CalcWorkMinutesBetween(+0x60, now) / 6. The budget loses burn * (1 + rain * 0.002 * 0.7). |
-| `stage` | internal | int | 0 | 0..3 | Byte +0xb4: number of fire stages lit, 0 to 3. he_StartHausbrand sets 0. |
-| `fuel` | internal | int | 40 |  | +0xb0: fire budget. he_StartHausbrand scales the creator's value by the capped distance to the nearest kind 3 building. 40 is a simulator default. |
-| `damage` | output | int | 0 |  | Condition points removed through gm_AdjustGebaeudeCondition. |
+| `stage` | internal | int | 0 | 0..3 | Byte +0xb4: number of fire stages lit, 0 to 3. he_AllocEvtBrand sets 0. |
+| `fuel` | internal | int | 40 |  | +0xb0: fire budget. he_AllocEvtBrand scales the creator's value by the capped distance to the nearest kind 3 building. 40 is a simulator default. |
+| `damage` | output | int | 0 |  | Condition points removed through gm_ChangeGebaeudeZustand. |
 | `effects` | output | int | 0 |  | Fire effect scripts started (specialEvents hausbrand script, named brand_he_<serial>_<stage>). |
 
 ## Sources
@@ -100,7 +100,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunEvtBrand` | C source | EXACT | GOLDTL `0x0056cfc0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartHausbrand` | C source | EXACT | GOLDTL `0x0056ce70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocEvtBrand` | C source | EXACT | GOLDTL `0x0056ce70` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Sub-machines
 
@@ -111,5 +111,5 @@ stateDiagram-v2
 - he_RunEvtBrand:191 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunEvtBrand:223 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.
 - cm_SendSetHE(-1, action) is a network command; the machine applies the state at once and folds the wait into blocked.
 - When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (he_RunEvtBrand:118-122). gm_FindNearestBuildingByKind (RELOC, GOLDTL 0x00504c90) then returns 0 at once, so the loop is skipped and no helper is stored.
-- he_StartHausbrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.
+- he_AllocEvtBrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.
 - GOLD 0x00564c50 (2304 bytes) was compared with GOLDTL 0x0056cfc0 (2300 bytes): the instructions agree apart from addresses, the CRT helpers, 4 bytes of trailing nop padding, and the looped fire voice read from scene object +0x20c (0x00565515) instead of +0x210 (0x0056d885), which the C source already selects with HAUSBRAND_VOICE_FIELD. GOLDDETL 0x00552fc0 is RELOC.

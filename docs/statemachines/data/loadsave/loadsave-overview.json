@@ -8,13 +8,13 @@
   "summary": "Savegames on disk and the transfer of a world between the players of a network game.",
   "sources": [
     {
-      "function": "ls_LoadNetworkGame",
+      "function": "init_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00514a20",
       "basis": "source"
     },
     {
-      "function": "ls_LoadNetworkSaveHeader",
+      "function": "main_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00539600",
       "basis": "source"
@@ -32,13 +32,13 @@
       "basis": "source"
     },
     {
-      "function": "ls_SaveNetworkGame",
+      "function": "opt_MakeNetworkSave",
       "module": "GOLDTL",
       "va": "0x005e41b0",
       "basis": "source"
     },
     {
-      "function": "ls_StartNetworkGame",
+      "function": "init_NetworkGame",
       "module": "GOLD",
       "va": "0x00510e80",
       "basis": "source"
@@ -54,13 +54,13 @@
   "events": [
     {
       "id": "to-ls-load-network-game",
-      "label": "ls_LoadNetworkGame: client continues a",
-      "doc": "The lobby continues a saved network game: ls_LoadNetworkGame: client continues a saved network game."
+      "label": "init_LoadNetworkGame: client continues a",
+      "doc": "The lobby continues a saved network game: init_LoadNetworkGame: client continues a saved network game."
     },
     {
       "id": "to-ls-load-network-save-header",
-      "label": "ls_LoadNetworkSaveHeader: host picks a",
-      "doc": "The host picks a saved network game: ls_LoadNetworkSaveHeader: host picks a saved network game."
+      "label": "main_LoadNetworkGame: host picks a",
+      "doc": "The host picks a saved network game: main_LoadNetworkGame: host picks a saved network game."
     },
     {
       "id": "to-ls-load-savegame",
@@ -74,13 +74,13 @@
     },
     {
       "id": "to-ls-save-network-game",
-      "label": "ls_SaveNetworkGame: saving a network game",
-      "doc": "A network game is saved: ls_SaveNetworkGame: saving a network game."
+      "label": "opt_MakeNetworkSave: saving a network game",
+      "doc": "A network game is saved: opt_MakeNetworkSave: saving a network game."
     },
     {
       "id": "to-ls-start-network-game",
-      "label": "ls_StartNetworkGame: client start of a",
-      "doc": "The lobby starts a new network game: ls_StartNetworkGame: client start of a new network game."
+      "label": "init_NetworkGame: client start of a",
+      "doc": "The lobby starts a new network game: init_NetworkGame: client start of a new network game."
     },
     {
       "id": "to-ls-server-recv-game",
@@ -102,13 +102,13 @@
     },
     {
       "id": "ls-load-network-game",
-      "label": "ls_LoadNetworkGame: client continues a",
+      "label": "init_LoadNetworkGame: client continues a",
       "doc": "How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs.",
       "machine": "ls-load-network-game"
     },
     {
       "id": "ls-load-network-save-header",
-      "label": "ls_LoadNetworkSaveHeader: host picks a",
+      "label": "main_LoadNetworkGame: host picks a",
       "doc": "Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.",
       "machine": "ls-load-network-save-header"
     },
@@ -126,13 +126,13 @@
     },
     {
       "id": "ls-save-network-game",
-      "label": "ls_SaveNetworkGame: saving a network game",
+      "label": "opt_MakeNetworkSave: saving a network game",
       "doc": "Saving in a network game.",
       "machine": "ls-save-network-game"
     },
     {
       "id": "ls-start-network-game",
-      "label": "ls_StartNetworkGame: client start of a",
+      "label": "init_NetworkGame: client start of a",
       "doc": "What a client does between leaving the lobby and playing a new network game.",
       "machine": "ls-start-network-game"
     },
@@ -154,7 +154,7 @@
       "from": "ls-load-network-game",
       "to": "idle",
       "event": "done",
-      "doc": "ls_LoadNetworkGame: client continues a has finished its step and control returns to the caller."
+      "doc": "init_LoadNetworkGame: client continues a has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
@@ -166,7 +166,7 @@
       "from": "ls-load-network-save-header",
       "to": "idle",
       "event": "done",
-      "doc": "ls_LoadNetworkSaveHeader: host picks a has finished its step and control returns to the caller."
+      "doc": "main_LoadNetworkGame: host picks a has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
@@ -202,7 +202,7 @@
       "from": "ls-save-network-game",
       "to": "idle",
       "event": "done",
-      "doc": "ls_SaveNetworkGame: saving a network game has finished its step and control returns to the caller."
+      "doc": "opt_MakeNetworkSave: saving a network game has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
@@ -214,7 +214,7 @@
       "from": "ls-start-network-game",
       "to": "idle",
       "event": "done",
-      "doc": "ls_StartNetworkGame: client start of a has finished its step and control returns to the caller."
+      "doc": "init_NetworkGame: client start of a has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

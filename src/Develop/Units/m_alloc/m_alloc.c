@@ -27,9 +27,9 @@ TRACKED_MEMORY_BLOCK* m_TrackedSlotArray = 0;
 
 /* The first allocation group, "_main_:"; its link starts the list of the others. */
 #ifdef REBREW_SERVER
-extern struct ALLOC_GROUP_NODE m_AllocRoot;
+extern struct ALLOC_GROUP_NODE m_groups;
 #else
-struct ALLOC_GROUP_NODE m_AllocRoot;
+struct ALLOC_GROUP_NODE m_groups;
 #endif
 
 #pragma intrinsic(memset, strcmp, strcpy)
@@ -143,7 +143,7 @@ extern void err_DoLog(const char*, int, const char*, int);
  *       three reps against the template's two, in a different order.
  * So the asm conclusion stands for a byte match.
  * Everything else matches: prologue, malloc call, the six zero stores,
- * and the tail (m_AllocRoot.name assignments hoisted above the
+ * and the tail (m_groups.name assignments hoisted above the
  * zero stores, per the target's scheduling).
  * Current best 110/162 matched bytes, object 146. Correction 2026-09-09: the
  * earlier note that the `mov edi,[m_TrackedSlotArray]` reload is only a consequence of
@@ -181,12 +181,12 @@ extern void err_DoLog(const char*, int, const char*, int);
 #pragma function(memset)
 
 void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
-/* m_AllocRoot: the reference cannot prove its address nonzero and keeps the loop-head test. */
+/* m_groups: the reference cannot prove its address nonzero and keeps the loop-head test. */
 /* Allocates tracked memory: wraps the CRT allocator, records the source location string, updates
  * group counters, and maintains the allocation list. */
 
 /* Matching invariants for m_alloc (exact 0x118 frame across all editions):
- * - &m_AllocRoot is an extern symbol so MSVC6 preserves the loop-head null test.
+ * - &m_groups is an extern symbol so MSVC6 preserves the loop-head null test.
  * - buf[0x10] matches the native 16-byte stack slot at [ebp-0x18] (preserving the
  *   original OOM sprintf overflow layout); do not widen buf.
  * - The inline-asm zero-fill prelude homes sz at [ebp-8] and matches native span. */
@@ -226,7 +226,7 @@ void* m_alloc(unsigned int size, const char* tag)
 		return 0;
 	}
 	m_AllocationBalance++;
-	node = &m_AllocRoot;
+	node = &m_groups;
 	if (tag != 0) {
 		p = strchr(tag, ':');
 		if (p != 0) {
@@ -237,7 +237,7 @@ void* m_alloc(unsigned int size, const char* tag)
 			}
 			strncpy(buf, tag, taglen);
 			buf[taglen] = 0;
-			node = &m_AllocRoot;
+			node = &m_groups;
 			while (node != 0) {
 				if (strcmp(buf, node->name) == 0) {
 					break;
@@ -589,13 +589,13 @@ void m_init(int n)
 	}
 	/* clang-format on */
 #endif
-	strcpy(m_AllocRoot.name, "_main_:");
-	m_AllocRoot.count_total = 0;
-	m_AllocRoot.size_total = 0;
-	m_AllocRoot.count_max = 0;
-	m_AllocRoot.size_max = 0;
-	m_AllocRoot.count = 0;
-	m_AllocRoot.next = 0;
+	strcpy(m_groups.name, "_main_:");
+	m_groups.count_total = 0;
+	m_groups.size_total = 0;
+	m_groups.count_max = 0;
+	m_groups.size_max = 0;
+	m_groups.count = 0;
+	m_groups.next = 0;
 }
 #pragma optimize("", on)
 
@@ -651,7 +651,7 @@ void m_print_statistics(const char* toggle)
 	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b5, buf, 1);
 	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b6, "---g-r-o-u-p---i-n-f-o-s---", 1);
 #endif
-	node = &m_AllocRoot;
+	node = &m_groups;
 	while (node != 0) {
 		if (toggle != 0 && strstr(node->name, toggle) != 0) {
 			match = 1;
@@ -784,7 +784,7 @@ cleanup:
 	m_PeakBytes = 0;
 	m_AllocatedBytes = 0;
 	m_TrackedSlotCapacity = 0;
-	node = (char*) m_AllocRoot.next;
+	node = (char*) m_groups.next;
 	while (node != 0) {
 		next = *(char**) (node + 0x24);
 		free(node);

@@ -202,7 +202,7 @@
       ],
       "calls": [
         "cm_ResolveSpecialEntityId",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_ResolveParentEntity",
         "gm_ff_Objekt",
         "gm_GetMsgField",

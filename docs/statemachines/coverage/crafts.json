@@ -54,7 +54,7 @@
       "ahm_RequestSetMatchingSlotValue",
       "ahm_RequestSlotClearMatch",
       "ahm_ResetAlchemyState",
-      "ahm_ResetEntityState",
+      "ai_InitMeister",
       "ahm_SearchAndSet",
       "ahm_SendFireCommand",
       "ahm_SendSetFloatValue",
@@ -80,7 +80,7 @@
     "machine": "graveyard-round-update"
   },
   {
-    "functions": ["lc_UpdateBuildingVegetation"],
+    "functions": ["lc_ValidateBauplatz"],
     "verdict": "machine",
     "machine": "bauplatz-vegetation-visibility"
   },
@@ -143,7 +143,7 @@
     "machine": "graveyard-round-update"
   },
   {
-    "functions": ["lc_SetVegetationVisible"],
+    "functions": ["lc_SetBauplatzVegetationVisible"],
     "verdict": "part-of",
     "machine": "bauplatz-vegetation-visibility"
   }

@@ -83,7 +83,7 @@
     {
       "id": "tick",
       "label": "RunSimUnfall() / RunSimKrankheiten()",
-      "doc": "Run handler, called by he_RunDueActions once the due time has passed."
+      "doc": "Run handler, called by he_Update once the due time has passed."
     },
     {
       "id": "cancel",
@@ -142,7 +142,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "RunSimUnfall:14",
       "doc": "A cancelled sweep is freed without rolling anything."
@@ -222,6 +222,6 @@
     "Strides 3 and 765 share the factor 3 with 768, so a sweep with one of them visits only every third slot, each three times. All other strides are coprime with 768 and visit every slot once.",
     "Any action_state other than 0 and -2 makes both run handlers return after setting up the stride, without rolling or rescheduling. No code path that sets such a state for these kinds was found.",
     "The creator is the turn start code (see player-turn-begin), which creates one action of each kind when none exists.",
-    "GOLD has one create handler for both kinds: he_RegisterEventHandlers (GOLD 0x005532b0) registers he_InitTimedActionState (GOLD 0x0054c710) for kind 0x66 with RunSimUnfall (push at 0x005537fb) and for kind 0x70 with RunSimKrankheiten (push at 0x005538eb). Its body equals he_InitSimKrankheiten: due time = current game time with the hour set to 10, minute +0x58, +0x5c, +0xac, +0xb0 and +0xb4 cleared."
+    "GOLD has one create handler for both kinds: he_Open1 (GOLD 0x005532b0) registers he_InitTimedActionState (GOLD 0x0054c710) for kind 0x66 with RunSimUnfall (push at 0x005537fb) and for kind 0x70 with RunSimKrankheiten (push at 0x005538eb). Its body equals he_InitSimKrankheiten: due time = current game time with the hour set to 10, minute +0x58, +0x5c, +0xac, +0xb0 and +0xb4 cleared."
   ]
 }

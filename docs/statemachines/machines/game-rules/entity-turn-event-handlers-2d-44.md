@@ -142,7 +142,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No event handler is running. |  |
 | Route by op |  | choice | Picks the handler for the event number. |  |
-| 0x1c Toilet water | `0x1c` | choice | Random event that needs: gm_FindEntityCandidatesInRange finds one person matching query flags 0x600c00 (the feud target ai_FeudTargetEntity first when it matches); the favor bounds 0 and 100 switch the favor filter off. Effect: Favor of the found person toward the entity drops by 2 * rand(8) + 4. |  |
+| 0x1c Toilet water | `0x1c` | choice | Random event that needs: amt_SelectPlayer finds one person matching query flags 0x600c00 (the feud target ai_FeudTargetEntity first when it matches); the favor bounds 0 and 100 switch the favor filter off. Effect: Favor of the found person toward the entity drops by 2 * rand(8) + 4. |  |
 | 0x2e Journeyman applies | `0x2e` | choice | Random event that needs: The entity owns a workshop or raw material site (category 1 or 2), and in one randomly chosen such building at least 2 and fewer than slots_a + slots_b workers (entity type 0) live there, each with favor of at least rand(20) + 25. Effect: Sends action 0x4a (HE_RANDOM_GESELLE) for the chosen building with text id request.f4 + 0x12e7. |  |
 | 0x2f Master's talent improves | `0x2f` | choice | Random event that needs: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and slot_name byte 1 of that entity is below 0xfc. Effect: Raises skill 1 of that worker by rand(10) + 5 and posts message 0x603. The cap 0xfc - skill is compared with one roll but a second roll is applied, so the skill can pass 0xfc. |  |
 | 0x30 Master's talent drops | `0x30` | choice | Random event that needs: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0. Effect: Lowers skill 1 of that worker by rand(10) + 5 and posts message 0x603. When the skill is below a first roll the whole skill is taken; otherwise a second roll is applied, which can exceed the skill. |  |
@@ -153,7 +153,7 @@ stateDiagram-v2
 | 0x3a Talent improves | `0x3a` | choice | Random event that needs: Skill byte +0x80 + rand(5) is below 0xfc. Effect: Raises that skill by rand(17) + 8. MIN(room, roll) evaluates gm_RandomMod twice, so the cap 0xfc - skill is compared with one roll and a second roll is applied; the skill can pass 0xfc. |  |
 | 0x3b Talent drops | `0x3b` | choice | Random event that needs: Skill byte +0x80 + rand(5) is above 0. Effect: Lowers that skill by rand(12) + 6. When the skill is below a first roll the whole skill is taken; otherwise a second roll is applied, which can exceed the skill. |  |
 | 0x3c Quack doctor's potion | `0x3c` | choice | A quack doctor sells the entity a potion: it pays (rand(4) + 1) percent of gm_CalcPersonWealth. Needs affliction_flags nonzero. |  |
-| 0x3d Relaxing walk | `0x3d` | choice | Random event that needs: affliction_flags is nonzero. Effect: Posts message 0x603 with the season text id gm_GetSeasonFromDate + 0x4c. |  |
+| 0x3d Relaxing walk | `0x3d` | choice | Random event that needs: affliction_flags is nonzero. Effect: Posts message 0x603 with the season text id gm_time_GetSeason + 0x4c. |  |
 | 0x3e Infected by a sick girl | `0x3e` | choice | The entity gives money to a sick girl and catches a disease (gm_ApplyRandomEntityDefect); it pays gm_ConvertUnitsToAmount(rand(5) + 1). |  |
 | 0x3f Coming down with a disease | `0x3f` | choice | Random event that needs: gm_ApplyRandomAffliction succeeds. Effect: Posts message 0x603. |  |
 | 0x40 Healed by faith | `0x40` | choice | Random event that needs: gm_ConsumeRandomEntitySlotBit succeeds. Effect: Posts message 0x603. |  |
@@ -175,8 +175,8 @@ stateDiagram-v2
 | 2 | Route by op | automatic | `op == 0x1c` | 0x1c Toilet water | Event number 0x1c selects rndm_ExGestank from the handler table. |  |  | `0x006811b8` |
 | 3 | 0x1c Toilet water | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `rndm_ExGestank:11` |
 | 4 | 0x1c Toilet water | automatic | `shielded` | Returned | The person holds an active special object 0x290, which protects against this misfortune, so the event is declined. | `ret = 0x400`<br>returns `0x400` |  | `rndm_ExGestank:14` |
-| 5 | 0x1c Toilet water | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: gm_FindEntityCandidatesInRange finds a person matching query flags 0x600c00; with bounds 0 and 100 no favor test is made. | `ret = 0x400`<br>returns `0x400` |  | `rndm_ExGestank:18` |
-| 6 | 0x1c Toilet water | automatic |  | Returned | The event takes effect and the player is told. Favor of the found person toward the entity drops by 2 * rand(8) + 4. | `ret = 0`<br>returns `0` | `gm_FindEntityCandidatesInRange` `cm_RequestCopyEntityData` `he_PostEntityMessage` | `rndm_ExGestank:23` |
+| 5 | 0x1c Toilet water | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: amt_SelectPlayer finds a person matching query flags 0x600c00; with bounds 0 and 100 no favor test is made. | `ret = 0x400`<br>returns `0x400` |  | `rndm_ExGestank:18` |
+| 6 | 0x1c Toilet water | automatic |  | Returned | The event takes effect and the player is told. Favor of the found person toward the entity drops by 2 * rand(8) + 4. | `ret = 0`<br>returns `0` | `amt_SelectPlayer` `cm_RequestCopyEntityData` `he_PostEntityMessage` | `rndm_ExGestank:23` |
 | 7 | Route by op | automatic | `op == 0x2e` | 0x2e Journeyman applies | Event number 0x2e selects rndm_ExGeselleKommt from the handler table. |  |  | `0x006811b8` |
 | 8 | 0x2e Journeyman applies | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `rndm_ExGeselleKommt:20` |
 | 9 | 0x2e Journeyman applies | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: The entity owns a workshop or raw material site (category 1 or 2), and in one randomly chosen such building at least 2 and fewer than slots_a + slots_b workers (entity type 0) live there, each with favor of at least rand(20) + 25. | `ret = 0x400`<br>returns `0x400` |  | `rndm_ExGeselleKommt:29` |
@@ -225,7 +225,7 @@ stateDiagram-v2
 | 52 | Route by op | automatic | `op == 0x3d` | 0x3d Relaxing walk | Event number 0x3d selects rndm_GesundheitPlus2 from the handler table. |  |  | `0x006811b8` |
 | 53 | 0x3d Relaxing walk | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `rndm_GesundheitPlus2:9` |
 | 54 | 0x3d Relaxing walk | automatic | `!cond` | Returned | The event does not fit the situation and is declined. Required: affliction_flags is nonzero. | `ret = 0x400`<br>returns `0x400` |  | `rndm_GesundheitPlus2:12` |
-| 55 | 0x3d Relaxing walk | automatic |  | Returned | The event takes effect and the player is told. Posts message 0x603 with the season text id gm_GetSeasonFromDate + 0x4c. | `ret = 0`<br>returns `0` | `gm_PackGameTime` `gm_GetSeasonFromDate` `he_PostEntityMessage` | `rndm_GesundheitPlus2:18` |
+| 55 | 0x3d Relaxing walk | automatic |  | Returned | The event takes effect and the player is told. Posts message 0x603 with the season text id gm_time_GetSeason + 0x4c. | `ret = 0`<br>returns `0` | `gm_time_Real2Pseudo` `gm_time_GetSeason` `he_PostEntityMessage` | `rndm_GesundheitPlus2:18` |
 | 56 | Route by op | automatic | `op == 0x3e` | 0x3e Infected by a sick girl | Event number 0x3e selects rndm_Krankheit1 from the handler table. |  |  | `0x006811b8` |
 | 57 | 0x3e Infected by a sick girl | automatic | `!entity_found` | Returned | The person named in the event no longer exists, so nothing happens and code 1 is reported. | `ret = 1`<br>returns `1` |  | `rndm_Krankheit1:10` |
 | 58 | 0x3e Infected by a sick girl | automatic | `shielded` | Returned | The person holds an active special object 0x290, which protects against this misfortune, so the event is declined. | `ret = 0x400`<br>returns `0x400` |  | `rndm_Krankheit1:13` |
@@ -272,7 +272,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `op` | input | int | 46 | 0..68 | Event opcode. |
 | `entity_found` | input | bool | 1 |  | gm_LookupEntityRecordById(request.id) returned a record. |
-| `shielded` | input | bool | 0 |  | gm_HasActiveSpecialObject(entity, 0x290) is nonzero: the entity holds an active Crystal Ball (object 0x290). Only some handlers test it. |
+| `shielded` | input | bool | 0 |  | ob_PotionActive(entity, 0x290) is nonzero: the entity holds an active Crystal Ball (object 0x290). Only some handlers test it. |
 | `cond` | input | bool | 1 |  | The handler specific precondition holds. Each opcode state documents it. |
 | `other_ret` | input | int | 0 |  | Return value of a handler outside this machine. |
 | `ret` | output | int | 0 | 0 = applied, 1 = entity missing, 1024 = 0x400 declined | Handler return value. |

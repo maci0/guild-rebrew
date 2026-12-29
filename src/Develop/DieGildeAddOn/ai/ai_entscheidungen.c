@@ -144,9 +144,9 @@ int gm_ConvertUnitsToAmount(int a, unsigned char k);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void* gm_LookupEntityRecordById(int id);
 int amt_GetAmtProtByAmtType(int kind, int* out);
-int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
+int amt_GetAmtGroupByClass(int kind, int max, void* out);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-unsigned int gm_FindEntityCandidatesInRange(
+unsigned int amt_SelectPlayer(
 	unsigned short* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
@@ -157,15 +157,15 @@ unsigned int gm_FindEntityCandidatesInRange(
 void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
 void cm_RequestChangeAttribute(void);
 int cut_rnd(int);
-int gm_HasActiveSpecialObject(char* entity, int objId);
+int ob_PotionActive(char* entity, int objId);
 
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int, int, int);
 unsigned char gm_GetRangeStatId(int, int);
 void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
 float gm_GetTileDistance(int x0, int y0, int x1, int y1);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
-int gm_CheckPrivilege(int index, char* a2, int a3);
+int prv_EvalPriv(int index, char* a2, int a3);
 GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key);
 
 /* Dice value and stage that go together. */
@@ -848,7 +848,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		if (amt_GetAmtProtByAmtType(*(unsigned char*) (actorEntity + 0x166), rec) == 0) {
 			return 0;
 		}
-		count = amt_FindOfficeSlotsByKind(rec[1], 6, slots);
+		count = amt_GetAmtGroupByClass(rec[1], 6, slots);
 		if (count == 0) {
 			return 0;
 		}
@@ -876,7 +876,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		unsigned int pos;
 
 		code = 0xc00;
-		if (gm_FindEntityCandidatesInRange(
+		if (amt_SelectPlayer(
 				(unsigned short*) actorEntity,
 				1,
 				&code,
@@ -1180,7 +1180,7 @@ int ai_ShouldAcquitTrial(unsigned short* assessor_entity, char* trial_record)
 	accuser_entity = gm_LookupEntityRecordById(trial_event->accuser_id);
 	accused_favor = gm_CalcEntityFavor(((ENTITY_SLOT*) accused_entity)->entity_index.u16, *assessor_entity, 1) * 0.01f;
 	accuser_favor = gm_CalcEntityFavor(((ENTITY_SLOT*) accuser_entity)->entity_index.u16, *assessor_entity, 1) * 0.01f;
-	if (gm_HasActiveSpecialObject(accused_entity, 0x22e) != 0) {
+	if (ob_PotionActive(accused_entity, 0x22e) != 0) {
 		accused_favor = accused_favor + 0.1f;
 		accuser_favor = accuser_favor - 0.1f;
 	}
@@ -1262,7 +1262,7 @@ int gm_CalcProzessBasePenalty(Action* action)
 		k = 7;
 		break;
 	}
-	if (gm_HasActiveSpecialObject(v, 0x22e) != 0) {
+	if (ob_PotionActive(v, 0x22e) != 0) {
 		k--;
 	}
 	return k;
@@ -1473,8 +1473,7 @@ void ai_ScheduleLevelTraining(void)
 				}
 				else if (
 					candidate->health.u8 > 0 && (float) (candidate->profession_type + 3) >= candidate->rotation.f32 &&
-					!candidate->occupation_code.u8 &&
-					!he_StartHandlungSearch(2, 2, candidate->entity_index.u16, 0, 0x5e)
+					!candidate->occupation_code.u8 && !he_ff_Handlung(2, 2, candidate->entity_index.u16, 0, 0x5e)
 				) {
 					candidates[candidate_count] = candidate;
 					candidate_count++;
@@ -1735,11 +1734,11 @@ int gm_EvalSkill3PrivilegeCheck(int actor, int entity, int* level_out, int unuse
 		level = 0x3b;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = 1;
-		if ((gm_CheckPrivilege(0xd, (char*) entity, (int) buf) & 2) != 0) {
+		if ((prv_EvalPriv(0xd, (char*) entity, (int) buf) & 2) != 0) {
 			f = -0.25f;
 			level = 0xd;
 		}
-		else if ((gm_CheckPrivilege(0xa, (char*) entity, (int) buf) & 2) != 0) {
+		else if ((prv_EvalPriv(0xa, (char*) entity, (int) buf) & 2) != 0) {
 			f = 0.1f;
 			level = 0xa;
 		}

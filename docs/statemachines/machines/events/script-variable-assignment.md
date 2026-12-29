@@ -41,7 +41,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | After the variable name |  | initial, choice | The variable name was read. If the next delimiter is the opening bracket (id 0x1b) the index expression is evaluated first and the following delimiter is read. |  |
-| Assign | `2` | final | The expression after = is evaluated and stored in the element. Integers and bytes store the value, floats store the integer converted to float, strings copy the text from evt_StringResult when the expression value is not 0. |  |
+| Assign | `2` | final | The expression after = is evaluated and stored in the element. Integers and bytes store the value, floats store the integer converted to float, strings copy the text from evt_StringBuffer when the expression value is not 0. |  |
 | Increment | `3` | final | The element is raised by one. Only int and byte variables react. |  |
 | Decrement | `5` | final | The element is lowered by one. Only int and byte variables react. |  |
 | No effect |  | final | The statement does nothing to the variable. |  |

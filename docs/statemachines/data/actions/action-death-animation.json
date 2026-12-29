@@ -5,11 +5,11 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "sequence",
-  "summary": "Plays the death of a player character (he_AllocDiePlayer / he_RunDeathAnimation). The steps stop the character's script, wait until it has exited, clear the character's action and home, queue the animation bewegung/zu_boden_sinken (sink to the ground), wait one hour and then request the kill of the player. Kind 0x71 is HE_DIE_PLAYER (the player character dies) in he_ActionNames.",
+  "summary": "Plays the death of a player character (he_AllocDiePlayer / he_RunDiePlayer). The steps stop the character's script, wait until it has exited, clear the character's action and home, queue the animation bewegung/zu_boden_sinken (sink to the ground), wait one hour and then request the kill of the player. Kind 0x71 is HE_DIE_PLAYER (the player character dies) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
   "sources": [
     {
-      "function": "he_RunDeathAnimation",
+      "function": "he_RunDiePlayer",
       "module": "GOLDTL",
       "va": "0x0056e170",
       "basis": "source"
@@ -72,8 +72,8 @@
     },
     {
       "id": "tick",
-      "label": "he_RunDeathAnimation()",
-      "doc": "One dispatch from he_RunDueActions."
+      "label": "he_RunDiePlayer()",
+      "doc": "One dispatch from he_Update."
     },
     {
       "id": "cancel",
@@ -133,7 +133,7 @@
       "guard": "!entity_found",
       "calls": [
         "err_Inform",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Logs \"he_AllocDiePlayer: player not found!\".",
       "src": "he_AllocDiePlayer:8"
@@ -178,9 +178,9 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunDeathAnimation:51",
+      "src": "he_RunDiePlayer:51",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
     },
     {
@@ -189,9 +189,9 @@
       "event": "tick",
       "guard": "!entity_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunDeathAnimation:9",
+      "src": "he_RunDiePlayer:9",
       "doc": "The character vanished before the animation could start, so the action is dropped."
     },
     {
@@ -204,7 +204,7 @@
         "he_AssignActionSlot"
       ],
       "doc": "Requests exit of the running script if there is one, then he_AssignActionSlot(0, 0, index, 0) clears the assigned action.",
-      "src": "he_RunDeathAnimation:15"
+      "src": "he_RunDiePlayer:15"
     },
     {
       "from": "s1",
@@ -212,9 +212,9 @@
       "event": "tick",
       "guard": "!entity_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunDeathAnimation:20",
+      "src": "he_RunDiePlayer:20",
       "doc": "The character vanished while waiting, so the action is dropped."
     },
     {
@@ -223,13 +223,13 @@
       "event": "tick",
       "guard": "script_running",
       "doc": "The dying character is still finishing what it was doing. The script is active, so the animation waits.",
-      "src": "he_RunDeathAnimation:22"
+      "src": "he_RunDiePlayer:22"
     },
     {
       "from": "s1",
       "to": "s2",
       "event": "tick",
-      "src": "he_RunDeathAnimation:23",
+      "src": "he_RunDiePlayer:23",
       "doc": "The script has ended; the collapse can begin."
     },
     {
@@ -238,9 +238,9 @@
       "event": "tick",
       "guard": "!entity_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunDeathAnimation:29",
+      "src": "he_RunDiePlayer:29",
       "doc": "The character vanished before the collapse, so the action is dropped."
     },
     {
@@ -254,7 +254,7 @@
         "gm_AddTime"
       ],
       "doc": "The dead character loses its home and sinks to the ground. Clears byte +8 and the home pointer +0x16c. With a character object: cancels its action queue and queues character action 0x36 with animation bewegung/zu_boden_sinken. due = now + 1 hour.",
-      "src": "he_RunDeathAnimation:41"
+      "src": "he_RunDiePlayer:41"
     },
     {
       "from": "s3",
@@ -266,9 +266,9 @@
       ],
       "calls": [
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunDeathAnimation:46",
+      "src": "he_RunDiePlayer:46",
       "doc": "The host tells all peers to kill the player character, then the action ends."
     },
     {
@@ -276,9 +276,9 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunDeathAnimation:51",
+      "src": "he_RunDiePlayer:51",
       "doc": "On a peer that is not the host (or if the character is gone) the action just ends; the kill request comes from the host."
     }
   ],

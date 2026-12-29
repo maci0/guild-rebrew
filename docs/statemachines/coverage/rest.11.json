@@ -10,7 +10,7 @@
     "reason": "Sets the floor transform relative to the active camera, optionally advances the animated floor materials, and draws water for each of the 8x8 cells whose water flag is set."
   },
   {
-    "functions": ["d3_ReparentFackelLights"],
+    "functions": ["init_RemoveTorchHelper"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Collects the torch (Fackel) objects under a node, moves each torch's \"rLicht\" light children to that node with d3_MoveObject2Object and destroys the torch."
@@ -80,7 +80,7 @@
     "reason": "Runs d3s_DeleteAllTextures over every object of the active scene with traversal flags 0xc0."
   },
   {
-    "functions": ["d3_ResetSceneContextIndices"],
+    "functions": ["init_Open"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Sets all 0xb7 Objekt scene context entries and all 17 Gebaeude category entries to -1, marking every interior scene as not loaded."
@@ -92,7 +92,7 @@
     "reason": "GoldTL and GoldDETL builds clear the lobby player id table, the scene entry table, the local client id and two lobby counters; the Gold build under this name instead advances d3_CurrentTick when asked and clears five render scratch fields."
   },
   {
-    "functions": ["d3_ResolveSceneObjectProtoId"],
+    "functions": ["init_SetObjectType"],
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Splits a scene object name into prefix and type, drops an _A.._H suffix, looks the type up in the Objekt or Gebaeude prototype tables (KONTOR maps to building 0x47) and stores the tagged prototype id at +0x48."
@@ -100,7 +100,7 @@
   {
     "functions": ["d3_SafeReleaseSceneResource"],
     "verdict": "stateless",
-    "reason": "Null-checked wrapper that passes a resource to d3_ReleaseTexture."
+    "reason": "Null-checked wrapper that passes a resource to ts_Delete."
   },
   {
     "functions": ["d3_SampleAnimationBlend"],
@@ -199,7 +199,7 @@
     "reason": "DirectDraw setter that stores the VFS directory node for the object base path."
   },
   {
-    "functions": ["d3_SetCameraHeightFraction"],
+    "functions": ["sv_InitCityCam"],
     "verdict": "part-of",
     "machine": "d3-camera-mouse-drag",
     "reason": "In the main view sets the camera height and pitch fractions, places the camera at that fraction between its height limits above the terrain, pitches it and copies the result into the saved camera target position and rotation."
@@ -404,7 +404,7 @@
     "reason": "Fills a Direct3D light from a scene light object (directional for kind 7, point otherwise) with power, colour and attenuation from the engine scales and sets it on the device."
   },
   {
-    "functions": ["d3_SetupInteriorScene"],
+    "functions": ["init_Location"],
     "verdict": "part-of",
     "machine": "d3-building-interior-room-switch",
     "reason": "Prepares a freshly entered building interior: hides the purchase contact object in the player's own shop or shows it and starts the shop intro script elsewhere, marks the contact as shown, starts scene and building ambient sounds, applies the building texture set, detail level, season textures, texture precache and lighting preset."
@@ -494,7 +494,7 @@
     "reason": "Gold function that finds the dummy_<name> object of a city, spawns a clickable city point model there with pick and lighting flags set and starts its animation; returns the new object."
   },
   {
-    "functions": ["d3_SpawnCombatFlagObjects"],
+    "functions": ["cmb_CreateEscapeFlagsHelper"],
     "verdict": "part-of",
     "machine": "d3-conquer-flag",
     "reason": "Scene visit callback for battle maps: at a dummy_sp_ESCAPE point spawns a waving ub_FLUCHTFLAGGE model named sp_ESCAPE, at a dummy_CONQUER point a ub_CONQUER model named sp_CONQUER_<n>, stores each in d3_CombatFlagObjects and counts it in cut_CombatUnitCount."
@@ -814,7 +814,7 @@
     "reason": "Finds a scene object by name, prepares a voice for the named sample and attaches it as a positional sound source with the given volume and range; returns the source."
   },
   {
-    "functions": ["d3snd_FreeObjectSoundBanks"],
+    "functions": ["snd_UnloadLocationBanks"],
     "verdict": "part-of",
     "machine": "ui-d2-enter-gebaeude-interior",
     "reason": "Releases the worker order, object click, worker click noise and shop greeting sample banks loaded for the building interior and clears their handles when the player leaves."
@@ -843,13 +843,13 @@
     "reason": "Plays the crackling branches ambience (AesteKnacken_s) when the entered building is entity type 0x1e owned by 0xfd."
   },
   {
-    "functions": ["d3snd_PlayNamedSceneSound"],
+    "functions": ["init_CreateSoundEmitter"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Scene visit callback for objects named sfx...: picks loop or repeat mode from the _l and _r markers, attaches the sample as a positional source with range from the object and starts it, and clears the object's pick mask."
   },
   {
-    "functions": ["d3snd_PlayObjectClickSound"],
+    "functions": ["snd_WorkerClick"],
     "verdict": "stateless",
     "reason": "Plays a random worker comment or worker click noise for a clicked character from the building's sample banks (always the comment for type 0x14)."
   },
@@ -859,17 +859,17 @@
     "reason": "Plays a voice once with volume and pan computed from an object's position, without keeping a sound source."
   },
   {
-    "functions": ["d3snd_PlaySelectedObjectClickSound"],
+    "functions": ["snd_WorkerGroupClick"],
     "verdict": "stateless",
     "reason": "Plays the click sound for the first selected entity in the entity table."
   },
   {
-    "functions": ["d3snd_PlayShopFavorGreeting"],
+    "functions": ["snd_IntroductionCallback"],
     "verdict": "stateless",
     "reason": "Plays the shop greeting matching the player's favor with the shopkeeper (bad, middle, good) and a fixed variant when the shop has no stock entries."
   },
   {
-    "functions": ["d3snd_PlaySoundEffect"],
+    "functions": ["snd_Speech"],
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Prepares and starts a voice sample at the voice volume unless sound is off or the head of the voice queue is already playing."
@@ -881,18 +881,18 @@
     "reason": "Starts or resumes a sound source's voice with the given loop count and repeat interval and resets its idle counter."
   },
   {
-    "functions": ["d3snd_PlayWorkerOrderVoice"],
+    "functions": ["snd_WorkerComment"],
     "verdict": "part-of",
     "machine": "ui-d2-enter-gebaeude-interior",
     "reason": "With a 40 percent chance loads the worker order bank if missing and plays a worker reply from the larger gender group of the selected context characters, the sample picked by their average favor with the player."
   },
   {
-    "functions": ["d3snd_PrepareVoiceSample"],
+    "functions": ["snd_GetSpeechHandle"],
     "verdict": "stateless",
     "reason": "Builds a sample name from the base name, a voice suffix chosen by speaker code (fixed suffixes for negative codes, gender and id for entities) and an optional variation number, and prepares that voice."
   },
   {
-    "functions": ["d3snd_QueueSound"],
+    "functions": ["snd_SpeechQueued"],
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Prepares a voice sample, sets its volume and appends it with a delay to the voice queue."
@@ -979,7 +979,7 @@
     "reason": "Script command that destroys the referenced scene object, or logs a script error when the reference is null."
   },
   {
-    "functions": ["gm_LoadCityMap"],
+    "functions": ["init_Manual"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Runs when a city is picked in the main menu: resets the entity id counter, loads the city scene and building proxies, allocates the city player STADT with 200000000 credits per town, sets up shop and market stocks, and builds the scene supermap."
@@ -988,7 +988,7 @@
     "functions": ["main_ReleasePreloadedSampleBanks"],
     "verdict": "part-of",
     "machine": "app-engine-open",
-    "reason": "Releases every non-null sample bank in the 128 entry table that main_PreloadSound filled at engine open; called from main_ShutdownGameModules."
+    "reason": "Releases every non-null sample bank in the 128 entry table that main_PreloadSound filled at engine open; called from main_CloseGameEngine."
   },
   {
     "functions": ["CreateEmitter"],

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-sound",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from d3_CleanupBuildingScene when the player leaves, stops every recorded voice and empties the list.",
+  "summary": "Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from init_UnprepareLocation when the player leaves, stops every recorded voice and empties the list.",
   "stateVar": "d3snd_ActiveAmbientVoiceCount",
   "sources": [
     {
@@ -36,12 +36,12 @@
     {
       "id": "play",
       "label": "d3snd_PlayAmbientVoice(name, volume, pitch)",
-      "doc": "Interior setup starts an ambient sound, for example the crackling branches (AesteKnacken_s) that d3snd_PlayBuildingAmbient plays from d3_SetupInteriorScene."
+      "doc": "Interior setup starts an ambient sound, for example the crackling branches (AesteKnacken_s) that d3snd_PlayBuildingAmbient plays from init_Location."
     },
     {
       "id": "stop-all",
       "label": "d3snd_StopAllAmbientVoices()",
-      "doc": "d3_CleanupBuildingScene tears the interior down."
+      "doc": "init_UnprepareLocation tears the interior down."
     }
   ],
   "initial": "empty",

@@ -48,7 +48,7 @@ void d3_AddSubObject(char* object, char* child);
 void AddObjectDrawData(char* object);
 char d3_SetObjectVisible(char* object, char on);
 int d3_LoadObj2Stock(char* a, char* b);
-void d3_LoadTextureSurface(void* resource, int selector);
+void ts_Validate(void* resource, int selector);
 
 /* ADDRESS: GOLD 0x0044abb0 */
 /* ADDRESS: GOLDDE 0x0044abb0 */
@@ -418,7 +418,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 							count = *(int*) (*(char**) (RD_DRAW(object) + off * 0x198 + 0x104) + 0x1e0);
 							for (type = 0; type < count; type++) {
 								if (*(char**) (entries + type * 4) != 0) {
-									d3_LoadTextureSurface(*(char**) (entries + type * 4), 0);
+									ts_Validate(*(char**) (entries + type * 4), 0);
 								}
 							}
 						}
@@ -441,7 +441,7 @@ void AddObjectDrawData(char* object);
 char d3_SetObjectVisible(char* object, char on);
 int d3_GetSceneVersionSlotCount(unsigned int version);
 int d3_LoadObj2Stock(char* a, char* b);
-void d3_LoadTextureSurface(void* resource);
+void ts_Validate(void* resource);
 
 /* ADDRESS: GOLDTL 0x00447110 */
 /* ADDRESS: GOLDDETL 0x0043e890 */
@@ -795,7 +795,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 							count = *(int*) (*(char**) (RD_DRAW(object) + off * 0x4a4 + 0x40c) + 0x1e4);
 							for (type = 0; type < count; type++) {
 								if (*(char**) (entries + type * 4) != 0) {
-									d3_LoadTextureSurface(*(char**) (entries + type * 4));
+									ts_Validate(*(char**) (entries + type * 4));
 								}
 							}
 						}
@@ -875,14 +875,14 @@ typedef struct FLOOR_OBJ {
 } FLOOR_OBJ;
 
 int bio_rd_vec4(char*, void*);
-int d3_LoadOrReuseTexture(char* name, FLOOR_COLOR_BITS style, unsigned char flags, unsigned int control);
+int ts_LoadBMP(char* name, FLOOR_COLOR_BITS style, unsigned char flags, unsigned int control);
 #ifdef REBREW_GOLD
 #define vfs_ReadDwordTL bio_rd_int
 char* d3fl_Create(char*);
-#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
+#define LOAD_TEXTURE_SURFACE(texture) ts_Validate(texture, 0)
 #define d3_LoadFloorPatch d3fl_Create
 #else
-#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture)
+#define LOAD_TEXTURE_SURFACE(texture) ts_Validate(texture)
 char* d3_LoadFloorPatch(char*);
 #endif
 
@@ -994,7 +994,7 @@ int rd_floor(char* stream, unsigned int version)
 						if (recName[0] != 0) {
 							memset(&bits, 0, sizeof(bits));
 							bits.a = 0x7f;
-							last = d3_LoadOrReuseTexture(recName, bits, (((b1 & 0x0f) << 2) | (b2 & 1)), 0);
+							last = ts_LoadBMP(recName, bits, (((b1 & 0x0f) << 2) | (b2 & 1)), 0);
 							if (last != 0) {
 								LOAD_TEXTURE_SURFACE((void*) last);
 							}
@@ -1137,7 +1137,7 @@ int strcmpi(const char* a, const char* b);
 #define CAMERA_FLAG 1
 #define FLOOR_CLONE_FLAG_BYTE 0x211
 #define FLOOR_CLONE_FLAG 0x10
-#define RELOAD_ALL_TEXTURES(progress) d3_ReloadAllTextures(0, progress)
+#define RELOAD_ALL_TEXTURES(progress) ts_ValidateAll(0, progress)
 #else
 int vfs_ReadDwordTL(void* stream, void* dst);
 #define OBJECT_NEXT 0x1f4
@@ -1145,7 +1145,7 @@ int vfs_ReadDwordTL(void* stream, void* dst);
 #define CAMERA_FLAG 0x40
 #define FLOOR_CLONE_FLAG_BYTE 0x215
 #define FLOOR_CLONE_FLAG 4
-#define RELOAD_ALL_TEXTURES(progress) d3_ReloadAllTextures(progress)
+#define RELOAD_ALL_TEXTURES(progress) ts_ValidateAll(progress)
 #endif
 
 /* Reader scratch. The reference frame reserves sixteen bytes for it and never
@@ -1156,6 +1156,12 @@ typedef struct {
 	float z;
 	float w;
 } VEC4;
+
+#define SCENE_PALETTE_ENTRY(row, slot)                                                                                 \
+	(*(D3_SCENE_PALETTE_ENTRY*) (d3_CurrentLightingPreset + offsetof(D3_SCENE_SLOT, pal) +                             \
+								 ((unsigned int) (slot) +                                                              \
+								  (row) * (sizeof(D3_SCENE_SLOT) / sizeof(D3_SCENE_PALETTE_ENTRY))) *                  \
+									 sizeof(D3_SCENE_PALETTE_ENTRY)))
 
 /* ADDRESS: GOLD 0x0044be60 */
 /* ADDRESS: GOLDTL 0x00448360 */
@@ -1260,10 +1266,10 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 						do {
 							vfs_ReadDwordTL(s, &color);
 							bio_rd_int(s, &discarded);
-							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].color = color;
-							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].f4 = discarded;
+							SCENE_PALETTE_ENTRY(index, count).color = color;
+							SCENE_PALETTE_ENTRY(index, count).f4 = discarded;
 							bio_rd_int(s, &discarded);
-							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].f8 = discarded;
+							SCENE_PALETTE_ENTRY(index, count).f8 = discarded;
 							count = count + 1;
 						} while (count < 6);
 					}
@@ -1354,6 +1360,8 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	*(int*) ((char*) d3_ActiveScene + 0x3d8) = 0;
 	return 1;
 }
+
+#undef SCENE_PALETTE_ENTRY
 
 /* --- d3_LoadObjectFile.c --- */
 int vfs_ReadDwordTL(void* stream, void* dst);

@@ -60,7 +60,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Between frames |  | initial | The engine has nothing to draw or load. |  |
 | 3D engine initialized flag |  | normal | d3_Init brings up the 3D engine once the device exists and sets d3_Initialized; d3_Close clears it. Rendering and scene update entry points test it before any work. | [3D engine initialized flag](d3-engine-init.md) |
-| Apply graphics options to the engine |  | normal | d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. | [Apply graphics options to the engine](d3-graphics-options-apply.md) |
+| Apply graphics options to the engine |  | normal | opt_SetGfxOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. | [Apply graphics options to the engine](d3-graphics-options-apply.md) |
 | Direct3D device creation with fallbacks |  | normal | d3_CreateGraphicsDevice picks a display adapter and mode (saved settings, or the setup dialog until settings exist) and then tries IDirect3D8::CreateDevice with decreasing demands: behavior flags 0x50, 0x40, then 0x20, each tried a second time when triple buffering was requested. | [Direct3D device creation with fallbacks](d3-graphics-device-create.md) |
 | Display device selection dialog |  | normal | Gold only: a Windows dialog in which the player picks the DirectDraw driver (combo 0x66) and the Direct3D device on it (combo 0x67). Changing the driver refills the device list. Closing the dialog stores both choices as GUID strings in the registry key dd_vesa. | [Display device selection dialog (Gold)](dd-select-device-dialog.md) |
 | Display mode filter per adapter |  | normal | At start the TL builds list every graphics adapter and its display modes through Direct3D 8. | [Display mode filter per adapter](d3-display-adapter-enumeration.md) |
@@ -120,7 +120,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_Init` | C source | EXACT | GOLDTL `0x00439020` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
-| `d3_ApplyGraphicsOptions` | C source | EXACT | GOLDTL `0x005e22a0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_SetGfxOptions` | C source | EXACT | GOLDTL `0x005e22a0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 | `d3_CreateGraphicsDevice` | native disassembly | EXACT | GOLDTL `0x0041a970` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 | `dd_SelDevDlgProc` | C source | RELOC | GOLD `0x0041c830` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 | `d3_EnumerateDisplayAdapters` | native disassembly | EXACT | GOLDTL `0x0041a380` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
@@ -134,7 +134,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [3D engine initialized flag](d3-engine-init.md): d3_Init brings up the 3D engine once the device exists and sets d3_Initialized; d3_Close clears it. Rendering and scene update entry points test it before any work.
-- [Apply graphics options to the engine](d3-graphics-options-apply.md): d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.
+- [Apply graphics options to the engine](d3-graphics-options-apply.md): opt_SetGfxOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.
 - [Direct3D device creation with fallbacks](d3-graphics-device-create.md): d3_CreateGraphicsDevice picks a display adapter and mode (saved settings, or the setup dialog until settings exist) and then tries IDirect3D8::CreateDevice with decreasing demands: behavior flags 0x50, 0x40, then 0x20, each tried a second time when triple buffering was requested.
 - [Display device selection dialog (Gold)](dd-select-device-dialog.md): Gold only: a Windows dialog in which the player picks the DirectDraw driver (combo 0x66) and the Direct3D device on it (combo 0x67). Changing the driver refills the device list. Closing the dialog stores both choices as GUID strings in the registry key dd_vesa. In a second mode the driver is fixed and only the device can be chosen.
 - [Display mode filter per adapter](d3-display-adapter-enumeration.md): At start the TL builds list every graphics adapter and its display modes through Direct3D 8. A filter drops duplicates, modes below the wanted size, modes the hardware device cannot use, and in windowed play modes that differ from the desktop format. The rest get a depth buffer format. An adapter left without modes, or unable to render in a window when windowed play is wanted, is removed.

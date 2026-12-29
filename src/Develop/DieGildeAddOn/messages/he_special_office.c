@@ -60,18 +60,18 @@ void he_RunSpecialOffices(char* o)
 		break;
 	case 2:
 		amt_NominateSpecialOfficeCandidates();
-		sim_SetSyncParams((int) (o + 0x52), 0x16, 0, 0);
+		gm_SetTime((int) (o + 0x52), 0x16, 0, 0);
 		cm_SendSetHE(3, o);
 		break;
 	case 3:
 		amt_VacateSpecialOffice();
-		sim_SetSyncParams((int) (o + 0x52), 6, 5, 0);
+		gm_SetTime((int) (o + 0x52), 6, 5, 0);
 		((pos14_7f4c00*) (o + 0x52))->a++;
 		cm_SendSetHE(4, o);
 		break;
 	case 4:
 		amt_AssignSpecialOffices();
-		sim_SetSyncParams((int) (o + 0x52), 0xa, 0, 0);
+		gm_SetTime((int) (o + 0x52), 0xa, 0, 0);
 		cm_SendSetHE(0, o);
 		break;
 	}

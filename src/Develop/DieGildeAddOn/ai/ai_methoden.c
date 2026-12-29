@@ -1,10 +1,10 @@
 /* clang-format off */
-#define ai_SelectZunftPrivilegeGroup ai_SelectZunftPrivilegeGroup_in_header
-#define ai_StartSabotieren ai_StartSabotieren_in_header
-#define ai_StartUseObjectAps ai_StartUseObjectAps_in_header
-#define ai_StartUseObjectGemeinheit ai_StartUseObjectGemeinheit_in_header
-#define ai_StartPamphlete ai_StartPamphlete_in_header
-#define ai_StartUpgradeZunft ai_StartUpgradeZunft_in_header
+#define am_CalcZunftLevel3ForSchmiedTischler ai_SelectZunftPrivilegeGroup_in_header
+#define am_PssblSabotieren ai_StartSabotieren_in_header
+#define am_PssblUseObjAPS ai_StartUseObjectAps_in_header
+#define am_PssblUseObjGemeinheit ai_StartUseObjectGemeinheit_in_header
+#define am_PssblPamphlet ai_StartPamphlete_in_header
+#define am_PssblUpgradeZunft ai_StartUpgradeZunft_in_header
 #include <stdlib.h>
 #include "DieGildeAddOn/game/game_storage.h"
 #include "DieGildeAddOn/ai/ai_storage.h"
@@ -39,12 +39,12 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
-#undef ai_SelectZunftPrivilegeGroup
-#undef ai_StartSabotieren
-#undef ai_StartUseObjectAps
-#undef ai_StartUseObjectGemeinheit
-#undef ai_StartPamphlete
-#undef ai_StartUpgradeZunft
+#undef am_CalcZunftLevel3ForSchmiedTischler
+#undef am_PssblSabotieren
+#undef am_PssblUseObjAPS
+#undef am_PssblUseObjGemeinheit
+#undef am_PssblPamphlet
+#undef am_PssblUpgradeZunft
 /* clang-format on */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -498,7 +498,7 @@ typedef struct Small3i {
 	int meeting_entity_id;
 } Small3i;
 
-/* SIZE 0xb4; recipe calculation record (see ai_EvalRecipePriceRatios). */
+/* SIZE 0xb4; recipe calculation record (see amt_CalcPriceInfo). */
 typedef struct Calc {
 	int id;
 	int count;
@@ -611,9 +611,9 @@ typedef struct STUDIUM_STAT_VALUES {
 } STUDIUM_STAT_VALUES;
 
 unsigned short gm_RandomMod(int n);
-int gm_CheckPrivilege(int, void*, void*);
+int prv_EvalPriv(int, void*, void*);
 void* gm_ff_Objekt(int, int, int, int);
-int he_StartHandlungSearch(int, int, int, int, int);
+int he_ff_Handlung(int, int, int, int, int);
 extern void cm_SendCopyEntityData(void*);
 AI_STAT_RECORD gm_GetStatRecord(int id);
 extern char* ai_FeudTargetEntity;
@@ -621,13 +621,13 @@ void* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 void* he_fn_Handlung(void);
 float gm_RandomFloat01(void);
-int ai_SelectRankedCandidates(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
+int amt_SelectPlayerCsh(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
 int amt_CollectOfficeCandidates(int, int, void*);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 extern int amt_SelectOfficeCandidates(char* who, int n, OFFICE_PICK* picks);
 extern int ai_SelectPrivilegeAction(int a1, int e, int a3, void* in, void* out);
-void* gm_FindRecordById(unsigned int);
+void* gm_FindObjektById(unsigned int);
 void* gm_SearchTable67(unsigned int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
@@ -635,14 +635,14 @@ int amt_CalcBuildingRepairCost(char*, int);
 void* gm_StartFilteredEntitySearch(int, ...);
 void* gm_FindNextFilteredEntity(void);
 int gm_CalculateGebaeudeValue(char*, int);
-int gm_BuyBuilding(int, int, int, char*, int);
+int gm_GebaeudeKaufen(int, int, int, char*, int);
 int gm_CalcBuildingCost(short*, int);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 /* SIZE 0x18 */
-unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
+unsigned int amt_GetUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
 int gm_MapBuildingCatToGuildSlot(int);
 /* SIZE 0x8 */
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -658,14 +658,14 @@ int he_HasNoActiveAction0x62(int* p);
 int gm_SelectRandomEntityCandidate(int e);
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void amt_GetPlayerInventoryInfo(char* e, int n, void* slots, void* cnt);
-float* gm_LookupSpecialObject(int id);
+float* ob_ObjectIsPotion(int id);
 int amt_GetAmtProtByAmtType(int idx, void* out);
 char* gm_FindCityItemHolder(int id);
 int gm_GetMsgField(char* g, char* s);
 char* gm_AddObjekt(void);
-int gm_HasActiveSpecialObject(void*, int);
+int ob_PotionActive(void*, int);
 void gs_ClearTargetStraftaten(int target, int max);
-void he_NotifyAblassPurchase(int entity, char* recipient, int church, int payout, int cost);
+void msg_AblassKauf(int entity, char* recipient, int church, int payout, int cost);
 void gm_ModifyHealth(int id, int amount);
 int ai_SelectDrohenTarget(char* e, void* a, void* b);
 int aip_ExecDrohen(int actor, int unused_request, int target_request);
@@ -678,23 +678,23 @@ int gm_SumQueryEntryValues(int, unsigned char);
 extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 int gm_GetRangeStatId(int, int);
 void cm_RequestRegularsTableAction(Small3i* actor);
-int ai_EvalRecipePriceRatios(Calc*);
-int amt_CanUpgradeBuildingTier2(char* e);
-void gm_ExecZunftAufruhr(int, int*);
-int amt_CollectOfficeSlotsByGroup(int k, int max, void* out);
-int amt_CheckHighOfficeEligibility(char* e);
-void amt_HandleOfficeAction(int, int*);
+int amt_CalcPriceInfo(Calc*);
+int amt_PossblUseEhrenamtLevel2(char* e);
+void amt_ExecUseEhrenamtLevel2(int, int*);
+int amt_GetUsedAmtGroupByClass(int k, int max, void* out);
+int amt_PossblUseEhrenamtLevel3(char* e);
+void amt_ExecUseEhrenamtLevel3(int, int*);
 void gm_CalcStudiumOffers(char* actor_entity, STUDIUM_OFFER* offers);
-int ai_StartBetriebBauen();
-int ai_StartBeatUp();
-int ai_StartBuergermeisterKerker();
-int ai_StartBaumeister();
+int am_PssblBetriebBauen();
+int am_PssblVerpruegeln();
+int am_PssblBuergermeisterKerker();
+int am_PssblBaumeister();
 
 #if defined(REBREW_GOLDDETL)
 int gm_AlwaysAllowSpecialObjectUse(void);
 #endif
 
-int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2);
+int am_PssblUseObjMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2);
 char str_NACHRICHTEN_HS_22[] = "_NACHRICHTEN_HS_22";
 
 /* ADDRESS: GOLDTL 0x00495890 */
@@ -734,7 +734,7 @@ void am_InitDummyMethodsNoop(void)
 /* ADDRESS: GOLDTL 0x00495960 */
 /* ADDRESS: GOLDDETL 0x00484410 */
 /* ADDRESS: GOLDDE 0x00495fa0 */
-int am_StartDummyRechtschaffenheit(int hasTarget, int unusedParam, int phaseFlag)
+int am_PssblDummyRechtschaffenheit(int hasTarget, int unusedParam, int phaseFlag)
 {
 	if (hasTarget != 0) {
 		return 0;
@@ -755,7 +755,7 @@ int am_RunDummyRechtschaffenheit(void)
 /* ADDRESS: GOLDTL 0x00495990 */
 /* ADDRESS: GOLDDETL 0x00484440 */
 /* ADDRESS: GOLDDE 0x00495fd0 */
-int am_StartDummySicherheit(int actorKind, int unused, int busy)
+int am_PssblDummySicherheit(int actorKind, int unused, int busy)
 {
 	if (actorKind != 0) {
 		return 0;
@@ -776,7 +776,7 @@ int am_RunDummySicherheit(void)
 /* ADDRESS: GOLDTL 0x004959c0 */
 /* ADDRESS: GOLDDETL 0x00484470 */
 /* ADDRESS: GOLDDE 0x00496000 */
-int ai_StartDummyFortpflanzung(int action, int entity, int phase)
+int am_PssblDummyFortpflanzung(int action, int entity, int phase)
 {
 	if (action != 0) {
 		return 0;
@@ -796,7 +796,7 @@ int am_RunDummyFortpflanzung(void)
 /* Inferred name. */
 /* ADDRESS: GOLDDETL 0x004844a0 */
 /* ADDRESS: GOLDDE 0x00496030 */
-int ai_PlanMethodUnversehrtheit(int cmd, int dummy, char* result)
+int am_PssblDummyUnversehrtheit(int cmd, int dummy, char* result)
 {
 	if (cmd != 0) {
 		return 0;
@@ -816,7 +816,7 @@ int cm_RunDummyUnversehrtheit(void)
 /* ADDRESS: GOLDTL 0x00495a20 */
 /* ADDRESS: GOLDDETL 0x004844c0 */
 /* ADDRESS: GOLDDE 0x00496050 */
-int ai_StartDummyBeruf(int action_kind, int unused_entity, int busy)
+int am_PssblDummyBeruf(int action_kind, int unused_entity, int busy)
 {
 	if (action_kind != 0) {
 		return 0;
@@ -837,7 +837,7 @@ int cm_RunDummyBeruf(void)
 /* ADDRESS: GOLDTL 0x00495a50 */
 /* ADDRESS: GOLDDETL 0x004844f0 */
 /* ADDRESS: GOLDDE 0x00496080 */
-int ai_StartDummyVergnuegen(int mode, int unused, int flag)
+int am_PssblDummyVergnuegen(int mode, int unused, int flag)
 {
 	if (mode != 0) {
 		return 0;
@@ -857,7 +857,7 @@ int ai_RunDummyVergnuegen(void)
 /* ADDRESS: GOLDTL 0x00495a80 */
 /* ADDRESS: GOLDDETL 0x00484520 */
 /* ADDRESS: GOLDDE 0x004960b0 */
-int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* out2)
+int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* out2)
 {
 	int left;
 	unsigned int i;
@@ -902,7 +902,7 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		}
 		return r;
 	}
-	if (he_StartHandlungSearch(2, 2, *(unsigned short*) actorEntity, 0, 0x60) != 0) {
+	if (he_ff_Handlung(2, 2, *(unsigned short*) actorEntity, 0, 0x60) != 0) {
 		return 0;
 	}
 	if (*out1 == 0x0e) {
@@ -912,7 +912,7 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		memset(buf, 0, sizeof(buf));
 		i = *(int*) (out1 + 4);
 		buf[0] = 1;
-		r = gm_CheckPrivilege(keep[i], actorEntity, buf);
+		r = prv_EvalPriv(keep[i], actorEntity, buf);
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + i + 0x80) < 0x2a) {
 			slot = 1;
@@ -950,11 +950,11 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		memset(buf, 0, sizeof(buf));
 		buf[0] = 1;
 		used[i] = 1;
-		u.arr.count[i] = gm_GetCitySkillAverage(i);
+		u.arr.count[i] = sim_GetAverageTalent(i);
 		if (u.arr.count[i] == 0) {
 			u.arr.count[i] = 0xfc;
 		}
-		r = gm_CheckPrivilege(keep[i], actorEntity, buf);
+		r = prv_EvalPriv(keep[i], actorEntity, buf);
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x2a) {
 			weight[i] = 1;
@@ -1052,7 +1052,7 @@ fill:
 /* ADDRESS: GOLDTL 0x00495f80 */
 /* ADDRESS: GOLDDETL 0x00484a20 */
 /* ADDRESS: GOLDDE 0x004965b0 */
-int ai_RunBildung(int* actor, int* req)
+int am_ExecBildung(int* actor, int* req)
 {
 	AI_BILDUNG_MSG s;
 
@@ -1070,7 +1070,7 @@ int ai_RunBildung(int* actor, int* req)
 /* ADDRESS: GOLDTL 0x00495fe0 */
 /* ADDRESS: GOLDDETL 0x00484a80 */
 /* ADDRESS: GOLDDE 0x00496610 */
-int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, int* secondary_request)
+int am_PssblBildungBeruf(int unused, char* obj, int busy, int* action_request, int* secondary_request)
 {
 	struct {
 		int second, best, score;
@@ -1148,7 +1148,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 		}
 		return r;
 	}
-	r = he_StartHandlungSearch(2, 2, *(unsigned short*) obj, 0, 0x60);
+	r = he_ff_Handlung(2, 2, *(unsigned short*) obj, 0, 0x60);
 	if (r != 0) {
 		return 0;
 	}
@@ -1172,11 +1172,11 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 			indices.score = skills.stats.values[loop];
 		}
 		checks.eligible[loop] = 1;
-		u.arr.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
+		u.arr.values[loop] = sim_GetAverageTalent(loop) & 0xff;
 		if (u.arr.values[loop] == 0) {
 			u.arr.values[loop] = 0xfc;
 		}
-		r = gm_CheckPrivilege(checks.privileges[loop], obj, frame);
+		r = prv_EvalPriv(checks.privileges[loop], obj, frame);
 		if ((r & 2) != 0) {
 			bonus = -1.0f;
 		}
@@ -1287,7 +1287,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 /* ADDRESS: GOLDTL 0x00496480 */
 /* ADDRESS: GOLDDETL 0x00484f20 */
 /* ADDRESS: GOLDDE 0x00496ab0 */
-int ai_RunBildungBeruf(int* actor, unsigned char* action_request)
+int am_ExecBildungBeruf(int* actor, unsigned char* action_request)
 {
 	char entity_update_message[0xf8];
 
@@ -1305,7 +1305,7 @@ int ai_RunBildungBeruf(int* actor, unsigned char* action_request)
 /* ADDRESS: GOLD 0x00496b00 */
 /* ADDRESS: GOLDDETL 0x00484f80 */
 /* ADDRESS: GOLDDE 0x00496b10 */
-int ai_ScoreBestechung(
+int am_EvalDesireBestechung(
 	float* firstScore,
 	float* secondScore,
 	int idx,
@@ -1341,7 +1341,7 @@ int ai_ScoreBestechung(
 	if (actor->kind166 != 0xd) {
 		v = gm_RichterKatholisch != 0 ? *(int*) (gm_RichterKatholisch + 4) : -1;
 		w = gm_RichterEvangelisch != 0 ? *(int*) (gm_RichterEvangelisch + 4) : -1;
-		for (entry = (Entry*) ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x2c); entry != 0;
+		for (entry = (Entry*) ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x2c); entry != 0;
 			 entry = (Entry*) he_fn_Handlung()) {
 			if (entry->id != actor->id4) {
 				continue;
@@ -1412,7 +1412,7 @@ calc:
 /* ADDRESS: GOLD 0x00496e30 */
 /* ADDRESS: GOLDDETL 0x004852b0 */
 /* ADDRESS: GOLDDE 0x00496e40 */
-int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out2, int extra)
+int am_PssblBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out2, int extra)
 {
 	Cmd c1;
 	Cmd c2;
@@ -1496,7 +1496,7 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 				return 0;
 			}
 			selFlags = 0x10000500;
-			if (ai_SelectRankedCandidates(
+			if (amt_SelectPlayerCsh(
 					(unsigned short*) ent,
 					1,
 					(unsigned int*) &selFlags,
@@ -1576,7 +1576,7 @@ sent:
 /* ADDRESS: GOLDTL 0x00496ca0 */
 /* ADDRESS: GOLDDETL 0x00485740 */
 /* ADDRESS: GOLDDE 0x004972d0 */
-int ai_RunBestechung(int obj, char* target_desc, int bribe_data)
+int am_ExecBestechung(int obj, char* target_desc, int bribe_data)
 {
 	char buf[0x400];
 	int v;
@@ -1621,7 +1621,7 @@ int ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 /* ADDRESS: GOLDTL 0x00496dc0 */
 /* ADDRESS: GOLDDETL 0x00485860 */
 /* ADDRESS: GOLDDE 0x004973f0 */
-int ai_ScoreAmtsbewerbung(
+int am_EvalDesireAmtsbewerbung(
 	float* o1,
 	float* o2,
 	int actionIdx,
@@ -1657,7 +1657,7 @@ int ai_ScoreAmtsbewerbung(
 /* ADDRESS: GOLD 0x00497480 */
 /* ADDRESS: GOLDDETL 0x00485900 */
 /* ADDRESS: GOLDDE 0x00497490 */
-int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
+int am_PssblAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
 {
 	struct {
 		OFFICE_PICK office_candidates[2];
@@ -1733,7 +1733,7 @@ int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* 
 	if (*(unsigned char*) (actor + 0x168)) {
 		return 0;
 	}
-	if (gm_EstimateEntityDeathAge(actor) - *(unsigned short*) (actor + 0xa) < 3) {
+	if (sim_GetPlayersMaxAge(actor) - *(unsigned short*) (actor + 0xa) < 3) {
 		return 0;
 	}
 	selection_result = amt_SelectOfficeCandidates(actor, 2, selection.office_candidates);
@@ -1770,7 +1770,7 @@ int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* 
 
 /* ADDRESS: GOLDDETL 0x00485aa0 */
 /* ADDRESS: GOLDDE 0x00497630 */
-int ai_RunAmtsbewerbung(int entity, char* request)
+int am_ExecAmtsbewerbung(int entity, char* request)
 {
 	if (*request != 0xa) {
 		return 0;
@@ -1781,7 +1781,7 @@ int ai_RunAmtsbewerbung(int entity, char* request)
 /* ADDRESS: GOLDTL 0x00497030 */
 /* ADDRESS: GOLDDETL 0x00485ad0 */
 /* ADDRESS: GOLDDE 0x00497660 */
-int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd)
+int am_PssblObjektKaufen(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd)
 {
 	OBJECT_INSTANCE* rec;
 	BUILDING_RECORD* ent;
@@ -1809,7 +1809,7 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 	ent = 0;
 	owner = 0;
 	if (*targetCmd == 1) {
-		rec = gm_FindRecordById(*(unsigned int*) (targetCmd + 4));
+		rec = gm_FindObjektById(*(unsigned int*) (targetCmd + 4));
 		if (rec == 0) {
 			return 0;
 		}
@@ -1932,7 +1932,7 @@ done:
 /* ADDRESS: GOLDTL 0x004973a0 */
 /* ADDRESS: GOLDDETL 0x00485e40 */
 /* ADDRESS: GOLDDE 0x004979d0 */
-int ai_RunBuyObject(int unused, Msg* m, Msg* ev)
+int am_ExecObjektKaufen(int unused, Msg* m, Msg* ev)
 {
 	char* r;
 	OBJECT_INSTANCE* home;
@@ -1941,7 +1941,7 @@ int ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 
 	id = -1;
 	if (ev->type == 1) {
-		r = gm_FindRecordById(ev->a);
+		r = gm_FindObjektById(ev->a);
 		if (r == 0) {
 			return 0;
 		}
@@ -1969,7 +1969,7 @@ int ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 	}
 	if (m->d == 0x39) {
 		n = gm_GetSeasonPrice(m->a, gm_ActiveTownIndex);
-		gm_ResolveEntityById(0, (void**) (&home), 0, m->c);
+		gm_FindById(0, (void**) (&home), 0, m->c);
 		if (home == 0) {
 			return 0;
 		}
@@ -1997,7 +1997,7 @@ int am_RunBuyObjektAP(void)
 /* ADDRESS: GOLDDETL 0x00485f60 */
 /* ADDRESS: GOLDDE 0x00497af0 */
 /* ADDRESS: GOLD 0x00497ae0 */
-int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq)
+int am_PssblRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq)
 {
 	BUILDING_RECORD* building;
 	int amount;
@@ -2048,7 +2048,7 @@ int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* 
 	if (i >= limit->x21) {
 		return 0;
 	}
-	ent = (unsigned short*) he_StartHandlungSearch(2, 0, 0x1f, 3, building->entity_id.s32);
+	ent = (unsigned short*) he_ff_Handlung(2, 0, 0x1f, 3, building->entity_id.s32);
 	while (ent != 0) {
 		i++;
 		ent = (unsigned short*) he_fn_Handlung();
@@ -2060,7 +2060,7 @@ int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* 
 /* ADDRESS: GOLDTL 0x00497670 */
 /* ADDRESS: GOLDDETL 0x004860f0 */
 /* ADDRESS: GOLDDE 0x00497c80 */
-int ai_RunRaumKaufen(int unused, char* it, char* x)
+int am_ExecRaumKaufen(int unused, char* it, char* x)
 {
 	BUILDING_RECORD* t;
 
@@ -2087,7 +2087,7 @@ int ai_RunRaumKaufen(int unused, char* it, char* x)
 /* ADDRESS: GOLDTL 0x004976e0 */
 /* ADDRESS: GOLDDETL 0x00486160 */
 /* ADDRESS: GOLDDE 0x00497cf0 */
-int ai_StartRepairBuilding(int unused, char* entity, int unused2, char* repair_request, char* treasury_request)
+int am_PssblGebaeudeRenovieren(int unused, char* entity, int unused2, char* repair_request, char* treasury_request)
 {
 	int minv;
 	char* selected_building;
@@ -2154,7 +2154,7 @@ int ai_StartRepairBuilding(int unused, char* entity, int unused2, char* repair_r
 /* ADDRESS: GOLDTL 0x004978d0 */
 /* ADDRESS: GOLDDETL 0x00486350 */
 /* ADDRESS: GOLDDE 0x00497ee0 */
-int ai_RunRepairBuilding(char* entity, char* repair_request, char* treasury_request)
+int am_ExecGebaeudeRenovieren(char* entity, char* repair_request, char* treasury_request)
 {
 	char msg[0xf8];
 	ENTITY_TABLE_ENTRY* entry;
@@ -2180,7 +2180,7 @@ int ai_RunRepairBuilding(char* entity, char* repair_request, char* treasury_requ
 /* ADDRESS: GOLDTL 0x00497990 */
 /* ADDRESS: GOLDDETL 0x00486410 */
 /* ADDRESS: GOLDDE 0x00497fa0 */
-int ai_StartWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char* decisionMsg, int secondaryMsg)
+int am_PssblWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char* decisionMsg, int secondaryMsg)
 {
 	int A;
 	int v;
@@ -2214,7 +2214,7 @@ int ai_StartWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char
 			return 0;
 		}
 	}
-	if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entityRec) != 0) {
+	if (he_ff_Handlung(2, 0, 0xd, 2, *(unsigned short*) entityRec) != 0) {
 		return 0;
 	}
 	e = (unsigned char*) ((char*) spiel_BuildingStateData.lpGebaeudeINST);
@@ -2245,13 +2245,13 @@ int ai_StartWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char
 found:
 	A = gm_GetSeasonTreasury((short*) entityRec, ((char) gm_ActiveTownIndex));
 	A = A * 0.66f;
-	r = gm_CheckPrivilege(1, entityRec, buf);
+	r = prv_EvalPriv(1, entityRec, buf);
 	q[0] = (r == 2 || r == 4);
-	r = gm_CheckPrivilege(5, entityRec, buf);
+	r = prv_EvalPriv(5, entityRec, buf);
 	q[1] = (r == 2 || r == 4);
-	r = gm_CheckPrivilege(9, entityRec, buf);
+	r = prv_EvalPriv(9, entityRec, buf);
 	q[2] = (r == 2 || r == 4);
-	r = gm_CheckPrivilege(0xc, entityRec, buf);
+	r = prv_EvalPriv(0xc, entityRec, buf);
 	q[3] = (r == 2 || r == 4);
 	t = (HE_ACTION_RECORD*) *(int*) (entityRec + 0x170);
 	if (t != 0) {
@@ -2267,7 +2267,7 @@ found:
 				(e[0x5a] & 2) != 0 &&
 				((*e == 4 && q[0] != 0) || (*e == 5 && q[1] != 0) || (*e == 6 && q[2] != 0) ||
 				 (*e == 7 && q[3] != 0))) {
-				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_StartHandlungSearch)(1, 0, 0x1b); t != 0;
+				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_ff_Handlung)(1, 0, 0x1b); t != 0;
 					 t = he_fn_Handlung()) {
 					if (t->f_ac.s32 == *(int*) (e + 1)) {
 						B = t->f_b0;
@@ -2276,7 +2276,7 @@ found:
 							if ((float) (B - A) / (float) B < (float) ((float) (B - v) / (float) v * -0.5f) + 0.25f) {
 								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
 								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = B - A;
-								return ai_StartKreditNehmen(
+								return am_PssblKreditNehmen(
 									0x10,
 									(short*) entityRec,
 									(char*) phaseFlag,
@@ -2311,7 +2311,7 @@ found:
 		while (*(unsigned char*) decisionMsg == 5 && e != 0) {
 			if (((BUILDING_PROTOTYPE*) ((char*) gm_QueryBaseRegistry.lpGebaeudePROT))[*e].category ==
 				*(int*) (decisionMsg + 4)) {
-				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_StartHandlungSearch)(1, 0, 0x1b); t != 0;
+				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_ff_Handlung)(1, 0, 0x1b); t != 0;
 					 t = he_fn_Handlung()) {
 					if (t->f_ac.s32 == *(int*) (e + 1)) {
 						{
@@ -2322,7 +2322,7 @@ found:
 								if ((float) r / (float) B2 < (float) ((float) (B2 - w) / (float) w * -0.5f) + 0.25f) {
 									((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
 									((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
-									return ai_StartKreditNehmen(
+									return am_PssblKreditNehmen(
 										0x10,
 										(short*) entityRec,
 										(char*) phaseFlag,
@@ -2353,21 +2353,21 @@ found:
 /* ADDRESS: GOLDTL 0x00497e60 */
 /* ADDRESS: GOLDDETL 0x004868e0 */
 /* ADDRESS: GOLDDE 0x00498470 */
-int ai_RunWohnsitzKaufen(int actor, char* request)
+int am_ExecWohnsitzKaufen(int actor, char* request)
 {
 	HE_ACTION_RECORD* t;
 
 	if (*(unsigned char*) request != 4) {
 		return 0;
 	}
-	t = ((HE_ACTION_RECORD * (*)(int, ...)) he_StartHandlungSearch)(1, 0, 0x1b);
+	t = ((HE_ACTION_RECORD * (*)(int, ...)) he_ff_Handlung)(1, 0, 0x1b);
 	while (t != 0 && t->f_ac.s32 != *(int*) (request + 4)) {
 		t = he_fn_Handlung();
 	}
 	if (t == 0) {
 		return 0;
 	}
-	gm_BuyBuilding(*(int*) (request + 4), *(int*) (actor + 4), t->f_b0, (char*) t, 1);
+	gm_GebaeudeKaufen(*(int*) (request + 4), *(int*) (actor + 4), t->f_b0, (char*) t, 1);
 	return 0x10;
 }
 
@@ -2375,7 +2375,7 @@ int ai_RunWohnsitzKaufen(int actor, char* request)
 /* ADDRESS: GOLDDETL 0x00486940 */
 /* ADDRESS: GOLDDE 0x004984d0 */
 /* ADDRESS: GOLD 0x004984c0 */
-int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* request, Cmd* secondaryRequest)
+int am_PssblWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* request, Cmd* secondaryRequest)
 {
 	int n;
 	int chain[4] = {7, 6, 5, 4};
@@ -2405,7 +2405,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 			}
 		}
 	}
-	if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entity) != 0) {
+	if (he_ff_Handlung(2, 0, 0xd, 2, *(unsigned short*) entity) != 0) {
 		return 0;
 	}
 	p = (int) spiel_BuildingStateData.lpGebaeudeINST;
@@ -2467,7 +2467,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 										request->f2 = v - p;
 										return ((
 											int (*)(int, short*, int, Cmd*, Cmd*)
-										) ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
+										) am_PssblKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 									}
 									return 0;
 								}
@@ -2490,7 +2490,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 								request->kind = 0x12;
 								request->f2 = need - p;
 								return ((int (*)(int, short*, int, Cmd*, Cmd*))
-											ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
+											am_PssblKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 							}
 						}
 						else {
@@ -2511,7 +2511,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 							request->kind = 0x12;
 							request->f2 = need - p;
 							return ((int (*)(int, short*, int, Cmd*, Cmd*))
-										ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
+										am_PssblKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 						}
 						return 0;
 					}
@@ -2547,7 +2547,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 							request->kind = 0x12;
 							request->f2 = v - p;
 							return ((int (*)(int, short*, int, Cmd*, Cmd*))
-										ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
+										am_PssblKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 						}
 						return 0;
 					}
@@ -2571,7 +2571,7 @@ int ai_StartWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 							request->kind = 0x12;
 							request->f2 = rem - p;
 							return ((int (*)(int, short*, int, Cmd*, Cmd*))
-										ai_StartKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
+										am_PssblKreditNehmen)(0x11, entity, phaseFlag, request, secondaryRequest);
 						}
 						return 0;
 					}
@@ -2591,7 +2591,7 @@ success_last:
 
 /* ADDRESS: GOLDDETL 0x00486ef0 */
 /* ADDRESS: GOLDDE 0x00498a80 */
-int ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion)
+int am_ExecWohnsitzBauen(char* kontext, char* ziel, char* aktion)
 {
 	char msg[0xf8];
 
@@ -2624,7 +2624,7 @@ int ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion)
 /* ADDRESS: GOLDTL 0x00498570 */
 /* ADDRESS: GOLDDETL 0x00486ff0 */
 /* ADDRESS: GOLDDE 0x00498b80 */
-int ai_StartWohnsitzUpgraden(int unused, char* e, int y, Msg* out1, Msg* out2)
+int am_PssblUpgradeWohnsitzCredits(int unused, char* e, int y, Msg* out1, Msg* out2)
 {
 	Msg a;
 	Msg b;
@@ -2632,8 +2632,7 @@ int ai_StartWohnsitzUpgraden(int unused, char* e, int y, Msg* out1, Msg* out2)
 	int r;
 
 	if (e[2] != 3 && (y || out1->type == 0) && *(char**) (e + 0x170) && out1->type == 0 &&
-		((int (*)(int* x, int* y, void* home, int a4))
-			 ai_FindMissingBuildingUpgrade)(&x, &y, *(char**) (e + 0x170), 0)) {
+		((int (*)(int* x, int* y, void* home, int a4)) amt_GetUpgrade)(&x, &y, *(char**) (e + 0x170), 0)) {
 		b.type = 2;
 		b.a = x;
 		b.b = 1;
@@ -2668,7 +2667,7 @@ int ai_RunWohnsitzUpgraden(void)
 /* ADDRESS: GOLDDETL 0x004870e0 */
 /* ADDRESS: GOLDDE 0x00498c70 */
 /* ADDRESS: GOLD 0x00498c60 */
-int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd* out2)
+int am_PssblBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd* out2)
 {
 	Cmd o1;
 	Cmd o2;
@@ -2817,7 +2816,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 			}
 			/* clang-format on */
 #endif
-			t = ai_StartWohnsitzBauen(0x13, ent, 0, &o1, &o2);
+			t = am_PssblWohnsitzBauen(0x13, ent, 0, &o1, &o2);
 			if (t != 0) {
 				*out1 = o1;
 				*out2 = o2;
@@ -2846,7 +2845,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 							if ((float) (tmp - ratio) / (float) tmp < 0.25f) {
 								out1->f2 = tmp - ratio;
 								out1->kind = 0x12;
-								return ai_StartKreditNehmen(
+								return am_PssblKreditNehmen(
 									0x13,
 									(short*) ent,
 									(char*) mode,
@@ -2906,7 +2905,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 		if ((float) (v - ratio) / (float) v < 0.25f) {
 			out1->f2 = v - ratio;
 			out1->kind = 0x12;
-			return ai_StartKreditNehmen(0, (short*) ent, (char*) mode, (char*) out1, (char*) out2);
+			return am_PssblKreditNehmen(0, (short*) ent, (char*) mode, (char*) out1, (char*) out2);
 		}
 		return 0;
 	}
@@ -2929,7 +2928,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 		while (c1.kind == 0 && p != 0) {
 			if ((int) ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[(int) *p].level <= limit &&
 				(p[0x5a] & 2) != 0) {
-				e = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x1b);
+				e = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x1b);
 				while (e != 0) {
 					if (e->f_ac.s32 == *(int*) (p + 1)) {
 						price = e->f_b0;
@@ -2940,7 +2939,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 								((float) (((float) (price - value) / (float) value) * -0.5f) + 0.25f)) {
 								out1->f2 = ratio;
 								out1->kind = 0x12;
-								return ai_StartKreditNehmen(
+								return am_PssblKreditNehmen(
 									0x13,
 									(short*) ent,
 									(char*) mode,
@@ -2975,17 +2974,17 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 
 /* ADDRESS: GOLDDETL 0x00487700 */
 /* ADDRESS: GOLDDE 0x00499290 */
-int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg)
+int am_ExecBetriebBauen(char* actor, char* building_spec, char* target_arg)
 {
 	char msg[0xf8];
 	char* owner_building;
 
 	if (*building_spec == 4 && *target_arg == 8) {
-		owner_building = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 1, *(int*) (target_arg + 4));
+		owner_building = ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 1, *(int*) (target_arg + 4));
 		if (owner_building == 0) {
 			return 0;
 		}
-		gm_BuyBuilding(
+		gm_GebaeudeKaufen(
 			*(int*) (building_spec + 4),
 			*(int*) (actor + 4),
 			((HE_ACTION_RECORD*) owner_building)->f_b0,
@@ -3040,7 +3039,7 @@ int ai_RunBetriebUpgradenAP(void)
 /* ADDRESS: GOLDDETL 0x00487870 */
 /* ADDRESS: GOLDDE 0x00499400 */
 /* ADDRESS: GOLD 0x004993f0 */
-int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, Blk24* out2)
+int am_PssblUpgradeBetriebCredits(int actionKind, char* actor, int busy, Blk24* out1, Blk24* out2)
 {
 	Blk24 b2;
 	Blk24 b1;
@@ -3064,12 +3063,12 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 	f.mask = 0xa07d7bb0;
 	f.b = one;
 	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
+			 amt_SelectBuilding)(actor, 4, f, 0, 100.0f, &found) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&building), 0, 0, found);
+	gm_FindById((void**) (&building), 0, 0, found);
 	if (((int (*)(int* a, int* b, char* q, int c))
-			 ai_FindMissingBuildingUpgrade)(&upgrade_item_id, &upgrade_container_id, building, 0) == 0) {
+			 amt_GetUpgrade)(&upgrade_item_id, &upgrade_container_id, building, 0) == 0) {
 		return 0;
 	}
 	b1.kind = 2;
@@ -3106,7 +3105,7 @@ int ai_RunBetriebUpgraden(void)
 /* ADDRESS: GOLDTL 0x00498f50 */
 /* ADDRESS: GOLDDETL 0x00487990 */
 /* ADDRESS: GOLDDE 0x00499520 */
-int ai_StartMedicusAufsuchen(int busy, char* name)
+int am_PssblMedicusAufsuchen(int busy, char* name)
 {
 	int buf[0x88];
 
@@ -3115,26 +3114,26 @@ int ai_StartMedicusAufsuchen(int busy, char* name)
 	}
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
-	return gm_CheckPrivilege(2, name, buf) == 2 ? 0x16 : 0;
+	return prv_EvalPriv(2, name, buf) == 2 ? 0x16 : 0;
 }
 
 /* ADDRESS: GOLDTL 0x00498fb0 */
 /* ADDRESS: GOLDDETL 0x004879f0 */
 /* ADDRESS: GOLDDE 0x00499580 */
-int ai_RunMedicusAufsuchen(char* name)
+int am_ExecMedicusAufsuchen(char* name)
 {
 	int buf[0x88];
 
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
-	return gm_CheckPrivilege(2, name, buf) == 2 ? 0x16 : 0;
+	return prv_EvalPriv(2, name, buf) == 2 ? 0x16 : 0;
 }
 
 /* ADDRESS: GOLD 0x004995c0 */
 /* ADDRESS: GOLDTL 0x00499000 */
 /* ADDRESS: GOLDDETL 0x00487a40 */
 /* ADDRESS: GOLDDE 0x004995d0 */
-int ai_ScoreSabotieren(
+int am_EvalDesireSabotage(
 	float* firstScore,
 	float* secondScore,
 	int idx,
@@ -3159,7 +3158,7 @@ int ai_ScoreSabotieren(
 /* ADDRESS: GOLDTL 0x00499090 */
 /* ADDRESS: GOLDDETL 0x00487ad0 */
 /* ADDRESS: GOLDDE 0x00499660 */
-int ai_StartSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* out1, Msg_ai_StartSabotieren* out2)
+int am_PssblSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* out1, Msg_ai_StartSabotieren* out2)
 {
 	int targetRec;
 	int sabotage_cost;
@@ -3223,13 +3222,12 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* 
 		id = -1;
 		if (ai_FeudTargetEntity != 0) {
 			((int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, target_filter, 0, 100.0f, &id);
+				 amt_SelectBuilding)(ai_FeudTargetEntity, 4, target_filter, 0, 100.0f, &id);
 		}
 		if (id != -1 ||
-			((
-				int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out)
-			) ai_FindEntityInFavorRange)(entity, 6, target_filter, 0, (float) gm_RandomMod(0x20) + 19.0f, &id) != 0) {
-			gm_ResolveEntityById((void**) &targetRec, 0, 0, id);
+			((int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out))
+				 amt_SelectBuilding)(entity, 6, target_filter, 0, (float) gm_RandomMod(0x20) + 19.0f, &id) != 0) {
+			gm_FindById((void**) &targetRec, 0, 0, id);
 			if (targetRec != 0) {
 				if (((BUILDING_RECORD*) targetRec)->slot_index.u16 != 0xffff) {
 					if (he_HasNoActiveAction0x88(
@@ -3244,7 +3242,7 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* 
 							 (float) gm_CalcPersonWealth(*(unsigned short*) entity) * 0.02f);
 						owner = ((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 								((BUILDING_RECORD*) targetRec)->slot_index.u16 * 0x21c;
-						if ((gm_CheckPrivilege(0x1b, entity, buf) & 2) != 0) {
+						if ((prv_EvalPriv(0x1b, entity, buf) & 2) != 0) {
 							sabotage_cost = sabotage_cost / 2;
 						}
 						if (!((float) season_treasury * 0.44f < (float) sabotage_cost)) {
@@ -3300,7 +3298,7 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* 
 
 /* ADDRESS: GOLDDETL 0x00487f00 */
 /* ADDRESS: GOLDDE 0x00499a90 */
-int ai_RunSabotieren(char* actor, char* cmd)
+int am_ExecSabotieren(char* actor, char* cmd)
 {
 	char msg[0xf8];
 	BUILDING_RECORD* t;
@@ -3344,7 +3342,7 @@ int ai_RunSabotieren(char* actor, char* cmd)
 /* ADDRESS: GOLDTL 0x004995b0 */
 /* ADDRESS: GOLDDETL 0x00487ff0 */
 /* ADDRESS: GOLDDE 0x00499b80 */
-int ai_ScoreVerpruegeln(
+int am_EvalDesireVerpruegeln(
 	float* outFirst,
 	float* outSecond,
 	int methodIndex,
@@ -3369,7 +3367,7 @@ int ai_ScoreVerpruegeln(
 /* ADDRESS: GOLDDETL 0x00488080 */
 /* ADDRESS: GOLD 0x00499c00 */
 /* ADDRESS: GOLDDE 0x00499c10 */
-int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATUP_MSG* out2)
+int am_PssblVerpruegeln(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATUP_MSG* out2)
 {
 	int va;
 	int vb;
@@ -3392,7 +3390,7 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
 	vb = ((float) gm_CalcPersonWealth(*(unsigned short*) e) * 0.0085f);
-	if ((gm_CheckPrivilege(0x1b, e, buf) & 2) != 0) {
+	if ((prv_EvalPriv(0x1b, e, buf) & 2) != 0) {
 		vb /= 2;
 	}
 	if ((float) va * 0.22f < (float) vb) {
@@ -3447,7 +3445,7 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 		mask = 0xf00500;
 		limit = (float) (gm_RandomMod(0x20) & 0xffff) + 32.0f;
 		if (((int (*)(char*, int, int*, int, float, unsigned short*))
-				 ai_SelectRankedCandidates)(e, 1, &mask, 0, limit, (unsigned short*) &idx) == 0) {
+				 amt_SelectPlayerCsh)(e, 1, &mask, 0, limit, (unsigned short*) &idx) == 0) {
 			return 0;
 		}
 		entry = (char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + (idx & 0xffff) * sizeof(ENTITY_SLOT);
@@ -3485,7 +3483,7 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 /* ADDRESS: GOLDDETL 0x00488390 */
 /* ADDRESS: GOLDDE 0x00499f20 */
 /* ADDRESS: GOLD 0x00499f10 */
-int ai_RunBeatUp(int actor, char* request)
+int am_ExecVerpruegeln(int actor, char* request)
 {
 	char buf[0xf8];
 	ENTITY_SLOT* targetEntity;
@@ -3523,7 +3521,7 @@ int ai_RunBeatUp(int actor, char* request)
 
 /* ADDRESS: GOLDDETL 0x00488490 */
 /* ADDRESS: GOLDDE 0x0049a020 */
-int PrepareBuergerrecht(void* kontext, char* objekt, int modus, char* ergebnis)
+int am_PssblBuergerrecht(void* kontext, char* objekt, int modus, char* ergebnis)
 {
 	(void) kontext;
 	if (modus != 1) {
@@ -3559,7 +3557,7 @@ int PrepareBuergerrecht(void* kontext, char* objekt, int modus, char* ergebnis)
 /* ADDRESS: GOLD 0x0049a090 */
 /* ADDRESS: GOLDDETL 0x00488510 */
 /* ADDRESS: GOLDDE 0x0049a0a0 */
-int ai_RunBuergerrecht(char* entity)
+int am_ExecBuergerrecht(char* entity)
 {
 	CITIZENSHIP_MSG m;
 	GAME_TIMESTAMP st;
@@ -3655,7 +3653,7 @@ int ai_RunBuergerrecht(char* entity)
 /* ADDRESS: GOLDTL 0x00499cc0 */
 /* ADDRESS: GOLDDETL 0x00488700 */
 /* ADDRESS: GOLDDE 0x0049a290 */
-int ai_StartApsSparen(int unused, unsigned short* entity_id, int busy, B18_499cc0* out1, B18_499cc0* out2)
+int am_PssblApsSparen(int unused, unsigned short* entity_id, int busy, B18_499cc0* out1, B18_499cc0* out2)
 {
 	B18_499cc0 b1;
 	B18_499cc0 b2;
@@ -3705,7 +3703,7 @@ int cm_RunApsSparen(void)
 /* ADDRESS: GOLDDE 0x0049a390 */
 /* ADDRESS: GOLDTL 0x00499dc0 */
 /* ADDRESS: GOLDDETL 0x00488800 */
-int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2)
+int am_PssblUseObjMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2)
 {
 	Slot slot;
 	Counts cnt;
@@ -3727,8 +3725,8 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 		f.mask = 0x90010;
 		f.b = 0;
 		if (((int (*)(char* p, int kind, F8_ai_StartUseObjectMilitary f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &found) != 0) {
-			((void (*)(char**, int, int, int)) gm_ResolveEntityById)(&p, 0, 0, found);
+				 amt_SelectBuilding)(e, 4, f, 0, 100.0f, &found) != 0) {
+			((void (*)(char**, int, int, int)) gm_FindById)(&p, 0, 0, found);
 			if (p != 0) {
 				count = 0;
 				sum = 0;
@@ -3788,7 +3786,7 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 /* ADDRESS: GOLDTL 0x00499fe0 */
 /* ADDRESS: GOLDDETL 0x00488a20 */
 /* ADDRESS: GOLDDE 0x0049a5b0 */
-int ai_RunUseObjectMilitary(char* e, int* p, int* q)
+int am_ExecUseObjMilitary(char* e, int* p, int* q)
 {
 	float* d;
 	unsigned short* s;
@@ -3798,14 +3796,14 @@ int ai_RunUseObjectMilitary(char* e, int* p, int* q)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = q[1];
 		r.callback_arg1 = -1;
 		r.effect_direction = 0;
 		r.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_MILITARY].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_MILITARY].effects[0].value * d[3];
@@ -3824,7 +3822,7 @@ int ai_RunUseObjectMilitary(char* e, int* p, int* q)
 /* ADDRESS: GOLDTL 0x0049a0c0 */
 /* ADDRESS: GOLDDETL 0x00488b00 */
 /* ADDRESS: GOLDDE 0x0049a690 */
-int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* out2)
+int am_PssblUseObjAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* out2)
 {
 	Slot_ai_StartUseObjectAnsehen slot[12];
 	Counts_ai_StartUseObjectAnsehen cnt;
@@ -3925,7 +3923,7 @@ pick_used:
 		unsigned short picked;
 		int mask;
 		mask = (((Ent*) entity)->gender ? 1 : 2) | 0xf00500;
-		if (ai_SelectRankedCandidates(
+		if (amt_SelectPlayerCsh(
 				(unsigned short*) entity,
 				1,
 				&mask,
@@ -3943,7 +3941,7 @@ pick_used:
 		int mask;
 		unsigned short picked;
 		mask = (((Ent*) entity)->gender == 1 ? 2 : 1) | 0xf00500;
-		if (ai_SelectRankedCandidates(
+		if (amt_SelectPlayerCsh(
 				(unsigned short*) entity,
 				1,
 				&mask,
@@ -3974,7 +3972,7 @@ pick_used:
 /* ADDRESS: GOLDTL 0x0049a4b0 */
 /* ADDRESS: GOLDDETL 0x00488ef0 */
 /* ADDRESS: GOLDDE 0x0049aa80 */
-int ai_RunUseObjectAnsehen(char* e, int* p, int* q)
+int am_ExecUseObjAnsehen(char* e, int* p, int* q)
 {
 	float* d;
 	unsigned short* s;
@@ -3984,14 +3982,14 @@ int ai_RunUseObjectAnsehen(char* e, int* p, int* q)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = q[1];
 		r.callback_arg1 = q[2];
 		r.effect_direction = 0;
 		r.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_ANSEHEN].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_ANSEHEN].effects[0].value * d[3];
@@ -4011,13 +4009,7 @@ int ai_RunUseObjectAnsehen(char* e, int* p, int* q)
 /* ADDRESS: GOLD 0x0049ab50 */
 /* ADDRESS: GOLDDETL 0x00488fd0 */
 /* ADDRESS: GOLDDE 0x0049ab60 */
-int ai_StartUseObjectAps(
-	int kind,
-	char* actor,
-	int busy,
-	Msg_ai_StartUseObjectAps* out1,
-	Msg_ai_StartUseObjectAps* out2
-)
+int am_PssblUseObjAPS(int kind, char* actor, int busy, Msg_ai_StartUseObjectAps* out1, Msg_ai_StartUseObjectAps* out2)
 {
 	int action = kind;
 	Counts_ai_StartUseObjectAps cnt;
@@ -4090,7 +4082,7 @@ int ai_StartUseObjectAps(
 /* ADDRESS: GOLDDETL 0x004891f0 */
 /* ADDRESS: GOLDDE 0x0049ad80 */
 /* ADDRESS: GOLD 0x0049ad70 */
-int ai_RunUseObjectAps(char* ctx, int* arg)
+int am_ExecUseObjAPS(char* ctx, int* arg)
 {
 	char* e;
 	char* rec;
@@ -4103,14 +4095,14 @@ int ai_RunUseObjectAps(char* ctx, int* arg)
 	if (!e) {
 		return r;
 	}
-	rec = (char*) gm_LookupSpecialObject(((OBJECT_INSTANCE*) e)->type.u16);
+	rec = (char*) ob_ObjectIsPotion(((OBJECT_INSTANCE*) e)->type.u16);
 	if (rec) {
 		q.special_object_slot = e;
 		q.callback_arg0 = -1;
 		q.callback_arg1 = -1;
 		q.effect_direction = 0;
 		q.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) ctx, (struct Cmd*) &q) == 1) {
+		if (ob_UseObject((struct Ent*) ctx, (struct Cmd*) &q) == 1) {
 			if (q.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_APS].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_APS].effects[0].value *
@@ -4131,7 +4123,7 @@ int ai_RunUseObjectAps(char* ctx, int* arg)
 /* ADDRESS: GOLDTL 0x0049a880 */
 /* ADDRESS: GOLDDETL 0x004892c0 */
 /* ADDRESS: GOLDDE 0x0049ae50 */
-int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
+int am_PssblUseObjBildung(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Slot_ai_RunUseObjectAps slots[4];
 	Msg m2;
@@ -4196,7 +4188,7 @@ int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 /* ADDRESS: GOLDTL 0x0049aa80 */
 /* ADDRESS: GOLDDETL 0x004894c0 */
 /* ADDRESS: GOLDDE 0x0049b050 */
-int ai_RunEducationObject(char* entity, int* action)
+int am_ExecUseObjBildung(char* entity, int* action)
 {
 	float* objData;
 	unsigned short* slot;
@@ -4206,14 +4198,14 @@ int ai_RunEducationObject(char* entity, int* action)
 	if (!slot) {
 		return 0;
 	}
-	objData = gm_LookupSpecialObject(*slot);
+	objData = ob_ObjectIsPotion(*slot);
 	if (objData) {
 		req.special_object_slot = slot;
 		req.callback_arg0 = -1;
 		req.callback_arg1 = -1;
 		req.effect_direction = 0;
 		req.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
+		if (ob_UseObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
 			if (req.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_BILDUNG].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_BILDUNG].effects[0].value * objData[3];
@@ -4233,7 +4225,7 @@ int ai_RunEducationObject(char* entity, int* action)
 /* ADDRESS: GOLD 0x0049b110 */
 /* ADDRESS: GOLDDETL 0x00489590 */
 /* ADDRESS: GOLDDE 0x0049b120 */
-int ai_StartUseObjectUnversehrtheit(int kind, char* entity, int busy, Msg* out1, Msg* out2)
+int am_PssblUseObjUnversehrtheit(int kind, char* entity, int busy, Msg* out1, Msg* out2)
 {
 	Counts_ai_StartUseObjectUnversehrtheit cnt;
 	Slot_ai_StartUseObjectUnversehrtheit slot;
@@ -4296,7 +4288,7 @@ int ai_StartUseObjectUnversehrtheit(int kind, char* entity, int busy, Msg* out1,
 /* ADDRESS: GOLDTL 0x0049ace0 */
 /* ADDRESS: GOLDDETL 0x00489720 */
 /* ADDRESS: GOLDDE 0x0049b2b0 */
-int ai_RunUseObjectUnversehrtheit(char* entity, int* args)
+int am_ExecUseObjUnversehrtheit(char* entity, int* args)
 {
 	float* objDef;
 	unsigned short* item;
@@ -4306,14 +4298,14 @@ int ai_RunUseObjectUnversehrtheit(char* entity, int* args)
 	if (!item) {
 		return 0;
 	}
-	objDef = gm_LookupSpecialObject(*item);
+	objDef = ob_ObjectIsPotion(*item);
 	if (objDef) {
 		req.special_object_slot = item;
 		req.callback_arg0 = -1;
 		req.callback_arg1 = -1;
 		req.effect_direction = 0;
 		req.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
+		if (ob_UseObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
 			if (req.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_UNVERSEHRTHEIT].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_UNVERSEHRTHEIT].effects[0].value * objDef[3];
@@ -4333,7 +4325,7 @@ int ai_RunUseObjectUnversehrtheit(char* entity, int* args)
 /* ADDRESS: GOLD 0x0049b370 */
 /* ADDRESS: GOLDDETL 0x004897f0 */
 /* ADDRESS: GOLDDE 0x0049b380 */
-int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
+int am_PssblUseObjDynastie(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	int result;
 	Counts_ai_StartUseDynastyObject cnt;
@@ -4385,7 +4377,7 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 		n = 3;
 	}
 	else if (*(int*) (e + 0x5c) == -1) {
-		o = ((void* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x41);
+		o = ((void* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x41);
 		while (o != 0) {
 			if (*(int*) ((char*) o + 0xac) == *(int*) (e + 4)) {
 				rec = gm_LookupEntityRecordById(*(int*) ((char*) o + 0xb0));
@@ -4500,7 +4492,7 @@ done:
 /* ADDRESS: GOLDTL 0x0049b120 */
 /* ADDRESS: GOLDDETL 0x00489b60 */
 /* ADDRESS: GOLDDE 0x0049b6f0 */
-int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq)
+int am_ExecUseObjDynastie(char* entity, int* itemReq, int* targetReq)
 {
 	float* itemProto;
 	unsigned short* item;
@@ -4510,12 +4502,12 @@ int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq)
 	if (!item) {
 		return 0;
 	}
-	itemProto = gm_LookupSpecialObject(*item);
+	itemProto = ob_ObjectIsPotion(*item);
 	if (itemProto) {
 		req.special_object_slot = item;
 		req.callback_arg0 = targetReq[1];
 		req.callback_arg1 = -1;
-		if (gm_UseSpecialObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
+		if (ob_UseObject((struct Ent*) entity, (struct Cmd*) &req) == 1) {
 			if (req.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_DYNASTIE].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_DYNASTIE].effects[0].value * itemProto[3];
@@ -4536,7 +4528,7 @@ int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq)
 /* ADDRESS: GOLD 0x0049b7b0 */
 /* ADDRESS: GOLDDETL 0x00489c30 */
 /* ADDRESS: GOLDDE 0x0049b7c0 */
-int ai_StartUseObjectGemeinheit(
+int am_PssblUseObjGemeinheit(
 	int kind,
 	char* e,
 	int busy,
@@ -4640,17 +4632,17 @@ int ai_StartUseObjectGemeinheit(
 		f.filterHi = 1;
 		found = -1;
 		if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
-											  ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
+											  amt_SelectBuilding)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
 										 found == -1)) {
 			if (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
-					 ai_FindEntityInFavorRange)(e, 6, f, 0, (float) gm_RandomMod(0x40), &found) == 0) {
+					 amt_SelectBuilding)(e, 6, f, 0, (float) gm_RandomMod(0x40), &found) == 0) {
 				return 0;
 			}
 		}
 	}
 	else {
 		if (((int (*)(char*, int, unsigned int*, int, float, unsigned short*))
-				 ai_SelectRankedCandidates)(e, ncolors, colors, 0, (float) gm_RandomMod(0x40), ids) == 0) {
+				 amt_SelectPlayerCsh)(e, ncolors, colors, 0, (float) gm_RandomMod(0x40), ids) == 0) {
 			return 0;
 		}
 	}
@@ -4710,7 +4702,7 @@ int ai_StartUseObjectGemeinheit(
 /* ADDRESS: GOLDTL 0x0049b680 */
 /* ADDRESS: GOLDDETL 0x0048a0c0 */
 /* ADDRESS: GOLDDE 0x0049bc50 */
-int ai_RunUseObjectGemeinheit(char* e, int* p, int* q)
+int am_ExecUseObjGemeinheit(char* e, int* p, int* q)
 {
 	float* d;
 	unsigned short* s;
@@ -4720,12 +4712,12 @@ int ai_RunUseObjectGemeinheit(char* e, int* p, int* q)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = q[1];
 		r.callback_arg1 = q[2];
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[0].value * d[3];
@@ -4758,7 +4750,7 @@ int ai_RunUseObjectGemeinheit(char* e, int* p, int* q)
  * cross-jumps into one call site as in the reference. */
 /* ADDRESS: GOLDDETL 0x0048a200 */
 /* ADDRESS: GOLDDE 0x0049bd90 */
-int ai_StartUseObjectSicherheit(int kind, char* entity, int busy, Msg* out1, Msg* out2)
+int am_PssblUseObjSicherheit(int kind, char* entity, int busy, Msg* out1, Msg* out2)
 {
 	Slot_ai_StartUseObjectSicherheit slots[10];
 	Counts_ai_StartUseObjectSicherheit cnt;
@@ -4849,7 +4841,7 @@ int ai_StartUseObjectSicherheit(int kind, char* entity, int busy, Msg* out1, Msg
 /* ADDRESS: GOLDTL 0x0049ba30 */
 /* ADDRESS: GOLDDETL 0x0048a470 */
 /* ADDRESS: GOLDDE 0x0049c000 */
-int ai_RunSecurityObject(char* e, int* p)
+int am_ExecUseObjSicherheit(char* e, int* p)
 {
 	float* d;
 	unsigned short* s;
@@ -4859,14 +4851,14 @@ int ai_RunSecurityObject(char* e, int* p)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = -1;
 		r.callback_arg1 = -1;
 		r.effect_direction = 0;
 		r.callback_done = 0;
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_SICHERHEIT].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_SICHERHEIT].effects[0].value * d[3];
@@ -4886,7 +4878,7 @@ int ai_RunSecurityObject(char* e, int* p)
 /* ADDRESS: GOLDTL 0x0049bb00 */
 /* ADDRESS: GOLDDETL 0x0048a540 */
 /* ADDRESS: GOLDDE 0x0049c0d0 */
-int ai_ScoreUseParfuem(
+int am_EvalDesireUseParfuem(
 	float* first_score,
 	float* second_score,
 	int method_index,
@@ -4923,7 +4915,7 @@ int ai_ScoreUseParfuem(
 /* ADDRESS: GOLDTL 0x0049bba0 */
 /* ADDRESS: GOLDDETL 0x0048a5e0 */
 /* ADDRESS: GOLDDE 0x0049c170 */
-int ai_StartUseParfuem(int unusedParam, int unusedContext, int phaseFlag, unsigned char* state)
+int am_PssblUseParfuem(int unusedParam, int unusedContext, int phaseFlag, unsigned char* state)
 {
 	if (*state == 1 && phaseFlag == 3) {
 		return 35;
@@ -4935,7 +4927,7 @@ int ai_StartUseParfuem(int unusedParam, int unusedContext, int phaseFlag, unsign
 /* ADDRESS: GOLDTL 0x0049bbc0 */
 /* ADDRESS: GOLDDETL 0x0048a600 */
 /* ADDRESS: GOLDDE 0x0049c190 */
-int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData)
+int am_ExecUseParfuem(char* actor, int* itemArgs, int* animData)
 {
 	float* props;
 	unsigned short* slot;
@@ -4945,12 +4937,12 @@ int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData)
 	if (!slot) {
 		return 0;
 	}
-	props = gm_LookupSpecialObject(*slot);
+	props = ob_ObjectIsPotion(*slot);
 	if (props) {
 		req.special_object_slot = slot;
 		req.callback_arg0 = animData[1];
 		req.callback_arg1 = animData[2];
-		if (gm_UseSpecialObject((struct Ent*) actor, (struct Cmd*) &req) == 1) {
+		if (ob_UseObject((struct Ent*) actor, (struct Cmd*) &req) == 1) {
 			if (req.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_PARFUEM].saved_effects[0].value =
 					ai_method_Tables.am_Methods[animData[4]].effects[0].value * props[3];
@@ -4982,7 +4974,7 @@ int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData)
 /* ADDRESS: GOLDTL 0x0049bd50 */
 /* ADDRESS: GOLDDETL 0x0048a790 */
 /* ADDRESS: GOLDDE 0x0049c320 */
-int ai_ScoreUseTrank(
+int am_EvalDesireUseTrank(
 	float* firstScore,
 	float* secondScore,
 	int idx,
@@ -5010,7 +5002,7 @@ int ai_ScoreUseTrank(
 /* ADDRESS: GOLDTL 0x0049bdf0 */
 /* ADDRESS: GOLDDETL 0x0048a830 */
 /* ADDRESS: GOLDDE 0x0049c3c0 */
-int cm_StartUseTrank(int unused1, int unused2, int action_type, unsigned char* state)
+int am_PssblUseTrank(int unused1, int unused2, int action_type, unsigned char* state)
 {
 	if (*state == 1 && action_type == 4) {
 		return 36;
@@ -5022,7 +5014,7 @@ int cm_StartUseTrank(int unused1, int unused2, int action_type, unsigned char* s
 /* ADDRESS: GOLD 0x0049c3d0 */
 /* ADDRESS: GOLDDETL 0x0048a850 */
 /* ADDRESS: GOLDDE 0x0049c3e0 */
-int ai_RunUseTrank(char* entity, int* args, int* ctx)
+int am_ExecUseTrank(char* entity, int* args, int* ctx)
 {
 	float* d;
 	unsigned short* s;
@@ -5032,12 +5024,12 @@ int ai_RunUseTrank(char* entity, int* args, int* ctx)
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*s);
+	d = ob_ObjectIsPotion(*s);
 	if (d) {
 		r.special_object_slot = s;
 		r.callback_arg0 = ctx[1];
 		r.callback_arg1 = ctx[2];
-		if (gm_UseSpecialObject((struct Ent*) entity, (struct Cmd*) &r) == 1) {
+		if (ob_UseObject((struct Ent*) entity, (struct Cmd*) &r) == 1) {
 			if (r.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_TRANK].saved_effects[0].value =
 					ai_method_Tables.am_Methods[ctx[4]].effects[0].value * d[3];
@@ -5069,7 +5061,7 @@ int ai_RunUseTrank(char* entity, int* args, int* ctx)
 /* ADDRESS: GOLD 0x0049c560 */
 /* ADDRESS: GOLDDETL 0x0048a9e0 */
 /* ADDRESS: GOLDDE 0x0049c570 */
-int ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2)
+int am_PssblSpionage(int code, short* target, int zero, char* out1, char* out2)
 {
 	int mask;
 	int idx;
@@ -5085,9 +5077,8 @@ int ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2)
 	if (zero != 0) {
 		return 0;
 	}
-	if (((
-			int (*)(short*, int, int*, int, float, int*)
-		) ai_SelectRankedCandidates)(target, 1, &mask, 0, ((double) (gm_RandomMod(0x19) & 0xffff) + 10.0), &idx) == 0) {
+	if (((int (*)(short*, int, int*, int, float, int*))
+			 amt_SelectPlayerCsh)(target, 1, &mask, 0, ((double) (gm_RandomMod(0x19) & 0xffff) + 10.0), &idx) == 0) {
 		return 0;
 	}
 	p = (ENTITY_SLOT*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx];
@@ -5098,7 +5089,7 @@ int ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2)
 	if ((float) thr * 0.22f < (float) score) {
 		return 0;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x18, 2, *(unsigned short*) target) != 0) {
+	if (he_ff_Handlung(2, 0, 0x18, 2, *(unsigned short*) target) != 0) {
 		return 0;
 	}
 	*out1 = 7;
@@ -5115,7 +5106,7 @@ int ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2)
 /* ADDRESS: GOLDTL 0x0049c130 */
 /* ADDRESS: GOLDDETL 0x0048ab70 */
 /* ADDRESS: GOLDDE 0x0049c700 */
-int ai_RunSpionage(char* entity, char* request)
+int am_ExecSpionage(char* entity, char* request)
 {
 	char msg[0xf8];
 
@@ -5144,7 +5135,7 @@ int ai_RunSpionage(char* entity, char* request)
 /* ADDRESS: GOLDTL 0x0049c1c0 */
 /* ADDRESS: GOLDDETL 0x0048ac00 */
 /* ADDRESS: GOLDDE 0x0049c790 */
-int ai_StartObjektKaufen(int unusedParam, int actor, int k, char* it, char* out)
+int am_PssblObjektKaufenMarkt(int unusedParam, int actor, int k, char* it, char* out)
 {
 	char* g;
 	char* s;
@@ -5175,7 +5166,7 @@ int ai_StartObjektKaufen(int unusedParam, int actor, int k, char* it, char* out)
 /* ADDRESS: GOLDTL 0x0049c2b0 */
 /* ADDRESS: GOLDDETL 0x0048acf0 */
 /* ADDRESS: GOLDDE 0x0049c880 */
-int ai_RunObjektKaufen(int* a, char* e, int* b)
+int am_ExecObjektKaufenMarkt(int* a, char* e, int* b)
 {
 	int n;
 
@@ -5190,7 +5181,7 @@ int ai_RunObjektKaufen(int* a, char* e, int* b)
 /* ADDRESS: GOLDTL 0x0049c310 */
 /* ADDRESS: GOLDDETL 0x0048ad50 */
 /* ADDRESS: GOLDDE 0x0049c8e0 */
-int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
+int am_PssblAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 {
 	int crime_severity;
 	int funds;
@@ -5231,7 +5222,7 @@ int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 							  0.01f) *
 							 wealth_scale);
 						amt = (int) MIN(MAX(amt * 0.01, 3200.0), 320000.0);
-						if (gm_HasActiveSpecialObject(e, 0x2c6) != 0) {
+						if (ob_PotionActive(e, 0x2c6) != 0) {
 							amt /= 2;
 						}
 						if (!(amt > funds * 0.44f)) {
@@ -5271,7 +5262,7 @@ int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 /* ADDRESS: GOLDTL 0x0049c590 */
 /* ADDRESS: GOLDDETL 0x0048afd0 */
 /* ADDRESS: GOLDDE 0x0049cb60 */
-int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
+int am_ExecAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 {
 	BUILDING_RECORD* rec;
 	int itemMatch;
@@ -5311,7 +5302,7 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 			computedAmount
 		);
 		gs_ClearTargetStraftaten(*(int*) (entityArg + 4), *(float*) (purchaseReq + 0x14));
-		he_NotifyAblassPurchase(
+		msg_AblassKauf(
 			entityArg,
 			(char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[rec->slot_index.u16],
 			(int) rec,
@@ -5334,7 +5325,7 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 					 4),
 			1
 		);
-		he_NotifyConfession(
+		msg_Beichte(
 			(void*) entityArg,
 			&((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[rec->slot_index.u16],
 			(int) rec
@@ -5348,7 +5339,7 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 /* ADDRESS: GOLDTL 0x0049c760 */
 /* ADDRESS: GOLDDETL 0x0048b1a0 */
 /* ADDRESS: GOLDDE 0x0049cd30 */
-int ai_StartUseAmt(int a, int b, int c, int* o1, int* o2)
+int am_PssblUseAmt(int a, int b, int c, int* o1, int* o2)
 {
 	struct rec9c760 first;
 	struct rec9c760 second;
@@ -5374,7 +5365,7 @@ int ai_StartUseAmt(int a, int b, int c, int* o1, int* o2)
 /* ADDRESS: GOLDTL 0x0049c7e0 */
 /* ADDRESS: GOLDDETL 0x0048b220 */
 /* ADDRESS: GOLDDE 0x0049cdb0 */
-int ai_RunUseAmt(int entity, int command, int parameters)
+int am_ExecUseAmt(int entity, int command, int parameters)
 {
 	return ai_ExecuteAmtAction((char*) entity, (char*) command, (char*) parameters) ? 0x27 : 0;
 }
@@ -5383,7 +5374,7 @@ int ai_RunUseAmt(int entity, int command, int parameters)
 /* ADDRESS: GOLDTL 0x0049c800 */
 /* ADDRESS: GOLDDETL 0x0048b240 */
 /* ADDRESS: GOLDDE 0x0049cdd0 */
-int ai_ScoreDrohen(
+int am_EvalDesireDrohen(
 	float* firstScore,
 	float* secondScore,
 	int methodIndex,
@@ -5408,7 +5399,7 @@ int ai_ScoreDrohen(
 /* ADDRESS: GOLDTL 0x0049c880 */
 /* ADDRESS: GOLDDETL 0x0048b2c0 */
 /* ADDRESS: GOLDDE 0x0049ce50 */
-int ai_StartDrohen(int unusedContext, unsigned short* actor, int phaseFlag, int* primaryOut, int* secondaryOut)
+int am_PssblDrohen(int unusedContext, unsigned short* actor, int phaseFlag, int* primaryOut, int* secondaryOut)
 {
 	int secondary_command[6];
 	int primary_command[6];
@@ -5499,7 +5490,7 @@ int ai_StartDrohen(int unusedContext, unsigned short* actor, int phaseFlag, int*
 /* ADDRESS: GOLDTL 0x0049ca60 */
 /* ADDRESS: GOLDDETL 0x0048b4a0 */
 /* ADDRESS: GOLDDE 0x0049d030 */
-int ai_RunDrohen(int actor, int unused_request, int target_request)
+int am_ExecDrohen(int actor, int unused_request, int target_request)
 {
 	return aip_ExecDrohen(actor, unused_request, target_request) ? 0x28 : 0;
 }
@@ -5508,7 +5499,7 @@ int ai_RunDrohen(int actor, int unused_request, int target_request)
 /* ADDRESS: GOLDTL 0x0049ca80 */
 /* ADDRESS: GOLDDETL 0x0048b4c0 */
 /* ADDRESS: GOLDDE 0x0049d050 */
-int ai_ScorePamphlete(
+int am_EvalDesirePamphlet(
 	float* firstScore,
 	float* secondScore,
 	int methodIndex,
@@ -5537,7 +5528,7 @@ int ai_ScorePamphlete(
 /* ADDRESS: GOLDTL 0x0049cb20 */
 /* ADDRESS: GOLDDETL 0x0048b560 */
 /* ADDRESS: GOLDDE 0x0049d0f0 */
-int ai_StartPamphlete(int unused_method, char* e, int busy, Msg_ai_StartPamphlete* out1, Msg_ai_StartPamphlete* out2)
+int am_PssblPamphlet(int unused_method, char* e, int busy, Msg_ai_StartPamphlete* out1, Msg_ai_StartPamphlete* out2)
 {
 	Msg_ai_StartPamphlete a;
 	Msg_ai_StartPamphlete b;
@@ -5603,7 +5594,7 @@ int ai_StartPamphlete(int unused_method, char* e, int busy, Msg_ai_StartPamphlet
 /* ADDRESS: GOLDTL 0x0049ccb0 */
 /* ADDRESS: GOLDDETL 0x0048b6f0 */
 /* ADDRESS: GOLDDE 0x0049d280 */
-int ai_RunPamphlete(char* a, int b, int c)
+int am_ExecPamphlet(char* a, int b, int c)
 {
 	if (aip_ExecPamphlet(a, b, (char*) c) != 0) {
 		cm_RequestChangeBits(*(int*) (a + 4), 0x1e8, 4, 0x100, 0);
@@ -5617,7 +5608,7 @@ int ai_RunPamphlete(char* a, int b, int c)
 /* ADDRESS: GOLD 0x0049d2c0 */
 /* ADDRESS: GOLDDETL 0x0048b740 */
 /* ADDRESS: GOLDDE 0x0049d2d0 */
-int ai_StartAnschwaerzen(int unused_method, char* ent, int selection_mode, Blk24* o1, Blk24* o2)
+int am_PssblAnschwaerzen(int unused_method, char* ent, int selection_mode, Blk24* o1, Blk24* o2)
 {
 	Blk24 b1;
 	Blk24 b2;
@@ -5678,7 +5669,7 @@ fill:
 /* ADDRESS: GOLDTL 0x0049ce90 */
 /* ADDRESS: GOLDDETL 0x0048b8d0 */
 /* ADDRESS: GOLDDE 0x0049d460 */
-int ai_RunAnschwaerzen(char* a, int b, int c)
+int am_ExecAnschwaerzen(char* a, int b, int c)
 {
 	if (aip_ExecAnschwaerzen(a, b, c) != 0) {
 		cm_RequestChangeBits(*(int*) (a + 4), 0x1e8, 4, 0x200, 0);
@@ -5691,7 +5682,7 @@ int ai_RunAnschwaerzen(char* a, int b, int c)
 /* ADDRESS: GOLDTL 0x0049cee0 */
 /* ADDRESS: GOLDDETL 0x0048b920 */
 /* ADDRESS: GOLDDE 0x0049d4b0 */
-int ai_ScoreBeleidigen(
+int am_EvalDesireBeleidigen(
 	float* first_score,
 	float* second_score,
 	int method_index,
@@ -5729,7 +5720,7 @@ int ai_ScoreBeleidigen(
 /* ADDRESS: GOLD 0x0049d540 */
 /* ADDRESS: GOLDDETL 0x0048b9c0 */
 /* ADDRESS: GOLDDE 0x0049d550 */
-int ai_StartBeleidigen(int parent_method, int entity, int k, Msg* out1, Msg* out2)
+int am_PssblBeleidigen(int parent_method, int entity, int k, Msg* out1, Msg* out2)
 {
 	Msg a;
 	Msg b;
@@ -5753,7 +5744,7 @@ int ai_StartBeleidigen(int parent_method, int entity, int k, Msg* out1, Msg* out
 /* ADDRESS: GOLDTL 0x0049d010 */
 /* ADDRESS: GOLDDETL 0x0048ba50 */
 /* ADDRESS: GOLDDE 0x0049d5e0 */
-int ai_RunBeleidigen(int actor, int request, int context)
+int am_ExecBeleidigen(int actor, int request, int context)
 {
 	return aimp_ExecActivePrivs((unsigned short*) actor, (char*) request, (char*) context) ? 0x2b : 0;
 }
@@ -5762,7 +5753,7 @@ int ai_RunBeleidigen(int actor, int request, int context)
 /* ADDRESS: GOLDTL 0x0049d030 */
 /* ADDRESS: GOLDDETL 0x0048ba70 */
 /* ADDRESS: GOLDDE 0x0049d600 */
-int ai_ScoreErpressen(
+int am_EvalDesireErpressung(
 	float* firstOut,
 	float* secondOut,
 	int methodIndex,
@@ -5795,7 +5786,7 @@ int ai_ScoreErpressen(
 /* ADDRESS: GOLDTL 0x0049d0d0 */
 /* ADDRESS: GOLDDETL 0x0048bb10 */
 /* ADDRESS: GOLDDE 0x0049d6a0 */
-int ai_StartErpressen(int parent_method, int entity, int k, Msg* out1, Msg* out2)
+int am_PssblErpressung(int parent_method, int entity, int k, Msg* out1, Msg* out2)
 {
 	Msg a;
 	Msg b;
@@ -5819,7 +5810,7 @@ int ai_StartErpressen(int parent_method, int entity, int k, Msg* out1, Msg* out2
 /* ADDRESS: GOLDTL 0x0049d160 */
 /* ADDRESS: GOLDDETL 0x0048bba0 */
 /* ADDRESS: GOLDDE 0x0049d730 */
-int ai_RunErpressen(int actor, int request, int context)
+int am_ExecErpressung(int actor, int request, int context)
 {
 	return aimp_ExecActivePrivs((unsigned short*) actor, (char*) request, (char*) context) ? 0x2c : 0;
 }
@@ -5828,7 +5819,7 @@ int ai_RunErpressen(int actor, int request, int context)
 /* ADDRESS: GOLDTL 0x0049d180 */
 /* ADDRESS: GOLDDETL 0x0048bbc0 */
 /* ADDRESS: GOLDDE 0x0049d750 */
-int ai_StartUsePrivs(int action_kind, int entity, int busy, void* firstOut, void* secondOut)
+int am_PssblUsePrivs(int action_kind, int entity, int busy, void* firstOut, void* secondOut)
 {
 	PRIVILEGE_SELECTION_REQUEST selection_request;
 	PRIVILEGE_TARGET_RESULT target_result;
@@ -5852,7 +5843,7 @@ int ai_StartUsePrivs(int action_kind, int entity, int busy, void* firstOut, void
 
 /* ADDRESS: GOLDDETL 0x0048bc40 */
 /* ADDRESS: GOLDDE 0x0049d7d0 */
-int ai_RunUsePrivs(int actor, int request, int context)
+int am_ExecUsePrivs(int actor, int request, int context)
 {
 	return aimp_ExecActivePrivs((unsigned short*) actor, (char*) request, (char*) context) ? 0x2d : 0;
 }
@@ -5861,7 +5852,7 @@ int ai_RunUsePrivs(int actor, int request, int context)
 /* ADDRESS: GOLDDETL 0x0048bc60 */
 /* ADDRESS: GOLDDE 0x0049d7f0 */
 /* ADDRESS: GOLD 0x0049d7e0 */
-int ai_ScoreBuergermeister(
+int am_EvalDesireBuergermeister(
 	float* scoreFirst,
 	float* scoreSecond,
 	int methodIndex,
@@ -5904,7 +5895,7 @@ int ai_ScoreBuergermeister(
 /* ADDRESS: GOLDTL 0x0049d300 */
 /* ADDRESS: GOLDDETL 0x0048bd40 */
 /* ADDRESS: GOLDDE 0x0049d8d0 */
-int ai_StartBuergermeister(
+int am_PssblBuergermeister(
 	int method_or_treasury,
 	unsigned short* actor,
 	int mode_or_remaining,
@@ -6048,7 +6039,7 @@ int ai_StartBuergermeister(
 /* ADDRESS: GOLDTL 0x0049d640 */
 /* ADDRESS: GOLDDETL 0x0048c080 */
 /* ADDRESS: GOLDDE 0x0049dc10 */
-int RunBuergermeister(char* objekt, char* ziel, char* aktion)
+int am_ExecBuergermeister(char* objekt, char* ziel, char* aktion)
 {
 	char paket[0xf8];
 	char* spieler;
@@ -6102,7 +6093,7 @@ out0:
 
 /* ADDRESS: GOLDDETL 0x0048c200 */
 /* ADDRESS: GOLDDE 0x0049dd90 */
-int ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24* o2)
+int am_PssblBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24* o2)
 {
 	int v[2];
 	Blk24 b2;
@@ -6125,11 +6116,10 @@ int ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24*
 	f.b = 0;
 	do {
 		if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(e, 2, f, 0, 100.0f, &found) != 0) {
-			gm_ResolveEntityById((void**) (&target), 0, 0, found);
+				 amt_SelectBuilding)(e, 2, f, 0, 100.0f, &found) != 0) {
+			gm_FindById((void**) (&target), 0, 0, found);
 			if (target != 0 &&
-				((int (*)(int* a, int* b, char* q, int c)) ai_FindMissingBuildingUpgrade)(&v[0], &v[1], target, 0) !=
-					0) {
+				((int (*)(int* a, int* b, char* q, int c)) amt_GetUpgrade)(&v[0], &v[1], target, 0) != 0) {
 				b1.kind = 2;
 				b1.a = v[0];
 				b1.b = 1;
@@ -6168,7 +6158,7 @@ int am_RunBuergermeisterUpgrade(void)
 /* ADDRESS: GOLD 0x0049def0 */
 /* ADDRESS: GOLDDETL 0x0048c360 */
 /* ADDRESS: GOLDDE 0x0049def0 */
-int ai_StartBuergermeisterRathaus(
+int am_PssblBuergermeisterRathaus(
 	int method_or_building_id,
 	char* actor,
 	char* q,
@@ -6195,10 +6185,10 @@ int ai_StartBuergermeisterRathaus(
 		return 0;
 	}
 	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(actor, 2, building_filter, 0, 100.0f, &method_or_building_id) == 0) {
+			 amt_SelectBuilding)(actor, 2, building_filter, 0, 100.0f, &method_or_building_id) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) &q, 0, 0, method_or_building_id);
+	gm_FindById((void**) &q, 0, 0, method_or_building_id);
 	if (q == 0) {
 		return 0;
 	}
@@ -6228,8 +6218,8 @@ int ai_StartBuergermeisterRathaus(
 			}
 		}
 	}
-	if (((int (*)(int* a, int* b, char* q, int c))
-			 ai_FindMissingBuildingUpgrade)(&upgrade_item_type, &upgrade_container_id, q, 0) != 0) {
+	if (((int (*)(int* a, int* b, char* q, int c)) amt_GetUpgrade)(&upgrade_item_type, &upgrade_container_id, q, 0) !=
+		0) {
 		primary_method_input.kind = 2;
 		primary_method_input.a = upgrade_item_type;
 		primary_method_input.b = 1;
@@ -6292,7 +6282,7 @@ int ai_StartBuergermeisterRathaus(
 /* ADDRESS: GOLD 0x0049e230 */
 /* ADDRESS: GOLDDETL 0x0048c6a0 */
 /* ADDRESS: GOLDDE 0x0049e230 */
-int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
+int am_ExecBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {
 	char msg[0xf8];
 	char* dialog;
@@ -6333,7 +6323,7 @@ int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned
 /* ADDRESS: GOLDDETL 0x0048c7c0 */
 /* ADDRESS: GOLD 0x0049e350 */
 /* ADDRESS: GOLDDE 0x0049e350 */
-int ai_StartBuergermeisterKerker(
+int am_PssblBuergermeisterKerker(
 	int hasTarget,
 	unsigned short* actor,
 	int unused_context,
@@ -6365,10 +6355,10 @@ int ai_StartBuergermeisterKerker(
 		return 0;
 	}
 	if (((int (*)(unsigned short* p, int kind, F8_49dd90 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(actor, 2, building_filter, 0, 100.0f, &target_entity_id) == 0) {
+			 amt_SelectBuilding)(actor, 2, building_filter, 0, 100.0f, &target_entity_id) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) &targetEntity, 0, 0, target_entity_id);
+	gm_FindById((void**) &targetEntity, 0, 0, target_entity_id);
 	if (targetEntity == 0) {
 		return 0;
 	}
@@ -6401,7 +6391,7 @@ int ai_StartBuergermeisterKerker(
 		}
 	}
 	if (((int (*)(int* out_item, int* out_container, char* building, int flags))
-			 ai_FindMissingBuildingUpgrade)(&upgrade_item_type, &upgrade_container_id, (char*) targetEntity, 0) != 0) {
+			 amt_GetUpgrade)(&upgrade_item_type, &upgrade_container_id, (char*) targetEntity, 0) != 0) {
 		primary_method_input.type = 2;
 		primary_method_input.a = upgrade_item_type;
 		primary_method_input.b = 1;
@@ -6456,7 +6446,7 @@ int ai_StartBuergermeisterKerker(
 
 /* ADDRESS: GOLDDETL 0x0048caf0 */
 /* ADDRESS: GOLDDE 0x0049e680 */
-int ai_RunBuergermeisterKerker(char* actor, char* request, char* target)
+int am_ExecBuergermeisterKerker(char* actor, char* request, char* target)
 {
 	char msg[0xf8];
 	char* p;
@@ -6499,7 +6489,7 @@ int ai_RunBuergermeisterKerker(char* actor, char* request, char* target)
 /* ADDRESS: GOLDDETL 0x0048cc10 */
 /* ADDRESS: GOLD 0x0049e7a0 */
 /* ADDRESS: GOLDDE 0x0049e7a0 */
-int ai_StartBaumeister(OBJECT_INSTANCE* building, char* e, int phaseFlag, Blk24* o1, Blk24* o2)
+int am_PssblBaumeister(OBJECT_INSTANCE* building, char* e, int phaseFlag, Blk24* o1, Blk24* o2)
 {
 	unsigned char* rec;
 	unsigned char* fr[3];
@@ -6613,7 +6603,7 @@ int ai_StartBaumeister(OBJECT_INSTANCE* building, char* e, int phaseFlag, Blk24*
 
 /* ADDRESS: GOLDDETL 0x0048cf00 */
 /* ADDRESS: GOLDDE 0x0049ea90 */
-int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
+int am_ExecBaumeister(char* entity, char* primary_order, char* secondary_order)
 {
 	char msg[0xf8];
 	char* b;
@@ -6678,7 +6668,7 @@ out0:
 
 /* ADDRESS: GOLDDETL 0x0048d080 */
 /* ADDRESS: GOLDDE 0x0049ec10 */
-int ai_ScoreDunkleEcke(
+int amt_EvalDesireDunkleEcke(
 	float* firstScore,
 	float* secondScore,
 	int method,
@@ -6717,7 +6707,7 @@ int ai_ScoreDunkleEcke(
 
 /* ADDRESS: GOLDDETL 0x0048d180 */
 /* ADDRESS: GOLDDE 0x0049ed10 */
-int ai_StartDunkleEcke(
+int am_PssblDunkleEcke(
 	int action,
 	unsigned short* actor,
 	int busy,
@@ -6756,7 +6746,7 @@ int ai_StartDunkleEcke(
 /* ADDRESS: GOLDTL 0x0049e860 */
 /* ADDRESS: GOLDDETL 0x0048d290 */
 /* ADDRESS: GOLDDE 0x0049ee20 */
-int ai_RunDunkleEcke(char* e, char* a, char* b)
+int am_ExecDunkleEcke(char* e, char* a, char* b)
 {
 	if (a[0] == 4 && b[0] == 1) {
 		if (ai_DispatchDunkleEcke(e, a, b)) {
@@ -6780,7 +6770,7 @@ int ai_RunDunkleEcke(char* e, char* a, char* b)
 /* ADDRESS: GOLDTL 0x0049e900 */
 /* ADDRESS: GOLDDETL 0x0048d330 */
 /* ADDRESS: GOLDDE 0x0049eec0 */
-int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
+int am_PssblKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
 	int step_and_thresholds[4];
 	int offer_terms[9];
@@ -6806,7 +6796,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 		return 0;
 	}
 	active_action_count = 0;
-	if (he_StartHandlungSearch(2, 0, 0x23, 2, *(unsigned short*) target) != 0) {
+	if (he_ff_Handlung(2, 0, 0x23, 2, *(unsigned short*) target) != 0) {
 		do {
 			active_action_count++;
 		} while (he_fn_Handlung() != 0);
@@ -6936,7 +6926,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 
 /* ADDRESS: GOLDDETL 0x0048d7e0 */
 /* ADDRESS: GOLDDE 0x0049f370 */
-int ai_RunKreditNehmen(char* actor, char* action, char* terms)
+int am_ExecKreditNehmen(char* actor, char* action, char* terms)
 {
 	BUILDING_RECORD* p1;
 	char* p2;
@@ -6948,9 +6938,9 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 	credit_action = (AI_CREDIT_ACTION*) action;
 	credit_terms = (AI_CREDIT_TERMS*) terms;
 	if (credit_action->kind == 4 && credit_terms->kind == 0x14) {
-		gm_ResolveEntityById((void**) (&p1), 0, 0, credit_action->lender_building_id);
+		gm_FindById((void**) (&p1), 0, 0, credit_action->lender_building_id);
 		if (p1 != 0) {
-			gm_ResolveEntityById((void**) (&p2), 0, 0, credit_action->loan_target_building_id);
+			gm_FindById((void**) (&p2), 0, 0, credit_action->loan_target_building_id);
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x23;
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
@@ -6990,7 +6980,7 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 /* ADDRESS: GOLDTL 0x0049ef30 */
 /* ADDRESS: GOLDDETL 0x0048d960 */
 /* ADDRESS: GOLDDE 0x0049f4f0 */
-int ai_ScoreChangeProfession(
+int amt_EvalDesireChangeProfession(
 	float* firstScore,
 	float* secondScore,
 	int methodIndex,
@@ -7039,7 +7029,7 @@ int ai_ScoreChangeProfession(
 /* ADDRESS: GOLDTL 0x0049f000 */
 /* ADDRESS: GOLDDETL 0x0048da30 */
 /* ADDRESS: GOLDDE 0x0049f5c0 */
-unsigned int ai_StartChangeProfession(int context, char* actor, int phaseFlag, int* primaryOut, int* secondaryOut)
+unsigned int am_PssblChangeProfession(int context, char* actor, int phaseFlag, int* primaryOut, int* secondaryOut)
 {
 	int season_treasury;
 	int build_command[6];
@@ -7067,7 +7057,7 @@ unsigned int ai_StartChangeProfession(int context, char* actor, int phaseFlag, i
 	if (season_treasury / 0x20 < 5000) {
 		return 0;
 	}
-	pending_action_or_site_result = ((int (*)(int, int, int)) he_StartHandlungSearch)(1, 0, 0x24);
+	pending_action_or_site_result = ((int (*)(int, int, int)) he_ff_Handlung)(1, 0, 0x24);
 	while (pending_action_or_site_result != 0) {
 		if (*(int*) (pending_action_or_site_result + 0xac) == *(int*) (actor + 4)) {
 			return 0;
@@ -7140,7 +7130,7 @@ unsigned int ai_StartChangeProfession(int context, char* actor, int phaseFlag, i
 /* ADDRESS: GOLDTL 0x0049f230 */
 /* ADDRESS: GOLDDETL 0x0048dc60 */
 /* ADDRESS: GOLDDE 0x0049f7f0 */
-int ai_RunChangeProfession(char* a, char* b, int c)
+int am_ExecChangeProfession(char* a, char* b, int c)
 {
 	if (((int (*)(char*, char*, int)) amt_ExecGebaeudeBauen)(a, b, c) != 0) {
 		cm_RequestChangeBits(*(int*) (a + 4), 0x1c8, 4, 0x1000000, 0);
@@ -7155,7 +7145,7 @@ int ai_RunChangeProfession(char* a, char* b, int c)
 /* ADDRESS: GOLD 0x0049f850 */
 /* ADDRESS: GOLDTL 0x0049f290 */
 /* ADDRESS: GOLDDE 0x0049f850 */
-int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out, Act* out2)
+int am_PssblStammtisch(int busy, unsigned short* self, int pending, Act* out, Act* out2)
 {
 	int sel;
 	int step;
@@ -7283,7 +7273,7 @@ noop:
 
 /* ADDRESS: GOLDDETL 0x0048dff0 */
 /* ADDRESS: GOLDDE 0x0049fb80 */
-int ai_RunStammtisch(char* actor, char* request)
+int am_ExecStammtisch(char* actor, char* request)
 {
 	Small3i msg;
 
@@ -7318,7 +7308,7 @@ int ai_RunStammtisch(char* actor, char* request)
 /* ADDRESS: GOLDDETL 0x0048e100 */
 /* ADDRESS: GOLDDE 0x0049fc90 */
 /* ADDRESS: GOLD 0x0049fc90 */
-unsigned int ai_StartZunftPreismanipulation(
+unsigned int am_PssblZunftPreismanipulation(
 	int parent_method,
 	unsigned short* actorEntity,
 	int* selection_mode,
@@ -7346,7 +7336,7 @@ unsigned int ai_StartZunftPreismanipulation(
 	if (parent_method != 0 || selection_mode != 0) {
 		return 0;
 	}
-	if (gm_CheckZunftPreismanipulation((char*) actorEntity) != 1) {
+	if (amt_PossblUseEhrenamtLevel1((char*) actorEntity) != 1) {
 		return 0;
 	}
 	clear_byte_count = sizeof(matched);
@@ -7514,7 +7504,7 @@ unsigned int ai_StartZunftPreismanipulation(
 			have = 0xf;
 		}
 		matched[i] = have;
-		if (count > 0 && ai_EvalRecipePriceRatios(&calc[i])) {
+		if (count > 0 && amt_CalcPriceInfo(&calc[i])) {
 			score = ((float) total[i] + 1.0f - (float) matched[i]) / (float) total[i] *
 					((16.0f - (float) matched[i]) * 0.06666667f) * calc[i].avg;
 			scores[i] = score;
@@ -7565,11 +7555,11 @@ unsigned int ai_StartZunftPreismanipulation(
 
 /* ADDRESS: GOLDTL 0x0049fa80 */
 /* Zunft Preismanipulation run callback: forwards {3, e+4, e+0x10, ., .} to
- * gm_ExecZunftPreismanipulation when the record is kind 0x15. */
+ * amt_ExecUseEhrenamtLevel1 when the record is kind 0x15. */
 /* ADDRESS: GOLD 0x004a0040 */
 /* ADDRESS: GOLDDETL 0x0048e4b0 */
 /* ADDRESS: GOLDDE 0x004a0040 */
-int ai_RunZunftPreismanipulation(int actor, char* e)
+int am_ExecZunftPreismanipulation(int actor, char* e)
 {
 	int m[5];
 
@@ -7577,7 +7567,7 @@ int ai_RunZunftPreismanipulation(int actor, char* e)
 		m[1] = *(int*) (e + 4);
 		m[0] = 3;
 		m[2] = *(int*) (e + 0x10);
-		gm_ExecZunftPreismanipulation((char*) actor, m);
+		amt_ExecUseEhrenamtLevel1((char*) actor, m);
 		return 0x36;
 	}
 	return 0;
@@ -7585,7 +7575,7 @@ int ai_RunZunftPreismanipulation(int actor, char* e)
 
 /* ADDRESS: GOLDDETL 0x0048e500 */
 /* ADDRESS: GOLDDE 0x004a0090 */
-int ai_StartZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
+int am_PssblZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 {
 	int v;
 	int targetId;
@@ -7600,7 +7590,7 @@ int ai_StartZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 	if (hasTarget != 0) {
 		return 0;
 	}
-	if (amt_CanUpgradeBuildingTier2(e) != 1) {
+	if (amt_PossblUseEhrenamtLevel2(e) != 1) {
 		return 0;
 	}
 	v = (int) MAX(gm_CalcPersonWealth(*(unsigned short*) e) * 0.01f, 160.0f);
@@ -7610,10 +7600,10 @@ int ai_StartZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 	f.filterLo = 0x807d4190;
 	f.filterHi = 1;
 	if (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER_ai_RunZunftPreismanipulation f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
+			 amt_SelectBuilding)(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&target), 0, 0, targetId);
+	gm_FindById((void**) (&target), 0, 0, targetId);
 	if (target == 0) {
 		return 0;
 	}
@@ -7636,7 +7626,7 @@ int ai_StartZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 /* ADDRESS: GOLDTL 0x0049fc30 */
 /* ADDRESS: GOLDDETL 0x0048e660 */
 /* ADDRESS: GOLDDE 0x004a01f0 */
-int ai_RunZunftAufruhr(int a, char* e)
+int am_ExecZunftAufruhr(int a, char* e)
 {
 	int msg[5];
 
@@ -7644,7 +7634,7 @@ int ai_RunZunftAufruhr(int a, char* e)
 		msg[0] = 2;
 		msg[1] = *(int*) (e + 4);
 		msg[2] = *(int*) (e + 0x10);
-		gm_ExecZunftAufruhr(a, msg);
+		amt_ExecUseEhrenamtLevel2(a, msg);
 		return 0x37;
 	}
 	return 0;
@@ -7653,7 +7643,7 @@ int ai_RunZunftAufruhr(int a, char* e)
 /* ADDRESS: GOLDTL 0x0049fc80 */
 /* ADDRESS: GOLDDETL 0x0048e6b0 */
 /* ADDRESS: GOLDDE 0x004a0240 */
-ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
+ENTITY_RECORD* am_CalcZunftLevel3ForParfuemer(ENTITY_RECORD* subject)
 {
 	ENTITY_RECORD* list[5];
 	Rec18_ai_PickOfficeRival roleTmpl;
@@ -7671,7 +7661,7 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 		for (i = 0; i < 768; i++) {
 			candidate = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);
 			if (candidate->role_flags[1] != 0 &&
-				srv_GetEntityOfficeSlot((unsigned char*) candidate, &roleTmpl, &rivalTmpl) != 0 && roleTmpl.x8 <= 1) {
+				amt_GetAmtByPlayer((unsigned char*) candidate, &roleTmpl, &rivalTmpl) != 0 && roleTmpl.x8 <= 1) {
 				if (best == 0) {
 					best = candidate;
 					bestFavor = gm_CalcEntityFavor(subject->entity_index, candidate->entity_index, 1);
@@ -7721,7 +7711,7 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 
 			mask = 0xc00;
 			if (((int (*)(ENTITY_RECORD*, int, int*, int, float, int*))
-					 ai_SelectRankedCandidates)(subject, 1, &mask, 0, 25.0f, &idx) != 0) {
+					 amt_SelectPlayerCsh)(subject, 1, &mask, 0, 25.0f, &idx) != 0) {
 				return ((ENTITY_RECORD*) &(
 					(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 				)[(unsigned short) idx]);
@@ -7734,7 +7724,7 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 /* ADDRESS: GOLDTL 0x0049fe50 */
 /* ADDRESS: GOLDDETL 0x0048e880 */
 /* ADDRESS: GOLDDE 0x004a0410 */
-int ai_SelectZunftPrivilege0x20Target(char* e)
+int am_CalcZunftLevel3ForSteinmetz(char* e)
 {
 	float sum;
 	int n;
@@ -7788,7 +7778,7 @@ int ai_SelectZunftPrivilege0x20Target(char* e)
 		ord[b] = t;
 	}
 	for (i = 0; i < 5; i++) {
-		n = amt_CollectOfficeSlotsByGroup(ord[i], 6, list);
+		n = amt_GetUsedAmtGroupByClass(ord[i], 6, list);
 		if (n >= 3) {
 			sum = 0;
 			for (j = 0; j < n; j++) {
@@ -7809,7 +7799,7 @@ int ai_SelectZunftPrivilege0x20Target(char* e)
 /* ADDRESS: GOLDTL 0x004a0020 */
 /* ADDRESS: GOLDDETL 0x0048ea50 */
 /* ADDRESS: GOLDDE 0x004a05e0 */
-int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
+int am_CalcZunftLevel3ForSchmiedTischler(ZUNFT_GROUP_ENTITY* entity)
 {
 	float favor_sum;
 	int favor_sample_count;
@@ -7869,7 +7859,7 @@ int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 	for (i = 0; i < 5; i++) {
 		favor_sample_count = 0;
 		favor_sum = 0;
-		office_slot_count = amt_CollectOfficeSlotsByGroup(office_group_order[i], 6, list);
+		office_slot_count = amt_GetUsedAmtGroupByClass(office_group_order[i], 6, list);
 		if (office_slot_count >= 3) {
 			for (j = 0; j < office_slot_count - 1; j++) {
 				if (list[j].id != entity->h && list[j].id != -1) {
@@ -7901,7 +7891,7 @@ int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 /* ADDRESS: GOLDTL 0x004a02d0 */
 /* ADDRESS: GOLDDETL 0x0048ed00 */
 /* ADDRESS: GOLDDE 0x004a0890 */
-int ai_StartZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out)
+int am_PssblZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out)
 {
 	char c;
 	char* p;
@@ -7913,12 +7903,12 @@ int ai_StartZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out)
 	if (hasTarget) {
 		return 0;
 	}
-	if (amt_CheckHighOfficeEligibility(e) != 1) {
+	if (amt_PossblUseEhrenamtLevel3(e) != 1) {
 		return 0;
 	}
 	c = e[0x169];
 	if (c == 0x1e) {
-		p = (char*) ai_PickOfficeRival((struct ENTITY_RECORD*) e);
+		p = (char*) am_CalcZunftLevel3ForParfuemer((struct ENTITY_RECORD*) e);
 		if (!p) {
 			return 0;
 		}
@@ -7928,10 +7918,10 @@ int ai_StartZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out)
 		return 0x38;
 	}
 	if (c == 0x20) {
-		r = ai_SelectZunftPrivilege0x20Target(e);
+		r = am_CalcZunftLevel3ForSteinmetz(e);
 	}
 	else if (c == 0x1f || c == 0x21) {
-		r = ai_SelectZunftPrivilegeGroup((ZUNFT_GROUP_ENTITY*) e);
+		r = am_CalcZunftLevel3ForSchmiedTischler((ZUNFT_GROUP_ENTITY*) e);
 	}
 	else {
 		return 0;
@@ -7949,7 +7939,7 @@ int ai_StartZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out)
 /* ADDRESS: GOLDTL 0x004a0380 */
 /* ADDRESS: GOLDDETL 0x0048edb0 */
 /* ADDRESS: GOLDDE 0x004a0940 */
-int ai_RunZunftLevel3(int a, char* e)
+int am_ExecZunftLevel3(int a, char* e)
 {
 	int msg[5];
 
@@ -7959,14 +7949,14 @@ int ai_RunZunftLevel3(int a, char* e)
 	msg[0] = *(int*) (e + 0x10);
 	msg[1] = *(int*) (e + 4);
 	msg[2] = 0;
-	amt_HandleOfficeAction(a, msg);
+	amt_ExecUseEhrenamtLevel3(a, msg);
 	return 0x38;
 }
 
 /* ADDRESS: GOLDTL 0x004a03d0 */
 /* ADDRESS: GOLDDETL 0x0048ee00 */
 /* ADDRESS: GOLDDE 0x004a0990 */
-int ai_ScoreUpgradeZunft(
+int amt_EvalDesireUpgradeZunft(
 	float* o1,
 	float* o2,
 	int methodIndex,
@@ -8013,7 +8003,7 @@ int ai_ScoreUpgradeZunft(
 /* ADDRESS: GOLD 0x004a0a70 */
 /* ADDRESS: GOLDDETL 0x0048eee0 */
 /* ADDRESS: GOLDDE 0x004a0a70 */
-int ai_StartUpgradeZunft(
+int am_PssblUpgradeZunft(
 	int container_id,
 	char* entity,
 	int item_id,
@@ -8107,7 +8097,7 @@ int ai_StartUpgradeZunft(
 		}
 	}
 	if (((int (*)(int* a, int* b, char* q, int c))
-			 ai_FindMissingBuildingUpgrade)(&item_id, &container_id, (char*) guild_building, 0)) {
+			 amt_GetUpgrade)(&item_id, &container_id, (char*) guild_building, 0)) {
 		flag = 1;
 		c.kind = 2;
 		c.a = item_id;
@@ -8175,14 +8165,14 @@ int ai_StartUpgradeZunft(
 
 /* ADDRESS: GOLDDETL 0x0048f2d0 */
 /* ADDRESS: GOLDDE 0x004a0e60 */
-int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
+int am_ExecUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 {
 	OBJECT_INSTANCE* resolved;
 	char* other;
 	char msg[0xf8];
 
 	if (*primary_order == 1 && *secondary_order == 0x12 && *(unsigned int*) (secondary_order + 8) > 0) {
-		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (primary_order + 4));
+		gm_FindById(0, (void**) (&resolved), 0, *(int*) (primary_order + 4));
 		if (resolved == 0) {
 			return 0;
 		}
@@ -8195,11 +8185,11 @@ int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 		return 0x39;
 	}
 	if (*primary_order == 4 && *secondary_order == 1) {
-		gm_ResolveEntityById((void**) (&other), 0, 0, *(int*) (primary_order + 0xc));
+		gm_FindById((void**) (&other), 0, 0, *(int*) (primary_order + 0xc));
 		if (other == 0) {
 			return 0;
 		}
-		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (secondary_order + 4));
+		gm_FindById(0, (void**) (&resolved), 0, *(int*) (secondary_order + 4));
 		if (resolved == 0) {
 			return 0;
 		}
@@ -8231,7 +8221,7 @@ int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 /* ADDRESS: GOLDTL 0x004a0a40 */
 /* ADDRESS: GOLDDETL 0x0048f470 */
 /* ADDRESS: GOLDDE 0x004a1000 */
-int ai_ScoreBerufsausbildung(
+int am_EvalDesireBerufsausbildung(
 	float* s1,
 	float* s2,
 	int idx,
@@ -8258,7 +8248,7 @@ int ai_ScoreBerufsausbildung(
 			if (other[2] == 5) {
 				return 0;
 			}
-			if (other[9] == 0 && gm_IsNpcEntityState(other) != 0) {
+			if (other[9] == 0 && ai_IsSimulated(other) != 0) {
 				return 0;
 			}
 		}
@@ -8267,7 +8257,7 @@ int ai_ScoreBerufsausbildung(
 	for (i = 0; i < 5; i++) {
 		unit = (Unit*) gm_LookupEntityRecordById(((int*) (actor + 0x68))[i]);
 		if (unit != 0 && unit->hp > 0 && unit->level + 4 >= unit->need && unit->locked == 0 &&
-			he_StartHandlungSearch(2, 2, unit->id, 0, 0x5e) == 0) {
+			he_ff_Handlung(2, 2, unit->id, 0, 0x5e) == 0) {
 			if (best == 0 || unit->level > best->level) {
 				best = unit;
 			}
@@ -8289,7 +8279,7 @@ int ai_ScoreBerufsausbildung(
 /* ADDRESS: GOLD 0x004a1170 */
 /* ADDRESS: GOLDDETL 0x0048f5e0 */
 /* ADDRESS: GOLDDE 0x004a1170 */
-int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2)
+int am_PssblBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2)
 {
 	char* q;
 	char* best;
@@ -8313,7 +8303,7 @@ int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 				return 0;
 			}
 			if (q[9] == 0) {
-				if (gm_IsNpcEntityState(q) != 0) {
+				if (ai_IsSimulated(q) != 0) {
 					return 0;
 				}
 			}
@@ -8330,7 +8320,7 @@ int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 		}
 		if ((float) (*(unsigned short*) (q + 0xa) + 4) >= *(float*) (q + 0x20)) {
 			if (*(unsigned char*) (q + 0x164) == 0) {
-				if (he_StartHandlungSearch(2, 2, *(unsigned short*) q, 0, 0x5e) == 0) {
+				if (he_ff_Handlung(2, 2, *(unsigned short*) q, 0, 0x5e) == 0) {
 					if (best == 0 || *(unsigned short*) (q + 0xa) > *(unsigned short*) (best + 0xa)) {
 						best = q;
 					}
@@ -8374,7 +8364,7 @@ int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 /* ADDRESS: GOLDTL 0x004a0da0 */
 /* ADDRESS: GOLDDETL 0x0048f7d0 */
 /* ADDRESS: GOLDDE 0x004a1360 */
-int ai_RunBerufsausbildung(char* actor, char* selected_entity_request, char* training_parameters)
+int am_ExecBerufsausbildung(char* actor, char* selected_entity_request, char* training_parameters)
 {
 	char msg[0xf8];
 
@@ -8397,7 +8387,7 @@ int ai_RunBerufsausbildung(char* actor, char* selected_entity_request, char* tra
  * test matches the reference's jbe. */
 /* ADDRESS: GOLDDETL 0x0048f850 */
 /* ADDRESS: GOLDDE 0x004a13e0 */
-int ai_StartStudium(
+int am_PssblStudium(
 	int parent_method,
 	char* actor,
 	int selection_mode,
@@ -8426,7 +8416,7 @@ int ai_StartStudium(
 			if (p->entity_state.u8 == 5 || p->entity_state.u8 == 6 || p->entity_state.u8 == 7) {
 				return 0;
 			}
-			if (p->gender.u8 == 0 && gm_IsNpcEntityState((unsigned char*) p) != 0) {
+			if (p->gender.u8 == 0 && ai_IsSimulated((unsigned char*) p) != 0) {
 				return 0;
 			}
 		}
@@ -8484,7 +8474,7 @@ int ai_StartStudium(
 /* ADDRESS: GOLDTL 0x004a1080 */
 /* ADDRESS: GOLDDETL 0x0048fab0 */
 /* ADDRESS: GOLDDE 0x004a1640 */
-int ai_RunStudium(char* actor, char* study_request, char* study_details)
+int am_ExecStudium(char* actor, char* study_request, char* study_details)
 {
 	char packet[0xf8];
 	ENTITY_SLOT* entity;
@@ -8515,7 +8505,7 @@ int ai_RunStudium(char* actor, char* study_request, char* study_details)
 /* ADDRESS: GOLDTL 0x004a1130 */
 /* ADDRESS: GOLDDETL 0x0048fb60 */
 /* ADDRESS: GOLDDE 0x004a16f0 */
-int am_RegisterGameMethods(char* e)
+int am_Open1(char* e)
 {
 	AM_METHOD d;
 
@@ -8565,7 +8555,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1;
 	strcpy(d.name, "DummyUnversehrtheit");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_PlanMethodUnversehrtheit;
+	d.start = am_PssblDummyUnversehrtheit;
 #if defined(REBREW_GOLD)
 	d.run = ai_PrivilegeAction33AlwaysAllowed;
 #elif defined(REBREW_GOLDDETL)
@@ -8623,7 +8613,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x2;
 	strcpy(d.name, "DummyBeruf");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartDummyBeruf;
+	d.start = am_PssblDummyBeruf;
 	d.run = cm_RunDummyBeruf;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -8675,7 +8665,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x3;
 	strcpy(d.name, "DummyVergnuegen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartDummyVergnuegen;
+	d.start = am_PssblDummyVergnuegen;
 	d.run = ai_RunDummyVergnuegen;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -8727,8 +8717,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x4;
 	strcpy(d.name, "Bildung");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBildung;
-	d.run = ai_RunBildung;
+	d.start = am_PssblBildung;
+	d.run = am_ExecBildung;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -8779,8 +8769,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x5;
 	strcpy(d.name, "Bildung (Beruf)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBildungBeruf;
-	d.run = ai_RunBildungBeruf;
+	d.start = am_PssblBildungBeruf;
+	d.run = am_ExecBildungBeruf;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -8831,7 +8821,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x6;
 	strcpy(d.name, "DummyRechtschaffenheit");
 	d.score = amt_EvalDesireStd;
-	d.start = am_StartDummyRechtschaffenheit;
+	d.start = am_PssblDummyRechtschaffenheit;
 	d.run = am_RunDummyRechtschaffenheit;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -8883,7 +8873,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x7;
 	strcpy(d.name, "DummySicherheit");
 	d.score = amt_EvalDesireStd;
-	d.start = am_StartDummySicherheit;
+	d.start = am_PssblDummySicherheit;
 	d.run = am_RunDummySicherheit;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -8935,7 +8925,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x8;
 	strcpy(d.name, "DummyFortpflanzung");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartDummyFortpflanzung;
+	d.start = am_PssblDummyFortpflanzung;
 	d.run = am_RunDummyFortpflanzung;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -8986,9 +8976,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x9;
 	strcpy(d.name, "Bestechung");
-	d.score = ai_ScoreBestechung;
-	d.start = ai_StartBestechung;
-	d.run = ai_RunBestechung;
+	d.score = am_EvalDesireBestechung;
+	d.start = am_PssblBestechung;
+	d.run = am_ExecBestechung;
 	d.flags = 0x19;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9038,9 +9028,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0xa;
 	strcpy(d.name, "Amtsbewerbung");
-	d.score = ai_ScoreAmtsbewerbung;
-	d.start = ai_StartAmtsbewerbung;
-	d.run = ai_RunAmtsbewerbung;
+	d.score = am_EvalDesireAmtsbewerbung;
+	d.start = am_PssblAmtsbewerbung;
+	d.run = am_ExecAmtsbewerbung;
 	d.flags = 0x1b;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9091,8 +9081,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0xb;
 	strcpy(d.name, "Objekt kaufen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBuyObjekt;
-	d.run = ai_RunBuyObject;
+	d.start = am_PssblObjektKaufen;
+	d.run = am_ExecObjektKaufen;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9195,8 +9185,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0xe;
 	strcpy(d.name, "Raum kaufen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartRaumKaufen;
-	d.run = ai_RunRaumKaufen;
+	d.start = am_PssblRaumKaufen;
+	d.run = am_ExecRaumKaufen;
 	d.flags = 0xff;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9247,8 +9237,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0xf;
 	strcpy(d.name, "Repair Building");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartRepairBuilding;
-	d.run = ai_RunRepairBuilding;
+	d.start = am_PssblGebaeudeRenovieren;
+	d.run = am_ExecGebaeudeRenovieren;
 	d.flags = 0xff;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9299,8 +9289,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x10;
 	strcpy(d.name, "Wohnsitz kaufen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartWohnsitzKaufen;
-	d.run = ai_RunWohnsitzKaufen;
+	d.start = am_PssblWohnsitzKaufen;
+	d.run = am_ExecWohnsitzKaufen;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9351,8 +9341,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x11;
 	strcpy(d.name, "Wohnsitz bauen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartWohnsitzBauen;
-	d.run = ai_RunWohnsitzBauen;
+	d.start = am_PssblWohnsitzBauen;
+	d.run = am_ExecWohnsitzBauen;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9403,7 +9393,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x12;
 	strcpy(d.name, "Wohnsitz upgraden (Credits)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartWohnsitzUpgraden;
+	d.start = am_PssblUpgradeWohnsitzCredits;
 	d.run = ai_RunWohnsitzUpgraden;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -9455,8 +9445,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x13;
 	strcpy(d.name, "Betrieb bauen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBetriebBauen;
-	d.run = ai_RunBetriebBauen;
+	d.start = am_PssblBetriebBauen;
+	d.run = am_ExecBetriebBauen;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9559,7 +9549,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x15;
 	strcpy(d.name, "Betrieb upgraden (Credits)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBetriebUpgraden;
+	d.start = am_PssblUpgradeBetriebCredits;
 	d.run = ai_RunBetriebUpgraden;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -9611,8 +9601,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x16;
 	strcpy(d.name, "Medicus ausfsuchen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartMedicusAufsuchen;
-	d.run = ai_RunMedicusAufsuchen;
+	d.start = am_PssblMedicusAufsuchen;
+	d.run = am_ExecMedicusAufsuchen;
 	d.flags = 0x3b;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9662,9 +9652,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x17;
 	strcpy(d.name, "Sabotieren");
-	d.score = ai_ScoreSabotieren;
-	d.start = ai_StartSabotieren;
-	d.run = ai_RunSabotieren;
+	d.score = am_EvalDesireSabotage;
+	d.start = am_PssblSabotieren;
+	d.run = am_ExecSabotieren;
 	d.flags = 0x1c3;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9714,9 +9704,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x18;
 	strcpy(d.name, "Verpruegeln");
-	d.score = ai_ScoreVerpruegeln;
-	d.start = ai_StartBeatUp;
-	d.run = ai_RunBeatUp;
+	d.score = am_EvalDesireVerpruegeln;
+	d.start = am_PssblVerpruegeln;
+	d.run = am_ExecVerpruegeln;
 	d.flags = 0x1c9;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9767,8 +9757,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x19;
 	strcpy(d.name, "Buergerrecht");
 	d.score = amt_EvalDesireStd;
-	d.start = PrepareBuergerrecht;
-	d.run = ai_RunBuergerrecht;
+	d.start = am_PssblBuergerrecht;
+	d.run = am_ExecBuergerrecht;
 	d.flags = 0x1b;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9819,7 +9809,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1a;
 	strcpy(d.name, "ApsSparen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartApsSparen;
+	d.start = am_PssblApsSparen;
 	d.run = cm_RunApsSparen;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -9871,8 +9861,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1b;
 	strcpy(d.name, "UseObject (Military)");
 	d.score = amt_EvalDesireStd;
-	d.start = (int (*)(int, char*, int, void*, void*)) ai_StartUseObjectMilitary;
-	d.run = ai_RunUseObjectMilitary;
+	d.start = (int (*)(int, char*, int, void*, void*)) am_PssblUseObjMilitary;
+	d.run = am_ExecUseObjMilitary;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9923,8 +9913,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1c;
 	strcpy(d.name, "UseObject (Ansehen)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseObjectAnsehen;
-	d.run = ai_RunUseObjectAnsehen;
+	d.start = am_PssblUseObjAnsehen;
+	d.run = am_ExecUseObjAnsehen;
 	d.flags = 0x19;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -9975,8 +9965,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1d;
 	strcpy(d.name, "UseObject (APS)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseObjectAps;
-	d.run = ai_RunUseObjectAps;
+	d.start = am_PssblUseObjAPS;
+	d.run = am_ExecUseObjAPS;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10027,8 +10017,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1e;
 	strcpy(d.name, "UseObject (Bildung)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartEducationObject;
-	d.run = ai_RunEducationObject;
+	d.start = am_PssblUseObjBildung;
+	d.run = am_ExecUseObjBildung;
 	d.flags = 0x3b;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10079,8 +10069,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1f;
 	strcpy(d.name, "UseObject (Unversehrtheit)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseObjectUnversehrtheit;
-	d.run = ai_RunUseObjectUnversehrtheit;
+	d.start = am_PssblUseObjUnversehrtheit;
+	d.run = am_ExecUseObjUnversehrtheit;
 	d.flags = 0x3f;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10131,8 +10121,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x20;
 	strcpy(d.name, "UseObject (Dynastie)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseDynastyObject;
-	d.run = ai_RunUseDynastyObject;
+	d.start = am_PssblUseObjDynastie;
+	d.run = am_ExecUseObjDynastie;
 	d.flags = 0x17;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10183,8 +10173,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x21;
 	strcpy(d.name, "UseObject (Gemeinheit)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseObjectGemeinheit;
-	d.run = ai_RunUseObjectGemeinheit;
+	d.start = am_PssblUseObjGemeinheit;
+	d.run = am_ExecUseObjGemeinheit;
 	d.flags = 0xc9;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10235,8 +10225,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x22;
 	strcpy(d.name, "UseObject (Sicherheit)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseObjectSicherheit;
-	d.run = ai_RunSecurityObject;
+	d.start = am_PssblUseObjSicherheit;
+	d.run = am_ExecUseObjSicherheit;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10286,9 +10276,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x23;
 	strcpy(d.name, "Use Parfuem");
-	d.score = ai_ScoreUseParfuem;
-	d.start = ai_StartUseParfuem;
-	d.run = ai_RunUseParfuem;
+	d.score = am_EvalDesireUseParfuem;
+	d.start = am_PssblUseParfuem;
+	d.run = am_ExecUseParfuem;
 	d.flags = 0xff;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10338,9 +10328,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x24;
 	strcpy(d.name, "Use Trank");
-	d.score = ai_ScoreUseTrank;
-	d.start = cm_StartUseTrank;
-	d.run = ai_RunUseTrank;
+	d.score = am_EvalDesireUseTrank;
+	d.start = am_PssblUseTrank;
+	d.run = am_ExecUseTrank;
 	d.flags = 0xff;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10391,8 +10381,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x25;
 	strcpy(d.name, "Spionage");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartSpionage;
-	d.run = ai_RunSpionage;
+	d.start = am_PssblSpionage;
+	d.run = am_ExecSpionage;
 	d.flags = 0x69;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10443,8 +10433,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0xc;
 	strcpy(d.name, "Objekt Kaufen (Markt)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartObjektKaufen;
-	d.run = ai_RunObjektKaufen;
+	d.start = am_PssblObjektKaufenMarkt;
+	d.run = am_ExecObjektKaufenMarkt;
 	d.flags = 0xff;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10495,8 +10485,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x26;
 	strcpy(d.name, "Ablass Kaufen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartAblassKaufen;
-	d.run = ai_RunAblassKaufen;
+	d.start = am_PssblAblassKaufen;
+	d.run = am_ExecAblassKaufen;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10547,8 +10537,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x27;
 	strcpy(d.name, "UseAmt");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseAmt;
-	d.run = ai_RunUseAmt;
+	d.start = am_PssblUseAmt;
+	d.run = am_ExecUseAmt;
 	d.flags = 0xff;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10598,9 +10588,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x28;
 	strcpy(d.name, "Drohen");
-	d.score = ai_ScoreDrohen;
-	d.start = ai_StartDrohen;
-	d.run = ai_RunDrohen;
+	d.score = am_EvalDesireDrohen;
+	d.start = am_PssblDrohen;
+	d.run = am_ExecDrohen;
 	d.flags = 0x5d;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10650,9 +10640,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x29;
 	strcpy(d.name, "Pamphlete");
-	d.score = ai_ScorePamphlete;
-	d.start = ai_StartPamphlete;
-	d.run = ai_RunPamphlete;
+	d.score = am_EvalDesirePamphlet;
+	d.start = am_PssblPamphlet;
+	d.run = am_ExecPamphlet;
 	d.flags = 0x5d;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10703,8 +10693,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x2a;
 	strcpy(d.name, "Anschwaerzen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartAnschwaerzen;
-	d.run = ai_RunAnschwaerzen;
+	d.start = am_PssblAnschwaerzen;
+	d.run = am_ExecAnschwaerzen;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10754,9 +10744,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2b;
 	strcpy(d.name, "Beleidigen");
-	d.score = ai_ScoreBeleidigen;
-	d.start = ai_StartBeleidigen;
-	d.run = ai_RunBeleidigen;
+	d.score = am_EvalDesireBeleidigen;
+	d.start = am_PssblBeleidigen;
+	d.run = am_ExecBeleidigen;
 	d.flags = 0xc9;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10806,9 +10796,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2c;
 	strcpy(d.name, "Erpressen");
-	d.score = ai_ScoreErpressen;
-	d.start = ai_StartErpressen;
-	d.run = ai_RunErpressen;
+	d.score = am_EvalDesireErpressung;
+	d.start = am_PssblErpressung;
+	d.run = am_ExecErpressung;
 	d.flags = 0xc9;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10859,8 +10849,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x2d;
 	strcpy(d.name, "UsePrivs");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUsePrivs;
-	d.run = ai_RunUsePrivs;
+	d.start = am_PssblUsePrivs;
+	d.run = am_ExecUsePrivs;
 	d.flags = 0xff;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10910,9 +10900,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x2e;
 	strcpy(d.name, "Buergermeister");
-	d.score = ai_ScoreBuergermeister;
-	d.start = ai_StartBuergermeister;
-	d.run = RunBuergermeister;
+	d.score = am_EvalDesireBuergermeister;
+	d.start = am_PssblBuergermeister;
+	d.run = am_ExecBuergermeister;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -10963,8 +10953,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x2f;
 	strcpy(d.name, "Baumeister");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBaumeister;
-	d.run = ai_RunBaumeister;
+	d.start = am_PssblBaumeister;
+	d.run = am_ExecBaumeister;
 	d.flags = 0x3b;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11015,7 +11005,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x30;
 	strcpy(d.name, "Buergermeister upgrade");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBuergermeisterUpgrade;
+	d.start = am_PssblBuergermeisterUpgrade;
 	d.run = am_RunBuergermeisterUpgrade;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -11067,8 +11057,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x31;
 	strcpy(d.name, "Buergermeister Rathaus");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBuergermeisterRathaus;
-	d.run = ai_RunBuergermeisterRathaus;
+	d.start = am_PssblBuergermeisterRathaus;
+	d.run = am_ExecBuergermeisterRathaus;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11119,8 +11109,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x3c;
 	strcpy(d.name, "Buergermeister Kerker");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBuergermeisterKerker;
-	d.run = ai_RunBuergermeisterKerker;
+	d.start = am_PssblBuergermeisterKerker;
+	d.run = am_ExecBuergermeisterKerker;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11170,9 +11160,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x32;
 	strcpy(d.name, "Dunkle Ecke");
-	d.score = ai_ScoreDunkleEcke;
-	d.start = ai_StartDunkleEcke;
-	d.run = ai_RunDunkleEcke;
+	d.score = amt_EvalDesireDunkleEcke;
+	d.start = am_PssblDunkleEcke;
+	d.run = am_ExecDunkleEcke;
 	d.flags = 0x69;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11223,8 +11213,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x33;
 	strcpy(d.name, "Kredit Nehmen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartKreditNehmen;
-	d.run = ai_RunKreditNehmen;
+	d.start = am_PssblKreditNehmen;
+	d.run = am_ExecKreditNehmen;
 	d.flags = 0x7;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11274,9 +11264,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x34;
 	strcpy(d.name, "Change Profession");
-	d.score = ai_ScoreChangeProfession;
-	d.start = ai_StartChangeProfession;
-	d.run = ai_RunChangeProfession;
+	d.score = amt_EvalDesireChangeProfession;
+	d.start = am_PssblChangeProfession;
+	d.run = am_ExecChangeProfession;
 	d.flags = 0x7;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11327,8 +11317,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x35;
 	strcpy(d.name, "Stammtisch");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartStammtisch;
-	d.run = ai_RunStammtisch;
+	d.start = am_PssblStammtisch;
+	d.run = am_ExecStammtisch;
 	d.flags = 0x19;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11379,8 +11369,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x36;
 	strcpy(d.name, "Zunft Preismanipulation");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartZunftPreismanipulation;
-	d.run = ai_RunZunftPreismanipulation;
+	d.start = am_PssblZunftPreismanipulation;
+	d.run = am_ExecZunftPreismanipulation;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11431,8 +11421,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x37;
 	strcpy(d.name, "Zunft Aufruhr");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartZunftAufruhr;
-	d.run = ai_RunZunftAufruhr;
+	d.start = am_PssblZunftAufruhr;
+	d.run = am_ExecZunftAufruhr;
 	d.flags = 0x43;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11483,8 +11473,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x38;
 	strcpy(d.name, "Zunft Level 3");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartZunftLevel3;
-	d.run = ai_RunZunftLevel3;
+	d.start = am_PssblZunftLevel3;
+	d.run = am_ExecZunftLevel3;
 	d.flags = 0x4b;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11534,9 +11524,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x39;
 	strcpy(d.name, "Upgrade Zunft");
-	d.score = ai_ScoreUpgradeZunft;
-	d.start = ai_StartUpgradeZunft;
-	d.run = ai_RunUpgradeZunft;
+	d.score = amt_EvalDesireUpgradeZunft;
+	d.start = am_PssblUpgradeZunft;
+	d.run = am_ExecUpgradeZunft;
 	d.flags = 0x1b;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11586,9 +11576,9 @@ int am_RegisterGameMethods(char* e)
 	}
 	d.type = 0x3a;
 	strcpy(d.name, "Berufsausbildung");
-	d.score = ai_ScoreBerufsausbildung;
-	d.start = ai_StartBerufsausbildung;
-	d.run = ai_RunBerufsausbildung;
+	d.score = am_EvalDesireBerufsausbildung;
+	d.start = am_PssblBerufsausbildung;
+	d.run = am_ExecBerufsausbildung;
 	d.flags = 0x1f;
 	if (am_RegisterMethod(&d, e) == 0) {
 		return 0;
@@ -11639,8 +11629,8 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x3b;
 	strcpy(d.name, "Studium");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartStudium;
-	d.run = ai_RunStudium;
+	d.start = am_PssblStudium;
+	d.run = am_ExecStudium;
 	d.flags = 0x13;
 	return am_RegisterMethod(&d, e) != 0;
 }

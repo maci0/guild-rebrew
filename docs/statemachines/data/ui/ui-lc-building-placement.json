@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "lc_GetBauplatzPrefix knows the construction site object prefix for this building type."
+      "doc": "lc_GetGebaeudeBauklasse knows the construction site object prefix for this building type."
     },
     {
       "name": "sites",
@@ -51,7 +51,7 @@
       "type": "int",
       "init": 3,
       "min": 0,
-      "doc": "Unused construction site objects with that prefix in the scene, as collected by d3_CollectUnusedSceneObjects; each gets a BAU_WIMPEL pennant."
+      "doc": "Unused construction site objects with that prefix in the scene, as collected by lc_GetBauplatzObjects; each gets a BAU_WIMPEL pennant."
     },
     {
       "name": "load_ok",
@@ -105,7 +105,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested: main_RunFrameLoop returns 0 at the end of the frame and the loop ends."
+      "doc": "d2_DialogCloseRequested: MASTER returns 0 at the end of the frame and the loop ends."
     },
     {
       "name": "result",
@@ -191,7 +191,7 @@
       "id": "closing",
       "label": "Closing",
       "kind": "choice",
-      "doc": "main_RunFrameLoop has returned 0. The ghost and the pennants are destroyed on both paths; with a result the ghost goes after the variant path is copied (0x00599318).",
+      "doc": "MASTER has returned 0. The ghost and the pennants are destroyed on both paths; with a result the ghost goes after the variant path is copied (0x00599318).",
       "src": "0x005992b1"
     },
     {
@@ -271,7 +271,7 @@
       "to": "cancelled",
       "guard": "!prefix_ok",
       "calls": [
-        "lc_GetBauplatzPrefix"
+        "lc_GetGebaeudeBauklasse"
       ],
       "doc": "The building type has no construction site kind; the function returns 0 without a message.",
       "src": "0x00598b94"
@@ -281,7 +281,7 @@
       "to": "no-sites",
       "guard": "prefix_ok && sites <= 0",
       "calls": [
-        "d3_CollectUnusedSceneObjects",
+        "lc_GetBauplatzObjects",
         "sv_MessageBox"
       ],
       "doc": "Every site of this kind is taken, so the player is told there is no room.",
@@ -292,7 +292,7 @@
       "to": "load-ghost",
       "guard": "prefix_ok && sites > 0",
       "calls": [
-        "d3_CollectUnusedSceneObjects",
+        "lc_GetBauplatzObjects",
         "d3r_World",
         "d3_LoadObjectGroup",
         "d3_ChangeObjectTransparency",
@@ -389,12 +389,12 @@
         "d3_SetObjectAngle",
         "d2_ShowStatusBanner",
         "d3t_HighlightObjectTreeColored",
-        "d3_UpdateCameraController",
+        "sv_HandleScrolling",
         "d3sm_Screen2SuperMap",
         "d3sm_SuperMap23D",
         "d3t_DropObject",
         "vMatCalculateRotation",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The ghost is on or next to a free site: it snaps to it, takes its rotation and is green.",
       "src": "0x00598f85"
@@ -411,13 +411,13 @@
         "d3_FindNearestSceneObject",
         "d2_ShowStatusBanner",
         "d3t_HighlightObjectTreeColored",
-        "d3_UpdateCameraController",
+        "sv_HandleScrolling",
         "d3sm_Screen2SuperMap",
         "d3sm_SuperMap23D",
         "d3_SetObjectPosition",
         "d3t_DropObject",
         "vMatCalculateRotation",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1].",
       "src": "0x00598ff5"
@@ -508,9 +508,9 @@
     "The flow of lc_GebaeudeAusrichten was read from GOLDTL 0x005988b0 to 0x0059934d. GOLDDETL 0x0057e060 was disassembled too: its 789 instructions equal the GOLDTL ones after masking addresses (only trailing padding differs), and the same strings are pushed.",
     "The variant returned in name_aus is drawn once before the loop (frame slot 0x28, 0x00598b47), while the ghost model is drawn separately (0x00598d7d), so the model shown during placement can differ from the one returned.",
     "The ghost load block runs only once: the reload flag (frame slot 0x58) is cleared at 0x00598ee1 and never set again, so its destroy-and-reload branch for an existing ghost is unreachable.",
-    "Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.",
+    "Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before MASTER (handler 0x005988b0, flags 0x657c7) returns 0.",
     "io_LastKeyScancode (0x014cf950) is set to 0 at the start of each input drain (ctr_GetKeys, 0x004124b3), so no key stays set across drains and the city map does not reopen every frame.",
     "The placing states of ui-d2-stadt-bauen-dialog and ui-d2-building-menu both link here; the parent is the first of the two.",
-    "Each frame the ghost follows the mouse only when d3_UpdateCameraController returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped."
+    "Each frame the ghost follows the mouse only when sv_HandleScrolling returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped."
   ]
 }

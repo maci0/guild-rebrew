@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateAmbientAnimals` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
+| `anm_Update` | C source | EXACT | GOLDTL `0x004bbd70` | [`animals.c`](../../../../src/Develop/DieGildeAddOn/auxillary/animals.c) |
 | `gm_HandleAllianceCommand` | C source | EXACT | GOLDTL `0x00549c50` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `ai_MeisterLagerBauen` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `gm_TryRecordCrime` | C source | EXACT | GOLDTL `0x004f4f60` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |

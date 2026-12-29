@@ -40,18 +40,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog closed | open |  | Sliders shown | The form is loaded, the sliders are filled from msx_AudioVolumeSettings and the OK and Cancel buttons are added. | `saved = 0`<br>`preview_playing = 0` | `d2_LoadForm` `d2_SetElementValue` `d2_CreateButtonRow` | `d2_ShowSoundOptions:22` |
-| 1 | Sliders shown | drag-music | `!preview_playing` | Sliders shown | The mixer volumes follow the sliders and a test sample lets the player hear the music level. The flag holds the handle sb_PlayByName returns, so later frames retry the sample only if that handle was 0. | `preview_playing = 1` | `sb_SetMasterVolume` `msx_SetMasterVolume` `sb_PlayByName` | `d2_ShowSoundOptions:93` |
-| 2 | Sliders shown | drag-music |  | Sliders shown | The mixer volumes follow the sliders. The test sample is not started again. |  | `sb_SetMasterVolume` `msx_SetMasterVolume` | `d2_ShowSoundOptions:88` |
-| 3 | Sliders shown | drag-volume |  | Sliders shown | Music and effect volume are recomputed as their slider value times master value / 100 and applied live. Dragging the voice slider also triggers this, but the voice level itself is not applied here. |  | `sb_SetMasterVolume` `msx_SetMasterVolume` | `d2_ShowSoundOptions:88` |
-| 4 | Sliders shown | ok |  | Dialog closed | The five slider values are stored, the ini file is saved and the audio settings are applied. | `saved = 1` | `io_SaveIniSettings` `msx_ApplyAudioSettings` `d2_DestroyForm` | `d2_ShowSoundOptions:98` |
-| 5 | Sliders shown | cancel |  | Dialog closed | The dialog closes and the stored settings stay as they were. Volumes changed by dragging are not restored here. |  | `d2_DestroyForm` | `d2_ShowSoundOptions:73` |
+| 0 | Dialog closed | open |  | Sliders shown | The form is loaded, the sliders are filled from msx_AudioVolumeSettings and the OK and Cancel buttons are added. | `saved = 0`<br>`preview_playing = 0` | `d2_LoadForm` `d2_SetElementValue` `d2_CreateButtonRow` | `opt_SfxOptions:22` |
+| 1 | Sliders shown | drag-music | `!preview_playing` | Sliders shown | The mixer volumes follow the sliders and a test sample lets the player hear the music level. The flag holds the handle sb_PlayByName returns, so later frames retry the sample only if that handle was 0. | `preview_playing = 1` | `sb_SetMasterVolume` `msx_SetMasterVolume` `sb_PlayByName` | `opt_SfxOptions:93` |
+| 2 | Sliders shown | drag-music |  | Sliders shown | The mixer volumes follow the sliders. The test sample is not started again. |  | `sb_SetMasterVolume` `msx_SetMasterVolume` | `opt_SfxOptions:88` |
+| 3 | Sliders shown | drag-volume |  | Sliders shown | Music and effect volume are recomputed as their slider value times master value / 100 and applied live. Dragging the voice slider also triggers this, but the voice level itself is not applied here. |  | `sb_SetMasterVolume` `msx_SetMasterVolume` | `opt_SfxOptions:88` |
+| 4 | Sliders shown | ok |  | Dialog closed | The five slider values are stored, the ini file is saved and the audio settings are applied. | `saved = 1` | `io_SaveIniSettings` `opt_SetSfxOptions` `d2_DestroyForm` | `opt_SfxOptions:98` |
+| 5 | Sliders shown | cancel |  | Dialog closed | The dialog closes and the stored settings stay as they were. Volumes changed by dragging are not restored here. |  | `d2_DestroyForm` | `opt_SfxOptions:73` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_ShowSoundOptions() | The player opens the sound page from the options menu. |
+| `open` | opt_SfxOptions() | The player opens the sound page from the options menu. |
 | `drag-volume` | left button held on a volume slider | The player drags the master, music, effects or voice slider. |
 | `drag-music` | left button held on the music slider | The player drags the music volume slider. |
 | `ok` | OK button | The player clicks the button labelled with text 0x1ca2. |
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowSoundOptions` | C source | EXACT | GOLDTL `0x005e3150` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_SfxOptions` | C source | EXACT | GOLDTL `0x005e3150` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

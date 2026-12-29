@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+      "doc": "he_OpenForm left a popup slot at +0x74."
     },
     {
       "name": "slot_alive",
@@ -69,7 +69,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(gm_GameTime, action+0x52) >= 0. he_InitMeisterpruefungNotice sets +0x52 to the creation time."
+      "doc": "gm_VergleicheDatum(gm_GameTime, action+0x52) >= 0. he_InitMeisterpruefungNotice sets +0x52 to the creation time."
     },
     {
       "name": "in_building",
@@ -121,7 +121,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The training notice was answered, closed or withdrawn. he_FreeAction released the record.",
+      "doc": "The training notice was answered, closed or withdrawn. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -156,8 +156,8 @@
       "event": "tick",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_OpenForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterPruefungMsg:17",
       "doc": "No popup could be opened, so the message is dropped and the action ends without asking the player."
@@ -168,10 +168,10 @@
       "event": "tick",
       "guard": "popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "gm_LookupEntityRecordById",
         "sb_GetSampleBankHandle",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "io_Text"
       ],
       "doc": "Sound bank by gender and job range (BERUF_TRAINING_SPIELER_MAENNLICH / WEIBLICH, ADDON_ prefix for job index above 12).",
@@ -197,8 +197,8 @@
         "gm_LookupEntityRecordById",
         "gm_ff_Objekt",
         "d2_EnterBuildingObjekt",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterPruefungMsg:52",
       "doc": "The player accepts and is taken into the building where the character is, to start the training there."
@@ -209,8 +209,8 @@
       "event": "tick",
       "guard": "button == 1",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Falls through into the -1 / -2 case.",
       "src": "he_RunMeisterPruefungMsg:65"
@@ -227,8 +227,8 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterPruefungMsg:65",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
@@ -240,7 +240,7 @@
       "calls": [
         "he_AllocMeisterBestanden"
       ],
-      "doc": "The house has just received a master diploma, so the unread notice about training is withdrawn. he_AllocMeisterBestanden finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1.",
+      "doc": "The house has just received a master diploma, so the unread notice about training is withdrawn. he_AllocMeisterBestanden finds it with he_ff_Handlung(2, 2, house, 0, 0x25) and sets action_state = -1.",
       "src": "he_AllocMeisterBestanden:8"
     },
     {

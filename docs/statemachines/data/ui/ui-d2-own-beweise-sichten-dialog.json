@@ -74,7 +74,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
     }
   ],
@@ -100,7 +100,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The evidence list is gone and the camera and interface return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+      "doc": "The evidence list is gone and the camera and interface return to normal play. d2_DestroyForm and sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -190,7 +190,7 @@
       "src": "d2_RunOwnBeweiseSichtenDialog:97",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player asked to close, so the list window is removed."
     },
@@ -203,6 +203,6 @@
     }
   ],
   "notes": [
-    "d2_DialogButtonAction is not reset inside the loop by this function. Whether main_RunFrameLoop resets it each frame is not shown in this file."
+    "d2_DialogButtonAction is not reset inside the loop by this function. Whether MASTER resets it each frame is not shown in this file."
   ]
 }

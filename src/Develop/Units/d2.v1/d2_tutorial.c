@@ -215,7 +215,7 @@ struct tutor {
 int sb_IsSamplePlaying(int);
 void sb_Stop(int, int);
 void d2_SetOverlayAnimation(int, int);
-int d3snd_PlaySoundEffect(int, int, int, int);
+int snd_Speech(int, int, int, int);
 void d2_ShowStatusBanner(char*);
 void d2_HighlightSelectedControl(int);
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -230,7 +230,7 @@ void sv_NextBookPage(int);
 void sv_PrevBookPage(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 int amt_SelectOfficeCandidates(EntityStruct* slot, int mode, int* out);
-void d2_CreateActionPopupSlot(int, int, int, char*, int);
+void he_OpenForm(int, int, int, char*, int);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
@@ -445,7 +445,7 @@ int d2_StepTutorialStateMachine(void)
 			d2_HideTutorialHint();
 		}
 		if (((unsigned int) gm_GameTicks) > *(int*) (d2_TutorialState[6] + 0x44) + d2_TutorialState[3]) {
-			d3_EndCameraAndUiMode();
+			sv_ZoomOut();
 			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			d2_TutorialState[0] = 0xb;
 			d2_TutorialState[1] = 0xb;
@@ -465,7 +465,7 @@ int d2_StepTutorialStateMachine(void)
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
+			d2_TutorialState[5] = snd_Speech(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
 		}
 		d2_TutorialState[0xb] = 1;
 		d2_ShowTutorialPage();
@@ -477,7 +477,7 @@ int d2_StepTutorialStateMachine(void)
 			d2_HideTutorialHint();
 		}
 		if (((unsigned int) gm_GameTicks) > *(int*) (d2_TutorialState[6] + 0x30) + d2_TutorialState[3]) {
-			d3_EndCameraAndUiMode();
+			sv_ZoomOut();
 			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			d2_TutorialState[0] = 0xc;
 			d2_TutorialState[1] = 0xc;
@@ -497,7 +497,7 @@ int d2_StepTutorialStateMachine(void)
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
+			d2_TutorialState[5] = snd_Speech(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
 		}
 		d2_TutorialState[0xb] = 1;
 		d2_ShowTutorialPage();
@@ -1625,7 +1625,7 @@ void d2_RunTutorialOfficeStep(int action)
 	int value[3];
 
 	if (action == 0) {
-		amt_TriggerOfficeActionByType(1);
+		amt_HackAmt(1);
 		return;
 	}
 	if (action != 1) {
@@ -1699,7 +1699,7 @@ int d2_OpenTutorialMainDialog(void)
 	if (*(int*) (o + 0x74) != 0) {
 		return -4;
 	}
-	d2_CreateActionPopupSlot(o, 0, 0, "tutorial\\main", 0x5ec);
+	he_OpenForm(o, 0, 0, "tutorial\\main", 0x5ec);
 	v = *(int*) (d2_TutorialState[7] + 0x74);
 	if (v == 0) {
 		return -1;
@@ -1727,7 +1727,7 @@ int d2_CleanupTutorialAction(void)
 	if (*(int*) (p + 0x74) == 0) {
 		return -4;
 	}
-	d2_CloseActionPopup(p);
+	he_CloseForm(p);
 	return 0;
 }
 
@@ -1786,7 +1786,7 @@ int d2_ShowTutorialPage(void)
 			((struct page_fsm*) d2_TutorialState)->sound = 0;
 		}
 		((struct page_fsm*) d2_TutorialState)->sound =
-			d3snd_PlaySoundEffect(-7, 0, ((struct page_fsm*) d2_TutorialState)->page->voice, -1);
+			snd_Speech(-7, 0, ((struct page_fsm*) d2_TutorialState)->page->voice, -1);
 	}
 	return 0;
 }
@@ -1848,7 +1848,7 @@ void d2_ShowTutorialInlineForm(void)
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x18), -1);
+			d2_TutorialState[5] = snd_Speech(-7, 0, *(int*) (d2_TutorialState[6] + 0x18), -1);
 		}
 	}
 }
@@ -1883,7 +1883,7 @@ void d2_ShowTutorialStepMessage(void)
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x20), -1);
+			d2_TutorialState[5] = snd_Speech(-7, 0, *(int*) (d2_TutorialState[6] + 0x20), -1);
 		}
 	}
 }
@@ -2057,7 +2057,7 @@ int d2_ShowTutorialStep(void)
 				}
 				((struct tutor*) d2_TutorialState)->sound = 0;
 			}
-			((struct tutor*) d2_TutorialState)->sound = d3snd_PlaySoundEffect(
+			((struct tutor*) d2_TutorialState)->sound = snd_Speech(
 				-7,
 				0,
 				((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].sound,

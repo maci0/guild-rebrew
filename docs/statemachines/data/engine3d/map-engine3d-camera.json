@@ -29,7 +29,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_UpdateCameraController",
+      "function": "sv_HandleScrolling",
       "module": "GOLDTL",
       "va": "0x0052c9b0",
       "basis": "source"
@@ -42,7 +42,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ResetWorldSceneState",
+      "function": "init_PrepareCity",
       "module": "GOLDTL",
       "va": "0x00516f60",
       "basis": "source"
@@ -96,7 +96,7 @@
     {
       "id": "d3-camera-control",
       "label": "Camera animation ownership",
-      "doc": "The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. d3_EndCameraAndUiMode ends a camera focus mode and sends the camera back to its stored place.",
+      "doc": "The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. sv_ZoomOut ends a camera focus mode and sends the camera back to its stored place.",
       "machine": "d3-camera-control"
     },
     {
@@ -114,7 +114,7 @@
     {
       "id": "d3-camera-controller",
       "label": "Player camera controller",
-      "doc": "d3_UpdateCameraController is the per frame entry for player control of the town map camera.",
+      "doc": "sv_HandleScrolling is the per frame entry for player control of the town map camera.",
       "machine": "d3-camera-controller"
     },
     {
@@ -126,7 +126,7 @@
     {
       "id": "d3-scene-view-context",
       "label": "World and building view setup",
-      "doc": "The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.",
+      "doc": "The 3D view is prepared either for the town map or for a building. init_PrepareCity sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. init_PrepareLocation sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the building's characters shown.",
       "machine": "d3-scene-view-context"
     }
   ],

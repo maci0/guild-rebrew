@@ -8,14 +8,14 @@
   "summary": "Execution of the tier 3 guild privilege. One random roll decides success (above 0.3). The effect depends on which guild master office the actor holds: 0x1e has a city office holder dismissed, 0x20 wins the favour of a whole office group, 0x1f and 0x21 set the holders of a group against each other. The attempt costs 8 action points and marks the privilege used whether it works or not.",
   "sources": [
     {
-      "function": "amt_HandleOfficeAction",
+      "function": "amt_ExecUseEhrenamtLevel3",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eba60",
       "status": "RELOC"
     },
     {
-      "function": "amt_HandleOfficeAction",
+      "function": "amt_ExecUseEhrenamtLevel3",
       "basis": "source",
       "module": "GOLD",
       "va": "0x004e9ce0",
@@ -77,8 +77,8 @@
   "events": [
     {
       "id": "exec",
-      "label": "amt_HandleOfficeAction(actor, target)",
-      "doc": "One of the three office intrigue dialogs or the AI method ai_RunZunftLevel3 starts the intrigue."
+      "label": "amt_ExecUseEhrenamtLevel3(actor, target)",
+      "doc": "One of the three office intrigue dialogs or the AI method am_ExecZunftLevel3 starts the intrigue."
     }
   ],
   "initial": "idle",
@@ -144,41 +144,41 @@
         "gm_RandomFloat01"
       ],
       "doc": "The success roll is made first, before the request is checked.",
-      "src": "amt_HandleOfficeAction:19"
+      "src": "amt_ExecUseEhrenamtLevel3:19"
     },
     {
       "from": "route",
       "to": "dismiss",
       "guard": "office == 0x1e",
       "doc": "The actor is master of guild office 0x1e.",
-      "src": "amt_HandleOfficeAction:22"
+      "src": "amt_ExecUseEhrenamtLevel3:22"
     },
     {
       "from": "route",
       "to": "discord",
       "guard": "office == 0x1f || office == 0x21",
       "doc": "The actor is master of guild office 0x1f or 0x21.",
-      "src": "amt_HandleOfficeAction:83"
+      "src": "amt_ExecUseEhrenamtLevel3:83"
     },
     {
       "from": "route",
       "to": "favour",
       "guard": "office == 0x20",
       "doc": "The actor is master of guild office 0x20.",
-      "src": "amt_HandleOfficeAction:84"
+      "src": "amt_ExecUseEhrenamtLevel3:84"
     },
     {
       "from": "route",
       "to": "refused",
       "doc": "The actor holds no guild master office, so he has no intrigue.",
-      "src": "amt_HandleOfficeAction:85"
+      "src": "amt_ExecUseEhrenamtLevel3:85"
     },
     {
       "from": "dismiss",
       "to": "refused",
       "guard": "target_kind != 1 || !target_valid",
       "doc": "The dismissal needs a living office holder other than the actor as target.",
-      "src": "amt_HandleOfficeAction:23"
+      "src": "amt_ExecUseEhrenamtLevel3:23"
     },
     {
       "from": "dismiss",
@@ -197,7 +197,7 @@
       ],
       "returns": "1",
       "doc": "A status 4 command removes the target from his office and closes the seat. A player target gets text 0x1684, other players 0x1682, the acting player 0x1680.",
-      "src": "amt_HandleOfficeAction:40"
+      "src": "amt_ExecUseEhrenamtLevel3:40"
     },
     {
       "from": "dismiss",
@@ -213,14 +213,14 @@
       ],
       "returns": "-1",
       "doc": "The target keeps his office. A player target gets text 0x1685, other players 0x1683, the acting player 0x1681.",
-      "src": "amt_HandleOfficeAction:62"
+      "src": "amt_ExecUseEhrenamtLevel3:62"
     },
     {
       "from": "favour",
       "to": "refused",
       "guard": "target_kind != 4 || !target_valid",
       "doc": "The intrigue needs an office group 1 to 6 as target.",
-      "src": "amt_HandleOfficeAction:87"
+      "src": "amt_ExecUseEhrenamtLevel3:87"
     },
     {
       "from": "favour",
@@ -231,7 +231,7 @@
         "effect = 2"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_GetEntitySkill",
         "cm_RequestCopyEntityData",
         "gm_ModifyHealth",
@@ -241,7 +241,7 @@
       ],
       "returns": "1",
       "doc": "The relation between the actor and every other holder of the group rises by ((random + 1) * skill 4 * 15 + 5) * 2.55. Players get text 0x167a, the acting player 0x1678.",
-      "src": "amt_HandleOfficeAction:95"
+      "src": "amt_ExecUseEhrenamtLevel3:95"
     },
     {
       "from": "favour",
@@ -257,14 +257,14 @@
       ],
       "returns": "-1",
       "doc": "Nothing changes in the group. Players get text 0x167b, the acting player 0x1679.",
-      "src": "amt_HandleOfficeAction:122"
+      "src": "amt_ExecUseEhrenamtLevel3:122"
     },
     {
       "from": "discord",
       "to": "refused",
       "guard": "target_kind != 4 || !target_valid",
       "doc": "The intrigue needs an office group 1 to 6 as target.",
-      "src": "amt_HandleOfficeAction:137"
+      "src": "amt_ExecUseEhrenamtLevel3:137"
     },
     {
       "from": "discord",
@@ -275,7 +275,7 @@
         "effect = 3"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_GetEntitySkill",
         "cm_RequestCopyEntityData",
         "gm_ModifyHealth",
@@ -285,7 +285,7 @@
       ],
       "returns": "1",
       "doc": "For every pair of holders in the group, leaving out the actor, the relation drops by the same formula in both directions. Holders who are players get text 0x1672, other players 0x1670, the acting player 0x166e.",
-      "src": "amt_HandleOfficeAction:145"
+      "src": "amt_ExecUseEhrenamtLevel3:145"
     },
     {
       "from": "discord",
@@ -294,7 +294,7 @@
         "ret = -1"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "he_PostEntityMessage",
@@ -302,11 +302,11 @@
       ],
       "returns": "-1",
       "doc": "The holders' relations stay as they were. Holders who are players get text 0x1673, other players 0x1671, the acting player 0x166f.",
-      "src": "amt_HandleOfficeAction:192"
+      "src": "amt_ExecUseEhrenamtLevel3:192"
     }
   ],
   "notes": [
-    "amt_HandleOfficeAction (GOLD 0x004e9ce0) is the Gold body of the same handler. d2_RunOfficeDismissalDialog, d2_RunOfficeFeudDialog and d2_RunOfficeDiscordDialog call the GoldTL or the Gold function through a macro.",
+    "amt_ExecUseEhrenamtLevel3 (GOLD 0x004e9ce0) is the Gold body of the same handler. d2_RunOfficeDismissalDialog, d2_RunOfficeFeudDialog and d2_RunOfficeDiscordDialog call the GoldTL or the Gold function through a macro.",
     "The council office selects the dialog (d2_RunHighOfficePrivilegeDialog:22-40): 0x1e opens dismissal, 0x1f and 0x21 discord, 0x20 favour. This machine's names dismissal, favour and discord describe the code effect.",
     "Every accepted attempt costs 8 action points and sets bit 0x10000000 at +0x1c8 before the outcome is reported.",
     "The group name in the texts is text id 0x1663 + group number.",

@@ -14,10 +14,10 @@ typedef struct SCENE_PROGRESS_CONTEXT {
 } SCENE_PROGRESS_CONTEXT;
 
 #ifdef REBREW_GOLD
-void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress);
+void ts_ValidateAll(int selector, SCENE_PROGRESS progress);
 char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
 #else
-void d3_ReloadAllTextures(SCENE_PROGRESS progress);
+void ts_ValidateAll(SCENE_PROGRESS progress);
 void d3_ConfigureSceneRenderQuality(
 	unsigned char floor_mipmapping,
 	int unused,
@@ -30,12 +30,12 @@ char d3_ReloadObjectResourcesCallback(char* object, SCENE_PROGRESS_CONTEXT* cont
 char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
 #endif
 
-void d2_UpdateSceneLoadProgress(int mode, int done, int total);
+void main_HandleLoadingProgress(int mode, int done, int total);
 int d3_LoadSceneAndTerrain(void* stream);
 int ecmd_LoadScene(char** filename);
 
 #ifndef REBREW_SERVER
-char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent);
+char init_SelectUpgradeSet(char* obj, unsigned char* ent);
 #endif
 
 #ifndef REBREW_SERVER
@@ -43,7 +43,7 @@ char d3_ClassifySceneRenderNode(char* node, char* cam);
 #endif
 
 #ifndef REBREW_SERVER
-char d3_CollectEscapePointsCallback(char* name, char** arr);
+char cmb_GetNearestEscapeHelper(char* name, char** arr);
 #endif
 
 #ifndef REBREW_SERVER
@@ -51,7 +51,7 @@ char d3_CollectObjectCallback(int v, int* list);
 #endif
 
 #ifndef REBREW_SERVER
-void d3_DetachEntitySceneSubtree(int sceneSlotId);
+void init_ObjectDestroyCallback(int sceneSlotId);
 #endif
 
 #ifndef REBREW_SERVER
@@ -68,7 +68,7 @@ int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* terrain, char flag);
 #endif
 
 #ifndef REBREW_SERVER
-void d3_PackTextureFlags(unsigned char* a, unsigned char* o1, unsigned char* o2);
+void ts_CreateLoadValues(unsigned char* a, unsigned char* o1, unsigned char* o2);
 #endif
 
 #ifndef REBREW_SERVER
@@ -119,6 +119,6 @@ int d3_FreeRenderVertexBuffers(void);
 char d3t_CheckName(int scene_object, int search_name);
 int d3fl_ReplaceTexture(char* floor, int name, int idx);
 void d3_SetHighlightMode(unsigned char a);
-void d3_SetTextureRootPath(int path);
-char d3_SpawnCombatFlagObjects(char* dummy);
+void ts_InitDir(int path);
+char cmb_CreateEscapeFlagsHelper(char* dummy);
 #endif

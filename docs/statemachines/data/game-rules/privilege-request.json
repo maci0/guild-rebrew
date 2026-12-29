@@ -8,61 +8,61 @@
   "summary": "Shared flow of a Privileg handler. The request mode selects a query or an execution, on the entity's own office or through the office of a person it is blackmailing. The handler returns 1 (not available), 2 (available), 9 (blocked, because the entity itself is being blackmailed) or 10 (available by proxy, the blackmailed person).",
   "sources": [
     {
-      "function": "gm_HandleAbbittePrivilege",
+      "function": "prvc_AbbitteLeisten",
       "module": "GOLDTL",
       "va": "0x004f98e0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleAbsetzenPrivilege",
+      "function": "prvc_AbsetzungBeantragen",
       "module": "GOLDTL",
       "va": "0x004f8020",
       "basis": "source"
     },
     {
-      "function": "gm_HandleBaumeisterPrivilege",
+      "function": "prvc_StaedischesBauen1",
       "module": "GOLDTL",
       "va": "0x004f9050",
       "basis": "source"
     },
     {
-      "function": "gm_HandleBecircenPrivilege",
+      "function": "prvc_Becircen",
       "module": "GOLDTL",
       "va": "0x004f8aa0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleBuergermeisterPrivilege",
+      "function": "prvc_StaedischesBauen2",
       "module": "GOLDTL",
       "va": "0x004f9120",
       "basis": "source"
     },
     {
-      "function": "gm_HandleChooseProfessionCommand",
+      "function": "prvc_BerufWechseln",
       "module": "GOLDTL",
       "va": "0x004f73e0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleDrainTargetApPrivilege",
+      "function": "prvc_Verhoeren",
       "module": "GOLDTL",
       "va": "0x004f94e0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleDuelChallengeCommand",
+      "function": "prvc_Beleidigung",
       "module": "GOLDTL",
       "va": "0x004f7740",
       "basis": "source"
     },
     {
-      "function": "gm_HandleFriedenStiftenPrivilege",
+      "function": "prvc_FriedenStiften",
       "module": "GOLDTL",
       "va": "0x004f97f0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleGegenspionagePrivilege",
+      "function": "prvc_Gegenspionage",
       "module": "GOLDTL",
       "va": "0x004f8bb0",
       "basis": "source"
@@ -74,43 +74,43 @@
       "basis": "source"
     },
     {
-      "function": "gm_HandleImperialRankPrivilege",
+      "function": "prvc_BilligesHandwerkskunstTraining",
       "module": "GOLDTL",
       "va": "0x004f88d0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleIntimidationPrivilege",
+      "function": "prvc_FurchtEinfloessen",
       "module": "GOLDTL",
       "va": "0x004f76d0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleKerkermeisterPrivilege",
+      "function": "prvc_FolterVortaeuschen",
       "module": "GOLDTL",
       "va": "0x004f8cc0",
       "basis": "source"
     },
     {
-      "function": "gm_HandleKerkermeisterSecondaryPrivilege",
+      "function": "prvc_VorzeitigeEntlassung",
       "module": "GOLDTL",
       "va": "0x004f8d90",
       "basis": "source"
     },
     {
-      "function": "gm_HandleLoanCapRank6Privilege",
+      "function": "prvc_KreditwuerdigkeitPlus100",
       "module": "GOLDTL",
       "va": "0x004f7cd0",
       "basis": "source"
     },
     {
-      "function": "gm_DispatchBekehrenAction",
+      "function": "prvc_Bekehren",
       "module": "GOLDTL",
       "va": "0x004f96f0",
       "basis": "source"
     },
     {
-      "function": "gm_DispatchCourtTrialAction",
+      "function": "prvc_InquisitorBestellen",
       "module": "GOLDTL",
       "va": "0x004f99d0",
       "basis": "source"
@@ -122,7 +122,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_HandleCourtshipCommand",
+      "function": "prvc_Werbung",
       "module": "GOLDTL",
       "va": "0x004f7210",
       "basis": "native"
@@ -212,7 +212,7 @@
     {
       "id": "request",
       "label": "handler(entity, request)",
-      "doc": "One call through gm_CheckPrivilege."
+      "doc": "One call through prv_EvalPriv."
     }
   ],
   "initial": "idle",
@@ -275,7 +275,7 @@
         "executed = 0"
       ],
       "doc": "A new query or use request arrives for this privilege.",
-      "src": "gm_HandleAbbittePrivilege:5"
+      "src": "prvc_AbbitteLeisten:5"
     },
     {
       "from": "decide",
@@ -285,14 +285,14 @@
         "tooltip = is_local"
       ],
       "doc": "Query or use in the person's own right. The local player gets the menu tooltip text before any check.",
-      "src": "gm_HandleAbbittePrivilege:6"
+      "src": "prvc_AbbitteLeisten:6"
     },
     {
       "from": "decide",
       "to": "proxy",
       "guard": "mode == 4 || mode == 2",
       "doc": "Query or use through the office of the blackmailed person.",
-      "src": "gm_HandleAbbittePrivilege:21"
+      "src": "prvc_AbbitteLeisten:21"
     },
     {
       "from": "decide",
@@ -301,7 +301,7 @@
         "ret = 1"
       ],
       "doc": "An unknown mode is answered as not available.",
-      "src": "gm_HandleAbbittePrivilege:37"
+      "src": "prvc_AbbitteLeisten:37"
     },
     {
       "from": "own",
@@ -311,7 +311,7 @@
         "ret = 1"
       ],
       "doc": "The person does not hold the office this privilege belongs to.",
-      "src": "gm_HandleAbbittePrivilege:10"
+      "src": "prvc_AbbitteLeisten:10"
     },
     {
       "from": "own",
@@ -321,7 +321,7 @@
         "ret = 9"
       ],
       "doc": "The person holds the office but is being blackmailed (mask 0x200), so the privilege is reported as blocked (9).",
-      "src": "gm_HandleAbbittePrivilege:13"
+      "src": "prvc_AbbitteLeisten:13"
     },
     {
       "from": "own",
@@ -335,7 +335,7 @@
         "gm_HandleAbbitte"
       ],
       "doc": "The person uses the privilege: its action runs now (here Abbitte, \"Beg forgiveness\") and the handler returns 2. The action's own result (gm_HandleAbbitte returns 1, 0 on cancel or 0x60 on a rejected AI request) is discarded, so 2 is returned even when nothing was done.",
-      "src": "gm_HandleAbbittePrivilege:16"
+      "src": "prvc_AbbitteLeisten:16"
     },
     {
       "from": "own",
@@ -344,7 +344,7 @@
         "ret = 2"
       ],
       "doc": "Query only: the privilege is available and the menu can offer it.",
-      "src": "gm_HandleAbbittePrivilege:19"
+      "src": "prvc_AbbitteLeisten:19"
     },
     {
       "from": "proxy",
@@ -354,7 +354,7 @@
         "ret = 1"
       ],
       "doc": "The person is blackmailing nobody, or no victim was passed along.",
-      "src": "gm_HandleAbbittePrivilege:22"
+      "src": "prvc_AbbitteLeisten:22"
     },
     {
       "from": "proxy",
@@ -364,7 +364,7 @@
         "ret = 1"
       ],
       "doc": "The blackmailed person does not hold the required office.",
-      "src": "gm_HandleAbbittePrivilege:25"
+      "src": "prvc_AbbitteLeisten:25"
     },
     {
       "from": "proxy",
@@ -378,7 +378,7 @@
         "gm_HandleAbbitte"
       ],
       "doc": "The person uses its victim's privilege: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded.",
-      "src": "gm_HandleAbbittePrivilege:28"
+      "src": "prvc_AbbitteLeisten:28"
     },
     {
       "from": "proxy",
@@ -388,22 +388,22 @@
         "ret = 10"
       ],
       "doc": "Query only: the menu can offer the privilege as one available through the blackmailed person, with its tooltip.",
-      "src": "gm_HandleAbbittePrivilege:32"
+      "src": "prvc_AbbitteLeisten:32"
     }
   ],
   "notes": [
-    "Line references use gm_HandleAbbittePrivilege (table slot 43, office 0x18 Grand Inquisitor, tooltip 0x1de9 \"Beg forgiveness\", action gm_HandleAbbitte). The handlers below share this flow with other tests, texts and actions.",
-    "Slot 28 gm_HandleBecircenPrivilege: office 0x16 Privy Councillor, 0x19 Court Councillor or 0x12 Deacon, tooltip 0x1dad \"Bewitch\", action gm_HandleBecircen.",
-    "Slot 29 gm_HandleGegenspionagePrivilege: office 0x13 Prefect, 0x14 Inquisitor, 0x18 Grand Inquisitor or 0x1a Archbishop, tooltip 0x1db6 \"Counter-espionage\", action gm_HandleGegenspionage.",
-    "Slot 39 gm_HandleDrainTargetApPrivilege: office 0x17 Colonel, 0x13 Prefect, 0x14 Inquisitor or 0x0d Judge, tooltip 0x1dd6 \"Interrogate someone\" (key _PA_UNIQUE_VERHOER), action gm_HandleDrainTargetAP.",
-    "Slot 41 gm_DispatchBekehrenAction: office 0x15 Bishop or 0x1a Archbishop, tooltip 0x1de0 \"Convert the people\", action gm_HandleBekehren.",
-    "Slot 42 gm_HandleFriedenStiftenPrivilege: office 0x1b Sovereign, tooltip 0x1de3 \"Make peace between 2 people\", action gm_HandleFriedenStiften.",
-    "Slot 44 gm_DispatchCourtTrialAction: office 0x12 Deacon or 0x16 Privy Councillor, tooltip 0x1dec \"Summon the inquisition\", action d2_RunBeweiseSichtenAltDialog.",
-    "Slot 18 gm_HandleAbsetzenPrivilege: any office (+0x166 != 0), tooltip 0x1d98 \"Demand a removal\", action d2_ShowAbsetzenDialog. Mask 0x200000 of +0x1c8 on the entity or proxy returns 1. The action result is ORed into the code (r | 2, r | 10). The office test comes before the tooltip.",
+    "Line references use prvc_AbbitteLeisten (table slot 43, office 0x18 Grand Inquisitor, tooltip 0x1de9 \"Beg forgiveness\", action gm_HandleAbbitte). The handlers below share this flow with other tests, texts and actions.",
+    "Slot 28 prvc_Becircen: office 0x16 Privy Councillor, 0x19 Court Councillor or 0x12 Deacon, tooltip 0x1dad \"Bewitch\", action gm_HandleBecircen.",
+    "Slot 29 prvc_Gegenspionage: office 0x13 Prefect, 0x14 Inquisitor, 0x18 Grand Inquisitor or 0x1a Archbishop, tooltip 0x1db6 \"Counter-espionage\", action gm_HandleGegenspionage.",
+    "Slot 39 prvc_Verhoeren: office 0x17 Colonel, 0x13 Prefect, 0x14 Inquisitor or 0x0d Judge, tooltip 0x1dd6 \"Interrogate someone\" (key _PA_UNIQUE_VERHOER), action gm_HandleDrainTargetAP.",
+    "Slot 41 prvc_Bekehren: office 0x15 Bishop or 0x1a Archbishop, tooltip 0x1de0 \"Convert the people\", action gm_HandleBekehren.",
+    "Slot 42 prvc_FriedenStiften: office 0x1b Sovereign, tooltip 0x1de3 \"Make peace between 2 people\", action gm_HandleFriedenStiften.",
+    "Slot 44 prvc_InquisitorBestellen: office 0x12 Deacon or 0x16 Privy Councillor, tooltip 0x1dec \"Summon the inquisition\", action d2_RunBeweiseSichtenAltDialog.",
+    "Slot 18 prvc_AbsetzungBeantragen: any office (+0x166 != 0), tooltip 0x1d98 \"Demand a removal\", action d2_ShowAbsetzenDialog. Mask 0x200000 of +0x1c8 on the entity or proxy returns 1. The action result is ORed into the code (r | 2, r | 10). The office test comes before the tooltip.",
     "Slot 50 gm_DispatchVerhoerAction: needs mask 0x800 of +0x1cc and not mask 0x40000, tooltip 0x1e0d \"Supreme office management\" (key _PA_AMTSRAUSWURF, removal from office), action gm_HandleVerhoer. The action result is ORed into the code (res | 2, res | 0xa).",
-    "Own office only (modes 1 and 3, no used or proxy checks, every other mode returns 1): slot 34 gm_HandleBaumeisterPrivilege (office 0x0a Building Master), slot 35 gm_HandleBuergermeisterPrivilege (office 0x0f Mayor), slot 30 and 31 Kerkermeister (office 0x11 Dungeon Master), slot 26 gm_HandleImperialRankPrivilege (+0x169 in 0x1e..0x21, the masters of the Perfumers', Smiths', Stone Masons' and Joiners' guilds), slot 15 gm_HandleLoanCapRank6Privilege (title byte +0x0d >= 6), slot 54 gm_HandleHighRolePrivilege (mask 0x200 of +0x1cc). In mode 3 they show d2_ShowPrivilegMessage to the local player and return 2.",
-    "Slot 7 gm_HandleIntimidationPrivilege (title +0x0d >= 3) runs gm_RunIntimidationAction in mode 3. Slot 8 gm_HandleDuelChallengeCommand (title >= 3 and mask 0x400 of +0x1c8 clear) runs gm_RunDuelChallengeAction. Slot 6 gm_HandleChooseProfessionCommand (kind 6 or 5) returns d2_RunProfessionSelectDialog() | 2 in mode 3 for the local player.",
-    "Slot 0 gm_HandleCourtshipCommand was SIZE_MISMATCH at the time in C and was read from GoldTL 0x004f7210: modes 1 and 3 only. If spouse id +0x5c is set, the spouse record must exist and either have byte +8 equal to 0 or kind 0x0f, otherwise 1. Mode 3 returns d2_RunCourtshipDialog() | 2. Mode 1 writes tooltip 0x1ce2 with the courted person if an action of type 0x41 belongs to the local player, else tooltip 0x1ce1 \"Court a spouse\" (0x1ce2 reads \"You are wooing\" and the name), and returns 2.",
-    "The office numbers are values of the Amt byte +0x166 (second office class +0x169). Their names are read at run time through amt_OfficeNames, a view into the loaded text table at txt_TextEntries byte offset 0x94c, so office n is text 0x253 + n; the names above were read from the game's text data (key _AEMTER_MAENNLICH). The handler names gm_HandleDrainTargetApPrivilege (slot 39) and gm_DispatchVerhoerAction (slot 50) do not match their tooltips: slot 39 is the interrogation (Verhoer) and slot 50 the removal from office."
+    "Own office only (modes 1 and 3, no used or proxy checks, every other mode returns 1): slot 34 prvc_StaedischesBauen1 (office 0x0a Building Master), slot 35 prvc_StaedischesBauen2 (office 0x0f Mayor), slot 30 and 31 Kerkermeister (office 0x11 Dungeon Master), slot 26 prvc_BilligesHandwerkskunstTraining (+0x169 in 0x1e..0x21, the masters of the Perfumers', Smiths', Stone Masons' and Joiners' guilds), slot 15 prvc_KreditwuerdigkeitPlus100 (title byte +0x0d >= 6), slot 54 gm_HandleHighRolePrivilege (mask 0x200 of +0x1cc). In mode 3 they show prv_Panel to the local player and return 2.",
+    "Slot 7 prvc_FurchtEinfloessen (title +0x0d >= 3) runs gm_RunIntimidationAction in mode 3. Slot 8 prvc_Beleidigung (title >= 3 and mask 0x400 of +0x1c8 clear) runs gm_RunDuelChallengeAction. Slot 6 prvc_BerufWechseln (kind 6 or 5) returns d2_RunProfessionSelectDialog() | 2 in mode 3 for the local player.",
+    "Slot 0 prvc_Werbung was SIZE_MISMATCH at the time in C and was read from GoldTL 0x004f7210: modes 1 and 3 only. If spouse id +0x5c is set, the spouse record must exist and either have byte +8 equal to 0 or kind 0x0f, otherwise 1. Mode 3 returns ob_Werbung() | 2. Mode 1 writes tooltip 0x1ce2 with the courted person if an action of type 0x41 belongs to the local player, else tooltip 0x1ce1 \"Court a spouse\" (0x1ce2 reads \"You are wooing\" and the name), and returns 2.",
+    "The office numbers are values of the Amt byte +0x166 (second office class +0x169). Their names are read at run time through amt_OfficeNames, a view into the loaded text table at txt_TextEntries byte offset 0x94c, so office n is text 0x253 + n; the names above were read from the game's text data (key _AEMTER_MAENNLICH). The handler names prvc_Verhoeren (slot 39) and gm_DispatchVerhoerAction (slot 50) do not match their tooltips: slot 39 is the interrogation (Verhoer) and slot 50 the removal from office."
   ]
 }

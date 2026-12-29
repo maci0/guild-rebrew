@@ -55,23 +55,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Request type 2, code 2? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartObjektKaufen:1` |
-| 1 | Rejected (returns 0) | start |  | Request type 2, code 2? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartObjektKaufen:1` |
-| 2 | Selected (returns 0xc) | start |  | Request type 2, code 2? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartObjektKaufen:1` |
-| 3 | Request type 2, code 2? | automatic | `k != 2 \|\| req_type != 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartObjektKaufen:7` |
-| 4 | Request type 2, code 2? | automatic |  | City holder? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartObjektKaufen:7` |
-| 5 | City holder? | automatic | `!holder_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_FindCityItemHolder` | `ai_StartObjektKaufen:9` |
-| 6 | City holder? | automatic |  | In stock? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartObjektKaufen:9` |
-| 7 | In stock? | automatic | `!in_stock` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_GetMsgField` | `ai_StartObjektKaufen:11` |
-| 8 | In stock? | automatic |  | Budget covers price? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartObjektKaufen:11` |
-| 9 | Budget covers price? | automatic | `budget < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `ai_StartObjektKaufen:16` |
-| 10 | Budget covers price? | automatic |  | Selected (returns 0xc) | The character will buy the object from the trader in town who stocks it. out = {type 1, holder entity id, 1}. | `ret = 0xc` |  | `ai_StartObjektKaufen:17` |
+| 0 | Not evaluated | start |  | Request type 2, code 2? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblObjektKaufenMarkt:1` |
+| 1 | Rejected (returns 0) | start |  | Request type 2, code 2? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblObjektKaufenMarkt:1` |
+| 2 | Selected (returns 0xc) | start |  | Request type 2, code 2? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblObjektKaufenMarkt:1` |
+| 3 | Request type 2, code 2? | automatic | `k != 2 \|\| req_type != 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblObjektKaufenMarkt:7` |
+| 4 | Request type 2, code 2? | automatic |  | City holder? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblObjektKaufenMarkt:7` |
+| 5 | City holder? | automatic | `!holder_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_FindCityItemHolder` | `am_PssblObjektKaufenMarkt:9` |
+| 6 | City holder? | automatic |  | In stock? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblObjektKaufenMarkt:9` |
+| 7 | In stock? | automatic | `!in_stock` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_GetMsgField` | `am_PssblObjektKaufenMarkt:11` |
+| 8 | In stock? | automatic |  | Budget covers price? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblObjektKaufenMarkt:11` |
+| 9 | Budget covers price? | automatic | `budget < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `am_PssblObjektKaufenMarkt:16` |
+| 10 | Budget covers price? | automatic |  | Selected (returns 0xc) | The character will buy the object from the trader in town who stocks it. out = {type 1, holder entity id, 1}. | `ret = 0xc` |  | `am_PssblObjektKaufenMarkt:17` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartObjektKaufen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblObjektKaufenMarkt() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -83,10 +83,10 @@ stateDiagram-v2
 | `in_stock` | input | bool | 1 |  | The holder has the object and gm_GetMsgField(holder, slot) >= 1. |
 | `budget` | input | int | 5000 |  | Treasury, multiplied by the request fraction f when 0 < f < 1. |
 | `price` | input | int | 1000 |  | gm_GetSeasonPrice(object id, active town). |
-| `ret` | output | int | 0 |  | Return value of ai_StartObjektKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblObjektKaufenMarkt. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartObjektKaufen` | C source | EXACT | GOLDTL `0x0049c1c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblObjektKaufenMarkt` | C source | EXACT | GOLDTL `0x0049c1c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

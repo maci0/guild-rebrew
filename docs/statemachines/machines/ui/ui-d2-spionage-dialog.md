@@ -46,14 +46,14 @@ stateDiagram-v2
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
 | Running action check |  | choice | The game checks the player's spy missions that are already running. |  |
 | Dialog loop |  | normal | The player chooses one of three spying intensities and sees the price, which grows with the wealth of both persons. Form locations\wohnsitz\spy, frame mask 0x677c7. Each frame recomputes the price (int)((wealth(self) * 0.005 + wealth(target) * 0.005) truncated, times the factor) and shows text 0x42b8. |  |
-| Closed |  | final | The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and d3_EndCameraAndUiMode, returns ret. |  |
+| Closed |  | final | The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and sv_ZoomOut, returns ret. |  |
 | Rejected |  | final | No spy dialog was shown because of the running missions. Returns 0 without loading the form. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Running action check | The request starts and the running spy missions are searched. | `cancelled_old = 0`<br>`sent_level = -1`<br>`ret = 0`<br>`close_requested = 0` | `he_StartHandlungSearch` | `0x005bf5a3` |
+| 0 | Not running | enter |  | Running action check | The request starts and the running spy missions are searched. | `cancelled_old = 0`<br>`sent_level = -1`<br>`ret = 0`<br>`close_requested = 0` | `he_ff_Handlung` | `0x005bf5a3` |
 | 1 | Running action check | automatic | `same_target_running` | Rejected | This person is already being spied on. The player is asked whether to end that mission, and on yes it is ended. Question text 0x42c1 with flags 0x101. On yes the action's time field is set to gm_GameTime and its pending command id is the cm_SendSetHE(-1, action) result (0x005bf66d). | `cancelled_old = cancel_yes` | `io_sprintf` `sv_MessageBox` `cm_SendSetHE` | `0x005bf5c5` |
 | 2 | Running action check | automatic | `running_count >= 5` | Rejected | The player already runs five spy missions, the maximum. Text 0x42c0 says so with the limit 5, flags 0x104. |  | `io_sprintf` `sv_MessageBox` | `0x005bf5d5` |
 | 3 | Running action check | automatic |  | Dialog loop | The spy dialog opens with the intensity gauge and two buttons. |  | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `d2_ShowTxt` `d2_AddWindowValueGauge` `d2_SetValueGaugeStepLabels` `d2_CreateButtonRow` | `0x005bf691` |
@@ -62,7 +62,7 @@ stateDiagram-v2
 | 6 | Dialog loop | confirm | `target_valid && !can_pay` | Dialog loop | The player cannot afford the price. sv_CompareSpielerWaehrung shows text 0x75 ("You do not have sufficient %w!") with the currency item and returns 0; nothing is sent and the dialog stays open. |  | `sv_CompareSpielerWaehrung` `sv_MessageBox` | `0x005bf8bc` |
 | 7 | Dialog loop | confirm | `!target_valid` | Dialog loop | The target person no longer exists, so the dialog is closed instead. | `close_requested = 1` |  | `0x005bf7bf` |
 | 8 | Dialog loop | cancel |  | Dialog loop | The player aborts without hiring a spy. | `close_requested = 1` |  | `0x005bf991` |
-| 9 | Dialog loop | frame | `close_requested \|\| !target_valid` | Closed | The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005bf9ba` |
+| 9 | Dialog loop | frame | `close_requested \|\| !target_valid` | Closed | The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next MASTER call returns 0. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005bf9ba` |
 | 10 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `0x005bf9a9` |
 
 ## Events
@@ -73,14 +73,14 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
 | `confirm` | Button sel[0] pressed | The player presses the first button of the row to order the spying. |
 | `cancel` | Button sel[1] pressed | The player presses the second button of the row to abort. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
+| `frame` | MASTER returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `same_target_running` | input | bool | 0 |  | One of the player's type 0x18 actions has field +0xc4 equal to the target id at rec+4. |
-| `running_count` | input | int | 0 | 0..8 | Number of the player's type 0x18 actions found by he_StartHandlungSearch(2, 2, slot, 0, 0x18) and he_fn_Handlung. |
+| `running_count` | input | int | 0 | 0..8 | Number of the player's type 0x18 actions found by he_ff_Handlung(2, 2, slot, 0, 0x18) and he_fn_Handlung. |
 | `cancel_yes` | input | bool | 0 |  | sv_MessageBox(text 0x42c1, 0x101) returned nonzero. |
 | `target_valid` | input | bool | 1 |  | The word at rec is not 0xffff. |
 | `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(local slot, price, town) is nonzero. |

@@ -2,7 +2,7 @@
 
 Generated from [`data/loadsave/ls-send-game.json`](../../data/loadsave/ls-send-game.json). Do not edit.
 
-[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [ls_StartNetworkGame: client start of a new network game](ls-start-network-game.md)
+[Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md) / [init_NetworkGame: client start of a new network game](ls-start-network-game.md)
 
 The host client reads a savegame file into memory, announces its size rounded up to the next multiple of 128 and queues it in 128 byte chunks for the server, pumping the command queue between chunks. It returns when the client packet queue is empty.
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ls_SendGame(path) | Called by ls_StartNetworkGame and ls_LoadNetworkGame on the host. |
+| `call` | ls_SendGame(path) | Called by init_NetworkGame and init_LoadNetworkGame on the host. |
 | `pass` | Loop pass | One pass of the chunk loop or the drain loop. |
 
 ## Variables

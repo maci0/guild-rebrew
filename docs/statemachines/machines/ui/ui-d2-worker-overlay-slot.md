@@ -50,8 +50,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | d2_InitWorkerOverlaySlots(window, building) | The Personalbuch opens (d2_RunPersonalbuchDialog, d2_ShowPersonalbuch): all overlay and label ids are set to -1, up to three of the building's carts are collected and each gets its row, label and, when elsewhere, its overlay. |
-| `refresh` | d2_UpdateWorkerOverlaySlots(book_window, current_building) | Called each frame by d2_RunPersonalbuchDialog and d2_ShowPersonalbuch. |
+| `init` | d2_InitWorkerOverlaySlots(window, building) | The Personalbuch opens (d2_RunPersonalbuchDialog, ob_Personalbuch): all overlay and label ids are set to -1, up to three of the building's carts are collected and each gets its row, label and, when elsewhere, its overlay. |
+| `refresh` | d2_UpdateWorkerOverlaySlots(book_window, current_building) | Called each frame by d2_RunPersonalbuchDialog and ob_Personalbuch. |
 | `click` | Click on the overlay | d2_DialogButtonAction == 5 and d2_CurrentElementId is the overlay element. |
 
 ## Variables

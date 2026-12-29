@@ -74,7 +74,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetEquippedCombatGear reports a held tool object."
+      "doc": "cmb_GetPlayerWeapon reports a held tool object."
     },
     {
       "name": "ret",
@@ -139,7 +139,7 @@
     {
       "id": "attached",
       "label": "Worker attached, status 1",
-      "doc": "The character now works for the building. Role, occupation and state byte come from the packet; the workplace pointer +0x16c is set, the residence (if any) passed to sim_PriorityUpdate, field +0x174 cleared, flag mask 0x2000 cleared in +0x1c8, the AI state reset, and 16 bytes from building +0x99 copied to +0x1b4. With a worker kind set, the dword at +0x1b8 is then overwritten with building +0x39 (ai_spending_budget)."
+      "doc": "The character now works for the building. Role, occupation and state byte come from the packet; the workplace pointer +0x16c is set, the residence (if any) passed to sim_SetResidence, field +0x174 cleared, flag mask 0x2000 cleared in +0x1c8, the AI state reset, and 16 bytes from building +0x99 copied to +0x1b4. With a worker kind set, the dword at +0x1b8 is then overwritten with building +0x39 (ai_spending_budget)."
     },
     {
       "id": "failed-create",
@@ -221,7 +221,7 @@
       "guard": "tool_role && !has_tool",
       "calls": [
         "gm_AllocObjekt",
-        "ch_UpdateHeldObjectAttachment"
+        "cmb_SetPlayerEquipment"
       ],
       "src": "cm_ClientExEmployWorker:95",
       "doc": "The role is one of the six that carry a tool."
@@ -232,7 +232,7 @@
       "guard": "!tool_role && has_tool",
       "calls": [
         "gm_SubObjekt",
-        "ch_UpdateHeldObjectAttachment"
+        "cmb_SetPlayerEquipment"
       ],
       "src": "cm_ClientExEmployWorker:102",
       "doc": "The job needs no tool, so the tool from the earlier job is taken from the worker."
@@ -253,8 +253,8 @@
       "src": "cm_ClientExEmployWorker:106",
       "doc": "The worker is bound to the workplace.",
       "calls": [
-        "sim_PriorityUpdate",
-        "ahm_ResetEntityState"
+        "sim_SetResidence",
+        "ai_InitMeister"
       ]
     },
     {
@@ -267,8 +267,8 @@
       "src": "cm_ClientExEmployWorker:106",
       "doc": "The worker is bound to the workplace.",
       "calls": [
-        "sim_PriorityUpdate",
-        "ahm_ResetEntityState"
+        "sim_SetResidence",
+        "ai_InitMeister"
       ]
     },
     {
@@ -281,8 +281,8 @@
       "src": "cm_ClientExEmployWorker:106",
       "doc": "The worker is bound to the workplace.",
       "calls": [
-        "sim_PriorityUpdate",
-        "ahm_ResetEntityState"
+        "sim_SetResidence",
+        "ai_InitMeister"
       ]
     },
     {

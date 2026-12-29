@@ -27,14 +27,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "plt_FindPlantInfo(cmd+0x1a) found the plant type."
+      "doc": "plt_GetInfo(cmd+0x1a) found the plant type."
     },
     {
       "name": "zone_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "plt_CheckZoneAvailability returned nonzero for the cell and footprint."
+      "doc": "plt_PlantEntryValid returned nonzero for the cell and footprint."
     },
     {
       "name": "mode",
@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "plt_FindRecord found a used slot at the cell."
+      "doc": "plt_FindPlantEntry found a used slot at the cell."
     },
     {
       "name": "rec_owner",
@@ -71,7 +71,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "plt_SetPlantMapSlot found or created a plant entry for the map cell."
+      "doc": "plt_SetPlantMap found or created a plant entry for the map cell."
     },
     {
       "name": "status",
@@ -111,7 +111,7 @@
     {
       "id": "create",
       "label": "Set slot",
-      "doc": "The plant is written into the map cell named by the command. A known plant type without a claim gets here only when plt_CheckZoneAvailability found the cell and its footprint unused, so planting never replaces a used cell; an unknown type (id 0, clearing) or a claim skips that check.",
+      "doc": "The plant is written into the map cell named by the command. A known plant type without a claim gets here only when plt_PlantEntryValid found the cell and its footprint unused, so planting never replaces a used cell; an unknown type (id 0, clearing) or a claim skips that check.",
       "kind": "choice"
     },
     {
@@ -197,7 +197,7 @@
         "status = 1"
       ],
       "calls": [
-        "plt_SetPlantMapSlot"
+        "plt_SetPlantMap"
       ],
       "doc": "The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner.",
       "src": "plt_ExecutePlantSlotCommand:88"

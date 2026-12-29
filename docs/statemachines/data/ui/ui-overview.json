@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_OpenContactEinkaufPanel",
+      "function": "lc_HandleEinkauf",
       "module": "GOLDTL",
       "va": "0x00597ec0",
       "status": "RELOC",
@@ -75,7 +75,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateAnimations",
+      "function": "shp_Timer",
       "module": "GOLDTL",
       "va": "0x0047a090",
       "basis": "source"

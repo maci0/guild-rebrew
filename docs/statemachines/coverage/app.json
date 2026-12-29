@@ -41,12 +41,12 @@
     "reason": "Body is a single return of the constant 0; it reads and writes no state."
   },
   {
-    "functions": ["am_StartDummyRechtschaffenheit"],
+    "functions": ["am_PssblDummyRechtschaffenheit"],
     "verdict": "lookup",
     "reason": "Maps its arguments to a result code (6 when the first and third argument are 0, else 0) and stores nothing."
   },
   {
-    "functions": ["am_StartDummySicherheit"],
+    "functions": ["am_PssblDummySicherheit"],
     "verdict": "lookup",
     "reason": "Maps its arguments to a result code (7 when actor kind and busy are 0, else 0) and stores nothing."
   },
@@ -152,7 +152,7 @@
     "reason": "Requests unwinding to the round loop."
   },
   {
-    "functions": ["main_HandleHotkeyAction"],
+    "functions": ["htk_HandleSpecial"],
     "verdict": "machine",
     "machine": "app-game-speed-hotkeys",
     "reason": "Game speed level changes from the numpad keys."
@@ -175,13 +175,13 @@
     "reason": "Empty function body."
   },
   {
-    "functions": ["main_OpenEngine"],
+    "functions": ["main_OpenGameEngine"],
     "verdict": "machine",
     "machine": "app-engine-open",
     "reason": "Ordered engine start-up phases."
   },
   {
-    "functions": ["main_ProcessGameHotkeys"],
+    "functions": ["htk_Handle"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
     "reason": "Forwards the frame's key to the hotkey dispatch."
@@ -193,13 +193,13 @@
     "reason": "Fast-forward dialog loop."
   },
   {
-    "functions": ["main_RunFrameLoop"],
+    "functions": ["MASTER"],
     "verdict": "machine",
     "machine": "app-frame-loop",
     "reason": "Phases of one frame; sub-machines hang off its states. Also the primary source of ui-dialog-loop, the run loop every modal dialog shares."
   },
   {
-    "functions": ["main_RunGameLoop"],
+    "functions": ["main_PlayGame"],
     "verdict": "machine",
     "machine": "app-game-session",
     "reason": "Session lifecycle read from the GoldTL bytes; the round loop is app-round-loop."
@@ -217,7 +217,7 @@
     "reason": "Round start step of the round loop."
   },
   {
-    "functions": ["main_WindowProc"],
+    "functions": ["WindowProc"],
     "verdict": "machine",
     "machine": "app-window-messages",
     "reason": "Window message dispatch; focus handling is app-window-activation."
@@ -235,7 +235,7 @@
     "reason": "Selection box, move and gate orders, recount."
   },
   {
-    "functions": ["sv_UpdateSceneHover"],
+    "functions": ["sv_HandleCursorAnis"],
     "verdict": "machine",
     "machine": "app-sv-scene-hover",
     "reason": "Hover target kind and cursor shape."

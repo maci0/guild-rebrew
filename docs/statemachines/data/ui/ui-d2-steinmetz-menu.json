@@ -34,7 +34,7 @@
   "events": [
     {
       "id": "exit",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends (the player leaves the room or a close was requested)."
     },
     {
@@ -77,23 +77,23 @@
     },
     {
       "id": "in-prod",
-      "label": "In d2_RunProduktionDialog",
-      "doc": "The player is inside the screen opened by d2_RunProduktionDialog. The room HUD is suspended until that screen ends."
+      "label": "In lc_HandleProduktion",
+      "doc": "The player is inside the screen opened by lc_HandleProduktion. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-transport",
-      "label": "In d2_OpenTransportPanel",
-      "doc": "The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends."
+      "label": "In ob_TransportNormal",
+      "doc": "The player is inside the screen opened by ob_TransportNormal. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-personal",
-      "label": "In d2_ShowPersonalbuch",
-      "doc": "The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends."
+      "label": "In ob_Personalbuch",
+      "doc": "The player is inside the screen opened by ob_Personalbuch. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-lager",
-      "label": "In d2_ShowLagerOptions",
-      "doc": "The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends."
+      "label": "In ob_Lager",
+      "doc": "The player is inside the screen opened by ob_Lager. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-meister",
@@ -117,11 +117,11 @@
         "opened = 1"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
-      "doc": "The player clicked contact_PRODUKTION_STEINMETZ while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
+      "doc": "The player clicked contact_PRODUKTION_STEINMETZ while it is offered, so the game opens lc_HandleProduktion on top of the room view.",
       "src": "d2_RunSteinmetzMenu:34"
     },
     {
@@ -140,11 +140,11 @@
         "opened = 2"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
-      "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
+      "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens ob_TransportNormal on top of the room view.",
       "src": "d2_RunSteinmetzMenu:37"
     },
     {
@@ -163,11 +163,11 @@
         "opened = 3"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
-        "d2_ShowPersonalbuch"
+        "ob_Personalbuch"
       ],
-      "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
+      "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens ob_Personalbuch on top of the room view.",
       "src": "d2_RunSteinmetzMenu:40"
     },
     {
@@ -186,11 +186,11 @@
         "opened = 4"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
-      "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
+      "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens ob_Lager on top of the room view.",
       "src": "d2_RunSteinmetzMenu:43"
     },
     {
@@ -209,7 +209,7 @@
         "opened = 5"
       ],
       "calls": [
-        "d2_OpenContactEinkaufPanel",
+        "lc_HandleEinkauf",
         "RegisterStatusText",
         "d2_OpenMeisterbriefDialog"
       ],
@@ -233,6 +233,6 @@
   ],
   "notes": [
     "The locals holding hotspot handles start at 0 and keep the last registered handle. A click only matches a handle registered in this or an earlier frame, so the guards here use the flag test of the registering frame.",
-    "d2_OpenContactEinkaufPanel(e) runs at the top of every frame."
+    "lc_HandleEinkauf(e) runs at the top of every frame."
   ]
 }

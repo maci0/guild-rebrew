@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Decision made | round-change |  | Not decided yet | The new round clears the latch; the master judges its workers again. | `checked = 0` |  | `gm_RunRoundUpdate:21` |
+| 0 | Decision made | round-change |  | Not decided yet | The new round clears the latch; the master judges its workers again. | `checked = 0` |  | `main_RundenEnde:21` |
 | 1 | Decision made | flag-fighters | `checked` | Decision made | The master already judged its workers. |  |  | `ai_PickWorkersForTraining:6` |
 | 2 | Not decided yet | flag-fighters | `weak && roll < 0x20` | Decision made | A fighter is poorly trained, but in one of four cases the master lets it pass. | `checked = 1` | `gm_RandomMod` | `ai_PickWorkersForTraining:23` |
 | 3 | Not decided yet | flag-fighters |  | Decision made | All idle fighters are chosen for training. | `checked = 1`<br>`marked = idle` |  | `ai_PickWorkersForTraining:32` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 | `flag-producers` | ai_FlagWorkerTrainingNeeded(meister) | Called from ai_PlanMasterProduction for the graveyard. |
 | `dispatch` | ai_PostWorkerTraining(meister) | Upkeep pass of guard, thief and robber masters, after flagging. |
 | `trained` | a training action ended | A worker finished its action 0x16. |
-| `round-change` | gm_RunRoundUpdate() | A new round (game year turn) begins. |
+| `round-change` | main_RundenEnde() | A new round (game year turn) begins. |
 
 ## Variables
 
@@ -95,11 +95,11 @@ stateDiagram-v2
 | `ai_PickWorkersForTraining` | C source | EXACT | GOLDTL `0x004888a0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_FlagWorkerTrainingNeeded` | C source | EXACT | GOLDTL `0x00488a20` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_PostWorkerTraining` | C source | EXACT | GOLDTL `0x00488c00` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenEnde` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. Talent i is byte +0x80+i with name text 0x16b7+i (gm_ObjBoostOneSkill:15-24, ShowPersonTooltip:80; Text_M00_Talente.res _TALENTE): 0 Negotiation, 1 Handicraft, 2 Stealth, 3 Combat, 4 Rhetoric. ai_PickWorkersForTraining therefore tests Stealth and Combat, ai_FlagWorkerTrainingNeeded Handicraft, Stealth and Rhetoric.
+- That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. Talent i is byte +0x80+i with name text 0x16b7+i (ob_act_UeberTalente1:15-24, ShowPersonTooltip:80; Text_M00_Talente.res _TALENTE): 0 Negotiation, 1 Handicraft, 2 Stealth, 3 Combat, 4 Rhetoric. ai_PickWorkersForTraining therefore tests Stealth and Combat, ai_FlagWorkerTrainingNeeded Handicraft, Stealth and Rhetoric.
 - When no weak worker was found the code tests the talent bytes of table index 768, one past the last slot (ai_PickWorkersForTraining:27, ai_FlagWorkerTrainingNeeded:29), and may return 0 after a random test. Both functions are RELOC matched, so the out of range read is original. The model leaves this branch out.
 - ai_PickWorkersForTraining tests +0x82 and +0x83; ai_FlagWorkerTrainingNeeded tests +0x81, +0x82 and +0x84. Workers chosen by the second routine are sent by ai_SendAction0x8f with action 0x8f, not by ai_PostWorkerTraining.
 - The mark is removed when the worker is next seen with a running action 0x16. The model removes it when the request is sent, and treats one marked worker as if two had been sent.

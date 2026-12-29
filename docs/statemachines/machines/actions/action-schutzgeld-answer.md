@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-schutzgeld-answer.json`](../../data/actions/action-schutzgeld-answer.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Schutzgeld (protection money) action](action-schutzgeld.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Schutzgeld (protection money) action](action-schutzgeld.md)
 
 The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record (kind 0x62, HE_SCHUTZGELD, protection money, in he_ActionNames). State 2 of the action writes it for computer owners, the owner's dialog action for human owners, and state 3 and 4 read it.
 

@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
-| Menu loop |  | normal | The seance hot spot is offered for clicking. Frame mask 0x67fff. The first main_RunFrameLoop call happens before the text is registered. | [Seance action flow](ui-d2-seance-action.md) |
+| Menu loop |  | normal | The seance hot spot is offered for clicking. Frame mask 0x67fff. The first MASTER call happens before the text is registered. | [Seance action flow](ui-d2-seance-action.md) |
 | Closed |  | final | The menu is over. |  |
 
 ## Transitions
@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunFriedhofSeanceMenu(building) | In the GOLD edition the player stands at the seance spot of a graveyard. |
 | `click-seance` | Click contact_SEANCE | The player clicks the seance hot spot. |
-| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here. |
+| `loop-end` | MASTER returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside MASTER and is not visible here. |
 
 ## Variables
 

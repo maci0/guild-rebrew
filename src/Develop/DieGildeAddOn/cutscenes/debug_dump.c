@@ -13,7 +13,7 @@
 #include <string.h>
 
 char* gm_LookupEntityRecordById(int);
-void srv_FormatStatFamily(char* x, char* out);
+void stt_DumpPlayerFamily(char* x, char* out);
 
 char srv_EntityKindNames[10][24] = {
 	"DUMMY_NPC",
@@ -155,7 +155,7 @@ void srv_FormatStatDumpBegin(void)
 
 /* ADDRESS: GOLDDETL 0x004d3ab0 */
 /* ADDRESS: GOLDDE 0x004e58e0 */
-void srv_FormatStatIdentity(unsigned char* entity, char* out)
+void stt_DumpPlayerBaseInfoTab(unsigned char* entity, char* out)
 {
 	char* name;
 
@@ -185,7 +185,7 @@ void srv_FormatStatIdentity(unsigned char* entity, char* out)
 
 /* ADDRESS: GOLDDETL 0x004d3b50 */
 /* ADDRESS: GOLDDE 0x004e5980 */
-void srv_FormatStatAttributes(char* entity, char* out)
+void stt_DumpPlayerHealthTab(char* entity, char* out)
 {
 	unsigned int f;
 
@@ -218,14 +218,14 @@ void srv_FormatStatAttributes(char* entity, char* out)
 
 /* ADDRESS: GOLDDETL 0x004d3c10 */
 /* ADDRESS: GOLDDE 0x004e5a40 */
-void srv_FormatStatSkills(unsigned char* entity, char* out)
+void stt_DumpPlayerTalenteTab(unsigned char* entity, char* out)
 {
 	sprintf(out, "%i\t%i\t%i\t%i\t%i\t", entity[0x80], entity[0x81], entity[0x82], entity[0x83], entity[0x84]);
 }
 
 /* ADDRESS: GOLDDETL 0x004d3c60 */
 /* ADDRESS: GOLDDE 0x004e5a90 */
-void srv_FormatStatAemter(unsigned char* entity, char* out)
+void stt_DumpPlayerAemterTab(unsigned char* entity, char* out)
 {
 	sprintf(
 		out,
@@ -239,7 +239,7 @@ void srv_FormatStatAemter(unsigned char* entity, char* out)
 
 /* ADDRESS: GOLDDETL 0x004d3cc0 */
 /* ADDRESS: GOLDDE 0x004e5af0 */
-void srv_FormatStatTreasury(unsigned short* entity, char* out)
+void stt_DumpPlayerAPAndCreditsTab(unsigned short* entity, char* out)
 {
 	int gm_AccumulateTyped2(char* entity);
 
@@ -259,7 +259,7 @@ void srv_FormatStatTreasury(unsigned short* entity, char* out)
 
 /* ADDRESS: GOLDDETL 0x004d3d20 */
 /* ADDRESS: GOLDDE 0x004e5b50 */
-void srv_FormatStatFamily(char* x, char* out)
+void stt_DumpPlayerFamily(char* x, char* out)
 {
 	char buf[0x100];
 	int* p;
@@ -281,7 +281,7 @@ void srv_FormatStatFamily(char* x, char* out)
 
 /* ADDRESS: GOLDDETL 0x004d3dc0 */
 /* ADDRESS: GOLDDE 0x004e5bf0 */
-void srv_FormatStatEntity(unsigned short* e)
+void stt_DumpPlayer(unsigned short* e)
 {
 	char buf[0x1fb8];
 
@@ -289,12 +289,12 @@ void srv_FormatStatEntity(unsigned short* e)
 		return;
 	}
 	memset(buf, 0, sizeof(buf));
-	srv_FormatStatIdentity((unsigned char*) e, buf + strlen(buf));
-	srv_FormatStatAttributes((char*) e, buf + strlen(buf));
-	srv_FormatStatSkills((unsigned char*) e, buf + strlen(buf));
-	srv_FormatStatAemter((unsigned char*) e, buf + strlen(buf));
-	srv_FormatStatTreasury(e, buf + strlen(buf));
-	srv_FormatStatFamily((char*) e, buf + strlen(buf));
+	stt_DumpPlayerBaseInfoTab((unsigned char*) e, buf + strlen(buf));
+	stt_DumpPlayerHealthTab((char*) e, buf + strlen(buf));
+	stt_DumpPlayerTalenteTab((unsigned char*) e, buf + strlen(buf));
+	stt_DumpPlayerAemterTab((unsigned char*) e, buf + strlen(buf));
+	stt_DumpPlayerAPAndCreditsTab(e, buf + strlen(buf));
+	stt_DumpPlayerFamily((char*) e, buf + strlen(buf));
 }
 
 void srv_FormatStatDumpEnd(void)

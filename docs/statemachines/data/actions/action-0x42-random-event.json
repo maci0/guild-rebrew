@@ -39,7 +39,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -65,7 +65,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The event message was delivered or dropped. he_FreeAction cleared the record.",
+      "doc": "The event message was delivered or dropped. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -79,7 +79,7 @@
       ],
       "calls": [
         "rndv_ExecEvent",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction0x42EntityMsg:4",
       "doc": "The time picked for the random event has come. The prepared message is delivered to its entity and the record is removed."
@@ -96,7 +96,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunAction0x42EntityMsg:6",
       "doc": "The action is over. Its record is released and the slot can be reused."

@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartResourceSuchen",
+      "function": "he_AllocNeueVorkommenSuchen",
       "module": "GOLDTL",
       "va": "0x005729e0",
       "basis": "source"
@@ -34,14 +34,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(obj+0x52, gm_GameTime) < 0: the due time has passed."
+      "doc": "gm_VergleicheDatum(obj+0x52, gm_GameTime) < 0: the due time has passed."
     },
     {
       "name": "building_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById resolved the building id at +0xac."
+      "doc": "gm_FindById resolved the building id at +0xac."
     },
     {
       "name": "item_found",
@@ -68,7 +68,7 @@
   "events": [
     {
       "id": "start",
-      "label": "he_StartResourceSuchen(action)",
+      "label": "he_AllocNeueVorkommenSuchen(action)",
       "doc": "Start handler registered for action kind 9."
     },
     {
@@ -111,7 +111,7 @@
       "id": "freed",
       "label": "Freed",
       "kind": "final",
-      "doc": "The search is over. he_FreeAction released the record."
+      "doc": "The search is over. he_FreeHandlungsEinheit released the record."
     }
   ],
   "transitions": [
@@ -124,7 +124,7 @@
         "gm_AddTime"
       ],
       "doc": "The workers are sent to search and return in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52.",
-      "src": "he_StartResourceSuchen:5"
+      "src": "he_AllocNeueVorkommenSuchen:5"
     },
     {
       "from": "s0",
@@ -139,7 +139,7 @@
       "event": "tick",
       "guard": "!has_workers",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Both worker counts are 0: frees the record at once without releasing slots.",
       "src": "he_RunResourceSuchen:105"
@@ -150,7 +150,7 @@
       "event": "tick",
       "guard": "has_workers && !due",
       "calls": [
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "doc": "The workers are still searching. The due time is not reached.",
       "src": "he_RunResourceSuchen:21"
@@ -161,7 +161,7 @@
       "event": "tick",
       "guard": "has_workers && due && !building_found",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "doc": "Building id at +0xac no longer resolves.",
       "src": "he_RunResourceSuchen:26"
@@ -184,7 +184,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Sells one unit of the found item out of the storage, sells 3 of every collected trade item whose ingredients are all present with at least 2 units, then credits (rand(v*30) + v*30) * (f_14 + f_18) units of the found item (v = prototype value_036) to the object at +0xb4 and shows text 0x1bb8.",
       "src": "he_RunResourceSuchen:38"
@@ -199,7 +199,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Nothing to find: releases the slots and frees the record without a message.",
       "src": "he_RunResourceSuchen:95"
@@ -213,7 +213,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The search was broken off and the workers are free. The action slot of every entity that points at this record is cleared, then the record is freed.",
       "src": "he_RunResourceSuchen:108"
@@ -238,6 +238,6 @@
     "The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen:29).",
     "The code that writes -2 into action_state is outside this function; the cancel event stands for it.",
     "The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.",
-    "he_StartResourceSuchen: GOLD 0x0056a600, GOLDDE 0x0056a360, GOLDTL 0x005729e0 and GOLDDETL 0x00558970. he_RunResourceSuchen: GOLD 0x0056a670, GOLDDE 0x0056a3d0, GOLDTL 0x00572a50 and GOLDDETL 0x005589e0."
+    "he_AllocNeueVorkommenSuchen: GOLD 0x0056a600, GOLDDE 0x0056a360, GOLDTL 0x005729e0 and GOLDDETL 0x00558970. he_RunResourceSuchen: GOLD 0x0056a670, GOLDDE 0x0056a3d0, GOLDTL 0x00572a50 and GOLDDETL 0x005589e0."
   ]
 }

@@ -211,7 +211,7 @@
         "sv_ClearObjectSelection",
         "ResetDisplayCounters",
         "d2_ResetUiInputAndBounds",
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The cannon is known; a slot callback is installed, the object selection and UI input are cleared and the fade starts.",
       "src": "d2_RunKanoneUI:50"
@@ -252,7 +252,7 @@
       "guard": "slot_after_cmd",
       "calls": [
         "gm_SetSlotCallback",
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The record was created; the fade starts.",
       "src": "d2_RunKanoneUI:50"
@@ -357,7 +357,7 @@
       "event": "click-exit",
       "calls": [
         "d2_ShowStatusBanner",
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The player leaves with the exit button.",
       "src": "d2_RunKanoneUI:239"
@@ -368,7 +368,7 @@
       "event": "right-click",
       "calls": [
         "d2_ShowStatusBanner",
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
       "src": "d2_RunKanoneUI:239"

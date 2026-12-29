@@ -97,7 +97,7 @@ stateDiagram-v2
 | `target_ok` | input | bool | 1 |  | The requested target record exists and its byte +0x166 is nonzero. |
 | `picked` | input | bool | 1 |  | d2_RunOfficeListDialog(4, ...) returned a target. |
 | `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(e, 4) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `ret` | output | int | 0 | 2 = 0x02 no dialog result, 16 = 0x10 AI sent, 32 = 0x20 AI refused, 96 = 0x60 no target, 129 = 0x81 blocked, 145 = 0x91 player sent | Return code for the privilege system: tells it whether the interrogation was ordered, refused or had no target. |
 
 ## Sources

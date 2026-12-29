@@ -860,7 +860,7 @@
   {
     "va": 268480576,
     "size": 372,
-    "name": "fcn.1000b040"
+    "name": "amt_Open"
   },
   {
     "va": 268480960,
@@ -889,7 +889,7 @@
   {
     "va": 268481744,
     "size": 836,
-    "name": "fcn.1000b4d0",
+    "name": "amt_ExSetAmtInst",
     "extent_history": [
       {
         "old_size": 848,
@@ -936,12 +936,12 @@
   {
     "va": 268482960,
     "size": 157,
-    "name": "fcn.1000b990"
+    "name": "amt_GarbageAmt"
   },
   {
     "va": 268483120,
     "size": 179,
-    "name": "fcn.1000ba30"
+    "name": "amt_GarbageInJail"
   },
   {
     "va": 268483299,
@@ -956,7 +956,7 @@
   {
     "va": 268483920,
     "size": 66,
-    "name": "fcn.1000bd50"
+    "name": "ai_InitMeister"
   },
   {
     "va": 268484000,
@@ -1075,12 +1075,12 @@
   {
     "va": 268486256,
     "size": 45,
-    "name": "fcn.1000c670"
+    "name": "cmb_GetWeaponDesc"
   },
   {
     "va": 268486304,
     "size": 102,
-    "name": "fcn.1000c6a0"
+    "name": "cmb_GetPlayerWeapon"
   },
   {
     "va": 268486406,
@@ -1177,7 +1177,7 @@
   {
     "va": 268488768,
     "size": 22,
-    "name": "fcn.1000d040"
+    "name": "cm_ChkSetAmt"
   },
   {
     "va": 268488790,
@@ -1192,7 +1192,7 @@
   {
     "va": 268488976,
     "size": 333,
-    "name": "fcn.1000d110"
+    "name": "cm_ChkHandleStammtisch"
   },
   {
     "va": 268489312,
@@ -1207,7 +1207,7 @@
   {
     "va": 268489440,
     "size": 77,
-    "name": "fcn.1000d2e0",
+    "name": "cm_ExNone",
     "extent_history": [
       {
         "old_size": 80,
@@ -1440,7 +1440,7 @@
   {
     "va": 268497104,
     "size": 197,
-    "name": "fcn.1000f0d0",
+    "name": "cm_ExKillObjekt",
     "extent_history": [
       {
         "old_size": 208,
@@ -1525,7 +1525,7 @@
   {
     "va": 268498560,
     "size": 171,
-    "name": "fcn.1000f680"
+    "name": "cm_ExGebDestroy"
   },
   {
     "va": 268498736,
@@ -1544,7 +1544,7 @@
   {
     "va": 268499264,
     "size": 22,
-    "name": "fcn.1000f940"
+    "name": "cm_ExAmtsbewerbung"
   },
   {
     "va": 268499286,
@@ -1664,7 +1664,7 @@
   {
     "va": 268500928,
     "size": 70,
-    "name": "fcn.1000ffc0"
+    "name": "cm_ExChangePlayerAp"
   },
   {
     "va": 268500998,
@@ -1679,7 +1679,7 @@
   {
     "va": 268501120,
     "size": 22,
-    "name": "fcn.10010080",
+    "name": "cm_ExSwapAemter",
     "extent_history": [
       {
         "old_size": null,
@@ -2125,7 +2125,7 @@
   {
     "va": 268521184,
     "size": 69,
-    "name": "fcn.10014ee0",
+    "name": "plt_GetInfo",
     "extent_history": [
       {
         "old_size": 80,
@@ -2139,7 +2139,7 @@
   {
     "va": 268521264,
     "size": 74,
-    "name": "fcn.10014f30",
+    "name": "plt_FindPlantEntry",
     "extent_history": [
       {
         "old_size": 80,
@@ -2153,7 +2153,7 @@
   {
     "va": 268521344,
     "size": 103,
-    "name": "fcn.10014f80",
+    "name": "plt_FindPlantEntryWithSize",
     "extent_history": [
       {
         "old_size": 112,
@@ -2167,7 +2167,7 @@
   {
     "va": 268521456,
     "size": 175,
-    "name": "fcn.10014ff0",
+    "name": "plt_PlantEntryValid",
     "extent_history": [
       {
         "old_size": 176,
@@ -2195,7 +2195,7 @@
   {
     "va": 268521904,
     "size": 41,
-    "name": "fcn.100151b0"
+    "name": "sim_GetGBSpec"
   },
   {
     "va": 268521952,
@@ -2210,7 +2210,7 @@
   {
     "va": 268522496,
     "size": 83,
-    "name": "fcn.10015400"
+    "name": "sim_SetResidence"
   },
   {
     "va": 268522592,
@@ -2253,7 +2253,7 @@
   {
     "va": 268523152,
     "size": 41,
-    "name": "fcn.10015690"
+    "name": "gm_SetTime"
   },
   {
     "va": 268523200,
@@ -2282,17 +2282,17 @@
   {
     "va": 268524720,
     "size": 57,
-    "name": "fcn.10015cb0"
+    "name": "gm_KillAllGebaeude"
   },
   {
     "va": 268524784,
     "size": 194,
-    "name": "fcn.10015cf0"
+    "name": "gm_KillAllObjekte"
   },
   {
     "va": 268524992,
     "size": 55,
-    "name": "fcn.10015dc0",
+    "name": "gm_FindObjektById",
     "extent_history": [
       {
         "old_size": 64,
@@ -2306,7 +2306,7 @@
   {
     "va": 268525056,
     "size": 135,
-    "name": "fcn.10015e00"
+    "name": "gm_Close"
   },
   {
     "va": 268525191,
@@ -2316,7 +2316,7 @@
   {
     "va": 268525200,
     "size": 211,
-    "name": "fcn.10015e90"
+    "name": "gm_FindById"
   },
   {
     "va": 268525411,

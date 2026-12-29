@@ -59,17 +59,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Before the scene | start |  | Ruined house | The scene opens. |  | `gm_LookupEntityRecordById` `sb_LoadLocalizedSampleBank` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `d3_SetLightSet` `d3_SetFogSet` `d3_InitSkyLayer` `evt_StartGfxScript` `cut_WaitForTimeoutOrInput` | `cut_RunPleiteCutscene:33` |
-| 1 | Ruined house | step |  | First speech | The speaker begins. |  | `d3snd_QueueSoundIfAllowed` | `cut_RunPleiteCutscene:40` |
-| 2 | First speech | step |  | Rain | The weather turns bad. |  | `d3_CreateSceneRain` | `cut_RunPleiteCutscene:46` |
-| 3 | Rain | step |  | Second speech | The speaker goes on. |  | `d3snd_QueueSoundIfAllowed` | `cut_RunPleiteCutscene:49` |
-| 4 | Second speech | step |  | Message | The scene is over. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene:64` |
-| 5 | Ruined house | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene:39` |
-| 6 | First speech | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene:44` |
-| 7 | Rain | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene:47` |
-| 8 | Second speech | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene:52` |
-| 9 | Message | read | `single` | Game over | The scene is torn down, the family head's health is set to 0 and the game is left for the main menu. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_UnloadSampleBank` `msx_RestoreMusicIfAllowed` `main_ExitToFrameHandler` | `cut_RunPleiteCutscene:78` |
-| 10 | Message | read |  | Property dissolved | The scene is torn down and house and goods of the family are sold off. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_UnloadSampleBank` `msx_RestoreMusicIfAllowed` `gm_LiquidateEntityAssets` | `cut_RunPleiteCutscene:82` |
+| 0 | Before the scene | start |  | Ruined house | The scene opens. |  | `gm_LookupEntityRecordById` `sb_LoadLocalizedSampleBank` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `d3_SetLightSet` `d3_SetFogSet` `d3_InitSkyLayer` `evt_StartGfxScript` `cut_WaitForTimeoutOrInput` | `cut_MainPleite:33` |
+| 1 | Ruined house | step |  | First speech | The speaker begins. |  | `d3snd_QueueSoundIfAllowed` | `cut_MainPleite:40` |
+| 2 | First speech | step |  | Rain | The weather turns bad. |  | `d3_CreateSceneRain` | `cut_MainPleite:46` |
+| 3 | Rain | step |  | Second speech | The speaker goes on. |  | `d3snd_QueueSoundIfAllowed` | `cut_MainPleite:49` |
+| 4 | Second speech | step |  | Message | The scene is over. |  | `d2_ShowMessageBox` | `cut_MainPleite:64` |
+| 5 | Ruined house | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_MainPleite:39` |
+| 6 | First speech | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_MainPleite:44` |
+| 7 | Rain | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_MainPleite:47` |
+| 8 | Second speech | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_MainPleite:52` |
+| 9 | Message | read | `single` | Game over | The scene is torn down, the family head's health is set to 0 and the game is left for the main menu. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_UnloadSampleBank` `msx_RestoreMusicIfAllowed` `main_ExitToFrameHandler` | `cut_MainPleite:78` |
+| 10 | Message | read |  | Property dissolved | The scene is torn down and house and goods of the family are sold off. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_UnloadSampleBank` `msx_RestoreMusicIfAllowed` `gm_LiquidateEntityAssets` | `cut_MainPleite:82` |
 
 ## Events
 
@@ -91,4 +91,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunPleiteCutscene` | C source | EXACT | GOLDTL `0x004e3020` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_MainPleite` | C source | EXACT | GOLDTL `0x004e3020` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

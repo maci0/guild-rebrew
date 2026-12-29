@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-dunkle-ecke-evidence.json`](../../data/actions/action-dunkle-ecke-evidence.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Dunkle Ecke (dark corner informant) action 0x74](action-dunkle-ecke.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Dunkle Ecke (dark corner informant) action 0x74](action-dunkle-ecke.md)
 
 Two counters of the Dunkle Ecke record: remaining building visits (+0xbc) and gathered evidence (+0xc0). Each completed visit lowers the first and may raise the second; three pieces of evidence end the tour early.
 

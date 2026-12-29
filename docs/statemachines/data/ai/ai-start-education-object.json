@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x1e: use an education object (Bildung). Four object ids (0x168, 0x16c, 0x297, 0x2b7) are checked against the inventory; an owned one is selected for use, otherwise a missing one is requested through a buy sub-method.",
   "sources": [
     {
-      "function": "ai_StartEducationObject",
+      "function": "am_PssblUseObjBildung",
       "module": "GOLDTL",
       "va": "0x0049a880",
       "status": "RELOC",
@@ -67,13 +67,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartEducationObject. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUseObjBildung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartEducationObject()",
+      "label": "am_PssblUseObjBildung()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -127,7 +127,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject:1",
+      "src": "am_PssblUseObjBildung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -137,7 +137,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject:1",
+      "src": "am_PssblUseObjBildung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -147,7 +147,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject:1",
+      "src": "am_PssblUseObjBildung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -155,13 +155,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartEducationObject:12",
+      "src": "am_PssblUseObjBildung:12",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-slots",
-      "src": "ai_StartEducationObject:12",
+      "src": "am_PssblUseObjBildung:12",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -172,7 +172,7 @@
         "amt_GetPlayerInventoryInfo"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject:19",
+      "src": "am_PssblUseObjBildung:19",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -181,7 +181,7 @@
       "calls": [
         "amt_GetPlayerInventoryInfo"
       ],
-      "src": "ai_StartEducationObject:20",
+      "src": "am_PssblUseObjBildung:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -196,7 +196,7 @@
       ],
       "returns": "0x1e",
       "doc": "The character will use an object it owns for its education (Bildung). out1 = {type 1, object entity id of a random owned slot, 1}, out2 = {type 0, -1, -1, d 0x1e}.",
-      "src": "ai_StartEducationObject:22"
+      "src": "am_PssblUseObjBildung:22"
     },
     {
       "from": "c-own",
@@ -205,14 +205,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartEducationObject:39",
+      "src": "am_PssblUseObjBildung:39",
       "doc": "The actor owns none and has a free slot, so it plans to buy one."
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartEducationObject:59",
+      "src": "am_PssblUseObjBildung:59",
       "doc": "No free slot for a purchase."
     },
     {
@@ -225,7 +225,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartEducationObject:50",
+      "src": "am_PssblUseObjBildung:50",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -235,12 +235,12 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject:55",
+      "src": "am_PssblUseObjBildung:55",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     }
   ],
   "notes": [
-    "ai_StartEducationObject also holds ai_RunUseObjectAps (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.",
+    "am_PssblUseObjBildung also holds am_ExecUseObjAPS (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.",
     "GOLD has one function at 0x0049ae40 (505 bytes) for this file; GOLDTL and GOLDDETL have both."
   ]
 }

@@ -84,7 +84,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -142,7 +142,7 @@
         "d2_PositionFormWindows",
         "d2_SetForm",
         "evt_OpenScript",
-        "gm_FindOrAllocHeadSet",
+        "sim_GetCharacterInfoDirect",
         "evt_ParseCommandline"
       ],
       "doc": "The incantation screen opens and the crypt scene starts."
@@ -154,7 +154,7 @@
       "src": "d2_RunSeance:45",
       "calls": [
         "sbs_IsInitialized",
-        "d3snd_QueueSound"
+        "snd_SpeechQueued"
       ],
       "doc": "Sound is available, so all eight formula lines are queued as speech."
     },

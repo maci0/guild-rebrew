@@ -134,7 +134,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One rendered frame has passed (handler d2_RunStammtischDialog, mask 0x677c7)."
     }
   ],
@@ -272,7 +272,7 @@
         "cm_RequestRegularsTableAction",
         "cm_SendTraceEnd",
         "cm_GetCommandStatus",
-        "main_RunFrameLoop",
+        "MASTER",
         "io_sprintf",
         "sv_MessageBox"
       ],

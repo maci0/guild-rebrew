@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | io_Open() | Display setup in main_CreateGameWindowAndDevice and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id. |
+| `init` | io_Open() | Display setup in main_OpenGfxEngine and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id. |
 | `draw` | d2_DrawMouseCursor(x, y) | Called once per rendered frame from d2_RenderAllElements:381 with the cursor hotspot offsets. |
 
 ## Variables

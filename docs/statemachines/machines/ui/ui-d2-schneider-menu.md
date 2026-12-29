@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-schneider-menu.json`](../../data/ui/ui-d2-schneid
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame.
+Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. lc_HandleEinkauf runs every frame.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-schneider-menu)
 
@@ -48,10 +48,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | The tailor menu starts with an empty hot spot list. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunSchneiderMenu:18` |
-| 1 | Menu loop | click-lager | `ui_flag_400` | Menu loop | Opens the storage options of the workshop. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunSchneiderMenu:41` |
-| 2 | Menu loop | click-produktion | `ui_flag_200` | Menu loop | Opens the production dialog to plan what the tailor makes. | `opened = 2` | `d2_RunProduktionDialog` | `d2_RunSchneiderMenu:44` |
-| 3 | Menu loop | click-transport | `ui_flag_400` | Menu loop | Opens the transport panel to send goods by cart. | `opened = 3` | `d2_OpenTransportPanel` | `d2_RunSchneiderMenu:47` |
-| 4 | Menu loop | click-personalbuch | `ui_flag_400` | Menu loop | Opens the Personalbuch to manage the workers. | `opened = 4` | `d2_ShowPersonalbuch` | `d2_RunSchneiderMenu:50` |
+| 1 | Menu loop | click-lager | `ui_flag_400` | Menu loop | Opens the storage options of the workshop. | `opened = 1` | `ob_Lager` | `d2_RunSchneiderMenu:41` |
+| 2 | Menu loop | click-produktion | `ui_flag_200` | Menu loop | Opens the production dialog to plan what the tailor makes. | `opened = 2` | `lc_HandleProduktion` | `d2_RunSchneiderMenu:44` |
+| 3 | Menu loop | click-transport | `ui_flag_400` | Menu loop | Opens the transport panel to send goods by cart. | `opened = 3` | `ob_TransportNormal` | `d2_RunSchneiderMenu:47` |
+| 4 | Menu loop | click-personalbuch | `ui_flag_400` | Menu loop | Opens the Personalbuch to manage the workers. | `opened = 4` | `ob_Personalbuch` | `d2_RunSchneiderMenu:50` |
 | 5 | Menu loop | click-meisterbrief | `ui_flag_400` | Menu loop | Opens the Meisterbrief dialog. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunSchneiderMenu:53` |
 | 6 | Menu loop | click-rohstoffe | `ui_flag_200` | Menu loop | Opens the trade search for raw materials. | `opened = 6` | `d2_ShowHandelSearch` | `d2_RunSchneiderMenu:56` |
 | 7 | Menu loop | click-plausch | `ui_flag_200` | Menu loop | Lets the player pick someone to chat with. | `opened = 7` | `d2_SelectPlauschTarget` | `d2_RunSchneiderMenu:59` |
@@ -69,7 +69,7 @@ stateDiagram-v2
 | `click-meisterbrief` | Click ob_MEISTERBRIEF | The player clicks the Meisterbrief (master craftsman certificate). |
 | `click-rohstoffe` | Click contact_ROHSTOFFE_SUCHEN_SCHNEIDER | The player clicks the hot spot for searching raw materials. |
 | `click-plausch` | Click contact_PLAUSCH | The player clicks the Plausch (chat) hot spot. |
-| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here. |
+| `loop-end` | MASTER returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside MASTER and is not visible here. |
 
 ## Variables
 
@@ -77,7 +77,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. |
 | `ui_flag_400` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x400. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_ShowLagerOptions, 2 = d2_RunProduktionDialog, 3 = d2_OpenTransportPanel, 4 = d2_ShowPersonalbuch, 5 = d2_OpenMeisterbriefDialog, 6 = d2_ShowHandelSearch, 7 = d2_SelectPlauschTarget | Last sub dialog started. |
+| `opened` | output | int | 0 | 0 = none, 1 = ob_Lager, 2 = lc_HandleProduktion, 3 = ob_TransportNormal, 4 = ob_Personalbuch, 5 = d2_OpenMeisterbriefDialog, 6 = d2_ShowHandelSearch, 7 = d2_SelectPlauschTarget | Last sub dialog started. |
 
 ## Sources
 

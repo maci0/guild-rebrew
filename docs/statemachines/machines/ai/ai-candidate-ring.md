@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `seed` | seed ring | End of ai_BuildActionCandidates. |
+| `seed` | seed ring | End of amt_GenTargets4Plr. |
 
 ## Variables
 
@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_BuildActionCandidates` | native disassembly | EXACT | GOLDTL `0x004a3530` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `amt_GenTargets4Plr` | native disassembly | EXACT | GOLDTL `0x004a3530` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 
-- The three gm_RandomMod calls and the two exits were confirmed natively (0x004a4019, 0x004a4036, 0x004a4071, 0x004a40a5). The search for the largest usable table index (from g_664440, the last of 11 entries, down to the first entry below the count) and the divisibility test were checked in the disassembly (0x004a4002-0x004a4087) and match ai_BuildActionCandidates:312-336. Table values read from the GOLDTL image at 0x00664418.
+- The three gm_RandomMod calls and the two exits were confirmed natively (0x004a4019, 0x004a4036, 0x004a4071, 0x004a40a5). The search for the largest usable table index (from g_664440, the last of 11 entries, down to the first entry below the count) and the divisibility test were checked in the disassembly (0x004a4002-0x004a4087) and match amt_GenTargets4Plr:312-336. Table values read from the GOLDTL image at 0x00664418.

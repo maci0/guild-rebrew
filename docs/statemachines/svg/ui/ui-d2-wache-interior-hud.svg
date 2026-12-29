@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 351" width="929" height="351" role="img" aria-labelledby="t d" data-machine="ui-d2-wache-interior-hud" data-key="9c2317c16b4c" data-body="0 74 929 277">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 351" width="929" height="351" role="img" aria-labelledby="t d" data-machine="ui-d2-wache-interior-hud" data-key="0dc496cbc82e" data-body="0 74 929 277">
 <title id="t">Wache (guard house) interior HUD</title><desc id="d">Frame loop of the guard house interior. With UI flag 0x200 it offers the mercenary book and the weapon rack.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -76,8 +76,8 @@
 <text x="775" y="71" text-anchor="middle">In d2_RunSoeldnerbuchDialog</text>
 </g>
 <g class="fa-state" data-id="in-waffen">
-<rect x="645" y="118" width="236" height="44" rx="22"/>
-<text x="763" y="145" text-anchor="middle">In d2_RunEquipmentDialog</text>
+<rect x="645" y="118" width="182" height="44" rx="22"/>
+<text x="736" y="145" text-anchor="middle">In ob_EquipPlayer</text>
 </g>
 <g class="fa-state fa-final" data-id="closed">
 <rect x="645" y="209" width="158" height="44" rx="22"/>

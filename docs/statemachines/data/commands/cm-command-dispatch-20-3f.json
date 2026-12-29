@@ -138,7 +138,7 @@
       "id": "c2b",
       "label": "0x2b cmdt_REMOVE_LINKED_OBJECT",
       "value": "0x2b",
-      "doc": "Removes an object that is linked to another record. Client handler: cm_ExRemoveLinkedObject. Server handler: cm_ExRemoveLinkedObject."
+      "doc": "Removes an object that is linked to another record. Client handler: cm_ExKillObjekt. Server handler: cm_ExKillObjekt."
     },
     {
       "id": "c2c",
@@ -192,7 +192,7 @@
       "id": "c34",
       "label": "0x34 cm_ExSpawnBuildingCharacter",
       "value": "0x34",
-      "doc": "Creates the 3D character of a person in a building (init_SpawnBuildingCharacter); a person that already has a character is refused. Client handler: cm_ExSpawnBuildingCharacter. Server handler: cm_ChainNoop."
+      "doc": "Creates the 3D character of a person in a building (sim_CreateCharacter); a person that already has a character is refused. Client handler: cm_ExSpawnBuildingCharacter. Server handler: cm_ChainNoop."
     },
     {
       "id": "c35",
@@ -234,7 +234,7 @@
       "id": "c3b",
       "label": "0x3b cmdt_DESTROY_BUILDING",
       "value": "0x3b",
-      "doc": "Destroys a building. Client handler: cm_ExDestroyBuilding. Server handler: cm_ExDestroyBuilding."
+      "doc": "Destroys a building. Client handler: cm_ExGebDestroy. Server handler: cm_ExGebDestroy."
     },
     {
       "id": "c3c",
@@ -587,7 +587,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x2b",
       "calls": [
-        "cm_ExRemoveLinkedObject"
+        "cm_ExKillObjekt"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Removes an object that is linked to another record.",
       "src": "0x0068aa8c"
@@ -598,9 +598,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x2b",
       "calls": [
-        "cm_ExRemoveLinkedObject"
+        "cm_ExKillObjekt"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExRemoveLinkedObject), filling in ids or random seeds where clients must agree, and relays it only if that worked. Removes an object that is linked to another record.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExKillObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Removes an object that is linked to another record.",
       "src": "SERVER.cm_CommandDispatchTable:45"
     },
     {
@@ -1051,7 +1051,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x3b",
       "calls": [
-        "cm_ExDestroyBuilding"
+        "cm_ExGebDestroy"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Destroys a building.",
       "src": "0x0068aacc"
@@ -1062,9 +1062,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x3b",
       "calls": [
-        "cm_ExDestroyBuilding"
+        "cm_ExGebDestroy"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExDestroyBuilding), filling in ids or random seeds where clients must agree, and relays it only if that worked. Destroys a building.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExGebDestroy), filling in ids or random seeds where clients must agree, and relays it only if that worked. Destroys a building.",
       "src": "SERVER.cm_CommandDispatchTable:61"
     },
     {

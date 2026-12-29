@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-hochzeit-cutscene.json`](../../data/cutscene
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Cutscene queue scheduler](cut-cutscene-scheduler.md) / [Playing one cutscene](cut-execute-cutscene.md)
 
-cut_PlayHochzeitCutscene plays the church wedding of two entities: it loads the HOCHZEIT_NEU sample bank, the KIRCHE_HOCHZEIT scene, the wedding music and a subtitle form, then runs the scripts hochzeit-create, intro and reden1 to reden4 with five spoken parts, each shown as a subtitle. Every wait ends the cutscene early on a right mouse click; the normal end and the abort both go through cut_ReleaseSceneContexts, which plays hochzeit-exit.esc and cleans up.
+cut_MainHochzeit plays the church wedding of two entities: it loads the HOCHZEIT_NEU sample bank, the KIRCHE_HOCHZEIT scene, the wedding music and a subtitle form, then runs the scripts hochzeit-create, intro and reden1 to reden4 with five spoken parts, each shown as a subtitle. Every wait ends the cutscene early on a right mouse click; the normal end and the abort both go through cut_ReleaseSceneContexts, which plays hochzeit-exit.esc and cleans up.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-hochzeit-cutscene)
 
@@ -57,24 +57,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | play | `!both_found` | Not running | One of the two entities is gone, so nothing is played. |  |  | `cut_PlayHochzeitCutscene:15` |
-| 1 | Not running | play | `both_found` | Intro scripts | Entities of kind 6 get mission counter 0x28 increased, both get change bit 0x40000 on field 0x1c8, the event loop flags become 0x702c6 and the overlay is suppressed. When the first entity's byte 9 is set the two are swapped, so the create script gets the names in a fixed order. |  | `gm_IncrementMissionActionCount` `cm_RequestChangeBits` `sb_LoadLocalizedSampleBankIfAllowed` `cut_StartSceneCutscene` `msx_StartMusicIfAllowed` `d2_LoadForm` `evt_StartGfxScript` | `cut_PlayHochzeitCutscene:27` |
-| 2 | Intro scripts | automatic | `!right_click` | Opening words (_HOCHZEIT_NEU_MAIN_00) | After the intro wait the subtitle form is shown and the opening words start. |  | `cut_WaitForTimeoutOrInput` `io_Text` `d3snd_PlaySoundEffectIfAllowed` | `cut_PlayHochzeitCutscene:55` |
-| 3 | Opening words (_HOCHZEIT_NEU_MAIN_00) | automatic | `!right_click && !voice_playing` | Question to the first partner (_HOCHZEIT_NEU_MAIN_03, _HOCHZEIT_NEU_M) | The voice has ended, the subtitle is cleared, the reden1 script has finished and a 1000 unit pause has passed. |  | `cut_WaitForScriptOrInput` `evt_StartGfxScript` | `cut_PlayHochzeitCutscene:79` |
-| 4 | Question to the first partner (_HOCHZEIT_NEU_MAIN_03, _HOCHZEIT_NEU_M) | automatic | `!right_click && !voice_playing` | Question to the second partner (_HOCHZEIT_NEU_MAIN_01, _HOCHZEIT_NEU_W) | Both voices have ended and the reden2 script has finished. |  | `cut_WaitForScriptOrInput` `evt_StartGfxScript` | `cut_PlayHochzeitCutscene:118` |
-| 5 | Question to the second partner (_HOCHZEIT_NEU_MAIN_01, _HOCHZEIT_NEU_W) | automatic | `!right_click && !voice_playing` | Closing words (_HOCHZEIT_NEU_MAIN_04) | Both voices have ended and the reden3 script has finished. |  | `cut_WaitForScriptOrInput` `evt_StartGfxScript` | `cut_PlayHochzeitCutscene:163` |
-| 6 | Closing words (_HOCHZEIT_NEU_MAIN_04) | automatic | `!right_click && !voice_playing` | Released | The closing voice and the reden4 script have ended; the script handle is set to -1 and the scene is released normally. |  | `cut_WaitForScriptOrInput` `cut_ReleaseSceneContexts` | `cut_PlayHochzeitCutscene:184` |
-| 7 | Intro scripts | automatic | `right_click` | Released | A right click during the intro wait ends the cutscene. |  | `cut_ReleaseSceneContexts` | `cut_PlayHochzeitCutscene:52` |
-| 8 | Opening words (_HOCHZEIT_NEU_MAIN_00) | automatic | `right_click` | Released | A right click during the opening words ends the cutscene; the running voice is stopped. |  | `cut_ReleaseSceneContexts` | `cut_PlayHochzeitCutscene:61` |
-| 9 | Question to the first partner (_HOCHZEIT_NEU_MAIN_03, _HOCHZEIT_NEU_M) | automatic | `right_click` | Released | A right click during the first question ends the cutscene. |  | `cut_ReleaseSceneContexts` | `cut_PlayHochzeitCutscene:86` |
-| 10 | Question to the second partner (_HOCHZEIT_NEU_MAIN_01, _HOCHZEIT_NEU_W) | automatic | `right_click` | Released | A right click during the second question ends the cutscene. |  | `cut_ReleaseSceneContexts` | `cut_PlayHochzeitCutscene:131` |
-| 11 | Closing words (_HOCHZEIT_NEU_MAIN_04) | automatic | `right_click` | Released | A right click during the closing words ends the cutscene. |  | `cut_ReleaseSceneContexts` | `cut_PlayHochzeitCutscene:169` |
+| 0 | Not running | play | `!both_found` | Not running | One of the two entities is gone, so nothing is played. |  |  | `cut_MainHochzeit:15` |
+| 1 | Not running | play | `both_found` | Intro scripts | Entities of kind 6 get mission counter 0x28 increased, both get change bit 0x40000 on field 0x1c8, the event loop flags become 0x702c6 and the overlay is suppressed. When the first entity's byte 9 is set the two are swapped, so the create script gets the names in a fixed order. |  | `mis_Notify` `cm_RequestChangeBits` `sb_LoadLocalizedSampleBankIfAllowed` `cut_StartSceneCutscene` `msx_StartMusicIfAllowed` `d2_LoadForm` `evt_StartGfxScript` | `cut_MainHochzeit:27` |
+| 2 | Intro scripts | automatic | `!right_click` | Opening words (_HOCHZEIT_NEU_MAIN_00) | After the intro wait the subtitle form is shown and the opening words start. |  | `cut_WaitForTimeoutOrInput` `io_Text` `d3snd_PlaySoundEffectIfAllowed` | `cut_MainHochzeit:55` |
+| 3 | Opening words (_HOCHZEIT_NEU_MAIN_00) | automatic | `!right_click && !voice_playing` | Question to the first partner (_HOCHZEIT_NEU_MAIN_03, _HOCHZEIT_NEU_M) | The voice has ended, the subtitle is cleared, the reden1 script has finished and a 1000 unit pause has passed. |  | `cut_WaitForScriptOrInput` `evt_StartGfxScript` | `cut_MainHochzeit:79` |
+| 4 | Question to the first partner (_HOCHZEIT_NEU_MAIN_03, _HOCHZEIT_NEU_M) | automatic | `!right_click && !voice_playing` | Question to the second partner (_HOCHZEIT_NEU_MAIN_01, _HOCHZEIT_NEU_W) | Both voices have ended and the reden2 script has finished. |  | `cut_WaitForScriptOrInput` `evt_StartGfxScript` | `cut_MainHochzeit:118` |
+| 5 | Question to the second partner (_HOCHZEIT_NEU_MAIN_01, _HOCHZEIT_NEU_W) | automatic | `!right_click && !voice_playing` | Closing words (_HOCHZEIT_NEU_MAIN_04) | Both voices have ended and the reden3 script has finished. |  | `cut_WaitForScriptOrInput` `evt_StartGfxScript` | `cut_MainHochzeit:163` |
+| 6 | Closing words (_HOCHZEIT_NEU_MAIN_04) | automatic | `!right_click && !voice_playing` | Released | The closing voice and the reden4 script have ended; the script handle is set to -1 and the scene is released normally. |  | `cut_WaitForScriptOrInput` `cut_ReleaseSceneContexts` | `cut_MainHochzeit:184` |
+| 7 | Intro scripts | automatic | `right_click` | Released | A right click during the intro wait ends the cutscene. |  | `cut_ReleaseSceneContexts` | `cut_MainHochzeit:52` |
+| 8 | Opening words (_HOCHZEIT_NEU_MAIN_00) | automatic | `right_click` | Released | A right click during the opening words ends the cutscene; the running voice is stopped. |  | `cut_ReleaseSceneContexts` | `cut_MainHochzeit:61` |
+| 9 | Question to the first partner (_HOCHZEIT_NEU_MAIN_03, _HOCHZEIT_NEU_M) | automatic | `right_click` | Released | A right click during the first question ends the cutscene. |  | `cut_ReleaseSceneContexts` | `cut_MainHochzeit:86` |
+| 10 | Question to the second partner (_HOCHZEIT_NEU_MAIN_01, _HOCHZEIT_NEU_W) | automatic | `right_click` | Released | A right click during the second question ends the cutscene. |  | `cut_ReleaseSceneContexts` | `cut_MainHochzeit:131` |
+| 11 | Closing words (_HOCHZEIT_NEU_MAIN_04) | automatic | `right_click` | Released | A right click during the closing words ends the cutscene. |  | `cut_ReleaseSceneContexts` | `cut_MainHochzeit:169` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `play` | cut_PlayHochzeitCutscene(event) | A wedding event is executed. |
+| `play` | cut_MainHochzeit(event) | A wedding event is executed. |
 
 ## Variables
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_PlayHochzeitCutscene` | C source | EXACT | GOLDTL `0x004e2090` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_MainHochzeit` | C source | EXACT | GOLDTL `0x004e2090` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `cut_ReleaseSceneContexts` | C source | EXACT | GOLDTL `0x004e1ff0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `cut_WaitForTimeoutOrInput` | C source | EXACT | GOLDTL `0x004e4d00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `cut_WaitForScriptOrInput` | C source | EXACT | GOLDTL `0x004e4540` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |

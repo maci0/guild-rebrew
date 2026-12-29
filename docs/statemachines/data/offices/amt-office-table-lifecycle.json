@@ -23,7 +23,7 @@
       "status": "RELOC"
     },
     {
-      "function": "srv_InitBuildingTypeTable",
+      "function": "amt_Open",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e7810",
@@ -77,13 +77,13 @@
   "events": [
     {
       "id": "reset-table",
-      "label": "srv_InitBuildingTypeTable()",
-      "doc": "Called from gm_LoadCityMap, main_RunGameLoop and the server start."
+      "label": "amt_Open()",
+      "doc": "Called from init_Manual, main_PlayGame and the server start."
     },
     {
       "id": "populate",
-      "label": "amt_InitOfficeHolders()",
-      "doc": "New game only, from gm_InitStartingEntitiesAndRelations."
+      "label": "init_Stadtaemter()",
+      "doc": "New game only, from init_Besitz."
     },
     {
       "id": "load",
@@ -111,7 +111,7 @@
     {
       "id": "populating",
       "label": "Filling the 30 city offices",
-      "doc": "A new game fills the 30 city offices with people. amt_InitOfficeHolders creates or reuses 30 characters and assigns one to each of slots 0 to 29.",
+      "doc": "A new game fills the 30 city offices with people. init_Stadtaemter creates or reuses 30 characters and assigns one to each of slots 0 to 29.",
       "machine": "amt-office-holders-init"
     },
     {
@@ -156,33 +156,33 @@
       "to": "reset",
       "event": "reset-table",
       "calls": [
-        "srv_InitBuildingTypeTable"
+        "amt_Open"
       ],
       "doc": "Town setup or savegame loading wipes the office table so that every office is empty and unassigned.",
-      "src": "srv_InitBuildingTypeTable:1"
+      "src": "amt_Open:1"
     },
     {
       "from": "reset",
       "to": "populating",
       "event": "populate",
       "calls": [
-        "amt_InitOfficeHolders"
+        "init_Stadtaemter"
       ],
       "doc": "A new game starts: the town gets its first generation of office holders.",
-      "src": "amt_InitOfficeHolders:1"
+      "src": "init_Stadtaemter:1"
     },
     {
       "from": "populating",
       "to": "populated",
-      "doc": "All 30 city offices have a holder. amt_InitOfficeHolders returns 1.",
-      "src": "amt_InitOfficeHolders:343"
+      "doc": "All 30 city offices have a holder. init_Stadtaemter returns 1.",
+      "src": "init_Stadtaemter:343"
     },
     {
       "from": "*",
       "to": "loading",
       "event": "load",
       "calls": [
-        "srv_InitBuildingTypeTable",
+        "amt_Open",
         "ls_memread"
       ],
       "doc": "The loader resets the table first, then reads the count.",
@@ -258,7 +258,7 @@
     }
   ],
   "notes": [
-    "srv_InitBuildingTypeTable, the recovered name of the office table reset, is misleading: the body only touches the office table.",
+    "amt_Open, the recovered name of the office table reset, is misleading: the body only touches the office table.",
     "The server loader (SERVER 0x1000baf0) has the same checks and logs a message per failed field through err_DoLog. The client loader fails silently.",
     "amt_fio_SaveAemter formats the text 'amt_fio_SaveAemter(): count is %i' into a local buffer and never uses it.",
     "A savegame older than 0x10051 fills 37 slots. Slots 37 to 41 (roles 0x23 to 0x27) then keep their reset values."

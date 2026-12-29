@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1974 930" width="1974" height="930" role="img" aria-labelledby="t d" data-machine="ui-d2-gebaeude-optionen-dialog" data-key="70addd7500f1" data-body="0 74 1974 856">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1974 930" width="1974" height="930" role="img" aria-labelledby="t d" data-machine="ui-d2-gebaeude-optionen-dialog" data-key="b33b635868a1" data-body="0 74 1974 856">
 <title id="t">Gebaeude options panel</title><desc id="d">Options panel of a Gebaeude (building). The owner or user gets the management options, a stranger gets purchase options. Each option opens its own dialog; three options ask a yes or no question and act directly.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -269,8 +269,8 @@
 <text x="1812" y="215" text-anchor="middle">d2_ShowSellGebaeudeDialog</text>
 </g>
 <g class="fa-state" data-id="in-renovate">
-<rect x="1690" y="354" width="229" height="44" rx="22"/>
-<text x="1804.5" y="381" text-anchor="middle">d2_ShowRenovationDialog</text>
+<rect x="1690" y="354" width="213" height="44" rx="22"/>
+<text x="1796.5" y="381" text-anchor="middle">ob_GebaeudeRenovieren</text>
 </g>
 <g class="fa-state" data-id="in-offer">
 <rect x="389" y="527" width="236" height="44" rx="22"/>
@@ -281,8 +281,8 @@
 <text x="503" y="396" text-anchor="middle">d2_ShowGebaeudeSaleDialog</text>
 </g>
 <g class="fa-state" data-id="in-rooms">
-<rect x="1690" y="436" width="229" height="44" rx="22"/>
-<text x="1804.5" y="463" text-anchor="middle">d2_RunRoomUpgradeDialog</text>
+<rect x="1690" y="436" width="236" height="44" rx="22"/>
+<text x="1808" y="463" text-anchor="middle">ob_GebaeudeRaumErweitern</text>
 </g>
 <g class="fa-state fa-sub" data-id="in-upgrade" data-child="ui-d2-building-upgrade-dialog">
 <rect x="1690" y="682" width="260" height="62" rx="31"/>
@@ -290,13 +290,13 @@
 <text class="fa-child" x="1820" y="727" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="in-fire" data-child="ui-d2-fire-extinguish-dialog">
-<rect x="1690" y="262" width="252" height="62" rx="31"/>
-<text x="1816" y="289" text-anchor="middle">d2_RunFireExtinguishDialog</text>
-<text class="fa-child" x="1816" y="307" text-anchor="middle">▸ sub-machine</text>
+<rect x="1690" y="262" width="236" height="62" rx="31"/>
+<text x="1808" y="289" text-anchor="middle">ob_GebaeudeBrandLoeschen</text>
+<text class="fa-child" x="1808" y="307" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state" data-id="in-effects">
-<rect x="1690" y="774" width="221" height="44" rx="22"/>
-<text x="1800.5" y="801" text-anchor="middle">d2_ShowTechTreeEffects</text>
+<rect x="1690" y="774" width="229" height="44" rx="22"/>
+<text x="1804.5" y="801" text-anchor="middle">ob_GebaeudeAuswirkungen</text>
 </g>
 <g class="fa-state fa-final" data-id="closed">
 <rect x="1690" y="559" width="104" height="44" rx="22"/>

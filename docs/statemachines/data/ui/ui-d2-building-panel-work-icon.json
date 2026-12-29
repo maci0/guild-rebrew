@@ -9,7 +9,7 @@
   "stateVar": "d2_InfoPanelSlotIconIds[0]",
   "sources": [
     {
-      "function": "d2_UpdateSelectionPanel",
+      "function": "sv_UpdateInfoForm",
       "module": "GOLDTL",
       "va": "0x0052ea30",
       "basis": "native"
@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, kind, 3, building+1) found a record."
+      "doc": "he_ff_Handlung(2, 0, kind, 3, building+1) found a record."
     },
     {
       "name": "kind",
@@ -69,13 +69,13 @@
   "events": [
     {
       "id": "refresh",
-      "label": "Building branch of d2_UpdateSelectionPanel()",
+      "label": "Building branch of sv_UpdateInfoForm()",
       "doc": "See ui-d2-selection-panel-refresh."
     },
     {
       "id": "cleared",
       "label": "Another branch or panel teardown",
-      "doc": "The person, Transporter and empty branches and d2_DestroySelectionPanel destroy all four slot icons."
+      "doc": "The person, Transporter and empty branches and sv_CloseInfoForm destroy all four slot icons."
     }
   ],
   "initial": "absent",
@@ -104,8 +104,8 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "he_StartHandlungSearch",
-        "gm_GetElapsedMinutes"
+        "he_ff_Handlung",
+        "gm_time_DeltaTime"
       ],
       "doc": "The building is renovated (work mask 4) and its Handlung record was found: add the marker and write the progress.",
       "src": "0x0052ec14"
@@ -121,8 +121,8 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "he_StartHandlungSearch",
-        "gm_GetElapsedMinutes"
+        "he_ff_Handlung",
+        "gm_time_DeltaTime"
       ],
       "doc": "The building is built (work mask 1) and its Handlung record was found: add the marker and write the progress.",
       "src": "0x0052ecc1"
@@ -138,8 +138,8 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "he_StartHandlungSearch",
-        "gm_GetElapsedMinutes"
+        "he_ff_Handlung",
+        "gm_time_DeltaTime"
       ],
       "doc": "The building is upgraded (work mask 0x40) and its Handlung record was found: add the marker and write the progress.",
       "src": "0x0052edad"
@@ -155,8 +155,8 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "he_StartHandlungSearch",
-        "gm_GetElapsedMinutes"
+        "he_ff_Handlung",
+        "gm_time_DeltaTime"
       ],
       "doc": "The building is getting a room upgrade (work mask 0x80) and its Handlung record was found: add the marker and write the progress.",
       "src": "0x0052ee78"

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-zunft-level2-start.json`](../../data/ui/ui-d2-zun
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Public places and guild houses](map-ui-places.md)
 
-Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.
+Entry point of a Zunft (guild) action that needs a target building. amt_PossblUseEhrenamtLevel2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-zunft-level2-start)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not started | start |  | Permission check | The action button was pressed. |  | `amt_CanUpgradeBuildingTier2` | `d2_StartZunftLevel2Action:8` |
+| 0 | Not started | start |  | Permission check | The action button was pressed. |  | `amt_PossblUseEhrenamtLevel2` | `d2_StartZunftLevel2Action:8` |
 | 1 | Permission check | automatic | `can == 1` | City map picker | The player may use the action, so the map picker opens. |  | `d2_RunCityScrollMapDialog` `d2_RunZunftLevel2Dialog` | `d2_StartZunftLevel2Action:65` |
 | 2 | Permission check | automatic | `can == -1` | Not started | The check failed outright: the generic 'action failed' message is shown. |  | `sv_MessageBox` | `d2_StartZunftLevel2Action:13` |
 | 3 | Permission check | automatic |  | Not started | Another blocker applies. sv_CompareSpielerAps(player, 5) shows the matching message. |  | `sv_CompareSpielerAps` | `d2_StartZunftLevel2Action:16` |
@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can` | input | int | 1 | -1..1 | Result of amt_CanUpgradeBuildingTier2 for the local player: 1 allowed, -1 failed, other values blocked. |
+| `can` | input | int | 1 | -1..1 | Result of amt_PossblUseEhrenamtLevel2 for the local player: 1 allowed, -1 failed, other values blocked. |
 
 ## Sources
 

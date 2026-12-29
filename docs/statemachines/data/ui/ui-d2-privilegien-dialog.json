@@ -5,7 +5,7 @@
  "parent": "ui-dialog-loop",
  "subsystem": "ui",
  "kind": "fsm",
- "summary": "List of the privileges the local player may use. Mode 2 lists the player's own; mode 10 those usable through another office holder under the player's influence (action 0x45). Clicking a privilege hides the list and runs it through gm_CheckPrivilege.",
+ "summary": "List of the privileges the local player may use. Mode 2 lists the player's own; mode 10 those usable through another office holder under the player's influence (action 0x45). Clicking a privilege hides the list and runs it through prv_EvalPriv.",
  "stateVar": "mode (local): 2 or 10",
  "sources": [
   {
@@ -72,7 +72,7 @@
   {
    "id": "tick",
    "label": "Periodic check",
-   "doc": "Every 500 game ticks, or at once after a change, gm_CheckPrivilege rechecks the list entries for all 0x3a privileges."
+   "doc": "Every 500 game ticks, or at once after a change, prv_EvalPriv rechecks the list entries for all 0x3a privileges."
   },
   {
    "id": "rmb",
@@ -105,7 +105,7 @@
   {
    "id": "blocked",
    "label": "Privilege message shown",
-   "doc": "The player currently cannot use privileges and only gets a message (d2_ShowPrivilegMessage).",
+   "doc": "The player currently cannot use privileges and only gets a message (prv_Panel).",
    "kind": "final"
   },
   {
@@ -145,7 +145,7 @@
    "event": "call",
    "guard": "inJail",
    "calls": [
-    "d2_ShowPrivilegMessage"
+    "prv_Panel"
    ],
    "doc": "The player is barred from using privileges, so only the notice appears.",
    "src": "d2_ShowPrivilegien:25"
@@ -205,8 +205,8 @@
     "mode = 2"
    ],
    "calls": [
-    "he_StartHandlungSearch",
-    "gm_CheckPrivilege"
+    "he_ff_Handlung",
+    "prv_EvalPriv"
    ],
    "doc": "The influence over the other office holder has ended, so the list falls back to the player's own privileges.",
    "src": "d2_ShowPrivilegien:67"
@@ -216,8 +216,8 @@
    "to": "own",
    "event": "tick",
    "calls": [
-    "he_StartHandlungSearch",
-    "gm_CheckPrivilege"
+    "he_ff_Handlung",
+    "prv_EvalPriv"
    ],
    "doc": "The list is checked again and redrawn if any privilege became available or unavailable.",
    "src": "d2_ShowPrivilegien:77"
@@ -227,8 +227,8 @@
    "to": "other",
    "event": "tick",
    "calls": [
-    "he_StartHandlungSearch",
-    "gm_CheckPrivilege"
+    "he_ff_Handlung",
+    "prv_EvalPriv"
    ],
    "doc": "The list is checked again and redrawn if any privilege changed.",
    "src": "d2_ShowPrivilegien:77"
@@ -242,7 +242,7 @@
    ],
    "calls": [
     "d2_SetFormVisibility",
-    "gm_CheckPrivilege"
+    "prv_EvalPriv"
    ],
    "doc": "The player uses one of their own privileges (request kind 3).",
    "src": "d2_ShowPrivilegien:170"
@@ -256,7 +256,7 @@
    ],
    "calls": [
     "d2_SetFormVisibility",
-    "gm_CheckPrivilege"
+    "prv_EvalPriv"
    ],
    "doc": "The player uses a privilege through the other office holder (request kind 4).",
    "src": "d2_ShowPrivilegien:170"
@@ -307,7 +307,7 @@
   }
  ],
  "notes": [
-  "gm_CheckPrivilege is used in four request kinds: 1 and 2 query the state for the own or the other list, 3 and 4 execute. The privilege dialogs in this group (ui-d2-gesetz-dialog, ui-d2-unterschlagung-dialog, ui-d2-expel-worker-dialog) receive request kind 3 or 4 as their first request field.",
+  "prv_EvalPriv is used in four request kinds: 1 and 2 query the state for the own or the other list, 3 and 4 execute. The privilege dialogs in this group (ui-d2-gesetz-dialog, ui-d2-unterschlagung-dialog, ui-d2-expel-worker-dialog) receive request kind 3 or 4 as their first request field.",
   "More than 9 entries add scroll buttons to the list.",
   "The form name and message are macros (PRIV_FORM, PRIV_MESSAGE) per edition. GOLD is 1403 bytes, GOLDTL and GOLDDETL 1400.",
   "usedOk is declared for documentation; the redraw after a used privilege is not modelled as a separate state."

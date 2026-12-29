@@ -8,7 +8,7 @@
   "summary": "Guard building dialog with three rows: two training kinds (action 0x16 with kind 2 and 3) and regeneration (action 0x6c). A row click assigns the selected workers, at most 3 trainees in total, or without a selection selects the workers already in that activity.",
   "sources": [
     {
-      "function": "d2_RunWorkerTrainingDialog",
+      "function": "ob_HandleTraining",
       "module": "GOLDTL",
       "va": "0x005c79a0",
       "basis": "source"
@@ -123,7 +123,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "d2_RestoreHudAfterDialog, d2_DestroyForm, d3_EndCameraAndUiMode, then the selection is cleared.",
+      "doc": "d2_RestoreHudAfterDialog, d2_DestroyForm, sv_ZoomOut, then the selection is cleared.",
       "kind": "final"
     }
   ],
@@ -150,7 +150,7 @@
       "calls": [
         "d2_RestoreHudAfterDialog",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "sv_ClearObjectSelection"
       ],
       "src": "0x005c7bf0",
@@ -184,7 +184,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection",
         "sv_MessageBox"
       ],
@@ -203,7 +203,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection"
       ],
       "doc": "Command 0x16 with kind byte 2 for each selected worker.",
@@ -215,7 +215,7 @@
       "event": "row0",
       "guard": "row0",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_LookupEntityRecordById"
       ],
       "doc": "No selection: every worker in training kind 2 gets its selected byte +0x188 set.",
@@ -249,7 +249,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection",
         "sv_MessageBox"
       ],
@@ -268,7 +268,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection"
       ],
       "doc": "Command 0x16 with kind byte 3 for each selected worker.",
@@ -280,7 +280,7 @@
       "event": "row1",
       "guard": "row1",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_LookupEntityRecordById"
       ],
       "doc": "No selection: every worker in training kind 3 gets its selected byte +0x188 set.",
@@ -313,7 +313,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection"
       ],
       "doc": "Command 0x6c per selected worker until the counter reaches 3, carrying the selected building id unless its first word is 0xfd. No limit message on this row unless the counter was already above 3.",
@@ -325,7 +325,7 @@
       "event": "row2",
       "guard": "row2",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_LookupEntityRecordById"
       ],
       "doc": "No selection: every worker in action 0x6c gets selected.",

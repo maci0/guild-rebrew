@@ -27,7 +27,7 @@
         "0": "no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3",
         "-2": "fewer than 8 points at entity +0x194"
       },
-      "doc": "amt_CheckHighOfficeEligibility for the local player (amt_CheckHighOfficeEligibility:1, RELOC)."
+      "doc": "amt_PossblUseEhrenamtLevel3 for the local player (amt_PossblUseEhrenamtLevel3:1, RELOC)."
     },
     {
       "name": "grade",
@@ -81,12 +81,12 @@
     },
     {
       "id": "in-discord",
-      "label": "d2_RunAmtChamberMenu (discord)",
+      "label": "ob_SelectKammer (discord)",
       "doc": "Office chamber menu with d2_RunOfficeDiscordDialog as handler."
     },
     {
       "id": "in-feud",
-      "label": "d2_RunAmtChamberMenu (feud)",
+      "label": "ob_SelectKammer (feud)",
       "doc": "Office chamber menu with d2_RunOfficeFeudDialog as handler."
     },
     {
@@ -102,7 +102,7 @@
       "to": "c-elig",
       "event": "open",
       "calls": [
-        "amt_CheckHighOfficeEligibility"
+        "amt_PossblUseEhrenamtLevel3"
       ],
       "doc": "The player uses the privilege action.",
       "src": "d2_RunHighOfficePrivilegeDialog:7"
@@ -148,7 +148,7 @@
       "to": "in-discord",
       "guard": "grade == 0x1f || grade == 0x21",
       "calls": [
-        "d2_RunAmtChamberMenu"
+        "ob_SelectKammer"
       ],
       "doc": "These masters may sow discord in an office chamber.",
       "src": "d2_RunHighOfficePrivilegeDialog:35"
@@ -158,7 +158,7 @@
       "to": "in-feud",
       "guard": "grade == 0x20",
       "calls": [
-        "d2_RunAmtChamberMenu"
+        "ob_SelectKammer"
       ],
       "doc": "This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations.",
       "src": "d2_RunHighOfficePrivilegeDialog:38"
@@ -167,7 +167,7 @@
       "from": "c-grade",
       "to": "done",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21.",
       "src": "d2_RunHighOfficePrivilegeDialog:40"
@@ -177,7 +177,7 @@
       "to": "done",
       "event": "sub-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
       "src": "d2_RunHighOfficePrivilegeDialog:40"
@@ -187,7 +187,7 @@
       "to": "done",
       "event": "sub-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
       "src": "d2_RunHighOfficePrivilegeDialog:40"
@@ -197,7 +197,7 @@
       "to": "done",
       "event": "sub-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
       "src": "d2_RunHighOfficePrivilegeDialog:40"

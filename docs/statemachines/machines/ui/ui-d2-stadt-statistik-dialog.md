@@ -64,7 +64,7 @@ stateDiagram-v2
 | `enter` | d2_RunStadtStatistikDialog() | The player presses the city statistics button of the HUD. |
 | `toggle-series` | Check box of series row clicked | d2_DialogButtonAction is not -1. The code reads all five boxes with d2_GetControlValue. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
+| `frame` | MASTER returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
 
 ## Variables
 

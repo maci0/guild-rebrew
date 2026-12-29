@@ -30,7 +30,7 @@
       "init": 0,
       "min": 0,
       "max": 8,
-      "doc": "Number of the player's type 0x18 actions found by he_StartHandlungSearch(2, 2, slot, 0, 0x18) and he_fn_Handlung."
+      "doc": "Number of the player's type 0x18 actions found by he_ff_Handlung(2, 2, slot, 0, 0x18) and he_fn_Handlung."
     },
     {
       "name": "cancel_yes",
@@ -116,7 +116,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
     }
   ],
@@ -142,7 +142,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and d3_EndCameraAndUiMode, returns ret."
+      "doc": "The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and sv_ZoomOut, returns ret."
     },
     {
       "id": "rejected",
@@ -164,7 +164,7 @@
       ],
       "src": "0x005bf5a3",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The request starts and the running spy missions are searched."
     },
@@ -284,9 +284,9 @@
       "src": "0x005bf9ba",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
-      "doc": "The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0."
+      "doc": "The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next MASTER call returns 0."
     },
     {
       "from": "open",

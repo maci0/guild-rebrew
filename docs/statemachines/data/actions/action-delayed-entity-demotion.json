@@ -73,7 +73,7 @@
     {
       "id": "tick",
       "label": "he_RunMeisterPruefung()",
-      "doc": "One dispatch from he_RunDueActions."
+      "doc": "One dispatch from he_Update."
     },
     {
       "id": "cancel",
@@ -127,7 +127,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterPruefung:9",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
@@ -156,7 +156,7 @@
       "calls": [
         "cm_SendCopyEntityData",
         "cm_RequestSetEntityLevel",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterPruefung:23",
       "doc": "The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank."
@@ -171,14 +171,14 @@
       ],
       "calls": [
         "cm_RequestSetEntityLevel",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterPruefung:25",
       "doc": "The delay is over for a computer controlled character: it gets the next higher rank without a notice."
     }
   ],
   "notes": [
-    "The handler never changes the due time, so after the first due dispatch it runs on every he_RunDueActions pass until the counter is below zero.",
+    "The handler never changes the due time, so after the first due dispatch it runs on every he_Update pass until the counter is below zero.",
     "If the character lookup fails the counter keeps decreasing and the record stays allocated until a cancel value is written.",
     "GOLD 0x0055cd50 and GOLDDETL 0x0054b140 are the same function (262 bytes each).",
     "occupation_code - 1 is a promotion: he_RunMeisterBestanden sets the same code - 1 while it shows the popup Berufe\\Meisterpruefung_BESTANDEN (exam passed), and gm_SetEntityLevel keeps the lowest code reached as the best rank per profession. The word demotion in the file name is wrong."

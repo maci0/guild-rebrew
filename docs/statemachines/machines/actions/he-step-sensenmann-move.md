@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-step-sensenmann-move.json`](../../data/actions/he-step-sensenmann-move.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Movement step of the Sensenmann plague event (kind 120). he_RunSensenmann calls it in action_state 0; the return value tells the caller whether the figure is still flying (1), has reached the target building (2) or is not ready (0). Each moving call advances the 3D node toward the target by the game ticks elapsed since the previous call.
 

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-ueberfall.json`](../../data/actions/he-run-ueberfall.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Up to 8 raiders walk to an ambush point named at +0xac and wait there. Each wait tick rolls for an attack; a hit stages a fight cutscene packet and the action follows the cutscene until it ends. The wait ends 48 hours after the start (deadline at +0xcc). Kind 0x48 is HE_UEBERFALL (ambush) in he_ActionNames.
 
@@ -59,15 +59,15 @@ stateDiagram-v2
 | 0 | any state | cancel |  | -1 / -2 Return home | The ambush is called off from outside or ended by one of its own steps. |  |  | `0x0056bee1` |
 | 1 | 0 March out | step | `cmd_done && authority && raiders == 0` | -1 / -2 Return home | None of the assigned raiders resolves any more, so the ambush is called off: cm_SendSetHE(-1), +0xe4 = 0. |  | `cm_SendSetHE` | `0x0056b835` |
 | 2 | 0 March out | step | `cmd_done` | 1 Lie in wait | The raiders are committed and walk out to the ambush point. With authority every raider gets the action slot and walks to the point (tag "Ueberfall"); +0xe4 = average of the raiders' level byte. Due = now + 30 minutes. action_state is incremented directly. |  | `he_AssignActionSlot` `ch_StartMovement` `gm_AddTime` | `0x0056b81d` |
-| 3 | 1 Lie in wait | step | `cmd_done && authority && point_found && !cutscene_busy && attack_roll && home_found` | 2 Await cutscene packet | The band strikes: a fight cutscene is requested with the raiders and any suitable transports passing nearby as victims. Builds a kind 3 cutscene packet (sub type 0xa2, mode 2) with the raiders, up to 3 victim transporters and the home Gebaeude, start time now + 15 minutes (native pushes gm_AddTime(time, 0, 0xf, 0) at 0x0056bcc1). The packet id goes to +0xdc and action_state is set to 2 directly. | `attacks++` | `d3_FindObject` `he_CharacterBehavior` `he_StartHandlungSearch` `he_fn_Handlung` `gm_CalcEntityInventoryStats` `gm_ff_Objekt` `gm_EquipDuelist` `cm_EnqueueStagedPacket` | `0x0056bd0f` |
-| 4 | 1 Lie in wait | step | `cmd_done && authority && point_found && !cutscene_busy && attack_roll && !home_found` | Freed | The band would strike but its home building is gone, so the ambush is dropped. The record is freed directly: the raiders are neither sent home nor released from their action slots. |  | `he_FreeAction` | `0x0056bb65` |
+| 3 | 1 Lie in wait | step | `cmd_done && authority && point_found && !cutscene_busy && attack_roll && home_found` | 2 Await cutscene packet | The band strikes: a fight cutscene is requested with the raiders and any suitable transports passing nearby as victims. Builds a kind 3 cutscene packet (sub type 0xa2, mode 2) with the raiders, up to 3 victim transporters and the home Gebaeude, start time now + 15 minutes (native pushes gm_AddTime(time, 0, 0xf, 0) at 0x0056bcc1). The packet id goes to +0xdc and action_state is set to 2 directly. | `attacks++` | `d3_FindObject` `he_CharacterBehavior` `he_ff_Handlung` `he_fn_Handlung` `gm_CalcEntityInventoryStats` `gm_ff_Objekt` `gm_EquipDuelist` `cm_EnqueueStagedPacket` | `0x0056bd0f` |
+| 4 | 1 Lie in wait | step | `cmd_done && authority && point_found && !cutscene_busy && attack_roll && !home_found` | Freed | The band would strike but its home building is gone, so the ambush is dropped. The record is freed directly: the raiders are neither sent home nor released from their action slots. |  | `he_FreeHandlungsEinheit` | `0x0056bb65` |
 | 5 | 1 Lie in wait | step | `cmd_done && before_deadline` | 1 Lie in wait | No attack this time; the band keeps waiting and checks again a little later. Due = now + gm_AddTime(0, gm_RandomMod(5) + 10, 0). |  | `gm_RandomMod` `gm_AddTime` | `0x0056bd67` |
 | 6 | 1 Lie in wait | step | `cmd_done` | -1 / -2 Return home | The band waited the whole allotted time without a fight and gives up. Deadline passed: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `0x0056bd91` |
 | 7 | 2 Await cutscene packet | step | `cmd_done && packet_done && !packet_result` | 1 Lie in wait | The fight scene could not be created, so the band goes back to waiting. The packet produced no cutscene: cm_SendSetHE(1). |  | `cm_GetCommandResult` `cm_SendSetHE` | `0x0056bdd7` |
 | 8 | 2 Await cutscene packet | step | `cmd_done && packet_done && packet_result` | 3 Cutscene running | The fight scene is running. +0xe0 = cutscene id from the result, due = now + 1 minute. |  | `cm_GetCommandResult` `gm_AddTime` | `0x0056be31` |
 | 9 | 3 Cutscene running | step | `cmd_done && cutscene_running` | 3 Cutscene running | The fight is still going on; check again later. Due = now + 5 minutes. |  | `cut_FindCutsceneById` `gm_AddTime` | `0x0056be87` |
 | 10 | 3 Cutscene running | step | `cmd_done` | -1 / -2 Return home | The fight is finished, so the ambush ends. Cutscene gone: action_state = -1 written directly, due = now + 1 second. |  | `gm_AddTime` | `0x0056bed3` |
-| 11 | -1 / -2 Return home | step | `cmd_done` | Freed | The raiders walk home, are released for other work, and the ambush is removed. With authority every raider walks back to the Gebaeude at +0x10 (when it resolves) and its action slot is cleared. |  | `gm_StartFilteredEntitySearch` `ch_StartMovement` `he_AssignActionSlot` `he_FreeAction` | `0x0056bf5f` |
+| 11 | -1 / -2 Return home | step | `cmd_done` | Freed | The raiders walk home, are released for other work, and the ambush is removed. With authority every raider walks back to the Gebaeude at +0x10 (when it resolves) and its action slot is cleared. |  | `gm_StartFilteredEntitySearch` `ch_StartMovement` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x0056bf5f` |
 
 ## Events
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `cutscene_busy` | input | bool | 0 |  | cut_FindCutscene(3, -1) != 0. |
 | `attack_roll` | input | bool | 0 |  | gm_RandomMod(100) > limit. limit is 0x1e when an action of kind 0x51 exists, else 0x50, and 0 when gm_AllEntitiesControllable is set. |
 | `home_found` | input | bool | 1 |  | The Gebaeude at +0x10 resolves. |
-| `before_deadline` | input | bool | 1 |  | gm_CompareGameTime(gm_GameTime, +0xcc) < 0. |
+| `before_deadline` | input | bool | 1 |  | gm_VergleicheDatum(gm_GameTime, +0xcc) < 0. |
 | `packet_done` | input | bool | 0 |  | cm_GetCommandStatus(+0xdc) is nonzero. |
 | `packet_result` | input | bool | 1 |  | cm_GetCommandResult(+0xdc) is not null. |
 | `cutscene_running` | input | bool | 1 |  | cut_FindCutsceneById(+0xe0) != 0. |

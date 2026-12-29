@@ -5,7 +5,7 @@
   "parent": "action-duell-cutscene",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0x46, HE_BELEIDIGUNG_MSG (message about an insult) in he_ActionNames, created by he_StartDuellCutscene for a player target. It opens an action popup that asks the target to accept or decline the Duell (duel), waits up to 2 game hours for a button, and reports the answer to the kind 0x47 record whose serial it carries at +0xac. The record has flags 9, so he_RunQueuedActions steps it on every pass instead of he_RunDueActions.",
+  "summary": "Action kind 0x46, HE_BELEIDIGUNG_MSG (message about an insult) in he_ActionNames, created by he_StartDuellCutscene for a player target. It opens an action popup that asks the target to accept or decline the Duell (duel), waits up to 2 game hours for a button, and reports the answer to the kind 0x47 record whose serial it carries at +0xac. The record has flags 9, so he_UpdateRealTime steps it on every pass instead of he_Update.",
   "stateVar": "((HE_ACTION_RECORD*) o)->action_state",
   "sources": [
     {
@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_StartHandlungSearch(1, 1, +0xac) found the kind 0x47 record and both of its duelists exist."
+      "doc": "he_ff_Handlung(1, 1, +0xac) found the kind 0x47 record and both of its duelists exist."
     },
     {
       "name": "duel_found",
@@ -47,14 +47,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot left a slot pointer at +0x74."
+      "doc": "he_OpenForm left a slot pointer at +0x74."
     },
     {
       "name": "deadline_passed",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0x52) > 0: more than 2 hours since the popup opened."
+      "doc": "gm_VergleicheDatum(gm_GameTime, +0x52) > 0: more than 2 hours since the popup opened."
     },
     {
       "name": "prompt_active",
@@ -99,7 +99,7 @@
     {
       "id": "tick",
       "label": "he_RunDuellIntro()",
-      "doc": "Dispatch call from he_RunQueuedActions."
+      "doc": "Dispatch call from he_UpdateRealTime."
     },
     {
       "id": "cancel",
@@ -158,11 +158,11 @@
       "actions": [
         "answer = duel_found ? 3 : 0"
       ],
-      "doc": "The duel is off because the request or a duelist is gone, so the player is not asked. Closes the popup if one exists. If the kind 0x47 record was found: its due_time = now and cm_SendSetHE(-1) for it. Then he_FreeAction.",
+      "doc": "The duel is off because the request or a duelist is gone, so the player is not asked. Closes the popup if one exists. If the kind 0x47 record was found: its due_time = now and cm_SendSetHE(-1) for it. Then he_FreeHandlungsEinheit.",
       "calls": [
-        "d2_CloseActionPopup",
+        "he_CloseForm",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:80"
     },
@@ -173,7 +173,7 @@
       "guard": "duel_valid && popup_created",
       "doc": "The challenged player sees who demands the duel and has two hours to answer. Popup built: voice sample NeueMessage_s_01 unless gm_InWorldHud == 2, text 0x1d6c, portrait tile of the challenger, text 0x1d6b. Start time = now, due_time = now + 2 hours, action_state++.",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "sb_PlayByName",
         "d2_SetForm",
         "io_Text",
@@ -190,8 +190,8 @@
       "guard": "duel_valid && !popup_created",
       "doc": "No popup slot: the record is freed without telling the kind 0x47 record, which then runs into its own 24 hour timeout.",
       "calls": [
-        "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_OpenForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:89"
     },
@@ -204,9 +204,9 @@
         "answer = duel_found ? 3 : 0"
       ],
       "calls": [
-        "d2_CloseActionPopup",
+        "he_CloseForm",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:80",
       "doc": "The duel request or one of the duelists vanished while the popup was open. The popup closes and the request, if it still exists, is ended."
@@ -222,8 +222,8 @@
       "doc": "The player let the two hours pass, which counts as a refusal. he_DeclineDuell runs and the popup closes.",
       "calls": [
         "he_DeclineDuell",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:20"
     },
@@ -245,8 +245,8 @@
       ],
       "calls": [
         "he_AcceptDuell",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:32",
       "doc": "The player accepts the duel. Both duelists are notified and the duel request moves on to the agreed state."
@@ -261,8 +261,8 @@
       ],
       "calls": [
         "he_DeclineDuell",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:35",
       "doc": "The player refuses the duel. The refusal costs the target favor with the office holders and ends the request."
@@ -274,8 +274,8 @@
       "guard": "button != 1 && button != 2",
       "doc": "Any other button closes the popup and frees the record without calling accept or decline.",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:38"
     },
@@ -295,9 +295,9 @@
       ],
       "doc": "Same abort path as an invalid duel record.",
       "calls": [
-        "d2_CloseActionPopup",
+        "he_CloseForm",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:80"
     }
@@ -305,6 +305,6 @@
   "notes": [
     "Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (the DUELL_ macros above he_RunDuellIntro). The state logic is the same.",
     "Any action_state other than 0, 1, -1, -2 returns without action (default case).",
-    "The flags value 9 comes from the create request built in he_StartDuellCutscene:110; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check."
+    "The flags value 9 comes from the create request built in he_StartDuellCutscene:110; bit 8 puts the record in he_ActiveActions, which he_UpdateRealTime walks without a due time check."
   ]
 }

@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The list of rooms this building type can get is built, with prices scaled by the difficulty level. | `sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_ff_Objekt` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_CreateWindowScrollbar` `eval_ObjektPreis2Credits` `d2_AddElementToWindow` `io_sprintf` `d2_ShowTxt` `d2_SetOverlayAnimation` `d2_ResetSelectionAndInput` | `0x005c2b86` |
+| 0 | Not running | enter |  | Dialog loop | The list of rooms this building type can get is built, with prices scaled by the difficulty level. | `sent = 0`<br>`msgbox = 0`<br>`close_requested = 0` | `he_ff_Handlung` `he_fn_Handlung` `gm_ff_Objekt` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_CreateWindowScrollbar` `eval_ObjektPreis2Credits` `d2_AddElementToWindow` `io_sprintf` `d2_ShowTxt` `d2_SetOverlayAnimation` `d2_ResetSelectionAndInput` | `0x005c2b86` |
 | 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the dialog. | `close_requested = 1` |  | `0x005c2d62` |
 | 2 | Dialog loop | press-close |  | Dialog loop | The player closes the dialog. | `close_requested = 1` |  | `0x005c2d6b` |
 | 3 | Dialog loop | press-room | `row_available` | Check order | The player asks to build the clicked room. |  |  | `0x005c2d9a` |
@@ -56,17 +56,17 @@ stateDiagram-v2
 | 5 | Check order | automatic | `!can_pay` | Dialog loop | The player cannot afford the room. Nothing is paid or sent and the dialog stays open. sv_CompareSpielerWaehrung itself shows the not enough money message (text 0x75). |  | `sv_CompareSpielerWaehrung` | `0x005c2e3e` |
 | 6 | Check order | automatic |  | Dialog loop | The player pays the price and the build order for the room goes to the server. Packet: type 0x1f, +8 local player entity id, +0xc and +0x58 building id, game time, +0x36 = 1, +0x5c room type. Credits move from the player to -1. Log tag at 0x6ac618. | `sent++` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c2ef7` |
 | 7 | Dialog loop | frame | `close_requested \|\| building_lost` | Closed | The player closed the dialog, or the building was lost or marked as unusable while the dialog was open. The building test at 0x005c2d49 runs at the top of each loop pass and sets d2_DialogCloseRequested. |  | `gm_SearchTable67` `d2_DestroyForm` | `0x005c30af` |
-| 8 | Dialog loop | frame |  | Dialog loop | The dialog stays open. Progress bars, installed notes and the count of remaining rooms are refreshed. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_GetElapsedMinutes` `gm_ff_Objekt` `d2_SetLabelText` `io_Text` | `0x005c30af` |
+| 8 | Dialog loop | frame |  | Dialog loop | The dialog stays open. Progress bars, installed notes and the count of remaining rooms are refreshed. |  | `he_ff_Handlung` `he_fn_Handlung` `gm_time_DeltaTime` `gm_ff_Objekt` `d2_SetLabelText` `io_Text` | `0x005c30af` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunRoomUpgradeDialog(productionBuilding) | The player chose to extend a production building with a new room. |
+| `enter` | ob_GebaeudeRaumErweitern(productionBuilding) | The player chose to extend a production building with a new room. |
 | `press-room` | Room row button pressed | The player clicks a room's picture button in the list: d2_CurrentElementId equals the button id of a row. |
 | `press-close` | Button action 1 | The player presses the dialog's close control. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
-| `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7. |
+| `frame` | MASTER returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7. |
 
 ## Variables
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRoomUpgradeDialog` | C source | EXACT | GOLDTL `0x005c2a40` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_GebaeudeRaumErweitern` | C source | EXACT | GOLDTL `0x005c2a40` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Sub-machines
 

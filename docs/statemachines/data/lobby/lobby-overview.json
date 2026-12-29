@@ -8,7 +8,7 @@
   "summary": "The time between joining a network session and the start of the game: lobby requests, player states, chat and the ready protocol.",
   "sources": [
     {
-      "function": "gm_HandleIncitingHatredPrivilege",
+      "function": "prvc_HassErzeugen",
       "module": "GOLD",
       "va": "0x004f6f10",
       "basis": "source"

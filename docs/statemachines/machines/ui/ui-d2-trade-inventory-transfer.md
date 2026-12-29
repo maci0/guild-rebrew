@@ -116,12 +116,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTradeInventoryPanel` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_Transport` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 
 - Reversed from the native GOLDTL code; src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.
-- The three picked flags are inferred names: v38 is the result of the storage grid sync functions, has_cart_selection comes from the cart cargo controls and has_active_item_slots from d2_UpdateActiveItemSlots.
+- The three picked flags are inferred names: v38 is the result of the storage grid sync functions, has_cart_selection comes from the cart cargo controls and has_active_item_slots from ob_UpdateInventory.
 - Cart clicks arrive as dialog button actions on the cart control; storage and inventory clicks are tested through d2_HoveredWindow with io_LeftButtonClicked or io_LeftButtonPressed. The cart to inventory case tests the current element against the inventory window id at 0x6abb00.
 - cm_SendSellObjekt is called as (target, source, good, amount, town, price) in the other three calls of the C mirror. The native cart to inventory call (0x005bcc4b to 0x005bcc71) passes (local player entity, id of the cart's entity of type 0x1dd from gm_ff_Objekt(cart +0x14, 1, 0, 0x1dd), good, amount after gm_CheckInventoryCapacity, town, 0), and so does the C mirror.
 - In cart to storage, a refused good shows its message and the loop continues with the next cargo place, so one click can both move and refuse.

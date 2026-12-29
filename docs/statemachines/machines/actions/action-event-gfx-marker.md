@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-event-gfx-marker.json`](../../data/actions/action-event-gfx-marker.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Controls the small animated icon shown in the town view over the object an action concerns (coin for a sale, hammer for repair or upgrade, spyglass for spying, exclamation mark for a notice). The timed dispatch pass creates the icon once per record when the building info option is on; a prune pass and the action handlers remove it.
 
@@ -43,9 +43,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No icon | due-pass | `show_info && kind_has_icon && target_ok && marker_free` | Icon shown | The player has building info switched on and this action has something to point at, so an icon is attached: coin (he_muenze) for a building offered for sale 0x1b, golden hammer for repair 0x1c, saw and hammer for 0x1e, plus and hammer for extensions 0x1f and 2, spyglass for the local player's own building spying 0x40, blows icon for a beating 0x1a, exclamation mark at the notice board (SCHWARZES_BRETT) for a pamphlet 0x35 against the local player, at the stage (TRIBUENE) for a bard performance 0x6b in state 2 while the local player's flag 0x20000 is clear, and at the workshop for a production 4 with field +0xc8 set. |  | `gm_SearchTable67` `he_CreateGfxInfo` `he_CreateAnimatedEntityMarker` | `he_CreateEventGfxInfo:12` |
-| 1 | No icon | due-pass |  | No icon | No icon is created: the option is off, the kind has no icon, the target is not visible to this player, or all 64 marker entries are used. |  |  | `he_CreateEventGfxInfo:9` |
-| 2 | Icon shown | prune | `!show_info` | Icon removed, pointer kept | The player switched building info off. The icon object is destroyed and the remaining icons over that building are rearranged. |  | `d3_FreeEventGfxSlot` `he_ArrangeEntityMarkers` `d3_KillObject` | `d3_PruneEventGfxSlots:9` |
+| 0 | No icon | due-pass | `show_info && kind_has_icon && target_ok && marker_free` | Icon shown | The player has building info switched on and this action has something to point at, so an icon is attached: coin (he_muenze) for a building offered for sale 0x1b, golden hammer for repair 0x1c, saw and hammer for 0x1e, plus and hammer for extensions 0x1f and 2, spyglass for the local player's own building spying 0x40, blows icon for a beating 0x1a, exclamation mark at the notice board (SCHWARZES_BRETT) for a pamphlet 0x35 against the local player, at the stage (TRIBUENE) for a bard performance 0x6b in state 2 while the local player's flag 0x20000 is clear, and at the workshop for a production 4 with field +0xc8 set. |  | `gm_SearchTable67` `he_CreateGfxInfo` `he_AddGfx` | `he_CheckForNewGfxInfo:12` |
+| 1 | No icon | due-pass |  | No icon | No icon is created: the option is off, the kind has no icon, the target is not visible to this player, or all 64 marker entries are used. |  |  | `he_CheckForNewGfxInfo:9` |
+| 2 | Icon shown | prune | `!show_info` | Icon removed, pointer kept | The player switched building info off. The icon object is destroyed and the remaining icons over that building are rearranged. |  | `d3_FreeEventGfxSlot` `he_GfxInfoSetPosByParent` `d3_KillObject` | `d3_PruneEventGfxSlots:9` |
 | 3 | Icon shown | prune | `!record_alive` | No icon | The action record was freed or reused (its serial no longer matches), so its orphaned icon is removed. The freed record is zeroed, which also clears the field. |  | `d3_FreeEventGfxSlot` | `d3_PruneEventGfxSlots:7-8` |
 | 4 | Icon shown | prune |  | Icon shown | The record is still the same and the option is on: the icon stays. |  |  | `d3_PruneEventGfxSlots:6` |
 | 5 | Icon shown | handler-release |  | No icon | The action itself takes the icon away, for example the bard event once the local player has seen the performance or when it ends. |  | `d3_FreeEventGfxSlot` | `he_RunBarde:92` |
@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `due-pass` | he_RunDueActions() visits the record | Every timed pass calls he_CreateEventGfxInfo for each live record without flags 8 or 0x10, before the due test. |
+| `due-pass` | he_Update() visits the record | Every timed pass calls he_CheckForNewGfxInfo for each live record without flags 8 or 0x10, before the due test. |
 | `prune` | d3_PruneEventGfxSlots() | First step of every timed pass: drop markers whose record changed or when the option is off. |
 | `handler-release` | handler frees the marker | An action handler calls d3_FreeEventGfxSlot and clears the record field, for example when the action finishes. |
 
@@ -73,15 +73,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_CreateEventGfxInfo` | C source | EXACT | GOLDTL `0x00546850` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_CheckForNewGfxInfo` | C source | EXACT | GOLDTL `0x00546850` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `he_CreateGfxInfo` | C source | EXACT | GOLDTL `0x00546720` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `d3_PruneEventGfxSlots` | C source | EXACT | GOLDTL `0x00546b40` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `d3_FreeEventGfxSlot` | C source | EXACT | GOLDTL `0x005467e0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
-| `he_RunDueActions` | C source | EXACT | GOLDTL `0x00546d10` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_Update` | C source | EXACT | GOLDTL `0x00546d10` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 | `he_RunBarde` | C source | EXACT | GOLDTL `0x00555d30` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
 - he_RunBarde is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.
-- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:331-333 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
+- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CheckForNewGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:330-332 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
 - Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object.

@@ -29,18 +29,18 @@ typedef struct {
 	int n;
 } pickctx;
 
-int gm_GetSeason(char*);
+int gm_time_GetRealSeason(char*);
 void d3_SelectUniverse(int, int);
 unsigned short gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);
-AMBIENT_ANIMAL_SLOT* gm_AllocAmbientAnimalSlot(void);
+AMBIENT_ANIMAL_SLOT* anm_CreateAnimal(void);
 void gm_DestroyAmbientAnimal(AMBIENT_ANIMAL_SLOT*);
-void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT*);
-void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT*);
-void ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT*);
-void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT*);
-void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT*);
-void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT*, int);
+void anm_UpdateBird(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateCat(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateDog(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateSheep(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateCow(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateOutskirt(AMBIENT_ANIMAL_SLOT*, int);
 void anm_UpdateCat(AMBIENT_ANIMAL_SLOT*);
 void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT*);
 unsigned char* gm_StartFilteredEntitySearch(int, int);
@@ -53,7 +53,7 @@ void ch_Action(char*, int, int);
 int ch_PlayAnimation(char*, char*, int);
 void d3sm_SuperMap23D(char*, int, int, float*);
 /* SIZE 0xa4 */
-int d3_CollectSceneObjectsByName(char*, pickctx*);
+int anm_GetStartDummies(char*, pickctx*);
 
 #if !defined(REBREW_GOLD)
 void d3_EnumObjectsUniverse(int scene, int node, int flags, int (*callback)(char*, pickctx*), pickctx* context);
@@ -79,7 +79,7 @@ char* gm_QueuedAnimalModels[32];
 /* ADDRESS: GOLDTL 0x004bbd20 */
 /* ADDRESS: GOLDDETL 0x004a9c70 */
 /* ADDRESS: GOLDDE 0x004bb810 */
-void gm_AllocAmbientAnimals(void)
+void anm_Init(void)
 {
 	void* p;
 
@@ -93,7 +93,7 @@ void gm_AllocAmbientAnimals(void)
 /* ADDRESS: GOLDDETL 0x004a9ca0 */
 /* ADDRESS: GOLD 0x004bb840 */
 /* ADDRESS: GOLDDE 0x004bb840 */
-void gm_FreeAmbientAnimalSlots(void)
+void anm_Done(void)
 {
 	if (gm_AmbientAnimals != 0) {
 		m_free_debug(gm_AmbientAnimals);
@@ -106,7 +106,7 @@ void gm_FreeAmbientAnimalSlots(void)
 /* ADDRESS: GOLDTL 0x004bbd70 */
 /* ADDRESS: GOLDDETL 0x004a9cc0 */
 /* ADDRESS: GOLDDE 0x004bb860 */
-void gm_UpdateAmbientAnimals(void)
+void anm_Update(void)
 {
 	int saved;
 	int season;
@@ -114,7 +114,7 @@ void gm_UpdateAmbientAnimals(void)
 	AMBIENT_ANIMAL_SLOT* animal_slot;
 
 	saved = d3_CurrentContextIndex;
-	season = gm_GetSeason(((char*) (&gm_ClockTimestampNow)));
+	season = gm_time_GetRealSeason(((char*) (&gm_ClockTimestampNow)));
 	d3_SelectUniverse(0, 1);
 	if (io_GameOptions.d3_GfxDetails == 0) {
 		lim = 0;
@@ -124,26 +124,26 @@ void gm_UpdateAmbientAnimals(void)
 	}
 	if (((unsigned int) gm_GameTicks) > gm_AmbientAnimalSpawnTick + 0x15e) {
 		if ((int) gm_RandomMod(lim * 2) - lim > gm_ActiveAmbientAnimalCount && season != 3) {
-			animal_slot = gm_AllocAmbientAnimalSlot();
+			animal_slot = anm_CreateAnimal();
 			if (animal_slot != 0) {
 				switch (gm_RandomMod(100) > 30 ? gm_RandomMod(5) + 3 : gm_RandomMod(2)) {
 				case 1:
-					gm_SpawnAmbientCat(animal_slot);
+					anm_CreateCat(animal_slot);
 					break;
 				case 0:
-					ch_SpawnAmbientDog(animal_slot);
+					anm_CreateDog(animal_slot);
 					break;
 				case 4:
-					gm_SpawnAmbientSheep(animal_slot);
+					anm_CreateSheep(animal_slot);
 					break;
 				case 3:
-					ch_SpawnAmbientCow(animal_slot);
+					anm_CreateCow(animal_slot);
 					break;
 				case 6:
-					ch_SpawnAmbientLivestock(animal_slot, 6);
+					anm_CreateOutskirt(animal_slot, 6);
 					break;
 				case 7:
-					ch_SpawnAmbientLivestock(animal_slot, 7);
+					anm_CreateOutskirt(animal_slot, 7);
 					break;
 				}
 			}
@@ -165,7 +165,7 @@ void gm_UpdateAmbientAnimals(void)
 			anm_UpdateSheep(animal_slot);
 			break;
 		case 2:
-			gm_InitAmbientBirds(animal_slot);
+			anm_UpdateBird(animal_slot);
 			break;
 		}
 		if (season == 3) {
@@ -198,7 +198,7 @@ void gm_UpdateAmbientAnimals(void)
 /* ADDRESS: GOLDTL 0x004bc010 */
 /* ADDRESS: GOLDDETL 0x004a9f60 */
 /* ADDRESS: GOLDDE 0x004bbb00 */
-AMBIENT_ANIMAL_SLOT* gm_AllocAmbientAnimalSlot(void)
+AMBIENT_ANIMAL_SLOT* anm_CreateAnimal(void)
 {
 	int i;
 
@@ -230,7 +230,7 @@ void gm_DestroyAmbientAnimal(AMBIENT_ANIMAL_SLOT* s)
 /* ADDRESS: GOLDTL 0x004bc090 */
 /* ADDRESS: GOLDDETL 0x004a9fe0 */
 /* ADDRESS: GOLDDE 0x004bbb80 */
-void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
+void anm_UpdateBird(AMBIENT_ANIMAL_SLOT* result)
 {
 	unsigned char* chosen;
 	struct D3_AMBIENT_POINT pb;
@@ -272,11 +272,11 @@ void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
 
 /* ADDRESS: GOLDDETL 0x004aa130 */
 /* ADDRESS: GOLDDE 0x004bbcd0 */
-void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT* s)
+void anm_CreateCat(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 
-	if (gm_PickRandomBuildingPoint(v) == 0) {
+	if (anm_GetStartPosition(v) == 0) {
 		return;
 	}
 	s->objekt = ch_Load("katze_KATZE", v);
@@ -295,11 +295,11 @@ void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT* s)
 
 /* ADDRESS: GOLDDETL 0x004aa1c0 */
 /* ADDRESS: GOLDDE 0x004bbd60 */
-void ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT* s)
+void anm_CreateDog(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 
-	if (gm_PickRandomBuildingPoint(v) == 0) {
+	if (anm_GetStartPosition(v) == 0) {
 		return;
 	}
 	s->objekt = ch_Load("hund_HUND", v);
@@ -318,12 +318,12 @@ void ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT* s)
 
 /* ADDRESS: GOLDDETL 0x004aa240 */
 /* ADDRESS: GOLDDE 0x004bbde0 */
-void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
+void anm_CreateSheep(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 	char* o;
 
-	o = d3_PickRandomSceneObjectByName("dummy_SHEEP");
+	o = anm_GetRandomStartDummy("dummy_SHEEP");
 	if (o == 0) {
 		return;
 	}
@@ -344,12 +344,12 @@ void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
 
 /* ADDRESS: GOLDDETL 0x004aa2d0 */
 /* ADDRESS: GOLDDE 0x004bbe70 */
-void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
+void anm_CreateCow(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 	char* o;
 
-	o = d3_PickRandomSceneObjectByName("dummy_COW");
+	o = anm_GetRandomStartDummy("dummy_COW");
 	if (o == 0) {
 		return;
 	}
@@ -372,7 +372,7 @@ void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
 /* ADDRESS: GOLDTL 0x004bc410 */
 /* ADDRESS: GOLDDETL 0x004aa360 */
 /* ADDRESS: GOLDDE 0x004bbf00 */
-void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
+void anm_CreateOutskirt(AMBIENT_ANIMAL_SLOT* entry, int kind)
 {
 	float pos[4];
 	char buf[0x80];
@@ -380,7 +380,7 @@ void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 	char* obj;
 
 	sprintf(buf, "dummy_%s", ch_AmbientLivestockNames[kind]);
-	ent = d3_PickRandomSceneObjectByName(buf);
+	ent = anm_GetRandomStartDummy(buf);
 	if (ent == 0) {
 		return;
 	}
@@ -442,7 +442,7 @@ void anm_UpdateCat(AMBIENT_ANIMAL_SLOT* state)
 	}
 	g = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	n = gm_RandomMod(3) + 1;
-	n = ch_GenerateNearbyWalkablePoints((float*) state->pos, n, pts[0]);
+	n = anm_GetNextPositions((float*) state->pos, n, pts[0]);
 	if (n <= 0) {
 		return;
 	}
@@ -483,7 +483,7 @@ void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT* state)
 	}
 	g = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	n = gm_RandomMod(3) + 1;
-	n = ch_GenerateNearbyWalkablePoints((float*) state->pos, n, pts[0]);
+	n = anm_GetNextPositions((float*) state->pos, n, pts[0]);
 	if (n <= 0) {
 		return;
 	}
@@ -497,7 +497,7 @@ void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT* state)
 
 /* ADDRESS: GOLDDETL 0x004aa740 */
 /* ADDRESS: GOLDDE 0x004bc2e0 */
-int gm_PickRandomBuildingPoint(float* out)
+int anm_GetStartPosition(float* out)
 {
 	char* list[0x100];
 	unsigned short n;
@@ -525,7 +525,7 @@ int gm_PickRandomBuildingPoint(float* out)
 /* ADDRESS: GOLDTL 0x004bc8a0 */
 /* ADDRESS: GOLDDETL 0x004aa7f0 */
 /* ADDRESS: GOLDDE 0x004bc390 */
-int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
+int anm_GetNextPositions(float* position, int count, float* out)
 {
 	int ny;
 	int y;
@@ -565,7 +565,7 @@ int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
 /* SIZE 0xa4 */
 /* ADDRESS: GOLDDETL 0x004aa910 */
 /* ADDRESS: GOLDDE 0x004bc4b0 */
-int d3_CollectSceneObjectsByName(char* name, pickctx* c)
+int anm_GetStartDummies(char* name, pickctx* c)
 {
 	if (strcmp(name, c->name) == 0) {
 		c->list[c->n] = name;
@@ -576,13 +576,13 @@ int d3_CollectSceneObjectsByName(char* name, pickctx* c)
 
 /* ADDRESS: GOLDDETL 0x004aa980 */
 /* ADDRESS: GOLDDE 0x004bc520 */
-char* d3_PickRandomSceneObjectByName(char* name)
+char* anm_GetRandomStartDummy(char* name)
 {
 	pickctx c;
 
 	c.n = 0;
 	strcpy(c.name, name);
-	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x380, d3_CollectSceneObjectsByName, &c);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x380, anm_GetStartDummies, &c);
 	if (c.n == 0) {
 		return 0;
 	}

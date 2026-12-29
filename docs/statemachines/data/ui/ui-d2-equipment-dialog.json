@@ -9,7 +9,7 @@
   "stateVar": "CountDisplayCounters() != 0",
   "sources": [
     {
-      "function": "d2_RunEquipmentDialog",
+      "function": "ob_EquipPlayer",
       "module": "GOLDTL",
       "va": "0x005c72f0",
       "status": "RELOC",
@@ -36,14 +36,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_LookupWeaponSpec(selected item) is nonzero."
+      "doc": "cmb_GetWeaponDesc(selected item) is nonzero."
     },
     {
       "name": "worker_armed",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetEquippedCombatGear(worker) reports gear already."
+      "doc": "cmb_GetPlayerWeapon(worker) reports gear already."
     },
     {
       "name": "fits_worker",
@@ -70,7 +70,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_RunEquipmentDialog(building)",
+      "label": "ob_EquipPlayer(building)",
       "doc": "The game calls this function."
     },
     {
@@ -140,7 +140,7 @@
         "gm_ff_Objekt"
       ],
       "doc": "The owner opens the equipment view of a building.",
-      "src": "d2_RunEquipmentDialog:20"
+      "src": "ob_EquipPlayer:20"
     },
     {
       "from": "c-pre",
@@ -150,7 +150,7 @@
         "sv_MessageBox"
       ],
       "doc": "The owner is blocked, or there is no store and message txt_TextEntries[0x19de] says so.",
-      "src": "d2_RunEquipmentDialog:29"
+      "src": "ob_EquipPlayer:29"
     },
     {
       "from": "c-pre",
@@ -158,11 +158,11 @@
       "calls": [
         "d2_LoadForm",
         "d2_ResetTrainingRows",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_CreateWindowScrollbar"
       ],
       "doc": "The dialog opens with header text 0x19db.",
-      "src": "d2_RunEquipmentDialog:33"
+      "src": "ob_EquipPlayer:33"
     },
     {
       "from": "clean",
@@ -173,7 +173,7 @@
         "d2_UpdateTrainingRows"
       ],
       "doc": "The player ticks a weapon in the store or a worker's gear slot. The next click decides who gets it or where it goes.",
-      "src": "d2_RunEquipmentDialog:63"
+      "src": "ob_EquipPlayer:63"
     },
     {
       "from": "marked",
@@ -183,7 +183,7 @@
         "d2_UpdateTrainingRows"
       ],
       "doc": "The player ticks something else as well.",
-      "src": "d2_RunEquipmentDialog:184"
+      "src": "ob_EquipPlayer:184"
     },
     {
       "from": "marked",
@@ -194,7 +194,7 @@
         "sv_MessageBox"
       ],
       "doc": "The ticked item is not a weapon; message txt_TextEntries[0x19dd].",
-      "src": "d2_RunEquipmentDialog:116"
+      "src": "ob_EquipPlayer:116"
     },
     {
       "from": "marked",
@@ -205,7 +205,7 @@
         "sv_MessageBox"
       ],
       "doc": "The worker already carries a weapon; message txt_TextEntries[0x19df]. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned.",
-      "src": "d2_RunEquipmentDialog:84"
+      "src": "ob_EquipPlayer:84"
     },
     {
       "from": "marked",
@@ -216,7 +216,7 @@
         "sv_MessageBox"
       ],
       "doc": "This kind of worker may not carry the item; message txt_TextEntries[0x19e0].",
-      "src": "d2_RunEquipmentDialog:112"
+      "src": "ob_EquipPlayer:112"
     },
     {
       "from": "marked",
@@ -230,10 +230,10 @@
         "cm_SendSellObjekt",
         "d2_SetElementValue",
         "cm_EndCommandSync",
-        "ch_UpdateHeldObjectAttachment"
+        "cmb_SetPlayerEquipment"
       ],
       "doc": "One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered.",
-      "src": "d2_RunEquipmentDialog:91"
+      "src": "ob_EquipPlayer:91"
     },
     {
       "from": "marked",
@@ -246,10 +246,10 @@
         "cm_BeginCommandSync",
         "cm_SendSellObjekt",
         "cm_EndCommandSync",
-        "ch_UpdateHeldObjectAttachment"
+        "cmb_SetPlayerEquipment"
       ],
       "doc": "Every ticked gear slot of every worker goes back to the store.",
-      "src": "d2_RunEquipmentDialog:186"
+      "src": "ob_EquipPlayer:186"
     },
     {
       "from": "marked",
@@ -261,7 +261,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The first right click only clears all ticks.",
-      "src": "d2_RunEquipmentDialog:235"
+      "src": "ob_EquipPlayer:235"
     },
     {
       "from": "clean",
@@ -269,17 +269,17 @@
       "event": "right-click",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "With nothing ticked the right click closes the dialog.",
-      "src": "d2_RunEquipmentDialog:231"
+      "src": "ob_EquipPlayer:231"
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).",
-    "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (d2_RunEquipmentDialog:121-168).",
-    "Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (d2_RunEquipmentDialog:56-65).",
+    "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (ob_EquipPlayer:121-168).",
+    "Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (ob_EquipPlayer:56-65).",
     "Loop flags are 0x7d6c6 when mask 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only."
   ]
 }

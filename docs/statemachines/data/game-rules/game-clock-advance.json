@@ -5,11 +5,11 @@
   "parent": "map-game-rules-time",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "gm_AdvanceGameClock is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.",
+  "summary": "main_TimerEvent is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.",
   "stateVar": "gm_GameTimeHour, gm_LastGameTimeHour",
   "sources": [
     {
-      "function": "gm_AdvanceGameClock",
+      "function": "main_TimerEvent",
       "module": "GOLDTL",
       "va": "0x00538060",
       "basis": "source"
@@ -54,8 +54,8 @@
   "events": [
     {
       "id": "tick",
-      "label": "gm_AdvanceGameClock()",
-      "doc": "The timer callback fires. tb_PauseFunction can suspend it, as gm_BeginPlayerTurn does while the round scroll is shown."
+      "label": "main_TimerEvent()",
+      "doc": "The timer callback fires. tb_PauseFunction can suspend it, as main_RundenBeginnSpieler does while the round scroll is shown."
     }
   ],
   "initial": "running",
@@ -81,14 +81,14 @@
         "gm_AddTime"
       ],
       "doc": "The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds.",
-      "src": "gm_AdvanceGameClock:13"
+      "src": "main_TimerEvent:13"
     },
     {
       "from": "running",
       "to": "day-over",
       "event": "tick",
       "doc": "The current or the previous hour is 23, so no more time is added today.",
-      "src": "gm_AdvanceGameClock:9"
+      "src": "main_TimerEvent:9"
     },
     {
       "from": "day-over",
@@ -99,14 +99,14 @@
         "gm_AddTime"
       ],
       "doc": "A new day has begun and both hour values are below 23 again, so the clock runs.",
-      "src": "gm_AdvanceGameClock:13"
+      "src": "main_TimerEvent:13"
     },
     {
       "from": "day-over",
       "to": "day-over",
       "event": "tick",
       "doc": "Still the end of the day. Nothing is added.",
-      "src": "gm_AdvanceGameClock:9"
+      "src": "main_TimerEvent:9"
     }
   ],
   "notes": [

@@ -22,7 +22,7 @@
       "status": "RELOC"
     },
     {
-      "function": "gm_CheckZunftPreismanipulation",
+      "function": "amt_PossblUseEhrenamtLevel1",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eb220",
@@ -43,7 +43,7 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_ApplyOfficeAssignment",
+      "function": "amt_ExSetAmtInst",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8360",
@@ -85,7 +85,7 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_UpdateAllOffices",
+      "function": "amt_CalcEhrenamt",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eafe0",
@@ -271,7 +271,7 @@
     {
       "id": "amt-council-office-reconcile",
       "label": "Round update of the council offices",
-      "doc": "Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range.",
+      "doc": "Runs once per round from main_RundenEnde. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range.",
       "machine": "amt-council-office-reconcile"
     },
     {

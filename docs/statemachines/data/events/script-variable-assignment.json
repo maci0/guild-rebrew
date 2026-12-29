@@ -63,7 +63,7 @@
       "id": "assign",
       "label": "Assign",
       "value": "2",
-      "doc": "The expression after = is evaluated and stored in the element. Integers and bytes store the value, floats store the integer converted to float, strings copy the text from evt_StringResult when the expression value is not 0.",
+      "doc": "The expression after = is evaluated and stored in the element. Integers and bytes store the value, floats store the integer converted to float, strings copy the text from evt_StringBuffer when the expression value is not 0.",
       "kind": "final"
     },
     {

@@ -78,7 +78,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(+0x52, gm_GameTime) < 0."
+      "doc": "gm_VergleicheDatum(+0x52, gm_GameTime) < 0."
     },
     {
       "name": "unit_done",
@@ -258,7 +258,7 @@
         "gm_CalcElapsedWorkMinutes",
         "cm_SendProdObjekt",
         "gm_AddTime",
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "doc": "Per elapsed work minute: progress -= minutes * (f_14 * 1.3 + f_18) * output factor. Finished units are sent with cm_SendProdObjekt(store, product, count); the command id goes to +0xc4. Last work time = due time, due time + 1 minute, repeated until the due time is ahead of the game time.",
       "src": "0x0057236a"
@@ -310,11 +310,11 @@
         "message_id = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
-        "he_FreeAction",
+        "he_ff_Handlung",
+        "he_FreeHandlungsEinheit",
         "d3_FreeEventGfxSlot"
       ],
-      "doc": "The store can be used again, so work resumes and the warning disappears. The pending message action is freed (he_StartHandlungSearch(2, 0, 0x11, 3, serial)), +0xc8 cleared, the event gfx slot freed and last work time = due time. The same call continues with the due test of the working state.",
+      "doc": "The store can be used again, so work resumes and the warning disappears. The pending message action is freed (he_ff_Handlung(2, 0, 0x11, 3, serial)), +0xc8 cleared, the event gfx slot freed and last work time = due time. The same call continues with the due test of the working state.",
       "src": "0x00572267"
     }
   ],

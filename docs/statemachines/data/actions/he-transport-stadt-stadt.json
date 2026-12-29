@@ -100,7 +100,7 @@
         "d3r_World",
         "gm_IsWarehouse",
         "gm_ff_Objekt",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "ch_GetSupermap",
         "d3sm_3D2SuperMap",
@@ -121,7 +121,7 @@
         "he_PickRandomTransporterDummy",
         "d3r_World",
         "gm_IsWarehouse",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_ff_Objekt"
       ],
       "doc": "The transporter cannot be found: +0xd0 stays 0 but +0xc4 is still set to the transit id, so the next ticks keep looking for it.",

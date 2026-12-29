@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "he_AllocPlagueEvent",
+      "function": "he_AllocEvtPest",
       "module": "GOLDTL",
       "va": "0x00552220",
       "basis": "source"
@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_AllocPlagueEvent found another kind 0x59 action."
+      "doc": "he_AllocEvtPest found another kind 0x59 action."
     },
     {
       "name": "origin_found",
@@ -83,7 +83,7 @@
       "type": "int",
       "init": 3,
       "min": 0,
-      "doc": "f_ac: buildings still to visit. Neither he_AllocPlagueEvent nor he_RunPlagueSpread writes it, so it comes from the record's creator (not traced); 3 is a simulator default."
+      "doc": "f_ac: buildings still to visit. Neither he_AllocEvtPest nor he_RunPlagueSpread writes it, so it comes from the record's creator (not traced); 3 is a simulator default."
     },
     {
       "name": "has_actors",
@@ -110,7 +110,7 @@
   "events": [
     {
       "id": "start",
-      "label": "he_AllocPlagueEvent(action)",
+      "label": "he_AllocEvtPest(action)",
       "doc": "The start handler registered for this action kind runs once when the record is created."
     },
     {
@@ -135,7 +135,7 @@
       "id": "s5",
       "label": "5 Outbreak pending",
       "value": "5",
-      "doc": "The plague is on its way but has not broken out. he_AllocPlagueEvent sets this state. The tick calls he_RunPlagueSpread; the switch itself has no case 5."
+      "doc": "The plague is on its way but has not broken out. he_AllocEvtPest sets this state. The tick calls he_RunPlagueSpread; the switch itself has no case 5."
     },
     {
       "id": "s0",
@@ -170,7 +170,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The plague is over or never broke out. he_FreeAction released the record.",
+      "doc": "The plague is over or never broke out. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -180,7 +180,7 @@
       "to": "created",
       "event": "start",
       "guard": "suspended",
-      "src": "he_AllocPlagueEvent:5",
+      "src": "he_AllocEvtPest:5",
       "doc": "The record is created on hold, so the plague is not set up. What sets the hold flag was not traced."
     },
     {
@@ -189,11 +189,11 @@
       "event": "start",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE"
       ],
       "doc": "Only one plague at a time: cm_SendSetHE(-1).",
-      "src": "he_AllocPlagueEvent:11"
+      "src": "he_AllocEvtPest:11"
     },
     {
       "from": "created",
@@ -203,7 +203,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No other plague is active, so this one will break out at its start time. State 5, due time = start time (+0x44).",
-      "src": "he_AllocPlagueEvent:15"
+      "src": "he_AllocEvtPest:15"
     },
     {
       "from": "s5",
@@ -257,7 +257,7 @@
         "cm_SendAllocCharacter",
         "gm_AddTime",
         "cm_SendSetHE",
-        "he_BroadcastPlagueOutbreak"
+        "msg_PestStart"
       ],
       "doc": "The plague breaks out at a building and every player house is told. he_RunPlagueSpread sets f_b0 (random start slot, gm_RandomMod(0x100)) and f_b4 (slot step, ai_SmallCellSearchSteps[gm_RandomMod(0x10)]), sends message kind 0x78 code 9 to every player house, spawns four characters (type 0xe, model PEST) at the origin and stores the origin in f_d0. cm_SendSetHE(0), due in 1 minute.",
       "src": "he_RunPlagueSpread:84"
@@ -321,7 +321,7 @@
       "event": "tick",
       "guard": "!target_alive",
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "cm_SendSetHE"
       ],
       "src": "he_RunEvtPest:109",
@@ -352,7 +352,7 @@
       "calls": [
         "gm_RandomFloat01Squared",
         "gm_ApplyPlagueInfection",
-        "he_NotifyPlagueInfection",
+        "msg_PestEvent",
         "he_ResolveAccidentOutcome",
         "cm_SendSetHE"
       ],
@@ -370,9 +370,9 @@
       ],
       "calls": [
         "gm_ApplyPlagueInfection",
-        "he_NotifyPlagueInfection",
+        "msg_PestEvent",
         "he_ResolveAccidentOutcome",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "ch_StartMovement",
         "gm_AddTime",
         "cm_SendSetHE"
@@ -387,7 +387,7 @@
       "guard": "!target_alive || all_arrived",
       "calls": [
         "gm_AddTime",
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_IsEntityAtBuilding",
         "cm_SendSetHE"
       ],
@@ -417,7 +417,7 @@
         "gm_LookupEntityRecordById",
         "cm_SendCancelCharacterActions",
         "cm_RequestKillSpieler",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "With flag mask 2 the four characters are cancelled and killed first.",
       "src": "he_RunEvtPest:34"
@@ -460,7 +460,7 @@
   ],
   "notes": [
     "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine changes the state at once; in the game it changes when that queued command is applied (by code outside these files).",
-    "Infection step in state 2 (only when the building has an owner slot): the residents of kind 0 in the building are listed (16 at most); a random share of them, at least one, goes through gm_ApplyPlagueInfection; a kind 1 entity in the building is infected with chance 1 in 8 and the owner with 1 in 256; he_NotifyPlagueInfection runs when anyone was hit and he_ResolveAccidentOutcome for each score below 1000.",
+    "Infection step in state 2 (only when the building has an owner slot): the residents of kind 0 in the building are listed (16 at most); a random share of them, at least one, goes through gm_ApplyPlagueInfection; a kind 1 entity in the building is infected with chance 1 in 8 and the owner with 1 in 256; msg_PestEvent runs when anyone was hit and he_ResolveAccidentOutcome for each score below 1000.",
     "The 's2 -> s3' transition folds the case 'origin does not resolve' (cm_SendSetHE(-1)) into the following s3 tick.",
     "The function writes -1 itself; -2 and outside writes of -1 are the cancel event.",
     "GOLDTL 0x005522d0 is RELOC. GOLDDETL 0x00538680 has the same size (1740 bytes); disassembled, its 575 instructions equal GOLDTL apart from addresses and the _ftol call, and its constants 0.8, 1.0 and 1000.0 have the same values, so the machine holds for GOLDDETL too. No GOLD entry for he_RunEvtPest; he_RunPlagueSpread exists in all three editions with 652 bytes."

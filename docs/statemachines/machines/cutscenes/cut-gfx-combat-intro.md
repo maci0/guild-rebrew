@@ -51,16 +51,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Hide overlay | advance |  | Pick music | The overlay is switched off. | `overlay_hidden = 1` |  | `cut_RunGfxCutscene:6` |
-| 1 | Pick music | automatic | `!music_enabled` | Weather and light | Music is switched off in the options, so no track is forced. |  |  | `cut_RunGfxCutscene:7` |
-| 2 | Pick music | automatic | `roll < 20` | Weather and light | Roll below 20: Krieg. | `track = 1` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene:9` |
-| 3 | Pick music | automatic | `roll < 40` | Weather and light | Roll 20 to 39: Ruestet Euch. | `track = 2` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene:12` |
-| 4 | Pick music | automatic | `roll < 60` | Weather and light | Roll 40 to 59: Flucht. | `track = 3` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene:15` |
-| 5 | Pick music | automatic | `roll < 80` | Weather and light | Roll 60 to 79: Der Seuchenzug. | `track = 4` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene:18` |
-| 6 | Pick music | automatic |  | Weather and light | Roll 80 to 99: Am kuehlen Grabe. | `track = 5` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene:21` |
-| 7 | Weather and light | advance | `script_found` | Intro flight | The intro script was loaded and starts. |  | `d3_UpdateWeatherAndSkyBlend` `d3_UpdateDaylightPhase` `evt_OpenScript` `evt_RunScript` | `cut_RunGfxCutscene:28` |
-| 8 | Weather and light | advance |  | Overlay back | The script is missing, so the flight is skipped. | `overlay_hidden = 0` | `d3_UpdateWeatherAndSkyBlend` `d3_UpdateDaylightPhase` `evt_OpenScript` | `cut_RunGfxCutscene:29` |
-| 9 | Intro flight | advance |  | Overlay back | The flight ended or was cancelled. | `overlay_hidden = 0` | `evt_WaitAndCancelScript` | `cut_RunGfxCutscene:31` |
+| 0 | Hide overlay | advance |  | Pick music | The overlay is switched off. | `overlay_hidden = 1` |  | `cmb_Intro:6` |
+| 1 | Pick music | automatic | `!music_enabled` | Weather and light | Music is switched off in the options, so no track is forced. |  |  | `cmb_Intro:7` |
+| 2 | Pick music | automatic | `roll < 20` | Weather and light | Roll below 20: Krieg. | `track = 1` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cmb_Intro:9` |
+| 3 | Pick music | automatic | `roll < 40` | Weather and light | Roll 20 to 39: Ruestet Euch. | `track = 2` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cmb_Intro:12` |
+| 4 | Pick music | automatic | `roll < 60` | Weather and light | Roll 40 to 59: Flucht. | `track = 3` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cmb_Intro:15` |
+| 5 | Pick music | automatic | `roll < 80` | Weather and light | Roll 60 to 79: Der Seuchenzug. | `track = 4` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cmb_Intro:18` |
+| 6 | Pick music | automatic |  | Weather and light | Roll 80 to 99: Am kuehlen Grabe. | `track = 5` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cmb_Intro:21` |
+| 7 | Weather and light | advance | `script_found` | Intro flight | The intro script was loaded and starts. |  | `d3_UpdateWeatherAndSkyBlend` `sv_SetLightByTime` `evt_OpenScript` `evt_RunScript` | `cmb_Intro:28` |
+| 8 | Weather and light | advance |  | Overlay back | The script is missing, so the flight is skipped. | `overlay_hidden = 0` | `d3_UpdateWeatherAndSkyBlend` `sv_SetLightByTime` `evt_OpenScript` | `cmb_Intro:29` |
+| 9 | Intro flight | advance |  | Overlay back | The flight ended or was cancelled. | `overlay_hidden = 0` | `evt_WaitAndCancelScript` | `cmb_Intro:31` |
 
 ## Events
 
@@ -82,9 +82,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunGfxCutscene` | C source | EXACT | GOLDTL `0x004d2e60` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_Intro` | C source | EXACT | GOLDTL `0x004d2e60` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 
-- The matching outro (cut_RunCombatFlightOutro) is a transition of cut-combat-cutscene.
+- The matching outro (cmb_Outro) is a transition of cut-combat-cutscene.
 - Track names are the mp3 symbol names; the files were not opened.

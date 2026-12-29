@@ -36,7 +36,7 @@ int cm_FlushCommandQueue(void);
 
 int cm_CheckCommandGroup(char* cmd_payload);
 int cm_ExKillSpieler(int cmd);
-extern unsigned char ahm_CombatActionRecords[920];
+extern unsigned char cmb_WeaponDesc[920];
 extern int cm_SimulationTickIntervalMs;
 
 #if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
@@ -133,9 +133,9 @@ void cm_SendTraceEnd(int source);
 int cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
 void cm_SendUpdateSlot80(char* data, char slot_kind);
 int cm_StageRawPacketPayload(unsigned short payload_size, void* payload);
-int cm_StartUseTrank(int a1, int a2, int a3, unsigned char* a4);
+int am_PssblUseTrank(int a1, int a2, int a3, unsigned char* a4);
 void cm_SubtractCrimeGrid(int key, unsigned char kind);
-int ai_PlanMethodUnversehrtheit(int cmd, int dummy, char* result);
+int am_PssblDummyUnversehrtheit(int cmd, int dummy, char* result);
 extern int* cut_ActiveCutscene;
 extern int cut_NextCutsceneId;
 void lb_AppendChatLog(int a, int b, char* s);

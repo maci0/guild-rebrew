@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `found` | input | bool | 1 |  | gm_ResolveEntityById succeeded. |
+| `found` | input | bool | 1 |  | gm_FindById succeeded. |
 | `width` | input | int | 4 | 0..8 | Dword at +0x18. |
 | `lover_conflict` | input | bool | 0 |  | Target is a Spieler record, the field is +0x1c8, the set mask has 0x800000 and the bit is already set. |
 | `ret` | output | int | 0 |  | Return value. |

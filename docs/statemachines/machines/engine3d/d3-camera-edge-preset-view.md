@@ -83,7 +83,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `cooldown && edge == 0` | same state | The cursor is back inside the screen after a view change, which re-arms the edges. Without this the view would keep stepping while the cursor rests on an edge. | `cooldown = 0` |  | `0x0052af01` |
 | 1 | any state | frame | `cooldown` | same state | The cursor is still on an edge after a view change. Nothing happens until it has been moved back in. |  |  | `0x0052aea7` |
-| 2 | any state | reset |  | Main view | Entering a building or changing room starts from the room's main view again. |  |  | `gm_ChangeBuildingRoom:25` |
+| 2 | any state | reset |  | Main view | Entering a building or changing room starts from the room's main view again. |  |  | `lc_ZimmerWechseln:25` |
 | 3 | Main view | frame | `edge == 1 && has_left` | Left view | The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration. | `cooldown = 1`<br>`moves++` | `d3a_DeleteObject` `d3t_SetObject` | `0x0052b214` |
 | 4 | Main view | frame | `edge == 1` | Left view | The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched. |  |  | `0x0052af5a` |
 | 5 | Main view | frame | `edge == 2 && has_right` | Right view | The cursor touched the right edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration. | `cooldown = 1`<br>`moves++` | `d3a_DeleteObject` `d3t_SetObject` | `0x0052b214` |
@@ -127,7 +127,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `frame` | d3_UpdateCameraAtScreenEdges() | Called every frame from the building interior UI and the battle loops. |
-| `reset` | Indices reset | gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and d2_UpdateBuildingCameraAndUi write 0 to both indices. |
+| `reset` | Indices reset | lc_ZimmerWechseln, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and sv_GameInterface write 0 to both indices. |
 
 ## Variables
 
@@ -146,12 +146,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateCameraAtScreenEdges` | native disassembly | EXACT | GOLDTL `0x0052ae80` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `gm_ChangeBuildingRoom` | C source | EXACT |  | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_ZimmerWechseln` | C source | EXACT |  | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 
 - GOLD 0x00526030, GOLDDETL 0x00514090. Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (vCmp against zero with tolerance 0.2) and the tail from d3a_DeleteObject at 0x0052b1e3 to the cooldown write at 0x0052b214.
 - A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.
 - When the cursor y equals exactly the top or bottom limit the vertical branch leaves the step unchanged, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (d3_UpdateCameraAtScreenEdges:57-69, native 0x0052afed to 0x0052b002). Not modelled.
-- d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.
+- cmb_ShowPannings and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.
 - d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (d2_EnterObjektInterior:49-141).

@@ -29,7 +29,7 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_NotifyOfficeSwap",
+      "function": "msg_SesselVertauschen",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x005b2900",
@@ -43,7 +43,7 @@
       "status": "EXACT"
     },
     {
-      "function": "cm_ExSimCommand",
+      "function": "cm_ExSwapAemter",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004cd750",
@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "srv_GetEntityOfficeSlot finds an office slot for each of the two."
+      "doc": "amt_GetAmtByPlayer finds an office slot for each of the two."
     },
     {
       "name": "same_group_level",
@@ -112,7 +112,7 @@
     {
       "id": "execute",
       "label": "amt_ExSwapAemter(request)",
-      "doc": "The swap command executes through cm_ExSimCommand."
+      "doc": "The swap command executes through cm_ExSwapAemter."
     }
   ],
   "initial": "idle",
@@ -242,7 +242,7 @@
         "ret = 1"
       ],
       "calls": [
-        "amt_NotifyOfficeSwap"
+        "msg_SesselVertauschen"
       ],
       "returns": "1",
       "doc": "The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text.",

@@ -63,7 +63,7 @@
     },
     {
       "id": "leave",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
     }
   ],
@@ -81,12 +81,12 @@
     },
     {
       "id": "in-produktion",
-      "label": "d2_RunProduktionDialog",
+      "label": "lc_HandleProduktion",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "in-transport",
-      "label": "d2_OpenTransportPanel",
+      "label": "ob_TransportNormal",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -101,14 +101,14 @@
     },
     {
       "id": "in-lager",
-      "label": "d2_ShowLagerOptions",
+      "label": "ob_Lager",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "left",
       "label": "Loop ended",
       "kind": "final",
-      "doc": "The player has left the Friedhofskapelle (graveyard chapel). main_RunFrameLoop returned 0."
+      "doc": "The player has left the Friedhofskapelle (graveyard chapel). MASTER returned 0."
     }
   ],
   "transitions": [
@@ -128,7 +128,7 @@
       "event": "click-produktion",
       "guard": "ui_flags & 0x200",
       "calls": [
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunFriedhofKapelleMenu:35"
@@ -139,7 +139,7 @@
       "event": "click-transport",
       "guard": "ui_flags & 0x200",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunFriedhofKapelleMenu:38"
@@ -172,7 +172,7 @@
       "event": "click-lager",
       "guard": "ui_flags & 0x200",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunFriedhofKapelleMenu:47"

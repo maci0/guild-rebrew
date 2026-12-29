@@ -62,8 +62,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | town |  | Find the year on the curve | The update of a town starts with the current date. |  | `gm_PackGameTime` | `0x005020f1` |
-| 1 | Town updated | town |  | Find the year on the curve | The update of the next town starts. |  | `gm_PackGameTime` | `0x005020f1` |
+| 0 | Idle | town |  | Find the year on the curve | The update of a town starts with the current date. |  | `gm_time_Real2Pseudo` | `0x005020f1` |
+| 1 | Town updated | town |  | Find the year on the curve | The update of the next town starts. |  | `gm_time_Real2Pseudo` | `0x005020f1` |
 | 2 | Find the year on the curve | automatic | `curve_pos == 0` | Apply the town factor | The year is at or past the last segment: the last value stays in force. | `town_size = value_b` |  | `0x00502156` |
 | 3 | Find the year on the curve | automatic | `curve_pos == 1` | Apply the town factor | The year equals a point: the value moves from that point toward the next one, month by month. | `town_size = months * (value_b - value_a) / span + value_a` |  | `0x00502185` |
 | 4 | Find the year on the curve | automatic | `curve_pos == 2` | Apply the town factor | The year lies between two points: the value is interpolated by months. | `town_size = months * (value_b - value_a) / span + value_a` |  | `0x005021d7` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | 11 | Produced in town? | automatic | `supply_fixed` | Going through the goods | The good has known producers, so its basis stock becomes the supply. The four trade counters of the slot are cleared. | `basis = supply` |  | `0x00502400` |
 | 12 | Produced in town? | automatic |  | Going through the goods | The basis stock stays. The four trade counters of the slot are cleared. |  |  | `0x00502406` |
 | 13 | Going through the goods | goods-end |  | Refresh the offer? | The town has new prices and stocks for all 85 goods. The last question is which of them are on offer. |  |  | `0x00502422` |
-| 14 | Refresh the offer? | automatic | `host` | Town updated | The host refreshes the list of goods on sale. cm_SendRandomMarktSlotDelta then, with chance 1 in 4, halves the price factor and price of one random slot 0 to 83 of the active town if that slot is on offer; its 1.5 branch never runs because gm_RandomMod(1) is always 0. It is called for every town, but always changes the active town. |  | `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` | `0x0050242c` |
+| 14 | Refresh the offer? | automatic | `host` | Town updated | The host refreshes the list of goods on sale. cm_SendRandomMarktSlotDelta then, with chance 1 in 4, halves the price factor and price of one random slot 0 to 83 of the active town if that slot is on offer; its 1.5 branch never runs because gm_RandomMod(1) is always 0. It is called for every town, but always changes the active town. |  | `gm_ObjectsAvailable` `cm_SendRandomMarktSlotDelta` | `0x0050242c` |
 | 15 | Refresh the offer? | automatic |  | Town updated | A network client receives the offer from the host. |  |  | `0x0050243a` |
 
 ## Events
@@ -113,12 +113,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_UpdateTownSeasonPrices` | native disassembly | EXACT | GOLDTL `0x005020e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_UpdateAllTownSeasonPrices` | C source | EXACT | GOLDTL `0x005016c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_UpdateMarketStockSlots` | native disassembly | EXACT | GOLDTL `0x005017a0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ObjectsAvailable` | native disassembly | EXACT | GOLDTL `0x005017a0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
 - The GoldTL native code of gm_UpdateTownSeasonPrices (0x005020e0, 866 bytes) was read in full and agrees with the C body.
-- Reading row field +0 as the town size comes from gm_CalcTownSlotTargetStock, which uses it where town 0 uses gm_CityPopulation. Row field +8 (GoldTL 0x0085ab88 plus town times 0x2a90) is written here from the second curve and read back by ls_LoadTownData (0x00524088). A byte search of the GoldTL executable finds the absolute address 0x0085ab88 only in this function (0x005022b9 to 0x00502383) and in ls_LoadTownData; a reader through a row pointer plus 8 was not found. The curves are the town's yearly points from its gamedata/cities/<town>.ini, loaded by gm_LoadCityIniData into gm_TownTable rows of 0x2f4 bytes (gm_LoadCityIniData:58-71): the first curve is section A - EINWOHNER (year, inhabitants), the second section A - PRUNK, commented in the game's city files as year and Reichtum (wealth) in percent. Row field +0 is therefore the population and row field +8 the town's splendour (Prunk) percent scaled by factor +0xc. Which code reads field +8 later was not found.
+- Reading row field +0 as the town size comes from gm_CalcTownSlotTargetStock, which uses it where town 0 uses gm_CityPopulation. Row field +8 (GoldTL 0x0085ab88 plus town times 0x2a90) is written here from the second curve and read back by ls_LoadTownData (0x00524088). A byte search of the GoldTL executable finds the absolute address 0x0085ab88 only in this function (0x005022b9 to 0x00502383) and in ls_LoadTownData; a reader through a row pointer plus 8 was not found. The curves are the town's yearly points from its gamedata/cities/<town>.ini, loaded by init_ReadStadtFromProfile into gm_TownTable rows of 0x2f4 bytes (init_ReadStadtFromProfile:58-71): the first curve is section A - EINWOHNER (year, inhabitants), the second section A - PRUNK, commented in the game's city files as year and Reichtum (wealth) in percent. Row field +0 is therefore the population and row field +8 the town's splendour (Prunk) percent scaled by factor +0xc. Which code reads field +8 later was not found.
 - The price is computed before the basis stock is replaced by the supply, so a new basis affects the price one round later.
-- How the offer of a foreign town changes is in market-foreign-slot. For the active town gm_UpdateMarketStockSlots marks a good when a building of the town holds it or a good made from it, then adds or removes it at the market stands.
+- How the offer of a foreign town changes is in market-foreign-slot. For the active town gm_ObjectsAvailable marks a good when a building of the town holds it or a good made from it, then adds or removes it at the market stands.
 - gm_UpdateTownSeasonPrices: GOLD 0x004ff550, GOLDDE 0x004ff550, GOLDTL 0x005020e0 and GOLDDETL 0x004ed720.

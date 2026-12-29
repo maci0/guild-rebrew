@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x9: bribe someone (Bestechung). Without a residence it delegates to a sub-method, without object 0x14 in the residence it buys one, otherwise it picks a bribe target (office rival with the lowest favor, or a ranked candidate) and an amount within a third of the treasury.",
   "sources": [
     {
-      "function": "ai_StartBestechung",
+      "function": "am_PssblBestechung",
       "module": "GOLDTL",
       "va": "0x00496810",
       "status": "RELOC",
@@ -111,7 +111,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Without an office: ai_SelectRankedCandidates(mask 0x10000500, gm_RandomMod(0x19)+10) finds a target."
+      "doc": "Without an office: amt_SelectPlayerCsh(mask 0x10000500, gm_RandomMod(0x19)+10) finds a target."
     },
     {
       "name": "preset_ok",
@@ -153,13 +153,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBestechung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBestechung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBestechung()",
+      "label": "am_PssblBestechung()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -237,7 +237,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBestechung:1",
+      "src": "am_PssblBestechung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -247,7 +247,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBestechung:1",
+      "src": "am_PssblBestechung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -257,7 +257,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBestechung:1",
+      "src": "am_PssblBestechung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -265,13 +265,13 @@
       "to": "rejected",
       "guard": "mode != 0",
       "returns": "0",
-      "src": "ai_StartBestechung:18",
+      "src": "am_PssblBestechung:18",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-mode",
       "to": "c-home",
-      "src": "ai_StartBestechung:20",
+      "src": "am_PssblBestechung:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -279,7 +279,7 @@
       "to": "c-sub",
       "guard": "!has_home && !kind3",
       "doc": "Bribes are paid from a residence, and the character has none, so it first tries to get one. It asks the other methods with an empty request and f = 0.66 (0x3f28f5c3).",
-      "src": "ai_StartBestechung:28"
+      "src": "am_PssblBestechung:28"
     },
     {
       "from": "c-home",
@@ -289,7 +289,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung:32",
+      "src": "am_PssblBestechung:32",
       "doc": "Flag 0x400 at +0x1e8 is set (meaning not established) and the one in eight roll failed."
     },
     {
@@ -297,7 +297,7 @@
       "to": "rejected",
       "guard": "kind3 && !flag_2",
       "returns": "0",
-      "src": "ai_StartBestechung:36",
+      "src": "am_PssblBestechung:36",
       "doc": "A kind 3 entity without mask 2 at +0x1e8 cannot bribe."
     },
     {
@@ -308,7 +308,7 @@
         "gm_ff_Objekt"
       ],
       "doc": "Buy request {type 2, object 0x14, 1, f 0.22 (0x3e6147ae)} for the residence {type 4, building id}.",
-      "src": "ai_StartBestechung:50"
+      "src": "am_PssblBestechung:50"
     },
     {
       "from": "c-home",
@@ -318,7 +318,7 @@
         "gm_RandomMod",
         "gm_ff_Objekt"
       ],
-      "src": "ai_StartBestechung:53",
+      "src": "am_PssblBestechung:53",
       "doc": "The actor is equipped. A third of its treasury is the most it will offer."
     },
     {
@@ -331,7 +331,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBestechung:154",
+      "src": "am_PssblBestechung:154",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -341,7 +341,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung:158",
+      "src": "am_PssblBestechung:158",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -351,7 +351,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "ai_StartBestechung:134",
+      "src": "am_PssblBestechung:134",
       "doc": "The calling method named the person to bribe."
     },
     {
@@ -359,7 +359,7 @@
       "to": "rejected",
       "guard": "out1_kind != 0",
       "returns": "0",
-      "src": "ai_StartBestechung:132",
+      "src": "am_PssblBestechung:132",
       "doc": "The caller passed a request this method does not understand."
     },
     {
@@ -370,7 +370,7 @@
         "amt_CollectOfficeCandidates",
         "gm_CalcEntityFavor"
       ],
-      "src": "ai_StartBestechung:59",
+      "src": "am_PssblBestechung:59",
       "doc": "The actor is applying for an office and looks at its competitors."
     },
     {
@@ -378,17 +378,17 @@
       "to": "rejected",
       "guard": "flags_1c000",
       "returns": "0",
-      "src": "ai_StartBestechung:82",
+      "src": "am_PssblBestechung:82",
       "doc": "Flag bits 0x1c000 at +0x1cc are set (meaning not established), which forbids a free bribe."
     },
     {
       "from": "c-target",
       "to": "c-ranked",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
-      "src": "ai_StartBestechung:85",
+      "src": "am_PssblBestechung:85",
       "doc": "No application is running. A candidate is chosen from the actor's relations."
     },
     {
@@ -396,13 +396,13 @@
       "to": "rejected",
       "guard": "!rival_found",
       "returns": "0",
-      "src": "ai_StartBestechung:74",
+      "src": "am_PssblBestechung:74",
       "doc": "amt_CollectOfficeCandidates returned no candidate, or every candidate is the feud target or has a favor value of 100 or more, so the plan is dropped."
     },
     {
       "from": "c-rival",
       "to": "c-amount",
-      "src": "ai_StartBestechung:101",
+      "src": "am_PssblBestechung:101",
       "doc": "A competitor is chosen. Next is the amount."
     },
     {
@@ -410,13 +410,13 @@
       "to": "rejected",
       "guard": "!ranked_found",
       "returns": "0",
-      "src": "ai_StartBestechung:93",
+      "src": "am_PssblBestechung:93",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
       "from": "c-ranked",
       "to": "c-amount",
-      "src": "ai_StartBestechung:101",
+      "src": "am_PssblBestechung:101",
       "doc": "A candidate is chosen. Next is the amount."
     },
     {
@@ -427,7 +427,7 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung:116",
+      "src": "am_PssblBestechung:116",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -444,14 +444,14 @@
       ],
       "returns": "9",
       "doc": "The character will bribe the chosen person, with a larger sum when its treasury is full. out2 = {type 0x12, 0, amount, f4 = amount * 500 / combined wealth}.",
-      "src": "ai_StartBestechung:122"
+      "src": "am_PssblBestechung:122"
     },
     {
       "from": "c-preset",
       "to": "rejected",
       "guard": "!preset_ok",
       "returns": "0",
-      "src": "ai_StartBestechung:136",
+      "src": "am_PssblBestechung:136",
       "doc": "The named person is gone or is the feud target."
     },
     {
@@ -467,7 +467,7 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "9",
-      "src": "ai_StartBestechung:144",
+      "src": "am_PssblBestechung:144",
       "doc": "The amount is drawn between 1% (at least 3200) and 15% (at most 160000) of the bribe budget. No check against the treasury is made on this path: when 15% of the budget is below 3200 the amount is drawn between that value and 3200."
     }
   ],

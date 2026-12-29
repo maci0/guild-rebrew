@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `turn` | gm_BeginPlayerTurn -> ahm_DealPlayerPrototypes() | A player turn begins and new candidates are dealt. |
+| `turn` | main_RundenBeginnSpieler -> ahm_DealPlayerPrototypes() | A player turn begins and new candidates are dealt. |
 | `hire` | d2_DispatchAlchemyOrder -> ahm_DispatchAlchemistCommand | The player hires the candidate shown in one draw slot. |
 | `load` | ls_LoadAlchemyDrawSlots -> ahm_ResetAlchemyState(0) | A saved game is loaded: the three draw slots, name cursors, list position and seed are read from the save, then the list is shuffled again with that seed. |
 

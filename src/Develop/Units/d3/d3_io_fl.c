@@ -229,7 +229,7 @@ int vfs_fread(char* buf, int size, int count, char* stream);
 #define vfs_ReadDwordTL bio_rd_int
 #else
 int vfs_ReadDwordTL(void* stream, void* dst);
-void* d3_LoadOrReuseTexture(void* name, unsigned int style, unsigned char flags, unsigned char control);
+void* ts_LoadBMP(void* name, unsigned int style, unsigned char flags, unsigned char control);
 #endif
 
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -469,7 +469,7 @@ int d3_LoadFastChunk(
 						*target++ = c;
 					} while (c != 0);
 				}
-				loaded_texture = (char*) d3_LoadOrReuseTexture(
+				loaded_texture = (char*) ts_LoadBMP(
 					((char (*)[64]) chunk->f_200)[i],
 					*(unsigned int*) &texture_tint,
 					(unsigned char) ((((texture.flag_bit_6 << 4 | texture.flag_nibble) << 1 | texture.flag_bit_1)
@@ -487,7 +487,7 @@ int d3_LoadFastChunk(
 						*target++ = c;
 					} while (c != 0);
 				}
-				loaded_texture = (char*) d3_LoadOrReuseTexture(
+				loaded_texture = (char*) ts_LoadBMP(
 					((char (*)[64]) chunk->f_200)[i],
 					*(unsigned int*) &texture_tint,
 					(unsigned char) (((texture.flag_bit_6 << 4 | texture.flag_nibble) << 1 | texture.flag_bit_1) << 1),

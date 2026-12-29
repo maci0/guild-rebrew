@@ -68,20 +68,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget:19` |
-| 1 | Returned | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget:19` |
+| 0 | Idle | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_ff_Handlung` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget:19` |
+| 1 | Returned | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_ff_Handlung` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget:19` |
 | 2 | Request type | automatic | `req_type == 0` | Build candidate lists | Nothing is preset, so the routine builds the lists of usable ids. |  |  | `ai_SelectPrivTarget:29` |
 | 3 | Request type | automatic | `req_type == 0x10` | Check preset id | The caller named an id, so only that one is checked. |  |  | `ai_SelectPrivTarget:80` |
 | 4 | Request type | automatic |  | Returned | The request record has an unknown type. The routine gives up. | returns `0` |  | `ai_SelectPrivTarget:95` |
-| 5 | Build candidate lists | automatic | `n1 == 0 && (!has_witness \|\| n2 == 0)` | Returned | The actor may not use any id from the table right now. | returns `0` | `gm_CheckPrivilege` | `ai_SelectPrivTarget:55` |
+| 5 | Build candidate lists | automatic | `n1 == 0 && (!has_witness \|\| n2 == 0)` | Returned | The actor may not use any id from the table right now. | returns `0` | `prv_EvalPriv` | `ai_SelectPrivTarget:55` |
 | 6 | Build candidate lists | automatic | `n1 != 0 && (!has_witness \|\| n2 == 0 \|\| rnd2 == 0)` | Draw from mode 1 list | An id usable by the actor alone exists. With both lists filled a coin flip chose this one. | `mode = 1` | `gm_RandomMod` | `ai_SelectPrivTarget:48` |
 | 7 | Build candidate lists | automatic |  | Draw from mode 2 list | Only ids of the blackmailed person are usable, or the coin flip chose them. | `mode = 2` |  | `ai_SelectPrivTarget:57` |
-| 8 | Draw from mode 1 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `gm_CheckPrivilege` | `ai_SelectPrivTarget:64` |
+| 8 | Draw from mode 1 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `prv_EvalPriv` | `ai_SelectPrivTarget:64` |
 | 9 | Draw from mode 1 list | automatic |  | switch (id) | The character will use a privilege it holds itself, and only a target is still missing. request = {0x10, id, 3}. | `sel = 3` |  | `ai_SelectPrivTarget:76` |
-| 10 | Draw from mode 2 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `gm_CheckPrivilege` | `ai_SelectPrivTarget:72` |
+| 10 | Draw from mode 2 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `prv_EvalPriv` | `ai_SelectPrivTarget:72` |
 | 11 | Draw from mode 2 list | automatic |  | switch (id) | The character will use a privilege of the person it is blackmailing, and only a target is still missing. request = {0x10, id, 4}. | `sel = 4` |  | `ai_SelectPrivTarget:76` |
-| 12 | Check preset id | automatic | `preset_mode1_ok` | switch (id) | The named id is usable by the actor alone. | `mode = 1`<br>`sel = 3` | `gm_CheckPrivilege` | `ai_SelectPrivTarget:84` |
-| 13 | Check preset id | automatic | `preset_mode2_ok` | switch (id) | The named id is usable only through the blackmailed person. | `mode = 2`<br>`sel = 4` | `gm_CheckPrivilege` | `ai_SelectPrivTarget:91` |
+| 12 | Check preset id | automatic | `preset_mode1_ok` | switch (id) | The named id is usable by the actor alone. | `mode = 1`<br>`sel = 3` | `prv_EvalPriv` | `ai_SelectPrivTarget:84` |
+| 13 | Check preset id | automatic | `preset_mode2_ok` | switch (id) | The named id is usable only through the blackmailed person. | `mode = 2`<br>`sel = 4` | `prv_EvalPriv` | `ai_SelectPrivTarget:91` |
 | 14 | Check preset id | automatic |  | Returned | The named id is not usable in either mode. | returns `0` |  | `ai_SelectPrivTarget:89` |
 | 15 | switch (id) | automatic | `id == 0x0` | Returned | Privilege id 0, Beleidigung (insult): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivBeleidigung` | `ai_SelectPrivTarget:111` |
 | 16 | switch (id) | automatic | `id == 0x3` | Returned | Privilege id 3, privilege 3 (name not established): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePriv0x03` | `ai_SelectPrivTarget:102` |
@@ -102,12 +102,12 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `req_type` | input | int | 0 | 0 = choose, 16 = preset | First byte of the request record: 0 = choose a privilege, 0x10 = privilege id already set. |
 | `has_witness` | input | bool | 0 |  | The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The victim's record (rec.ptr) is available. |
-| `n1` | input | int | 1 | 0..3 | Number of ids in the table whose gm_CheckPrivilege result has bit 2 in mode 1. |
+| `n1` | input | int | 1 | 0..3 | Number of ids in the table whose prv_EvalPriv result has bit 2 in mode 1. |
 | `n2` | input | int | 0 | 0..3 | Same count in mode 2 (only evaluated with the second entity record). |
 | `rnd2` | input | int | 0 | 0..1 | gm_RandomMod(2), read when both lists are non-empty. |
-| `recheck_ok` | input | bool | 1 |  | The repeated gm_CheckPrivilege on the drawn id still has bit 2. |
-| `preset_mode1_ok` | input | bool | 1 |  | Preset id passes gm_CheckPrivilege in mode 1. |
-| `preset_mode2_ok` | input | bool | 0 |  | Preset id passes gm_CheckPrivilege in mode 2. |
+| `recheck_ok` | input | bool | 1 |  | The repeated prv_EvalPriv on the drawn id still has bit 2. |
+| `preset_mode1_ok` | input | bool | 1 |  | Preset id passes prv_EvalPriv in mode 1. |
+| `preset_mode2_ok` | input | bool | 0 |  | Preset id passes prv_EvalPriv in mode 2. |
 | `id` | input | int | 0 |  | Privilege id drawn from the list (0, 3 or 7) or preset in the request. |
 | `handler_ret` | input | int | 1 |  | Return value of the per-privilege handler. |
 | `mode` | internal | int | 0 |  | rec.type: 1 or 2. |

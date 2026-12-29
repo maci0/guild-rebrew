@@ -26,21 +26,16 @@ BINARIES = (
 )
 STATUS_SVG = Path("docs/assets/reconstruction-status.svg")
 COUNT = r"([\d,]+)"
+COUNT_PAIR = COUNT + r" (?:/|of) " + COUNT
 ROW = re.compile(
     r"(?P<name>"
     + "|".join(re.escape(name) for name in BINARIES)
-    + r") \([^)]+\): Code accounting: "
-    + COUNT
-    + r" / "
-    + COUNT
+    + r") \([^)]+\): (?:Code accounting|Matched code with alignment fill): "
+    + COUNT_PAIR
     + r" bytes.*?C function matches: "
-    + COUNT
-    + r" / "
-    + COUNT
+    + COUNT_PAIR
     + r" functions.*?Raw file, original offsets: "
-    + COUNT
-    + r" / "
-    + COUNT
+    + COUNT_PAIR
     + r" bytes",
     re.DOTALL,
 )

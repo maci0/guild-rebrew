@@ -11,6 +11,6 @@ void d3_SetActiveCamera(char* object);
 int emcd_SetCameraToDummy(char** name);
 void d3r_WorldAngle(void* obj, int out_angles);
 void d3t_CalcBBoxAlongAxisRec(float* minBounds, float* maxBounds, char* entity);
-void d3_SetCameraHeightFraction(float t);
+void sv_InitCityCam(float t);
 char d3_VisitRenderSceneNode(char* e, void* parent);
 #endif

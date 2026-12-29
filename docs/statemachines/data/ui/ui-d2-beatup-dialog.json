@@ -56,7 +56,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "res",
@@ -135,7 +135,7 @@
       "event": "enter",
       "calls": [
         "gm_CalcPersonWealth",
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "doc": "The player chose to have a person beaten up. The price is worked out from the player's wealth.",
       "src": "d2_RunBeatupDialog:22"

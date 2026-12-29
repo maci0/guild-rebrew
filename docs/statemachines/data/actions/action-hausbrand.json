@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartHausbrand",
+      "function": "he_AllocEvtBrand",
       "module": "GOLDTL",
       "va": "0x0056ce70",
       "basis": "source"
@@ -78,7 +78,7 @@
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "Byte +0xb4: number of fire stages lit, 0 to 3. he_StartHausbrand sets 0.",
+      "doc": "Byte +0xb4: number of fire stages lit, 0 to 3. he_AllocEvtBrand sets 0.",
       "min": 0,
       "max": 3
     },
@@ -87,14 +87,14 @@
       "role": "internal",
       "type": "int",
       "init": 40,
-      "doc": "+0xb0: fire budget. he_StartHausbrand scales the creator's value by the capped distance to the nearest kind 3 building. 40 is a simulator default."
+      "doc": "+0xb0: fire budget. he_AllocEvtBrand scales the creator's value by the capped distance to the nearest kind 3 building. 40 is a simulator default."
     },
     {
       "name": "damage",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Condition points removed through gm_AdjustGebaeudeCondition."
+      "doc": "Condition points removed through gm_ChangeGebaeudeZustand."
     },
     {
       "name": "effects",
@@ -140,7 +140,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The fire is out and the helpers have gone back. he_FreeAction released the record.",
+      "doc": "The fire is out and the helpers have gone back. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -229,7 +229,7 @@
         "sb_GetHandle",
         "d3snd_AttachSoundH",
         "d3snd_PlayOnce",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "he_MessageBoxQuickjump",
         "d3_FindObject",
         "evt_OpenScript",
@@ -274,8 +274,8 @@
       ],
       "calls": [
         "gm_CalcWorkMinutesBetween",
-        "gm_AdjustGebaeudeCondition",
-        "d3snd_QueueSound",
+        "gm_ChangeGebaeudeZustand",
+        "snd_SpeechQueued",
         "gm_AddTime",
         "gm_StartFilteredEntitySearch",
         "gm_FindNearestBuildingByKind",
@@ -298,8 +298,8 @@
       ],
       "calls": [
         "gm_CalcWorkMinutesBetween",
-        "gm_AdjustGebaeudeCondition",
-        "d3snd_QueueSound",
+        "gm_ChangeGebaeudeZustand",
+        "snd_SpeechQueued",
         "gm_AddTime",
         "gm_LookupEntityRecordById",
         "d3_FindObject",
@@ -320,8 +320,8 @@
       ],
       "calls": [
         "gm_CalcWorkMinutesBetween",
-        "gm_AdjustGebaeudeCondition",
-        "d3snd_QueueSound",
+        "gm_ChangeGebaeudeZustand",
+        "snd_SpeechQueued",
         "gm_AddTime",
         "gm_LookupEntityRecordById",
         "d3_FindObject",
@@ -344,7 +344,7 @@
         "evt_FindScript",
         "evt_ExitScript",
         "d3snd_DisposalUpdate",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "On the master instance send every helper back to the building. Request exit of the three brand_he_<serial>_<n> scripts, stop the looped fire voice, free.",
       "src": "he_RunEvtBrand:255"
@@ -368,7 +368,7 @@
     "he_RunEvtBrand:191 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at he_RunEvtBrand:223 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.",
     "cm_SendSetHE(-1, action) is a network command; the machine applies the state at once and folds the wait into blocked.",
     "When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (he_RunEvtBrand:118-122). gm_FindNearestBuildingByKind (RELOC, GOLDTL 0x00504c90) then returns 0 at once, so the loop is skipped and no helper is stored.",
-    "he_StartHausbrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.",
+    "he_AllocEvtBrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.",
     "GOLD 0x00564c50 (2304 bytes) was compared with GOLDTL 0x0056cfc0 (2300 bytes): the instructions agree apart from addresses, the CRT helpers, 4 bytes of trailing nop padding, and the looped fire voice read from scene object +0x20c (0x00565515) instead of +0x210 (0x0056d885), which the C source already selects with HAUSBRAND_VOICE_FIELD. GOLDDETL 0x00552fc0 is RELOC."
   ]
 }

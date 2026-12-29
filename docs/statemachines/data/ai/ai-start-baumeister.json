@@ -5,10 +5,10 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (ai_RunBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).",
+  "summary": "Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (am_ExecBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).",
   "sources": [
     {
-      "function": "ai_StartBaumeister",
+      "function": "am_PssblBaumeister",
       "module": "GOLDTL",
       "va": "0x0049e1e0",
       "status": "RELOC",
@@ -128,13 +128,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBaumeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBaumeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBaumeister()",
+      "label": "am_PssblBaumeister()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -194,7 +194,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBaumeister:1",
+      "src": "am_PssblBaumeister:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -204,7 +204,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBaumeister:1",
+      "src": "am_PssblBaumeister:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -214,7 +214,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBaumeister:1",
+      "src": "am_PssblBaumeister:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -222,13 +222,13 @@
       "to": "rejected",
       "guard": "game_time < 4 || busy != 0 || office != 0xa || a1 != 0",
       "returns": "0",
-      "src": "ai_StartBaumeister:15",
+      "src": "am_PssblBaumeister:15",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-hall",
-      "src": "ai_StartBaumeister:15",
+      "src": "am_PssblBaumeister:15",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -239,7 +239,7 @@
         "gm_GetGuildHall"
       ],
       "returns": "0",
-      "src": "ai_StartBaumeister:19",
+      "src": "am_PssblBaumeister:19",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -248,7 +248,7 @@
       "calls": [
         "gm_GetGuildHall"
       ],
-      "src": "ai_StartBaumeister:19",
+      "src": "am_PssblBaumeister:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -261,7 +261,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBaumeister:25",
+      "src": "am_PssblBaumeister:25",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -272,7 +272,7 @@
         "gm_SumQueryEntryValues",
         "gm_RandomMod"
       ],
-      "src": "ai_StartBaumeister:29",
+      "src": "am_PssblBaumeister:29",
       "doc": "The funds are sufficient. The town buildings are inspected."
     },
     {
@@ -286,7 +286,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "First building whose repair sub-method is accepted ends the scan.",
-      "src": "ai_StartBaumeister:50"
+      "src": "am_PssblBaumeister:50"
     },
     {
       "from": "c-scan",
@@ -295,7 +295,7 @@
         "gm_RandomMod",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBaumeister:74",
+      "src": "am_PssblBaumeister:74",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -303,7 +303,7 @@
       "to": "rejected",
       "guard": "rnd8 != 0",
       "returns": "0",
-      "src": "ai_StartBaumeister:75",
+      "src": "am_PssblBaumeister:75",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -316,7 +316,7 @@
       ],
       "returns": "0x2f",
       "doc": "The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found.",
-      "src": "ai_StartBaumeister:78"
+      "src": "am_PssblBaumeister:78"
     },
     {
       "from": "c-roll",
@@ -327,7 +327,7 @@
         "ret = 0x2f"
       ],
       "returns": "0x2f",
-      "src": "ai_StartBaumeister:87",
+      "src": "am_PssblBaumeister:87",
       "doc": "No other building is free but a type 9 building is: it is upgraded to type 10."
     },
     {
@@ -342,20 +342,20 @@
         "amt_PssblGebaeudeBauen"
       ],
       "returns": "0x2f",
-      "src": "ai_StartBaumeister:104",
+      "src": "am_PssblBaumeister:104",
       "doc": "Nothing can be upgraded, but a site for a new type 8 building was found."
     },
     {
       "from": "c-roll",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartBaumeister:110",
+      "src": "am_PssblBaumeister:110",
       "doc": "Nothing to upgrade and no site for a new building."
     }
   ],
   "notes": [
-    "ai_StartBaumeister: GOLD 0x0049e7a0, GOLDDE 0x0049e7a0, GOLDTL 0x0049e1e0 and GOLDDETL 0x0048cc10.",
-    "The build site request leaves b1.kind unwritten in the code (comment above ai_StartBaumeister).",
+    "am_PssblBaumeister: GOLD 0x0049e7a0, GOLDDE 0x0049e7a0, GOLDTL 0x0049e1e0 and GOLDDETL 0x0048cc10.",
+    "The build site request leaves b1.kind unwritten in the code (comment above am_PssblBaumeister).",
     "The building type meanings (9, 10, 8) are not named in the code."
   ]
 }

@@ -9,7 +9,7 @@
   "stateVar": "i (edi): first slot of 0x7e1fc0[4..5] that is -1, or 6",
   "sources": [
     {
-      "function": "d2_RunParentProfessionSelection",
+      "function": "main_ChooseCharacter",
       "module": "GOLDTL",
       "va": "0x0053c560",
       "status": "RELOC",
@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The first main_RunFrameLoop(fn, 0x12d6) call returned nonzero."
+      "doc": "The first MASTER(fn, 0x12d6) call returned nonzero."
     },
     {
       "name": "figure",
@@ -49,14 +49,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_RunChooseTalentDialog() returned nonzero."
+      "doc": "main_ChooseCharacterTalentInfo() returned nonzero."
     },
     {
       "name": "profession_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_ShowChooseProfessionDialog(0xc6) returned nonzero."
+      "doc": "main_ChooseProfession(0xc6) returned nonzero."
     },
     {
       "name": "model_ok",
@@ -112,7 +112,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunParentProfessionSelection()",
+      "label": "main_ChooseCharacter()",
       "doc": "The game calls the function and the screen or dialog opens."
     },
     {
@@ -127,7 +127,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
     },
     {
@@ -147,7 +147,7 @@
       "id": "setup",
       "label": "Scene setup",
       "kind": "choice",
-      "doc": "The scene for choosing the parents is prepared: nine figures stand for the professions a parent can have. Clears the slot table (0x2c bytes zero, first 0x18 bytes -1), selects scene context 1, creates nine figures with ch_CreateCharacterAtSceneObject, loads the header form (0x6a3dd4), starts the sky layer and lighting preset 4, destroys the previous form (0x6a37f8) when present."
+      "doc": "The scene for choosing the parents is prepared: nine figures stand for the professions a parent can have. Clears the slot table (0x2c bytes zero, first 0x18 bytes -1), selects scene context 1, creates nine figures with main_CreateCharacter, loads the header form (0x6a3dd4), starts the sky layer and lighting preset 4, destroys the previous form (0x6a37f8) when present."
     },
     {
       "id": "pick-father",
@@ -177,12 +177,12 @@
     {
       "id": "closing",
       "label": "Close requested",
-      "doc": "The chooser is ending, either finished or cancelled. Waits for main_RunFrameLoop to return 0."
+      "doc": "The chooser is ending, either finished or cancelled. Waits for MASTER to return 0."
     },
     {
       "id": "fade",
       "label": "Fade to black",
-      "doc": "The character is complete and the screen fades to black before the game goes on. d2_StartScreenFade(0, 0, width, height, BLACK, 0x5a, 1), then main_RunFrameLoop(0, 0xc6) until sprite byte 0 has bit 4."
+      "doc": "The character is complete and the screen fades to black before the game goes on. d2_CreateFade(0, 0, width, height, BLACK, 0x5a, 1), then MASTER(0, 0xc6) until sprite byte 0 has bit 4."
     },
     {
       "id": "cleanup",
@@ -207,7 +207,7 @@
         "d3_ClearSceneObjectCache",
         "d2_ClearStatusTextSlots",
         "d3_SelectUniverse",
-        "ch_CreateCharacterAtSceneObject",
+        "main_CreateCharacter",
         "d2_LoadForm",
         "d2_CenterForm",
         "d3_InitSkyLayer",
@@ -333,7 +333,7 @@
       ],
       "src": "0x0053cb5c",
       "calls": [
-        "d2_RunChooseTalentDialog",
+        "main_ChooseCharacterTalentInfo",
         "d2_SetFormVisibility"
       ],
       "doc": "The player cancelled the talent dialog, so the whole chooser ends without a character."
@@ -348,8 +348,8 @@
       ],
       "src": "0x0053cb51",
       "calls": [
-        "d2_RunChooseTalentDialog",
-        "d2_ShowChooseProfessionDialog",
+        "main_ChooseCharacterTalentInfo",
+        "main_ChooseProfession",
         "d2_ChooseCharacterModel"
       ],
       "doc": "The player finished talents, profession and character model; the character is complete."
@@ -359,8 +359,8 @@
       "to": "chain-retry",
       "src": "0x0053cb75",
       "calls": [
-        "d2_RunChooseTalentDialog",
-        "d2_ShowChooseProfessionDialog",
+        "main_ChooseCharacterTalentInfo",
+        "main_ChooseProfession",
         "d2_ChooseCharacterModel",
         "d2_SetFormVisibility"
       ],
@@ -394,7 +394,7 @@
       "guard": "ret == 1",
       "src": "0x0053cbb7",
       "calls": [
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The character is complete, so the screen starts fading to black."
     },
@@ -423,7 +423,7 @@
         "evt_ExitScript",
         "evt_WaitForScriptExit",
         "d3_DestroySkyLayer",
-        "d2_ReleaseOverlaySprite"
+        "d2_DestroyFade"
       ],
       "doc": "The screen is black; the scene is torn down and success is reported."
     }
@@ -433,7 +433,7 @@
     "Mode values per figure: Nacht und Nebel 2, Handwerkskunst 1, Kampf 3, Verhandeln 0, Rhetorik 4. There is no female Kampf figure.",
     "The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A female figure is checked only while i is 5, a male figure whenever i is even, so with both slots filled (i = 6) a click on a free male figure replaces the father's profession (0x0053ca36-0x0053ca87). The mother's pick cannot be changed.",
     "In chain-retry no slot is free, so every frame runs the dialog chain again until it succeeds or the talent dialog is cancelled.",
-    "Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop:62-94): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (main_RunFrameLoop:34), which closes this dialog without a button.",
+    "Exit condition, from MASTER (GOLDTL 0x005373e0, RELOC; MASTER:62-94): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (MASTER:34), which closes this dialog without a button.",
     "This function never uses the four grandparent dummy names in the local table (slots 0 to 3)."
   ]
 }

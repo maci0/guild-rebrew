@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-office-audit.json`](../../data/actions/action-office-audit.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 125. Announces an audit of the city's offices to all player houses, then works through the six office kinds in a shuffled order, one per hour. Every character that depends on an office holder loses favor toward the holder; in audit kind 1 holders of role rank 6 or 9 can also be removed from office.
 
@@ -61,21 +61,21 @@ stateDiagram-v2
 | 5 Audit office group 6 | `5` | normal | The audit reaches the next office kind in its shuffled order. Its holders lose standing with their dependents. |  |
 | 6 Done | `6` | normal | No branch handles 6: the next tick frees the record. |  |
 | -1 / -2 or other value | `-1` | normal | Any state outside 0..5 and 12 frees the record. |  |
-| Freed |  | final | The audit is over or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The audit is over or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 12 Announce | tick |  | 0 Audit office group 1 | Text 0x10bc (audit_kind 0) or 0x10be goes to every house of kind 6 or 7. Next tick one hour later. | `announced = 1` | `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:39` |
-| 1 | 0 Audit office group 1 | tick |  | 1 Audit office group 2 | Audits up to 6 holders of office kind +0xb0[0]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
-| 2 | 1 Audit office group 2 | tick |  | 2 Audit office group 3 | Audits up to 6 holders of office kind +0xb0[1]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
-| 3 | 2 Audit office group 3 | tick |  | 3 Audit office group 4 | Audits up to 6 holders of office kind +0xb0[2]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
-| 4 | 3 Audit office group 4 | tick |  | 4 Audit office group 5 | Audits up to 6 holders of office kind +0xb0[3]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
-| 5 | 4 Audit office group 5 | tick |  | 5 Audit office group 6 | Audits up to 6 holders of office kind +0xb0[4]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
-| 6 | 5 Audit office group 6 | tick |  | 6 Done | Audits up to 6 holders of office kind +0xb0[5]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
-| 7 | 6 Done | tick |  | Freed | All six office kinds have been audited. The event is over and its record is released. |  | `he_FreeAction` | `he_RunOfficeAudit:95` |
-| 8 | -1 / -2 or other value | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunOfficeAudit:95` |
+| 1 | 0 Audit office group 1 | tick |  | 1 Audit office group 2 | Audits up to 6 holders of office kind +0xb0[0]. Next tick one hour later. | `groups_done++` | `amt_GetAmtGroupByClass` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
+| 2 | 1 Audit office group 2 | tick |  | 2 Audit office group 3 | Audits up to 6 holders of office kind +0xb0[1]. Next tick one hour later. | `groups_done++` | `amt_GetAmtGroupByClass` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
+| 3 | 2 Audit office group 3 | tick |  | 3 Audit office group 4 | Audits up to 6 holders of office kind +0xb0[2]. Next tick one hour later. | `groups_done++` | `amt_GetAmtGroupByClass` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
+| 4 | 3 Audit office group 4 | tick |  | 4 Audit office group 5 | Audits up to 6 holders of office kind +0xb0[3]. Next tick one hour later. | `groups_done++` | `amt_GetAmtGroupByClass` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
+| 5 | 4 Audit office group 5 | tick |  | 5 Audit office group 6 | Audits up to 6 holders of office kind +0xb0[4]. Next tick one hour later. | `groups_done++` | `amt_GetAmtGroupByClass` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
+| 6 | 5 Audit office group 6 | tick |  | 6 Done | Audits up to 6 holders of office kind +0xb0[5]. Next tick one hour later. | `groups_done++` | `amt_GetAmtGroupByClass` `gm_LookupEntityRecordById` `amt_GetAmtProtByAmtType` `gm_RandomMod` `amt_RequestSetAmtInst` `cm_RequestCopyEntityData` `io_sprintf` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit:91` |
+| 7 | 6 Done | tick |  | Freed | All six office kinds have been audited. The event is over and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunOfficeAudit:95` |
+| 8 | -1 / -2 or other value | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeHandlungsEinheit` | `he_RunOfficeAudit:95` |
 | 9 | 12 Announce | cancel |  | -1 / -2 or other value | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunOfficeAudit:44` |
 | 10 | 0 Audit office group 1 | cancel |  | -1 / -2 or other value | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunOfficeAudit:44` |
 | 11 | 1 Audit office group 2 | cancel |  | -1 / -2 or other value | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunOfficeAudit:44` |

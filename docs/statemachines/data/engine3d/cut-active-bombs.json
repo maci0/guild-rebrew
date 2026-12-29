@@ -5,11 +5,11 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
+  "summary": "A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cmb_UpdateBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
   "stateVar": "d3_ActiveBombs[i].object",
   "sources": [
     {
-      "function": "cut_UpdateActiveBombs",
+      "function": "cmb_UpdateBombs",
       "module": "GOLDTL",
       "va": "0x004cf180",
       "status": "RELOC",
@@ -49,7 +49,7 @@
     },
     {
       "id": "update",
-      "label": "cut_UpdateActiveBombs()",
+      "label": "cmb_UpdateBombs()",
       "doc": "The fight loop checks all bombs once per update."
     }
   ],
@@ -87,7 +87,7 @@
         "alive += 1"
       ],
       "doc": "The fuse of 0x15e (350) ticks has not run out; the bomb is counted as alive.",
-      "src": "cut_UpdateActiveBombs:23"
+      "src": "cmb_UpdateBombs:23"
     },
     {
       "from": "armed",
@@ -102,23 +102,23 @@
         "d3t_PartCreateExpSpray",
         "d3t_PartCreateExp",
         "d3_ScheduleActionTimer",
-        "cut_HandleUnitDefeat",
+        "cmb_PlayerDead",
         "ch_PlayAnimation",
         "d3_KillObject"
       ],
       "doc": "The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed.",
-      "src": "cut_UpdateActiveBombs:89"
+      "src": "cmb_UpdateBombs:89"
     },
     {
       "from": "empty",
       "to": "empty",
       "event": "update",
       "doc": "No bomb lies here, so nothing can explode.",
-      "src": "cut_UpdateActiveBombs:21"
+      "src": "cmb_UpdateBombs:21"
     }
   ],
   "notes": [
-    "The GOLDTL C text of cut_UpdateActiveBombs was used.",
+    "The GOLDTL C text of cmb_UpdateBombs was used.",
     "d3_SpawnBombObject returns 0 when all 32 slots are used. The slot table is zeroed in main_InitFrameProfile:5 (seen by grep only).",
     "The damage timer argument is 1 when the fighter belongs to the defender's side and 2 otherwise."
   ]

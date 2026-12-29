@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-slot-assignment.json`](../../data/actions/action-slot-assignment.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Tracks which action record a character (entity slot) is currently working on. he_AssignActionSlot detaches the character from the old action, lets the old action react (recount workers, cancel, or free), attaches the character to the new action and syncs the new action kind to all peers.
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | 4 | Old action reacts | automatic | `old_class == 1` | Attach and sync | Production style jobs (mining, production, searching) only lose a worker: the building's worker count is recomputed and the job goes on. |  | `gm_CountBuildingWorkers` | `0x00529372` |
 | 5 | Old action reacts | automatic | `old_class == 2 && !actors_left` | Attach and sync | Herb or animal gathering (kinds 20, 21, 140) lost its last gatherer: the building's worker count is refreshed and the action is cancelled for all peers, due now. | `old_result = 2` | `gm_CountBuildingWorkers` `he_CountActionActors` `cm_SendSetHE` | `0x0052941a` |
 | 6 | Old action reacts | automatic | `old_class == 2` | Attach and sync | Gathering still has other gatherers. Only the building's worker count is refreshed. |  | `gm_CountBuildingWorkers` `he_CountActionActors` | `0x005293db` |
-| 7 | Old action reacts | automatic | `old_class == 3` | Attach and sync | A shared building action (kinds 22 training, 136, 137, 141, 143) is freed as soon as one character leaves it. | `old_result = 3` | `he_FreeAction` | `0x0052943f` |
+| 7 | Old action reacts | automatic | `old_class == 3` | Attach and sync | A shared building action (kinds 22 training, 136, 137, 141, 143) is freed as soon as one character leaves it. | `old_result = 3` | `he_FreeHandlungsEinheit` | `0x0052943f` |
 | 8 | Old action reacts | automatic | `old_class == 4 && old_state_lt3` | Attach and sync | Harvesting (kind 40) in an early phase cannot go on without its worker: the character's scene script is stopped and the action is cancelled with a direct write of -1, due now. | `old_result = 1` | `evt_FindById` `evt_ExitScript` | `0x005293ca` |
 | 9 | Old action reacts | automatic | `old_class == 4` | Attach and sync | Harvesting already in a late phase (state 3 or more): only the scene script is stopped, the action finishes by itself. |  | `evt_FindById` `evt_ExitScript` | `0x0052939d` |
 | 10 | Old action reacts | automatic | `old_class == 5 && !actors_left` | Attach and sync | A raid style action (kinds 72 Ueberfall, 73 Angriff, 117 Raubzug, 161) lost its last participant and is cancelled for all peers; its own handler then runs its cleanup. The due time is not reset. While other participants remain it goes on. | `old_result = 2` | `he_CountActionActors` `cm_SendSetHE` | `0x00529434` |

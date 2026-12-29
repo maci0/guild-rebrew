@@ -341,8 +341,7 @@ char(d3_EnumObjectsUniverse)(char* scene, char* node, unsigned int flags, char (
 				*(int*) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 			*(int*) (scene + 0x84) = *(int*) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8));
 			*(int*) (scene + 0xa4) = *(int*) &d3_SceneRenderListHeadSentinel.next;
-			*(int*) (scene + 0xa8) =
-				*(int*) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318));
+			*(int*) (scene + 0xa8) = *(int*) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318));
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_RootData.d3_SceneRootSentinel;
 			 n = *(char**) (n + OBJECT_NEXT)) {
@@ -390,8 +389,7 @@ char d3_EnumObjectsUniverseNoUserData(char* scene, char* node, unsigned int flag
 				(*(int*) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 			*(int*) (scene + 0x84) = (*(int*) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)));
 			*(int*) (scene + 0xa4) = (*(int*) &d3_SceneRenderListHeadSentinel.next);
-			*(int*) (scene + 0xa8) =
-				(*(int*) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)));
+			*(int*) (scene + 0xa8) = (*(int*) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)));
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_RootData.d3_SceneRootSentinel;
 			 n = *(char**) (n + OBJECT_NEXT)) {
@@ -2316,9 +2314,8 @@ void DrawPolys_D3D(void)
 		if (texture != 0) {
 			float scroll;
 
-			d3_TriangleOffsetU =
-				ts_texture_Globals.d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
-			scroll = ts_texture_Globals.d3_TextureScrollUOffsets[texture->scroll_v & 0x1f];
+			d3_TriangleOffsetU = ts_texture_Globals.ts_TexScrollX[texture->scroll_u & 0x1f] + triangle->offset_u;
+			scroll = ts_texture_Globals.ts_TexScrollY[texture->scroll_v & 0x1f];
 			d3_TriangleOffsetV = scroll + triangle->offset_v;
 		}
 		else {
@@ -2437,7 +2434,8 @@ void DrawPolys_D3D(void)
 					vertex = list[k + 1];
 					D3_EMIT_CLIPPED_VERTEX(next++, vertex);
 					count += 3;
-					if ((int) (triangle->one_sided - triangle->reversed - planes->mirrored) == 1 &&
+					if (triangle->one_sided - ((volatile D3_QUEUE_TRIANGLE*) triangle)->reversed - planes->mirrored ==
+							1 &&
 						(fan.y - third->y) * (fan.x - second->x) < (fan.y - second->y) * (fan.x - third->x)) {
 						next -= 3;
 						count -= 3;
@@ -3592,7 +3590,7 @@ void d3_SetHardwareStatus(int enabled)
 	}
 	if (old != (*(unsigned int*) &d3_HardwareRendering & 255) && d3_Initialized != 0) {
 		d3_InvalidateAll(0);
-		d3_ReloadAllTextures(1, 0);
+		ts_ValidateAll(1, 0);
 		d3l_Calc(1);
 	}
 }
@@ -3845,7 +3843,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	d3l_Init(0x200, 1);
 	d3_CurrentTick = 0;
 	(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f20 = 0;
-	d3_InitTextures(
+	ts_Init(
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).texA,
 		0,
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).texB,
@@ -4046,7 +4044,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	}
 	d3_InitLightBuffers(0x200, n);
 	d3_CurrentTick = 0;
-	d3_InitTextures(
+	ts_Init(
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).a18,
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).a1c
 	);
@@ -4181,7 +4179,7 @@ void d3_ResetScene(void)
 				d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 			}
 			d3_MegaCamera = 0;
-			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3ps_Tail) {
 				d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 			}
 			if (d3_CurrentFloor != 0) {
@@ -4226,7 +4224,7 @@ void d3_ResetScene(void)
 	while ((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) != d3_SceneCtxData.d3_AnimListSentinel) {
 		d3a_Delete((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
 	}
-	d3_ShutdownTextures();
+	ts_Reset();
 }
 #endif
 
@@ -4285,7 +4283,7 @@ void d3_Close(void)
 				d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) temp);
 			}
 			d3_MegaCamera = 0;
-			while ((temp = d3_SceneRenderListHead) != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+			while ((temp = d3_SceneRenderListHead) != d3_particle_Storage.d3ps_Tail) {
 				d3ps_Delete(temp);
 			}
 			temp = (char*) d3_CurrentFloor;
@@ -4349,7 +4347,7 @@ void d3_Close(void)
 	d3sky_Done();
 	d3s_Done();
 	d3fl_Done();
-	d3_ReleaseAllRenderTextures();
+	ts_Done();
 	d3l_Done();
 	d3_ObjectBasePathDir = 0;
 	if (d3_HardwareAvailable != 0) {
@@ -4372,7 +4370,7 @@ void m_free_debug(void* p);
 void d3_ReleaseRenderVertexBuffer(void);
 void d3sky_Done(void);
 void d3_ShutdownNoop(void);
-void d3_ReleaseAllRenderTextures(void);
+void ts_Done(void);
 void d3_ResetLightBuffers(void);
 void d3_ShutdownFinalNoop(void);
 
@@ -4397,7 +4395,7 @@ void d3_Close(void)
 				d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 			}
 			d3_MegaCamera = 0;
-			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3ps_Tail) {
 				d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 			}
 			if (d3_CurrentFloor != 0) {
@@ -4445,7 +4443,7 @@ void d3_Close(void)
 	d3sky_Done();
 	d3s_ReleaseCache();
 	d3_ShutdownNoop();
-	d3_ReleaseAllRenderTextures();
+	ts_Done();
 	d3_ResetLightBuffers();
 	d3_ObjectBasePathDir = 0;
 	d3_ShutdownFinalNoop();
@@ -4475,7 +4473,7 @@ void d3_ChangeDetailSettings(
 	if (d3_TextureMipSkip != detail) {
 		fltx_CacheInvalidate();
 		d3_TextureMipSkip = detail;
-		d3_ReloadAllTextures(1, progress);
+		ts_ValidateAll(1, progress);
 	}
 }
 
@@ -4568,7 +4566,7 @@ void d3_ConfigureSceneRenderQuality(
 	d3_SetFloorMipmapping(floor_mipmapping);
 	if (d3_TextureMipSkip != texture_mip_skip) {
 		d3_TextureMipSkip = texture_mip_skip;
-		d3_ReloadAllTextures(progress);
+		ts_ValidateAll(progress);
 	}
 }
 
@@ -4749,7 +4747,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		*(void**) d3_MirrorClipContext = 0;
 		*(void**) &d3_SceneResourceCount = 0;
 	}
-	for (p = *(char**) (u + 0xa4); p != (char*) d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
+	for (p = *(char**) (u + 0xa4); p != (char*) d3_particle_Storage.d3ps_Tail; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e0) == ((char*) obj)) {
 			d3ps_Delete(p);
@@ -4833,7 +4831,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (obj->flags2.s32 == 1 && obj->art != d3_OBJECT_HIDDEN) {
 		obj->flags2.s32 = obj->art;
 	}
-	for (p = *(char**) (u + 0xa4); p != d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
+	for (p = *(char**) (u + 0xa4); p != d3_particle_Storage.d3ps_Tail; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e4) == ((char*) obj)) {
 			d3ps_Delete(p);
@@ -5088,9 +5086,9 @@ void FreeOneLOD(char* part)
 			for (i = 0; i < *(int*) (*(char**) (part + PART_MESH) + MESH_TEXTURE_COUNT); i++) {
 				if ((*(int**) (part + PART_TEXTURES))[i] != 0) {
 #ifdef REBREW_GOLD
-					d3_ReleaseTexture((SCENE_RESOURCE*) (*(int**) (part + PART_TEXTURES))[i]);
+					ts_Delete((SCENE_RESOURCE*) (*(int**) (part + PART_TEXTURES))[i]);
 #else
-					d3_ReleaseTexture((*(int**) (part + PART_TEXTURES))[i]);
+					ts_Delete((*(int**) (part + PART_TEXTURES))[i]);
 #endif
 				}
 			}
@@ -5636,8 +5634,8 @@ Obj* d3_CloneObject(Obj* src)
 /* V43a3f0 defined above */
 
 typedef struct Tex Tex;
-void* d3_DetachAndReleaseTexture(Tex* t, char all);
-int d3_CloneTextureIfOpaque(int h, V43a3f0 c, int flag);
+void* ts_Unclone(Tex* t, char all);
+int ts_MakeTransparent(int h, V43a3f0 c, int flag);
 
 /* forward decl removed: m_alloc from m_alloc.h */
 void m_free_debug(void*);
@@ -5676,7 +5674,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 				}
 				if (j == n) {
 					tbl[j * 2] = tex;
-					tbl[j * 2 + 1] = (int) d3_DetachAndReleaseTexture((Tex*) tex, 1);
+					tbl[j * 2 + 1] = (int) ts_Unclone((Tex*) tex, 1);
 					n++;
 				}
 				*(int*) (*(char**) (b + 4) + i * 0x28 + 0x14) = tbl[j * 2 + 1];
@@ -5700,7 +5698,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 				}
 				if (j == n) {
 					tbl[j * 2] = tex;
-					tbl[j * 2 + 1] = d3_CloneTextureIfOpaque(tex, c, 1);
+					tbl[j * 2 + 1] = ts_MakeTransparent(tex, c, 1);
 					n++;
 				}
 				*(int*) (*(char**) (b + 4) + i * 0x28 + 0x14) = tbl[j * 2 + 1];
@@ -5732,7 +5730,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 		v->r = 0xff;
 		for (i = 0; i < *(int*) (*(char**) (b + 0x318) + 0x1e4); i++) {
 			h = *(int**) (b + 0x31c);
-			x = (int) d3_DetachAndReleaseTexture((Tex*) h[i], 1);
+			x = (int) ts_Unclone((Tex*) h[i], 1);
 			(*(int**) (b + 0x31c))[*(int*) (*(char**) (b + 0x318) + 0x1e4) + i] = x;
 			(*(int**) (b + 0x31c))[i] = x;
 		}
@@ -5741,7 +5739,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 	if (v->r == 0xff && !v->f0) {
 		a[0x215] |= 0x20;
 		for (i = 0; i < *(int*) (*(char**) (b + 0x318) + 0x1e4); i++) {
-			x = d3_CloneTextureIfOpaque((*(int**) (b + 0x31c))[i], c, 1);
+			x = ts_MakeTransparent((*(int**) (b + 0x31c))[i], c, 1);
 			(*(int**) (b + 0x31c))[*(int*) (*(char**) (b + 0x318) + 0x1e4) + i] = x;
 			(*(int**) (b + 0x31c))[i] = x;
 		}
@@ -6529,7 +6527,7 @@ void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, mask, (char (*)(char*, void*)) EnumChangeLODModeHelper, &s);
 	s.skip = 0;
 	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, mask, (char (*)(char*, void*)) EnumChangeLODModeHelper, &s);
-	d3_ReloadAllTextures(0, a);
+	ts_ValidateAll(0, a);
 #else
 	d3_EnumObjectsUniverse(
 		(char*) d3_ActiveScene,
@@ -6546,7 +6544,7 @@ void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 		(char (*)(char*, void*)) d3_ReloadObjectResourcesCallback,
 		&s
 	);
-	d3_ReloadAllTextures(a);
+	ts_ValidateAll(a);
 #endif
 	d3l_Calc(1);
 }
@@ -6730,12 +6728,12 @@ void d3_Draw(unsigned int pass, int overlay)
 		d3_AddObject2DrawingQueue(object, 0);
 	}
 	p = d3_SceneRenderListHeadSentinel.next;
-	if (p != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+	if (p != d3_particle_Storage.d3ps_Tail) {
 		do {
 			next = *(char**) (p + 0x314);
 			d3ps_Add2DrawingQueue(p);
 			p = next;
-		} while (next != d3_particle_Storage.d3_SceneRenderListTailSentinel);
+		} while (next != d3_particle_Storage.d3ps_Tail);
 	}
 	if (d3_ActiveSky) {
 		d3sky_Draw((void*) d3_ActiveSky);
@@ -7002,7 +7000,7 @@ void d3_Advance(unsigned int flags, char force, unsigned int mode, char deep)
 		char* node;
 
 		now = gm_GameTicks;
-		d3_UpdateTextureScrollOffsets(now);
+		ts_AdvanceAnims(now);
 		fl = flags | 0x181;
 		d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, fl, d3a_AdvanceObject, (void*) now);
 		if (deep) {
@@ -7034,7 +7032,7 @@ void d3_Advance(unsigned int flags, char force, unsigned int mode, char deep)
 		}
 		frames = ++d3_SceneFrameCount;
 		elapsed = now - d3_SceneLastFrameTick;
-		node = (char*) tb_TimerDelay;
+		node = (char*) tb_Period;
 		if (elapsed > 60 && elapsed > 0) { /* NOLINT(misc-redundant-expression) */
 			d3_SceneFrameCount = 0;
 			d3_SceneLastFrameTick = now;

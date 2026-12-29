@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-assassin.json`](../../data/actions/action-assassin.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs a hired assassin, kind 0x99. An assassin character is spawned at the home building (+0xb0). In modes 1, 2 and 4 he walks to the target building (+0xac), waits an hour, performs the job on the victim (+0xb4) and walks home. In mode 3 he hunts spies: he looks for kind 0x18 (Spionage) records and runs he_RunSpyKillerCheck on them for up to 0x5a0 minutes. At the end the character is removed and the record cancels itself.
 
@@ -103,12 +103,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create | `replica` | 0 Wait for spawn | Replica: the create handler returns at once. |  |  | `he_StartAssassinAction:7` |
-| 1 | Record allocated | create | `duplicate` | Record freed | The house already has a kind 0x99 record: text 0x3ff7 to the owner, cm_SendSetHE(-1), he_FreeAction. |  | `he_StartHandlungSearch` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartAssassinAction:22` |
+| 1 | Record allocated | create | `duplicate` | Record freed | The house already has a kind 0x99 record: text 0x3ff7 to the owner, cm_SendSetHE(-1), he_FreeHandlungsEinheit. |  | `he_ff_Handlung` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_StartAssassinAction:22` |
 | 2 | Record allocated | create |  | 0 Wait for spawn | Start time and due time = now, due + 1 minute. +0xcc = cm_SendAllocCharacter(0xd, +0xb0, -1, 0x2d, 0, 0, ASSASSIN). pending_command_id = cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction:31` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x99 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 4 | any state | abort |  | -1 Finished or cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
-| 5 | -1 Finished or cancelled | tick |  | Record freed | With flags & 2: removes the assassin character if it exists and posts the stored end message (txt_TextEntries[0x3ff9]) to the owner. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_PostEntityMessage` `he_FreeAction` | `he_RunAssassinAction:254` |
-| 6 | -2 Owner invalid | tick |  | Record freed | Same cleanup without the message. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunAssassinAction:254` |
+| 5 | -1 Finished or cancelled | tick |  | Record freed | With flags & 2: removes the assassin character if it exists and posts the stored end message (txt_TextEntries[0x3ff9]) to the owner. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_PostEntityMessage` `he_FreeHandlungsEinheit` | `he_RunAssassinAction:254` |
+| 6 | -2 Owner invalid | tick |  | Record freed | Same cleanup without the message. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `he_RunAssassinAction:254` |
 | 7 | 0 Wait for spawn | tick | `replica` | 0 Wait for spawn | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunAssassinAction:16` |
 | 8 | 0 Wait for spawn | tick | `!cmd_done` | 0 Wait for spawn | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunAssassinAction:20` |
 | 9 | 1 Walk to target | tick | `replica` | 1 Walk to target | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunAssassinAction:16` |
@@ -141,22 +141,22 @@ stateDiagram-v2
 | 36 | 4 Send home | tick |  | 5 Walk home | Walks the assassin back to the home building (+0xb0). cm_SendSetHE(5). |  | `ch_StartMovement` `cm_SendSetHE` | `he_RunAssassinAction:130` |
 | 37 | 5 Walk home | tick | `!assassin_found` | -1 Finished or cancelled | The assassin character no longer exists, so the job is abandoned and the action cancels itself. |  | `cm_SendSetHE` | `he_RunAssassinAction:136` |
 | 38 | 5 Walk home | tick | `walking` | 5 Walk home | The assassin is still on his way home. The action looks again in 4 minutes (due time = now + 4 minutes). |  | `gm_AddTime` | `he_RunAssassinAction:141` |
-| 39 | 5 Walk home | tick |  | -1 Finished or cancelled | Due time = now + max(limit - elapsed minutes, 5), limit 0x5a0 for modes 1 and 3, 0x21c for mode 2, 0xb40 for mode 4. Removes the assassin character, cm_SendSetHE(-1). The record is freed at that later due time. | `assassin_removed = 1` | `gm_GetElapsedMinutes` `gm_AddTime` `cm_RequestKillSpieler` `cm_SendSetHE` | `he_RunAssassinAction:167` |
+| 39 | 5 Walk home | tick |  | -1 Finished or cancelled | Due time = now + max(limit - elapsed minutes, 5), limit 0x5a0 for modes 1 and 3, 0x21c for mode 2, 0xb40 for mode 4. Removes the assassin character, cm_SendSetHE(-1). The record is freed at that later due time. | `assassin_removed = 1` | `gm_time_DeltaTime` `gm_AddTime` `cm_RequestKillSpieler` `cm_SendSetHE` | `he_RunAssassinAction:167` |
 | 40 | 6 Spy hunt: search | tick | `elapsed_gt_1440` | 4 Send home | More than 0x5a0 minutes since the start: give up and go home. |  | `cm_SendSetHE` | `he_RunAssassinAction:173` |
 | 41 | 6 Spy hunt: search | tick | `!assassin_found` | -1 Finished or cancelled | The assassin character no longer exists, so the job is abandoned and the action cancels itself. |  | `cm_SendSetHE` | `he_RunAssassinAction:179` |
 | 42 | 6 Spy hunt: search | tick | `spy_found` | 7 Spy hunt: check spy | The assassin has found someone spying on his employer and walks to the building being spied on. he_FindNearestAction0x18 found a kind 0x18 (Spionage) record: +0xac = its +0xb4, +0xc4 = its serial, +0xc8 = 1. Due time = now + 5 minutes, cm_SendSetHE(7). |  | `he_FindNearestAction0x18` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunAssassinAction:191` |
-| 43 | 6 Spy hunt: search | tick |  | 6 Spy hunt: search | No spy found: picks a place with ai_FindEntityInFavorRange, walks there, due time = now + 15 minutes, cm_SendSetHE(6). |  | `ai_FindEntityInFavorRange` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunAssassinAction:204` |
+| 43 | 6 Spy hunt: search | tick |  | 6 Spy hunt: search | No spy found: picks a place with amt_SelectBuilding, walks there, due time = now + 15 minutes, cm_SendSetHE(6). |  | `amt_SelectBuilding` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunAssassinAction:204` |
 | 44 | 7 Spy hunt: check spy | tick | `!assassin_found` | -1 Finished or cancelled | The assassin character no longer exists, so the job is abandoned and the action cancels itself. |  | `cm_SendSetHE` | `he_RunAssassinAction:211` |
 | 45 | 7 Spy hunt: check spy | tick | `elapsed_gt_1440` | 4 Send home | A full day (0x5a0 minutes) has passed since the contract began. The spy hunt ends and the assassin goes home. |  | `cm_SendSetHE` | `he_RunAssassinAction:216` |
-| 46 | 7 Spy hunt: check spy | tick | `spy_check == 0` | 7 Spy hunt: check spy | The spy is still too far away to be caught, so the assassin keeps after him and is redirected when the spy's target building changed. he_RunSpyKillerCheck returned 0 (it also added 1 to +0xc4): the 6 minutes added by gm_AddTime are overwritten, due time = now, cm_SendSetHE(7). |  | `he_StartHandlungSearch` `he_RunSpyKillerCheck` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunAssassinAction:224` |
-| 47 | 7 Spy hunt: check spy | tick |  | 6 Spy hunt: search | Result 1: the spy was caught; his Spionage action is cancelled with cm_SendSetHE(-1), text 0x4028 goes to the spy's employer and 0x4029 to the assassin's employer. Result -1: no catch. Either way the assassin goes back to the search with cm_SendSetHE(6). |  | `he_StartHandlungSearch` `he_RunSpyKillerCheck` `cm_SendSetHE` `he_PostEntityMessage` | `he_RunAssassinAction:229` |
+| 46 | 7 Spy hunt: check spy | tick | `spy_check == 0` | 7 Spy hunt: check spy | The spy is still too far away to be caught, so the assassin keeps after him and is redirected when the spy's target building changed. he_RunSpyKillerCheck returned 0 (it also added 1 to +0xc4): the 6 minutes added by gm_AddTime are overwritten, due time = now, cm_SendSetHE(7). |  | `he_ff_Handlung` `he_RunSpyKillerCheck` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunAssassinAction:224` |
+| 47 | 7 Spy hunt: check spy | tick |  | 6 Spy hunt: search | Result 1: the spy was caught; his Spionage action is cancelled with cm_SendSetHE(-1), text 0x4028 goes to the spy's employer and 0x4029 to the assassin's employer. Result -1: no catch. Either way the assassin goes back to the search with cm_SendSetHE(6). |  | `he_ff_Handlung` `he_RunSpyKillerCheck` `cm_SendSetHE` `he_PostEntityMessage` | `he_RunAssassinAction:229` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit | The create handler runs once when the record is allocated, with action_state = 0. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
 | `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot). |
 
@@ -175,7 +175,7 @@ stateDiagram-v2
 | `walking` | input | bool | 0 |  | Assassin's character+0x128 != 0. |
 | `refs_ok` | input | bool | 1 |  | Owner slot, victim (+0xb4) and home building (+0xb0) all exist in state 3. |
 | `hit_success` | input | bool | 0 |  | Return value of gm_ApplyAssassinDamage or gm_RecordAssassinEvidence. |
-| `elapsed_gt_1440` | input | bool | 0 |  | gm_GetElapsedMinutes(start time +0x44, now) > 0x5a0. |
+| `elapsed_gt_1440` | input | bool | 0 |  | gm_time_DeltaTime(start time +0x44, now) > 0x5a0. |
 | `spy_found` | input | bool | 0 |  | he_FindNearestAction0x18(owner, assassin, +0xc4) returned a record. |
 | `spy_check` | input | int | 0 | 0 = spy 1850 units or more away: the assassin follows the spy's current target building, 1 = spy caught: the Spionage action is cancelled, -1 = no check: no kind 0x18 record, +0xc4 not below 0x14, spy character missing, or the spy won the skill test | Return value of he_RunSpyKillerCheck (spy record looked up by the serial in +0xc4). |
 | `outcome` | output | int | 0 | 0 = none, 1 = mode 1 success, 2 = mode 1 failure, 3 = mode 2 success, 4 = mode 2 failure, 5 = mode 4 attempted | How the hired assassin's job ended. The mode says which job was ordered: 1 attack the victim, 2 gather evidence against the victim, 4 trigger a follow-up action against the victim. |

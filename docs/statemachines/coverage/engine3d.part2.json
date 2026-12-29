@@ -1,47 +1,44 @@
 [
   {
     "functions": [
-      "d3_AcquireCachedSurface",
-      "d3_AddPaletteColor",
-      "d3_AddRefTexture",
-      "d3_AllocTextureSlot",
-      "d3_AllocTextureSurface",
-      "d3_AllocateTexturePalette",
-      "d3_CloneTexture",
-      "d3_CloneTextureIfOpaque",
-      "d3_CreateHardwareTexture",
-      "d3_CreateSceneTexture",
-      "d3_CreateTexture",
+      "tssc_Get",
+      "AddColor",
+      "ts_IncRefCount",
+      "ts_GetNextFree",
+      "tssc_Create",
+      "MakeHiColorTable",
+      "ts_Clone",
+      "ts_MakeTransparent",
+      "ts_Alloc",
+      "ts_Create",
       "d3_CreateTextureSurface",
-      "d3_DetachAndReleaseTexture",
-      "d3_EnsureTextureSurface",
-      "d3_EvictOrCacheSurface",
-      "d3_FindTextureByName",
-      "d3_FindTextureVariant",
-      "d3_InitSurfaceCache",
-      "d3_InitTextures",
+      "ts_Unclone",
+      "ts_FinishAlloc",
+      "tssc_Add",
+      "ts_Find",
+      "ts_GetFrame",
+      "tssc_Init",
+      "ts_Init",
       "d3_LerpRangeInt",
-      "d3_LoadAnimatedTextureFrames",
-      "d3_LoadOrReuseTexture",
+      "LoadTextureAnim",
+      "ts_LoadBMP",
       "LoadTextureSoft",
-      "d3_LoadTextureSurface",
-      "d3_PackTextureFlags",
-      "d3_ReleaseAllRenderTextures",
-      "d3_ReleaseTexture",
-      "d3_ReleaseTextureData",
-      "d3_ReleaseTextureInterface",
-      "d3_ReloadAllTextures",
-      "d3_ReloadTexture",
-      "d3_ResolveTexturePath",
-      "d3_SetTextureColorKey",
-      "d3_SetTextureFormatAndReload",
-      "d3_SetTextureRootPath",
-      "d3_ShutdownSurfaceCache",
-      "d3_ShutdownTextures",
-      "d3_StoreSurfaceCacheSlot",
-      "d3_SyncClonedTextureHandles",
-      "d3_UpdateAnimatedTextures",
-      "d3_UpdateTextureScrollOffsets"
+      "ts_Validate",
+      "ts_CreateLoadValues",
+      "ts_Done",
+      "ts_Delete",
+      "ts_DeallocData",
+      "ts_ValidateAll",
+      "ts_ReloadFromDisk",
+      "ts_FindOnDisk",
+      "ts_SetFormat",
+      "ts_InitDir",
+      "tssc_Done",
+      "ts_Reset",
+      "tssc_FinishAdd",
+      "ts_UpdateReference",
+      "ts_AdvanceObjectAnim",
+      "ts_AdvanceAnims"
     ],
     "verdict": "machine",
     "machine": "d3-texture-bank-reload"
@@ -90,7 +87,7 @@
     "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to Hermite."
   },
   {
-    "functions": ["d3_ResetWorldSceneState"],
+    "functions": ["init_PrepareCity"],
     "verdict": "machine",
     "machine": "d3-scene-view-context"
   },
@@ -251,7 +248,7 @@
     "machine": "d3-blood-spray-particles"
   },
   {
-    "functions": ["d3_UpdateBuildStageMeshes"],
+    "functions": ["he_UpdateBuildingSide"],
     "verdict": "machine",
     "machine": "d3-build-stage-meshes"
   },
@@ -261,22 +258,22 @@
     "machine": "d3-building-interior-room-switch"
   },
   {
-    "functions": ["d3_UpdateBuildingSceneScripts"],
+    "functions": ["sv_HandleScripts"],
     "verdict": "machine",
     "machine": "d3-building-scene-scripts"
   },
   {
-    "functions": ["d3_UpdateBuildingSlotVisibility"],
+    "functions": ["init_SetObjectVisible"],
     "verdict": "machine",
     "machine": "d3-building-slot-visibility"
   },
   {
-    "functions": ["d3_UpdateBuildingView"],
+    "functions": ["init_PrepareLocation"],
     "verdict": "machine",
     "machine": "d3-scene-view-context"
   },
   {
-    "functions": ["d3_UpdateBuildingWimpelTextures"],
+    "functions": ["sv_ChangeWappen"],
     "verdict": "stateless",
     "reason": "Applies the owner colour texture set to the Wimpel (pennant) objects of a player and their buildings in one pass; derived from the dynasty record each call."
   },
@@ -291,12 +288,12 @@
     "machine": "d3-camera-edge-preset-view"
   },
   {
-    "functions": ["d3_UpdateCameraController"],
+    "functions": ["sv_HandleScrolling"],
     "verdict": "machine",
     "machine": "d3-camera-controller"
   },
   {
-    "functions": ["d3_UpdateCameraFromMouse"],
+    "functions": ["sv_HandleRotation"],
     "verdict": "machine",
     "machine": "d3-camera-mouse-drag"
   },
@@ -329,12 +326,12 @@
     "reason": "Child light refresh in the last stage of GOLD relighting."
   },
   {
-    "functions": ["d3_UpdateConquerFlag"],
+    "functions": ["cmb_ActConquerField"],
     "verdict": "machine",
     "machine": "d3-conquer-flag"
   },
   {
-    "functions": ["d3_UpdateDaylightPhase"],
+    "functions": ["sv_SetLightByTime"],
     "verdict": "machine",
     "machine": "d3-daylight-phase"
   },
@@ -376,7 +373,7 @@
     "reason": "Primary source of d3-lightning-flash. Also a source of d3-sun-rays-fade."
   },
   {
-    "functions": ["d3_UpdateMineExplosions"],
+    "functions": ["cmb_UpdateGranats"],
     "verdict": "machine",
     "machine": "d3-mine-explosion"
   },

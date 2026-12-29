@@ -21,7 +21,7 @@ stateDiagram-v2
     state "Entry checks" as s0
     state "Returned without a form" as s1
     state "Storage options open" as s2
-    state "In d2_RunRoomSlotDialog" as s3
+    state "In ob_LagerNeuerSlot" as s3
     state "Yes/no box 0x113" as s4
     state "Dialog closed" as s5
     [*] --> s0
@@ -45,7 +45,7 @@ stateDiagram-v2
 | Entry checks |  | initial | The player clicks the storage of a business. |  |
 | Returned without a form |  | final | The player may not manage this building or it has no storage, so nothing opens. |  |
 | Storage options open |  | normal | Form Handel\Handel_Lageroptionen. Texts 0xfe to 0x107 show the slot counts per axis against the limits, the price 8000 and any pending expansion; text 0x103 shows the capacity level and price 0x3200. The stock grid is refreshed every frame. Loop flags 0x657c7. |  |
-| In d2_RunRoomSlotDialog |  | normal | The player sees the storage room plan and chooses in which direction to add slots. |  |
+| In ob_LagerNeuerSlot |  | normal | The player sees the storage room plan and chooses in which direction to add slots. |  |
 | Yes/no box 0x113 |  | normal | The player is asked to confirm the capacity upgrade for 0x3200. |  |
 | Dialog closed |  | final | The camera returns to normal, the form is destroyed and the tutorial is told the storage dialog closed (input 0x1d, phase 1). |  |
 
@@ -54,14 +54,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry checks | call | `ownerBlocked \|\| !haveStorage` | Returned without a form | The owner check fails or no storage object exists. |  | `sv_MeisterAktiv` `gm_ff_Objekt` | `0x005be151` |
-| 1 | Entry checks | call |  | Storage options open | The storage dialog opens and the tutorial is told so (input 0x1d). |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CreateButtonRow` `d2_ResetBuildingUiSlots` | `0x005be20b` |
-| 2 | Storage options open | btn-slots | `!slotsMax` | In d2_RunRoomSlotDialog | The player wants more storage slots and is shown the room plan with built and pending slots. |  | `d2_RunRoomSlotDialog` | `0x005be4a5` |
-| 3 | In d2_RunRoomSlotDialog | returned | `axis != 0 && money8000 && paid` | Storage options open | The player chose a direction and paid 8000. If an expansion order for that direction is already running its count is raised, otherwise a new building action 0x12 with one extra slot in that direction is sent. | `slotOrders++` | `gm_SumQueryEntryValues` `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` `cm_StepCommandQueue` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be539` |
-| 4 | In d2_RunRoomSlotDialog | returned |  | Storage options open | The player cancelled, lacks 8000 or the payment failed, so nothing is ordered. |  | `gm_SumQueryEntryValues` | `0x005be4cc` |
+| 1 | Entry checks | call |  | Storage options open | The storage dialog opens and the tutorial is told so (input 0x1d). |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CreateButtonRow` `lc_InitSlotInfo` | `0x005be20b` |
+| 2 | Storage options open | btn-slots | `!slotsMax` | In ob_LagerNeuerSlot | The player wants more storage slots and is shown the room plan with built and pending slots. |  | `ob_LagerNeuerSlot` | `0x005be4a5` |
+| 3 | In ob_LagerNeuerSlot | returned | `axis != 0 && money8000 && paid` | Storage options open | The player chose a direction and paid 8000. If an expansion order for that direction is already running its count is raised, otherwise a new building action 0x12 with one extra slot in that direction is sent. | `slotOrders++` | `gm_SumQueryEntryValues` `sv_CompareSpielerWaehrung` `cm_RequestMoveCredits` `cm_StepCommandQueue` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be539` |
+| 4 | In ob_LagerNeuerSlot | returned |  | Storage options open | The player cancelled, lacks 8000 or the payment failed, so nothing is ordered. |  | `gm_SumQueryEntryValues` | `0x005be4cc` |
 | 5 | Storage options open | btn-capacity | `!multi && capLevel < 3 && !capPending && money12800` | Yes/no box 0x113 | The player wants a larger storage and can afford it, so the price is put to a yes/no question. |  | `sv_CompareSpielerWaehrung` `io_sprintf` `sv_MessageBox` | `0x005be82b` |
 | 6 | Yes/no box 0x113 | answer | `yes && paid` | Storage options open | The player pays 0x3200 and the capacity upgrade (building action 0x13) is ordered. The button then shows the in progress text. | `capOrders++`<br>`capPending = 1` | `cm_RequestMoveCredits` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be862` |
 | 7 | Yes/no box 0x113 | answer |  | Storage options open | The player declined or the payment failed. |  |  | `0x005be82b` |
-| 8 | Storage options open | rmb | `tutClose` | Dialog closed | The player right clicks to leave the storage, unless the tutorial currently forbids closing windows. |  | `d2_CanCloseWindowDuringTutorial` `d3_EndCameraAndUiMode` `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x005beb6c` |
+| 8 | Storage options open | rmb | `tutClose` | Dialog closed | The player right clicks to leave the storage, unless the tutorial currently forbids closing windows. |  | `d2_CanCloseWindowDuringTutorial` `sv_ZoomOut` `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x005beb6c` |
 
 ## Events
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `ownerBlocked` | input | bool | 0 |  | sv_MeisterAktiv(building) != 0: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `haveStorage` | input | bool | 1 |  | A storage object (type 0x2a or 0x116) was found for the building. |
-| `axis` | input | int | 1 | 0 = cancelled, 1 = first axis, 2 = second axis | Result of d2_RunRoomSlotDialog. |
+| `axis` | input | int | 1 | 0 = cancelled, 1 = first axis, 2 = second axis | Result of ob_LagerNeuerSlot. |
 | `money8000` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, 8000, town) != 0. |
 | `money12800` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, 0x3200, town) != 0. |
 | `paid` | input | bool | 1 |  | The payment command finished with status 1. |
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowLagerOptions` | native disassembly | EXACT | GOLDTL `0x005be140` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_Lager` | native disassembly | EXACT | GOLDTL `0x005be140` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `cap` | input | int | 2 | 0..255 | First limit from gm_GetBuildingSlotLimits for the building type. |
+| `cap` | input | int | 2 | 0..255 | First limit from sim_GetGBSpec for the building type. |
 | `counted` | input | bool | 1 |  | Type class byte of the building type is 1. |
 | `occ` | internal | int | 0 | 0..255 | Building byte +0x65. |
 | `ret` | output | int | 0 |  | Return value. |

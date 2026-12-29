@@ -4,13 +4,13 @@ Generated from [`data/runtime/runtime-tb-callback-slots.json`](../../data/runtim
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Engine runtime bring-up and teardown](runtime-engine-lifecycle.md) / [Time base timer lifecycle](runtime-tb-timer-lifecycle.md) / [Time base tick](runtime-tb-timer-tick.md)
 
-One of the 32 entries of tb_TimerCallbacks (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_PauseFunction toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.
+One of the 32 entries of tb_Function (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_PauseFunction toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-tb-callback-slots)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 4 (Micro) | 3 | 16 | `tb_TimerCallbacks[i]` |
+| lifecycle | 4 (Micro) | 3 | 16 | `tb_Function[i]` |
 
 Reviewed: a second reader compared every transition with the code.
 

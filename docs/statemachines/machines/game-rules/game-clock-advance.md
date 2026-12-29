@@ -4,7 +4,7 @@ Generated from [`data/game-rules/game-clock-advance.json`](../../data/game-rules
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md)
 
-gm_AdvanceGameClock is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.
+main_TimerEvent is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/game-clock-advance)
 
@@ -36,16 +36,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Day running | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds. |  | `gm_AddTime` | `gm_AdvanceGameClock:13` |
-| 1 | Day running | tick |  | Held at hour 23 | The current or the previous hour is 23, so no more time is added today. |  |  | `gm_AdvanceGameClock:9` |
-| 2 | Held at hour 23 | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | A new day has begun and both hour values are below 23 again, so the clock runs. |  | `gm_AddTime` | `gm_AdvanceGameClock:13` |
-| 3 | Held at hour 23 | tick |  | Held at hour 23 | Still the end of the day. Nothing is added. |  |  | `gm_AdvanceGameClock:9` |
+| 0 | Day running | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds. |  | `gm_AddTime` | `main_TimerEvent:13` |
+| 1 | Day running | tick |  | Held at hour 23 | The current or the previous hour is 23, so no more time is added today. |  |  | `main_TimerEvent:9` |
+| 2 | Held at hour 23 | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | A new day has begun and both hour values are below 23 again, so the clock runs. |  | `gm_AddTime` | `main_TimerEvent:13` |
+| 3 | Held at hour 23 | tick |  | Held at hour 23 | Still the end of the day. Nothing is added. |  |  | `main_TimerEvent:9` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | gm_AdvanceGameClock() | The timer callback fires. tb_PauseFunction can suspend it, as gm_BeginPlayerTurn does while the round scroll is shown. |
+| `tick` | main_TimerEvent() | The timer callback fires. tb_PauseFunction can suspend it, as main_RundenBeginnSpieler does while the round scroll is shown. |
 
 ## Variables
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AdvanceGameClock` | C source | EXACT | GOLDTL `0x00538060` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_TimerEvent` | C source | EXACT | GOLDTL `0x00538060` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

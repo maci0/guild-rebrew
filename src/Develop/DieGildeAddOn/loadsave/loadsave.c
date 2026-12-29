@@ -158,8 +158,8 @@ extern int g_6f1bcc;
 int ls_SaveFiguresAndAnimQueue(void* stream);
 int ls_SaveMarketsAndSeasons(void* stream);
 int ls_SaveAvatarStatesThunk(void* stream);
-int ls_SaveMissionJobs(void* stream);
-int ls_SaveCameraBookmarks(void* stream);
+int gs_fio_SaveMissions(void* stream);
+int htk_Save(void* stream);
 int ls_SaveProdSettings(void* stream);
 
 /* ADDRESS: GOLDDETL 0x005072b0 */
@@ -326,13 +326,13 @@ int ls_SaveGame(char* name, char* slot, int flags)
 																		return 0;
 																	}
 																	else {
-																		if (ls_SaveMissionJobs(stream) == 0) {
+																		if (gs_fio_SaveMissions(stream) == 0) {
 																			vfs_fclose(stream);
 																			ls_RebindSavedSceneRefs();
 																			return 0;
 																		}
 																		else {
-																			if (ls_SaveCameraBookmarks(stream) == 0) {
+																			if (htk_Save(stream) == 0) {
 																				vfs_fclose(stream);
 																				ls_RebindSavedSceneRefs();
 																				return 0;
@@ -408,7 +408,7 @@ int dd_Colword(char a, char b, char c);
 #endif
 int gm_CalcPersonWealth(unsigned short);
 int gm_AmountToUnits(int, unsigned char);
-int gm_FindRecordById(int);
+int gm_FindObjektById(int);
 int gm_SearchTable67(int);
 int cut_FindCutsceneById(int);
 
@@ -679,7 +679,7 @@ void ls_RebindSavedSceneRefs(void)
 			}
 			if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].f1 == 3) {
 				command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result =
-					gm_FindRecordById(command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result);
+					gm_FindObjektById(command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result);
 			}
 			if (command_StatusBlock.cm_CommandStatusQueue[referenceIndex].f1 == 2) {
 				command_StatusBlock.cm_CommandStatusQueue[referenceIndex].result =
@@ -2188,7 +2188,7 @@ int ls_SaveCityStatsAndCrimeGrid(char* saveStream)
 /* ADDRESS: GOLDDE 0x0051bdb0 */
 int ls_SaveAvatarStatesThunk(void* stream)
 {
-	return ls_SaveAvatarStates((int) stream);
+	return av_fio_SaveAvatar((int) stream);
 }
 
 #include "Develop/DieGildeAddOn/game/event_deal.h"
@@ -2676,11 +2676,11 @@ int ls_memread(void* outBuffer, int elementSize, int elementCount, void* streamC
 
 #if !defined(REBREW_SERVER)
 int d3_LoadSceneAndTerrain(void* stream);
-void d3_RebuildWorldScene(void);
-void d3_ClearAllSceneContexts(void);
+void init_PrepareScene(void);
+void init_KickGameScenes(void);
 unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream);
-void d3_RefreshBuildingPennants(void);
-void d3_ResetWorldSceneState(void);
+void sv_SetAllBuildingFlags(void);
+void init_PrepareCity(void);
 void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
 
 /* ADDRESS: GOLDTL 0x00521920 */
@@ -2700,7 +2700,7 @@ int ls_LoadGame(char* savegamePath)
 	gm_CityEntity = 0;
 	gm_RichterKatholisch = 0;
 	gm_RichterEvangelisch = 0;
-	d3_ClearAllSceneContexts();
+	init_KickGameScenes();
 	if (ls_LoadHeader(stream, (char*) &loadsave_Storage.ls_LoadedHeaderVersion) == 0) {
 		vfs_fclose(stream);
 		return 0;
@@ -2818,8 +2818,8 @@ int ls_LoadGame(char* savegamePath)
 		return 0;
 	}
 	d3_SelectUniverse(0, 1);
-	d3_RebuildWorldScene();
-	d3_RebuildSceneQuadtree();
+	init_PrepareScene();
+	init_Quadtree();
 	if (ls_LoadCharacter(stream) == 0) {
 		vfs_fclose(stream);
 		m_free_debug(command_StatusBlock.cm_LoadBuf);
@@ -2828,13 +2828,13 @@ int ls_LoadGame(char* savegamePath)
 	}
 	gm_RichterKatholisch = (char*) gm_LookupEntityRecordById((unsigned int) gm_RichterKatholisch);
 	gm_RichterEvangelisch = (char*) gm_LookupEntityRecordById((unsigned int) gm_RichterEvangelisch);
-	if (ls_LoadMissionJobs(stream) == 0) {
+	if (gs_fio_LoadMissions(stream) == 0) {
 		vfs_fclose(stream);
 		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
-	if (ls_FileVersion >= 0x10029 && ls_LoadCameraBookmarks(stream) == 0) {
+	if (ls_FileVersion >= 0x10029 && htk_Load(stream) == 0) {
 		vfs_fclose(stream);
 		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
@@ -2865,9 +2865,9 @@ int ls_LoadGame(char* savegamePath)
 		return 0;
 	}
 	vfs_fclose(stream);
-	d3_RefreshBuildingPennants();
-	d3_RebuildWorldScene();
-	d3_ResetWorldSceneState();
+	sv_SetAllBuildingFlags();
+	init_PrepareScene();
+	init_PrepareCity();
 	d3_UpdateSceneDetailLevel((char*) d3_CurrentFloor, 1);
 	strcpy(d2_NewGameSlots.ls_CurrentSaveTitle, ((char*) &loadsave_Storage.ls_LoadedHeaderVersion + 0x9c));
 	return 1;
@@ -3035,7 +3035,7 @@ extern unsigned int ls_ID2Ptr(void);
 
 extern char d3_FloorDetailStep;
 char d3_DeleteUniverse(int idx);
-void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
+void init_RegisterObject(char* obj, unsigned char* ent, int kind);
 
 #if defined(REBREW_GOLD)
 struct D3SM;
@@ -3059,7 +3059,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectUniverse(1, 0);
 	d3_DeleteUniverse(0);
 	d3_SelectUniverse(0, 0);
-	d3_LoadScene(0, stream, (SCENE_PROGRESS) d2_UpdateSceneLoadProgress);
+	d3_LoadScene(0, stream, (SCENE_PROGRESS) main_HandleLoadingProgress);
 	d3_SelectUniverse(1, 0);
 	d3_SelectUniverse(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
@@ -3113,7 +3113,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectUniverse(1, 0);
 	d3_DeleteUniverse(0);
 	d3_SelectUniverse(0, 0);
-	d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress);
+	d3_LoadScene(0, stream, main_HandleLoadingProgress);
 	d3_SelectUniverse(1, 0);
 	d3_SelectUniverse(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
@@ -3139,7 +3139,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 #endif
 #endif
 
-void gm_CleanupObjectEntities(void);
+void gm_KillAllObjekte(void);
 /* ADDRESS: GOLD 0x0051d400 */
 /* ADDRESS: GOLDTL 0x00522390 */
 /* ADDRESS: GOLDDETL 0x0050b660 */
@@ -3152,7 +3152,7 @@ int ls_LoadObjects(void* stream_ctx)
 	int i;
 	unsigned char* record_cursor;
 
-	gm_CleanupObjectEntities();
+	gm_KillAllObjekte();
 	if (!ls_memread(&count, 4, 1, stream_ctx)) {
 		return 0;
 	}
@@ -3202,7 +3202,7 @@ char d3_BindBuildingSceneObjects(char* e)
 	for (i = 0; i < 0x100; i++) {
 		r = ((char*) spiel_BuildingStateData.lpGebaeudeINST) + i * 0xa9;
 		if (*r != 0 && *(int*) (e + SCENE_OBJECT_ENTITY_ID) == ((BUILDING_RECORD*) r)->entity_id.s32) {
-			d3_BindEntitySceneObject(e, r, 2);
+			init_RegisterObject(e, r, 2);
 		}
 	}
 	return 1;
@@ -3240,7 +3240,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 	int legacyData;
 	register int invalid_value;
 
-	gm_ResetAllEntities();
+	gm_KillAllGebaeude();
 
 	if (!ls_memread(&entityCount, 4, 1, stream)) {
 		return 0;
@@ -3522,7 +3522,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 	int dummy;
 	register int neg1;
 
-	gm_ResetAllEntities();
+	gm_KillAllGebaeude();
 
 	if (!ls_memread(&entity_count, 4, 1, stream_ctx)) {
 		return 0;
@@ -4239,7 +4239,7 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 
 int sprintf(char* buf, const char* fmt, ...);
 unsigned short* gm_ff_Objekt(int, int, ...);
-int gm_SelectEntityHeadSet(int);
+int sim_GetCharacterInfo(int);
 int vfs_TFindFileName(char*, void*, void*, char*);
 int ch_CreateMesh(void*, char*, void*);
 void ch_StartLoopingAnimation(void*, void*);
@@ -4248,8 +4248,8 @@ char* d3_CreateObject(int, void*, void*, char*);
 char d3_SelectTextureSet(void*, void*, unsigned char, char);
 int ch_AttachTransport(void*, void*);
 void ch_SetVisible(void*, int);
-int init_EnsureObjektSceneContext(char*);
-int init_AllocateGebaeudeSceneSlot(char*);
+int init_GetObjectUniverse(char*);
+int init_GetGebaeudeUniverse(char*);
 
 /* Reads the saved figure records, turns the saved action and stock ids back
  * into pointers and builds the meshes again. */
@@ -4313,10 +4313,10 @@ int ls_LoadCharacter(void* stream)
 				alloc = (OBJECT_INSTANCE*)
 					gm_ff_Objekt(*(unsigned int*) ((char*) found + 0x5d), 2, 6, 1, *(unsigned int*) (rec + 0x30));
 				if (alloc != 0 && alloc->type.s16 != 0xfd) {
-					v = init_EnsureObjektSceneContext((char*) alloc);
+					v = init_GetObjectUniverse((char*) alloc);
 				}
 				else {
-					v = init_AllocateGebaeudeSceneSlot((char*) found);
+					v = init_GetGebaeudeUniverse((char*) found);
 				}
 			}
 			else {
@@ -4332,7 +4332,7 @@ int ls_LoadCharacter(void* stream)
 			if (vfs_TFindFileName(path, vfs_RootDir, vfs_RootDir, text) == 0) {
 				p = *(char**) (rec + 0x12c);
 				*(p + 0x1f4) = 0;
-				strcpy(rec + 0x170, (char*) (gm_SelectEntityHeadSet(*(unsigned short*) p) + 4));
+				strcpy(rec + 0x170, (char*) (sim_GetCharacterInfo(*(unsigned short*) p) + 4));
 				p = strrchr(rec + 0x170, '_');
 				if (p != 0) {
 					strcpy(rec + 0x130, p + 1);
@@ -4369,10 +4369,10 @@ int ls_LoadCharacter(void* stream)
 					if (*(char**) ((char*) u + 0x17c) != 0) {
 						*((char*) u + 0x180) = **(char**) ((char*) u + 0x17c);
 					}
-					ch_UpdateHeldObjectAttachment((char*) u);
+					cmb_SetPlayerEquipment((char*) u);
 				}
 				else if (*(unsigned int**) (rec + 0x12c) != 0) {
-					d3_BindEntitySceneObject(*(char**) (rec + 0x34), (unsigned char*) u, 1);
+					init_RegisterObject(*(char**) (rec + 0x34), (unsigned char*) u, 1);
 					sprintf(*(char**) (rec + 0x34), "sp_%i", *(unsigned int*) ((char*) u + 2));
 					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
 					if (*(unsigned short*) u == 0x134) {
@@ -4404,7 +4404,7 @@ int ls_LoadCharacter(void* stream)
 #else
 						((SCENE_OBJECT_VIEW*) found)->pick_mask.s32 = 1;
 #endif
-						d3_BindEntitySceneObject((char*) found, (unsigned char*) u, 1);
+						init_RegisterObject((char*) found, (unsigned char*) u, 1);
 					}
 				}
 				if ((*(unsigned char*) (rec + 0x8c) & 0x20) != 0) {
@@ -4497,10 +4497,10 @@ int ls_LoadCharacter(void* stream)
 					if (e != 0) {
 						alloc = (OBJECT_INSTANCE*) gm_ff_Objekt(*(unsigned int*) (e + 0x5d), 2, 6, 1, u[0xe]);
 						if (alloc != 0 && alloc->type.s16 != 0xfd) {
-							v = init_EnsureObjektSceneContext((char*) alloc);
+							v = init_GetObjectUniverse((char*) alloc);
 						}
 						else {
-							v = init_AllocateGebaeudeSceneSlot(e);
+							v = init_GetGebaeudeUniverse(e);
 						}
 					}
 					else {
@@ -5356,7 +5356,7 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 /* ADDRESS: GOLDDE 0x0051fb80 */
 int ls_ReloadAvatarStatesWrapper(void* stream)
 {
-	return ls_LoadAvatarStates(stream);
+	return av_fio_LoadAvatar(stream);
 }
 
 /* ADDRESS: GOLDTL 0x00524b50 */
@@ -5373,7 +5373,7 @@ int ls_LoadActionsAndEvents(void* S)
 	int i;
 	int j;
 
-	he_FreeAllActions();
+	he_KillAll();
 	if (!ls_memread(&cnt, 4, 1, S)) {
 		return 0;
 	}
@@ -5904,13 +5904,13 @@ unsigned int ls_ID2Ptr(void)
 			*(int*) (rec + 0x16c) = 0;
 		}
 		else {
-			gm_ResolveEntityById((void**) (rec + 0x16c), 0, 0, *(int*) (rec + 0x16c));
+			gm_FindById((void**) (rec + 0x16c), 0, 0, *(int*) (rec + 0x16c));
 		}
 		if (*(int*) (rec + 0x170) == -1) {
 			*(int*) (rec + 0x170) = 0;
 		}
 		else {
-			gm_ResolveEntityById((void**) (rec + 0x170), 0, 0, *(int*) (rec + 0x170));
+			gm_FindById((void**) (rec + 0x170), 0, 0, *(int*) (rec + 0x170));
 		}
 	}
 	for (i = 0; i < gm_ActiveObjectCount; i++) {
@@ -5920,7 +5920,7 @@ unsigned int ls_ID2Ptr(void)
 			*(int*) (record_cursor + 0x24) = 0;
 		}
 		if (*(int*) (record_cursor + 6) != -1) {
-			if (!gm_ResolveEntityById(
+			if (!gm_FindById(
 					(void**) &dynamic_entity,
 					(void**) &existing_entity,
 					(void**) &static_entity,
@@ -6001,8 +6001,8 @@ typedef struct {
 	char pad188[0x21c - 0x188];
 } Ent525670;
 
-int he_StartHandlungSearch(int, int, int);
-void d3_UpdateBuildStageMeshes(char*);
+int he_ff_Handlung(int, int, int);
+void he_UpdateBuildingSide(char*);
 
 /* Relink the world state after loading a savegame: the ids stored in the entity, object, action,
  * deal and command tables become pointers again, the objects are chained to their parents, and the
@@ -6041,19 +6041,19 @@ unsigned int gm_RebuildLoadedReferences(void)
 				e->f16c = 0;
 			}
 			else {
-				gm_ResolveEntityById((void**) &e->f16c, 0, 0, e->f16c);
+				gm_FindById((void**) &e->f16c, 0, 0, e->f16c);
 			}
 			if (e->f170 == -1) {
 				e->f170 = 0;
 			}
 			else {
-				gm_ResolveEntityById((void**) &e->f170, 0, 0, e->f170);
+				gm_FindById((void**) &e->f170, 0, 0, e->f170);
 			}
 			if (e->f17c == -1) {
 				e->f17c = 0;
 			}
 			else {
-				e->f17c = he_StartHandlungSearch(1, 1, e->f17c);
+				e->f17c = he_ff_Handlung(1, 1, e->f17c);
 			}
 			e->f184 = 0;
 		}
@@ -6066,7 +6066,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 		if (object->parent_entity_id.s32 != -1) {
 			int static_entity;
 
-			if (gm_ResolveEntityById(
+			if (gm_FindById(
 					(void**) &dynamic_entity,
 					(void**) &existing_instance,
 					(void**) &static_entity,
@@ -6136,13 +6136,13 @@ unsigned int gm_RebuildLoadedReferences(void)
 			else if (action->kind == 0xd) {
 				int building;
 
-				gm_ResolveEntityById((void**) &building, 0, 0, *(int*) ((char*) action + 0xb8));
+				gm_FindById((void**) &building, 0, 0, *(int*) ((char*) action + 0xb8));
 				if (building) {
-					d3_UpdateBuildStageMeshes((char*) action);
+					he_UpdateBuildingSide((char*) action);
 				}
 			}
 			else if (action->kind == 0xf) {
-				record = gm_FindRecordById(action->target_entity_id);
+				record = gm_FindObjektById(action->target_entity_id);
 				if (record) {
 					*(int*) (record + 0x24) = (int) action;
 				}
@@ -6163,7 +6163,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 	d3_SelectUniverse(savedContext, 0);
 	for (i = 0; i < 0x100; i++) {
 		if (he_State.he_EventDeals[i].id != 0) {
-			he_State.he_EventDeals[i].id = he_StartHandlungSearch(1, 1, he_State.he_EventDeals[i].id);
+			he_State.he_EventDeals[i].id = he_ff_Handlung(1, 1, he_State.he_EventDeals[i].id);
 		}
 	}
 	for (i = 0; i < 0x8000; i++) {
@@ -6174,7 +6174,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 			}
 			if (*((char*) &command_StatusBlock.cm_CommandStatusQueue[i] + 1) == 3) {
 				command_StatusBlock.cm_CommandStatusQueue[i].result =
-					gm_FindRecordById(command_StatusBlock.cm_CommandStatusQueue[i].result);
+					gm_FindObjektById(command_StatusBlock.cm_CommandStatusQueue[i].result);
 			}
 			if (*((char*) &command_StatusBlock.cm_CommandStatusQueue[i] + 1) == 2) {
 				command_StatusBlock.cm_CommandStatusQueue[i].result =

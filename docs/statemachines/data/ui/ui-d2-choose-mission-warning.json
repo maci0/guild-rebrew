@@ -30,7 +30,7 @@
    "role": "input",
    "type": "int",
    "init": 1,
-   "doc": "gm_PickRandomMissionEntry(gm_SelectedMissionIndex) result."
+   "doc": "mis_GetRandMissionType(gm_SelectedMissionIndex) result."
   },
   {
    "name": "ret",
@@ -109,7 +109,7 @@
    ],
    "calls": [
     "timeGetTime",
-    "gm_PickRandomMissionEntry"
+    "mis_GetRandMissionType"
    ],
    "doc": "The game calls the function, which starts this dialog.",
    "src": "d2_RunChooseMissionWarning:6"
@@ -172,7 +172,7 @@
    "to": "shown",
    "guard": "ret != 0",
    "calls": [
-    "d2_ShowMissionSpecDialog"
+    "mis_ShowMission"
    ],
    "doc": "A mission was drawn, so its description is shown.",
    "src": "d2_RunChooseMissionWarning:32"
@@ -185,7 +185,7 @@
   }
  ],
  "notes": [
-  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
   "Only GoldTL has this function (0x0053cf30).",
   "Loop flags 0xc6."
  ]

@@ -9,7 +9,7 @@
   "stateVar": "worker table 0x7e30d0, selected field +0x10",
   "sources": [
     {
-      "function": "d2_RunProduktionDialog",
+      "function": "lc_HandleProduktion",
       "module": "GOLDTL",
       "va": "0x005944d0",
       "status": "RELOC",
@@ -102,7 +102,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunProduktionDialog(building)",
+      "label": "lc_HandleProduktion(building)",
       "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set."
     }
   ],
@@ -231,7 +231,7 @@
         "d2_InitPlayerBar",
         "d2_SetForm",
         "io_Text",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_DrawPanelFrame",
         "d2_CreateWindowScrollbar",
         "d2_SetOverlayAnimation"
@@ -325,7 +325,7 @@
       "src": "0x00594aa3",
       "calls": [
         "d2_CanCloseWindowDuringTutorial",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "With nobody picked, the right click closes the dialog and ends the camera and UI mode."
     },
@@ -388,7 +388,7 @@
         "first_frame = 0"
       ],
       "src": "0x00594d37",
-      "doc": "On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first main_RunFrameLoop call."
+      "doc": "On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first MASTER call."
     },
     {
       "from": "none-selected",

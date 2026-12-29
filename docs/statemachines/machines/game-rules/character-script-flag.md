@@ -49,9 +49,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | alloc | `is_master` | Bit 0 set | A new master starts out running the business. ahm_ResetEntityState clears the word block again, sets +0x1c0 to -1 and sets bit 0 for kind 1 or 2 slots with the master byte. | `flag = 1` | `ahm_ResetEntityState` | `ahm_ResetEntityState:7` |
+| 0 | any state | alloc | `is_master` | Bit 0 set | A new master starts out running the business. ai_InitMeister clears the word block again, sets +0x1c0 to -1 and sets bit 0 for kind 1 or 2 slots with the master byte. | `flag = 1` | `ai_InitMeister` | `ai_InitMeister:7` |
 | 1 | any state | alloc |  | Bit 0 clear | Any other new character starts with the bit clear. | `flag = 0` |  | `0x0050b660` |
-| 2 | any state | employ | `stored_active` | Bit 0 set | The new employee takes over the master settings the building remembers from the last Meisterbrief, including 'allowed to meddle'. The bit set by ahm_ResetEntityState just before is overwritten. | `flag = 1` | `ahm_ResetEntityState` | `cm_ClientExEmployWorker:113` |
+| 2 | any state | employ | `stored_active` | Bit 0 set | The new employee takes over the master settings the building remembers from the last Meisterbrief, including 'allowed to meddle'. The bit set by ai_InitMeister just before is overwritten. | `flag = 1` | `ai_InitMeister` | `cm_ClientExEmployWorker:113` |
 | 3 | any state | employ |  | Bit 0 clear | The building's stored settings say the master stays out of the business. | `flag = 0` |  | `cm_ClientExEmployWorker:113` |
 | 4 | any state | box-on |  | Bit 0 set | The player lets the master run the business. The word is sent as an attribute change for master+0x1b4 and again for building+0x99. | `flag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog:220` |
 | 5 | any state | box-off |  | Bit 0 clear | The player takes the business back from the master. | `flag = 0` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog:236` |
@@ -68,11 +68,11 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `alloc` | gm_AllocClientSpieler(slot) | A character slot is filled. The four dwords +0x1b4..+0x1c0 are cleared, then ahm_ResetEntityState runs. |
+| `alloc` | gm_AllocClientSpieler(slot) | A character slot is filled. The four dwords +0x1b4..+0x1c0 are cleared, then ai_InitMeister runs. |
 | `employ` | cm_ClientExEmployWorker | A character is employed in a building; its 16 byte word block at +0x1b4 is copied from the building's stored settings at +0x99. |
 | `box-on` | Meisterbrief: allowed to meddle | The player ticks the first Meisterbrief check box (text 0x1952 'Allowed to meddle in the business.'). |
 | `box-off` | Meisterbrief: stay out | The player clears the first Meisterbrief check box (text 0x1951 'Had better stay out of it!'). |
-| `city-tick` | gm_UpdateOwnerBuildings | Periodic pass over owned buildings. |
+| `city-tick` | main_CheckBetriebe | Periodic pass over owned buildings. |
 | `owner-change` | gm_AssignBuildingOwner | A building changes owner. |
 | `a93-idle` | action 0x93 state 0 | The Friedhof worker cycle rolls whether each worker of the building starts idling. |
 | `a93-resume` | action 0x93 state 1 | The Friedhof worker cycle rolls whether each idling worker goes back to work. |
@@ -100,11 +100,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_SetEntityScriptFlag` | C source | EXACT | GOLDTL `0x005904a0` | [`friedhof.c`](../../../../src/Develop/DieGildeAddOn/windows/friedhof.c) |
-| `ahm_ResetEntityState` | C source | EXACT | GOLDTL `0x0047ddf0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_InitMeister` | C source | EXACT | GOLDTL `0x0047ddf0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `gm_AllocClientSpieler` | native disassembly | EXACT | GOLDTL `0x0050a7e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `cm_ClientExEmployWorker` | C source | EXACT | GOLDTL `0x004cbde0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `d2_RunProdSettingsDialog` | C source | EXACT | GOLDTL `0x005ceef0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `gm_UpdateOwnerBuildings` | native disassembly | EXACT | GOLDTL `0x005422c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_CheckBetriebe` | native disassembly | EXACT | GOLDTL `0x005422c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `gm_AssignBuildingOwner` | C source | EXACT | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `he_RunAction0x93` | native disassembly | EXACT | GOLDTL `0x0057b390` | [`he_friedhof.c`](../../../../src/Develop/DieGildeAddOn/messages/he_friedhof.c) |
 | `ai_ClearWorkerAiFlag` | C source | EXACT | GOLDTL `0x004833a0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
@@ -113,7 +113,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, sv_MeisterAktiv (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, d2_ShowLagerOptions, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_CalcMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunArbeiterEinstellen, he_RunEntfuehrungHostage, he_RunSpielerTrainieren, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion:63,129,394, he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetierFangen, he_RunBuildingExpansion, he_RunGrabpflege:79, he_RunLagerErweitern, he_RunGebUpgraden, he_RunKraeuter, he_RunGebRenovieren, he_RunRohstoffsuchen:151,177, he_RunAction0x93 state 1. As assistant test on the character itself: d3_UpdateBuildingSceneScripts (faulenzen), sv_UpdateSceneHover (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion:219 (work rate 0.01), he_RunGrabpflege:45 (grave care at a quarter), he_RunRohstoffsuchen:46 (not counted as a contributor), ai_ClearWorkerAiFlag.
-- The C of he_RunEntfuehrungHostage, he_RunRohstoffsuchen, he_RunProduktion, he_RunGebSpionage, sv_HandleObjects, sv_UpdateSceneHover, gm_UpdateOwnerBuildings, he_RunAction0x93 and he_RunKraeuter is not proven equal to the program. Each of their bit 0 tests was checked in GOLDTL native code (test byte ptr [reg + 0x1b4], 1 with the branch sense of the C), so the reader list holds.
+- Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, sv_MeisterAktiv (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, ob_Lager, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_CalcMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunArbeiterEinstellen, he_RunSpielerEntfuehrt, he_RunSpielerTrainieren, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion:63,129,393, he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetierFangen, he_RunLagerslotsBauen, he_RunGrabpflege:79, he_RunLagerErweitern, he_RunGebUpgraden, he_RunKraeuterSammeln, he_RunGebRenovieren, he_RunRohstoffsuchen:151,177, he_RunAction0x93 state 1. As assistant test on the character itself: sv_HandleScripts (faulenzen), sv_HandleCursorAnis (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion:219 (work rate 0.01), he_RunGrabpflege:45 (grave care at a quarter), he_RunRohstoffsuchen:46 (not counted as a contributor), ai_ClearWorkerAiFlag.
+- The C of he_RunSpielerEntfuehrt, he_RunRohstoffsuchen, he_RunProduktion, he_RunGebSpionage, sv_HandleObjects, sv_HandleCursorAnis, main_CheckBetriebe, he_RunAction0x93 and he_RunKraeuterSammeln is not proven equal to the program. Each of their bit 0 tests was checked in GOLDTL native code (test byte ptr [reg + 0x1b4], 1 with the branch sense of the C), so the reader list holds.
 - The two meanings share one bit because gm_FindBuildingOwner only returns kind 1, 2, 6 or 7 characters while the assistant tests look at role 0x1b or 0x1c characters. Whether one character can be both was not checked.
 - ls_SaveEntities writes the 16 bytes at +0x1b4; its native code was not read.

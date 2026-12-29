@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 817 638" width="817" height="638" role="img" aria-labelledby="t d" data-machine="ui-d2-schneider-menu" data-key="05bb5244cef3" data-body="0 74 817 564">
-<title id="t">Schneider menu loop</title><desc id="d">Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 817 638" width="817" height="638" role="img" aria-labelledby="t d" data-machine="ui-d2-schneider-menu" data-key="3528b7488265" data-body="0 74 817 564">
+<title id="t">Schneider menu loop</title><desc id="d">Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. lc_HandleEinkauf runs every frame.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

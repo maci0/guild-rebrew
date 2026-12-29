@@ -52,9 +52,9 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `active` | input | bool | 1 |  | The card window exists and the card is not hidden. |
-| `weapon` | input | int | 0 | 0..8 | First field of the record from gm_GetUnitWeaponSpec, 0 when the unit has no weapon record. |
+| `weapon` | input | int | 0 | 0..8 | First field of the record from cmb_GetPlayerWeaponPlayerBar, 0 when the unit has no weapon record. |
 | `ammo_class` | input | int | 0 | 0..3 | Field r[0x16] of the weapon record. Values 1 and 2 show a count from the unit's active item. |
-| `has_item` | input | bool | 0 |  | gm_FindEntityActiveItem returned an item. |
+| `has_item` | input | bool | 0 |  | cmb_GetPlayerWeaponObject returned an item. |
 | `shown_weapon` | internal | int | 0 |  | Weapon whose icon (resource weapon + 0xdf) is on the card. |
 | `ammo_text` | output | bool | 0 |  | The card's count label shows item+0x20 instead of an empty string. |
 

@@ -54,7 +54,7 @@ stateDiagram-v2
 | `enter` | d2_RunMineInteriorHud(a) | The game calls this function to open the screen. |
 | `click-suchen-erz` | Click contact_SUCHEN_ERZ | The player clicks contact_SUCHEN_ERZ (search for ore). |
 | `click-abbauen` | Click contact_ABBAUEN | The player clicks contact_ABBAUEN (mine). |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
 
 ## Variables
 

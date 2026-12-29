@@ -9,7 +9,7 @@
   "stateVar": "d2_DialogCloseRequested",
   "sources": [
     {
-      "function": "d2_ChoosePlayerCount",
+      "function": "main_ChoosePlayerCount",
       "module": "GOLDTL",
       "va": "0x00539380",
       "basis": "source"
@@ -64,17 +64,17 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_ChoosePlayerCount()",
+      "label": "main_ChoosePlayerCount()",
       "doc": "The host flow asks how many players the network game has."
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns nonzero",
+      "label": "MASTER returns nonzero",
       "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop returned 0 because a close was requested. The dialog can now be removed."
     }
   ],
@@ -119,7 +119,7 @@
         "io_Text"
       ],
       "doc": "The dialog opens. A stored count below 2 is raised to 2 and shown as the start value.",
-      "src": "d2_ChoosePlayerCount:9"
+      "src": "main_ChoosePlayerCount:9"
     },
     {
       "from": "open",
@@ -135,7 +135,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player accepts. The chosen number is stored and the dialog is hidden.",
-      "src": "d2_ChoosePlayerCount:31"
+      "src": "main_ChoosePlayerCount:31"
     },
     {
       "from": "open",
@@ -143,21 +143,21 @@
       "event": "frame",
       "guard": "action == 1 || right_click",
       "doc": "The player cancels with the button or a right click.",
-      "src": "d2_ChoosePlayerCount:28"
+      "src": "main_ChoosePlayerCount:28"
     },
     {
       "from": "open",
       "to": "open",
       "event": "frame",
       "doc": "The player has not decided yet, so the dialog stays open.",
-      "src": "d2_ChoosePlayerCount:23"
+      "src": "main_ChoosePlayerCount:23"
     },
     {
       "from": "closing",
       "to": "closing",
       "event": "frame",
       "doc": "A late frame after the close request repeats the same checks. The model keeps the request.",
-      "src": "d2_ChoosePlayerCount:23"
+      "src": "main_ChoosePlayerCount:23"
     },
     {
       "from": "closing",
@@ -167,7 +167,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog disappears and the caller goes on with the number in gm_PlayerCount.",
-      "src": "d2_ChoosePlayerCount:37"
+      "src": "main_ChoosePlayerCount:37"
     },
     {
       "from": "open",
@@ -177,7 +177,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The loop was ended from outside, for example by a jump to an outer handler.",
-      "src": "d2_ChoosePlayerCount:37"
+      "src": "main_ChoosePlayerCount:37"
     }
   ],
   "notes": [

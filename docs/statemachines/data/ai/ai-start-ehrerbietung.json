@@ -70,7 +70,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target."
+      "doc": "amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target."
     },
     {
       "name": "rnd",
@@ -256,13 +256,13 @@
         "gm_ff_Objekt"
       ],
       "returns": "0",
-      "src": "ai_StartEhrerbietung:51",
+      "src": "ai_StartEhrerbietung:50",
       "doc": "The actor does not own the building this action needs."
     },
     {
       "from": "c-building",
       "to": "c-target",
-      "src": "ai_StartEhrerbietung:51",
+      "src": "ai_StartEhrerbietung:50",
       "doc": "A suitable building exists and a recipient is looked for."
     },
     {
@@ -270,7 +270,7 @@
       "to": "rejected",
       "guard": "!target_found",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0",
@@ -288,11 +288,11 @@
         "gm_RandomMod"
       ],
       "doc": "The character will pay homage to the chosen person and stake some of its points. result = {type 7, +4 target id, +0xc 0, +0x10 stake}.",
-      "src": "ai_StartEhrerbietung:44"
+      "src": "ai_StartEhrerbietung:43"
     }
   ],
   "notes": [
-    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 am_ExecMethod would call the run callback of method 0x45. The matched code does this.",
+    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:47). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 am_ExecMethod would call the run callback of method 0x45. The matched code does this.",
     "The target search runs for the first matching building only; a failed search returns 0 without trying other buildings."
   ]
 }

@@ -60,7 +60,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
     }
   ],
@@ -86,7 +86,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The roster is closed and the camera returns to normal play. d3_EndCameraAndUiMode then d2_DestroyForm."
+      "doc": "The roster is closed and the camera returns to normal play. sv_ZoomOut then d2_DestroyForm."
     },
     {
       "id": "rejected",
@@ -147,7 +147,7 @@
       "guard": "close_requested",
       "src": "0x005aceb0",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
@@ -162,6 +162,6 @@
   ],
   "notes": [
     "The GOLDTL decompile of 0x005aceb0 shows the same control flow as the C body: slot walk from 0x7f4ca0 to 0x85a0a0 in steps of 0x21c.",
-    "GOLD 0x005a3b90 has the same flow: gm_ff_Objekt(list, 1, 0, 0xba) at 0x005a3ba3, form \"locations\\kerker\\kerkerplan\" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then d3_EndCameraAndUiMode and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f)."
+    "GOLD 0x005a3b90 has the same flow: gm_ff_Objekt(list, 1, 0, 0xba) at 0x005a3ba3, form \"locations\\kerker\\kerkerplan\" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then sv_ZoomOut and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f)."
   ]
 }

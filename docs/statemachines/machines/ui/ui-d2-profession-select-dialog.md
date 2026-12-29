@@ -63,7 +63,7 @@ stateDiagram-v2
 | 1 | Type check | automatic | `!type_is_6` | Rejected | The character is not of the required type, so no dialog appears. |  |  | `d2_RunProfessionSelectDialog:161` |
 | 2 | Type check | automatic |  | Dialog loop | The dialog appears with one button per profession slot. The tutorial is told that dialog 9 opened. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `gm_CheckStatLevel` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` | `d2_RunProfessionSelectDialog:24` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. The profession stays as it is. | `close_requested = 1` |  | `d2_RunProfessionSelectDialog:97` |
-| 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is already changing profession, so the click is refused. Message box type 4 with text 0x15bd names the current profession. |  | `he_StartHandlungSearch` `io_sprintf` `sv_MessageBox` | `d2_RunProfessionSelectDialog:101` |
+| 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is already changing profession, so the click is refused. Message box type 4 with text 0x15bd names the current profession. |  | `he_ff_Handlung` `io_sprintf` `sv_MessageBox` | `d2_RunProfessionSelectDialog:101` |
 | 5 | Dialog loop | left-click |  | Evaluate click | The player clicked something in the dialog. The buttons are hidden while the click is worked out. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:122` |
 | 6 | Evaluate click | automatic | `!is_button` | Dialog loop | The click was not on a profession button. Nothing happens. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:128` |
 | 7 | Evaluate click | automatic | `is_current \|\| !can_pay` | Dialog loop | The player clicked the profession the character already has, or cannot afford the action points. Nothing happens. |  | `gm_CheckStatLevel` `sv_CompareSpielerAps` `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:132` |
@@ -80,14 +80,14 @@ stateDiagram-v2
 | `enter` | d2_RunProfessionSelectDialog(actor) | The game opens this screen for the player. The call blocks until the screen is closed. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's usual way to back out of a dialog. |
 | `left-click` | Left button pressed on an element | io_LeftButtonPressed is set and d2_CurrentElementId is not -1. |
-| `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `type_is_6` | input | bool | 1 |  | Byte actor+2 equals 6. |
-| `busy` | input | bool | 0 |  | he_StartHandlungSearch(2, 2, local slot, 0, 0x26) found a running action. |
+| `busy` | input | bool | 0 |  | he_ff_Handlung(2, 2, local slot, 0, 0x26) found a running action. |
 | `is_button` | input | bool | 1 |  | d2_DialogButtonAction is one of 0x5a2 to 0x5b1 (loop index 0 to 0xf). |
 | `slot_has_prof` | input | bool | 1 |  | gm_CheckStatLevel(actor, index + 1) is nonzero for the clicked button. Cost is 4 if set, 8 if not. |
 | `is_current` | input | bool | 0 |  | The clicked profession equals byte actor+0x164 (the current profession). |
@@ -105,6 +105,7 @@ stateDiagram-v2
 
 ## Notes
 
+- The profession dialog verifies as RELOC in both DirectDraw editions. Excluding unused sprite blitter declarations restores the native order of the stack reloads.
 - The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.
 - The setup loop creates 15 buttons (index 0 to 14), but the click loops test index 0 to 0xf and so accept one more id (0x5b1).
-- The right and left click tests run in the same frame after main_RunFrameLoop returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.
+- The right and left click tests run in the same frame after MASTER returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.

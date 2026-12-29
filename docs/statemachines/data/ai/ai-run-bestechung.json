@@ -8,7 +8,7 @@
   "summary": "Executes method 9: the character pays a bribe to a person. The money moves at once, the target's opinion of the briber rises by (level + 1) * 4, or * 6 when the briber has flag 0x800, and the briber is marked as having bribed (bit 0x400 of the flags at +0x1e8). A human target gets a news message.",
   "sources": [
     {
-      "function": "ai_RunBestechung",
+      "function": "am_ExecBestechung",
       "module": "GOLDTL",
       "va": "0x00496ca0",
       "basis": "source"
@@ -79,7 +79,7 @@
   "events": [
     {
       "id": "run",
-      "label": "ai_RunBestechung()",
+      "label": "am_ExecBestechung()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -112,7 +112,7 @@
       ],
       "returns": "0",
       "doc": "Not a bribe order, or the person is gone.",
-      "src": "ai_RunBestechung:9"
+      "src": "am_ExecBestechung:9"
     },
     {
       "from": "*",
@@ -131,7 +131,7 @@
       ],
       "returns": "9",
       "doc": "The briber hands over the money. A human player reads who bribed them and how much (text 0x1751).",
-      "src": "ai_RunBestechung:19"
+      "src": "am_ExecBestechung:19"
     }
   ],
   "notes": [

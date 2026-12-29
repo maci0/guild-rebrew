@@ -59,7 +59,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Between frames |  | initial | The engine has nothing to draw or load. |  |
-| Daylight phase and scene lighting |  | normal | d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. | [Daylight phase and scene lighting](d3-daylight-phase.md) |
+| Daylight phase and scene lighting |  | normal | sv_SetLightByTime turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. | [Daylight phase and scene lighting](d3-daylight-phase.md) |
 | Flickering lights |  | normal | Torches and fires flicker: every light of this kind fades between two random brightness values. When its period is over, the reached value becomes the start and a new random target is drawn. | [Flickering lights](d3-light-flicker.md) |
 | Floor chunk LOD step with hysteresis |  | normal | Each of the 64 floor chunks draws at LOD step 1, 2 or 4. rd2s derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls. | [Floor chunk LOD step with hysteresis](d3-floor-chunk-lod.md) |
 | Floor tile texture build |  | normal | GOLD d3fl_Precache prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68). | [Floor tile texture build (GOLD)](d3-gold-floor-tile-texture-build.md) |
@@ -119,7 +119,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateDaylightPhase` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_SetLightByTime` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `AdvanceRandomLight` | native disassembly | RELOC | GOLD `0x00451f00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `rd2s` | C source | EXACT | GOLDTL `0x0043bc30` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3fl_Precache` | native disassembly | RELOC | GOLD `0x00446180` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
@@ -129,11 +129,11 @@ stateDiagram-v2
 | `d3t_UpdateSun` | native disassembly | EXACT | GOLDTL `0x00418860` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 | `d3_UpdateSceneDetailLevel` | C source | EXACT | GOLDTL `0x00516de0` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `FloorEntry2Type` | C source | EXACT | GOLDTL `0x0045a2e0` | [`d3_supermap.c`](../../../../src/Develop/Units/d3/d3_supermap.c) |
-| `d3_UpdateTerrainSeasonTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_SelectFloorTextures` | C source | EXACT | GOLDTL `0x00516040` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Sub-machines
 
-- [Daylight phase and scene lighting](d3-daylight-phase.md): d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. Small changes are skipped to save work, and during a lightning flash the normal lighting is frozen so the flash is not overwritten.
+- [Daylight phase and scene lighting](d3-daylight-phase.md): sv_SetLightByTime turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. Small changes are skipped to save work, and during a lightning flash the normal lighting is frozen so the flash is not overwritten.
 - [Flickering lights](d3-light-flicker.md): Torches and fires flicker: every light of this kind fades between two random brightness values. When its period is over, the reached value becomes the start and a new random target is drawn.
 - [Floor chunk LOD step with hysteresis](d3-floor-chunk-lod.md): Each of the 64 floor chunks draws at LOD step 1, 2 or 4. rd2s derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls.
 - [Floor tile texture build (GOLD)](d3-gold-floor-tile-texture-build.md): GOLD d3fl_Precache prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).
@@ -143,7 +143,7 @@ stateDiagram-v2
 - [Sun rays fade in and out](d3-sun-rays-fade.md): The sun ray effect (Sonnenstrahlen) is one transparent model that follows the camera and turns slowly toward the scene light pLicht. SonnenstrahlenAktiv holds the fade direction: 1 while the rays appear, -1 while they vanish, 0 when steady. A fade takes 500 game ticks. After a fade out the model is destroyed.
 - [Terrain mesh detail step](d3-floor-detail-level.md): Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render flags hold one of three modes, and d3_FloorDetailStep holds the matching grid step 1, 2 or 4. The main view follows the terrain detail option, except that small 64 cell floors and wide city maps always use the finest mesh. Secondary render contexts never use step 4.
 - [Terrain surface type cache](d3-terrain-surface-type-cache.md): The surface type of a floor cell, which DrawFloor2SuperMap stores per supermap cell, comes from the texture layer of the cell. The eight-entry table mapping layers to the 15 surface names is built from the floor's texture names and remembered together with the floor pointer in d3_CachedTerrainMap; it is rebuilt only when a different floor is queried.
-- [Terrain textures by season](d3-terrain-season-textures.md): The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.
+- [Terrain textures by season](d3-terrain-season-textures.md): The floor's eight terrain texture slots carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_time_GetRealSeason does not match the loaded set, every used slot is reloaded with the new suffix, or with the plain name if no such file exists.
 
 ## Notes
 

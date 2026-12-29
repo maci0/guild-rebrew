@@ -83,7 +83,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -121,7 +121,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunTalentSpieler:97",
       "doc": "Aborted: the record is released, the talent is unchanged."
@@ -139,7 +139,7 @@
         "cm_RequestModifyEntityLevel",
         "cm_SendCopyEntityData",
         "cm_RequestUpdateResidenceDecor",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Packet kind 0x6a, sub kind 9, with the talent index and the new level.",
       "src": "he_RunTalentSpieler:82"
@@ -157,7 +157,7 @@
         "cm_RequestModifyEntityLevel",
         "he_PostEntityMessage",
         "cm_RequestUpdateResidenceDecor",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Text 0x16f2 with the talent name 0x16f3 + index, icon 0x5fd.",
       "src": "he_RunTalentSpieler:90"
@@ -170,7 +170,7 @@
         "gm_RandomMod",
         "cm_RequestModifyEntityLevel",
         "cm_RequestUpdateResidenceDecor",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunTalentSpieler:94",
       "doc": "A computer house gets the talent gain without any message."
@@ -178,6 +178,6 @@
   ],
   "notes": [
     "f_ac bytes: 0 = base gain, 1 = random range subtracted, 2 = talent index (byte at slot +0x80 + index).",
-    "The create handler he_AllocTalentBoost is not covered by this machine."
+    "The create handler he_AllocTalentSpieler is not covered by this machine."
   ]
 }

@@ -5,11 +5,11 @@
   "parent": "map-game-rules-missions",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.",
+  "summary": "Campaign missions of five kinds count the player's deeds: mis_Notify adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.",
   "stateVar": "mission + 0x1c",
   "sources": [
     {
-      "function": "gm_IncrementMissionActionCount",
+      "function": "mis_Notify",
       "module": "GOLDTL",
       "va": "0x004b4650",
       "basis": "source"
@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindMissionByEntityId finds a mission whose entity id (mission +4) equals the character's id (record +4). The callers pass the character record."
+      "doc": "mis_FindActiveMission finds a mission whose entity id (mission +4) equals the character's id (record +4). The callers pass the character record."
     },
     {
       "name": "mission_kind",
@@ -68,7 +68,7 @@
   "events": [
     {
       "id": "deed",
-      "label": "gm_IncrementMissionActionCount(entity, kind)",
+      "label": "mis_Notify(entity, kind)",
       "doc": "A blackmail, a trial, a recorded crime of the local player, a won defence or a wedding has just happened."
     }
   ],
@@ -97,7 +97,7 @@
         "ret = 0"
       ],
       "doc": "The character has no mission (free play or an AI character).",
-      "src": "gm_IncrementMissionActionCount:6"
+      "src": "mis_Notify:6"
     },
     {
       "from": "none-yet",
@@ -109,7 +109,7 @@
         "ret = 1"
       ],
       "doc": "The first deed of the kind the mission asks for is counted.",
-      "src": "gm_IncrementMissionActionCount:16"
+      "src": "mis_Notify:16"
     },
     {
       "from": "none-yet",
@@ -120,7 +120,7 @@
         "ret = 1"
       ],
       "doc": "A counting deed, but the mission asks for something else.",
-      "src": "gm_IncrementMissionActionCount:18"
+      "src": "mis_Notify:18"
     },
     {
       "from": "none-yet",
@@ -130,7 +130,7 @@
         "ret = 0"
       ],
       "doc": "All other mission kinds are state checks, not counters.",
-      "src": "gm_IncrementMissionActionCount:44"
+      "src": "mis_Notify:44"
     },
     {
       "from": "counting",
@@ -141,7 +141,7 @@
         "ret = 0"
       ],
       "doc": "The character has no mission (free play or an AI character).",
-      "src": "gm_IncrementMissionActionCount:6"
+      "src": "mis_Notify:6"
     },
     {
       "from": "counting",
@@ -153,7 +153,7 @@
         "ret = 1"
       ],
       "doc": "The deed is the one the mission asks for and is counted.",
-      "src": "gm_IncrementMissionActionCount:16"
+      "src": "mis_Notify:16"
     },
     {
       "from": "counting",
@@ -164,7 +164,7 @@
         "ret = 1"
       ],
       "doc": "A counting deed, but the mission asks for something else.",
-      "src": "gm_IncrementMissionActionCount:18"
+      "src": "mis_Notify:18"
     },
     {
       "from": "counting",
@@ -174,11 +174,11 @@
         "ret = 0"
       ],
       "doc": "All other mission kinds are state checks, not counters.",
-      "src": "gm_IncrementMissionActionCount:44"
+      "src": "mis_Notify:44"
     }
   ],
   "notes": [
-    "Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_RunProzess (0x13), d2_ShowCombatEndCutscene for the defender (0x1c), cut_PlayHochzeitCutscene for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).",
+    "Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_MainProzess (0x13), cmb_Finished for the defender (0x1c), cut_MainHochzeit for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).",
     "Named non counting kinds in the source: HAS_THREE_FULLY_EQUIPPED_BUILDINGS, CHECK_SECONDARY_AMOUNT_THRESHOLD, HAS_MIN_ENTITY_GOLD, HAS_THREE_TYPE7_ENTITIES, HAS_THREE_ENTITY_HOLDINGS, HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP."
   ]
 }

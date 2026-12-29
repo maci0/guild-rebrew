@@ -118,7 +118,7 @@
       "calls": [
         "gfx_GetBMP24Size",
         "gfx_LoadBMP24",
-        "shp_CreateSpriteFromSurface",
+        "shp_GrabShape",
         "shp_AddShapeToBank",
         "m_free_debug",
         "gfx_KillSurface"

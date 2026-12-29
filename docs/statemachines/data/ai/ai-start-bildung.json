@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 4: education (Bildung), training one of the five talents at actor+0x80..0x84. It picks a random talent affordable from the actor's action points and orders the training item if the home lacks it. An actor without a home first asks for one.",
   "sources": [
     {
-      "function": "ai_StartBildung",
+      "function": "am_PssblBildung",
       "module": "GOLDTL",
       "va": "0x00495a80",
       "status": "RELOC",
@@ -122,13 +122,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBildung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBildung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBildung()",
+      "label": "am_PssblBildung()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -246,7 +246,7 @@
       "to": "rejected",
       "guard": "training",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "returns": "0",
       "doc": "The actor is already in training (action 0x60).",
@@ -257,8 +257,8 @@
       "to": "c-preset",
       "guard": "req_type == 0xe",
       "calls": [
-        "gm_CheckPrivilege",
-        "he_StartHandlungSearch"
+        "prv_EvalPriv",
+        "he_ff_Handlung"
       ],
       "doc": "The incoming record already names a talent, so only that talent is priced.",
       "src": "0x00495b57"
@@ -267,9 +267,9 @@
       "from": "c-home",
       "to": "c-talents",
       "calls": [
-        "gm_GetCitySkillAverage",
-        "gm_CheckPrivilege",
-        "he_StartHandlungSearch"
+        "sim_GetAverageTalent",
+        "prv_EvalPriv",
+        "he_ff_Handlung"
       ],
       "doc": "All five talents are priced against the action points.",
       "src": "0x00495c68"
@@ -368,8 +368,8 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL decompile at 0x00495a80; ai_StartBildung agrees with it.",
+    "Transitions were read from the GOLDTL decompile at 0x00495a80; am_PssblBildung agrees with it.",
     "The point pool is the actor's action points at +0x194.",
-    "The loop also computes talent / city average ratios (gm_GetCitySkillAverage, 0xfc when the average is 0). They are not used for the choice."
+    "The loop also computes talent / city average ratios (sim_GetAverageTalent, 0xfc when the average is 0). They are not used for the choice."
   ]
 }

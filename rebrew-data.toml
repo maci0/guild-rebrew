@@ -1829,17 +1829,19 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T06:10:47+00:00"
+link_symbol = "_cmb_WeaponDesc"
+size = 920
+status = "EXACT"
 
 ["GOLD.0x0060c7a0".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "b370c2487c185538f925ddf31ce5d86d898efc3c438ac8dda7fb727810eeb19d"
-definition_hash = "f7fd03aaf2bac6b51088a47490b86a1c2be4b88cac7a76617575484f9d8ddf91"
-built_va = "0x7471b0"
+input_hash = "1aba6d163dc03f3f6375d6e29519b230dbf064ce95a464bc8ed91ecc7e144168"
+definition_hash = "0415850da705a1604c4ba43df505ada97c3f52ab43e2bf7d9cdf9618569cb6dc"
+built_va = "0x60c7a0"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:07+00:00"
+measured_at = "2026-12-29T06:10:47+00:00"
 ["GOLD.0x0060e340"]
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 name = "str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00"
@@ -4510,12 +4512,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00fe7a80"]
 file = "src/Develop/Units/timebase/timebase.c"
-name = "tb_TimeCaps"
+name = "tb_TimerCaps"
 kind = "GLOBAL"
 type = "unsigned int[2]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:21:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:31+00:00"
 size = 8
 moved_from = "src/Develop/Units/timer/timer.c"
 
@@ -4529,12 +4531,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-21T08:32:18+00:00"
 ["GOLD.0x00fe7a88"]
 file = "src/Develop/Units/timebase/timebase.c"
-name = "tb_TimerDelay"
+name = "tb_Period"
 kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:21:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:38+00:00"
 size = 4
 moved_from = "src/Develop/Units/timer/timer.c"
 
@@ -4548,23 +4550,23 @@ placement_method = "link-symbol"
 measured_at = "2026-12-21T08:32:18+00:00"
 ["GOLD.0x00fe7aa0"]
 file = "src/Develop/DieGildeAddOn/game/client_timer.h"
-name = "tb_TimerCallbacks"
+name = "tb_Function"
 kind = "GLOBAL"
 type = "TIMER_CALLBACK_SLOT[32]"
 section = ".data"
 size = 384
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T05:50:30+00:00"
+status = "EXACT"
 
 ["GOLD.0x00fe7aa0".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "0aa23b54bdb4148be506532de9613990d4923f3858037db3c24f40c6d6c7aba4"
+input_hash = "2fe368e62069f93bb4233f9609a1991cb91133a13515fab96ec8086ea6670fff"
 definition_hash = "69a2d114540ff3b3da32eb42c6fbc96ee9f1dce262861adff12149bbce80af5d"
-built_va = "0x1cf0818"
+built_va = "0xfe7aa0"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:07+00:00"
+measured_at = "2026-12-29T05:50:30+00:00"
 ["GOLD.0x01432028"]
 file = "src/Develop/Units/text/text.c"
 name = "txt_TextBankBuffers"
@@ -4779,12 +4781,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460ae0"]
 file = "src/Develop/Units/net/net.c"
-name = "nt_Connection"
+name = "nt_Conn"
 kind = "GLOBAL"
 type = "NT_CONNECTION"
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:20+00:00"
 size = 24
 storage_kind = "object"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -4803,11 +4805,11 @@ name = "nt_ConnectionClosed"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:53:37+00:00"
+updated_by = "data"
+updated_at = "2026-12-28T20:45:22+00:00"
 size = 4
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x01460af0".verification]
@@ -4820,11 +4822,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460b00"]
 file = "src/Develop/Units/net/net.c"
-name = "nt_PacketCounts"
+name = "nt_CommandTraffic"
 kind = "GLOBAL"
 type = "unsigned int[106][4]"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:41+00:00"
 section = ".bss"
 size = 1696
 storage_kind = "object"
@@ -9217,12 +9219,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01052c48"]
 file = "src/Develop/Units/timebase/timebase.c"
-name = "tb_TimeCaps"
+name = "tb_TimerCaps"
 kind = "GLOBAL"
 type = "unsigned int[2]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T04:23:55+00:00"
+updated_at = "2026-12-29T05:50:30+00:00"
 size = 8
 moved_from = "src/Develop/Units/timer/timer.c"
 status = "EXACT"
@@ -9237,12 +9239,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01052c50"]
 file = "src/Develop/Units/timebase/timebase.c"
-name = "tb_TimerDelay"
+name = "tb_Period"
 kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T04:23:55+00:00"
+updated_at = "2026-12-29T05:50:30+00:00"
 size = 4
 moved_from = "src/Develop/Units/timer/timer.c"
 status = "EXACT"
@@ -15975,13 +15977,13 @@ measured_at = "2026-12-15T07:08:44+00:00"
 
 ["SERVER.0x1002c050"]
 file = "src/Develop/DieGildeAddOn/command/command.c"
-name = "ahm_CombatActionRecords"
+name = "cmb_WeaponDesc"
 kind = "GLOBAL"
 type = "unsigned char[920]"
 size = 920
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-26T06:15:39+00:00"
+updated_at = "2026-12-29T06:10:47+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -22624,25 +22626,25 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x117640a0"]
 file = "src/bss_layout/bss_late.c"
-name = "m_AllocRoot"
+name = "m_groups"
 kind = "GLOBAL"
 type = "struct ALLOC_GROUP_NODE"
 size = 40
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-11-20T17:34:23+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "object"
-link_symbol = "_g_alloc_root_name"
+link_symbol = "_m_groups"
 status = "EXACT"
 
 ["SERVER.0x117640a0".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "90989e51d0de146548c4b884c9d539cd39bc68fc09cfa3f62c48b6424dfd4a20"
-definition_hash = "4daaa2a210c8ca67a1b89e1e203165de186d59f5f383bc80a72c0e13ded6ab6e"
+status = "EXACT"
+input_hash = "0367ef4857f2d0444c36f1cecc51718a62ca60127a15625cd906c6ef313f87cb"
+definition_hash = "69e51f08454e79a1c7648d7d04c534bf85951ce6c8f427706515f1d82630c0bc"
 built_va = "0x117640a0"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640a4"]
 file = "src/bss_layout/bss_late.c"
@@ -22651,21 +22653,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T16:37:02+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot at +4; int, 4 bytes; backing struct ALLOC_GROUP_NODE (40 bytes) at 0x117640a0, no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640a4".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "927dd5086d98c31f0fc127baa3eae3564bc78ade5ba7da495f00955d7881c7d9"
-definition_hash = "508e73ad1e9f089593422e814be719ef956b575c895543731383c4fb3c2c2259"
+status = "EXACT"
+input_hash = "ade619da4a029e53b3947a0c2ab46b09f625e735bad4ac7fa592e01107f5d108"
+definition_hash = "0a95b7a89d735b7a668f954716603248a48b336859ebfdf986019c0545783897"
 built_va = "0x117640a4"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640a8"]
 file = "src/bss_layout/bss_late.c"
@@ -22675,21 +22677,21 @@ type = "char[8]"
 size = 8
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-08T03:22:56+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 link_symbol = "_m_AllocRoot_layout_at_8"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 8; char[8], 8 bytes; no separate allocation."
 status = "EXACT"
 
 ["SERVER.0x117640a8".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "fbffc59896793a3a331f8c4a0bb0b5ac2f2b4e4828c94430f3065c1f2509d721"
-definition_hash = "365879171e3cd370c3ee66fd77ebabe9a1dee62c044722b2b85bcf26c5265f10"
+status = "EXACT"
+input_hash = "13f09b906cd5bcce7bfd7126c7c7d797d19f712bce9b65333ff93a2a31b5ba66"
+definition_hash = "3f112ac148d9158ecf0e541a41eedc4102d4a804fee5ef96ab4f733d38b53850"
 built_va = "0x117640a8"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640b0"]
 file = "src/bss_layout/bss_late.c"
@@ -22698,21 +22700,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 16; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640b0".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "d34a5228e90b40569b1297669c53994c6c345aeafa3ddd97ef7fe24b34508811"
-definition_hash = "ae8db10fb700f7947204236dd478bba2780fd19e0fe28553cbbea46372c3c73b"
+status = "EXACT"
+input_hash = "e1c84fff31b7060e40d699c9a85d781172f9da53a4ef2cc2babefbd869d8fd94"
+definition_hash = "4039c3bd0ee182b38d73507bdb1f01915917846b7d9c4d1bec57919c123d869d"
 built_va = "0x117640b0"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640b4"]
 file = "src/bss_layout/bss_late.c"
@@ -22721,21 +22723,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 20; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640b4".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "57fe92e6736ab7999bc5d90bf37f41142a8a899c54e064a8f1c246e26214a8b2"
-definition_hash = "3f7e29624093f23ae56be2b305a490d0e8d7f992379bd8b7dbb090f650a5c366"
+status = "EXACT"
+input_hash = "ed4bd2c5aaca4d31dd50f376fc8a8c1886975735237b2ff19b1146cbb28fdea1"
+definition_hash = "8818b8900140b43e8fc292b5d8ccceb76b8e2a36105ed60a840f67b8ca2da523"
 built_va = "0x117640b4"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640b8"]
 file = "src/bss_layout/bss_late.c"
@@ -22744,21 +22746,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 24; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640b8".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "5d4f68fea76c324d1b8f39c8d68e2b805d358afcacd4aa1fefcce587e4c50c0b"
-definition_hash = "ad5c79344e028f81863474fda35c890893c96db4ba138a4b487f69555ef1dae9"
+status = "EXACT"
+input_hash = "7482802261de230c2370b22fd54d6adc859c9cbe2822841164f25fb8ec1bec07"
+definition_hash = "0ed1282dbcc3f1c9d2c098eeecb66492a4b472e1b46bb2e44fdd75e510bb5139"
 built_va = "0x117640b8"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640bc"]
 file = "src/bss_layout/bss_late.c"
@@ -22767,21 +22769,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 28; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640bc".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "279b800fac23f7557d51f564fd153df4959ac5fcd7bd3bbec885be99c411d16c"
-definition_hash = "552bec00bf8e6e3f90468ba946ad66af1a4beadf3922c256febc3aabf6f22a98"
+status = "EXACT"
+input_hash = "e33d3d8ed3b55de19fe265ae69b6edb2865518d2ed4956d6a77c22a2b553400e"
+definition_hash = "9425a9fc263daf54a693973e03a84a219b4d18c491916e70d865b7593c334732"
 built_va = "0x117640bc"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640c0"]
 file = "src/bss_layout/bss_late.c"
@@ -22790,21 +22792,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 32; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640c0".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "18ad635621438cd5a3814c2ccf1041a35f78ff6be2398ac83e519681df1f527e"
-definition_hash = "6f2feb3c78134df61506ce1ab5eaf6995ad2aef72226a40b2eda2ecc4dd3ba92"
+status = "EXACT"
+input_hash = "5bfc9fbbf91ecba542d940476011730ea56c0ff50390e5aefa81c0c17f9a2a55"
+definition_hash = "44a652467a6d74cb660bb87960dbd8440a9d38303819ff21b2a942e413ab4ec7"
 built_va = "0x117640c0"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640c4"]
 file = "src/bss_layout/bss_late.c"
@@ -22813,21 +22815,21 @@ kind = "GLOBAL"
 type = "struct ALLOC_GROUP_NODE*"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 36; struct ALLOC_GROUP_NODE*, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640c4".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "f9a1440917353edbe12ace935788b983fc81e71acb6baf68a8027220205fd06c"
-definition_hash = "296c04fcb29dcf99ba4eb973ddbcf693c8f0234387e62708e5b9f27021c0a7b1"
+status = "EXACT"
+input_hash = "04233fb39686758d5901dd2e8cbea962751bde6137342987d5021c26f56c742b"
+definition_hash = "c5de6044798215f1c6a7a7c5b7b05417ba1fe8e7f07ce9d4000f344029aea53f"
 built_va = "0x117640c4"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640c8"]
 file = "src/bss_layout/bss_late.c"
@@ -27518,25 +27520,27 @@ built_va = "0x693228"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x007d2020"]
-type = "Deal[256]"
+type = "EVENT_DEAL[256]"
 name = "he_EventDeals"
-section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/spiel.c"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
 note = "Type conflict canonicalized: majority .c declaration 'Deal[256]' (3 of 4 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
 size = 41984
 moved_from = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
+storage_kind = "alias"
+backing = "he_State"
 status = "EXACT"
 
 ["GOLDTL.0x007d2020".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "883127fdc2fb9726c38f2cf1a0d73c12b37473a1c07030a16472eec9cc7cddbf"
-definition_hash = "24c84dd34524ea2709026fd270d3e0372b6124a5fa2f21b3480c7a4ce8341ea7"
+input_hash = "0a889419ff54cc84dcca58b2f49b6c9bce95e08a394b35a689cbc60daa110c2c"
+definition_hash = "24e3102489f4c3fbc15d40eb7bee239ce001131614d7ea3bca40c575ad27c531"
 built_va = "0x7d2020"
-placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x007f3f00"]
 type = "Rec34_7f3f00[]"
 name = "d2_DependencyDiagramNodes"
@@ -28095,45 +28099,47 @@ built_va = "0x7e2510"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0077e980"]
-type = "unit_77e980[1024]"
-name = "he_ActionSlots"
-section = ".bss"
-file = "src/Develop/DieGildeAddOn/main/main.c"
-note = "Type conflict canonicalized: majority .c declaration 'unit_77e980[1024]' (8 of 9 .c files)."
+type = "HE_STATE"
+name = "he_State"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
+note = "Offset zero is he_ActionSlots (HE_ACTION[1024], 0x53000 bytes)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-size = 339968
+updated_at = "2026-12-28T20:53:23+00:00"
+size = 385376
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
+storage_kind = "object"
 status = "EXACT"
 
 ["GOLDTL.0x0077e980".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "fef302342b44f4e5f445ebcccfb5c50f6a9a1fb8491a36d99bfe8f5f6a481d59"
-definition_hash = "4e49dd0c3c6dd9f8d0e489f8b85143216f64ca1bf677467d2ef276afbbced213"
+input_hash = "18633238d844895a82647d04b716486a20bf711203be904e71bcaf58d808d39d"
+definition_hash = "fb30c191764b6c1e5932bb1120c59d37593735dba83329cf52fb629d12e0cd7a"
 built_va = "0x77e980"
-placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x007dcae0"]
-type = "ApEvent[256]"
+type = "HE_AP_EVENT[256]"
 name = "he_ApEvents"
-section = ".bss"
+section = ".data"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 note = "Type conflict canonicalized: majority .c declaration 'ApEvent[256]' (4 of 5 .c files)."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
 size = 20480
 moved_from = "src/Develop/DieGildeAddOn/game/he_InitEventSystem.c"
+storage_kind = "object"
 status = "EXACT"
 
 ["GOLDTL.0x007dcae0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "3a531e48e89469f4e2fa5b58946f84a1765dfef750ed8b6253671499b00043d4"
-definition_hash = "be49dc4628b2a0c835cf2574811f8aa8c39afa373b1967c6e58220eb9a02eeba"
+input_hash = "337263366194a90541d3cc962c7ba0ba81e279394ad075a67f5401a0ffa40285"
+definition_hash = "adc5df4704581f01f307811b066edd26416143a86ada88938f240d4fc22d75c5"
 built_va = "0x7dcae0"
 placement_method = "link-symbol"
-measured_at = "2026-12-27T09:46:26+00:00"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x00666018"]
 type = "const __int64"
 name = "gm_TargetPersonTypeMask"
@@ -28668,25 +28674,27 @@ built_va = "0x70a84c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x007dc420"]
-type = "struct unit *"
+type = "HE_ACTION *"
 name = "he_HandlungSearchCursor"
-section = ".bss"
-file = "src/Develop/DieGildeAddOn/messages/he.c"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
 note = "Type conflict resolved from source usage evidence: cast ((struct unit*)g_77e980); ->kind deref; ++."
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandlungSearch.c"
+storage_kind = "alias"
+backing = "he_State"
 status = "EXACT"
 
 ["GOLDTL.0x007dc420".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "2a3d78d6820f13cfd28b505df9f34349dcc2b86375cc699ec653fc1ea8e4b642"
-definition_hash = "f5bc6ef9ca024f98e612f4e1883a23f9f331155a072822aef381c00aa1fd23dd"
+input_hash = "ac998f270dcb937e1289a3097043e3e0e2b2779b37f5d083c5307d0f048b7a1e"
+definition_hash = "003630aa1f28aa0ce0d90c9d4e3e831e06a81291fcf5fe8a70c793b6fa0fb198"
 built_va = "0x7dc420"
-placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x0099f590"]
 type = "Blob14"
 name = "gm_LastCityPopTime"
@@ -29203,12 +29211,12 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0145e1e0"]
 storage_kind = "object"
 type = "char *[0x20]"
-name = "evt_GfxScriptStack"
+name = "script_stack"
 size = 128
 section = ".bss"
 note = "storage object established from GOLD twin 0x0042ada0 xrefs, original owning TU unknown, citing data-evidence2.md. GOLD twin of TL g_14c9320: char pointer stack base 0x0145e1e0, 0x20 elements, 128 bytes, loads at base minus 4 after decrement, no source definition, owner unknown"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:13+00:00"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x0145e1e0".verification]
@@ -29524,31 +29532,31 @@ name = "nt_LocalShardIndex"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 size = 4
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbcb4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "d1bc4740f741a02994d0fca250b5676d335221d8f6d6e6d8337b3ea31ff56229"
-definition_hash = "0cf7b989e53909e34282386577b60b2bf580a1acca61d9532f074d7c1bd6e644"
+input_hash = "0482078dd5a48cb396a28fdd1b852908dde763f5d5431eb1ace315a82cdc0844"
+definition_hash = "01dab330c93735ff70d22bbfd1b2dfd01a7ced2e8ecbcc38c912b7141ef9aa0f"
 built_va = "0x14cbcb4"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLD.0x01460af4"]
 type = "unsigned int"
 name = "nt_LocalShardIndex"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 size = 4
 note = "Reviewed name ledger GOLDTL.0x014cbcb4: Local client shard index set in command.c and compared to seed % gm_PlayerCount when g_14cbca0 != -1."
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460af4".verification]
 status = "DISPLACED"
@@ -29731,11 +29739,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cb8e0"]
 type = "struct EVT_VARIABLE_TABLE"
-name = "evt_GlobalVariables"
+name = "evt_GlobalSymbols"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 size = 12
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
@@ -29755,20 +29763,20 @@ name = "evt_GlobalVariableCount"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 size = 4
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 status = "EXACT"
 
 ["GOLDTL.0x014cb8e4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "772f2887ff32d12ede2db1263fcb68fb990099e9f8badaac0ed432e6b8d1c667"
-definition_hash = "86e4006a2decfb558e96a3c4601bf98d94218361772aea9fde7310fdd6c1c357"
+input_hash = "aed526f267637c38d3218a56f82b7cc694875933d5baeec91dbb5e83c1aa1e71"
+definition_hash = "54e1aad8512f29ba51a33ba5808dd6d62abcaeca75de5d2063fd6b9d8c28d31b"
 built_va = "0x14cb8e4"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-29T05:31:31+00:00"
 ["GOLD.0x006332d8"]
 type = "char *"
 name = "evt_MemberScopeScript"
@@ -29791,7 +29799,7 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014607a0"]
 type = "struct EVT_VARIABLE_TABLE"
-name = "evt_GlobalVariables"
+name = "evt_GlobalSymbols"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
@@ -29817,7 +29825,7 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:43+00:00"
 size = 4
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLD.0x014607a4".verification]
 status = "DISPLACED"
@@ -31022,11 +31030,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDTL.0x014cbca0"]
 kind = "GLOBAL"
-name = "nt_Connection"
+name = "nt_Conn"
 type = "NT_CONNECTION"
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 size = 24
 storage_kind = "object"
 file = "src/Develop/Units/net/net.c"
@@ -31811,7 +31819,7 @@ updated_at = "2026-12-25T08:03:35+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_tables.c"
 
 ["GOLDTL.0x006aa0b0"]
-name = "gm_BuildingHoursTable"
+name = "lc_OeffnungsZeiten"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 kind = "DATA"
 type = "BuildingHours[19]"
@@ -31819,7 +31827,7 @@ size = 152
 section = ".data"
 storage_kind = "object"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T02:46:14+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_tables.c"
 status = "EXACT"
 
@@ -31832,15 +31840,15 @@ built_va = "0x6aa0b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLD.0x0062afa0"]
-name = "gm_BuildingHoursTable"
+name = "lc_OeffnungsZeiten"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 kind = "DATA"
 type = "BuildingHours[19]"
 size = 152
 section = ".data"
 storage_kind = "object"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:34:22+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_tables.c"
 
 ["GOLD.0x0062afa0".verification]
@@ -31852,15 +31860,15 @@ built_va = "0x5ddad8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDDETL.0x00654258"]
-name = "gm_BuildingHoursTable"
+name = "lc_OeffnungsZeiten"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 kind = "DATA"
 type = "BuildingHours[19]"
 size = 152
 section = ".data"
 storage_kind = "object"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:34:22+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_tables.c"
 
 ["GOLDTL.0x006960a8"]
@@ -33061,12 +33069,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cbcc0"]
 kind = "GLOBAL"
-name = "nt_PacketCounts"
+name = "nt_CommandTraffic"
 type = "unsigned int[106][4]"
 section = ".bss"
 size = 1696
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/net/net.c"
 status = "EXACT"
@@ -33185,19 +33193,19 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbcb0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "263d65a5d1f526000c5dae44228d094efc7ad090d88f713bbf1f680e824005cf"
-definition_hash = "b33eb607ef41c1fdca5f79cbadcb0fd4f26fb4615854ec426d27021c36d724a9"
+input_hash = "924a455e4f8723fa2daeee58fef6af18e23cf920f9cebcbc90d71ff7c6e52d34"
+definition_hash = "b9bfa2865208bfbee211b0815c877e763ce89b8e2d971bbfba370762f9533429"
 built_va = "0x14cbcb0"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x006b7d40"]
 kind = "GLOBAL"
 name = "nt_WsaInitialized"
@@ -34539,22 +34547,25 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006fab40"]
 kind = "GLOBAL"
-name = "he_ActionSlots"
-type = "unit_77e980[1024]"
+name = "he_State"
+type = "HE_STATE"
 section = ".data"
-size = 339968
+size = 385376
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
+note = "Offset zero is he_ActionSlots (HE_ACTION[1024], 0x53000 bytes)."
+status = "EXACT"
 
 ["GOLD.0x006fab40".verification]
-status = "DISPLACED"
-writer = "verify"
-input_hash = "99fbe2806021d96224347c734341576b16616d468590027b5b457aadbf126afb"
-definition_hash = "513895b8bc4ccfb22a19b6e1e89ad36ae0b6160c937e2e818a18168060eb327a"
-built_va = "0x7472a8"
+status = "EXACT"
+input_hash = "03a68356dacf8720f8373e42e63eeb2912adb6f213e594d5f7fef0419bbf0d82"
+definition_hash = "6b1774c6b4b14f46db5d096d6b3a665f57c5523b8f7512bdf8f2e516e1141be2"
+built_va = "0x6fab40"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x006f262c"]
 kind = "GLOBAL"
 name = "tp_d2_ActiveHudSlot"
@@ -34576,21 +34587,23 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00758ca0"]
 kind = "GLOBAL"
 name = "he_ApEvents"
-type = "ApEvent[256]"
+type = "HE_AP_EVENT[256]"
 section = ".data"
 size = 20480
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
+status = "EXACT"
 
 ["GOLD.0x00758ca0".verification]
-status = "DISPLACED"
-writer = "verify"
-input_hash = "46964eb2f8ac2fb47f6b298159a3361a692e66bdfb4276065b3faf6f7f32165a"
-definition_hash = "4a5ef04d962d707df14337f29f2bbfa32e4bd72cbea70b4ca7af0654c316cac2"
-built_va = "0x7482b8"
+status = "EXACT"
+input_hash = "645953d68457c293ec96e4867642154a2ca8f440119f5a12074f51a41804b7b8"
+definition_hash = "2e6ee6afd55b0ff859d85463eb776dd943c285bc33d16a4b6389e3434d81cc32"
+built_va = "0x758ca0"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x0076061c"]
 kind = "GLOBAL"
 name = "d3_SnowEffect"
@@ -35222,12 +35235,12 @@ moved_from = "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c"
 
 ["GOLDDETL.0x00ff7b50"]
 kind = "GLOBAL"
-name = "tb_TimerDelay"
+name = "tb_Period"
 type = "unsigned int"
 section = ".data"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:38+00:00"
 
 ["GOLDDETL.0x006611b8"]
 kind = "GLOBAL"
@@ -35885,12 +35898,12 @@ updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x01470ba0"]
 kind = "GLOBAL"
-name = "nt_Connection"
+name = "nt_Conn"
 type = "NT_CONNECTION"
 section = ".bss"
 size = 24
-updated_by = "data"
-updated_at = "2026-12-24T23:34:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:20+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/net/net.c"
 
@@ -35911,9 +35924,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x00661060"]
 kind = "GLOBAL"
@@ -36022,11 +36035,11 @@ size = 4
 updated_by = "data"
 updated_at = "2026-12-24T23:36:50+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLDDETL.0x01470860"]
 kind = "GLOBAL"
-name = "evt_GlobalVariables"
+name = "evt_GlobalSymbols"
 type = "struct EVT_VARIABLE_TABLE"
 section = ".bss"
 size = 12
@@ -36186,12 +36199,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDETL.0x00ff7b48"]
 kind = "GLOBAL"
-name = "tb_TimeCaps"
+name = "tb_TimerCaps"
 type = "unsigned int[2]"
 section = ".data"
 size = 8
-updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:31+00:00"
 
 ["GOLDDETL.0x00661308"]
 kind = "GLOBAL"
@@ -36853,9 +36866,9 @@ type = "unsigned int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x0071d095"]
 kind = "GLOBAL"
@@ -38472,13 +38485,25 @@ section = ".data"
 
 ["GOLDDETL.0x00726d00"]
 kind = "GLOBAL"
-name = "he_ActionSlots"
-type = "unit_77e980[1024]"
+name = "he_State"
+type = "HE_STATE"
 section = ".data"
-size = 339968
-updated_by = "data"
-updated_at = "2026-12-08T16:01:04+00:00"
+size = 385376
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
+note = "Offset zero is he_ActionSlots (HE_ACTION[1024], 0x53000 bytes)."
+status = "EXACT"
 
+["GOLDDETL.0x00726d00".verification]
+status = "EXACT"
+input_hash = "1787d63404419f7a2d3fb83bbef50a3788d30d7605b43b94dfc7eadac0991d02"
+definition_hash = "24631ae38df26a4b939ab37c56e74ce75b9ed3509b2d6afbca797d32616e2394"
+built_va = "0x726d00"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x0071db04"]
 kind = "GLOBAL"
 name = "tp_d2_ActiveHudSlot"
@@ -38500,12 +38525,23 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x00784e60"]
 kind = "GLOBAL"
 name = "he_ApEvents"
-type = "ApEvent[256]"
+type = "HE_AP_EVENT[256]"
 section = ".data"
 size = 20480
-updated_by = "data"
-updated_at = "2026-12-08T16:00:25+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
+status = "EXACT"
 
+["GOLDDETL.0x00784e60".verification]
+status = "EXACT"
+input_hash = "4fb4256e9b6ba2c7b9eb990b80321bbeae927912d51530e79894c2602bd9bb53"
+definition_hash = "42b0c2305def773760672f0dea190e9a24056b09c7f6412e24cf4bfa5f5eb146"
+built_va = "0x784e60"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x0071da84"]
 kind = "GLOBAL"
 name = "gm_InWorldHud"
@@ -44580,19 +44616,19 @@ name = "nt_RecvBuffer"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbca4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "b84ff526ce12ec5f2dfea21931a9d70af7c67f4562b2c1c9ce533f3ef7e8b127"
-definition_hash = "6155f5f8e019d0df0abf25825b6f0ebf4b36b238abb4ad3cd2624596ed1172c5"
+input_hash = "46b6bb76d1c7f6789c3e56b76130b8350b1ad44ac71428ebd86b9ff7bece2d3d"
+definition_hash = "5b01d1f5ee320ae9f789c760ce98e1c3f44b221814f9a06624288dc3c7e52ec5"
 built_va = "0x14cbca4"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x006772c0"]
 type = "int"
 name = "io_MouseBottomBound"
@@ -46530,11 +46566,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006790c8"]
 type = "char[256]"
-name = "evt_ScriptPath"
+name = "evt_Path"
 size = 256
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T16:34:14+00:00"
 file = "src/Develop/Units/script/script.c"
 storage_kind = "object"
 status = "EXACT"
@@ -46549,11 +46585,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7ea4"]
 type = "void *"
-name = "evt_ConsoleBuffer"
+name = "evt_Console"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T16:23:49+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 status = "EXACT"
@@ -51077,22 +51113,24 @@ built_va = "0x774940"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x007749f4"]
-type = "unsigned int"
+type = "int"
 name = "main_MessageFilterMask"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/message_filter.c"
 status = "EXACT"
 
 ["GOLDTL.0x007749f4".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "520167dda548803bb220dbb887837c51c3cd7ed9cdd17477208a4a93e5c8f433"
-definition_hash = "eccd8863bf40446a913dfb53f6dbf69b9736861928fdfe01c319cc743fddb0fb"
+input_hash = "77a9d479f199689bdae0977eb08896872b45039247a37dbaa88a7243284d93d4"
+definition_hash = "9f9cf379533b29e80b1e75a3282d681e064fa6c4658c87186da974edd82b4c87"
 built_va = "0x7749f4"
 placement_method = "link-symbol"
-measured_at = "2026-12-27T09:46:26+00:00"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x00774828"]
 type = "char[64]"
 name = "main_CmdLineScenario"
@@ -61747,9 +61785,9 @@ name = "nt_RecvBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460ae4".verification]
 status = "DISPLACED"
@@ -62588,11 +62626,11 @@ definition_hash = "a11edb88b355007f08a1950a57c7c53be2c147e2089f7b0d50ef91d61e70f
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f8330"]
 type = "char[256]"
-name = "evt_ScriptPath"
+name = "evt_Path"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:30:05+00:00"
 file = "src/Develop/Units/script/script.c"
 storage_kind = "object"
 
@@ -62606,11 +62644,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006332c4"]
 type = "void *"
-name = "evt_ConsoleBuffer"
+name = "evt_Console"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:20:37+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
@@ -65501,22 +65539,24 @@ built_va = "0x768e80"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f263c"]
-type = "unsigned int"
+type = "int"
 name = "main_MessageFilterMask"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/message_filter.c"
 status = "DISPLACED"
 
 ["GOLD.0x006f263c".verification]
 status = "DISPLACED"
-writer = "verify"
-input_hash = "a0150e310a657c251fe2cab95b14def22aff64caf20099f7b62dee4da1396832"
-definition_hash = "623e0965f14f7736801af246de7289eba89e91e84b544eab82ad307e5720927e"
-built_va = "0x768ee0"
+input_hash = "0c843af0f20037cb25a90e6f22db95e48e60e280946a58026f3bf834cf74c3ab"
+definition_hash = "a283263ce9e5a365f93eae1ee0cdcdf723e3ad71a7d06527de79cefc7a677ea5"
+built_va = "0x6f262c"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x006f2470"]
 type = "char[64]"
 name = "main_CmdLineScenario"
@@ -72559,9 +72599,9 @@ name = "nt_RecvBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x0062222c"]
 type = "int"
@@ -73462,21 +73502,21 @@ updated_at = "2026-12-03T15:56:45+00:00"
 
 ["GOLDDETL.0x00623df0"]
 type = "char[256]"
-name = "evt_ScriptPath"
+name = "evt_Path"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:30:05+00:00"
 file = "src/Develop/Units/script/script.c"
 storage_kind = "object"
 
 ["GOLDDETL.0x006611c4"]
 type = "void *"
-name = "evt_ConsoleBuffer"
+name = "evt_Console"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:20:37+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
@@ -75403,13 +75443,24 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:48+00:00"
 
 ["GOLDDETL.0x0071db14"]
-type = "unsigned int"
+type = "int"
 name = "main_MessageFilterMask"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/message_filter.c"
+status = "EXACT"
 
+["GOLDDETL.0x0071db14".verification]
+status = "EXACT"
+input_hash = "e3806a64f2a5ad90940bbfb0ee1914ee65b33b9e727ab85452569e4978f6b824"
+definition_hash = "5c771aa9dc030b849ab1ab8806d92a9423fa709877beee7516f62b01f6360657"
+built_va = "0x71db14"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x0071d948"]
 type = "char[64]"
 name = "main_CmdLineScenario"
@@ -78838,11 +78889,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0100e7a0"]
 type = "Anim_100e7a0[48]"
-name = "d2_AnimationSlots"
+name = "shp_Animation"
 size = 960
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:16:43+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x0100e7a0".verification]
@@ -79080,11 +79131,11 @@ storage_kind = "object"
 
 ["GOLDDETL.0x00fb62e0"]
 type = "Anim_100e7a0[48]"
-name = "d2_AnimationSlots"
+name = "shp_Animation"
 size = 960
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T01:21:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:16:03+00:00"
 
 ["GOLDDETL.0x00fe7470"]
 type = "float[3]"
@@ -79983,13 +80034,13 @@ built_va = "0x5b3e08"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005ebc28"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_ScrollAdvance"
 type = "const float[15]"
-name = "d3_TextureScrollSpeeds"
 size = 60
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:32+00:00"
 storage_kind = "object"
 
 ["GOLD.0x005ebc28".verification]
@@ -80000,6 +80051,7 @@ definition_hash = "689ccbaf013baa3154a747f1ed507a4699b85ad21c93760df98a2f9d4ee0a
 built_va = "0x5b3d0c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
+
 ["GOLD.0x005ece38"]
 type = "float"
 name = "flt_0_00125"
@@ -82679,13 +82731,13 @@ input_hash = "3b364209537b025955130e5cf2a2f13bd2176f428b98b82c73d36d3709e54895"
 definition_hash = "54e72ef142bcd47136f62397a926b2b1ad336c7aeefb2d0cfa26fe7fa9249506"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005fd0b0"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_MaxMipMapLevels"
 type = "int"
-name = "d3_DefaultMipLevels"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:44+00:00"
 storage_kind = "object"
 
 ["GOLD.0x005fd0b0".verification]
@@ -82696,6 +82748,7 @@ definition_hash = "fd5a732e5a06a753c07fe8f5cada67f75bae2b0f7cfd2727099e47a44b52a
 built_va = "0x620704"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
+
 ["GOLD.0x005fd11c"]
 type = "char[5]"
 name = "str_dot_BMP_upper"
@@ -90486,11 +90539,11 @@ definition_hash = "0970443df6e62b9d5a16bebd21935a3a2557e8f8f703548ba532bae596bdc
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0062aae8"]
 type = "Entry[15]"
-name = "lc_BauplatzPrefixes"
+name = "lc_Bauklasse"
 size = 1200
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:29:02+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -92279,21 +92332,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00633190"]
 type = "int"
-name = "sb_MaxSampleMemory"
+name = "sb_Mem"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T02:46:14+00:00"
+status = "EXACT"
 
 ["GOLD.0x00633190".verification]
-status = "DISPLACED"
 writer = "verify"
-input_hash = "c9ce3cf55a0cc90bee4e62dd6003980904aaeeabd4ebef15cdbafec937611e9a"
+status = "EXACT"
+input_hash = "ab51e68a3719064e704e5194c5aa465c5dc6faaf47efa33d99f1973c55995261"
 definition_hash = "688b2adb4af4b8c1ce88f81b8d8f04388bcf011a89d1ffa0e2d3385a99623ba7"
-built_va = "0x769aa8"
+built_va = "0x633190"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-29T02:46:14+00:00"
 ["GOLD.0x006332b0"]
 type = "int"
 name = "sb_VoicesFadingOut"
@@ -92433,21 +92486,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006333e8"]
 type = "volatile char"
-name = "tb_SlowMotionEnabled"
+name = "tb_SlowDown"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T05:50:30+00:00"
+status = "EXACT"
 
 ["GOLD.0x006333e8".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "378f2bd1613d8fb2ed2b8544af9d4f3c118d78e07390903f6aa8b1a8ea203c56"
+input_hash = "1546557d1c9f70b8a9d1f1b86ee3d7dee297ff897f5c7efd9ca30942cdcf78bf"
 definition_hash = "21d41c23140d1ba03cac7da2e6c9255c423656e262dc2715f1c2ec395a6a7dfe"
-built_va = "0x1cf0804"
+built_va = "0x6333e8"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-29T05:50:30+00:00"
 ["GOLD.0x006333ec"]
 type = "volatile int"
 name = "tb_SlowMotionSubTicks"
@@ -92674,11 +92727,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00633db4"]
 type = "char[4]"
-name = "d3_QuadtreeLinkPool"
+name = "d3q_marker_root"
 size = 4
 section = ".bss"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:15+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
@@ -96882,73 +96935,85 @@ built_va = "0x61f7c0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0074db40"]
-type = "HE_ACTION *[256]"
+type = "unsigned char *[256]"
 name = "he_ActiveActions"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
 ["GOLD.0x0074db40".verification]
-status = "DISPLACED"
+status = "EXACT"
+input_hash = "f1a6e4ebc33378d23f2cd689e42fc3acf839ffe56976f15da6b817409efbe38b"
+definition_hash = "442380abf342bbf47086e4fb4829e51ec3028f0ff646dc56c801126934095e31"
+built_va = "0x74db40"
+placement_method = "backing-offset"
 writer = "verify"
-input_hash = "2545937f24da78d514d7368a92f87f27705cd2cdb3a750d6b190049db0931f50"
-definition_hash = "7bd2426c410ecceb4cb6b201fb1a7039120aa0edd9a088de585208eb668e03ff"
-built_va = "0x7482b0"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x0074e1e0"]
-type = "Deal[256]"
+type = "EVENT_DEAL[256]"
 name = "he_EventDeals"
 size = 41984
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
 ["GOLD.0x0074e1e0".verification]
-status = "DISPLACED"
+status = "EXACT"
+input_hash = "d3c686b4094fb9bfb1b31d4aecb0d138e13c2d08e157b8584c99bc96e71adc3d"
+definition_hash = "fdbeb35bf9dc6e3b3ef02b775c3943620dcf0c9e8a3d3d8588424bdfab07689c"
+built_va = "0x74e1e0"
+placement_method = "backing-offset"
 writer = "verify"
-input_hash = "8555fc398a4765a1050b16d11aa342a33cbebcffc5d9c7984f95bb5fe9d333e6"
-definition_hash = "583999298f7f186cca012f0082ed5e54884cc516d69c21f4b717bd70a9f7cc15"
-built_va = "0x7483d8"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x007585e4"]
 type = "int"
 name = "he_ActiveActionCount"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
 ["GOLD.0x007585e4".verification]
-status = "DISPLACED"
+status = "EXACT"
+input_hash = "b47867c77f76ffa1d6a7d6a61667d5806088fcacaef6a3d4bff2a259fea19445"
+definition_hash = "f19d0e9ef468ab386db8a62319f5d4d8fc3f942ef04363e26cff9b931f8d0931"
+built_va = "0x7585e4"
+placement_method = "backing-offset"
 writer = "verify"
-input_hash = "2c40a0788a8eea85fd58d344a6aa5f1e3fc037d64a0726cde1c2566828d747ba"
-definition_hash = "00e979a43cee95929c7f6cf169d6dcc607661a0a7599d6259233a2213ad342ba"
-built_va = "0x7482ac"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x007588a0"]
-type = "Rec7dc6e0[64]"
+type = "unsigned char[1024]"
 name = "he_EntityMarkerSlots"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
 ["GOLD.0x007588a0".verification]
-status = "DISPLACED"
+status = "EXACT"
+input_hash = "eaee4e489cbd5460bb0c81610121b7c964f52f1a14f32f36366ce65ae49f12dd"
+definition_hash = "abedc522e9cb9f6d840732a92b745e9f9cf2a59933c28dadbfce7ecd4576986d"
+built_va = "0x7588a0"
+placement_method = "backing-offset"
 writer = "verify"
-input_hash = "9468ef3c9e3953984e5bfbd934517a9f1ddab3c0ad113bc117500c03b0012735"
-definition_hash = "5e4a368a84ca1858320e7e4c3286c4ed6716ac8f3b2b074beae88d9a855ff631"
-built_va = "0x7482c8"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x0075dec0"]
 type = "char[64]"
 name = "d2_SelectedPlayerName"
@@ -97788,11 +97853,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0092ca80"]
 type = "char *[16]"
-name = "cut_CutsceneSpectators"
+name = "cut_CreatedPlayer"
 size = 64
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_at = "2026-12-29T05:31:33+00:00"
 status = "VERIFIED"
 
 ["GOLD.0x0092ca80".verification]
@@ -98583,22 +98648,22 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00f8a120"]
 type = "unsigned char[1024]"
-name = "shp_ActivePalette"
+name = "shp_Palette"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_at = "2026-12-29T06:16:43+00:00"
 storage_kind = "object"
-status = "DISPLACED"
+status = "EXACT"
 
 ["GOLD.0x00f8a120".verification]
-status = "DISPLACED"
 writer = "verify"
-input_hash = "af656b48185f9c230fa9d585bfb04edb29073a0b0766077f13b7def98358b828"
+status = "EXACT"
+input_hash = "c9ece12fcfe6b46565163773d29a54767aa354ef14c5991de0b00bab30824067"
 definition_hash = "b3fa373155eec5612070e80b306b73f56e3d7e9d4d23a1101d54b3e1bfa41545"
-built_va = "0x769acc"
+built_va = "0xf8a120"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-29T06:16:43+00:00"
 ["GOLD.0x00f8a654"]
 type = "int"
 name = "d2_HoverStartTime"
@@ -99044,14 +99109,14 @@ built_va = "0x61f948"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00fb90a0"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollY"
 type = "float[32]"
-name = "d3_TextureScrollUOffsets"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLD.0x00fb90a0".verification]
 status = "VERIFIED"
@@ -99059,15 +99124,16 @@ writer = "verify"
 input_hash = "dd3bee288ea878f8998cdbcda858e4beefc716030a06d8f25744cd178636939b"
 definition_hash = "eb2569b39bd551fdd8eb94a6b021e728727a4139a2485ba658436e5d49d89a24"
 measured_at = "2026-12-17T23:57:08+00:00"
+
 ["GOLD.0x00fb9120"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollX"
 type = "float[32]"
-name = "d3_TextureScrollVOffsets"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLD.0x00fb9120".verification]
 status = "VERIFIED"
@@ -99075,6 +99141,7 @@ writer = "verify"
 input_hash = "9cb2c1c8f6f8041f69d981f472c93c5de7235f99b93dde4b3650ced3374e80ad"
 definition_hash = "0a4f3e9831a38215a2becc66cf4ae4c4e6d663b888ddf0ab46b3803bbef8bc91"
 measured_at = "2026-12-17T23:57:08+00:00"
+
 ["GOLD.0x00fb91ac"]
 type = "unsigned int"
 name = "d3_TextureScrollLastTick"
@@ -99129,21 +99196,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00fb9280"]
 type = "char[796]"
-name = "d3_SceneRenderListTailSentinel"
+name = "d3ps_Tail"
 size = 796
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_at = "2026-12-29T05:31:37+00:00"
 status = "DISPLACED"
 
 ["GOLD.0x00fb9280".verification]
 status = "DISPLACED"
 writer = "verify"
-input_hash = "cd0125a65d03c51c6e78af9212cab05b61e4d991cb2abf0d92b26a3e2c2177fd"
 definition_hash = "81d711fecce9115c1c21331b60d224a41832565d5df24ffa3e54ea7e069e7536"
-built_va = "0x6212e8"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+input_hash = "b81930b25cb07b7b55a743932810cdea22c4f7b076b8b5cc0659e7db04f18dfd"
+built_va = "0xfb92a0"
+placement_method = "aggregate-member-offset"
+measured_at = "2026-12-29T05:31:37+00:00"
 ["GOLD.0x00fb9940"]
 type = "float[1024]"
 name = "d3l_ACosTable"
@@ -99825,7 +99892,7 @@ section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:43+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLD.0x014607a8".verification]
 status = "DISPLACED"
@@ -99922,9 +99989,9 @@ name = "nt_SendBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460ae8".verification]
 status = "DISPLACED"
@@ -99940,9 +100007,9 @@ name = "nt_RecvOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460aec".verification]
 status = "DISPLACED"
@@ -99958,9 +100025,9 @@ name = "nt_SendOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLD.0x01460aee".verification]
 status = "DISPLACED"
@@ -100002,11 +100069,11 @@ definition_hash = "1effd14129f5451933c96278fb57b43fbc4ba03710f1a65522bf114f46573
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01461400"]
 type = "struct ALLOC_GROUP_NODE"
-name = "m_AllocRoot"
+name = "m_groups"
 size = 40
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:02+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 
@@ -100431,21 +100498,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01468620"]
 type = "EMITTER_CONFIG"
-name = "evt_DefaultEmitterConfig"
+name = "emitter"
 size = 164
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T05:46:02+00:00"
+status = "EXACT"
 
 ["GOLD.0x01468620".verification]
-status = "DISPLACED"
 writer = "verify"
-input_hash = "b4093b1d3ffe90b1cbbcc1520c4819da90d53054bed36a796f147f0a9b0db6ae"
+status = "EXACT"
+input_hash = "324d38bc5997de8086fc53f469390c5e56280fd9d4e28430332a5b143f6b4b00"
 definition_hash = "df1e7ab8422b2caee66132361e296ff6cda48bfa40074d9ef2236a3b0126c9a8"
-built_va = "0x1cf0e58"
+built_va = "0x1468620"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-29T05:46:02+00:00"
 ["GOLD.0x014696e0"]
 type = "struct path_421350"
 name = "ch_Path"
@@ -101662,13 +101729,13 @@ built_va = "0x662e68"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00662e70"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_ScrollAdvance"
 type = "const float[15]"
-name = "d3_TextureScrollSpeeds"
 size = 60
 section = ".rdata"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_at = "2026-12-29T06:22:42+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -101680,6 +101747,7 @@ definition_hash = "3e8299b41f64b4b9cb19823d763d5879c9ab2934336b19fb951f908063054
 built_va = "0x662e70"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
+
 ["GOLDTL.0x00664080"]
 type = "float"
 name = "flt_0_00125"
@@ -105428,13 +105496,13 @@ built_va = "0x67bd1c"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0067bd2c"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_MaxMipMapLevels"
 type = "int"
-name = "d3_DefaultMipLevels"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_at = "2026-12-29T06:22:42+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -105446,6 +105514,7 @@ definition_hash = "9b4ae7d324fc6307316d006caaa0caa799fe60dbbe93be61c6001fc14b474
 built_va = "0x67bd2c"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
+
 ["GOLDTL.0x0067bd30"]
 type = "char[5]"
 name = "str_dot_BMP_upper"
@@ -114747,11 +114816,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006a9bf8"]
 type = "Entry[15]"
-name = "lc_BauplatzPrefixes"
+name = "lc_Bauklasse"
 size = 1200
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T02:46:14+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 status = "EXACT"
@@ -117106,11 +117175,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7d70"]
 type = "int"
-name = "sb_MaxSampleMemory"
+name = "sb_Mem"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T02:46:14+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b7d70".verification]
@@ -117299,11 +117368,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7fc8"]
 type = "volatile char"
-name = "tb_SlowMotionEnabled"
+name = "tb_SlowDown"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:50:30+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b7fc8".verification]
@@ -118077,11 +118146,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b89a4"]
 type = "char[4]"
-name = "d3_QuadtreeLinkPool"
+name = "d3q_marker_root"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-28T08:00:24+00:00"
+updated_at = "2026-12-29T05:36:54+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
@@ -122847,22 +122916,24 @@ built_va = "0x778b00"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00778b20"]
-type = "char *[]"
-name = "d2_SmapDebugObjects"
-size = 4
+type = "char *[128]"
+name = "misc_dummies"
+size = 512
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:01:51+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/debug.c"
 status = "EXACT"
 
 ["GOLDTL.0x00778b20".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "9dc3323604be67fc9d0bde5365b54bc8c76880853c3e580b2304d1e0f5f893eb"
-definition_hash = "d9f876055afa943c75164bb57f4b291d5c129120a98a846994aba16e512e791a"
+input_hash = "a5c85a649fa8ec12f6927ed1650f5ec0d51e2c6f239a54a0529fe86dcef540ac"
+definition_hash = "d39453ed4b1260ea195e7866963861ec7912aa4f952224b5894ae0ab56a4bd56"
 built_va = "0x778b20"
 placement_method = "link-symbol"
-measured_at = "2026-12-27T09:46:26+00:00"
+writer = "verify"
+measured_at = "2026-12-29T05:58:56+00:00"
 ["GOLDTL.0x00778d20"]
 type = "int"
 name = "d2_CityMapHeight"
@@ -123142,56 +123213,65 @@ built_va = "0x77e8c0"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x007d1980"]
-type = "HE_ACTION *[256]"
+type = "unsigned char *[256]"
 name = "he_ActiveActions"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
 status = "EXACT"
 
 ["GOLDTL.0x007d1980".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "f88ca9df772d043aa06c3037eb379cc637c11c891c5a1f77f94e780f1d5282d6"
-definition_hash = "5389f8bc6eed0a137b0bc0d7523f76cfaa84a8e1413102092e176689489f66c2"
+input_hash = "963d0046fca60f58221fd1c194913bbe68098296dfbdabd74e3bfbadf99c88ce"
+definition_hash = "cc6c8acaf64232594384aa9287a4e1e4a87b07f444d260e3cdaf81708fe620b9"
 built_va = "0x7d1980"
-placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x007dc424"]
 type = "int"
 name = "he_ActiveActionCount"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
 status = "EXACT"
 
 ["GOLDTL.0x007dc424".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "e38dd46fab961d0560cef3c0ee1fbe2011c623b73ed8e55770b3cb6b3f0105b6"
-definition_hash = "a5e8ec612303cfe014a40ed543f250ff04b293573a0c865fc63c9ea6116bb178"
+input_hash = "4520131e37639b9a14aacc0c23a7790be27d8083394cd873adda634827bf73a8"
+definition_hash = "edf97b4592f81a96c6faf8395b7803f657a21d0b642d33e0f2c069d182f6d396"
 built_va = "0x7dc424"
-placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x007dc6e0"]
-type = "Rec7dc6e0[64]"
+type = "unsigned char[1024]"
 name = "he_EntityMarkerSlots"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
 status = "EXACT"
 
 ["GOLDTL.0x007dc6e0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "25796ecc04457f55c511de981323d7b0e0a3f3c7a3610ee16274a01c6d8e1b7d"
-definition_hash = "a07cda7df354ef8fbbe8c63491282de76ae2ebcfe30598d45d8797a39b655503"
+input_hash = "dd9b6c4a7a2273c44844af91a3403d6a30ebd7d5af30bb3c8c0562dbe2e4eef3"
+definition_hash = "b5c7ebcbb3bfe73f60810c1b4918a5740ef9938177571b6ddb93c3f247ca6f56"
 built_va = "0x7dc6e0"
-placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x007e1d00"]
 type = "char[64]"
 name = "d2_SelectedPlayerName"
@@ -123982,11 +124062,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x009b0dc0"]
 type = "char *[16]"
-name = "cut_CutsceneSpectators"
+name = "cut_CreatedPlayer"
 size = 64
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:33+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x009b0dc0".verification]
@@ -124888,11 +124968,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0100eb80"]
 type = "unsigned char[1024]"
-name = "shp_ActivePalette"
+name = "shp_Palette"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:16:43+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -125503,14 +125583,14 @@ built_va = "0x10404a0"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x010404c0"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollY"
 type = "float[32]"
-name = "d3_TextureScrollUOffsets"
 size = 128
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:22:42+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 status = "EXACT"
 
 ["GOLDTL.0x010404c0".verification]
@@ -125521,15 +125601,16 @@ definition_hash = "655e910fa44bc782aea02cdb70a099c4166774b659b82d317d7a967f5540f
 built_va = "0x10404c0"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
+
 ["GOLDTL.0x01040540"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollX"
 type = "float[32]"
-name = "d3_TextureScrollVOffsets"
 size = 128
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:22:42+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 status = "EXACT"
 
 ["GOLDTL.0x01040540".verification]
@@ -125540,6 +125621,7 @@ definition_hash = "a53607ed3c837c269e8fd787b3b428261f5d76994ec676dc2cc5eb2937755
 built_va = "0x1040540"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
+
 ["GOLDTL.0x010405c8"]
 type = "unsigned int"
 name = "d3_TextureScrollLastTick"
@@ -125646,11 +125728,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01040640"]
 type = "char[796]"
-name = "d3_SceneRenderListTailSentinel"
+name = "d3ps_Tail"
 size = 796
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:33+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x01040640".verification]
@@ -126807,11 +126889,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014c93a0"]
 type = "int[2048]"
-name = "evt_NormalizeDebugOffsets"
+name = "DebugInfo"
 size = 8192
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 status = "EXACT"
@@ -126849,19 +126931,19 @@ name = "evt_GlobalVariableCapacity"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 status = "EXACT"
 
 ["GOLDTL.0x014cb8e8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "847bf78a372c6fa12580c355d69af03f273f3197fbced44e90c383b3d79de6f7"
-definition_hash = "d332287f62a278c2bd3ffc9f7a94c42b834ad7a9ea9139b8289a03c1fae2245b"
+input_hash = "c77976393bb31cf7a2cef1385810e12e8fc0e7a7b1bb8689f18ce2ea359228a7"
+definition_hash = "0ccd04207499737e24b396440c6034eed908884bf695c114d382965ae07903e3"
 built_va = "0x14cb8e8"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-29T05:31:31+00:00"
 ["GOLDTL.0x014cb8ec"]
 type = "int"
 name = "evt_NativeMathResultBits"
@@ -126957,57 +127039,57 @@ name = "nt_SendBuffer"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbca8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "5e7c0b0aa7d43a162f342e5cbce32822c6e54c4e47c800d9954c8f3962be8e18"
-definition_hash = "cb427136a54eed25a8092c31cc408a167f62580fae0485a4dcf5542039858aaf"
+input_hash = "dd559a6ea6e52caaf54db48b3f5415b5a5bf60b5ea76b231d44370f133c9d83e"
+definition_hash = "bdeafeb2e8185670ad4105e52f4436b174bf4ebec41c716509d9cdb5162b0c87"
 built_va = "0x14cbca8"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x014cbcac"]
 type = "unsigned short"
 name = "nt_RecvOffset"
 size = 2
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbcac".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "f6263c027c3be242ff55737ebdd1ec6ad77aea738b2184d7a46b3b5c04ddaf37"
-definition_hash = "1a6973b14344491040e4ae465b79b5840d362ecc3e3130486c105b5ec7e17edd"
+input_hash = "91bf55559f00d2af9f0541ba1b3ce5723a7a0adde95bed6a462d34ff63062b6f"
+definition_hash = "aeee119e777a227f862a465d1642bc198ff380a52d74febd4b46d3a67cf27230"
 built_va = "0x14cbcac"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x014cbcae"]
 type = "unsigned short"
 name = "nt_SendOffset"
 size = 2
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:45:31+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 status = "EXACT"
 
 ["GOLDTL.0x014cbcae".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "1a884ce2a425c98de5449dfb142c6be9e81055b0c3dd6bf639dab6bc9f3e6f96"
-definition_hash = "72b5a14aab2419c6c01d3e97e45ce3a9e64c3d44e4cb357d5ca4c3e09198db56"
+input_hash = "ac7a05017c5d66a0e8ff83aa241aa0bf96ffa6f78fd941d94f203563ed84c92c"
+definition_hash = "45009c531db6f598178b9e7c9d3068be65066d6d5a8c8fa35a69c0f05f470439"
 built_va = "0x14cbcae"
 placement_method = "backing-offset"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-28T20:45:31+00:00"
 ["GOLDTL.0x014cc5b8"]
 type = "unsigned short"
 name = "main_MovieWindowClassAtom"
@@ -127044,11 +127126,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cc5c0"]
 type = "struct ALLOC_GROUP_NODE"
-name = "m_AllocRoot"
+name = "m_groups"
 size = 40
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 status = "EXACT"
@@ -127651,11 +127733,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cfb60"]
 type = "EMITTER_CONFIG"
-name = "evt_DefaultEmitterConfig"
+name = "emitter"
 size = 164
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cfb60".verification]
@@ -128291,13 +128373,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00615d70"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_ScrollAdvance"
 type = "const float[15]"
-name = "d3_TextureScrollSpeeds"
 size = 60
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:32+00:00"
 storage_kind = "object"
 
 ["GOLDDETL.0x00616f80"]
@@ -130146,13 +130228,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x006265e4"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_MaxMipMapLevels"
 type = "int"
-name = "d3_DefaultMipLevels"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:44+00:00"
 storage_kind = "object"
 
 ["GOLDDETL.0x006265e8"]
@@ -134535,11 +134617,11 @@ storage_kind = "object"
 
 ["GOLDDETL.0x00653da0"]
 type = "Entry[15]"
-name = "lc_BauplatzPrefixes"
+name = "lc_Bauklasse"
 size = 1200
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:29:02+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -135557,11 +135639,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00661090"]
 type = "int"
-name = "sb_MaxSampleMemory"
+name = "sb_Mem"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:38:24+00:00"
 
 ["GOLDDETL.0x006610a8"]
 type = "char[256]"
@@ -135643,11 +135725,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x006612e8"]
 type = "volatile char"
-name = "tb_SlowMotionEnabled"
+name = "tb_SlowDown"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:47+00:00"
 
 ["GOLDDETL.0x006612ec"]
 type = "volatile int"
@@ -135961,11 +136043,11 @@ moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00661cc4"]
 type = "char[4]"
-name = "d3_QuadtreeLinkPool"
+name = "d3q_marker_root"
 size = 4
 section = ".bss"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:15+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
@@ -138307,37 +138389,85 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDDETL.0x00779d00"]
-type = "HE_ACTION *[256]"
+type = "unsigned char *[256]"
 name = "he_ActiveActions"
 size = 1024
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDETL.0x00779d00".verification]
+status = "EXACT"
+input_hash = "6b5b481b0585211421afb11be5021f69e81f039b8bc86ba7f09e41b5d05322ea"
+definition_hash = "bdcbf1f0c6cd25ce07cc8374663a0d05124ef0d1d10259dc728bdf92fd979bbc"
+built_va = "0x779d00"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x0077a3a0"]
-type = "Deal[256]"
+type = "EVENT_DEAL[256]"
 name = "he_EventDeals"
 size = 41984
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:24+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDETL.0x0077a3a0".verification]
+status = "EXACT"
+input_hash = "b94f210dfd9528b24e766d2ca2259e6cd225bec73cf1516fc3298f8c91c74be5"
+definition_hash = "6615ba7126b24f94b448b6087ff651129642cc3f320fbcfa06287edea8aedc37"
+built_va = "0x77a3a0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x007847a4"]
 type = "int"
 name = "he_ActiveActionCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDETL.0x007847a4".verification]
+status = "EXACT"
+input_hash = "945ee4b594f1221509fe43e686d6c8976e3de0376b673758515684abd953fcf2"
+definition_hash = "105000a9ea8176165f7bd196e1907981bd67b08e8a402609eceb492ef2eb8d72"
+built_va = "0x7847a4"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x00784a60"]
-type = "Rec7dc6e0[64]"
+type = "unsigned char[1024]"
 name = "he_EntityMarkerSlots"
 size = 1024
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDETL.0x00784a60".verification]
+status = "EXACT"
+input_hash = "19904fba11fda180e843d3dcf7f437d1ff5df415fc313b239402cdadcc0b29d2"
+definition_hash = "ef5cb4fefe803557769091d2c99b69b5c9e098299e5f53b50eb0fd50ab35a93f"
+built_va = "0x784a60"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x0078a080"]
 type = "char[64]"
 name = "d2_SelectedPlayerName"
@@ -138760,7 +138890,7 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00958c40"]
 type = "char *[16]"
-name = "cut_CutsceneSpectators"
+name = "cut_CreatedPlayer"
 size = 64
 section = ".data"
 updated_by = "data"
@@ -139491,24 +139621,24 @@ storage_kind = "object"
 file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDETL.0x00fe5900"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollY"
 type = "float[32]"
-name = "d3_TextureScrollUOffsets"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDETL.0x00fe5980"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollX"
 type = "float[32]"
-name = "d3_TextureScrollVOffsets"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDETL.0x00fe5a08"]
 type = "unsigned int"
@@ -139562,7 +139692,7 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00fe5a80"]
 type = "char[796]"
-name = "d3_SceneRenderListTailSentinel"
+name = "d3ps_Tail"
 size = 796
 section = ".data"
 updated_by = "data"
@@ -140104,7 +140234,7 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x0146e320"]
 type = "int[2048]"
-name = "evt_NormalizeDebugOffsets"
+name = "DebugInfo"
 size = 8192
 section = ".bss"
 updated_by = "data"
@@ -140130,7 +140260,7 @@ section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:50+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLDDETL.0x0147086c"]
 type = "int"
@@ -140182,9 +140312,9 @@ name = "nt_SendBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x01470bac"]
 type = "unsigned short"
@@ -140192,9 +140322,9 @@ name = "nt_RecvOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x01470bae"]
 type = "unsigned short"
@@ -140202,9 +140332,9 @@ name = "nt_SendOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-28T20:45:22+00:00"
 storage_kind = "alias"
-backing = "nt_Connection"
+backing = "nt_Conn"
 
 ["GOLDDETL.0x014714b8"]
 type = "unsigned short"
@@ -140224,11 +140354,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x014714c0"]
 type = "struct ALLOC_GROUP_NODE"
-name = "m_AllocRoot"
+name = "m_groups"
 size = 40
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:02+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 
@@ -140519,11 +140649,11 @@ backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x01474a60"]
 type = "EMITTER_CONFIG"
-name = "evt_DefaultEmitterConfig"
+name = "emitter"
 size = 164
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-29T05:43:42+00:00"
 
 ["GOLDDETL.0x01475b20"]
 type = "struct path_421350"
@@ -141782,26 +141912,26 @@ placement_method = "identical-image"
 measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x11760c80"]
 type = "struct ALLOC_GROUP_NODE"
-name = "m_AllocRoot"
+name = "m_groups"
 size = 40
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:25+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "object"
-link_symbol = "_g_alloc_root_name"
+link_symbol = "_m_groups"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11760c80 (_m_AllocRoot in src/bss_layout/bss_late.c)."
 status = "EXACT"
 
 ["SERVERDE.0x11760c80".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "f2a5af3a855ca9bf8bbbbefb05da16a78dc762b10c6431622c73f8bf9090d4f5"
-definition_hash = "be37bdea98fdacd0e25cb931bc25d16fb8644e7d68e14c7a56d76228076c1a22"
+status = "EXACT"
+input_hash = "4ccba62abd38002831102505eec7c7b9f403452c53183d9e96944b608b6a205a"
+definition_hash = "dd921c8fdfd82ebf4351439f55fcfc4493bfbcb02ade6bfa78f9b26d1d94abe1"
 built_va = "0x11760c80"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:42+00:00"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T05:46:02+00:00"
 ["SERVERDE.0x11760cc0"]
 type = "char[8192]"
 name = "err_Buffer"
@@ -142010,26 +142140,26 @@ placement_method = "link-symbol"
 measured_at = "2026-12-15T07:08:44+00:00"
 ["SERVERDE.0x1002a188"]
 storage_kind = "object"
-link_symbol = "_ahm_CombatActionRecords"
+link_symbol = "_cmb_WeaponDesc"
 type = "unsigned char[920]"
-name = "ahm_CombatActionRecords"
+name = "cmb_WeaponDesc"
 size = 920
 section = ".data"
 file = "src/Develop/DieGildeAddOn/command/command.c"
 kind = "GLOBAL"
-note = "Storage in command.c.obj .data, _ahm_CombatActionRecords, 928 bytes. Three German relocations, first at 0x1000b937."
+note = "Storage in command.c.obj .data, 920 bytes. Three German relocations, first at 0x1000b937."
 updated_by = "verify"
-updated_at = "2026-12-26T06:15:42+00:00"
+updated_at = "2026-12-29T06:10:47+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002a188".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "a5c4129f701a33a012a4dc7a602ee97acedf1aac745e353ae793be3b6284fc65"
-definition_hash = "140da3ce9ab28abff7aaa22b19ff0bee64ab8e01082c2c4f1fb4abd280c0642a"
+input_hash = "9112bd0b43724306a60c42f4bf928eaf71c5bf50208b4017a642e58f9990f4b4"
+definition_hash = "fae034edd7ba9bff28345ec49e0d877f42d3c1783e261e62cb5c17e7afbbdd3d"
 built_va = "0x1002a188"
 placement_method = "link-symbol"
-measured_at = "2026-12-26T06:15:42+00:00"
+measured_at = "2026-12-29T06:10:47+00:00"
 ["SERVERDE.0x1002a6d8"]
 storage_kind = "object"
 link_symbol = "_cm_CommandChainHandlerTable"
@@ -157199,8 +157329,8 @@ note = "Native txt_FindTextBank GOLDDETL 0x4275d9 mov esi,0x1442080; stride 0x74
 ["GOLDTL.0x01052c60"]
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-name = "tb_TimerCallbacks"
+updated_at = "2026-12-29T05:50:30+00:00"
+name = "tb_Function"
 note = "Inferred callback-table label from the native timer dispatcher at 0x42dcd0 and the address-anchored declaration in client_timer.h. No change to this row's extent or storage owner."
 size = 384
 status = "EXACT"
@@ -173834,13 +173964,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x005ebc28"]
-name = "d3_TextureScrollSpeeds"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_ScrollAdvance"
 type = "const float[15]"
 size = 60
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:32+00:00"
 storage_kind = "object"
 
 ["GOLDDE.0x005ece18"]
@@ -176686,12 +176816,12 @@ storage_kind = "literal"
 link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLDDE.0x005f8330"]
-name = "evt_ScriptPath"
+name = "evt_Path"
 type = "char[256]"
 size = 256
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:30:05+00:00"
 file = "src/Develop/Units/script/script.c"
 storage_kind = "object"
 
@@ -177338,13 +177468,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x005fd0b0"]
-name = "d3_DefaultMipLevels"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_MaxMipMapLevels"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:44+00:00"
 storage_kind = "object"
 
 ["GOLDDE.0x005fd11c"]
@@ -179200,7 +179330,9 @@ type = "char[]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-29T06:09:37+00:00"
+link_symbol = "_cmb_WeaponDesc"
+size = 920
 
 ["GOLDDE.0x0060cb58"]
 name = "cut_CombatDamageScale"
@@ -184071,12 +184203,12 @@ storage_kind = "object"
 file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x0062aae8"]
-name = "lc_BauplatzPrefixes"
+name = "lc_Bauklasse"
 type = "Entry[15]"
 size = 1200
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:29:02+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -184091,14 +184223,14 @@ file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDDE.0x0062afa0"]
-name = "gm_BuildingHoursTable"
+name = "lc_OeffnungsZeiten"
 type = "BuildingHours[19]"
 size = 152
 section = ".data"
 kind = "DATA"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:34:22+00:00"
 
 ["GOLDDE.0x0062b228"]
 name = "str_ob_PERSONALBUCH"
@@ -185802,12 +185934,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00633190"]
-name = "sb_MaxSampleMemory"
+name = "sb_Mem"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:38:24+00:00"
 
 ["GOLDDE.0x00633194"]
 name = "MemUsed"
@@ -185910,12 +186042,12 @@ storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332c4"]
-name = "evt_ConsoleBuffer"
+name = "evt_Console"
 type = "void *"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T16:20:37+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
@@ -186131,12 +186263,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006333e8"]
-name = "tb_SlowMotionEnabled"
+name = "tb_SlowDown"
 type = "volatile char"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:47+00:00"
 
 ["GOLDDE.0x006333ec"]
 name = "tb_SlowMotionSubTicks"
@@ -186441,13 +186573,13 @@ file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00633db4"]
-name = "d3_QuadtreeLinkPool"
+name = "d3q_marker_root"
 type = "char[4]"
 size = 4
 section = ".bss"
 storage_kind = "object"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:15+00:00"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
@@ -189296,12 +189428,23 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006f263c"]
 name = "main_MessageFilterMask"
-type = "unsigned int"
+type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/message_filter.c"
+status = "DISPLACED"
 
+["GOLDDE.0x006f263c".verification]
+status = "DISPLACED"
+input_hash = "1fd5c4f79a5aefa2418fad8da9aa0eb4f577c812fdc47ca27444e72e1fcf1528"
+definition_hash = "0223bb59f8e9df3ee2ffd5dd65c9b0f5d1ce814827d83a50efcf4284873512c2"
+built_va = "0x6f262c"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x006f2640"]
 name = "d2_TutorialSampleBanks"
 type = "int[6]"
@@ -189970,22 +190113,46 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006fab40"]
-name = "he_ActionSlots"
-type = "unit_77e980[1024]"
-size = 339968
+name = "he_State"
+type = "HE_STATE"
+size = 385376
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
+note = "Offset zero is he_ActionSlots (HE_ACTION[1024], 0x53000 bytes)."
+status = "EXACT"
 
+["GOLDDE.0x006fab40".verification]
+status = "EXACT"
+input_hash = "e0583039169731608297114b1d18ee3961bdd523e6e9eb1a26d9a2b778c23eea"
+definition_hash = "1017491375cb51950793dbef0de25660e3b39276cb19a143a70171a748355c8c"
+built_va = "0x6fab40"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x0074db40"]
 name = "he_ActiveActions"
-type = "HE_ACTION *[256]"
+type = "unsigned char *[256]"
 size = 1024
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDE.0x0074db40".verification]
+status = "EXACT"
+input_hash = "d4ca3cae779440f5ddc38b5190c2f281cbc262c1ac7b9e8d431e6a45ac6f31b7"
+definition_hash = "a87cb2cff804ceecb9b757066fa84da5fc8808fbdb1f6821936669464f411b92"
+built_va = "0x74db40"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x0074df40"]
 name = "he_EventCreateHandlers"
 type = "char[]"
@@ -189996,20 +190163,44 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0074e1e0"]
 name = "he_EventDeals"
-type = "Deal[256]"
+type = "EVENT_DEAL[256]"
 size = 41984
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDE.0x0074e1e0".verification]
+status = "EXACT"
+input_hash = "efb120b419010989e53800b3a5956b0fb2cff0986e84ca2e1212577e668d13ce"
+definition_hash = "b8feddfd863307ab7478b3a4c4e515c1d3ebc529cb7125bf5ad72335bf8d44c6"
+built_va = "0x74e1e0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x007585e4"]
 name = "he_ActiveActionCount"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDE.0x007585e4".verification]
+status = "EXACT"
+input_hash = "077d74c335f967923e6e4a626e3a6e97bf22d56fe6edbaec335fc5ab81270560"
+definition_hash = "706d9e5c77b0bbd5dc9c0a95fadc9de5a0fe67fdf7dc09c5f207dbb4212d8ad3"
+built_va = "0x7585e4"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x00758600"]
 name = "he_EventDispatchHandlers"
 type = "char[]"
@@ -190020,21 +190211,44 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x007588a0"]
 name = "he_EntityMarkerSlots"
-type = "Rec7dc6e0[64]"
+type = "unsigned char[1024]"
 size = 1024
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "he_State"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDE.0x007588a0".verification]
+status = "EXACT"
+input_hash = "c714ba92b28a152e21c8959c94eadc8c9bfd9ae75426ec9f8c4e7d42d105eeef"
+definition_hash = "c049d6275061667b48ebe17958795f522c0985c3b9f5d377d378b2b3f87d5fd7"
+built_va = "0x7588a0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x00758ca0"]
 name = "he_ApEvents"
-type = "ApEvent[256]"
+type = "HE_AP_EVENT[256]"
 size = 20480
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/messages/he.c"
+status = "EXACT"
 
+["GOLDDE.0x00758ca0".verification]
+status = "EXACT"
+input_hash = "44c44de7b83f495c89a9de8bb59916a856b7868983dcf74b8e1cfce914c18702"
+definition_hash = "92f08b4cbea77c5b97d344d4797cb2d5970e492d2edf555f64fd9c01ad372a46"
+built_va = "0x758ca0"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x0075dca0"]
 name = "d3_GroupsPath"
 type = "char[256]"
@@ -191058,7 +191272,7 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0092ca80"]
-name = "cut_CutsceneSpectators"
+name = "cut_CreatedPlayer"
 type = "char *[16]"
 size = 64
 section = ".data"
@@ -191963,13 +192177,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00f8a120"]
-name = "shp_ActivePalette"
+name = "shp_Palette"
 type = "unsigned char[1024]"
 size = 1024
 section = ".data"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:15:50+00:00"
 
 ["GOLDDE.0x00f8a630"]
 name = "shp_SuppressDraw"
@@ -192436,24 +192650,24 @@ storage_kind = "object"
 file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDE.0x00fb90a0"]
-name = "d3_TextureScrollUOffsets"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollY"
 type = "float[32]"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDE.0x00fb9120"]
-name = "d3_TextureScrollVOffsets"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollX"
 type = "float[32]"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDE.0x00fb91a0"]
 name = "d3_NextTextureId"
@@ -192547,7 +192761,7 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00fb9280"]
-name = "d3_SceneRenderListTailSentinel"
+name = "d3ps_Tail"
 type = "char[796]"
 size = 796
 section = ".data"
@@ -192986,31 +193200,31 @@ size = 96
 file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe7a80"]
-name = "tb_TimeCaps"
+name = "tb_TimerCaps"
 type = "unsigned int[2]"
 size = 8
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:31+00:00"
 
 ["GOLDDE.0x00fe7a88"]
-name = "tb_TimerDelay"
+name = "tb_Period"
 type = "unsigned int"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:38+00:00"
 
 ["GOLDDE.0x00fe7aa0"]
-name = "tb_TimerCallbacks"
+name = "tb_Function"
 type = "TIMER_CALLBACK_SLOT[32]"
 size = 384
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:42+00:00"
 
 ["GOLDDE.0x00fe7c20"]
 name = "hst_CommandlineErrorFlag"
@@ -193278,13 +193492,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0145e1e0"]
-name = "evt_GfxScriptStack"
+name = "script_stack"
 type = "char *[0x20]"
 size = 128
 section = ".bss"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:13+00:00"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x01460260"]
@@ -193309,7 +193523,7 @@ storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x014607a0"]
-name = "evt_GlobalVariables"
+name = "evt_GlobalSymbols"
 type = "struct EVT_VARIABLE_TABLE"
 size = 12
 section = ".bss"
@@ -193328,7 +193542,7 @@ kind = "GLOBAL"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:46+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLDDE.0x014607a8"]
 name = "evt_GlobalVariableCapacity"
@@ -193338,7 +193552,7 @@ section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:46+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLDDE.0x014607ac"]
 name = "evt_NativeMathResultBits"
@@ -193478,14 +193692,14 @@ updated_at = "2026-12-24T23:34:36+00:00"
 file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x01460ae0"]
-name = "nt_Connection"
+name = "nt_Conn"
 type = "NT_CONNECTION"
 size = 24
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:20+00:00"
 file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x01460ae4"]
@@ -193495,8 +193709,8 @@ size = 4
 section = ".data"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460ae8"]
 name = "nt_SendBuffer"
@@ -193505,8 +193719,8 @@ size = 4
 section = ".data"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460aec"]
 name = "nt_RecvOffset"
@@ -193515,8 +193729,8 @@ size = 2
 section = ".data"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460aee"]
 name = "nt_SendOffset"
@@ -193525,8 +193739,8 @@ size = 2
 section = ".data"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460af0"]
 name = "nt_ConnectionClosed"
@@ -193536,8 +193750,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460af4"]
 name = "nt_LocalShardIndex"
@@ -193547,18 +193761,18 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "alias"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
-backing = "nt_Connection"
+updated_at = "2026-12-28T20:45:22+00:00"
+backing = "nt_Conn"
 
 ["GOLDDE.0x01460b00"]
-name = "nt_PacketCounts"
+name = "nt_CommandTraffic"
 type = "unsigned int[106][4]"
 size = 1696
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:41+00:00"
 file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x014611a0"]
@@ -193611,12 +193825,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x01461400"]
-name = "m_AllocRoot"
+name = "m_groups"
 type = "struct ALLOC_GROUP_NODE"
 size = 40
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:02+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 
@@ -194171,12 +194385,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x01468620"]
-name = "evt_DefaultEmitterConfig"
+name = "emitter"
 type = "EMITTER_CONFIG"
 size = 164
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-29T05:43:28+00:00"
 
 ["GOLDDE.0x01468ae0"]
 name = "ch_CharacterStock"
@@ -195754,11 +195968,11 @@ updated_at = "2026-12-23T15:12:12+00:00"
 
 ["GOLD.0x00fbbd30"]
 type = "float"
-name = "d3_FloorOrigin"
+name = "rstart"
 size = 16
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T15:57:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:21+00:00"
 
 ["GOLD.0x00fc0d50"]
 type = "float"
@@ -195794,11 +196008,11 @@ updated_at = "2026-12-23T15:57:53+00:00"
 
 ["GOLDDE.0x00fbbd30"]
 type = "float"
-name = "d3_FloorOrigin"
+name = "rstart"
 size = 16
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T15:57:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:21+00:00"
 
 ["GOLDDE.0x00fc0d50"]
 type = "float"
@@ -196020,22 +196234,22 @@ backing = "d3_InitConfig"
 
 ["GOLD.0x00f8a520"]
 type = "Anim[16]"
-name = "d2_AnimationSlots"
+name = "shp_Animation"
 size = 272
 section = ".bss"
 file = "src/Develop/Units/d2.v1/shp.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:16:03+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c"
 
 ["GOLDDE.0x00f8a520"]
 type = "Anim[16]"
-name = "d2_AnimationSlots"
+name = "shp_Animation"
 size = 272
 section = ".bss"
 file = "src/Develop/Units/d2.v1/shp.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:16:03+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c"
 
 ["GOLD.0x005eb8e0"]
@@ -196227,23 +196441,23 @@ updated_at = "2026-12-28T04:16:55+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f8110"]
-name = "ch_PathTerrainWeightA"
+name = "pf_UpCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:05+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f8128"]
-name = "ch_PathTerrainWeightB"
+name = "pf_DwnCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:10+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f88c8"]
@@ -196772,10 +196986,21 @@ updated_at = "2026-12-24T22:59:56+00:00"
 
 ["GOLD.0x006331a8"]
 name = "sb_rootPath"
-type = "char[]"
-updated_by = "rename"
-updated_at = "2026-12-28T08:58:54+00:00"
+type = "char[256]"
+updated_by = "verify"
+updated_at = "2026-12-29T02:47:08+00:00"
+size = 256
+section = ".data"
+status = "EXACT"
 
+["GOLD.0x006331a8".verification]
+writer = "verify"
+status = "EXACT"
+input_hash = "43d8a16da0a829a7a233a56b2e8d11353c79e6726a24c9b15a9f7519ecef3737"
+definition_hash = "c2e05df2dcbbdf41be6ce7d832f05b7b8bdae2431351b227e2f0e56140fc0d54"
+built_va = "0x6331a8"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T02:47:08+00:00"
 ["GOLD.0x00633414"]
 name = "d3d_D3D"
 type = "void*"
@@ -197777,10 +198002,22 @@ type = "char[]"
 name = "main_MessageFilterIniPath"
 type = "char[256]"
 size = 256
-section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:52:49+00:00"
+section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "message_filter_Storage"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLD.0x006fa0e0".verification]
+status = "EXACT"
+input_hash = "011e10e1309a3d0822ad7a3b2d0e2bc21f729b1cd79b80967927d7e9ffee631f"
+definition_hash = "8b13875ba4ba5e5675fde7276407159a5a5550458722b3a4008c17dfae02ebc2"
+built_va = "0x6fa0e0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x006fa264"]
 name = "g_77e0a4"
 storage_kind = "alias"
@@ -197797,9 +198034,24 @@ size = 4
 
 ["GOLD.0x007585e0"]
 name = "he_HandlungSearchCursor"
-type = "void*"
+type = "HE_ACTION *"
 size = 4
+storage_kind = "alias"
+backing = "he_State"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+status = "EXACT"
 
+["GOLD.0x007585e0".verification]
+status = "EXACT"
+input_hash = "c258ff639a7843d897f34239e74815652be20bae47f71d8514bb0d3a6c8fcd9b"
+definition_hash = "721b74fdd0972d3cc986853bfeccaf077b91e8841af5dc8c3d996fcb7553d982"
+built_va = "0x7585e0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x00758ca4"]
 name = "g_758ca4"
 storage_kind = "alias"
@@ -199076,8 +199328,10 @@ updated_at = "2026-12-26T04:58:00+00:00"
 ["GOLD.0x00f8a52d"]
 name = "g_f8a52d"
 storage_kind = "alias"
-backing = "d2_AnimationSlots"
+backing = "shp_Animation"
 type = "unsigned char[]"
+updated_by = "data"
+updated_at = "2026-12-29T06:16:06+00:00"
 
 ["GOLD.0x00f8a650"]
 name = "d2_HoverPreviousX"
@@ -199256,31 +199510,39 @@ updated_at = "2026-12-25T10:50:50+00:00"
 
 ["GOLD.0x00fb90a4"]
 name = "g_10404c4"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLD.0x00fb90e4"]
 name = "g_1040504"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLD.0x00fb9124"]
 name = "g_1040544"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLD.0x00fb9164"]
 name = "g_1040584"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLD.0x00fb91a4"]
 name = "d3_HiColorTextureBank"
@@ -199363,7 +199625,7 @@ updated_at = "2026-12-23T22:52:58+00:00"
 ["GOLD.0x00fb9594"]
 name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "int"
 size = 4
 updated_by = "data"
@@ -199372,7 +199634,7 @@ updated_at = "2026-12-26T04:58:00+00:00"
 ["GOLD.0x00fb9598"]
 name = "d3_SceneRenderListTail"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "char *"
 size = 4
 updated_by = "data"
@@ -202154,7 +202416,7 @@ backing = "evt_Keywords"
 type = "char[]"
 
 ["GOLD.0x01460300"]
-name = "evt_StringResult"
+name = "evt_StringBuffer"
 type = "char[256]"
 storage_kind = "object"
 size = 256
@@ -202164,7 +202426,7 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:43+00:00"
 
 ["GOLD.0x01460400"]
-name = "evt_StringArguments"
+name = "evt_CommandLineStr"
 type = "char[8][96]"
 size = 768
 updated_by = "data"
@@ -202205,44 +202467,56 @@ updated_at = "2026-12-26T04:58:00+00:00"
 ["GOLD.0x01461404"]
 name = "g_alloc_root_name_4"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01461410"]
 name = "g_alloc_root_size_total"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01461414"]
 name = "g_alloc_root_count"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01461418"]
 name = "g_alloc_root_size_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x0146141c"]
 name = "g_alloc_root_count_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01461420"]
 name = "g_alloc_root_spare"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01463568"]
 name = "dd_BytesPerPixel"
@@ -202911,13 +203185,13 @@ built_va = "0x678c30"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678db8"]
-name = "ch_PathTerrainWeightA"
+name = "pf_UpCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
 updated_by = "verify"
-updated_at = "2026-12-28T04:18:22+00:00"
+updated_at = "2026-12-29T05:36:54+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
@@ -202930,13 +203204,13 @@ built_va = "0x678db8"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678dd0"]
-name = "ch_PathTerrainWeightB"
+name = "pf_DwnCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
 updated_by = "verify"
-updated_at = "2026-12-28T04:18:22+00:00"
+updated_at = "2026-12-29T05:36:54+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
@@ -204053,19 +204327,22 @@ type = "char[]"
 name = "main_MessageFilterIniPath"
 type = "char[256]"
 size = 256
-section = ".bss"
+section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "message_filter_Storage"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
 status = "EXACT"
 
 ["GOLDTL.0x0077df20".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "c2b3123d81a301e019dd22fffe1954f989fb400776813675a8eb3fc63584e679"
-definition_hash = "2ca7a817bb19eeeda78698dce4da05b99b62ae4e3e4fa13aed833330c3d702cc"
+input_hash = "7bf06e61a6ed264d7001de768fd56b7f8ab18194a449d437f1e0a4e41f9083f7"
+definition_hash = "7d6433a88c549035b43b0b2077bed0a4c9e5c8d1ca864c8972b1ff70be039cd3"
 built_va = "0x77df20"
-placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x0077e0a4"]
 name = "g_77e0a4"
 storage_kind = "alias"
@@ -204831,12 +205108,12 @@ updated_by = "data"
 updated_at = "2026-12-27T02:30:40+00:00"
 
 ["GOLDTL.0x009afe00"]
-name = "gm_ShuffledIndices"
+name = "cut_RndVal"
 type = "int[128]"
 size = 512
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:33+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x009afe00".verification]
@@ -205430,36 +205707,44 @@ type = "int[]"
 
 ["GOLDTL.0x010404c4"]
 name = "g_10404c4"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDTL.0x01040504"]
 name = "g_1040504"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDTL.0x01040544"]
 name = "g_1040544"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDTL.0x01040584"]
 name = "g_1040584"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDTL.0x01040954"]
 name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "int"
 size = 4
 updated_by = "data"
@@ -205468,7 +205753,7 @@ updated_at = "2026-12-26T04:58:04+00:00"
 ["GOLDTL.0x01040958"]
 name = "d3_SceneRenderListTail"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "char *"
 size = 4
 
@@ -208001,14 +208286,14 @@ type = "char *"
 size = 4
 
 ["GOLDTL.0x014c9320"]
-name = "evt_GfxScriptStack"
+name = "script_stack"
 type = "char *[32]"
 size = 128
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014c9320".verification]
@@ -208068,14 +208353,14 @@ backing = "evt_Keywords"
 type = "char[]"
 
 ["GOLDTL.0x014cb440"]
-name = "evt_StringResult"
+name = "evt_StringBuffer"
 type = "char[256]"
 storage_kind = "object"
 size = 256
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cb440".verification]
@@ -208087,12 +208372,12 @@ built_va = "0x14cb440"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cb540"]
-name = "evt_StringArguments"
+name = "evt_CommandLineStr"
 type = "char[8][96]"
 size = 768
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 status = "EXACT"
@@ -208146,44 +208431,56 @@ updated_at = "2026-12-26T04:58:04+00:00"
 ["GOLDTL.0x014cc5c4"]
 name = "g_alloc_root_name_4"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5d0"]
 name = "g_alloc_root_size_total"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5d4"]
 name = "g_alloc_root_count"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5d8"]
 name = "g_alloc_root_size_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5dc"]
 name = "g_alloc_root_count_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5e0"]
 name = "g_alloc_root_spare"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014ce72c"]
 name = "d3d_DeviceType"
@@ -208505,23 +208802,23 @@ updated_at = "2026-12-28T04:16:55+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f8110"]
-name = "ch_PathTerrainWeightA"
+name = "pf_UpCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:05+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f8128"]
-name = "ch_PathTerrainWeightB"
+name = "pf_DwnCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:10+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f88c8"]
@@ -209032,10 +209329,21 @@ updated_at = "2026-12-24T23:00:01+00:00"
 
 ["GOLDDE.0x006331a8"]
 name = "sb_rootPath"
-type = "char[]"
-updated_by = "rename"
-updated_at = "2026-12-28T08:58:54+00:00"
+type = "char[256]"
+updated_by = "verify"
+updated_at = "2026-12-29T02:47:08+00:00"
+size = 256
+section = ".data"
+status = "EXACT"
 
+["GOLDDE.0x006331a8".verification]
+writer = "verify"
+status = "EXACT"
+input_hash = "ed02f5f0bd47fa6910f4d9db97ced775428b47bbbb98acc053a476cb92fb434b"
+definition_hash = "e22c432d07c3813be47638573094c77b160ac17a8f0f66b6454a9afb1f8b3546"
+built_va = "0x6331a8"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T02:47:08+00:00"
 ["GOLDDE.0x00633414"]
 name = "d3d_D3D"
 type = "void*"
@@ -210037,10 +210345,22 @@ type = "char[]"
 name = "main_MessageFilterIniPath"
 type = "char[256]"
 size = 256
-section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:52+00:00"
+section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "message_filter_Storage"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDE.0x006fa0e0".verification]
+status = "EXACT"
+input_hash = "14caccab14f52612439430235a3366749736d9118a117f7d1cd84a8bc78eadee"
+definition_hash = "b490421050b437b187c060bebc1b4d112f8e69f576835d7e9cc91fde0a8b4aa6"
+built_va = "0x6fa0e0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x006fa264"]
 name = "g_77e0a4"
 storage_kind = "alias"
@@ -210057,9 +210377,24 @@ size = 4
 
 ["GOLDDE.0x007585e0"]
 name = "he_HandlungSearchCursor"
-type = "void*"
+type = "HE_ACTION *"
 size = 4
+storage_kind = "alias"
+backing = "he_State"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+status = "EXACT"
 
+["GOLDDE.0x007585e0".verification]
+status = "EXACT"
+input_hash = "c7a04832b4caa2737ca82c34b2db0392892938636e5764ee47d2cb04eebb28f5"
+definition_hash = "b3f2d7fea04d3b4bf1698ac2c2d45b5296d95417f21712061ac722ff933ebeef"
+built_va = "0x7585e0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x00758ca4"]
 name = "g_758ca4"
 storage_kind = "alias"
@@ -211328,8 +211663,10 @@ updated_at = "2026-12-26T04:58:02+00:00"
 ["GOLDDE.0x00f8a52d"]
 name = "g_f8a52d"
 storage_kind = "alias"
-backing = "d2_AnimationSlots"
+backing = "shp_Animation"
 type = "unsigned char[]"
+updated_by = "data"
+updated_at = "2026-12-29T06:16:06+00:00"
 
 ["GOLDDE.0x00f8a650"]
 name = "d2_HoverPreviousX"
@@ -211508,31 +211845,39 @@ updated_at = "2026-12-25T10:50:50+00:00"
 
 ["GOLDDE.0x00fb90a4"]
 name = "g_10404c4"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDE.0x00fb90e4"]
 name = "g_1040504"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDE.0x00fb9124"]
 name = "g_1040544"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDE.0x00fb9164"]
 name = "g_1040584"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDE.0x00fb91a4"]
 name = "d3_HiColorTextureBank"
@@ -211615,7 +211960,7 @@ updated_at = "2026-12-23T22:54:02+00:00"
 ["GOLDDE.0x00fb9594"]
 name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "int"
 size = 4
 updated_by = "data"
@@ -211624,7 +211969,7 @@ updated_at = "2026-12-26T04:58:02+00:00"
 ["GOLDDE.0x00fb9598"]
 name = "d3_SceneRenderListTail"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "char *"
 size = 4
 updated_by = "data"
@@ -214406,7 +214751,7 @@ backing = "evt_Keywords"
 type = "char[]"
 
 ["GOLDDE.0x01460300"]
-name = "evt_StringResult"
+name = "evt_StringBuffer"
 type = "char[256]"
 storage_kind = "object"
 size = 256
@@ -214416,7 +214761,7 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:46+00:00"
 
 ["GOLDDE.0x01460400"]
-name = "evt_StringArguments"
+name = "evt_CommandLineStr"
 type = "char[8][96]"
 size = 768
 updated_by = "data"
@@ -214457,44 +214802,56 @@ updated_at = "2026-12-26T04:58:02+00:00"
 ["GOLDDE.0x01461404"]
 name = "g_alloc_root_name_4"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01461410"]
 name = "g_alloc_root_size_total"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01461414"]
 name = "g_alloc_root_count"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01461418"]
 name = "g_alloc_root_size_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x0146141c"]
 name = "g_alloc_root_count_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01461420"]
 name = "g_alloc_root_spare"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01463568"]
 name = "dd_BytesPerPixel"
@@ -215033,23 +215390,23 @@ updated_at = "2026-12-28T04:16:55+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623bd0"]
-name = "ch_PathTerrainWeightA"
+name = "pf_UpCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:05+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623be8"]
-name = "ch_PathTerrainWeightB"
+name = "pf_DwnCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:10+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00624f5c"]
@@ -215943,10 +216300,22 @@ type = "char[]"
 name = "main_MessageFilterIniPath"
 type = "char[256]"
 size = 256
-section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:21+00:00"
+section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+storage_kind = "alias"
+backing = "message_filter_Storage"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+status = "EXACT"
 
+["GOLDDETL.0x007262a0".verification]
+status = "EXACT"
+input_hash = "7f566ba4d9a709176f9469ece966c5c4dbaefb73d6625da17460dd68c346bc0b"
+definition_hash = "44b7f431abca0e47826643d14000449147bc376f026e70a3ec771c031c55ecd3"
+built_va = "0x7262a0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x00726424"]
 name = "g_77e0a4"
 storage_kind = "alias"
@@ -215967,9 +216336,24 @@ type = "void *[]"
 
 ["GOLDDETL.0x007847a0"]
 name = "he_HandlungSearchCursor"
-type = "void*"
+type = "HE_ACTION *"
 size = 4
+storage_kind = "alias"
+backing = "he_State"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/windows/windows_storage.h"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
+status = "EXACT"
 
+["GOLDDETL.0x007847a0".verification]
+status = "EXACT"
+input_hash = "ad63bc98b5c4045ac4ea4359ff7dd6fce7484672579858373611dfbc13f55b46"
+definition_hash = "16e6c6da57181e214824d1953bf6cab5313e3babb34669a117d12d11bf4e7dbb"
+built_va = "0x7847a0"
+placement_method = "backing-offset"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x007847c0"]
 name = "he_EventDispatchHandlers"
 type = "char[]"
@@ -216712,7 +217096,7 @@ type = "char *"
 size = 4
 
 ["GOLDDETL.0x00957e80"]
-name = "gm_ShuffledIndices"
+name = "cut_RndVal"
 type = "int[128]"
 size = 512
 section = ".bss"
@@ -217362,36 +217746,44 @@ type = "int[]"
 
 ["GOLDDETL.0x00fe5904"]
 name = "g_10404c4"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDETL.0x00fe5944"]
 name = "g_1040504"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDETL.0x00fe5984"]
 name = "g_1040544"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDETL.0x00fe59c4"]
 name = "g_1040584"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDETL.0x00fe5d94"]
 name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "int"
 size = 4
 updated_by = "data"
@@ -217400,7 +217792,7 @@ updated_at = "2026-12-26T04:58:12+00:00"
 ["GOLDDETL.0x00fe5d98"]
 name = "d3_SceneRenderListTail"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "char *"
 size = 4
 
@@ -217551,10 +217943,22 @@ updated_by = "data"
 updated_at = "2026-12-25T16:01:48+00:00"
 
 ["GOLDDETL.0x00ff7b60"]
-name = "tb_TimerCallbacks"
-type = "int[32]"
-size = 128
+name = "tb_Function"
+type = "TIMER_CALLBACK_SLOT[32]"
+size = 384
+section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-29T05:50:30+00:00"
+status = "EXACT"
 
+["GOLDDETL.0x00ff7b60".verification]
+status = "EXACT"
+input_hash = "16958b68942e4607ba6c174cf8c3ca9d8a165e0aa066ac741566c8c22f62c906"
+definition_hash = "095c3e035dd8618b4760abeca5d434a6656485b33be9c6b93df2cbf2ef4006aa"
+built_va = "0xff7b60"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:54:25+00:00"
 ["GOLDDETL.0x0144a270"]
 name = "g_14a5310"
 storage_kind = "alias"
@@ -219974,14 +220378,14 @@ type = "char *"
 size = 4
 
 ["GOLDDETL.0x0146e2a0"]
-name = "evt_GfxScriptStack"
+name = "script_stack"
 type = "char *[32]"
 size = 128
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:13+00:00"
 
 ["GOLDDETL.0x01470330"]
 name = "evt_KeywordWhile"
@@ -220032,7 +220436,7 @@ backing = "evt_Keywords"
 type = "char[]"
 
 ["GOLDDETL.0x014703c0"]
-name = "evt_StringResult"
+name = "evt_StringBuffer"
 type = "char[256]"
 storage_kind = "object"
 size = 256
@@ -220042,7 +220446,7 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:50+00:00"
 
 ["GOLDDETL.0x014704c0"]
-name = "evt_StringArguments"
+name = "evt_CommandLineStr"
 type = "char[8][96]"
 size = 768
 section = ".bss"
@@ -220081,14 +220485,14 @@ updated_by = "data"
 updated_at = "2026-12-26T04:58:06+00:00"
 
 ["GOLDDETL.0x01470bc0"]
-name = "nt_PacketCounts"
+name = "nt_CommandTraffic"
 type = "unsigned int[106][4]"
 size = 1696
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/net/net.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:34:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-28T20:43:41+00:00"
 
 ["GOLDDETL.0x01471260"]
 name = "msx_rootPath"
@@ -220103,44 +220507,56 @@ updated_at = "2026-12-28T12:40:26+00:00"
 ["GOLDDETL.0x014714c4"]
 name = "g_alloc_root_name_4"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714d0"]
 name = "g_alloc_root_size_total"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714d4"]
 name = "g_alloc_root_count"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714d8"]
 name = "g_alloc_root_size_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714dc"]
 name = "g_alloc_root_count_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714e0"]
 name = "g_alloc_root_spare"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x0147362c"]
 name = "d3d_DeviceType"
@@ -220939,11 +221355,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0100efa0"]
 type = "unsigned short[256]"
-name = "shp_LoadedPalette16"
+name = "shp_HighColorTable"
 size = 512
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:16:43+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x0100efa0".verification]
@@ -221530,7 +221946,7 @@ updated_at = "2026-12-23T22:52:53+00:00"
 
 ["GOLD.0x0092bcc0"]
 type = "int[128]"
-name = "gm_ShuffledIndices"
+name = "cut_RndVal"
 size = 512
 section = ".bss"
 updated_by = "data"
@@ -222522,7 +222938,7 @@ updated_at = "2026-12-23T22:53:57+00:00"
 
 ["GOLDDE.0x0092bcc0"]
 type = "int[128]"
-name = "gm_ShuffledIndices"
+name = "cut_RndVal"
 size = 512
 section = ".bss"
 updated_by = "data"
@@ -223428,26 +223844,26 @@ updated_at = "2026-12-26T20:04:49+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 
 ["GOLDTL.0x00662eac"]
-name = "d3_TextureFramePeriods"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexDivider"
 type = "const unsigned int[10]"
-storage_kind = "object"
-backing = "d3_TextureScrollSpeeds"
-moved_from = "0x662ea8"
-updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
 size = 40
 section = ".rdata"
-file = "src/Develop/Units/d3/ts_texture.c"
+storage_kind = "object"
+moved_from = "0x662ea8"
+updated_by = "verify"
+updated_at = "2026-12-29T06:22:42+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x00662eac".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "29574750763fe17d7fe90c3bbde91717e3b2b4060890c16e2aa9070327774eaf"
-definition_hash = "af34aa02fed510e4b929704fa7dfd5f9ee5459661a5b013492991b2fe205f708"
+status = "EXACT"
+input_hash = "2e7345091effe62333105cbca1a20fc5a9249420e7cda8b7c2f78462d87616e2"
+definition_hash = "bcdaa18699c0cdb548f81903db70ab672ed3165f2ce0a55a18c567adc01b2d08"
 built_va = "0x662eac"
 placement_method = "link-symbol"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-29T06:22:42+00:00"
+
 ["GOLDTL.0x006817f0"]
 name = "d3snd_WindSeasons"
 type = "D3SND_WIND_SEASON[4]"
@@ -223506,24 +223922,26 @@ built_va = "0x67ef94"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0077dea0"]
-type = "int[32]"
-name = "d2_TutorialStateData"
-size = 128
+type = "MESSAGE_FILTER_STORAGE"
+name = "message_filter_Storage"
+size = 384
 section = ".data"
 file = "src/Develop/DieGildeAddOn/messages/message_filter.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-28T20:53:23+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
+note = "Offset zero is d2_TutorialStateData (int[32], 0x80 bytes)."
 status = "EXACT"
 
 ["GOLDTL.0x0077dea0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "b7697c51a6e7c09fc2f60f718947e457eac069bcf23b64c0611d8539c115b5fa"
-definition_hash = "2192b541307231a1aec2a0b6176e123764b12e70ce85d1e78bed0485b98d14f7"
+input_hash = "bae10d6622eeafc66dee2b9317aa5c7398b9456c1a7ed72b476cebea79d91986"
+definition_hash = "7f5aca8b5fe06ada981ad94d91802ad86a61eb8cff64dfb22f542986bee41fc8"
 built_va = "0x77dea0"
-placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDTL.0x00677684"]
 type = "float[6]"
 name = "d3sndw_WaterRanges"
@@ -223676,23 +224094,34 @@ updated_at = "2026-12-26T02:22:01+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLD.0x006fa060"]
-type = "int[32]"
-name = "d2_TutorialStateData"
-size = 128
+type = "MESSAGE_FILTER_STORAGE"
+name = "message_filter_Storage"
+size = 384
 section = ".data"
 file = "src/Develop/DieGildeAddOn/messages/message_filter.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
+note = "Offset zero is d2_TutorialStateData (int[32], 0x80 bytes)."
+status = "EXACT"
 
+["GOLD.0x006fa060".verification]
+status = "EXACT"
+input_hash = "da4a684e7350e65383356d62e22eefc4bd599a93554d9247efa9f497cfc6e5c9"
+definition_hash = "4770693b35600dc122bff57abeca9fa9f23c93db9acb951fc3d2637e6deddb0b"
+built_va = "0x6fa060"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x005ebc64"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexDivider"
 type = "const unsigned int[10]"
-name = "d3_TextureFramePeriods"
 size = 40
 section = ".rdata"
-file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:41+00:00"
 storage_kind = "object"
 
 ["GOLD.0x005ee094"]
@@ -223723,16 +224152,15 @@ updated_by = "data"
 updated_at = "2026-12-26T08:53:54+00:00"
 
 ["GOLDDETL.0x00615dac"]
-name = "d3_TextureFramePeriods"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexDivider"
 type = "const unsigned int[10]"
-storage_kind = "object"
-backing = "d3_TextureScrollSpeeds"
-moved_from = "0x615da8"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
 size = 40
 section = ".rdata"
-file = "src/Develop/Units/d3/ts_texture.c"
+storage_kind = "object"
+moved_from = "0x615da8"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:41+00:00"
 
 ["GOLDDETL.0x0062be40"]
 name = "d3snd_WindSeasons"
@@ -223785,15 +224213,26 @@ updated_at = "2026-12-26T02:22:01+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDETL.0x00726220"]
-type = "int[32]"
-name = "d2_TutorialStateData"
-size = 128
+type = "MESSAGE_FILTER_STORAGE"
+name = "message_filter_Storage"
+size = 384
 section = ".data"
 file = "src/Develop/DieGildeAddOn/messages/message_filter.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
+note = "Offset zero is d2_TutorialStateData (int[32], 0x80 bytes)."
+status = "EXACT"
 
+["GOLDDETL.0x00726220".verification]
+status = "EXACT"
+input_hash = "b104b64af356c3a7c94b5f27f06ee491ce1e67a0b26b7a46e28cf71f233c2396"
+definition_hash = "8d98611565431fe9021f8311222bdc3ec840675e2746e44e8b3c38f9071b4c1c"
+built_va = "0x726220"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDETL.0x00622574"]
 type = "float[6]"
 name = "d3sndw_WaterRanges"
@@ -223892,23 +224331,34 @@ updated_at = "2026-12-26T02:22:01+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_tutorial_chapters.c"
 
 ["GOLDDE.0x006fa060"]
-type = "int[32]"
-name = "d2_TutorialStateData"
-size = 128
+type = "MESSAGE_FILTER_STORAGE"
+name = "message_filter_Storage"
+size = 384
 section = ".data"
 file = "src/Develop/DieGildeAddOn/messages/message_filter.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "verify"
+updated_at = "2026-12-28T20:53:23+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
+storage_kind = "object"
+note = "Offset zero is d2_TutorialStateData (int[32], 0x80 bytes)."
+status = "EXACT"
 
+["GOLDDE.0x006fa060".verification]
+status = "EXACT"
+input_hash = "3083f449751c21b404351c55f183c94c7b1f5bdc3ef256d3fdb65dc4c6e55786"
+definition_hash = "32b249a5985cd8c7b578b1c6e512a82684821cf4e6a2680e23f3ca945a61d88e"
+built_va = "0x6fa060"
+placement_method = "link-symbol"
+writer = "verify"
+measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x005ebc64"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexDivider"
 type = "const unsigned int[10]"
-name = "d3_TextureFramePeriods"
 size = 40
 section = ".rdata"
-file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:41+00:00"
 storage_kind = "object"
 
 ["GOLDDE.0x005ee094"]
@@ -224120,7 +224570,7 @@ updated_at = "2026-12-24T23:37:20+00:00"
 type = "unsigned int"
 ["GOLD.0x01460700"]
 kind = "GLOBAL"
-name = "evt_Delimiters"
+name = "evt_Operators"
 type = "char[30][5]"
 size = 150
 section = ".bss"
@@ -224132,7 +224582,7 @@ file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x01460700"]
 kind = "GLOBAL"
-name = "evt_Delimiters"
+name = "evt_Operators"
 type = "char[30][5]"
 size = 150
 section = ".bss"
@@ -224144,13 +224594,13 @@ file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x014cb840"]
 kind = "GLOBAL"
-name = "evt_Delimiters"
+name = "evt_Operators"
 type = "char[30][5]"
 size = 150
 section = ".bss"
 moved_from = "0x14cb845"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 status = "EXACT"
@@ -224165,7 +224615,7 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDDETL.0x014707c0"]
 kind = "GLOBAL"
-name = "evt_Delimiters"
+name = "evt_Operators"
 type = "char[30][5]"
 size = 150
 section = ".bss"
@@ -224195,7 +224645,7 @@ updated_at = "2026-12-24T23:36:43+00:00"
 
 ["GOLD.0x0145e260"]
 storage_kind = "object"
-name = "evt_NormalizeDebugOffsets"
+name = "DebugInfo"
 size = 8192
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
@@ -224222,7 +224672,7 @@ updated_at = "2026-12-24T23:36:46+00:00"
 
 ["GOLDDE.0x0145e260"]
 storage_kind = "object"
-name = "evt_NormalizeDebugOffsets"
+name = "DebugInfo"
 size = 8192
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
@@ -224434,3 +224884,108 @@ file = "src/Develop/Units/net/net.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:34:39+00:00"
 
+["GOLD.0x005f1000"]
+storage_kind = "object"
+link_symbol = "___xc_a"
+type = "void *[1]"
+name = "__xc_a"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "Start sentinel for C++ initializers. Selected LIBC:crt0init.obj .CRT$XCA, four zero bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x005f1000".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "363074e68091b8159dc8acef2a71288669f4f4c2a75583296528982004b13027"
+definition_hash = "51e23bf2293be72a0baaef5065b4d2d3f1e34f88d7bf13e04ccc5fba61cedbc5"
+built_va = "0x5f1000"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
+["GOLD.0x005f1004"]
+storage_kind = "object"
+link_symbol = "___xc_z"
+type = "void *[1]"
+name = "__xc_z"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "End sentinel for C++ initializers. Selected LIBC:crt0init.obj .CRT$XCZ, four zero bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x005f1004".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "4923c60c235a923abc1e09656f82be6967721fcc4db437e6b98c633a73804a5f"
+definition_hash = "dedcd78c3754ca833ab49aa1a37232f3b8c566decd972828b77c56f04641e240"
+built_va = "0x5f1004"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
+["GOLD.0x005f1008"]
+storage_kind = "object"
+link_symbol = "___xi_a"
+type = "void *[1]"
+name = "__xi_a"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "Start sentinel for C initializers. Selected LIBC:crt0init.obj .CRT$XIA, four zero bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x005f1008".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "4070acfa3aed9aeb5bba7db0abbe64f293479a9a7c9d1fcd80a1f71e378a577e"
+definition_hash = "07c5c5a0caace96d88bdc37bf7cbbb6337ed5575b9b37b249cc77b1782e10274"
+built_va = "0x5f1008"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
+["GOLD.0x005f1018"]
+storage_kind = "object"
+link_symbol = "___xi_z"
+type = "void *[1]"
+name = "__xi_z"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "End sentinel for C initializers. Selected LIBC:crt0init.obj .CRT$XIZ, four zero bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x005f1018".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "3930ab79bb3cf5e14ad29ba5805fda8972f3b52ac14455b442fd51d7c9b0b2b6"
+definition_hash = "447bfcb031fb226ff5c25dea566baa07315653fecba0aeab9b9ccc884ca2be31"
+built_va = "0x5f1018"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
+["GOLD.0x0062de78"]
+storage_kind = "object"
+link_symbol = "__FPinit"
+type = "void *"
+name = "_FPinit"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "Floating-point initializer pointer. Selected LIBC:fpinit.obj .data at offset 8."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x0062de78".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "c588cbed40f5682fa27187c95c10927e1a9a05da25046691e760ec8469682f9f"
+definition_hash = "0ea21335523ba7abad86a437dcf903f779b35434c3e6b168f0641d416eef064a"
+built_va = "0x62de78"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"

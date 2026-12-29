@@ -52,7 +52,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunRightClickDismissLoop() | A read only dialog hands control to this shared wait loop. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
-| `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. |
+| `frame` | MASTER returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. |
 
 ## Variables
 
@@ -70,4 +70,4 @@ stateDiagram-v2
 
 - The function does not clear d2_DialogCloseRequested itself. Any other code that sets it during the frame also ends the loop.
 - Only a GOLDTL address is recorded for this function.
-- d2_RunRightClickDismissLoop (0x005c8090) is referenced only by itself (its own address passed to main_RunFrameLoop at 0x005c80a9); GoldTL has no other call, jump or data reference, so it is probably unused in the shipped game.
+- d2_RunRightClickDismissLoop (0x005c8090) is referenced only by itself (its own address passed to MASTER at 0x005c80a9); GoldTL has no other call, jump or data reference, so it is probably unused in the shipped game.

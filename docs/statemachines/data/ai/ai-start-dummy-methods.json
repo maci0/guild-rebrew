@@ -8,21 +8,21 @@
   "summary": "Pick callbacks of the placeholder methods DummyBeruf (2), DummyVergnuegen (3) and DummyFortpflanzung (8). Each returns its own method id for a top-level call with request code 0 and 0 otherwise.",
   "sources": [
     {
-      "function": "ai_StartDummyBeruf",
+      "function": "am_PssblDummyBeruf",
       "module": "GOLDTL",
       "va": "0x00495a20",
       "status": "EXACT",
       "basis": "source"
     },
     {
-      "function": "ai_StartDummyVergnuegen",
+      "function": "am_PssblDummyVergnuegen",
       "module": "GOLDTL",
       "va": "0x00495a50",
       "status": "EXACT",
       "basis": "source"
     },
     {
-      "function": "ai_StartDummyFortpflanzung",
+      "function": "am_PssblDummyFortpflanzung",
       "module": "GOLDTL",
       "va": "0x004959c0",
       "status": "EXACT",
@@ -103,7 +103,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDummyBeruf:1",
+      "src": "am_PssblDummyBeruf:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -113,7 +113,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDummyBeruf:1",
+      "src": "am_PssblDummyBeruf:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -123,7 +123,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDummyBeruf:1",
+      "src": "am_PssblDummyBeruf:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -131,8 +131,8 @@
       "to": "rejected",
       "guard": "action != 0 || busy != 0",
       "returns": "0",
-      "doc": "A nested call (nonzero parent method id or request code) is refused, so the placeholder is only offered to the top-level loop. Same test at ai_StartDummyVergnuegen:3 and ai_StartDummyFortpflanzung:3.",
-      "src": "ai_StartDummyBeruf:4"
+      "doc": "A nested call (nonzero parent method id or request code) is refused, so the placeholder is only offered to the top-level loop. Same test at am_PssblDummyVergnuegen:3 and am_PssblDummyFortpflanzung:3.",
+      "src": "am_PssblDummyBeruf:4"
     },
     {
       "from": "c-top",
@@ -142,7 +142,7 @@
         "ret = 2"
       ],
       "returns": "2",
-      "src": "ai_StartDummyBeruf:6",
+      "src": "am_PssblDummyBeruf:6",
       "doc": "DummyBeruf offers itself. Its drive keeps the actor busy with its profession."
     },
     {
@@ -153,7 +153,7 @@
         "ret = 3"
       ],
       "returns": "3",
-      "src": "ai_StartDummyVergnuegen:6",
+      "src": "am_PssblDummyVergnuegen:6",
       "doc": "DummyVergnuegen offers itself. Its drive is amusement."
     },
     {
@@ -163,7 +163,7 @@
         "ret = 8"
       ],
       "returns": "8",
-      "src": "ai_StartDummyFortpflanzung:6",
+      "src": "am_PssblDummyFortpflanzung:6",
       "doc": "DummyFortpflanzung offers itself. Its drive is having children."
     }
   ]

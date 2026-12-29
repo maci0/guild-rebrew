@@ -158,7 +158,7 @@
       ],
       "calls": [
         "fltx_CacheGetFree",
-        "d3_CreateHardwareTexture"
+        "ts_Alloc"
       ],
       "doc": "Miss: the first entry without a texture is stamped, gets the patch, key and position, and a new texture named after the extent.",
       "src": "fltx_CacheGetFree:16"
@@ -203,7 +203,7 @@
         "filled = 0"
       ],
       "calls": [
-        "d3_ReleaseTexture",
+        "ts_Delete",
         "d3fl_ForceRedraw"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",
@@ -217,7 +217,7 @@
         "filled = 0"
       ],
       "calls": [
-        "d3_ReleaseTexture",
+        "ts_Delete",
         "d3fl_ForceRedraw"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",

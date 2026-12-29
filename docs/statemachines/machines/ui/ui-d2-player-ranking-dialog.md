@@ -63,7 +63,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunPlayerRankingDialog() | The player asks for the ranking of all dynasties. |
 | `right-click` | Right mouse button released | The player dismisses the ranking. |
-| `frame` | main_RunFrameLoop returns | One rendered frame has passed. |
+| `frame` | MASTER returns | One rendered frame has passed. |
 
 ## Variables
 

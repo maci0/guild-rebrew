@@ -139,13 +139,13 @@
       "id": "r-e5",
       "label": "0xe5 / 0xe6 KircheMenu",
       "value": "0xe5, 0xe6",
-      "doc": "The player is in the Kirche (church) nave; d2_RunKircheMenu runs its HUD until the player moves on."
+      "doc": "The player is in the Kirche (church) nave; lc_KircheInnenraum runs its HUD until the player moves on."
     },
     {
       "id": "r-f0",
       "label": "0xf0 KircheAltarMenu",
       "value": "0xf0",
-      "doc": "The player is in the church altar; d2_RunKircheAltarMenu runs its HUD until the player moves on."
+      "doc": "The player is in the church altar; lc_KircheAltarRaum runs its HUD until the player moves on."
     },
     {
       "id": "r-b7",
@@ -199,13 +199,13 @@
       "id": "r-f2",
       "label": "0xf2 BeichtstuhlMenu",
       "value": "0xf2",
-      "doc": "The player is in the Beichtstuhl (confessional); d2_RunBeichtstuhlMenu runs its HUD until the player moves on."
+      "doc": "The player is in the Beichtstuhl (confessional); lc_KircheBeichtstuhlraum runs its HUD until the player moves on."
     },
     {
       "id": "r-f7",
       "label": "0xf7 SchreibstubeMenu",
       "value": "0xf7",
-      "doc": "The player is in the Schreibstube (scriptorium); d2_RunSchreibstubeMenu runs its HUD until the player moves on."
+      "doc": "The player is in the Schreibstube (scriptorium); lc_KircheScriptorium runs its HUD until the player moves on."
     },
     {
       "id": "outside-range",
@@ -477,7 +477,7 @@
       "to": "r-e5",
       "guard": "room == 0xe5 || room == 0xe6",
       "calls": [
-        "d2_RunKircheMenu"
+        "lc_KircheInnenraum"
       ],
       "doc": "Room type 0xe5 or 0xe6 is the Kirche (church) nave.",
       "src": "gm_RunGebaeudeVisit:163"
@@ -494,7 +494,7 @@
       "to": "r-f0",
       "guard": "room == 0xf0",
       "calls": [
-        "d2_RunKircheAltarMenu"
+        "lc_KircheAltarRaum"
       ],
       "doc": "Room type 0xf0 is the church altar.",
       "src": "gm_RunGebaeudeVisit:167"
@@ -647,7 +647,7 @@
       "to": "r-f2",
       "guard": "room == 0xf2",
       "calls": [
-        "d2_RunBeichtstuhlMenu"
+        "lc_KircheBeichtstuhlraum"
       ],
       "doc": "Room type 0xf2 is the Beichtstuhl (confessional).",
       "src": "gm_RunGebaeudeVisit:194"
@@ -664,7 +664,7 @@
       "to": "r-f7",
       "guard": "room == 0xf7",
       "calls": [
-        "d2_RunSchreibstubeMenu"
+        "lc_KircheScriptorium"
       ],
       "doc": "Room type 0xf7 is the Schreibstube (scriptorium).",
       "src": "gm_RunGebaeudeVisit:218"

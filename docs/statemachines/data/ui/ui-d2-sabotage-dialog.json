@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckPrivilege(0x1b, local slot) has mask 2 set. The price is halved."
+      "doc": "prv_EvalPriv(0x1b, local slot) has mask 2 set. The price is halved."
     },
     {
       "name": "already_ordered",
@@ -126,7 +126,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7."
     }
   ],
@@ -189,7 +189,7 @@
       "calls": [
         "gm_CalcPersonWealth",
         "gm_CalculateGebaeudeValue",
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "sv_CompareSpielerWaehrung"
       ],
       "doc": "The player cannot afford the price. The dialog does not open. sv_CompareSpielerWaehrung itself shows the not enough money message (text 0x75)."
@@ -203,7 +203,7 @@
       ],
       "src": "d2_RunSabotageDialog:46",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "sv_MessageBox"
       ],
@@ -339,7 +339,7 @@
     }
   ],
   "notes": [
-    "The loop is a while loop: main_RunFrameLoop runs before the first input check.",
+    "The loop is a while loop: MASTER runs before the first input check.",
     "The packet buffer ev also holds the 0x1705 message text, so packet fields the loop does not write keep whatever the stack held. The source comment records this as native behavior.",
     "No credit move is sent here. The price travels in the packet at +0x7c.",
     "Addresses: GOLD 0x005b3780, GOLDDE 0x005b3630, GOLDTL 0x005bf0d0 and GOLDDETL 0x005a1510."

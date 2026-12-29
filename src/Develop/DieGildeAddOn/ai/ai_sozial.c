@@ -22,7 +22,7 @@ OBJECT_INSTANCE* gm_ff_Objekt(int, int, ...);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void gm_ModifyHealth(int, int);
 int gm_SumQueryEntryValues(int list, unsigned char town);
-int ai_SelectRankedCandidates(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
+int amt_SelectPlayerCsh(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
 unsigned int ai_CollectEligibleEntities(
 	unsigned short*,
 	unsigned int,
@@ -100,7 +100,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 		return 0;
 	}
 	candidate_filter = 0xf00500;
-	if (!ai_SelectRankedCandidates(
+	if (!amt_SelectPlayerCsh(
 			(unsigned short*) actor,
 			1,
 			&candidate_filter,
@@ -111,7 +111,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 		return 0;
 	}
 	revenge_target = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + target_entity_id * 0x21c;
-	health_costs.total_health_cost = amt_GetRoleLevel((unsigned char) revenge_target[0x166]) / 3 + 2;
+	health_costs.total_health_cost = amt_GetLevelOfAmt((unsigned char) revenge_target[0x166]) / 3 + 2;
 	if (health_costs.total_health_cost + 2 > *(int*) (actor + 0x194)) {
 		return 0;
 	}
@@ -131,7 +131,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 	selected_participant_count = 0;
 	for (; i < eligible_entity_count; i++) {
 		health_costs.participant_health_cost =
-			amt_GetRoleLevel(
+			amt_GetLevelOfAmt(
 				(unsigned char) ((char*) spiel_ActorSlots.gm_EntitySlotTable)[eligible_entity_ids[i] * 0x21c + 0x166]
 			) / 3 +
 			2;
@@ -267,7 +267,7 @@ int ai_StartVerfluchen(int action, unsigned short* entity, int busy, char* out)
 		return 0;
 	}
 	lim = 0xf00500;
-	if (ai_SelectRankedCandidates(entity, 1, &lim, 0.0f, (unsigned short) gm_RandomMod(0x20) + 25.0f, &id) == 0) {
+	if (amt_SelectPlayerCsh(entity, 1, &lim, 0.0f, (unsigned short) gm_RandomMod(0x20) + 25.0f, &id) == 0) {
 		return 0;
 	}
 	p = &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id];
@@ -450,8 +450,7 @@ int ai_StartEhrerbietung(int action, unsigned short* entity, int busy, char* res
 			((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[e[0]].category == 0x1f &&
 			gm_ff_Objekt(*(int*) (e + 0x5d), 2, 6, 0, 0x276) != 0) {
 			lim = 0xf00500;
-			if (ai_SelectRankedCandidates(entity, 1, &lim, 0.0f, (unsigned short) gm_RandomMod(0x20) + 25.0f, &id) ==
-				0) {
+			if (amt_SelectPlayerCsh(entity, 1, &lim, 0.0f, (unsigned short) gm_RandomMod(0x20) + 25.0f, &id) == 0) {
 				return 0;
 			}
 			p = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + id * 540;

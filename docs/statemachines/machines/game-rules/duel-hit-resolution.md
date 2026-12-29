@@ -4,7 +4,7 @@ Generated from [`data/game-rules/duel-hit-resolution.json`](../../data/game-rule
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Fights and movement](map-game-rules-combat.md) / [Tactical combat unit task](combat-unit-task.md)
 
-gm_ResolveDuelHit runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.
+cmb_AttackCallback runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/duel-hit-resolution)
 
@@ -57,27 +57,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a hit frame | hit-frame | `combat_active && ranged` | Range check | The gear of both fighters is looked up and the distance is measured. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands. | `item_used = 1` | `gm_GetEquippedCombatGear` `gm_CalcEntityFlatDistance` `gm_FindEntityActiveItem` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `gm_ResolveDuelHit:28` |
-| 1 | Waiting for a hit frame | hit-frame |  | Range check | The gear of both fighters is looked up and the distance is measured. | `item_used = 0` | `gm_GetEquippedCombatGear` `gm_CalcEntityFlatDistance` | `gm_ResolveDuelHit:19` |
-| 2 | Resolved | hit-frame | `combat_active && ranged` | Range check | A fighter strikes or shoots again, and the new blow is judged from the start. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands. | `item_used = 1` | `gm_GetEquippedCombatGear` `gm_CalcEntityFlatDistance` `gm_FindEntityActiveItem` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `gm_ResolveDuelHit:28` |
-| 3 | Resolved | hit-frame |  | Range check | A fighter strikes or shoots again, and the new blow is judged from the start. | `item_used = 0` | `gm_GetEquippedCombatGear` `gm_CalcEntityFlatDistance` | `gm_ResolveDuelHit:19` |
-| 4 | Range check | automatic | `in_range && damage > 0` | Damage and pain | In range with damage: the target gets a damage timer (variant 1 if it belongs to the defender entity, else 2). | `hit = 1` | `d3_ScheduleActionTimer` | `gm_ResolveDuelHit:42` |
-| 5 | Range check | automatic |  | Weapon sound | Out of range or no damage rolled: the blow is a miss. | `hit = 0` |  | `gm_ResolveDuelHit:26` |
-| 6 | Damage and pain | automatic |  | Weapon sound | One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays. |  | `cut_rnd` `d3snd_QueueSound` `sb_PlayByName` | `gm_ResolveDuelHit:47` |
-| 7 | Weapon sound | automatic | `!both_alive \|\| !in_range` | Resolved | A dead fighter or a blow out of range ends here without sound or reaction. | `reaction = 0` |  | `gm_ResolveDuelHit:65` |
-| 8 | Weapon sound | automatic |  | Target reaction | Hit sound "Treffer" or the miss sound "Daneben_s" of the sword or dagger bank; the pistol always plays "schuss_s". |  | `sb_PlayByName` | `gm_ResolveDuelHit:68` |
-| 9 | Target reaction | automatic | `defeated` | Resolved | The target is beaten; the defeat handler takes over. | `reaction = 5` | `cut_HandleUnitDefeat` | `gm_ResolveDuelHit:99` |
-| 10 | Target reaction | automatic | `hit && weapon == 0x16e` | Resolved | Weapon 0x16e knocks the target out. Blood sprays and a free target first clutches its arm or belly as on a plain hit, then its alive byte becomes 4 and a status banner (text 0x1188) names the victim. | `reaction = 4` | `d3t_PartCreateBlut` `ch_Abort` `ch_PlayAnimationSpeed` `d2_ShowStatusBanner` | `gm_ResolveDuelHit:117` |
-| 11 | Target reaction | automatic | `hit` | Resolved | Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen). | `reaction = target_free ? 1 : 0` | `d3t_PartCreateBlut` `ch_Abort` `ch_PlayAnimationSpeed` | `gm_ResolveDuelHit:114` |
-| 12 | Target reaction | automatic | `target_free && weapon != 0x15e && weapon != 0x160` | Resolved | A missed melee blow is parried (kampf_stich_abwehr). | `reaction = 2` | `ch_PlayAnimationSpeed` | `gm_ResolveDuelHit:127` |
-| 13 | Target reaction | automatic | `target_free` | Resolved | A missed shot makes the target dodge sideways (kampf_ausweichen_seite). | `reaction = 3` | `ch_PlayAnimationSpeed` | `gm_ResolveDuelHit:131` |
-| 14 | Target reaction | automatic |  | Resolved | The target is busy with another action and shows no reaction. | `reaction = 0` |  | `gm_ResolveDuelHit:125` |
+| 0 | Waiting for a hit frame | hit-frame | `combat_active && ranged` | Range check | The gear of both fighters is looked up and the distance is measured. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands. | `item_used = 1` | `cmb_GetPlayerWeapon` `gm_CalcEntityFlatDistance` `cmb_GetPlayerWeaponObject` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `cmb_AttackCallback:28` |
+| 1 | Waiting for a hit frame | hit-frame |  | Range check | The gear of both fighters is looked up and the distance is measured. | `item_used = 0` | `cmb_GetPlayerWeapon` `gm_CalcEntityFlatDistance` | `cmb_AttackCallback:19` |
+| 2 | Resolved | hit-frame | `combat_active && ranged` | Range check | A fighter strikes or shoots again, and the new blow is judged from the start. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands. | `item_used = 1` | `cmb_GetPlayerWeapon` `gm_CalcEntityFlatDistance` `cmb_GetPlayerWeaponObject` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `cmb_AttackCallback:28` |
+| 3 | Resolved | hit-frame |  | Range check | A fighter strikes or shoots again, and the new blow is judged from the start. | `item_used = 0` | `cmb_GetPlayerWeapon` `gm_CalcEntityFlatDistance` | `cmb_AttackCallback:19` |
+| 4 | Range check | automatic | `in_range && damage > 0` | Damage and pain | In range with damage: the target gets a damage timer (variant 1 if it belongs to the defender entity, else 2). | `hit = 1` | `d3_ScheduleActionTimer` | `cmb_AttackCallback:42` |
+| 5 | Range check | automatic |  | Weapon sound | Out of range or no damage rolled: the blow is a miss. | `hit = 0` |  | `cmb_AttackCallback:26` |
+| 6 | Damage and pain | automatic |  | Weapon sound | One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays. |  | `cut_rnd` `snd_SpeechQueued` `sb_PlayByName` | `cmb_AttackCallback:47` |
+| 7 | Weapon sound | automatic | `!both_alive \|\| !in_range` | Resolved | A dead fighter or a blow out of range ends here without sound or reaction. | `reaction = 0` |  | `cmb_AttackCallback:65` |
+| 8 | Weapon sound | automatic |  | Target reaction | Hit sound "Treffer" or the miss sound "Daneben_s" of the sword or dagger bank; the pistol always plays "schuss_s". |  | `sb_PlayByName` | `cmb_AttackCallback:68` |
+| 9 | Target reaction | automatic | `defeated` | Resolved | The target is beaten; the defeat handler takes over. | `reaction = 5` | `cmb_PlayerDead` | `cmb_AttackCallback:99` |
+| 10 | Target reaction | automatic | `hit && weapon == 0x16e` | Resolved | Weapon 0x16e knocks the target out. Blood sprays and a free target first clutches its arm or belly as on a plain hit, then its alive byte becomes 4 and a status banner (text 0x1188) names the victim. | `reaction = 4` | `d3t_PartCreateBlut` `ch_Abort` `ch_PlayAnimationSpeed` `d2_ShowStatusBanner` | `cmb_AttackCallback:117` |
+| 11 | Target reaction | automatic | `hit` | Resolved | Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen). | `reaction = target_free ? 1 : 0` | `d3t_PartCreateBlut` `ch_Abort` `ch_PlayAnimationSpeed` | `cmb_AttackCallback:114` |
+| 12 | Target reaction | automatic | `target_free && weapon != 0x15e && weapon != 0x160` | Resolved | A missed melee blow is parried (kampf_stich_abwehr). | `reaction = 2` | `ch_PlayAnimationSpeed` | `cmb_AttackCallback:127` |
+| 13 | Target reaction | automatic | `target_free` | Resolved | A missed shot makes the target dodge sideways (kampf_ausweichen_seite). | `reaction = 3` | `ch_PlayAnimationSpeed` | `cmb_AttackCallback:131` |
+| 14 | Target reaction | automatic |  | Resolved | The target is busy with another action and shows no reaction. | `reaction = 0` |  | `cmb_AttackCallback:125` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `hit-frame` | gm_ResolveDuelHit(action) | The attack action of a unit reaches its hit frame. |
+| `hit-frame` | cmb_AttackCallback(action) | The attack action of a unit reaches its hit frame. |
 
 ## Variables
 
@@ -87,19 +87,19 @@ stateDiagram-v2
 | `in_range` | input | bool | 1 |  | The attacker has gear and the target is within the gear range (+0xc). |
 | `both_alive` | input | bool | 1 |  | Alive byte +8 of target and attacker are both nonzero. |
 | `weapon` | input | int | 342 | 340 = 0x154, dagger sounds, 342 = 0x156, sword sounds, 344 = 0x158, sword sounds, 350 = 0x15e, pistol, 352 = 0x160, 366 = 0x16e, knock out weapon, 370 = 0x172, dagger sounds | Gear type id (+0) of the attacker. |
-| `defeated` | input | bool | 0 |  | cut_HandleUnitDefeat(target) reports that the target went down. |
+| `defeated` | input | bool | 0 |  | cmb_PlayerDead(target) reports that the target went down. |
 | `target_free` | input | bool | 1 |  | The target has no current action, or only an idle one (action byte +9 is ";"). |
 | `combat_active` | input | bool | 0 |  | cut_CombatActive equals the id at cut_ActivePlayerEntity +4: the fight is part of the active battle. |
 | `ranged` | input | bool | 0 |  | The attacker's gear class at +0x58 is 1 or 2, which uses up its active item on each blow. |
 | `hit` | output | bool | 0 |  | The blow landed. |
 | `reaction` | output | int | 0 | 0 = nothing, 1 = flinch (arm or belly grab), 2 = parry, 3 = dodge sideways, 4 = knocked out, 5 = defeated | What the target does. |
-| `item_used` | output | bool | 0 |  | This blow cleared the attacker's active item (gm_FindEntityActiveItem, field +0x20 set to -1). |
+| `item_used` | output | bool | 0 |  | This blow cleared the attacker's active item (cmb_GetPlayerWeaponObject, field +0x20 set to -1). |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ResolveDuelHit` | C source | EXACT | GOLDTL `0x004d4950` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_AttackCallback` | C source | EXACT | GOLDTL `0x004d4950` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

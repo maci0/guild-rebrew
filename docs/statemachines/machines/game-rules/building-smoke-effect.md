@@ -43,14 +43,14 @@ stateDiagram-v2
 | 1 | No smoke | update |  | No smoke | Nobody works, it is outside opening hours, or the building has no chimney marker. |  |  | `gm_UpdateBuildingSmokeEffect:47` |
 | 2 | Smoking | update | `!worker_busy \|\| worker_hidden` | No smoke | Work has stopped: the script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindById` `evt_ExitScript` | `gm_UpdateBuildingSmokeEffect:34` |
 | 3 | Smoking | update |  | Smoking | Still working; the running script is left alone, also after closing time. |  |  | `gm_UpdateBuildingSmokeEffect:43` |
-| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindById` `evt_ExitScript` | `cm_ExDestroyBuilding:60` |
+| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindById` `evt_ExitScript` | `cm_ExGebDestroy:60` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | gm_UpdateBuildingSmokeEffect(building) | Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (d3_RebuildWorldScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade). |
-| `destroy` | cm_ExDestroyBuilding | The building is torn down; its scene object is destroyed. |
+| `update` | gm_UpdateBuildingSmokeEffect(building) | Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (init_PrepareScene), by the command cm_ExUpdateSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade). |
+| `destroy` | cm_ExGebDestroy | The building is torn down; its scene object is destroyed. |
 
 ## Variables
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_UpdateBuildingSmokeEffect` | C source | EXACT | GOLDTL `0x0052db70` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `cm_ExDestroyBuilding` | C source | EXACT | GOLDTL `0x004cbc90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExGebDestroy` | C source | EXACT | GOLDTL `0x004cbc90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

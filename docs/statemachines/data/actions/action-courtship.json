@@ -15,13 +15,13 @@
       "basis": "native"
     },
     {
-      "function": "he_StartCourtship",
+      "function": "he_AllocWerbung",
       "module": "GOLDTL",
       "va": "0x0054c800",
       "basis": "source"
     },
     {
-      "function": "gm_CanCourtEntity",
+      "function": "ob_WerbungPossibleById",
       "module": "GOLDTL",
       "va": "0x005d2950",
       "basis": "source"
@@ -59,7 +59,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. he_StartCourtship only sets the action up when it is set."
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. he_AllocWerbung only sets the action up when it is set."
     },
     {
       "name": "actors_ok",
@@ -91,7 +91,7 @@
         "-1029": "-0x405 suitor blocked (+0x1b1)",
         "-1030": "-0x406 target blocked (+0x1b1)"
       },
-      "doc": "Result of gm_CanCourtEntity(suitor, target)."
+      "doc": "Result of ob_WerbungPossibleById(suitor, target)."
     },
     {
       "name": "calc_steps",
@@ -100,7 +100,7 @@
       "init": 5,
       "min": 0,
       "max": 127,
-      "doc": "gm_CalcWerbungSteps(suitor, target): required courtship steps."
+      "doc": "ob_calc_WerbungsDauer(suitor, target): required courtship steps."
     },
     {
       "name": "suitor_state",
@@ -181,12 +181,12 @@
   "events": [
     {
       "id": "create",
-      "label": "he_StartCourtship()",
-      "doc": "Create handler called from he_CreateEventFromRequest."
+      "label": "he_AllocWerbung()",
+      "doc": "Create handler called from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
+      "label": "dispatch from he_Update",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
     },
     {
@@ -205,7 +205,7 @@
     {
       "id": "created",
       "label": "Record allocated",
-      "doc": "The record was just allocated by he_CreateEventFromRequest and the create handler is about to run."
+      "doc": "The record was just allocated by he_AllocHandlungsEinheit and the create handler is about to run."
     },
     {
       "id": "s0",
@@ -264,7 +264,7 @@
       "event": "create",
       "guard": "!creator",
       "doc": "This peer did not create the courtship, so it does not set it up. action_state = 0, nothing else.",
-      "src": "he_StartCourtship:8"
+      "src": "he_AllocWerbung:8"
     },
     {
       "from": "created",
@@ -275,7 +275,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Due in 2 minutes, cm_SendSetHE(-1).",
-      "src": "he_StartCourtship:16"
+      "src": "he_AllocWerbung:16"
     },
     {
       "from": "created",
@@ -283,11 +283,11 @@
       "event": "create",
       "guard": "creator && rival_action",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE"
       ],
-      "doc": "Existing spouse entries of both entities are cleared first (he_StartCourtship:19-32).",
-      "src": "he_StartCourtship:38"
+      "doc": "Existing spouse entries of both entities are cleared first (he_AllocWerbung:19-32).",
+      "src": "he_AllocWerbung:38"
     },
     {
       "from": "created",
@@ -302,13 +302,13 @@
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_StartHandlungSearch",
-        "gm_CalcWerbungSteps",
+        "he_ff_Handlung",
+        "ob_calc_WerbungsDauer",
         "he_RollTripletEventScores",
         "cm_SendSetHE"
       ],
-      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_StartCourtship:19-32). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
-      "src": "he_StartCourtship:53"
+      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_AllocWerbung:19-32). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
+      "src": "he_AllocWerbung:53"
     },
     {
       "from": "*",
@@ -323,7 +323,7 @@
       "event": "tick",
       "calls": [
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "With flags & 2: if exactly one of the two entities still exists and has bit 0x40000 set, the bit is cleared (0x0054d723..0x0054d775).",
       "src": "0x0054d77e"
@@ -334,7 +334,7 @@
       "event": "tick",
       "calls": [
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0054d77e",
       "doc": "The framework cancelled the courtship. A leftover engagement mark on the remaining partner is removed and the record is released."
@@ -396,7 +396,7 @@
         "message = 0x42f6"
       ],
       "calls": [
-        "gm_CanCourtEntity",
+        "ob_WerbungPossibleById",
         "cm_SendSetHE",
         "he_PostEntityMessage"
       ],
@@ -412,7 +412,7 @@
         "message = 0x42f7"
       ],
       "calls": [
-        "gm_CanCourtEntity",
+        "ob_WerbungPossibleById",
         "cm_SendSetHE",
         "he_PostEntityMessage"
       ],
@@ -425,10 +425,10 @@
       "event": "tick",
       "guard": "!replica && actors_ok && cmd_done && (elig == -1024 || elig == -1025 || elig == -1026)",
       "calls": [
-        "gm_CanCourtEntity",
+        "ob_WerbungPossibleById",
         "cm_SendSetHE"
       ],
-      "doc": "The suitor or the target is dead or missing, so the courtship ends and nobody gets a message. Covers the results -0x400, -0x401 and -0x402 of gm_CanCourtEntity; cm_SendSetHE(-1).",
+      "doc": "The suitor or the target is dead or missing, so the courtship ends and nobody gets a message. Covers the results -0x400, -0x401 and -0x402 of ob_WerbungPossibleById; cm_SendSetHE(-1).",
       "src": "0x0054d463"
     },
     {
@@ -440,7 +440,7 @@
         "message = suitor_state == 6 ? 0x1ceb : message"
       ],
       "calls": [
-        "gm_CanCourtEntity",
+        "ob_WerbungPossibleById",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
@@ -456,7 +456,7 @@
         "message = suitor_state == 6 ? 0x1ceb : message"
       ],
       "calls": [
-        "gm_CanCourtEntity",
+        "ob_WerbungPossibleById",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
@@ -473,7 +473,7 @@
         "steps_done += elig == 1"
       ],
       "calls": [
-        "gm_CalcWerbungSteps",
+        "ob_calc_WerbungsDauer",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -588,9 +588,9 @@
   ],
   "notes": [
     "The entry checks, the jump table at 0x0054d790, every cm_SendSetHE mode and the writes to +0xb8..+0xbb were checked against the GOLDTL disassembly at 0x0054ca10. They agree with the C body in he_RunWerbung.",
-    "States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunWerbung or he_StartCourtship.",
+    "States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunWerbung or he_AllocWerbung.",
     "GOLD (0x00544a90) and GOLDTL (0x0054ca10) have the same instructions and the same jump table targets, compared one by one without absolute addresses, and one source file serves all clients. The machine therefore holds for GOLD as well.",
-    "gm_CanCourtEntity returns -0x400 (an entity is missing), -0x401 (suitor dead), -0x402 (target dead), -0x403 (target has another spouse entry), -0x404 (suitor has another spouse entry), -0x405 or -0x406 (suitor or target field +0x1b1 above 0), else 1 when the effective role levels differ by less than 6 and 0 otherwise. -0x404 is not tested by the handler and takes the same path as any other unlisted value: the step counter is compared without being advanced.",
+    "ob_WerbungPossibleById returns -0x400 (an entity is missing), -0x401 (suitor dead), -0x402 (target dead), -0x403 (target has another spouse entry), -0x404 (suitor has another spouse entry), -0x405 or -0x406 (suitor or target field +0x1b1 above 0), else 1 when the effective role levels differ by less than 6 and 0 otherwise. -0x404 is not tested by the handler and takes the same path as any other unlisted value: the step counter is compared without being advanced.",
     "entity_state is the person kind byte +0x02: 5 is a computer dynasty, so only computer suitors get the random step bonus, and 6 is the local human player, who alone receives the text messages. Kind 7 (another human player) falls under the 1 in 4 rule."
   ]
 }

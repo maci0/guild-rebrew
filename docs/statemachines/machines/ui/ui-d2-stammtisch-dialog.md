@@ -58,7 +58,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunStammtischDialog(gebaeude, objekt) | The player looks at the Stammtisch (regulars' table) of a Wirtshaus (tavern). |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
-| `frame` | main_RunFrameLoop returns | Returns 0 once d2_DialogCloseRequested is set. Otherwise the loop body runs again. |
+| `frame` | MASTER returns | Returns 0 once d2_DialogCloseRequested is set. Otherwise the loop body runs again. |
 
 ## Variables
 

@@ -140,7 +140,7 @@
       "id": "done",
       "label": "Returned",
       "kind": "final",
-      "doc": "d3_EndCameraAndUiMode."
+      "doc": "The dialog returned and the interior camera and UI mode ended."
     },
     {
       "id": "ignored",
@@ -226,7 +226,7 @@
         "mode = 0x50"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "doc": "A request for this building is already queued, so the player only sees the pending notice.",
@@ -236,7 +236,7 @@
       "from": "queued-check",
       "to": "route",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "doc": "No request is queued. The mode from the previous step stands.",
@@ -296,7 +296,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The request dialog returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -306,7 +306,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The request dialog returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -316,7 +316,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The production settings returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -326,7 +326,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The information screen returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -336,7 +336,7 @@
       "to": "done",
       "event": "dialog-returns",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The pending notice returned. The interior camera and UI mode end.",
       "src": "d2_OpenMeisterbriefDialog:57"
@@ -344,6 +344,6 @@
   ],
   "notes": [
     "Same code in GOLD 0x005c3350 and GOLDDETL 0x005b0f80 (all RELOC, 437 bytes).",
-    "Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog. Classes 5 and 9 are building prototype categories (byte 0 of the lpGebaeudePROT record, the field other code reads as category). Other code treats them specially (start buildings in gm_InitStartingBuildingsAndWorkers, category 9 goods query 0x116 Storage Area in d2_ShowRoutingChooseGoodDialog, a sale of object 0x136 Horse Cart in init_SetupBetriebWorkers). The building prototype data and the game's text data name them: class 5 holds Money Exchange, Money Lender and Banking House (types 0xe to 0x10), class 9 holds Storage Shed, Storage House and Storage Hall (types 0x1a to 0x1c)."
+    "Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog. Classes 5 and 9 are building prototype categories (byte 0 of the lpGebaeudePROT record, the field other code reads as category). Other code treats them specially (start buildings in init_HandwerksMeister, category 9 goods query 0x116 Storage Area in d2_ShowRoutingChooseGoodDialog, a sale of object 0x136 Horse Cart in init_SetupBetriebWorkers). The building prototype data and the game's text data name them: class 5 holds Money Exchange, Money Lender and Banking House (types 0xe to 0x10), class 9 holds Storage Shed, Storage House and Storage Hall (types 0x1a to 0x1c)."
   ]
 }

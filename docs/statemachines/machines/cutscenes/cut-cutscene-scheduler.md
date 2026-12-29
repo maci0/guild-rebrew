@@ -87,7 +87,7 @@ stateDiagram-v2
 | `flags` | input | int | 0 | 0 = no special handling, 1 = played by the round change instead of the clock, 2 = must run on the owner even if no local player takes part, 4 = already running, 32 = widescreen scene, 128 = human participants are locked to this event | Flag byte +0x26 of the queue entry. |
 | `is_owner` | input | bool | 1 |  | The local player owns (hosts) the event and therefore decides about it. In a single player game an entry without owner is given to the local player first. |
 | `ready` | input | int | 1 | 0 = a participant is busy in another cutscene, 1 = everybody can attend, -1 = the owner had to be replaced | Answer of cut_CutsceneReady, which asks whether all participants can attend. |
-| `check_ok` | input | bool | 1 |  | Result of the check function registered for the event type, for example cut_NotifyProzess for a trial. 0 means the event has lost its point. |
+| `check_ok` | input | bool | 1 |  | Result of the check function registered for the event type, for example cut_ChkProzess for a trial. 0 means the event has lost its point. |
 | `has_check` | input | bool | 1 |  | The event type has a check function. Hinrichtung, Prozess and most others have one, the bankruptcy scene and the office session do not. |
 | `locked_here` | input | bool | 1 |  | The local player takes part, the entry has flag 128, and the player record already names this cutscene. |
 | `locked_elsewhere` | input | bool | 0 |  | The local player takes part and the entry has flag 128, but the player record names a different cutscene (or none). |

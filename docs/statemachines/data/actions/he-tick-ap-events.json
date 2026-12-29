@@ -5,11 +5,11 @@
   "parent": "actions-overview",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_TickApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.",
+  "summary": "Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. main_RundenEnde calls he_DeleteApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.",
   "stateVar": "he_ApEvents[i].countdown (+0)",
   "sources": [
     {
-      "function": "he_TickApEvents",
+      "function": "he_DeleteApEvents",
       "module": "GOLDTL",
       "va": "0x00546f80",
       "basis": "source"
@@ -29,8 +29,8 @@
   "events": [
     {
       "id": "round",
-      "label": "he_TickApEvents()",
-      "doc": "One call from gm_RunRoundUpdate."
+      "label": "he_DeleteApEvents()",
+      "doc": "One call from main_RundenEnde."
     }
   ],
   "initial": "active",
@@ -55,7 +55,7 @@
       "actions": [
         "countdown--"
       ],
-      "src": "he_TickApEvents:9",
+      "src": "he_DeleteApEvents:9",
       "doc": "The event in this slot has run for its last round. Its data is wiped so the slot is free."
     },
     {
@@ -65,7 +65,7 @@
       "actions": [
         "countdown--"
       ],
-      "src": "he_TickApEvents:8",
+      "src": "he_DeleteApEvents:8",
       "doc": "A round passes and the event in this slot has one round less to live."
     },
     {
@@ -77,7 +77,7 @@
         "countdown--"
       ],
       "doc": "Empty slots keep counting down and are cleared again each round.",
-      "src": "he_TickApEvents:9"
+      "src": "he_DeleteApEvents:9"
     }
   ],
   "notes": [

@@ -614,7 +614,7 @@ extern unsigned int d3s_ShadowCacheCapacity;
 extern unsigned int d3s_ShadowCacheSlotSize;
 
 #if !defined(REBREW_GOLD)
-int d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
+int ts_Create(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 extern float d3s_ShadowDecalVectorB[6];
 extern int d3s_BuildingPointCount;
@@ -656,13 +656,8 @@ int dd_LockSurfaceFlags(unsigned int surf, int flags);
 void d3d_SetMipMaps(unsigned int surf, int a);
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size);
 #else
-D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
-	char* name,
-	D3_SHADOW_MAP_COLOR style,
-	unsigned int flags,
-	unsigned int control
-);
-void d3_LoadTextureSurface(D3_SHADOW_MAP_TEX* texture);
+D3_SHADOW_MAP_TEX* ts_LoadBMP(char* name, D3_SHADOW_MAP_COLOR style, unsigned int flags, unsigned int control);
+void ts_Validate(D3_SHADOW_MAP_TEX* texture);
 #endif
 
 #if defined(REBREW_GOLD)
@@ -825,9 +820,9 @@ int d3s_CacheReturn(Tex* t, int* owner, char flag, unsigned int id, int x8)
 	if (t->id != id || t->flag != flag) {
 		if (t->h != 0) {
 #if defined(REBREW_GOLD)
-			((void (*)(int)) d3_ReleaseTexture)(t->h);
+			((void (*)(int)) ts_Delete)(t->h);
 #else
-			d3_ReleaseTexture(t->h);
+			ts_Delete(t->h);
 #endif
 		}
 		memset(&c, 0, sizeof(c));
@@ -841,9 +836,9 @@ int d3s_CacheReturn(Tex* t, int* owner, char flag, unsigned int id, int x8)
 		c.a = 0x7f;
 #endif
 #if defined(REBREW_GOLD)
-		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, (int) d3s_pal, flag);
+		t->h = ts_Create("*shadow", id, 1, *(int*) &c, 0, 0, 2, (int) d3s_pal, flag);
 #else
-		t->h = d3_CreateTexture("*shadow", id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
+		t->h = ts_Create("*shadow", id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
 #endif
 	}
 	return t->h;
@@ -1685,7 +1680,7 @@ void RecalcShadowTexture(
 		v[5] = (v[2] - minZ) * scaleZ;
 	}
 	if (*(int*) (tex + 0x60) == 0 && d3_HardwareRendering != 0) {
-		((void (*)(int, int, char*)) d3_AcquireCachedSurface)(tex, 2, (char*) d3s_pal);
+		((void (*)(int, int, char*)) tssc_Get)(tex, 2, (char*) d3s_pal);
 	}
 	if (*(int*) (tex + 0x60) != 0) {
 		dd_ClearSurface(*(int*) (tex + 0x60), 0, 0);
@@ -1757,10 +1752,10 @@ char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* 
 				c.a = 0x7f;
 				c.c1 = 1;
 				t = ((D3_SHADOW_MAP_TEX * (*)(char*, D3_SHADOW_MAP_COLOR, unsigned int, unsigned int) )
-						 d3_LoadOrReuseTexture)("Schatten", c, 0, 0);
+						 ts_LoadBMP)("Schatten", c, 0, 0);
 				rec->f0 = t;
 				if (t != 0 && t->f50 == 0) {
-					((void (*)(D3_SHADOW_MAP_TEX*, int)) d3_LoadTextureSurface)(t, 0);
+					((void (*)(D3_SHADOW_MAP_TEX*, int)) ts_Validate)(t, 0);
 				}
 			}
 			else {
@@ -2089,7 +2084,7 @@ void d3s_DeleteTexture(void* s_ptr)
 			p[0] = 0;
 			p[3] = 0;
 		}
-		d3_ReleaseTexture(*(int*) s);
+		ts_Delete(*(int*) s);
 		*(int*) s = 0;
 		*(int**) (s + 0xc) = 0;
 	}
@@ -2415,7 +2410,7 @@ void d3s_DeleteTexture(void* holder_ptr)
 		p[0] = 0;
 		p[3] = 0;
 	}
-	d3_ReleaseTexture((SCENE_RESOURCE*) *holder);
+	ts_Delete((SCENE_RESOURCE*) *holder);
 	holder[0] = 0;
 	holder[2] = 0;
 }
@@ -2587,10 +2582,10 @@ char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* 
 				memset(&c, 0, sizeof(c));
 				c.a = 0x7f;
 				c.c1 = 1;
-				t = d3_LoadOrReuseTexture("Schatten", c, 0, 0);
+				t = ts_LoadBMP("Schatten", c, 0, 0);
 				rec->f0 = t;
 				if (t != 0 && t->f50 == 0) {
-					d3_LoadTextureSurface(t);
+					ts_Validate(t);
 				}
 			}
 			else {

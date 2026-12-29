@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `building` | input | bool | 1 |  | gm_ResolveEntityById found the building named in the command. |
+| `building` | input | bool | 1 |  | gm_FindById found the building named in the command. |
 | `is_lab` | input | bool | 1 |  | The building is an alchemy laboratory (prototype category 0x1e). |
 | `free_entry` | input | bool | 1 |  | A character table entry with id 0xffff exists. |
 | `dead_entry` | input | bool | 0 |  | An entry of kind 0xf (dead character) exists. |
@@ -96,6 +96,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290, GOLDDETL 0x004da6d0, SERVERDE 0x1000b0d0. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to init_SpawnBuildingCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
+- Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290, GOLDDETL 0x004da6d0, SERVERDE 0x1000b0d0. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to sim_CreateCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
 - The SERVERDE build returns 0xffff for a wrong building type without the log call.
 - The skill factor is ((essence3 / 252) + 1) * 0.5.

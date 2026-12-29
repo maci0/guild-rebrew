@@ -5,17 +5,17 @@
   "parent": "action-ap-trait",
   "subsystem": "actions",
   "kind": "sequence",
-  "summary": "Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at +0xba. he_AllocApTraitAction clears it, each state 0 dispatch increments it, and the fifth increment moves the action to state 1.",
+  "summary": "Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at +0xba. he_AllocUni clears it, each state 0 dispatch increments it, and the fifth increment moves the action to state 1.",
   "stateVar": "action[0xba]",
   "sources": [
     {
-      "function": "he_RunApTraitAction",
+      "function": "he_RunUni",
       "module": "GOLDTL",
       "va": "0x00551a20",
       "basis": "source"
     },
     {
-      "function": "he_AllocApTraitAction",
+      "function": "he_AllocUni",
       "module": "GOLDTL",
       "va": "0x005519a0",
       "basis": "source"
@@ -34,7 +34,7 @@
     {
       "id": "round",
       "label": "state 0 dispatch",
-      "doc": "One dispatch of he_RunApTraitAction in action_state 0 that passes the replica and pending command checks."
+      "doc": "One dispatch of he_RunUni in action_state 0 that passes the replica and pending command checks."
     }
   ],
   "initial": "r0",
@@ -83,7 +83,7 @@
       "to": "r1",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction:34",
+      "src": "he_RunUni:34",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     },
     {
@@ -91,7 +91,7 @@
       "to": "r2",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction:34",
+      "src": "he_RunUni:34",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     },
     {
@@ -99,7 +99,7 @@
       "to": "r3",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction:34",
+      "src": "he_RunUni:34",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     },
     {
@@ -107,7 +107,7 @@
       "to": "r4",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction:34",
+      "src": "he_RunUni:34",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     },
     {
@@ -115,7 +115,7 @@
       "to": "r5",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction:34",
+      "src": "he_RunUni:34",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     }
   ],

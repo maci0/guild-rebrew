@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog function has not been called. Nothing of it is on screen. |  |
 | Build entries by mode |  | choice | The dialog text and its entries depend on the mode the dispatcher chose. |  |
-| Dialog loop |  | normal | Frame mask 0x677c7. The body runs once before the first main_RunFrameLoop call. |  |
+| Dialog loop |  | normal | Frame mask 0x677c7. The body runs once before the first MASTER call. |  |
 | Closed |  | final | d2_DestroyForm. |  |
 | Unknown mode |  | final | Form destroyed at once. |  |
 
@@ -56,10 +56,10 @@ stateDiagram-v2
 | 2 | Build entries by mode | automatic | `mode == 0x10` | Dialog loop | The player meets the level: two text lines and a single confirm entry are shown. |  | `io_Text` `d2_GetWindowListItem` | `d2_ConfirmMeisterbrief:24` |
 | 3 | Build entries by mode | automatic |  | Unknown mode | Any other mode has no layout here, so the window is removed again without a loop. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief:29` |
 | 4 | Dialog loop | right-click |  | Dialog loop | A right click leaves the dialog without a request. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief:34` |
-| 5 | Dialog loop | confirm | `!action_queued` | Dialog loop | No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown. | `request_sent = 1`<br>`close_requested = 1` | `he_StartHandlungSearch` `gm_CheckEntityType` `cm_SendCopyEntityData` `io_sprintf` `d2_ResetSelectionAndInput` `sv_MessageBox` | `d2_ConfirmMeisterbrief:45` |
-| 6 | Dialog loop | confirm | `action_queued` | Dialog loop | A request for this building is already pending, so the dialog closes without a second packet and without the notice. | `close_requested = 1` | `he_StartHandlungSearch` | `d2_ConfirmMeisterbrief:71` |
-| 7 | Dialog loop | decline | `mode == 0x20` | Dialog loop | The player chooses the decline entry, which exists only in the two entry layout. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief:73` |
-| 8 | Dialog loop | frame | `close_requested` | Closed | The request window is removed. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief:78` |
+| 5 | Dialog loop | confirm | `!action_queued` | Dialog loop | No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown. | `request_sent = 1`<br>`close_requested = 1` | `he_ff_Handlung` `gm_CheckEntityType` `cm_SendCopyEntityData` `io_sprintf` `d2_ResetSelectionAndInput` `sv_MessageBox` | `d2_ConfirmMeisterbrief:44` |
+| 6 | Dialog loop | confirm | `action_queued` | Dialog loop | A request for this building is already pending, so the dialog closes without a second packet and without the notice. | `close_requested = 1` | `he_ff_Handlung` | `d2_ConfirmMeisterbrief:70` |
+| 7 | Dialog loop | decline | `mode == 0x20` | Dialog loop | The player chooses the decline entry, which exists only in the two entry layout. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief:72` |
+| 8 | Dialog loop | frame | `close_requested` | Closed | The request window is removed. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief:77` |
 
 ## Events
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 | `right-click` | Right button released | The player backs out with a right click. |
 | `confirm` | First entry clicked | The player clicks the first answer, which agrees to the action and its price. |
 | `decline` | Second entry clicked | The player clicks the second answer, which refuses. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
+| `frame` | MASTER returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
 
 ## Variables
 

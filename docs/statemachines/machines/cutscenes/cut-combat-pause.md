@@ -36,8 +36,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fight runs | space | `network == 0` | Fight stands still | The player stops the fight. |  | `ch_PauseCharacter` `d2_ShowStatusBanner` | `cut_RunTacticalCombat:26` |
-| 1 | Fight stands still | space | `network == 0` | Fight runs | The player lets the fight go on. |  | `ch_PauseCharacter` `d2_ShowStatusBanner` | `cut_RunTacticalCombat:26` |
+| 0 | Fight runs | space | `network == 0` | Fight stands still | The player stops the fight. |  | `ch_PauseCharacter` `d2_ShowStatusBanner` | `cmb_CombatLoop:26` |
+| 1 | Fight stands still | space | `network == 0` | Fight runs | The player lets the fight go on. |  | `ch_PauseCharacter` `d2_ShowStatusBanner` | `cmb_CombatLoop:26` |
 
 ## Events
 
@@ -56,4 +56,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunTacticalCombat` | C source | EXACT | GOLDTL `0x004d9f20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_CombatLoop` | C source | EXACT | GOLDTL `0x004d9f20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |

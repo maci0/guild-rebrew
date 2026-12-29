@@ -81,7 +81,7 @@ stateDiagram-v2
 | 4 | Meeting at dawn | step |  | Turn around early? | Back to back, each thinks about honour. |  | `cut_RunTurnRound` | `0x004e0afb` |
 | 5 | Turn around early? | chosen |  | Walking the paces | Both start walking. | `round = 0` | `ch_WalkToDummy` `ch_ActionCallback` | `0x004e0b12` |
 | 6 | Walking the paces | step |  | Choose an action | The paces are done. The finished flag is cleared here, so the first round is always asked for, even after a cheater's early shot. |  | `cut_RunTurnRound` | `0x004e0d04` |
-| 7 | Still standing? | automatic | `knockout` | Result | One man is down. | `loser = first_healthier ? 2 : 1` | `gm_GetEntityHealthRatio` | `0x004e0e62` |
+| 7 | Still standing? | automatic | `knockout` | Result | One man is down. | `loser = first_healthier ? 2 : 1` | `sim_GetPlayerHealthRatio` | `0x004e0e62` |
 | 8 | Still standing? | automatic | `round >= 3` | Result | Three rounds are over and both still stand. The duel ends without a loser. |  |  | `0x004e0ecc` |
 | 9 | Still standing? | automatic |  | Choose an action | Both still stand and the next round begins. |  | `cut_RunTurnRound` | `0x004e0d20` |
 | 10 | Choose an action | chosen |  | Actions play out | Both have chosen. | `round++` | `cut_RunDuelTurn` | `0x004e0d4e` |
@@ -120,7 +120,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cut_MainDuell` | C source | EXACT | GOLDTL `0x004e0620` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
-| `cut_SelectDuellResponse` | C source | EXACT | GOLDTL `0x004e1890` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_AIDuell` | C source | EXACT | GOLDTL `0x004e1890` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 
@@ -130,6 +130,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Computer duellists cheat in one of five cases. In later rounds they shoot about half of the time, taunt about a third and dodge otherwise (cut_SelectDuellResponse:6-21).
+- Computer duellists cheat in one of five cases. In later rounds they shoot about half of the time, taunt about a third and dodge otherwise (cut_AIDuell:6-21).
 - A cheater's early shot can already end the duel. The flag for a finished duel is cleared after the paces (0x004e0d04), so the first round is still played.
 - Mechanics of the health added after the duel, checked in native code (0x004e0f38 to 0x004e0f5e, factor 5.0 at 0x664e78): each hit in cut_ResolveDuelShot (RELOC) adds its damage percentage n (15 to 44, or 5 to 19 with reduced damage) to a byte counter per fighter and takes max health * n / 100 at once through gm_ApplyEntityHealthDelta. After the duel a fighter who did not cheat gets 5 * (counter & 0xff) back through gm_ApplyEntityHealthDelta and text 0x111e; a fighter who cheated gets text 0x1120 or 0x1121 and nothing. The refund is the doctor's treatment, read from the game's text data (Text_J_Duell): 0x111e "The doctor heals some of the wounds", 0x111f the doctor finds no injuries, 0x1120 the doctor refuses to treat the wounds because of cheating, 0x1121 a cheater who is not injured.

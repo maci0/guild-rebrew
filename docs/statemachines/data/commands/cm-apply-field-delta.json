@@ -38,7 +38,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById succeeded."
+      "doc": "gm_FindById succeeded."
     },
     {
       "name": "count",
@@ -148,7 +148,7 @@
       ],
       "calls": [
         "cm_ResolveSpecialEntityId",
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "src": "cm_ApplyFieldDeltaPacket:15",
       "doc": "An attribute command arrives."

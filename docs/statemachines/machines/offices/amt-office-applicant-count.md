@@ -47,17 +47,17 @@ stateDiagram-v2
 | 0 | 0 applicants | accept |  | 1 to 3 applicants | The first applicant is counted. The seat now takes part in the next election. | `n++` |  | `0x004e8185` |
 | 1 | 1 to 3 applicants | accept | `n == 3` | 4 applicants | The fourth applicant is counted and the seat stops taking applications. | `n++` |  | `0x004e8185` |
 | 2 | 1 to 3 applicants | accept |  | 1 to 3 applicants | Another applicant is counted and the seat stays open for more. | `n++` |  | `0x004e8185` |
-| 3 | 4 applicants | applicant-gone |  | 1 to 3 applicants | A full seat loses one applicant and can take applications again. | `n--` |  | `amt_ClearEntityOffices:30` |
-| 4 | 1 to 3 applicants | applicant-gone | `n == 1` | 0 applicants | When the cause is an appointment to the twin seat the slot status also changes from 3 to 4. | `n--` |  | `amt_ClearEntityOffices:30` |
-| 5 | 1 to 3 applicants | applicant-gone |  | 1 to 3 applicants | One of several applicants leaves and the others remain. | `n--` |  | `amt_ClearEntityOffices:30` |
-| 6 | any state | reset |  | 0 applicants | Status 3 command, holder release, or the holder moving to another office. | `n = 0` |  | `amt_ApplyOfficeAssignment:160` |
+| 3 | 4 applicants | applicant-gone |  | 1 to 3 applicants | A full seat loses one applicant and can take applications again. | `n--` |  | `amt_GarbageAmt:30` |
+| 4 | 1 to 3 applicants | applicant-gone | `n == 1` | 0 applicants | When the cause is an appointment to the twin seat the slot status also changes from 3 to 4. | `n--` |  | `amt_GarbageAmt:30` |
+| 5 | 1 to 3 applicants | applicant-gone |  | 1 to 3 applicants | One of several applicants leaves and the others remain. | `n--` |  | `amt_GarbageAmt:30` |
+| 6 | any state | reset |  | 0 applicants | Status 3 command, holder release, or the holder moving to another office. | `n = 0` |  | `amt_ExSetAmtInst:160` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `accept` | Application accepted | An application for this seat passed the check. A combined application for two seats of the same role (arg[5] != 0xff) raises the count of both seats; the second seat must be vacant with fewer than 4 applicants but its status is not checked (0x004e810d to 0x004e8141). |
-| `applicant-gone` | Applicant released or appointed to the twin seat | One applicant no longer competes for this seat. On release (amt_ClearEntityOffices, amt_ReleaseEntityOffices) every seat whose role equals the applicant's +0x168 byte and has a count above 0 is lowered, so both seats of a combined application lose one. |
+| `applicant-gone` | Applicant released or appointed to the twin seat | One applicant no longer competes for this seat. On release (amt_GarbageAmt, amt_GarbageInJail) every seat whose role equals the applicant's +0x168 byte and has a count above 0 is lowered, so both seats of a combined application lose one. |
 | `reset` | Seat vacated | The seat is vacated or reopened and starts with no applicants. |
 
 ## Variables
@@ -71,14 +71,14 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `amt_ExecBewerbung` | native disassembly | EXACT | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ClearEntityOffices` | C source | EXACT | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExSetAmtInst` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_GarbageAmt` | C source | EXACT | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_FindOfficeWantingApplicants` | C source | EXACT | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ReleaseEntityOffices` | C source | EXACT | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_GarbageInJail` | C source | EXACT | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_RankAvailableOffices` | C source | EXACT | GOLDTL `0x004e8ee0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 
 - The election code collects at most min(pcount, 4) applicants by scanning all characters for a matching +0x168 byte.
-- The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (amt_ApplyOfficeAssignment:99).
+- The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (amt_ExSetAmtInst:99).
 - The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, SERVER.amt_fio_LoadAemter:43); that writer is not modelled.

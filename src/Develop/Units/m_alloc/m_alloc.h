@@ -90,9 +90,9 @@ void sv_OpenPanel(char* name);
 #endif
 void d2_LoadCityMapImage(void);
 void d2_RefreshTownView(unsigned char a0, int a1);
-void d2_ReleaseOverlaySprite(void* node);
+void d2_DestroyFade(void* node);
 int d2_Show(int idx, char* path);
-void d2_UpdateFloatingStatTexts(void);
+void cmb_UpdateHitInfos(void);
 extern void* d3_ActiveLights;
 char d3q_AddObject2Node(char* e, char* ctx);
 char* d3q_AddAllInside(char* src, float* lo, float* hi);
@@ -106,7 +106,7 @@ extern int d3_LightSortCount;
 extern void* d3_LightSortList;
 extern int d3_MaxLightListCount;
 void d3_ReadObjectEvents(void* r, char* o);
-void d3_RebuildSceneQuadtree(void);
+void init_Quadtree(void);
 void d3_RemoveDisplayAdapter(int idx);
 void d3_ResetLightBuffers(void);
 void d3ps_SetPosition(char* p, float* position);
@@ -124,14 +124,14 @@ void d3sndw_Exit(void);
 int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
 int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue);
 extern int d3_LightBufferResetSlot;
-void gm_AllocAmbientAnimals(void);
-void gm_FreeAmbientAnimalSlots(void);
+void anm_Init(void);
+void anm_Done(void);
 void hp_SyncProdSetting(char* p);
-void ls_CaptureSavePreview(void);
+void opt_CreateScreenshot(void);
 struct HP_PROD_ENTRY;
 void ls_FreeProdNodes(struct HP_PROD_ENTRY* p);
 int m_UnlinkAndFreeNode(char* a);
-int main_CreateGameWindowAndDevice(int topmost);
+int main_OpenGfxEngine(int topmost);
 int main_InitRuntime(void);
 int sfx_OpenDigOutput(int* out, int channels, int bits, int rate);
 int sfx_CloseDigOutput(int* waveDriver);
@@ -140,7 +140,7 @@ int sb_UnloadSampleBank(char* a0);
 int sbs_DeleteSampleFromVariation(char* set, char* name);
 int shp_Convert24To16(char* raw);
 int shp_Convert8To16(char* raw);
-char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
+char* shp_GrabBit16(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
 void sb_UnloadAll(void);
 extern char str_ch_Create_Character[20];
 int tr_startup(unsigned short count);
@@ -156,7 +156,7 @@ extern char str_main[5];
 
 #ifndef REBREW_SERVER
 extern char* sb_Voices;
-extern unsigned int tb_TimeCaps[2];
+extern unsigned int tb_TimerCaps[2];
 extern int tb_TimerId;
 #endif
 

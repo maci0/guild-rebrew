@@ -84,7 +84,7 @@
       "init": 5,
       "min": 0,
       "max": 120,
-      "doc": "gm_GetElapsedMinutes since the last update time at +0xb8."
+      "doc": "gm_time_DeltaTime since the last update time at +0xb8."
     },
     {
       "name": "tech_pct",
@@ -190,7 +190,7 @@
       "id": "freed",
       "label": "Freed",
       "kind": "final",
-      "doc": "The search is over. he_FreeAction released the record."
+      "doc": "The search is over. he_FreeHandlungsEinheit released the record."
     }
   ],
   "transitions": [
@@ -201,7 +201,7 @@
       "guard": "workers_at_start == 0",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "None of the four actor ids resolves: the record is freed.",
       "src": "he_StartRohstoffsuchen:23"
@@ -230,7 +230,7 @@
       "event": "tick",
       "guard": "closed",
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_AddTime"
       ],
       "doc": "Outside opening hours: pushes the time at +0x52 on by 5 minutes and returns.",
@@ -242,7 +242,7 @@
       "event": "tick",
       "guard": "!record_valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "House or owner is unset: frees the record without payout and without releasing the actor slots.",
       "src": "0x00579812"
@@ -273,7 +273,7 @@
         "time_left -= elapsed"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_GetBuildingTechEffect",
         "gm_AddTime"
       ],
@@ -289,7 +289,7 @@
         "time_left -= elapsed"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "gm_GetBuildingTechEffect",
         "gm_AddTime"
       ],
@@ -312,7 +312,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Yield is the integer part of +0xb0, at least 1. Sells it into the store and builds the report (Zigeuner texts 0x4222 to 0x4225 for category 0x1f, Friedhof texts 0x412c to 0x412f otherwise). The message box is shown only when the house slot kind is 6 or 7 and the building owner is absent or has +0x1b4 bit 0 clear. Then releases the four actor slots and frees the record.",
       "src": "0x00579a37"
@@ -323,7 +323,7 @@
       "calls": [
         "he_CountActionActors",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No actors left (the yield is forced to -1), or building or store missing: no payout and no message. Releases the actor slots and frees the record.",
       "src": "0x00579c9f"
@@ -334,7 +334,7 @@
       "event": "tick",
       "guard": "!record_valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The search was stopped from outside and the record has no house or owner: it is freed without payout or report.",
       "src": "0x00579812"
@@ -355,7 +355,7 @@
         "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The search was stopped from outside, but the find so far is still delivered. The state stays -2, so he_CountActionActors is not asked. Payout, report and release are as in state -1.",
       "src": "0x00579a2c"

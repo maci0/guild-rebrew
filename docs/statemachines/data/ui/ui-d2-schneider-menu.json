@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame.",
+  "summary": "Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. lc_HandleEinkauf runs every frame.",
   "sources": [
     {
       "function": "d2_RunSchneiderMenu",
@@ -37,10 +37,10 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowLagerOptions",
-        "2": "d2_RunProduktionDialog",
-        "3": "d2_OpenTransportPanel",
-        "4": "d2_ShowPersonalbuch",
+        "1": "ob_Lager",
+        "2": "lc_HandleProduktion",
+        "3": "ob_TransportNormal",
+        "4": "ob_Personalbuch",
         "5": "d2_OpenMeisterbriefDialog",
         "6": "d2_ShowHandelSearch",
         "7": "d2_SelectPlauschTarget"
@@ -91,8 +91,8 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
-      "doc": "The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here."
+      "label": "MASTER returns 0",
+      "doc": "The shared frame loop returns 0, which ends the menu. The cause is decided inside MASTER and is not visible here."
     }
   ],
   "initial": "idle",
@@ -138,7 +138,7 @@
       ],
       "src": "d2_RunSchneiderMenu:41",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "Opens the storage options of the workshop."
     },
@@ -152,7 +152,7 @@
       ],
       "src": "d2_RunSchneiderMenu:44",
       "calls": [
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
       "doc": "Opens the production dialog to plan what the tailor makes."
     },
@@ -166,7 +166,7 @@
       ],
       "src": "d2_RunSchneiderMenu:47",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "Opens the transport panel to send goods by cart."
     },
@@ -180,7 +180,7 @@
       ],
       "src": "d2_RunSchneiderMenu:50",
       "calls": [
-        "d2_ShowPersonalbuch"
+        "ob_Personalbuch"
       ],
       "doc": "Opens the Personalbuch to manage the workers."
     },

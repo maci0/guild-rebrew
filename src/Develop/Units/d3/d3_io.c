@@ -548,13 +548,13 @@ struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
 int vfs_TFindFileName(char*, int, int, char*);
 
 #if defined(REBREW_GOLD)
-void d3_AddRefTexture(void* texture, char all);
+void ts_IncRefCount(void* texture, char all);
 void AllocateObjectMemory(int part);
 #endif
 void* d3_GetActiveLOD(Ent*);
 
 #if !defined(REBREW_GOLD)
-void d3_AddRefTexture(int, int);
+void ts_IncRefCount(int, int);
 #endif
 void AddObjectDrawData(char* o);
 void d3_AttachStockHelper();
@@ -577,7 +577,7 @@ void LoadBF(void*, void*);
 BGF_OBJ* d3_LoadFastChunk(char* name, char* objectName, char* nametab, int namestep, int namecount);
 
 #if !defined(REBREW_GOLD)
-void* d3_LoadOrReuseTexture(char* name, BGF_TEXTURE_STYLE style, unsigned char flags, unsigned char control);
+void* ts_LoadBMP(char* name, BGF_TEXTURE_STYLE style, unsigned char flags, unsigned char control);
 #endif
 char* d3_LoadObjCollect();
 void d3r_BoundingBox(void);
@@ -784,7 +784,7 @@ void d3_AttachStockHelper(Ent* e, Obj* o, int id)
 			if (o->faces[k].source != 0 && o->faces[k].source->texture_slot == i) {
 				if (o->faces[k].texture != 0) {
 					o->cur[i] = o->faces[k].texture;
-					d3_AddRefTexture(o->cur[i], 1);
+					ts_IncRefCount(o->cur[i], 1);
 				}
 				else {
 					sprintf(buf, "stock object %s, texture %s not found", m->name, m->texture_names[i]);
@@ -843,7 +843,7 @@ void d3_AttachStockHelper(Ent* e, Obj* o, int id)
 	for (i = 0; i < m->count; i++) {
 		o->cur[i] = m->tex[i];
 		if (o->cur[i] != 0) {
-			d3_AddRefTexture(o->cur[i], 1);
+			ts_IncRefCount(o->cur[i], 1);
 		}
 	}
 	copy0(o->cur + m->count, o->cur, m->count * 4);
@@ -1005,7 +1005,7 @@ void d3_DeleteStockObject(char* model)
 	for (i = 0; i < *(int*) (model + 0x4c); i++) {
 		index = *(int*) (*(char**) (model + 0x48) + i * 0x38 + 0x24);
 		if (index != -1 && released[index] == 0) {
-			d3_ReleaseTexture(&d3_TextureBank[index]);
+			ts_Delete(&d3_TextureBank[index]);
 			index = *(int*) (*(char**) (model + 0x48) + i * 0x38 + 0x24);
 			released[index] = 1;
 		}
@@ -1040,7 +1040,7 @@ void d3_ReleaseAGFMesh(char* e)
 		do {
 			p = ((char**) ((D3_MESH*) e)->textures)[i];
 			if (p != 0) {
-				d3_ReleaseTexture((int) p);
+				ts_Delete((int) p);
 			}
 			i++;
 		} while (i < *(int*) (e + 0x1e4));
@@ -2183,8 +2183,7 @@ char* d3_LoadObjCollect(char* name, char* objectName, char* nametab, int nameste
 			style.color = hdr.tex[i].color_byte;
 			style.force_full_resolution = hdr.tex[i].full_resolution_flags;
 			if (hdr.tex[i].preferred_name[0] == 0) {
-				loaded_texture = ((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) )
-									  d3_LoadOrReuseTexture)(
+				loaded_texture = ((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) ) ts_LoadBMP)(
 					obj->texnamen[i],
 					style,
 					(unsigned char) (((hdr.tex[i].load_flag_bit_6_source << 4 | hdr.tex[i].load_flag_bits_2_to_5_source)
@@ -2195,18 +2194,17 @@ char* d3_LoadObjCollect(char* name, char* objectName, char* nametab, int nameste
 				);
 			}
 			else {
-				loaded_texture =
-					((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) ) d3_LoadOrReuseTexture)(
-						obj->texnamen[i],
-						style,
-						(unsigned char) ((((hdr.tex[i].load_flag_bit_6_source << 4 |
-											hdr.tex[i].load_flag_bits_2_to_5_source)
-											   << 1 |
-										   hdr.tex[i].load_flag_bit_1_source)
-										  << 1) |
-										 1),
-						(unsigned char) (hdr.tex[i].control_high_source << 4 | hdr.tex[i].control_low_source)
-					);
+				loaded_texture = ((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) ) ts_LoadBMP)(
+					obj->texnamen[i],
+					style,
+					(unsigned char) ((((hdr.tex[i].load_flag_bit_6_source << 4 |
+										hdr.tex[i].load_flag_bits_2_to_5_source)
+										   << 1 |
+									   hdr.tex[i].load_flag_bit_1_source)
+									  << 1) |
+									 1),
+					(unsigned char) (hdr.tex[i].control_high_source << 4 | hdr.tex[i].control_low_source)
+				);
 			}
 			if (loaded_texture != 0) {
 				idx = (BGF_BANK_ENTRY*) loaded_texture - (BGF_BANK_ENTRY*) ((char*) d3_TextureBank);

@@ -163,7 +163,7 @@
       ],
       "calls": [
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice"
+        "snd_WorkerComment"
       ],
       "doc": "The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges.",
       "src": "d2_OpenTaschendiebstahlDialog:73"

@@ -50,7 +50,7 @@
         "4": "Objekt",
         "5": "door or gate"
       },
-      "doc": "What sv_UpdateSceneHover found."
+      "doc": "What sv_HandleCursorAnis found."
     },
     {
       "name": "controllable",
@@ -147,7 +147,7 @@
         "selected_persons = 0"
       ],
       "calls": [
-        "sv_ResetSelectionState"
+        "sv_DeselectAllObjects"
       ],
       "doc": "A click on nothing deselects everything.",
       "src": "0x005309ed"
@@ -182,7 +182,7 @@
       "calls": [
         "gm_GetEntityUiFlags",
         "sv_ClearObjectSelection",
-        "d3snd_PlayObjectClickSound"
+        "snd_WorkerClick"
       ],
       "doc": "The old selection is cleared and this person alone is selected.",
       "src": "0x005308ee"

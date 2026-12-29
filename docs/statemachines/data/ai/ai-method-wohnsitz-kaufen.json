@@ -8,14 +8,14 @@
   "summary": "Computer player method 0x10: buy a house that is offered for sale. The pick callback needs an existing residence and no running action 0xd, takes 66% of the season treasury as budget, allows house types 4 to 7 by privilege and drops the types up to the level of the current home. It then looks for a matching building with a sale offer (action 0x1b): an affordable one becomes a purchase order, an unaffordable one triggers a loan request when the missing share is small enough. The run callback buys the ordered building at the offered price.",
   "sources": [
     {
-      "function": "ai_StartWohnsitzKaufen",
+      "function": "am_PssblWohnsitzKaufen",
       "module": "GOLDTL",
       "va": "0x00497990",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "ai_RunWohnsitzKaufen",
+      "function": "am_ExecWohnsitzKaufen",
       "module": "GOLDTL",
       "va": "0x00497e60",
       "status": "RELOC",
@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch finds a running action 0xd for the entity."
+      "doc": "he_ff_Handlung finds a running action 0xd for the entity."
     },
     {
       "name": "owns_residence",
@@ -119,12 +119,12 @@
   "events": [
     {
       "id": "start",
-      "label": "ai_StartWohnsitzKaufen()",
+      "label": "am_PssblWohnsitzKaufen()",
       "doc": "The decision cycle asks this method whether it wants to act."
     },
     {
       "id": "run",
-      "label": "ai_RunWohnsitzKaufen()",
+      "label": "am_ExecWohnsitzKaufen()",
       "doc": "The decision cycle executes the order the pick callback wrote."
     }
   ],
@@ -171,7 +171,7 @@
     {
       "id": "bought",
       "label": "Bought",
-      "doc": "gm_BuyBuilding was called and the run callback returned 0x10."
+      "doc": "gm_GebaeudeKaufen was called and the run callback returned 0x10."
     }
   ],
   "transitions": [
@@ -235,7 +235,7 @@
       "to": "rejected",
       "guard": "kind3 || (phase == 0 && msg_kind != 0) || (phase == 1 && msg_kind != 4 && msg_kind != 5) || action_0xd || !owns_residence",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "src": "0x004979d1",
       "doc": "Entities of kind 3, a message of the wrong kind for the phase, a running action 0xd or no residence end the evaluation with 0."
@@ -252,7 +252,7 @@
       "to": "c-search",
       "calls": [
         "gm_GetSeasonTreasury",
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "gm_StartFilteredEntitySearch"
       ],
       "src": "0x00497b9e",
@@ -263,7 +263,7 @@
       "to": "c-price",
       "guard": "offer_found",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "src": "0x00497c40",
@@ -299,7 +299,7 @@
       ],
       "calls": [
         "gm_CalculateGebaeudeValue",
-        "ai_StartKreditNehmen"
+        "am_PssblKreditNehmen"
       ],
       "src": "0x00497cf3",
       "doc": "The missing share of the price is below 25% minus half the relative amount by which the price exceeds the building's value, so the more overpriced the house, the less may be borrowed. The shortfall goes to the loan method (code 0x10) and its result is returned."
@@ -323,10 +323,10 @@
         "run_ret = 0x10"
       ],
       "calls": [
-        "he_StartHandlungSearch",
-        "gm_BuyBuilding"
+        "he_ff_Handlung",
+        "gm_GebaeudeKaufen"
       ],
-      "src": "ai_RunWohnsitzKaufen:15",
+      "src": "am_ExecWohnsitzKaufen:15",
       "doc": "The sale offer for the ordered building is still there, so the building is bought at the offered price."
     },
     {
@@ -337,15 +337,15 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_RunWohnsitzKaufen:13",
+      "src": "am_ExecWohnsitzKaufen:13",
       "doc": "The order is not a purchase or the offer has gone, so nothing is bought."
     }
   ],
   "notes": [
-    "ai_StartWohnsitzKaufen was SIZE_MISMATCH when its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.",
+    "am_PssblWohnsitzKaufen was SIZE_MISMATCH when its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.",
     "Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors at 0x00664178, 0x00664158 and 0x006628bc, where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25, are 0.66, -0.5 and 0.25 in the GOLDTL image. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.",
     "The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.",
     "For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.",
-    "ai_RunWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_BuyBuilding."
+    "am_ExecWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_GebaeudeKaufen."
   ]
 }

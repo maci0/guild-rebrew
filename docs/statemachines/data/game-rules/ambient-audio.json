@@ -5,11 +5,11 @@
   "parent": "map-game-rules-time",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. Rain, winter and interiors silence the loops.",
+  "summary": "snd_UpdateAmbientSfx runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. Rain, winter and interiors silence the loops.",
   "stateVar": "gm_AmbientPrimaryVoice, gm_AmbientSecondaryVoice",
   "sources": [
     {
-      "function": "gm_UpdateAmbientAudio",
+      "function": "snd_UpdateAmbientSfx",
       "module": "GOLDTL",
       "va": "0x004c16c0",
       "basis": "source"
@@ -30,7 +30,7 @@
       "init": 1,
       "min": 0,
       "max": 3,
-      "doc": "gm_GetSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter."
+      "doc": "gm_time_GetRealSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter."
     },
     {
       "name": "season_changed",
@@ -89,8 +89,8 @@
   "events": [
     {
       "id": "frame",
-      "label": "gm_UpdateAmbientAudio()",
-      "doc": "Called from main_RunFrameLoop every frame."
+      "label": "snd_UpdateAmbientSfx()",
+      "doc": "Called from MASTER every frame."
     }
   ],
   "initial": "silent",
@@ -123,7 +123,7 @@
       "event": "frame",
       "guard": "!outdoor",
       "doc": "Inside a building or with ambient sound off: all timers are reset so nothing fires right after coming back out.",
-      "src": "gm_UpdateAmbientAudio:272"
+      "src": "snd_UpdateAmbientSfx:272"
     },
     {
       "from": "crickets",
@@ -137,7 +137,7 @@
         "sb_Stop"
       ],
       "doc": "The player went indoors or the season changed: the cricket voice stops.",
-      "src": "gm_UpdateAmbientAudio:18"
+      "src": "snd_UpdateAmbientSfx:18"
     },
     {
       "from": "crickets-full",
@@ -152,7 +152,7 @@
         "sb_Stop"
       ],
       "doc": "The player went indoors or the season changed: both loops stop.",
-      "src": "gm_UpdateAmbientAudio:23"
+      "src": "snd_UpdateAmbientSfx:23"
     },
     {
       "from": "crickets",
@@ -166,7 +166,7 @@
         "sb_Stop"
       ],
       "doc": "Heavy rain or winter silences the crickets.",
-      "src": "gm_UpdateAmbientAudio:67"
+      "src": "snd_UpdateAmbientSfx:67"
     },
     {
       "from": "crickets-full",
@@ -181,7 +181,7 @@
         "sb_Stop"
       ],
       "doc": "Heavy rain or winter silences both loops.",
-      "src": "gm_UpdateAmbientAudio:67"
+      "src": "snd_UpdateAmbientSfx:67"
     },
     {
       "from": "silent",
@@ -196,7 +196,7 @@
         "sb_PlayByName"
       ],
       "doc": "The cricket timer fires in season 1: a variation and the base loop start together.",
-      "src": "gm_UpdateAmbientAudio:147"
+      "src": "snd_UpdateAmbientSfx:147"
     },
     {
       "from": "silent",
@@ -210,7 +210,7 @@
         "sb_PlayByName"
       ],
       "doc": "The cricket timer fires and the probability roll passes: Grillen_l starts with a random loop count.",
-      "src": "gm_UpdateAmbientAudio:133"
+      "src": "snd_UpdateAmbientSfx:133"
     },
     {
       "from": "crickets",
@@ -224,7 +224,7 @@
         "sb_PlayByName"
       ],
       "doc": "In season 1 the base loop is added on the next timer.",
-      "src": "gm_UpdateAmbientAudio:147"
+      "src": "snd_UpdateAmbientSfx:147"
     },
     {
       "from": "crickets-full",
@@ -238,7 +238,7 @@
         "sb_Stop"
       ],
       "doc": "Outside summer the endless loop is dropped when the timer fires. Not reachable in practice, because a season change already stops both voices; the original code would also write through the cleared pointer here.",
-      "src": "gm_UpdateAmbientAudio:173"
+      "src": "snd_UpdateAmbientSfx:173"
     },
     {
       "from": "crickets",
@@ -249,7 +249,7 @@
         "sb_PlayByName"
       ],
       "doc": "The timer fires again and the current playback has at most 2 loops left: a new Grillen_l playback starts. The old voice is not stopped; only the pointer is replaced, so it plays out its remaining loops.",
-      "src": "gm_UpdateAmbientAudio:120"
+      "src": "snd_UpdateAmbientSfx:120"
     },
     {
       "from": "crickets",
@@ -259,7 +259,7 @@
         "sb_SetVolume"
       ],
       "doc": "Between timers only the volume is adjusted to the camera height.",
-      "src": "gm_UpdateAmbientAudio:99"
+      "src": "snd_UpdateAmbientSfx:99"
     },
     {
       "from": "crickets-full",
@@ -269,7 +269,7 @@
         "sb_SetVolume"
       ],
       "doc": "Between timers only the volumes are adjusted to the camera height.",
-      "src": "gm_UpdateAmbientAudio:99"
+      "src": "snd_UpdateAmbientSfx:99"
     },
     {
       "from": "silent",
@@ -283,7 +283,7 @@
         "sb_PlayByName"
       ],
       "doc": "The cricket timer fires in summer but the probability roll fails: only the endless loop starts.",
-      "src": "gm_UpdateAmbientAudio:145"
+      "src": "snd_UpdateAmbientSfx:145"
     },
     {
       "from": "base-only",
@@ -297,7 +297,7 @@
         "sb_Stop"
       ],
       "doc": "The player went indoors, the season changed or heavy rain began: the endless loop stops.",
-      "src": "gm_UpdateAmbientAudio:68"
+      "src": "snd_UpdateAmbientSfx:68"
     },
     {
       "from": "base-only",
@@ -312,7 +312,7 @@
         "sb_SetVolume"
       ],
       "doc": "The timer fires and the roll passes: a limited playback joins the endless loop.",
-      "src": "gm_UpdateAmbientAudio:133"
+      "src": "snd_UpdateAmbientSfx:133"
     },
     {
       "from": "base-only",
@@ -322,14 +322,14 @@
         "sb_SetVolume"
       ],
       "doc": "The endless loop volume follows the camera height.",
-      "src": "gm_UpdateAmbientAudio:99"
+      "src": "snd_UpdateAmbientSfx:99"
     },
     {
       "from": "silent",
       "to": "silent",
       "event": "frame",
       "doc": "The player hears no crickets, and it is not yet time for them to start.",
-      "src": "gm_UpdateAmbientAudio:12"
+      "src": "snd_UpdateAmbientSfx:12"
     }
   ],
   "notes": [

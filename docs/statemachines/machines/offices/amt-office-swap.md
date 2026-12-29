@@ -61,21 +61,21 @@ stateDiagram-v2
 | 5 | Swap command sent | execute |  | Execution check | The command runs on all machines. |  |  | `amt_ExSwapAemter:11` |
 | 6 | Execution check | automatic | `points < 6` | Refused | The initiator cannot pay the 6 action points. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_ExSwapAemter:15` |
 | 7 | Execution check | automatic | `!holders_alive` | Refused | A seat or its holder vanished since the request. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `amt_ExSwapAemter:25` |
-| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `amt_ExSwapAemter:46` |
+| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder nor the initiator is of type 6, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `msg_SesselVertauschen` | `amt_ExSwapAemter:46` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `request` | amt_SendAndWaitOfficeCommand(initiator, a, b) | Called from d2_RunGegenspionageDialog for the player and for AI characters. |
-| `execute` | amt_ExSwapAemter(request) | The swap command executes through cm_ExSimCommand. |
+| `execute` | amt_ExSwapAemter(request) | The swap command executes through cm_ExSwapAemter. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `args_ok` | input | bool | 1 |  | Initiator and both holders are given. |
-| `both_hold_office` | input | bool | 1 |  | srv_GetEntityOfficeSlot finds an office slot for each of the two. |
+| `both_hold_office` | input | bool | 1 |  | amt_GetAmtByPlayer finds an office slot for each of the two. |
 | `same_group_level` | input | bool | 1 |  | The role templates of the two offices have the same group (+4) and level (+8). |
 | `points` | input | int | 10 | 0..20 | Action points of the initiator, dword at +0x194. |
 | `holders_alive` | input | bool | 1 |  | At execution both slots are found among slots 0 to 29 and their holders exist. |
@@ -89,9 +89,9 @@ stateDiagram-v2
 | `amt_RequestSwapAemter` | C source | EXACT | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ExSwapAemter` | C source | EXACT | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SendAndWaitOfficeCommand` | C source | EXACT | GOLDTL `0x005d75d0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `amt_NotifyOfficeSwap` | C source | EXACT | GOLDTL `0x005b2900` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
+| `msg_SesselVertauschen` | C source | EXACT | GOLDTL `0x005b2900` | [`notify.c`](../../../../src/Develop/DieGildeAddOn/windows/notify.c) |
 | `amt_SwapOfficeHolders` | C source | EXACT | SERVER `0x1000b880` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `cm_ExSimCommand` | C source | EXACT | GOLDTL `0x004cd750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExSwapAemter` | C source | EXACT | GOLDTL `0x004cd750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

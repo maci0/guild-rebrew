@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | main_RunFrameLoop returns nonzero | One frame of the modal loop. |
-| `closed` | main_RunFrameLoop returns 0 | The frame loop ended because d2_DialogCloseRequested was set. |
+| `frame` | MASTER returns nonzero | One frame of the modal loop. |
+| `closed` | MASTER returns 0 | The frame loop ended because d2_DialogCloseRequested was set. |
 
 ## Variables
 
@@ -92,5 +92,6 @@ stateDiagram-v2
 ## Notes
 
 - The dialog returns at once without a form when the stop's target table or owner record is not found (d2_EditRoutePointDialog:30).
+- The DirectDraw dialog verifies as RELOC in both Gold editions. Keeping the save-loader declaration beside its caller and removing the unused control type restore the native order of the two stack reloads.
 - The number of slot icons (1, 2 or 3) follows the owner record type minus 0x134.
 - Native check of GOLDTL 0x4bf1b0: the call sequence matches the C, including d2_DestroyElementTriple only on the upper slot path (0x4bf737) and no destroy after d2_RunChooseRoutingGoodDialog (0x4bf74c).

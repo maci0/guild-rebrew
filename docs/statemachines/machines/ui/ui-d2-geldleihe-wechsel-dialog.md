@@ -69,7 +69,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Transfer running? | The desk opens with up to four town rows. Text 0x190a appears when the lender holds no money. | `started = 0` | `d2_LoadForm` `d2_CreateButtonRow` `gm_SumContainerCredits` `d2_PopulateGeldleiheRows` | `d2_RunGeldleiheWechselDialog:36` |
-| 1 | Transfer running? | automatic | `transfer_running` | Transfer under way | A transfer from this lender is already on its way. |  | `he_StartHandlungSearch` | `d2_RunGeldleiheWechselDialog:99` |
+| 1 | Transfer running? | automatic | `transfer_running` | Transfer under way | A transfer from this lender is already on its way. |  | `he_ff_Handlung` | `d2_RunGeldleiheWechselDialog:99` |
 | 2 | Transfer running? | automatic |  | No item picked | No transfer runs, so a new one can be set up. |  |  | `d2_RunGeldleiheWechselDialog:121` |
 | 3 | No item picked | pick-item |  | Item picked | The player ticks the money to send. |  | `d2_PopulateInventoryGrid` `d2_SetElementEnabled` | `d2_RunGeldleiheWechselDialog:117` |
 | 4 | Item picked | unpick-item |  | No item picked | The player unticks the money. |  | `d2_SetElementEnabled` | `d2_RunGeldleiheWechselDialog:153` |
@@ -117,7 +117,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - Scroll arrows (button actions 3 and 4) move the town and store lists by 0x4c pixels; they appear only with more than four rows (d2_RunGeldleiheWechselDialog:159-201).
-- GOLD 0x0059d730 was read: the dialog ends at 0x0059dd44 (tail jump to d3_EndCameraAndUiMode); the 2339 byte inventory extent also covers the next function at 0x0059dd50 (the geldleihe_info dialog). Up to 0x0059dd44 the call order matches GOLDTL 0x005a6880. The differences are the control record layout (32 byte stride, word fields) and the accept test: GOLD tests button action 0 (0x0059dcd3, global 0xf8a668), GOLDTL compares with 2 (0x005a6e18, global 0x100f1dc), as the WECHSEL_ACCEPT macro says.
+- GOLD 0x0059d730 was read: the dialog ends at 0x0059dd44 (tail jump to sv_ZoomOut); the 2339 byte inventory extent also covers the next function at 0x0059dd50 (the geldleihe_info dialog). Up to 0x0059dd44 the call order matches GOLDTL 0x005a6880. The differences are the control record layout (32 byte stride, word fields) and the accept test: GOLD tests button action 0 (0x0059dcd3, global 0xf8a668), GOLDTL compares with 2 (0x005a6e18, global 0x100f1dc), as the WECHSEL_ACCEPT macro says.
 - Loop flags 0x677c7.

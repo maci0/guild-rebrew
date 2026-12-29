@@ -1,9 +1,9 @@
 [
   {
-    "functions": ["he_NotifyFeudEnded"],
+    "functions": ["msg_RevengePeace"],
     "verdict": "part-of",
     "machine": "ai-entity-feud",
-    "reason": "Posts the feud-ended message (text 0x132f with random gendered phrasing) to a player-kind recipient (state 6 or 7) when ai_UpdateEntityFeud ends a feud."
+    "reason": "Posts the feud-ended message (text 0x132f with random gendered phrasing) to a player-kind recipient (state 6 or 7) when ai_CalcMainTarget ends a feud."
   },
   {
     "functions": ["he_NotifyFriedhof12"],
@@ -18,46 +18,46 @@
     "reason": "Posts the _NACHRICHTEN_FRIEDHOF_13 message (text 0x40ac plus one of three random lines) for he_RunHauchDesVerfalls."
   },
   {
-    "functions": ["he_NotifyLawChange"],
+    "functions": ["msg_ChangeGesetz"],
     "verdict": "part-of",
     "machine": "cm-command-dispatch-40-5f",
     "reason": "Tells the local player (text 0x20c5) that another entity changed a law; called from gm_ApplyLawChange under the cm_ExSetGesetz command."
   },
   {
-    "functions": ["he_NotifyObjektMessage"],
+    "functions": ["msg_PamphletFault"],
     "verdict": "part-of",
     "machine": "he-start-pamphlet",
-    "reason": "Posts text 0x20bd to the pamphlet target if it is a player-kind entity (state 6 or 7) when he_StartPamphlet starts the action."
+    "reason": "Posts text 0x20bd to the pamphlet target if it is a player-kind entity (state 6 or 7) when he_AllocPamphlet starts the action."
   },
   {
-    "functions": ["he_NotifyOfficeAction"],
+    "functions": ["msg_AntragAbsetzen"],
     "verdict": "part-of",
     "machine": "amt-office-assignment-apply",
-    "reason": "Posts text 0x20bb naming the setter to a player-kind recipient when amt_ApplyOfficeAssignment applies an office change."
+    "reason": "Posts text 0x20bb naming the setter to a player-kind recipient when amt_ExSetAmtInst applies an office change."
   },
   {
-    "functions": ["he_NotifyPlagueInfection"],
+    "functions": ["msg_PestEvent"],
     "verdict": "part-of",
     "machine": "action-plague-event",
     "reason": "Picks one of two plague texts (0x20ca or 0x20cb) and picture KATASTROPHE_PEST_HS_0_3 or _4 and posts it to an infected player-kind entity for he_RunEvtPest."
   },
   {
-    "functions": ["he_NotifyPlotSlotPurchase"],
+    "functions": ["msg_DunkleEckeKauf"],
     "verdict": "part-of",
     "machine": "cm-election-or-trade",
     "reason": "Posts text 0x20bc (buyer, building, slot) to a player-kind recipient when cm_ClientExElectionOrTrade records a plot slot purchase."
   },
   {
-    "functions": ["he_NotifyStraftatExpired"],
+    "functions": ["msg_BeweisKilled"],
     "verdict": "part-of",
     "machine": "gs-straftat-record-state",
     "reason": "Posts text 0x1747 to the record owner when a Straftat (crime) record is cleared or removed."
   },
   {
-    "functions": ["he_NotifyThemaPredigt"],
+    "functions": ["msg_Gottesdienst"],
     "verdict": "part-of",
     "machine": "action-predigt",
-    "reason": "Posts the sermon topic text 0x20c1 to the target and broadcasts text 0x20c2 to every other player-kind entity of the 768 slots, for he_RunPredigt."
+    "reason": "Posts the sermon topic text 0x20c1 to the target and broadcasts text 0x20c2 to every other player-kind entity of the 768 slots, for he_RunGottesdienst."
   },
   {
     "functions": ["he_PickNearestWirtshaus"],
@@ -89,13 +89,13 @@
     "reason": "Builds a kind 0x11 code 9 entity message with value and flags for a person or building record (types 6 or 7), appends an optional second text with flag 0x10 and sends it through cm_SendRawEntityPacket; returns -1 for other records."
   },
   {
-    "functions": ["he_PostSimPersonal"],
+    "functions": ["he_PersonalSupervisor"],
     "verdict": "part-of",
     "machine": "action-daily-routine",
     "reason": "Sends a copy-entity request of kind 0x3a (the daily routine action, he_StartSimPersonal) for the local player; the game loop calls it each round on the host."
   },
   {
-    "functions": ["he_PruneStammtischSeats"],
+    "functions": ["he_SupervisorStammtisch"],
     "verdict": "part-of",
     "machine": "cm-election-join-leave",
     "reason": "Scans buildings of type 0x16 and, for each of the four Stammtisch seats whose occupant is missing, dead or in state 0xf, sends a 'leav' join/leave election request."
@@ -113,7 +113,7 @@
     "reason": "Registers the create and run handlers of action kind 0xa2 (special offices)."
   },
   {
-    "functions": ["he_RegisterActionHandlers"],
+    "functions": ["he_Open2"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Registers create and run handlers for about 60 action kinds (0x02 to 0xa6), adds job metadata for some, and shuffles the rumor message order table."
@@ -143,13 +143,13 @@
     "reason": "Registers the create and run handlers of action kinds 0x99 (assassin), 0x9a and 0x9b."
   },
   {
-    "functions": ["he_RegisterCoreActionHandlers"],
+    "functions": ["he_Open3"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Registers handlers for the core work actions (kinds 3, 4, 5, 8 to 0xe, 0x4c, 0x4d) and job metadata for Abbau, Produktion and Suchen."
   },
   {
-    "functions": ["he_RegisterEventHandlers"],
+    "functions": ["he_Open1"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Registers create and run handlers for the event kinds 34 to 165 (elections, sermons, trials, duels, festivals, plague, reaper and others) plus job metadata for a few."
@@ -185,10 +185,10 @@
     "reason": "On zero health sends a kind 0x71 (death) action request and tells the player; below half health sends the person home with an 'Unfall' movement and ends its script; otherwise only posts the injury message."
   },
   {
-    "functions": ["he_RestartMarktSupervisor"],
+    "functions": ["he_MarktSupervisor"],
     "verdict": "part-of",
     "machine": "action-markt-supervisor",
-    "reason": "he_RestartMarktSupervisor frees any running action 0x3b and requests a new one for the local player at the current game time."
+    "reason": "he_MarktSupervisor frees any running action 0x3b and requests a new one for the local player at the current game time."
   },
   {
     "functions": ["he_RestartAction0xa6"],
@@ -291,10 +291,10 @@
     "reason": "Empty shutdown hook that returns 0 (GoldTL body is EXACT)."
   },
   {
-    "functions": ["he_ShutdownEventSystem"],
+    "functions": ["he_Close"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Frees all action records with he_FreeAllActions and then runs the three shutdown hooks, returning 1 if any fails."
+    "reason": "Frees all action records with he_KillAll and then runs the three shutdown hooks, returning 1 if any fails."
   },
   {
     "functions": ["he_SpawnSensenmann"],
@@ -315,13 +315,13 @@
     "reason": "Starts the 'Rauch' (smoke) particle effect over a building for 300 ticks."
   },
   {
-    "functions": ["he_SumEventCostsForSubject"],
+    "functions": ["he_GetCreditsCosts"],
     "verdict": "part-of",
     "machine": "he-tick-ap-events",
-    "reason": "Sums the money changes of all live he_ApEvents slots for one subject; gm_BeginPlayerTurn reads it."
+    "reason": "Sums the money changes of all live he_ApEvents slots for one subject; main_RundenBeginnSpieler reads it."
   },
   {
-    "functions": ["he_SumEventValuesForSubject"],
+    "functions": ["he_GetApCosts"],
     "verdict": "part-of",
     "machine": "he-tick-ap-events",
     "reason": "Sums the AP changes of all live he_ApEvents slots for one subject; main_RundenBeginn reads it."
@@ -357,16 +357,16 @@
     "reason": "At the cart's current route stop, sells up to three listed wares from the cart into the market, Lager or building stock, at the season price unless the stop belongs to the cart owner, when the owner can pay."
   },
   {
-    "functions": ["cut_InitCutsceneRegistry", "cut_RegisterEventCallbacks"],
+    "functions": ["cut_Open", "cut_RegisterEventCallbacks"],
     "verdict": "part-of",
     "machine": "cut-cutscene-scheduler",
-    "reason": "cut_InitCutsceneRegistry clears the 96 cutscene slots to id -1 and fills the 12 entry he_EventCallbacks table (run, prompt, event, check handler and flag per cutscene type) through cut_RegisterEventCallbacks."
+    "reason": "cut_Open clears the 96 cutscene slots to id -1 and fills the 12 entry he_EventCallbacks table (run, prompt, event, check handler and flag per cutscene type) through cut_RegisterEventCallbacks."
   },
   {
-    "functions": ["cut_SwitchEntityScene", "he_RunSalonEvent"],
+    "functions": ["cut_SwitchEntityScene", "cut_MainFest"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
-    "reason": "he_RunSalonEvent is the handler of cutscene type 11 (salon): it shows the salon scene and exchanges data kind 0xa between the host and up to four guests; cut_SwitchEntityScene loads and selects a building or object interior scene and ends the black fade."
+    "reason": "cut_MainFest is the handler of cutscene type 11 (salon): it shows the salon scene and exchanges data kind 0xa between the host and up to four guests; cut_SwitchEntityScene loads and selects a building or object interior scene and ends the black fade."
   },
   {
     "functions": ["hst_IsCandidateUnlisted"],
@@ -410,19 +410,19 @@
     "reason": "Copies a token up to its second '-' into out, inserting a space before a '%' that follows a non-space, and returns the consumed and remaining lengths."
   },
   {
-    "functions": ["init_AllocateGebaeudeSceneSlot"],
+    "functions": ["init_GetGebaeudeUniverse"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Returns the scene context of a building's category; when none is set it loads the interior for the visited building or type 0x1e, otherwise reserves a free context, marks it used and names it after the prototype."
   },
   {
-    "functions": ["init_AllocateKind0bSceneSlot"],
+    "functions": ["init_Waldstueck"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
-    "reason": "Reserves the scene context for the first building of type 0xb through init_AllocateGebaeudeSceneSlot; the game loop calls it."
+    "reason": "Reserves the scene context for the first building of type 0xb through init_GetGebaeudeUniverse; the game loop calls it."
   },
   {
-    "functions": ["init_AssignBuildingNames"],
+    "functions": ["init_RandomizeGebNames"],
     "verdict": "stateless",
     "reason": "At game setup clears every non-category-0x1c building's name and gives it a random name from its type's twelve name strings that no other building uses yet; nothing tests the name later."
   },
@@ -432,7 +432,7 @@
     "reason": "One-time starting stock: for a category 1 or 4 building, computes how many units of its first product's inputs fit a 16000 (24000 for type 0x15) credit budget and puts them into the stock with sell-objekt commands."
   },
   {
-    "functions": ["init_EnsureObjektSceneContext"],
+    "functions": ["init_GetObjectUniverse"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Returns the scene context of an Objekt type; when none is set it loads the interior for the selected object, otherwise reserves a free context, marks it used and names it after the item prototype."
@@ -459,7 +459,7 @@
     "reason": "Game-start setup of one business: gives starting goods (0x134 or 0x136) and credits, requests a worker or graveyard field, busy-waits on the command queue for it, moves the new character to the entrance dummy and calls init_Betrieb."
   },
   {
-    "functions": ["init_SpawnBuildingCharacter"],
+    "functions": ["sim_CreateCharacter"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Ensures the scene context of the target building or object, spawns the person's character at a random or entrance dummy there, stores building type and object at +0x2c and +0x30 and hides it when the player views another interior."
@@ -498,7 +498,7 @@
     "reason": "Formats an input error message with the HRESULT into a local buffer that is then discarded."
   },
   {
-    "functions": ["io_ParseCsvIntList"],
+    "functions": ["init_GetProfileElements"],
     "verdict": "stateless",
     "reason": "Parses up to max comma separated integers from s into out and returns the count."
   },
@@ -587,7 +587,7 @@
     "reason": "Writes a NUL terminated REG_SZ registry value."
   },
   {
-    "functions": ["lc_CollectVegetationObjects"],
+    "functions": ["lc_GetBauplatzVegetationHelper"],
     "verdict": "part-of",
     "machine": "bauplatz-vegetation-visibility",
     "reason": "Scene visitor that collects up to 32 'vg' vegetation objects of a building site (skipping children of scene kind 1) for cm_ExCreateGeb to destroy when a building is placed."
@@ -598,9 +598,9 @@
     "machine": "ui-lc-building-placement"
   },
   {
-    "functions": ["lc_GetBauplatzPrefix"],
+    "functions": ["lc_GetGebaeudeBauklasse"],
     "verdict": "lookup",
-    "reason": "Returns the Bauplatz (building site) name prefix of the first of 15 lc_BauplatzPrefixes entries whose 12 building type ids contain key."
+    "reason": "Returns the Bauplatz (building site) name prefix of the first of 15 lc_Bauklasse entries whose 12 building type ids contain key."
   },
   {
     "functions": ["lc_GetGebaeudeBauplatz"],
@@ -609,7 +609,7 @@
     "reason": "Finds the bk_ site marker within 100 units of a building's scene object and stores its node, name and position, used when a building is constructed or upgraded."
   },
   {
-    "functions": ["lc_MatchGebaeudeBauplatzNode"],
+    "functions": ["lc_GetGebaeudeBauplatzHelper"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Scene visitor for lc_GetGebaeudeBauplatz: stops at the first 'bk_' or '!bk_' node within 100 units of the building position and copies its name."
@@ -632,24 +632,24 @@
     "reason": "Creates the 'Die Gilde' mutex and returns 1 when another instance already owns it (ERROR_ALREADY_EXISTS), -1 when the mutex cannot be created; WinMain exits on 1."
   },
   {
-    "functions": ["main_ClearStartupBuffer"],
+    "functions": ["hlp_Init"],
     "verdict": "stateless",
-    "reason": "Zeroes a fixed 0x4000 byte block during main_OpenEngine."
+    "reason": "Zeroes a fixed 0x4000 byte block during main_OpenGameEngine."
   },
   {
-    "functions": ["main_CreateWindow"],
+    "functions": ["main_OpenWindow"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Registers the 'Die Gilde' window class and creates the game window, full screen topmost or windowed and centered to the screen size, with the version string as title; returns 0 on failure."
   },
   {
-    "functions": ["main_DestroyGameWindow"],
+    "functions": ["main_CloseWindow"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
-    "reason": "Destroys the game window and unregisters its window class during main_ShutdownEngine."
+    "reason": "Destroys the game window and unregisters its window class during main_CloseProg."
   },
   {
-    "functions": ["main_FadeOutToBlack"],
+    "functions": ["main_LoadingFormDisappears"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Stops the loading screen timer, runs frame loops until a black fade completes (flag bit 4), then destroys the loading form and clears the backdrop and screen."
@@ -665,7 +665,7 @@
     "reason": "Empty function (one ret byte, EXACT in GoldTL)."
   },
   {
-    "functions": ["main_FormatGameVersion"],
+    "functions": ["main_BuildVersionString"],
     "verdict": "stateless",
     "reason": "Writes the version title 'Europa 1400 - Gold Edition - 2.06' (English language) or 'Die Gilde - Gold Edition - 2.06'; the parsed build date is unused."
   },
@@ -690,7 +690,7 @@
     "reason": "Returns the SPI_GETSCREENSAVEACTIVE setting from SystemParametersInfoA."
   },
   {
-    "functions": ["main_LoadCitySelectionScene"],
+    "functions": ["main_CreateCity"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Loads the chosen city map, sets the clock to day 0 6:00, saves it as gamedata/cities/<name>.CTY or .NET, clears all entities and scenes and loads the ChooseCity scene (Europa variant for language 1)."
@@ -707,13 +707,13 @@
     "reason": "Empty function (one ret byte, EXACT in GoldTL)."
   },
   {
-    "functions": ["main_PlayIntroMovies"],
+    "functions": ["main_ShowIntro"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Intro step of WinMain: plays jowood.mpg, 4head.mpg, intro.mpg and intro_addon.mpg one after another with short sleeps."
   },
   {
-    "functions": ["main_PlayOutroMovie"],
+    "functions": ["main_ShowOutro"],
     "verdict": "stateless",
     "reason": "Fades music and screen to black, suspends input, plays outro.mpg, then restores focus, input, ambient sound and the effect volume; the waits are local loops."
   },
@@ -750,13 +750,13 @@
     "reason": "Wrapper that calls SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE) with the given value."
   },
   {
-    "functions": ["main_ShutdownEngine"],
+    "functions": ["main_CloseProg"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Final shutdown step: stops game modules, subsystems and runtime services, destroys the window and re-enables the screensaver on non-NT systems when it was active before."
   },
   {
-    "functions": ["main_ShutdownGameModules"],
+    "functions": ["main_CloseGameEngine"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Shutdown step that saves settings and the message filter, then frees head icons, sample banks, scripts, sound and music drivers, text banks, entities, alchemy data, scene slots, characters and the command queue pool."
@@ -788,7 +788,7 @@
     "functions": ["gm_SpecialObjectOffers"],
     "verdict": "part-of",
     "machine": "special-object-use",
-    "reason": "Defines gm_SpecialObjectOffers, the 66 entry table of special objects with reuse delay, crime kind, AI weight, blocking flag, effect handler, text id and level that gm_UseSpecialObject reads."
+    "reason": "Defines gm_SpecialObjectOffers, the 66 entry table of special objects with reuse delay, crime kind, AI weight, blocking flag, effect handler, text id and level that ob_UseObject reads."
   },
   {
     "functions": [
@@ -802,19 +802,19 @@
     "reason": "Script commands PlayCharacterAniSound, PlayCharacterAniScript and PlayCharacterAniScriptInt queue a character animation task (kind 0x2e) with its clip, sound or script and, in blocking mode, store themselves in the script's wait field +0xc60 so the script polls them until the task ends."
   },
   {
-    "functions": ["rd_AddUnusedBauplatzToSupermap"],
+    "functions": ["rd_AllBauplatzToSupermap"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
-    "reason": "Collects all unused building site objects of the scene and passes each to rd_AllBauplatzToSupermap to add it to the supermap."
+    "reason": "Collects all unused building site objects of the scene and passes each to rd_BauplatzToSupermap to add it to the supermap."
   },
   {
-    "functions": ["rd_AllBauplatzToSupermap"],
+    "functions": ["rd_BauplatzToSupermap"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
     "reason": "Projects the four corners of a building site's bounding box (from rd_GetBKSize) onto the supermap and marks the covered cells with byte 0xff."
   },
   {
-    "functions": ["rd_FillSupermapQuad"],
+    "functions": ["rd_DrawSupermapRect"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
     "reason": "Rasterizes a quadrilateral of supermap points, writing the byte value into the cell grid and the record value into the 0x1c byte cell records unless each is 0xff."
@@ -825,7 +825,7 @@
     "reason": "Returns the 0x60 byte bk_ box record whose name matches case-insensitively, or 0 for an unknown site."
   },
   {
-    "functions": ["rd_ProjectWorldToSupermap"],
+    "functions": ["rd_CalcBK2Map"],
     "verdict": "stateless",
     "reason": "Transforms a world point into the object's space and scales it to supermap cell coordinates using the context's origin and cell size."
   },
@@ -845,10 +845,10 @@
     "reason": "Script math command that returns sin of the argument and copies the result bits to evt_NativeMathResultBits for the script engine."
   },
   {
-    "functions": ["gm_ApplyBardPoemEffect", "gm_CalcBardPoemCost"],
+    "functions": ["lr_Exec", "lr_CalcCost"],
     "verdict": "part-of",
     "machine": "action-barde-event",
-    "reason": "gm_CalcBardPoemCost prices a poem from the person's wealth relative to the richest (1600 to 16000); gm_ApplyBardPoemEffect pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBarde clears, and raises one attribute or relations with persons of the matching occupation."
+    "reason": "lr_CalcCost prices a poem from the person's wealth relative to the richest (1600 to 16000); lr_Exec pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBarde clears, and raises one attribute or relations with persons of the matching occupation."
   },
   {
     "functions": [
@@ -867,7 +867,7 @@
     "reason": "Per-slot update handlers for ambient cats or dogs and sheep: when the animal is idle they mostly queue a standing, barking or grazing clip, otherwise queue walk actions (kind 0x2d) to one to three nearby walkable points."
   },
   {
-    "functions": ["sv_ResetSelectionState"],
+    "functions": ["sv_DeselectAllObjects"],
     "verdict": "part-of",
     "machine": "app-sv-click-target",
     "reason": "Clears the selected item, building, focused object and selection-cleared flag, resets the selection guard and clears bit 1 at +0x20 of every category 0x1d object in the current interior."
@@ -945,7 +945,7 @@
     "reason": "Frees the production settings list hp_ProdEntryList and sets it to 0."
   },
   {
-    "functions": ["ls_LoadCameraBookmarks"],
+    "functions": ["htk_Load"],
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the camera bookmark count and each bookmark's hotkey scancode, scene id and entity id."
@@ -957,7 +957,7 @@
     "reason": "Load block that reads the current and next historical office and ruler ids and the selected special office, setting all five to -1 if any read fails."
   },
   {
-    "functions": ["ls_LoadMissionJobs"],
+    "functions": ["gs_fio_LoadMissions"],
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the selected mission index and the 128 mission job records with their condition-satisfied flags."
@@ -975,7 +975,7 @@
     "reason": "Load block that reads the saved route points and rebuilds each owner object's route point list in order."
   },
   {
-    "functions": ["ls_LoadSavePreview"],
+    "functions": ["opt_LoadScreenshot"],
     "verdict": "stateless",
     "reason": "Reads a 160x120 RGB preview file and converts it into ls_SavePreviewPixels in the screen pixel format."
   },
@@ -1008,10 +1008,10 @@
     "reason": "Handler that ignores its three arguments and returns 1."
   },
   {
-    "functions": ["d2_OpenEntityQuickSlots"],
+    "functions": ["ob_OpenInventory"],
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
-    "reason": "Gold twin of d2_OpenEntityQuickSlots: when no inventory panel window is open (id -1) it clears the six item buttons, remembers the person and creates the panel child window with its frame and caption."
+    "reason": "Gold twin of ob_OpenInventory: when no inventory panel window is open (id -1) it clears the six item buttons, remembers the person and creates the panel child window with its frame and caption."
   },
   {
     "functions": ["d2_NoOp"],
@@ -1079,7 +1079,7 @@
     "reason": "Script command that stops a voice immediately through sb_Stop and returns 0."
   },
   {
-    "functions": ["msx_ApplyAudioSettings"],
+    "functions": ["opt_SetSfxOptions"],
     "verdict": "part-of",
     "machine": "ui-d2-sound-options-dialog",
     "reason": "Applies the stored volume bytes: master scale for effect, music and ambient volume, voice scale for d3snd_VoiceVolumeScale and the music frequency from the extra settings byte."
@@ -1110,7 +1110,7 @@
     "reason": "Returns the first empty entry of the 16-slot sfx_pOutputDevs table, or -1."
   },
   {
-    "functions": ["msx_FindGroupByKey"],
+    "functions": ["snd_GetTrackByGebType"],
     "verdict": "lookup",
     "reason": "Maps a location key to the index of the msx_LocationTrackGroups entry whose id list contains it, or -1."
   },
@@ -1321,7 +1321,7 @@
     "functions": ["sb_FreeMem"],
     "verdict": "part-of",
     "machine": "voice-start",
-    "reason": "Frees the loaded payload of the oldest unused bank samples and lowers MemUsed until the requested bytes fit under sb_MaxSampleMemory, returning -1 when nothing more can be evicted."
+    "reason": "Frees the loaded payload of the oldest unused bank samples and lowers MemUsed until the requested bytes fit under sb_Mem, returning -1 when nothing more can be evicted."
   },
   {
     "functions": ["sb_GetSampleBankHandle"],

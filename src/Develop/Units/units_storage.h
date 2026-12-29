@@ -83,15 +83,15 @@ typedef char check_txt_TextTable_size[sizeof(TEXT_ENTRY_TABLE) == 147456 ? 1 : -
 extern TEXT_ENTRY_TABLE txt_TextTable;
 
 typedef struct SCRIPT_STORAGE {
-	int evt_NormalizeDebugOffsets[2048];
+	int DebugInfo[2048];
 	char evt_Keywords[9][16];
 	int evt_LoadedScriptLen;
 	unsigned char reserved_2094[12];
-	char evt_StringResult[256];
-	char evt_StringArguments[8][96];
-	char evt_Delimiters[30][5];
+	char evt_StringBuffer[256];
+	char evt_CommandLineStr[8][96];
+	char evt_Operators[30][5];
 	unsigned char reserved_2536[10];
-	unsigned char evt_GlobalVariables[12];
+	unsigned char evt_GlobalSymbols[12];
 	int evt_NativeMathResultBits;
 	void* evt_ScriptErrorLog;
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -105,17 +105,15 @@ typedef char check_script_Storage_size[sizeof(SCRIPT_STORAGE) == 9568 ? 1 : -1];
 #else
 typedef char check_script_Storage_size[sizeof(SCRIPT_STORAGE) == 9696 ? 1 : -1];
 #endif
-typedef char check_script_Storage_evt_NormalizeDebugOffsets_off
-	[offsetof(SCRIPT_STORAGE, evt_NormalizeDebugOffsets) == 0 ? 1 : -1];
+typedef char check_script_Storage_evt_NormalizeDebugOffsets_off[offsetof(SCRIPT_STORAGE, DebugInfo) == 0 ? 1 : -1];
 typedef char check_script_Storage_evt_Keywords_off[offsetof(SCRIPT_STORAGE, evt_Keywords) == 8192 ? 1 : -1];
 typedef char
 	check_script_Storage_evt_LoadedScriptLen_off[offsetof(SCRIPT_STORAGE, evt_LoadedScriptLen) == 8336 ? 1 : -1];
-typedef char check_script_Storage_evt_StringResult_off[offsetof(SCRIPT_STORAGE, evt_StringResult) == 8352 ? 1 : -1];
+typedef char check_script_Storage_evt_StringResult_off[offsetof(SCRIPT_STORAGE, evt_StringBuffer) == 8352 ? 1 : -1];
 typedef char
-	check_script_Storage_evt_StringArguments_off[offsetof(SCRIPT_STORAGE, evt_StringArguments) == 8608 ? 1 : -1];
-typedef char check_script_Storage_evt_Delimiters_off[offsetof(SCRIPT_STORAGE, evt_Delimiters) == 9376 ? 1 : -1];
-typedef char
-	check_script_Storage_evt_GlobalVariables_off[offsetof(SCRIPT_STORAGE, evt_GlobalVariables) == 9536 ? 1 : -1];
+	check_script_Storage_evt_StringArguments_off[offsetof(SCRIPT_STORAGE, evt_CommandLineStr) == 8608 ? 1 : -1];
+typedef char check_script_Storage_evt_Delimiters_off[offsetof(SCRIPT_STORAGE, evt_Operators) == 9376 ? 1 : -1];
+typedef char check_script_Storage_evt_GlobalVariables_off[offsetof(SCRIPT_STORAGE, evt_GlobalSymbols) == 9536 ? 1 : -1];
 typedef char check_script_Storage_evt_NativeMathResultBits_off
 	[offsetof(SCRIPT_STORAGE, evt_NativeMathResultBits) == 9548 ? 1 : -1];
 typedef char check_script_Storage_evt_ScriptErrorLog_off[offsetof(SCRIPT_STORAGE, evt_ScriptErrorLog) == 9552 ? 1 : -1];

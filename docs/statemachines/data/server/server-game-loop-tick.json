@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "sim_SetSyncParams",
+      "function": "gm_SetTime",
       "module": "SERVER",
       "va": "0x10015690",
       "basis": "source"
@@ -334,9 +334,9 @@
       ],
       "calls": [
         "srv_PutConnSCommand",
-        "sim_SetSyncParams"
+        "gm_SetTime"
       ],
-      "doc": "Round end. Every connected slot gets command 0x20 sub 2. The dword at +0x11 is 1 for the first connected slot and 0 for the others. gm_CurrentYear is incremented and sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0) sets the hour word to 6.",
+      "doc": "Round end. Every connected slot gets command 0x20 sub 2. The dword at +0x11 is 1 for the first connected slot and 0 for the others. gm_CurrentYear is incremented and gm_SetTime(&gm_CurrentYear, 6, 0, 0) sets the hour word to 6.",
       "src": "ServerMainThread:478"
     },
     {

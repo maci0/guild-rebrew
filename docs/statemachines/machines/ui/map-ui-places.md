@@ -74,7 +74,7 @@ stateDiagram-v2
 | Einkauf hotspot of foreign buildings |  | normal | Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing. | [Einkauf (purchase) hotspot of foreign buildings](ui-d2-contact-einkauf-hotspot.md) |
 | Fortune teller menu |  | normal | Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a curse). | [Fortune teller menu](ui-d2-fortune-teller-hud.md) |
 | Gilde info room HUD |  | normal | Room HUD of the Diebesgilde (thieves guild) office with three hotspots: information, Meisterbrief (master craftsman certificate) and Personalbuch (staff book). | [Gilde info room HUD](ui-d2-gilde-info-hud.md) |
-| Guild level 2 action start |  | normal | Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog. | [Guild level 2 action start](ui-d2-zunft-level2-start.md) |
+| Guild level 2 action start |  | normal | Entry point of a Zunft (guild) action that needs a target building. amt_PossblUseEhrenamtLevel2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog. | [Guild level 2 action start](ui-d2-zunft-level2-start.md) |
 | Mouse cursor shape bank |  | normal | The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). io_Open clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held. | [Mouse cursor shape bank](ui-d2-cursor-shape-bank.md) |
 | Tavern dice game display step |  | normal | Shows one step of the dice game in the Wirtshaus (tavern) for a fixed time. The mode picks the text and how the dice are drawn: rolling animations that slow down for modes 1 and 2, a still result for modes 3 and 4. The fast flag skips the animation. | [Tavern dice game display step](ui-d2-wirtshaus-dice-step.md) |
 | Theater interior HUD |  | normal | Frame loop of the theatre interior. The play hotspot needs UI flag 0x200, the card game hotspot is always registered. | [Theater interior HUD](ui-d2-theater-interior-hud.md) |
@@ -83,9 +83,9 @@ stateDiagram-v2
 | Zigeuner interior HUD |  | normal | Frame loop of the gypsy camp. Flag 0x200 registers ingredient search, transport, production, storage and begging; flag 0x400 registers staff book and master certificate. All clicks except the staff book are tested only while flag 0x200 is set. | [Zigeuner (gypsy camp) interior HUD](ui-d2-zigeuner-interior-hud.md) |
 | Zigeuner contact menu |  | normal | Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when mask 0x200 of d2_SelectedEntityUiFlags is set. | [Zigeuner contact menu](ui-d2-contact-menu.md) |
 | Zollamt menu |  | normal | Frame loop of the customs office. All hotspots and the click test need UI flag 0x200. The customs cash box hotspot exists only when the building has upgrade 0x147 or 0x148. | [Zollamt (customs office) menu](ui-d2-zollamt-menu.md) |
-| Zunft level 2 menu |  | normal | Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player. | [Zunft (guild) level 2 menu](ui-d2-zunft-level2-menu.md) |
-| Zunft menu |  | normal | Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169. | [Zunft (guild) menu](ui-d2-zunft-menu.md) |
-| Zunft price manipulation menu |  | normal | Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog. | [Zunft (guild) price manipulation menu](ui-d2-zunft-preismanip-menu.md) |
+| Zunft level 2 menu |  | normal | Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_PossblUseEhrenamtLevel2 accepts the local player. | [Zunft (guild) level 2 menu](ui-d2-zunft-level2-menu.md) |
+| Zunft menu |  | normal | Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_PossblUseEhrenamtLevel3 and a text id chosen once from the player byte +0x169. | [Zunft (guild) menu](ui-d2-zunft-menu.md) |
+| Zunft price manipulation menu |  | normal | Frame loop that offers contact_ZUNFTLEVEL1 while amt_PossblUseEhrenamtLevel1 accepts the local player and opens the price manipulation dialog. | [Zunft (guild) price manipulation menu](ui-d2-zunft-preismanip-menu.md) |
 
 ## Transitions
 
@@ -147,7 +147,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenContactEinkaufPanel` | C source | EXACT | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_HandleEinkauf` | C source | EXACT | GOLDTL `0x00597ec0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_RunFortuneTellerHud` | C source | EXACT | GOLDTL `0x005e68e0` | [`zigeuner.c`](../../../../src/Develop/DieGildeAddOn/windows/zigeuner.c) |
 | `d2_RunGildeInfoHud` | C source | EXACT | GOLDTL `0x0059cd20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_StartZunftLevel2Action` | C source | EXACT | GOLDTL `0x005aa390` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
@@ -168,7 +168,7 @@ stateDiagram-v2
 - [Einkauf (purchase) hotspot of foreign buildings](ui-d2-contact-einkauf-hotspot.md): Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing.
 - [Fortune teller menu](ui-d2-fortune-teller-hud.md): Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a curse).
 - [Gilde info room HUD](ui-d2-gilde-info-hud.md): Room HUD of the Diebesgilde (thieves guild) office with three hotspots: information, Meisterbrief (master craftsman certificate) and Personalbuch (staff book).
-- [Guild level 2 action start](ui-d2-zunft-level2-start.md): Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.
+- [Guild level 2 action start](ui-d2-zunft-level2-start.md): Entry point of a Zunft (guild) action that needs a target building. amt_PossblUseEhrenamtLevel2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.
 - [Mouse cursor shape bank](ui-d2-cursor-shape-bank.md): The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). io_Open clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.
 - [Tavern dice game display step](ui-d2-wirtshaus-dice-step.md): Shows one step of the dice game in the Wirtshaus (tavern) for a fixed time. The mode picks the text and how the dice are drawn: rolling animations that slow down for modes 1 and 2, a still result for modes 3 and 4. The fast flag skips the animation.
 - [Theater interior HUD](ui-d2-theater-interior-hud.md): Frame loop of the theatre interior. The play hotspot needs UI flag 0x200, the card game hotspot is always registered.
@@ -177,9 +177,9 @@ stateDiagram-v2
 - [Zigeuner (gypsy camp) interior HUD](ui-d2-zigeuner-interior-hud.md): Frame loop of the gypsy camp. Flag 0x200 registers ingredient search, transport, production, storage and begging; flag 0x400 registers staff book and master certificate. All clicks except the staff book are tested only while flag 0x200 is set.
 - [Zigeuner contact menu](ui-d2-contact-menu.md): Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when mask 0x200 of d2_SelectedEntityUiFlags is set.
 - [Zollamt (customs office) menu](ui-d2-zollamt-menu.md): Frame loop of the customs office. All hotspots and the click test need UI flag 0x200. The customs cash box hotspot exists only when the building has upgrade 0x147 or 0x148.
-- [Zunft (guild) level 2 menu](ui-d2-zunft-level2-menu.md): Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.
-- [Zunft (guild) menu](ui-d2-zunft-menu.md): Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169.
-- [Zunft (guild) price manipulation menu](ui-d2-zunft-preismanip-menu.md): Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.
+- [Zunft (guild) level 2 menu](ui-d2-zunft-level2-menu.md): Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_PossblUseEhrenamtLevel2 accepts the local player.
+- [Zunft (guild) menu](ui-d2-zunft-menu.md): Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_PossblUseEhrenamtLevel3 and a text id chosen once from the player byte +0x169.
+- [Zunft (guild) price manipulation menu](ui-d2-zunft-preismanip-menu.md): Frame loop that offers contact_ZUNFTLEVEL1 while amt_PossblUseEhrenamtLevel1 accepts the local player and opens the price manipulation dialog.
 
 ## Notes
 

@@ -80,7 +80,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The message about the new deposit was dismissed or dropped. he_FreeAction released the record.",
+      "doc": "The message about the new deposit was dismissed or dropped. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -90,7 +90,7 @@
       "to": "s1",
       "event": "tick",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
         "io_Text"
       ],
@@ -103,8 +103,8 @@
       "event": "tick",
       "guard": "prompt_active && button == 2",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case.",
       "src": "he_RunNeueVorkommenSuchen:23"
@@ -121,8 +121,8 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunNeueVorkommenSuchen:20",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."

@@ -77,7 +77,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0xcc) < 0."
+      "doc": "gm_VergleicheDatum(gm_GameTime, +0xcc) < 0."
     },
     {
       "name": "packet_done",
@@ -202,7 +202,7 @@
       "calls": [
         "d3_FindObject",
         "he_CharacterBehavior",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_CalcEntityInventoryStats",
         "gm_ff_Objekt",
@@ -218,7 +218,7 @@
       "event": "step",
       "guard": "cmd_done && authority && point_found && !cutscene_busy && attack_roll && !home_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056bb65",
       "doc": "The band would strike but its home building is gone, so the ambush is dropped. The record is freed directly: the raiders are neither sent home nor released from their action slots."
@@ -302,7 +302,7 @@
         "gm_StartFilteredEntitySearch",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The raiders walk home, are released for other work, and the ambush is removed. With authority every raider walks back to the Gebaeude at +0x10 (when it resolves) and its action slot is cleared.",
       "src": "0x0056bf5f"

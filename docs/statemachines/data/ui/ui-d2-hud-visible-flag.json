@@ -52,7 +52,7 @@
       "guard": "!show",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_SetEventLeisteVisibility",
+        "he_EventBarSetVisible",
         "d2_SetSlotVisibility"
       ],
       "doc": "Every existing HUD element is hidden, including the event bar toggle button.",
@@ -65,7 +65,7 @@
       "guard": "show",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_SetEventLeisteVisibility",
+        "he_EventBarSetVisible",
         "d2_SetSlotVisibility"
       ],
       "doc": "Every existing HUD element is shown again. The event bar toggle button is not touched on show.",
@@ -80,7 +80,7 @@
       "src": "d2_UpdateHudVisibility:5",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_SetEventLeisteVisibility",
+        "he_EventBarSetVisible",
         "d2_SetSlotVisibility"
       ]
     },
@@ -92,13 +92,13 @@
       "src": "d2_UpdateHudVisibility:5",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_SetEventLeisteVisibility",
+        "he_EventBarSetVisible",
         "d2_SetSlotVisibility"
       ]
     }
   ],
   "notes": [
     "The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title.",
-    "GOLD has the same logic in d2_UpdateHudVisibility (GOLD 0x00522140, RELOC, d2_UpdateHudVisibility:1): it stores show in d2_HudVisibleFlag, calls d2_SetEventLeisteVisibility, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide."
+    "GOLD has the same logic in d2_UpdateHudVisibility (GOLD 0x00522140, RELOC, d2_UpdateHudVisibility:1): it stores show in d2_HudVisibleFlag, calls he_EventBarSetVisible, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide."
   ]
 }

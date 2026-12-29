@@ -55,13 +55,13 @@ stateDiagram-v2
 | `enter` | d2_RunMessageFilterDialog() | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `key-escape` | Key scancode 1 | The player presses the Escape key. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `applied` | output | bool | 0 |  | The nine filter flags were written. |
 
 ## Sources
@@ -72,5 +72,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop calls main_RunFrameLoop first, so a close request made during the last frame is applied on the next loop pass only if the loop runs again. The apply step sits inside the loop body.
+- The loop calls MASTER first, so a close request made during the last frame is applied on the next loop pass only if the loop runs again. The apply step sits inside the loop body.
 - Only GOLDTL and GOLDDETL addresses exist for this function.

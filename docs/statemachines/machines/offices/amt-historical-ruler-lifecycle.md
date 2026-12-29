@@ -51,18 +51,18 @@ stateDiagram-v2
 | 2 | Ruler character requested | character-created |  | Ruler in office | The historical ruler takes office under his real name and title, and the first character of type 6 (the local player) is told. Mode 0x15 sets bit 0x1000 and writes the handle into the slot with role 0x26, any other mode sets 0x2000 and uses role 0x27. Name and title come from the historical entry. Message 0x42b3 or 0x42b5 is sent to that one character only, when the year counter is above 0. The historical entry pointer is advanced. | `bit = kind == 0x26 ? 0x1000 : 0x2000`<br>`entity_state = 3` | `amt_SetType26OfficeHolder` `amt_SetOfficeType0x27Handle` `gm_AddObjekt` `gm_LookupHistoricalEntry` `he_PostEntityMessage` `gm_AdvanceRulerHistoricalEntry` `gm_AdvanceHistoricalEntry` | `amt_InitRulerEntity:99` |
 | 3 | Ruler in office | retire-check | `end_reached` | Removal sent | Status 1 system command without a character, then the ruler is killed. Players get message 0x42b2 (slot 0x26) or 0x42b4 (slot 0x27). |  | `amt_RequestSetAmtInst` `cm_RequestKillSpieler` `he_PostEntityMessage` | `amt_RetireExpiredRulers:25` |
 | 4 | Ruler in office | retire-check |  | Ruler in office | The current ruler's end year is still ahead, so he stays in office. |  |  | `amt_RetireExpiredRulers:22` |
-| 5 | Ruler in office | ruler-killed |  | Slot empty | A ruler who dies before his end year loses the slot at once: amt_ClearEntityOffices sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached. |  | `amt_ClearEntityOffices` | `gm_KillSpieler:23` |
-| 6 | Removal sent | ruler-killed |  | Slot empty | The requested kill of the retired ruler clears his slot as well. |  | `amt_ClearEntityOffices` | `gm_KillSpieler:23` |
-| 7 | Removal sent | command-applied |  | Slot empty | The ruler slot is empty again and the next historical ruler can be spawned. |  |  | `amt_ApplyOfficeAssignment:156` |
+| 5 | Ruler in office | ruler-killed |  | Slot empty | A ruler who dies before his end year loses the slot at once: amt_GarbageAmt sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached. |  | `amt_GarbageAmt` | `gm_KillSpieler:23` |
+| 6 | Removal sent | ruler-killed |  | Slot empty | The requested kill of the retired ruler clears his slot as well. |  | `amt_GarbageAmt` | `gm_KillSpieler:23` |
+| 7 | Removal sent | command-applied |  | Slot empty | The ruler slot is empty again and the next historical ruler can be spawned. |  |  | `amt_ExSetAmtInst:156` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `spawn-check` | amt_SpawnHistoricalOfficeHolders() | Step 1 of he_RunSpecialOffices and the end of amt_InitOfficeHolders. |
+| `spawn-check` | amt_SpawnHistoricalOfficeHolders() | Step 1 of he_RunSpecialOffices and the end of init_Stadtaemter. |
 | `character-created` | amt_InitRulerEntity() | Called while the new character record is filled (gm_AllocClientSpieler). |
 | `retire-check` | amt_RetireExpiredRulers() | Step 0 of he_RunSpecialOffices. |
-| `ruler-killed` | gm_KillSpieler(ruler) | The ruler character dies or is removed for any reason (also through the retire step's own kill request). gm_KillSpieler calls gm_CleanupPlayerActions, which calls amt_ClearEntityOffices. |
+| `ruler-killed` | gm_KillSpieler(ruler) | The ruler character dies or is removed for any reason (also through the retire step's own kill request). gm_KillSpieler calls gm_CleanupPlayerActions, which calls amt_GarbageAmt. |
 | `command-applied` | Slot emptied by the office command | The office command sent by the retire step has emptied the ruler slot. |
 
 ## Variables
@@ -86,7 +86,7 @@ stateDiagram-v2
 | `amt_SetType26OfficeHolder` | C source | EXACT | GOLDTL `0x004e8700` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SetOfficeType0x27Handle` | C source | EXACT | GOLDTL `0x004e8730` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gm_KillSpieler` | C source | EXACT | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExSetAmtInst` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

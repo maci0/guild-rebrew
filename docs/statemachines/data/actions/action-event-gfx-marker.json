@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->event_gfx_slot",
   "sources": [
     {
-      "function": "he_CreateEventGfxInfo",
+      "function": "he_CheckForNewGfxInfo",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00546850"
@@ -33,7 +33,7 @@
       "va": "0x005467e0"
     },
     {
-      "function": "he_RunDueActions",
+      "function": "he_Update",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00546d10"
@@ -85,8 +85,8 @@
   "events": [
     {
       "id": "due-pass",
-      "label": "he_RunDueActions() visits the record",
-      "doc": "Every timed pass calls he_CreateEventGfxInfo for each live record without flags 8 or 0x10, before the due test."
+      "label": "he_Update() visits the record",
+      "doc": "Every timed pass calls he_CheckForNewGfxInfo for each live record without flags 8 or 0x10, before the due test."
     },
     {
       "id": "prune",
@@ -127,17 +127,17 @@
       "calls": [
         "gm_SearchTable67",
         "he_CreateGfxInfo",
-        "he_CreateAnimatedEntityMarker"
+        "he_AddGfx"
       ],
       "doc": "The player has building info switched on and this action has something to point at, so an icon is attached: coin (he_muenze) for a building offered for sale 0x1b, golden hammer for repair 0x1c, saw and hammer for 0x1e, plus and hammer for extensions 0x1f and 2, spyglass for the local player's own building spying 0x40, blows icon for a beating 0x1a, exclamation mark at the notice board (SCHWARZES_BRETT) for a pamphlet 0x35 against the local player, at the stage (TRIBUENE) for a bard performance 0x6b in state 2 while the local player's flag 0x20000 is clear, and at the workshop for a production 4 with field +0xc8 set.",
-      "src": "he_CreateEventGfxInfo:12"
+      "src": "he_CheckForNewGfxInfo:12"
     },
     {
       "from": "none",
       "to": "none",
       "event": "due-pass",
       "doc": "No icon is created: the option is off, the kind has no icon, the target is not visible to this player, or all 64 marker entries are used.",
-      "src": "he_CreateEventGfxInfo:9"
+      "src": "he_CheckForNewGfxInfo:9"
     },
     {
       "from": "shown",
@@ -146,7 +146,7 @@
       "guard": "!show_info",
       "calls": [
         "d3_FreeEventGfxSlot",
-        "he_ArrangeEntityMarkers",
+        "he_GfxInfoSetPosByParent",
         "d3_KillObject"
       ],
       "doc": "The player switched building info off. The icon object is destroyed and the remaining icons over that building are rearranged.",
@@ -193,7 +193,7 @@
   ],
   "notes": [
     "he_RunBarde is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.",
-    "The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:331-333 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.",
+    "The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CheckForNewGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:330-332 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.",
     "Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object."
   ]
 }

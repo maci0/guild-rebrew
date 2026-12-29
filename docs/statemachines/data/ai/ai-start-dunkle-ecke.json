@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x32: do business in the dark corner (Dunkle Ecke) of a tavern. With stat 4 at a rank above 2 it accepts a preset request or sends an informant out from an own tavern; otherwise, or when that fails, it looks for crime evidence on sale in another owner's tavern.",
   "sources": [
     {
-      "function": "ai_StartDunkleEcke",
+      "function": "am_PssblDunkleEcke",
       "module": "GOLDTL",
       "va": "0x0049e750",
       "status": "RELOC",
@@ -77,13 +77,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartDunkleEcke. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblDunkleEcke. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartDunkleEcke()",
+      "label": "am_PssblDunkleEcke()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -132,7 +132,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDunkleEcke:1",
+      "src": "am_PssblDunkleEcke:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -142,7 +142,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDunkleEcke:1",
+      "src": "am_PssblDunkleEcke:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -152,7 +152,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDunkleEcke:1",
+      "src": "am_PssblDunkleEcke:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -163,7 +163,7 @@
         "gm_CheckStatLevel"
       ],
       "returns": "0",
-      "src": "ai_StartDunkleEcke:14",
+      "src": "am_PssblDunkleEcke:14",
       "doc": "The parent method is not 0 (the top-level loop), 0x25 (Spionage) or 0x32 (this method), or a request code is pending. The method is not offered."
     },
     {
@@ -172,7 +172,7 @@
       "calls": [
         "gm_GetOppositeStatIndex"
       ],
-      "src": "ai_StartDunkleEcke:17",
+      "src": "am_PssblDunkleEcke:17",
       "doc": "The parent method is 0, 0x25 or 0x32 and no request code is pending, so the stat checks follow."
     },
     {
@@ -184,7 +184,7 @@
       ],
       "returns": "0x32",
       "doc": "Preset request is accepted unchanged.",
-      "src": "ai_StartDunkleEcke:19"
+      "src": "am_PssblDunkleEcke:19"
     },
     {
       "from": "c-skill",
@@ -197,13 +197,13 @@
         "ai_FindDunkleEckeTarget"
       ],
       "returns": "0x32",
-      "src": "ai_StartDunkleEcke:22",
+      "src": "am_PssblDunkleEcke:22",
       "doc": "The actor is skilled and can send an informant out from its own tavern."
     },
     {
       "from": "c-skill",
       "to": "c-crime",
-      "src": "ai_StartDunkleEcke:27",
+      "src": "am_PssblDunkleEcke:27",
       "doc": "No informant can be sent, so the actor looks for evidence on sale instead."
     },
     {
@@ -217,14 +217,14 @@
         "ai_FindDunkleEckeStraftat"
       ],
       "returns": "0x32",
-      "src": "ai_StartDunkleEcke:28",
+      "src": "am_PssblDunkleEcke:28",
       "doc": "The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the crime evidence offered there, otherwise it only notes the visit."
     },
     {
       "from": "c-crime",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartDunkleEcke:33",
+      "src": "am_PssblDunkleEcke:33",
       "doc": "Neither an informant nor evidence on sale is available."
     }
   ],

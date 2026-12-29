@@ -49,23 +49,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Main menu | start-local-session |  | Player count dialog | The player count dialog opens. |  | `d2_ChoosePlayerCount` | `d2_StartLocalSessionSetup:3` |
-| 1 | Player count dialog | count-chosen |  | City choice (local session) | The menu backdrop is released and the city choice opens. |  | `d2_ClearBackdropResource` `d2_RunChooseCityDialog` | `d2_StartLocalSessionSetup:4` |
-| 2 | Player count dialog | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `gfx_Clear` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:36` |
-| 3 | City choice (local session) | city-chosen |  | Game setup continues | The network save path is built from the city and player name, the host is set to 127.0.0.1, mask 0x10 of gm_ClientModeFlags is set, the session record is published with slot state 0x3f and the 3D viewport is set. | `ret = 1` | `d3_SetViewVolume` | `d2_StartLocalSessionSetup:6` |
-| 4 | City choice (local session) | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `gfx_Clear` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:36` |
-| 5 | Main menu | start-single-player |  | City choice (single player) | Client mode flags are cleared, the mouse overlay is removed and the player count is set to 1. |  | `d2_SetOverlayAnimation` `d2_RunChooseCityDialog` | `d2_StartSinglePlayerChooseCity:5` |
-| 6 | City choice (single player) | city-chosen |  | Game setup continues | The city dialog's nonzero result is passed on to the caller unchanged (the model uses 1). | `ret = 1` |  | `d2_StartSinglePlayerChooseCity:13` |
-| 7 | City choice (single player) | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `gfx_Clear` `d2_SetBackdropResource` | `d2_StartSinglePlayerChooseCity:10` |
+| 0 | Main menu | start-local-session |  | Player count dialog | The player count dialog opens. |  | `main_ChoosePlayerCount` | `main_NewNetworkGame:3` |
+| 1 | Player count dialog | count-chosen |  | City choice (local session) | The menu backdrop is released and the city choice opens. |  | `d2_ClearBackdropResource` `main_ChooseCity` | `main_NewNetworkGame:4` |
+| 2 | Player count dialog | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `gfx_Clear` `d2_SetBackdropResource` | `main_NewNetworkGame:36` |
+| 3 | City choice (local session) | city-chosen |  | Game setup continues | The network save path is built from the city and player name, the host is set to 127.0.0.1, mask 0x10 of gm_ClientModeFlags is set, the session record is published with slot state 0x3f and the 3D viewport is set. | `ret = 1` | `d3_SetViewVolume` | `main_NewNetworkGame:6` |
+| 4 | City choice (local session) | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `gfx_Clear` `d2_SetBackdropResource` | `main_NewNetworkGame:36` |
+| 5 | Main menu | start-single-player |  | City choice (single player) | Client mode flags are cleared, the mouse overlay is removed and the player count is set to 1. |  | `d2_SetOverlayAnimation` `main_ChooseCity` | `main_ChooseGame:5` |
+| 6 | City choice (single player) | city-chosen |  | Game setup continues | The city dialog's nonzero result is passed on to the caller unchanged (the model uses 1). | `ret = 1` |  | `main_ChooseGame:13` |
+| 7 | City choice (single player) | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `gfx_Clear` `d2_SetBackdropResource` | `main_ChooseGame:10` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start-local-session` | d2_StartLocalSessionSetup() | The player picks the local multiplayer entry. |
-| `start-single-player` | d2_StartSinglePlayerChooseCity() | The player picks the single player entry. |
-| `count-chosen` | player count accepted | d2_ChoosePlayerCount returned nonzero. |
-| `city-chosen` | city accepted | d2_RunChooseCityDialog returned nonzero. |
+| `start-local-session` | main_NewNetworkGame() | The player picks the local multiplayer entry. |
+| `start-single-player` | main_ChooseGame() | The player picks the single player entry. |
+| `count-chosen` | player count accepted | main_ChoosePlayerCount returned nonzero. |
+| `city-chosen` | city accepted | main_ChooseCity returned nonzero. |
 | `back` | dialog cancelled | The open dialog returned 0. |
 
 ## Variables
@@ -78,10 +78,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StartLocalSessionSetup` | C source | EXACT | GOLDTL `0x00539490` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
-| `d2_StartSinglePlayerChooseCity` | C source | EXACT | GOLDTL `0x0053f460` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_NewNetworkGame` | C source | EXACT | GOLDTL `0x00539490` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_ChooseGame` | C source | EXACT | GOLDTL `0x0053f460` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- d2_StartLocalSessionSetup: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90.
-- d2_ChoosePlayerCount (GOLDTL 0x00539380, RELOC in all editions) loads form Menu\CHOOSE_PLAYERCOUNT, sets a value control to the range 2..8 starting at the stored gm_PlayerCount (raised to 2 when lower), and runs its own loop with flags 0x24087. Button action 1 or a right click cancels and returns 0; the accept action (2, in GOLD 0) stores the control value in gm_PlayerCount and returns 1.
+- main_NewNetworkGame: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90.
+- main_ChoosePlayerCount (GOLDTL 0x00539380, RELOC in all editions) loads form Menu\CHOOSE_PLAYERCOUNT, sets a value control to the range 2..8 starting at the stored gm_PlayerCount (raised to 2 when lower), and runs its own loop with flags 0x24087. Button action 1 or a right click cancels and returns 0; the accept action (2, in GOLD 0) stores the control value in gm_PlayerCount and returns 1.

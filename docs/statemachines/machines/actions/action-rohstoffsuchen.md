@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-rohstoffsuchen.json`](../../data/actions/action-rohstoffsuchen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x8c, registered with the Friedhof (cemetery) handlers and also used by the Zigeuner (gypsy) building category 0x1f. Up to four workers search for the item named at +0xac. While the building is open, every call adds elapsed minutes / 60 times a tech factor per working actor (one unit per worker hour at factor 1) to a float yield at +0xb0 and subtracts the elapsed minutes from a 360 minute budget at +0xb4. When the budget is used up, or the workers, building or store are gone, the same call pays out the yield, reports to the owner and frees the record.
 
@@ -49,24 +49,24 @@ stateDiagram-v2
 | 0 Searching | `0` | normal | Accumulates yield every call while the building is open. |  |
 | -1 Finishing | `-1` | choice | Written and handled inside the same run call: pays out, reports and frees. |  |
 | -2 Stopped from outside | `-2` | normal | The next run call skips the opening hours test and the yield update and goes to the payout. |  |
-| Freed |  | final | The search is over. he_FreeAction released the record. |  |
+| Freed |  | final | The search is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `workers_at_start == 0` | Freed | None of the four actor ids resolves: the record is freed. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_StartRohstoffsuchen:23` |
+| 0 | Created | start | `workers_at_start == 0` | Freed | None of the four actor ids resolves: the record is freed. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `he_StartRohstoffsuchen:23` |
 | 1 | Created | start | `workers_at_start > 0` | 0 Searching | Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_ff_Objekt(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later. | `time_left = 0x168`<br>`acc = 0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `he_AssignActionSlot` `gm_AddTime` | `he_StartRohstoffsuchen:30` |
-| 2 | 0 Searching | tick | `closed` | 0 Searching | Outside opening hours: pushes the time at +0x52 on by 5 minutes and returns. |  | `gm_GetSeason` `gm_AddTime` | `0x0057993b` |
-| 3 | 0 Searching | tick | `!record_valid` | Freed | House or owner is unset: frees the record without payout and without releasing the actor slots. |  | `he_FreeAction` | `0x00579812` |
+| 2 | 0 Searching | tick | `closed` | 0 Searching | Outside opening hours: pushes the time at +0x52 on by 5 minutes and returns. |  | `gm_time_GetRealSeason` `gm_AddTime` | `0x0057993b` |
+| 3 | 0 Searching | tick | `!record_valid` | Freed | House or owner is unset: frees the record without payout and without releasing the actor slots. |  | `he_FreeHandlungsEinheit` | `0x00579812` |
 | 4 | 0 Searching | tick | `workers == 0` | -1 Finishing | None of the searching workers exists any more, so the search ends without a yield. The function writes -1. |  |  | `0x00579876` |
 | 5 | 0 Searching | tick | `!building_found \|\| !store_found` | -1 Finishing | Building or store object missing: writes -1. |  |  | `0x005798cd` |
-| 6 | 0 Searching | tick | `time_left - elapsed < 0` | -1 Finishing | Last update: the budget at +0xb4 drops below 0 and the state becomes -1. | `acc += elapsed * (100 + tech_pct) * max(0, workers - idle_workers)`<br>`time_left -= elapsed` | `gm_GetElapsedMinutes` `gm_GetBuildingTechEffect` `gm_AddTime` | `0x00579a1f` |
-| 7 | 0 Searching | tick |  | 0 Searching | The workers keep searching and their find grows with the time worked. The yield is added, the elapsed minutes are subtracted from the budget, +0xb8 and +0x52 are stamped with the game time and the next run is 5 minutes later. | `acc += elapsed * (100 + tech_pct) * max(0, workers - idle_workers)`<br>`time_left -= elapsed` | `gm_GetElapsedMinutes` `gm_GetBuildingTechEffect` `gm_AddTime` | `0x005799a5` |
-| 8 | -1 Finishing | automatic | `actors_left && building_found && store_found` | Freed | Yield is the integer part of +0xb0, at least 1. Sells it into the store and builds the report (Zigeuner texts 0x4222 to 0x4225 for category 0x1f, Friedhof texts 0x412c to 0x412f otherwise). The message box is shown only when the house slot kind is 6 or 7 and the building owner is absent or has +0x1b4 bit 0 clear. Then releases the four actor slots and frees the record. | `delivered = store_room ? max(1, acc / 6000) : 0`<br>`message = store_room ? 1 : 2` | `he_CountActionActors` `gm_FindBuildingOwner` `gm_eval_SlotVoll` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `0x00579a37` |
-| 9 | -1 Finishing | automatic |  | Freed | No actors left (the yield is forced to -1), or building or store missing: no payout and no message. Releases the actor slots and frees the record. |  | `he_CountActionActors` `he_AssignActionSlot` `he_FreeAction` | `0x00579c9f` |
-| 10 | -2 Stopped from outside | tick | `!record_valid` | Freed | The search was stopped from outside and the record has no house or owner: it is freed without payout or report. |  | `he_FreeAction` | `0x00579812` |
-| 11 | -2 Stopped from outside | tick | `workers > 0 && building_found && store_found` | Freed | The search was stopped from outside, but the find so far is still delivered. The state stays -2, so he_CountActionActors is not asked. Payout, report and release are as in state -1. | `delivered = store_room ? max(1, acc / 6000) : 0`<br>`message = store_room ? 1 : 2` | `gm_FindBuildingOwner` `gm_eval_SlotVoll` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `0x00579a2c` |
+| 6 | 0 Searching | tick | `time_left - elapsed < 0` | -1 Finishing | Last update: the budget at +0xb4 drops below 0 and the state becomes -1. | `acc += elapsed * (100 + tech_pct) * max(0, workers - idle_workers)`<br>`time_left -= elapsed` | `gm_time_DeltaTime` `gm_GetBuildingTechEffect` `gm_AddTime` | `0x00579a1f` |
+| 7 | 0 Searching | tick |  | 0 Searching | The workers keep searching and their find grows with the time worked. The yield is added, the elapsed minutes are subtracted from the budget, +0xb8 and +0x52 are stamped with the game time and the next run is 5 minutes later. | `acc += elapsed * (100 + tech_pct) * max(0, workers - idle_workers)`<br>`time_left -= elapsed` | `gm_time_DeltaTime` `gm_GetBuildingTechEffect` `gm_AddTime` | `0x005799a5` |
+| 8 | -1 Finishing | automatic | `actors_left && building_found && store_found` | Freed | Yield is the integer part of +0xb0, at least 1. Sells it into the store and builds the report (Zigeuner texts 0x4222 to 0x4225 for category 0x1f, Friedhof texts 0x412c to 0x412f otherwise). The message box is shown only when the house slot kind is 6 or 7 and the building owner is absent or has +0x1b4 bit 0 clear. Then releases the four actor slots and frees the record. | `delivered = store_room ? max(1, acc / 6000) : 0`<br>`message = store_room ? 1 : 2` | `he_CountActionActors` `gm_FindBuildingOwner` `gm_eval_SlotVoll` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x00579a37` |
+| 9 | -1 Finishing | automatic |  | Freed | No actors left (the yield is forced to -1), or building or store missing: no payout and no message. Releases the actor slots and frees the record. |  | `he_CountActionActors` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x00579c9f` |
+| 10 | -2 Stopped from outside | tick | `!record_valid` | Freed | The search was stopped from outside and the record has no house or owner: it is freed without payout or report. |  | `he_FreeHandlungsEinheit` | `0x00579812` |
+| 11 | -2 Stopped from outside | tick | `workers > 0 && building_found && store_found` | Freed | The search was stopped from outside, but the find so far is still delivered. The state stays -2, so he_CountActionActors is not asked. Payout, report and release are as in state -1. | `delivered = store_room ? max(1, acc / 6000) : 0`<br>`message = store_room ? 1 : 2` | `gm_FindBuildingOwner` `gm_eval_SlotVoll` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x00579a2c` |
 | 12 | -2 Stopped from outside | tick |  | -1 Finishing | Workers, building or store missing: the state is overwritten with -1 and handled in the same call. |  |  | `0x00579876` |
 | 13 | 0 Searching | cancel |  | -2 Stopped from outside | External write of -2 to action_state (not in these files). |  |  | `0x0057992a` |
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 | `idle_workers` | input | int | 0 | 0..4 | Resolved actors with role 0x1b or 0x1c whose +0x1b4 bit 0 is set. They do not add yield (see character-script-flag). |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) found the building. |
 | `store_found` | input | bool | 1 |  | gm_ff_Objekt(building list, 2, 6, 0, 0x2a) found the store object. |
-| `elapsed` | input | int | 5 | 0..120 | gm_GetElapsedMinutes since the last update time at +0xb8. |
+| `elapsed` | input | int | 5 | 0..120 | gm_time_DeltaTime since the last update time at +0xb8. |
 | `tech_pct` | input | int | 0 | -50..200 | gm_GetBuildingTechEffect in percent (tech 0x12 for building category 0x1d, tech 0x1e otherwise). In season 3 without building flag 0x2000 the other categories lose 50 points. |
 | `actors_left` | input | bool | 1 |  | he_CountActionActors(action) > 0. Only read when the state is -1. |
 | `store_room` | input | bool | 1 |  | gm_eval_SlotVoll(store, item, yield) returned a nonzero amount. |

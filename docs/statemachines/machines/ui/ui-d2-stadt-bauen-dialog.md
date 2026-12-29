@@ -73,7 +73,7 @@ stateDiagram-v2
 | `scroll-up` | d2_DialogButtonAction == 3 | The player presses the scroll up button of the list. |
 | `scroll-down` | d2_DialogButtonAction == 4 | The player presses the scroll down button of the list. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
+| `frame` | MASTER returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
 
 ## Variables
 

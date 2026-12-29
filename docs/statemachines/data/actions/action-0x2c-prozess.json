@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartCourtTrial",
+      "function": "he_AllocProzess",
       "module": "GOLDTL",
       "va": "0x0054aa70",
       "basis": "source"
@@ -95,12 +95,12 @@
   "events": [
     {
       "id": "create",
-      "label": "he_StartCourtTrial",
-      "doc": "Create handler, run once by he_CreateEventFromRequest."
+      "label": "he_AllocProzess",
+      "doc": "Create handler, run once by he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -143,7 +143,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The filing is closed. A trial that was announced goes on in the court session action. he_FreeAction cleared this record.",
+      "doc": "The filing is closed. A trial that was announced goes on in the court session action. he_FreeHandlungsEinheit cleared this record.",
       "kind": "final"
     }
   ],
@@ -154,7 +154,7 @@
       "event": "create",
       "guard": "!host",
       "doc": "Not the creating peer: only the dates are initialised.",
-      "src": "he_StartCourtTrial:17"
+      "src": "he_AllocProzess:17"
     },
     {
       "from": "created",
@@ -170,7 +170,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The accuser already has a trial pending at this court.",
-      "src": "he_StartCourtTrial:31"
+      "src": "he_AllocProzess:31"
     },
     {
       "from": "created",
@@ -180,7 +180,7 @@
         "cm_RequestUpdateStraftatState",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial:48",
+      "src": "he_AllocProzess:48",
       "doc": "The accuser's peer registers the charge with the server and tells all peers that the lawsuit is waiting for an answer."
     },
     {
@@ -259,7 +259,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunProzess:16",
       "doc": "The action is over. Its record is released and the slot can be reused."
@@ -269,7 +269,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunProzess:16",
       "doc": "The action is over. Its record is released and the slot can be reused."

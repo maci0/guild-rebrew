@@ -72,9 +72,9 @@ stateDiagram-v2
 | 3 | Top-level call? | automatic | `phase != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00495ac8` |
 | 4 | Top-level call? | automatic |  | Has a home to learn in? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00495ad7` |
 | 5 | Has a home to learn in? | automatic | `!has_home && !kind3` | Delegate to sub-method | Without a home the actor sends an empty request with code 1 under parent id 4 (f 0.66), which lets a housing method answer. | `request_code = 1` |  | `0x00495b22` |
-| 6 | Has a home to learn in? | automatic | `training` | Rejected (returns 0) | The actor is already in training (action 0x60). | returns `0` | `he_StartHandlungSearch` | `0x00495b3e` |
-| 7 | Has a home to learn in? | automatic | `req_type == 0xe` | Named talent trainable? | The incoming record already names a talent, so only that talent is priced. |  | `gm_CheckPrivilege` `he_StartHandlungSearch` | `0x00495b57` |
-| 8 | Has a home to learn in? | automatic |  | Any talent affordable? | All five talents are priced against the action points. |  | `gm_GetCitySkillAverage` `gm_CheckPrivilege` `he_StartHandlungSearch` | `0x00495c68` |
+| 6 | Has a home to learn in? | automatic | `training` | Rejected (returns 0) | The actor is already in training (action 0x60). | returns `0` | `he_ff_Handlung` | `0x00495b3e` |
+| 7 | Has a home to learn in? | automatic | `req_type == 0xe` | Named talent trainable? | The incoming record already names a talent, so only that talent is priced. |  | `prv_EvalPriv` `he_ff_Handlung` | `0x00495b57` |
+| 8 | Has a home to learn in? | automatic |  | Any talent affordable? | All five talents are priced against the action points. |  | `sim_GetAverageTalent` `prv_EvalPriv` `he_ff_Handlung` | `0x00495c68` |
 | 9 | Named talent trainable? | automatic | `req_cost_ok && !req_maxed` | Selected (returns 4 or sub-method id) | The cost is written to the request (+0x10) and the method is accepted. | `ret = 4`<br>returns `4` |  | `0x00495c4e` |
 | 10 | Named talent trainable? | automatic |  | Rejected (returns 0) | The talent is at its maximum or fails the cost test. In the native this test passes when the cost is at least the action points, the opposite of the main loop's test; the reason is not established. | returns `0` |  | `0x00495c17` |
 | 11 | Any talent affordable? | automatic | `affordable == 0` | Rejected (returns 0) | The actor has too few action points for every talent, or all are at the maximum. | returns `0` |  | `0x00495de3` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartBildung() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblBildung() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -108,16 +108,16 @@ stateDiagram-v2
 | `req_cost_ok` | input | bool | 1 |  | For a preset request: the cost of the named talent is not below the action points at +0x194. |
 | `req_maxed` | input | bool | 0 |  | For a preset request: the named talent is at 252. |
 | `affordable` | input | int | 3 | 0..5 | Number of talents whose cost fits the action points at +0x194 and that are below 252. |
-| `ret` | output | int | 0 |  | Return value of ai_StartBildung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblBildung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBildung` | C source | EXACT | GOLDTL `0x00495a80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblBildung` | C source | EXACT | GOLDTL `0x00495a80` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- Transitions were read from the GOLDTL decompile at 0x00495a80; ai_StartBildung agrees with it.
+- Transitions were read from the GOLDTL decompile at 0x00495a80; am_PssblBildung agrees with it.
 - The point pool is the actor's action points at +0x194.
-- The loop also computes talent / city average ratios (gm_GetCitySkillAverage, 0xfc when the average is 0). They are not used for the choice.
+- The loop also computes talent / city average ratios (sim_GetAverageTalent, 0xfc when the average is 0). They are not used for the choice.

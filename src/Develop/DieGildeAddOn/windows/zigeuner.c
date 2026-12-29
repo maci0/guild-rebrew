@@ -127,7 +127,7 @@ int gm_GetBuildingTechEffect(int, int, int);
 int d2_SetForm(int, int);
 int io_Text(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 void io_sprintf(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -137,10 +137,10 @@ int d2_OpenTargetPicker(void*, void*, int, void*);
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
-void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
-unsigned int d2_RunProduktionDialog();
-void d2_OpenTransportPanel(char*);
-void d2_ShowPersonalbuch(char*, char*);
+void ob_Lager(unsigned char* buildingRecord, int ownerEntityId);
+unsigned int lc_HandleProduktion();
+void ob_TransportNormal(char*);
+void ob_Personalbuch(char*, char*);
 void d2_OpenMeisterbriefDialog(char*);
 void d2_ShowHandelSearch(char*, int);
 void sv_MessageBoxGreen(int, int, int);
@@ -152,7 +152,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void gm_ModifyHealth(int, int);
 void he_ShowZigeunerGroupMessage(unsigned short*, int, char**);
 /* SIZE 0xf8 */
-int d3snd_PlaySoundEffect(int, int, char*, int);
+int snd_Speech(int, int, char*, int);
 int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 int d2_GetControlValue(int);
 int sv_CompareSpielerWaehrung(char*, int, unsigned char);
@@ -163,7 +163,7 @@ extern char* d2_CurrentWindow;
 void gm_AddTime(void*, int, int, int);
 int gm_RandomMod(int);
 int he_HasActiveAction0xa0(char*);
-int gm_GetElapsedMinutes(void*, void*);
+int gm_time_DeltaTime(void*, void*);
 
 #if defined(REBREW_GOLD)
 #endif
@@ -217,7 +217,7 @@ void d2_ShowSchneidereiPlauschDialog(ENTITY_RECORD* other)
 	if (found == 0 || count == 0) {
 		d2_SetElementEnabled(yes, 0);
 	}
-	while (main_RunFrameLoop(d2_ShowSchneidereiPlauschDialog, 0x67fff)) {
+	while (MASTER(d2_ShowSchneidereiPlauschDialog, 0x67fff)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) ||
 			d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
@@ -322,7 +322,7 @@ void d2_SelectPlauschTarget(void)
 		req.kind = 6;
 		d2_OpenTargetPicker(&req, txt_TextTable.txt_TextEntries[16938], (int) "", d2_ShowSchneidereiPlauschDialog);
 	}
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDDETL 0x005c64b0 */
@@ -345,7 +345,7 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 	trade = 0;
 	build = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop(d2_RunSchneiderMenu, 0x67fff)) {
+	while (MASTER(d2_RunSchneiderMenu, 0x67fff)) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			info = RegisterStatusText("contact_PRODUKTION_SCHNEIDER", (int) txt_TextTable.txt_TextEntries[16945], 0x13);
 			trade = RegisterStatusText(
@@ -367,16 +367,16 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 		}
 		if (sv_ClickedObjekt) {
 			if (sv_ClickedObjekt == stats) {
-				d2_ShowLagerOptions(obj, *(int*) (obj + 0x5d));
+				ob_Lager(obj, *(int*) (obj + 0x5d));
 			}
 			else if (sv_ClickedObjekt == info) {
-				d2_RunProduktionDialog(obj);
+				lc_HandleProduktion(obj);
 			}
 			else if (sv_ClickedObjekt == family) {
-				d2_OpenTransportPanel(obj);
+				ob_TransportNormal(obj);
 			}
 			else if (sv_ClickedObjekt == title) {
-				d2_ShowPersonalbuch(obj, "ob_PERSONALBUCH");
+				ob_Personalbuch(obj, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == diary) {
 				d2_OpenMeisterbriefDialog(obj);
@@ -388,7 +388,7 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 				((void (*)(char*, int)) d2_SelectPlauschTarget)(obj, arg);
 			}
 		}
-		d2_OpenContactEinkaufPanel(obj);
+		lc_HandleEinkauf(obj);
 	}
 	d2_ClearStatusTextSlots();
 }
@@ -489,7 +489,8 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i].control].value_060 = 1;
 #endif
 				}
-				cost += (items[i].entity && i) ? (amt_GetRoleLevel((unsigned char) items[i].entity[0x166]) / 3 + 2) : 0;
+				cost +=
+					(items[i].entity && i) ? (amt_GetLevelOfAmt((unsigned char) items[i].entity[0x166]) / 3 + 2) : 0;
 			}
 			d2_SetForm(window, 2);
 			io_Text((char*) ((int) str_dollar_C), cost);
@@ -585,9 +586,9 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 			}
 			refresh = 1;
 		}
-	} while (main_RunFrameLoop(d2_RunZigeunerBlutracheDialog, 0x677c7));
+	} while (MASTER(d2_RunZigeunerBlutracheDialog, 0x677c7));
 	d2_DestroyForm(window);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x005e5a50 */
@@ -607,7 +608,7 @@ void d2_RunBlutracheDialog(char* entity)
 	int tid;
 
 	if ((((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x10) != 0) {
-		d3snd_PlaySoundEffect(-7, 0, "RAUSWURF", -1);
+		snd_Speech(-7, 0, "RAUSWURF", -1);
 		sv_MessageBoxGreen((int) txt_TextTable.txt_TextEntries[16833], (int) txt_TextTable.txt_TextEntries[16834], 0);
 		return;
 	}
@@ -620,7 +621,7 @@ void d2_RunBlutracheDialog(char* entity)
 	query[3] = ((int*) &gm_TargetPersonTypeMask)[1];
 	target = (char*) d2_OpenTargetPicker(query, (void*) txt_TextTable.txt_TextEntries[16835], 0, 0);
 	if (target == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	dialog = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
@@ -704,7 +705,7 @@ void d2_RunBlutracheDialog(char* entity)
 					cm_SendCopyEntityData(&pkt);
 					io_sprintf(text, 0x41da, 0x41c1);
 					sprintf(buf, "_WAHRSAGERIN_FLUCH_0%d", val);
-					d3snd_PlaySoundEffect(-7, 0, buf, -1);
+					snd_Speech(-7, 0, buf, -1);
 					sv_MessageBox((int) text, 0);
 					d2_DialogCloseRequested = 1;
 				}
@@ -713,9 +714,9 @@ void d2_RunBlutracheDialog(char* entity)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_RunBlutracheDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_RunBlutracheDialog, 0x677c7) != 0);
 	d2_DestroyForm(dialog);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x005e5ea0 */
@@ -792,8 +793,8 @@ void d2_ShowBlutracheDialog(char* participant)
 			if (entity != 0) {
 				st = *(GAME_TIMESTAMP*) (entity + 0x52);
 				st.hour += *(int*) (entity + 0x70) ? 0 : 2;
-				value = gm_GetElapsedMinutes(entity + 0x44, (void*) ((int) &gm_ClockTimestampNow));
-				n = gm_GetElapsedMinutes(entity + 0x44, &st);
+				value = gm_time_DeltaTime(entity + 0x44, (void*) ((int) &gm_ClockTimestampNow));
+				n = gm_time_DeltaTime(entity + 0x44, &st);
 				d2_SetElementValue(
 					timer1,
 					0,
@@ -859,12 +860,12 @@ void d2_ShowBlutracheDialog(char* participant)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		if (main_RunFrameLoop((void*) d2_ShowBlutracheDialog, 0x677c7) == 0) {
+		if (MASTER((void*) d2_ShowBlutracheDialog, 0x677c7) == 0) {
 			break;
 		}
 	}
 	d2_DestroyForm(dlg);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 #if defined(REBREW_GOLD)
@@ -890,7 +891,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	int amount;
 
 	if (*(unsigned short*) (entity + 0x27) == 0xffff) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	if (*(unsigned char*) (spiel_ActorSlots.gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c + 0x1cc) & 0x20) {
@@ -906,7 +907,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
 	target = (char*) d2_OpenTargetPicker(&query, (void*) txt_TextTable.txt_TextEntries[16905], 0, 0);
 	if (target == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	dialog = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
@@ -968,9 +969,9 @@ void d2_RunEhrerbietungDialog(char* entity)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_RunEhrerbietungDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_RunEhrerbietungDialog, 0x677c7) != 0);
 	d2_DestroyForm(dialog);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 #else
 /* ADDRESS: GOLDTL 0x005e6360 */
@@ -995,7 +996,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	int amount;
 
 	if (*(unsigned short*) (entity + 0x27) == 0xffff) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	if (*(unsigned char*) &((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags &
@@ -1012,7 +1013,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
 	target = (char*) d2_OpenTargetPicker((char*) &query, (void*) txt_TextTable.txt_TextEntries[16905], 0, 0);
 	if (target == 0) {
-		d3_EndCameraAndUiMode();
+		sv_ZoomOut();
 		return;
 	}
 	dialog = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
@@ -1081,9 +1082,9 @@ void d2_RunEhrerbietungDialog(char* entity)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_RunEhrerbietungDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_RunEhrerbietungDialog, 0x677c7) != 0);
 	d2_DestroyForm(dialog);
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 #endif
@@ -1155,11 +1156,11 @@ void d2_OpenBlutracheDialog(char* e)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_OpenBlutracheDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_OpenBlutracheDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
-	d3_EndCameraAndUiMode();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x005e6840 */
@@ -1170,7 +1171,7 @@ void d2_RunContactMenu(void* a)
 {
 	int x = 0, y = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop(d2_RunContactMenu, 0x67fff)) {
+	while (MASTER(d2_RunContactMenu, 0x67fff)) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			x = RegisterStatusText("contact_BLUTRACHE", (int) txt_TextTable.txt_TextEntries[16817], 0x16);
 			y = RegisterStatusText("contact_EHRERBIETUNG", (int) txt_TextTable.txt_TextEntries[16902], 0x16);
@@ -1194,7 +1195,7 @@ void d2_RunFortuneTellerHud(int a)
 	int x;
 
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop(d2_RunFortuneTellerHud, 0x67fff) != 0) {
+	while (MASTER(d2_RunFortuneTellerHud, 0x67fff) != 0) {
 		x = RegisterStatusText("contact_FLUCH_WIRKEN", (int) txt_TextTable.txt_TextEntries[16832], 0x16);
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == x) {
 			d2_RunBlutracheDialog((char*) a);
@@ -1211,7 +1212,7 @@ void d2_RunTheaterInteriorHud(int a)
 
 	x = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop(d2_RunTheaterInteriorHud, 0x67fff) != 0) {
+	while (MASTER(d2_RunTheaterInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			x = RegisterStatusText("contact_THEATERSTUECK", (int) txt_TextTable.txt_TextEntries[16883], 0x16);
 		}
@@ -1247,7 +1248,7 @@ void d2_RunZigeunerInteriorHud(int a)
 	meister = 0;
 	betteln = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop(d2_RunZigeunerInteriorHud, 0x67fff) != 0) {
+	while (MASTER(d2_RunZigeunerInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			zig =
 				RegisterStatusText("contact_ZUTATEN_SUCHEN_ZIGEUNER", (int) txt_TextTable.txt_TextEntries[16925], 0x16);
@@ -1272,13 +1273,13 @@ void d2_RunZigeunerInteriorHud(int a)
 					d2_RunRohstoffsuchenDialog((unsigned char*) a);
 				}
 				else if (sv_ClickedObjekt == trans) {
-					d2_OpenTransportPanel((char*) a);
+					ob_TransportNormal((char*) a);
 				}
 				else if (sv_ClickedObjekt == prod) {
-					d2_RunProduktionDialog(a);
+					lc_HandleProduktion(a);
 				}
 				else if (sv_ClickedObjekt == lager) {
-					d2_ShowLagerOptions((unsigned char*) a, 0);
+					ob_Lager((unsigned char*) a, 0);
 				}
 				else if (sv_ClickedObjekt == meister) {
 					d2_OpenMeisterbriefDialog((char*) a);
@@ -1288,7 +1289,7 @@ void d2_RunZigeunerInteriorHud(int a)
 				}
 			}
 			if (sv_ClickedObjekt == personal) {
-				d2_ShowPersonalbuch((char*) a, "ob_PERSONALBUCH");
+				ob_Personalbuch((char*) a, "ob_PERSONALBUCH");
 			}
 		}
 		d3_UpdateBuildingInteriorState();

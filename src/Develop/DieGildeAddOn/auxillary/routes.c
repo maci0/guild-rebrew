@@ -77,21 +77,6 @@ typedef struct MapPos {
 	float y;
 } MapPos;
 
-#if defined(REBREW_GOLD)
-typedef struct Control {
-	unsigned char pad_0[0x4c];
-	int f_4c;
-	unsigned char pad_50[0x6c];
-	char name[0x104];
-	int f_1c0;
-	unsigned char pad_1c4[8];
-	int f_1cc;
-	int f_1d0;
-	int f_1d4;
-	unsigned char pad_1d8[0x114];
-} Control;
-
-#endif
 typedef struct D2_ROUTE_ITEM {
 	int value;  /* 0x00 */
 	int weight; /* 0x04 */
@@ -162,7 +147,7 @@ void d2_BuildCityScrollMap(void*);
 int d2_InitLandkarteDialog(void*);
 void d2_UpdateCityScrollMap(void*);
 void* gm_SearchTable67(int);
-char* gm_FindRecordById(int);
+char* gm_FindObjektById(int);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 char* gm_ff_Objekt(int, int, int, ...);
@@ -199,7 +184,6 @@ char* gm_FindCityItemHolder(int);
 int gm_GetMsgField(char*, char*);
 int gm_eval_SlotVoll(char*, int, int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-int ls_memread(void* dst, int size, int count, int fileHandle);
 
 /* ADDRESS: GOLD 0x00602a70 */
 /* ADDRESS: GOLDTL 0x006816d8 */
@@ -591,7 +575,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 	items[n] = t;
 	POINT_FIELD(t, value_05c, 0x4c) = 1;
 	POINT_FIELD(t, flags_1d0, 0x1c0) = 3;
-	while (main_RunFrameLoop((int) d2_ShowRoutingChooseGoodDialog, 0x657c7)) {
+	while (MASTER((int) d2_ShowRoutingChooseGoodDialog, 0x657c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -663,7 +647,7 @@ int d2_RunChooseRoutingGoodDialog(char* ctx, D2_ROUTE_NODE* list)
 	ROUTE_ENABLED(entry) = 1;
 	ROUTE_STYLE(entry) = 3;
 
-	while (main_RunFrameLoop((int) d2_RunChooseRoutingGoodDialog, 0x657c7) != 0) {
+	while (MASTER((int) d2_RunChooseRoutingGoodDialog, 0x657c7) != 0) {
 
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || result != 0 ||
 			(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == active)) {
@@ -800,7 +784,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 				}
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ChooseRoutingGood, 0x657c7));
+	} while (MASTER((int) d2_ChooseRoutingGood, 0x657c7));
 	d2_ClearRadioGroup(k);
 	d2_DestroyForm(g);
 	ctr_ClearMouseButtons();
@@ -921,7 +905,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	selected_ware_id = 0;
 	node = 0;
 	tbl = gm_SearchTable67(route_point->target_table_id);
-	rec = gm_FindRecordById(route_point->owner_entity_id);
+	rec = gm_FindObjektById(route_point->owner_entity_id);
 	if (rec == 0 || tbl == 0) {
 		return;
 	}
@@ -982,7 +966,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 			POINT_FIELD(labels[i], flags_1d0, 0x1c0) = 3;
 		}
 	}
-	if (main_RunFrameLoop((int) d2_EditRoutePointDialog, 0x657c7) != 0) {
+	if (MASTER((int) d2_EditRoutePointDialog, 0x657c7) != 0) {
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 				(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == selA)) {
@@ -1108,7 +1092,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((int) d2_EditRoutePointDialog, 0x657c7) != 0);
+		} while (MASTER((int) d2_EditRoutePointDialog, 0x657c7) != 0);
 	}
 	if (route_point != 0) {
 		for (i = 0; i < 3; i++) {
@@ -1182,7 +1166,7 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 3],
 		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 4]
 	);
-	while (main_RunFrameLoop((int) d2_RunRoutingSettingsDialog, 0x657c7) != 0) {
+	while (MASTER((int) d2_RunRoutingSettingsDialog, 0x657c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 			(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == ok)) {
 			d2_DialogCloseRequested = 1;
@@ -1409,7 +1393,7 @@ void d2_RunTradeRouteEditor(char* obj)
 	form0 = forms[0];
 	form1 = forms[1];
 	form2 = forms[2];
-	while (main_RunFrameLoop((int) d2_RunTradeRouteEditor, 0x657c7) != 0) {
+	while (MASTER((int) d2_RunTradeRouteEditor, 0x657c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1736,6 +1720,8 @@ int ls_SaveRoutes(void* stream)
 	return 1;
 }
 
+int ls_memread(void* dst, int size, int count, int fileHandle);
+
 /* Reads a table of 0x40-byte records and appends each record to its owner list. */
 /* ADDRESS: GOLD 0x004c0040 */
 /* ADDRESS: GOLDTL 0x004c0840 */
@@ -1773,7 +1759,7 @@ int ls_LoadRoutePoints(int streamHandle)
 	recordIndex = 0;
 	while (recordIndex < recordCount) {
 		routeRecord = &savedRouteRecords[recordIndex];
-		ownerEntity = (OBJECT_INSTANCE*) gm_FindRecordById(routeRecord->owner_entity_id);
+		ownerEntity = (OBJECT_INSTANCE*) gm_FindObjektById(routeRecord->owner_entity_id);
 		ownerEntity->route_points.s32 = 0;
 		do {
 			routePointNode = rt_AllocRoutePoint((ROUTING_NODE*) ownerEntity->route_points.s32);

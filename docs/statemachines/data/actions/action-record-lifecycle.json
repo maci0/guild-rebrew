@@ -1,15 +1,15 @@
 {
   "id": "action-record-lifecycle",
-  "title": "Action record lifecycle (he_ActionSlots)",
+  "title": "Action record lifecycle (he_State.he_ActionSlots)",
   "level": 2,
   "parent": "actions-overview",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.",
-  "stateVar": "he_ActionSlots[i].kind and he_ActionSlots[i].action_state",
+  "summary": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_State.he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.",
+  "stateVar": "he_State.he_ActionSlots[i].kind and he_State.he_ActionSlots[i].action_state",
   "sources": [
     {
-      "function": "he_CreateEventFromRequest",
+      "function": "he_AllocHandlungsEinheit",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00545fe0"
@@ -27,19 +27,19 @@
       "va": "0x00545580"
     },
     {
-      "function": "he_RunDueActions",
+      "function": "he_Update",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00546d10"
     },
     {
-      "function": "he_RunQueuedActions",
+      "function": "he_UpdateRealTime",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00546d90"
     },
     {
-      "function": "he_DispatchFlaggedEvents",
+      "function": "he_UpdateAtRoundsEnd",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00546de0"
@@ -51,7 +51,7 @@
       "va": "0x00546be0"
     },
     {
-      "function": "he_FreeAction",
+      "function": "he_FreeHandlungsEinheit",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00546190"
@@ -91,7 +91,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "cm_ExCreateEvent drops the request before he_CreateEventFromRequest runs (the cases are listed on the transition)."
+      "doc": "cm_ExCreateEvent drops the request before he_AllocHandlungsEinheit runs (the cases are listed on the transition)."
     },
     {
       "name": "kind_registered",
@@ -140,7 +140,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Record flag 0x10: stepped once per round update by he_DispatchFlaggedEvents."
+      "doc": "Record flag 0x10: stepped once per round update by he_UpdateAtRoundsEnd."
     },
     {
       "name": "due",
@@ -175,7 +175,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The handler called now ends the action with he_FreeAction (finished, rejected at creation, or reacting to a cancel value)."
+      "doc": "The handler called now ends the action with he_FreeHandlungsEinheit (finished, rejected at creation, or reacting to a cancel value)."
     },
     {
       "name": "mode",
@@ -207,22 +207,22 @@
     {
       "id": "create-request",
       "label": "cm_ExCreateEvent()",
-      "doc": "A create event command arrives (from this client or the network) and calls he_CreateEventFromRequest."
+      "doc": "A create event command arrives (from this client or the network) and calls he_AllocHandlungsEinheit."
     },
     {
       "id": "game-tick",
-      "label": "he_RunDueActions()",
+      "label": "he_Update()",
       "doc": "cm_ExAdvanceGameTick moved gm_GameTime forward and the action tick is enabled."
     },
     {
       "id": "frame",
-      "label": "he_RunQueuedActions()",
-      "doc": "One pass of main_RunFrameLoop over the active list."
+      "label": "he_UpdateRealTime()",
+      "doc": "One pass of MASTER over the active list."
     },
     {
       "id": "round-update",
-      "label": "he_DispatchFlaggedEvents()",
-      "doc": "gm_RunRoundUpdate steps the records with flag 0x10."
+      "label": "he_UpdateAtRoundsEnd()",
+      "doc": "main_RundenEnde steps the records with flag 0x10."
     },
     {
       "id": "set-he",
@@ -250,7 +250,7 @@
     {
       "id": "free",
       "label": "Slot free (kind 0)",
-      "doc": "The table entry is unused. Its bytes are all zero after he_FreeAction."
+      "doc": "The table entry is unused. Its bytes are all zero after he_FreeHandlungsEinheit."
     },
     {
       "id": "creating",
@@ -302,7 +302,7 @@
       "event": "create-request",
       "guard": "!kind_registered",
       "doc": "The request names an action kind nobody registered, so nothing is created and the command fails.",
-      "src": "he_CreateEventFromRequest:10"
+      "src": "he_AllocHandlungsEinheit:10"
     },
     {
       "from": "free",
@@ -313,7 +313,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The character who should own the action no longer exists, so the request is dropped.",
-      "src": "he_CreateEventFromRequest:14"
+      "src": "he_AllocHandlungsEinheit:14"
     },
     {
       "from": "free",
@@ -321,7 +321,7 @@
       "event": "create-request",
       "guard": "!slot_free",
       "doc": "All 1024 action records are in use. The request is dropped.",
-      "src": "he_CreateEventFromRequest:25"
+      "src": "he_AllocHandlungsEinheit:25"
     },
     {
       "from": "free",
@@ -329,7 +329,7 @@
       "event": "create-request",
       "guard": "wants_active_list && !active_list_room",
       "doc": "The action needs a place in the every-frame list but all 256 entries are taken. The request is dropped; the slot keeps kind 0 although owner and house were already written.",
-      "src": "he_CreateEventFromRequest:46"
+      "src": "he_AllocHandlungsEinheit:46"
     },
     {
       "from": "free",
@@ -340,7 +340,7 @@
         "in_active_list = wants_active_list"
       ],
       "doc": "A record is claimed: it gets the next serial number, the request parameters, actor ids and payload, action_state 0 and no pending command. Then its kind's create handler is called.",
-      "src": "he_CreateEventFromRequest:54"
+      "src": "he_AllocHandlungsEinheit:54"
     },
     {
       "from": "creating",
@@ -350,16 +350,16 @@
         "in_active_list = 0"
       ],
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The create handler refused the action (target missing, same action already running, limit reached) and freed the record straight away.",
-      "src": "he_CreateEventFromRequest:70"
+      "src": "he_AllocHandlungsEinheit:70"
     },
     {
       "from": "creating",
       "to": "scheduled",
       "doc": "The create handler accepted the action and set its first due time. The live action counter goes up by one.",
-      "src": "he_CreateEventFromRequest:71"
+      "src": "he_AllocHandlungsEinheit:71"
     },
     {
       "from": "scheduled",
@@ -367,11 +367,11 @@
       "event": "game-tick",
       "guard": "!in_active_list && !flagged && due",
       "calls": [
-        "he_CreateEventGfxInfo",
-        "gm_CompareGameTime"
+        "he_CheckForNewGfxInfo",
+        "gm_VergleicheDatum"
       ],
       "doc": "The game clock moved forward and this record's due time has passed, so the timed pass picks it up. Records in the popup list or with the round flag are skipped here.",
-      "src": "he_RunDueActions:7"
+      "src": "he_Update:7"
     },
     {
       "from": "scheduled",
@@ -379,7 +379,7 @@
       "event": "frame",
       "guard": "in_active_list",
       "doc": "The record sits in the active (popup) list, so it is stepped on every frame without looking at its due time. Dialog style actions that wait for the player's answer run this way.",
-      "src": "he_RunQueuedActions:6"
+      "src": "he_UpdateRealTime:6"
     },
     {
       "from": "scheduled",
@@ -387,7 +387,7 @@
       "event": "round-update",
       "guard": "flagged",
       "doc": "The record carries the round flag, so it is stepped once per round update instead of by due time.",
-      "src": "he_DispatchFlaggedEvents:8"
+      "src": "he_UpdateAtRoundsEnd:8"
     },
     {
       "from": "cancelled",
@@ -395,11 +395,11 @@
       "event": "game-tick",
       "guard": "!in_active_list && !flagged && due",
       "calls": [
-        "he_CreateEventGfxInfo",
-        "gm_CompareGameTime"
+        "he_CheckForNewGfxInfo",
+        "gm_VergleicheDatum"
       ],
       "doc": "The game clock moved forward and this record's due time has passed, so the timed pass picks it up. Records in the popup list or with the round flag are skipped here.",
-      "src": "he_RunDueActions:7"
+      "src": "he_Update:7"
     },
     {
       "from": "cancelled",
@@ -407,7 +407,7 @@
       "event": "frame",
       "guard": "in_active_list",
       "doc": "The record sits in the active (popup) list, so it is stepped on every frame without looking at its due time. Dialog style actions that wait for the player's answer run this way.",
-      "src": "he_RunQueuedActions:6"
+      "src": "he_UpdateRealTime:6"
     },
     {
       "from": "cancelled",
@@ -415,7 +415,7 @@
       "event": "round-update",
       "guard": "flagged",
       "doc": "The record carries the round flag, so it is stepped once per round update instead of by due time.",
-      "src": "he_DispatchFlaggedEvents:8"
+      "src": "he_UpdateAtRoundsEnd:8"
     },
     {
       "from": "check",
@@ -442,25 +442,25 @@
         "in_active_list = 0"
       ],
       "calls": [
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "m_free_debug",
-        "d2_CloseActionPopup"
+        "he_CloseForm"
       ],
-      "doc": "The handler ended the action. he_FreeAction releases the record's extra data, closes its popup and unlinks it from the active list if it was there, lowers the live counter and zeroes the record.",
-      "src": "he_FreeAction:1"
+      "doc": "The handler ended the action. he_FreeHandlungsEinheit releases the record's extra data, closes its popup and unlinks it from the active list if it was there, lowers the live counter and zeroes the record.",
+      "src": "he_FreeHandlungsEinheit:1"
     },
     {
       "from": "handler",
       "to": "cancelled",
       "guard": "action_state < 0",
       "doc": "The record is cancelled but this kind's handler did not free it in this call. A few handlers ignore negative states; their records stay until something else frees them.",
-      "src": "he_RunDueActions:15"
+      "src": "he_Update:15"
     },
     {
       "from": "handler",
       "to": "scheduled",
       "doc": "The handler did one step and left the action alive, normally with a new due time or a pending SetHE command.",
-      "src": "he_RunDueActions:15"
+      "src": "he_Update:15"
     },
     {
       "from": "scheduled",
@@ -471,7 +471,7 @@
         "action_state = mode"
       ],
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "A peer broadcast a negative mode: the action was aborted or ended by its own logic (create handlers send -1 for invalid targets; he_AssignActionSlot sends -1 for kinds 20, 21 and 140 and for kinds 72, 73, 117 and 161 when the last participant leaves).",
       "src": "cm_ExSetHE:19"
@@ -484,7 +484,7 @@
         "action_state = mode"
       ],
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The driving peer announced the next phase. Every peer copies the three timestamps and the 0xa0 byte payload and takes the mode as the new action_state, which keeps all clients in step.",
       "src": "cm_ExSetHE:19"
@@ -530,7 +530,7 @@
         "in_active_list = 0"
       ],
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A character is taken off an action of kind 22, 136, 137, 141 or 143. These records are freed directly, without a cancel step.",
       "src": "0x0052943f"
@@ -544,7 +544,7 @@
         "action_state = -2"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "he_CancelInvalidBuildingAction"
       ],
@@ -553,13 +553,13 @@
     }
   ],
   "notes": [
-    "Handlers are registered per kind by he_Register(kind, create, run) from he_InitEventSystem and the he_Register*Handlers functions; kinds run from 0 to 0xa6.",
+    "Handlers are registered per kind by he_Register(kind, create, run) from he_Open and the he_Register*Handlers functions; kinds run from 0 to 0xa6.",
     "Most run handlers start with the same three checks, modelled in the child machines: free the record when action_state is -1 or -2; return while cm_GetCommandStatus(pending_command_id) is 0 (the last SetHE has not come back yet); skip the deciding work when record flag 4 is set. cm_ExCreateEvent turns request flag 2 into flag 4 when the command did not originate locally (cm_ExCreateEvent:19), so flag 2 marks the driving peer and flag 4 a follower copy.",
     "cm_SendSetHE(mode, record) only queues packet 0x1d; the state changes when cm_ExSetHE runs. Some handlers also write action_state directly.",
-    "he_RunDueActions also calls he_CreateEventGfxInfo for every live timed record before the due test; see action-event-gfx-marker.",
+    "he_Update also calls he_CheckForNewGfxInfo for every live timed record before the due test; see action-event-gfx-marker.",
     "The state 'scheduled' links to action-queued-dispatch, the pass for records in the active list. The timed pass and the round pass have the same shape and are covered by the transitions here.",
-    "he_FreeAction returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeAction:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_CreateEventFromRequest:40-49, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeAction itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.",
+    "he_FreeHandlungsEinheit returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeHandlungsEinheit:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_AllocHandlungsEinheit:40-49, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeHandlungsEinheit itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.",
     "The two transitions taken from he_AssignActionSlot were read from GOLDTL native code at 0x00529160; see action-slot-assignment.",
-    "he_FreeActionsByKind is named after its use; it frees nothing itself, only calling he_CancelInvalidBuildingAction on each record that he_StartHandlungSearch(1, 2, id) returns."
+    "he_FreeActionsByKind is named after its use; it frees nothing itself, only calling he_CancelInvalidBuildingAction on each record that he_ff_Handlung(1, 2, id) returns."
   ]
 }

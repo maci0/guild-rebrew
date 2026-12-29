@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_gear` | input | bool | 1 |  | gm_GetEquippedCombatGear returned gear of kind 0x172. |
+| `has_gear` | input | bool | 1 |  | cmb_GetPlayerWeapon returned gear of kind 0x172. |
 | `controlled` | input | bool | 0 |  | gm_GetEntityControlMask of the active player has bit 0x800. |
 | `nearest` | input | int | 999 | 0.. | Distance to the nearest living character with a different owner. |
 | `alpha` | output | int | 255 | 0..255 | Alpha passed to d3_ChangeObjectTransparency. |
@@ -72,6 +72,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to cmb_UpdateHitInfos. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
 - In the two visible states mask 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).
 - The meaning of gear kind 0x172 is not named in the code.

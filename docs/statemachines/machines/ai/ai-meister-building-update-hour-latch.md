@@ -2,9 +2,9 @@
 
 Generated from [`data/ai/ai-meister-building-update-hour-latch.json`](../../data/ai/ai-meister-building-update-hour-latch.json). Do not edit.
 
-[Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](ai-meister-building-update.md)
+[Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Meister production pass, ordinary workshop (ai_CalcMeisterHandwerk)](ai-meister-building-update.md)
 
-Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.
+Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared. ai_CalcMeisterKraut and ai_RunWorkshopMaster contain the same code.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-building-update-hour-latch)
 
@@ -60,12 +60,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateMeisterBuilding` | native disassembly | EXACT | GOLDTL `0x0047e270` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `ai_StartMeisterProduction` | native disassembly | EXACT | GOLDTL `0x0047ebc0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterHandwerk` | native disassembly | EXACT | GOLDTL `0x0047e270` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterKraut` | native disassembly | EXACT | GOLDTL `0x0047ebc0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_RunWorkshopMaster` | native disassembly | EXACT | GOLDTL `0x00483f20` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 
-- Read from the GOLDTL decompile: ai_UpdateMeisterBuilding 0x0047e270, ai_StartMeisterProduction 0x0047ebc0, ai_RunWorkshopMaster 0x00483f20. The C sources agree.
+- Read from the GOLDTL decompile: ai_CalcMeisterHandwerk 0x0047e270, ai_CalcMeisterKraut 0x0047ebc0, ai_RunWorkshopMaster 0x00483f20. The C sources agree.
 - The same bit is used by the graveyard pass, documented by the other part of this slice as ai-plan-master-hour-latch.
 - Bit 0x800 of the same flag word is the grave care latch (ai-meister-grabpflege-latch).

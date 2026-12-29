@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 590" width="1072" height="590" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-preismanipulation-dialog" data-key="9537e68be070" data-body="0 74 1072 516">
-<title id="t">Zunft Preismanipulation (guild price manipulation) dialog</title><desc id="d">Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call gm_ExecZunftPreismanipulation with kind 3, the selected index plus 1 and direction 1 or -1.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 590" width="1072" height="590" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-preismanipulation-dialog" data-key="a96797492005" data-body="0 74 1072 516">
+<title id="t">Zunft Preismanipulation (guild price manipulation) dialog</title><desc id="d">Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call amt_ExecUseEhrenamtLevel1 with kind 3, the selected index plus 1 and direction 1 or -1.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

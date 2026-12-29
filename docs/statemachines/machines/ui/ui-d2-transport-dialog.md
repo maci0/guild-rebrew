@@ -53,7 +53,7 @@ stateDiagram-v2
 | Import page shown | `1` | normal | Text 0x1c47. The Import button is disabled. |  |
 | Export page shown | `0` | normal | Text 0x1c48. The Export button is disabled. |  |
 | Returned from inside the loop |  | final | The slot group query returned 0. The function returns without destroying the form it just loaded. |  |
-| Form destroyed |  | final | The import and export dialog of the trade post is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The import and export dialog of the trade post is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
@@ -62,8 +62,8 @@ stateDiagram-v2
 | 0 | Entry check | call | `!isG` | Returned: record is not a building | The record is not a building record. |  |  | `d2_RunTransportDialog:20` |
 | 1 | Entry check | call |  | Page change pending | The dialog starts on the import page. | `sel = 1`<br>`shown = -1` |  | `d2_RunTransportDialog:23` |
 | 2 | Page change pending | frame | `(sel == 1 && !hasImport) \|\| (sel == 0 && !hasExport)` | Returned from inside the loop | The trade post has no goods slots for the wanted direction, so the dialog gives up. |  | `d2_LoadForm` `gm_ff_Objekt` | `d2_RunTransportDialog:58` |
-| 3 | Page change pending | frame | `sel == 1` | Import page shown | The import page is built: goods this trade post brings in from the partner town. | `shown = 1`<br>`textId = 0x1c47` | `d2_DestroyForm` `d2_LoadForm` `d2_CenterDialogWindows` `d2_DrawPanelFrame` `d2_SetBackgroundTexture` `d2_CreateButtonRow` `d2_SetSlotVisibility` `gm_ff_Objekt` `io_Text` `d2_ResetBuildingUiSlots` `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `d2_RunTransportDialog:56` |
-| 4 | Page change pending | frame | `sel == 0` | Export page shown | The export page is built: goods this trade post sends to the partner town. | `shown = 0`<br>`textId = 0x1c48` | `d2_DestroyForm` `d2_LoadForm` `d2_CenterDialogWindows` `d2_DrawPanelFrame` `d2_SetBackgroundTexture` `d2_CreateButtonRow` `d2_SetSlotVisibility` `gm_ff_Objekt` `io_Text` `d2_ResetBuildingUiSlots` `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `d2_RunTransportDialog:64` |
+| 3 | Page change pending | frame | `sel == 1` | Import page shown | The import page is built: goods this trade post brings in from the partner town. | `shown = 1`<br>`textId = 0x1c47` | `d2_DestroyForm` `d2_LoadForm` `d2_CenterDialogWindows` `d2_DrawPanelFrame` `d2_SetBackgroundTexture` `d2_CreateButtonRow` `d2_SetSlotVisibility` `gm_ff_Objekt` `io_Text` `lc_InitSlotInfo` `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `d2_RunTransportDialog:56` |
+| 4 | Page change pending | frame | `sel == 0` | Export page shown | The export page is built: goods this trade post sends to the partner town. | `shown = 0`<br>`textId = 0x1c48` | `d2_DestroyForm` `d2_LoadForm` `d2_CenterDialogWindows` `d2_DrawPanelFrame` `d2_SetBackgroundTexture` `d2_CreateButtonRow` `d2_SetSlotVisibility` `gm_ff_Objekt` `io_Text` `lc_InitSlotInfo` `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `d2_RunTransportDialog:64` |
 | 5 | Import page shown | btn-export |  | Page change pending | The player switches to the export page. | `sel = 0` |  | `d2_RunTransportDialog:90` |
 | 6 | Export page shown | btn-import |  | Page change pending | The player switches to the import page. | `sel = 1` |  | `d2_RunTransportDialog:87` |
 | 7 | Import page shown | frame |  | Import page shown | The import slots are kept up to date and drawn. |  | `d2_SyncProduktionSlotGrid` `d2_DrawProduktionSlotGrid` | `d2_RunTransportDialog:84` |

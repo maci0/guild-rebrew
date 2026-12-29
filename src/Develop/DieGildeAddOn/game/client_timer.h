@@ -13,7 +13,7 @@ typedef struct {
 /* The callback table is defined in timebase.c. */
 /* ADDRESS: GOLDTL 0x01052c60 */
 /* ADDRESS: GOLD 0x00fe7aa0 */
-extern TIMER_CALLBACK_SLOT tb_TimerCallbacks[32];
+extern TIMER_CALLBACK_SLOT tb_Function[32];
 
 int tb_OpenFunction(TIMER_CALLBACK callback, unsigned int period);
 int tb_CloseFunction(TIMER_CALLBACK callback);
@@ -29,7 +29,7 @@ void __stdcall tb_TimerEvent(
 	unsigned long dw1,
 	unsigned long dw2
 );
-extern unsigned int tb_TimerDelay;
+extern unsigned int tb_Period;
 extern int tb_TimerId;
 extern volatile int tb_TimerOneshot;
 #endif

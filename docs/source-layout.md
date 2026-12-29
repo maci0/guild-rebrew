@@ -36,12 +36,17 @@ The Gold and AddOn layout governs this tree. The AddOn v2.00 server cites
 `DieGildeAddOn/` and `DieGildeAddOnServer/` and names `alchemistry_logic.c`,
 `friedhof_logic.c` and `lobbycommands.c`. The German base v1.01 catalog
 records their lineage in the earlier `Develop/F3/` tree.
+All 23 full source paths cited in the Gold and AddOn binaries resolve in
+the tree with Windows case folding.
 The base catalog supplies `Units/d3/d3_quad.c`
 for the eleven-routine quadtree run corroborated in all four Gold clients.
 Base `Units/pathfind/pathfind.c` supplies the four inherited pathfinding names.
 Gold keeps the separate `RunForwardPathSearch` in that unit alongside them.
 Base `Units/timebase/timebase.c` supplies the timer unit name. All seven
 routines retain their order in Gold and use the same callback slot layout.
+The four clients define `tb_TimerCaps`, `tb_Period` and `tb_Function` as
+COMMONs of 8, 4 and 384 bytes. The callback array holds 32 slots.
+`tb_SlowDown` is a one-byte definition in `timebase.c`.
 
 Base `Units/tracker/tracker.c` supplies `tr_startup`, `tr_shutdown`, `tr_log`
 and `tr_Character`. Gold T&L retains the `0x84`-byte stack record stride
@@ -81,7 +86,7 @@ Proven client unit runs (one file per unit, attested name with `.c` lowercase si
 
 | File | GOLD | GOLDTL | Limits |
 | --- | --- | --- | --- |
-| `Units/d3_tools/d3_tools.c` | `0x413b30`-`0x417142` | `0x415310`-`0x418637` | 1B `d3_InflateObjectTree` to sun rays/vertex buffers |
+| `Units/d3_tools/d3_tools.c` | `0x413b30`-`0x417142` | `0x415310`-`0x418637` | 1B `d3t_InflateGroup` to sun rays/vertex buffers |
 | `Units/dd_vesa/Dd_vesa.c` | `0x418ce0`-`0x41ebb2` | none | 3D sound sources to surface scaling |
 | `Units/d8_vesa/d8_vesa.c` | none | `0x41a2a0`-`0x41bcc9` | 3D sound sources to octree quantization |
 | `Units/Msx/msx.c` | `0x423770`-`0x424502` | `0x41fa10`-`0x420892` | video list to `net.c` |
@@ -97,16 +102,16 @@ MSVC6 may change caller codegen (e.g., keeping registers live across calls) when
 | Caller | Needs the body of | GOLDTL | GOLD |
 | --- | --- | --- | --- |
 | `gm_CalcActionCompletionTime` | `gm_AddTime` | 0x507540, 0x500bb0 | 0x504510, 0x4fe140 |
-| `gm_CalcActionCompletionTime` | `gm_GetElapsedMinutes` | 0x507540, 0x500d20 | 0x504510, 0x4fe280 |
-| `gm_CalcPersonBirthDate` | `gm_PackGameTime` | 0x509120, 0x500d60 | 0x5060d0, 0x4fe2c0 |
-| `gm_AllocObjekt` | `gm_ResolveEntityById` | 0x502fe0, 0x5015e0 | 0x500190, 0x4fea50 |
-| `gm_SubObjectNoKill` | `gm_ResolveEntityById` | 0x503930, 0x5015e0 | 0x500ae0, 0x4fea50 |
+| `gm_CalcActionCompletionTime` | `gm_time_DeltaTime` | 0x507540, 0x500d20 | 0x504510, 0x4fe280 |
+| `gm_CalcPersonBirthDate` | `gm_time_Real2Pseudo` | 0x509120, 0x500d60 | 0x5060d0, 0x4fe2c0 |
+| `gm_AllocObjekt` | `gm_FindById` | 0x502fe0, 0x5015e0 | 0x500190, 0x4fea50 |
+| `gm_SubObjectNoKill` | `gm_FindById` | 0x503930, 0x5015e0 | 0x500ae0, 0x4fea50 |
 | `gm_TransferDynastyEstate` | `gm_GetOppositeStatIndex` | 0x509620, 0x507d10 | 0x5064d0, 0x504ce0 |
 | `gm_TransferEntityBuildings` | `gm_FindNextFilteredEntity` | 0x5099e0, 0x503e80 | 0x506890, 0x501030 |
 | `gm_TransferEntityBuildings` | `gm_GetBuildingTypeCategory` | 0x5099e0, 0x504bd0 | 0x506890, 0x501d80 |
 | `gm_GetFreeStorageSlotCapacity` | `gm_GetStorageSlotCapacity` | 0x50e170, 0x50dfd0 | 0x50acf0, 0x50ab50 |
 | `d2_BuildDependencyDiagram` | `d2_CalculateDependencyDepth` | 0x50e830, 0x50e780 | 0x50b3a0, 0x50b2f0 |
-| `d2_UpdateDependencyDiagram` | `gm_GetElapsedMinutes` | 0x50ee80, 0x500d20 | 0x50b9f0, 0x4fe280 |
+| `gm_TechTreeSetStatus` | `gm_time_DeltaTime` | 0x50ee80, 0x500d20 | 0x50b9f0, 0x4fe280 |
 | `gm_GetHireWage` | `gm_MapBuildingCatToGuildSlot` | 0x5101e0, 0x507910 | 0x50cd40, 0x5048e0 |
 | `gm_CalcBuildingProductivity` | `gm_FindBuildingOwner` | 0x510260, 0x50dc90 | 0x50cdc0, 0x50a810 |
 
@@ -116,8 +121,28 @@ directly, up to 0x510550 and 0x50d0b0; no pair stands behind them.
 
 A body can also have to stay out of sight. The server function
 `gm_DaytimeMinutesBetween` has its 515 bytes only without the body of
-`sim_SetSyncParams` in `spiel.c` (506 with it), so that function stays at the
+`gm_SetTime` in `spiel.c` (506 with it), so that function stays at the
 end of `sim.c`.
+
+### Spiel startup declarations
+
+The client and server each define `gm_Open` and `gm_InitObjektHersteller` in
+`game/spiel.c`. The client include order in `main.c` and `spiel.c` keeps the
+early declaration under `gm_InitGameData`. The client manufacturer declaration
+uses `init_BuildObjectProducerTables` in the early slot and
+`gm_InitObjektHersteller` in the late slot. These slots preserve MSVC 6 object
+layout. The atlas qualifies the server references where the names overlap.
+
+### Allocator and script storage
+
+`m_groups` names the 40-byte allocator root. The four clients define it in
+`m_alloc.c`; both servers select it from their `bss_late.c` archive. Interior
+aliases retain their existing offsets.
+
+The clients define `script_stack` in `script.c` as a 128-byte array of 32 script
+pointers. Its COMMON precedes the separate script aggregate. `commands_d3.c`
+defines the 164-byte `emitter` configuration used by `CreateEmitter`. Both
+client objects retain their COMMON extents.
 
 ### Functions with two bodies
 
@@ -130,7 +155,7 @@ through `IDirect3DDevice8`.
 
 | Function | What differs |
 | --- | --- |
-| `d2_BlitRawShape16` | Gold draws the clipped shape; T&L only stores its size |
+| `shp_ShowShape16BitNoRS` (DirectDraw), `d2_BlitRawShape16` (T&L) | DirectDraw draws the clipped shape; T&L only stores its size |
 | `shp_ShowShapeBit16Clipped`, `shp_ShowShapeBit8`, `shp_ShowShapeBit8OnBit16` | Gold draws; T&L only clears the last drawn size |
 | `shp_ShowShapeBit16` | hand-written assembly in both; Gold has six draw modes, T&L reaches only the copy |
 | `d2_ClearScreen` | Gold clears the screen surface twice and presents once; T&L clears through the device and drops the backdrop |
@@ -139,25 +164,25 @@ through `IDirect3DDevice8`.
 | `d2_CreateWindow` | same steps, other stack layout; a shared text matches Gold and leaves T&L at 86.09, the best T&L variant reaches 95.25 with Gold at 79.82 |
 | `d2_DestroyElement` | Gold also frees surface elements and marks the area dirty without an active window; T&L frees the buffer of kind 0x47 as a surface |
 | `d2_DestroyForm` | Gold releases two surfaces; T&L releases two pairs in a loop |
-| `d2_DrawSpriteFromSet` | Gold checks the frame number and draws from a shape bank; T&L draws a tinted sprite |
-| `d2_InitHudPanels` | Gold cuts one shape for the right bar; T&L creates three tiled surfaces |
-| `d2_OpenJournalBook` | T&L puts the page textures into the materials of the book itself; Gold updates the object lighting |
+| `shp_ShowShapeFromBank` (DirectDraw), `d2_DrawSpriteFromSet` (T&L) | DirectDraw checks the frame number and draws from a shape bank; T&L draws a tinted sprite |
+| `sv_OpenPanel` | Gold cuts one shape for the right bar; T&L creates three tiled surfaces |
+| `sv_OpenBook` | T&L puts the page textures into the materials of the book itself; Gold updates the object lighting |
 | `gfx_KillSurface`, `gfx_UnlockSurface` | Gold frees the pixel memory and calls the surface functions; T&L calls the texture and its level |
 | `d2_RenderAndPresentFrame` | Gold flushes dirty rectangles and locks the screen surface; T&L renders everything and presents |
 | `d2_RestoreHudPanels` | Gold redraws the theme, copies surfaces and fades; T&L clears, recentres the view and places the top bar |
 | `d2_SetBackdropResource` | Gold draws the resource to both surfaces; T&L stores the resource and counts the reference |
-| `d3_ApplyGraphicsOptions` | Gold changes the shadow texture size itself; T&L passes it on and sets the gamma ramp |
-| `d3_CloseBookPagerDialog` | T&L first restores the page textures in the materials of the book |
-| `d3_DestroySnowEffect` | Gold then renews colour keys, floor tiles and floor mipmaps |
-| `d3_InflateObjectTree` | empty in T&L |
+| `opt_SetGfxOptions` | Gold changes the shadow texture size itself; T&L passes it on and sets the gamma ramp |
+| `sv_CloseBook` | T&L first restores the page textures in the materials of the book |
+| `d3t_DeleteSnow` | Gold then renews colour keys, floor tiles and floor mipmaps |
+| `d3t_InflateGroup` | empty in T&L |
 | `d3_Init` | Gold selects the driver and device, sets the display mode, allocates the polygon lists and fills the floor noise table; T&L finds the device ready and sets up light buffers, render states, the shadow texture format and the vertex buffer |
-| `d3_PrecacheAllSceneTextures` | Gold wraps the pass in two device calls and builds the floor tile textures |
-| `d3_ReleaseMeshSlotTextures` | T&L also releases two buffers and clears two members |
+| `d3_PrecacheTextures` | Gold wraps the pass in two device calls and builds the floor tile textures |
+| `d3s_DeleteTexture` | T&L also releases two buffers and clears two members |
 | `d3_ResetSkyDomeNormals` | Gold also fills the screen vertices |
-| `d3_SetObjectColorRgb` | Gold colours the vertices of every face and updates the lighting; T&L stores one colour |
-| `d3_SetViewport` | Gold sets the projection first and resets two flags; T&L adds the aspect ratio and sets the projection last |
-| `d3sm_RaycastScreenPoint` | Gold follows the ray beyond the map edge; T&L stops at the edge |
-| `d3sm_Rebuild` | Gold centres the camera and rasterizes sorted faces; T&L draws the meshes by callback |
+| `d3t_HighlightObjectColored` | Gold colours the vertices of every face and updates the lighting; T&L stores one colour |
+| `d3_SetViewVolume` | Gold sets the projection first and resets two flags; T&L adds the aspect ratio and sets the projection last |
+| `d3sm_Screen2SuperMap` | Gold follows the ray beyond the map edge; T&L stops at the edge |
+| `d3sm_Update` | Gold centres the camera and rasterizes sorted faces; T&L draws the meshes by callback |
 
 ## Subsystem directories
 
@@ -177,7 +202,7 @@ The reconstructed `GFX.c` uses a lowercase extension for C compilation.
 The base and Gold routines share the default flags in `gfx_CopySurface`,
 the clipped bounds in `gfx_FastPlotClipped` and the byte-swap loop in
 `SYSTEM_MotorolaToIntel`. Gold keeps the renderer-specific surface bodies.
-Base `gfx_SetRGBPixel` operates on a file. Gold's `d2_WritePixelRgb` writes
+Base `gfx_SetRGBPixel` operates on a file. The Gold implementation writes
 three bytes to a supplied buffer.
 
 ### DirectDraw display unit
@@ -202,6 +227,9 @@ Base `Units/sfx/sfx.c` and `Units/sfx/sb.c` identify two separate units.
 Gold retains the digital driver, sample and stream handle tables and the
 sample bank's entry, playback and variation operations. Its additional
 backend and sample-editing routines retain their own identities.
+`sb.c` owns the four-byte sample memory cap `sb_Mem` and the separate
+usage counter `MemUsed`. In both DirectDraw clients, the 256-byte
+`sb_rootPath` occupies the zero-filled `.data` tail before `sb_Voices`.
 
 Gold's `SB_STORAGE` holds the dummy bank and the 256-byte error buffer.
 The dummy bank occupies 324 bytes in Gold. The base catalog gives a 336-byte
@@ -217,6 +245,11 @@ Gold widths and backing storage. The base key-map and transition-table
 catalog ranges extend past the bytes indexed by these routines.
 
 ### Runtime units
+
+Gold links `_cinit` and `_initterm` from stock `LIBC:crt0dat.obj`.
+`crt0init.obj` owns the four C and C++ initializer sentinels, and `fpinit.obj`
+owns the floating-point initializer pointer. The five data slots and both
+complete function bodies agree with the native image.
 
 Base and Gold registry helpers retain the `Software\Ahead Entertainment\`
 root, access modes and numeric fallback paths. Broadcast discovery retains
@@ -273,12 +306,41 @@ clients. COFF extents stayed the same.
 
 The new COFF order matches the MSVC name hashes. Each isolated spelling
 would cross an unchanged COMMON neighbor. Even the smallest predicted shift,
-the 32-by-32 table, crosses `d3_FloorOrigin`.
+the 32-by-32 table, crosses the floor origin, then named `d3_FloorOrigin`.
+
+The floor origin now uses `rstart`. Its 16-byte allocation stays at raw
+`0x00fbcc80` in both DirectDraw clients. The native address is `0x00fbbd30`.
+
+Nine other Base globals keep their Gold spellings. Each proposed spelling
+crosses at least one fixed COMMON in the pretrial order of both DirectDraw
+`d3_floor.c.obj` files.
+
+| Base v1.01 | Gold source | Gold → Base bucket | COMMONs crossed |
+| --- | --- | ---: | ---: |
+| `bp_w_l` | `d3_FloorWaterLowerUv` | 572 → 216 | 3 |
+| `bp_w_r` | `d3_FloorWaterUpperUv` | 752 → 226 | 9 |
+| `amb_light` | `d3_FloorAmbient` | 878 → 470 | 14 |
+| `rdown` | `d3_FloorAxisY` | 842 → 230 | 13 |
+| `lightscale` | `d3_FloorLight` | 755 → 53 | 12 |
+| `rup` | `d3_FloorAxisZ` | 843 → 420 | 13 |
+| `xtra_light` | `d3_FloorHighlight` | 741 → 207 | 9 |
+| `fbp_random_table` | `d3_FloorTileUvs` | 187 → 600 | 7 |
+| `rright` | `d3_FloorAxisX` | 837 → 544 | 11 |
+
+The 272-byte Base `xtra_light` range also exceeds Gold's evidenced
+highlight vector extent.
 
 Gold storage aggregates carry the former `d3_universes` and
 `ScreenCornerVectors` as interior fields. The DirectDraw animation reset
 uses the attested `ResetObjData` spelling. Keep `d3_ResetMorphExt` for the
 T&L counterpart because both definitions compile in DirectDraw.
+
+Base `d3ps_Head` identifies the 796-byte `d3_SceneRenderListHeadSentinel`
+COMMON in `Units/d3/d3_particle.c`. Both DirectDraw clients place it at
+raw `0x00fb9600`, with native placement at `0x00fb95e0`. The current
+spelling hashes to bucket 909. The Base spelling hashes to 699 and would
+cross twelve four-byte UV COMMONs. Keep the shared spelling for DirectDraw
+placement. A T&L-only rename remains untested.
 
 ### D3 tools
 
@@ -318,6 +380,8 @@ Use those Gold entries for the extent of `bgftable`.
 entries. English Gold T&L has dedicated `BFGetVersion` and `BFDoneMesh`
 handlers. The other clients retain their shared DWORD skip for version
 and material index and their shared binary and text mesh completion.
+`d3_LoadScene` indexes palette entries within each 96-byte lighting row.
+Both DirectDraw objects match the native routine after masking relocations.
 
 ### Bitmap and VFS
 
@@ -423,15 +487,22 @@ In the game part the attested folders follow each other in alphabetical order,
 and so do the files inside a folder. Stretches with a file name end at the first
 and last function proven for it, so they are lower bounds:
 
-| Stretch, GOLDTL | Folder | Evidence |
+| Stretch, GOLDTL | Native folder | Evidence |
 | --- | --- | --- |
-| 0x47cf30 to 0x4bcb20 | `DieGildeAddOn/game/`, unit open | mostly `ai_`; before `auxillary/plant.c`, so not `game/` by path order; no string names the folder |
+| 0x47cf30 to 0x4bcb20 | Unresolved | mostly `ai_`, before `auxillary/plant.c` |
 | 0x4bcb80 to 0x4bccf0 | `DieGildeAddOn/auxillary/` | `plant.c` |
-| 0x4bcf20 to 0x4c3a10 | `DieGildeAddOn/game/`, unit open | routes, roads, music and voice selection between `plant.c` and `command.c` |
+| 0x4bcf20 to 0x4c3a10 | Unresolved | routes, roads, music and voice selection between `plant.c` and `command.c` |
 | 0x4c4d30 to 0x4cda90 | `DieGildeAddOn/command/` | `command.c` |
 | 0x4e7f20 to 0x510260 | `DieGildeAddOn/game/` | `aemter.c`, `alchemistry_logic.c`, `friedhof_logic.c`, `sim.c`, `spiel.c` |
 | 0x5218f0 to 0x524040 | `DieGildeAddOn/loadsave/` | `loadsave.c` |
-| 0x524610 to 0x5e9da0 | `DieGildeAddOn/game/`, unit open | mostly `he_` and dialogs; behind `loadsave.c`, so not `game/` by path order; no string names the folder |
+| 0x524610 to 0x5e9da0 | Unresolved | mostly `he_` and dialogs, after `loadsave.c` |
+
+The Base catalog places `plt_SetPlantMap_` in `f3/f3_plant.c`. Its 64-slot
+search and render-object calls identify the GOLDTL routine at `0x4bcda0`, which
+links from the reconstructed `auxillary/plant.c`. The GoldTL stretch above
+uses native path evidence. The client definition and caller select the
+pointer-returning declaration. `ai_meister.c` keeps both inherited declaration
+slots because dropping one changes its client code generation.
 
 The base catalog names `Units/character/character.c`. Gold's `ch:` and `ch_t:`
 allocation tags corroborate the unit from `0x4022e0` to `0x40b8a0`. Queue
@@ -462,7 +533,7 @@ string attests the folder name `ai`:
 - It stands before `auxillary/plant.c`. The folders follow each other in
   alphabetical order, so its folder sorts before `auxillary`, as `ai` does.
 - `ai_` is attested by messages such as `ai_CalcAngriff(): Meister %s ...`.
-- `ahm_ResetEntityState` stands inside the run in the clients (GOLDTL 0x47ddf0).
+- `ai_InitMeister` stands inside the run in the clients (GOLDTL 0x47ddf0).
   In `server.dll`, which links by file name, it stands between `aemter.c` and
   `alchemistry_logic.c` (0x1000bd50), so its file name sorts between the two.
 - Caveat: no string gives a path or a file name, and the run also holds 211
@@ -486,9 +557,11 @@ in any string, so their files stay where they are:
 | 0x42c3b0 to 0x42e7b0 | texts (`txt_`) | the Miles calls and the timers |
 | 0x42e7b0 to 0x42eca0 | timers (`tb_`), trace buffer (`tr_`), random numbers | the texts and `vfs.c` |
 
-Behind `vfs.c` come the animation functions (0x4315c0 to 0x4359f0) and
-`d3_d3d.c`, so the animation functions are a unit of `Units/d3/` whose file name
-sorts before `d3_d3d.c`. No string names it.
+In GOLD, the animation run (0x4315c0 to 0x4359f0) lies between `vfs.c`
+and `d3_d3d.c`, consistent with an earlier-sorting unit in `Units/d3/`.
+The reconstruction keeps it in `Units/d3/d3_core.c`.
+Base v1.01 names the earlier unit `Units/d3/d3_anim.c`. Gold's native
+filename remains unresolved.
 
 ### Units of the game part
 
@@ -541,7 +614,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `d3snd_`, `d3sndw_` | `Units/d3_sound/d3sound.c` | Base positional and water sound; game voice selection with `d3snd_` remains in `DieGildeAddOn/game/` |
 | `d3q_` | `Units/d3/d3_quad.c` | base symbols and matching Gold call graph and order |
 | `d3s_` | `Units/d3/d3_shadow.c` | Base shadow routines and matching Gold cache and render calls |
-| none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
+| `d3t_`: `d3t_CreateRain` to `d3t_Open` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3t_DrawRain`, `d3t_DrawSnow` and `d3t_Open` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
 | none: `d3_ClearDisplayAdapterList` to `d3_PresentFrame` (GOLDTL 0x41a2a0 to 0x41bcc9) | `Units/d8_vesa/d8_vesa.c` | Direct3D 8 counterpart of `Dd_vesa.c`: a message of `dd_Line` names `d8_vesa.c`, the registry key is `d8_vesa`; folder inferred |
 

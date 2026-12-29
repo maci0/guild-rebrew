@@ -8,7 +8,7 @@
   "summary": "Plants in the gardens of buildings, from the seed to the harvest.",
   "sources": [
     {
-      "function": "plt_SetPlantMapSlot",
+      "function": "plt_SetPlantMap",
       "module": "GOLDTL",
       "va": "0x004bcda0",
       "basis": "source"

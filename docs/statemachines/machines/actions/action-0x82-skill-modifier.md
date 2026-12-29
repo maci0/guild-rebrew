@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x82-skill-modifier.json`](../../data/actions/action-0x82-skill-modifier.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x82. The create handler schedules the record +0xb8 hours ahead. On the first dispatch after that time the handler cancels the record, and the next dispatch frees it. The handlers themselves apply no modifier: while the record lives, gm_GetEntitySkill adds its two bonuses (+0xb0 to skill +0xac, +0xb4 to skill +0xad) to the owner's skills, so the record marks the duration of an item effect.
 
@@ -54,15 +54,15 @@ stateDiagram-v2
 | 2 | any state | cancel |  | -2 Owner invalid | The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0x82 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | 0 Modifier running | tick | `replica` | 0 Modifier running | This peer only mirrors the action. It waits for the driving peer to send the next state. |  |  | `he_HandleAction0x82SkillModifier:4` |
 | 4 | 0 Modifier running | tick |  | -1 Expired | The modifier period is over, so the action is ended on all peers (cm_SendSetHE(-1)). The handler does not check the pending command. |  | `cm_SendSetHE` | `he_HandleAction0x82SkillModifier:7` |
-| 5 | -1 Expired | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x82SkillModifier:11` |
-| 6 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x82SkillModifier:11` |
+| 5 | -1 Expired | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_HandleAction0x82SkillModifier:11` |
+| 6 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_HandleAction0x82SkillModifier:11` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest() | The create handler runs once with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions() | One call of the dispatch handler after due_time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit() | The create handler runs once with action_state = 0. |
+| `tick` | dispatch from he_Update() | One call of the dispatch handler after due_time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework finds the owner entity gone and writes action_state = -2 with due_time = now. |
 
 ## Variables
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 ## Notes
 
-- gm_GetEntitySkill (RELOC in all three clients) reads the live records: for every skill except index 1 it walks the kind 0x82 records of the character (he_StartHandlungSearch filter 2, owner slot +0x8) and adds +0xb0 when byte +0xac names the skill, else +0xb4 when byte +0xad names it; the sum is halved while special object 0x2c4 is active (gm_GetEntitySkill:17-27). The records come from item use callbacks: gm_ObjAdjustSkills (two records, skills 0 and 4 +1/6 and skills 3 and 2 -1/6, 24 hours each, gm_ObjAdjustSkills:5-24), gm_UseSkillModifier82Stats3And2, gm_UseSkillModifier82Stats0And4 and gm_UseSkillModifier82Stats3And5. The request fields +0x58, +0x59, +0x5c, +0x60 and +0x64 land at +0xac, +0xad, +0xb0, +0xb4 and +0xb8 of the record.
+- gm_GetEntitySkill (RELOC in all three clients) reads the live records: for every skill except index 1 it walks the kind 0x82 records of the character (he_ff_Handlung filter 2, owner slot +0x8) and adds +0xb0 when byte +0xac names the skill, else +0xb4 when byte +0xad names it; the sum is halved while special object 0x2c4 is active (gm_GetEntitySkill:17-26). The records come from item use callbacks: gm_ObjAdjustSkills (two records, skills 0 and 4 +1/6 and skills 3 and 2 -1/6, 24 hours each, gm_ObjAdjustSkills:5-24), ob_act_Starkbier, ob_act_Schaedelbrand and gm_UseSkillModifier82Stats3And5. The request fields +0x58, +0x59, +0x5c, +0x60 and +0x64 land at +0xac, +0xad, +0xb0, +0xb4 and +0xb8 of the record.
 - Any state value other than -1 and -2 takes the expiry path, not only 0.
 - Kind 0x82 is not in the dead-owner list of he_CancelInvalidBuildingAction, so -2 is only written when the owner slot no longer matches or has entity type 0xf.

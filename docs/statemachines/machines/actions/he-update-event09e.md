@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-event09e.json`](../../data/actions/he-update-event09e.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Run handler of action kind 0x9e. Each call increments action_state, moves the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.
 
@@ -40,17 +40,17 @@ stateDiagram-v2
 | 0 First transfer pending | `0` | initial | A Zigeuner (gypsy camp) effect links two characters. The first transfer of action points from the source to the receiver is due. |  |
 | 1 Second transfer pending | `1` | normal | The first transfer is done. One more follows a day-length delay later. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
-| Freed |  | final | The effect on the two characters is over. he_FreeAction released the record. |  |
+| Freed |  | final | The effect on the two characters is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 First transfer pending | step | `!source_ok` | Freed | The source character no longer exists, so the effect ends early. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e:17` |
+| 0 | 0 First transfer pending | step | `!source_ok` | Freed | The source character no longer exists, so the effect ends early. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `he_UpdateEvent09e:17` |
 | 1 | 0 First transfer pending | step |  | 1 Second transfer pending | The victim loses all its current action points and the caster, if still there, gains half of them (at least 2); nothing moves when the victim has none. The due time is pushed 24 hours further. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `gm_AddTime` | `he_UpdateEvent09e:31` |
-| 2 | 1 Second transfer pending | step | `!source_ok` | Freed | The victim no longer exists, so the curse ends without the second transfer. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e:17` |
-| 3 | 1 Second transfer pending | step |  | Freed | The victim loses its action points to the caster a second time and the curse ends. action_state becomes 2 before the record is freed. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `he_FreeAction` | `he_UpdateEvent09e:35` |
-| 4 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed without a further transfer. |  | `he_FreeAction` | `he_UpdateEvent09e:11` |
+| 2 | 1 Second transfer pending | step | `!source_ok` | Freed | The victim no longer exists, so the curse ends without the second transfer. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `he_UpdateEvent09e:17` |
+| 3 | 1 Second transfer pending | step |  | Freed | The victim loses its action points to the caster a second time and the curse ends. action_state becomes 2 before the record is freed. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `he_FreeHandlungsEinheit` | `he_UpdateEvent09e:35` |
+| 4 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed without a further transfer. |  | `he_FreeHandlungsEinheit` | `he_UpdateEvent09e:11` |
 | 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_UpdateEvent09e:10` |
 
 ## Events

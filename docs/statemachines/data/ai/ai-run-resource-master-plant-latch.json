@@ -9,7 +9,7 @@
   "stateVar": "meister->f_1b4 & 0x20",
   "sources": [
     {
-      "function": "ai_RunResourceMaster",
+      "function": "ai_CalcMeisterMine",
       "module": "GOLDTL",
       "va": "0x0047f6b0",
       "status": "RELOC",
@@ -54,7 +54,7 @@
       "init": 6,
       "min": 0,
       "max": 64,
-      "doc": "Free cells of the plantable zone that pass plt_CheckZoneAvailability."
+      "doc": "Free cells of the plantable zone that pass plt_PlantEntryValid."
     },
     {
       "name": "crop_drawn",
@@ -81,7 +81,7 @@
   "events": [
     {
       "id": "pass",
-      "label": "ai_RunResourceMaster pass",
+      "label": "ai_CalcMeisterMine pass",
       "doc": "One planning pass of the Meister."
     }
   ],
@@ -169,8 +169,8 @@
         "aborted = 0"
       ],
       "calls": [
-        "plt_FindPlantInfo",
-        "plt_CheckZoneAvailability",
+        "plt_GetInfo",
+        "plt_PlantEntryValid",
         "cm_SendChainRecordLookup"
       ],
       "src": "0x0048017b",

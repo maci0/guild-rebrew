@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No offer | player-asks | `!any_slot_set && active_loans < 9` | Offer open | Three offers are rolled from the borrower's wealth (30, 45 or 60 percent by privilege) and half the lender's cash, at a quarter, half and full size, with 2 to 7 days and interest from the lender's rate; they are stored for later players. | `principal = rolled_principal` | `gm_QueryEntitySum` `cm_RequestMoveCredits` `he_GetActiveKrediteByLender` `gm_CalcPersonWealth` `gm_CheckPrivilege` `gm_RandomMod` `gm_CalcEntityFavor` | `gm_GenerateLoanOffers:133` |
+| 0 | No offer | player-asks | `!any_slot_set && active_loans < 9` | Offer open | Three offers are rolled from the borrower's wealth (30, 45 or 60 percent by privilege) and half the lender's cash, at a quarter, half and full size, with 2 to 7 days and interest from the lender's rate; they are stored for later players. | `principal = rolled_principal` | `gm_QueryEntitySum` `cm_RequestMoveCredits` `he_GetActiveKrediteByLender` `gm_CalcPersonWealth` `prv_EvalPriv` `gm_RandomMod` `gm_CalcEntityFavor` | `gm_GenerateLoanOffers:133` |
 | 1 | No offer | player-asks | `!any_slot_set && active_loans >= 9` | No offer | The lender already runs nine credits and makes no offer. | returns `0` |  | `gm_GenerateLoanOffers:89` |
 | 2 | Offer open | player-asks |  | Offer open | The stored offer is returned unchanged; when its principal is not below the lender's cash it is reported as -1 for this call only. | returns `3` |  | `gm_GenerateLoanOffers:67` |
 | 3 | Offer open | take-offer |  | Offer taken | The player borrows the offered sum; the slot is marked taken in the local building record. | `principal = -1` | `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` | `d2_ChooseNewLoan:84` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Only player borrowers (kind byte 6 at borrower +2) read or write the stored offers. Computer borrowers (ai_StartKreditNehmen) get fresh rolls on every call, not stored.
+- Only player borrowers (kind byte 6 at borrower +2) read or write the stored offers. Computer borrowers (am_PssblKreditNehmen) get fresh rolls on every call, not stored.
 - The end of the round clears the three principals (confirmed by replaying a recorded game; the clearing code was not located here), so a lender rolls new offers in the next round once all three are 0. Within a round a taken offer stays -1.
 - The stored offers and the -1 mark are written directly to the local building record, not through a command, so other clients in a network game do not see them.
 - For a player borrower in game years below 6, a lender whose owner slot kind is not 6 or 7 is topped up with up to 20 percent of the borrower's wealth (at most 64000) through cm_RequestMoveCredits when its cash is lower than that.

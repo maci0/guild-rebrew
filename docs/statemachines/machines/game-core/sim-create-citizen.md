@@ -69,7 +69,7 @@ stateDiagram-v2
 | 8 | Generated without parents | step | `!alloc_ok` | Null returned | The town is full: no free character slot is left for a new person. |  | `gm_AllocSpieler` | `SERVER.sim_CreateCitizen:38` |
 | 9 | Generated without parents | step | `(flags & 4) != 0 && is_client` | Place figure in building | The person exists and is to appear in a building. |  | `gm_AllocSpieler` | `sim_CreateCitizen:31` |
 | 10 | Generated without parents | step |  | Record returned | The new person lives in the town and needs no special place. | `ret = 1` | `gm_AllocSpieler` | `SERVER.sim_CreateCitizen:41` |
-| 11 | Place figure in building | step |  | Record returned | The figure stands in the building, if a building was given and it has a main object. | `ret = 1` | `sim_StartEntityQueryByType` `init_SpawnBuildingCharacter` | `sim_CreateCitizen:36` |
+| 11 | Place figure in building | step |  | Record returned | The figure stands in the building, if a building was given and it has a main object. | `ret = 1` | `sim_StartEntityQueryByType` `sim_CreateCharacter` | `sim_CreateCitizen:36` |
 
 ## Events
 

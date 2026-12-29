@@ -251,7 +251,7 @@
         "thrown_to_hud = 1"
       ],
       "calls": [
-        "init_EnsureObjektSceneContext",
+        "init_GetObjectUniverse",
         "init_LoadObjektScene",
         "main_ExitToFrameHandler"
       ],
@@ -288,7 +288,7 @@
         "d2_EnterGebaeudeInterior",
         "gm_RunGebaeudeVisit"
       ],
-      "doc": "The HUD loop enters the interior (plain building type) or runs the visit (other non-warehouse). Neither callee clears the flag after a successful entry; they clear it only when gm_CanEnterGebaeude refuses (d2_EnterGebaeudeInterior:25, gm_RunGebaeudeVisit:16). Inside, the interior loops call d3_UpdateBuildingInteriorState, which moves to the requested room and clears the flag once the main room 0xfd is the requested one (d3_UpdateBuildingInteriorState:27).",
+      "doc": "The HUD loop enters the interior (plain building type) or runs the visit (other non-warehouse). Neither callee clears the flag after a successful entry; they clear it only when lc_CheckOeffnungszeiten refuses (d2_EnterGebaeudeInterior:25, gm_RunGebaeudeVisit:16). Inside, the interior loops call d3_UpdateBuildingInteriorState, which moves to the requested room and clears the flag once the main room 0xfd is the requested one (d3_UpdateBuildingInteriorState:27).",
       "src": "d2_RunWorldHudLoop:170"
     },
     {
@@ -305,7 +305,7 @@
   "notes": [
     "The C body has 585 bytes in GOLDTL and GOLDDETL. Branch order and the writes to 0x7e2700 (flag), 0x774654 (close counter) and 0x7746cc (selected room) were read from the GOLDTL listing.",
     "GOLDDETL (0x0050fbe0) has no test of main_LoopFlags & 0x10000: its listing goes from the pending flag test at 0x0050fbef straight to the local player slot load at 0x0050fbf5, where GOLDTL tests the flag at 0x00526935. In GOLDDETL an entry request is therefore also accepted during a cutscene frame mask.",
-    "Code in other slices also clears the flag: gm_RunGebaeudeVisit, gm_IsGebaeudeOpen, sv_HandleObjects, cut_UpdateCutscenes, d3_UpdateBuildingInteriorState, d2_RunKanoneUI and d2_RunRoundSummaryDialog.",
+    "Code in other slices also clears the flag: gm_RunGebaeudeVisit, lc_BetriebOffen, sv_HandleObjects, cut_UpdateCutscenes, d3_UpdateBuildingInteriorState, d2_RunKanoneUI and main_RundenEndeSpieler.",
     "d2_HandleEntityChooser is one caller: it picks a building on the city map and requests the entry (machine ui-d2-entity-chooser)."
   ]
 }

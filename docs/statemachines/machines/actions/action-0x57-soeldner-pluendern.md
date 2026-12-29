@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x57-soeldner-pluendern.json`](../../data/actions/action-0x57-soeldner-pluendern.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x57, HE_EVT_SOELDNER_PLUENDERN (mercenaries plunder) in he_ActionNames. The history word SOELDNER_PLUENDERN creates one record per living person, due between 10:00 and 13:00. Half of the records are dropped at creation. When a remaining record comes due, mercenaries take a quarter of every ware from the storage of one random building of that person, the owner of a player character is told the value lost, and the record is freed.
 
@@ -47,20 +47,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `keep_roll != 0` | Record freed | The coin toss spares this person: the record is freed before it is ever due. The due time is copied from +0x44 to +0x52 first. |  | `he_FreeAction` | `he_AllocSellObjekt:4` |
+| 0 | Record allocated | create | `keep_roll != 0` | Record freed | The coin toss spares this person: the record is freed before it is ever due. The due time is copied from +0x44 to +0x52 first. |  | `he_FreeHandlungsEinheit` | `he_AllocSellObjekt:4` |
 | 1 | Record allocated | create |  | 0 Waiting | The person will be plundered. The requested time at +0x44 becomes the due time at +0x52. |  |  | `he_AllocSellObjekt:3` |
 | 2 | any state | cancel |  | -2 Cancelled | The framework cancels the plunder. The run handler tests for -2 before anything else. |  |  | `cm_RequestSellObjekt:18` |
-| 3 | -2 Cancelled | tick |  | Record freed | A cancelled plunder is freed without taking any wares. |  | `he_FreeAction` | `cm_RequestSellObjekt:90` |
-| 4 | 0 Waiting | tick | `buildings == 0 \|\| !has_storage` | Record freed | The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `he_FreeAction` | `cm_RequestSellObjekt:21` |
-| 5 | 0 Waiting | tick | `player_kind && value_lost != 0` | Record freed | Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost. | `messages++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `gm_fn_Objekt` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeAction` | `cm_RequestSellObjekt:57` |
-| 6 | 0 Waiting | tick |  | Record freed | Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `gm_fn_Objekt` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `he_FreeAction` | `cm_RequestSellObjekt:57` |
+| 3 | -2 Cancelled | tick |  | Record freed | A cancelled plunder is freed without taking any wares. |  | `he_FreeHandlungsEinheit` | `cm_RequestSellObjekt:90` |
+| 4 | 0 Waiting | tick | `buildings == 0 \|\| !has_storage` | Record freed | The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `he_FreeHandlungsEinheit` | `cm_RequestSellObjekt:21` |
+| 5 | 0 Waiting | tick | `player_kind && value_lost != 0` | Record freed | Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost. | `messages++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `gm_fn_Objekt` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `cm_RequestSellObjekt:57` |
+| 6 | 0 Waiting | tick |  | Record freed | Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_ff_Objekt` `gm_fn_Objekt` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `he_FreeHandlungsEinheit` | `cm_RequestSellObjekt:57` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `create` | he_AllocSellObjekt() | Create handler of kind 0x57, run when the record made by hexc_SoeldnerPluendern arrives. |
-| `tick` | cm_RequestSellObjekt() | Run handler of kind 0x57, called by he_RunDueActions when the due time at +0x52 has passed. |
+| `tick` | cm_RequestSellObjekt() | Run handler of kind 0x57, called by he_Update when the due time at +0x52 has passed. |
 | `cancel` | action_state = -2 | The action framework marks the record cancelled, for example because its owner no longer exists. |
 
 ## Variables
@@ -84,9 +84,9 @@ stateDiagram-v2
 
 ## Notes
 
-- The C name cm_RequestSellObjekt is misleading: it is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers:138 and removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).
+- The C name cm_RequestSellObjekt is misleading: it is the run handler registered for kind 87 (0x57) in he_Open1:138 and removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).
 - Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt:18). No code path that sets such a state for kind 0x57 was found, so it is not modeled.
 - value_lost is the season price sum used only for the message text; no money is moved.
 - The building filter mixes gm_GetBuildingTypeCategory(type) == 1, the workshop group (classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20; gm_GetBuildingTypeCategory:1), with the prototype's own class byte == 9, the long-distance trader's warehouse (building types 0x1A..0x1C).
-- The run handler does not test the replica flag or pending_command_id. Whether every peer or only the driving peer runs it is decided by he_RunDueActions and was not checked here.
+- The run handler does not test the replica flag or pending_command_id. Whether every peer or only the driving peer runs it is decided by he_Update and was not checked here.
 - GOLD 0x00548e00 and GOLDDETL 0x005371d0 are the same 560-byte run handler; the create handler is 61 bytes in GOLD and GOLDTL.

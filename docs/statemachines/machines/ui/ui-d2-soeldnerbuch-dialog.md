@@ -66,7 +66,7 @@ stateDiagram-v2
 | Empty row selected |  | normal | A free position is chosen and the player can hire. Shows text 0x1a22 with the hire wage and the hire button. |  |
 | Staff row selected |  | normal | An employed mercenary is chosen; the player can dismiss him or, for a fitting kind, promote him. Shows text 0x1a21 with the dismiss button, plus the promote button (text 0x1a25) when special_kind holds. |  |
 | Dismiss question |  | choice | The player is asked whether the mercenary should really be dismissed. |  |
-| Closed |  | final | The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The book is closed. d2_ClearRadioGroup when a group exists, sv_CloseBook, tail jump to sv_ZoomOut. |  |
 
 ## Transitions
 
@@ -78,8 +78,8 @@ stateDiagram-v2
 | 3 | Staff row selected | click-row |  | Row clicked | The player chooses another staff row. | `sel = clicked_row` |  | `0x005b82dd` |
 | 4 | Row clicked | automatic | `!row_occupied` | Empty row selected | The chosen position is vacant, so the hire offer is shown. |  | `gm_GetHireWage` `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `0x005b832c` |
 | 5 | Row clicked | automatic |  | Staff row selected | The chosen position is filled, so the dismiss offer is shown. Needs row state 1. The promote button (text 0x1a25) is added after the compare at 0x005b83d3. |  | `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `0x005b838e` |
-| 6 | Empty row selected | click-hire | `hire_action_exists` | No row selected | A hiring process already runs for this building; the position is added to it. Writes 1 to dword +0xb0 + 4 * row of the found action record. No packet is sent on this path. | `sent = 1`<br>`sel = -1` | `he_StartHandlungSearch` `d2_SetForm` `io_Text` | `0x005b844b` |
-| 7 | Empty row selected | click-hire |  | No row selected | The player starts hiring for this position; the order goes to the server. Packet type 6, mode byte +0x36 = 1, +8 local entity id, +0xc building id, time = gm_GameTime, dword +0x5c + 4 * row = 1, byte +0x58 = 0x13, byte +0x59 = 0, dword +0x8c = -1 when gm_CheckEntityType(building) is nonzero, else the dword at +2 of the object at 0x7746cc. | `sent = 6`<br>`sel = -1` | `he_StartHandlungSearch` `gm_CheckEntityType` `cm_SendCopyEntityData` `d2_SetForm` `io_Text` | `0x005b850a` |
+| 6 | Empty row selected | click-hire | `hire_action_exists` | No row selected | A hiring process already runs for this building; the position is added to it. Writes 1 to dword +0xb0 + 4 * row of the found action record. No packet is sent on this path. | `sent = 1`<br>`sel = -1` | `he_ff_Handlung` `d2_SetForm` `io_Text` | `0x005b844b` |
+| 7 | Empty row selected | click-hire |  | No row selected | The player starts hiring for this position; the order goes to the server. Packet type 6, mode byte +0x36 = 1, +8 local entity id, +0xc building id, time = gm_GameTime, dword +0x5c + 4 * row = 1, byte +0x58 = 0x13, byte +0x59 = 0, dword +0x8c = -1 when gm_CheckEntityType(building) is nonzero, else the dword at +2 of the object at 0x7746cc. | `sent = 6`<br>`sel = -1` | `he_ff_Handlung` `gm_CheckEntityType` `cm_SendCopyEntityData` `d2_SetForm` `io_Text` | `0x005b850a` |
 | 8 | Staff row selected | click-dismiss |  | Dismiss question | The player wants to dismiss the mercenary and is asked to confirm. |  | `sv_MessageBox` | `0x005b8562` |
 | 9 | Dismiss question | automatic | `dismiss_yes` | No row selected | The player confirmed; the dismissal is sent to the server. Packet type 0x31, mode 1, +8 local entity id, +0xc building id, +0x58 id of the row's entity, time = gm_GameTime. | `sent = 49`<br>`sel = -1` | `d2_SetForm` `io_Text` `cm_SendCopyEntityData` | `0x005b8701` |
 | 10 | Dismiss question | automatic |  | Staff row selected | The player declined; the mercenary stays. |  |  | `0x005b856c` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | 14 | No row selected | click-bonus | `!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay` | No row selected | The player pays a bonus that is split evenly among all staff. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35. When the player cannot pay, sv_CompareSpielerWaehrung shows its not enough money message (text 0x75) and nothing is paid; a cancelled prompt (amount 0) also pays nothing. | `sent = 2` | `d2_PromptSoeldnerAmountDialog` `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `cm_SendTraceEnd` | `0x005b7d10` |
 | 15 | Empty row selected | click-bonus | `!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay` | Empty row selected | The bonus is paid while a free position is chosen. | `sent = 2` |  | `0x005b7d10` |
 | 16 | Staff row selected | click-bonus | `!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay` | Staff row selected | The bonus is paid while a mercenary is chosen. | `sent = 2` |  | `0x005b7d10` |
-| 17 | any state | frame | `close_requested` | Closed | The book closes after a right click. |  | `d2_ClearRadioGroup` `sv_CloseBook` `d3_EndCameraAndUiMode` | `0x005b8727` |
+| 17 | any state | frame | `close_requested` | Closed | The book closes after a right click. |  | `d2_ClearRadioGroup` `sv_CloseBook` `sv_ZoomOut` | `0x005b8727` |
 | 18 | any state | key-right |  | same state | The book turns one page forward. The row selection stays as it is. |  | `sv_NextBookPage` | `0x005b7cb9` |
 | 19 | any state | key-left |  | same state | The book turns one page back. The row selection stays as it is. |  | `sv_PrevBookPage` | `0x005b7cc6` |
 | 20 | any state | click-page-forward |  | same state | The book turns one page forward. The row selection stays as it is. |  | `d2_HandleBookPageButton` `sv_NextBookPage` | `0x005b7cac` |
@@ -115,7 +115,7 @@ stateDiagram-v2
 | `click-page-forward` | Page button, action 0x767 | The player clicks the book's page forward button; d2_HandleBookPageButton sees d2_DialogButtonAction 0x767. |
 | `click-page-back` | Page button, action 0x768 | The player clicks the book's page back button; d2_HandleBookPageButton sees d2_DialogButtonAction 0x768. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
+| `frame` | MASTER returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
 
 ## Variables
 
@@ -127,7 +127,7 @@ stateDiagram-v2
 | `staff_count` | input | int | 1 | 0..12 | gm_CollectBuildingObjectSlots result, used as the divisor of the bonus. |
 | `bonus_amount` | input | int | 0 | 0..100000 | Result of d2_PromptSoeldnerAmountDialog, 0 when cancelled. |
 | `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(local slot, converted bonus, town) is nonzero. |
-| `hire_action_exists` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 6, 3, building id) found a running type 6 action for this building. |
+| `hire_action_exists` | input | bool | 0 |  | he_ff_Handlung(2, 0, 6, 3, building id) found a running type 6 action for this building. |
 | `dismiss_yes` | input | bool | 1 |  | sv_MessageBox(text at 0x14abbf8, 1) returned nonzero. |
 | `page_busy` | input | bool | 0 |  | Byte +0x270 of the book object is nonzero. Blocks the bonus button. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested (0x774654). |

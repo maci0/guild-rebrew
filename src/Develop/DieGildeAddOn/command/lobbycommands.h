@@ -12,7 +12,7 @@ struct LB_SESSION_STATE {
 };
 /* SIZE 0xc */
 
-/* The chosen session: d2_ShowServerBrowser copies a whole host record here. */
+/* The chosen session: main_SearchNetworkGame copies a whole host record here. */
 struct LB_SELECTED_SESSION {
 	char address[0x10];
 	struct NT_SESSION_INFO info;

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1143 1514" width="1143" height="1514" role="img" aria-labelledby="t d" data-machine="ai-meister-start-production" data-key="7daf088d4cb4" data-body="0 74 1143 1440">
-<title id="t">Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)</title><desc id="d">ai_StartMeisterProduction is the production pass of an AI Meister (workshop master) for a building of category 0xe, 8 or 0x20 (building names for these category ids were not looked up), called from ai_CalcMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1143 1514" width="1143" height="1514" role="img" aria-labelledby="t d" data-machine="ai-meister-start-production" data-key="658160e9670f" data-body="0 74 1143 1440">
+<title id="t">Meister production pass, categories 0xe, 8 and 0x20 (ai_CalcMeisterKraut)</title><desc id="d">ai_CalcMeisterKraut is the production pass of an AI Meister (workshop master) for a building of category 0xe, 8 or 0x20 (building names for these category ids were not looked up), called from ai_CalcMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="1143" height="1514" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ai · 12 states · 22 transitions</text>
-<text class="fa-title" x="24" y="53">Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)</text>
+<text class="fa-title" x="24" y="53">Meister production pass, categories 0xe, 8 and 0x20 (ai_CalcMeisterKraut)</text>
 <line class="fa-rule" x1="24" y1="66" x2="555.5" y2="66"/><line class="fa-rule" x1="587.5" y1="66" x2="1119" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="571.5" cy="66.0" r="7"/><circle cx="571.5" cy="66.0" r="2.4"/><line x1="578.5" y1="66.0" x2="581.5" y2="66.0"/><line x1="576.4" y1="70.9" x2="578.6" y2="73.1"/><line x1="571.5" y1="73.0" x2="571.5" y2="76.0"/><line x1="566.6" y1="70.9" x2="564.4" y2="73.1"/><line x1="564.5" y1="66.0" x2="561.5" y2="66.0"/><line x1="566.6" y1="61.1" x2="564.4" y2="58.9"/><line x1="571.5" y1="59.0" x2="571.5" y2="56.0"/><line x1="576.4" y1="61.1" x2="578.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

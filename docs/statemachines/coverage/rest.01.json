@@ -1,8 +1,8 @@
 [
   {
-    "functions": ["gm_GetBuildingSlotLimits"],
+    "functions": ["sim_GetGBSpec"],
     "verdict": "lookup",
-    "reason": "gm_GetBuildingSlotLimits copies entry `index` of the 0x58-pair table plt_PairTable to the caller and returns 0 for an index of 0x58 or more."
+    "reason": "sim_GetGBSpec copies entry `index` of the 0x58-pair table plt_PairTable to the caller and returns 0 for an index of 0x58 or more."
   },
   {
     "functions": ["cm_ChkOfficeCandidateGold"],
@@ -11,7 +11,7 @@
     "reason": "GOLD group check that accepts the office application command when amt_ChkAmtsbewerbung on its payload returns 0."
   },
   {
-    "functions": ["cm_CompleteAction0x0f"],
+    "functions": ["ob_AbortTransport"],
     "verdict": "part-of",
     "machine": "he-run-transport",
     "reason": "Finds the transport action (kind 0x0f) of the given entity, sets its due time +0x52 to gm_GameTime and sends it with cm_SendSetHE so it runs on the next tick."
@@ -30,7 +30,7 @@
     "functions": ["cm_ExExitToFrameLoop"],
     "verdict": "part-of",
     "machine": "app-frame-handler-stack",
-    "reason": "GOLD handler that leaves the current frame handler for main_RunGameLoop and reports status 1."
+    "reason": "GOLD handler that leaves the current frame handler for main_PlayGame and reports status 1."
   },
   {
     "functions": ["cm_ExReplaceCharacterModel"],
@@ -110,7 +110,7 @@
     "reason": "Run handler of action kind 0x57: frees a cancelled record, else removes a quarter of every ware from a random building's storage, tells a player owner the value and frees the record."
   },
   {
-    "functions": ["ai_PlanMethodUnversehrtheit"],
+    "functions": ["am_PssblDummyUnversehrtheit"],
     "verdict": "stateless",
     "reason": "Method start callback that returns 0 for a nonzero first argument, else 1 when no result buffer is given."
   },
@@ -214,7 +214,7 @@
   {
     "functions": ["ecmd_GetTime"],
     "verdict": "stateless",
-    "reason": "Returns gm_GameTicks times tb_TimerDelay."
+    "reason": "Returns gm_GameTicks times tb_Period."
   },
   {
     "functions": ["GetUp"],
@@ -277,7 +277,7 @@
     "reason": "Script command that preloads four motion files for a character or logs an error."
   },
   {
-    "functions": ["PrepareBuergerrecht"],
+    "functions": ["am_PssblBuergerrecht"],
     "verdict": "part-of",
     "machine": "ai-run-buergerrecht",
     "reason": "Prepare callback of method 0x19 that returns 0x19 and fills the request when the character's rank is below 2, flag 0x4000 at +0x1c8 is set and 0.44 of its treasury reaches 16000."
@@ -299,7 +299,7 @@
     "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 does the same walk."
   },
   {
-    "functions": ["RunBuergermeister"],
+    "functions": ["am_ExecBuergermeister"],
     "verdict": "part-of",
     "machine": "ai-start-buergermeister",
     "reason": "Run callback of method 0x2e for the mayor (code 0x0f): mode 4 sends an upgrade action for the target and pays 30 percent of its value, otherwise builds a workers' lodging with amt_ExecGebaeudeBauen and pays its full value from the town funds."
@@ -395,7 +395,7 @@
     "functions": ["ShowPersonTooltip"],
     "verdict": "part-of",
     "machine": "ui-d2-right-click-dismiss-loop",
-    "reason": "Builds the person tooltip form (name, portrait, age, profession, titles, wealth, partner, faith, up to five children) and runs main_RunFrameLoop with mask 0x677c7 until it returns 0, then destroys the form."
+    "reason": "Builds the person tooltip form (name, portrait, age, profession, titles, wealth, partner, faith, up to five children) and runs MASTER with mask 0x677c7 until it returns 0, then destroys the form."
   },
   {
     "functions": ["SitDown"],
@@ -412,7 +412,7 @@
   {
     "functions": ["SpeechQueued"],
     "verdict": "stateless",
-    "reason": "Script command that queues a speech sample with d3snd_QueueSound when the script belongs to the active context."
+    "reason": "Script command that queues a speech sample with snd_SpeechQueued when the script belongs to the active context."
   },
   {
     "functions": ["StopCharacter"],
@@ -664,7 +664,7 @@
     "reason": "Walks a plan row and its ingredient rows recursively, counting raw goods (kind 0x17 or 0x25) and other goods once each and marking counted rows with flag bit 0."
   },
   {
-    "functions": ["ai_EvalRecipePriceRatios"],
+    "functions": ["amt_CalcPriceInfo"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-preismanipulation",
     "reason": "Fills a price calculation for one of 0x25 recipes: season price over base value for each good, the best, worst and average ratio."
@@ -820,7 +820,7 @@
     "reason": "Mission condition test that is true when the entity's money (+0x38, in town units) exceeds the threshold at +0x14 of the condition."
   },
   {
-    "functions": ["gm_CheckMissionHoldDuration"],
+    "functions": ["mis_UpdateTime"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Keeps a start timestamp in the holder: stamps the game time when the flag first holds, reports whether at least limit minutes have passed since, and clears the stamp when the flag is false."
@@ -829,7 +829,7 @@
     "functions": ["ai_FilterRankCandidateLimit"],
     "verdict": "part-of",
     "machine": "mission-condition-check",
-    "reason": "Mission condition that runs the minute timer of gm_CheckMissionHoldDuration with the flag \"rank byte +0xd at least spec[5]\" and limit spec[6]."
+    "reason": "Mission condition that runs the minute timer of mis_UpdateTime with the flag \"rank byte +0xd at least spec[5]\" and limit spec[6]."
   },
   {
     "functions": ["ai_FindDunkleEckeStraftat"],
@@ -850,28 +850,22 @@
     "reason": "Needs 4 action points, object 0x1fc in the graveyard, an idle worker and no action 0x88 there, then picks a ranked victim and fills the two target blocks with its home building."
   },
   {
-    "functions": ["ai_FindMissingBuildingUpgrade"],
+    "functions": ["amt_GetUpgrade"],
     "verdict": "part-of",
     "machine": "ai-start-betrieb-upgraden",
     "reason": "Walks the building prototype's component list and returns the first component not present whose two prerequisites are present, with its parent container or -1. Native GOLDTL 0x004a4fb0 checked: matches the C."
   },
   {
-    "functions": ["ai_FindPathFromNearestWalkable"],
+    "functions": ["rd_FindPath"],
     "verdict": "part-of",
     "machine": "rd-connect-building-to-supermap",
     "reason": "When no start cell is given, picks the road cell (type 6 or 0xb) nearest to x,y, then runs pf_FindPath from it with a 0x400 node buffer. Native GOLDTL 0x004bdbe0 checked: matches the C."
   },
   {
-    "functions": ["ai_InitContextAndGoodsLists"],
+    "functions": ["ai_Open"],
     "verdict": "part-of",
     "machine": "ai-entity-turn-scheduler",
-    "reason": "Resets the turn cursor ai_NextTurnEntityIndex, the last turn time (06:00) and the carry, initialises the methods and fills the weapon and armor goods id lists."
-  },
-  {
-    "functions": ["ai_InitGoodsAndContext"],
-    "verdict": "part-of",
-    "machine": "ai-entity-turn-scheduler",
-    "reason": "GOLD twin of ai_InitContextAndGoodsLists with the turn cursor, last turn time and goods lists at raw addresses."
+    "reason": "Both client implementations reset the turn cursor ai_NextTurnEntityIndex, last turn time (06:00) and carry, initialise methods and fill the weapon and armor goods ID lists. The GOLD body uses raw addresses for the cursor, time and goods lists."
   },
   {
     "functions": ["ai_LoadHistoricalDfn"],
@@ -891,7 +885,7 @@
     "reason": "Returns a random one of up to 8 grave workers (kind 0x14) of the owner that are on none of actions 0x88..0x8a and 0x90, or 0 when fewer than 2 qualify."
   },
   {
-    "functions": ["ai_PickOfficeRival"],
+    "functions": ["am_CalcZunftLevel3ForParfuemer"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-level3",
     "reason": "Picks the office rival the subject likes least: for a non-holder among holders of its role group, for a holder among the candidates of its target office."
@@ -1023,25 +1017,25 @@
     "reason": "For each household whose children all qualify (alive, level+3 reaches the need, no profession, no training 0x5e running), sends a kind 0x5e action for the best child, paid by the parent chosen by profession and class rules with a fee of 1.5 percent of that parent's wealth, at least 800. Native GOLDTL 0x00493f80 checked: same filters, parent choice order, 0x320 floor and message fields."
   },
   {
-    "functions": ["ai_ScoreAmtsbewerbung"],
+    "functions": ["am_EvalDesireAmtsbewerbung"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score callback of the office application method: base score, times 10 when the character has an office wish (+0x167) and no office (+0x166)."
   },
   {
-    "functions": ["ai_ScoreBeleidigen"],
+    "functions": ["am_EvalDesireBeleidigen"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score callback of the insult method: the crime weighted score under law 4 when that law is active, else the base score."
   },
   {
-    "functions": ["ai_ScoreBerufsausbildung"],
+    "functions": ["am_EvalDesireBerufsausbildung"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score callback of vocational training: needs a child that is alive, near its level need, unlocked and not in training 0x5e, and refuses when the partner has class byte 5 or is an idle NPC."
   },
   {
-    "functions": ["ai_ScoreBestechung"],
+    "functions": ["am_EvalDesireBestechung"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score callback of bribery: during a running trial (action 0x2c) against the actor picks the judge or witness it likes least as target and scores the effects, else the law 0x10 weighted or base score."

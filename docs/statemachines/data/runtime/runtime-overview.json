@@ -54,7 +54,7 @@
       "basis": "native"
     },
     {
-      "function": "main_CreateGameWindowAndDevice",
+      "function": "main_OpenGfxEngine",
       "module": "GOLDTL",
       "va": "0x00538850",
       "basis": "source"
@@ -227,7 +227,7 @@
     {
       "id": "runtime-display-setup",
       "label": "Game window and display device setup",
-      "doc": "main_CreateGameWindowAndDevice brings the game window to its final size, creates the Direct3D device for the configured resolution, starts the 3D engine, hides the cursor, sets up the mouse and opens the 2D interface layer.",
+      "doc": "main_OpenGfxEngine brings the game window to its final size, creates the Direct3D device for the configured resolution, starts the 3D engine, hides the cursor, sets up the mouse and opens the 2D interface layer.",
       "machine": "runtime-display-setup"
     },
     {

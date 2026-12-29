@@ -78,12 +78,12 @@
     "reason": "Empty callback for a window scroll change."
   },
   {
-    "functions": ["d2_WaitHistoryMissionDialog"],
+    "functions": ["mis_ShowSlaveCooperative"],
     "verdict": "machine",
     "machine": "ui-d2-mission-turn-end-dialogs"
   },
   {
-    "functions": ["d2_DispatchMissionBriefing", "d2_DispatchMissionDialog", "d2_ShowMissionDoneDialog"],
+    "functions": ["d2_DispatchMissionBriefing", "d2_DispatchMissionDialog", "mis_MissionComplete"],
     "verdict": "machine",
     "machine": "ui-d2-mission-turn-end-dialogs"
   },
@@ -93,13 +93,13 @@
     "machine": "ui-d2-display-counter-slots"
   },
   {
-    "functions": ["d2_ClearBookmarkSlot", "d2_ResetBookmarkSlots", "d2_RunGebHotkeysDialog"],
+    "functions": ["d2_ClearBookmarkSlot", "htk_Init", "htk_Show"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
     "reason": "Resets and clears the 11 main_CameraBookmarks slots (F1 to F11 scan codes) and runs the building hotkey dialog that saves or clears the selected slot; the hotkeys that use the slots live in app-frame-hotkeys."
   },
   {
-    "functions": ["d2_PromptDuellCheatDialog", "d2_PromptDuellChoiceDialog", "d2_RunDuellPromptDialog"],
+    "functions": ["d2_PromptDuellCheatDialog", "d2_PromptDuellChoiceDialog", "cut_RoundDuell"],
     "verdict": "part-of",
     "machine": "cut-duel-move",
     "reason": "Duel prompt dialogs under a turn timer: the first round asks accept (state[0x94] 1) or refuse (0), later rounds store the chosen move 2, 3 or 4 in state[0x94], which cut-duel-move reads as the choice."
@@ -144,7 +144,7 @@
     "reason": "Profession picker of the network lobby that stores the chosen profession in d2_PlayerProfession, and the lobby chat refresh that scrolls the log when d2_LobbyChatLineCount grows past d2_LobbyChatPrevLineCount."
   },
   {
-    "functions": ["d2_RunGelageDialog"],
+    "functions": ["ob_Gelage"],
     "verdict": "part-of",
     "machine": "ui-d2-inventory-item-slot",
     "reason": "Opens the inventory panel once (only while d2_InventoryPanelWindowId is -1) and resets its six item buttons; also holds the Gelage (feast) dialog launched from the workshop HUDs, which sends the chosen amount as packet type 0x38."
@@ -210,7 +210,12 @@
     "reason": "Blits shape idx of a shape bank, failing on a null bank or an index past the count."
   },
   {
-    "functions": ["shp_ShowShapeFromBankWithMode"],
+    "functions": ["GOLD.shp_ShowShapeFromBank"],
+    "verdict": "stateless",
+    "reason": "DirectDraw shape-bank dispatch validates the frame and passes its backing shape to shp_ShowShape."
+  },
+  {
+    "functions": ["shp_ShowColoredShapeFromBank"],
     "verdict": "stateless",
     "reason": "Blits a bank shape with its draw mode byte temporarily set to 5 and restored afterwards."
   },
@@ -499,19 +504,19 @@
     "reason": "Scene visitor that selects texture set id on every object except kinds 2 to 4 and names starting with pfl or vg."
   },
   {
-    "functions": ["d3_ApplySceneLightingPreset"],
+    "functions": ["sv_ExchangeLightSet"],
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Applies the summer or winter lighting preset (by snow_mode) to every object and copies the seven ambient colors into the scene, the global ambient and d3_CurrentLightingPreset."
   },
   {
-    "functions": ["d3_ApplySeasonTextureSet"],
+    "functions": ["init_SelectBuildingSet"],
     "verdict": "part-of",
     "machine": "d3-terrain-season-textures",
     "reason": "Scene visitor that selects the texture set of d3_CurrentSeason on every object except kinds 2 and 4."
   },
   {
-    "functions": ["d3_ApplyVegetationTextureSet"],
+    "functions": ["init_SelectVegetationSet"],
     "verdict": "part-of",
     "machine": "d3-terrain-season-textures",
     "reason": "Scene visitor that selects the d3_CurrentSeason texture set on plant and vegetation objects (names pfl_, vg_, !vg_)."
@@ -691,7 +696,7 @@
     "reason": "Per frame scene visitor that sorts nodes into the visible or culled mesh list, the shadow light list (at most 4), the directional light list or the point light list."
   },
   {
-    "functions": ["d3_CleanupBuildingScene"],
+    "functions": ["init_UnprepareLocation"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
     "reason": "On leaving a building interior: stops scene and ambient sounds, restores the update vertex limits, ends the shop intro script and resets evt_ShopIntroScriptId and ch_RenderSceneId to -1."
@@ -703,7 +708,7 @@
     "reason": "Releases an object's resources before reload or disposal: restores its kind from the backup field, clears matching aux slots for kind 8, cleans its aux slots and draw data (GOLD also frees light nodes)."
   },
   {
-    "functions": ["d3_ClearAllSceneContexts"],
+    "functions": ["init_KickGameScenes"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "Clears the main scene, every building and category scene context (index set to -1) and frees the 64 path grid slots."
@@ -755,22 +760,22 @@
     "reason": "Resets cut_CombatUnitCount and spawns the combat flag objects at every marker of the battle scene."
   },
   {
-    "functions": ["d3_CollectConquerNode"],
+    "functions": ["cmb_GetBestConquerFieldHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends sp_CONQUER nodes to d3_CollectedNodes for a nearest-node search."
   },
   {
-    "functions": ["d3_CollectEnemyWareNode"],
+    "functions": ["cmb_GetBestGoodHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends WARE_ nodes owned by another entity to d3_CollectedNodes."
   },
   {
-    "functions": ["d3_CollectEscapePointsCallback"],
+    "functions": ["cmb_GetNearestEscapeHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends sp_ESCAPE nodes to a list for the nearest escape point search."
   },
   {
-    "functions": ["d3_CollectFackelObjects"],
+    "functions": ["SearchTorchHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 ub_FACKEL_ (torch) objects."
   },
@@ -791,7 +796,7 @@
     "reason": "Scene visitor that lists river bridges (icon 0x1a to 0x1d by heading), mountains (0x1e) and large walls (0x1f) for the map, up to 128 entries."
   },
   {
-    "functions": ["d3_CollectMatchingSceneObjects"],
+    "functions": ["init_ObjectToDummyHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 512 objects whose name contains a search string."
   },
@@ -812,7 +817,7 @@
     "reason": "GOLD: computes one point light's contribution to an object's vertices and appends the lit vertices with their clamped colors to the light's contribution list."
   },
   {
-    "functions": ["d3_CollectPrefixSceneObjects"],
+    "functions": ["lc_GetBauplatzObjectsHelper"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists bk_ (or prefixed) objects that do not lie within 100 units of an existing building."
   },
@@ -822,7 +827,7 @@
     "reason": "Per frame reset of the active light slots, object and light lists and counters, then classification of every scene node."
   },
   {
-    "functions": ["d3_CollectSceneObjectsByName"],
+    "functions": ["anm_GetStartDummies"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 objects with an exact name."
   },
@@ -837,7 +842,7 @@
     "reason": "Scene visitor that lists slate tower roofs (icon 0x16) for the map, up to 128."
   },
   {
-    "functions": ["d3_CollectUnusedSceneObjects"],
+    "functions": ["lc_GetBauplatzObjects"],
     "verdict": "stateless",
     "reason": "Lists prefixed scene objects and drops those whose parent or bk_ children lie within 100 units of an existing building."
   },
@@ -938,7 +943,7 @@
     "reason": "Copies the 256 entry red, green and blue octree palette into a planar output palette."
   },
   {
-    "functions": ["d3_CountBuildStageMeshes"],
+    "functions": ["he_GetMaxConstructionSteps"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Finds the he_<serial> construction object of a Hausbau (house building) action and returns the highest build stage number in its child mesh names, resetting their pick masks."
@@ -949,7 +954,7 @@
     "reason": "Releases the previous texture in the output slot and creates a square Direct3D texture with the given mip levels."
   },
   {
-    "functions": ["d3_CreateEntityFlagPennant"],
+    "functions": ["sv_SetBuildingFlags"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Creates the owner's pennants on the flag dummies of a building whose owner is of kind 5, 6 or 7."
@@ -971,7 +976,7 @@
     "reason": "Creates a D3DX mesh for an object and copies its face indices and vertex data into it."
   },
   {
-    "functions": ["d3_CreatePennantAtFlagDummy"],
+    "functions": ["sv_CreateFlag"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Scene visitor that puts an animated sp_WIMPEL pennant in the owner's color on every dummy_FAHNE of a building."
@@ -1010,7 +1015,7 @@
     "reason": "GOLD shutdown helper that destroys effects from the head of the scene render list until the list is empty."
   },
   {
-    "functions": ["d3_DestroyEntityWimpelNodes"],
+    "functions": ["sv_ClearBuildingFlags"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Collects all pennant nodes under an entity's scene object, removes each from the scene cell tree and destroys it."
@@ -1046,7 +1051,7 @@
     "reason": "Destroys the sun ray object in its own scene context, clears SonnenstrahlenAktiv and restores the previous context."
   },
   {
-    "functions": ["d3_DetachEntitySceneSubtree"],
+    "functions": ["init_ObjectDestroyCallback"],
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Releases an entity's scene slot and removes its subtree from the scene cell tree when one exists."

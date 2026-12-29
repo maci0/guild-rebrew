@@ -53,14 +53,14 @@ stateDiagram-v2
 | 4 | Header hidden | pass | `wanted < 2` | Header hidden | The header stays hidden; its image is still updated when the count changed. | `shown = wanted` |  | `d2_DrawProduktionSlotGrid:64` |
 | 5 | Header shown | pass | `wanted < 2` | Header hidden | The lane shrank below two slots and the header is hidden. | `shown = wanted` | `d2_SetElementImage` | `d2_DrawProduktionSlotGrid:64` |
 | 6 | Header shown | pass | `wanted >= 2` | Header shown | The header is repositioned; it is re-imaged only when the count differs from the shown one. | `shown = wanted` |  | `d2_DrawProduktionSlotGrid:59` |
-| 7 | Header hidden | reset |  | No header element | A panel opens: the lane forgets its header id so the next pass creates one in the new form. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots:7` |
-| 8 | Header shown | reset |  | No header element | Same as from hidden; the old element is not destroyed here. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots:7` |
+| 7 | Header hidden | reset |  | No header element | A panel opens: the lane forgets its header id so the next pass creates one in the new form. | `header_id = -1`<br>`shown = -1` |  | `lc_InitSlotInfo:7` |
+| 8 | Header shown | reset |  | No header element | Same as from hidden; the old element is not destroyed here. | `header_id = -1`<br>`shown = -1` |  | `lc_InitSlotInfo:7` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | d2_ResetBuildingUiSlots() | Called when the trade, trade inventory or equipment panel opens. |
+| `reset` | lc_InitSlotInfo() | Called when the trade, trade inventory or equipment panel opens. |
 | `sync` | d2_SyncWareProduktionSlotGrid(building, storage) | Copies the lane layout of the current storage object into the wanted counts. |
 | `pass` | grid pass | d2_DrawProduktionSlotGrid, d2_LayoutProduktionSlotGrid (input lanes) or d2_RefreshWorkshopInventoryGrids (input and output lanes) runs. |
 
@@ -81,11 +81,11 @@ stateDiagram-v2
 | `d2_RefreshWorkshopInventoryGrids` | C source | EXACT | GOLDTL `0x005963f0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_DrawProduktionSlotGrid` | C source | EXACT | GOLD `0x0058f370` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 | `d2_SyncWareProduktionSlotGrid` | C source | EXACT | GOLDTL `0x00595e20` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `d2_ResetBuildingUiSlots` | C source | EXACT | GOLDTL `0x00594340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_InitSlotInfo` | C source | EXACT | GOLDTL `0x00594340` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 
 - The input lane pass in d2_DrawProduktionSlotGrid and d2_LayoutProduktionSlotGrid uses a row pitch of resource height + 0x23 and + 0x16; d2_RefreshWorkshopInventoryGrids uses + 0x16 and places the output lanes 0xb6 pixels lower.
-- d2_ResetBuildingUiSlots sets the shown count of output lanes to 0 and of input lanes to -1, so a new output header with a wanted count of 0 keeps image 0x743 while an input header is re-imaged to 0x741.
+- lc_InitSlotInfo sets the shown count of output lanes to 0 and of input lanes to -1, so a new output header with a wanted count of 0 keeps image 0x743 while an input header is re-imaged to 0x741.
 - The reset only overwrites the header id; destroying the old element is left to the form teardown. That the form teardown destroys it was not traced.
 - The tile placement after the lane pass walks the 16 stock tiles lane by lane, skipping lanes with fewer than one slot (d2_DrawProduktionSlotGrid:74).

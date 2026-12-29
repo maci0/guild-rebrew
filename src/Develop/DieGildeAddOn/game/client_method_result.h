@@ -12,7 +12,7 @@ typedef struct AM_METHOD_RESULT {
 
 int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* firstResult, AM_METHOD_RESULT* secondResult);
 int ai_FindDunkleEckeStraftat(unsigned short* actor, AM_METHOD_RESULT* firstResult, AM_METHOD_RESULT* secondResult);
-int ai_ScoreDunkleEcke(
+int amt_EvalDesireDunkleEcke(
 	float* firstScore,
 	float* secondScore,
 	int method,
@@ -21,7 +21,7 @@ int ai_ScoreDunkleEcke(
 	AM_METHOD_RESULT* firstResult,
 	AM_METHOD_RESULT* secondResult
 );
-int ai_StartDunkleEcke(
+int am_PssblDunkleEcke(
 	int action,
 	unsigned short* actor,
 	int busy,

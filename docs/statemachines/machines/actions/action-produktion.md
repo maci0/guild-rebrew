@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-produktion.json`](../../data/actions/action-produktion.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 4, Produktion: one record per production order of a Betrieb (workshop). State 1 does the work: every game minute it lowers the progress value at +0xb4 by the workforce output and sends a ProdObjekt command for each finished unit. When the worker counts at +0x14 and +0x18 both drop to 0 the action moves to state 2 and, if still without workers on the next call, releases the workers' slots and frees itself. Kind 0x04 is HE_PRODUKTION (production) in he_ActionNames.
 
@@ -57,28 +57,28 @@ stateDiagram-v2
 | 2 No workers | `2` | normal | The workshop has no workers on this order. The action waits one call to see whether workers return before it ends. |  |
 | -1 Abort | `-1` | normal | The workshop building no longer exists. The next call releases the workers and ends the order. |  |
 | -2 Cancelled | `-2` | normal | The order was cancelled from outside because its owner is no longer valid. The next call releases the workers and ends the order. |  |
-| Freed |  | final | The production order is over. he_FreeAction released the record. |  |
+| Freed |  | final | The production order is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Start | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeAction` | `0x005718c0` |
-| 1 | 1 Producing | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeAction` | `0x005718c0` |
-| 2 | 2 No workers | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeAction` | `0x005718c0` |
-| 3 | -1 Abort | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeAction` | `0x005718c0` |
-| 4 | -2 Cancelled | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeAction` | `0x005718c0` |
+| 0 | 0 Start | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeHandlungsEinheit` | `0x005718c0` |
+| 1 | 1 Producing | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeHandlungsEinheit` | `0x005718c0` |
+| 2 | 2 No workers | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeHandlungsEinheit` | `0x005718c0` |
+| 3 | -1 Abort | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeHandlungsEinheit` | `0x005718c0` |
+| 4 | -2 Cancelled | tick | `!house_valid` | Freed | House index 0xffff: formats the debug text "he_RunProduktion(): geb:%G" if the building exists and frees the record. |  | `gm_SearchTable67` `he_FreeHandlungsEinheit` | `0x005718c0` |
 | 5 | 0 Start | tick |  | 1 Producing | The first call only starts the order; production begins on the next call. |  |  | `0x005718f9` |
 | 6 | 1 Producing | tick | `!has_workers` | 2 No workers | Both worker counts are 0 or less. |  |  | `0x005718f9` |
 | 7 | 1 Producing | tick | `has_workers && cmd_pending` | 1 Producing | A ProdObjekt or SellObjekt command is still in flight. |  | `cm_GetCommandStatus` | `0x00571922` |
-| 8 | 1 Producing | tick | `has_workers && !cmd_pending && !building_found` | -1 Abort | Building gone (also written at 0x571948 on the command result path). |  | `gm_ResolveEntityById` | `0x00571d56` |
-| 9 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && !store_valid` | Freed | The workshop has no usable store for its goods (object missing or of the wrong type), so the order ends at once and the record is freed directly. |  | `gm_ResolveEntityById` `he_FreeAction` | `0x0057207a` |
+| 8 | 1 Producing | tick | `has_workers && !cmd_pending && !building_found` | -1 Abort | Building gone (also written at 0x571948 on the command result path). |  | `gm_FindById` | `0x00571d56` |
+| 9 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && !store_valid` | Freed | The workshop has no usable store for its goods (object missing or of the wrong type), so the order ends at once and the record is freed directly. |  | `gm_FindById` `he_FreeHandlungsEinheit` | `0x0057207a` |
 | 10 | 1 Producing | tick | `has_workers && !cmd_pending && building_found && store_valid` | 1 Producing | One pass of the work cycle (child machine). |  | `gm_CalcElapsedWorkMinutes` `cm_SendProdObjekt` `cm_SendSellObjekt` `gm_AddTime` | `0x0057260d` |
 | 11 | 2 No workers | tick | `has_workers` | 1 Producing | Workers have returned to the order, so production continues. |  |  | `0x005726c1` |
 | 12 | 2 No workers | tick | `!has_workers && !building_found` | -1 Abort | The workshop building vanished while the order was idle, so the order is aborted. |  |  | `0x00572655` |
-| 13 | 2 No workers | tick | `!has_workers && building_found` | Freed | Rebinds every entity whose assigned action (+0x17c) is this record to the building with no action, updates the building smoke and frees the record. |  | `he_AssignActionSlot` `cm_RequestUpdateBuildingSmoke` `he_FreeAction` | `0x005726ad` |
-| 14 | -1 Abort | tick |  | Freed | Updates the building smoke if the building exists, unbinds every entity assigned to this record, frees it. |  | `gm_ResolveEntityById` `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeAction` | `0x0057272e` |
-| 15 | -2 Cancelled | tick |  | Freed | Same cleanup as -1 (shared jump table target 0x5726d2). |  | `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeAction` | `0x0057272e` |
+| 13 | 2 No workers | tick | `!has_workers && building_found` | Freed | Rebinds every entity whose assigned action (+0x17c) is this record to the building with no action, updates the building smoke and frees the record. |  | `he_AssignActionSlot` `cm_RequestUpdateBuildingSmoke` `he_FreeHandlungsEinheit` | `0x005726ad` |
+| 14 | -1 Abort | tick |  | Freed | Updates the building smoke if the building exists, unbinds every entity assigned to this record, frees it. |  | `gm_FindById` `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x0057272e` |
+| 15 | -2 Cancelled | tick |  | Freed | Same cleanup as -1 (shared jump table target 0x5726d2). |  | `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x0057272e` |
 | 16 | 0 Start | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 17 | 1 Producing | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 18 | 2 No workers | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
@@ -98,8 +98,8 @@ stateDiagram-v2
 | `house_valid` | input | bool | 1 |  | The house index at +0x08 is not 0xffff. Checked before the switch on every call. |
 | `has_workers` | input | bool | 1 |  | f_14 (+0x14) > 0 or f_18 (+0x18) > 0. The output formula weighs them as f_14 * 1.3 + f_18; gm_CountBuildingWorkers refreshes them. |
 | `cmd_pending` | input | bool | 0 |  | State 1: +0xc4 is not -1 and cm_GetCommandStatus(+0xc4) == 0. |
-| `building_found` | input | bool | 1 |  | gm_ResolveEntityById finds the workshop building +0xbc. |
-| `store_valid` | input | bool | 1 |  | State 1: gm_ResolveEntityById finds the store object +0xc0 and its type is 0x2a or 0x116. |
+| `building_found` | input | bool | 1 |  | gm_FindById finds the workshop building +0xbc. |
+| `store_valid` | input | bool | 1 |  | State 1: gm_FindById finds the store object +0xc0 and its type is 0x2a or 0x116. |
 
 ## Sources
 
@@ -117,7 +117,7 @@ stateDiagram-v2
 ## Notes
 
 - he_RunProduktion was NEAR_MATCHING at the time in all three client editions (3816 bytes), so states, state writes and guards were confirmed in the GOLDTL native code: dispatch at 0x5718d3 (action_state + 2, jump table at 0x572744 with 5 entries for -2..2). The C body in he_RunProduktion agrees with the control flow that was checked.
-- The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion:184-194,259-264,345-354: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
-- he_AllocProduktion is the creation handler for kind 4 (he_RegisterCoreActionHandlers:6).
+- The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion:184-194,259-264,344-353: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
+- he_AllocProduktion is the creation handler for kind 4 (he_Open3:6).
 - Kind 4 is not on he_CancelInvalidBuildingAction's health list, so only an owner mismatch or house type 0xf cancels it.
 - The header comment in he_RunProduktion says the original event type and its allocation remain unresolved.

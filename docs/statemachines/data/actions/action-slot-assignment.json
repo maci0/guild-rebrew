@@ -235,7 +235,7 @@
         "old_result = 3"
       ],
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A shared building action (kinds 22 training, 136, 137, 141, 143) is freed as soon as one character leaves it.",
       "src": "0x0052943f"

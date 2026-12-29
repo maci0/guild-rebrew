@@ -63,7 +63,7 @@ stateDiagram-v2
 | `press-entry` | Button of a grave entry pressed | d2_DialogButtonAction is not -1 and d2_CurrentElementId matches one of the 8 entries. |
 | `ritual-chosen` | d2_OpenSeanceDialog returns nonzero | The player chose a ritual in the selection dialog and passed its action point check. |
 | `ritual-cancelled` | d2_OpenSeanceDialog returns 0 | The player left the ritual selection without a valid choice. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 

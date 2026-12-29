@@ -128,8 +128,8 @@ stateDiagram-v2
 | 0xdd AlchemistCreatureHud | `0xdd` | normal | The player is in the alchemist creature room; d2_RunAlchemistCreatureHud runs its HUD until the player moves on. |  |
 | 0x9b SteinmetzMenu | `0x9b` | normal | The player is in the Steinmetz (stonemason); d2_RunSteinmetzMenu runs its HUD until the player moves on. |  |
 | 0xa5 BankContactMenu | `0xa5` | normal | The player is in the bank counter; d2_RunBankContactMenu runs its HUD until the player moves on. |  |
-| 0xe5 / 0xe6 KircheMenu | `0xe5, 0xe6` | normal | The player is in the Kirche (church) nave; d2_RunKircheMenu runs its HUD until the player moves on. |  |
-| 0xf0 KircheAltarMenu | `0xf0` | normal | The player is in the church altar; d2_RunKircheAltarMenu runs its HUD until the player moves on. |  |
+| 0xe5 / 0xe6 KircheMenu | `0xe5, 0xe6` | normal | The player is in the Kirche (church) nave; lc_KircheInnenraum runs its HUD until the player moves on. |  |
+| 0xf0 KircheAltarMenu | `0xf0` | normal | The player is in the church altar; lc_KircheAltarRaum runs its HUD until the player moves on. |  |
 | 0xb7 KerkerplanHotspot | `0xb7` | normal | The player is in the Kerker (dungeon) plan; d2_RunKerkerplanHotspot runs its HUD until the player moves on. |  |
 | 0xba KerkermeisterMenu | `0xba` | normal | The player is in the Kerkermeister (jailer); d2_RunKerkermeisterMenu runs its HUD until the player moves on. |  |
 | 0xbb IdleBuildingInterior0xbb | `0xbb` | normal | The player is in a room without actions (type 0xbb); d2_RunIdleBuildingInterior0xbb runs its HUD until the player moves on. |  |
@@ -138,8 +138,8 @@ stateDiagram-v2
 | 0x5c WachstubeMenu | `0x5c` | normal | The player is in the Wachstube (guard room); d2_RunWachstubeMenu runs its HUD until the player moves on. |  |
 | 0x60 WachstubeRegenMenu | `0x60` | normal | The player is in the guard room recovery spot; d2_RunWachstubeRegenMenu runs its HUD until the player moves on. |  |
 | 0x65 KerkerZelleMenu | `0x65` | normal | The player is in a dungeon cell; d2_RunKerkerZelleMenu runs its HUD until the player moves on. |  |
-| 0xf2 BeichtstuhlMenu | `0xf2` | normal | The player is in the Beichtstuhl (confessional); d2_RunBeichtstuhlMenu runs its HUD until the player moves on. |  |
-| 0xf7 SchreibstubeMenu | `0xf7` | normal | The player is in the Schreibstube (scriptorium); d2_RunSchreibstubeMenu runs its HUD until the player moves on. |  |
+| 0xf2 BeichtstuhlMenu | `0xf2` | normal | The player is in the Beichtstuhl (confessional); lc_KircheBeichtstuhlraum runs its HUD until the player moves on. |  |
+| 0xf7 SchreibstubeMenu | `0xf7` | normal | The player is in the Schreibstube (scriptorium); lc_KircheScriptorium runs its HUD until the player moves on. |  |
 | Not in this range |  | choice | The room type belongs to the other half of the switch or to the default case. |  |
 | Menu returned |  | normal | Control is back in the visit loop, which cleans up the room scene. |  |
 
@@ -177,9 +177,9 @@ stateDiagram-v2
 | 27 | 0x9b SteinmetzMenu | leave-room |  | Menu returned | The player leaves the Steinmetz (stonemason) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:158` |
 | 28 | Switch on room type | automatic | `room == 0xa5` | 0xa5 BankContactMenu | Room type 0xa5 is the bank counter. |  | `d2_RunBankContactMenu` | `gm_RunGebaeudeVisit:160` |
 | 29 | 0xa5 BankContactMenu | leave-room |  | Menu returned | The player leaves the bank counter for another room or the exit. |  |  | `gm_RunGebaeudeVisit:161` |
-| 30 | Switch on room type | automatic | `room == 0xe5 \|\| room == 0xe6` | 0xe5 / 0xe6 KircheMenu | Room type 0xe5 or 0xe6 is the Kirche (church) nave. |  | `d2_RunKircheMenu` | `gm_RunGebaeudeVisit:163` |
+| 30 | Switch on room type | automatic | `room == 0xe5 \|\| room == 0xe6` | 0xe5 / 0xe6 KircheMenu | Room type 0xe5 or 0xe6 is the Kirche (church) nave. |  | `lc_KircheInnenraum` | `gm_RunGebaeudeVisit:163` |
 | 31 | 0xe5 / 0xe6 KircheMenu | leave-room |  | Menu returned | The player leaves the Kirche (church) nave for another room or the exit. |  |  | `gm_RunGebaeudeVisit:165` |
-| 32 | Switch on room type | automatic | `room == 0xf0` | 0xf0 KircheAltarMenu | Room type 0xf0 is the church altar. |  | `d2_RunKircheAltarMenu` | `gm_RunGebaeudeVisit:167` |
+| 32 | Switch on room type | automatic | `room == 0xf0` | 0xf0 KircheAltarMenu | Room type 0xf0 is the church altar. |  | `lc_KircheAltarRaum` | `gm_RunGebaeudeVisit:167` |
 | 33 | 0xf0 KircheAltarMenu | leave-room |  | Menu returned | The player leaves the church altar for another room or the exit. |  |  | `gm_RunGebaeudeVisit:168` |
 | 34 | Switch on room type | automatic | `room == 0xb7` | 0xb7 KerkerplanHotspot | Room type 0xb7 is the Kerker (dungeon) plan. |  | `d2_RunKerkerplanHotspot` | `gm_RunGebaeudeVisit:170` |
 | 35 | 0xb7 KerkerplanHotspot | leave-room |  | Menu returned | The player leaves the Kerker (dungeon) plan for another room or the exit. |  |  | `gm_RunGebaeudeVisit:171` |
@@ -197,9 +197,9 @@ stateDiagram-v2
 | 47 | 0x60 WachstubeRegenMenu | leave-room |  | Menu returned | The player leaves the guard room recovery spot for another room or the exit. |  |  | `gm_RunGebaeudeVisit:189` |
 | 48 | Switch on room type | automatic | `room == 0x65` | 0x65 KerkerZelleMenu | Room type 0x65 is a dungeon cell. |  | `d2_RunKerkerZelleMenu` | `gm_RunGebaeudeVisit:191` |
 | 49 | 0x65 KerkerZelleMenu | leave-room |  | Menu returned | The player leaves a dungeon cell for another room or the exit. |  |  | `gm_RunGebaeudeVisit:192` |
-| 50 | Switch on room type | automatic | `room == 0xf2` | 0xf2 BeichtstuhlMenu | Room type 0xf2 is the Beichtstuhl (confessional). |  | `d2_RunBeichtstuhlMenu` | `gm_RunGebaeudeVisit:194` |
+| 50 | Switch on room type | automatic | `room == 0xf2` | 0xf2 BeichtstuhlMenu | Room type 0xf2 is the Beichtstuhl (confessional). |  | `lc_KircheBeichtstuhlraum` | `gm_RunGebaeudeVisit:194` |
 | 51 | 0xf2 BeichtstuhlMenu | leave-room |  | Menu returned | The player leaves the Beichtstuhl (confessional) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:195` |
-| 52 | Switch on room type | automatic | `room == 0xf7` | 0xf7 SchreibstubeMenu | Room type 0xf7 is the Schreibstube (scriptorium). |  | `d2_RunSchreibstubeMenu` | `gm_RunGebaeudeVisit:218` |
+| 52 | Switch on room type | automatic | `room == 0xf7` | 0xf7 SchreibstubeMenu | Room type 0xf7 is the Schreibstube (scriptorium). |  | `lc_KircheScriptorium` | `gm_RunGebaeudeVisit:218` |
 | 53 | 0xf7 SchreibstubeMenu | leave-room |  | Menu returned | The player leaves the Schreibstube (scriptorium) for another room or the exit. |  |  | `gm_RunGebaeudeVisit:219` |
 | 54 | Switch on room type | automatic |  | Not in this range | No case of this range matches the room type. |  |  | `gm_RunGebaeudeVisit:248` |
 | 55 | Not in this range | automatic |  | Menu returned | The room is handled by the sibling machine or by the default interior. |  |  | `gm_RunGebaeudeVisit:248` |

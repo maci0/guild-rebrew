@@ -53,7 +53,7 @@ stateDiagram-v2
 | AI path: law set, returned 0 |  | final | A computer controlled office holder changed the law directly, paid 2 action points and used up the privilege. |  |
 | Returned 0: no law entry or unknown category |  | final | The law could not be found or has an unknown kind, so the player gets no dialog. |  |
 | Form privillegien\gesetz open |  | normal | Text 0x1ba9. Category 0 uses text 0x13d0 with a numeric control, 1 text 0x13da, 2 text 0x13e3 (toggle, no second control), 3 text 0x13e9. While open, the second control is enabled only when the chosen value differs from the current one. Loop flags 0x657c7. |  |
-| Form destroyed |  | final | The Gesetz (law) dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The Gesetz (law) dialog is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
-| Stock check |  | choice | Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. d2_RunAblassDialog passes the same id with its price to sv_CompareSpielerWaehrung and to cm_RequestMoveCredits, so it is the stock the game pays prices from. |  |
+| Stock check |  | choice | Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. lc_KircheAblass passes the same id with its price to sv_CompareSpielerWaehrung and to cm_RequestMoveCredits, so it is the stock the game pays prices from. |  |
 | Prompt open |  | normal | The player sees a value control to choose how much to spend on mercenaries, with accept and cancel buttons. |  |
 | Returned |  | final | The dialog is gone and control is back with the caller. |  |
 
@@ -46,9 +46,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Stock check | The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog:166) or the Personalbuch (d2_ShowPersonalbuch:277). |  |  | `d2_PromptSoeldnerAmountDialog:11` |
+| 0 | Not running | enter |  | Stock check | The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog:166) or the Personalbuch (ob_Personalbuch:277). |  |  | `d2_PromptSoeldnerAmountDialog:11` |
 | 1 | Stock check | automatic | `!stock_ok` | Returned | The store holds too little: sv_CompareSpielerWaehrung shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned. | `ret = 0` | `sv_CompareSpielerWaehrung` `gm_QueryEntitySum` `io_sprintf` `sv_MessageBox` | `d2_PromptSoeldnerAmountDialog:11` |
-| 2 | Stock check | automatic |  | Prompt open | The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32. |  | `sv_CompareSpielerWaehrung` `d2_LoadForm` `io_Text` `d2_GetWindowListItem` `gm_AccumulateTyped2` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_PromptSoeldnerAmountDialog:18` |
+| 2 | Stock check | automatic |  | Prompt open | The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32. |  | `sv_CompareSpielerWaehrung` `d2_LoadForm` `io_Text` `d2_GetWindowListItem` `gm_AccumulateTyped2` `d2_SetElementValue` `d2_CenterDialogWindows` `MASTER` | `d2_PromptSoeldnerAmountDialog:18` |
 | 3 | Prompt open | accept |  | Prompt open | The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book. | `ret = amount`<br>`close_requested = 1` | `sv_MessageBox` `d2_GetControlValue` | `d2_PromptSoeldnerAmountDialog:37` |
 | 4 | Prompt open | cancel |  | Prompt open | The player presses cancel or Escape. Nothing is spent and 0 is returned. | `ret = 0`<br>`close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:31` |
 | 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog:41` |
@@ -69,7 +69,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `stock_ok` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, 0x140, gm_ActiveTownIndex) returned nonzero: the player's store list (player +0x178) holds at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex (gm_QueryEntitySum). |
 | `amount` | input | int | 0 | 10..150 | d2_GetControlValue of the amount control. d2_SetElementValue(ctl, 0xa, v / 32, 0xa) gives it the range 10 to v / 32 and the start value 10, with v = min(gm_AccumulateTyped2(player), 0x12c0); gm_AccumulateTyped2 sums the quantity of the active town's goods type in the player's store list. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `ret` | output | int | 0 |  | Return value: the control value the player accepted, or 0. |
 
 ## Sources

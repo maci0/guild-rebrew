@@ -9,7 +9,7 @@
   "stateVar": "locals v2, retry and again",
   "sources": [
     {
-      "function": "d2_RunChooseHistoryDialog",
+      "function": "main_ChooseHistory",
       "module": "GOLDTL",
       "va": "0x0053dc20",
       "status": "RELOC",
@@ -31,7 +31,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "Local again: last d2_RunChoosePlayerDialog result, cleared when the profession or intro dialog is left backwards."
+      "doc": "Local again: last main_ChoosePlayerSlow result, cleared when the profession or intro dialog is left backwards."
     },
     {
       "name": "scroll_mode",
@@ -45,13 +45,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value: the last d2_RunChoosePlayerDialog result kept in again. Nonzero also sets mask 8 in gm_ClientModeFlags; zero clears the whole flag word."
+      "doc": "Return value: the last main_ChoosePlayerSlow result kept in again. Nonzero also sets mask 8 in gm_ClientModeFlags; zero clears the whole flag word."
     }
   ],
   "events": [
     {
       "id": "open",
-      "label": "d2_RunChooseHistoryDialog()",
+      "label": "main_ChooseHistory()",
       "doc": "The game calls this function."
     },
     {
@@ -81,57 +81,57 @@
     },
     {
       "id": "mission-set",
-      "label": "d2_RunChooseMissionDialog returns a value other than 0xff",
+      "label": "mis_ChooseMissionLevel returns a value other than 0xff",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "mission-back",
-      "label": "d2_RunChooseMissionDialog returns 0xff",
+      "label": "mis_ChooseMissionLevel returns 0xff",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "player-ok",
-      "label": "d2_RunChoosePlayerDialog returns nonzero",
+      "label": "main_ChoosePlayerSlow returns nonzero",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "player-back",
-      "label": "d2_RunChoosePlayerDialog returns 0",
+      "label": "main_ChoosePlayerSlow returns 0",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "intro-parents",
-      "label": "d2_RunChooseCharacterIntroDialog returns 1",
+      "label": "main_ChooseStammbaum returns 1",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "intro-profession",
-      "label": "d2_RunChooseCharacterIntroDialog returns 0",
+      "label": "main_ChooseStammbaum returns 0",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "intro-back",
-      "label": "d2_RunChooseCharacterIntroDialog returns -1",
+      "label": "main_ChooseStammbaum returns -1",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "parents-ok",
-      "label": "d2_RunParentProfessionSelection returns nonzero",
+      "label": "main_ChooseCharacter returns nonzero",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "parents-back",
-      "label": "d2_RunParentProfessionSelection returns 0",
+      "label": "main_ChooseCharacter returns 0",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "profession-ok",
-      "label": "d2_ShowChooseProfessionDialog returns nonzero",
+      "label": "main_ChooseProfession returns nonzero",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "profession-back",
-      "label": "d2_ShowChooseProfessionDialog returns 0",
+      "label": "main_ChooseProfession returns 0",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     }
   ],
@@ -228,7 +228,7 @@
         "hst_SetHistoryScrollModeFlag",
         "d2_SelectRadioGroup",
         "d2_SetFormVisibility",
-        "d2_RunChooseMissionDialog"
+        "mis_ChooseMissionLevel"
       ],
       "doc": "The player confirms a game speed and moves on to the mission choice.",
       "src": "0x0053de0b"
@@ -261,7 +261,7 @@
       "calls": [
         "cut_PlayEventScript",
         "cut_WaitForScript",
-        "d2_RunChoosePlayerDialog"
+        "main_ChoosePlayerSlow"
       ],
       "doc": "The mission value goes to g_7e242c. Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6.",
       "src": "0x0053de80"
@@ -284,7 +284,7 @@
         "again = 1"
       ],
       "calls": [
-        "d2_RunChooseCharacterIntroDialog"
+        "main_ChooseStammbaum"
       ],
       "doc": "The player data is complete.",
       "src": "0x0053def0"
@@ -300,7 +300,7 @@
         "cut_PlayEventScript",
         "cut_WaitForScript",
         "hst_SetHistoryScrollModeFlag",
-        "d2_RunChooseMissionDialog"
+        "mis_ChooseMissionLevel"
       ],
       "doc": "Script Startmenu/A_Stadtwahl.esc plays and retry is set, so the next frame runs the accept path again without input.",
       "src": "0x0053dec7"
@@ -311,7 +311,7 @@
       "event": "intro-parents",
       "calls": [
         "sv_AlertBox",
-        "d2_RunParentProfessionSelection"
+        "main_ChooseCharacter"
       ],
       "doc": "The player wants to choose parents.",
       "src": "0x0053defd"
@@ -321,7 +321,7 @@
       "to": "profession",
       "event": "intro-profession",
       "calls": [
-        "d2_ShowChooseProfessionDialog"
+        "main_ChooseProfession"
       ],
       "doc": "The player wants to pick a profession directly.",
       "src": "0x0053df33"
@@ -380,7 +380,7 @@
       "calls": [
         "d3_SelectUniverse",
         "hst_SetHistoryScrollModeFlag",
-        "d2_RunChooseMissionDialog"
+        "mis_ChooseMissionLevel"
       ],
       "doc": "The player backed out of the profession choice, so the wizard starts over at the mission choice. Sets retry like player-back.",
       "src": "0x0053df96"
@@ -391,7 +391,7 @@
       "event": "frame",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_RunChoosePlayerDialog"
+        "main_ChoosePlayerSlow"
       ],
       "doc": "In the next frame the wizard reopens the player data dialog on its own, whatever the player did; the mission value is kept and no script plays. again then takes the new player result.",
       "src": "0x0053ddbc"
@@ -418,8 +418,8 @@
   ],
   "notes": [
     "The transitions were read from GoldTL 0x0053dc20 and agree with the C body unless a note says otherwise.",
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "After a failed parent selection the local again keeps the nonzero player result (0x0053df2d jumps past the clear at 0x0053dfac), but the resume frame reopens the player dialog, which overwrites again (0x0053deb1). How a nested dialog reacts to a close request set in the resume frame (Esc or right click) was not traced in main_RunFrameLoop.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
+    "After a failed parent selection the local again keeps the nonzero player result (0x0053df2d jumps past the clear at 0x0053dfac), but the resume frame reopens the player dialog, which overwrites again (0x0053deb1). How a nested dialog reacts to a close request set in the resume frame (Esc or right click) was not traced in MASTER.",
     "The retry paths read d2_CurrentElementId again before the mission dialog opens, so the control clicked last sets the speed flag.",
     "GOLD and GoldDETL share the structure. GOLD uses accept action 0 and a byte sized scroll mode global.",
     "Loop flags 0xc6."

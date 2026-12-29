@@ -1,66 +1,66 @@
 [
   {
-    "functions": ["ai_ScoreBuergermeister"],
+    "functions": ["am_EvalDesireBuergermeister"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the mayor method: rejects candidates whose record byte 0x166 is not 0xf, and when the city stats summary beats the candidate's scaled value at +0x100 it triples the matched effect scores, else falls back to the base score."
   },
   {
-    "functions": ["ai_ScoreChangeProfession"],
+    "functions": ["amt_EvalDesireChangeProfession"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the change-profession method: only for kind 5 entities without a profession at +0x169, it reads the opposite stat index of +0x164 and either doubles and triples the matched effect scores (index 6 and up) or uses the base score after a random roll."
   },
   {
-    "functions": ["ai_ScoreDrohen"],
+    "functions": ["am_EvalDesireDrohen"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the threaten method: ai_ComputeActionScore with law entry 0x13 if that law is set, otherwise the base action score."
   },
   {
-    "functions": ["ai_ScoreDunkleEcke"],
+    "functions": ["amt_EvalDesireDunkleEcke"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the dark-corner method: with stat 4 level and opposite index above 2 it looks for a target, copies the two order records and scales the scores by 6 and 2; otherwise it uses the base score only from hour 20 on."
   },
   {
-    "functions": ["ai_ScoreErpressen"],
+    "functions": ["am_EvalDesireErpressung"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the blackmail method: minus 1e30 when skipped, else the score through law entry 0x16 if set or the base action score."
   },
   {
-    "functions": ["ai_ScorePamphlete"],
+    "functions": ["am_EvalDesirePamphlet"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the pamphlet method: returns minus 1e30 when skipped, else scores through law entry 3 if set or through the base action score."
   },
   {
-    "functions": ["ai_ScoreSabotieren"],
+    "functions": ["am_EvalDesireSabotage"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the sabotage method: uses law entry 0x18 unless the entity is a kind 5 character with flag bit 2 at +0x1c8, else the base action score."
   },
   {
-    "functions": ["ai_ScoreUpgradeZunft"],
+    "functions": ["amt_EvalDesireUpgradeZunft"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the guild upgrade method: finds the guild hall for profession byte +0x169 (0x1e to 0x21 map to filter 0x17 to 0x1a) and triples the matched scores when the hall's byte +0x5c is below a random 50 to 65, else uses the base score."
   },
   {
-    "functions": ["ai_ScoreUseParfuem"],
+    "functions": ["am_EvalDesireUseParfuem"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the perfume method: scores only when the second order record's param is in 0x1c..0x22, through law entry 0x11 if set or the base action score."
   },
   {
-    "functions": ["ai_ScoreUseTrank"],
+    "functions": ["am_EvalDesireUseTrank"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the potion method: scores only when the second order record's param is in 0x1c..0x22, through law entry 0x12 if set or the base action score."
   },
   {
-    "functions": ["ai_ScoreVerpruegeln"],
+    "functions": ["am_EvalDesireVerpruegeln"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score routine of the beat-up method: uses law entry 0x15 unless the entity is a kind 5 character with flag bit 2 at +0x1c8, else the base action score."
@@ -75,13 +75,13 @@
     "functions": ["ai_SelectAnschwaerzenTargets"],
     "verdict": "part-of",
     "machine": "ai-social-cooldown-flags",
-    "reason": "Target picker of ai_StartAnschwaerzen: needs level 3 at +0x194, finds a low-favor accuser source and a high-favor victim with gm_FindEntityCandidate, and accepts only if a skill duel roll succeeds."
+    "reason": "Target picker of am_PssblAnschwaerzen: needs level 3 at +0x194, finds a low-favor accuser source and a high-favor victim with amt_SelectPlayerFilteredCsh, and accepts only if a skill duel roll succeeds."
   },
   {
     "functions": ["ai_SelectDrohenTarget"],
     "verdict": "part-of",
     "machine": "ai-start-drohen",
-    "reason": "Target picker of ai_StartDrohen: from the actor's frequent crime targets it walks from a random index and takes the first one without an active action 0x2e whose favor roll and crime count pass, filling the target and random amount fields."
+    "reason": "Target picker of am_PssblDrohen: from the actor's frequent crime targets it walks from a random index and takes the first one without an active action 0x2e whose favor roll and crime count pass, filling the target and random amount fields."
   },
   {
     "functions": ["ai_SelectOfficeCandidate"],
@@ -93,16 +93,16 @@
     "functions": ["ai_SelectPamphletTarget"],
     "verdict": "part-of",
     "machine": "ai-start-pamphlete",
-    "reason": "Target picker of ai_StartPamphlete: needs level 1 at +0x194, takes one ranked candidate, and rejects it when it already has an action 0x88 from the actor or more than three counted actions, with a 25 percent per action veto roll."
+    "reason": "Target picker of am_PssblPamphlet: needs level 1 at +0x194, takes one ranked candidate, and rejects it when it already has an action 0x88 from the actor or more than three counted actions, with a 25 percent per action veto roll."
   },
   {
     "functions": ["ai_SelectRandomTorture"],
     "verdict": "part-of",
     "machine": "cut-prozess-ai-choice",
-    "reason": "Returns a random torture instrument index 0 to 6, which cut_HandleProzessEvent stores as the computer accuser's choice at context +0x94."
+    "reason": "Returns a random torture instrument index 0 to 6, which cut_AIProzess stores as the computer accuser's choice at context +0x94."
   },
   {
-    "functions": ["ai_SelectRankedCandidates"],
+    "functions": ["amt_SelectPlayerCsh"],
     "verdict": "part-of",
     "machine": "ai-candidate-ring",
     "reason": "Fills up to three target slots: first the feud target when it passes the filter, then for each slot steps the candidate ring until a candidate within the score range passes gm_MatchesTargetFilter."
@@ -114,13 +114,13 @@
     "reason": "Chooses the sermon topic for a computer church: by drive 7 an office holder, by drive 0xa a candidate in favor range, and writes target id +0x1e, flag +0x22 and two random bytes to the sermon object, which the sermon action tests next morning."
   },
   {
-    "functions": ["ai_SelectZunftPrivilege0x20Target"],
+    "functions": ["am_CalcZunftLevel3ForSteinmetz"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-level3",
     "reason": "Orders the six office groups by the actor's role tier, shuffles them, and returns the first group of at least three office holders whose average favor toward the actor is below 66, as the target of guild privilege 0x20."
   },
   {
-    "functions": ["ai_SelectZunftPrivilegeGroup"],
+    "functions": ["am_CalcZunftLevel3ForSchmiedTischler"],
     "verdict": "part-of",
     "machine": "ai-method-zunft-level3",
     "reason": "Same group ordering and shuffle as the 0x20 picker, but returns the first group of three or more holders whose mutual favor, excluding the actor, averages above 33."
@@ -150,7 +150,7 @@
     "reason": "Builds and sends action message 0x90 (necromancer fog) with three plan fields and the current game time against the given building, then returns 0x3d."
   },
   {
-    "functions": ["ai_SpawnRoundImmigrants"],
+    "functions": ["he_SupervisorEvolution"],
     "verdict": "part-of",
     "machine": "round-update",
     "reason": "Called by the round update: counts buildings per class and free (city-owned) ones, picks one of five profession groups by gm_GameTime modulo 5, and when a group is scarce allocates a new character with starting money through cm_RequestAllocSpieler, gated by a difficulty-scaled random threshold."
@@ -162,13 +162,13 @@
     "reason": "At 7, 12 and 18 o'clock it sets hour latch bit 0x40 of f_1b4 (cleared in other hours), then if the building has room hires a worker through gv_AssignGraveyardField with a random test that gets stricter with staff count."
   },
   {
-    "functions": ["ai_RunMedicusAufsuchen", "ai_StartMedicusAufsuchen"],
+    "functions": ["am_ExecMedicusAufsuchen", "am_PssblMedicusAufsuchen"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Start and run callbacks of the visit-the-doctor method: both return method 0x16 when privilege check 2 answers 2 and 0 otherwise, the start callback also 0 when the actor is busy."
   },
   {
-    "functions": ["ai_RunWohnsitzKaufen", "ai_StartWohnsitzKaufen"],
+    "functions": ["am_ExecWohnsitzKaufen", "am_PssblWohnsitzKaufen"],
     "verdict": "machine",
     "machine": "ai-method-wohnsitz-kaufen"
   },
@@ -189,7 +189,7 @@
     "reason": "Clears the 73-entry method table that the selection walks, then either registers all method groups from the INI and writes them to ai_data_2.dfn or, without a script buffer, reads names and effect weights back from that file."
   },
   {
-    "functions": ["am_RegisterGameMethods"],
+    "functions": ["am_Open1"],
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Registers 60 game methods, each with type id, name, score, start and run callbacks and flags, in the table whose callbacks the method selection and run steps dispatch to."
@@ -356,12 +356,12 @@
     "reason": "Searches a diamond of growing radius around a grid cell for a cell whose type is neither 0 nor 0xd, returning the first hit or the one with the shortest source plus target distance."
   },
   {
-    "functions": ["ch_GenerateNearbyWalkablePoints"],
+    "functions": ["anm_GetNextPositions"],
     "verdict": "stateless",
     "reason": "Produces count world points near a position by picking random supermap cells within plus or minus 4 and snapping each to a walkable cell, falling back to the start cell."
   },
   {
-    "functions": ["ch_HideAttachedCharacter"],
+    "functions": ["cmb_EscapeCallback"],
     "verdict": "stateless",
     "reason": "Completion callback that hides the character model of the entity's linked record at +0x17c."
   },
@@ -419,7 +419,7 @@
     "reason": "Appends an action of kind 0x2e with handler ch_PlayAni, the clip name at +0xf0, the loop parameter and the playback speed."
   },
   {
-    "functions": ["ch_PreloadBuildingMotions"],
+    "functions": ["init_AnimationPreload"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
     "reason": "When a building is entered, rebuilds the context character list for it and preloads the 16 motions of the building category's motion set for every character that lives or stands in the building."
@@ -523,19 +523,19 @@
     "reason": "Shutdown: frees the path grid map, the path buffers of all walk entries (kind 0x2d) in the action pool, destroys every character in the 768 slots and frees the action pool itself."
   },
   {
-    "functions": ["ch_SpawnAmbientCow"],
+    "functions": ["anm_CreateCow"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Fills an ambient animal slot with a cow at a random dummy_COW object: creates the character, scale 1.5, stores the position, kind 3, makes it unpickable and queues a fade-in action (kind 0x38)."
   },
   {
-    "functions": ["ch_SpawnAmbientDog"],
+    "functions": ["anm_CreateDog"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Fills an ambient animal slot with a dog at a random building point: creates the character, stores the position, kind 0, makes it unpickable and queues a fade-in action (kind 0x38)."
   },
   {
-    "functions": ["ch_SpawnAmbientLivestock"],
+    "functions": ["anm_CreateOutskirt"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Fills an ambient animal slot with a cow, pig or horse (kind 3, 6 or 7) at a random dummy object named after the kind, then stores position and kind and queues the fade-in action (kind 0x38)."
@@ -623,7 +623,7 @@
       "d3_CameraPosPresets",
       "g_AmbushLocationNames",
       "gm_BuildingCloseHours",
-      "gm_BuildingHoursTable",
+      "lc_OeffnungsZeiten",
       "gm_BuildingOpenHours",
       "gm_CategoryStatTemplates",
       "gm_CharacterStatRecords",
@@ -675,7 +675,7 @@
     "reason": "Builds an attack order (task 2) for a fighter against a target character from the equipped weapon kind, checking ammunition for throwing and firing weapons, and sends it with cm_SendUpdateCutsceneEntitySlot."
   },
   {
-    "functions": ["cut_BroadcastCutsceneNotice"],
+    "functions": ["cut_ChkPacht"],
     "verdict": "part-of",
     "machine": "cut-auction",
     "reason": "Notify callback of cutscene type 10 (auction): formats text 0x3fd9 for the auctioned item and sends it to every human participant."
@@ -687,7 +687,7 @@
     "reason": "Stores the entity named in the request as cut_CombatCancelledEntity, which ends the battle frame loop, and shows banner text 0x11b7 with its name."
   },
   {
-    "functions": ["cut_CleanupCombatScene"],
+    "functions": ["cmb_Done"],
     "verdict": "part-of",
     "machine": "cut-combat-cutscene",
     "reason": "End of a shown fight: fades out, frees the move marker, all weapon and voice sample banks and the fighter objects, writes the fighters' health back to their entities on the host, destroys their characters, resets camera and sky, then runs the common cutscene cleanup and restores music volume."
@@ -732,7 +732,7 @@
     "functions": ["cut_DestroyAllActiveCharacters"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
-    "reason": "Destroys every character in the 16 cut_CutsceneSpectators slots through the skip-mode aware destroy wrapper."
+    "reason": "Destroys every character in the 16 cut_CreatedPlayer slots through the skip-mode aware destroy wrapper."
   },
   {
     "functions": ["cut_DestroyAllCharacters"],
@@ -816,13 +816,13 @@
     "reason": "Notify callback of fight cutscenes: checks both parties exist and differ, for a cart raid (flag 1) that the carts still hold goods, then sends both sides the message pair for raid, building attack (flag 2) or ambush (flag 4)."
   },
   {
-    "functions": ["cut_NotifyDuell"],
+    "functions": ["cut_ChkDuell"],
     "verdict": "part-of",
     "machine": "cut-duel",
     "reason": "Notify callback of the duel: refuses with a message when either side is busy or dead, otherwise tells the human participants about the challenge (text 0x11ca) and records crime 0x14 between the two."
   },
   {
-    "functions": ["cut_NotifyHinrichtung"],
+    "functions": ["cut_ChkHinrichtung"],
     "verdict": "part-of",
     "machine": "cut-hinrichtung",
     "reason": "Notify callback of the execution: tells the condemned (when byte +0x7d is 0 and he is human) text 0x11c5 and every other human participant text 0x11c8."
@@ -834,7 +834,7 @@
     "reason": "Freezes the world for a cutscene: pauses the game clock timer callback and the animation of every character not already paused."
   },
   {
-    "functions": ["cut_PlaceCombatTeamAtDummies"],
+    "functions": ["cmb_StartFormation"],
     "verdict": "part-of",
     "machine": "cut-combat-cutscene",
     "reason": "Places up to 16 fighters of one party on the arena's dummy_<team>_FERN or _NAHK objects (ranged or melee by weapon), snapped to a walkable cell and turned to the dummy's heading."
@@ -852,7 +852,7 @@
     "reason": "Hit by a cannon shot: stops the target's timer, takes 40 to 99 health, and unless the hit defeats it spawns blood and queues a random grab-arm or grab-belly animation."
   },
   {
-    "functions": ["cut_PlayHochzeitCutscene"],
+    "functions": ["cut_MainHochzeit"],
     "verdict": "machine",
     "machine": "cut-hochzeit-cutscene"
   },
@@ -863,10 +863,10 @@
     "reason": "Sells the goods of up to three raided carts (scaled, at least 1 each) into the target building or the market, pays the attacker half the value when there is no building, adds the total to the defender's record and returns it as the plundered amount."
   },
   {
-    "functions": ["cut_QueueHideCharacter"],
+    "functions": ["cmb_ActEscapeDisappear"],
     "verdict": "part-of",
     "machine": "cm-ex-dispatch-cutscene-action",
-    "reason": "Cutscene command step that queues a level 5 animation action (kind 0x2e) on the fighter's character with ch_HideAttachedCharacter as completion callback, so the fighter vanishes when the clip ends."
+    "reason": "Cutscene command step that queues a level 5 animation action (kind 0x2e) on the fighter's character with cmb_EscapeCallback as completion callback, so the fighter vanishes when the clip ends."
   },
   {
     "functions": ["cut_rndfloat"],
@@ -926,7 +926,7 @@
     "reason": "Claims a free slot of the 32 bomb throw slots, creates the ob_BOMBE model above the thrower and starts a four-key arc animation to the target cell, storing object, animation handle and target cell in the slot."
   },
   {
-    "functions": ["cut_SpawnCombatActor"],
+    "functions": ["cmb_CopyPlayer"],
     "verdict": "part-of",
     "machine": "cut-battle-arena-setup",
     "reason": "Copies a fighter's entity record into a free entry of the 32-entry small entity table, spawns its character, marks it as fighter, attaches its gear, scales it by weapon size, names it cmb_<id> and refills its ammunition (6 or 15)."
@@ -935,7 +935,7 @@
     "functions": ["cut_SpawnCutsceneSpectator"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
-    "reason": "Creates a spectator at dummy <prefix>_<nn> using the entity's head set model or a random citizen model, stores it in cut_CutsceneSpectators[idx] and names it sp_<id>; no caller in the source tree."
+    "reason": "Creates a spectator at dummy <prefix>_<nn> using the entity's head set model or a random citizen model, stores it in cut_CreatedPlayer[idx] and names it sp_<id>; no caller in the source tree."
   },
   {
     "functions": ["cut_TriggerUnitCollapse"],
@@ -992,21 +992,21 @@
     "reason": "Modal wait registered as frame handler that requests its level to close once cut_CurrentTick has advanced by the duration; skipped in skip mode."
   },
   {
-    "functions": ["cut_CheckDeathCutscene", "cut_PlayBirthCutscene", "gm_NotifyGeburt"],
+    "functions": ["cut_ChkTod", "cut_MainGeburt", "cut_ChkGeburt"],
     "verdict": "machine",
     "machine": "cut-birth-cutscene"
   },
   {
-    "functions": ["cut_CollectGroundItem", "cut_HandleUnitDefeat", "d3_GetObjectEntity"],
+    "functions": ["cut_CollectGroundItem", "cmb_PlayerDead", "d3_GetObjectEntity"],
     "verdict": "part-of",
     "machine": "cut-combat-winner",
-    "reason": "cut_HandleUnitDefeat: below 5 percent health a fighter falls (death-fall action, scream), loses its can-fight byte +8 that the winner check tests, gets a random final health and drops the carried goods (+0x1ac) to the attacker's side; cut_CollectGroundItem hands a ground item to a fighter as carried loot and hides it."
+    "reason": "cmb_PlayerDead: below 5 percent health a fighter falls (death-fall action, scream), loses its can-fight byte +8 that the winner check tests, gets a random final health and drops the carried goods (+0x1ac) to the attacker's side; cut_CollectGroundItem hands a ground item to a fighter as carried loot and hides it."
   },
   {
     "functions": ["d2_ShowMedicusDialog"],
     "verdict": "part-of",
     "machine": "action-request-mode-dispatch",
-    "reason": "Physician visit. A computer character with at least 2 at +0x194 pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests); on a coin flip he is paid back 2 percent of wealth, healed by half his health value and cured of one affliction. A human gets a dialog with the price; on OK, when sv_CompareSpielerAps(e, 2) and sv_CompareSpielerWaehrung(price) pass, he loses 2 health, gets bit 0x40 and on a coin flip the 2 percent credit move and an affliction cured, without the half heal."
+    "reason": "Physician visit. A computer character with at least 2 at +0x194 pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which prvc_Medicus tests); on a coin flip he is paid back 2 percent of wealth, healed by half his health value and cured of one affliction. A human gets a dialog with the price; on OK, when sv_CompareSpielerAps(e, 2) and sv_CompareSpielerWaehrung(price) pass, he loses 2 health, gets bit 0x40 and on a coin flip the 2 percent credit move and an affliction cured, without the half heal."
   },
   {
     "functions": ["d3s_ReleaseCache"],
@@ -1015,9 +1015,9 @@
     "reason": "Releases the three shadow render textures, zeroes the shadow texture size limits, frees the shadow cache and the interior supermap."
   },
   {
-    "functions": ["ls_QuickSave"],
+    "functions": ["opt_MakeQuicksave"],
     "verdict": "part-of",
     "machine": "ls-save-game",
-    "reason": "ls_QuickSave saves to Quicksave.SAV in single player or asks the server with system message 0xf in a network game (refused with a banner when saving is not allowed); d2_EnterMenuScreen fades to black, sets the menu frame flags and draws the menu backdrop 0x794."
+    "reason": "opt_MakeQuicksave saves to Quicksave.SAV in single player or asks the server with system message 0xf in a network game (refused with a banner when saving is not allowed); opt_CreateOptionBackground fades to black, sets the menu frame flags and draws the menu backdrop 0x794."
   }
 ]

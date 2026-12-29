@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x98-ahm-daily-lab.json`](../../data/actions/action-0x98-ahm-daily-lab.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x98, registered by he_RegisterAhmHandlers (Ahm: the alchemist profession of the add-on) and re-created by he_EnsureAhmAction0x98. Once per day, at a random minute inside the opening hours, it either triggers a lab event (he_TriggerAhmLabEvent) or drifts the owner's lab value by a random amount that depends on the progress class from he_GetActionProgress. The state stays 0; a flag at +0xac requests a reset roll instead.
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 Daily roll | `0` | initial | The alchemist's lab waits for its daily moment of luck or trouble during opening hours. due_time = next day, random hour inside gm_BuildingOpenHours..gm_BuildingCloseHours of the next season index, minute 0, 15, 30 or 45. |  |
 | -1 Finished or cancelled | `-1` | normal | The owner is gone or no longer an alchemist, so the lab has no more daily events. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The owner of the lab no longer exists. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The lab no longer changes from day to day. he_FreeAction cleared the record. |  |
+| Freed |  | final | The lab no longer changes from day to day. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -54,14 +54,14 @@ stateDiagram-v2
 | 3 | 0 Daily roll | tick | `event_roll` | 0 Daily roll | Today the lab has an incident instead of a quiet drift. he_TriggerAhmLabEvent picks one of four at random among those possible: 1 an ingredient object (0x24b, 0x256 or 0x266) in the building is discovered, 2 an accident hits the building (its condition byte +0x5c is sent a value from -4 to -10 by building level), 3 a stat of the owner rises, 4 a recipe slot value above 0.2 falls by 0.05 to 0.15. Each posts a Domizil message, and the incident number goes to +0xac so the next roll is a reset. | `lab_events++`<br>`days++`<br>`reset_pending = 1` | `he_GetActionProgress` `he_TriggerAhmLabEvent` `cm_SendSetHE` | `he_RunAhmAction0x98:40` |
 | 4 | 0 Daily roll | tick |  | 0 Daily roll | Delta: progress 1: -(rand + 1) * 0.1. 2: -(rand * 0.15 + 0.1). 3 or 4: -(rand * 0.2 + 0.1). Other: rand * 0.15 + 0.05. | `drift_sign = (progress >= 1 && progress <= 4) ? -1 : 1`<br>`days++` | `he_GetActionProgress` `ahm_SendSetFloatValue` `cm_SendSetHE` | `he_RunAhmAction0x98:59` |
 | 5 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x98 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 6 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAhmAction0x98:14` |
-| 7 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAhmAction0x98:14` |
+| 6 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAhmAction0x98:14` |
+| 7 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAhmAction0x98:14` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

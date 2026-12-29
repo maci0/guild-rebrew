@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-kredit.json`](../../data/actions/action-kredit.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x23, Kredit (a loan from a lender building to a borrower). While action_state is 0 each call collects one interest payment when the loan is flagged active (bit 2 of flags) and counts down the term at +0xbc. When the term runs out the principal is collected and the record is freed. A missing borrower ends the loan through cm_SendSetHE(-1). Kind 0x23 is HE_KREDIT (loan) in he_ActionNames.
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Running | `0` | initial | The loan is running and the borrower owes interest each period. he_AllocKredit stored the end time at +0xc4 and copied the term to +0xbc. For an active loan with a player as lender it also showed text 0x18d7 and recorded crime type 0xe with the interest rate. |  |
 | -1 / -2 Ending | `-1` | normal | Reached through cm_SendSetHE(-1) from this function or set from outside. |  |
-| Freed |  | final | The loan is paid back or was ended. he_FreeAction released the record. |  |
+| Freed |  | final | The loan is paid back or was ended. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -49,13 +49,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Running | tick | `!cmd_done` | 0 Running | A state change sent earlier has not been confirmed yet, so no interest is collected in this call. |  | `cm_GetCommandStatus` | `he_RunKredit:14` |
 | 1 | -1 / -2 Ending | tick | `!cmd_done` | -1 / -2 Ending | The end of the loan has not been confirmed yet; wait before freeing the record. |  | `cm_GetCommandStatus` | `he_RunKredit:14` |
-| 2 | 0 Running | tick | `cmd_done && active && !lender_found` | Freed | Formats "he_RunKredit: Could not find GebaeudeId" into a local buffer and frees. |  | `gm_StartFilteredEntitySearch` `sprintf` `he_FreeAction` | `he_RunKredit:64` |
+| 2 | 0 Running | tick | `cmd_done && active && !lender_found` | Freed | Formats "he_RunKredit: Could not find GebaeudeId" into a local buffer and frees. |  | `gm_StartFilteredEntitySearch` `sprintf` `he_FreeHandlungsEinheit` | `he_RunKredit:64` |
 | 3 | 0 Running | tick | `cmd_done && active && lender_found && !borrower_found` | -1 / -2 Ending | Borrower gone: text 0x18e7 with the principal to the lender slot (message 0x5ff), cm_SendSetHE(-1). |  | `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunKredit:34` |
 | 4 | 0 Running | tick | `cmd_done && active && lender_found && borrower_found && term_left - 1 >= 0` | 0 Running | Interest = principal * rate * 0.01. If the borrower has less, gm_CollectPaymentOrLiquidate takes it and, when the lender building's owner is a human player (state 6 or 7), the borrower (+0xb0) receives text 0x18e8 as message 0x5ff; otherwise cm_RequestTransferCurrencyNoKill moves it. | `interest_paid += principal * rate / 100`<br>`forced += borrower_cash < principal * rate / 100`<br>`term_left--` | `gm_AccumulateTyped2` `gm_CollectPaymentOrLiquidate` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `he_RunKredit:71` |
-| 5 | 0 Running | tick | `cmd_done && active && lender_found && borrower_found && term_left - 1 < 0` | Freed | Last interest payment, then the principal: text 0x18ea (sound str_NACHRICHTEN_HS_69) when the borrower has less than the principal, else 0x18e9; a player lender also gets text 0x18d8. Free. | `interest_paid += principal * rate / 100`<br>`forced += (borrower_cash < principal * rate / 100) + (borrower_cash < principal)`<br>`term_left--`<br>`repaid = 1` | `gm_CollectPaymentOrLiquidate` `io_sprintf` `he_PostEntityMessage` `he_FreeAction` | `he_RunKredit:124` |
+| 5 | 0 Running | tick | `cmd_done && active && lender_found && borrower_found && term_left - 1 < 0` | Freed | Last interest payment, then the principal: text 0x18ea (sound str_NACHRICHTEN_HS_69) when the borrower has less than the principal, else 0x18e9; a player lender also gets text 0x18d8. Free. | `interest_paid += principal * rate / 100`<br>`forced += (borrower_cash < principal * rate / 100) + (borrower_cash < principal)`<br>`term_left--`<br>`repaid = 1` | `gm_CollectPaymentOrLiquidate` `io_sprintf` `he_PostEntityMessage` `he_FreeHandlungsEinheit` | `he_RunKredit:124` |
 | 6 | 0 Running | tick | `cmd_done && !active && term_left - 1 >= 0` | 0 Running | Inactive loan: only the term counts down. | `term_left--` |  | `he_RunKredit:71` |
-| 7 | 0 Running | tick | `cmd_done && !active && term_left - 1 < 0` | Freed | Term over on an inactive loan: free without collecting. | `term_left--` | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunKredit:124` |
-| 8 | -1 / -2 Ending | tick | `cmd_done` | Freed | If the lender exists and the borrower does not, post text 0x18e7 to the lender slot again. Free. |  | `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `io_sprintf` `he_PostEntityMessage` `he_FreeAction` | `he_RunKredit:124` |
+| 7 | 0 Running | tick | `cmd_done && !active && term_left - 1 < 0` | Freed | Term over on an inactive loan: free without collecting. | `term_left--` | `gm_StartFilteredEntitySearch` `he_FreeHandlungsEinheit` | `he_RunKredit:124` |
+| 8 | -1 / -2 Ending | tick | `cmd_done` | Freed | If the lender exists and the borrower does not, post text 0x18e7 to the lender slot again. Free. |  | `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `io_sprintf` `he_PostEntityMessage` `he_FreeHandlungsEinheit` | `he_RunKredit:124` |
 | 9 | 0 Running | cancel |  | -1 / -2 Ending | The loan is ended from outside before its term is up, so the rest is not collected. he_CancelEntityActions0x23 sends -1 when the borrower's actions are cleaned up; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunKredit:112` |
 
 ## Events
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:64 and ai_RunKreditNehmen:25, set the request flags to 0x12, which he_CreateEventFromRequest:61 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate:30 (main_RunGameLoop:533); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
+- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan:64 and am_ExecKreditNehmen:25, set the request flags to 0x12, which he_AllocHandlungsEinheit:61 copies to +0x78. Bit 0x10 keeps the record out of he_Update (flags & 0x18) and makes he_UpdateAtRoundsEnd call it once per round from main_RundenEnde:30 (main_PlayGame:533); bit 8 is clear, so he_UpdateRealTime never sees it. The term at +0xbc therefore counts rounds.
 - At the end of the term the lender building is searched again (he_RunKredit:73). If missing, the record is freed without collecting; the machine folds this into lender_found, checked once per call.
 - The interest is computed in float and truncated; the simulator uses integer division.
 - Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (spiel.c) and the d2 Kredit dialogs list active loans; they were not modeled.

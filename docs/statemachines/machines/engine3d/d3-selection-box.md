@@ -66,10 +66,11 @@ stateDiagram-v2
 | `d3_ClearSelectionBox` | C source | EXACT | GOLDTL `0x005345a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_ClearSelectionBox` | C source | EXACT | GOLD `0x0052ef00` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_UpdateSelectionBoxHighlights` | native disassembly | RELOC | GOLD `0x0052ef10` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d3_DrawDragSelectionBox` | C source | RELOC | GOLD `0x0052f2f0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_DrawSelFrame` | C source | RELOC | GOLD `0x0052f2f0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_DrawSelFrame` | C source | RELOC | GOLDDE `0x0052f2c0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
 - d3_ClearSelectionBox: GOLD 0x0052ef00, GOLDDE 0x0052eed0, GOLDTL 0x005345a0 and GOLDDETL 0x0051ce90.
-- The update and draw functions cited are the GOLD ones. d3_UpdateSelectionBoxHighlights was checked in GOLD native code up to the mesh test (0x0052ef10-0x0052f02a: flag test, cursor clamp, character loop, UI flag mask 0x800, scene and mesh checks); the projection arithmetic was read in C only. d3_UpdateControllableBoxHighlights was not checked natively.
+- The highlight update witness is GOLD. Both DirectDraw editions use sv_DrawSelFrame. d3_UpdateSelectionBoxHighlights was checked in GOLD native code up to the mesh test (0x0052ef10-0x0052f02a: flag test, cursor clamp, character loop, UI flag mask 0x800, scene and mesh checks); the projection arithmetic was read in C only. d3_UpdateControllableBoxHighlights was not checked natively.
 - The code that applies the selection when the drag ends is not covered by this machine (cut_UpdateCombatSelectionBox and sv_UpdateObjectSelection read the flag).

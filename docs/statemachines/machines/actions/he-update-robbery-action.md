@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-robbery-action.json`](../../data/actions/he-update-robbery-action.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 A Streife (patrol) guards a building and its surroundings. Kind 0x43 (67), HE_STREIFE (patrol) in he_ActionNames, started by he_AllocStreife. Up to four members walk from their start building to a target, then around up to four nearby waypoints, lap after lap, until 480 minutes (8 hours) have passed. They then walk home and the house earns money for the shift. State changes go through cm_SendSetHE.
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 | 1 Return home and get paid | `1` | normal | The shift is over. The members walk back to their home building and the house that sent the patrol receives money for it. |  |
 | -2 Abort requested | `-2` | normal | The patrol is called off from outside. The members are sent home and the house earns nothing. |  |
 | -1 End requested | `-1` | normal | The patrol has finished or was cancelled. The next call removes the record. |  |
-| Freed |  | final | The patrol is over. he_FreeAction released the record. |  |
+| Freed |  | final | The patrol is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -127,19 +127,19 @@ stateDiagram-v2
 | 28 | 0 Walk to target | step |  | 2 Wait for arrival | All members walk to the target building (+0xac), movement name Streife. cm_SendSetHE(2) after 2 minutes. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_RunStreife:144` |
 | 29 | 2 Wait for arrival | step | `moving` | 2 Wait for arrival | A member's character instance field +0x128 is nonzero. |  | `gm_LookupEntityRecordById` | `he_RunStreife:154` |
 | 30 | 2 Wait for arrival | step |  | 3 Next waypoint | Everybody has arrived. The patrol decides on its next stop. |  | `cm_SendSetHE` `gm_LookupEntityRecordById` `gm_AddTime` | `he_RunStreife:162` |
-| 31 | 3 Next waypoint | step | `elapsed_over` | 1 Return home and get paid | More than 480 minutes (8 hours) since the start time at +0x44. |  | `cm_SendSetHE` `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunStreife:192` |
-| 32 | 3 Next waypoint | step | `wp < waypoints && !bld_found` | 1 Return home and get paid | The next building of the round was removed. The patrol gives up the round and goes home. | `wp++` | `cm_SendSetHE` `gm_GetElapsedMinutes` `gm_StartFilteredEntitySearch` `gm_AddTime` | `he_RunStreife:200` |
-| 33 | 3 Next waypoint | step | `wp < waypoints` | 2 Wait for arrival | Members walk to waypoint +0xb4[wp] and queue a random gestik/* animation. | `wp++` | `ch_StartMovement` `cm_RequestPlayAnimation` `cm_SendSetHE` `gm_GetElapsedMinutes` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `gm_RandomMod` `gm_AddTime` | `he_RunStreife:227` |
-| 34 | 3 Next waypoint | step |  | 0 Walk to target | Waypoints used up: next lap starts at the target again. | `wp = 0`<br>`laps++` | `cm_SendSetHE` `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunStreife:241` |
+| 31 | 3 Next waypoint | step | `elapsed_over` | 1 Return home and get paid | More than 480 minutes (8 hours) since the start time at +0x44. |  | `cm_SendSetHE` `gm_time_DeltaTime` `gm_AddTime` | `he_RunStreife:192` |
+| 32 | 3 Next waypoint | step | `wp < waypoints && !bld_found` | 1 Return home and get paid | The next building of the round was removed. The patrol gives up the round and goes home. | `wp++` | `cm_SendSetHE` `gm_time_DeltaTime` `gm_StartFilteredEntitySearch` `gm_AddTime` | `he_RunStreife:200` |
+| 33 | 3 Next waypoint | step | `wp < waypoints` | 2 Wait for arrival | Members walk to waypoint +0xb4[wp] and queue a random gestik/* animation. | `wp++` | `ch_StartMovement` `cm_RequestPlayAnimation` `cm_SendSetHE` `gm_time_DeltaTime` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `gm_RandomMod` `gm_AddTime` | `he_RunStreife:227` |
+| 34 | 3 Next waypoint | step |  | 0 Walk to target | Waypoints used up: next lap starts at the target again. | `wp = 0`<br>`laps++` | `cm_SendSetHE` `gm_time_DeltaTime` `gm_AddTime` | `he_RunStreife:241` |
 | 35 | 1 Return home and get paid | step | `!bld_found` | -1 End requested | The home building no longer exists. The patrol ends without the walk home and without a payment. |  | `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_AddTime` | `he_RunStreife:123` |
 | 36 | 1 Return home and get paid | step |  | -1 End requested | The shift ends and the house is paid. Members walk back to the start building (+0xb0, object 0x146). If at least one member has a character instance, the house receives a random amount scaled by each such member's level: cm_RequestMoveCredits(house, -1, town, amount), receiver first (message 0x1a6a). cm_SendSetHE(-1). | `rewarded = 1` | `ch_StartMovement` `he_AssignActionSlot` `he_MessageBoxQuickjump` `cm_RequestMoveCredits` `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_LookupEntityRecordById` `gm_RandomMod` `cm_SendCancelCharacterActions` `gm_ConvertUnitsToAmount` `io_sprintf` `gm_AddTime` | `he_RunStreife:114` |
-| 37 | -2 Abort requested | step | `hold` | Freed | The record is on hold but an abort was requested: it is removed at once. |  | `he_FreeAction` | `he_RunStreife:27` |
+| 37 | -2 Abort requested | step | `hold` | Freed | The record is on hold but an abort was requested: it is removed at once. |  | `he_FreeHandlungsEinheit` | `he_RunStreife:27` |
 | 38 | -2 Abort requested | step | `!members_alive` | -1 End requested | No patrol member is left alive, so there is nobody to send home. The record is ended. |  | `cm_SendSetHE` `gm_LookupEntityRecordById` `gm_AddTime` | `he_RunStreife:42` |
 | 39 | -2 Abort requested | step | `interrupt && moving` | 0x400 Offender caught | The patrol has caught an offender and members are still walking: the abort is lost and the patrol waits (see notes). |  | `cm_SendSetHE` `gm_LookupEntityRecordById` `gm_AddTime` | `he_RunStreife:173` |
 | 40 | -2 Abort requested | step | `interrupt` | 3 Next waypoint | The patrol has just finished with an offender: the abort is lost and the patrol resumes its round (see notes). | `interrupt = 0` | `cm_SendSetHE` `gm_LookupEntityRecordById` `gm_AddTime` | `he_RunStreife:184` |
 | 41 | -2 Abort requested | step | `!bld_found` | -1 End requested | The home building is gone, so the aborted patrol just ends. |  | `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_AddTime` | `he_RunStreife:123` |
-| 42 | -2 Abort requested | step |  | Freed | Runs the walk home of state 1 without the payment, then frees. Each member is bound to the record with he_AssignActionSlot just before the record is freed. |  | `ch_StartMovement` `he_FreeAction` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_LookupEntityRecordById` `gm_RandomMod` `cm_SendCancelCharacterActions` `he_AssignActionSlot` | `he_RunStreife:86` |
-| 43 | -1 End requested | step |  | Freed | The finished patrol is removed. |  | `he_FreeAction` | `he_RunStreife:20` |
+| 42 | -2 Abort requested | step |  | Freed | Runs the walk home of state 1 without the payment, then frees. Each member is bound to the record with he_AssignActionSlot just before the record is freed. |  | `ch_StartMovement` `he_FreeHandlungsEinheit` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_LookupEntityRecordById` `gm_RandomMod` `cm_SendCancelCharacterActions` `he_AssignActionSlot` | `he_RunStreife:86` |
+| 43 | -1 End requested | step |  | Freed | The finished patrol is removed. |  | `he_FreeHandlungsEinheit` | `he_RunStreife:20` |
 | 44 | any state | cancel |  | -1 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2. |  |  | `he_RunStreife:19` |
 | 45 | any state | abort |  | -2 Abort requested | The patrol is called off from outside with the abort value -2. |  |  | `he_RunStreife:45` |
 
@@ -161,7 +161,7 @@ stateDiagram-v2
 | `members_alive` | input | bool | 1 |  | At least one of the four member ids at +0xc4 resolves. |
 | `moving` | input | bool | 0 |  | A member's character instance has a nonzero field +0x128. |
 | `bld_found` | input | bool | 1 |  | The building lookup of the current state succeeds. |
-| `elapsed_over` | input | bool | 0 |  | gm_GetElapsedMinutes(+0x44, now) > 0x1e0. |
+| `elapsed_over` | input | bool | 0 |  | gm_time_DeltaTime(+0x44, now) > 0x1e0. |
 | `waypoints` | input | int | 4 | 0..4 | Number of valid waypoint ids at +0xb4. |
 | `interrupt` | internal | bool | 0 |  | +0xd4 is not -1: the patrol has caught an offender. he_DetectNearbyPatrolAction stores the serial of the offender's action there. |
 | `wp` | internal | int | 0 | 0..4 | Waypoint cursor at +0xd8. |
@@ -181,7 +181,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The file and function are named he_RunStreife, but the handler is registered for kind 67 together with he_AllocStreife (he_RegisterEventHandlers:77) and all its strings say Streife (patrol).
+- The file and function are named he_RunStreife, but the handler is registered for kind 67 together with he_AllocStreife (he_Open1:77) and all its strings say Streife (patrol).
 - A -2 abort is handled by running state 1 with a flag that frees the record before the payment. If +0xd4 is set at that moment the abort is lost: the function overwrites action_state with 0x400 first (he_RunStreife:45-51).
 - he_AllocStreife: GOLD 0x005458c0, GOLDDE 0x00545670, GOLDTL 0x0054d840 and GOLDDETL 0x00533ce0.
 - The sprintf calls that build GOTO_START, GOTO_TARGET and GOTO_NEXT texts have no consumer in the function.

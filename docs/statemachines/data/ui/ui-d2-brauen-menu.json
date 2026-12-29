@@ -63,7 +63,7 @@
     },
     {
       "id": "leave",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
     }
   ],
@@ -81,12 +81,12 @@
     },
     {
       "id": "in-personalbuch",
-      "label": "d2_ShowPersonalbuch",
+      "label": "ob_Personalbuch",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "in-lager",
-      "label": "d2_ShowLagerOptions",
+      "label": "ob_Lager",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -96,19 +96,19 @@
     },
     {
       "id": "in-produktion",
-      "label": "d2_RunProduktionDialog",
+      "label": "lc_HandleProduktion",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "in-transport",
-      "label": "d2_OpenTransportPanel",
+      "label": "ob_TransportNormal",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
       "id": "left",
       "label": "Loop ended",
       "kind": "final",
-      "doc": "The player is out of the Brauerei (brewery) and its contacts can no longer be clicked. main_RunFrameLoop returned 0."
+      "doc": "The player is out of the Brauerei (brewery) and its contacts can no longer be clicked. MASTER returned 0."
     }
   ],
   "transitions": [
@@ -128,7 +128,7 @@
       "event": "click-personalbuch",
       "guard": "ui_flags & 0x400",
       "calls": [
-        "d2_ShowPersonalbuch"
+        "ob_Personalbuch"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunBrauenMenu:34"
@@ -139,7 +139,7 @@
       "event": "click-lager",
       "guard": "ui_flags & 0x400",
       "calls": [
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunBrauenMenu:37"
@@ -161,7 +161,7 @@
       "event": "click-produktion",
       "guard": "ui_flags & 0x200",
       "calls": [
-        "d2_RunProduktionDialog"
+        "lc_HandleProduktion"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunBrauenMenu:43"
@@ -172,7 +172,7 @@
       "event": "click-transport",
       "guard": "ui_flags & 0x400",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunBrauenMenu:46"
@@ -221,7 +221,7 @@
     }
   ],
   "notes": [
-    "d2_OpenContactEinkaufPanel runs every frame before the click test (d2_RunBrauenMenu:31).",
+    "lc_HandleEinkauf runs every frame before the click test (d2_RunBrauenMenu:31).",
     "A contact never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask clears; the guards model only the current flags."
   ]
 }

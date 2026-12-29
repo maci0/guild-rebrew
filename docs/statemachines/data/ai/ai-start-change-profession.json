@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x34: a dynasty (entity kind 5) takes up a new profession by building its first workshop. It probes the 16 guild slots from a random start for a profession the dynasty lacks and that has fewer than 1..4 buildings in town, then prepares a build site.",
   "sources": [
     {
-      "function": "ai_StartChangeProfession",
+      "function": "am_PssblChangeProfession",
       "module": "GOLDTL",
       "va": "0x0049f000",
       "status": "RELOC",
@@ -84,13 +84,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartChangeProfession. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblChangeProfession. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartChangeProfession()",
+      "label": "am_PssblChangeProfession()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -175,7 +175,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartChangeProfession:1",
+      "src": "am_PssblChangeProfession:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -185,7 +185,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartChangeProfession:1",
+      "src": "am_PssblChangeProfession:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -195,7 +195,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartChangeProfession:1",
+      "src": "am_PssblChangeProfession:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -206,7 +206,7 @@
         "gm_GetEntityTableEntry"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:16",
+      "src": "am_PssblChangeProfession:16",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -215,7 +215,7 @@
       "calls": [
         "gm_GetEntityTableEntry"
       ],
-      "src": "ai_StartChangeProfession:16",
+      "src": "am_PssblChangeProfession:16",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -223,13 +223,13 @@
       "to": "rejected",
       "guard": "x194 < 4",
       "returns": "0",
-      "src": "ai_StartChangeProfession:19",
+      "src": "am_PssblChangeProfession:19",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-x194",
       "to": "c-entry",
-      "src": "ai_StartChangeProfession:19",
+      "src": "am_PssblChangeProfession:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -237,13 +237,13 @@
       "to": "rejected",
       "guard": "!entry_found",
       "returns": "0",
-      "src": "ai_StartChangeProfession:22",
+      "src": "am_PssblChangeProfession:22",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-entry",
       "to": "c-treasury",
-      "src": "ai_StartChangeProfession:22",
+      "src": "am_PssblChangeProfession:22",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -254,7 +254,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:26",
+      "src": "am_PssblChangeProfession:26",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -263,7 +263,7 @@
       "calls": [
         "gm_GetSeasonTreasury"
       ],
-      "src": "ai_StartChangeProfession:26",
+      "src": "am_PssblChangeProfession:26",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -271,21 +271,21 @@
       "to": "rejected",
       "guard": "action_pending",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:31",
+      "src": "am_PssblChangeProfession:31",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pending",
       "to": "c-slot",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
-      "src": "ai_StartChangeProfession:31",
+      "src": "am_PssblChangeProfession:31",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -298,7 +298,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:95",
+      "src": "am_PssblChangeProfession:95",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -309,7 +309,7 @@
         "gm_MapBuildingCatToGuildSlot",
         "gm_RandomMod"
       ],
-      "src": "ai_StartChangeProfession:95",
+      "src": "am_PssblChangeProfession:95",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -321,7 +321,7 @@
         "gm_JobToBuildingType"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:64",
+      "src": "am_PssblChangeProfession:64",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -331,7 +331,7 @@
         "gm_GetRangeStatId",
         "gm_JobToBuildingType"
       ],
-      "src": "ai_StartChangeProfession:64",
+      "src": "am_PssblChangeProfession:64",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -342,7 +342,7 @@
         "amt_PssblGebaeudeBauen"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:81",
+      "src": "am_PssblChangeProfession:81",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -351,7 +351,7 @@
       "calls": [
         "amt_PssblGebaeudeBauen"
       ],
-      "src": "ai_StartChangeProfession:81",
+      "src": "am_PssblChangeProfession:81",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -362,7 +362,7 @@
         "gm_GetTypeProductValue"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession:84",
+      "src": "am_PssblChangeProfession:84",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -375,12 +375,12 @@
         "gm_GetTypeProductValue"
       ],
       "doc": "The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record.",
-      "src": "ai_StartChangeProfession:87"
+      "src": "am_PssblChangeProfession:87"
     }
   ],
   "notes": [
     "The first and third arguments are only forwarded to amt_PssblGebaeudeBauen.",
     "The scan flagged a state write in this file; it is the local command record, not persistent state.",
-    "This machine calls entity kind 5 a dynasty because it owns a table entry with 16 profession slots and children records. The kind name is not in the code; gm_IsNpcEntityState lists kinds 2, 3, 4 and 5 as computer-run."
+    "This machine calls entity kind 5 a dynasty because it owns a table entry with 16 profession slots and children records. The kind name is not in the code; ai_IsSimulated lists kinds 2, 3, 4 and 5 as computer-run."
   ]
 }

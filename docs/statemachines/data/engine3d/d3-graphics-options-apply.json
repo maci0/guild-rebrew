@@ -5,10 +5,10 @@
   "parent": "map-engine3d-device",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.",
+  "summary": "opt_SetGfxOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.",
   "sources": [
     {
-      "function": "d3_ApplyGraphicsOptions",
+      "function": "opt_SetGfxOptions",
       "module": "GOLDTL",
       "va": "0x005e22a0",
       "status": "RELOC",
@@ -107,13 +107,13 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_SetCameraHeightFraction was called in this call, which happens only in the world view."
+      "doc": "sv_InitCityCam was called in this call, which happens only in the world view."
     }
   ],
   "events": [
     {
       "id": "apply",
-      "label": "d3_ApplyGraphicsOptions()",
+      "label": "opt_SetGfxOptions()",
       "doc": "The player confirmed the graphics options screen, or saved options are applied after loading."
     },
     {
@@ -175,7 +175,7 @@
         "d3_UpdateSceneDetailLevel"
       ],
       "doc": "Shadow detail 0 means no shadows, 1 means 0x20 pixel shadow textures, 2 means 0x40 pixel ones. Levels 0 and 1 also set the default mirror flag for characters; level 2 clears it.",
-      "src": "d3_ApplyGraphicsOptions:16"
+      "src": "opt_SetGfxOptions:16"
     },
     {
       "from": "shadow",
@@ -190,7 +190,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "LOD option 0 selects mode 2 (low detail models), option 1 mode 4 (high detail), anything else 0. When the mode changes, context 0 is selected and d3_ReloadSceneResources(0x40, 3, 0) swaps the models.",
-      "src": "d3_ApplyGraphicsOptions:32"
+      "src": "opt_SetGfxOptions:32"
     },
     {
       "from": "lod",
@@ -200,7 +200,7 @@
         "d3_ConfigureSceneRenderQuality"
       ],
       "doc": "The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent.",
-      "src": "d3_ApplyGraphicsOptions:45",
+      "src": "opt_SetGfxOptions:45",
       "actions": [
         "fog_set = !in_building"
       ]
@@ -213,18 +213,18 @@
         "ch_SetCharacterDetail"
       ],
       "doc": "All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option.",
-      "src": "d3_ApplyGraphicsOptions:55"
+      "src": "opt_SetGfxOptions:55"
     },
     {
       "from": "characters",
       "to": "camera",
       "event": "step",
       "calls": [
-        "d3_SetCameraHeightFraction",
+        "sv_InitCityCam",
         "d3_SetFloorMipmapping"
       ],
       "doc": "Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs.",
-      "src": "d3_ApplyGraphicsOptions:62",
+      "src": "opt_SetGfxOptions:62",
       "actions": [
         "height_reevaluated = in_world_hud"
       ]
@@ -238,11 +238,11 @@
       ],
       "calls": [
         "d3_SelectUniverse",
-        "d3_ReleaseUnusedSceneObjects",
+        "lc_ValidateBauplatzAll",
         "d3_SetHighlightMode"
       ],
       "doc": "In context 0 unused scene objects are released and object highlighting is enabled only with graphic details on.",
-      "src": "d3_ApplyGraphicsOptions:70"
+      "src": "opt_SetGfxOptions:70"
     },
     {
       "from": "cleanup",
@@ -252,7 +252,7 @@
         "d3_SetGammaParams"
       ],
       "doc": "Brightness, contrast and gamma are computed per color channel from the master and channel sliders and sent to the device.",
-      "src": "d3_ApplyGraphicsOptions:80"
+      "src": "opt_SetGfxOptions:80"
     }
   ],
   "notes": [

@@ -9,7 +9,7 @@
   "stateVar": "shape->mode (shape +0x0d)",
   "sources": [
     {
-      "function": "shp_ShowShapeFromBankMode2",
+      "function": "shp_ShowShadowFromBank",
       "module": "GOLDTL",
       "va": "0x00479d70",
       "basis": "source"
@@ -64,7 +64,7 @@
   "events": [
     {
       "id": "show",
-      "label": "shp_ShowShapeFromBankMode2(x, y, surface, bank, idx)",
+      "label": "shp_ShowShadowFromBank(x, y, surface, bank, idx)",
       "doc": "The game draws a sprite that must use draw mode 2 this one time."
     }
   ],
@@ -93,7 +93,7 @@
         "ret = 0",
         "mode = origMode"
       ],
-      "src": "shp_ShowShapeFromBankMode2:7",
+      "src": "shp_ShowShadowFromBank:7",
       "doc": "There is no shape bank, so nothing is drawn. Returns 0."
     },
     {
@@ -109,7 +109,7 @@
         "sprintf"
       ],
       "doc": "An error text with the bank name is formatted and dropped.",
-      "src": "shp_ShowShapeFromBankMode2:11"
+      "src": "shp_ShowShadowFromBank:11"
     },
     {
       "from": "idle",
@@ -123,7 +123,7 @@
         "shp_ShowShape"
       ],
       "doc": "The shape is found through the offset table at bank +0x45 + idx * 4.",
-      "src": "shp_ShowShapeFromBankMode2:28"
+      "src": "shp_ShowShadowFromBank:28"
     },
     {
       "from": "forced",
@@ -132,7 +132,7 @@
         "mode = saved",
         "ret = 1"
       ],
-      "src": "shp_ShowShapeFromBankMode2:37",
+      "src": "shp_ShowShadowFromBank:37",
       "doc": "The shape is drawn and its saved mode byte written back, so later draws look normal. The call returns 1."
     }
   ],

@@ -61,37 +61,37 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Mission list | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `d2_RunChooseHistoryMenu:18` |
-| 1 | Mission list | click-accept |  | Player data wizard | Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6. | `mission_index = option == 0 ? 0xff : (option == 4 ? 5 : option)` | `d2_SelectRadioGroup` `d2_SetFormVisibility` `cut_PlayEventScript` `cut_WaitForScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:57` |
-| 2 | Mission list | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseHistoryMenu:52` |
-| 3 | Mission list | key-esc |  | Returned 0 | The player presses Esc to leave the dialog. |  |  | `d2_RunChooseHistoryMenu:52` |
-| 4 | Mission list | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseHistoryMenu:52` |
-| 5 | Player data wizard | player-back |  | Mission list | The player backed out of the player data; the list returns. |  | `cut_PlayEventScript` `cut_WaitForScript` `d2_SetFormVisibility` | `d2_RunChooseHistoryMenu:87` |
-| 6 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. |  | `d2_RunChooseCharacterIntroDialog` | `d2_RunChooseHistoryMenu:93` |
-| 7 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `sv_AlertBox` `d2_RunParentProfessionSelection` | `d2_RunChooseHistoryMenu:94` |
-| 8 | Creation mode dialog | intro-profession |  | Profession dialog | The player wants to pick a profession directly. |  | `d2_ShowChooseProfessionDialog` | `d2_RunChooseHistoryMenu:102` |
-| 9 | Creation mode dialog | intro-back |  | Player data wizard | The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path. |  | `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:118` |
-| 10 | Parent profession selection | parents-done |  | Returned 1 | Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero. | `mode_flag8 = players >= 1`<br>`ret = 1` |  | `d2_RunChooseHistoryMenu:124` |
-| 11 | Profession dialog | profession-ok |  | Returned 1 | A profession was picked; the setup is complete. | `mode_flag8 = players >= 1`<br>`ret = 1` | `gm_GetStatRecord` `gm_FindHeadIconIndex` | `d2_RunChooseHistoryMenu:103` |
-| 12 | Profession dialog | profession-back |  | Player data wizard | The player backed out of the profession choice. |  | `d3_SelectUniverse` `cut_PlayEventScript` `d2_RunChoosePlayerDialog` | `d2_RunChooseHistoryMenu:113` |
+| 0 | Not open | open |  | Mission list | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `main_ChooseMissions:18` |
+| 1 | Mission list | click-accept |  | Player data wizard | Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6. | `mission_index = option == 0 ? 0xff : (option == 4 ? 5 : option)` | `d2_SelectRadioGroup` `d2_SetFormVisibility` `cut_PlayEventScript` `cut_WaitForScript` `main_ChoosePlayerSlow` | `main_ChooseMissions:57` |
+| 2 | Mission list | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `main_ChooseMissions:52` |
+| 3 | Mission list | key-esc |  | Returned 0 | The player presses Esc to leave the dialog. |  |  | `main_ChooseMissions:52` |
+| 4 | Mission list | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `main_ChooseMissions:52` |
+| 5 | Player data wizard | player-back |  | Mission list | The player backed out of the player data; the list returns. |  | `cut_PlayEventScript` `cut_WaitForScript` `d2_SetFormVisibility` | `main_ChooseMissions:87` |
+| 6 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. |  | `main_ChooseStammbaum` | `main_ChooseMissions:93` |
+| 7 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `sv_AlertBox` `main_ChooseCharacter` | `main_ChooseMissions:94` |
+| 8 | Creation mode dialog | intro-profession |  | Profession dialog | The player wants to pick a profession directly. |  | `main_ChooseProfession` | `main_ChooseMissions:102` |
+| 9 | Creation mode dialog | intro-back |  | Player data wizard | The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path. |  | `cut_PlayEventScript` `main_ChoosePlayerSlow` | `main_ChooseMissions:118` |
+| 10 | Parent profession selection | parents-done |  | Returned 1 | Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero. | `mode_flag8 = players >= 1`<br>`ret = 1` |  | `main_ChooseMissions:124` |
+| 11 | Profession dialog | profession-ok |  | Returned 1 | A profession was picked; the setup is complete. | `mode_flag8 = players >= 1`<br>`ret = 1` | `gm_GetStatRecord` `gm_FindHeadIconIndex` | `main_ChooseMissions:103` |
+| 12 | Profession dialog | profession-back |  | Player data wizard | The player backed out of the profession choice. |  | `d3_SelectUniverse` `cut_PlayEventScript` `main_ChoosePlayerSlow` | `main_ChooseMissions:113` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunChooseHistoryMenu() | The game calls this function. |
+| `open` | main_ChooseMissions() | The game calls this function. |
 | `click-accept` | Accept (action 2) | The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build). |
 | `click-cancel` | Cancel (action 1) | The player presses the cancel button. d2_DialogButtonAction is 1. |
 | `key-esc` | Esc (scancode 1) | The player presses Esc. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
-| `player-ok` | d2_RunChoosePlayerDialog returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
-| `player-back` | d2_RunChoosePlayerDialog returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
-| `intro-parents` | d2_RunChooseCharacterIntroDialog returns 1 | The nested dialog ends with this result and control comes back to this dialog. |
-| `intro-profession` | d2_RunChooseCharacterIntroDialog returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
-| `intro-back` | d2_RunChooseCharacterIntroDialog returns -1 | The nested dialog ends with this result and control comes back to this dialog. |
-| `parents-done` | d2_RunParentProfessionSelection returns | The nested dialog ends with this result and control comes back to this dialog. |
-| `profession-ok` | d2_ShowChooseProfessionDialog returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
-| `profession-back` | d2_ShowChooseProfessionDialog returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
+| `player-ok` | main_ChoosePlayerSlow returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
+| `player-back` | main_ChoosePlayerSlow returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
+| `intro-parents` | main_ChooseStammbaum returns 1 | The nested dialog ends with this result and control comes back to this dialog. |
+| `intro-profession` | main_ChooseStammbaum returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
+| `intro-back` | main_ChooseStammbaum returns -1 | The nested dialog ends with this result and control comes back to this dialog. |
+| `parents-done` | main_ChooseCharacter returns | The nested dialog ends with this result and control comes back to this dialog. |
+| `profession-ok` | main_ChooseProfession returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
+| `profession-back` | main_ChooseProfession returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
 
 ## Variables
 
@@ -107,12 +107,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseHistoryMenu` | C source | EXACT | GOLDTL `0x0053e020` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_ChooseMissions` | C source | EXACT | GOLDTL `0x0053e020` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - Only GoldTL has this function (0x0053e020).
-- The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (d2_RunChooseHistoryMenu:74).
-- Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:97-130).
+- The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (main_ChooseMissions:74).
+- Quirk kept from the code: when main_ChooseCharacter fails, accepted_selection stays nonzero and the menu still closes as accepted (main_ChooseMissions:97-130).
 - Loop flags 0xc6.

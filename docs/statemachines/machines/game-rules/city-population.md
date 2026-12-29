@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `stats` | gm_UpdateEconomyStats() | The city statistics are recomputed in the round update (gm_RunRoundUpdate) and once at game start (gm_InitStartingEntitiesAndRelations); every client then copies the result through cm_ExUpdateCityEconomy. |
+| `stats` | gm_UpdateEconomyStats() | The city statistics are recomputed in the round update (main_RundenEnde) and once at game start (init_Besitz); every client then copies the result through cm_ExUpdateCityEconomy. |
 | `tick` | gm_StepCityPopulation() | The game clock advanced. |
 
 ## Variables

@@ -33,7 +33,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No trade sent this tick | `0` | initial | The AI masters have not sent any cart on a trade trip in this game tick. |  |
-| Trades sent this tick |  | normal | Each sent trade raises the result of he_CountActiveTradeActions by gm_PlayerCount for the rest of the tick. |  |
+| Trades sent this tick |  | normal | Each sent trade raises the result of ai_eval_CurrentTransporterCount by gm_PlayerCount for the rest of the tick. |  |
 
 ## Transitions
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | any state | game-tick |  | No trade sent this tick | Reset before the loop that calls ai_CalcMeister for every used entity slot. Both run only while ai_TickEnabled is nonzero; otherwise the count keeps its value. | `dispatched = 0`<br>`sent = 0`<br>`skip = 0` |  | `cm_ExAdvanceGameTick:25` |
 | 1 | No trade sent this tick | trade-ready | `abort_flag` | No trade sent this tick | A trip was ready, but the abort flag stops it; the count stays at zero. | `skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))`<br>`sent = 0` |  | `0x0048b1a5` |
 | 2 | Trades sent this tick | trade-ready | `abort_flag` | Trades sent this tick | A further trip was ready, but the abort flag stops it. | `skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))`<br>`sent = 0` |  | `0x0048b1a5` |
-| 3 | any state | trade-ready |  | Trades sent this tick | A trade trip is sent and counted. It is marked as skipped when the town's limit of trips is exceeded. | `skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))`<br>`sent = 1`<br>`dispatched++` | `he_CountActiveTradeActions` `ai_GetMaxActiveTradeActions` `cm_SendCopyEntityData` | `0x0048b1ba` |
+| 3 | any state | trade-ready |  | Trades sent this tick | A trade trip is sent and counted. It is marked as skipped when the town's limit of trips is exceeded. | `skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))`<br>`sent = 1`<br>`dispatched++` | `ai_eval_CurrentTransporterCount` `ai_GetMaxActiveTradeActions` `cm_SendCopyEntityData` | `0x0048b1ba` |
 
 ## Events
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `abort_flag` | input | bool | 0 |  | ai_MeisterTradeAbortFlag (0x100b0a4). |
 | `player_count` | input | int | 1 | 1..8 | gm_PlayerCount. |
-| `open_actions` | input | int | 0 | 0..64 | Action records of kind 0x0b whose byte +0xf1 is 0, counted by he_CountActiveTradeActions. |
+| `open_actions` | input | int | 0 | 0..64 | Action records of kind 0x0b whose byte +0xf1 is 0, counted by ai_eval_CurrentTransporterCount. |
 | `population` | input | int | 1000 | 0..10000 | gm_TargetCityPopulation. The cap is population * 0.006 clamped to 5..16. |
 | `dispatched` | internal | int | 0 |  | ai_DispatchedTradeCount (0x772620). |
 | `sent` | output | bool | 0 |  | The kind 0x0b message was sent. |
@@ -71,7 +71,7 @@ stateDiagram-v2
 | `ai_MeisterTradeAllgemein` | native disassembly | EXACT | GOLDTL `0x0048b220` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_MeisterTradeFernEinkauf` | native disassembly | EXACT | GOLDTL `0x0048c5b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_MeisterTradeFernEinkaufByRecipe` | native disassembly | EXACT | GOLDTL `0x0048cdb0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `he_CountActiveTradeActions` | C source | EXACT | GOLDTL `0x0047d1e0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_eval_CurrentTransporterCount` | C source | EXACT | GOLDTL `0x0047d1e0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `ai_GetMaxActiveTradeActions` | C source | EXACT | GOLDTL `0x0047d1b0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `cm_ExAdvanceGameTick` | C source | EXACT | GOLDTL `0x004c9440` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
@@ -79,6 +79,6 @@ stateDiagram-v2
 
 - Gate and increment sites in GOLDTL: ai_MeisterTrade 0x48b190 and 0x48b1b1, ai_MeisterTradeAllgemein 0x48c51a and 0x48c53b, ai_MeisterTradeFernEinkauf 0x48cd49 and 0x48cd74, ai_MeisterTradeFernEinkaufByRecipe 0x48d59e and 0x48d5c9. The skip byte is written at 0x48a17b, 0x48b75f, 0x48c707 and 0x48ceff, before the cart is unloaded.
 - A byte scan of the GOLDTL image for the address 0x100b0a4 finds only these four reads. No instruction writes ai_MeisterTradeAbortFlag through an absolute address, and the address lies in the zero filled part of .data, so the flag starts at 0. A write through a computed pointer cannot be ruled out and was not searched for.
-- The other absolute references to ai_DispatchedTradeCount are the read in he_CountActiveTradeActions (0x47d212) and the reset in cm_ExAdvanceGameTick (0x4c94dd).
-- The skip formula comes from he_CountActiveTradeActions:12 and ai_GetMaxActiveTradeActions, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.
-- Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_StartHandelsrouteTrade and he_RunHandelsrouteTrade, he_RegisterCoreActionHandlers:41). While it is set, he_CountActiveTradeActions does not count the action (he_CountActiveTradeActions:8), he_StartHandelsrouteTrade (RELOC, he_StartHandelsrouteTrade:37) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunHandelsrouteTrade skips its gm_CanTradeWithObject test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). The only direct writes of +0xf1 in GoldTL are 2 at 0x0055ee68 and 1 at 0x0055ee7a, both in the transport handler he_RunTransport; no write clears it. Writes through a copied record are not ruled out, so whether a parked trade is ever carried out is open.
+- The other absolute references to ai_DispatchedTradeCount are the read in ai_eval_CurrentTransporterCount (0x47d212) and the reset in cm_ExAdvanceGameTick (0x4c94dd).
+- The skip formula comes from ai_eval_CurrentTransporterCount:12 and ai_GetMaxActiveTradeActions, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.
+- Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_AllocAiWatchTransport and he_RunAiWatchTransport, he_Open3:41). While it is set, ai_eval_CurrentTransporterCount does not count the action (ai_eval_CurrentTransporterCount:8), he_AllocAiWatchTransport (RELOC, he_AllocAiWatchTransport:37) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunAiWatchTransport skips its ob_CheckTransporterNearLocation test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). The only direct writes of +0xf1 in GoldTL are 2 at 0x0055ee68 and 1 at 0x0055ee7a, both in the transport handler he_RunTransport; no write clears it. Writes through a copied record are not ruled out, so whether a parked trade is ever carried out is open.

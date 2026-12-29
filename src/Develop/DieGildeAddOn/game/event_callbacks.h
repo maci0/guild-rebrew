@@ -15,21 +15,21 @@ void cut_RegisterEventCallbacks(
 	unsigned char flag
 );
 
-void cut_RunTobyCutscene(char* event);
-void cut_RunOfficeSessions(char* event);
-void cut_RunProzess(char* event);
+void cut_MainTest(char* event);
+void cut_MainSitzung(char* event);
+void cut_MainProzess(char* event);
 void cut_RunCombatCutscene(char* event);
 void cut_MainDuell(char* event);
-void cut_PlayHinrichtung(char* event);
-void cut_PlayHochzeitCutscene(char* event);
-void cut_PlayBirthCutscene(char* event);
-void cut_PlayDeathCutscene(char* event);
-void cut_RunPleiteCutscene(char* event);
-void cut_RunAuction(char* event);
-void he_RunSalonEvent(char* event);
+void cut_MainHinrichtung(char* event);
+void cut_MainHochzeit(char* event);
+void cut_MainGeburt(char* event);
+void cut_MainTod(char* event);
+void cut_MainPleite(char* event);
+void cut_MainPacht(char* event);
+void cut_MainFest(char* event);
 
 /* Reconstructed court decision callback; other phase-slot contracts remain open. */
-void cut_PromptProzessChoice(char* participant, int* action);
+void cut_RoundProzess(char* participant, int* action);
 
 /* Existing event helpers use word and unsigned-byte access views. */
 void cut_ExecuteCutscene(int* event);
@@ -38,14 +38,14 @@ int cut_CutsceneReady(int* event);
 int cut_IsParticipant(int participant, unsigned char* event);
 int cut_CheckMaster(int* event);
 
-int cut_NotifyProzess(char* event);
+int cut_ChkProzess(char* event);
 int cut_NotifyCombatCutscene(char* event);
-int cut_NotifyDuell(char* event);
-int cut_NotifyHinrichtung(char* event);
-int gm_NotifyHochzeit(char* event);
-int gm_NotifyGeburt(char* event);
-int cut_CheckDeathCutscene(char* event);
-int cut_BroadcastCutsceneNotice(char* event);
+int cut_ChkDuell(char* event);
+int cut_ChkHinrichtung(char* event);
+int cut_ChkHochzeit(char* event);
+int cut_ChkGeburt(char* event);
+int cut_ChkTod(char* event);
+int cut_ChkPacht(char* event);
 
 /* Declaration only: complete allocation extent and storage owner remain unresolved. */
 void he_RunSensenmann(char* e);
@@ -66,8 +66,8 @@ void cut_CollectGroundItem(char* e);
 int cut_ExitPendingEvtScripts(void);
 #endif
 int cut_GetCombatActionWeights(int id);
-void cut_HandleProzessEvent(char* context, int* ev);
-void cut_RunGfxCutscene(void);
+void cut_AIProzess(char* context, int* ev);
+void cmb_Intro(void);
 void cut_SkipCombatCutscene(void* p, void* q);
 void cut_UpdateCombatSelectionBox(int a0);
 void cut_WaitForScriptExit(int script_id);

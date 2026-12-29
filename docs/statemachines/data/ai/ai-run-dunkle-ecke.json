@@ -8,7 +8,7 @@
   "summary": "Executes method 0x32. In the dark corner of the tavern the character either sends an informant from its own tavern to hunt for evidence of crimes (action kind 0x74, costs 1 action point), buys the evidence of a crime offered in another owner's tavern, or just marks its visit with bit 0x2000000 of flags_1cc.",
   "sources": [
     {
-      "function": "ai_RunDunkleEcke",
+      "function": "am_ExecDunkleEcke",
       "module": "GOLDTL",
       "va": "0x0049e860",
       "basis": "source"
@@ -71,7 +71,7 @@
   "events": [
     {
       "id": "run",
-      "label": "ai_RunDunkleEcke()",
+      "label": "am_ExecDunkleEcke()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -120,7 +120,7 @@
       ],
       "returns": "0x32",
       "doc": "The character sends an informant out from the dark corner of its own tavern. The action reports up to three crime records.",
-      "src": "ai_RunDunkleEcke:3"
+      "src": "am_ExecDunkleEcke:3"
     },
     {
       "from": "*",
@@ -138,7 +138,7 @@
       ],
       "returns": "0x32",
       "doc": "The character buys the evidence of a crime that the dark corner offers.",
-      "src": "ai_RunDunkleEcke:8"
+      "src": "am_ExecDunkleEcke:8"
     },
     {
       "from": "*",
@@ -156,7 +156,7 @@
       ],
       "returns": "0",
       "doc": "The purchase failed, but the visit flag is already set.",
-      "src": "ai_RunDunkleEcke:10"
+      "src": "am_ExecDunkleEcke:10"
     },
     {
       "from": "*",
@@ -173,7 +173,7 @@
       ],
       "returns": "0x32",
       "doc": "There was nothing to do in the corner today; the character will not come back at once.",
-      "src": "ai_RunDunkleEcke:14"
+      "src": "am_ExecDunkleEcke:14"
     },
     {
       "from": "*",
@@ -184,12 +184,12 @@
       ],
       "returns": "0",
       "doc": "The orders match none of the three cases.",
-      "src": "ai_RunDunkleEcke:18"
+      "src": "am_ExecDunkleEcke:18"
     }
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
     "ai_DispatchDunkleEcke always returns 1 (ai_DispatchDunkleEcke:56).",
-    "Bit 0x2000000 of flags_1cc limits the evidence purchase to once per round: ai_FindDunkleEckeStraftat (called by ai_StartDunkleEcke) reads it, the informant path does not check it, and gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset)."
+    "Bit 0x2000000 of flags_1cc limits the evidence purchase to once per round: ai_FindDunkleEckeStraftat (called by am_PssblDunkleEcke) reads it, the informant path does not check it, and main_RundenEnde clears it at every round change (see round-entity-flag-reset)."
   ]
 }

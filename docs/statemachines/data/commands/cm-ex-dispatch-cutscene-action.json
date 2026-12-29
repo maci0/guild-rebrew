@@ -145,7 +145,7 @@
         "ret = 0"
       ],
       "calls": [
-        "cut_QueueHideCharacter"
+        "cmb_ActEscapeDisappear"
       ],
       "src": "cm_ExDispatchCutsceneAction:32",
       "doc": "The actor is hidden, for example when it leaves the scene."
@@ -167,7 +167,7 @@
       ],
       "calls": [
         "cut_SyncEntityTransform",
-        "cut_StartCombatAttack"
+        "cmb_ActAttack"
       ],
       "src": "cm_ExDispatchCutsceneAction:10",
       "doc": "The actor attacks, as in a duel or robbery scene. It is first put at the exact position the sending machine had."
@@ -189,7 +189,7 @@
       ],
       "calls": [
         "cut_SyncEntityTransform",
-        "d3_UpdateConquerFlag"
+        "cmb_ActConquerField"
       ],
       "src": "cm_ExDispatchCutsceneAction:50",
       "doc": "The flag that shows a building as conquered is updated at the actor's position."
@@ -210,7 +210,7 @@
         "ret = 0"
       ],
       "calls": [
-        "gm_StartGroundCollectAction"
+        "cmb_ActRobTakeGood"
       ],
       "src": "cm_ExDispatchCutsceneAction:37",
       "doc": "The actor starts collecting something from the ground."

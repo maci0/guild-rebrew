@@ -7,9 +7,9 @@
  * - d2_GetControlValue: 2-arg form (d2_RunKreditFreigabeDialog.c) kept, inferred.
  * - cm_RequestTransferCurrencyNoKill: int return kept (vs void elsewhere).
  * - gm_GetSeasonTreasury: (short*, unsigned char) call-site form kept (defined char*, char in spiel.c).
- * - ai_StartKreditNehmen (0x0049e900): definition (int, short*, char*, char*, char*) kept.
+ * - am_PssblKreditNehmen (0x0049e900): definition (int, short*, char*, char*, char*) kept.
  * - amt_PssblGebaeudeBauen: Cmd* form kept (matches 0x00498670 call sites; defined char*x5, int).
- * - ai_StartWohnsitzBauen: definition (int, short*, int, Cmd*, Cmd*) kept.
+ * - am_PssblWohnsitzBauen: definition (int, short*, int, Cmd*, Cmd*) kept.
  * - g_868050, g_90e094: unsigned char* majority form kept.
  * client_types.h defines Sample_99ec20; callers declare g_99ec20[16].
  */
@@ -95,7 +95,7 @@ int d2_CreateWindow(short a, short b, short c, int d, unsigned int e);
 int d2_CreateWindow(unsigned int a, unsigned int b, unsigned int c, int d, unsigned int e);
 #endif
 int io_Text(char*, ...);
-int main_RunFrameLoop(int handler_fn, unsigned int flags);
+int MASTER(int handler_fn, unsigned int flags);
 void d2_DestroyForm(int handle);
 int d2_GetControlValue(int handle);
 
@@ -130,12 +130,12 @@ int he_PostEntityMessage(int id, int arg, char* text1, int flags, int value, cha
 /* Entity float value. */
 float gm_GetSeasonPrice(int id, unsigned char kind);
 
-/* AI action selection and scoring. ai_StartWohnsitzBauen picks the records for one
- * action code; ai_StartKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
+/* AI action selection and scoring. am_PssblWohnsitzBauen picks the records for one
+ * action code; am_PssblKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
  * amt_PssblGebaeudeBauen checks whether the unit can start the action. Types and
  * argument shapes come from their own definitions; see conflicts above. */
-int ai_StartWohnsitzBauen(int action, short* target, int a2, Cmd* out1, Cmd* out2);
-int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
+int am_PssblWohnsitzBauen(int action, short* target, int a2, Cmd* out1, Cmd* out2);
+int am_PssblKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 int amt_PssblGebaeudeBauen(int action, short* ent, int mode, Cmd* cmd, Cmd* out, int want);
 
 /* Entity season/kind value. The entity is a short* record and the second

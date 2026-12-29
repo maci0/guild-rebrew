@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x95-ahm-unlock-recipe.json`](../../data/actions/action-0x95-ahm-unlock-recipe.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x95, registered as erforschen (research) by he_RegisterAhmHandlers. The alchemist at +0xac researches a random unknown recipe (+0xb0). Work time (+0xb4) counts down only during opening hours and while the lab object 0x24b is free; when it reaches zero the recipe is unlocked and the owner is told.
 
@@ -46,30 +46,30 @@ stateDiagram-v2
 | 0 Working | `0` | normal | Dispatched every 5 minutes; the elapsed minutes since the last stamp are subtracted from the remaining time. |  |
 | 1 Work done | `1` | normal | Result is applied on the next dispatch inside opening hours. |  |
 | -2 Invalid | `-2` | normal | Written by the handler itself when the alchemist is gone or ahm_CheckFlag fails (this kind has no research subject check), or by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The research has ended and the alchemist is free for other work. he_FreeAction cleared the record. |  |
+| Freed |  | final | The research has ended and the alchemist is free for other work. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to research a recipe nobody in the house knows yet. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `ahm_CalcUnlockDuration` `gm_AddTime` `gm_ff_Objekt` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmUnlockRecipe:18` |
-| 1 | Being created | create |  | Freed | The alchemist is missing, or the lab has no free recipe slot or no unknown recipe left, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `he_FreeAction` | `he_StartAhmUnlockRecipe:29` |
+| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to research a recipe nobody in the house knows yet. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `ahm_CalcUnlockDuration` `gm_AddTime` `gm_ff_Objekt` `he_AssignActionSlot` `snd_WorkerComment` | `he_StartAhmUnlockRecipe:18` |
+| 1 | Being created | create |  | Freed | The alchemist is missing, or the lab has no free recipe slot or no unknown recipe left, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `he_FreeHandlungsEinheit` | `he_StartAhmUnlockRecipe:29` |
 | 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession. The order is abandoned. |  |  | `he_RunAhmUnlockRecipe:12` |
 | 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession before the result was applied. The work is lost. |  |  | `he_RunAhmUnlockRecipe:12` |
-| 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmUnlockRecipe:50` |
-| 5 | 0 Working | tick | `!open` | 0 Working | Closed: restamp and retry in 1 hour. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:47` |
-| 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:47` |
-| 7 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_ff_Objekt` `he_NotifyDomizil01` `ahm_UnlockSlotRecipe` `he_AssignActionSlot` `he_FreeAction` | `he_RunAhmUnlockRecipe:23` |
+| 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeHandlungsEinheit` | `he_RunAhmUnlockRecipe:49` |
+| 5 | 0 Working | tick | `!open` | 0 Working | Closed: restamp and retry in 1 hour. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:46` |
+| 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:46` |
+| 7 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_ff_Objekt` `he_NotifyDomizil01` `ahm_UnlockSlotRecipe` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAhmUnlockRecipe:23` |
 | 8 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:30` |
-| 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:42` |
-| 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:36` |
+| 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_time_DeltaTime` `gm_AddTime` | `he_RunAhmUnlockRecipe:41` |
+| 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_time_DeltaTime` `gm_AddTime` | `he_RunAhmUnlockRecipe:36` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartAhmUnlockRecipe | Create handler, run once by he_CreateEventFromRequest. |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `create` | he_StartAhmUnlockRecipe | Create handler, run once by he_AllocHandlungsEinheit. |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 
 ## Variables
 

@@ -137,7 +137,7 @@
       "to": "free-objects",
       "event": "step",
       "calls": [
-        "he_NotifyStraftatExpired"
+        "msg_BeweisKilled"
       ],
       "doc": "Cases against the dead are closed.",
       "src": "gm_KillSpieler:38"

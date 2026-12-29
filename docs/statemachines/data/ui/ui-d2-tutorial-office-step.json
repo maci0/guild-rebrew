@@ -80,7 +80,7 @@
       "to": "triggered",
       "event": "action0",
       "calls": [
-        "amt_TriggerOfficeActionByType"
+        "amt_HackAmt"
       ],
       "src": "d2_RunTutorialOfficeStep:8",
       "doc": "The tutorial script wants the office event to start now."

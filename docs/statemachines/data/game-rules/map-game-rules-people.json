@@ -26,7 +26,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateActiveEntities",
+      "function": "sim_UpdateHealth",
       "module": "GOLDTL",
       "va": "0x004ff0f0",
       "basis": "native"
@@ -56,19 +56,19 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateEntityAgingAndTraining",
+      "function": "main_CheckMeister",
       "module": "GOLDTL",
       "va": "0x00541ff0",
       "basis": "source"
     },
     {
-      "function": "gm_FindRichestEntity",
+      "function": "sim_eval_ReichsterEinwohner",
       "module": "GOLDTL",
       "va": "0x004fd400",
       "basis": "native"
     },
     {
-      "function": "gm_UseSpecialObject",
+      "function": "ob_UseObject",
       "module": "GOLDTL",
       "va": "0x005dbf10",
       "basis": "source"
@@ -206,19 +206,19 @@
     {
       "id": "meisterpruefung-trigger",
       "label": "Meisterpruefung trigger",
-      "doc": "In the hourly character update gm_UpdateEntityAgingAndTraining lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
+      "doc": "In the hourly character update main_CheckMeister lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
       "machine": "meisterpruefung-trigger"
     },
     {
       "id": "richest-person-cache",
       "label": "Richest person cache",
-      "doc": "gm_FindRichestEntity keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth.",
+      "doc": "sim_eval_ReichsterEinwohner keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth.",
       "machine": "richest-person-cache"
     },
     {
       "id": "special-object-use",
       "label": "Special object use dispatcher",
-      "doc": "Runs one use of a special object (potions, gifts, tools of mischief). gm_UseSpecialObject looks the object id up in gm_SpecialObjectOffers, refuses it when the user already carries one of the entry's blocking flags, calls the entry's effect handler and, when the effect succeeds, sets the entry's flags on the user, starts the reuse timer or consumes the object, records the entry's crime and shows the result text to the player.",
+      "doc": "Runs one use of a special object (potions, gifts, tools of mischief). ob_UseObject looks the object id up in gm_SpecialObjectOffers, refuses it when the user already carries one of the entry's blocking flags, calls the entry's effect handler and, when the effect succeeds, sets the entry's flags on the user, starts the reuse timer or consumes the object, records the entry's crime and shows the result text to the player.",
       "machine": "special-object-use"
     },
     {

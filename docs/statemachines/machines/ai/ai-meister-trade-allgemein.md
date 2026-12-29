@@ -91,8 +91,8 @@ stateDiagram-v2
 | 8 | Cart loop | next-cart |  | Check cart | The next cart is looked at with an empty message. | `msg_type = 0`<br>`msg_skip = 0` |  | `0x0048c58f` |
 | 9 | Check cart | automatic | `!cart_for_this_building` | Cart loop | The cart belongs to another building of the owner and is left alone. |  |  | `0x0048b647` |
 | 10 | Check cart | automatic | `cart_byte12 < 0x21` | Send kind 0x10 message | The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading. |  |  | `0x0048b651` |
-| 11 | Check cart | automatic | `unload_action_exists` | Cart loop | The cart already has a running trade trip for this building; it is left alone. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x0048b72b` |
-| 12 | Check cart | automatic |  | Unload cart | The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows. | `msg_skip = active_trades > max_trades` | `he_CountActiveTradeActions` `ai_GetMaxActiveTradeActions` `gm_CalcEntityInventoryStats` | `0x0048b75d` |
+| 11 | Check cart | automatic | `unload_action_exists` | Cart loop | The cart already has a running trade trip for this building; it is left alone. |  | `he_ff_Handlung` `he_fn_Handlung` | `0x0048b72b` |
+| 12 | Check cart | automatic |  | Unload cart | The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows. | `msg_skip = active_trades > max_trades` | `ai_eval_CurrentTransporterCount` `ai_GetMaxActiveTradeActions` `gm_CalcEntityInventoryStats` | `0x0048b75d` |
 | 13 | Send kind 0x10 message | automatic |  | Cart loop | The repair is ordered; the next cart follows. |  | `gm_AddTime` `cm_SendCopyEntityData` | `0x0048b6fe` |
 | 14 | Unload cart | automatic |  | Route other store goods | The cart is empty; it can be filled with goods to sell. |  |  | `0x0048be0d` |
 | 15 | Route other store goods | automatic |  | Load staged sell quantities | Goods the workshop neither makes nor needs are on the cart; next come the planned sales. |  | `cm_SendSellObjekt` `cm_RequestClearLagerslot` | `0x0048c024` |
@@ -119,8 +119,8 @@ stateDiagram-v2
 | `price_latch` | internal | bool | 0 |  | Bit 0x200 of the Meister entity field +0x1b4. |
 | `cart_for_this_building` | input | bool | 1 |  | Cart field +0x1c equals the entity id of the home building. |
 | `cart_byte12` | input | int | 100 | 0..100 | Unsigned byte +0x12 of the cart object. |
-| `unload_action_exists` | input | bool | 0 |  | An action record found by he_StartHandlungSearch(2, 0, 0xb, 3, building id) has this cart's entity id at +0xac. |
-| `active_trades` | input | int | 0 | 0..64 | Result of he_CountActiveTradeActions. |
+| `unload_action_exists` | input | bool | 0 |  | An action record found by he_ff_Handlung(2, 0, 0xb, 3, building id) has this cart's entity id at +0xac. |
+| `active_trades` | input | int | 0 | 0..64 | Result of ai_eval_CurrentTransporterCount. |
 | `max_trades` | input | int | 5 | 5..16 | Result of ai_GetMaxActiveTradeActions. |
 | `sale_lines` | input | int | 0 | 0..3 | Sale lines loaded onto the cart. |
 | `purchase_lines` | input | int | 1 | 0..3 | Resource requests with requested (+0x14) nonzero and a supplier. |

@@ -59,7 +59,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The effect on the two characters is over. he_FreeAction released the record.",
+      "doc": "The effect on the two characters is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -71,7 +71,7 @@
       "guard": "!source_ok",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent09e:17",
       "doc": "The source character no longer exists, so the effect ends early."
@@ -95,7 +95,7 @@
       "guard": "!source_ok",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The victim no longer exists, so the curse ends without the second transfer.",
       "src": "he_UpdateEvent09e:17"
@@ -107,7 +107,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_ModifyHealth",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The victim loses its action points to the caster a second time and the curse ends. action_state becomes 2 before the record is freed.",
       "src": "he_UpdateEvent09e:35"
@@ -117,7 +117,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent09e:11",
       "doc": "The cancelled effect is removed without a further transfer."

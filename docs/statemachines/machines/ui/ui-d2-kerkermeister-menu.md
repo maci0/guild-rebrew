@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-kerkermeister-menu.json`](../../data/ui/ui-d2-ker
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal click menu at the Kerkermeister (jailer). While the local player's slot field +0x1b1 is above 0 it offers contact_BESTECHEN and opens the bribe dialog on a click. It ends when main_RunFrameLoop returns 0.
+Modal click menu at the Kerkermeister (jailer). While the local player's slot field +0x1b1 is above 0 it offers contact_BESTECHEN and opens the bribe dialog on a click. It ends when MASTER returns 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-kerkermeister-menu)
 
@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The player is not in this room view. The menu function has not been called. |  |
-| Menu loop |  | normal | The player faces the Kerkermeister (jailer). While the player is held (+0x1b1 above 0) the bribe hotspot is offered, so a prisoner can try to buy his release. The first main_RunFrameLoop call happens before any text is registered. | [Kerkermeister bribe dialog](ui-d2-kerkermeister-bribe-dialog.md) |
+| Menu loop |  | normal | The player faces the Kerkermeister (jailer). While the player is held (+0x1b1 above 0) the bribe hotspot is offered, so a prisoner can try to buy his release. The first MASTER call happens before any text is registered. | [Kerkermeister bribe dialog](ui-d2-kerkermeister-bribe-dialog.md) |
 | Closed |  | final | The player has walked away from the jailer. |  |
 
 ## Transitions
@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunKerkermeisterMenu(obj) | The game calls this function to open the screen. |
 | `click-bribe` | Click contact_BESTECHEN | The player clicks the contact_BESTECHEN (bribe) hotspot at the jailer. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
 
 ## Variables
 

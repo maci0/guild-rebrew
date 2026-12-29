@@ -389,7 +389,7 @@
     "reason": "Creates a value gauge inside an active window, offset by its scroll, and links it as a child; -1 when the id is out of range, inactive or full."
   },
   {
-    "functions": ["d2_AllocAnimationSlot"],
+    "functions": ["shp_OpenAnimation"],
     "verdict": "part-of",
     "machine": "ui-d2-animation-slot",
     "reason": "Claims the first of 0x30 free animation slots, stores sequence and position, resets the frame and sets looping on flag 1; -1 when all are taken."
@@ -458,7 +458,7 @@
     "reason": "While the tutorial runs, stores the given lesson in d2_TutorialState+0x1c and clears the cue element +0x20; returns -4 when the tutorial is off."
   },
   {
-    "functions": ["d2_BlitClippedRegion"],
+    "functions": ["shp_ShadeBox"],
     "verdict": "stateless",
     "reason": "GOLD: clips a rectangle vertically to the clip rows and darkens it in a 16-bit surface with shp_ShadeBoxAsm."
   },
@@ -663,13 +663,13 @@
     "reason": "Modal 3D picker: N/J or the arrow buttons cycle through 16 male or female models for the profession, rebuilding the preview character and head icon; Enter or OK returns 1, right click 0."
   },
   {
-    "functions": ["d2_ChooseHistory"],
+    "functions": ["main_ChooseNetMission"],
     "verdict": "part-of",
     "machine": "ui-d2-choose-mission-dialog-gold",
     "reason": "GOLDTL radio dialog on the Menu\\CHOOSEHISTORY form: preselects d2_HistorySelectedMission, stores the picked entry (-1 free game, 0 to 5 missions) in gm_SelectedMissionIndex and remembers it; no caller was found in the recovered C."
   },
   {
-    "functions": ["d2_ChooseMission"],
+    "functions": ["mis_ChooseMission"],
     "verdict": "part-of",
     "machine": "ui-d2-choose-mission-dialog",
     "reason": "Lists the mission specs of a key in a radio group; accepting one opens the briefing and returns its id when confirmed, 0xff on cancel."
@@ -693,7 +693,7 @@
     "reason": "Tutorial chapter checklist: OK is enabled only while a chapter is ticked; OK writes the five ticks to d2_CompletedTutorialFlags, which d2_StartTutorial reads, and returns 1 if any is set."
   },
   {
-    "functions": ["d2_ChooseWappen"],
+    "functions": ["ob_ChooseWappenInGame"],
     "verdict": "part-of",
     "machine": "ui-d2-world-hud-loop",
     "reason": "District (Wappen) picker: disables districts already held by another player, and on confirm sets the player's district (+0x54) through a sync command and, if it is still free, sends system message 0x0d."
@@ -727,10 +727,10 @@
     "reason": "Clears the text and children of one form window and, given a text stage, resets its scroll, clears that stage and adds scroll buttons; returns the old scroll limit otherwise."
   },
   {
-    "functions": ["d2_ClearAnimationSlot"],
+    "functions": ["shp_CloseAnimation"],
     "verdict": "part-of",
     "machine": "ui-d2-animation-slot",
-    "reason": "Zeroes one animation slot, which frees it for d2_AllocAnimationSlot."
+    "reason": "Zeroes one animation slot, which frees it for shp_OpenAnimation."
   },
   {
     "functions": ["d2_ClearBackdropResource"],
@@ -745,7 +745,7 @@
     "reason": "Closes the window and destroys the frame of each of the six combat unit cards that is open, marking it -1."
   },
   {
-    "functions": ["d2_ClearOverlaySprites"],
+    "functions": ["GOLD.d2_DestroyAllFades"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Frees every allocated one of the 32 overlay sprites and empties its slot."
@@ -809,9 +809,9 @@
     "reason": "Lists up to four persons named as partner in 0x6f actions started by the person and fills their status text and filter result."
   },
   {
-    "functions": ["d2_CollectDebugObject"],
+    "functions": ["misc_FindDummy"],
     "verdict": "stateless",
-    "reason": "Scene visitor callback for d2_ShowSmapDiagnostics that appends an object to a 128-entry debug list and returns 0 once it is full."
+    "reason": "Scene visitor callback for misc_CheckDummies that appends an object to a 128-entry debug list and returns 0 once it is full."
   },
   {
     "functions": ["d2_CollectDuelOrPruegelCandidates"],
@@ -826,7 +826,7 @@
   {
     "functions": ["d2_CollectHostilePersonList"],
     "verdict": "lookup",
-    "reason": "Counts or lists, sorted by lowest favour, persons with favour 33 or less or of the same dynasty as the source."
+    "reason": "Counts or lists, sorted by lowest favour, persons with favour 33 or less or of the same dynasty as the source. Verifies as linked EXACT in both DirectDraw editions."
   },
   {
     "functions": ["d2_CollectOfficePeers"],
@@ -890,7 +890,7 @@
     "reason": "Modal rent-a-grave confirm from d2_RefreshRentAGraveOptions: checks funds, requests the grave, waits for the command status and shows a failure text."
   },
   {
-    "functions": ["d2_ConfirmTextIdMessageBox"],
+    "functions": ["opt_MessageBox"],
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
     "reason": "Generic modal message box picked by size flags with a radio group over its buttons and an optional 500-tick timeout; d2_ConfirmTextMsgBoxLock blocks reentry."
@@ -902,10 +902,10 @@
     "reason": "Modal yes/no for an ambush on a named route; on yes sends a 0x48 order with the selected characters unless such an action already exists."
   },
   {
-    "functions": ["d2_ConfirmUseObjekt"],
+    "functions": ["ob_UseInventory"],
     "verdict": "part-of",
     "machine": "special-object-use",
-    "reason": "Modal buy-or-use dialog for a special object; on confirm calls gm_UseSpecialObject, the sell button sells the marked inventory items after a second confirm."
+    "reason": "Modal buy-or-use dialog for a special object; on confirm calls ob_UseObject, the sell button sells the marked inventory items after a second confirm."
   },
   {
     "functions": ["shp_ConvertShapeBank"],
@@ -918,7 +918,7 @@
     "reason": "Counts the entries of a 16-row list whose first word is not -1."
   },
   {
-    "functions": ["d2_CreateActionPopupSlot"],
+    "functions": ["he_OpenForm"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
     "reason": "Claims a free HUD action popup slot (evicting the oldest when full), adds its button and loads its hidden form, linking it to the entity at +0x74."
@@ -948,7 +948,7 @@
     "reason": "Thin wrapper that forwards to d2_CreateElementCore to allocate an image element."
   },
   {
-    "functions": ["d2_CreateEventBar"],
+    "functions": ["he_OpenEventBar"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
     "reason": "Loads the hidden event bar form at the bottom right of the screen and marks all 16 action popup slots free."
@@ -960,13 +960,13 @@
     "reason": "Claims a free entry of the 128 UI field records (reporting when full), fills its size and digit format, adds a resource reference and allocates its 0x41 element."
   },
   {
-    "functions": ["d2_CreateGebaeudeListPanel"],
+    "functions": ["ob_PlayerStatsGebOpen"],
     "verdict": "part-of",
     "machine": "ui-d2-player-stats-tabs",
     "reason": "Loads the building list panel, fills d2_PlayerStatsBuildingCount with the local player's buildings and adds its scroll bar."
   },
   {
-    "functions": ["d2_CreateGebaeudeTooltip"],
+    "functions": ["hlp_Gebaeude"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-tooltip",
     "reason": "Builds the tooltip form for a building prototype with its name, level, picture, description, cost and upkeep."
@@ -1133,7 +1133,7 @@
     "reason": "Draws the caption text above the first window of every form whose label flag is 1 and whose element is visible; no recovered C caller."
   },
   {
-    "functions": ["d2_DrawAllSprites"],
+    "functions": ["GOLD.d2_UpdateAllFades"],
     "verdict": "stateless",
     "reason": "Draws every allocated one of the 32 overlay sprites onto the screen surface."
   },
@@ -1143,13 +1143,13 @@
     "reason": "Empty draw callback that returns 1."
   },
   {
-    "functions": ["d2_DrawAnimSlotFrame"],
+    "functions": ["shp_UpdateAnimation"],
     "verdict": "part-of",
     "machine": "ui-d2-animation-slot",
     "reason": "GOLD: draws the current frame of one animation slot with an offset shadow when the slot has one."
   },
   {
-    "functions": ["d2_DrawAnimatedSprite"],
+    "functions": ["GOLD.d2_UpdateFade"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "GOLD: draws one fade overlay sprite at its time-based alpha, repairs the uncovered screen edges and sets the done flag 4 when the fade reaches its end."

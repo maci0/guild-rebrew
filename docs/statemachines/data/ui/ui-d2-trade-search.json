@@ -46,7 +46,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "good_count",
@@ -113,7 +113,7 @@
     {
       "id": "waiting",
       "label": "Wait for the command",
-      "doc": "Runs main_RunFrameLoop(0, 0x20007) until the command status is nonzero."
+      "doc": "Runs MASTER(0, 0x20007) until the command status is nonzero."
     },
     {
       "id": "closed",
@@ -146,7 +146,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_InitPlayerBar",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_AddElementToWindow"
       ],
       "doc": "The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected.",
@@ -208,7 +208,7 @@
         "sv_ClearObjectSelection",
         "d2_RestoreHudAfterDialog",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",
       "src": "d2_RunRohstoffsuchenDialog:96"

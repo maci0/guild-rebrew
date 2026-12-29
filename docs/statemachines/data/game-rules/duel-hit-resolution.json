@@ -5,10 +5,10 @@
   "parent": "combat-unit-task",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "gm_ResolveDuelHit runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.",
+  "summary": "cmb_AttackCallback runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.",
   "sources": [
     {
-      "function": "gm_ResolveDuelHit",
+      "function": "cmb_AttackCallback",
       "module": "GOLDTL",
       "va": "0x004d4950",
       "basis": "source"
@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "cut_HandleUnitDefeat(target) reports that the target went down."
+      "doc": "cmb_PlayerDead(target) reports that the target went down."
     },
     {
       "name": "target_free",
@@ -111,13 +111,13 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "This blow cleared the attacker's active item (gm_FindEntityActiveItem, field +0x20 set to -1)."
+      "doc": "This blow cleared the attacker's active item (cmb_GetPlayerWeaponObject, field +0x20 set to -1)."
     }
   ],
   "events": [
     {
       "id": "hit-frame",
-      "label": "gm_ResolveDuelHit(action)",
+      "label": "cmb_AttackCallback(action)",
       "doc": "The attack action of a unit reaches its hit frame."
     }
   ],
@@ -168,15 +168,15 @@
         "item_used = 1"
       ],
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_CalcEntityFlatDistance",
-        "gm_FindEntityActiveItem",
+        "cmb_GetPlayerWeaponObject",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute"
       ],
       "doc": "The gear of both fighters is looked up and the distance is measured. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands.",
-      "src": "gm_ResolveDuelHit:28"
+      "src": "cmb_AttackCallback:28"
     },
     {
       "from": "idle",
@@ -186,11 +186,11 @@
         "item_used = 0"
       ],
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_CalcEntityFlatDistance"
       ],
       "doc": "The gear of both fighters is looked up and the distance is measured.",
-      "src": "gm_ResolveDuelHit:19"
+      "src": "cmb_AttackCallback:19"
     },
     {
       "from": "done",
@@ -201,15 +201,15 @@
         "item_used = 1"
       ],
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_CalcEntityFlatDistance",
-        "gm_FindEntityActiveItem",
+        "cmb_GetPlayerWeaponObject",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute"
       ],
       "doc": "A fighter strikes or shoots again, and the new blow is judged from the start. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands.",
-      "src": "gm_ResolveDuelHit:28"
+      "src": "cmb_AttackCallback:28"
     },
     {
       "from": "done",
@@ -219,11 +219,11 @@
         "item_used = 0"
       ],
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_CalcEntityFlatDistance"
       ],
       "doc": "A fighter strikes or shoots again, and the new blow is judged from the start.",
-      "src": "gm_ResolveDuelHit:19"
+      "src": "cmb_AttackCallback:19"
     },
     {
       "from": "range",
@@ -236,7 +236,7 @@
         "d3_ScheduleActionTimer"
       ],
       "doc": "In range with damage: the target gets a damage timer (variant 1 if it belongs to the defender entity, else 2).",
-      "src": "gm_ResolveDuelHit:42"
+      "src": "cmb_AttackCallback:42"
     },
     {
       "from": "range",
@@ -245,18 +245,18 @@
         "hit = 0"
       ],
       "doc": "Out of range or no damage rolled: the blow is a miss.",
-      "src": "gm_ResolveDuelHit:26"
+      "src": "cmb_AttackCallback:26"
     },
     {
       "from": "pain",
       "to": "sound",
       "calls": [
         "cut_rnd",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "sb_PlayByName"
       ],
       "doc": "One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays.",
-      "src": "gm_ResolveDuelHit:47"
+      "src": "cmb_AttackCallback:47"
     },
     {
       "from": "sound",
@@ -266,7 +266,7 @@
         "reaction = 0"
       ],
       "doc": "A dead fighter or a blow out of range ends here without sound or reaction.",
-      "src": "gm_ResolveDuelHit:65"
+      "src": "cmb_AttackCallback:65"
     },
     {
       "from": "sound",
@@ -275,7 +275,7 @@
         "sb_PlayByName"
       ],
       "doc": "Hit sound \"Treffer\" or the miss sound \"Daneben_s\" of the sword or dagger bank; the pistol always plays \"schuss_s\".",
-      "src": "gm_ResolveDuelHit:68"
+      "src": "cmb_AttackCallback:68"
     },
     {
       "from": "outcome",
@@ -285,10 +285,10 @@
         "reaction = 5"
       ],
       "calls": [
-        "cut_HandleUnitDefeat"
+        "cmb_PlayerDead"
       ],
       "doc": "The target is beaten; the defeat handler takes over.",
-      "src": "gm_ResolveDuelHit:99"
+      "src": "cmb_AttackCallback:99"
     },
     {
       "from": "outcome",
@@ -304,7 +304,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Weapon 0x16e knocks the target out. Blood sprays and a free target first clutches its arm or belly as on a plain hit, then its alive byte becomes 4 and a status banner (text 0x1188) names the victim.",
-      "src": "gm_ResolveDuelHit:117"
+      "src": "cmb_AttackCallback:117"
     },
     {
       "from": "outcome",
@@ -319,7 +319,7 @@
         "ch_PlayAnimationSpeed"
       ],
       "doc": "Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen).",
-      "src": "gm_ResolveDuelHit:114"
+      "src": "cmb_AttackCallback:114"
     },
     {
       "from": "outcome",
@@ -332,7 +332,7 @@
         "ch_PlayAnimationSpeed"
       ],
       "doc": "A missed melee blow is parried (kampf_stich_abwehr).",
-      "src": "gm_ResolveDuelHit:127"
+      "src": "cmb_AttackCallback:127"
     },
     {
       "from": "outcome",
@@ -345,7 +345,7 @@
         "ch_PlayAnimationSpeed"
       ],
       "doc": "A missed shot makes the target dodge sideways (kampf_ausweichen_seite).",
-      "src": "gm_ResolveDuelHit:131"
+      "src": "cmb_AttackCallback:131"
     },
     {
       "from": "outcome",
@@ -354,7 +354,7 @@
         "reaction = 0"
       ],
       "doc": "The target is busy with another action and shows no reaction.",
-      "src": "gm_ResolveDuelHit:125"
+      "src": "cmb_AttackCallback:125"
     }
   ],
   "notes": [

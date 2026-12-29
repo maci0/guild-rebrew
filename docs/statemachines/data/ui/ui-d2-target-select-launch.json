@@ -224,7 +224,7 @@
       "to": "idle",
       "event": "picker-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "Camera and UI mode are ended.",
       "src": "d2_StartGrabpflege:11"

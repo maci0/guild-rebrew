@@ -9,13 +9,13 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunKraeuter",
+      "function": "he_RunKraeuterSammeln",
       "module": "GOLDTL",
       "va": "0x00560290",
       "basis": "native"
     },
     {
-      "function": "he_StartKraeuter",
+      "function": "he_AllocKraeuterSammeln",
       "module": "GOLDTL",
       "va": "0x005601e0",
       "basis": "source"
@@ -102,7 +102,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunKraeuter(action)",
+      "label": "he_RunKraeuterSammeln(action)",
       "doc": "One call from the action scheduler."
     },
     {
@@ -117,7 +117,7 @@
       "id": "s1",
       "label": "1 Find site",
       "value": "1",
-      "doc": "The workers are assigned to gather herbs and the game has yet to pick the place. he_StartKraeuter set action_state = 1 and the first call to 5 minutes from now."
+      "doc": "The workers are assigned to gather herbs and the game has yet to pick the place. he_AllocKraeuterSammeln set action_state = 1 and the first call to 5 minutes from now."
     },
     {
       "id": "s2",
@@ -146,7 +146,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The gathering trip is over, with or without herbs. he_FreeAction released the record.",
+      "doc": "The gathering trip is over, with or without herbs. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -157,7 +157,7 @@
       "event": "tick",
       "guard": "!open",
       "calls": [
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_AddTime"
       ],
       "doc": "Closed hours: push +0x52 by 5 and return.",
@@ -202,7 +202,7 @@
       "event": "tick",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has no house or no owner, so it is freed at once.",
       "src": "0x005602e8"
@@ -213,7 +213,7 @@
       "event": "tick",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has no house or no owner, so it is freed at once.",
       "src": "0x005602e8"
@@ -224,7 +224,7 @@
       "event": "tick",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has no house or no owner, so it is freed at once.",
       "src": "0x005602e8"
@@ -235,7 +235,7 @@
       "event": "tick",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The record has no house or no owner, so it is freed at once.",
       "src": "0x005602e8"
@@ -248,7 +248,7 @@
         "gm_StartFilteredEntitySearch",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The opening hours test is skipped. If the house is valid and the building exists every remaining worker is sent back to it (target object +0xb0, tag str_Kraeuter). Free.",
       "src": "0x00560904"
@@ -324,7 +324,7 @@
       "event": "tick",
       "guard": "building_found && !any_worker",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "None of the workers exists any more, so nobody can bring herbs home and the record is freed.",
       "src": "0x00560588"
@@ -348,7 +348,7 @@
       "event": "tick",
       "guard": "!building_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The home building is gone, so the herbs are lost and the record is freed.",
       "src": "0x005605ae"
@@ -373,7 +373,7 @@
       "calls": [
         "he_AssignActionSlot",
         "gm_ff_Objekt",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Workers are released from the action; no storage object, so nothing is stored.",
       "src": "0x00560650"
@@ -389,7 +389,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "gm_GetSeason",
+        "gm_time_GetRealSeason",
         "gm_GetBuildingTechEffect",
         "gm_RandomMod",
         "gm_eval_SlotVoll",
@@ -397,7 +397,7 @@
         "cm_SendSellObjekt",
         "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). Free.",
       "src": "0x00560882"
@@ -432,11 +432,11 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL disassembly at 0x00560290 (jump table at 0x00560918 indexed by action_state + 2). The C body in he_RunKraeuter shows the same states.",
-    "action_state 0 has no case: the table entry for 0 is the plain return at 0x0056090c. he_StartKraeuter starts the action in state 1.",
+    "Transitions were read from the GOLDTL disassembly at 0x00560290 (jump table at 0x00560918 indexed by action_state + 2). The C body in he_RunKraeuterSammeln shows the same states.",
+    "action_state 0 has no case: the table entry for 0 is the plain return at 0x0056090c. he_AllocKraeuterSammeln starts the action in state 1.",
     "In state 4, when the goods id at +0xae is 0 the record is freed after gm_eval_SlotVoll without storing or reporting (0x00560756).",
     "The tech effect index is 0x1e when the building prototype category is 0x20 and 0xb otherwise (0x0056067e).",
-    "he_StartKraeuter frees the record when none of the listed workers exists.",
+    "he_AllocKraeuterSammeln frees the record when none of the listed workers exists.",
     "GOLD 0x00558070 is 1712 bytes against 1700 in GOLDTL and GOLDDETL. Disassembled: its 564 instructions equal GOLDTL apart from addresses and the _ftol calls, the extra 12 bytes are nop padding at 0x00558714, and the double constants 1/90, 1.0 and 0.5 have the same values."
   ]
 }

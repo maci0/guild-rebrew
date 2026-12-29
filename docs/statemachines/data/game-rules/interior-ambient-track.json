@@ -5,11 +5,11 @@
   "parent": "map-game-rules-time",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "While the player is inside a building gm_UpdateAmbientAudio keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings. The volume follows the number of people in the room.",
+  "summary": "While the player is inside a building snd_UpdateAmbientSfx keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings. The volume follows the number of people in the room.",
   "stateVar": "msx_ActiveAmbientTrackIdx",
   "sources": [
     {
-      "function": "gm_UpdateAmbientAudio",
+      "function": "snd_UpdateAmbientSfx",
       "module": "GOLDTL",
       "va": "0x004c16c0",
       "basis": "source"
@@ -67,8 +67,8 @@
   "events": [
     {
       "id": "frame",
-      "label": "gm_UpdateAmbientAudio()",
-      "doc": "Called from main_RunFrameLoop every frame."
+      "label": "snd_UpdateAmbientSfx()",
+      "doc": "Called from MASTER every frame."
     }
   ],
   "initial": "off",
@@ -99,7 +99,7 @@
         "msx_PlayAmbient"
       ],
       "doc": "The player enters the tavern guest room and the tavern track starts quietly.",
-      "src": "gm_UpdateAmbientAudio:286"
+      "src": "snd_UpdateAmbientSfx:286"
     },
     {
       "from": "off",
@@ -113,7 +113,7 @@
         "msx_PlayAmbient"
       ],
       "doc": "The player enters the scriptorium room and its track starts.",
-      "src": "gm_UpdateAmbientAudio:301"
+      "src": "snd_UpdateAmbientSfx:301"
     },
     {
       "from": "off",
@@ -127,14 +127,14 @@
         "msx_PlayAmbient"
       ],
       "doc": "The player enters a working workshop and the craft noise starts.",
-      "src": "gm_UpdateAmbientAudio:313"
+      "src": "snd_UpdateAmbientSfx:313"
     },
     {
       "from": "off",
       "to": "off",
       "event": "frame",
       "doc": "Outdoors, in a room without ambience, or in an idle workshop.",
-      "src": "gm_UpdateAmbientAudio:325"
+      "src": "snd_UpdateAmbientSfx:325"
     },
     {
       "from": "playing",
@@ -148,7 +148,7 @@
         "msx_StopAmbient"
       ],
       "doc": "The player left the room: the track stops.",
-      "src": "gm_UpdateAmbientAudio:328"
+      "src": "snd_UpdateAmbientSfx:328"
     },
     {
       "from": "playing",
@@ -162,7 +162,7 @@
         "msx_StopAmbient"
       ],
       "doc": "Work in the workshop stopped, so the craft noise stops too.",
-      "src": "gm_UpdateAmbientAudio:317"
+      "src": "snd_UpdateAmbientSfx:317"
     },
     {
       "from": "playing",
@@ -176,7 +176,7 @@
         "msx_SetTrackVolumeByHandle"
       ],
       "doc": "A fuller tavern is louder: 9 volume steps per guest.",
-      "src": "gm_UpdateAmbientAudio:289"
+      "src": "snd_UpdateAmbientSfx:289"
     },
     {
       "from": "playing",
@@ -189,7 +189,7 @@
         "msx_SetTrackVolumeByHandle"
       ],
       "doc": "Scriptorium and workshops: 6 volume steps per person.",
-      "src": "gm_UpdateAmbientAudio:321"
+      "src": "snd_UpdateAmbientSfx:321"
     }
   ],
   "notes": [

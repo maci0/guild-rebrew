@@ -63,7 +63,7 @@
     {
       "id": "tick",
       "label": "he_RunEvent0x83TextQueue(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -94,7 +94,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The player gets no more profession help texts from this queue. he_FreeAction released the record.",
+      "doc": "The player gets no more profession help texts from this queue. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -134,7 +134,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEvent0x83TextQueue:8",
       "doc": "The cancelled action is released on its next call; nothing else happens."

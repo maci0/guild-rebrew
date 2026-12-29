@@ -76,7 +76,7 @@ stateDiagram-v2
 | 8 | Not kind 3? | automatic |  | Has stat 0xd? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner:24` |
 | 9 | Has stat 0xd? | automatic | `stat_level == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartGraveyardOwner:27` |
 | 10 | Has stat 0xd? | automatic |  | Graveyard found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner:27` |
-| 11 | Graveyard found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartGraveyardOwner:31` |
+| 11 | Graveyard found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `amt_SelectBuilding` `gm_FindById` | `ai_StartGraveyardOwner:31` |
 | 12 | Graveyard found? | automatic |  | Planner k has a plan? | The graveyard exists. All four planners are asked what they could do. | `k = rnd4`<br>`n = 4` | `ai_FindGraveyardTargets` `ai_PlanGraveyardAction0x90` `ai_PlanHauchDesVerfalls` `ai_PlanDeathPact` `gm_RandomMod` | `ai_StartGraveyardOwner:38` |
 | 13 | Planner k has a plan? | automatic | `n > 0 && ((k == 0 && res0) \|\| (k == 1 && res1) \|\| (k == 2 && res2) \|\| (k == 3 && res3))` | Selected (returns 0x3d) | This planner has a feasible plan and its request records are returned. | `plan = k`<br>`ret = 0x3d`<br>returns `0x3d` |  | `ai_StartGraveyardOwner:44` |
 | 14 | Planner k has a plan? | automatic | `n > 1` | Planner k has a plan? | This planner has nothing, so the next one is tried. | `n--`<br>`k = (k + 1) % 4` |  | `ai_StartGraveyardOwner:49` |
@@ -96,7 +96,7 @@ stateDiagram-v2
 | `a1` | input | int | 0 |  | First argument (parent method id). Must be 0 or 0x3d. |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
 | `stat_level` | input | int | 1 |  | gm_CheckStatLevel(entity index, 0xd). |
-| `target_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 4, filter 0x20000000/0, 0..100) finds a building that resolves. |
+| `target_found` | input | bool | 1 |  | amt_SelectBuilding(kind 4, filter 0x20000000/0, 0..100) finds a building that resolves. |
 | `res0` | input | bool | 1 |  | ai_FindGraveyardTargets result. |
 | `res1` | input | bool | 0 |  | ai_PlanGraveyardAction0x90 result. |
 | `res2` | input | bool | 0 |  | ai_PlanHauchDesVerfalls result. |

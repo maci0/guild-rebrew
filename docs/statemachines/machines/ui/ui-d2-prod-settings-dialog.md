@@ -88,7 +88,7 @@ stateDiagram-v2
 | `drag-scale` | Left button held on the scale gauge | The player drags the production scale slider. |
 | `drag-share` | Left button held or released on a share gauge | The player drags one of the ware share sliders. |
 | `click-lock` | Left button pressed on a share lock icon | The player clicks the padlock next to a ware share slider. |
-| `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 

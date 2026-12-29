@@ -8,7 +8,7 @@
   "summary": "The accuser picks an instrument, the torturer may secretly go easy on the defendant, and then the pain of each round is added up. The defendant confesses when the total passes his endurance or a single round is too much for him.",
   "sources": [
     {
-      "function": "cut_RunProzess",
+      "function": "cut_MainProzess",
       "module": "GOLDTL",
       "va": "0x004dcf50",
       "basis": "native"

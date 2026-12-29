@@ -72,7 +72,7 @@ stateDiagram-v2
 | What to do with the building |  | normal | Choice box 0x119f for the winning player: 0x11a0 take the building over, 0x11a1 plunder it, 0x11a2 damage it, 0x11a3 spare it. The take over line is left out for building types 0x1e, 0x1f and 0x20. |  |
 | Message 0x11a4: taken over |  | normal | The winner now owns the building; the box tells the player so. |  |
 | Message 0x11a5: plundered |  | normal | Party D takes (7 + cut_rnd(50) / 10) percent, that is 7.0 to 11.9 percent, of party A's money (gm_AccumulateTyped2, counted up to 640000) and 80 to 99 percent (at least 1) of each good in the conquered building's store. |  |
-| Message 0x11a6: damaged |  | normal | The message says the winner damaged the building. The code then passes a positive amount to gm_AdjustGebaeudeCondition, which raises the condition (see the transition out of this state). |  |
+| Message 0x11a6: damaged |  | normal | The message says the winner damaged the building. The code then passes a positive amount to gm_ChangeGebaeudeZustand, which raises the condition (see the transition out of this state). |  |
 | Message 0x11a7: spared |  | normal | The winner leaves the building alone; after the box every person in the entity table whose rank range is 0xa to 0xc gets a relation request toward party D. |  |
 | Fighter payout |  | normal | Each fighter is drawn with a strength bar and the pay it earned; the sum goes to party D. |  |
 | Computer family decides |  | choice | No box is shown. A computer family that may own the building keeps it, otherwise it rolls one of three fates. |  |
@@ -92,7 +92,7 @@ stateDiagram-v2
 | 6 | Choose the outcome page | automatic | `flags == 2 && winnerD && !humanWinner` | Computer family decides | A computer family conquered the building and decides without a dialog. The native test is flags != 0, so it also covers a computer winner after a loot fight that reached this branch. |  | `gm_MapBuildingCatToGuildSlot` `gm_CheckStatLevel` | `0x004d70ba` |
 | 7 | Choose the outcome page | automatic |  | Cutscene closed | Nothing is left to settle for this viewer, so the cutscene ends. |  | `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d6a8f` |
 | 8 | Loot list | next |  | Cutscene closed | The player has seen the loot and closes the cutscene. |  | `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d683b` |
-| 9 | What to do with the building | pick | `choice == 1` | Message 0x11a4: taken over | The player keeps the building. Ownership moves to party D; for building categories 4 and 0x10 the mission counter 0x1c is raised. | `fate = 1` | `gm_IncrementMissionActionCount` `cm_SendSetGebBesitzer` `d2_ShowMessageBox` | `0x004d6a57` |
+| 9 | What to do with the building | pick | `choice == 1` | Message 0x11a4: taken over | The player keeps the building. Ownership moves to party D; for building categories 4 and 0x10 the mission counter 0x1c is raised. | `fate = 1` | `mis_Notify` `cm_SendSetGebBesitzer` `d2_ShowMessageBox` | `0x004d6a57` |
 | 10 | What to do with the building | pick | `choice == 2` | Message 0x11a5: plundered | The player plunders the building. | `fate = 2` | `d2_ShowMessageBox` | `0x004d6afe` |
 | 11 | What to do with the building | pick | `choice == 3` | Message 0x11a6: damaged | The player damages the building. | `fate = 3` | `d2_ShowMessageBox` | `0x004d73c3` |
 | 12 | What to do with the building | pick | `choice == 0` | Message 0x11a7: spared | The player cancels the choice box (right click, Esc or button 1); the code treats that as sparing the building. For building types 0x1e, 0x1f and 0x20 a cancel is shifted to 1 and takes the building over instead. | `fate = 4` | `d2_ShowMessageBox` | `0x004d6dab` |
@@ -103,7 +103,7 @@ stateDiagram-v2
 | 17 | Computer family decides | automatic |  | Message 0x11a6: damaged | The computer winner damages the conquered building. This is the remaining result of the die. | `fate = 3` | `gm_RandomMod` `d2_ShowMessageBox` | `0x004d73c3` |
 | 18 | Message 0x11a4: taken over | ok |  | Cutscene closed | The new owner is announced and the cutscene ends. |  | `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d6a8f` |
 | 19 | Message 0x11a5: plundered | ok |  | Last page | cm_RequestMoveCredits moves (0.07 + cut_rnd(50) * 0.001) times party A's money, at most 640000 counted, from party A to party D. If both the conquered building (upgrade 0x2a or 0x116) and the combat building have a store, each good of the conquered store is listed with 80 to 99 percent of its amount (at least 1); only the client of cut_CombatActive sends the cm_SendSellObjekt moves. The page then shows the plunder text, and the money plus the season value of the goods is booked on the winner record and the combat building. |  | `cm_RequestMoveCredits` `cm_SendSellObjekt` `gm_GetEntityTableEntry` | `0x004d6afe` |
-| 20 | Message 0x11a6: damaged | ok |  | Cutscene closed | Only on the client of cut_CombatActive: gm_AdjustGebaeudeCondition gets 0x14 - cut_rnd(0x14), a positive 1 to 20. Damage callers of that function pass negative amounts and the repair action a positive one, so this choice raises the building condition by 1 to 20 points (capped at 100) instead of lowering it. |  | `gm_AdjustGebaeudeCondition` `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d7400` |
+| 20 | Message 0x11a6: damaged | ok |  | Cutscene closed | Only on the client of cut_CombatActive: gm_ChangeGebaeudeZustand gets 0x14 - cut_rnd(0x14), a positive 1 to 20. Damage callers of that function pass negative amounts and the repair action a positive one, so this choice raises the building condition by 1 to 20 points (capped at 100) instead of lowering it. |  | `gm_ChangeGebaeudeZustand` `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d7400` |
 | 21 | Message 0x11a7: spared | ok |  | Cutscene closed | For every person whose byte +0x164 maps (gm_MapEntityStatRange) to 0xa, 0xb or 0xc, cm_RequestCopyEntityData(party D id, person id, 6, 1) is sent: value 6, mode 1, the same request the blood feud uses with a negative value for relation changes. |  | `cm_RequestCopyEntityData` `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d6dab` |
 | 22 | Fighter payout | automatic |  | Last page | The paid sum is added to the takings of the building and the page stays up. |  | `gm_StartFilteredEntitySearch` | `0x004d7021` |
 | 23 | Last page | next |  | Cutscene closed | The player closes the last page. |  | `io_ClearInputButtonFlags` `d2_DestroyForm` | `0x004d681a` |
@@ -135,7 +135,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowCombatEndCutscene` | native disassembly | EXACT | GOLDTL `0x004d6170` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_Finished` | native disassembly | EXACT | GOLDTL `0x004d6170` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 

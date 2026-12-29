@@ -160,7 +160,7 @@
   }
  ],
  "notes": [
-  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
   "The form is the same resource as the character intro dialog (str_menu_choosecharacter_intro).",
   "Accept in the same frame as Esc wins: result is set to 0 first and to 1 afterwards (d2_RunChooseIntroMenu:27-48).",
   "GOLD uses accept action 0."

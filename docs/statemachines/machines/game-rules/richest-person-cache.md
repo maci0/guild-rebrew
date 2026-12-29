@@ -4,7 +4,7 @@ Generated from [`data/game-rules/richest-person-cache.json`](../../data/game-rul
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [People and dynasties](map-game-rules-people.md)
 
-gm_FindRichestEntity keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth. It rescans all 768 entity slots only when the year has advanced or the cached person is gone, so the turn start, the sermon collection and the chain statistics all see the same person within one year.
+sim_eval_ReichsterEinwohner keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth. It rescans all 768 entity slots only when the year has advanced or the cached person is gone, so the turn start, the sermon collection and the chain statistics all see the same person within one year.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/richest-person-cache)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `query` | gm_FindRichestEntity(&id, &value) | Called at the start of a player turn (gm_BeginPlayerTurn:65), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by gm_CalcBardPoemCost. |
+| `query` | sim_eval_ReichsterEinwohner(&id, &value) | Called at the start of a player turn (main_RundenBeginnSpieler:65), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by lr_CalcCost. |
 
 ## Variables
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_FindRichestEntity` | native disassembly | EXACT | GOLDTL `0x004fd400` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_eval_ReichsterEinwohner` | native disassembly | EXACT | GOLDTL `0x004fd400` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes
 

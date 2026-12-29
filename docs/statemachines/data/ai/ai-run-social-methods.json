@@ -8,37 +8,37 @@
   "summary": "Six run routines that only forward to an executor and translate its yes or no into their method id: Drohen (threaten, 0x28), Pamphlete (0x29), Anschwaerzen (denounce, 0x2a), Beleidigen (insult, 0x2b), Erpressen (blackmail, 0x2c) and Use Amt (office power, 0x27). Pamphlete and Anschwaerzen also set a cooldown bit on the character.",
   "sources": [
     {
-      "function": "ai_RunDrohen",
+      "function": "am_ExecDrohen",
       "module": "GOLDTL",
       "va": "0x0049ca60",
       "basis": "source"
     },
     {
-      "function": "ai_RunPamphlete",
+      "function": "am_ExecPamphlet",
       "module": "GOLDTL",
       "va": "0x0049ccb0",
       "basis": "source"
     },
     {
-      "function": "ai_RunAnschwaerzen",
+      "function": "am_ExecAnschwaerzen",
       "module": "GOLDTL",
       "va": "0x0049ce90",
       "basis": "source"
     },
     {
-      "function": "ai_RunBeleidigen",
+      "function": "am_ExecBeleidigen",
       "module": "GOLDTL",
       "va": "0x0049d010",
       "basis": "source"
     },
     {
-      "function": "ai_RunErpressen",
+      "function": "am_ExecErpressung",
       "module": "GOLDTL",
       "va": "0x0049d160",
       "basis": "source"
     },
     {
-      "function": "ai_RunUseAmt",
+      "function": "am_ExecUseAmt",
       "module": "GOLDTL",
       "va": "0x0049c7e0",
       "basis": "source"
@@ -70,32 +70,32 @@
   "events": [
     {
       "id": "run-drohen",
-      "label": "ai_RunDrohen()",
+      "label": "am_ExecDrohen()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-pamphlete",
-      "label": "ai_RunPamphlete()",
+      "label": "am_ExecPamphlet()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-anschwaerzen",
-      "label": "ai_RunAnschwaerzen()",
+      "label": "am_ExecAnschwaerzen()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-beleidigen",
-      "label": "ai_RunBeleidigen()",
+      "label": "am_ExecBeleidigen()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-erpressen",
-      "label": "ai_RunErpressen()",
+      "label": "am_ExecErpressung()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-use-amt",
-      "label": "ai_RunUseAmt()",
+      "label": "am_ExecUseAmt()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -132,7 +132,7 @@
       ],
       "returns": "0x28",
       "doc": "The character threatens (Drohen) the chosen person.",
-      "src": "ai_RunDrohen:3"
+      "src": "am_ExecDrohen:3"
     },
     {
       "from": "*",
@@ -146,7 +146,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunDrohen:3"
+      "src": "am_ExecDrohen:3"
     },
     {
       "from": "*",
@@ -163,7 +163,7 @@
       ],
       "returns": "0x29",
       "doc": "The character has pamphlets (Pamphlete) printed against the chosen person. It is then marked with bit 0x100 at +0x1e8 so that it does not repeat the deed at once.",
-      "src": "ai_RunPamphlete:3"
+      "src": "am_ExecPamphlet:3"
     },
     {
       "from": "*",
@@ -177,7 +177,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunPamphlete:3"
+      "src": "am_ExecPamphlet:3"
     },
     {
       "from": "*",
@@ -194,7 +194,7 @@
       ],
       "returns": "0x2a",
       "doc": "The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once.",
-      "src": "ai_RunAnschwaerzen:3"
+      "src": "am_ExecAnschwaerzen:3"
     },
     {
       "from": "*",
@@ -208,7 +208,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunAnschwaerzen:3"
+      "src": "am_ExecAnschwaerzen:3"
     },
     {
       "from": "*",
@@ -223,7 +223,7 @@
       ],
       "returns": "0x2b",
       "doc": "The character insults (Beleidigen) the chosen person in public, using privilege 8.",
-      "src": "ai_RunBeleidigen:3"
+      "src": "am_ExecBeleidigen:3"
     },
     {
       "from": "*",
@@ -237,7 +237,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunBeleidigen:3"
+      "src": "am_ExecBeleidigen:3"
     },
     {
       "from": "*",
@@ -252,7 +252,7 @@
       ],
       "returns": "0x2c",
       "doc": "The character blackmails (Erpressen) the chosen person, using privilege 4.",
-      "src": "ai_RunErpressen:3"
+      "src": "am_ExecErpressung:3"
     },
     {
       "from": "*",
@@ -266,7 +266,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunErpressen:3"
+      "src": "am_ExecErpressung:3"
     },
     {
       "from": "*",
@@ -281,7 +281,7 @@
       ],
       "returns": "0x27",
       "doc": "The office holder uses a power of its office (Amt).",
-      "src": "ai_RunUseAmt:3"
+      "src": "am_ExecUseAmt:3"
     },
     {
       "from": "*",
@@ -295,7 +295,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunUseAmt:3"
+      "src": "am_ExecUseAmt:3"
     }
   ],
   "notes": [

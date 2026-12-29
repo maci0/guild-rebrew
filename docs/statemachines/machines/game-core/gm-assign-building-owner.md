@@ -68,7 +68,7 @@ stateDiagram-v2
 | 7 | Release master figure | step |  | Re-own carts | The master who ran the building is released from duty when a player dynasty takes over. |  | `gm_FindBuildingOwner` `gm_FindEntityByOwner` | `gm_AssignBuildingOwner:53` |
 | 8 | Re-own carts | step | `is_client` | Update pennant | Carts based at this building now belong to the new owner and are repainted in the owner's colour. |  | `d3_SelectUniverse` `ch_InflateCharacter` `d3_SelectTextureSet` | `gm_AssignBuildingOwner:81` |
 | 9 | Re-own carts | step | `!is_client` | Returned | Carts based at this building now belong to the new owner. |  |  | `SERVER.gm_AssignBuildingOwner:50` |
-| 10 | Update pennant | step |  | Returned | The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test. | `pennant = placed && slot_is_dynasty` | `d3_DestroyEntityWimpelNodes` `d3_CreateEntityFlagPennant` | `gm_AssignBuildingOwner:82` |
+| 10 | Update pennant | step |  | Returned | The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test. | `pennant = placed && slot_is_dynasty` | `sv_ClearBuildingFlags` `sv_SetBuildingFlags` | `gm_AssignBuildingOwner:82` |
 
 ## Events
 

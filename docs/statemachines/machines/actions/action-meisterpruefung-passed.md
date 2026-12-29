@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-meisterpruefung-passed.json`](../../data/actions/action-meisterpruefung-passed.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x26. Runs only on the client of the owning house while the world HUD is shown and after the time at +0x44. Opens the diploma popup Berufe\Meisterpruefung_BESTANDEN, sets the character's new job level, tells the other player houses, plays the spoken diploma, then waits for the popup to be closed. Kind 0x26 is HE_MEISTER_BESTANDEN (master exam passed) in he_ActionNames.
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | 1 Speak diploma | `1` | normal | Queues the fanfare (short, medium or long by level) and the spoken diploma lines. |  |
 | 2 Wait for close | `2` | normal | The diploma is on screen and its text has been spoken. The action waits for the player to close it. |  |
 | -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
-| Freed |  | final | The diploma was closed or could not be shown. he_FreeAction released the record. |  |
+| Freed |  | final | The diploma was closed or could not be shown. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -63,17 +63,17 @@ stateDiagram-v2
 | 1 | 1 Speak diploma | tick | `!local_ready` | 1 Speak diploma | Only the owning player sees the diploma, and only in the world view. Until then nothing happens. |  |  | `he_RunMeisterBestanden:18` |
 | 2 | 2 Wait for close | tick | `!local_ready` | 2 Wait for close | Only the owning player sees the diploma, and only in the world view. Until then nothing happens. |  |  | `he_RunMeisterBestanden:18` |
 | 3 | -1 / -2 Cancelled | tick | `!local_ready` | -1 / -2 Cancelled | The gates run before the state switch. |  |  | `he_RunMeisterBestanden:18` |
-| 4 | 0 Open diploma | tick | `!popup_ok` | Freed | No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterBestanden:38` |
-| 5 | 0 Open diploma | tick | `popup_ok` | 1 Speak diploma | Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared. | `level_set = 1` | `d2_CreateActionPopupSlot` `d2_SetForm` `d2_CenterDialogWindows` `io_Text` `cm_RequestSetEntityLevel` `io_sprintf` `he_PostEntityMessage` | `he_RunMeisterBestanden:75` |
-| 6 | 1 Speak diploma | tick |  | 2 Wait for close | The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature. |  | `sb_GetSampleBankHandle` `d3snd_QueueSound` | `he_RunMeisterBestanden:120` |
+| 4 | 0 Open diploma | tick | `!popup_ok` | Freed | No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends. |  | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunMeisterBestanden:38` |
+| 5 | 0 Open diploma | tick | `popup_ok` | 1 Speak diploma | Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared. | `level_set = 1` | `he_OpenForm` `d2_SetForm` `d2_CenterDialogWindows` `io_Text` `cm_RequestSetEntityLevel` `io_sprintf` `he_PostEntityMessage` | `he_RunMeisterBestanden:75` |
+| 6 | 1 Speak diploma | tick |  | 2 Wait for close | The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature. |  | `sb_GetSampleBankHandle` `snd_SpeechQueued` | `he_RunMeisterBestanden:120` |
 | 7 | 2 Wait for close | tick | `!slot_alive` | 0 Open diploma | Popup slot lost: state written to 0, the diploma opens again. |  |  | `he_RunMeisterBestanden:134` |
 | 8 | 2 Wait for close | tick | `!prompt_active && !(modal && hud_is_slot)` | 2 Wait for close | Another popup has the input and no menu forces this one shut, so the diploma stays open. |  |  | `he_RunMeisterBestanden:137` |
 | 9 | 2 Wait for close | tick | `button == -1 && !(modal && hud_is_slot)` | 2 Wait for close | The player has not pressed anything yet, so the diploma stays open. |  |  | `he_RunMeisterBestanden:145` |
-| 10 | 2 Wait for close | tick | `button == 2` | Freed | The player confirms the diploma and it closes. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterBestanden:154` |
-| 11 | 2 Wait for close | tick | `button == 1` | Freed | The player closes the diploma with the other button; a menu action waiting behind it is cleared too. | `modal_cleared = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterBestanden:159` |
-| 12 | 2 Wait for close | tick | `modal` | Freed | A modal UI action is active: the diploma is closed. | `modal_cleared = 1` | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterBestanden:171` |
+| 10 | 2 Wait for close | tick | `button == 2` | Freed | The player confirms the diploma and it closes. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterBestanden:154` |
+| 11 | 2 Wait for close | tick | `button == 1` | Freed | The player closes the diploma with the other button; a menu action waiting behind it is cleared too. | `modal_cleared = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterBestanden:159` |
+| 12 | 2 Wait for close | tick | `modal` | Freed | A modal UI action is active: the diploma is closed. | `modal_cleared = 1` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterBestanden:171` |
 | 13 | 2 Wait for close | tick |  | 2 Wait for close | The pressed button is not one the diploma knows and no menu action is waiting, so it stays open. |  |  | `he_RunMeisterBestanden:166` |
-| 14 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterBestanden:124` |
+| 14 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterBestanden:124` |
 | 15 | 0 Open diploma | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterBestanden:124` |
 | 16 | 1 Speak diploma | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterBestanden:124` |
 | 17 | 2 Wait for close | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterBestanden:124` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `popup_ok` | input | bool | 1 |  | d2_CreateActionPopupSlot left a popup slot at +0x74. |
+| `popup_ok` | input | bool | 1 |  | he_OpenForm left a popup slot at +0x74. |
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 and 1 both close the diploma; 1 also clears d2_UiActionModalActive. |

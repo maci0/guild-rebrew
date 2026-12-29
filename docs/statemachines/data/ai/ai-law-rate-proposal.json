@@ -44,7 +44,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Band of gm_GetBuildingLevelRatio: 0 below 0.33, 1 below 0.66, 2 above.",
+      "doc": "Band of sim_eval_StadtAusbau: 0 below 0.33, 1 below 0.66, 2 above.",
       "min": 0,
       "max": 2
     },
@@ -180,8 +180,8 @@
       ],
       "calls": [
         "gm_GetLawEntry",
-        "gm_GetBuildingLevelRatio",
-        "amt_CalcTotalOfficeSalaries",
+        "sim_eval_StadtAusbau",
+        "amt_GetAmtCost",
         "gm_RandomMod"
       ],
       "returns": "1",
@@ -241,8 +241,8 @@
       ],
       "calls": [
         "gm_GetLawEntry",
-        "gm_GetBuildingLevelRatio",
-        "amt_CalcTotalOfficeSalaries",
+        "sim_eval_StadtAusbau",
+        "amt_GetAmtCost",
         "gm_RandomMod"
       ],
       "returns": "1",
@@ -280,7 +280,7 @@
     }
   ],
   "notes": [
-    "Law 9 is the Sales Tax (Umsatzsteuer) and law 10 the Guild Tax (Gildensteuer), both in percent of field +0x19c of a person. gm_FormatLawName (RELOC, GOLDTL 0x004f5110) names law n with text id n * 5 + 0x13fd, and in the English textbin_english.bin archive (Gesetze/Text_G1_Gesetze_Stadt.res) 0x142a is _STADTGESETZE_UMSATZSTEUER_NAME \"Sales Tax\" (\"must be paid on every sale if the seller is not a member of a guild or fraternity\") and 0x142f is _STADTGESETZE_GILDENSTEUER_NAME \"Guild Tax\" (\"levied against all revenue earned through guild or fraternity trade\"). This matches the code: gm_CalcEntityTaxSlots charges law 10 (gm_ApplySteuerLaw0aToSlots) when amt_CheckZunftTaxLaw accepts the person's class and law 9 (gm_CollectCityTaxOffers) otherwise, and the taxes go into the town treasury (object 0x115). Both are the first entries of the Gesetzbuch tax book (laws 9 to 0x10, d2_RunGesetzbuchDialog:26).",
+    "Law 9 is the Sales Tax (Umsatzsteuer) and law 10 the Guild Tax (Gildensteuer), both in percent of field +0x19c of a person. gm_FormatLawName (RELOC, GOLDTL 0x004f5110) names law n with text id n * 5 + 0x13fd, and in the English textbin_english.bin archive (Gesetze/Text_G1_Gesetze_Stadt.res) 0x142a is _STADTGESETZE_UMSATZSTEUER_NAME \"Sales Tax\" (\"must be paid on every sale if the seller is not a member of a guild or fraternity\") and 0x142f is _STADTGESETZE_GILDENSTEUER_NAME \"Guild Tax\" (\"levied against all revenue earned through guild or fraternity trade\"). This matches the code: sim_BillPlayerTaxes charges law 10 (sim_BillGildenSteuer) when amt_ZunftExists accepts the person's class and law 9 (sim_BillTax) otherwise, and the taxes go into the town treasury (object 0x115). Both are the first entries of the Gesetzbuch tax book (laws 9 to 0x10, d2_RunGesetzbuchDialog:26).",
     "The class shift has opposite sign in the two functions: law 9 lowers the target by 1 for classes other than 1, 2, 3, 5; law 10 lowers it by 1 for exactly those classes.",
     "The guard and the proposal use separate random draws in the code; the model uses one input.",
     "Callers: the two functions are the check pointers (+0x20) of rows 9 and 10 of the law table gm_LawEntries (GOLDTL 0x0068ff68, rows of 0x24 bytes; pointers stored at 0x006900cc and 0x006900f0). ai_CheckLawActionPredicate (GOLDTL 0x004a8b70, RELOC) copies the row with gm_GetLawEntry and calls st.check(actor, st.id, &value); a proposal is made when the returned value differs from the current one and lies within the row's minimum and maximum. No direct call exists.",

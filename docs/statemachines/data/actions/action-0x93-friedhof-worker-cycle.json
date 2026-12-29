@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs kind 0x93, registered by he_RegisterFriedhofHandlers and kept alive by gm_BeginPlayerTurn (which searches for it). It cycles through four phases forever. Phase 0 walks every building of type 0x1d and randomly sets the script flag on idle workers or spawns a kind 0x94 action for them, phase 1 randomly clears the flag again, phases 2 and 3 are 30 minute pauses.",
+  "summary": "Runs kind 0x93, registered by he_RegisterFriedhofHandlers and kept alive by main_RundenBeginnSpieler (which searches for it). It cycles through four phases forever. Phase 0 walks every building of type 0x1d and randomly sets the script flag on idle workers or spawns a kind 0x94 action for them, phase 1 randomly clears the flag again, phases 2 and 3 are 30 minute pauses.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -53,7 +53,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunDueActions dispatch",
+      "label": "he_Update dispatch",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
     },
     {
@@ -68,7 +68,7 @@
       "id": "s0",
       "label": "0 Assign",
       "value": "0",
-      "doc": "First due at 6:00 (sim_SetSyncParams(due_time, 6, 0, 0) in he_StartAction0x93)."
+      "doc": "First due at 6:00 (gm_SetTime(due_time, 6, 0, 0) in he_StartAction0x93)."
     },
     {
       "id": "s1",
@@ -97,7 +97,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The cemetery worker cycle has stopped. he_FreeAction cleared the record.",
+      "doc": "The cemetery worker cycle has stopped. he_FreeHandlungsEinheit cleared the record.",
       "kind": "final"
     }
   ],
@@ -173,7 +173,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0057b743",
       "doc": "The action is over. Its record is released and the slot can be reused."

@@ -56,8 +56,8 @@ stateDiagram-v2
 | 1 Evidence seance | `1` | normal | The spirit is asked for evidence against an enemy. | [Seance result dialog: evidence](ui-d2-seance-dialog.md) |
 | 2 Item seance | `2` | normal | The spirit is asked for a rare object. | [Seance result dialog: item](ui-d2-seance-items-dialog.md) |
 | 3 Treasure seance | `3` | normal | The spirit is asked for treasure. | [Seance result dialog: treasure](ui-d2-seance-treasure-dialog.md) |
-| Ended |  | final | The seance is over and the camera and UI return to normal play. d3_EndCameraAndUiMode (tail jump). |  |
-| Rejected |  | final | The player has no rented grave here and is told so. The seance never starts. Message box only, no d3_EndCameraAndUiMode. |  |
+| Ended |  | final | The seance is over and the camera and UI return to normal play. sv_ZoomOut (tail jump). |  |
+| Rejected |  | final | The player has no rented grave here and is told so. The seance never starts. Message box only, no sv_ZoomOut. |  |
 
 ## Transitions
 
@@ -65,17 +65,17 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Grave slot check | The game looks for the player's rented grave in this building. | `ap_paid = 0`<br>`bit_requested = 0`<br>`msgbox = 0` | `gv_FindSlotEntryFiltered` | `0x0058eea5` |
 | 1 | Grave slot check | automatic | `!slot_found` | Rejected | No rented grave was found, so a message box explains that the seance is not possible. Branch to 0x58eff9, call at 0x58f002. | `msgbox = 1` | `sv_MessageBox` | `0x0058eeb1` |
-| 2 | Grave slot check | automatic | `!form_ok` | Ended | The grave list could not be built, so the seance ends without a menu. Tail jump at 0x58ef14. |  | `d2_CreateRentAGraveDialog` `d3_EndCameraAndUiMode` | `0x0058ef0a` |
+| 2 | Grave slot check | automatic | `!form_ok` | Ended | The grave list could not be built, so the seance ends without a menu. Tail jump at 0x58ef14. |  | `d2_CreateRentAGraveDialog` `sv_ZoomOut` | `0x0058ef0a` |
 | 3 | Grave slot check | automatic |  | Seance menu | The grave list is shown and the seance menu starts. |  | `gm_GetEntitySlotIndex` `io_sprintf` `d2_CreateRentAGraveDialog` `d2_RunSeanceMenu` | `0x0058ef24` |
-| 4 | Seance menu | menu-cancelled |  | Ended | The player backed out; nothing is charged. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x0058ef3a` |
+| 4 | Seance menu | menu-cancelled |  | Ended | The player backed out; nothing is charged. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x0058ef3a` |
 | 5 | Seance menu | menu-accepted |  | Charge and dispatch | The player committed to a ritual, is marked as having held a seance (status bit 0x800000, exact meaning not established) and pays the ritual's price in action points. gm_ModifyHealth at 0x58ef93 is skipped when cost is 0 (test at 0x58ef73). | `bit_requested = 1`<br>`ap_paid = cost` | `d2_DestroyForm` `cm_RequestChangeBits` `gm_ModifyHealth` | `0x0058ef67` |
 | 6 | Charge and dispatch | automatic | `kind == 1` | 1 Evidence seance | Ritual 1 was chosen: the evidence seance runs. Call at 0x58efe4. |  | `d2_RunSeanceDialog` | `0x0058efa0` |
 | 7 | Charge and dispatch | automatic | `kind == 2` | 2 Item seance | Ritual 2 was chosen: the object seance runs. Call at 0x58efc9. |  | `d2_RunSeanceItemsDialog` | `0x0058efa3` |
 | 8 | Charge and dispatch | automatic | `kind == 3` | 3 Treasure seance | Ritual 3 was chosen: the treasure seance runs. Call at 0x58efae. |  | `d2_RunSeanceTreasureDialog` | `0x0058efa6` |
-| 9 | Charge and dispatch | automatic |  | Ended | No known ritual kind was returned, so nothing more happens. |  | `d3_EndCameraAndUiMode` | `0x0058efa6` |
-| 10 | 1 Evidence seance | dialog-closed |  | Ended | The evidence seance is over. |  | `d3_EndCameraAndUiMode` | `0x0058eff4` |
-| 11 | 2 Item seance | dialog-closed |  | Ended | The player closes the result of the object seance and the seance is over. |  | `d3_EndCameraAndUiMode` | `0x0058efd9` |
-| 12 | 3 Treasure seance | dialog-closed |  | Ended | The treasure seance is over. |  | `d3_EndCameraAndUiMode` | `0x0058efbe` |
+| 9 | Charge and dispatch | automatic |  | Ended | No known ritual kind was returned, so nothing more happens. |  | `sv_ZoomOut` | `0x0058efa6` |
+| 10 | 1 Evidence seance | dialog-closed |  | Ended | The evidence seance is over. |  | `sv_ZoomOut` | `0x0058eff4` |
+| 11 | 2 Item seance | dialog-closed |  | Ended | The player closes the result of the object seance and the seance is over. |  | `sv_ZoomOut` | `0x0058efd9` |
+| 12 | 3 Treasure seance | dialog-closed |  | Ended | The treasure seance is over. |  | `sv_ZoomOut` | `0x0058efbe` |
 
 ## Events
 

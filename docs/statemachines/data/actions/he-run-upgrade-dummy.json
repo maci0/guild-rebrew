@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(+0x52, gm_GameTime) < 0."
+      "doc": "gm_VergleicheDatum(+0x52, gm_GameTime) < 0."
     },
     {
       "name": "building_found",
@@ -119,7 +119,7 @@
       "event": "step",
       "guard": "due && !building_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunUpgradeDummy:20",
       "doc": "The building disappeared during construction, so the order is dropped."
@@ -142,7 +142,7 @@
       "event": "step",
       "guard": "cmd_done && (!building_found || !cmd_result)",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunUpgradeDummy:42",
       "doc": "The building or the placeholder is gone, so nothing is completed."
@@ -161,7 +161,7 @@
         "cm_SendCopyEntityData",
         "he_MessageBoxQuickjump",
         "cm_RequestSysMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The extension is complete: a new section of the building becomes usable where the item calls for one, and the owner is told. When the owner slot type is 6 a message box is posted (text 0x1c2b or 0x1c2d, code 0x606, or 0x60b when a type 1 owner with bit 0x01 of +0x1b4 exists and +0xb8 is nonzero) and bits 0xa0 are set in result +0x13. System message 4 for the Gebaeude follows in every case.",
       "src": "he_RunUpgradeDummy:46"
@@ -169,7 +169,7 @@
   ],
   "notes": [
     "The function has no case for -1 or -2; a cancelled record is not freed here.",
-    "Registered with he_StartUpgradeDummy (he_StartUpgradeDummy) for kind 2 in he_RegisterActionHandlers:3. The starter is not covered by this machine.",
+    "Registered with he_StartUpgradeDummy (he_StartUpgradeDummy) for kind 2 in he_Open2:3. The starter is not covered by this machine.",
     "RELOC in GOLD 0x005540e0, GOLDTL 0x0055c270 and GOLDDETL 0x005424c0."
   ],
   "subsystem": "actions"

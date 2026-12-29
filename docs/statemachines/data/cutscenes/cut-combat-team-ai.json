@@ -199,7 +199,7 @@
         "order = 2"
       ],
       "calls": [
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_RandomMod",
         "cut_FindCombatTarget",
         "cm_SendUpdateCutsceneEntitySlot"
@@ -215,7 +215,7 @@
       "src": "0x004d8142",
       "doc": "There is nobody to attack, so the fighter keeps his old order.",
       "calls": [
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_RandomMod",
         "cut_FindCombatTarget"
       ]
@@ -229,9 +229,9 @@
         "order = 3"
       ],
       "calls": [
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_RandomMod",
-        "d3_FindNearestEscapeNode",
+        "cmb_GetNearestEscape",
         "d3r_World",
         "d3sm_3D2SuperMap",
         "cm_SendUpdateCutsceneEntitySlot"
@@ -244,9 +244,9 @@
       "to": "men",
       "event": "next",
       "calls": [
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_RandomMod",
-        "d3_FindNearestEscapeNode",
+        "cmb_GetNearestEscape",
         "d3r_World",
         "d3sm_3D2SuperMap"
       ],

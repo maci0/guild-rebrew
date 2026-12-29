@@ -4,7 +4,7 @@ Generated from [`data/game-rules/special-object-use.json`](../../data/game-rules
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [People and dynasties](map-game-rules-people.md)
 
-Runs one use of a special object (potions, gifts, tools of mischief). gm_UseSpecialObject looks the object id up in gm_SpecialObjectOffers, refuses it when the user already carries one of the entry's blocking flags, calls the entry's effect handler and, when the effect succeeds, sets the entry's flags on the user, starts the reuse timer or consumes the object, records the entry's crime and shows the result text to the player.
+Runs one use of a special object (potions, gifts, tools of mischief). ob_UseObject looks the object id up in gm_SpecialObjectOffers, refuses it when the user already carries one of the entry's blocking flags, calls the entry's effect handler and, when the effect succeeds, sets the entry's flags on the user, starts the reuse timer or consumes the object, records the entry's crime and shows the result text to the player.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/special-object-use)
 
@@ -48,44 +48,44 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | use |  | Check request | Someone tries to use a special object. | `timed = 0`<br>`consumed = 0` |  | `gm_UseSpecialObject:11` |
-| 1 | Check request | automatic | `!args_ok` | Idle | The call is missing the user, the command or the object record and does nothing. | `ret = -3` |  | `gm_UseSpecialObject:12` |
-| 2 | Check request | automatic | `!known` | Idle | The object is not a special object with an entry in the offer table. | `ret = -4` | `gm_LookupSpecialObject` | `gm_UseSpecialObject:23` |
-| 3 | Check request | automatic | `blocked` | Idle | An effect of the same kind is still active on the user, so the object cannot be used again yet. | `ret = -5` |  | `gm_UseSpecialObject:26` |
-| 4 | Check request | automatic |  | Run effect | The use is allowed. Request field +0xc (show result text) is set to 1, except for object 0x175, where it is 1 only on a roll of 0.66 or more. |  |  | `gm_UseSpecialObject:28` |
-| 5 | Run effect | automatic | `!has_effect \|\| effect_ok` | Settle use | The effect handler returned nonzero, or the entry has no handler and counts as used (return value 1); gm_UseSpecialObject returns the handler's value. | `ret = 1` |  | `gm_UseSpecialObject:29` |
-| 6 | Run effect | automatic |  | Idle | The effect handler declined, for example because no target was picked. The object is kept and nothing else changes. | `ret = 0` |  | `gm_UseSpecialObject:30` |
-| 7 | Settle use | automatic | `reuse_delay != 0` | Idle | The reusable item stays in the inventory. The attribute command adds the reuse delay, active fields and current clock fields to the object. The entry can also set user flags, record a crime or show result text. | `timed = 1` | `d2_DispatchTutorialInput` `cm_RequestChangeBits` `cm_RequestChangeAttribute` `gm_TryRecordCrime` `d2_ShowUseObjDialog` | `gm_UseSpecialObject:40` |
-| 8 | Settle use | automatic |  | Idle | A single-use object is consumed: one unit leaves the user's inventory, the user gets the entry's flags, a crime is recorded if the entry has one, and the player sees the result text. | `consumed = 1` | `d2_DispatchTutorialInput` `cm_RequestChangeBits` `cm_SendSellObjekt` `gm_TryRecordCrime` `d2_ShowUseObjDialog` | `gm_UseSpecialObject:74` |
+| 0 | Idle | use |  | Check request | Someone tries to use a special object. | `timed = 0`<br>`consumed = 0` |  | `ob_UseObject:11` |
+| 1 | Check request | automatic | `!args_ok` | Idle | The call is missing the user, the command or the object record and does nothing. | `ret = -3` |  | `ob_UseObject:12` |
+| 2 | Check request | automatic | `!known` | Idle | The object is not a special object with an entry in the offer table. | `ret = -4` | `ob_ObjectIsPotion` | `ob_UseObject:23` |
+| 3 | Check request | automatic | `blocked` | Idle | An effect of the same kind is still active on the user, so the object cannot be used again yet. | `ret = -5` |  | `ob_UseObject:26` |
+| 4 | Check request | automatic |  | Run effect | The use is allowed. Request field +0xc (show result text) is set to 1, except for object 0x175, where it is 1 only on a roll of 0.66 or more. |  |  | `ob_UseObject:28` |
+| 5 | Run effect | automatic | `!has_effect \|\| effect_ok` | Settle use | The effect handler returned nonzero, or the entry has no handler and counts as used (return value 1); ob_UseObject returns the handler's value. | `ret = 1` |  | `ob_UseObject:29` |
+| 6 | Run effect | automatic |  | Idle | The effect handler declined, for example because no target was picked. The object is kept and nothing else changes. | `ret = 0` |  | `ob_UseObject:30` |
+| 7 | Settle use | automatic | `reuse_delay != 0` | Idle | The reusable item stays in the inventory. The attribute command adds the reuse delay, active fields and current clock fields to the object. The entry can also set user flags, record a crime or show result text. | `timed = 1` | `d2_DispatchTutorialInput` `cm_RequestChangeBits` `cm_RequestChangeAttribute` `gm_TryRecordCrime` `obj_ShowObjFeedback` | `ob_UseObject:40` |
+| 8 | Settle use | automatic |  | Idle | A single-use object is consumed: one unit leaves the user's inventory, the user gets the entry's flags, a crime is recorded if the entry has one, and the player sees the result text. | `consumed = 1` | `d2_DispatchTutorialInput` `cm_RequestChangeBits` `cm_SendSellObjekt` `gm_TryRecordCrime` `obj_ShowObjFeedback` | `ob_UseObject:74` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `use` | gm_UseSpecialObject() | A player confirms the use dialog (d2_ConfirmUseObjekt) or an AI routine decides to use an object. |
+| `use` | ob_UseObject() | A player confirms the use dialog (ob_UseInventory) or an AI routine decides to use an object. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `args_ok` | input | bool | 1 |  | The user entity, the command and the command's object record are all present. When one is missing the call returns -1, -2 or -3. |
-| `known` | input | bool | 1 |  | gm_LookupSpecialObject found the object id in gm_SpecialObjectOffers (66 entries). |
+| `known` | input | bool | 1 |  | ob_ObjectIsPotion found the object id in gm_SpecialObjectOffers (66 entries). |
 | `blocked` | input | bool | 0 |  | The user's flag word at +0x1ec already holds one of the entry's flag bits, so an effect that may only be active once is still running. |
 | `has_effect` | input | bool | 1 |  | The entry names an effect handler (the gm_Obj* and gm_UseSkillModifier* functions). Entries without one always succeed. |
 | `effect_ok` | input | bool | 1 |  | Return value of the effect handler. 0 means no use happened, for example the player closed the target picker. |
 | `reuse_delay` | input | int | 4320 | 0..100000 | Entry reuse delay in game minutes (4320 is three days). 0 means the object is used up. |
 | `timed` | output | bool | 0 |  | Object +0x20 and +0x21 were set with the delay at +0x1c and the game time stamp at +0x2d; timed-object-expiry later counts it down. |
 | `consumed` | output | bool | 0 |  | One unit of the object was taken from the user by cm_SendSellObjekt. |
-| `ret` | output | int | 0 | 0 = effect declined, 1 = used, -5 = blocked by an active flag, -4 = unknown object id, -3 = missing argument | Return value of gm_UseSpecialObject. -1 to -3 all mean a missing argument; after a successful effect it is the handler's own nonzero return value, modelled as 1. |
+| `ret` | output | int | 0 | 0 = effect declined, 1 = used, -5 = blocked by an active flag, -4 = unknown object id, -3 = missing argument | Return value of ob_UseObject. -1 to -3 all mean a missing argument; after a successful effect it is the handler's own nonzero return value, modelled as 1. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UseSpecialObject` | C source | EXACT | GOLDTL `0x005dbf10` | [`useobject.c`](../../../../src/Develop/DieGildeAddOn/windows/useobject.c) |
+| `ob_UseObject` | C source | EXACT | GOLDTL `0x005dbf10` | [`useobject.c`](../../../../src/Develop/DieGildeAddOn/windows/useobject.c) |
 
 ## Notes
 
 - The effect handlers are listed per object id in gm_SpecialObjectOffers. Their coverage rows point to this machine.
-- The player's result dialog d2_ShowUseObjDialog opens only when the user is kind 6 and the handler did not set cmd->done; handlers that show their own dialog set it. With field +0xc at 0 (object 0x175 after a failed roll) the dialog still opens, but text 0xfe8 is not formatted into its buffer, so it shows whatever the uninitialised stack buffer holds.
+- The player's result dialog obj_ShowObjFeedback opens only when the user is kind 6 and the handler did not set cmd->done; handlers that show their own dialog set it. With field +0xc at 0 (object 0x175 after a failed roll) the dialog still opens, but text 0xfe8 is not formatted into its buffer, so it shows whatever the uninitialised stack buffer holds.
 - Flags written by the entry (cm_RequestChangeBits on +0x1ec) are the same bits tested as blocked on the next use.

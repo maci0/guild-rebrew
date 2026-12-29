@@ -60,32 +60,32 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not this entity's turn | turn |  | Is this entity ours to run? | The scheduler hands the entity its turn. | `hired = 0`<br>`ran = 0` |  | `ai_UpdateEntityTurn:1` |
-| 1 | Is this entity ours to run? | automatic | `!npc_kind \|\| !my_shard` | Not this entity's turn | A human player's character, or an entity another machine is responsible for. |  | `ai_IsEntityTurnActive` | `ai_UpdateEntityTurn:16` |
-| 2 | Is this entity ours to run? | automatic |  | Flags 0x3000 clear? | This machine runs the entity. |  |  | `ai_UpdateEntityTurn:18` |
-| 3 | Flags 0x3000 clear? | automatic | `flags_3000` | Not this entity's turn | The entity is excluded from decisions. |  |  | `ai_UpdateEntityTurn:19` |
-| 4 | Flags 0x3000 clear? | automatic |  | Hire missing Meisters | Neither of the two bits that exclude a character from decisions is set, so it first looks whether one of its workshops lacks a Meister (workshop manager). |  |  | `ai_UpdateEntityTurn:21` |
-| 5 | Hire missing Meisters | automatic |  | Alive? | For each unmanned workshop a Meister is requested with the two prototype values at +0x230 and +0x223. The log line '%s stellt Meister fuer '%s' ein' (hires a Meister for) is formatted but not shown. | `hired = unmanned` | `gm_GetBuildingTypeCategory` `cm_RequestAssignWorker` | `ai_UpdateEntityTurn:56` |
-| 6 | Alive? | automatic | `health <= 0` | Not this entity's turn | The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before. |  |  | `ai_UpdateEntityTurn:72` |
-| 7 | Alive? | automatic |  | Update feud target | The entity lives and reviews its feud. |  | `ai_UpdateEntityFeud` | `ai_UpdateEntityTurn:74` |
-| 8 | Update feud target | automatic |  | Select a method | With the feud target known the action candidates are rebuilt. |  | `ai_BuildActionCandidates` | `ai_UpdateEntityTurn:75` |
-| 9 | Select a method | automatic | `busy != 0` | Not this entity's turn | The entity is busy with something, so no method is scored at all. The feud global is cleared. |  |  | `ai_UpdateEntityTurn:77` |
-| 10 | Select a method | automatic | `picked == 0` | Not this entity's turn | No method is worth doing. The feud global is cleared. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn:77` |
-| 11 | Select a method | automatic |  | Run it now? | The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn:78` |
-| 12 | Run it now? | automatic | `method_changed \|\| repeatable` | Not this entity's turn | The method is executed and its desire effects are applied. The feud global is cleared afterwards. | `ran = 1` | `am_ExecMethod` | `ai_UpdateEntityTurn:80` |
-| 13 | Run it now? | automatic |  | Not this entity's turn | The same method as last turn and not repeatable: nothing runs. The feud global is cleared. |  |  | `ai_UpdateEntityTurn:83` |
+| 0 | Not this entity's turn | turn |  | Is this entity ours to run? | The scheduler hands the entity its turn. | `hired = 0`<br>`ran = 0` |  | `ai_CalcNPC:1` |
+| 1 | Is this entity ours to run? | automatic | `!npc_kind \|\| !my_shard` | Not this entity's turn | A human player's character, or an entity another machine is responsible for. |  | `ai_IsNPC` | `ai_CalcNPC:16` |
+| 2 | Is this entity ours to run? | automatic |  | Flags 0x3000 clear? | This machine runs the entity. |  |  | `ai_CalcNPC:18` |
+| 3 | Flags 0x3000 clear? | automatic | `flags_3000` | Not this entity's turn | The entity is excluded from decisions. |  |  | `ai_CalcNPC:19` |
+| 4 | Flags 0x3000 clear? | automatic |  | Hire missing Meisters | Neither of the two bits that exclude a character from decisions is set, so it first looks whether one of its workshops lacks a Meister (workshop manager). |  |  | `ai_CalcNPC:21` |
+| 5 | Hire missing Meisters | automatic |  | Alive? | For each unmanned workshop a Meister is requested with the two prototype values at +0x230 and +0x223. The log line '%s stellt Meister fuer '%s' ein' (hires a Meister for) is formatted but not shown. | `hired = unmanned` | `gm_GetBuildingTypeCategory` `cm_RequestAssignWorker` | `ai_CalcNPC:56` |
+| 6 | Alive? | automatic | `health <= 0` | Not this entity's turn | The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before. |  |  | `ai_CalcNPC:72` |
+| 7 | Alive? | automatic |  | Update feud target | The entity lives and reviews its feud. |  | `ai_CalcMainTarget` | `ai_CalcNPC:74` |
+| 8 | Update feud target | automatic |  | Select a method | With the feud target known the action candidates are rebuilt. |  | `amt_GenTargets4Plr` | `ai_CalcNPC:75` |
+| 9 | Select a method | automatic | `busy != 0` | Not this entity's turn | The entity is busy with something, so no method is scored at all. The feud global is cleared. |  |  | `ai_CalcNPC:77` |
+| 10 | Select a method | automatic | `picked == 0` | Not this entity's turn | No method is worth doing. The feud global is cleared. |  | `ai_SelectEntityMethod` | `ai_CalcNPC:77` |
+| 11 | Select a method | automatic |  | Run it now? | The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before. |  | `ai_SelectEntityMethod` | `ai_CalcNPC:78` |
+| 12 | Run it now? | automatic | `method_changed \|\| repeatable` | Not this entity's turn | The method is executed and its desire effects are applied. The feud global is cleared afterwards. | `ran = 1` | `am_ExecMethod` | `ai_CalcNPC:80` |
+| 13 | Run it now? | automatic |  | Not this entity's turn | The same method as last turn and not repeatable: nothing runs. The feud global is cleared. |  |  | `ai_CalcNPC:83` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `turn` | ai_UpdateEntityTurn() | The scheduler visits the entity's slot. |
+| `turn` | ai_CalcNPC() | The scheduler visits the entity's slot. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `npc_kind` | input | bool | 1 |  | gm_IsNpcEntityState: entity kind is 2, 3, 4 or 5. |
+| `npc_kind` | input | bool | 1 |  | ai_IsSimulated: entity kind is 2, 3, 4 or 5. |
 | `my_shard` | input | bool | 1 |  | Single player (gm_PlayerCount == 0), or entity id % gm_PlayerCount equals this machine's shard or turn index. |
 | `flags_3000` | input | bool | 0 |  | Bits 0x3000 of entity+0x1cc. |
 | `unmanned` | input | int | 0 | 0.. | Number of own workshops (category in the mask gm_ResidenceBuildingMaskLo/gm_ResidenceBuildingMaskHi, flag 1 at +0x5a clear, building category group not 6) without an employee of role 1 or 2. |
@@ -101,8 +101,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateEntityTurn` | C source | EXACT | GOLDTL `0x0047d810` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
-| `ai_IsEntityTurnActive` | C source | EXACT | GOLDTL `0x0047d240` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_CalcNPC` | C source | EXACT | GOLDTL `0x0047d810` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_IsNPC` | C source | EXACT | GOLDTL `0x0047d240` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 
 ## Sub-machines
 
@@ -111,5 +111,5 @@ stateDiagram-v2
 ## Notes
 
 - ai_SelectEntityMethod and am_ExecMethod form the decision loop documented by the other part of this slice (ai-decision-cycle).
-- ai_IsEntityTurnActive: GOLD 0x0047dd80, GOLDDE 0x0047dd90, GOLDTL 0x0047d240 and GOLDDETL 0x0046c200.
-- The scan flagged a state write in this file: g_6f0468 is set to the feud target for the duration of the turn and cleared at the end (ai_UpdateEntityTurn:74,83).
+- ai_IsNPC: GOLD 0x0047dd80, GOLDDE 0x0047dd90, GOLDTL 0x0047d240 and GOLDDETL 0x0046c200.
+- The scan flagged a state write in this file: g_6f0468 is set to the feud target for the duration of the turn and cleared at the end (ai_CalcNPC:74,83).

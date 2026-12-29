@@ -5,7 +5,7 @@
   "parent": "loadsave-overview",
   "subsystem": "loadsave",
   "kind": "sequence",
-  "summary": "Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_LoadCitySelectionScene.",
+  "summary": "Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_CreateCity.",
   "stateVar": "position in ls_SaveGame",
   "sources": [
     {
@@ -44,7 +44,7 @@
       "init": 1,
       "min": 0,
       "max": 7,
-      "doc": "Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_LoadCitySelectionScene), and ls_SaveNetworkGame passes 6 for the .SRV file and 5 for the .SAV file."
+      "doc": "Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_CreateCity), and opt_MakeNetworkSave passes 6 for the .SRV file and 5 for the .SAV file."
     },
     {
       "name": "ret",
@@ -62,7 +62,7 @@
     {
       "id": "call",
       "label": "ls_SaveGame(name, title, flags)",
-      "doc": "A save is requested by the save dialog, the autosave, the quicksave, main_LoadCitySelectionScene or ls_SaveNetworkGame."
+      "doc": "A save is requested by the save dialog, the autosave, the quicksave, main_CreateCity or opt_MakeNetworkSave."
     },
     {
       "id": "step",
@@ -730,11 +730,11 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_SaveMissionJobs",
+        "gs_fio_SaveMissions",
         "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
-      "doc": "The mission goals cannot be written, so the game is not saved. ls_SaveMissionJobs reported a write error and the file is closed.",
+      "doc": "The mission goals cannot be written, so the game is not saved. gs_fio_SaveMissions reported a write error and the file is closed.",
       "src": "ls_SaveGame:128"
     },
     {
@@ -742,7 +742,7 @@
       "to": "camera",
       "event": "step",
       "calls": [
-        "ls_SaveMissionJobs"
+        "gs_fio_SaveMissions"
       ],
       "doc": "The block is written and the next one follows.",
       "src": "ls_SaveGame:128"
@@ -756,11 +756,11 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_SaveCameraBookmarks",
+        "htk_Save",
         "vfs_fclose",
         "ls_RebindSavedSceneRefs"
       ],
-      "doc": "The stored camera positions cannot be written, and even that makes the save fail. ls_SaveCameraBookmarks reported a write error and the file is closed.",
+      "doc": "The stored camera positions cannot be written, and even that makes the save fail. htk_Save reported a write error and the file is closed.",
       "src": "ls_SaveGame:134"
     },
     {
@@ -768,7 +768,7 @@
       "to": "production",
       "event": "step",
       "calls": [
-        "ls_SaveCameraBookmarks"
+        "htk_Save"
       ],
       "doc": "The block is written and the next one follows.",
       "src": "ls_SaveGame:134"

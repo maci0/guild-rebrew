@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-mine-explosion.json`](../../data/engine3d/d3-m
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
 
-d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but it looks up the pot grenade. Each slot holds a grenade object whose fuse is an object animation. When that finishes, the grenade goes off: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, fighters within 100 units are hurt and the grenade object is destroyed. cut_UpdateActiveBombs handles the timed bomb (item 0x174) separately (cut-active-bombs).
+cmb_UpdateGranats watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but it looks up the pot grenade. Each slot holds a grenade object whose fuse is an object animation. When that finishes, the grenade goes off: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, fighters within 100 units are hurt and the grenade object is destroyed. cmb_UpdateBombs handles the timed bomb (item 0x174) separately (cut-active-bombs).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-mine-explosion)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Empty slot | place |  | Fuse burning | A pot grenade is laid. The setter is not covered by this machine; the address is where the update loop reads the slot and the fuse flag. | `live++` |  | `0x004cf6f9` |
 | 1 | Fuse burning | update | `!fuse_done` | Fuse burning | The fuse is still burning; the pot grenade stays where it is. |  |  | `0x004cf6f9` |
-| 2 | Fuse burning | update |  | Empty slot | The fuse ran out. The player sees and hears the explosion and the pot grenade is removed. The floor is changed only when the cell byte at floor +0x14 is nonzero: the height byte at +0x10 drops by 5, the cell byte is cleared and the floor is rebuilt and relit. Every fighter within 100 units loses hit points (+0x24); one who survives plays kampf/arm_greifen. The bomb still counts in this update's return value. | `blasts++` | `d3t_PartCreateExpSmoke` `d3t_PartCreateExpSpray` `d3t_PartCreateExp` `d3fl_CalcDivision` `d3fl_CalcLight` `sb_PlayByName` `d3sm_SuperMap23D` `cut_rnd` `d3_ScheduleActionTimer` `cut_HandleUnitDefeat` `ch_PlayAnimation` `d3_KillObject` | `0x004cf79b` |
+| 2 | Fuse burning | update |  | Empty slot | The fuse ran out. The player sees and hears the explosion and the pot grenade is removed. The floor is changed only when the cell byte at floor +0x14 is nonzero: the height byte at +0x10 drops by 5, the cell byte is cleared and the floor is rebuilt and relit. Every fighter within 100 units loses hit points (+0x24); one who survives plays kampf/arm_greifen. The bomb still counts in this update's return value. | `blasts++` | `d3t_PartCreateExpSmoke` `d3t_PartCreateExpSpray` `d3t_PartCreateExp` `d3fl_CalcDivision` `d3fl_CalcLight` `sb_PlayByName` `d3sm_SuperMap23D` `cut_rnd` `d3_ScheduleActionTimer` `cmb_PlayerDead` `ch_PlayAnimation` `d3_KillObject` | `0x004cf79b` |
 | 3 | Empty slot | update |  | Empty slot | No pot grenade lies in this slot, so it is skipped. |  |  | `0x004cf6f9` |
 
 ## Events
@@ -48,7 +48,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `place` | Pot grenade placed | Battle code not covered by this machine stores a pot grenade object in a free slot and starts its fuse animation. |
-| `update` | d3_UpdateMineExplosions() | Per frame check of every slot. |
+| `update` | cmb_UpdateGranats() | Per frame check of every slot. |
 
 ## Variables
 
@@ -63,11 +63,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateMineExplosions` | native disassembly | EXACT | GOLDTL `0x004cf6b0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_UpdateGranats` | native disassembly | EXACT | GOLDTL `0x004cf6b0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 
-- GOLD 0x004ce830, GOLDDETL 0x004bcb90. Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_rnd, d3_ScheduleActionTimer, cut_HandleUnitDefeat and ch_PlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_KillObject at 0x004cf9c3.
-- Damage per victim (0x004cf906 to 0x004cf970), with spec the weapon row of gm_LookupWeaponSpec(0x176) (+5 minimum, +6 maximum): n = trunc((cut_rnd(max - min) + min) * (victim +0x1c) * 0.01), damage = trunc(n * (1 - distance * 0.01)) for distances below 100, subtracted from victim +0x24. d3_ScheduleActionTimer gets mode 1 when the victim's +0x16c is cut_CombatDefenderEntity, else 2. There are 32 projectile slots of 16 bytes from 0x009b9ec0 (bound 0x009ba0cc at 0x004cf9d3).
+- GOLD 0x004ce830, GOLDDETL 0x004bcb90. Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_rnd, d3_ScheduleActionTimer, cmb_PlayerDead and ch_PlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_KillObject at 0x004cf9c3.
+- Damage per victim (0x004cf906 to 0x004cf970), with spec the weapon row of cmb_GetWeaponDesc(0x176) (+5 minimum, +6 maximum): n = trunc((cut_rnd(max - min) + min) * (victim +0x1c) * 0.01), damage = trunc(n * (1 - distance * 0.01)) for distances below 100, subtracted from victim +0x24. d3_ScheduleActionTimer gets mode 1 when the victim's +0x16c is cut_CombatDefenderEntity, else 2. There are 32 projectile slots of 16 bytes from 0x009b9ec0 (bound 0x009ba0cc at 0x004cf9d3).
 - The rock debris effect it spawns is the creation path of d3-particle-effect-lifecycle.
 - Item 0x176 is the Topfgranate (pot grenade): it follows Bombe (0x174) and Lebenselexir (0x175) in the object prototype file A_Obj.dat, and cut-combat-hover-cursor names it Pot Grenade from the game's text. The maintainer's answer calls it the stink bomb, but the stink bomb is object 0x178 Unkendunk, the building item of timed-object-expiry.

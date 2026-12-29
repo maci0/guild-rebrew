@@ -386,11 +386,11 @@ int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int io_Text(char*, ...);
 void d2_SetOverlayAnimation(int, int);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 
 #if defined(REBREW_GOLD)
 #endif
-char* gm_LookupSpecialObject(int);
+char* ob_ObjectIsPotion(int);
 double gm_RandomFloat01(void);
 void d2_DispatchTutorialInput(int, int, int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
@@ -404,7 +404,7 @@ void cm_RequestChangeFloat(int, int, float);
 char* d2_RunCityScrollMapDialog(int a, int* b, char* c, int d, int e);
 void cm_SendCopyEntityData(void* msg);
 unsigned short* gm_StartFilteredEntitySearch(int a, ...);
-int gm_HasActiveSpecialObject(void* slot, int mode);
+int ob_PotionActive(void* slot, int mode);
 int he_PostEntityMessage(int a, int b, char* buf, unsigned char c, int d, char* e);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
 void* gm_LookupEntityRecordById(int);
@@ -413,9 +413,9 @@ int d2_OpenEntityPicker(void* unused, void* buf);
 void cm_RequestCopyEntityData(int, int, int, int);
 void gm_GenerateShuffledIndices(int, int*);
 unsigned int gm_RandomMod(int);
-char* he_StartHandlungSearch(int, int, int);
+char* he_ff_Handlung(int, int, int);
 char* he_fn_Handlung(void);
-void he_NotifyAction0x35Blocked(char*, char*);
+void msg_PamphletSchutzkreutz(char*, char*);
 int gm_ff_Objekt(int container_id, int arg_count, ...);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
 int sv_CompareSpielerAps(char*, int);
@@ -434,7 +434,7 @@ int gm_AlwaysAllowSpecialObjectUse(void)
 /* ADDRESS: GOLDDETL 0x005bd430 */
 /* ADDRESS: GOLD 0x005cf970 */
 /* ADDRESS: GOLDDE 0x005cf820 */
-void d2_ShowUseObjDialog(char* text)
+void obj_ShowObjFeedback(char* text)
 {
 	int h;
 
@@ -448,13 +448,13 @@ void d2_ShowUseObjDialog(char* text)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(d2_ShowUseObjDialog, 0x677c7) != 0);
+	} while (MASTER(obj_ShowObjFeedback, 0x677c7) != 0);
 	d2_DestroyForm(h);
 }
 
 /* ADDRESS: GOLDDETL 0x005bd4b0 */
 /* ADDRESS: GOLDDE 0x005cf8a0 */
-int gm_UseSpecialObject(Ent* ent, Cmd* cmd)
+int ob_UseObject(Ent* ent, Cmd* cmd)
 {
 	char one;
 	int result;
@@ -474,7 +474,7 @@ int gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 	if (cmd->rec == 0) {
 		return -3;
 	}
-	d = (Offer*) gm_LookupSpecialObject(*cmd->rec);
+	d = (Offer*) ob_ObjectIsPotion(*cmd->rec);
 	if (d == 0) {
 		return -4;
 	}
@@ -539,11 +539,11 @@ int gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 			}
 		}
 		if (ent->kind == 6 && cmd->done == 0) {
-			rec = (Offer*) gm_LookupSpecialObjectRecord(*cmd->rec, &reuse_value_or_offer_index);
+			rec = (Offer*) ob_GetPotionAndIdx(*cmd->rec, &reuse_value_or_offer_index);
 			if (cmd->shown == 1) {
 				io_sprintf(text, 0xfe8, rec->textId + 1);
 			}
-			d2_ShowUseObjDialog(text);
+			obj_ShowObjFeedback(text);
 		}
 	}
 	return result;
@@ -551,7 +551,7 @@ int gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 
 /* ADDRESS: GOLDDETL 0x005bd770 */
 /* ADDRESS: GOLDDE 0x005cfb60 */
-int gm_ObjGrant2ActionPoints(char* p)
+int ob_act_Ausdauertrank(char* p)
 {
 	gm_ModifyHealth(*(int*) (p + 4), 2);
 	return 1;
@@ -559,7 +559,7 @@ int gm_ObjGrant2ActionPoints(char* p)
 
 /* ADDRESS: GOLDDETL 0x005bd790 */
 /* ADDRESS: GOLDDE 0x005cfb80 */
-int gm_ObjBoostEntityHealth(Ent_gm_ObjBoostEntityHealth* ent, Cmd_gm_ObjBoostEntityHealth* cmd)
+int ob_act_Lebenselexir(Ent_gm_ObjBoostEntityHealth* ent, Cmd_gm_ObjBoostEntityHealth* cmd)
 {
 	char text[0x800];
 
@@ -570,7 +570,7 @@ int gm_ObjBoostEntityHealth(Ent_gm_ObjBoostEntityHealth* ent, Cmd_gm_ObjBoostEnt
 	if (cmd->shown == 0 && ent->kind == 6) {
 		cmd->done = 1;
 		io_sprintf(text, 0xff0);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 	return 1;
 }
@@ -579,7 +579,7 @@ int gm_ObjBoostEntityHealth(Ent_gm_ObjBoostEntityHealth* ent, Cmd_gm_ObjBoostEnt
 /* ADDRESS: GOLDDETL 0x005bd810 */
 /* ADDRESS: GOLD 0x005cfd50 */
 /* ADDRESS: GOLDDE 0x005cfc00 */
-int gm_ObjInflictTargetAffliction(char* cmd, char* action)
+int ob_act_Kroetenschleim(char* cmd, char* action)
 {
 	int dlg[0x14];
 	char txt[0x100];
@@ -662,7 +662,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	h = *(short*) action;
 	cm_AppendPacketFieldDelta(4, 1, h - (short) (int) cm_AttrDeltaBase + 0x25, esi + 1);
 	cm_RequestChangeAttribute();
-	if (gm_HasActiveSpecialObject(
+	if (ob_PotionActive(
 			((char*) spiel_ActorSlots.gm_EntitySlotTable) + *(unsigned short*) (esi + 0x27) * 0x21c,
 			0x2c4
 		) == 0 ||
@@ -736,7 +736,7 @@ __inline static void fill0_5dc5e0(char* dst, int size)
 /* ADDRESS: GOLDTL 0x005dc5e0 */
 /* ADDRESS: GOLDDETL 0x005bdb80 */
 /* ADDRESS: GOLDDE 0x005cff70 */
-int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
+int ob_act_Unkendunk(char* entity, int* target)
 {
 	int set[0x14];
 	char name[0x100];
@@ -866,7 +866,7 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
    arm 2's b4 store written before the e+4 load issues ahead of the push. */
 /* ADDRESS: GOLDDETL 0x005bdf30 */
 /* ADDRESS: GOLDDE 0x005d0320 */
-int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
+int ob_act_Starkbier(unsigned char* obj, int* request)
 {
 	Req req;
 	char text[0x100];
@@ -962,7 +962,7 @@ int gm_AlwaysAllowSpecialObjectUse(void)
 /* ADDRESS: GOLDTL 0x005dcbb0 */
 /* ADDRESS: GOLDDETL 0x005be150 */
 /* ADDRESS: GOLDDE 0x005d0530 */
-int gm_UseSkillModifier82Stats0And4(char* e, char* request)
+int ob_act_Schaedelbrand(char* e, char* request)
 {
 	Req_gm_UseSkillModifier82Stats0And4 req;
 	char text[0x100];
@@ -1003,7 +1003,7 @@ int gm_UseSkillModifier82Stats0And4(char* e, char* request)
 
 /* ADDRESS: GOLDDETL 0x005be300 */
 /* ADDRESS: GOLDDE 0x005d06e0 */
-int gm_ObjCureFirstAffliction(char* entity)
+int ob_act_Kraeuterschnapps(char* entity)
 {
 	int afflictions;
 	int clear_mask;
@@ -1045,7 +1045,7 @@ int gm_ObjCureFirstAffliction(char* entity)
 
 /* ADDRESS: GOLDDETL 0x005be3a0 */
 /* ADDRESS: GOLDDE 0x005d0780 */
-int gm_ObjHalveWorkerLevel(char* cmd, char* arg)
+int ob_act_Schleifstein(char* cmd, char* arg)
 {
 	char val;
 	int desc[20];
@@ -1103,7 +1103,7 @@ end:
 
 /* ADDRESS: GOLDDETL 0x005be4e0 */
 /* ADDRESS: GOLDDE 0x005d08c0 */
-int gm_IncreaseEntitySkill(unsigned char* e, int idx)
+int _ob_TalentObjekt(unsigned char* e, int idx)
 {
 	int cur;
 	unsigned char add;
@@ -1134,7 +1134,7 @@ int gm_IncreaseEntitySkill(unsigned char* e, int idx)
 /* ADDRESS: GOLDTL 0x005dd050 */
 /* ADDRESS: GOLDDETL 0x005be5f0 */
 /* ADDRESS: GOLDDE 0x005d09d0 */
-int gm_BoostEntitySkill1(void* entity, void* request)
+int ob_act_Steinkreisel(void* entity, void* request)
 {
 	char buf[0x100];
 	int r;
@@ -1143,14 +1143,14 @@ int gm_BoostEntitySkill1(void* entity, void* request)
 		io_sprintf(buf, 0x9d);
 		r = d2_OpenEntityPicker(entity, buf);
 		if (r) {
-			gm_IncreaseEntitySkill((unsigned char*) r, 1);
+			_ob_TalentObjekt((unsigned char*) r, 1);
 			return 1;
 		}
 		return 0;
 	}
 	r = (int) gm_LookupEntityRecordById(*(int*) ((char*) request + 4));
 	if (r) {
-		gm_IncreaseEntitySkill((unsigned char*) r, 1);
+		_ob_TalentObjekt((unsigned char*) r, 1);
 		return 1;
 	}
 	return 0;
@@ -1159,7 +1159,7 @@ int gm_BoostEntitySkill1(void* entity, void* request)
 /* ADDRESS: GOLDTL 0x005dd0c0 */
 /* ADDRESS: GOLDDETL 0x005be660 */
 /* ADDRESS: GOLDDE 0x005d0a40 */
-int gm_BoostEntitySkill3(void* actor, void* request)
+int ob_act_Steinsoldat(void* actor, void* request)
 {
 	char buf[0x100];
 	int r;
@@ -1170,14 +1170,14 @@ int gm_BoostEntitySkill3(void* actor, void* request)
 	else {
 		r = (int) gm_LookupEntityRecordById(*(int*) ((char*) request + 4));
 		if (r != 0) {
-			gm_IncreaseEntitySkill((unsigned char*) r, 3);
+			_ob_TalentObjekt((unsigned char*) r, 3);
 			return 1;
 		}
 		return 0;
 	}
 	r = d2_OpenEntityPicker(actor, buf);
 	if (r != 0) {
-		gm_IncreaseEntitySkill((unsigned char*) r, 3);
+		_ob_TalentObjekt((unsigned char*) r, 3);
 		return 1;
 	}
 	return 0;
@@ -1186,7 +1186,7 @@ int gm_BoostEntitySkill3(void* actor, void* request)
 /* ADDRESS: GOLDTL 0x005dd130 */
 /* ADDRESS: GOLDDETL 0x005be6d0 */
 /* ADDRESS: GOLDDE 0x005d0ab0 */
-int gm_BoostEntitySkill4(char* entity, int* request)
+int ob_act_Schiefertafel(char* entity, int* request)
 {
 	char buf[0x100];
 	int r;
@@ -1195,7 +1195,7 @@ int gm_BoostEntitySkill4(char* entity, int* request)
 		io_sprintf(buf, 0x9d);
 		r = d2_OpenEntityPicker(entity, buf);
 		if (r != 0) {
-			gm_IncreaseEntitySkill((unsigned char*) r, 4);
+			_ob_TalentObjekt((unsigned char*) r, 4);
 			return 1;
 		}
 		return 0;
@@ -1203,7 +1203,7 @@ int gm_BoostEntitySkill4(char* entity, int* request)
 	else {
 		r = (int) gm_LookupEntityRecordById(request[1]);
 		if (r != 0) {
-			gm_IncreaseEntitySkill((unsigned char*) r, 4);
+			_ob_TalentObjekt((unsigned char*) r, 4);
 			return 1;
 		}
 		return 0;
@@ -1212,7 +1212,7 @@ int gm_BoostEntitySkill4(char* entity, int* request)
 
 /* ADDRESS: GOLDDETL 0x005be740 */
 /* ADDRESS: GOLDDE 0x005d0b20 */
-int gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
+int ob_act_Gedicht(unsigned char* obj, int* arg)
 {
 	Req_gm_ObjGrantAffinity25 req;
 	char text[0x100];
@@ -1243,7 +1243,7 @@ int gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
 		}
 	}
 	if (result) {
-		k = (gm_HasActiveSpecialObject(obj, 0x2c5) != 0) + 1;
+		k = (ob_PotionActive(obj, 0x2c5) != 0) + 1;
 		cm_RequestCopyEntityData(*(int*) (obj + 4), ((ENTITY_SLOT*) e)->entity_id.s32, k * 25, 1);
 		if (e[2] == 6 || e[2] == 7) {
 			io_sprintf(text2, 0xfe9, *(unsigned short*) obj);
@@ -1257,7 +1257,7 @@ int gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
 /* ADDRESS: GOLDDETL 0x005be890 */
 /* ADDRESS: GOLD 0x005d0dc0 */
 /* ADDRESS: GOLDDE 0x005d0c70 */
-unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
+unsigned int ob_act_Hasstirade(int actorRec, int eventArgs)
 {
 	unsigned int q[20];
 	char buf[0x100];
@@ -1299,7 +1299,7 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 			return 0;
 		}
 	}
-	effectDelta = gm_HasActiveSpecialObject((void*) actorRec, 0x2c5);
+	effectDelta = ob_PotionActive((void*) actorRec, 0x2c5);
 	effectDelta = (effectDelta != 0) + 1;
 	secondId = ((ENTITY_SLOT*) secondTarget)->entity_id.u32;
 	effectDelta = -effectDelta * 0x28;
@@ -1325,7 +1325,7 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 
 /* ADDRESS: GOLDDETL 0x005bea80 */
 /* ADDRESS: GOLDDE 0x005d0e60 */
-int gm_ObjBoostOneSkill(unsigned char* e, int* action)
+int ob_act_UeberTalente1(unsigned char* e, int* action)
 {
 	int ids[5];
 	char text[0x800];
@@ -1340,7 +1340,7 @@ int gm_ObjBoostOneSkill(unsigned char* e, int* action)
 	count = 0;
 	while (count < 1 && i < 5) {
 		if (e[ids[i] + 0x80] < 0xfc) {
-			gm_IncreaseEntitySkill(e, ids[i]);
+			_ob_TalentObjekt(e, ids[i]);
 			last = ids[i];
 			count++;
 		}
@@ -1349,7 +1349,7 @@ int gm_ObjBoostOneSkill(unsigned char* e, int* action)
 	if (e[2] == 6) {
 		cm_RequestUpdateResidenceDecor(*(int*) (e + 4));
 		io_sprintf(text, 0xfe8, **(unsigned short**) action * 2 + 0xd71, last + 0x16b7);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 	return 1;
 }
@@ -1358,7 +1358,7 @@ int gm_ObjBoostOneSkill(unsigned char* e, int* action)
 /* ADDRESS: GOLDTL 0x005dd5a0 */
 /* ADDRESS: GOLDDETL 0x005beb40 */
 /* ADDRESS: GOLDDE 0x005d0f20 */
-unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request)
+unsigned int ob_act_BriefAusRom(ENTITY_RECORD_VIEW* actor, unsigned int* request)
 {
 	char pickerTitle[256];
 	char messageText[2048];
@@ -1398,7 +1398,7 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 		target = (ENTITY_RECORD_VIEW*) gm_LookupEntityRecordById(request[1]);
 	}
 	if (target != zeroFlag) {
-		zeroFlag = (gm_HasActiveSpecialObject(actor, 0x2c5) != 0) + 1;
+		zeroFlag = (ob_PotionActive(actor, 0x2c5) != 0) + 1;
 		slotIdx = gm_RandomMod(0x300) & 0xffff;
 		remaining = 0x300;
 		do {
@@ -1460,7 +1460,7 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 			}
 		}
 		if (actor->entity_type == 6) {
-			idxOrDelta = (int) gm_LookupSpecialObjectRecord(*(unsigned short*) *request, (int*) itemSlot);
+			idxOrDelta = (int) ob_GetPotionAndIdx(*(unsigned short*) *request, (int*) itemSlot);
 			io_sprintf(
 				messageText,
 				0xfe8,
@@ -1469,7 +1469,7 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 				peers[1]->entity_index,
 				peers[2]->entity_index
 			);
-			d2_ShowUseObjDialog(messageText);
+			obj_ShowObjFeedback(messageText);
 		}
 	}
 	return zeroFlag;
@@ -1477,7 +1477,7 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 
 /* ADDRESS: GOLDDETL 0x005bef20 */
 /* ADDRESS: GOLDDE 0x005d1300 */
-int gm_ObjBoostTwoSkills(unsigned char* e, int* ctx)
+int ob_act_UeberTalente2(unsigned char* e, int* ctx)
 {
 	int first;
 	int ids[5];
@@ -1494,7 +1494,7 @@ int gm_ObjBoostTwoSkills(unsigned char* e, int* ctx)
 	n = 0;
 	while (n < 2 && i < 5) {
 		if (e[ids[i] + 0x80] < 0xfc) {
-			gm_IncreaseEntitySkill(e, ids[i]);
+			_ob_TalentObjekt(e, ids[i]);
 			n++;
 			if (n == 1) {
 				first = ids[i];
@@ -1508,14 +1508,14 @@ int gm_ObjBoostTwoSkills(unsigned char* e, int* ctx)
 	if (e[2] == 6) {
 		cm_RequestUpdateResidenceDecor(*(int*) (e + 4));
 		io_sprintf(text, 0xfe8, **(unsigned short**) ctx * 2 + 0xd71, second + 0x16b7, first + 0x16b7);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 	return 1;
 }
 
 /* ADDRESS: GOLDDETL 0x005bf000 */
 /* ADDRESS: GOLDDE 0x005d13e0 */
-int gm_ObjBefriendThreeRivals(Ent_gm_ObjBefriendThreeRivals* ent, int* arg)
+int ob_act_MoschusDuft(Ent_gm_ObjBefriendThreeRivals* ent, int* arg)
 {
 	Ent_gm_ObjBefriendThreeRivals* picks[3];
 	int tmp;
@@ -1577,16 +1577,16 @@ int gm_ObjBefriendThreeRivals(Ent_gm_ObjBefriendThreeRivals* ent, int* arg)
 		}
 	}
 	if (ent->kind == 6) {
-		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
+		rec = ob_GetPotionAndIdx(**(unsigned short**) arg, &tmp);
 		io_sprintf(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, picks[0]->id, picks[1]->id, picks[2]->id);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 	return 1;
 }
 
 /* ADDRESS: GOLDDETL 0x005bf2a0 */
 /* ADDRESS: GOLDDE 0x005d1680 */
-int gm_ObjCreateMutualRivalry(char* e, char* request)
+int ob_act_BlumeDerZeietracht(char* e, char* request)
 {
 	Req_gm_ObjCreateMutualRivalry req;
 	char text[0x100];
@@ -1640,13 +1640,13 @@ done:
 
 /* ADDRESS: GOLDDETL 0x005bf450 */
 /* ADDRESS: GOLDDE 0x005d1830 */
-int gm_ObjTriggerAction0x35(char* e)
+int ob_act_Schutzkreuz(char* e)
 {
 	char* p;
 
-	for (p = he_StartHandlungSearch(1, 0, 0x35); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 0, 0x35); p != 0; p = he_fn_Handlung()) {
 		if (*(int*) (e + 4) == ((HE_ACTION_RECORD*) p)->f_bc) {
-			he_NotifyAction0x35Blocked(
+			msg_PamphletSchutzkreutz(
 				e,
 				((char*) &(
 					(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -1734,7 +1734,7 @@ found:
 	if (e[2] == 6) {
 		io_sprintf(text, 0x1099, ((ENTITY_SLOT*) r)->entity_index.u16, *p + 0x16b7);
 		io_sprintf(msg, 0xfe8, text);
-		d2_ShowUseObjDialog(msg);
+		obj_ShowObjFeedback(msg);
 	}
 done:
 	*(int*) (request + 0x10) = 1;
@@ -1779,7 +1779,7 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 		if (e == 0) {
 			return 0;
 		}
-		gm_ResolveEntityById((void**) (&q), 0, 0, arg[2]);
+		gm_FindById((void**) (&q), 0, 0, arg[2]);
 		if (q == 0) {
 			return 0;
 		}
@@ -1807,7 +1807,7 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 	if (obj[2] == 6) {
 		io_sprintf(text2, 0x109b, ((ENTITY_SLOT*) e)->entity_index.u16, q->w27, q);
 		io_sprintf(text, 0xfe8, text2);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 	arg[4] = 1;
 	return 1;
@@ -1846,7 +1846,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 		}
 	}
 	else {
-		gm_ResolveEntityById((void**) &recordAddr, 0, 0, *(int*) (action + 4));
+		gm_FindById((void**) &recordAddr, 0, 0, *(int*) (action + 4));
 		if (recordAddr == 0) {
 			return 0;
 		}
@@ -1877,7 +1877,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 	if (actor[2] == 6) {
 		io_sprintf(detail, 0x109d, ((BUILDING_RECORD*) recordAddr)->slot_index.u16, recordAddr);
 		io_sprintf(text, 0xfe8, detail);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 	*(int*) (action + 0x10) = one;
 	return one;
@@ -1966,7 +1966,7 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 			picks[2]->entity_index
 		);
 		io_sprintf(text, 0xfe8, text2);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 	return 1;
 }
@@ -2020,7 +2020,7 @@ int gm_ObjSetEntityFlag0x200000(char* actor, char* action)
 	if (actor[2] == 6) {
 		io_sprintf(bufA, 0x10a7, ((ENTITY_SLOT*) p)->entity_index.u16);
 		io_sprintf(bufB, 0xfe8, bufA);
-		d2_ShowUseObjDialog(bufB);
+		obj_ShowObjFeedback(bufB);
 	}
 	return 1;
 }
@@ -2051,14 +2051,14 @@ int gm_ObjApplyAction0x5b(char* e, char* action)
 	if (r == 0) {
 		return 0;
 	}
-	if (gm_HasActiveSpecialObject(r, 0x2c4) == 0 || (float) gm_RandomFloat01() > 0.75f) {
+	if (ob_PotionActive(r, 0x2c4) == 0 || (float) gm_RandomFloat01() > 0.75f) {
 		cm_SendBlockCharacter(((ENTITY_SLOT*) r)->entity_id.s32, 1, 0);
 	}
 	*(int*) (action + 0x10) = 1;
 	if (e[2] == 6) {
 		io_sprintf(text, 0x10a9, ((ENTITY_SLOT*) r)->entity_index.u16);
 		io_sprintf(msg, 0xfe8, text);
-		d2_ShowUseObjDialog(msg);
+		obj_ShowObjFeedback(msg);
 	}
 	return 1;
 }
@@ -2106,10 +2106,10 @@ int gm_ObjBefriendSameGender(char* ent, int* arg)
 		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5ec, 0);
 	}
 	if (ent[2] == 6) {
-		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
+		rec = ob_GetPotionAndIdx(**(unsigned short**) arg, &tmp);
 		arg[4] = ok;
 		io_sprintf(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, ((ENTITY_SLOT*) obj)->entity_index.u16);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 end:
 	return ok;
@@ -2158,10 +2158,10 @@ int gm_UseSkillModifier82Stats3And5(char* e, char* request)
 				io_sprintf(msg, 0xffb);
 				he_PostEntityMessage(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 			}
-			p = gm_LookupSpecialObjectRecord(**(unsigned short**) request, &out);
+			p = ob_GetPotionAndIdx(**(unsigned short**) request, &out);
 			*(int*) (request + 0x10) = 1;
 			io_sprintf(msg, 0xfe8, *(unsigned short*) (p + 0x18) + 1, ((ENTITY_SLOT*) r)->entity_index.u16);
-			d2_ShowUseObjDialog(msg);
+			obj_ShowObjFeedback(msg);
 			return 1;
 		}
 	}
@@ -2219,7 +2219,7 @@ int gm_ObjTriggerRandomCrime(char* ent, int* arg)
 		}
 		ok = 1;
 	}
-	twice = gm_HasActiveSpecialObject(ent, 0x2c5) != 0;
+	twice = ob_PotionActive(ent, 0x2c5) != 0;
 	n = 0;
 	for (i = 0; i < 29; i++) {
 		if (((GM_LAW_ENTRY*) gm_LawEntries)[i].category == 2 && ((GM_LAW_ENTRY*) gm_LawEntries)[i].comparison &&
@@ -2255,10 +2255,10 @@ int gm_ObjTriggerRandomCrime(char* ent, int* arg)
 		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fb, 0);
 	}
 	if (ent[2] == 6) {
-		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
+		rec = ob_GetPotionAndIdx(**(unsigned short**) arg, &tmp);
 		arg[4] = 1;
 		io_sprintf(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, ((ENTITY_SLOT*) obj)->entity_index.u16);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 end:
 	return ok;
@@ -2304,7 +2304,7 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 		}
 		ok = 1;
 	}
-	twice = gm_HasActiveSpecialObject(ent, 0x2c5) != 0;
+	twice = ob_PotionActive(ent, 0x2c5) != 0;
 	n = 0;
 	for (i = 0; i < 29; i++) {
 		if (((GM_LAW_ENTRY*) gm_LawEntries)[i].category == 2 && ((GM_LAW_ENTRY*) gm_LawEntries)[i].comparison &&
@@ -2356,10 +2356,10 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fb, 0);
 	}
 	if (ent[2] == 6) {
-		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
+		rec = ob_GetPotionAndIdx(**(unsigned short**) arg, &tmp);
 		arg[4] = 1;
 		io_sprintf(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, ((ENTITY_SLOT*) obj)->entity_index.u16);
-		d2_ShowUseObjDialog(text);
+		obj_ShowObjFeedback(text);
 	}
 end:
 	return ok;
@@ -2478,10 +2478,10 @@ int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 	msg[0x36] = 1;
 	cm_SendCopyEntityData(msg);
 	if (e[2] == 6) {
-		p = gm_LookupSpecialObjectRecord(**(unsigned short**) request, &out);
+		p = ob_GetPotionAndIdx(**(unsigned short**) request, &out);
 		io_sprintf(buf, *(unsigned short*) (p + 0x18) + 1, ((ENTITY_SLOT*) r)->entity_index.u16);
 		io_sprintf(line, 0xfe8, buf);
-		d2_ShowUseObjDialog(line);
+		obj_ShowObjFeedback(line);
 	}
 	*(int*) (request + 0x10) = 1;
 	return 1;
@@ -2547,10 +2547,10 @@ int gm_ObjSetEntityFlag0x400000(char* e, char* action)
 	}
 	cm_RequestChangeBits(((ENTITY_SLOT*) r)->entity_id.s32, 0x1cc, 4, 0x400000, 0);
 	if (e[2] == 6) {
-		p = gm_LookupSpecialObjectRecord(**(unsigned short**) action, &out);
+		p = ob_GetPotionAndIdx(**(unsigned short**) action, &out);
 		io_sprintf(buf, *(unsigned short*) (p + 0x18) + 1, ((ENTITY_SLOT*) r)->entity_index.u16);
 		io_sprintf(line, 0xfe8, buf);
-		d2_ShowUseObjDialog(line);
+		obj_ShowObjFeedback(line);
 	}
 	*(int*) (action + 0x10) = 1;
 	return 1;

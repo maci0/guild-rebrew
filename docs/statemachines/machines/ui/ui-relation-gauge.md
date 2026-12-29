@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `create` | d2_CreateGauge(x, y, gauge) | A screen that lists staff or persons reserves a place for one of them. |
 | `update` | d2_UpdateGauge(person, gauge, full) | The screen assigns a person to the place. |
-| `clear` | d2_ClearGauge(gauge) | The screen removes the person from the place, for example when a building has no foreign owner any more (d2_RunPersonalbuchDialog) or a row of d2_ShowPersonalbuch is emptied. |
+| `clear` | d2_ClearGauge(gauge) | The screen removes the person from the place, for example when a building has no foreign owner any more (d2_RunPersonalbuchDialog) or a row of ob_Personalbuch is emptied. |
 
 ## Variables
 

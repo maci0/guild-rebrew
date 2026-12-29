@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `load` | hst_LoadHistoryText() | The game loop prepares the chronicle of the active town for a game. |
 | `enable` | hst_SetHistoryScrollModeFlag(1) | WinMain switches the chronicle on in its start-up path. |
-| `disable` | hst_SetHistoryScrollModeFlag(0) | main_RunGameLoop switches the chronicle off when mask 4 of the client mode byte (0x7747b0) is set. |
+| `disable` | hst_SetHistoryScrollModeFlag(0) | main_PlayGame switches the chronicle off when mask 4 of the client mode byte (0x7747b0) is set. |
 | `read` | hst_ReadNextChronicleEntry / hst_ReadDueText | A scroll window asks for the next due entry. |
 
 ## Variables
@@ -101,7 +101,7 @@ stateDiagram-v2
 | `hst_ReadDueText` | C source | EXACT | GOLDTL `0x004b33c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `hst_ParseTextPasses` | C source | EXACT | GOLDTL `0x004b2dd0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `WinMain` | native disassembly | EXACT | GOLDTL `0x00544c50` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
-| `main_RunGameLoop` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_PlayGame` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 

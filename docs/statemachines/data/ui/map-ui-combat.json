@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_ShowCombatEndCutscene",
+      "function": "cmb_Finished",
       "module": "GOLDTL",
       "va": "0x004d6170",
       "basis": "native"

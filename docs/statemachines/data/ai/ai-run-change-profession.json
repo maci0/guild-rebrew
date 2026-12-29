@@ -8,7 +8,7 @@
   "summary": "Executes method 0x34: the character builds a business of a new trade and switches to it. On success its level is set from the order, it gains 8 action points and bit 0x1000000 of f_1c8 is set.",
   "sources": [
     {
-      "function": "ai_RunChangeProfession",
+      "function": "am_ExecChangeProfession",
       "module": "GOLDTL",
       "va": "0x0049f230",
       "basis": "source"
@@ -33,7 +33,7 @@
   "events": [
     {
       "id": "run",
-      "label": "ai_RunChangeProfession()",
+      "label": "am_ExecChangeProfession()",
       "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
@@ -72,7 +72,7 @@
       ],
       "returns": "0x34",
       "doc": "The character starts over in a new trade.",
-      "src": "ai_RunChangeProfession:3"
+      "src": "am_ExecChangeProfession:3"
     },
     {
       "from": "*",
@@ -83,7 +83,7 @@
       ],
       "returns": "0",
       "doc": "No building could be placed.",
-      "src": "ai_RunChangeProfession:9",
+      "src": "am_ExecChangeProfession:9",
       "calls": [
         "amt_ExecGebaeudeBauen"
       ]

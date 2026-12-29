@@ -104,6 +104,7 @@
       "function": "DrawPolys_D3D",
       "module": "GOLD",
       "va": "0x0043a7d0",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

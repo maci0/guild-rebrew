@@ -55,7 +55,7 @@ stateDiagram-v2
 | d2_RunSchleichendeLaehmungDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunBeweiseFaelschenDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunDomizilKabinettDialog |  | normal | The busy dialog is open. The menu resumes when it returns. | [Domizil cabinet busy dialog](ui-d2-domizil-kabinett-dialog.md) |
-| Loop ended |  | final | The player has left the Kabinett (cabinet) of the Domizil (residence). main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player has left the Kabinett (cabinet) of the Domizil (residence). MASTER returned 0. |  |
 
 ## Transitions
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `click-any` | Click any room object | The player clicks any clickable object while the cabinet is busy. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Variables
 

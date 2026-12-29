@@ -9,37 +9,37 @@
   "stateVar": "entity +0x1e8",
   "sources": [
     {
-      "function": "ai_RunPamphlete",
+      "function": "am_ExecPamphlet",
       "module": "GOLDTL",
       "va": "0x0049ccb0",
       "basis": "source"
     },
     {
-      "function": "ai_RunAnschwaerzen",
+      "function": "am_ExecAnschwaerzen",
       "module": "GOLDTL",
       "va": "0x0049ce90",
       "basis": "source"
     },
     {
-      "function": "ai_RunBestechung",
+      "function": "am_ExecBestechung",
       "module": "GOLDTL",
       "va": "0x00496ca0",
       "basis": "source"
     },
     {
-      "function": "ai_StartPamphlete",
+      "function": "am_PssblPamphlet",
       "module": "GOLDTL",
       "va": "0x0049cb20",
       "basis": "source"
     },
     {
-      "function": "ai_StartAnschwaerzen",
+      "function": "am_PssblAnschwaerzen",
       "module": "GOLDTL",
       "va": "0x0049cd00",
       "basis": "source"
     },
     {
-      "function": "ai_StartBestechung",
+      "function": "am_PssblBestechung",
       "module": "GOLDTL",
       "va": "0x00496810",
       "basis": "source"
@@ -69,7 +69,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "gm_RandomMod(4) drawn by ai_StartPamphlete.",
+      "doc": "gm_RandomMod(4) drawn by am_PssblPamphlet.",
       "min": 0,
       "max": 3
     },
@@ -78,7 +78,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Entity +0x170 (current building pointer) is 0, so the character is in no building, and kind byte +2 is not 3. ai_StartBestechung then goes straight to ai_SelectBestMethod(9) and never tests the bribe bit."
+      "doc": "Entity +0x170 (current building pointer) is 0, so the character is in no building, and kind byte +2 is not 3. am_PssblBestechung then goes straight to ai_SelectBestMethod(9) and never tests the bribe bit."
     },
     {
       "name": "allowed",
@@ -91,32 +91,32 @@
   "events": [
     {
       "id": "pamphlet-done",
-      "label": "ai_RunPamphlete succeeded",
+      "label": "am_ExecPamphlet succeeded",
       "doc": "Pamphlets were printed."
     },
     {
       "id": "denounce-done",
-      "label": "ai_RunAnschwaerzen succeeded",
+      "label": "am_ExecAnschwaerzen succeeded",
       "doc": "A denunciation was made."
     },
     {
       "id": "bribe-done",
-      "label": "ai_RunBestechung ran",
+      "label": "am_ExecBestechung ran",
       "doc": "A bribe was paid."
     },
     {
       "id": "plan-pamphlet",
-      "label": "ai_StartPamphlete()",
+      "label": "am_PssblPamphlet()",
       "doc": "The selector asks whether pamphlets can be planned."
     },
     {
       "id": "plan-denounce",
-      "label": "ai_StartAnschwaerzen()",
+      "label": "am_PssblAnschwaerzen()",
       "doc": "The selector asks whether a denunciation can be planned."
     },
     {
       "id": "plan-bribe",
-      "label": "ai_StartBestechung()",
+      "label": "am_PssblBestechung()",
       "doc": "The selector asks whether a bribe can be planned."
     }
   ],
@@ -145,7 +145,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a pamphleteer.",
-      "src": "ai_RunPamphlete:4"
+      "src": "am_ExecPamphlet:4"
     },
     {
       "from": "*",
@@ -158,7 +158,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a denouncer.",
-      "src": "ai_RunAnschwaerzen:4"
+      "src": "am_ExecAnschwaerzen:4"
     },
     {
       "from": "*",
@@ -171,7 +171,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a briber.",
-      "src": "ai_RunBestechung:34"
+      "src": "am_ExecBestechung:34"
     },
     {
       "from": "*",
@@ -184,7 +184,7 @@
         "gm_RandomMod"
       ],
       "doc": "A recent pamphleteer goes on only when the roll is 0 (1 in 4).",
-      "src": "ai_StartPamphlete:13"
+      "src": "am_PssblPamphlet:13"
     },
     {
       "from": "*",
@@ -197,7 +197,7 @@
         "gm_RandomMod"
       ],
       "doc": "A denouncer tries again only when the roll is 0 (1 in 8).",
-      "src": "ai_StartAnschwaerzen:8"
+      "src": "am_PssblAnschwaerzen:8"
     },
     {
       "from": "*",
@@ -210,11 +210,11 @@
         "gm_RandomMod"
       ],
       "doc": "A briber inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and goes to ai_SelectBestMethod(9).",
-      "src": "ai_StartBestechung:31"
+      "src": "am_PssblBestechung:31"
     }
   ],
   "notes": [
-    "No code that clears these bits was found. The round change (gm_RunRoundUpdate) resets the words at +0x1c8 and +0x1cc but not +0x1e8, and no cm_RequestChangeBits call clears bits there, so the bits appear to last for the rest of the character's life. A write through another view of the record was not ruled out.",
+    "No code that clears these bits was found. The round change (main_RundenEnde) resets the words at +0x1c8 and +0x1cc but not +0x1e8, and no cm_RequestChangeBits call clears bits there, so the bits appear to last for the rest of the character's life. A write through another view of the record was not ruled out.",
     "ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower:40)."
   ]
 }

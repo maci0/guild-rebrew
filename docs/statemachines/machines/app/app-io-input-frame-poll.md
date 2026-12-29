@@ -57,17 +57,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between polls | frame-start |  | Take queued mouse snapshot | A new frame begins and fixes the mouse state it will work with. |  | `main_PumpWindowMessages` `ctr_Update` | `main_RunFrameLoop:21` |
+| 0 | Between polls | frame-start |  | Take queued mouse snapshot | A new frame begins and fixes the mouse state it will work with. |  | `main_PumpWindowMessages` `ctr_Update` | `MASTER:21` |
 | 1 | Take queued mouse snapshot | step |  | Drain keyboard buffer | The keys pressed since the last frame are read next. ctr_Update always ends by polling the keyboard, whether or not a mouse snapshot was found. |  | `ctr_GetKeys` | `ctr_Update:40` |
-| 2 | Drain keyboard buffer | step |  | Frame runs | Input for this frame is complete. |  |  | `main_RunFrameLoop:22` |
-| 3 | Frame runs | step |  | Drain mouse buffer | After drawing, the mouse device is read so the next frame has fresh data. |  | `ctr_GetMouse` | `main_RunFrameLoop:377` |
+| 2 | Drain keyboard buffer | step |  | Frame runs | Input for this frame is complete. |  |  | `MASTER:22` |
+| 3 | Frame runs | step |  | Drain mouse buffer | After drawing, the mouse device is read so the next frame has fresh data. |  | `ctr_GetMouse` | `MASTER:377` |
 | 4 | Drain mouse buffer | step | `!mouse_device` | Between polls | Without a DirectInput mouse the poll only clears the movement deltas and returns: no clamping, no Windows cursor and no click update. | `frames++` |  | `ctr_GetMouse:11` |
 | 5 | Drain mouse buffer | step | `more_events` | Drain mouse buffer | Another buffered event is applied. Button and wheel events run the click detectors at once, so each event can produce its own snapshot. |  | `ctr_SwapButtons` `ctr_MouseButtonEvent` | `ctr_GetMouse:24` |
 | 6 | Drain mouse buffer | step |  | Clamp and follow the Windows cursor | All mouse events since the last frame have been applied; the device buffer is empty. |  |  | `ctr_GetMouse:110` |
 | 7 | Clamp and follow the Windows cursor | step | `acquire_flags4 && !os_cursor` | Update click detectors | Relative mode: the Windows cursor's movement is added to the game cursor and the Windows cursor is put back where the game cursor was. |  | `GetCursorPos` `ScreenToClient` `ClientToScreen` `SetCursorPos` `ctr_MouseButtonEvent` | `ctr_GetMouse:126` |
 | 8 | Clamp and follow the Windows cursor | step | `acquire_flags4` | Update click detectors | Absolute mode: the game cursor takes the clamped Windows cursor position. |  | `GetCursorPos` `ScreenToClient` `ctr_MouseButtonEvent` | `ctr_GetMouse:140` |
 | 9 | Clamp and follow the Windows cursor | step |  | Update click detectors | The Windows cursor is not followed: the cursor keeps the clamped DirectInput position. |  | `ctr_MouseButtonEvent` | `ctr_GetMouse:144` |
-| 10 | Update click detectors | step |  | Between polls | The poll is finished. main_RunFrameLoop then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used. | `frames++` |  | `main_RunFrameLoop:378` |
+| 10 | Update click detectors | step |  | Between polls | The poll is finished. MASTER then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used. | `frames++` |  | `MASTER:378` |
 | 11 | Between polls | reset |  | Between polls | A caller wants input to start clean: mouse and keyboard are polled once and the published cursor is overwritten with the polled one, skipping the queue. |  | `ctr_GetMouse` `ctr_GetKeys` | `io_ResetInputToCursor:1` |
 | 12 | Between polls | immediate-poll |  | Between polls | Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events, writes cursor position and the left button held flag straight into the published state, sets CursorOsBypass and moves the Windows cursor there. The reconstructed sources contain no caller. |  | `Complain` `ClientToScreen` `SetCursorPos` | `io_PollDirectInputMouse:11` |
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame-start` | main_RunFrameLoop begins | A new frame begins and the frame loop starts reading the input devices. |
+| `frame-start` | MASTER begins | A new frame begins and the frame loop starts reading the input devices. |
 | `step` | Next step | The current polling step is complete and the next one runs. |
 | `reset` | io_ResetInputToCursor() | A caller wants input to start clean and calls io_ResetInputToCursor. |
 | `immediate-poll` | io_PollDirectInputMouse() | The alternative poll io_PollDirectInputMouse runs, which reads the momentary mouse state instead of buffered events. |
@@ -101,7 +101,7 @@ stateDiagram-v2
 | `io_ResetInputToCursor` | C source | EXACT | GOLDTL `0x00412610` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 | `ctr_SetMouse` | C source | EXACT | GOLDTL `0x004125c0` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 | `io_PollDirectInputMouse` | C source | EXACT | GOLDTL `0x004123a0` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
-| `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `MASTER` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_StartEntfuehren",
+      "function": "he_AllocEntfuehren",
       "module": "GOLDTL",
       "va": "0x00568df0",
       "status": "RELOC",
@@ -43,14 +43,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs."
     }
   ],
   "events": [
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70)."
+      "doc": "he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70)."
     }
   ],
   "initial": "created",
@@ -58,7 +58,7 @@
     {
       "id": "created",
       "label": "Record filled, action_state 0",
-      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1."
     },
     {
       "id": "cancelled",
@@ -85,13 +85,13 @@
         "requested_state = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
-      "src": "he_StartEntfuehren:14",
+      "src": "he_AllocEntfuehren:14",
       "doc": "The victim or the hideout is already part of another kidnapping, or the hideout already holds someone."
     },
     {
@@ -103,13 +103,13 @@
         "requested_state = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
-      "src": "he_StartEntfuehren:18",
+      "src": "he_AllocEntfuehren:18",
       "doc": "The victim is already blocked (held captive or jailed; entity byte +0x1b1 counts the blocked hours) and cannot be kidnapped."
     },
     {
@@ -120,18 +120,18 @@
         "requested_state = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
-      "src": "he_StartEntfuehren:21",
+      "src": "he_AllocEntfuehren:21",
       "doc": "Victim and hideout are free, so the kidnapping may proceed."
     }
   ],
   "notes": [
     "Create handler registered for action kind 0x3c; the per-step handler is he_RunEntfuehren, which owns the states after this decision.",
-    "The due time is now + 1 second on every path (he_StartEntfuehren:21,22). Building field +0x65 is the hideout's captive slot: gm_AllocGebaeude:229 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren:180 writes the victim's entity id there when the kidnapping succeeds, and he_RunLoesegeld:62,155 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: cm_ExBlockCharacter:15 adds the requested delta (kidnapping 5 at he_RunEntfuehren:182, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment:72-90), gm_ApplyHourlyEntityUpdates:20 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed."
+    "The due time is now + 1 second on every path (he_AllocEntfuehren:21,22). Building field +0x65 is the hideout's captive slot: gm_AllocGebaeude:229 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren:180 writes the victim's entity id there when the kidnapping succeeds, and he_RunLoesegeld:62,155 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: cm_ExBlockCharacter:15 adds the requested delta (kidnapping 5 at he_RunEntfuehren:182, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment:72-90), main_CheckPlayer:20 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed."
   ]
 }

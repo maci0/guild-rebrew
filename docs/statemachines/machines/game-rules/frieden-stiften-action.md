@@ -51,7 +51,7 @@ stateDiagram-v2
 | NPC or player |  | choice | AI persons act at once from the request data. The human player is asked through the interface. |  |
 | Pick first person |  | normal | The player chooses the first of the two persons to reconcile. |  |
 | Pick second person |  | normal | The player chooses the second person. |  |
-| Modal dialog open |  | normal | The player sees the confirmation form. main_RunFrameLoop runs until d2_DialogCloseRequested is set. |  |
+| Modal dialog open |  | normal | The player sees the confirmation form. MASTER runs until d2_DialogCloseRequested is set. |  |
 | Dialog closing |  | choice | The player closed the form. The result is passed on. |  |
 | Returned |  | final | The action function has returned to the privilege handler. |  |
 

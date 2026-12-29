@@ -5,7 +5,7 @@
   "parent": "ai-overview",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "One production planning pass of an AI Meister (workshop master), run from ai_CalcMeister. The pass rebuilds the goods plan table, chooses a product, plans its ingredients, removes marks that cannot run, counts workers and tasks, dispatches worker actions and ends with the trade pass. Graveyards use ai_PlanMasterProduction, raw material buildings use ai_RunResourceMaster; the other workshops run one of three functions with their own machines.",
+  "summary": "One production planning pass of an AI Meister (workshop master), run from ai_CalcMeister. The pass rebuilds the goods plan table, chooses a product, plans its ingredients, removes marks that cannot run, counts workers and tasks, dispatches worker actions and ends with the trade pass. Graveyards use ai_PlanMasterProduction, raw material buildings use ai_CalcMeisterMine; the other workshops run one of three functions with their own machines.",
   "stateVar": "ai_ProductionGoodsPlans[i].flags",
   "sources": [
     {
@@ -23,7 +23,7 @@
       "basis": "native"
     },
     {
-      "function": "ai_RunResourceMaster",
+      "function": "ai_CalcMeisterMine",
       "module": "GOLDTL",
       "va": "0x0047f6b0",
       "status": "RELOC",
@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The clock is past 06:30, gm_CanEvaluateMaster accepts the Meister and bit 0 of his flag word +0x1b4 is set: the player allowed him to run the business (see character-script-flag)."
+      "doc": "The clock is past 06:30, ai_IsMeister accepts the Meister and bit 0 of his flag word +0x1b4 is set: the player allowed him to run the business (see character-script-flag)."
     },
     {
       "name": "building_kind",
@@ -197,7 +197,7 @@
       "id": "pick-resource",
       "label": "Resource Meister chooses product",
       "machine": "ai-run-resource-master",
-      "doc": "The master of a raw material building (type category 2) decides what his workers mine, harvest or make next. ai_RunResourceMaster marks the plan rows with flag 8 or 0x10."
+      "doc": "The master of a raw material building (type category 2) decides what his workers mine, harvest or make next. ai_CalcMeisterMine marks the plan rows with flag 8 or 0x10."
     },
     {
       "id": "ingredients",
@@ -239,13 +239,13 @@
       "id": "workshop",
       "label": "Ordinary workshop pass",
       "machine": "ai-meister-building-update",
-      "doc": "An ordinary workshop gets its orders for goods, workers and carts. ai_UpdateMeisterBuilding runs the whole pass: product choice, ingredients, jobs and trade."
+      "doc": "An ordinary workshop gets its orders for goods, workers and carts. ai_CalcMeisterHandwerk runs the whole pass: product choice, ingredients, jobs and trade."
     },
     {
       "id": "workshop-special",
       "label": "Pass for categories 0xe, 8, 0x20",
       "machine": "ai-meister-start-production",
-      "doc": "A workshop that needs special goods, which its own workers must fetch, gets its orders. ai_StartMeisterProduction runs the whole pass for categories 0xe, 8 and 0x20."
+      "doc": "A workshop that needs special goods, which its own workers must fetch, gets its orders. ai_CalcMeisterKraut runs the whole pass for categories 0xe, 8 and 0x20."
     },
     {
       "id": "workshop-1f",
@@ -273,7 +273,7 @@
         "trade_ran = 0"
       ],
       "src": "ai_CalcMeister:7",
-      "doc": "The master starts to plan his building's work. ai_CalcMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set."
+      "doc": "The master starts to plan his building's work. ai_CalcMeister accepts him because it is past 06:30, ai_IsMeister agrees and bit 0 (value 1) of his flag word +0x1b4 is set."
     },
     {
       "from": "idle",
@@ -297,10 +297,10 @@
       "to": "stores",
       "guard": "building_kind == 1",
       "calls": [
-        "ai_RunResourceMaster"
+        "ai_CalcMeisterMine"
       ],
       "src": "ai_CalcMeister:59",
-      "doc": "A raw material building (type category 2) is planned by ai_RunResourceMaster."
+      "doc": "A raw material building (type category 2) is planned by ai_CalcMeisterMine."
     },
     {
       "from": "route",
@@ -319,7 +319,7 @@
       "to": "workshop-special",
       "guard": "building_kind == 5",
       "calls": [
-        "ai_StartMeisterProduction"
+        "ai_CalcMeisterKraut"
       ],
       "src": "ai_CalcMeister:46",
       "doc": "The building is a workshop (type category 1 or 4) of category 0xe, 8 or 0x20."
@@ -339,7 +339,7 @@
       "to": "workshop",
       "guard": "building_kind == 4",
       "calls": [
-        "ai_UpdateMeisterBuilding"
+        "ai_CalcMeisterHandwerk"
       ],
       "src": "ai_CalcMeister:55",
       "doc": "Any other workshop of type category 1 or 4."
@@ -349,7 +349,7 @@
       "to": "idle",
       "calls": [
         "ai_CalcMeisterBank",
-        "ai_CalcMeisterLager"
+        "ai_CalcMeisterFern"
       ],
       "src": "ai_CalcMeister:72",
       "doc": "Banks (category 5) and warehouses (9) have their own master routines and do not produce; other buildings have none."
@@ -602,10 +602,10 @@
     "Actions dispatched: graveyard pass 4 and 0x8c. Resource pass 8, 3, 4 and 0x28. Kinds 0x14 and 0x15 are not dispatched by the five functions covered here. ai_CollectBuildingGoodsPlan only counts running actions of kinds 0x14, 0x15 and 0x8c.",
     "Action context passed to ai_DispatchMeisterAction, nine ints: [0] action kind, [1] Meister entity, [2] goods plan row, [3] craft store record, [4] 0 in the graveyard pass and the third store record in the resource pass, [5] task count clamped to the worker count, [6] free worker count, [7] and [8] counters started at 0 for the dispatcher.",
     "ai_DispatchMeisterAction is documented as machine ai-meister-action-dispatch. The dispatch state links to it.",
-    "The control flow of ai_PlanMasterProduction, ai_RunResourceMaster and ai_PlanGoodIngredients was read from GOLDTL native code and agrees with the C source.",
+    "The control flow of ai_PlanMasterProduction, ai_CalcMeisterMine and ai_PlanGoodIngredients was read from GOLDTL native code and agrees with the C source.",
     "The trade state links to ai-meister-trade. ai_CancelBlockedActions is listed in calls only.",
     "The resource pass can leave without trading when a category 0xb building has no scene record (0x00480024). The top machine does not model that exit, ai-run-resource-master does.",
-    "ai_CollectBuildingGoodsPlan is also called by ai_StartMeisterProduction, ai_RunWorkshopMaster and ai_UpdateMeisterBuilding (C call sites, not covered here).",
+    "ai_CollectBuildingGoodsPlan is also called by ai_CalcMeisterKraut, ai_RunWorkshopMaster and ai_CalcMeisterHandwerk (C call sites, not covered here).",
     "The call from ai_CalcMeisterWache was confirmed natively at 0x00480370. The calls from ai_CalcMeisterDiebe (0x0048144b) and ai_CalcMeisterRaeuber (0x00482407) are documented in ai-collect-goods-resources."
   ]
 }

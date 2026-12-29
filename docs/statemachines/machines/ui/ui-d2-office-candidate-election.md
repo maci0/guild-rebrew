@@ -66,7 +66,7 @@ stateDiagram-v2
 | `enter` | cut_ShowSessionDialog(key, out, ids, flag) | A council session reaches a vote in which the local player may choose a candidate. |
 | `pick` | Candidate button clicked | The player clicks one of the candidate buttons before the time is up. |
 | `timeout` | d2_UpdateProgressBar returns 0 | The countdown gauge ran out. The choice computed for the computer player stands. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
+| `frame` | MASTER returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
 
 ## Variables
 

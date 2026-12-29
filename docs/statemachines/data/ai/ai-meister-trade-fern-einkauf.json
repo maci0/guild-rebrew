@@ -57,7 +57,7 @@
       "init": 0,
       "min": 0,
       "max": 64,
-      "doc": "Result of he_CountActiveTradeActions."
+      "doc": "Result of ai_eval_CurrentTransporterCount."
     },
     {
       "name": "max_trades",
@@ -120,7 +120,7 @@
     {
       "id": "call",
       "label": "ai_MeisterTradeFernEinkauf(meister, warehouse)",
-      "doc": "Called from ai_CalcMeisterLager."
+      "doc": "Called from ai_CalcMeisterFern."
     },
     {
       "id": "cart",
@@ -268,7 +268,7 @@
         "msg_skip = active_trades > max_trades"
       ],
       "calls": [
-        "he_CountActiveTradeActions",
+        "ai_eval_CurrentTransporterCount",
         "ai_GetMaxActiveTradeActions",
         "gm_CalcEntityInventoryStats",
         "gm_ff_Objekt"

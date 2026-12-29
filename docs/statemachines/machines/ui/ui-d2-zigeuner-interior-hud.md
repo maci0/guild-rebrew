@@ -21,12 +21,12 @@ stateDiagram-v2
     direction LR
     state "Frame loop∶ hotspots registered" as s0
     state "In d2_RunRohstoffsuchenDialog" as s1
-    state "In d2_OpenTransportPanel" as s2
-    state "In d2_RunProduktionDialog" as s3
-    state "In d2_ShowLagerOptions" as s4
+    state "In ob_TransportNormal" as s2
+    state "In lc_HandleProduktion" as s3
+    state "In ob_Lager" as s4
     state "In d2_OpenMeisterbriefDialog" as s5
     state "In d2_OpenBlutracheDialog" as s6
-    state "In d2_ShowPersonalbuch" as s7
+    state "In ob_Personalbuch" as s7
     state "HUD loop ended" as s8
     [*] --> s0
     s0 --> s1: click-zutaten [(uiFlags & 0x200) != 0]
@@ -53,12 +53,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
 | In d2_RunRohstoffsuchenDialog |  | normal | The player is inside the screen opened by d2_RunRohstoffsuchenDialog. The room HUD is suspended until that screen ends. |  |
-| In d2_OpenTransportPanel |  | normal | The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends. |  |
-| In d2_RunProduktionDialog |  | normal | The player is inside the screen opened by d2_RunProduktionDialog. The room HUD is suspended until that screen ends. |  |
-| In d2_ShowLagerOptions |  | normal | The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends. |  |
+| In ob_TransportNormal |  | normal | The player is inside the screen opened by ob_TransportNormal. The room HUD is suspended until that screen ends. |  |
+| In lc_HandleProduktion |  | normal | The player is inside the screen opened by lc_HandleProduktion. The room HUD is suspended until that screen ends. |  |
+| In ob_Lager |  | normal | The player is inside the screen opened by ob_Lager. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenMeisterbriefDialog |  | normal | The player is inside the screen opened by d2_OpenMeisterbriefDialog. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenBlutracheDialog |  | normal | The player is inside the screen opened by d2_OpenBlutracheDialog. The room HUD is suspended until that screen ends. |  |
-| In d2_ShowPersonalbuch |  | normal | The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends. |  |
+| In ob_Personalbuch |  | normal | The player is inside the screen opened by ob_Personalbuch. The room HUD is suspended until that screen ends. |  |
 | HUD loop ended |  | final | The player has left this room view; the hotspots no longer exist. |  |
 
 ## Transitions
@@ -67,25 +67,25 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Frame loop: hotspots registered | click-zutaten | `(uiFlags & 0x200) != 0` | In d2_RunRohstoffsuchenDialog | The player clicked contact_ZUTATEN_SUCHEN_ZIGEUNER (search ingredients) while it is offered, so the game opens d2_RunRohstoffsuchenDialog on top of the room view. | `opened = 1` | `d2_RunRohstoffsuchenDialog` | `d2_RunZigeunerInteriorHud:41` |
 | 1 | In d2_RunRohstoffsuchenDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:41` |
-| 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x200) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 2` | `d2_OpenTransportPanel` | `d2_RunZigeunerInteriorHud:44` |
-| 3 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:44` |
-| 4 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_ZIGEUNER while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 3` | `d2_RunProduktionDialog` | `d2_RunZigeunerInteriorHud:47` |
-| 5 | In d2_RunProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:47` |
-| 6 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x200) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 4` | `d2_ShowLagerOptions` | `d2_RunZigeunerInteriorHud:50` |
-| 7 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:50` |
+| 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x200) != 0` | In ob_TransportNormal | The player clicked contact_TRANSPORT while it is offered, so the game opens ob_TransportNormal on top of the room view. | `opened = 2` | `ob_TransportNormal` | `d2_RunZigeunerInteriorHud:44` |
+| 3 | In ob_TransportNormal | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:44` |
+| 4 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In lc_HandleProduktion | The player clicked contact_PRODUKTION_ZIGEUNER while it is offered, so the game opens lc_HandleProduktion on top of the room view. | `opened = 3` | `lc_HandleProduktion` | `d2_RunZigeunerInteriorHud:47` |
+| 5 | In lc_HandleProduktion | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:47` |
+| 6 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x200) != 0` | In ob_Lager | The player clicked contact_LAGER (storage) while it is offered, so the game opens ob_Lager on top of the room view. | `opened = 4` | `ob_Lager` | `d2_RunZigeunerInteriorHud:50` |
+| 7 | In ob_Lager | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:50` |
 | 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x200) != 0 && (uiFlags & 0x400) != 0` | In d2_OpenMeisterbriefDialog | The player clicked contact_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunZigeunerInteriorHud:53` |
 | 9 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:53` |
 | 10 | Frame loop: hotspots registered | click-betteln | `(uiFlags & 0x200) != 0` | In d2_OpenBlutracheDialog | The player clicked contact_BETTELN (begging) while it is offered, so the game opens d2_OpenBlutracheDialog on top of the room view. | `opened = 6` | `d2_OpenBlutracheDialog` | `d2_RunZigeunerInteriorHud:56` |
 | 11 | In d2_OpenBlutracheDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:56` |
-| 12 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0` | In d2_ShowPersonalbuch | The player clicked contact_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 7` | `d2_ShowPersonalbuch` | `d2_RunZigeunerInteriorHud:60` |
-| 13 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:60` |
+| 12 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0` | In ob_Personalbuch | The player clicked contact_PERSONALBUCH (staff book) while it is offered, so the game opens ob_Personalbuch on top of the room view. | `opened = 7` | `ob_Personalbuch` | `d2_RunZigeunerInteriorHud:60` |
+| 13 | In ob_Personalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZigeunerInteriorHud:60` |
 | 14 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunZigeunerInteriorHud:19` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-zutaten` | Click contact_ZUTATEN_SUCHEN_ZIGEUNER (search ingredients) | The player clicks the room object or contact point contact_ZUTATEN_SUCHEN_ZIGEUNER (search ingredients). |
 | `click-transport` | Click contact_TRANSPORT | The player clicks the room object or contact point contact_TRANSPORT. |
 | `click-prod` | Click contact_PRODUKTION_ZIGEUNER | The player clicks the room object or contact point contact_PRODUKTION_ZIGEUNER. |

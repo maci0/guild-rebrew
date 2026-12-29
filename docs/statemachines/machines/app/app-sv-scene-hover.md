@@ -1,8 +1,8 @@
-# Scene hover target and cursor (sv_UpdateSceneHover)
+# Scene hover target and cursor (sv_HandleCursorAnis)
 
 Generated from [`data/app/app-sv-scene-hover.json`](../../data/app/app-sv-scene-hover.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (MASTER)](app-frame-loop.md)
 
 Each frame the object under the mouse in the 3D view is found and classified by its kind byte (+0x4b): 1 Objekt (item or fitting), 2 Gebaeude (building), 3 character. The result fills the hover pointers used by click handling, the tooltip text and the cursor shape (d2_CursorStateId).
 
@@ -14,7 +14,7 @@ Each frame the object under the mouse in the 3D view is found and classified by 
 
 Reviewed: a second reader compared every transition with the code.
 
-![Scene hover target and cursor (sv_UpdateSceneHover)](../../svg/app/app-sv-scene-hover.svg)
+![Scene hover target and cursor (sv_HandleCursorAnis)](../../svg/app/app-sv-scene-hover.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `!cursor_busy && (!in_view \|\| kind == 0)` | Nothing hovered | The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip. | `cursor = 0` | `d3_GetObject` `d2_ClearAnimationSlot` | `0x0052fecd` |
+| 0 | any state | frame | `!cursor_busy && (!in_view \|\| kind == 0)` | Nothing hovered | The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip. | `cursor = 0` | `d3_GetObject` `shp_CloseAnimation` | `0x0052fecd` |
 | 1 | any state | frame | `!cursor_busy && pick_on && kind == 1 && usable` | Objekt hovered | The player can enter or use the item. The tooltip adds the hint text txt_TextEntries[0x83] and the cursor changes to the use shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530193` |
 | 2 | any state | frame | `!cursor_busy && pick_on && kind == 1` | Objekt hovered | An item the player can only look at or pick as a target; the cursor takes the item shape. | `cursor = 0x16` | `gm_GetEntityUiFlags` | `0x005301bd` |
 | 3 | any state | frame | `!cursor_busy && pick_on && kind == 2 && usable` | Gebaeude hovered | The hovered building is the selected one and may be entered, so the cursor shows the enter shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530214` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | sv_UpdateSceneHover() | The frame loop updates the hover target once per frame from the current mouse position. |
+| `frame` | sv_HandleCursorAnis() | The frame loop updates the hover target once per frame from the current mouse position. |
 
 ## Variables
 
@@ -94,11 +94,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sv_UpdateSceneHover` | C source | EXACT | GOLDTL `0x0052fde0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_HandleCursorAnis` | C source | EXACT | GOLDTL `0x0052fde0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 
-- [Interior hotspot status text slots](../ui/ui-d2-status-text-hotspot-cache.md): d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_UpdateSceneHover shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.
+- [Interior hotspot status text slots](../ui/ui-d2-status-text-hotspot-cache.md): d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_HandleCursorAnis shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.
 
 ## Notes
 

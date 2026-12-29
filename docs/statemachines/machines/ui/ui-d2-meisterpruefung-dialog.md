@@ -46,13 +46,13 @@ stateDiagram-v2
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
 | Select page |  | choice | The game decides which of four texts fits the player's career progress. |  |
 | Dialog loop |  | normal | The player reads the examination text and can confirm, cancel or dismiss. Form locations\wohnsitz\meisterpruefung, frame mask 0x677c7. |  |
-| Closed |  | final | The dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The dialog is gone and the camera returns to normal play. d2_DestroyForm and sv_ZoomOut. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Select page | The player asks about the Meisterpruefung (master examination) at home. | `page = 0`<br>`sent = 0`<br>`warned = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `gm_CalcActionCompletionTime` `he_StartHandlungSearch` | `d2_RunMeisterpruefungDialog:17` |
+| 0 | Not running | enter |  | Select page | The player asks about the Meisterpruefung (master examination) at home. | `page = 0`<br>`sent = 0`<br>`warned = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `gm_CalcActionCompletionTime` `he_ff_Handlung` | `d2_RunMeisterpruefungDialog:17` |
 | 1 | Select page | automatic | `!exam_pending && grade_ok && rank <= 6` | Dialog loop | The player has enough experience for the next title and may take the examination. Text 0x15c0 is added when the rank is odd. | `page = 1` |  | `d2_RunMeisterpruefungDialog:26` |
 | 2 | Select page | automatic | `exam_pending` | Dialog loop | An examination is already scheduled. The dialog only reminds the player. | `page = 2` |  | `d2_RunMeisterpruefungDialog:39` |
 | 3 | Select page | automatic | `rank >= 7` | Dialog loop | The player already holds the highest title. The dialog says no further examination exists. | `page = 3` |  | `d2_RunMeisterpruefungDialog:52` |
@@ -63,7 +63,7 @@ stateDiagram-v2
 | 8 | Dialog loop | cancel | `grade_ok` | Dialog loop | The player declines the examination. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:97` |
 | 9 | Dialog loop | cancel |  | Dialog loop | The cancel button does nothing because the player is not ready. Only a right click closes. Ignored while the grade is below 1.0. |  |  | `d2_RunMeisterpruefungDialog:77` |
 | 10 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunMeisterpruefungDialog:101` |
-| 11 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunMeisterpruefungDialog:105` |
+| 11 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunMeisterpruefungDialog:105` |
 | 12 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunMeisterpruefungDialog:76` |
 
 ## Events
@@ -74,17 +74,17 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `confirm` | Button action 2 | MEISTER_CONFIRM_ACTION. GOLD uses action 0. |
 | `cancel` | Button action 1 | The player presses the decline button. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `exam_pending` | input | bool | 0 |  | he_StartHandlungSearch(2, 2, local slot, 0, 0x26) found a passed exam whose diploma is still on its way. |
+| `exam_pending` | input | bool | 0 |  | he_ff_Handlung(2, 2, local slot, 0, 0x26) found a passed exam whose diploma is still on its way. |
 | `grade_ok` | input | bool | 1 |  | gm_CalcActionCompletionTime(local slot) is at least 1.0. |
 | `rank` | input | int | 3 | 1..8 | gm_GetOppositeStatIndex(occupation_code) + 1. 7 and above means no further title. |
 | `points_ok` | input | bool | 1 |  | The player has at least 4 action points (slot field +0x194). |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `page` | output | int | 0 | 0 = none, 1 = offer, text 0x15bf, 2 = exam already running, text 0x15bd, 3 = top rank reached, text 0x15be, 4 = progress gauge, text 0x15bc | Page chosen on entry. |
 | `sent` | output | bool | 0 |  | Action 0x26 (HE_MEISTER_BESTANDEN, the diploma) was sent. |
 | `warned` | output | bool | 0 |  | Message box with text 0x74 was shown because action points are missing. |

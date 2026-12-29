@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["ai_BuildActionCandidates"],
+    "functions": ["amt_GenTargets4Plr"],
     "verdict": "machine",
     "machine": "ai-action-candidates"
   },
@@ -73,7 +73,7 @@
     "machine": "ai-amt-action-dispatch"
   },
   {
-    "functions": ["ai_FindEntityInFavorRange"],
+    "functions": ["amt_SelectBuilding"],
     "verdict": "part-of",
     "machine": "ai-building-filter"
   },
@@ -149,7 +149,7 @@
     "machine": "ai-wirtshaus-dice"
   },
   {
-    "functions": ["ai_RunAblassKaufen"],
+    "functions": ["am_ExecAblassKaufen"],
     "verdict": "machine",
     "machine": "ai-run-ablass-kaufen"
   },
@@ -159,42 +159,42 @@
     "machine": "ai-run-alchemistry-items"
   },
   {
-    "functions": ["ai_RunAmtsbewerbung"],
+    "functions": ["am_ExecAmtsbewerbung"],
     "verdict": "machine",
     "machine": "ai-run-amtsbewerbung"
   },
   {
-    "functions": ["ai_RunAnschwaerzen"],
+    "functions": ["am_ExecAnschwaerzen"],
     "verdict": "machine",
     "machine": "ai-run-social-methods"
   },
   {
-    "functions": ["ai_RunBaumeister"],
+    "functions": ["am_ExecBaumeister"],
     "verdict": "machine",
     "machine": "ai-run-baumeister"
   },
   {
-    "functions": ["ai_RunBeatUp"],
+    "functions": ["am_ExecVerpruegeln"],
     "verdict": "machine",
     "machine": "ai-run-beat-up"
   },
   {
-    "functions": ["ai_RunBeleidigen"],
+    "functions": ["am_ExecBeleidigen"],
     "verdict": "machine",
     "machine": "ai-run-social-methods"
   },
   {
-    "functions": ["ai_RunBerufsausbildung"],
+    "functions": ["am_ExecBerufsausbildung"],
     "verdict": "machine",
     "machine": "ai-run-berufsausbildung"
   },
   {
-    "functions": ["ai_RunBestechung"],
+    "functions": ["am_ExecBestechung"],
     "verdict": "machine",
     "machine": "ai-run-bestechung"
   },
   {
-    "functions": ["ai_RunBetriebBauen"],
+    "functions": ["am_ExecBetriebBauen"],
     "verdict": "machine",
     "machine": "ai-run-betrieb-bauen"
   },
@@ -209,12 +209,12 @@
     "machine": "ai-run-unconditional-methods"
   },
   {
-    "functions": ["ai_RunBildung"],
+    "functions": ["am_ExecBildung"],
     "verdict": "machine",
     "machine": "ai-run-unconditional-methods"
   },
   {
-    "functions": ["ai_RunBildungBeruf"],
+    "functions": ["am_ExecBildungBeruf"],
     "verdict": "machine",
     "machine": "ai-run-unconditional-methods"
   },
@@ -224,22 +224,22 @@
     "machine": "ai-run-blutrache"
   },
   {
-    "functions": ["ai_RunBuergermeisterKerker"],
+    "functions": ["am_ExecBuergermeisterKerker"],
     "verdict": "machine",
     "machine": "ai-run-buergermeister-upgrade"
   },
   {
-    "functions": ["ai_RunBuergermeisterRathaus"],
+    "functions": ["am_ExecBuergermeisterRathaus"],
     "verdict": "machine",
     "machine": "ai-run-buergermeister-upgrade"
   },
   {
-    "functions": ["ai_RunBuergerrecht"],
+    "functions": ["am_ExecBuergerrecht"],
     "verdict": "machine",
     "machine": "ai-run-buergerrecht"
   },
   {
-    "functions": ["ai_RunBuyObject"],
+    "functions": ["am_ExecObjektKaufen"],
     "verdict": "machine",
     "machine": "ai-run-buy-object"
   },
@@ -249,7 +249,7 @@
     "machine": "ai-run-cannon-tower"
   },
   {
-    "functions": ["ai_RunChangeProfession"],
+    "functions": ["am_ExecChangeProfession"],
     "verdict": "machine",
     "machine": "ai-run-change-profession"
   },
@@ -264,7 +264,7 @@
     "machine": "ai-run-domizil-sculpture"
   },
   {
-    "functions": ["ai_RunDrohen"],
+    "functions": ["am_ExecDrohen"],
     "verdict": "machine",
     "machine": "ai-run-social-methods"
   },
@@ -274,12 +274,12 @@
     "machine": "ai-run-unconditional-methods"
   },
   {
-    "functions": ["ai_RunDunkleEcke"],
+    "functions": ["am_ExecDunkleEcke"],
     "verdict": "machine",
     "machine": "ai-run-dunkle-ecke"
   },
   {
-    "functions": ["ai_RunEducationObject"],
+    "functions": ["am_ExecUseObjBildung"],
     "verdict": "machine",
     "machine": "ai-run-use-special-object"
   },
@@ -289,7 +289,7 @@
     "machine": "ai-run-unconditional-methods"
   },
   {
-    "functions": ["ai_RunErpressen"],
+    "functions": ["am_ExecErpressung"],
     "verdict": "machine",
     "machine": "ai-run-social-methods"
   },
@@ -304,38 +304,38 @@
     "machine": "ai-run-handle-grave"
   },
   {
-    "functions": ["ai_RunKreditNehmen"],
+    "functions": ["am_ExecKreditNehmen"],
     "verdict": "machine",
     "machine": "ai-run-kredit-nehmen"
   },
   {
-    "functions": ["ai_RunObjektKaufen"],
+    "functions": ["am_ExecObjektKaufenMarkt"],
     "verdict": "machine",
     "machine": "ai-run-market-purchase"
   },
   {
-    "functions": ["ai_RunPamphlete"],
+    "functions": ["am_ExecPamphlet"],
     "verdict": "machine",
     "machine": "ai-run-social-methods"
   },
   {
-    "functions": ["ai_RunRaumKaufen"],
+    "functions": ["am_ExecRaumKaufen"],
     "verdict": "machine",
     "machine": "ai-run-market-purchase"
   },
   {
-    "functions": ["ai_RunRepairBuilding"],
+    "functions": ["am_ExecGebaeudeRenovieren"],
     "verdict": "machine",
     "machine": "ai-run-unconditional-methods"
   },
   {
-    "functions": ["ai_RunResourceMaster"],
+    "functions": ["ai_CalcMeisterMine"],
     "verdict": "machine",
     "machine": "ai-run-resource-master",
     "reason": "Raw material Meister pass. Read from native code. Also source of the setup latch, plant latch and flag 0x10 micro machines."
   },
   {
-    "functions": ["ai_RunSabotieren"],
+    "functions": ["am_ExecSabotieren"],
     "verdict": "machine",
     "machine": "ai-run-sabotieren"
   },
@@ -370,7 +370,7 @@
     "machine": "ai-run-secret-room"
   },
   {
-    "functions": ["ai_RunSecurityObject"],
+    "functions": ["am_ExecUseObjSicherheit"],
     "verdict": "machine",
     "machine": "ai-run-use-special-object"
   },
@@ -380,17 +380,17 @@
     "machine": "ai-run-selected-method"
   },
   {
-    "functions": ["ai_RunSpionage"],
+    "functions": ["am_ExecSpionage"],
     "verdict": "machine",
     "machine": "ai-run-spionage"
   },
   {
-    "functions": ["ai_RunStammtisch"],
+    "functions": ["am_ExecStammtisch"],
     "verdict": "machine",
     "machine": "ai-run-stammtisch"
   },
   {
-    "functions": ["ai_RunStudium"],
+    "functions": ["am_ExecStudium"],
     "verdict": "machine",
     "machine": "ai-run-studium"
   },
@@ -400,32 +400,32 @@
     "machine": "ai-run-unconditional-methods"
   },
   {
-    "functions": ["ai_RunUpgradeZunft"],
+    "functions": ["am_ExecUpgradeZunft"],
     "verdict": "machine",
     "machine": "ai-run-upgrade-zunft"
   },
   {
-    "functions": ["ai_RunUseAmt"],
+    "functions": ["am_ExecUseAmt"],
     "verdict": "machine",
     "machine": "ai-run-social-methods"
   },
   {
-    "functions": ["ai_RunUseDynastyObject"],
+    "functions": ["am_ExecUseObjDynastie"],
     "verdict": "machine",
     "machine": "ai-run-use-special-object"
   },
   {
-    "functions": ["ai_RunUseObjectAnsehen"],
+    "functions": ["am_ExecUseObjAnsehen"],
     "verdict": "machine",
     "machine": "ai-run-use-special-object"
   },
   {
-    "functions": ["ai_RunUseObjectGemeinheit"],
+    "functions": ["am_ExecUseObjGemeinheit"],
     "verdict": "machine",
     "machine": "ai-run-use-special-object"
   },
   {
-    "functions": ["ai_RunUseObjectMilitary"],
+    "functions": ["am_ExecUseObjMilitary"],
     "verdict": "machine",
     "machine": "ai-run-use-special-object"
   },
@@ -471,15 +471,15 @@
     "machine": "ai-method-selection"
   },
   {
-    "functions": ["ai_SelectBestMethod", "ai_StartAnschwaerzen", "ai_StartBeatUp"],
+    "functions": ["ai_SelectBestMethod", "am_PssblAnschwaerzen", "am_PssblVerpruegeln"],
     "verdict": "machine",
     "machine": "ai-sub-method-selection"
   },
   {
-    "functions": ["ai_CalcMeisterLager"],
+    "functions": ["ai_CalcMeisterFern"],
     "verdict": "part-of",
     "machine": "ai-meister-trade",
-    "reason": "ai_CalcMeisterLager:78-96 chooses between ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe. Only that choice is used here; the rest belongs to its owner's machine."
+    "reason": "ai_CalcMeisterFern:75-93 chooses between ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe. Only that choice is used here; the rest belongs to its owner's machine."
   },
   {
     "functions": ["ai_GetMaxActiveTradeActions"],

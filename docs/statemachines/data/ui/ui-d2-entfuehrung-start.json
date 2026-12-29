@@ -95,7 +95,7 @@
       "to": "refused",
       "guard": "kidnap_running",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "sv_MessageBox"
       ],
       "doc": "This building is already carrying out a kidnapping.",
@@ -106,7 +106,7 @@
       "to": "refused",
       "guard": "holds_prisoner",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_LookupEntityRecordById",
         "cm_SendSetHE",
         "sv_MessageBox"
@@ -124,7 +124,7 @@
       "from": "check",
       "to": "picking",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_LookupEntityRecordById",
         "cm_SendSetHE",
         "io_sprintf",
@@ -141,7 +141,7 @@
       "event": "picker-closed",
       "calls": [
         "d2_RestoreHudAfterDialog",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The HUD is restored and camera and UI mode end.",
       "src": "d2_StartEntfuehrungDialog:37"

@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["d2_OpenBeichteDialog"],
+    "functions": ["lc_KircheBeichte"],
     "verdict": "machine",
     "machine": "ui-d2-beichte-dialog"
   },
@@ -10,7 +10,7 @@
     "machine": "ui-d2-blutrache-order-dialog"
   },
   {
-    "functions": ["d2_OpenFileSelector"],
+    "functions": ["opt_OpenFileSelector"],
     "verdict": "machine",
     "machine": "ui-d2-file-selector"
   },
@@ -20,7 +20,7 @@
     "machine": "ui-d2-friedhof-fog-dialog"
   },
   {
-    "functions": ["d2_OpenPlayerStats"],
+    "functions": ["ob_PlayerStats"],
     "verdict": "machine",
     "machine": "ui-d2-player-stats-tabs"
   },
@@ -90,7 +90,7 @@
     "machine": "ui-d2-soeldner-amount-prompt"
   },
   {
-    "functions": ["d2_RunAblassDialog"],
+    "functions": ["lc_KircheAblass"],
     "verdict": "machine",
     "machine": "ui-d2-ablass-dialog"
   },
@@ -100,7 +100,7 @@
     "machine": "ui-d2-action-0x35-dialog"
   },
   {
-    "functions": ["d2_RunActiveHistoryMissionDialog"],
+    "functions": ["mis_ShowMasterCooperative"],
     "verdict": "machine",
     "machine": "ui-d2-active-history-mission-dialog"
   },
@@ -136,24 +136,24 @@
     "machine": "ui-d2-altern-lassen-dialog"
   },
   {
-    "functions": ["d2_RunAmtChamberMenu"],
+    "functions": ["ob_SelectKammer"],
     "verdict": "machine",
     "machine": "ui-d2-amt-chamber-menu"
   },
   {
-    "functions": ["d2_RunAmtCandidatesMenu"],
+    "functions": ["ob_AmtInfoMain"],
     "verdict": "part-of",
     "machine": "ui-d2-amt-chamber-menu",
-    "reason": "Calls the menu with d2_RunAmtCandidatesDialog as callback."
+    "reason": "Calls the menu with ob_AmtInfoOverwiew as callback."
   },
   {
-    "functions": ["d2_OpenTagesordnungDialog"],
+    "functions": ["ob_Tagesordnung_Overwiev"],
     "verdict": "part-of",
     "machine": "ui-d2-amt-chamber-menu",
-    "reason": "Calls the menu with d2_RunTagesordnungDialog as callback."
+    "reason": "Calls the menu with ob_RenderTagesordnung as callback."
   },
   {
-    "functions": ["d2_RunAmtCandidatesDialog"],
+    "functions": ["ob_AmtInfoOverwiew"],
     "verdict": "machine",
     "machine": "ui-d2-amt-candidates-dialog"
   },
@@ -173,7 +173,7 @@
     "machine": "ui-d2-beatup-dialog"
   },
   {
-    "functions": ["d2_RunBeichtstuhlMenu"],
+    "functions": ["lc_KircheBeichtstuhlraum"],
     "verdict": "machine",
     "machine": "ui-d2-beichtstuhl-menu"
   },
@@ -215,24 +215,24 @@
     "machine": "ui-d2-open-init"
   },
   {
-    "functions": ["d2_OpenBuildingInfoPanel"],
+    "functions": ["sv_InfopanelStandard"],
     "verdict": "machine",
     "machine": "ui-d2-info-panel-open"
   },
   {
-    "functions": ["d2_OpenPersonInfoPanel"],
+    "functions": ["sv_InfopanelPersonen"],
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Fills the info panel slot with the person panel."
   },
   {
-    "functions": ["d2_OpenTransporterInfoPanel"],
+    "functions": ["sv_InfopanelTransporter"],
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Fills the info panel slot with the cart panel."
   },
   {
-    "functions": ["d2_DestroySelectionPanel"],
+    "functions": ["sv_CloseInfoForm"],
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Empties the info panel slot."
@@ -258,7 +258,7 @@
     "machine": "ui-d2-marktstand-panel"
   },
   {
-    "functions": ["d2_OpenContactEinkaufPanel"],
+    "functions": ["lc_HandleEinkauf"],
     "verdict": "machine",
     "machine": "ui-d2-contact-einkauf-hotspot"
   },
@@ -316,7 +316,7 @@
     "reason": "Loads the form tutorial\\progress, centers it and adds one gauge of 400 steps. No branch and no state besides the two stored ids."
   },
   {
-    "functions": ["d2_PopulateSaveSlotList"],
+    "functions": ["opt_CreateSlotList"],
     "verdict": "machine",
     "machine": "ui-d2-save-slot-list"
   },
@@ -348,7 +348,7 @@
     "machine": "ui-d2-markup-line-tokens"
   },
   {
-    "functions": ["d2_RenderProduktionStockRows"],
+    "functions": ["lc_DrawProdSlotInfo"],
     "verdict": "machine",
     "machine": "ui-d2-produktion-stock-row-icon"
   },
@@ -388,25 +388,25 @@
     "reason": "Loads a form by name, centers it when the load worked and returns its id. No state is kept."
   },
   {
-    "functions": ["d2_OpenLagerTradeMode2"],
+    "functions": ["ob_TransportImport"],
     "verdict": "part-of",
     "machine": "ui-d2-trade-inventory-panel",
-    "reason": "One-line wrapper that calls d2_RunTradeInventoryPanel(obj, 2)."
+    "reason": "One-line wrapper that calls ob_Transport(obj, 2)."
   },
   {
-    "functions": ["d2_OpenShopTradePanel"],
+    "functions": ["ob_TransportExport"],
     "verdict": "stateless",
-    "reason": "One line wrapper: d2_RunTradeInventoryPanel(p, 4)."
+    "reason": "One line wrapper: ob_Transport(p, 4)."
   },
   {
-    "functions": ["d2_OpenTransportPanel"],
+    "functions": ["ob_TransportNormal"],
     "verdict": "stateless",
-    "reason": "One line wrapper: d2_RunTradeInventoryPanel(obj, 1)."
+    "reason": "One line wrapper: ob_Transport(obj, 1)."
   },
   {
     "functions": ["d2_OpenProduktionDialog"],
     "verdict": "stateless",
-    "reason": "One line wrapper: returns d2_RunProduktionDialog()."
+    "reason": "One line wrapper: returns lc_HandleProduktion()."
   },
   {
     "functions": ["d2_OpenEntityPicker"],
@@ -414,7 +414,7 @@
     "reason": "Fills a query record (flags 0x204, caps 6, person type mask and filter) and calls d2_ShowTabbedSelectionDialog. No branch and no retained state."
   },
   {
-    "functions": ["d2_OpenObjektUpgradeTooltip"],
+    "functions": ["hlp_ObjekteUpgrades"],
     "verdict": "stateless",
     "reason": "Builds the tooltip window for one upgrade object in a single pass (position clamp, text choice by selection and component kind). Returns the form id, keeps no state."
   },

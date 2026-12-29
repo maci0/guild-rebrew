@@ -78,7 +78,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - At most 10 entry ids fit the local array (nine goods plus the empty entry); the code does not bound the count (d2_RunChooseRoutingGoodDialog:4,34).
 - GOLD loads the form from an absolute address and uses other control field offsets.
 - Loop flags 0x657c7.

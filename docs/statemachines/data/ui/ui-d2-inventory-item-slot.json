@@ -9,7 +9,7 @@
   "stateVar": "d2_InventoryItemButtons[i]",
   "sources": [
     {
-      "function": "d2_UpdateActiveItemSlots",
+      "function": "ob_UpdateInventory",
       "module": "GOLDTL",
       "va": "0x005c5e70",
       "basis": "source"
@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_LookupSpecialObject knows the item type."
+      "doc": "ob_ObjectIsPotion knows the item type."
     },
     {
       "name": "in_use",
@@ -62,7 +62,7 @@
   "events": [
     {
       "id": "update",
-      "label": "d2_UpdateActiveItemSlots()",
+      "label": "ob_UpdateInventory()",
       "doc": "Per frame update while the inventory panel is open."
     }
   ],

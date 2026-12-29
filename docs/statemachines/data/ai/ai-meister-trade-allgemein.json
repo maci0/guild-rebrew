@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "An action record found by he_StartHandlungSearch(2, 0, 0xb, 3, building id) has this cart's entity id at +0xac."
+      "doc": "An action record found by he_ff_Handlung(2, 0, 0xb, 3, building id) has this cart's entity id at +0xac."
     },
     {
       "name": "active_trades",
@@ -62,7 +62,7 @@
       "init": 0,
       "min": 0,
       "max": 64,
-      "doc": "Result of he_CountActiveTradeActions."
+      "doc": "Result of ai_eval_CurrentTransporterCount."
     },
     {
       "name": "max_trades",
@@ -354,7 +354,7 @@
       "to": "cart-loop",
       "guard": "unload_action_exists",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "src": "0x0048b72b",
@@ -367,7 +367,7 @@
         "msg_skip = active_trades > max_trades"
       ],
       "calls": [
-        "he_CountActiveTradeActions",
+        "ai_eval_CurrentTransporterCount",
         "ai_GetMaxActiveTradeActions",
         "gm_CalcEntityInventoryStats"
       ],

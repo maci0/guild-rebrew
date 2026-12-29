@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 2, local slot, 0, 0x26) found a running action."
+      "doc": "he_ff_Handlung(2, 2, local slot, 0, 0x26) found a running action."
     },
     {
       "name": "is_button",
@@ -109,7 +109,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set."
     }
   ],
@@ -210,7 +210,7 @@
       "guard": "busy",
       "src": "d2_RunProfessionSelectDialog:101",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "io_sprintf",
         "sv_MessageBox"
       ],
@@ -307,8 +307,9 @@
     }
   ],
   "notes": [
+    "The profession dialog verifies as RELOC in both DirectDraw editions. Excluding unused sprite blitter declarations restores the native order of the stack reloads.",
     "The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.",
     "The setup loop creates 15 buttons (index 0 to 14), but the click loops test index 0 to 0xf and so accept one more id (0x5b1).",
-    "The right and left click tests run in the same frame after main_RunFrameLoop returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table."
+    "The right and left click tests run in the same frame after MASTER returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table."
   ]
 }

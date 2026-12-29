@@ -73,8 +73,8 @@
         "cut_UpdateCombatSelectionBox",
         "cut_UpdateCombatEffects",
         "d2_UpdateEntityOverlays",
-        "cut_UpdateActiveBombs",
-        "d3_UpdateMineExplosions"
+        "cmb_UpdateBombs",
+        "cmb_UpdateGranats"
       ]
     },
     {
@@ -90,8 +90,8 @@
         "cut_UpdateCombatSelectionBox",
         "cut_UpdateCombatEffects",
         "d2_UpdateEntityOverlays",
-        "cut_UpdateActiveBombs",
-        "d3_UpdateMineExplosions"
+        "cmb_UpdateBombs",
+        "cmb_UpdateGranats"
       ],
       "doc": "All combat overlays are refreshed for this frame.",
       "src": "d2_UpdateCombatFrame:5"
@@ -109,8 +109,8 @@
         "cut_UpdateCombatSelectionBox",
         "cut_UpdateCombatEffects",
         "d2_UpdateEntityOverlays",
-        "cut_UpdateActiveBombs",
-        "d3_UpdateMineExplosions",
+        "cmb_UpdateBombs",
+        "cmb_UpdateGranats",
         "gm_FindOrCreateEntitySlot",
         "cm_SendUpdateCutsceneEntitySlot"
       ],

@@ -2,9 +2,9 @@
 
 Generated from [`data/actions/action-0x93-friedhof-worker-cycle.json`](../../data/actions/action-0x93-friedhof-worker-cycle.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
-Runs kind 0x93, registered by he_RegisterFriedhofHandlers and kept alive by gm_BeginPlayerTurn (which searches for it). It cycles through four phases forever. Phase 0 walks every building of type 0x1d and randomly sets the script flag on idle workers or spawns a kind 0x94 action for them, phase 1 randomly clears the flag again, phases 2 and 3 are 30 minute pauses.
+Runs kind 0x93, registered by he_RegisterFriedhofHandlers and kept alive by main_RundenBeginnSpieler (which searches for it). It cycles through four phases forever. Phase 0 walks every building of type 0x1d and randomly sets the script flag on idle workers or spawns a kind 0x94 action for them, phase 1 randomly clears the flag again, phases 2 and 3 are 30 minute pauses.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x93-friedhof-worker-cycle)
 
@@ -39,12 +39,12 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Assign | `0` | initial | First due at 6:00 (sim_SetSyncParams(due_time, 6, 0, 0) in he_StartAction0x93). |  |
+| 0 Assign | `0` | initial | First due at 6:00 (gm_SetTime(due_time, 6, 0, 0) in he_StartAction0x93). |  |
 | 1 Release | `1` | normal | Workers flagged in the previous phase are at their scripted task. This phase sends some of them back to normal work. |  |
 | 2 Pause A | `2` | normal | First half hour of rest before the cycle starts again. Nothing happens to the workers. |  |
 | 3 Pause B | `3` | normal | Second half hour of rest. The next dispatch starts a new round of assignments. |  |
 | -2 Owner invalid | `-2` | normal | The record's owner slot is no longer valid, so the cemetery workers get no more tasks from this cycle. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The cemetery worker cycle has stopped. he_FreeAction cleared the record. |  |
+| Freed |  | final | The cemetery worker cycle has stopped. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
@@ -55,13 +55,13 @@ stateDiagram-v2
 | 2 | 2 Pause A | tick |  | 3 Pause B | The first half hour of rest is over and a second one follows. The cemetery workers are left alone. due_time = now + 30 minutes. |  | `gm_AddTime` | `0x0057b6e9` |
 | 3 | 3 Pause B | tick |  | 0 Assign | The cycle is complete. In half an hour the cemetery workers are picked for tasks again. due_time = now + 30 minutes. | `cycles++` | `gm_AddTime` | `0x0057b730` |
 | 4 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x93 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 5 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `0x0057b743` |
+| 5 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `0x0057b743` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables

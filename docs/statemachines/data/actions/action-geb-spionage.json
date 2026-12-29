@@ -64,7 +64,7 @@
     {
       "id": "tick",
       "label": "he_RunGebSpionage(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -101,7 +101,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The spies are done, with or without a report. he_FreeAction released the record.",
+      "doc": "The spies are done, with or without a report. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -160,9 +160,9 @@
       "to": "freed",
       "event": "tick",
       "guard": "target_found && all_arrived && spy_count == 0",
-      "doc": "No spy left: he_FreeAction (0x56b653).",
+      "doc": "No spy left: he_FreeHandlungsEinheit (0x56b653).",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056b0d8"
     },
@@ -196,7 +196,7 @@
       "event": "tick",
       "guard": "home_found && spy_count == 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056b323",
       "doc": "No spy is left when the observation ends, so the record is released without a report."
@@ -223,7 +223,7 @@
       "actions": [
         "reported = 1"
       ],
-      "doc": "Sends the spies home, builds the report (target id, 10 percent of the target owner's wealth, the wealth first capped at 1600000 so the figure is at most 160000, stock value of storage object 0x2a at season prices, tech effect 7, a percentage clamped to 2..100 from spy count * max(42, average skill) * 0.25 / protection level + gm_RandomMod(4) - 2) and sends cm_RequestAllocWarEvent(home building, report). If the spying dynasty is a player (state 6 or 7) and the home building owner does not have bit 0 at +0x1b4, shows text 0x19f8 with kind 0x5f0 and tag \"_NACHRICHTEN_HS_78\". Then he_FreeAction (0x56b5a9).",
+      "doc": "Sends the spies home, builds the report (target id, 10 percent of the target owner's wealth, the wealth first capped at 1600000 so the figure is at most 160000, stock value of storage object 0x2a at season prices, tech effect 7, a percentage clamped to 2..100 from spy count * max(42, average skill) * 0.25 / protection level + gm_RandomMod(4) - 2) and sends cm_RequestAllocWarEvent(home building, report). If the spying dynasty is a player (state 6 or 7) and the home building owner does not have bit 0 at +0x1b4, shows text 0x19f8 with kind 0x5f0 and tag \"_NACHRICHTEN_HS_78\". Then he_FreeHandlungsEinheit (0x56b5a9).",
       "calls": [
         "gm_SetupEntityQuery",
         "gm_GetScaledEntitySkill",
@@ -242,7 +242,7 @@
         "io_sprintf",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056b516"
     },
@@ -256,7 +256,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056b5bc",
       "doc": "Abort cleanup: the spies drop what they do, walk back to their own building when it still exists, lose their link to this action, and the record is released."

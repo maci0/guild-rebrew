@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-office-list-dialog-row-status.json`](../../data/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Office list dialog](ui-d2-office-list-dialog.md)
 
-For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by gm_GetEntityHealth thresholds.
+For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by sim_GetPlayerHealth thresholds.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-office-list-dialog-row-status)
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | Row not computed |  | initial | The person's card does not yet have its fourth status icon. |  |
 | Pick icon |  | choice | The game decides which status icon describes the person for the local player. |  |
 | 0x6cb blackmail running | `0x6cb` | final | The card shows icon 0x6cb: the local player is already blackmailing this person (action 0x45, HE_ERPRESSUNG; an interrogation uses the same action). |  |
-| 0x6d2 below 100 | `0x6d2` | final | The card shows icon 0x6d2, the lowest of four grades of the value gm_GetEntityHealth returns. |  |
+| 0x6d2 below 100 | `0x6d2` | final | The card shows icon 0x6d2, the lowest of four grades of the value sim_GetPlayerHealth returns. |  |
 | 0x6d1 below 350 | `0x6d1` | final | The card shows icon 0x6d1, the second lowest grade of that value. |  |
 | 0x6d0 below 650 | `0x6d0` | final | The card shows icon 0x6d0, the second highest grade of that value. |  |
 | 0x6cf 650 or more | `0x6cf` | final | The card shows icon 0x6cf, the highest grade of that value. |  |
@@ -56,9 +56,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Row not computed | compute |  | Pick icon | While the list is rebuilt, the game checks whether the local player is already acting against this person. | `text4 = 0` | `he_StartHandlungSearch` `he_fn_Handlung` | `0x005cb10a` |
+| 0 | Row not computed | compute |  | Pick icon | While the list is rebuilt, the game checks whether the local player is already acting against this person. | `text4 = 0` | `he_ff_Handlung` `he_fn_Handlung` | `0x005cb10a` |
 | 1 | Pick icon | automatic | `action_45` | 0x6cb blackmail running | The player already has that action running against the person, and the card says so. | `text4 = 0x6cb` |  | `0x005cb10a` |
-| 2 | Pick icon | automatic | `value < 100` | 0x6d2 below 100 | No action is running and the person's value is below 100, the lowest grade. | `text4 = 0x6d2` | `gm_GetEntityHealth` | `0x005cb161` |
+| 2 | Pick icon | automatic | `value < 100` | 0x6d2 below 100 | No action is running and the person's value is below 100, the lowest grade. | `text4 = 0x6d2` | `sim_GetPlayerHealth` | `0x005cb161` |
 | 3 | Pick icon | automatic | `value < 350` | 0x6d1 below 350 | No action is running and the person's value is below 350. | `text4 = 0x6d1` |  | `0x005cb17c` |
 | 4 | Pick icon | automatic | `value < 650` | 0x6d0 below 650 | No action is running and the person's value is below 650. | `text4 = 0x6d0` |  | `0x005cb194` |
 | 5 | Pick icon | automatic |  | 0x6cf 650 or more | No action is running and the person's value is 650 or more, the highest grade. | `text4 = 0x6cf` |  | `0x005cb1aa` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `action_45` | input | bool | 0 |  | A Handlung of type 0x45 has +0xac equal to the local player's entity id and +0xb0 equal to the person's id. |
-| `value` | input | int | 500 | 0..1000 | gm_GetEntityHealth(person) as an integer. Thresholds are the floats at 0x662cf8 (100.0), 0x664e88 (350.0 per the C source) and 0x6660d4 (650.0 per the C source). |
+| `value` | input | int | 500 | 0..1000 | sim_GetPlayerHealth(person) as an integer. Thresholds are the floats at 0x662cf8 (100.0), 0x664e88 (350.0 per the C source) and 0x6660d4 (650.0 per the C source). |
 | `text4` | output | int | 0 | 1739 = 0x6cb, 1743 = 0x6cf, 1744 = 0x6d0, 1745 = 0x6d1, 1746 = 0x6d2 | Row field +0x28. |
 
 ## Sources

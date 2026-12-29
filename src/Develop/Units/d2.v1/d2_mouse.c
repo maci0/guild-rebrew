@@ -343,7 +343,7 @@ extern int d2_ExtraSymbolsResourceId;
 extern int d2_MouseCursorResourceId;
 void shp_SetClipping(int, int, int, int);
 int d2_FindResourceByName(const char* name);
-int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
+int shp_OpenAnimation(short x, short y, void* img, int a4);
 extern int d2_HoverWheelWindow;
 void gfx_KillSurface(void* p);
 extern int d2_HitWindowResult;
@@ -359,7 +359,7 @@ int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
 extern int tb_AnimationTicks;
 int gfx_CreateSurface(int* descriptor, int flags);
-int d2_GetResourceBankEntry(int bank, unsigned int index);
+int shp_GetShapePointer(int bank, unsigned int index);
 extern char* d2_MouseSoundBank;
 void d2_NoOp(int);
 int d2_UpdateSelectedControl(void);
@@ -368,7 +368,7 @@ SOUND_VOICE* sb_PlayByName(char* bank, const char* name, int loop, int pan, int 
 void d2_PositionControl(int x, int y, int slot);
 void d2_SetFieldTextId(int a, int b);
 int d2_MeasureTextWidth(void* p, int a);
-extern Anim_100e7a0 d2_AnimationSlots[0x30];
+extern Anim_100e7a0 shp_Animation[0x30];
 void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
 void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
@@ -614,9 +614,9 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		d2_DrawSpriteFromSet(x, y, (int) obj, d2_CursorShapeBank, (unsigned char) d2_CursorStateId);
 	}
 	else {
-		d2_AnimationSlots[d2_OverlayAnimSlotId].x = x;
-		d2_AnimationSlots[d2_OverlayAnimSlotId].y = y;
-		d2_DrawAnimSlotFrame(d2_OverlayAnimSlotId, (int) obj);
+		shp_Animation[d2_OverlayAnimSlotId].x = x;
+		shp_Animation[d2_OverlayAnimSlotId].y = y;
+		shp_UpdateAnimation(d2_OverlayAnimSlotId, (int) obj);
 	}
 	old_font = d2_CurrentFont;
 	d2_SelectFont(d2_DefaultFontId + 1);
@@ -628,7 +628,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 			px = x + *(short*) (d2_FileObjTable + d2_MouseCursorResourceId * 84 + 80) + index % 3 * 26;
 			py = (d2_LineMetricSpan + 26) * (index / 3) + y;
 			resource = (char*) d2_GetResourceData(*entry);
-			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, d2_ResourceOffset, -2, 0)) {
+			if (shp_ShowShapeScaled(px, py, obj, resource, d2_ResourceOffset, -2, 0)) {
 				font = entry[1];
 				if (*entry >= 0xdf && *entry < 0x3bb) {
 					if (font != -1) {
@@ -699,8 +699,8 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 		d2_DrawSpriteFromSet(x, y, c, (*(int*) &d2_CursorShapeBank), (*(int*) &d2_CursorStateId) & 0xffff);
 	}
 	else {
-		((Slot*) d2_AnimationSlots)[d2_OverlayAnimSlotId].x = x;
-		((Slot*) d2_AnimationSlots)[d2_OverlayAnimSlotId].y = y;
+		((Slot*) shp_Animation)[d2_OverlayAnimSlotId].x = x;
+		((Slot*) shp_Animation)[d2_OverlayAnimSlotId].y = y;
 		d2_DrawAnimationSlot(d2_OverlayAnimSlotId, (int) c);
 	}
 	old = d2_CurrentFont;
@@ -782,15 +782,15 @@ void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 {
 	if (resource_id) {
 		if (d2_OverlayAnimSlotId != -1) {
-			d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+			shp_CloseAnimation(d2_OverlayAnimSlotId);
 			d2_OverlayAnimSlotId = -1;
 		}
 		d2_OverlayAnimSlotId =
-			d2_AllocAnimationSlot(d2_CursorScreenX, d2_CursorScreenY, d2_GetResourceData(resource_id), 0);
+			shp_OpenAnimation(d2_CursorScreenX, d2_CursorScreenY, d2_GetResourceData(resource_id), 0);
 	}
 	else {
 		if (d2_OverlayAnimSlotId != -1) {
-			d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+			shp_CloseAnimation(d2_OverlayAnimSlotId);
 			d2_OverlayAnimSlotId = -1;
 		}
 		d2_CursorStateId = 0;
@@ -1402,10 +1402,10 @@ void d2_HandleSliderInput(void)
 #endif
 		font = (*(char**) &s->data);
 #ifdef REBREW_GOLD
-		g = (Glyph*) d2_GetResourceBankEntry((int) font, 0);
-		d2_GetResourceBankEntry((int) font, 1);
-		d2_GetResourceBankEntry((int) font, 3);
-		bar = (Glyph*) d2_GetResourceBankEntry((int) font, 6);
+		g = (Glyph*) shp_GetShapePointer((int) font, 0);
+		shp_GetShapePointer((int) font, 1);
+		shp_GetShapePointer((int) font, 3);
+		bar = (Glyph*) shp_GetShapePointer((int) font, 6);
 #else
 		g = d2_GetBankEntry(font, 0);
 		d2_GetBankEntry(font, 1);

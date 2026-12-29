@@ -52,7 +52,7 @@ stateDiagram-v2
 | Form Locations\zigeuner\blutrache open |  | normal | Loop flags 0x677c7. The start button is enabled only with a victim and a nonzero cost. |  |
 | In d2_OpenTargetPicker |  | normal | Request kind 6, size 0x400, excluding the people already on the other four cards. |  |
 | Message 0x41b9 |  | normal | The player is told that the gypsies will spread the rumours. |  |
-| Form destroyed |  | final | The dialog for the Blutrache (blood feud) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The dialog for the Blutrache (blood feud) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
@@ -61,15 +61,15 @@ stateDiagram-v2
 | 0 | Entry check | call | `usedFlag` | Green message box: already used | The player already ordered a blood feud that has not been cleared yet. |  | `sv_MessageBoxGreen` | `d2_RunZigeunerBlutracheDialog:21` |
 | 1 | Green message box: already used | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunZigeunerBlutracheDialog:23` |
 | 2 | Entry check | call |  | Form Locations\zigeuner\blutrache open | The dialog opens with empty person cards. | `refresh = 1` | `d2_LoadForm` `d2_CreateButtonRow` | `d2_RunZigeunerBlutracheDialog:25` |
-| 3 | Form Locations\zigeuner\blutrache open | frame | `refresh` | Form Locations\zigeuner\blutrache open | Cards at index >= slots are emptied. Cost is the sum over helper cards of role level / 3 + 2. | `refresh = 0` | `gm_CountBuildingExtensions` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `amt_GetRoleLevel` `d2_SetElementEnabled` | `d2_RunZigeunerBlutracheDialog:57` |
-| 4 | Form Locations\zigeuner\blutrache open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog:100` |
-| 5 | Form Locations\zigeuner\blutrache open | btn-start | `victim && helpers > 0 && blockerOk` | Message 0x41b9 | For each helper a relation change of -(50 + 50 * duel score) toward the victim is requested. Sets bit 8 in player field 0x1cc. | `started = 1` | `cm_RequestCopyEntityData` `gm_ModifyHealth` `cm_RequestChangeBits` `he_ShowZigeunerGroupMessage` `sv_MessageBox` | `d2_RunZigeunerBlutracheDialog:104` |
-| 6 | Message 0x41b9 | ok |  | Form destroyed | The player closes the confirmation and leaves the camp dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog:146` |
-| 7 | Form Locations\zigeuner\blutrache open | btn-cancel |  | Form destroyed | The player cancels, so no Blutrache (blood feud) is started. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog:149` |
-| 8 | Form Locations\zigeuner\blutrache open | card0 |  | In d2_OpenTargetPicker | The player clicks the victim card to choose who the feud is aimed at. |  | `d2_OpenTargetPicker` | `d2_RunZigeunerBlutracheDialog:154` |
-| 9 | Form Locations\zigeuner\blutrache open | card-helper | `slots > 1` | In d2_OpenTargetPicker | The player clicks a helper card to choose someone to turn against the victim. |  | `d2_OpenTargetPicker` | `d2_RunZigeunerBlutracheDialog:154` |
-| 10 | In d2_OpenTargetPicker | returned |  | Form Locations\zigeuner\blutrache open | The chosen person (or nobody) is put on the card and the cost is recalculated. | `refresh = 1` |  | `d2_RunZigeunerBlutracheDialog:170` |
-| 11 | Form Locations\zigeuner\blutrache open | ticks140 |  | Form Locations\zigeuner\blutrache open | Cards whose person slot was freed or reused (id differs from the cached id) are emptied first. | `refresh = 1` |  | `d2_RunZigeunerBlutracheDialog:178` |
+| 3 | Form Locations\zigeuner\blutrache open | frame | `refresh` | Form Locations\zigeuner\blutrache open | Cards at index >= slots are emptied. Cost is the sum over helper cards of role level / 3 + 2. | `refresh = 0` | `gm_CountBuildingExtensions` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `amt_GetLevelOfAmt` `d2_SetElementEnabled` | `d2_RunZigeunerBlutracheDialog:57` |
+| 4 | Form Locations\zigeuner\blutrache open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZigeunerBlutracheDialog:101` |
+| 5 | Form Locations\zigeuner\blutrache open | btn-start | `victim && helpers > 0 && blockerOk` | Message 0x41b9 | For each helper a relation change of -(50 + 50 * duel score) toward the victim is requested. Sets bit 8 in player field 0x1cc. | `started = 1` | `cm_RequestCopyEntityData` `gm_ModifyHealth` `cm_RequestChangeBits` `he_ShowZigeunerGroupMessage` `sv_MessageBox` | `d2_RunZigeunerBlutracheDialog:105` |
+| 6 | Message 0x41b9 | ok |  | Form destroyed | The player closes the confirmation and leaves the camp dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZigeunerBlutracheDialog:147` |
+| 7 | Form Locations\zigeuner\blutrache open | btn-cancel |  | Form destroyed | The player cancels, so no Blutrache (blood feud) is started. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZigeunerBlutracheDialog:150` |
+| 8 | Form Locations\zigeuner\blutrache open | card0 |  | In d2_OpenTargetPicker | The player clicks the victim card to choose who the feud is aimed at. |  | `d2_OpenTargetPicker` | `d2_RunZigeunerBlutracheDialog:155` |
+| 9 | Form Locations\zigeuner\blutrache open | card-helper | `slots > 1` | In d2_OpenTargetPicker | The player clicks a helper card to choose someone to turn against the victim. |  | `d2_OpenTargetPicker` | `d2_RunZigeunerBlutracheDialog:155` |
+| 10 | In d2_OpenTargetPicker | returned |  | Form Locations\zigeuner\blutrache open | The chosen person (or nobody) is put on the card and the cost is recalculated. | `refresh = 1` |  | `d2_RunZigeunerBlutracheDialog:171` |
+| 11 | Form Locations\zigeuner\blutrache open | ticks140 |  | Form Locations\zigeuner\blutrache open | Cards whose person slot was freed or reused (id differs from the cached id) are emptied first. | `refresh = 1` |  | `d2_RunZigeunerBlutracheDialog:179` |
 
 ## Events
 

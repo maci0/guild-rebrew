@@ -97,6 +97,7 @@ stateDiagram-v2
 
 ## Notes
 
+- The indexed loads in pf_DoFindPath and RunForwardPathSearch select pf_UpCstTable and pf_DwnCstTable for separate weights. Base v1.01 has five 0.25f entries per table. All four Gold clients retain those entries and have a sixth entry of 0.0f.
 - Node flags: 1 marks the start node together with side bit 4, 8 marks nodes of the goal side. A node with both 4 and 8 set was reached by both fronts.
 - ch_PathHeuristicScale is summed from the cost table and then overwritten with 7.0 (pf_DoFindPath:55-61).
 - RunForwardPathSearch:9-81 uses the same setup and only the forward state: it loops on pf_EvalFlds from the start side until the goal or a marked node is reached.

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-route-supervisor.json`](../../data/actions/action-route-supervisor.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0xa6, the supervisor of player trade cart routes. It stays in state 0 for the whole game: each dispatch hands every cart that has a route to he_ProcessTradeCartRoute, then reschedules itself. A cancel value frees it.
 
@@ -53,14 +53,14 @@ stateDiagram-v2
 | 3 | 0 Supervising | tick | `!cmd_done` | 0 Supervising | A cart step stored a cm_SendSetAttribute id in +0x84; the supervisor waits for it. |  |  | `he_RunRouteSupervisor:9` |
 | 4 | 0 Supervising | tick |  | 0 Supervising | Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_ff_Objekt(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes. | `sweeps++` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `he_ProcessTradeCartRoute` `gm_fn_Objekt` `gm_AddTime` | `he_RunRouteSupervisor:18` |
 | 5 | -2 Cancelled | tick | `!in_world \|\| !cmd_done` | -2 Cancelled | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_RunRouteSupervisor:6` |
-| 6 | -2 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_RunRouteSupervisor:34` |
+| 6 | -2 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_RunRouteSupervisor:34` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest() | The create handler runs once with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions() | One call of the dispatch handler after due_time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit() | The create handler runs once with action_state = 0. |
+| `tick` | dispatch from he_Update() | One call of the dispatch handler after due_time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework finds the owner entity gone and writes action_state = -2 with due_time = now. |
 
 ## Variables
@@ -87,4 +87,4 @@ stateDiagram-v2
 
 - he_RunRouteSupervisor lives in he_ProcessTradeCartRoute: GOLD 0x005684c0, GOLDDE 0x00568220, GOLDTL 0x00570870 and GOLDDETL 0x00556830. he_StartTradeCartRoutes: GOLD 0x005681a0, GOLDDE 0x00567f00, GOLDTL 0x00570550 and GOLDDETL 0x00556510.
 - States below -2 and above 0 are ignored: the handler returns without freeing or sweeping.
-- The create handler (he_StartTradeCartRoutes, RELOC) copies gm_GameTime to the due time at +0x52, then stores 6 in the hour word at +0x56 and 0 in the minute field at +0x58 (layout from gm_CompareGameTime, EXACT, GOLDTL 0x00500cb0: day +0, hour +4, minute +6, second +0xa). The first due time is today at 06:00 with the current seconds, so a supervisor created after 06:00 is already due on the next tick and one created earlier waits until 06:00.
+- The create handler (he_StartTradeCartRoutes, RELOC) copies gm_GameTime to the due time at +0x52, then stores 6 in the hour word at +0x56 and 0 in the minute field at +0x58 (layout from gm_VergleicheDatum, EXACT, GOLDTL 0x00500cb0: day +0, hour +4, minute +6, second +0xa). The first due time is today at 06:00 with the current seconds, so a supervisor created after 06:00 is already due on the next tick and one created earlier waits until 06:00.

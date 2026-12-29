@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-worker-steal-action.json`](../../data/actions/he-run-worker-steal-action.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 One-shot action. A worker whose relation to the employer is -26 or worse removes one random item from the workplace storage and the house is told what was taken and its price. Kind 0x34 is HE_PERSONAL_STEHLEN (staff steals) in he_ActionNames.
 
@@ -42,9 +42,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Pending | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunPersonalStehlen:15` |
-| 1 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunPersonalStehlen:17` |
-| 2 | 0 Pending | step | `employed && unhappy && storage_found && items > 0` | Freed | The employee steals one random item from the storage and the employer is told. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09). | `stolen = 1` | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_ff_Objekt` `gm_FindBuildingPrimarySlot` `gm_fn_Objekt` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunPersonalStehlen:42` |
-| 3 | 0 Pending | step |  | Freed | No theft: the employee is gone or content enough, or the storage is missing or empty. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_ff_Objekt` `gm_FindBuildingPrimarySlot` `gm_fn_Objekt` `he_FreeAction` | `he_RunPersonalStehlen:71` |
+| 1 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeHandlungsEinheit` | `he_RunPersonalStehlen:17` |
+| 2 | 0 Pending | step | `employed && unhappy && storage_found && items > 0` | Freed | The employee steals one random item from the storage and the employer is told. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09). | `stolen = 1` | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_ff_Objekt` `gm_FindBuildingPrimarySlot` `gm_fn_Objekt` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunPersonalStehlen:42` |
+| 3 | 0 Pending | step |  | Freed | No theft: the employee is gone or content enough, or the storage is missing or empty. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_ff_Objekt` `gm_FindBuildingPrimarySlot` `gm_fn_Objekt` `he_FreeHandlungsEinheit` | `he_RunPersonalStehlen:71` |
 
 ## Events
 

@@ -129,8 +129,8 @@
       ],
       "calls": [
         "amt_RequestSetAmtInst",
-        "amt_NotifyOfficeLost",
-        "amt_NotifyOfficeAppointed"
+        "amt_NotifyLostEhrenamt",
+        "amt_NotifyGotEhrenamt"
       ],
       "doc": "A richer candidate replaces the holder. Players are told who lost and who got the seat.",
       "src": "amt_FillOffice0x22FromRichest:65"
@@ -144,7 +144,7 @@
       ],
       "calls": [
         "amt_RequestSetAmtInst",
-        "amt_NotifyOfficeAppointed"
+        "amt_NotifyGotEhrenamt"
       ],
       "doc": "The seat was empty and the richest candidate takes it. Players are told.",
       "src": "amt_FillOffice0x22FromRichest:70"
@@ -158,6 +158,6 @@
   ],
   "notes": [
     "Unlike the 0x1c and 0x1d fill, this scan does not exclude buildings owned by the city character.",
-    "amt_NotifyOfficeAppointed and amt_NotifyOfficeLost only act for characters of type 5, 6 or 7 and post the text to every character of type 6 (message class 0x5fd) and 7 (0x5fe)."
+    "amt_NotifyGotEhrenamt and amt_NotifyLostEhrenamt only act for characters of type 5, 6 or 7 and post the text to every character of type 6 (message class 0x5fd) and 7 (0x5fe)."
   ]
 }

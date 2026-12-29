@@ -5,11 +5,11 @@
   "parent": "cut-combat-cutscene",
   "subsystem": "cutscenes",
   "kind": "fsm",
-  "summary": "A fighter's weapons wear out over battles. Attacking sets the fought bit 0x20000000 in +0x1c8. When the combat ends, gm_CheckCombatGearWear rolls 0..9 against the wear counter byte +0x1c5: below it the weapons break and are removed and the counter returns to 0; otherwise the counter rises by one and the fought bit is cleared.",
+  "summary": "A fighter's weapons wear out over battles. Attacking sets the fought bit 0x20000000 in +0x1c8. When the combat ends, cmb_CheckWeaponUse rolls 0..9 against the wear counter byte +0x1c5: below it the weapons break and are removed and the counter returns to 0; otherwise the counter rises by one and the fought bit is cleared.",
   "stateVar": "entity + 0x1c8 & 0x20000000",
   "sources": [
     {
-      "function": "gm_CheckCombatGearWear",
+      "function": "cmb_CheckWeaponUse",
       "module": "GOLDTL",
       "va": "0x004ce740",
       "basis": "source"
@@ -21,7 +21,7 @@
       "va": "0x004d89c0"
     },
     {
-      "function": "gm_UpdateTaskProgress",
+      "function": "cmb_ExecuteCommandsMaster",
       "module": "GOLDTL",
       "basis": "native",
       "va": "0x004d8d00"
@@ -58,12 +58,12 @@
     {
       "id": "attack",
       "label": "Fighter attacks",
-      "doc": "cut_ExecuteCombatAttack or the combat task step in gm_UpdateTaskProgress issues an attack for the fighter."
+      "doc": "cut_ExecuteCombatAttack or the combat task step in cmb_ExecuteCommandsMaster issues an attack for the fighter."
     },
     {
       "id": "combat-end",
-      "label": "gm_CheckCombatGearWear(fighter)",
-      "doc": "Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene:141-150)."
+      "label": "cmb_CheckWeaponUse(fighter)",
+      "doc": "Run when a combat ends. After a shown fight cmb_Finished checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene:141-150)."
     }
   ],
   "initial": "idle",
@@ -108,7 +108,7 @@
       "event": "combat-end",
       "returns": "0",
       "doc": "A fighter who did not attack keeps his gear and his wear counter.",
-      "src": "gm_CheckCombatGearWear:16"
+      "src": "cmb_CheckWeaponUse:16"
     },
     {
       "from": "fought",
@@ -121,13 +121,13 @@
       "calls": [
         "gm_RemoveSpecialTableItems",
         "cm_RequestChangeAttribute",
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "io_sprintf",
         "he_PostEntityMessage"
       ],
       "returns": "1",
       "doc": "The gear breaks: every weapon item leaves the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set.",
-      "src": "gm_CheckCombatGearWear:20"
+      "src": "cmb_CheckWeaponUse:20"
     },
     {
       "from": "fought",
@@ -143,13 +143,13 @@
       ],
       "returns": "0",
       "doc": "The gear holds but wears a little more, and the fighter is marked as not having fought.",
-      "src": "gm_CheckCombatGearWear:44"
+      "src": "cmb_CheckWeaponUse:44"
     }
   ],
   "notes": [
     "The counter update is a packet field delta: the break path adds -wear and the survive path adds 1.",
     "On breakage the fought bit 0x20000000 is not cleared, so the next combat end checks the gear again even without a new attack, now with wear 0, which cannot break.",
     "gm_RemoveSpecialTableItems sends every inventory item that has a weapon spec away with cm_SendSellObjekt(-1, entity, id, quantity).",
-    "The message is sent only when gm_GetEquippedCombatGear still returns a spec with a nonzero id at +0; text id is id * 2 + 0x9a8."
+    "The message is sent only when cmb_GetPlayerWeapon still returns a spec with a nonzero id at +0; text id is id * 2 + 0x9a8."
   ]
 }

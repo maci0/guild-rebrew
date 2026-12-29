@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1227 618" width="1227" height="618" role="img" aria-labelledby="t d" data-machine="app-frame-handler-stack" data-key="45e255160fd4" data-body="0 74 1227 544">
-<title id="t">Frame handler stack and loop unwinding</title><desc id="d">Every modal loop passes its own function address to main_RunFrameLoop. The addresses are kept on a stack (main_FrameHandlerStack, 8 bytes per level, depth main_FrameLoopDepth). d2_DialogCloseRequested holds the number of levels that must still unwind: while it is positive each frame call from the top handler pops one level and returns 0, so that loop ends.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1227 618" width="1227" height="618" role="img" aria-labelledby="t d" data-machine="app-frame-handler-stack" data-key="a5caf252a7c0" data-body="0 74 1227 544">
+<title id="t">Frame handler stack and loop unwinding</title><desc id="d">Every modal loop passes its own function address to MASTER. The addresses are kept on a stack (main_FrameHandlerStack, 8 bytes per level, depth main_FrameLoopDepth). d2_DialogCloseRequested holds the number of levels that must still unwind: while it is positive each frame call from the top handler pops one level and returns 0, so that loop ends.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

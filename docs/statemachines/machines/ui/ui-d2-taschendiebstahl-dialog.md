@@ -41,17 +41,17 @@ stateDiagram-v2
 | Form open (text 0x19ee) |  | initial | The player is asked whether the selected men should attack the named target (text 0x19ee with the building owner and the target). Loop flags 0x677c7. |  |
 | Message: text entry 6729, nobody selected |  | normal | The player is told that no men are selected to send out. |  |
 | Message 0x19ef: only 6 are sent |  | normal | The player is told that only six men can go on one attack; the rest stay behind. |  |
-| Form destroyed |  | final | The attack order dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The attack order dialog is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Form open (text 0x19ee) | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. | `closeCode = 1` | `d2_DestroyForm` | `d2_RunTaschendiebstahlDialog:26` |
-| 1 | Form open (text 0x19ee) | pick-yes | `existing` | Form destroyed | An attack on this target is already running, so the selected men join it. | `joined = 1`<br>`result = 1`<br>`closeCode = 2` | `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` `d2_DestroyForm` | `d2_RunTaschendiebstahlDialog:97` |
-| 2 | Form open (text 0x19ee) | pick-yes | `selected == 0` | Message: text entry 6729, nobody selected | The player confirmed without having anyone selected. |  | `he_StartHandlungSearch` `he_fn_Handlung` `sv_MessageBox` | `d2_RunTaschendiebstahlDialog:74` |
-| 3 | Form open (text 0x19ee) | pick-yes | `selected > 6` | Message 0x19ef: only 6 are sent | More than six men were selected; the first six are sent and the player is told about the limit. | `sent = 1`<br>`result = 1`<br>`closeCode = 2` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `sv_MessageBox` | `d2_RunTaschendiebstahlDialog:90` |
-| 4 | Form open (text 0x19ee) | pick-yes |  | Form destroyed | The selected men are sent to attack the target and acknowledge the order. | `sent = 1`<br>`result = 1`<br>`closeCode = 2` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `d2_DestroyForm` | `d2_RunTaschendiebstahlDialog:77` |
+| 1 | Form open (text 0x19ee) | pick-yes | `existing` | Form destroyed | An attack on this target is already running, so the selected men join it. | `joined = 1`<br>`result = 1`<br>`closeCode = 2` | `he_ff_Handlung` `he_fn_Handlung` `he_AssignActionSlot` `d2_DestroyForm` | `d2_RunTaschendiebstahlDialog:97` |
+| 2 | Form open (text 0x19ee) | pick-yes | `selected == 0` | Message: text entry 6729, nobody selected | The player confirmed without having anyone selected. |  | `he_ff_Handlung` `he_fn_Handlung` `sv_MessageBox` | `d2_RunTaschendiebstahlDialog:74` |
+| 3 | Form open (text 0x19ee) | pick-yes | `selected > 6` | Message 0x19ef: only 6 are sent | More than six men were selected; the first six are sent and the player is told about the limit. | `sent = 1`<br>`result = 1`<br>`closeCode = 2` | `he_ff_Handlung` `he_fn_Handlung` `cm_SendCopyEntityData` `snd_WorkerComment` `sv_MessageBox` | `d2_RunTaschendiebstahlDialog:90` |
+| 4 | Form open (text 0x19ee) | pick-yes |  | Form destroyed | The selected men are sent to attack the target and acknowledge the order. | `sent = 1`<br>`result = 1`<br>`closeCode = 2` | `he_ff_Handlung` `he_fn_Handlung` `cm_SendCopyEntityData` `snd_WorkerComment` `d2_DestroyForm` | `d2_RunTaschendiebstahlDialog:77` |
 | 5 | Form open (text 0x19ee) | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. | `closeCode = 1` | `d2_DestroyForm` | `d2_RunTaschendiebstahlDialog:110` |
 | 6 | Message: text entry 6729, nobody selected | ok |  | Form open (text 0x19ee) | The form stays open; no close is requested. |  |  | `d2_RunTaschendiebstahlDialog:74` |
 | 7 | Message 0x19ef: only 6 are sent | ok |  | Form destroyed | The player closes the notice and the order dialog disappears. |  | `d2_DestroyForm` | `d2_RunTaschendiebstahlDialog:93` |
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `existing` | input | bool | 0 |  | he_StartHandlungSearch found an action 0x49 of this building whose field +0xac is the target id. |
+| `existing` | input | bool | 0 |  | he_ff_Handlung found an action 0x49 of this building whose field +0xac is the target id. |
 | `selected` | input | int | 1 | 0..32 | Entries of ch_ContextCharacters that are non null with field +0x188 set. |
 | `sent` | output | bool | 0 |  | A new command 0x49 was sent. |
 | `joined` | output | bool | 0 |  | Selected characters were assigned to the existing action. |

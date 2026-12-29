@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1638 2372" width="1638" height="2372" role="img" aria-labelledby="t d" data-machine="mission-condition-check" data-key="f692b806f7c5" data-body="0 74 1638 2298">
-<title id="t">Mission condition check</title><desc id="d">gm_CheckMissionCondition decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1638 2372" width="1638" height="2372" role="img" aria-labelledby="t d" data-machine="mission-condition-check" data-key="3a8e47274e7f" data-body="0 74 1638 2298">
+<title id="t">Mission condition check</title><desc id="d">mis_CheckSuccess decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

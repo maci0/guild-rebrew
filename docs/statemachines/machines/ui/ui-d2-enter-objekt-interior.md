@@ -95,11 +95,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | In the building's main room | enter |  | Save view, find the room scene | A room object was chosen inside a building. The base frame depth is raised for the room's dialogs. |  | `sv_ResetSelectionState` `sv_ClearObjectSelection` | `d2_EnterObjektInterior:12` |
+| 0 | In the building's main room | enter |  | Save view, find the room scene | A room object was chosen inside a building. The base frame depth is raised for the room's dialogs. |  | `sv_DeselectAllObjects` `sv_ClearObjectSelection` | `d2_EnterObjektInterior:12` |
 | 1 | Save view, find the room scene | automatic | `scene_index == 0xfe` | Pick the room screen | Scene index 0xfe marks a room without a scene of its own. Its screen runs over the current scene. |  |  | `d2_EnterObjektInterior:27` |
 | 2 | Save view, find the room scene | automatic | `scene_index == 0xff \|\| slot_dirty` | Switch to the room scene | The room scene is not in memory (0xff) or must be reloaded, so it is loaded first with overlays suppressed. |  | `init_LoadObjektScene` | `d2_EnterObjektInterior:29` |
 | 3 | Save view, find the room scene | automatic |  | Switch to the room scene | The room scene is already loaded. |  |  | `d2_EnterObjektInterior:34` |
-| 4 | Switch to the room scene | ready |  | Pick the room screen | The player now sees the room. The building remembers the room id in its field +0x29. |  | `d3_SelectUniverse` `d3_InflateUniverse` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d3_SetObjectPosition` `d3_SetObjectAngle` | `d2_EnterObjektInterior:35` |
+| 4 | Switch to the room scene | ready |  | Pick the room screen | The player now sees the room. The building remembers the room id in its field +0x29. |  | `d3_SelectUniverse` `d3_InflateUniverse` `init_PrepareLocation` `init_Location` `d3_SetObjectPosition` `d3_SetObjectAngle` | `d2_EnterObjektInterior:35` |
 | 5 | Pick the room screen | automatic | `room_id == 0x2d` | 0x2d Workshop book | Room id 0x2d opens this screen. |  | `d2_RunWorkshopBookHud` | `d2_EnterObjektInterior:66` |
 | 6 | 0x2d Workshop book | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior:106` |
 | 7 | Pick the room screen | automatic | `room_id == 0x33` | 0x33 Wache (guard room) | Room id 0x33 opens this screen. |  | `d2_RunWacheInteriorHud` | `d2_EnterObjektInterior:69` |

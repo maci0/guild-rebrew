@@ -55,7 +55,7 @@
     {
       "id": "tick",
       "label": "he_RunGambleBet(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -80,7 +80,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The stake is paid out or was called off. he_FreeAction released the record.",
+      "doc": "The stake is paid out or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -104,13 +104,13 @@
       "actions": [
         "payout_x2 = 4"
       ],
-      "doc": "The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (he_RunGambleBet:61).",
+      "doc": "The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeHandlungsEinheit (he_RunGambleBet:61).",
       "calls": [
         "gm_RandomMod",
         "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestMoveCredits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunGambleBet:21"
     },
@@ -122,13 +122,13 @@
       "actions": [
         "payout_x2 = 1"
       ],
-      "doc": "The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (he_RunGambleBet:61).",
+      "doc": "The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeHandlungsEinheit (he_RunGambleBet:61).",
       "calls": [
         "gm_RandomMod",
         "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestMoveCredits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunGambleBet:41"
     },
@@ -137,7 +137,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunGambleBet:61",
       "doc": "The cancelled share is released without a payout or a message."

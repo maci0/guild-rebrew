@@ -53,7 +53,7 @@ stateDiagram-v2
 | 2 | Known book? | automatic |  | Closed | Any other command value is ignored. |  |  | `d2_RunGesetzbuchDialog:43` |
 | 3 | Book open | click-law |  | d2_RunGesetzbuchInfoDialog | The law's text id is base + 5 * line index; the value shown depends on law_kind. |  | `gm_GetLawEntry` `d2_RunGesetzbuchInfoDialog` | `d2_RunGesetzbuchDialog:72` |
 | 4 | d2_RunGesetzbuchInfoDialog | sub-closed |  | Book open | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGesetzbuchDialog:89` |
-| 5 | Book open | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `sv_CloseBook` `d3_EndCameraAndUiMode` | `d2_RunGesetzbuchDialog:90` |
+| 5 | Book open | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `sv_CloseBook` `sv_ZoomOut` | `d2_RunGesetzbuchDialog:90` |
 
 ## Events
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The per book constants (d2_RunGesetzbuchDialog:18-41) are a lookup embedded in the function.
 - A law kind outside 0..3 opens no info box (switch without default, d2_RunGesetzbuchDialog:73).
 - Loop flags 0x677c7.

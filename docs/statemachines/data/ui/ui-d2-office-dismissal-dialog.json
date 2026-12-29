@@ -37,7 +37,7 @@
         "1": "close this dialog",
         "3": "close this dialog and the two frame-loop levels below it"
       },
-      "doc": "d2_DialogCloseRequested: number of frame-loop levels still to close. main_RunFrameLoop pops one level per call and decrements it, so 3 also ends the two dialog loops under this one (the target picker opened by d2_RunHighOfficePrivilegeDialog and the level below it)."
+      "doc": "d2_DialogCloseRequested: number of frame-loop levels still to close. MASTER pops one level per call and decrements it, so 3 also ends the two dialog loops under this one (the target picker opened by d2_RunHighOfficePrivilegeDialog and the level below it)."
     },
     {
       "name": "sent",
@@ -70,7 +70,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
     }
   ],
@@ -133,9 +133,9 @@
       ],
       "src": "d2_RunOfficeDismissalDialog:28",
       "calls": [
-        "amt_HandleOfficeAction"
+        "amt_ExecUseEhrenamtLevel3"
       ],
-      "doc": "The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_HandleOfficeAction (request x0 = 1 on the local player's entity slot), which rolls for success (random value above 0.3). The player loses 8 health either way. The caller only learns that the player confirmed, and close code 3 closes the dialogs below this one too."
+      "doc": "The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_ExecUseEhrenamtLevel3 (request x0 = 1 on the local player's entity slot), which rolls for success (random value above 0.3). The player loses 8 health either way. The caller only learns that the player confirmed, and close code 3 closes the dialogs below this one too."
     },
     {
       "from": "open",
@@ -157,7 +157,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one."
+      "doc": "An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. MASTER decrements d2_DialogCloseRequested by one."
     },
     {
       "from": "open",

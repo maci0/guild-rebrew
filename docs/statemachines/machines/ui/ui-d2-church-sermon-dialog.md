@@ -65,38 +65,38 @@ stateDiagram-v2
 | 1 Prepared, no target | `1` | normal | Text 0x19a0 and the choose target button. |  |
 | 2 Target chosen | `2` | normal | Text 0x198e with two random phrase indexes and the person card of the target. Withdraw button. |  |
 | 3 Object lost | `3` | choice | The sermon object is gone or the church no longer belongs to the local player, so the dialog has nothing left to show. Set at refresh; the same frame requests the close. |  |
-| Closed |  | final | d2_DestroyForm and d3_EndCameraAndUiMode. |  |
+| Closed |  | final | d2_DestroyForm and sv_ZoomOut. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Own church? | The game calls the function, which starts this dialog. |  |  | `d2_RunChurchSermonDialog:25` |
-| 1 | Own church? | automatic | `!is_owner` | Returned at once | The church belongs to someone else. |  |  | `d2_RunChurchSermonDialog:25` |
-| 2 | Own church? | automatic |  | Sermon object state? | A missing sermon object (entity kind 0x1b5 in the building inventory) is allocated first and a missing Handlung of type 0x2b is requested; both waits pump the command queue. |  | `gm_ff_Objekt` `cm_RequestAllocThemaPredigt` `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_LoadForm` | `d2_RunChurchSermonDialog:34` |
-| 3 | Sermon object state? | automatic | `!prepared` | 0 Not prepared | No Predigt (sermon) is prepared yet, so the dialog offers to prepare one. |  |  | `d2_RunChurchSermonDialog:64` |
-| 4 | Sermon object state? | automatic | `has_target` | 2 Target chosen | A sermon against a person is already planned. |  | `gm_LookupEntityRecordById` | `d2_RunChurchSermonDialog:68` |
-| 5 | Sermon object state? | automatic |  | 1 Prepared, no target | A sermon is prepared but has no target. |  |  | `d2_RunChurchSermonDialog:73` |
-| 6 | 0 Not prepared | click-prepare | `not_blocked` | 1 Prepared, no target | Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with main_RunFrameLoop(0, 0x677c7). |  | `sv_CompareSpielerAps` `gm_ModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:175` |
-| 7 | 1 Prepared, no target | click-choose | `!busy && target_picked` | 2 Target chosen | Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d. |  | `d2_OpenTargetPicker` `gm_RandomMod` `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:202` |
-| 8 | 2 Target chosen | click-withdraw | `!busy` | 1 Prepared, no target | The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d. |  | `cm_RequestChangeAttribute` | `d2_RunChurchSermonDialog:234` |
-| 9 | 0 Not prepared | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:88` |
-| 10 | 1 Prepared, no target | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:88` |
-| 11 | 2 Target chosen | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `d2_RunChurchSermonDialog:88` |
-| 12 | 1 Prepared, no target | tick | `!prepared` | 0 Not prepared | The sermon was held or reset elsewhere. |  |  | `d2_RunChurchSermonDialog:93` |
-| 13 | 2 Target chosen | tick | `!prepared` | 0 Not prepared | The sermon was held or reset elsewhere. |  |  | `d2_RunChurchSermonDialog:93` |
-| 14 | 0 Not prepared | tick | `prepared && has_target` | 2 Target chosen | The object now shows a prepared sermon with a target. |  |  | `d2_RunChurchSermonDialog:99` |
-| 15 | 1 Prepared, no target | tick | `has_target` | 2 Target chosen | The object now shows a target. |  |  | `d2_RunChurchSermonDialog:99` |
-| 16 | 0 Not prepared | tick | `prepared` | 1 Prepared, no target | d2_RunChurchSermonDialog:102 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged. |  |  | `d2_RunChurchSermonDialog:102` |
-| 17 | 3 Object lost | automatic |  | Closed | The dialog closes itself because there is nothing left to plan. |  |  | `d2_RunChurchSermonDialog:170` |
-| 18 | any state | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunChurchSermonDialog:249` |
-| 19 | any state | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChurchSermonDialog:170` |
+| 0 | Not open | open |  | Own church? | The game calls the function, which starts this dialog. |  |  | `lc_KirchePredigtInit:25` |
+| 1 | Own church? | automatic | `!is_owner` | Returned at once | The church belongs to someone else. |  |  | `lc_KirchePredigtInit:25` |
+| 2 | Own church? | automatic |  | Sermon object state? | A missing sermon object (entity kind 0x1b5 in the building inventory) is allocated first and a missing Handlung of type 0x2b is requested; both waits pump the command queue. |  | `gm_ff_Objekt` `cm_RequestAllocThemaPredigt` `he_ff_Handlung` `cm_SendCopyEntityData` `d2_LoadForm` | `lc_KirchePredigtInit:34` |
+| 3 | Sermon object state? | automatic | `!prepared` | 0 Not prepared | No Predigt (sermon) is prepared yet, so the dialog offers to prepare one. |  |  | `lc_KirchePredigtInit:64` |
+| 4 | Sermon object state? | automatic | `has_target` | 2 Target chosen | A sermon against a person is already planned. |  | `gm_LookupEntityRecordById` | `lc_KirchePredigtInit:68` |
+| 5 | Sermon object state? | automatic |  | 1 Prepared, no target | A sermon is prepared but has no target. |  |  | `lc_KirchePredigtInit:73` |
+| 6 | 0 Not prepared | click-prepare | `not_blocked` | 1 Prepared, no target | Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with MASTER(0, 0x677c7). |  | `sv_CompareSpielerAps` `gm_ModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `lc_KirchePredigtInit:175` |
+| 7 | 1 Prepared, no target | click-choose | `!busy && target_picked` | 2 Target chosen | Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d. |  | `d2_OpenTargetPicker` `gm_RandomMod` `cm_RequestChangeAttribute` | `lc_KirchePredigtInit:202` |
+| 8 | 2 Target chosen | click-withdraw | `!busy` | 1 Prepared, no target | The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d. |  | `cm_RequestChangeAttribute` | `lc_KirchePredigtInit:234` |
+| 9 | 0 Not prepared | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `lc_KirchePredigtInit:88` |
+| 10 | 1 Prepared, no target | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `lc_KirchePredigtInit:88` |
+| 11 | 2 Target chosen | tick | `!object_ok` | 3 Object lost | The sermon or the church was lost while the dialog was open. |  |  | `lc_KirchePredigtInit:88` |
+| 12 | 1 Prepared, no target | tick | `!prepared` | 0 Not prepared | The sermon was held or reset elsewhere. |  |  | `lc_KirchePredigtInit:93` |
+| 13 | 2 Target chosen | tick | `!prepared` | 0 Not prepared | The sermon was held or reset elsewhere. |  |  | `lc_KirchePredigtInit:93` |
+| 14 | 0 Not prepared | tick | `prepared && has_target` | 2 Target chosen | The object now shows a prepared sermon with a target. |  |  | `lc_KirchePredigtInit:99` |
+| 15 | 1 Prepared, no target | tick | `has_target` | 2 Target chosen | The object now shows a target. |  |  | `lc_KirchePredigtInit:99` |
+| 16 | 0 Not prepared | tick | `prepared` | 1 Prepared, no target | lc_KirchePredigtInit:102 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged. |  |  | `lc_KirchePredigtInit:102` |
+| 17 | 3 Object lost | automatic |  | Closed | The dialog closes itself because there is nothing left to plan. |  |  | `lc_KirchePredigtInit:170` |
+| 18 | any state | click-cancel |  | Closed | The player presses the cancel button. |  |  | `lc_KirchePredigtInit:249` |
+| 19 | any state | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `lc_KirchePredigtInit:170` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunChurchSermonDialog(building) | The game calls this function. |
+| `open` | lc_KirchePredigtInit(building) | The game calls this function. |
 | `click-prepare` | First item of text 0x19a6 | The player clicks this control of the dialog. |
 | `click-choose` | First item of text 0x19a1 | The player clicks this control of the dialog. |
 | `click-withdraw` | First item of text 0x198f | The player clicks this control of the dialog. |
@@ -120,11 +120,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChurchSermonDialog` | C source | EXACT | GOLDTL `0x005ac2d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_KirchePredigtInit` | C source | EXACT | GOLDTL `0x005ac2d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The refresh has no branch for a prepared object without a target (d2_RunChurchSermonDialog:93-104), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
+- The refresh has no branch for a prepared object without a target (lc_KirchePredigtInit:93-104), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.
 - A redraw flag rebuilds the two text windows after each state change or refresh.
 - GOLD uses an absolute form address and other helper names. Loop flags 0x677c7.

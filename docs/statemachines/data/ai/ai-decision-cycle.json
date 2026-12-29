@@ -9,7 +9,7 @@
   "stateVar": "entity->current_method / entity->saved_method",
   "sources": [
     {
-      "function": "ai_UpdateEntityTurn",
+      "function": "ai_CalcNPC",
       "module": "GOLDTL",
       "va": "0x0047d810",
       "basis": "source"
@@ -69,13 +69,13 @@
   "events": [
     {
       "id": "decide",
-      "label": "ai_UpdateEntityTurn decision block",
+      "label": "ai_CalcNPC decision block",
       "doc": "A living character has its turn and its feud target is up to date."
     },
     {
       "id": "step",
       "label": "next phase",
-      "doc": "ai_UpdateEntityTurn proceeds to its next call."
+      "doc": "ai_CalcNPC proceeds to its next call."
     }
   ],
   "initial": "idle",
@@ -88,7 +88,7 @@
     {
       "id": "candidates",
       "label": "List people to act on",
-      "doc": "The character thinks about whom it could help or harm. ai_BuildActionCandidates fills ai_ActionCandidates with up to 32 people, each with a relation score.",
+      "doc": "The character thinks about whom it could help or harm. amt_GenTargets4Plr fills ai_ActionCandidates with up to 32 people, each with a relation score.",
       "machine": "ai-action-candidates"
     },
     {
@@ -113,10 +113,10 @@
         "executed = 0"
       ],
       "calls": [
-        "ai_BuildActionCandidates"
+        "amt_GenTargets4Plr"
       ],
       "doc": "The character's turn reaches the decision part; the list of possible target persons is rebuilt.",
-      "src": "ai_UpdateEntityTurn:75"
+      "src": "ai_CalcNPC:75"
     },
     {
       "from": "candidates",
@@ -124,7 +124,7 @@
       "event": "step",
       "guard": "busy",
       "doc": "A busy or jailed character cannot start anything this turn.",
-      "src": "ai_UpdateEntityTurn:77"
+      "src": "ai_CalcNPC:77"
     },
     {
       "from": "candidates",
@@ -134,7 +134,7 @@
         "ai_SelectEntityMethod"
       ],
       "doc": "The character is free and looks for the most rewarding action.",
-      "src": "ai_UpdateEntityTurn:77"
+      "src": "ai_CalcNPC:77"
     },
     {
       "from": "selecting",
@@ -142,7 +142,7 @@
       "event": "step",
       "guard": "pick == 0",
       "doc": "No method could produce a plan; the turn ends without an action.",
-      "src": "ai_UpdateEntityTurn:77"
+      "src": "ai_CalcNPC:77"
     },
     {
       "from": "selecting",
@@ -150,7 +150,7 @@
       "event": "step",
       "guard": "!changed",
       "doc": "The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed again.",
-      "src": "ai_UpdateEntityTurn:78"
+      "src": "ai_CalcNPC:78"
     },
     {
       "from": "selecting",
@@ -160,7 +160,7 @@
         "am_ExecMethod"
       ],
       "doc": "A new plan exists and is carried out now.",
-      "src": "ai_UpdateEntityTurn:80"
+      "src": "ai_CalcNPC:80"
     },
     {
       "from": "running",
@@ -187,7 +187,7 @@
   "notes": [
     "Scheduling (ai-entity-turn-scheduler) and the rest of the turn, hiring masters and the feud update (ai-entity-turn), are documented separately and only named here.",
     "The decision has no explicit cancel step. A plan is dropped only by being overwritten in the next selection; ai_SelectEntityMethod skips the method whose id equals saved_method, so the same step is not planned twice in a row.",
-    "ai_UpdateEntityTurn compares the byte at +0x132 (saved_method in both ENTITY_RECORD views; current_method is +0x131) before and after selection. The guard is modeled as 'saved_method changed or method flag 0x200'.",
+    "ai_CalcNPC compares the byte at +0x132 (saved_method in both ENTITY_RECORD views; current_method is +0x131) before and after selection. The guard is modeled as 'saved_method changed or method flag 0x200'.",
     "A start routine that lacks a prerequisite asks the other methods for help, see ai-sub-method-selection."
   ]
 }

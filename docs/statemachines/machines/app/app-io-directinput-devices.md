@@ -76,11 +76,11 @@ stateDiagram-v2
 | 8 | Keyboard device created | step | `ok` | Keyboard configured | The keyboard is set up for the game: data format, cooperative level and event buffer were accepted. |  |  | `ctr_Init:84` |
 | 9 | Keyboard device created | step |  | Setup failed | Data format, cooperative level or buffer size failed. The last two fail without a message. | `result = 0` | `Complain` | `ctr_Init:95` |
 | 10 | Keyboard configured | step |  | Devices acquired | Mouse and keyboard now belong to the game and the player's input is read. | `result = 1` | `ctr_AcquireMouse` `ctr_InitKeyMap` | `ctr_Init:107` |
-| 11 | Devices acquired | focus-lost | `activated` | Devices released | The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom. |  | `io_AcquireKeyboard` `ctr_AcquireMouse` `sfx_TempReleaseAllDigOutputs` `SetWindowPos` | `main_WindowProc:72` |
-| 12 | Devices acquired | focus-lost |  | Devices acquired | Before main_OpenEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired. |  | `SetWindowPos` | `main_WindowProc:70` |
-| 13 | Devices released | focus-gained |  | Devices acquired | The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again. |  | `d3_TestCooperativeLevel` `sfx_ReacquireAllDigOutputs` `io_AcquireKeyboard` `ctr_AcquireMouse` | `main_WindowProc:60` |
-| 14 | Devices acquired | focus-gained |  | Devices acquired | Activation while the devices are already held changes nothing. |  |  | `main_WindowProc:25` |
-| 15 | Devices released | focus-lost |  | Devices released | A repeated deactivation changes nothing. |  |  | `main_WindowProc:66` |
+| 11 | Devices acquired | focus-lost | `activated` | Devices released | The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom. |  | `io_AcquireKeyboard` `ctr_AcquireMouse` `sfx_TempReleaseAllDigOutputs` `SetWindowPos` | `WindowProc:72` |
+| 12 | Devices acquired | focus-lost |  | Devices acquired | Before main_OpenGameEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired. |  | `SetWindowPos` | `WindowProc:70` |
+| 13 | Devices released | focus-gained |  | Devices acquired | The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again. |  | `d3_TestCooperativeLevel` `sfx_ReacquireAllDigOutputs` `io_AcquireKeyboard` `ctr_AcquireMouse` | `WindowProc:60` |
+| 14 | Devices acquired | focus-gained |  | Devices acquired | Activation while the devices are already held changes nothing. |  |  | `WindowProc:25` |
+| 15 | Devices released | focus-lost |  | Devices released | A repeated deactivation changes nothing. |  |  | `WindowProc:66` |
 
 ## Events
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `ok` | input | bool | 1 |  | The DirectInput call of the current step succeeded. |
 | `flags` | input | int | 0 |  | Third argument, stored as io_MouseAcquireFlags. Mask 2 selects the mouse cooperative level 0xa instead of 5, mask 1 the keyboard level 0x15 instead of 0xa; mask 4 is read later by ctr_GetMouse (follow the Windows cursor). |
-| `activated` | input | bool | 1 |  | main_WindowActivated, set to 1 once by main_OpenEngine. Before that, focus changes do not touch the devices. |
+| `activated` | input | bool | 1 |  | main_WindowActivated, set to 1 once by main_OpenGameEngine. Before that, focus changes do not touch the devices. |
 | `result` | output | int | -1 |  | Return value of ctr_Init. |
 
 ## Sources
@@ -106,7 +106,7 @@ stateDiagram-v2
 | `ctr_Init` | C source | EXACT | GOLDTL `0x00411820` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 | `io_AcquireKeyboard` | C source | EXACT | GOLDTL `0x004117c0` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 | `ctr_AcquireMouse` | C source | EXACT | GOLDTL `0x004117f0` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
-| `main_WindowProc` | C source | EXACT | GOLDTL `0x00538250` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `WindowProc` | C source | EXACT | GOLDTL `0x00538250` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

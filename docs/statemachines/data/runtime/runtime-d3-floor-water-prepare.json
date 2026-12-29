@@ -187,9 +187,9 @@
       "calls": [
         "m_alloc",
         "m_free_debug",
-        "d3_FindTextureByName",
-        "d3_LoadOrReuseTexture",
-        "d3_AddRefTexture"
+        "ts_Find",
+        "ts_LoadBMP",
+        "ts_IncRefCount"
       ],
       "doc": "The region count changed. A new table is allocated, old records are carried over and new ones get the texture EF_WASS_06A_2T_W_AN0.",
       "src": "0x0043e217"
@@ -248,7 +248,7 @@
       "calls": [
         "m_free_debug"
       ],
-      "doc": "The region table and the height map are freed and the tile is flagged for redraw (mask 1 of +0x8036). The d3_ReleaseTexture loop at 0x0043ec89 runs over the region count at +0x8035, which the function cleared at 0x0043db89 and no dry path refills, so it releases nothing and the region textures keep their references.",
+      "doc": "The region table and the height map are freed and the tile is flagged for redraw (mask 1 of +0x8036). The ts_Delete loop at 0x0043ec89 runs over the region count at +0x8035, which the function cleared at 0x0043db89 and no dry path refills, so it releases nothing and the region textures keep their references.",
       "src": "0x0043ecf1"
     }
   ],

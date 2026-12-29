@@ -5,17 +5,17 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_HandleOfficeAction.",
+  "summary": "Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_ExecUseEhrenamtLevel3.",
   "sources": [
     {
-      "function": "ai_StartZunftLevel3",
+      "function": "am_PssblZunftLevel3",
       "module": "GOLDTL",
       "va": "0x004a02d0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "ai_RunZunftLevel3",
+      "function": "am_ExecZunftLevel3",
       "module": "GOLDTL",
       "va": "0x004a0380",
       "status": "RELOC",
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_CheckHighOfficeEligibility(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject."
+      "doc": "amt_PossblUseEhrenamtLevel3(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject."
     },
     {
       "name": "office",
@@ -94,25 +94,25 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     },
     {
       "name": "run_ret",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunZunftLevel3. Nonzero makes am_ExecMethod apply the desire effects."
+      "doc": "Return value of am_ExecZunftLevel3. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartZunftLevel3()",
+      "label": "am_PssblZunftLevel3()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     },
     {
       "id": "run",
-      "label": "ai_RunZunftLevel3()",
+      "label": "am_ExecZunftLevel3()",
       "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
@@ -184,7 +184,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -195,7 +195,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -206,7 +206,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -217,7 +217,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -228,14 +228,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3:1",
+      "src": "am_PssblZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_RunZunftLevel3:1",
+      "src": "am_ExecZunftLevel3:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -243,13 +243,13 @@
       "to": "rejected",
       "guard": "busy != 0 || a1 != 0",
       "returns": "0",
-      "src": "ai_StartZunftLevel3:7",
+      "src": "am_PssblZunftLevel3:7",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-elig",
-      "src": "ai_StartZunftLevel3:7",
+      "src": "am_PssblZunftLevel3:7",
       "doc": "The call is top-level, so eligibility is checked."
     },
     {
@@ -257,19 +257,19 @@
       "to": "rejected",
       "guard": "!eligible",
       "calls": [
-        "amt_CheckHighOfficeEligibility"
+        "amt_PossblUseEhrenamtLevel3"
       ],
       "returns": "0",
-      "src": "ai_StartZunftLevel3:13",
+      "src": "am_PssblZunftLevel3:13",
       "doc": "The actor holds no high guild office."
     },
     {
       "from": "c-elig",
       "to": "c-office",
       "calls": [
-        "amt_CheckHighOfficeEligibility"
+        "amt_PossblUseEhrenamtLevel3"
       ],
-      "src": "ai_StartZunftLevel3:16",
+      "src": "am_PssblZunftLevel3:16",
       "doc": "The actor is eligible. Its office decides the action."
     },
     {
@@ -277,10 +277,10 @@
       "to": "rejected",
       "guard": "office == 0x1e && picker_ret == 0",
       "calls": [
-        "ai_PickOfficeRival"
+        "am_CalcZunftLevel3ForParfuemer"
       ],
       "returns": "0",
-      "src": "ai_StartZunftLevel3:20",
+      "src": "am_PssblZunftLevel3:20",
       "doc": "Office 0x1e has no rival to act against."
     },
     {
@@ -293,10 +293,10 @@
         "ret = 0x38"
       ],
       "calls": [
-        "ai_PickOfficeRival"
+        "am_CalcZunftLevel3ForParfuemer"
       ],
       "returns": "0x38",
-      "src": "ai_StartZunftLevel3:22",
+      "src": "am_PssblZunftLevel3:22",
       "doc": "Office 0x1e found a rival: the action targets that entity with mode 1."
     },
     {
@@ -304,9 +304,9 @@
       "to": "c-result",
       "guard": "office == 0x20",
       "calls": [
-        "ai_SelectZunftPrivilege0x20Target"
+        "am_CalcZunftLevel3ForSteinmetz"
       ],
-      "src": "ai_StartZunftLevel3:28",
+      "src": "am_PssblZunftLevel3:28",
       "doc": "Office 0x20 uses its own privilege picker."
     },
     {
@@ -314,16 +314,16 @@
       "to": "c-result",
       "guard": "office == 0x1f || office == 0x21",
       "calls": [
-        "ai_SelectZunftPrivilegeGroup"
+        "am_CalcZunftLevel3ForSchmiedTischler"
       ],
-      "src": "ai_StartZunftLevel3:31",
+      "src": "am_PssblZunftLevel3:31",
       "doc": "Offices 0x1f and 0x21 share the group privilege picker."
     },
     {
       "from": "c-office",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartZunftLevel3:34",
+      "src": "am_PssblZunftLevel3:34",
       "doc": "The office code has no high guild action."
     },
     {
@@ -331,7 +331,7 @@
       "to": "rejected",
       "guard": "picker_ret == 0",
       "returns": "0",
-      "src": "ai_StartZunftLevel3:37",
+      "src": "am_PssblZunftLevel3:37",
       "doc": "The picker found nobody to act on."
     },
     {
@@ -343,7 +343,7 @@
         "ret = 0x38"
       ],
       "returns": "0x38",
-      "src": "ai_StartZunftLevel3:39",
+      "src": "am_PssblZunftLevel3:39",
       "doc": "The picker found a target: the action is stored with mode 4."
     },
     {
@@ -351,7 +351,7 @@
       "to": "run-failed",
       "guard": "rec_type != 7 && rec_type != 0x16",
       "returns": "0",
-      "src": "ai_RunZunftLevel3:6",
+      "src": "am_ExecZunftLevel3:6",
       "doc": "The stored request is not a guild office action, so nothing is done."
     },
     {
@@ -361,11 +361,11 @@
         "run_ret = 0x38"
       ],
       "calls": [
-        "amt_HandleOfficeAction"
+        "amt_ExecUseEhrenamtLevel3"
       ],
       "returns": "0x38",
       "doc": "Message {out+0x10, out+4, 0}.",
-      "src": "ai_RunZunftLevel3:8"
+      "src": "am_ExecZunftLevel3:8"
     }
   ]
 }

@@ -2,9 +2,9 @@
 
 Generated from [`data/actions/he-run-suchen.json`](../../data/actions/he-run-suchen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.
+Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_AllocVorkommenSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-suchen)
 
@@ -41,19 +41,19 @@ stateDiagram-v2
 | 0 Started | `0` | initial | The search job was just created; the first call only moves it to the searching state. |  |
 | 1 Searching | `1` | normal | The workers are out searching until the due time. |  |
 | -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state. The next call releases every entity slot whose assigned action is this record with he_AssignActionSlot(0, ...), then frees the record. |  |
-| Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
+| Freed |  | final | The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunVorkommenSuchen:61` |
-| 1 | -1/-2 Cancel requested | step |  | Freed | Search cancelled: the workers go back to being free and nothing is credited. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunVorkommenSuchen:78` |
+| 1 | -1/-2 Cancel requested | step |  | Freed | Search cancelled: the workers go back to being free and nothing is credited. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunVorkommenSuchen:78` |
 | 2 | 0 Started | step |  | 1 Searching | First call after creation: the search begins. |  |  | `he_RunVorkommenSuchen:11` |
-| 3 | 1 Searching | step | `workers == 0` | Freed | No workers: freed without releasing slots. |  | `he_FreeAction` | `he_RunVorkommenSuchen:14` |
+| 3 | 1 Searching | step | `workers == 0` | Freed | No workers: freed without releasing slots. |  | `he_FreeHandlungsEinheit` | `he_RunVorkommenSuchen:14` |
 | 4 | 1 Searching | step | `!due` | 1 Searching | The workers are still searching; the due time has not come. |  |  | `he_RunVorkommenSuchen:17` |
-| 5 | 1 Searching | step | `!building_ok` | -1/-2 Cancel requested | The workers' building no longer exists, so the search ends without goods. action_state = -1, handled on the next call. |  | `gm_ResolveEntityById` | `he_RunVorkommenSuchen:22` |
-| 6 | 1 Searching | step |  | Freed | The workers come back with goods and the owner is told. Amount = (random below v + v) * workers with v = 40 * prototype field +0x36 of object f_ac. Message 0x1bb8, icon 0x5f1, sound _NACHRICHTEN_HS_08. The workers are reassigned to the building. | `credited = 1` | `gm_ResolveEntityById` `gm_RandomMod` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunVorkommenSuchen:59` |
+| 5 | 1 Searching | step | `!building_ok` | -1/-2 Cancel requested | The workers' building no longer exists, so the search ends without goods. action_state = -1, handled on the next call. |  | `gm_FindById` | `he_RunVorkommenSuchen:22` |
+| 6 | 1 Searching | step |  | Freed | The workers come back with goods and the owner is told. Amount = (random below v + v) * workers with v = 40 * prototype field +0x36 of object f_ac. Message 0x1bb8, icon 0x5f1, sound _NACHRICHTEN_HS_08. The workers are reassigned to the building. | `credited = 1` | `gm_FindById` `gm_RandomMod` `cm_SendSellObjekt` `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunVorkommenSuchen:59` |
 
 ## Events
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `workers` | input | int | 1 | 0.. | f_14 + f_18, the workers assigned to the search. |
 | `due` | input | bool | 0 |  | The due time at +0x52 is earlier than the game time. |
-| `building_ok` | input | bool | 1 |  | gm_ResolveEntityById(f_b0) finds the building. |
+| `building_ok` | input | bool | 1 |  | gm_FindById(f_b0) finds the building. |
 | `credited` | output | bool | 0 |  | The found goods were credited. |
 
 ## Sources
@@ -76,7 +76,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunVorkommenSuchen` | C source | EXACT | GOLDTL `0x005727f0` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `he_StartSuchen` | C source | EXACT | GOLDTL `0x00572780` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_AllocVorkommenSuchen` | C source | EXACT | GOLDTL `0x00572780` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 
 ## Notes
 

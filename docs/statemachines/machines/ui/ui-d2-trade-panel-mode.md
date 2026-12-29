@@ -61,11 +61,11 @@ stateDiagram-v2
 | 2 | Not yet classified | setup | `own` | Own building | The building is the player's own. | `free = 1` |  | `0x005bada3` |
 | 3 | Not yet classified | setup | `market` | Market | A foreign building of the market kind: priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `gm_StartFilteredEntitySearch` `gm_CalcLevelProductionBonus` `d2_SetSlotVisibility` | `0x005bae4e` |
 | 4 | Not yet classified | setup |  | Foreign building | Any other foreign building accepts deliveries only. | `deliver = 1` | `d2_SetSlotVisibility` | `0x005bae4e` |
-| 5 | any state | frame | `own` | Own building | The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here. | `free = 1`<br>`deliver = permit ? 1 : deliver` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
-| 6 | any state | frame | `!open` | Foreign building, closed | A foreign building that closed for the night stops all trade while the panel is up. Only the holder of special object 0x299 may still deliver. | `priced = 0`<br>`deliver = permit`<br>`free = 0` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
-| 7 | any state | frame | `market` | Market | The open market keeps priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
-| 8 | Import counter | frame |  | Import counter | The open counter is a foreign building, so the per frame test adds the delivery right to the import setup. | `deliver = 1` | `gm_IsGebaeudeOpen` | `0x005bb193` |
-| 9 | any state | frame |  | Foreign building | An open foreign building accepts deliveries. | `deliver = 1` | `gm_IsGebaeudeOpen` | `0x005bb193` |
+| 5 | any state | frame | `own` | Own building | The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here. | `free = 1`<br>`deliver = permit ? 1 : deliver` | `lc_BetriebOffen` `ob_PotionActive` | `0x005bb193` |
+| 6 | any state | frame | `!open` | Foreign building, closed | A foreign building that closed for the night stops all trade while the panel is up. Only the holder of special object 0x299 may still deliver. | `priced = 0`<br>`deliver = permit`<br>`free = 0` | `lc_BetriebOffen` `ob_PotionActive` | `0x005bb193` |
+| 7 | any state | frame | `market` | Market | The open market keeps priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `lc_BetriebOffen` `ob_PotionActive` | `0x005bb193` |
+| 8 | Import counter | frame |  | Import counter | The open counter is a foreign building, so the per frame test adds the delivery right to the import setup. | `deliver = 1` | `lc_BetriebOffen` | `0x005bb193` |
+| 9 | any state | frame |  | Foreign building | An open foreign building accepts deliveries. | `deliver = 1` | `lc_BetriebOffen` | `0x005bb193` |
 
 ## Events
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | `mode` | input | int | 1 | 0 = plain, 1 = cart management, 2 = import counter, 4 = export counter, 8 = market stall | modeFlags argument of the panel. |
 | `own` | input | bool | 1 |  | Owner field +0x27 of the building equals the local player slot. |
 | `market` | input | bool | 0 |  | Prototype kind of the building is 0xa, the market. |
-| `open` | input | bool | 1 |  | gm_IsGebaeudeOpen reports the building open, or UI flag 0x200 is set. |
+| `open` | input | bool | 1 |  | lc_BetriebOffen reports the building open, or UI flag 0x200 is set. |
 | `permit` | input | bool | 0 |  | The player holds the active special object 0x299. Its name was not read; it grants delivery to any building. |
 | `free` | output | bool | 0 |  | Frame field v4c: goods move without payment because both sides belong to the player. |
 | `deliver` | output | bool | 0 |  | Frame field v3c: the player may put goods into this storage. |
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTradeInventoryPanel` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_Transport` | native disassembly | EXACT | GOLDTL `0x005ba910` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

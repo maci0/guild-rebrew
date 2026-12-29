@@ -29,7 +29,7 @@
       "status": "RELOC"
     },
     {
-      "function": "main_WindowProc",
+      "function": "WindowProc",
       "module": "GOLDTL",
       "va": "0x00538250",
       "basis": "source",
@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_WindowActivated, set to 1 once by main_OpenEngine. Before that, focus changes do not touch the devices."
+      "doc": "main_WindowActivated, set to 1 once by main_OpenGameEngine. Before that, focus changes do not touch the devices."
     },
     {
       "name": "result",
@@ -268,17 +268,17 @@
         "SetWindowPos"
       ],
       "doc": "The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom.",
-      "src": "main_WindowProc:72"
+      "src": "WindowProc:72"
     },
     {
       "from": "acquired",
       "to": "acquired",
       "event": "focus-lost",
-      "doc": "Before main_OpenEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired.",
+      "doc": "Before main_OpenGameEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired.",
       "calls": [
         "SetWindowPos"
       ],
-      "src": "main_WindowProc:70"
+      "src": "WindowProc:70"
     },
     {
       "from": "released",
@@ -291,21 +291,21 @@
         "ctr_AcquireMouse"
       ],
       "doc": "The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again.",
-      "src": "main_WindowProc:60"
+      "src": "WindowProc:60"
     },
     {
       "from": "acquired",
       "to": "acquired",
       "event": "focus-gained",
       "doc": "Activation while the devices are already held changes nothing.",
-      "src": "main_WindowProc:25"
+      "src": "WindowProc:25"
     },
     {
       "from": "released",
       "to": "released",
       "event": "focus-lost",
       "doc": "A repeated deactivation changes nothing.",
-      "src": "main_WindowProc:66"
+      "src": "WindowProc:66"
     }
   ],
   "notes": [

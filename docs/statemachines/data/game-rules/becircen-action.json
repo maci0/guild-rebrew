@@ -72,7 +72,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of gm_HandleBecircen: 0x60 rejected AI request, 0x10 AI action done, 1 or 0 for the player path. gm_HandleBecircenPrivilege discards it."
+      "doc": "Return value of gm_HandleBecircen: 0x60 rejected AI request, 0x10 AI action done, 1 or 0 for the player path. prvc_Becircen discards it."
     }
   ],
   "events": [
@@ -152,7 +152,7 @@
       "actions": [
         "ret = 0x60"
       ],
-      "doc": "The AI asked for fewer than 1, more than 5, or more action points than the person has. Nothing is spent and 0x60 is returned. The only caller, gm_HandleBecircenPrivilege:16,28, discards the value and returns 2 or 10.",
+      "doc": "The AI asked for fewer than 1, more than 5, or more action points than the person has. Nothing is spent and 0x60 is returned. The only caller, prvc_Becircen:16,28, discards the value and returns 2 or 10.",
       "src": "gm_HandleBecircen:11"
     },
     {
@@ -162,7 +162,7 @@
       "actions": [
         "ret = 0x60"
       ],
-      "doc": "The person the AI wanted to charm no longer exists. Nothing is spent and 0x60 is returned. The only caller, gm_HandleBecircenPrivilege:16,28, discards the value and returns 2 or 10.",
+      "doc": "The person the AI wanted to charm no longer exists. Nothing is spent and 0x60 is returned. The only caller, prvc_Becircen:16,28, discards the value and returns 2 or 10.",
       "src": "gm_HandleBecircen:15"
     },
     {
@@ -178,7 +178,7 @@
         "cm_RequestModifyHealth",
         "cm_RequestCopyEntityData"
       ],
-      "doc": "The AI person charms the target: the points are spent and the favor between the two rises by the computed amount (effective role level difference + 10, times the points). 0x10 is returned. The only caller, gm_HandleBecircenPrivilege:16,28, discards the value and returns 2 or 10.",
+      "doc": "The AI person charms the target: the points are spent and the favor between the two rises by the computed amount (effective role level difference + 10, times the points). 0x10 is returned. The only caller, prvc_Becircen:16,28, discards the value and returns 2 or 10.",
       "src": "gm_HandleBecircen:19"
     },
     {

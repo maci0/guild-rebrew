@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-death-pact.json`](../../data/actions/he-start-death-pact.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Pakt mit dem Tod (death pact) collector walk, action 0x8a](action-death-pact.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Pakt mit dem Tod (death pact) collector walk, action 0x8a](action-death-pact.md)
 
 Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of action-death-pact.
 
@@ -35,7 +35,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Untouched (hold flag) | `0` | final | The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game. |  |
 | Freed: no building |  | final | The house owns no building the pact could use, so the action is discarded at once without any message. |  |
 | 0 Requested: pact running | `0` | final | The death pact is active on up to five buildings of the house; the per-step handler starts a minute later. The list at +0xb4 is zero-terminated when shorter than 5, f_b0 = 0, due time now + 1 minute, pending_command_id = command id. |  |
@@ -45,14 +45,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `0x00578e1a` |
-| 1 | Record filled, action_state 0 | create | `n_buildings == 0` | Freed: no building | No matching building of the acting house was found, so the pact has nothing to work on. | `freed = 1` | `ai_CollectMatchingBuildings` `he_FreeAction` | `0x00578e55` |
+| 1 | Record filled, action_state 0 | create | `n_buildings == 0` | Freed: no building | No matching building of the acting house was found, so the pact has nothing to work on. | `freed = 1` | `ai_CollectMatchingBuildings` `he_FreeHandlungsEinheit` | `0x00578e55` |
 | 2 | Record filled, action_state 0 | create |  | 0 Requested: pact running | The buildings the pact applies to are written into the record and the action is started. | `requested_state = 0` | `ai_CollectMatchingBuildings` `gm_AddTime` `cm_SendSetHE` | `0x00578e62` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -60,8 +60,8 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `hold` | input | bool | 0 |  | flags & 4 at +0x78 of the action record. The handler returns at once when it is set. |
 | `n_buildings` | input | int | 1 | 0..5 | Return value of ai_CollectMatchingBuildings(house record, 5, 4, 0, 0, 0, 5, rec + 0xb4). |
-| `freed` | output | bool | 0 |  | 1 when the handler called he_FreeAction on the record. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `freed` | output | bool | 0 |  | 1 when the handler called he_FreeHandlungsEinheit on the record. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 

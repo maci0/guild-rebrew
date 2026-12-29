@@ -60,7 +60,7 @@ stateDiagram-v2
 | 7 | Owner check and routing | automatic | `action == 4` | Graveyard picker | Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege. |  | `d2_RunGraveyardPickerDialog` `d2_ConfirmGrabpflege` | `d2_StartGrabpflege:4` |
 | 8 | Owner check and routing | automatic |  | No picker | Unknown action value: nothing opens. |  |  | `d2_StartEinbruchTargetSelect:6` |
 | 9 | City map picker | picker-closed |  | No picker | The HUD is restored and the object selection is cleared. |  | `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` | `d2_StartEinbruchTargetSelect:21` |
-| 10 | Graveyard picker | picker-closed |  | No picker | Camera and UI mode are ended. |  | `d3_EndCameraAndUiMode` | `d2_StartGrabpflege:11` |
+| 10 | Graveyard picker | picker-closed |  | No picker | Camera and UI mode are ended. |  | `sv_ZoomOut` | `d2_StartGrabpflege:11` |
 
 ## Events
 

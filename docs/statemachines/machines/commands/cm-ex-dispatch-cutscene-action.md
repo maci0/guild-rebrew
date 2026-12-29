@@ -70,13 +70,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | exec | `!active_match` | Not the active cutscene, returns 1 | The cutscene named in the packet is not the one running here. | `ret = 1` |  | `cm_ExDispatchCutsceneAction:5` |
-| 1 | Idle | exec | `kind == 1 && ent_live` | 1 queue hide character | The actor is hidden, for example when it leaves the scene. | `ret = 0` | `cut_QueueHideCharacter` | `cm_ExDispatchCutsceneAction:32` |
+| 1 | Idle | exec | `kind == 1 && ent_live` | 1 queue hide character | The actor is hidden, for example when it leaves the scene. | `ret = 0` | `cmb_ActEscapeDisappear` | `cm_ExDispatchCutsceneAction:32` |
 | 2 | 1 queue hide character | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExDispatchCutsceneAction:62` |
-| 3 | Idle | exec | `kind == 2 && ent_live` | 2 start combat attack | The actor attacks, as in a duel or robbery scene. It is first put at the exact position the sending machine had. | `ret = 0` | `cut_SyncEntityTransform` `cut_StartCombatAttack` | `cm_ExDispatchCutsceneAction:10` |
+| 3 | Idle | exec | `kind == 2 && ent_live` | 2 start combat attack | The actor attacks, as in a duel or robbery scene. It is first put at the exact position the sending machine had. | `ret = 0` | `cut_SyncEntityTransform` `cmb_ActAttack` | `cm_ExDispatchCutsceneAction:10` |
 | 4 | 2 start combat attack | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExDispatchCutsceneAction:62` |
-| 5 | Idle | exec | `kind == 3 && ent_live` | 3 update conquer flag | The flag that shows a building as conquered is updated at the actor's position. | `ret = 0` | `cut_SyncEntityTransform` `d3_UpdateConquerFlag` | `cm_ExDispatchCutsceneAction:50` |
+| 5 | Idle | exec | `kind == 3 && ent_live` | 3 update conquer flag | The flag that shows a building as conquered is updated at the actor's position. | `ret = 0` | `cut_SyncEntityTransform` `cmb_ActConquerField` | `cm_ExDispatchCutsceneAction:50` |
 | 6 | 3 update conquer flag | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExDispatchCutsceneAction:62` |
-| 7 | Idle | exec | `kind == 4 && ent_live` | 4 start ground collect action | The actor starts collecting something from the ground. | `ret = 0` | `gm_StartGroundCollectAction` | `cm_ExDispatchCutsceneAction:37` |
+| 7 | Idle | exec | `kind == 4 && ent_live` | 4 start ground collect action | The actor starts collecting something from the ground. | `ret = 0` | `cmb_ActRobTakeGood` | `cm_ExDispatchCutsceneAction:37` |
 | 8 | 4 start ground collect action | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExDispatchCutsceneAction:62` |
 | 9 | Idle | exec | `kind == 5 && ent_live` | 5 start ground pickup animation | The actor plays the animation of picking something up. | `ret = 0` | `gm_StartGroundPickupAnimation` | `cm_ExDispatchCutsceneAction:42` |
 | 10 | 5 start ground pickup animation | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExDispatchCutsceneAction:62` |
