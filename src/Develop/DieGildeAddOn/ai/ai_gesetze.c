@@ -30,9 +30,9 @@ struct AI_LAW_ENTITY {
 	unsigned char f164;
 };
 
-typedef struct BUF_490c10 BUF_490c10;
+typedef struct AIG_LAW_EVAL_BUF AIG_LAW_EVAL_BUF;
 
-struct BUF_490c10 {
+struct AIG_LAW_EVAL_BUF {
 	char pad_00[0x18];
 	int idx;
 	char pad_1c[0x8];
@@ -331,7 +331,7 @@ int aig_eval_Baupreise(char* e, int unused, int* out)
 /* ADDRESS: GOLDDE 0x00491650 */
 int aig_eval_Pachtpreise(AI_LAW_ENTITY* entity, int unused, int* out)
 {
-	BUF_490c10 buf;
+	AIG_LAW_EVAL_BUF buf;
 	int v;
 	int t;
 

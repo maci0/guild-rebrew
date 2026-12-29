@@ -42,7 +42,7 @@ typedef struct HMT_HIST_PAIR {
 	HMT_HIST_REC* r1;
 } HMT_HIST_PAIR;
 
-struct rec_4ac9c0 {
+struct HMT_RULER_RECORD {
 	int id;
 	int begin;
 	int end;
@@ -51,11 +51,11 @@ struct rec_4ac9c0 {
 };
 
 /* SIZE 0x2c */
-struct hist_4ac9c0 {
+struct HMT_RULER_HISTORY {
 	int n0;
 	int n1;
-	struct rec_4ac9c0* r0;
-	struct rec_4ac9c0* r1;
+	struct HMT_RULER_RECORD* r0;
+	struct HMT_RULER_RECORD* r1;
 };
 
 /* SIZE 0x2c */
@@ -86,13 +86,13 @@ typedef struct OfficeCandidateHit {
 	float f;
 } OfficeCandidateHit;
 
-typedef struct Hit4ad6a0 {
+typedef struct AMT_SPECIAL_OFFICE_HIT {
 	char* p;
 	float f;
-} Hit4ad6a0;
+} AMT_SPECIAL_OFFICE_HIT;
 
 /* Message record handed to the guild request buffer (0xf8 bytes); only the fields written below are evidenced. */
-typedef struct Msg4ad6a0 {
+typedef struct AMT_SPECIAL_OFFICE_MSG {
 	char pad0[4];
 	unsigned char type; /* +0x04 */
 	char pad5[3];
@@ -109,7 +109,7 @@ typedef struct Msg4ad6a0 {
 	int selected_owner_id;  /* +0x68 */
 	int office_id;          /* +0x6c */
 	char pad70[0x88];       /* +0x70 */
-} Msg4ad6a0;
+} AMT_SPECIAL_OFFICE_MSG;
 
 /* SIZE 0x1d0 */
 typedef struct {
@@ -175,7 +175,7 @@ char* cm_GetCommandResult(int);
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 int lr_GetEntry(int a);
-int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h);
+int hmt_WriteHistoricalDfn(struct HMT_RULER_HISTORY* h);
 int ai_LoadHistoricalDfn(Table* t);
 
 #pragma data_seg(".data")
@@ -452,7 +452,7 @@ unsigned int hmt_CreateBinaryFile(void)
 		GetPrivateProfileStringA(key, "end", "-1", buf, 0x100, path);
 		hist.r0[i].end = atoi(buf);
 	}
-	if (hmt_WriteHistoricalDfn((struct hist_4ac9c0*) &hist) != 0) {
+	if (hmt_WriteHistoricalDfn((struct HMT_RULER_HISTORY*) &hist) != 0) {
 		goto err;
 	}
 	m_free_debug(hist.r1);
@@ -475,7 +475,7 @@ err:
 /* ADDRESS: GOLDTL 0x004ac9c0 */
 /* ADDRESS: GOLDDETL 0x0049ad00 */
 /* ADDRESS: GOLDDE 0x004ac8a0 */
-int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h)
+int hmt_WriteHistoricalDfn(struct HMT_RULER_HISTORY* h)
 {
 	int magic;
 	void* f;
@@ -974,9 +974,9 @@ void amt_VacateSpecialOffice(void)
 /* ADDRESS: GOLDDE 0x004ad580 */
 void amt_AssignSpecialOffices(void)
 {
-	Hit4ad6a0 hits[4];
+	AMT_SPECIAL_OFFICE_HIT hits[4];
 	int info[6];
-	Msg4ad6a0 msg;
+	AMT_SPECIAL_OFFICE_MSG msg;
 	char* obj;
 	char* best;
 	char* rec;

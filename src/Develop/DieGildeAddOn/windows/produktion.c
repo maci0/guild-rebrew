@@ -315,7 +315,7 @@ typedef struct {
 	int f68;
 	int f6c;
 	char pad70[0x88];
-} Req_59c000;
+} PROD_METAL_REQUEST;
 
 typedef struct {
 	unsigned char kind;
@@ -475,14 +475,14 @@ typedef struct {
 	unsigned char b5 : 1;
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
-} Bits8_5988b0;
+} PROD_COLOR_KEY_BITS;
 
 typedef struct {
 	unsigned char id;
 	unsigned char b;
-	Bits8_5988b0 f;
+	PROD_COLOR_KEY_BITS f;
 	unsigned char d;
-} Key4_5988b0;
+} PROD_TRANSPARENCY_KEY;
 
 /* lpGebaeudePROT row (0x24d bytes); the price at +0x243 is an unaligned int. */
 typedef struct {
@@ -490,12 +490,12 @@ typedef struct {
 	char name[0x242];
 	unsigned char preis[4];
 	unsigned char rest[6];
-} GebRow_5988b0;
+} PROD_BUILDING_PRICE_ROW;
 
 typedef struct {
 	unsigned char kind;
 	unsigned char remaining[0x24c];
-} BuildingProto599350;
+} PROD_BUILDING_PROTO_VIEW;
 
 typedef struct {
 	char pad0[4];
@@ -519,7 +519,7 @@ typedef struct {
 	float rot[3];
 	char name[0x3f];
 	char pad_db[0x1d];
-} Msg_599350;
+} PROD_BUILDING_MENU_MSG;
 
 #if !defined(REBREW_GOLD)
 typedef struct {
@@ -710,7 +710,7 @@ typedef struct {
 	int f68; /* +0x68 */
 	int f6c; /* +0x6c */
 	char pad70[0x88];
-} Msg_59d380;
+} PROD_ROBBER_TARGET_MSG;
 
 typedef struct {
 	int x0;
@@ -963,7 +963,7 @@ typedef struct Rec {
 } Rec;
 
 #pragma pack(push, 2)
-typedef struct Msg5a2db0 {
+typedef struct PROD_TAVERN_CONTACT_MSG {
 	int pad0;
 	unsigned char type;
 	char pad5[3];
@@ -978,7 +978,7 @@ typedef struct Msg5a2db0 {
 	int target;
 	int from;
 	char pad64[0xf8 - 0x64];
-} Msg5a2db0;
+} PROD_TAVERN_CONTACT_MSG;
 
 #pragma pack(pop)
 
@@ -1624,7 +1624,7 @@ int vfs_TFindFileName(char*, int, int, char*);
 void d3_SetObjectAngle(char*, float*);
 void d3t_StartAnimation(char*, char*, int);
 void d3t_InflateGroup(char*);
-void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
+void d3_ChangeObjectTransparency(char*, char*, PROD_TRANSPARENCY_KEY);
 void d2_ShowStatusBanner(char*);
 void d3l_Calc(unsigned char);
 int gm_CalcBuildingCost(int, int);
@@ -4853,7 +4853,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	char* pCandidate;
 	char* pTemp;
 	char* pAktuell;
-	GebRow_5988b0* pRow;
+	PROD_BUILDING_PRICE_ROW* pRow;
 	BUILDING_RECORD* pSuch;
 	int i;
 	int iFrei;
@@ -4873,7 +4873,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	pCandidate = 0;
 	pPrev = 0;
 	fAbstand = 1.0e9f;
-	cTyp = ((GebRow_5988b0*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp].category;
+	cTyp = ((PROD_BUILDING_PRICE_ROW*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp].category;
 	iFlag44 = 1;
 #else
 	iFlag48 = 1;
@@ -4884,7 +4884,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	iRot = 0;
 	iAnzahl = 0;
 	pPrev = 0;
-	cTyp = ((GebRow_5988b0*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp].category;
+	cTyp = ((PROD_BUILDING_PRICE_ROW*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp].category;
 	fAbstand = 1.0e9f;
 #endif
 	if (cTyp == 2) {
@@ -4905,7 +4905,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	memset(pListe, 0, sizeof(pListe));
 	memset(pObjekte, 0, sizeof(pObjekte));
 	*(int*) cName = *(int*) "gb_";
-	strcat(cName, ((GebRow_5988b0*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp].name);
+	strcat(cName, ((PROD_BUILDING_PRICE_ROW*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp].name);
 	strupr(cName + 2);
 	for (fPruef = 0.0f; fPruef < 128.0f; fPruef += 1.0f) {
 		if (fPruef != 0.0f) {
@@ -4935,7 +4935,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		return 0;
 	}
 	iKennung = (unsigned short) gm_RandomMod(iAnzahl);
-	if (((GebRow_5988b0*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp].category == 0x21) {
+	if (((PROD_BUILDING_PRICE_ROW*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp].category == 0x21) {
 		iKennung =
 			(*(unsigned char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 9 + gm_LocalPlayerSlot * 0x21c) != 1);
 	}
@@ -4952,7 +4952,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		do {
 			pNaechster = pListe[i];
 			if (pNaechster != 0) {
-				Key4_5988b0 key;
+				PROD_TRANSPARENCY_KEY key;
 
 				d3r_World(pNaechster, pNaechster + 0x4c, fPos);
 				sprintf(cBafPfad, "%s*sp_BAU_WIMPEL.ogr", d3_GroupsPath);
@@ -5088,7 +5088,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				}
 				if (pAktuell != 0) {
 					if (fPruef < 90.0f) {
-						Key4_5988b0 key;
+						PROD_TRANSPARENCY_KEY key;
 
 						cFlag = *(unsigned char*) (pAktuell + SELBOX_TINT_OFF) & ~NODE_FLAG_BIT;
 						memset(&key, 0, sizeof(key));
@@ -5154,7 +5154,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					vMatCalculateRotation(fVec, fMatrix);
 				}
 				if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0 && iFrei != 0) {
-					pRow = &((GebRow_5988b0*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp];
+					pRow = &((PROD_BUILDING_PRICE_ROW*) gm_QueryBaseRegistry.lpGebaeudePROT)[gebaeudetyp];
 					i = gm_CalcBuildingCost(
 						(int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + gm_LocalPlayerSlot * 0x21c),
 						gebaeudetyp
@@ -5223,7 +5223,7 @@ void d2_ShowBuildingMenu(void)
 	int sv_CompareInventarBarvermoegen(int, int, int, unsigned char);
 	char path[0x104];
 	char buf[0x80];
-	Msg_599350 msg;
+	PROD_BUILDING_MENU_MSG msg;
 	int ids[10];
 	int flag;
 	int count;
@@ -6918,7 +6918,7 @@ int d2_RunProductionTradeDialog(char* building)
 /* ADDRESS: GOLDDETL 0x005812a0 */
 int d2_RunMetalProduktionDialog(char* building)
 {
-	Req_59c000 req;
+	PROD_METAL_REQUEST req;
 	int up_button_id;
 	int down_button_id;
 	int count_label_id;
@@ -7719,7 +7719,7 @@ void d2_SelectPickpocketTarget(int building)
 /* ADDRESS: GOLD 0x005945c0 */
 int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 {
-	Msg_59d380 message;
+	PROD_ROBBER_TARGET_MSG message;
 	char buf[512];
 	char* event;
 	int i;
@@ -11945,7 +11945,7 @@ void d2_OpenDunkleEcke(char* building, char* context)
 /* ADDRESS: GOLD 0x00599bd0 */
 void d2_RunWirtshausContactMenu(char* target, char* actor)
 {
-	Msg5a2db0 m;
+	PROD_TAVERN_CONTACT_MSG m;
 	char* p1;
 	char* p2;
 	char* p3;

@@ -48,13 +48,13 @@ typedef struct {
 	int used;
 	char pad60[0x290];
 	void* ent;
-} Ctl_5b4c80;
+} DBG_CONTROL_ENTITY_VIEW;
 
 /* SIZE 0x21c */
 typedef struct {
 	unsigned short slot;
 	char pad2[0x21a];
-} Ent_5b4c80;
+} DBG_ENTITY_SLOT_VIEW;
 
 typedef struct {
 	unsigned char r;
@@ -851,20 +851,20 @@ void misc_ShowPlayer(void)
 						break;
 					}
 					ids[i] = -1;
-					if (((Ent_5b4c80*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].slot != 0xffff) {
+					if (((DBG_ENTITY_SLOT_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].slot != 0xffff) {
 						ids[i] = d2_GetWindowListItem(
 							-1,
 							d2_CurrentWindowId,
 							io_Text(
 								(char*) ((int) "%it[%1N4]$6THeCnt:%i$A"),
-								((Ent_5b4c80*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].slot,
+								((DBG_ENTITY_SLOT_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].slot,
 								misc_GetHeCount(
-									(int*) &((Ent_5b4c80*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+									(int*) &((DBG_ENTITY_SLOT_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
 								)
 							)
 						);
 						((D2_CONTROL_TL*) d2_GuiElementTable)[ids[i]].associated_object =
-							&((Ent_5b4c80*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
+							&((DBG_ENTITY_SLOT_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 						n++;
 						((D2_CONTROL_TL*) d2_GuiElementTable)[ids[i]].value_05c = 1;
 					}

@@ -126,7 +126,7 @@ typedef struct {
 typedef struct {
 	unsigned char kind;
 	unsigned char rest[0x24c];
-} BuildingProto572ff0;
+} HE_CORE_BUILDING_PROTO;
 
 typedef struct {
 	char pad0[4];
@@ -144,7 +144,7 @@ typedef struct {
 	char pad64[0x3c];
 	int fa0;
 	char pada4[0x54];
-} Msg572ff0;
+} HE_CORE_EVENT_MSG;
 
 typedef struct {
 	float x;
@@ -1455,7 +1455,7 @@ void he_AllocAiWatchTransport(char* c)
 /* ADDRESS: GOLDDE 0x0056a960 */
 void he_RunAiWatchTransport(char* a)
 {
-	Msg572ff0 msg;
+	HE_CORE_EVENT_MSG msg;
 	char buf[0x80];
 	int m = 0;
 	int left = 0;

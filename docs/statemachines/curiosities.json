@@ -856,7 +856,7 @@
       "sv_HandleCitizenComments:30",
       "sv_HandleCitizenComments:57",
       "sv_HandleCitizenComments:81",
-      "sv_HandleCitizenComments:255",
+      "sv_HandleCitizenComments:256",
       "gm_RandomMod:1"
     ],
     "basis": "source"
@@ -1362,8 +1362,8 @@
     "text": "Backward scan inserts new opening at the higher-ranked entry's index, pushing it down.",
     "evidence": [
       "GOLDTL 0x004e8d10",
-      "amt_SelectOfficeCandidates:78",
-      "amt_SelectOfficeCandidates:96"
+      "amt_SelectOfficeCandidates:79",
+      "amt_SelectOfficeCandidates:99"
     ],
     "basis": "source"
   },

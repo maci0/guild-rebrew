@@ -423,7 +423,7 @@ typedef struct StateProto {
 	unsigned char kind;
 	unsigned char rest[0x24c];
 } StateProto;
-typedef struct Msg55c270 {
+typedef struct HE_UPGRADE_DUMMY_MSG {
 	char pad0[4];
 	unsigned char kind;
 	char pad05[3];
@@ -434,13 +434,13 @@ typedef struct Msg55c270 {
 	char pad37[0x58 - 0x37];
 	int x58;
 	char pad5c[0xf8 - 0x5c];
-} Msg55c270;
+} HE_UPGRADE_DUMMY_MSG;
 
-typedef struct Req55c270 {
+typedef struct HE_UPGRADE_DUMMY_REQ {
 	int id;
 	int x4;
 	char pad8[0x74];
-} Req55c270;
+} HE_UPGRADE_DUMMY_REQ;
 
 extern void cm_SendCopyEntityData(char*);
 
@@ -517,7 +517,7 @@ void he_RunUpgradeDummy(char* o)
 			);
 		}
 		else if (*(unsigned short*) rec == 0x12d) {
-			Msg55c270 msg;
+			HE_UPGRADE_DUMMY_MSG msg;
 			fill_dst = &msg;
 			fill_count = sizeof(msg);
 #ifdef NOASM
@@ -617,7 +617,7 @@ void he_RunUpgradeDummy(char* o)
 			rec[0x13] |= 0xa0;
 		}
 		{
-			Req55c270 m;
+			HE_UPGRADE_DUMMY_REQ m;
 
 			h = gm_ff_Objekt(e->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
 			*(pos14_7f4c00*) &m = gm_ClockTimestampNow;
@@ -1334,7 +1334,7 @@ char he_CollectTransporterDummies(char* name, int* list)
 /* --- he_PickRandomTransporterDummy.c --- */
 
 /* SIZE 0x84 */
-struct list_55d630 {
+struct HE_TRANSPORTER_PICK_LIST {
 	char* a[32];
 	int n;
 };
@@ -1343,7 +1343,7 @@ struct list_55d630 {
 #define TRANSP_FLAGS_OFF 0x210
 #define TRANSP_FILTER_OFF 0x1f0
 #else
-void d3_EnumObjectsUniverse(int scene, char* node, int flags, void* callback, struct list_55d630* context);
+void d3_EnumObjectsUniverse(int scene, char* node, int flags, void* callback, struct HE_TRANSPORTER_PICK_LIST* context);
 #define TRANSP_FLAGS_OFF 0x214
 #define TRANSP_FILTER_OFF 0x1f4
 #endif
@@ -1352,7 +1352,7 @@ void d3_EnumObjectsUniverse(int scene, char* node, int flags, void* callback, st
 /* ADDRESS: GOLDDE 0x00555210 */
 char* he_PickRandomTransporterDummy(char* o)
 {
-	struct list_55d630 l;
+	struct HE_TRANSPORTER_PICK_LIST l;
 	int saved;
 
 	memset(&l, 0, sizeof(l));
@@ -1971,7 +1971,7 @@ void he_TransportStadtStadt(char* transportEvent)
 typedef struct {
 	unsigned char type;
 	char pad1[0x24c];
-} GebProt_55e4a0;
+} HE_TRANSPORT_BUILDING_PROTO;
 void cm_RequestWalkOnPath(int who, int x, int y, int id);
 void cm_RequestChrMoveToUniverse(int a, int b, int c, char* name);
 
@@ -3168,7 +3168,7 @@ void he_AllocKraeuterSammeln(char* o)
 typedef struct {
 	unsigned char kind;
 	unsigned char unknown01[0x24c];
-} Building560290;
+} HE_HERB_BUILDING_PROTO;
 
 int gm_eval_SlotVoll(char*, int, int);
 
@@ -4996,7 +4996,7 @@ void he_AllocGebVerkaufen(char* u)
 typedef struct {
 	char type;
 	char pad1[0x24c];
-} Kind_5635b0;
+} HE_OFFER_BUILDING_PROTO;
 #pragma pack(pop)
 
 #pragma pack(push, 2)
@@ -5023,7 +5023,7 @@ typedef struct {
 	int value;
 	char padb4[4];
 	int tries;
-} Order_5635b0;
+} HE_BUILDING_OFFER_ORDER;
 
 /* Order step: from the third try on, sends message 0x6e with a chance
  * scaled by the order's value, then re-arms the order. */
@@ -5031,7 +5031,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x005635b0 */
 /* ADDRESS: GOLDDETL 0x00549780 */
 /* ADDRESS: GOLDDE 0x0055b140 */
-void he_RunBuildingOfferAction(Order_5635b0* o)
+void he_RunBuildingOfferAction(HE_BUILDING_OFFER_ORDER* o)
 {
 	char m[0xf8];
 	float f;
@@ -8581,7 +8581,7 @@ typedef struct {
 	int ent;   /* +0x58 */
 	int house; /* +0x5c */
 	char pad60[0x98];
-} Msg_568ed0;
+} HE_KIDNAP_MSG;
 
 /* ADDRESS: GOLDTL 0x00568ed0 */
 /* ADDRESS: GOLDDETL 0x0054ef10 */
@@ -8770,7 +8770,7 @@ void he_RunEntfuehren(char* action)
 				cm_RequestChangeAttribute();
 				cm_SendBlockCharacter(*(int*) (obj + 4), 5, 0);
 				{
-					Msg_568ed0 msg;
+					HE_KIDNAP_MSG msg;
 
 					memset(&msg, 0, sizeof(msg));
 					msg.kind = 0x3d;

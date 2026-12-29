@@ -81,7 +81,7 @@ int am_PssblUseObjDynastie(int kind, char* e, int busy, struct Msg* out1, struct
 int am_PssblUseObjGemeinheit(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
 int am_PssblUseObjUnversehrtheit(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
 struct Act;
-struct B18_499cc0;
+struct AM_METHOD_OUTPUT_BUF;
 int am_ExecAblassKaufen(int entityArg, char* purchaseReq, char* commandArg);
 int am_ExecAmtsbewerbung(int entity, char* request);
 int am_ExecBaumeister(char* entity, char* primary_order, char* secondary_order);
@@ -102,8 +102,8 @@ int am_PssblApsSparen(
 	int unused,
 	unsigned short* entity_id,
 	int busy,
-	struct B18_499cc0* out1,
-	struct B18_499cc0* out2
+	struct AM_METHOD_OUTPUT_BUF* out1,
+	struct AM_METHOD_OUTPUT_BUF* out2
 );
 int am_PssblUpgradeBetriebCredits(int actionKind, char* actor, int busy, struct Blk24* out1, struct Blk24* out2);
 int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* out2);

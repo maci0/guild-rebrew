@@ -80,7 +80,7 @@ typedef struct {
 	char pad2[3];
 } rec24;
 
-struct list_4b3fe0 {
+struct MIS_RADIO_LIST_VIEW {
 	int sel;
 	int items[34];
 };
@@ -576,14 +576,18 @@ int mis_ChooseMission(int missionKey)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1 &&
-			((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst].sel != -1 &&
+			((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst].sel !=
+				-1 &&
 			d2_CurrentElementId ==
-				((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
-					.items[((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
+				((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
+					.items[((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups +
+																			  0x8)))[lst]
 							   .sel]) {
 			e = MISSION_OBJECT(
-				((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst].items
-					[((struct list_4b3fe0*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst].sel]
+				((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
+					.items[((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups +
+																			  0x8)))[lst]
+							   .sel]
 			);
 			if (mis_PreviewMission(*e, hud_State.main_LoopFlags) != 0) {
 				result = *e;

@@ -333,7 +333,7 @@ typedef struct {
 	char padd[3];
 	int f10;
 	SEANCE_TARGET_REC rec;
-} Result_58ee70;
+} SEANCE_RESULT_RECORD;
 
 typedef struct {
 	int dlg;
@@ -349,7 +349,7 @@ typedef struct {
 	char pad25[3];
 	char entries[0x60];
 	int selected;
-} Dialog_58ee70;
+} SEANCE_DIALOG_STATE;
 
 typedef struct F8 {
 	int mask;
@@ -2720,7 +2720,7 @@ int d2_RunSeanceMenu(int entity, char* s, int resultOut)
 /* ADDRESS: GOLDDE 0x00586610 */
 void d2_RunSeanceAction(char* e)
 {
-	Result_58ee70 result;
+	SEANCE_RESULT_RECORD result;
 	unsigned char text[0x100];
 	GV_SLOT_ENTRY* rec;
 	int r;
@@ -2734,7 +2734,7 @@ void d2_RunSeanceAction(char* e)
 		0xff
 	);
 	if (rec != 0) {
-		Dialog_58ee70 dlg;
+		SEANCE_DIALOG_STATE dlg;
 		dlg.rec = (char*) rec;
 		dlg.rec_id = rec->slot_type;
 		v = gm_GetEntitySlotIndex(*(int*) (e + 0x65), rec);

@@ -1184,7 +1184,7 @@ char* sim_CreateCitizen(
 );
 
 #ifndef REBREW_SERVER
-struct hm_6a2900;
+struct DAYLIGHT_PHASE_ENTRY;
 struct modelent;
 extern char* SonnenstrahlenObjekt;
 extern int ahm_AlchemyRngSeed;
@@ -1335,7 +1335,7 @@ extern int gm_CannonTrajectoryPtr;
 extern float gm_CityPopulationSlope;
 extern unsigned short gm_CollectedTradeItemCount;
 #ifndef __clang__
-extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
+extern struct DAYLIGHT_PHASE_ENTRY gm_DaylightPhaseSchedule[6];
 #endif
 extern const int gm_DaylightScheduleTable[][6];
 extern int gm_DebugSetupLogFlag;

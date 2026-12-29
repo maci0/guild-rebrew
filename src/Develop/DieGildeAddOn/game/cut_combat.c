@@ -96,7 +96,7 @@ typedef struct {
 	int handle;
 	int a;
 	int b;
-} Slot4cf450;
+} CUT_BOMB_THROW_SLOT;
 
 /* SIZE 0xc */
 typedef struct {
@@ -111,7 +111,7 @@ typedef struct {
 	unsigned char e : 1;
 	unsigned char r3 : 6;
 	unsigned char pad9[3];
-} Flags4cf450;
+} CUT_BOMB_ANIM_FLAGS;
 
 /* SIZE 0x58 */
 typedef struct {
@@ -120,13 +120,13 @@ typedef struct {
 	float f10;
 	float rot[3];
 	char pad20[0x58 - 0x20];
-} Ent4cf450;
+} CUT_BOMB_ANIM_FRAME;
 
 /* SIZE 0xb4 */
 typedef struct {
 	char pad0[0xb0];
 	int map;
-} Game4cf450;
+} CUT_SCENE_MAP_VIEW;
 
 typedef struct {
 	int o;
@@ -158,7 +158,7 @@ typedef struct {
 	unsigned char f0 : 1;
 	unsigned char f1 : 7;
 	unsigned char x;
-} V43a3f0;
+} CUT_TRANSPARENCY_PARAM;
 
 typedef struct GUI_ENTRY {
 	int icon;
@@ -293,10 +293,10 @@ typedef struct {
 } Ent21c;
 /* SIZE 0x21c */
 
-typedef struct BuildingRow4d1ff0 {
+typedef struct CUT_COMBAT_BUILDING_ROW {
 	unsigned char kind;
 	char fields[0x24c];
-} BuildingRow4d1ff0;
+} CUT_COMBAT_BUILDING_ROW;
 typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 
 #if !defined(REBREW_GOLD)
@@ -362,7 +362,7 @@ void d3sm_SuperMap23D(char*, int, int, float*);
 void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, void* context);
 #endif
 char* d3_CreateObject(int parent, float* pos, float* dir, char* name);
-int d3a_CreateObject(char* obj, Flags4cf450 fl, int n, Ent4cf450* ents);
+int d3a_CreateObject(char* obj, CUT_BOMB_ANIM_FLAGS fl, int n, CUT_BOMB_ANIM_FRAME* ents);
 int* sb_PlayByName(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 int d3t_PartCreateExpSmoke(
 	int attached_scene_object,
@@ -434,7 +434,7 @@ int gm_GetScaledEntitySkill(char*, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_PositionControl(int x, int y, int slot);
 int d2_LoadForm(int, int, char*);
-void d3_ChangeObjectTransparency(char*, char*, V43a3f0);
+void d3_ChangeObjectTransparency(char*, char*, CUT_TRANSPARENCY_PARAM);
 void d3_SetObjectAngleDirect(char*, int, float, int);
 void shp_SetClipping(int, int, int, int);
 char d3sm_Screen2SuperMap(int, int, int, int*, int*);
@@ -1301,13 +1301,13 @@ int cmb_UpdateBombs(void)
 /* ADDRESS: GOLD 0x004ce5d0 */
 /* ADDRESS: GOLDDE 0x004ce5d0 */
 /* ADDRESS: GOLDDETL 0x004bc930 */
-Slot4cf450* cut_SpawnBombThrow(float* pos, int x, int y)
+CUT_BOMB_THROW_SLOT* cut_SpawnBombThrow(float* pos, int x, int y)
 {
-	Ent4cf450 ents[4];
+	CUT_BOMB_ANIM_FRAME ents[4];
 	float s[4];
 	float p[4];
 	float d[3];
-	Flags4cf450 fl;
+	CUT_BOMB_ANIM_FLAGS fl;
 	float w[4];
 	int map;
 	int i;
@@ -1316,9 +1316,9 @@ Slot4cf450* cut_SpawnBombThrow(float* pos, int x, int y)
 	d[0] = 0.0f;
 	d[1] = 0.0f;
 	d[2] = 0.0f;
-	map = ((Game4cf450*) d3_ActiveScene)->map;
+	map = ((CUT_SCENE_MAP_VIEW*) d3_ActiveScene)->map;
 	for (i = 0; i < 32; i++) {
-		if (((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].obj == 0) {
+		if (((CUT_BOMB_THROW_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].obj == 0) {
 			goto found;
 		}
 	}
@@ -1328,7 +1328,7 @@ found:
 	p[1] = pos[1] + 60.0;
 	p[2] = pos[2];
 	o = d3_CreateObject(0, p, d, "ob_BOMBE");
-	((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].obj = o;
+	((CUT_BOMB_THROW_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].obj = o;
 #ifdef REBREW_GOLD
 	o[0x211] |= 4;
 #else
@@ -1411,11 +1411,11 @@ found:
 	ents[0].type = 0x12;
 	ents[1].type = 0x12;
 	ents[2].type = 1;
-	((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].handle =
-		d3a_CreateObject(((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].obj, fl, 4, ents);
-	((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].a = x;
-	((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i].b = y;
-	return &((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)[i];
+	((CUT_BOMB_THROW_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].handle =
+		d3a_CreateObject(((CUT_BOMB_THROW_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].obj, fl, 4, ents);
+	((CUT_BOMB_THROW_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].a = x;
+	((CUT_BOMB_THROW_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i].b = y;
+	return &((CUT_BOMB_THROW_SLOT*) cut_combat_Globals.cut_BombThrowSlots)[i];
 }
 #pragma optimize("y", on)
 
@@ -1918,7 +1918,7 @@ void d2_DestroyHudForm(void)
 /* ADDRESS: GOLDDE 0x004cf000 */
 void cut_UpdateCombatEffects(void)
 {
-	V43a3f0 c;
+	CUT_TRANSPARENCY_PARAM c;
 	char** p;
 	char** q;
 	char* e;
@@ -3614,7 +3614,7 @@ void cmb_Init(COMBAT_CUTSCENE_DLG* arg)
 	for (p = (int*) &cut_combat_Globals.d3_ActiveBombs, i = 0x40; i != 0; i--) {
 		*p++ = 0;
 	}
-	for (p = (int*) ((int) ((Slot4cf450*) cut_combat_Globals.cut_BombThrowSlots)), i = 0x80; i != 0; i--) {
+	for (p = (int*) ((int) ((CUT_BOMB_THROW_SLOT*) cut_combat_Globals.cut_BombThrowSlots)), i = 0x80; i != 0; i--) {
 		*p++ = 0;
 	}
 	for (p = (int*) ((int) cut_combat_Globals.gm_SmallEntityTable), i = 0x10e0; i != 0; i--) {
@@ -7767,14 +7767,14 @@ typedef struct {
 	int hit;
 	int amount;
 	unsigned int p28;
-} Ev_4d89c0;
+} CUT_COMBAT_ATTACK_EVENT;
 
 /* ADDRESS: GOLDTL 0x004d89c0 */
 /* ADDRESS: GOLDDETL 0x004c56b0 */
 /* ADDRESS: GOLDDE 0x004d7360 */
 unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actor, int target)
 {
-	Ev_4d89c0 ev;
+	CUT_COMBAT_ATTACK_EVENT ev;
 	int scene_supermap;
 	WEAPON_SPEC* weapon;
 	int item;

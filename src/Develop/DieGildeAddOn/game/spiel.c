@@ -4962,7 +4962,7 @@ typedef struct {
 	unsigned char unknown00[0x23];
 	unsigned short components[0x40];
 	unsigned char unknowna3[0x1aa];
-} BuildingProto5043d0;
+} GM_BUILDING_COMPONENT_PROTO;
 
 /* Building name table row: default name, then twelve instance names. */
 typedef struct {
@@ -4978,7 +4978,7 @@ typedef struct {
 	unsigned char owner;
 	unsigned char unknown0e[6];
 	int value;
-} PlotRecord5043d0;
+} GM_ALLOC_PLOT_RECORD;
 
 /* SIZE 0x18 */
 #pragma pack(pop)
@@ -5000,8 +5000,8 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	char tmp[0x100];
 	char names[12][0x40];
 	unsigned int type;
-	BuildingProto5043d0* rec;
-	BuildingProto5043d0* prototypes;
+	GM_BUILDING_COMPONENT_PROTO* rec;
+	GM_BUILDING_COMPONENT_PROTO* prototypes;
 	BUILDING_RECORD* geb;
 	unsigned short comp;
 	char* obj;
@@ -5012,7 +5012,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	int n;
 	int room_mode;
 
-	prototypes = (BuildingProto5043d0*) gm_QueryBaseRegistry.lpGebaeudePROT;
+	prototypes = (GM_BUILDING_COMPONENT_PROTO*) gm_QueryBaseRegistry.lpGebaeudePROT;
 	if (prototypes == 0) {
 		return 0;
 	}
@@ -5203,8 +5203,8 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	case 0x1e:
 		geb->plant_map.s32 = (int) m_alloc(0x600, "f3_gm:PlantMap");
 		for (i = 0; i < 0x40; i++) {
-			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].owner = 0xff;
-			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].value = 0;
+			(*(GM_ALLOC_PLOT_RECORD**) (((char*) geb) + 0x71))[i].owner = 0xff;
+			(*(GM_ALLOC_PLOT_RECORD**) (((char*) geb) + 0x71))[i].value = 0;
 		}
 	case 0x1f:
 	case 0x20:

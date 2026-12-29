@@ -374,7 +374,7 @@ Machine: [Secret room mode setup (modes 1 to 3)](machines/ai/ai-secret-room-mode
 
 Backward scan inserts new opening at the higher-ranked entry's index, pushing it down.
 
-Machine: [AI method 0xa Amtsbewerbung (pick)](machines/ai/ai-start-amtsbewerbung.md) · Evidence: `GOLDTL 0x004e8d10`, `amt_SelectOfficeCandidates:78`, `amt_SelectOfficeCandidates:96` · Basis: byte-verified C source
+Machine: [AI method 0xa Amtsbewerbung (pick)](machines/ai/ai-start-amtsbewerbung.md) · Evidence: `GOLDTL 0x004e8d10`, `amt_SelectOfficeCandidates:79`, `amt_SelectOfficeCandidates:99` · Basis: byte-verified C source
 
 ### Alchemy panel rebuilds every frame
 
@@ -900,7 +900,7 @@ Machine: [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.m
 
 `sv_HandleCitizenComments` discards one shared-RNG draw before picking topic/text, which can draw again.
 
-Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `sv_HandleCitizenComments:30`, `sv_HandleCitizenComments:57`, `sv_HandleCitizenComments:81`, `sv_HandleCitizenComments:255`, `gm_RandomMod:1` · Basis: byte-verified C source
+Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `sv_HandleCitizenComments:30`, `sv_HandleCitizenComments:57`, `sv_HandleCitizenComments:81`, `sv_HandleCitizenComments:256`, `gm_RandomMod:1` · Basis: byte-verified C source
 
 ### Deaths & accidents share filter
 

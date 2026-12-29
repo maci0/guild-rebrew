@@ -435,7 +435,7 @@ typedef struct Area {
 	unsigned int d;
 } Area;
 
-struct cut_4c9d10 {
+struct CM_CUTSCENE_PARTICIPANT_VIEW {
 	int f0;
 	int time;
 	int ready;
@@ -10710,17 +10710,18 @@ int cm_ExSendCutInfo(char* cmd, char* out)
 	int i;
 
 	for (i = 0; i < 16; i++) {
-		if (((struct cut_4c9d10*) cutscene_Workspace.cut_ParticipantSlots)[i].id == *(int*) (cmd + 0x10)) {
+		if (((struct CM_CUTSCENE_PARTICIPANT_VIEW*) cutscene_Workspace.cut_ParticipantSlots)[i].id ==
+			*(int*) (cmd + 0x10)) {
 			if (cut_ActiveCutscene != 0 && *cut_ActiveCutscene == *(int*) (cmd + 0x14)) {
-				((struct cut_4c9d10*) cutscene_Workspace.cut_ParticipantSlots)[i] =
-					(*(struct cut_4c9d10*) command_StatusBlock.cm_IncomingPacketData);
-				((struct cut_4c9d10*) cutscene_Workspace.cut_ParticipantSlots)[i].fc = 0;
+				((struct CM_CUTSCENE_PARTICIPANT_VIEW*) cutscene_Workspace.cut_ParticipantSlots)[i] =
+					(*(struct CM_CUTSCENE_PARTICIPANT_VIEW*) command_StatusBlock.cm_IncomingPacketData);
+				((struct CM_CUTSCENE_PARTICIPANT_VIEW*) cutscene_Workspace.cut_ParticipantSlots)[i].fc = 0;
 				sprintf(
 					buf,
 					"cm_ExSendCutInfo: PlayerId:%i Valid:%i  Ready:%i  Time:%i",
-					((struct cut_4c9d10*) cutscene_Workspace.cut_ParticipantSlots)[i].id,
-					((struct cut_4c9d10*) cutscene_Workspace.cut_ParticipantSlots)[i].ready,
-					((struct cut_4c9d10*) cutscene_Workspace.cut_ParticipantSlots)[i].time,
+					((struct CM_CUTSCENE_PARTICIPANT_VIEW*) cutscene_Workspace.cut_ParticipantSlots)[i].id,
+					((struct CM_CUTSCENE_PARTICIPANT_VIEW*) cutscene_Workspace.cut_ParticipantSlots)[i].ready,
+					((struct CM_CUTSCENE_PARTICIPANT_VIEW*) cutscene_Workspace.cut_ParticipantSlots)[i].time,
 					gm_GameTicks
 				);
 			}
@@ -10740,7 +10741,8 @@ int cm_ExSendCutInfo(char* cmd, char* out)
 	if (out != 0) {
 		out[0] = 1;
 		out[1] = 8;
-		*(struct cut_4c9d10**) (out + 6) = &((struct cut_4c9d10*) cutscene_Workspace.cut_ParticipantSlots)[i];
+		*(struct CM_CUTSCENE_PARTICIPANT_VIEW**) (out + 6) =
+			&((struct CM_CUTSCENE_PARTICIPANT_VIEW*) cutscene_Workspace.cut_ParticipantSlots)[i];
 	}
 	return 0;
 }

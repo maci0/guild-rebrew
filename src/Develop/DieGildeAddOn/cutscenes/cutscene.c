@@ -4980,7 +4980,7 @@ extern char* gm_CityEntity;
 typedef struct {
 	unsigned char kind;
 	unsigned char unknown01[0x24c];
-} Building4e33a0;
+} CUT_BUILDING_KIND_VIEW;
 /* Bid block cut_RunTurnRound hands to cut_RoundPacht as one int array. */
 typedef struct {
 	int states[8];  /* +0x00: bid per bidder, -1 when out */
@@ -5019,7 +5019,7 @@ void cut_MainPacht(char* arg_c)
 	int i;
 	int best;
 	int bidCount;
-	Building4e33a0* proto;
+	CUT_BUILDING_KIND_VIEW* proto;
 	int other;
 	int found;
 	int foundName;
@@ -5062,7 +5062,7 @@ void cut_MainPacht(char* arg_c)
 	if (building == 0) {
 		return;
 	}
-	proto = &((Building4e33a0*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) building];
+	proto = &((CUT_BUILDING_KIND_VIEW*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) building];
 	if (proto->kind == 0x0b) {
 		sprintf(name, str_fmt_s, "WALDSTUECK");
 	}
@@ -6004,7 +6004,7 @@ void cut_FadeToBlack(void)
 
 /* --- cut_CleanupCutscene.c --- */
 
-typedef void (*hook_4e4910)(char*, int, char*, int);
+typedef void (*CUT_CLEANUP_HOOK_FN)(char*, int, char*, int);
 
 void d3sm_Destroy(char*);
 void d3a_DeleteObject(void*);
@@ -6031,8 +6031,8 @@ void cut_CleanupCutscene(void)
 	}
 	if (((char*) d3_ActiveScene) != 0) {
 		ui = *(char**) (((char*) d3_ActiveScene) + 0x3c8);
-		if (ui != 0 && *(hook_4e4910*) (ui + 0x294) != 0) {
-			(*(hook_4e4910*) (ui + 0x294))(((char*) d3_ActiveScene), 5, ui + 0x298, 0);
+		if (ui != 0 && *(CUT_CLEANUP_HOOK_FN*) (ui + 0x294) != 0) {
+			(*(CUT_CLEANUP_HOOK_FN*) (ui + 0x294))(((char*) d3_ActiveScene), 5, ui + 0x298, 0);
 		}
 	}
 	if (evt_LastGfxScriptId != -1) {

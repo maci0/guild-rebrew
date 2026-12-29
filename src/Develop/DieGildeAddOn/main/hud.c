@@ -4517,7 +4517,7 @@ extern float d3_CameraPanSpeedScale;
 
 #pragma pack(1)
 /* SIZE 0xa */
-struct hm_6a2900 {
+struct DAYLIGHT_PHASE_ENTRY {
 	int pad;
 	char h;
 	char m;
@@ -4525,7 +4525,7 @@ struct hm_6a2900 {
 };
 #pragma pack()
 
-extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
+extern struct DAYLIGHT_PHASE_ENTRY gm_DaylightPhaseSchedule[6];
 extern unsigned char d3_DayLightVectors[224];
 extern float d3_SummerAmbientColorPresets[7][4];
 extern unsigned char d3_NightLightVectors[224];
@@ -4761,7 +4761,7 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 
 /* --- d3_ApplySceneLightingPreset.c --- */
 /* SIZE 0x60 */
-struct s_1041d80 {
+struct SV_LIGHT_SET_VEC {
 	float v[3];
 	char pad[0x54];
 };
@@ -4861,7 +4861,7 @@ typedef struct {
 #else
 	char pad30[0x3dc - 0x30];
 #endif
-} Slot_52a960;
+} SV_UNIVERSE_LIGHT_SLOT;
 /* SIZE 0x3dc */
 
 #ifdef REBREW_GOLD
@@ -4872,7 +4872,7 @@ typedef struct {
 
 #pragma pack(1)
 /* SIZE 0xa */
-/* removed dup struct hm_6a2900 */
+/* removed dup struct DAYLIGHT_PHASE_ENTRY */
 #pragma pack()
 
 double fabs(double);
@@ -4931,8 +4931,8 @@ void sv_SetLightByTime(char* now)
 	if ((*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x8)) != 0) {
 		light = (*(unsigned char**) ((char*) hud_State.d3_SkyLayers + 0x8))[DAYLIGHT_CUR_BYTE_OFF] * 0.003921569f;
 	}
-	if (((Slot_52a960*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes +
-												   0x80)))[d3_CurrentContextIndex]
+	if (((SV_UNIVERSE_LIGHT_SLOT*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes +
+															  0x80)))[d3_CurrentContextIndex]
 				.f2c != 0 &&
 		(unsigned int) gm_GameTicks <
 			(unsigned int) ((*(GM_HOURLY_WEATHER_SLOTS*) ((char*) &hud_State.gm_TownWeatherChance + 0x4))
@@ -4966,8 +4966,8 @@ void sv_SetLightByTime(char* now)
 	v = x;
 	idx = v % 7;
 	if (d3_LastDaylightPhaseIndex != idx &&
-		((Slot_52a960*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes +
-												   0x80)))[d3_CurrentContextIndex]
+		((SV_UNIVERSE_LIGHT_SLOT*) ((D3_SCENE_CONTEXT_SLOT*) ((char*) d3_SceneCtxData.d3_Universes +
+															  0x80)))[d3_CurrentContextIndex]
 				.f2c != 0) {
 		if (idx >= 0 && d3_DaylightLampStage == 0) {
 			d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 6, d3_ToggleSceneObjFlag, 0);
@@ -6623,7 +6623,7 @@ char d3_ApplyWimpelTextureCallback(char* obj, char* building)
 
 /* --- d3_CreateEntityFlagPennant.c --- */
 /* SIZE 0x21c */
-struct s_7f4ca0 {
+struct SV_ENTITY_KIND_VIEW {
 	char pad[2];
 	char kind;
 	char pad2[0x219];
@@ -6656,7 +6656,7 @@ void sv_SetBuildingFlags(char* e)
 	if (*(unsigned short*) (e + 0x27) == 0xffff) {
 		return;
 	}
-	k = ((struct s_7f4ca0*) &(
+	k = ((struct SV_ENTITY_KIND_VIEW*) &(
 			 (ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 		 )[*(unsigned short*) (e + 0x27)])
 			->kind;
@@ -8533,7 +8533,7 @@ void sv_ClearObjectSelection(void)
 	*(int*) ((int) &sv_SelectedPersonCount) = 0;
 }
 
-typedef int (*Fn_5305d0)(char*, int, char*, int);
+typedef int (*SV_OBJECT_HANDLER_FN)(char*, int, char*, int);
 
 /* Aktualisiert die Szenenauswahl aus den Quickjump-Kontaktfeldern; die
  * Auswahl wird auf die Objektliste abgebildet und neu gezeichnet. */
@@ -8551,7 +8551,7 @@ void sv_HandleObjects(void)
 	int flags;
 	char* found;
 	char* obj;
-	Fn_5305d0 handler;
+	SV_OBJECT_HANDLER_FN handler;
 
 	created = 0;
 	match = 0;
@@ -8637,7 +8637,7 @@ void sv_HandleObjects(void)
 				if (d2_HoveredSceneObject != 0) {
 					obj = *(char**) (d2_HoveredSceneObject + 0x1d4);
 					if (obj != 0) {
-						handler = *(Fn_5305d0*) (obj + 0x108);
+						handler = *(SV_OBJECT_HANDLER_FN*) (obj + 0x108);
 						if (handler != 0) {
 							(*handler)(d2_HoveredSceneObject, 2, obj + 0x10c, 0);
 						}
@@ -9662,7 +9662,7 @@ void d2_ClearHoverTooltipSlot(int value)
 /* --- d2_SetHoverTooltip.c --- */
 
 /* SIZE 0x10c */
-struct s_7e6060 {
+struct D2_HOVER_TOOLTIP_ENTRY {
 	int a;
 	int t;
 	char* o;
@@ -9677,7 +9677,7 @@ void d2_SetHoverTooltip(char* obj, int text_id, char* name)
 {
 	int i;
 	int k;
-	struct s_7e6060* slot;
+	struct D2_HOVER_TOOLTIP_ENTRY* slot;
 
 	if (obj == 0) {
 		return;
@@ -9686,12 +9686,12 @@ void d2_SetHoverTooltip(char* obj, int text_id, char* name)
 		return;
 	}
 	for (i = 0; i < 64; i++) {
-		if (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].o == obj) {
+		if (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].o == obj) {
 			return;
 		}
 	}
 	for (k = 0; k < 64; k++) {
-		if (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[k].o == 0) {
+		if (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[k].o == 0) {
 			break;
 		}
 	}
@@ -9701,7 +9701,7 @@ void d2_SetHoverTooltip(char* obj, int text_id, char* name)
 		now = gm_GameTicks;
 		k = -1;
 		for (i = 0; i < 64; i++) {
-			if (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].t < now) {
+			if (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].t < now) {
 				k = i;
 			}
 		}
@@ -9709,7 +9709,7 @@ void d2_SetHoverTooltip(char* obj, int text_id, char* name)
 			return;
 		}
 	}
-	slot = &((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[k];
+	slot = &((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[k];
 	slot->t = gm_GameTicks;
 	slot->o = obj;
 	slot->a = text_id;
@@ -9749,7 +9749,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int a);
 float gm_GetCityStatsSummary(char* p);
 float sim_eval_StadtAusbau(void);
 
-struct Building_531d20 {
+struct SV_CITIZEN_BUILDING_CLASS {
 	unsigned char class_id;
 	char pad1[0x24c];
 };
@@ -9763,7 +9763,7 @@ void sv_HandleCitizenComments(void)
 	float f[10];
 	char text[0x200];
 	unsigned char* sel;
-	struct Building_531d20* kind;
+	struct SV_CITIZEN_BUILDING_CLASS* kind;
 	unsigned char* ent;
 	ENTITY_SLOT* idp;
 	char** names;
@@ -9797,7 +9797,7 @@ void sv_HandleCitizenComments(void)
 		sel = (unsigned char*) d2_InteriorBuilding;
 	}
 	if (sel != 0) {
-		kind = &((struct Building_531d20*) gm_QueryBaseRegistry.lpGebaeudePROT)[*sel];
+		kind = &((struct SV_CITIZEN_BUILDING_CLASS*) gm_QueryBaseRegistry.lpGebaeudePROT)[*sel];
 	}
 	if (sv_HoveredCharacter == 0 ||
 		(gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, (int) sv_HoveredCharacter), sv_HoveredCharacter == 0)) {
@@ -9880,7 +9880,8 @@ void sv_HandleCitizenComments(void)
 			case 0x14:
 				if (*(int*) (sv_HoveredCharacter + 0x16c) != 0) {
 					ent = *(unsigned char**) (sv_HoveredCharacter + 0x16c);
-					if (((struct Building_531d20*) gm_QueryBaseRegistry.lpGebaeudePROT)[*ent].class_id == 0x20) {
+					if (((struct SV_CITIZEN_BUILDING_CLASS*) gm_QueryBaseRegistry.lpGebaeudePROT)[*ent].class_id ==
+						0x20) {
 						io_sprintf(text, 0x1286 + (gm_RandomMod(3) & 0xffff));
 					}
 					else {
@@ -10058,7 +10059,7 @@ void sv_HandleCitizenComments(void)
 #if !defined(REBREW_GOLD)
 
 /* SIZE 0x10c */
-/* removed dup struct s_7e6060 */
+/* removed dup struct D2_HOVER_TOOLTIP_ENTRY */
 
 /* removed conflicting: void d2_SelectFont(int); */
 unsigned char d3_GetRect(char*, int*);
@@ -10075,18 +10076,18 @@ void d2_RenderHoverTooltips(void)
 	int y;
 
 	for (i = 0; i < 64; i++) {
-		if (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].o != 0 &&
+		if (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].o != 0 &&
 			(unsigned int) gm_GameTicks >
-				(unsigned int) (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].t + 0x12c)) {
-			((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].o = 0;
+				(unsigned int) (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].t + 0x12c)) {
+			((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].o = 0;
 		}
 	}
 	d2_SelectFont(0x54);
 	for (i = 0; i < 64; i++) {
-		if (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].o == 0) {
+		if (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].o == 0) {
 			continue;
 		}
-		m = *(char**) (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].o + 0x34);
+		m = *(char**) (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].o + 0x34);
 		if (*(int*) (m + 0x20c) != d3_ActiveScene) {
 			continue;
 		}
@@ -10096,7 +10097,7 @@ void d2_RenderHoverTooltips(void)
 			}
 		}
 		else {
-			m = *(char**) (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].o + 0x22c);
+			m = *(char**) (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].o + 0x22c);
 			if (m == 0) {
 				continue;
 			}
@@ -10109,14 +10110,14 @@ void d2_RenderHoverTooltips(void)
 		}
 		y = r[1] - 0x40;
 		x = (r[2] - r[0]) / 2 + r[0] - 0x50;
-		if (((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].name[0] != 0) {
+		if (((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].name[0] != 0) {
 			d2_DrawWordWrappedText(
 				x,
 				y,
 				0xa0,
 				0x60,
 				d2_ScreenSurface,
-				((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].name,
+				((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].name,
 				0x28
 			);
 		}
@@ -10127,7 +10128,8 @@ void d2_RenderHoverTooltips(void)
 				0xa0,
 				0x60,
 				d2_ScreenSurface,
-				txt_TextTable.txt_TextEntries[((struct s_7e6060*) (&hud_State.d2_HoverTooltipEntries))[i].a],
+				txt_TextTable
+					.txt_TextEntries[((struct D2_HOVER_TOOLTIP_ENTRY*) (&hud_State.d2_HoverTooltipEntries))[i].a],
 				0x28
 			);
 		}
@@ -15000,7 +15002,7 @@ SKY_LAYER_PRESET gm_DarkSkyPresets[3] = {
 
 /* Start of the six phases of a day; the year's season replaces them.
  * Columns: {day, hour, minute, seconds_since_midnight}. */
-struct hm_6a2900 gm_DaylightPhaseSchedule[6] = {
+struct DAYLIGHT_PHASE_ENTRY gm_DaylightPhaseSchedule[6] = {
 	{0, 4, 0, 14400},  /* 04:00 */
 	{0, 6, 0, 21600},  /* 06:00 */
 	{0, 12, 0, 43200}, /* 12:00 */

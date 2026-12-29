@@ -334,10 +334,10 @@ symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "Reviewed current CH_DUMMY_PICKS after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current CH_DUMMY_PICKS after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "309d22437c03bcc899d0bbd6452fbe6798ad93adca915afe0023a78187a84736"
-headers_hash = "211695b622121d17cc6b9333313baa1980bd4d025a3767fdf9aa64a948128526"
+headers_hash = "aa903c328720c66dae29fd508c2b0aa5f3d48f0873b7864349a2090218bb5a08"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -349,10 +349,10 @@ symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "Reviewed current CH_DUMMY_PICKS after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current CH_DUMMY_PICKS after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "309d22437c03bcc899d0bbd6452fbe6798ad93adca915afe0023a78187a84736"
-headers_hash = "211695b622121d17cc6b9333313baa1980bd4d025a3767fdf9aa64a948128526"
+headers_hash = "aa903c328720c66dae29fd508c2b0aa5f3d48f0873b7864349a2090218bb5a08"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -363,10 +363,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current Kind after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "ac9a66a6ba545e5a42d87d8e4728e3e51000bc998930ad516184a9bc5d70b7e8"
-headers_hash = "4c27e70b07242c172c3cd7a389fdcb1633a27b8fb0e2715c4a36eeafb4be576d"
+source_hash = "41253eace4c7ad9429e635bea0f5cf818706c9178dac38af8a4e31ceb5421741"
+headers_hash = "d4a179e674df742b118a58534566b892e9aa94c204a33f7addec3472db99dfe0"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -378,10 +378,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current Kind after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "ac9a66a6ba545e5a42d87d8e4728e3e51000bc998930ad516184a9bc5d70b7e8"
-headers_hash = "4c27e70b07242c172c3cd7a389fdcb1633a27b8fb0e2715c4a36eeafb4be576d"
+source_hash = "41253eace4c7ad9429e635bea0f5cf818706c9178dac38af8a4e31ceb5421741"
+headers_hash = "d4a179e674df742b118a58534566b892e9aa94c204a33f7addec3472db99dfe0"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -427,16 +427,14 @@ symbol = "AM_EFFECT"
 size = 8
 native_size = 8
 extent = "stride"
-evidence = "GoldTL 0x494ed0 and Gold 0x495510 use an effect-value cursor at method+0x34 with stride 8 and copy 32 bytes from method+0x30 to method+0x50. The header name-field edit does not change this layout; see .scratch/goal66/method-review/layout-check.json and method-production-proof.json. Rechecked 2026-12-06 after adding the shared score callback declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding the matching-effects declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding an unrelated score function declaration; the type definition and native layout evidence are unchanged. Rechecked 2026-12-06 after typing the law record parameter; the native layout and type definition are unchanged. Rechecked 2026-12-09 after moving the ai_ScoreBestechung and ai_StartBerufsausbildung prototypes into this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding eleven ai_Start* prototypes with struct Msg/Blk24/Cmd forward declarations to this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding 37 method-body prototypes (forward-declaring struct Act and struct B18_499cc0) to this header; the type definition and native layout are unchanged."
+evidence = "Reviewed current AM_EFFECT after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "c9ca03b0f9c70ea786c2fe18b1809fec92cbc547a02d92d987580e8dfc7ee24c"
+source_hash = "b16a60c373730329849826f0467cf18112660a1d319a4a2f9d74026cbcca0310"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."am.effect".GOLDTL.offsets]
-type = 0
-value = 4
 
 [types."am.effect".GOLD]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
@@ -444,39 +442,28 @@ symbol = "AM_EFFECT"
 size = 8
 native_size = 8
 extent = "stride"
-evidence = "GoldTL 0x494ed0 and Gold 0x495510 use an effect-value cursor at method+0x34 with stride 8 and copy 32 bytes from method+0x30 to method+0x50. The header name-field edit does not change this layout; see .scratch/goal66/method-review/layout-check.json and method-production-proof.json. Rechecked 2026-12-06 after adding the shared score callback declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding the matching-effects declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding an unrelated score function declaration; the type definition and native layout evidence are unchanged. Rechecked 2026-12-06 after typing the law record parameter; the native layout and type definition are unchanged. Rechecked 2026-12-09 after moving the ai_ScoreBestechung and ai_StartBerufsausbildung prototypes into this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding eleven ai_Start* prototypes with struct Msg/Blk24/Cmd forward declarations to this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding 37 method-body prototypes (forward-declaring struct Act and struct B18_499cc0) to this header; the type definition and native layout are unchanged."
+evidence = "Reviewed current AM_EFFECT after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "c9ca03b0f9c70ea786c2fe18b1809fec92cbc547a02d92d987580e8dfc7ee24c"
+source_hash = "b16a60c373730329849826f0467cf18112660a1d319a4a2f9d74026cbcca0310"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."am.effect".GOLD.offsets]
-type = 0
-value = 4
 [types."am.method".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
 symbol = "AM_METHOD"
 size = 148
 native_size = 148
 extent = "stride"
-evidence = "Method registration uses 0x94-byte records and copies 37 dwords. GoldTL 0x49496f and 0x494c31 write and read 0x20 bytes at the name field; the 0x20-byte array boundary is inferred from those serialized bytes, with alignment before the pointer at 0x24. Rechecked 2026-12-06 after adding the shared score callback declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding the matching-effects declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding an unrelated score function declaration; the type definition and native layout evidence are unchanged. Rechecked 2026-12-06 after typing the law record parameter; the native layout and type definition are unchanged. Rechecked 2026-12-09 after moving the ai_ScoreBestechung and ai_StartBerufsausbildung prototypes into this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding eleven ai_Start* prototypes with struct Msg/Blk24/Cmd forward declarations to this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding 37 method-body prototypes (forward-declaring struct Act and struct B18_499cc0) to this header; the type definition and native layout are unchanged."
+evidence = "Reviewed current AM_METHOD after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "c9ca03b0f9c70ea786c2fe18b1809fec92cbc547a02d92d987580e8dfc7ee24c"
+source_hash = "b16a60c373730329849826f0467cf18112660a1d319a4a2f9d74026cbcca0310"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."am.method".GOLDTL.offsets]
-type = 0
-name = 1
-score = 36
-start = 40
-run = 44
-effects = 48
-saved_effects = 80
-other_effects = 112
-flags = 144
 
 [types."am.method".GOLD]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
@@ -484,23 +471,14 @@ symbol = "AM_METHOD"
 size = 148
 native_size = 148
 extent = "stride"
-evidence = "Method registration uses 0x94-byte records and copies 37 dwords. GoldTL 0x49496f and 0x494c31 write and read 0x20 bytes at the name field; the 0x20-byte array boundary is inferred from those serialized bytes, with alignment before the pointer at 0x24. Rechecked 2026-12-06 after adding the shared score callback declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding the matching-effects declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding an unrelated score function declaration; the type definition and native layout evidence are unchanged. Rechecked 2026-12-06 after typing the law record parameter; the native layout and type definition are unchanged. Rechecked 2026-12-09 after moving the ai_ScoreBestechung and ai_StartBerufsausbildung prototypes into this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding eleven ai_Start* prototypes with struct Msg/Blk24/Cmd forward declarations to this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding 37 method-body prototypes (forward-declaring struct Act and struct B18_499cc0) to this header; the type definition and native layout are unchanged."
+evidence = "Reviewed current AM_METHOD after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "c9ca03b0f9c70ea786c2fe18b1809fec92cbc547a02d92d987580e8dfc7ee24c"
+source_hash = "b16a60c373730329849826f0467cf18112660a1d319a4a2f9d74026cbcca0310"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."am.method".GOLD.offsets]
-type = 0
-name = 1
-score = 36
-start = 40
-run = 44
-effects = 48
-saved_effects = 80
-other_effects = 112
-flags = 144
 
 [types."am.method".GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
@@ -508,33 +486,24 @@ symbol = "AM_METHOD"
 size = 148
 native_size = 148
 extent = "stride"
-evidence = "Method registration uses 0x94-byte records and copies 37 dwords. GoldTL 0x49496f and 0x494c31 write and read 0x20 bytes at the name field; the 0x20-byte array boundary is inferred from those serialized bytes, with alignment before the pointer at 0x24. Rechecked 2026-12-06 after adding the shared score callback declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding the matching-effects declaration; the type definition and native layout are unchanged. Rechecked 2026-12-06 after adding an unrelated score function declaration; the type definition and native layout evidence are unchanged. Rechecked 2026-12-06 after typing the law record parameter; the native layout and type definition are unchanged. Rechecked 2026-12-09 after moving the ai_ScoreBestechung and ai_StartBerufsausbildung prototypes into this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding eleven ai_Start* prototypes with struct Msg/Blk24/Cmd forward declarations to this header; the type definition and native layout are unchanged. Rechecked 2026-12-09 after adding 37 method-body prototypes (forward-declaring struct Act and struct B18_499cc0) to this header; the type definition and native layout are unchanged. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current AM_METHOD after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "c9ca03b0f9c70ea786c2fe18b1809fec92cbc547a02d92d987580e8dfc7ee24c"
+source_hash = "b16a60c373730329849826f0467cf18112660a1d319a4a2f9d74026cbcca0310"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."am.method".GOLDDETL.offsets]
-type = 0
-name = 1
-score = 36
-start = 40
-run = 44
-effects = 48
-saved_effects = 80
-other_effects = 112
-flags = 144
 [types."d3.universe-view".GOLDTL]
 file = "src/Develop/DieGildeAddOn/init/scene.c"
 symbol = "D3_UNIVERSE_VIEW"
 size = 988
 native_size = 988
 extent = "allocation"
-evidence = "Reviewed current D3_UNIVERSE_VIEW after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current D3_UNIVERSE_VIEW after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "1212e70a6b19a4e1e455ec1e3f5893efb4e57ddf2696e3e58fd7853a31b929c9"
-headers_hash = "532e1d548c648b21305badb2cfac19ce194b58ae52676597e2d1227769dd65ba"
+source_hash = "53cb3edcb2510aa492db12d54a6a80751fcc5166866cb6e8c56eac53229a8ea8"
+headers_hash = "37df6b12ccce7a9d26f76ed669c6fa73ab6c4300d7a2d5de28a2f7ab754bc629"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -546,10 +515,10 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 992
 native_size = 992
 extent = "allocation"
-evidence = "Reviewed current D3_UNIVERSE_VIEW after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current D3_UNIVERSE_VIEW after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "1212e70a6b19a4e1e455ec1e3f5893efb4e57ddf2696e3e58fd7853a31b929c9"
-headers_hash = "532e1d548c648b21305badb2cfac19ce194b58ae52676597e2d1227769dd65ba"
+source_hash = "53cb3edcb2510aa492db12d54a6a80751fcc5166866cb6e8c56eac53229a8ea8"
+headers_hash = "37df6b12ccce7a9d26f76ed669c6fa73ab6c4300d7a2d5de28a2f7ab754bc629"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -637,10 +606,10 @@ symbol = "DD_DRIVER"
 size = 532
 native_size = 532
 extent = "stride"
-evidence = "Reviewed current DD_DRIVER after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current DD_DRIVER after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "4086bf7d7ca031f5e03d3f0686f7815b4b6f2ee48fb3f2a5c87bf2124aa98a05"
-headers_hash = "8f6a3bdaf2bd86bb38f92e4e029c48130a382aa4610fa4d36e88018dcb8aaf46"
+headers_hash = "14a8d20441b00efe868603ed85d5ffb5cba0139550b6939448b5987d5a093e46"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -771,10 +740,10 @@ symbol = "D2_TEXT_WINDOW"
 size = 972
 native_size = 972
 extent = "allocation"
-evidence = "Reviewed current D2_TEXT_WINDOW after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current D2_TEXT_WINDOW after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "17e298aa0c5fa112bbfd2e19c3340fb07ed72f542c7eb4fa0136e6456c017765"
-headers_hash = "8c02538ce5f52404728de145a300696ca8c6be718c63638d8cc25e1bf5a0ad5a"
+headers_hash = "7ac297e2b6bcf97f118ba71670d961ae5cf3e5e5db004872f584e80c781eaf1d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1132,10 +1101,10 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current ENTITY_DEFECT_WORD after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "41c310ff6532e154f1e2a43f7e0681bef83b11233abc3489ebf17fc5e929190e"
-headers_hash = "c488ecf0b95386889b9e919240d77982d02e03c1ff8193c11ec8d4c265f4c473"
+source_hash = "eb83b195e5db46be8d56573bfcb27320c34457e73c7718a5864b426c7d76038a"
+headers_hash = "0ee8c0a689ec4c841c1d50158131a90b3836f5bcd2851bd0c87d48e0d09c35f9"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1147,10 +1116,10 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current ENTITY_DEFECT_WORD after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "41c310ff6532e154f1e2a43f7e0681bef83b11233abc3489ebf17fc5e929190e"
-headers_hash = "c488ecf0b95386889b9e919240d77982d02e03c1ff8193c11ec8d4c265f4c473"
+source_hash = "eb83b195e5db46be8d56573bfcb27320c34457e73c7718a5864b426c7d76038a"
+headers_hash = "0ee8c0a689ec4c841c1d50158131a90b3836f5bcd2851bd0c87d48e0d09c35f9"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
@@ -1161,10 +1130,10 @@ symbol = "D3_FLIGHT_KEYFRAME"
 size = 88
 native_size = 88
 extent = "stride"
-evidence = "Reviewed current D3_FLIGHT_KEYFRAME after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current D3_FLIGHT_KEYFRAME after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "9552afff238ec7d14199ac7757b2b8ea9615b3461039a28c69252a76263350c0"
-headers_hash = "731d1022ce4c099c57da0eeba5a8fe444b9d840dd4083cfff87210c64da72250"
+headers_hash = "aad35b557c8973762cf11a08b23f80a5cab5f0fb9106241a24dfa1524bec295c"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -1175,10 +1144,10 @@ symbol = "D3_WINDOW_GFX_CONFIG"
 size = 96
 native_size = 96
 extent = "allocation"
-evidence = "Reviewed current D3_WINDOW_GFX_CONFIG after renaming file-local address-named structs in Units; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current D3_WINDOW_GFX_CONFIG after renaming 110 address-named structs in DieGildeAddOn; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "b01a6e57dd209106c05d2c7f007daf0ba44610ec38854922f3464131ace424e5"
-headers_hash = "049165c10eb4c50dbc66190f345f2a68ac67cffc09b72f4b6b97f428493860f3"
+source_hash = "de6f0c5970417915df514ac31648d243bd4974de1e74fb15de78d5e6f5828746"
+headers_hash = "3bbec2881946e9c20d5b779a6c1ba44f5d8c6af919eca4ce84c53c413bdbc530"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

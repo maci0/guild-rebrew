@@ -380,7 +380,7 @@ typedef struct {
 	int kind;
 	int pad[14];
 	int id;
-} Req_gm_ObjSetEntityFlag0x400000;
+} USEOBJ_SET_FLAG_REQUEST;
 
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
@@ -2519,7 +2519,7 @@ int gm_ObjAdjustSkills(char* subject)
 int gm_ObjSetEntityFlag0x400000(char* e, char* action)
 {
 	int out;
-	Req_gm_ObjSetEntityFlag0x400000 req;
+	USEOBJ_SET_FLAG_REQUEST req;
 	char text[0x100];
 	char buf[0x200];
 	char line[0x400];

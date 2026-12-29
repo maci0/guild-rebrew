@@ -176,20 +176,20 @@ typedef struct {
 	float x;
 	float y;
 	float z;
-} Vec3_4a6550;
+} AI_CANNON_VEC3;
 
 typedef struct {
 	float x;
 	float y;
 	float z;
 	float w;
-} Vec4_4a6550;
+} AI_CANNON_VEC4;
 
 typedef struct {
 	float base_speed;
 	float powered_speed;
 	float f08;
-} FxRow_4a6550;
+} AI_CANNON_FX_ROW;
 
 extern unsigned int gm_EntityCandidateCount;
 int amt_GetAmtProtByAmtType(int idx, Rec18* out);
@@ -2115,7 +2115,7 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	float speed;
 	float bits;
 	float factor;
-	FxRow_4a6550* entry;
+	AI_CANNON_FX_ROW* entry;
 	int p2;
 	int p1;
 
@@ -2127,12 +2127,12 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	factor = gm_GetCannonPowerScale(cannon);
 	p2 = gm_CannonShotDamage;
 	p1 = gm_CannonShotCost;
-	entry = &((FxRow_4a6550*) gm_CannonShotParameters)[gm_CannonFxIndex];
+	entry = &((AI_CANNON_FX_ROW*) gm_CannonShotParameters)[gm_CannonFxIndex];
 	bits = entry->f08;
 	speed =
 		(factor * entry->powered_speed - entry->base_speed) * ((float) gm_CannonShotPower * 0.01f) + entry->base_speed;
 	if (gm_CannonAmmoKind == 1) {
-		Vec4_4a6550 pos;
+		AI_CANNON_VEC4 pos;
 
 		PSC(&pos.x, gm_CannonShotVelocity, 50.0f);
 		PAD(&pos.x, &pos.x, (&gm_CannonOriginX));
@@ -2158,11 +2158,11 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		return 1;
 	}
 	if (gm_CannonAmmoKind == 2) {
-		Vec4_4a6550 pos;
-		Vec4_4a6550 pos2;
+		AI_CANNON_VEC4 pos;
+		AI_CANNON_VEC4 pos2;
 
 		{
-			Vec4_4a6550 step;
+			AI_CANNON_VEC4 step;
 			float* s = &step.x;
 			float* v = gm_CannonShotVelocity;
 
@@ -2173,13 +2173,13 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 			v_add(&pos2.x, &step.x, (&gm_CannonOriginX));
 		}
 		{
-			Vec4_4a6550 delta;
+			AI_CANNON_VEC4 delta;
 
 			v_scale(&delta.x, (&gm_CannonSpreadAxisX), 5.0f);
 			v_add(&pos.x, &pos.x, &delta.x);
 		}
 		{
-			Vec4_4a6550 delta;
+			AI_CANNON_VEC4 delta;
 
 			v_scale(&delta.x, (&gm_CannonSpreadAxisX), -5.0f);
 			v_add(&pos2.x, &pos2.x, &delta.x);
@@ -2215,12 +2215,12 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		return 1;
 	}
 	if (gm_CannonAmmoKind == 3) {
-		Vec4_4a6550 pos;
-		Vec4_4a6550 pos2;
-		Vec4_4a6550 pos3;
+		AI_CANNON_VEC4 pos;
+		AI_CANNON_VEC4 pos2;
+		AI_CANNON_VEC4 pos3;
 
 		{
-			Vec4_4a6550 step;
+			AI_CANNON_VEC4 step;
 
 #if defined(REBREW_GOLD)
 			float* s = &step.x;
@@ -2237,26 +2237,26 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 			v_add(&pos.x, &step.x, (&gm_CannonOriginX));
 		}
 		{
-			Vec4_4a6550 delta;
+			AI_CANNON_VEC4 delta;
 
 			v_scale(&delta.x, gm_CannonShotDirection, 5.0f);
 			v_add(&pos.x, &pos.x, &delta.x);
 		}
 		{
-			Vec4_4a6550 delta;
+			AI_CANNON_VEC4 delta;
 
 			v_scale(&delta.x, gm_CannonShotDirection, -3.0f);
 			v_add(&pos3.x, &pos3.x, &delta.x);
 			v_add(&pos2.x, &pos2.x, &delta.x);
 		}
 		{
-			Vec4_4a6550 delta;
+			AI_CANNON_VEC4 delta;
 
 			v_scale(&delta.x, (&gm_CannonSpreadAxisX), 5.0f);
 			v_add(&pos3.x, &pos3.x, &delta.x);
 		}
 		{
-			Vec4_4a6550 delta;
+			AI_CANNON_VEC4 delta;
 
 			v_scale(&delta.x, (&gm_CannonSpreadAxisX), -5.0f);
 			v_add(&pos2.x, &pos2.x, &delta.x);

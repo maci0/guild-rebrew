@@ -367,7 +367,7 @@ struct HST_LAW_RANGE {
 	int cur;
 };
 
-struct slot_4b11a0 {
+struct HST_IDLE_SEAT_ENTRY {
 	int kind;
 	int id;
 	int pad[4];
@@ -3083,7 +3083,7 @@ int hexc_Aufruhr(void)
 /* ADDRESS: GOLDDE 0x004b1060 */
 int hexc_GildensitzeBrach(int unused1, int unused2, char* arg)
 {
-	struct slot_4b11a0 s;
+	struct HST_IDLE_SEAT_ENTRY s;
 	char m[0xf8];
 
 	if (*arg != '-') {

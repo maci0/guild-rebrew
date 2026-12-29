@@ -6010,7 +6010,7 @@ typedef struct {
 	char pad180[4];
 	int f184;
 	char pad188[0x21c - 0x188];
-} Ent525670;
+} LS_REBUILD_ENTITY_VIEW;
 
 int he_ff_Handlung(int, int, int);
 void he_UpdateBuildingSide(char*);
@@ -6030,7 +6030,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 	int savedContext;
 	int saved_state;
 	int record;
-	Ent525670* e;
+	LS_REBUILD_ENTITY_VIEW* e;
 	OBJECT_INSTANCE* object;
 	OBJECT_INSTANCE* child;
 	HE_ACTION* action;
@@ -6046,7 +6046,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 		}
 	}
 	for (i = 0; i < 0x300; i++) {
-		e = &((Ent525670*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
+		e = &((LS_REBUILD_ENTITY_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 		if (e->id != 0xffff) {
 			if (e->f16c == -1) {
 				e->f16c = 0;

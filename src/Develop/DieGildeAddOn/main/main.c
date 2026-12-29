@@ -327,11 +327,11 @@ typedef struct {
 
 typedef struct {
 	short w[3];
-} Name6_53e020;
+} MAIN_PROFESSION_STATS6;
 
 typedef struct {
 	char b[5];
-} Name5_53e020;
+} MAIN_PROFESSION_STATS5;
 
 /* SIZE 0x10 */
 struct vec4 {
@@ -5194,7 +5194,7 @@ int main_ChooseMissions(void)
 	int mission_two_control;
 	int group;
 	int r;
-	Name6_53e020 profession_stats;
+	MAIN_PROFESSION_STATS6 profession_stats;
 
 	accepted_selection = 0;
 	retry_selection = 0;
@@ -5287,9 +5287,9 @@ int main_ChooseMissions(void)
 					if (main_ChooseProfession(0xc6) != 0) {
 						CharacterStatRecord tmp_stats =
 							gm_GetStatRecord((unsigned char) d2_NewGameSlots.d2_MenuPlayerSetup[3]);
-						profession_stats = *(Name6_53e020*) &tmp_stats;
-						*(Name5_53e020*) (d2_NewGameSlots.d2_MenuPlayerSetup + 0x50) =
-							*(Name5_53e020*) &profession_stats;
+						profession_stats = *(MAIN_PROFESSION_STATS6*) &tmp_stats;
+						*(MAIN_PROFESSION_STATS5*) (d2_NewGameSlots.d2_MenuPlayerSetup + 0x50) =
+							*(MAIN_PROFESSION_STATS5*) &profession_stats;
 						(*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x88)) =
 							gm_FindHeadIconIndex("patrizier_MANN2") + 0x639;
 					}
@@ -7988,7 +7988,7 @@ void main_CheckMeister(int index)
 }
 
 /* SIZE 0x21c */
-struct s_7f4ca0 {
+struct MAIN_PLAYER_ENTITY_VIEW {
 	unsigned short id;
 	char kind;
 	char pad;
@@ -8009,14 +8009,15 @@ void main_CheckPlayer(void)
 {
 	int i;
 	char* cursor;
-	struct s_7f4ca0* rec;
+	struct MAIN_PLAYER_ENTITY_VIEW* rec;
 	char flag_val;
 
 	i = 0;
-	for (cursor = &((struct s_7f4ca0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[0].kind;
-		 (int) cursor < (int) &((struct s_7f4ca0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[768].kind;
-		 cursor += sizeof(struct s_7f4ca0)) {
-		rec = (struct s_7f4ca0*) (cursor - 2);
+	for (cursor = &((struct MAIN_PLAYER_ENTITY_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[0].kind;
+		 (int) cursor <
+		 (int) &((struct MAIN_PLAYER_ENTITY_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[768].kind;
+		 cursor += sizeof(struct MAIN_PLAYER_ENTITY_VIEW)) {
+		rec = (struct MAIN_PLAYER_ENTITY_VIEW*) (cursor - 2);
 		if (rec->id != 0xffff) {
 			if (rec->b164 != 0 || rec->b165 != 0) {
 				main_CheckMeister(i);

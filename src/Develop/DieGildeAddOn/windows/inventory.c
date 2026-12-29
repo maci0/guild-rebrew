@@ -78,7 +78,8 @@
 #else
 #define ACCEPT_ACTION 2
 #define SOELDNER_MESSAGE ((int) txt_TextTable.txt_TextEntries[TXT_SOELDNER_MESSAGE])
-#define TALENTE_WINDOW_WIDTH ((struct s_1015f4c*) ((char*) &d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].x
+#define TALENTE_WINDOW_WIDTH                                                                                           \
+	((struct INV_WINDOW_EXTENT*) ((char*) &d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].x
 #define BARD_WINDOW_STRIDE 0x3cc
 #define FEST_PLAYER_TABLE ((int) ((char*) (&spiel_ActorSlots.gm_EntitySlotTable)))
 #define CURRENT_WINDOW_HEIGHT (*(int*) ((char*) d2_CurrentWindow + 0x10))
@@ -5759,7 +5760,7 @@ typedef struct {
 } MsgBebe;
 /* SIZE 0xf8 */
 
-struct s_1015f4c {
+struct INV_WINDOW_EXTENT {
 	int x;
 	int y;
 	char pad[0x384];
@@ -7856,7 +7857,7 @@ typedef struct {
 	int other;
 	int extra;
 	char pad60[0x98];
-} Msg5c23b0;
+} INV_SELL_BUILDING_MSG;
 
 int gm_AmountToUnits(int, unsigned char);
 int d2_SetForm(int, int);
@@ -7871,7 +7872,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
 /* ADDRESS: GOLDDE 0x005b6950 */
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 {
-	Msg5c23b0 m;
+	INV_SELL_BUILDING_MSG m;
 	int id;
 	int win;
 	int p;
@@ -7940,7 +7941,7 @@ typedef struct {
 
 	int extra;
 	char pad60[0x98];
-} Msg5c23b0;
+} INV_SELL_BUILDING_MSG;
 
 int gm_CalculateGebaeudeValue(void*, int);
 int gm_AmountToUnits(int, unsigned char);
@@ -7958,7 +7959,7 @@ int gm_ConvertUnitsToAmount(int, char);
 /* ADDRESS: GOLDDETL 0x005a47f0 */
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 {
-	Msg5c23b0 m;
+	INV_SELL_BUILDING_MSG m;
 	int id;
 
 	int win;

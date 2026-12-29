@@ -224,7 +224,7 @@ typedef struct {
 typedef struct Bld57aa_he_RunAction0x90 Bld57aa_he_RunAction0x90;
 
 /* SIZE 0x21c */
-struct s_7f4ca0 {
+struct HE_GRAVEYARD_ENTITY_VIEW {
 	char pad[2];
 	char kind;
 	char pad2[0x219];
@@ -2051,7 +2051,7 @@ void he_ApplyAction0x92Favor(char* o)
 {
 	BUILDING_RECORD* e;
 	char* x;
-	struct s_7f4ca0* r;
+	struct HE_GRAVEYARD_ENTITY_VIEW* r;
 	int a;
 	int b;
 
@@ -2067,10 +2067,12 @@ void he_ApplyAction0x92Favor(char* o)
 				*(short*) (o + 0xbc),
 				((HE_ACTION_RECORD*) o)->f_b8
 			);
-			r = &((struct s_7f4ca0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16];
+			r = &((struct HE_GRAVEYARD_ENTITY_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16];
 			if (x != (char*) r &&
-				(((struct s_7f4ca0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16].kind == 6 ||
-				 ((struct s_7f4ca0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16].kind == 7)) {
+				(((struct HE_GRAVEYARD_ENTITY_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16]
+						 .kind == 6 ||
+				 ((struct HE_GRAVEYARD_ENTITY_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16]
+						 .kind == 7)) {
 				a = ((HE_ACTION_RECORD*) o)->f_b0;
 				b = ((HE_ACTION_RECORD*) o)->f_b8;
 				he_NotifyFriedhofEvent0x414f(r, x, (int) e, a, b, (int) (b * gv_GraveOwnerShare[a]));

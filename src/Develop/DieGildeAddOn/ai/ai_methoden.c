@@ -98,9 +98,9 @@ typedef struct {
 	int f3;
 	int f4;
 	int f5;
-} Out495a80;
+} AM_BILDUNG_OUTPUT;
 
-typedef struct tagS495F80 {
+typedef struct AM_METHOD_CANDIDATE {
 	unsigned char gap_00[4];
 	unsigned char f04;
 	unsigned char gap_05[3];
@@ -256,7 +256,7 @@ typedef struct {
 	char pad8[0x214];
 } CITIZENSHIP_ENTITY;
 
-typedef struct B18_499cc0 {
+typedef struct AM_METHOD_OUTPUT_BUF {
 	char c0;
 	char pad1[3];
 	int f4;
@@ -264,7 +264,7 @@ typedef struct B18_499cc0 {
 	int fc;
 	int f10;
 	int f14;
-} B18_499cc0;
+} AM_METHOD_OUTPUT_BUF;
 
 typedef struct {
 	unsigned char valid;
@@ -493,13 +493,13 @@ typedef struct {
 	int c;
 	int d;
 	float value;
-} Msg_49dd90;
+} AM_RATHAUS_METHOD_MSG;
 
 /* SIZE 0x8 */
-typedef struct F8_49dd90 {
+typedef struct AM_RATHAUS_BUILDING_FILTER {
 	int filterLo;
 	int filterHi;
-} F8_49dd90;
+} AM_RATHAUS_BUILDING_FILTER;
 
 /* AI step: take out a credit. Picks a target building of the right kind and a
  * lender, rates the lender's credit offers and fills the two action packets
@@ -557,7 +557,7 @@ typedef struct {
 	char pad1[0x246];
 	unsigned char level;
 	char pad248[5];
-} GebProt_49f6d0;
+} AM_BUILDING_PROTO_LEVEL;
 
 typedef struct ENTITY_FAVOR_FILTER_ai_RunZunftPreismanipulation {
 	int filterLo;
@@ -909,7 +909,7 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 	int buf[0x88];
 	union {
 		struct {
-			Out495a80 extra, action;
+			AM_BILDUNG_OUTPUT extra, action;
 		} msg;
 		struct {
 			float ratios[6];
@@ -937,8 +937,8 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		u.msg.action.f2 = 0;
 		r = ai_SelectBestMethod(4, *(unsigned short*) actorEntity, 1, &u.msg.extra, &u.msg.action);
 		if (r != 0) {
-			*(Out495a80*) out1 = u.msg.extra;
-			*(Out495a80*) out2 = u.msg.action;
+			*(AM_BILDUNG_OUTPUT*) out1 = u.msg.extra;
+			*(AM_BILDUNG_OUTPUT*) out2 = u.msg.action;
 		}
 		return r;
 	}
@@ -1075,8 +1075,8 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 			u.msg.action.f2 = 1;
 			r = ai_SelectBestMethod(4, *(unsigned short*) actorEntity, 1, &u.msg.extra, &u.msg.action);
 			if (r != 0) {
-				*(Out495a80*) out1 = u.msg.extra;
-				*(Out495a80*) out2 = u.msg.action;
+				*(AM_BILDUNG_OUTPUT*) out1 = u.msg.extra;
+				*(AM_BILDUNG_OUTPUT*) out2 = u.msg.action;
 			}
 			return r;
 		}
@@ -3694,10 +3694,16 @@ int am_ExecBuergerrecht(char* entity)
 /* ADDRESS: GOLDTL 0x00499cc0 */
 /* ADDRESS: GOLDDETL 0x00488700 */
 /* ADDRESS: GOLDDE 0x0049a290 */
-int am_PssblApsSparen(int unused, unsigned short* entity_id, int busy, B18_499cc0* out1, B18_499cc0* out2)
+int am_PssblApsSparen(
+	int unused,
+	unsigned short* entity_id,
+	int busy,
+	AM_METHOD_OUTPUT_BUF* out1,
+	AM_METHOD_OUTPUT_BUF* out2
+)
 {
-	B18_499cc0 b1;
-	B18_499cc0 b2;
+	AM_METHOD_OUTPUT_BUF b1;
+	AM_METHOD_OUTPUT_BUF b2;
 	AM_METHOD* method;
 	int id;
 	int i;
@@ -6363,8 +6369,8 @@ int am_PssblBuergermeisterKerker(
 	int hasTarget,
 	unsigned short* actor,
 	int unused_context,
-	Msg_49dd90* primary_method_output,
-	Msg_49dd90* secondary_method_output
+	AM_RATHAUS_METHOD_MSG* primary_method_output,
+	AM_RATHAUS_METHOD_MSG* secondary_method_output
 )
 {
 	BUILDING_RECORD* targetEntity;
@@ -6372,13 +6378,13 @@ int am_PssblBuergermeisterKerker(
 	int upgrade_item_type;
 	int upgrade_container_id;
 	int treasury_value;
-	Msg_49dd90 secondary_method_input;
-	Msg_49dd90 primary_method_input;
+	AM_RATHAUS_METHOD_MSG secondary_method_input;
+	AM_RATHAUS_METHOD_MSG primary_method_input;
 	float city_stats[10];
 	OBJECT_INSTANCE* treasury;
 	int next_building_type;
 	int selected_method;
-	F8_49dd90 building_filter;
+	AM_RATHAUS_BUILDING_FILTER building_filter;
 
 	gm_FindPublicTreasury(1);
 	building_filter.filterLo = 0x40;
@@ -6390,7 +6396,7 @@ int am_PssblBuergermeisterKerker(
 		(char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id != 6) {
 		return 0;
 	}
-	if (((int (*)(unsigned short* p, int kind, F8_49dd90 f, int c, float r, int* out))
+	if (((int (*)(unsigned short* p, int kind, AM_RATHAUS_BUILDING_FILTER f, int c, float r, int* out))
 			 amt_SelectBuilding)(actor, 2, building_filter, 0, 100.0f, &target_entity_id) == 0) {
 		return 0;
 	}
@@ -7358,7 +7364,7 @@ unsigned int am_PssblZunftPreismanipulation(
 	unsigned __int64 bits;
 	float scores[7];
 	unsigned char* ent;
-	GebProt_49f6d0* rec;
+	AM_BUILDING_PROTO_LEVEL* rec;
 	int i;
 	int kind;
 	int k;
@@ -7494,7 +7500,7 @@ unsigned int am_PssblZunftPreismanipulation(
 		if (*(unsigned short*) (ent + 0x27) == 0xffff) {
 			continue;
 		}
-		rec = &((GebProt_49f6d0*) gm_QueryBaseRegistry.lpGebaeudePROT)[ent[0]];
+		rec = &((AM_BUILDING_PROTO_LEVEL*) gm_QueryBaseRegistry.lpGebaeudePROT)[ent[0]];
 		bits = 0;
 		if (rec->type > 0x1f) {
 			((unsigned int*) &bits)[1] = 1 << (rec->type - 0x20);
@@ -7516,7 +7522,7 @@ unsigned int am_PssblZunftPreismanipulation(
 			if (ids[kind] == 0) { /* NOLINT(bugprone-branch-clone): preserve native candidate selection order. */
 				ids[kind] = ent[0];
 			}
-			else if (rec->level > ((GebProt_49f6d0*) gm_QueryBaseRegistry.lpGebaeudePROT)[ids[kind]].level) {
+			else if (rec->level > ((AM_BUILDING_PROTO_LEVEL*) gm_QueryBaseRegistry.lpGebaeudePROT)[ids[kind]].level) {
 				ids[kind] = ent[0];
 			}
 		}

@@ -78,7 +78,7 @@ typedef struct {
 	int a;
 	int b;
 	int c;
-} ACTION_POPUP_SLOT_545930;
+} HE_ACTION_POPUP_SLOT;
 
 struct slot {
 	unsigned char* obj;
@@ -228,7 +228,7 @@ typedef struct {
 	unsigned char f0 : 1;
 	unsigned char f1 : 7;
 	unsigned char x;
-} COLOR546590;
+} HE_GFX_TRANSPARENCY;
 
 typedef struct {
 	unsigned char b0;
@@ -243,7 +243,7 @@ typedef struct {
 	unsigned char e : 1;
 	unsigned char r3 : 6;
 	unsigned char pad9[3];
-} FLAGS546590;
+} HE_GFX_ANIM_FLAGS;
 
 typedef struct {
 	int id;
@@ -251,7 +251,7 @@ typedef struct {
 	float f10;
 	float rot[3];
 	char pad20[0x38];
-} FRAME546590;
+} HE_GFX_ANIM_FRAME;
 
 #endif
 struct unit {
@@ -497,8 +497,8 @@ char* d3_CreateObject(int parent, float* pos, float* dir, char* name);
 void d3_ChangeObjectTransparency(char* obj, char* context, MarkerColor color);
 int d3a_CreateObject(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
 #else
-void d3_ChangeObjectTransparency(char* a, char* b, COLOR546590 c);
-int d3a_CreateObject(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
+void d3_ChangeObjectTransparency(char* a, char* b, HE_GFX_TRANSPARENCY c);
+int d3a_CreateObject(char* obj, HE_GFX_ANIM_FLAGS fl, int n, HE_GFX_ANIM_FRAME* frames);
 #endif
 void d3_SelectUniverse(int, int);
 char* gm_SearchTable67(int id);
@@ -793,7 +793,7 @@ int he_Open(void)
 	}
 	memset(he_State.he_EventDeals, 0, sizeof(he_State.he_EventDeals));
 	memset(he_ApEvents, 0, sizeof(he_ApEvents));
-	memset(((Rec7dc6e0*) he_State.he_EntityMarkerSlots), 0, sizeof(he_State.he_EntityMarkerSlots));
+	memset(((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots), 0, sizeof(he_State.he_EntityMarkerSlots));
 	return 0;
 }
 #if defined(REBREW_GOLD)
@@ -1100,8 +1100,8 @@ void d2_ClearActionPopupSlots(void)
 	int i;
 
 	for (i = 0; i < 0x10; i++) {
-		if (((ACTION_POPUP_SLOT_545930*) d2_ActionPopupSlots)[i].b != -1) {
-			he_CloseForm((char*) ((ACTION_POPUP_SLOT_545930*) d2_ActionPopupSlots)[i].a);
+		if (((HE_ACTION_POPUP_SLOT*) d2_ActionPopupSlots)[i].b != -1) {
+			he_CloseForm((char*) ((HE_ACTION_POPUP_SLOT*) d2_ActionPopupSlots)[i].a);
 		}
 	}
 	d2_DestroyForm(d2_ActionPopupFormId);
@@ -1650,8 +1650,8 @@ HE_ACTION* he_ff_Handlung(int n, ...)
 /* ADDRESS: GOLD 0x0053e740 */
 void he_GfxInfoSetPosByParent(char* entity)
 {
-	Rec7dc6e0* list[32];
-	Rec7dc6e0* slot;
+	HE_ENTITY_MARKER_SLOT* list[32];
+	HE_ENTITY_MARKER_SLOT* slot;
 	float angle;
 	float pos[4];
 	float lo;
@@ -1662,8 +1662,8 @@ void he_GfxInfoSetPosByParent(char* entity)
 	int i;
 
 	count = 0;
-	for (slot = ((Rec7dc6e0*) he_State.he_EntityMarkerSlots);
-		 (int) slot < (int) &((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[64];
+	for (slot = ((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots);
+		 (int) slot < (int) &((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[64];
 		 slot++) {
 		if (count >= 32) {
 			break;
@@ -1753,9 +1753,9 @@ char* he_AddGfx(char* effectState, char* name, char* entity)
 	}
 	return obj;
 #else
-	FRAME546590 frames[2];
-	FLAGS546590 flags;
-	COLOR546590 color;
+	HE_GFX_ANIM_FRAME frames[2];
+	HE_GFX_ANIM_FLAGS flags;
+	HE_GFX_TRANSPARENCY color;
 	float pos[4];
 	float lo;
 	float hi;
@@ -1817,7 +1817,7 @@ char* he_AddGfx(char* effectState, char* name, char* entity)
 void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 {
 	char buf[0x200];
-	Rec7dc6e0* slot;
+	HE_ENTITY_MARKER_SLOT* slot;
 	char* created;
 	int saved;
 	int i;
@@ -1827,14 +1827,14 @@ void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 		goto done;
 	}
 	for (i = 0; i < 0x40; i++) {
-		if (*(int*) (((int) ((Rec7dc6e0(*)[64])(&he_State.he_EntityMarkerSlots)) + 0x4) + i * 0x10) == 0) {
+		if (*(int*) (((int) ((HE_ENTITY_MARKER_SLOT(*)[64])(&he_State.he_EntityMarkerSlots)) + 0x4) + i * 0x10) == 0) {
 			break;
 		}
 	}
 	if (i == 0x40) {
 		goto done;
 	}
-	slot = &((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i];
+	slot = &((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i];
 	d3_SelectUniverse(0, 1);
 	created = d3_FindObject(0, 0x40, entity, 0);
 	if (created == 0) {
@@ -1972,11 +1972,11 @@ void d3_PruneEventGfxSlots(void)
 	int i;
 
 	for (i = 0; i < 0x40; i++) {
-		if (((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i].b != 0 &&
-			(*(int*) (((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i].b + 4) !=
-				 ((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i].a ||
+		if (((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i].b != 0 &&
+			(*(int*) (((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i].b + 4) !=
+				 ((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i].a ||
 			 io_GameOptions.io_OptShowGebInfo == 0)) {
-			d3_FreeEventGfxSlot((int*) &((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i]);
+			d3_FreeEventGfxSlot((int*) &((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i]);
 		}
 	}
 }
@@ -1988,8 +1988,8 @@ void d3_ReleaseSceneSlotById(int k)
 	int i;
 
 	for (i = 0; i < 0x40; i++) {
-		if (((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i].c == k) {
-			d3_FreeEventGfxSlot((int*) &((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i]);
+		if (((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i].c == k) {
+			d3_FreeEventGfxSlot((int*) &((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i]);
 		}
 	}
 }
@@ -2001,8 +2001,8 @@ void he_SetGfxInfoEnabledByKey(int k, int v)
 	int i;
 
 	for (i = 0; i < 0x40; i++) {
-		if (((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i].c == k) {
-			d3_SetObjectVisible(((Rec7dc6e0*) he_State.he_EntityMarkerSlots)[i].d, v);
+		if (((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i].c == k) {
+			d3_SetObjectVisible(((HE_ENTITY_MARKER_SLOT*) he_State.he_EntityMarkerSlots)[i].d, v);
 		}
 	}
 }

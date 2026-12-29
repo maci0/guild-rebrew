@@ -2,7 +2,7 @@
 #define HE_TABLES_H
 
 /* GOLDTL tables cleared together by he_InitEventSystem:
- * g_7d2020 Deal[256], g_7dcae0 HE_AP_EVENT[256], g_7dc6e0 Rec7dc6e0[64]. */
+ * g_7d2020 Deal[256], g_7dcae0 HE_AP_EVENT[256], g_7dc6e0 HE_ENTITY_MARKER_SLOT[64]. */
 
 #pragma pack(2)
 typedef struct {
@@ -35,7 +35,7 @@ typedef struct {
 	char* b;
 	int c;
 	int d;
-} Rec7dc6e0;
+} HE_ENTITY_MARKER_SLOT;
 /* SIZE 0x10 */
 
 #endif

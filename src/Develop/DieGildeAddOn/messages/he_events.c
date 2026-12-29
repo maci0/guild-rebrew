@@ -242,7 +242,7 @@ typedef struct {
 	unsigned char type;
 	char pad3;
 	int id;
-} Entity_54f0c0;
+} HE_DUEL_CHALLENGE_ENTITY;
 
 /* SIZE 0xb8 */
 typedef struct {
@@ -258,11 +258,11 @@ typedef struct {
 	int actor;
 	int target;
 	int mode;
-} Order_54f0c0;
+} HE_DUEL_CHALLENGE_ORDER;
 
 typedef struct {
 	int v[6];
-} Row_54f4a0;
+} HE_DUEL_DECLINE_ROW;
 
 typedef struct {
 	char* e;
@@ -298,7 +298,7 @@ typedef struct {
 	int b;
 	int c;
 	short d;
-} Stamp_54fd60;
+} HE_DUEL_CUTSCENE_STAMP;
 
 #pragma pack(pop)
 /* SIZE 0x8 */
@@ -307,12 +307,12 @@ typedef struct {
 	unsigned char type;
 	char pad3;
 	int id;
-} Entity_54fd60;
+} HE_DUEL_CUTSCENE_ENTITY;
 
 /* SIZE 0xb8 */
 typedef struct {
 	char pad0[0x52];
-	Stamp_54fd60 stamp;
+	HE_DUEL_CUTSCENE_STAMP stamp;
 	char pad60[0x10];
 	int state;
 	char pad74[4];
@@ -323,7 +323,7 @@ typedef struct {
 	int actor;
 	int target;
 	int mode;
-} Order_54fd60;
+} HE_DUEL_CUTSCENE_ORDER;
 
 typedef struct {
 	char pad70[0x70];
@@ -401,13 +401,13 @@ typedef struct {
 	unsigned char kind;
 	int id;
 	char pad5[0xa4];
-} Player_551f90;
+} HE_PLAGUE_PLAYER_VIEW;
 
 /* SIZE 0x24d */
 typedef struct {
 	char type;
 	char pad1[0x24c];
-} Kind_551f90;
+} HE_PLAGUE_BUILDING_PROTO;
 
 #pragma pack(pop)
 /* SIZE 0xd4 */
@@ -424,7 +424,7 @@ typedef struct {
 	int ev[4];
 	char padcc[4];
 	int player;
-} Order_551f90;
+} HE_PLAGUE_SPREAD_ORDER;
 
 typedef struct {
 	unsigned char kind;
@@ -450,7 +450,7 @@ typedef struct {
 
 #pragma pack(pop)
 /* 0xf8-byte action packet sent through cm_SendCopyEntityData. */
-typedef struct Msg553490 {
+typedef struct HE_PROTECTION_MONEY_MSG {
 	int pad0;
 	unsigned char type;
 	char pad5[3];
@@ -462,7 +462,7 @@ typedef struct Msg553490 {
 	char pad37[0x58 - 0x37];
 	int value;
 	char pad5c[0xf8 - 0x5c];
-} Msg553490;
+} HE_PROTECTION_MONEY_MSG;
 
 typedef struct Rec {
 	unsigned short id;  /* 0x000 */
@@ -506,7 +506,7 @@ typedef struct {
 	char pad170[0xac];
 } Player_RunSimUnfall;
 
-typedef struct House_554b90 {
+typedef struct HE_LEASE_HOUSE_VIEW {
 	unsigned short id;
 	unsigned char type;
 	char pad3;
@@ -515,16 +515,16 @@ typedef struct House_554b90 {
 	char pad9[0x1b1 - 9];
 	unsigned char busy;
 	char pad1b2[0x21c - 0x1b2];
-} House_554b90;
+} HE_LEASE_HOUSE_VIEW;
 
 #pragma pack(push, 1)
 /* SIZE 0xe */
-typedef struct Pos_554b90 {
+typedef struct HE_LEASE_CLOCK_STAMP {
 	int a;
 	int b;
 	int c;
 	short d;
-} Pos_554b90;
+} HE_LEASE_CLOCK_STAMP;
 
 #pragma pack(pop)
 #pragma pack(push, 2)
@@ -598,10 +598,10 @@ typedef struct {
 	char pad174[0xa8];
 } Player_RunSimKrankheiten;
 
-typedef struct BuildingRow557460 {
+typedef struct HE_EVENT_BUILDING_ROW {
 	unsigned char kind;
 	char fields[0x24c];
-} BuildingRow557460;
+} HE_EVENT_BUILDING_ROW;
 
 struct RGBA_COLOR;
 
@@ -668,7 +668,7 @@ struct pos14_EvtSensenmann {
 typedef struct {
 	int a;
 	char b;
-} s5_559200;
+} HE_BROADCAST_TAG5;
 
 #pragma pack(pop)
 /* SIZE 0x10 */
@@ -731,7 +731,7 @@ struct job {
 typedef struct {
 	unsigned char type;
 	char pad1[0x24c];
-} GebProt_559aa0;
+} HE_EVENT_BUILDING_PROTO;
 
 typedef struct EvRec EvRec;
 
@@ -3968,11 +3968,11 @@ void he_StartDuellChallenge(char* t)
 /* ADDRESS: GOLDTL 0x0054f0c0 */
 /* ADDRESS: GOLDDETL 0x00535560 */
 /* ADDRESS: GOLDDE 0x00546ef0 */
-void he_RunDuellChallenge(Order_54f0c0* o)
+void he_RunDuellChallenge(HE_DUEL_CHALLENGE_ORDER* o)
 {
 	char buf[0x100];
-	Entity_54f0c0* a;
-	Entity_54f0c0* b;
+	HE_DUEL_CHALLENGE_ENTITY* a;
+	HE_DUEL_CHALLENGE_ENTITY* b;
 
 	switch (o->state) {
 	case -2:
@@ -3987,7 +3987,7 @@ void he_RunDuellChallenge(Order_54f0c0* o)
 				cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x200);
 			}
 		}
-		((void (*)(Order_54f0c0*)) he_FreeHandlungsEinheit)(o);
+		((void (*)(HE_DUEL_CHALLENGE_ORDER*)) he_FreeHandlungsEinheit)(o);
 		break;
 	case 2:
 		if (o->flags & 2) {
@@ -4026,7 +4026,7 @@ void he_RunDuellChallenge(Order_54f0c0* o)
 			}
 			o->stamp = (*&gm_ClockTimestampNow);
 			gm_AddTime(&o->stamp, 0, 2, 0);
-			o->event = ((int (*)(int, Order_54f0c0*)) cm_SendSetHE)(-1, o);
+			o->event = ((int (*)(int, HE_DUEL_CHALLENGE_ORDER*)) cm_SendSetHE)(-1, o);
 		}
 		break;
 	}
@@ -4066,8 +4066,8 @@ void he_AcceptDuell(char* o, ENTITY_SLOT* a, ENTITY_SLOT* b)
 /* ADDRESS: GOLDDE 0x005472d0 */
 void he_DeclineDuell(char* action, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEntity)
 {
-	Row_54f4a0 role;
-	Row_54f4a0 slot;
+	HE_DUEL_DECLINE_ROW role;
+	HE_DUEL_DECLINE_ROW slot;
 	char buf[0x400];
 	int ret;
 	int textId;
@@ -4328,10 +4328,10 @@ big:
 /* ADDRESS: GOLDDETL 0x00536200 */
 /* ADDRESS: GOLD 0x00547df0 */
 /* ADDRESS: GOLDDE 0x00547ba0 */
-void he_RunDuellCutscene(Order_54fd60* o)
+void he_RunDuellCutscene(HE_DUEL_CUTSCENE_ORDER* o)
 {
-	Entity_54fd60* a;
-	Entity_54fd60* b;
+	HE_DUEL_CUTSCENE_ENTITY* a;
+	HE_DUEL_CUTSCENE_ENTITY* b;
 
 	if (o->event != -1 && cm_GetCommandStatus(o->event) == 0) {
 		return;
@@ -4358,8 +4358,8 @@ void he_RunDuellCutscene(Order_54fd60* o)
 				((CM_CUTSCENE_PACKET_04*) msg)->actor_entity_id = a->id;
 				((CM_CUTSCENE_PACKET_04*) msg)->target_entity_id = b->id;
 				msg[0x7c] = 0;
-				*(Stamp_54fd60*) (msg + 0x18) = (*(Stamp_54fd60*) &gm_ClockTimestampNow);
-				gm_AddTime((Stamp_54fd60*) (msg + 0x18), 0, 0x1e, 0);
+				*(HE_DUEL_CUTSCENE_STAMP*) (msg + 0x18) = (*(HE_DUEL_CUTSCENE_STAMP*) &gm_ClockTimestampNow);
+				gm_AddTime((HE_DUEL_CUTSCENE_STAMP*) (msg + 0x18), 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(msg);
 			}
 			cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);
@@ -4367,9 +4367,9 @@ void he_RunDuellCutscene(Order_54fd60* o)
 		if (b != 0) {
 			cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
 		}
-		o->stamp = (*(Stamp_54fd60*) &gm_ClockTimestampNow);
+		o->stamp = (*(HE_DUEL_CUTSCENE_STAMP*) &gm_ClockTimestampNow);
 		gm_AddTime(&o->stamp, 0, 2, 0);
-		o->event = ((int (*)(int, Order_54fd60*)) cm_SendSetHE)(-1, o);
+		o->event = ((int (*)(int, HE_DUEL_CUTSCENE_ORDER*)) cm_SendSetHE)(-1, o);
 		return;
 	case 1:
 		if ((o->flags & 2) == 0) {
@@ -4383,9 +4383,9 @@ void he_RunDuellCutscene(Order_54fd60* o)
 		if (b != 0) {
 			cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
 		}
-		o->stamp = (*(Stamp_54fd60*) &gm_ClockTimestampNow);
+		o->stamp = (*(HE_DUEL_CUTSCENE_STAMP*) &gm_ClockTimestampNow);
 		gm_AddTime(&o->stamp, 0, 2, 0);
-		o->event = ((int (*)(int, Order_54fd60*)) cm_SendSetHE)(-1, o);
+		o->event = ((int (*)(int, HE_DUEL_CUTSCENE_ORDER*)) cm_SendSetHE)(-1, o);
 		return;
 	case -1:
 	case -2:
@@ -4398,11 +4398,11 @@ void he_RunDuellCutscene(Order_54fd60* o)
 			if (b != 0) {
 				cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
 			}
-			o->stamp = (*(Stamp_54fd60*) &gm_ClockTimestampNow);
+			o->stamp = (*(HE_DUEL_CUTSCENE_STAMP*) &gm_ClockTimestampNow);
 			gm_AddTime(&o->stamp, 0, 2, 0);
-			o->event = ((int (*)(int, Order_54fd60*)) cm_SendSetHE)(-1, o);
+			o->event = ((int (*)(int, HE_DUEL_CUTSCENE_ORDER*)) cm_SendSetHE)(-1, o);
 		}
-		((void (*)(Order_54fd60*)) he_FreeHandlungsEinheit)(o);
+		((void (*)(HE_DUEL_CUTSCENE_ORDER*)) he_FreeHandlungsEinheit)(o);
 		return;
 	}
 #if defined(REBREW_GOLDDETL)
@@ -5681,20 +5681,20 @@ void he_RunTalentSpieler(char* actionRecord)
 /* ADDRESS: GOLDTL 0x00551f90 */
 /* ADDRESS: GOLDDETL 0x00538340 */
 /* ADDRESS: GOLDDE 0x00549ce0 */
-void he_RunPlagueSpread(Order_551f90* o)
+void he_RunPlagueSpread(HE_PLAGUE_SPREAD_ORDER* o)
 {
 	char m[0xf8];
 	char* fill;
 	int n;
-	Player_551f90* p;
-	Player_551f90* inst_base;
+	HE_PLAGUE_PLAYER_VIEW* p;
+	HE_PLAGUE_PLAYER_VIEW* inst_base;
 	BUILDING_PROTOTYPE* prot_base;
 	int i;
 
 	o->stamp = (*&gm_ClockTimestampNow);
 	n = 0x100;
 	i = gm_RandomMod(0x100);
-	inst_base = (Player_551f90*) spiel_BuildingStateData.lpGebaeudeINST;
+	inst_base = (HE_PLAGUE_PLAYER_VIEW*) spiel_BuildingStateData.lpGebaeudeINST;
 	prot_base = (BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT;
 	do {
 		p = &inst_base[i];
@@ -5764,14 +5764,14 @@ void he_RunPlagueSpread(Order_551f90* o)
 			o->ev[3] = cm_SendAllocCharacter(0xe, p->id, -1, 0x12, 0, 0, "PEST");
 			o->player = p->id;
 			gm_AddTime(&o->stamp, 0, 1, 0);
-			o->event = ((int (*)(int, Order_551f90*)) cm_SendSetHE)(0, o);
+			o->event = ((int (*)(int, HE_PLAGUE_SPREAD_ORDER*)) cm_SendSetHE)(0, o);
 			msg_PestStart();
 			return;
 		}
 		n--;
 		i = (i + 1) % 256;
 	} while (n != 0);
-	o->event = ((int (*)(int, Order_551f90*)) cm_SendSetHE)(-1, o);
+	o->event = ((int (*)(int, HE_PLAGUE_SPREAD_ORDER*)) cm_SendSetHE)(-1, o);
 }
 
 /* ADDRESS: GOLDDETL 0x005385d0 */
@@ -5843,7 +5843,7 @@ void he_RunEvtPest(char* ev)
 		return;
 	}
 	if (((HE_ACTION_RECORD*) ev)->action_state == 5) {
-		he_RunPlagueSpread((Order_551f90*) ev);
+		he_RunPlagueSpread((HE_PLAGUE_SPREAD_ORDER*) ev);
 	}
 	switch (*(unsigned int*) (ev + 0x70)) {
 	case 0:
@@ -6560,7 +6560,7 @@ void he_RunSchutzgeld(char* self)
 			return;
 		}
 		else {
-			Msg553490 msg;
+			HE_PROTECTION_MONEY_MSG msg;
 
 			memset(&msg, 0, sizeof(msg));
 			msg.seed =
@@ -7206,7 +7206,7 @@ void he_RunPacht(char* e)
 	unsigned char msg[0x114];
 	int vals[8];
 	char buf[0x200];
-	House_554b90* h;
+	HE_LEASE_HOUSE_VIEW* h;
 	register int i;
 	int m;
 	int k;
@@ -7232,7 +7232,7 @@ void he_RunPacht(char* e)
 		}
 		io_sprintf(buf, 0x11be, r, ((HE_ACTION_RECORD*) e)->f_b0);
 		for (i = 0; i < 768; i++) {
-			h = &((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
+			h = &((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 
 			if ((h->type == 6 || h->type == 7) && h->level > 0) {
 				he_PostEntityMessage(h->handle, h->handle, buf, 0, 0x601, 0);
@@ -7250,7 +7250,7 @@ void he_RunPacht(char* e)
 		n = 0;
 		memset(&L.n, 0, sizeof(L.n));
 		for (i = 0; i < 768; i++) {
-			h = &((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
+			h = &((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 
 			if (!(n >= 8)) {
 				if ((h->type == 6 || h->type == 7) && h->level > 0 && h->busy == 0 &&
@@ -7265,12 +7265,14 @@ void he_RunPacht(char* e)
 		}
 		L.n = n;
 		for (i = 0; i < 768; i++) {
-			if (((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].level > 0 &&
-				((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].busy == 0 &&
-				(((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].type == 5 ||
-				 ((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].type == 3 ||
-				 ((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].type == 4)) {
-				v = gm_AccumulateTyped2((int) &((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);
+			if (((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].level > 0 &&
+				((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].busy == 0 &&
+				(((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].type == 5 ||
+				 ((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].type == 3 ||
+				 ((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].type == 4)) {
+				v = gm_AccumulateTyped2(
+					(int) &((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+				);
 				if (v >= ((HE_ACTION_RECORD*) e)->f_b0) {
 					for (k = 0; k < 8; k++) {
 						if (L.ids[k] == -1) {
@@ -7290,7 +7292,7 @@ void he_RunPacht(char* e)
 						n = L.n;
 					}
 				put:
-					L.ids[k] = ((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].handle;
+					L.ids[k] = ((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].handle;
 					vals[k] = v;
 				}
 			}
@@ -7311,16 +7313,16 @@ void he_RunPacht(char* e)
 			msg[0x30] = (unsigned char) n;
 			{
 				*(int*) (msg + 0xc) =
-					((House_554b90*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].handle;
+					((HE_LEASE_HOUSE_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].handle;
 			}
 			*(int*) (msg + 0x80) = ((HE_ACTION_RECORD*) e)->f_b0;
 			*(int*) (msg + 0x7c) = ((HE_ACTION_RECORD*) e)->f_ac.s32;
 			*(int*) (0x84 + msg) = 0;
-			*(Pos_554b90*) (msg + 0x18) = (*(Pos_554b90*) &gm_ClockTimestampNow);
+			*(HE_LEASE_CLOCK_STAMP*) (msg + 0x18) = (*(HE_LEASE_CLOCK_STAMP*) &gm_ClockTimestampNow);
 			gm_AddTime(msg + 0x18, 0, 0x1e, 0);
 			cm_EnqueueStagedPacket(msg);
 		}
-		*(Pos_554b90*) (e + 0x52) = (*(Pos_554b90*) &gm_ClockTimestampNow);
+		*(HE_LEASE_CLOCK_STAMP*) (e + 0x52) = (*(HE_LEASE_CLOCK_STAMP*) &gm_ClockTimestampNow);
 		gm_AddTime(0x52 + e, 0x18, 0, 0);
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		return;
@@ -9812,7 +9814,7 @@ void he_RunBroadcast(char* o)
 			else {
 				g[0x13] = 2;
 			}
-			*(s5_559200*) (g + 0x14) = *(s5_559200*) (e + 0x80);
+			*(HE_BROADCAST_TAG5*) (g + 0x14) = *(HE_BROADCAST_TAG5*) (e + 0x80);
 			strncpy(g + 0x19, e + 0x30, 0x18);
 			g[0x30] = 0;
 			io_sprintf(text, (int) "%s", (e[9] ? 0x18f : 0x130) + (unsigned char) e[0x164]);
@@ -10042,7 +10044,7 @@ void gm_SimulatePoliticians(struct job* job)
 	char* candidate;
 	int value;
 	int count;
-	GebProt_559aa0* prot;
+	HE_EVENT_BUILDING_PROTO* prot;
 	unsigned char type;
 	unsigned int bit_lo;
 	unsigned int bit_hi;
@@ -10137,7 +10139,7 @@ void gm_SimulatePoliticians(struct job* job)
 			state.record = (char*) ((spiel_BuildingStateData.lpGebaeudeINST) + value * 0xa9);
 			if (*(char*) state.record != 0) {
 				bit_lo = 0;
-				prot = (GebProt_559aa0*) (gm_QueryBaseRegistry.lpGebaeudePROT) + (unsigned char) *state.record;
+				prot = (HE_EVENT_BUILDING_PROTO*) (gm_QueryBaseRegistry.lpGebaeudePROT) + (unsigned char) *state.record;
 				bit_hi = 0;
 				if (prot->type > 0x1f) {
 					bit_hi = 1 << (prot->type - 0x20);
@@ -10163,7 +10165,7 @@ void gm_SimulatePoliticians(struct job* job)
 	job->pada[1] = value;
 	job->item = *(int*) (state.record + 1);
 	job->f8 = (job->f8 + 1);
-	prot = (GebProt_559aa0*) (gm_QueryBaseRegistry.lpGebaeudePROT) + (unsigned char) *state.record;
+	prot = (HE_EVENT_BUILDING_PROTO*) (gm_QueryBaseRegistry.lpGebaeudePROT) + (unsigned char) *state.record;
 	if (prot->type != 0x16 && prot->type != 7 && prot->type != 0x0f) {
 		ch_StartMovement(job->house, job->item, -1, 0, 1, "Sim Politicians");
 	}

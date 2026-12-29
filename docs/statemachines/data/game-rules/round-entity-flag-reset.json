@@ -108,7 +108,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "An AI dynasty bought building slots and may not do so again this round.",
-      "src": "ai_MeisterLagerBauen:96"
+      "src": "ai_MeisterLagerBauen:98"
     },
     {
       "from": "latched",
@@ -118,7 +118,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "Another latch was already set; the slot upgrade bit is added.",
-      "src": "ai_MeisterLagerBauen:96"
+      "src": "ai_MeisterLagerBauen:98"
     },
     {
       "from": "latched",

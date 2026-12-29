@@ -105,7 +105,7 @@ typedef D3_FLOOR_TL FLOOR_TEXTURE_VIEW;
 typedef struct {
 	unsigned char type;
 	char pad1[0x24c];
-} GebProt_5110d0;
+} SC_BUILDING_PROTO_TYPE;
 
 /* SIZE 0x8 */
 typedef struct {
@@ -411,7 +411,7 @@ typedef struct {
 
 typedef struct {
 	unsigned char kind, unknown01[0x24c];
-} BuildingProto5167c0;
+} SC_BUILDING_PROTO_KIND;
 
 #pragma pack(push, 1)
 /* SIZE 0x61 */

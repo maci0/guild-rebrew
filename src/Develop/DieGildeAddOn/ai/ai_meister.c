@@ -195,9 +195,9 @@ typedef struct Master47de {
 } Master47de;
 
 /* Module forward declarations */
-struct Ent4833a0;
-struct Ent4888a0;
-struct Ent488a20;
+struct AI_WORKER_FLAG_ENTITY;
+struct AI_TRAIN_MEISTER_ENTITY;
+struct AI_TRAIN_WORKER_ENTITY;
 struct WORKER_RECOVERY_UNIT;
 void ai_CalcMeister(char* ent);
 void ai_PlanResourceRestock(int building, char* pkt);
@@ -215,7 +215,7 @@ void ai_CalcMeisterFern(char* meister);
 void ai_StartGrabpflege(char* obj);
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-void ai_ClearWorkerAiFlag(struct Ent4833a0* entity);
+void ai_ClearWorkerAiFlag(struct AI_WORKER_FLAG_ENTITY* entity);
 #endif
 void ai_PlanMasterProduction(Master47de* master);
 void ai_RunWorkshopMaster(Master47de* master);
@@ -240,9 +240,9 @@ void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n);
 #endif
 void ai_CancelBlockedActions(ENTITY_SLOT* workshop_entity, int action_kind);
 void ai_DispatchMeisterAction(int* actionCtx_);
-int ai_PickWorkersForTraining(struct Ent4888a0* meister);
+int ai_PickWorkersForTraining(struct AI_TRAIN_MEISTER_ENTITY* meister);
 #if !defined(REBREW_GOLD)
-int ai_FlagWorkerTrainingNeeded(struct Ent488a20* e);
+int ai_FlagWorkerTrainingNeeded(struct AI_TRAIN_WORKER_ENTITY* e);
 #endif
 void ai_PostWorkerTraining(struct WORKER_RECOVERY_UNIT* meister);
 #if !defined(REBREW_GOLD)
@@ -795,7 +795,7 @@ typedef struct {
 	int f1b4; /* +0x1b4: selection flags */
 	int pad1b8;
 	unsigned short id; /* +0x1bc: current goods record id */
-} Bld47ebc0;
+} AI_KRAUT_BUILDING_VIEW;
 
 typedef struct {
 	char pad0[0x1c];
@@ -803,19 +803,19 @@ typedef struct {
 		int s32;
 		unsigned char u8[4];
 	} f_1c; /* +0x1c: the two requirement levels */
-} Craft47ebc0;
+} AI_KRAUT_CRAFT_REQ;
 
 typedef struct {
 	int kind;                     /* +0x00: request kind */
-	Bld47ebc0* bld;               /* +0x04: owning building */
+	AI_KRAUT_BUILDING_VIEW* bld;  /* +0x04: owning building */
 	PRODUCTION_GOODS_RECORD* rec; /* +0x08: goods plan record */
-	Craft47ebc0* craft;           /* +0x0c: crafting slot */
+	AI_KRAUT_CRAFT_REQ* craft;    /* +0x0c: crafting slot */
 	int x10;                      /* +0x10 */
 	int flags;                    /* +0x14: flagged record count */
 	int count;                    /* +0x18: scanned record count */
 	int x1c;                      /* +0x1c */
 	int x20;                      /* +0x20 */
-} Req47ebc0;                      /* 0x24 */
+} AI_KRAUT_REQUEST;               /* 0x24 */
 
 /* Starts the production of the current goods if any producer in the building
  * table can run it in the current town. */
@@ -826,9 +826,9 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x0047f700 */
 void ai_CalcMeisterKraut(Master47de* master)
 {
-	Bld47ebc0* bld;
+	AI_KRAUT_BUILDING_VIEW* bld;
 	int prod;
-	Craft47ebc0* craft;
+	AI_KRAUT_CRAFT_REQ* craft;
 	int i;
 	int j;
 	int r;
@@ -836,17 +836,17 @@ void ai_CalcMeisterKraut(Master47de* master)
 	int found;
 	int gate;
 	int res;
-	Req47ebc0 put;
+	AI_KRAUT_REQUEST put;
 	int order[0x20];
 	char name[0x100];
 
-	bld = (Bld47ebc0*) master;
+	bld = (AI_KRAUT_BUILDING_VIEW*) master;
 	found = 0;
 	prod = (int) gm_ff_Objekt(*(int*) (bld->x16c + 0x5d), 2, 6, 0, 0xff);
 	if (prod == 0) {
 		return;
 	}
-	craft = (Craft47ebc0*) gm_ff_Objekt(*(int*) (bld->x16c + 0x5d), 2, 6, 0, 0x2a);
+	craft = (AI_KRAUT_CRAFT_REQ*) gm_ff_Objekt(*(int*) (bld->x16c + 0x5d), 2, 6, 0, 0x2a);
 	if (craft == 0) {
 		return;
 	}
@@ -1862,7 +1862,7 @@ void ai_CalcMeisterWache(Master47de* master)
 	ai_MeisterLagerBauen(res, (ENTITY_SLOT*) master, 10);
 	ai_RequestAusbauUpgrade(res, (ENTITY_SLOT*) master, 10);
 	ai_MeisterUpgrades((ENTITY_SLOT*) master);
-	ai_PickWorkersForTraining((struct Ent4888a0*) master);
+	ai_PickWorkersForTraining((struct AI_TRAIN_MEISTER_ENTITY*) master);
 	ai_PostWorkerTraining((struct WORKER_RECOVERY_UNIT*) master);
 	if (((unsigned short) gm_ClockTimestampNow.b <= 6) ||
 		((((ENTITY_SLOT*) master)->entity_id.s32 + (unsigned int) (unsigned short) gm_ClockTimestampNow.b) % 3 != 0)) {
@@ -2553,7 +2553,7 @@ int ai_DispatchedTradeCount = 0;
 
 #if defined(REBREW_GOLD)
 void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n);
-int ai_FlagWorkerTrainingNeeded(struct Ent488a20* e);
+int ai_FlagWorkerTrainingNeeded(struct AI_TRAIN_WORKER_ENTITY* e);
 void ai_SendAction0x8f(char* e);
 void ai_RepairMeisterObjects(ENTITY_SLOT* e);
 #endif
@@ -2646,7 +2646,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 	ai_RequestAusbauUpgrade((char*) lager, meister, 10);
 	ai_MeisterUpgrades(meister);
 	if (gm_ff_Objekt(HOME->object_list_head.s32, 2, 6, 0, 0x60)) {
-		ai_PickWorkersForTraining((struct Ent4888a0*) meister);
+		ai_PickWorkersForTraining((struct AI_TRAIN_MEISTER_ENTITY*) meister);
 	}
 	ai_PostWorkerTraining((struct WORKER_RECOVERY_UNIT*) meister);
 
@@ -3076,7 +3076,7 @@ void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n);
 #if defined(REBREW_GOLD)
 float hp_GetProdSellPriceFactor(void* a);
 void ai_StartGrabpflege(char* obj);
-void ai_ClearWorkerAiFlag(struct Ent4833a0* entity);
+void ai_ClearWorkerAiFlag(struct AI_WORKER_FLAG_ENTITY* entity);
 void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good);
 void ai_TryHireWorker(ENTITY_SLOT* e);
 #endif
@@ -3161,7 +3161,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 	ai_MeisterLagerBauen(res, meister, 10);
 	ai_RequestAusbauUpgrade(res, meister, 10);
 	ai_MeisterUpgrades(meister);
-	ai_PickWorkersForTraining((struct Ent4888a0*) meister);
+	ai_PickWorkersForTraining((struct AI_TRAIN_MEISTER_ENTITY*) meister);
 	ai_PostWorkerTraining((struct WORKER_RECOVERY_UNIT*) meister);
 	if ((unsigned short) gm_ClockTimestampNow.b > 6 &&
 		((unsigned short) gm_ClockTimestampNow.b + meister->entity_id.u32) % 3 == 0) {
@@ -3663,7 +3663,7 @@ void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f
 float hp_GetProdSellPriceFactor(void* a);
 void io_sprintf(void* out, int id, ...);
 void ai_StartGrabpflege(char* obj);
-void ai_ClearWorkerAiFlag(struct Ent4833a0* entity);
+void ai_ClearWorkerAiFlag(struct AI_WORKER_FLAG_ENTITY* entity);
 void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good);
 void ai_TryHireWorker(ENTITY_SLOT* e);
 #endif
@@ -3870,7 +3870,7 @@ void ai_StartGrabpflege(char* obj)
 /* ================================================================ */
 /* [14] gm_UpdateWorkerArrival.c (0x004833a0) */
 /* ================================================================ */
-typedef struct Ent4833a0 {
+typedef struct AI_WORKER_FLAG_ENTITY {
 	unsigned short id;
 	unsigned char kind;
 	char pad3[0x165 - 3];
@@ -3882,15 +3882,15 @@ typedef struct Ent4833a0 {
 	char pad188[0x1b4 - 0x188];
 	unsigned int flags;
 	char pad1b8[0x21c - 0x1b8];
-} Ent4833a0;
+} AI_WORKER_FLAG_ENTITY;
 /* SIZE 0x21c */
 
 /* ADDRESS: GOLDTL 0x004833a0 */
 /* ADDRESS: GOLDDETL 0x00472350 */
 /* ADDRESS: GOLDDE 0x00483ee0 */
-void ai_ClearWorkerAiFlag(Ent4833a0* entity)
+void ai_ClearWorkerAiFlag(AI_WORKER_FLAG_ENTITY* entity)
 {
-	Ent4833a0* found;
+	AI_WORKER_FLAG_ENTITY* found;
 	int i;
 
 	found = 0;
@@ -3905,15 +3905,15 @@ void ai_ClearWorkerAiFlag(Ent4833a0* entity)
 	}
 	entity->flags |= 0x1000;
 	for (i = 0; found == 0 && i < 768; i++) {
-		if (((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
-			((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home == entity->home &&
-			((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].role == 0x1c &&
-			((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].kind == 0x14 &&
-			(((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].flags & 1) &&
-			((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job &&
-			*(int*) (((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job + 0x2c) ==
-				*(int*) (((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home + 1)) {
-			found = &((Ent4833a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
+		if (((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
+			((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home == entity->home &&
+			((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].role == 0x1c &&
+			((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].kind == 0x14 &&
+			(((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].flags & 1) &&
+			((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job &&
+			*(int*) (((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job + 0x2c) ==
+				*(int*) (((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home + 1)) {
+			found = &((AI_WORKER_FLAG_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 		}
 	}
 	if (found && (float) gm_RandomFloat01() > 0.75f) {
@@ -3970,9 +3970,9 @@ void ai_PlanMasterProduction(Master47de* master)
 	ai_MeisterLagerBauen((char*) rec1, (ENTITY_SLOT*) e, 0x4b);
 	ai_RequestAusbauUpgrade((char*) rec1, (ENTITY_SLOT*) e, 0x19);
 	ai_MeisterUpgrades((ENTITY_SLOT*) e);
-	ai_FlagWorkerTrainingNeeded((struct Ent488a20*) e);
+	ai_FlagWorkerTrainingNeeded((struct AI_TRAIN_WORKER_ENTITY*) e);
 	ai_SendAction0x8f((char*) e);
-	ai_ClearWorkerAiFlag((Ent4833a0*) e);
+	ai_ClearWorkerAiFlag((AI_WORKER_FLAG_ENTITY*) e);
 	if ((*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 8 &&
 		(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 0xd) {
 		for (i = 0; i < ai_GoodsPlanCount; i++) {
@@ -4288,7 +4288,7 @@ typedef struct {
 	int id; /* +0x00 */
 	char pad04[0x34];
 	int flags; /* +0x38 */
-} Res483f20;
+} AI_STORAGE_ITEM_VIEW;
 
 /* Start request handed to ai_DispatchMeisterAction. */
 typedef struct {
@@ -6025,7 +6025,7 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 /* ================================================================ */
 /* One 0x21c-byte record of the 0x7f4ca0 table. Only the fields this body
  * reads are named; the rest stays padding. */
-typedef struct Ent487000 {
+typedef struct AI_WORKER_MGMT_ENTITY {
 	unsigned short id;
 	unsigned char kind;
 	char pad3[1];
@@ -6037,7 +6037,7 @@ typedef struct Ent487000 {
 	char pad170[0x174 - 0x170];
 	int slots;
 	char pad178[0x21c - 0x178];
-} Ent487000;
+} AI_WORKER_MGMT_ENTITY;
 /* SIZE 0x21c */
 
 /* Offers a building slot to the local player: counts the records and work slots bound to the
@@ -6058,7 +6058,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	int n;
 	int tick;
 	int i;
-	Ent487000* e;
+	AI_WORKER_MGMT_ENTITY* e;
 
 	if ((*(short*) &(*(int*) ((char*) &gm_ClockTimestampNow + 0x4))) != 7 &&
 		(*(short*) &(*(int*) ((char*) &gm_ClockTimestampNow + 0x4))) != 0xc &&
@@ -6081,7 +6081,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		(BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT
 	)[*(unsigned char*) (meister->home_building.p)];
 	for (p = 0; p < 0x300; p++) {
-		e = &((Ent487000*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[p];
+		e = &((AI_WORKER_MGMT_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[p];
 		if (e->id == 0xffff) {
 			continue;
 		}
@@ -6425,11 +6425,11 @@ have:
 /* [27] ai_MeisterLagerBauen.c (0x00487970) */
 /* ================================================================ */
 /* SIZE 0x21c */
-typedef struct Ent487970 {
+typedef struct AI_LAGER_BUILD_ENTITY {
 	int id;
 	int handle;
 	char pad8[0x21c - 8];
-} Ent487970;
+} AI_LAGER_BUILD_ENTITY;
 
 /* SIZE 0x24d */
 typedef struct Race {
@@ -6484,7 +6484,7 @@ void ai_MeisterLagerBauen(char* building, ENTITY_SLOT* owner, int chance)
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x12;
 	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
-		((Ent487970*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].handle;
+		((AI_LAGER_BUILD_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].handle;
 	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = h->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -6500,7 +6500,9 @@ void ai_MeisterLagerBauen(char* building, ENTITY_SLOT* owner, int chance)
 	cm_SendCopyEntityData(msg);
 	cm_RequestMoveCredits(
 		-1,
-		((Ent487970*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[*(unsigned short*) (owner->home_building.p + 0x27)]
+		(
+			(AI_LAGER_BUILD_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
+		)[*(unsigned short*) (owner->home_building.p + 0x27)]
 			.handle,
 		((char) gm_ActiveTownIndex),
 		0x1f40
@@ -6526,8 +6528,8 @@ void ai_MeisterLagerBauen(char* building, ENTITY_SLOT* owner, int chance)
 	}
 	h = (BUILDING_RECORD*) owner->home_building.p;
 	he_MessageBoxQuickjump(
-		((Ent487970*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].handle,
-		((Ent487970*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].handle,
+		((AI_LAGER_BUILD_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].handle,
+		((AI_LAGER_BUILD_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].handle,
 		buf,
 		0,
 		0x60b,
@@ -6600,10 +6602,10 @@ void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 /* ================================================================ */
 /* [29] ai_CountProductionGoodsKinds.c (0x00487d80) */
 /* ================================================================ */
-typedef struct Rec487d80 {
+typedef struct AI_PROD_GOODS_KIND_REC {
 	char type;
 	char rest[0x40];
-} Rec487d80;
+} AI_PROD_GOODS_KIND_REC;
 /* SIZE 0x41 */
 
 /* SIZE 0x58 */
@@ -6651,12 +6653,12 @@ void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n)
 /* ================================================================ */
 /* [30] ai_CancelBlockedActions.c (0x00487e60) */
 /* ================================================================ */
-typedef struct Ent487e60 {
+typedef struct AI_BLOCKED_ACTION_ENTITY {
 	unsigned short id;
 	char pad2[0x17c - 2];
 	char* host;
 	char pad180[0x21c - 0x180];
-} Ent487e60;
+} AI_BLOCKED_ACTION_ENTITY;
 /* SIZE 0x21c */
 
 /* SIZE 0x58 */
@@ -7032,7 +7034,7 @@ void ai_DispatchMeisterAction(int* actionCtx_)
 /* ================================================================ */
 /* [32] ai_FlagIdleWorkersForRecovery.c (0x004888a0) */
 /* ================================================================ */
-typedef struct Ent4888a0 {
+typedef struct AI_TRAIN_MEISTER_ENTITY {
 	unsigned short id;
 	char pad2[0x80];
 	unsigned char food;
@@ -7048,14 +7050,14 @@ typedef struct Ent4888a0 {
 	char pad1b8[0x10];
 	int state;
 	char pad1cc[0x21c - 0x1cc];
-} Ent4888a0;
+} AI_TRAIN_MEISTER_ENTITY;
 /* SIZE 0x21c */
 
 /* ADDRESS: GOLD 0x004892f0 */
 /* ADDRESS: GOLDTL 0x004888a0 */
 /* ADDRESS: GOLDDETL 0x00477770 */
 /* ADDRESS: GOLDDE 0x00489300 */
-int ai_PickWorkersForTraining(Ent4888a0* meister)
+int ai_PickWorkersForTraining(AI_TRAIN_MEISTER_ENTITY* meister)
 {
 	int found;
 	int i;
@@ -7066,13 +7068,13 @@ int ai_PickWorkersForTraining(Ent4888a0* meister)
 	meister->state |= 4;
 	found = 0;
 	for (i = 0; !found && i < 768; i++) {
-		if (((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
-			((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].owner == meister->owner &&
-			((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].alive != 0 &&
-			((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].task == 0 &&
-			(((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].state & 4) == 0) {
-			if (((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].rest < 168.0f ||
-				((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].food < 168.0f) {
+		if (((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
+			((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].owner == meister->owner &&
+			((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].alive != 0 &&
+			((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].task == 0 &&
+			(((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].state & 4) == 0) {
+			if (((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].rest < 168.0f ||
+				((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].food < 168.0f) {
 				found = 1;
 			}
 		}
@@ -7081,18 +7083,18 @@ int ai_PickWorkersForTraining(Ent4888a0* meister)
 		return 0;
 	}
 	if (!found &&
-		(((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].rest < 252.0f ||
-		 ((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].food < 252.0f) &&
+		(((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].rest < 252.0f ||
+		 ((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].food < 252.0f) &&
 		gm_RandomMod(0x80) > 0x60) {
 		return 0;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
-			((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].owner == meister->owner &&
-			((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].alive != 0 &&
-			((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].task == 0 &&
-			(((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].state & 4) == 0) {
-			((Ent4888a0*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].flags |= 0x10;
+		if (((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
+			((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].owner == meister->owner &&
+			((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].alive != 0 &&
+			((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].task == 0 &&
+			(((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].state & 4) == 0) {
+			((AI_TRAIN_MEISTER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].flags |= 0x10;
 		}
 	}
 	return 1;
@@ -7101,7 +7103,7 @@ int ai_PickWorkersForTraining(Ent4888a0* meister)
 /* ================================================================ */
 /* [33] ai_FlagWorkerTrainingNeeded.c (0x00488a20) */
 /* ================================================================ */
-typedef struct Ent488a20 {
+typedef struct AI_TRAIN_WORKER_ENTITY {
 	unsigned short id;
 	char pad2[0x7f];
 	unsigned char b81;
@@ -7119,13 +7121,13 @@ typedef struct Ent488a20 {
 	char pad1b8[0x10];
 	int state;
 	char pad1cc[0x21c - 0x1cc];
-} Ent488a20;
+} AI_TRAIN_WORKER_ENTITY;
 /* SIZE 0x21c */
 
 /* ADDRESS: GOLDTL 0x00488a20 */
 /* ADDRESS: GOLDDETL 0x004778f0 */
 /* ADDRESS: GOLDDE 0x00489480 */
-int ai_FlagWorkerTrainingNeeded(Ent488a20* e)
+int ai_FlagWorkerTrainingNeeded(AI_TRAIN_WORKER_ENTITY* e)
 {
 	int found;
 	int i;
@@ -7136,16 +7138,16 @@ int ai_FlagWorkerTrainingNeeded(Ent488a20* e)
 	e->state |= 4;
 	found = 0;
 	for (i = 0; !found && i < 768; i++) {
-		if (((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
-			((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].owner == e->owner &&
-			((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].alive != 0 &&
-			(((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 0 ||
-			 *((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 4 ||
-			 *((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 0x8c) &&
-			(((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].state & 4) == 0) {
-			if (((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b81 < 168.0f ||
-				((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b82 < 168.0f ||
-				((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b84 < 168.0f) {
+		if (((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
+			((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].owner == e->owner &&
+			((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].alive != 0 &&
+			(((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 0 ||
+			 *((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 4 ||
+			 *((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 0x8c) &&
+			(((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].state & 4) == 0) {
+			if (((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b81 < 168.0f ||
+				((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b82 < 168.0f ||
+				((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b84 < 168.0f) {
 				found = 1;
 			}
 		}
@@ -7154,21 +7156,21 @@ int ai_FlagWorkerTrainingNeeded(Ent488a20* e)
 		return 0;
 	}
 	if (!found &&
-		(((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b81 < 252.0f ||
-		 ((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b82 < 252.0f ||
-		 ((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b84 < 252.0f) &&
+		(((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b81 < 252.0f ||
+		 ((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b82 < 252.0f ||
+		 ((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].b84 < 252.0f) &&
 		gm_RandomMod(0x80) > 0x20) {
 		return 0;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
-			((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].owner == e->owner &&
-			((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].alive != 0 &&
-			(((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 0 ||
-			 *((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 4 ||
-			 *((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 0x8c) &&
-			(((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].state & 4) == 0) {
-			((Ent488a20*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].flags |= 0x10;
+		if (((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].id != 0xffff &&
+			((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].owner == e->owner &&
+			((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].alive != 0 &&
+			(((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 0 ||
+			 *((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 4 ||
+			 *((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].job == 0x8c) &&
+			(((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].state & 4) == 0) {
+			((AI_TRAIN_WORKER_ENTITY*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].flags |= 0x10;
 		}
 	}
 	return 1;
@@ -7551,12 +7553,12 @@ void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)
 /* ================================================================ */
 /* [37] ai_MeisterCollectTrans.c (0x00489250) */
 /* ================================================================ */
-typedef struct BuildingRow489250 {
+typedef struct AI_BUILDING_CAPACITY_ROW {
 	unsigned char kind;
 	char fields[0x246];
 	unsigned char capacity;
 	char tail[5];
-} BuildingRow489250;
+} AI_BUILDING_CAPACITY_ROW;
 
 /* Master AI: counts the transports the master already runs, then reports a
    free transporter (job 0x135/0x136) to the server. */
@@ -7827,7 +7829,7 @@ typedef struct {
 	unsigned short x04;
 	int x06;
 	int x0a;
-} SIM_CLOCK_489920;
+} AI_REPAIR_SIM_CLOCK;
 #pragma pack(pop)
 
 /* ADDRESS: GOLD 0x0048a370 */
@@ -7862,7 +7864,7 @@ void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 
 			s[0x36] = 1;
 			*(pos14_7f4c00*) (s + 0x28) = gm_ClockTimestampNow;
-			gm_AddTime((SIM_CLOCK_489920*) (s + 0x28), 0, 0, 10);
+			gm_AddTime((AI_REPAIR_SIM_CLOCK*) (s + 0x28), 0, 0, 10);
 			*(int*) (s + 0x58) = q->entity_id.s32;
 			*(int*) (s + 0x64) = 5;
 			*(int*) (s + 0x84) = 0;

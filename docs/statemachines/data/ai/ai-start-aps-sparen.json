@@ -118,7 +118,7 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "am_PssblApsSparen:10",
+      "src": "am_PssblApsSparen:16",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
@@ -127,7 +127,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "am_PssblApsSparen:18",
+      "src": "am_PssblApsSparen:24",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -138,7 +138,7 @@
         "ret = 0x1a"
       ],
       "returns": "0x1a",
-      "src": "am_PssblApsSparen:35",
+      "src": "am_PssblApsSparen:41",
       "doc": "No other method wants the points, so the actor saves them."
     },
     {
@@ -150,7 +150,7 @@
       ],
       "returns": "0x1a",
       "doc": "The best other method has a negative effect of type 0 in effects[] or other_effects[], so the actor saves instead of spending on it. The output records are left as the caller passed them.",
-      "src": "am_PssblApsSparen:23"
+      "src": "am_PssblApsSparen:29"
     },
     {
       "from": "c-sub",
@@ -159,7 +159,7 @@
         "ret = sub_ret"
       ],
       "doc": "out1, out2 take the sub-method records.",
-      "src": "am_PssblApsSparen:33"
+      "src": "am_PssblApsSparen:39"
     }
   ],
   "notes": [
