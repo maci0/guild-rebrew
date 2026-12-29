@@ -2,7 +2,7 @@
 
 `stubs/` holds only shared client PE resources (`stubs/res/{client.rc,client.ico}`, identical across all 4 originals). All 4 clients build in pure C89 (0 `.s` layout/stub files; status: [TODO.md](../docs/TODO.md)):
 - **`Europa1400Gold_TL.exe`**: byte-identical (`/DEBUG`, `scripts/goldtl_link.py` NB10 link: sig `0x3ffd22bc`, age 2, PE timestamp `0x3ffed232`).
-- **Other three**: `/OPT:REF /OPT:ICF`, not yet identical.
+- **Other three**: `/OPT:REF /OPT:ICF`.
 
 Needs [prerequisites](../docs/build.md#prerequisites), [project environment](../docs/build.md#project-environment), [references](../docs/build.md#reference-inputs), [PP image](../docs/build.md#prepare-compiler-images), [Miles 6.1c](../references/mss-6.1c/README.md); T&L also needs [DirectX](../docs/directx-inputs.md) & [PSDK](../docs/platform-sdk-inputs.md).
 
@@ -20,9 +20,8 @@ uv run --frozen cmake --build build/consolidation-baseline-pp --config Release -
 
 ## Compare
 
-Exit 1 on diffs; checks existing images without compiling or writing verdicts ([verify-performance.md](../docs/verify-performance.md)):
+For T&L, substitute `Europa1400Gold_TL.exe` twice. Exit 1 on diffs; checks existing images without compiling or writing verdicts ([verify-performance.md](../docs/verify-performance.md)):
 
 ```sh
 uv run --frozen rebrew verify --target Europa1400Gold.exe --built build/consolidation-baseline-pp/Europa1400Gold.exe --data --whole-binary --raw-link --dry-run --json
-uv run --frozen rebrew verify --target Europa1400Gold_TL.exe --built build/consolidation-baseline-pp/Europa1400Gold_TL.exe --data --whole-binary --raw-link --dry-run --json
 ```

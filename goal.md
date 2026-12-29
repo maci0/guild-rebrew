@@ -2,7 +2,7 @@
 
 Recover the developers' likely readable C89 in one tree reproducing all 6 binaries byte-for-byte with original toolchains ([rebrew-project.toml](rebrew-project.toml), [references](docs/build.md#reference-inputs)): `server.dll`, `Europa1400Gold_TL.exe` (D3D8), `Europa1400Gold.exe` (DirectDraw), `GildeGold_TL.exe` (DE D3D8), `GildeGold.exe` (DE DirectDraw), `server_de.dll` (DE, builds `server.dll`).
 
-**Priorities**: (1) Keep `server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe` byte-identical from pure C89 while finishing recovery; (2) reach byte identity for `GildeGold_TL.exe`, `Europa1400Gold.exe`, `GildeGold.exe` from the same tree.
+**Priorities**: (1) Keep `server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe` byte-identical from pure C89 while finishing recovery; (2) then the other three from the same tree.
 
 **Acceptance**: unmodified linker output matching byte-for-byte (no copied bytes/postlink); faithful C89 (asm only with positive native evidence), full extent verified (all reachable blocks, embedded switch tables), object `EXACT` or linked `EXACT` at the reference VA, intended operands resolved; library origin/provider recorded, stock libs kept in archives; data owner, full extent (incl. zero-init), bytes, VA, and interior backing+offset verified; single shared def per common behavior, edition differences only where native evidence requires (no placeholders/invented padding/fake logs); EN server passes the [full gate](docs/build.md#run-the-server-gate), DE server load/exports & client structure/imports/resources verified.
 

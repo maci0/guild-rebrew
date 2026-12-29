@@ -9,7 +9,7 @@ C89 source reconstruction of **Europa 1400: The Guild** (2002) Gold Edition 2.06
 
 <p><a href="https://maci0.github.io/guild-rebrew/"><img src="docs/assets/open-atlas.svg" alt="Open the state machine atlas" width="330"></a></p>
 
-[Status](#status), [Build](#build), [Contribute](#contribute), [Docs](docs/README.md), [TODO](docs/TODO.md)
+[Docs](docs/README.md), [TODO](docs/TODO.md)
 
 <p><a href="https://maci0.github.io/guild-rebrew/#/graph"><img src="docs/assets/atlas-graph.webp" alt="Atlas graph of state machines and C functions" width="100%"></a></p>
 
@@ -21,7 +21,7 @@ The [interactive simulator](https://maci0.github.io/guild-rebrew/) draws the gam
 
 ## Status
 
-Identical: `server.dll` (EN), `server_de.dll` (DE), `Europa1400Gold_TL.exe` (EN D3D8). Links, not identical: `Europa1400Gold.exe` (EN DirectDraw), `GildeGold_TL.exe` (DE D3D8), `GildeGold.exe` (DE DirectDraw). Measures are separate: a function can match while its file differs. See [docs/status.md](docs/status.md) for data, names, open work, and refresh instructions.
+Identical: `server.dll` (EN), `server_de.dll` (DE), `Europa1400Gold_TL.exe` (EN D3D8). Links, not identical: `Europa1400Gold.exe` (EN DirectDraw), `GildeGold_TL.exe` (DE D3D8), `GildeGold.exe` (DE DirectDraw). Measures are separate: a function can match while its file differs. [Status page](docs/status.md): data, names, open work, refresh steps.
 
 <p><img src="docs/assets/reconstruction-status.svg" alt="Code, C function, and file byte match per target" width="100%"></p>
 <p><img src="docs/assets/function-map.svg" alt="Function map in address order: exact C, C with masked addresses, library or not matched" width="100%"></p>
@@ -56,7 +56,7 @@ Replace the example address. Check library provenance and native evidence before
 
 Layout: [src/Develop/](src/README.md) (shared C), [stubs/](stubs/README.md) (client `.rc`/`.ico`), `references/` (vendor/SDKs), `db/inventory-*.json` (native functions), `layout/` (link order), `rebrew-*.toml` (configuration, metadata), [tools/fsm-atlas/](docs/statemachines/README.md), [launcher/](launcher/README.md) (original-game launcher: edition, language, settings, in-memory bug fixes), [docs/](docs/README.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Never commit game binaries or compilers.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md). Never commit game binaries or compilers.
 
 ## License
 
