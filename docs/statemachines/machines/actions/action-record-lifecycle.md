@@ -307,6 +307,7 @@ stateDiagram-v2
 
 ## Notes
 
+- Both T&L clients store the create and dispatch handlers in separate 672-byte fields within he_State. he_Register accepts indices 0 through 166.
 - Handlers are registered per kind by he_Register(kind, create, run) from he_Open and the he_Register*Handlers functions; kinds run from 0 to 0xa6.
 - Most run handlers start with the same three checks, modelled in the child machines: free the record when action_state is -1 or -2; return while cm_GetCommandStatus(pending_command_id) is 0 (the last SetHE has not come back yet); skip the deciding work when record flag 4 is set. cm_ExCreateEvent turns request flag 2 into flag 4 when the command did not originate locally (cm_ExCreateEvent:19), so flag 2 marks the driving peer and flag 4 a follower copy.
 - cm_SendSetHE(mode, record) only queues packet 0x1d; the state changes when cm_ExSetHE runs. Some handlers also write action_state directly.
