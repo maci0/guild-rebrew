@@ -343,7 +343,7 @@ void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 	Rec18 out[6];
 	Rec18 r;
 	int teiler;
-	int* pv;
+	const int* pv;
 	char* q;
 	unsigned int klasse;
 

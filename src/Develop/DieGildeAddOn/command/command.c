@@ -2997,12 +2997,6 @@ COMMAND_STATUSBLOCK command_StatusBlock;
 #endif
 
 #if !defined(REBREW_SERVER)
-#endif
-
-#if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#endif
-
-#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x004c3480 */
 /* ADDRESS: GOLDTL 0x004c3d50 */
 /* ADDRESS: GOLDDETL 0x004b1800 */
@@ -11994,8 +11988,6 @@ int cm_ExSetGebBesitzer(int cmd, char* result)
 }
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLD 0x004cab40 */
 /* ADDRESS: GOLDTL 0x004cb6f0 */
 /* ADDRESS: GOLDDETL 0x004b8ed0 */
@@ -12036,8 +12028,6 @@ int cm_ExAssignResidence(CM_ASSIGN_RESIDENCE_CMD* request, char* result)
 	}
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#endif
 
 #endif
 
@@ -12216,8 +12206,6 @@ done:
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLDTL 0x004cb7f0 */
 /* ADDRESS: GOLDDETL 0x004b8fd0 */
 int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
@@ -12382,8 +12370,6 @@ done:
 	}
 	return 0;
 }
-#if defined(REBREW_GOLD)
-#endif
 
 #endif
 #if defined(REBREW_SERVER)
@@ -13534,8 +13520,6 @@ int cm_ExCreateGeb(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLDTL 0x004cc820 */
 /* ADDRESS: GOLDDETL 0x004ba000 */
 /* ADDRESS: GOLD 0x004cbca0 */
@@ -13658,8 +13642,6 @@ done:
 	return 0;
 #undef CREATE_GEB_DATA_ROOT
 }
-#if defined(REBREW_GOLD)
-#endif
 
 /* ADDRESS: GOLD 0x004cbff0 */
 /* ADDRESS: GOLDTL 0x004ccb70 */

@@ -14,9 +14,6 @@
 #include "Develop/DieGildeAddOn/game/aemter.h"
 /* clang-format on */
 
-#if defined(REBREW_GOLD)
-#endif
-
 int gm_RandomMod(unsigned short);
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, ...);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);

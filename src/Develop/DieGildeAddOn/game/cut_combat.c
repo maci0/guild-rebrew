@@ -339,9 +339,6 @@ extern int cut_PlunderedAmount;
 #else
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
-
 extern volatile int gm_GameTicks;
 extern int cut_CombatSelectedUnitCount;
 extern void* cut_HoveredCombatObject;

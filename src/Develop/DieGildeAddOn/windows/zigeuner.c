@@ -165,8 +165,6 @@ int gm_RandomMod(int);
 int he_HasActiveAction0xa0(char*);
 int gm_time_DeltaTime(void*, void*);
 
-#if defined(REBREW_GOLD)
-#endif
 void d2_InitPlayerBar(char*, int);
 void d2_ShowBlutracheDialog(char*);
 

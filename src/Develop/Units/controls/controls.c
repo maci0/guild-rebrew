@@ -289,9 +289,6 @@ char io_NetSyncStateShort2[2];
 char io_NetSyncStateShort4[2];
 #endif
 
-#if !defined(REBREW_GOLD)
-#endif
-
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 char io_NetSyncMouseState0[4];
 char io_NetSyncMouseState1[4];
@@ -299,24 +296,9 @@ char io_NetSyncMouseState2[4];
 char io_NetSyncMouseState3[4];
 #endif
 
-#if defined(REBREW_GOLDDETL)
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
-
-#if !defined(REBREW_GOLD)
-#endif
-
-#if !defined(REBREW_GOLD)
-#endif
-
 #if defined(REBREW_GOLD)
 short io_PolledCursorX;
 #else
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 
 /* ADDRESS: GOLDDETL 0x004101f0 */

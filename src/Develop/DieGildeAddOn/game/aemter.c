@@ -274,8 +274,6 @@ struct OfficeFavorRow {
 	float favor_by_office_group[9];
 };
 
-#if !defined(REBREW_SERVER)
-#endif
 extern unsigned short gm_CurrentHour;
 void* gm_LookupEntityRecordById(int entityId);
 int amt_GetAmtProtByAmtType(int role, OFFICE_ROLE_TEMPLATE* out);

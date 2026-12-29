@@ -708,7 +708,11 @@ void d2_SetFormVisibilityIfAllowed(int k, int flag);
 void d2_SetFormControlsEnabled(int k, int flag);
 void main_UpdateLoadingForm(int a, int pct);
 void gfx_SetClipping(int x, int y, int w, int h, char* surf);
+#ifdef REBREW_GOLD
+void d2_SetValueGaugeFlags(int i, volatile int v);
+#else
 void d2_SetValueGaugeFlags(int i, int v);
+#endif
 void d2_ShowAmountDialog(void);
 void d2_ShowAnschwaerzenDialog(int selected_obj);
 void ob_Tribuene(void);

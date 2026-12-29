@@ -483,8 +483,6 @@ void d2_SetControlText(int, int);
 void d2_SyncWareProduktionSlotGrid(int, int);
 void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 
-#if defined(REBREW_GOLD)
-#endif
 void snd_SpeechQueued(int, int, char*, int, int);
 int d2_RunCityScrollMapDialog(int, int*, int, int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
@@ -895,8 +893,6 @@ void d2_PopulateHireCandidateRows(
 	d2_UpdateWindowScroll(state[3]);
 	return;
 }
-#if !defined(REBREW_GOLD)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00571680 */
 /* ADDRESS: GOLDDE 0x005830f0 */
@@ -1115,8 +1111,6 @@ void d2_RunGraveyardPickerDialog(
 	d2_DestroyForm(st.handle);
 }
 
-#if defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLD 0x005839c0 */
 /* ADDRESS: GOLDTL 0x0058bfd0 */
 /* ADDRESS: GOLDDETL 0x00571c90 */
@@ -1221,8 +1215,6 @@ void d2_RenderCandidateStatCards(int* ctx)
 	);
 	io_Text("$7<$R%s$0<$4>$L%s$A$0>", 0x4103, display_text);
 }
-#if defined(REBREW_GOLD)
-#endif
 
 /* ADDRESS: GOLDDETL 0x005720d0 */
 /* ADDRESS: GOLDDE 0x00583b70 */
@@ -1854,8 +1846,6 @@ int d2_ShowFriedhofGehilfenDialog(int building, Req_d2_ShowFriedhofGehilfenDialo
 	return result;
 }
 
-#if !defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLD 0x00585030 */
 /* ADDRESS: GOLDTL 0x0058d5f0 */
 /* ADDRESS: GOLDDETL 0x005732b0 */
@@ -2067,8 +2057,6 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	d2_DestroyForm(menu);
 	sv_ZoomOut();
 }
-#if !defined(REBREW_GOLD)
-#endif
 
 /* ADDRESS: GOLDTL 0x0058dbe0 */
 /* ADDRESS: GOLDDETL 0x005738a0 */

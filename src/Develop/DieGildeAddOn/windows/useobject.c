@@ -388,8 +388,6 @@ int io_Text(char*, ...);
 void d2_SetOverlayAnimation(int, int);
 int MASTER(void*, int);
 
-#if defined(REBREW_GOLD)
-#endif
 char* ob_ObjectIsPotion(int);
 double gm_RandomFloat01(void);
 void d2_DispatchTutorialInput(int, int, int, int);

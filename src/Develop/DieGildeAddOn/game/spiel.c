@@ -241,8 +241,6 @@ int gm_EntityClassCheck(int);
 int gm_IsInRange(int);
 double gm_RandomFloat01(void);
 char gm_RandomStatModifier(char);
-#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-#endif
 void ai_InitMeister(char*);
 void InitNewDynastyEntity(int, void*, unsigned short, void*);
 
@@ -2698,8 +2696,6 @@ float gm_CalcMarketSlotPriceByObjektId(int a, int id)
 	return -1.0f;
 }
 #endif /* !REBREW_SERVER */
-#if defined(REBREW_SERVERDE)
-#endif
 
 /* Client-only season-table helpers (TL 0x5016f0, 0x502450; discarded). The 5 x 0x2a90 season tables are
  * the server's market tables (0x1009b760, 54480 bytes). The client's at 0x85ab80 sit at the offset
@@ -5812,8 +5808,6 @@ void* gm_SearchTable67(int id)
 	return 0;
 }
 
-#if defined(REBREW_SERVER)
-#endif
 /* ADDRESS: GOLDDETL 0x004f0230 */
 /* ADDRESS: GOLDDE 0x00502060 */
 int gm_FindGebaeudePrototypeByName(const char* name)
@@ -12723,8 +12717,6 @@ float gm_GetSeasonPrice(int id, unsigned char a)
 	}
 	return eval_ObjektPreis2Credits(id, 100);
 }
-#if defined(REBREW_SERVER)
-#endif
 
 /* Client-only mood, store and building-level helpers (discarded). */
 
@@ -13362,8 +13354,6 @@ int gm_CollectEntityCarts(char* a, void** out)
 }
 #endif
 
-#if defined(REBREW_SERVERDE)
-#endif
 #if defined(REBREW_SERVERDE) || !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x0050c4e0 */
 /* ADDRESS: GOLDDETL 0x004f7280 */

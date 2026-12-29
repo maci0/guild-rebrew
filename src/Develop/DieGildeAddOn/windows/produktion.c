@@ -1595,8 +1595,6 @@ extern int d2_SelectedEntityUiFlags;
 int gm_GetStorageSlotCapacity(char*, int);
 int cm_AppendCommandSyncField(int, int, int, int*);
 
-#if defined(REBREW_GOLD)
-#endif
 int d2_PositionControl(D2_COORD x, D2_COORD y, int slot);
 extern Pair d2_WareInputLanes[4];
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);

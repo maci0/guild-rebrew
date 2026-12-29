@@ -158,8 +158,6 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...);
 
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int gm_AmountToUnits(int a, unsigned char k);
-#if !defined(REBREW_GOLD)
-#endif
 extern CARD_GAME d2_CardGameState;
 
 #pragma pack(push, 2)
@@ -686,8 +684,6 @@ int d2_RunCardGameDialog(void)
 #undef d2_DestroyCardGameForm
 #endif
 
-#if defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLDTL 0x005e7b70 */
 /* ADDRESS: GOLD 0x005daf40 */
 /* ADDRESS: GOLDDE 0x005dadf0 */
@@ -773,8 +769,6 @@ void d2_LayoutCardGameRow(int row, int count, int* list)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
-#endif
 
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)

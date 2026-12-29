@@ -1757,7 +1757,7 @@ int d2_UpdateSelectedControl(void)
 		if (!(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 			goto resetDrag;
 		}
-		if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
+		if ((*(unsigned int**) &tp_d2_SelectedControl) == (unsigned int*) zero) {
 			goto resetDrag;
 		}
 		if ((*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 2)) {
@@ -1779,7 +1779,7 @@ haveSelection:
 		d2_ActiveButtonLatch = zero;
 	}
 	minusOne = -1;
-	if ((*(unsigned int**) &tp_d2_SelectedControl) == zero && d2_TextCaretElementId != minusOne) {
+	if ((*(unsigned int**) &tp_d2_SelectedControl) == (unsigned int*) zero && d2_TextCaretElementId != minusOne) {
 		d2_DestroyElement(d2_TextCaretElementId);
 		d2_TextCaretElementId = minusOne;
 	}
@@ -1795,7 +1795,7 @@ haveSelection:
 				if ((*(unsigned int**) &tp_d2_SelectedControl) == candidateControl || d2_ActiveButtonLatch) {
 					goto check_button_latch;
 				}
-				if ((*(unsigned int**) &tp_d2_SelectedControl) != zero) {
+				if ((*(unsigned int**) &tp_d2_SelectedControl) != (unsigned int*) zero) {
 					(((D2_GUI_CONTROL*) d2_GuiElementTable)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]]
 						 .highlighted) = zero;
 				}
@@ -1878,12 +1878,12 @@ check_button_latch:
 	if (!(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 		goto update_repeating_selection;
 	}
-	if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
+	if ((*(unsigned int**) &tp_d2_SelectedControl) == (unsigned int*) zero) {
 		goto handle_selection_release;
 	}
 	d2_ActiveButtonLatch = one;
 update_repeating_selection:
-	if ((*(unsigned int**) &tp_d2_SelectedControl) != zero &&
+	if ((*(unsigned int**) &tp_d2_SelectedControl) != (unsigned int*) zero &&
 		d2_CurrentElementId == (int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4d] &&
 		(*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 2) &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18))) {
@@ -1902,7 +1902,7 @@ update_repeating_selection:
 	}
 handle_selection_release:
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
-		if ((*(unsigned int**) &tp_d2_SelectedControl) == zero) {
+		if ((*(unsigned int**) &tp_d2_SelectedControl) == (unsigned int*) zero) {
 			goto handle_slider_and_tooltip;
 		}
 		if (*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & one) {
@@ -1917,7 +1917,7 @@ handle_selection_release:
 		d2_DestroyElement(d2_TextCaretElementId);
 		d2_TextCaretElementId = minusOne;
 	}
-	if ((*(unsigned int**) &tp_d2_SelectedControl) != zero) {
+	if ((*(unsigned int**) &tp_d2_SelectedControl) != (unsigned int*) zero) {
 		if (!(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10))) {
 			d2_mouse_TailRegistry.d2_ActiveControlIdleState = one;
 			(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) = zero;
@@ -1930,7 +1930,7 @@ handle_selection_release:
 			return one;
 		}
 #endif
-		if ((*(unsigned int**) &tp_d2_SelectedControl) != zero &&
+		if ((*(unsigned int**) &tp_d2_SelectedControl) != (unsigned int*) zero &&
 			(*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & 0x10) &&
 			d2_CurrentElementId == (int) (*(unsigned int**) &tp_d2_SelectedControl)[0x4d] &&
 			(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18))) {

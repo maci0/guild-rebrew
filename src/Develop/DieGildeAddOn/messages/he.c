@@ -483,12 +483,8 @@ int d2_SetForm(int, int);
 extern int tp_d2_ActiveHudSlot;
 void d2_PositionControl(D2_COORD x, D2_COORD y, int slot);
 
-#if !defined(REBREW_GOLD)
-#endif
 /* SIZE 0x3cc */
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 char* gm_LookupEntityRecordById(int);
 int cm_SendRawEntityPacket(void*, int, char*);
 HE_ACTION* he_fn_Handlung(void);
@@ -524,8 +520,6 @@ int gm_AccumulateTyped2(ENTITY_RECORD*);
 int cm_RequestMoveCredits(int, int, char, int);
 void cm_StepCommandQueue(void);
 
-#if defined(REBREW_GOLD)
-#endif
 unsigned short gm_RandomMod(unsigned short n);
 float gm_RandomFloat01(void);
 int cm_GetCommandResult(int slot_idx);
@@ -1770,7 +1764,7 @@ char* he_AddGfx(char* effectState, char* name, char* entity)
 	d3r_World(entity, (float*) (entity + 0x4c), pos);
 	d3t_GetObjectExtentY(entity, &lo, &hi);
 	pos[1] = hi;
-	obj = d3_CreateObject(0, pos, d3_ZeroVec4, name);
+	obj = d3_CreateObject(0, pos, (float*) d3_ZeroVec4, name);
 	*(char**) (effectState + 0xc) = obj;
 	*(char**) (effectState + 8) = entity;
 	if (obj != 0) {
@@ -1970,8 +1964,6 @@ void he_CheckForNewGfxInfo(HE_ACTION* event)
 		break;
 	}
 }
-#if defined(REBREW_GOLD)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0052d1c0 */
 /* ADDRESS: GOLDDE 0x0053eba0 */
@@ -2531,8 +2523,6 @@ void gm_ReplenishPersonFunds(void)
 	}
 }
 
-#if !defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLDTL 0x00547770 */
 /* ADDRESS: GOLD 0x0053f910 */
 /* ADDRESS: GOLDDETL 0x0052dcd0 */
@@ -3222,8 +3212,6 @@ void he_SupervisorEvolution(void)
 	}
 	return;
 }
-#if !defined(REBREW_GOLD)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0052f2b0 */
 /* ADDRESS: GOLDDE 0x00540c90 */

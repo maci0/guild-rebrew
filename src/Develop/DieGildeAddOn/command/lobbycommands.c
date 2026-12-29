@@ -147,7 +147,7 @@ join:
 		if (srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1) {
 			return -1;
 		}
-		cm_ClosePlayerConnection((unsigned int*) player);
+		cm_ClosePlayerConnection(player);
 		return 0;
 	}
 
@@ -259,7 +259,7 @@ join:
  * connections. Returns 0 on success, -1 on failure. */
 
 /* ADDRESS: SERVERDE 0x100135b0 */
-int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
+int lb_BroadcastStateChange(unsigned int* a, unsigned char* b)
 {
 	unsigned int status;
 	unsigned int* conn;
@@ -268,7 +268,7 @@ int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
 	if (status & 0x6000) {
 		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2fc, "invalid client state", 1);
 		*(unsigned char*) b = 2;
-		return srv_PutConnSCommand(a, (unsigned char*) b) == -1 ? -1 : 0;
+		return srv_PutConnSCommand(a, b) == -1 ? -1 : 0;
 	}
 
 	*a = status | 0x3000;
@@ -284,7 +284,7 @@ int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
 		 conn = (unsigned int*) ((char*) conn + 0x264264)) {
 		status = *conn;
 		if ((status & 1) && (status & 0x200)) {
-			if (srv_PutConnSCommand(conn, (unsigned char*) b) == -1) {
+			if (srv_PutConnSCommand(conn, b) == -1) {
 				return -1;
 			}
 		}
@@ -455,11 +455,6 @@ int cm_RouteCommand(unsigned int* player, unsigned char* msg)
 	return 0;
 }
 
-int lb_ExPlayerHasJoined(unsigned int*, unsigned char*);
-int lb_BroadcastStateChange(unsigned int*, unsigned char*);
-int lb_HandleEntitySync(unsigned int*, unsigned char*);
-int cm_RouteCommand(unsigned int*, unsigned char*);
-
 /* ADDRESS: SERVERDE 0x10013880 */
 int lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg)
 {
@@ -475,13 +470,13 @@ int lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg)
 	case 1:
 		return lb_ExPlayerReadyStatus(player, msg);
 	case 2:
-		return lb_ExPlayerHasJoined(player, msg);
+		return lb_ExPlayerHasJoined((char*) player, (char*) msg);
 	case 3:
 		return lb_BroadcastStateChange(player, msg);
 	case 4:
 		return lb_ExPlayerRecordBroadcast(player, msg);
 	case 5:
-		return lb_HandleEntitySync(player, msg);
+		return lb_HandleEntitySync((int) player, (int) msg);
 	case 6:
 		return cm_RouteCommand(player, msg);
 	}

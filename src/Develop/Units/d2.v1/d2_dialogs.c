@@ -215,8 +215,6 @@ typedef struct {
 #endif
 
 extern char* d2_CurrentWindow;
-#ifndef REBREW_GOLD
-#endif
 
 #if defined(REBREW_GOLD)
 int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
@@ -6252,8 +6250,6 @@ typedef struct TreeRec {
 } TreeRec;
 
 /* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
-#if defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDTL 0x005d0660 */
 /* ADDRESS: GOLDDETL 0x005b1ec0 */
@@ -6863,9 +6859,6 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 	d2_DestroyForm(fenster_id);
 	d2_DispatchTutorialInput(6, 0, 1, 0);
 }
-
-#if defined(REBREW_GOLDDETL)
-#endif
 
 /* --- d2_ShowSpielerInfoDialog.c --- */
 

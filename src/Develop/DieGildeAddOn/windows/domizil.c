@@ -167,8 +167,6 @@ typedef struct {
 
 void sv_MessageBox(int, int);
 
-#if !defined(REBREW_GOLD)
-#endif
 int gm_CalcPersonWealth(unsigned short);
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);

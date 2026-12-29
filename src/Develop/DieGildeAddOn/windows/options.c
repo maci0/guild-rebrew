@@ -402,8 +402,6 @@ extern char* d2_CurrentWindow;
 #endif
 int d2_CreateRadioGroup(int n, ...);
 void d2_UpdateRadioGroup(int);
-#ifndef REBREW_GOLD
-#endif
 void d2_CenterForm(int, int);
 extern char ls_SaveSlotIndex;
 VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);

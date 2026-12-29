@@ -283,8 +283,6 @@ int he_GetMaxConstructionSteps(char*);
 int __ftol(void);
 extern void GebBauScriptCallback(char* obj, char* buildAction);
 
-#if defined(REBREW_GOLD)
-#endif
 extern signed char gm_SelectedMissionIndex;
 int he_Register(int, handler, handler);
 extern void d2_NoOp(void);

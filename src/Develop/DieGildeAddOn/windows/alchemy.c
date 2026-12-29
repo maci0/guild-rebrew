@@ -215,8 +215,6 @@ extern char* d2_CurrentWindow;
 void d2_UpdateRadioGroup(int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 
-#if defined(REBREW_GOLD)
-#endif
 unsigned short gm_RandomMod(int);
 void cm_SendCopyEntityData(Msg*);
 int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, char* text, int windowId);
@@ -227,8 +225,6 @@ int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 void ahm_SendSetFloatValue(char*, float);
 
-#if defined(REBREW_GOLD)
-#endif
 /* ADDRESS: GOLD 0x0057c1c0 */
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDETL 0x0056a570 */
@@ -402,8 +398,6 @@ void d2_RunAlchemyDialog(char* building)
 	d2_DestroyForm((int) dlg.form);
 	sv_ZoomOut();
 }
-#if defined(REBREW_GOLD)
-#endif
 
 /* ADDRESS: GOLDTL 0x00584f00 */
 /* ADDRESS: GOLDDETL 0x0056abc0 */

@@ -637,8 +637,6 @@ extern int* shadow_supermap;
 extern void* d3s_BuildingPointBuffer;
 extern char d3s_ShadowsInitialized;
 
-#if !defined(REBREW_GOLD)
-#endif
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 
 #if defined(REBREW_GOLD)

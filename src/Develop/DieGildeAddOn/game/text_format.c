@@ -90,8 +90,6 @@ typedef struct TEXT_PERSON {
 
 int sprintf(char*, const char*, ...);
 char* io_GetCase(char*, int, int);
-#ifndef REBREW_GOLD
-#endif
 void err_Inform(char*);
 int gm_RandomMod(int);
 void d2_DrawWindow(int, int);

@@ -172,9 +172,6 @@ RD_SUPERMAP_STATE rd_SupermapState;
 #endif
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#endif
-
 /* Finds the record with matching type1/type2 bytes in a linked table, starting at the base pointer.
  * Returns the record or NULL. */
 /* Checks if a zone is available for planting. Validates

@@ -39,9 +39,6 @@ int cm_ExKillSpieler(int cmd);
 extern unsigned char cmb_WeaponDesc[920];
 extern int cm_SimulationTickIntervalMs;
 
-#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
-#endif
-
 #ifndef REBREW_SERVER
 int cm_AreQueuedCommandsDone(void);
 void cm_BeginCommandSync(void);

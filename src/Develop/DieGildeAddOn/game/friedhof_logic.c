@@ -206,8 +206,6 @@ int gm_ConvertUnitsToAmount(int a, unsigned char k);
 int gm_SameEntityId(int* wanted, int* entry);
 char* sim_CreateCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(struct Figure*);
-#if defined(REBREW_GOLD)
-#endif
 const float gv_GraveOwnerShare[4] = {0.800000011920929f, 0.699999988079071f, 0.6000000238418579f, 0.5f};
 const float gv_GravePlotProgressDecayByType[4] = {15.0f, 12.5f, 10.0f, 7.5f};
 const int gm_PowerOfTwoMasks[4] = {1, 2, 4, 8};
@@ -924,8 +922,6 @@ void* gv_LookupWorkerSlot(void* building, int* entity)
 }
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
-#if defined(REBREW_SERVERDE)
-#endif
 /* ADDRESS: GOLDTL 0x004f1a40 */
 /* ADDRESS: GOLD 0x004ef930 */
 /* ADDRESS: GOLDDETL 0x004ddb00 */
@@ -958,8 +954,6 @@ void* gv_PickRandomFieldEntry(unsigned char* e)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVERDE)
-#endif
 
 #endif
 
@@ -1648,7 +1642,7 @@ int gv_BuryInGrave(char* e)
 
 	gm_FindById((void**) &p, 0, 0, *(int*) (e + 8));
 	if (p == 0 || p->slot_index.u16 == 0xffff ||
-		((unsigned short*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[p->slot_index.u16]) ==
+		((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[p->slot_index.u16]) ==
 			gm_CityEntity) {
 		return -1;
 	}

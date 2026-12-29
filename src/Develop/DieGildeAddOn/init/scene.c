@@ -922,9 +922,6 @@ SCENE_GLOBALS scene_Globals;
 
 char init_SceneContextIndices[736];
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
-
 /* ADDRESS: GOLDDETL 0x004fb270 */
 /* ADDRESS: GOLDDE 0x0050d100 */
 int init_SetObjectType(char* obj)
