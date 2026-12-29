@@ -3090,10 +3090,6 @@ typedef struct FAITH_SLOT {
 } FAITH_SLOT;
 int gm_TryRecordCrime(int, int, int, int, int);
 
-/* Per-frame object tick: on every fourth frame, walks the object table and
- * either advances the animation of the visible objects or updates the state of
- * the objects selected by the current filter. */
-
 /* ADDRESS: GOLDTL 0x004fd780 */
 /* ADDRESS: GOLDDETL 0x004e92b0 */
 /* ADDRESS: GOLDDE 0x004fb0e0 */

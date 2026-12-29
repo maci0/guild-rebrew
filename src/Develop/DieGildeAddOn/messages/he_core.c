@@ -1234,8 +1234,6 @@ void he_AllocNeueVorkommenSuchen(char* p)
 	gm_AddTime(p + 0x52, 7, (gm_RandomMod(0x1e) & 0xffff) + 0x1e, 0);
 }
 
-/* Advances a message action through its states, resolves the sender entity
- * and updates the message-table entry it belongs to. */
 /* ADDRESS: GOLDTL 0x00572a50 */
 /* ADDRESS: GOLDDETL 0x005589e0 */
 /* ADDRESS: GOLDDE 0x0056a3d0 */

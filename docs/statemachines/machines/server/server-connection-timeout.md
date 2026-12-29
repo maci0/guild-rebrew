@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - The comparisons are unsigned in the code. The simulator compares signed 32 bit values.
-- A recv or send failing with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:55), so an idle but open connection never times out.
+- A recv or send failing with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:53), so an idle but open connection never times out.

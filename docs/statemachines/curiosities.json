@@ -281,7 +281,7 @@
     "machine": "server-connection-timeout",
     "text": "The server never drops silent clients: nonblocking sockets return would-block; \"Connection timed out\" runs only when `recv` returns 0 (peer closed).",
     "evidence": [
-      "srv_CreateListenSocket:55",
+      "srv_CreateListenSocket:53",
       "srv_ReceivePacketHeader:23",
       "srv_ReceivePacketHeader:31"
     ],

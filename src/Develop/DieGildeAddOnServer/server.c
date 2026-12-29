@@ -810,18 +810,16 @@ int srv_CreateListenSocket(int port)
 		goto close_sock;
 	}
 
-	/* SO_SNDBUF */
+	/* SO_RCVBUF */
 	optval = 0x20000;
 	if (setsockopt(sock, 0xFFFF, 0x1002, (const char*) &optval, 4) == -1) {
-		/* original source logs the RCVBUF text on this path */
 		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x424, s_Cant_set_SO_RCVBUF, 1);
 		goto close_sock;
 	}
 
-	/* SO_RCVBUF */
+	/* SO_SNDBUF */
 	optval = 0x20000;
 	if (setsockopt(sock, 0xFFFF, 0x1001, (const char*) &optval, 4) == -1) {
-		/* original source logs the SNDBUF text on this path */
 		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x42b, s_Cant_set_SO_SNDBUF, 1);
 		goto close_sock;
 	}

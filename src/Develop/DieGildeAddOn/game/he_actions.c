@@ -8578,8 +8578,6 @@ typedef struct {
 	char pad60[0x98];
 } Msg_568ed0;
 
-/* Runs the three-step trade window: open it, wait until a scene slot reports
- * the matching partner, then queue the packet for the selected house. */
 /* ADDRESS: GOLDTL 0x00568ed0 */
 /* ADDRESS: GOLDDETL 0x0054ef10 */
 /* ADDRESS: GOLD 0x00560bf0 */
@@ -12514,9 +12512,6 @@ void he_InitAction0x7c(char* action)
 
 float gm_CalcActionCompletionTime(int idx, int* info);
 
-/* Drives the dozing state of one entity: a negative record flag resets the
- * timer, a sub-1.0 rest value keeps it idle for 0x14, otherwise a 0x25 packet
- * is queued and the record is marked busy. */
 /* ADDRESS: GOLDTL 0x0056fcb0 */
 /* ADDRESS: GOLDDETL 0x00555c70 */
 /* ADDRESS: GOLDDE 0x00567660 */

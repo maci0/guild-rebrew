@@ -308,14 +308,14 @@
       "to": "close-socket",
       "event": "step",
       "doc": "The 128 KB receive buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_RCVBUF.",
-      "src": "srv_CreateListenSocket:41"
+      "src": "srv_CreateListenSocket:40"
     },
     {
       "from": "opt-1001",
       "to": "nonblock",
       "event": "step",
       "guard": "opt1001_ok",
-      "src": "srv_CreateListenSocket:47",
+      "src": "srv_CreateListenSocket:46",
       "doc": "The 128 KB send buffer was accepted."
     },
     {
@@ -323,21 +323,21 @@
       "to": "close-socket",
       "event": "step",
       "doc": "The 128 KB send buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_SNDBUF.",
-      "src": "srv_CreateListenSocket:49"
+      "src": "srv_CreateListenSocket:47"
     },
     {
       "from": "nonblock",
       "to": "bind",
       "event": "step",
       "guard": "nonblock_ok",
-      "src": "srv_CreateListenSocket:55",
+      "src": "srv_CreateListenSocket:53",
       "doc": "The socket no longer blocks."
     },
     {
       "from": "nonblock",
       "to": "close-socket",
       "event": "step",
-      "src": "srv_CreateListenSocket:56",
+      "src": "srv_CreateListenSocket:54",
       "doc": "Non blocking mode was refused, so the socket is abandoned."
     },
     {
@@ -345,14 +345,14 @@
       "to": "listen",
       "event": "step",
       "guard": "bind_ok",
-      "src": "srv_CreateListenSocket:63",
+      "src": "srv_CreateListenSocket:61",
       "doc": "The port is reserved for the server."
     },
     {
       "from": "bind",
       "to": "close-socket",
       "event": "step",
-      "src": "srv_CreateListenSocket:64",
+      "src": "srv_CreateListenSocket:62",
       "doc": "The port could not be reserved, for example because another program uses it."
     },
     {
@@ -363,14 +363,14 @@
       "actions": [
         "listen_socket = 1"
       ],
-      "src": "srv_CreateListenSocket:68",
+      "src": "srv_CreateListenSocket:66",
       "doc": "The server is open and players can connect."
     },
     {
       "from": "listen",
       "to": "close-socket",
       "event": "step",
-      "src": "srv_CreateListenSocket:69",
+      "src": "srv_CreateListenSocket:67",
       "doc": "Listening failed, so the socket is abandoned."
     },
     {
@@ -385,12 +385,11 @@
         "closesocket",
         "WSACleanup"
       ],
-      "src": "srv_CreateListenSocket:75",
+      "src": "srv_CreateListenSocket:73",
       "doc": "The half built socket is closed and the server stays without a listen socket."
     }
   ],
   "notes": [
-    "srv_Init is declared int but has no return statement. ServerMainThread does not read a result.",
-    "The source comments at srv_CreateListenSocket:37 and srv_CreateListenSocket:45 call option 0x1002 SO_SNDBUF and 0x1001 SO_RCVBUF. The log strings on the two failure paths say RCVBUF for 0x1002 and SNDBUF for 0x1001."
+    "srv_Init is declared int but has no return statement. ServerMainThread does not read a result."
   ]
 }

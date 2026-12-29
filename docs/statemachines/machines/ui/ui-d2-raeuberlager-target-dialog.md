@@ -95,5 +95,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The German comment in the source calls this the Jahrmarkt dialog of an object. The form name was read from the GOLDTL string push at 0x0059d478.
+- The form name was read from the GOLDTL string push at 0x0059d478.
 - Field +0x58 of the packet is left unset when no context character has byte +0x188 set.

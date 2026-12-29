@@ -100,16 +100,16 @@ stateDiagram-v2
 | 9 | Option 0xFFFFFF7F | step | `linger_ok` | Option 0x1002 = 0x20000 | Closing will not wait for unsent data; that option was accepted. |  |  | `srv_CreateListenSocket:33` |
 | 10 | Option 0xFFFFFF7F | step |  | shutdown and closesocket | The option was refused, so the socket is abandoned. |  |  | `srv_CreateListenSocket:34` |
 | 11 | Option 0x1002 = 0x20000 | step | `opt1002_ok` | Option 0x1001 = 0x20000 | The 128 KB receive buffer was accepted. |  |  | `srv_CreateListenSocket:39` |
-| 12 | Option 0x1002 = 0x20000 | step |  | shutdown and closesocket | The 128 KB receive buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_RCVBUF. |  |  | `srv_CreateListenSocket:41` |
-| 13 | Option 0x1001 = 0x20000 | step | `opt1001_ok` | FIONBIO | The 128 KB send buffer was accepted. |  |  | `srv_CreateListenSocket:47` |
-| 14 | Option 0x1001 = 0x20000 | step |  | shutdown and closesocket | The 128 KB send buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_SNDBUF. |  |  | `srv_CreateListenSocket:49` |
-| 15 | FIONBIO | step | `nonblock_ok` | bind | The socket no longer blocks. |  |  | `srv_CreateListenSocket:55` |
-| 16 | FIONBIO | step |  | shutdown and closesocket | Non blocking mode was refused, so the socket is abandoned. |  |  | `srv_CreateListenSocket:56` |
-| 17 | bind | step | `bind_ok` | listen backlog 5 | The port is reserved for the server. |  |  | `srv_CreateListenSocket:63` |
-| 18 | bind | step |  | shutdown and closesocket | The port could not be reserved, for example because another program uses it. |  |  | `srv_CreateListenSocket:64` |
-| 19 | listen backlog 5 | step | `listen_ok` | Listening | The server is open and players can connect. | `listen_socket = 1` |  | `srv_CreateListenSocket:68` |
-| 20 | listen backlog 5 | step |  | shutdown and closesocket | Listening failed, so the socket is abandoned. |  |  | `srv_CreateListenSocket:69` |
-| 21 | shutdown and closesocket | step |  | Socket setup failed | The half built socket is closed and the server stays without a listen socket. | `listen_socket = -1` | `shutdown` `closesocket` `WSACleanup` | `srv_CreateListenSocket:75` |
+| 12 | Option 0x1002 = 0x20000 | step |  | shutdown and closesocket | The 128 KB receive buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_RCVBUF. |  |  | `srv_CreateListenSocket:40` |
+| 13 | Option 0x1001 = 0x20000 | step | `opt1001_ok` | FIONBIO | The 128 KB send buffer was accepted. |  |  | `srv_CreateListenSocket:46` |
+| 14 | Option 0x1001 = 0x20000 | step |  | shutdown and closesocket | The 128 KB send buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_SNDBUF. |  |  | `srv_CreateListenSocket:47` |
+| 15 | FIONBIO | step | `nonblock_ok` | bind | The socket no longer blocks. |  |  | `srv_CreateListenSocket:53` |
+| 16 | FIONBIO | step |  | shutdown and closesocket | Non blocking mode was refused, so the socket is abandoned. |  |  | `srv_CreateListenSocket:54` |
+| 17 | bind | step | `bind_ok` | listen backlog 5 | The port is reserved for the server. |  |  | `srv_CreateListenSocket:61` |
+| 18 | bind | step |  | shutdown and closesocket | The port could not be reserved, for example because another program uses it. |  |  | `srv_CreateListenSocket:62` |
+| 19 | listen backlog 5 | step | `listen_ok` | Listening | The server is open and players can connect. | `listen_socket = 1` |  | `srv_CreateListenSocket:66` |
+| 20 | listen backlog 5 | step |  | shutdown and closesocket | Listening failed, so the socket is abandoned. |  |  | `srv_CreateListenSocket:67` |
+| 21 | shutdown and closesocket | step |  | Socket setup failed | The half built socket is closed and the server stays without a listen socket. | `listen_socket = -1` | `shutdown` `closesocket` `WSACleanup` | `srv_CreateListenSocket:73` |
 
 ## Events
 
@@ -142,4 +142,3 @@ stateDiagram-v2
 ## Notes
 
 - srv_Init is declared int but has no return statement. ServerMainThread does not read a result.
-- The source comments at srv_CreateListenSocket:37 and srv_CreateListenSocket:45 call option 0x1002 SO_SNDBUF and 0x1001 SO_RCVBUF. The log strings on the two failure paths say RCVBUF for 0x1002 and SNDBUF for 0x1001.

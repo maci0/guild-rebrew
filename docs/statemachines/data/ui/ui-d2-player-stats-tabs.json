@@ -380,7 +380,6 @@
   "notes": [
     "The row and scroll buttons are tested in every tab while their form exists, but modeled only in the tab where it is visible.",
     "When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at ob_PlayerStats:48.",
-    "While the money form exists d2_PopulateInventoryGrid:89-98 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (ob_PlayerStats:148-156).",
-    "The file header comment describes a scripted scene driver. The code is the statistics panel described here."
+    "While the money form exists d2_PopulateInventoryGrid:89-98 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (ob_PlayerStats:148-156)."
   ]
 }

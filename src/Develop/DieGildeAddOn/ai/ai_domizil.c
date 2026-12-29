@@ -963,10 +963,6 @@ int ai_RunSculpture(char* actor, char* ctx, char* entry)
 	return ((int (*)(char* actor, char* ctx, char* entry)) amt_ExecGebaeudeBauen)(actor, ctx, entry) ? 0x43 : 0;
 }
 
-/* Slot chooser for the execution scene. A fifteen-entry slot table is matched
- * against the entity's inventory; its total, blocked and free counts
- * select either a pickup or a drop message, and one slot is
- * picked at random. */
 /* ADDRESS: GOLDTL 0x0048eba0 */
 /* ADDRESS: GOLD 0x0048f5f0 */
 /* ADDRESS: GOLDDETL 0x0047da70 */

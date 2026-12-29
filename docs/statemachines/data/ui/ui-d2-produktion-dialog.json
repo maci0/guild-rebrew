@@ -424,7 +424,6 @@
     "Only the calls and branches of the per row stock arithmetic at 0x00594b3b to 0x00594c82 (minimum over four ingredients, times the batch size at ware prototype +0x36) were checked. It does not change dialog state.",
     "The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.",
     "A missing room exits with return 0 and skips d2_DestroyForm, d2_RestoreHudAfterDialog and the closing d2_DispatchTutorialInput.",
-    "The source comment says town trade dialog, but the form name and the type 4 action requests show the workshop production dialog.",
     "GOLDDETL 0x00579f90 (2311 bytes) has the same instruction sequence as GOLDTL 0x005944d0. Only absolute addresses differ (the three message texts, window fields, globals), so the machine holds for both editions."
   ]
 }

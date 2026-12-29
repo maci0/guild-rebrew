@@ -13648,8 +13648,8 @@ void d2_DispatchDebugHotkey(void)
 /* --- gm_DispatchDebugMode.c --- */
 /* removed conflicting: extern unsigned char io_LastKeyScancode; */
 
-/* Mode byte g_14cf950 selects O/P/R; every other value re-dispatches the
- * cached mode in g_77480c. */
+/* Keyboard scancodes 0x4f/0x50/0x52 (numpad 1/2/0) select the debug overlay
+ * mode; every other value re-dispatches the cached mode in g_77480c. */
 /* ADDRESS: GOLDTL 0x005365d0 */
 void gm_DispatchDebugMode(void)
 {

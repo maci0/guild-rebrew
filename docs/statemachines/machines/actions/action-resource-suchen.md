@@ -90,7 +90,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The comment above he_RunResourceSuchen in the C file describes a message action; the body is the search action described here.
 - The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen:29).
 - The code that writes -2 into action_state is outside this function; the cancel event stands for it.
 - The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.

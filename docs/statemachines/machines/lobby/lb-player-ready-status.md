@@ -79,4 +79,3 @@ stateDiagram-v2
 ## Notes
 
 - The broadcast loop covers every slot with flags 0x1 and 0x200, the sender included (lb_ExPlayerReadyStatus:32-44).
-- The source comment above the function describes it as sending the lobby configuration. The body does not do that.

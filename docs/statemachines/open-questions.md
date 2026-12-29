@@ -13,7 +13,6 @@ instruction, and edition differences.
 
 ### [Abbau (mining) action](machines/actions/action-abbau.md)
 
-- The file header comment in he_RunAbbau describes a ball flight machine, not this body. The model follows the code.
 - State -1 is handled like -2 (he_RunAbbau:159) but has no reachable writer for this kind: he_RunAbbau:142 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.
 - Kind 3 is not in the kind list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has type 0xf, not on health <= 0.
 - GOLD (0x00568e80) and GOLDDETL (0x005571f0) build from the same file.
@@ -67,7 +66,7 @@ instruction, and edition differences.
 ### [Action 0x79: periodic player ranking broadcast](machines/actions/action-0x79-leaderboard.md)
 
 - The handler has no case for -1 or -2 and never calls he_FreeHandlungsEinheit, so this record lives until the action table is reset. The framework can still write -2, after which every call does nothing.
-- bc_Send sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_PlayGame:86, bc_Init:12-28); on every other client the call does nothing. The only listener in the game is the server browser (bc_LookupServer), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN. The header comment of he_RunBroadcast (trade or shop inventory page) is wrong.
+- bc_Send sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_PlayGame:86, bc_Init:12-28); on every other client the call does nothing. The only listener in the game is the server browser (bc_LookupServer), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN.
 - The kind 0x79 handler pair is registered in he_Open1 (121, he_InitAction0x79Report, he_RunBroadcast).
 
 ### [Action 0x7f: offer of money at the cost of health](machines/actions/action-0x7f-offer.md)
@@ -394,7 +393,6 @@ instruction, and edition differences.
 ### [Entfuehren (kidnapping) action, kind 0x3c](machines/actions/action-entfuehren.md)
 
 - GOLDTL 0x00568ed0 and GOLD 0x00560bf0 are RELOC. GOLDDETL 0x0054ef10 has the same size (2088 bytes); its disassembly has the same instructions and jump table targets as GOLDTL, ignoring absolute addresses (the two calls to the float-to-integer helper go to that edition's copy, 0x00605618 instead of 0x0064d228). The machine holds for all three editions.
-- The header comment in he_RunEntfuehren that speaks of a trade window does not describe this code.
 - The queued kind 0x3d action is action-entfuehrung-hostage.
 - -2 is never written by this function or its start handler; the cancel event covers external writers of -1 and -2.
 
@@ -789,7 +787,6 @@ instruction, and edition differences.
 
 ### [Neue Vorkommen suchen (search for new deposits) action](machines/actions/action-resource-suchen.md)
 
-- The comment above he_RunResourceSuchen in the C file describes a message action; the body is the search action described here.
 - The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen:29).
 - The code that writes -2 into action_state is outside this function; the cancel event stands for it.
 - The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.
@@ -1187,7 +1184,7 @@ instruction, and edition differences.
 ### [Watch for Meisterpruefung (master's exam) readiness, kind 0x7c](machines/actions/action-entity-fatigue.md)
 
 - Addresses: GOLD 0x00567900, GOLDDE 0x00567660, GOLDTL 0x0056fcb0 and GOLDDETL 0x00555c70.
-- The function is registered for kind 0x7c (he_Open2:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterPruefungMsg (he_Open2:75). The comment about dozing in the C file does not match the code.
+- The function is registered for kind 0x7c (he_Open2:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterPruefungMsg (he_Open2:75).
 - Bit 31 of slot +0x1c8 is cleared in he_RunMeisterBestanden. The event bit-cleared stands for it.
 - action_state values above 0 and below -2 make the handler return without doing anything. he_InitAction0x7c sets +0x52 to now + 20 minutes (he_InitAction0x7c:4).
 
@@ -1301,7 +1298,6 @@ instruction, and edition differences.
 ### [AI Meister building upkeep purchases](machines/ai/ai-buy-stall-goods.md)
 
 - The function is byte matched (RELOC) in GOLD, GOLDTL and GOLDDETL, so the C body is the evidence. The three editions differ only in the entity table base address.
-- The header comment in the C file describes a trade partner pick for a market stall. The code does not do that; this machine follows the code.
 - The purchase is a building extension (Ausbau). The prototype's component list holds placeholder items (object kind 2 or 6, cand) and the extension items (other kinds, found). The kind 2 message carries the extension id at +0x58 and the instance id of the placeholder the building holds at +0x5c (gm_ff_Objekt(list, 1, 0, cand)). Its handler he_RunUpgradeDummy (RELOC, GOLDTL 0x0055c270) waits for the due time and swaps that placeholder for the extension with cm_SendSellObjekt; results 0x1f9 Grave (small), 0x1fd Grave (medium) and 0x201 Vault activate graveyard sections 1 to 3 and 0x12d Regulars' Table sends a kind 0x2a message (he_RunUpgradeDummy:45-93). The names were read from the object prototype data (A_Obj.dat) and the game's text data.
 - The second search pass also returns at ai_MeisterUpgrades:116 when the prototype has no components.
 - gm_GetEntityMood (EXACT, GOLDTL 0x0050bfe0) returns the signed byte at +0x5c, which for a building is condition_percent (BUILDING_RECORD:47, set to 100 by gm_AllocGebaeude:51 and raised by half the missing amount by cm_ExGebUpgrade:30). So the repair runs when the condition in percent is below 75 + gm_RandomMod(20), and the repair message asks for the missing 100 - condition points.
@@ -1551,7 +1547,7 @@ instruction, and edition differences.
 ### [AI method 0x48 Alchemistry Items (pick)](machines/ai/ai-start-alchemistry-items.md)
 
 - Slot order: 0x2b8, 0x2bb, 0x2bc, 0x2bf, 0x2c2, 0x2c3 (slots 0..5, need a victim), 0x2bd (slot 6, favor target), 0x2c1 (slot 7, needs 3 action points, +0x194), 0x2c4, 0x2c5, 0x2c6, 0x2ba, 0x2c0, 0x2be, 0x2b9.
-- The header comment in the C file (execution scene slot chooser) describes a different routine; the body is the alchemy pick callback registered in ai_RegisterDomizilMethods:259.
+- Alchemy item pick callback registered in ai_RegisterDomizilMethods:259.
 
 ### [AI method 0x9 Bestechung (pick)](machines/ai/ai-start-bestechung.md)
 
@@ -1953,7 +1949,6 @@ instruction, and edition differences.
 ### [Run: Buergermeister upgrades Kerker or Rathaus](machines/ai/ai-run-buergermeister-upgrade.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- The comment block above am_ExecBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.
 - Kerker: GOLD 0x0049e680, GOLDDE 0x0049e680, GOLDTL 0x0049e0c0 and GOLDDETL 0x0048caf0. Rathaus: GOLD 0x0049e230, GOLDDE 0x0049e230, GOLDTL 0x0049dc70 and GOLDDETL 0x0048c6a0.
 
 ### [Run: Buergerrecht (buy citizenship)](machines/ai/ai-run-buergerrecht.md)
@@ -4883,7 +4878,7 @@ instruction, and edition differences.
 
 ### [Debug key mode](machines/game-rules/debug-key-mode.md)
 
-- The comment in the C file names the keys O, P and R. The values 0x4f, 0x50 and 0x52 are read here as keyboard scancodes (numpad 1, 2, 0) because the two key handlers it calls switch on scancodes of the same variable (0x23 H for the he toggle, 0x1e A for the ai toggle).
+- The values 0x4f, 0x50 and 0x52 are read here as keyboard scancodes (numpad 1, 2, 0) because the two key handlers it calls switch on scancodes of the same variable (0x23 H for the he toggle, 0x1e A for the ai toggle).
 - The function exists only in GoldTL (0x005365d0) and nothing in that release calls it: rebrew binary xrefs finds no call, jump or push of 0x005365d0, and the four byte address occurs nowhere in Europa1400Gold_TL.exe, so no pointer table holds it. A player of the release build cannot reach these hotkeys through it.
 
 ### [Debug subsystem toggles](machines/game-rules/debug-subsystem-toggles.md)
@@ -4910,7 +4905,6 @@ instruction, and edition differences.
 - Human players (kinds 6 and 7) and kind 8 are never touched by either branch.
 - All four clients record the crime through gm_TryRecordCrime.
 - The command queue is flushed whenever more than 64 commands are queued (sim_Religion:41,91).
-- The comment above the function in the C file describes an object animation tick and does not match the code.
 - Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (hexc_Glaubenwechsel:4-23).
 
 ### [Fights and movement](machines/game-rules/map-game-rules-combat.md)
@@ -5288,7 +5282,6 @@ instruction, and edition differences.
 - After a promotion of a dynasty member (kinds 5, 6, 7) the other human players (kinds 6 and 7) also get an action 0x69 naming the promoted person (gm_AdvanceTitle:121-196); the loop stops after gm_PlayerCount notices or at the end of the slot table. When the promoted person is of kind 5 each notice is delayed by gm_RandomMod(4) hours and gm_RandomMod(8) * 7 minutes (gm_AdvanceTitle:183). The model does not track these notices.
 - Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (am_PssblBuergerrecht:17). An AI person runs am_ExecBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (am_ExecBuergerrecht:19-24). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog:146-164).
 - gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; gm_TitleWealthThresholds:1) holds 10 entries, 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000, indexed by title 0 to 9. The check reads index title + 1 capped at 10, so a title 1 person needs more than 320000 and a title 8 person more than 32000000. At title 9 index 10 lies past the table, but title 9 cannot rise anyway.
-- The comment above the function in the C file (theft counter) does not match the code.
 - The caller gm_UpdateAllTitles lives in gm_UpdateAllTitles.
 
 ### [Verhoer (interrogation) action](machines/game-rules/verhoer-action.md)
@@ -5462,7 +5455,6 @@ instruction, and edition differences.
 ### [Ready request handling](machines/lobby/lb-player-ready-status.md)
 
 - The broadcast loop covers every slot with flags 0x1 and 0x200, the sender included (lb_ExPlayerReadyStatus:32-44).
-- The source comment above the function describes it as sending the lobby configuration. The body does not do that.
 
 ### [Server lobby request dispatch (command 0x5f)](machines/lobby/lb-server-lobby-command-dispatch.md)
 
@@ -6121,7 +6113,7 @@ instruction, and edition differences.
 ### [Server connection idle deadline](machines/server/server-connection-timeout.md)
 
 - The comparisons are unsigned in the code. The simulator compares signed 32 bit values.
-- A recv or send failing with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:55), so an idle but open connection never times out.
+- A recv or send failing with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:53), so an idle but open connection never times out.
 
 ### [Server connection slot flag word](machines/server/server-connection-slot.md)
 
@@ -6197,7 +6189,6 @@ instruction, and edition differences.
 ### [srv_Init and listen socket setup](machines/server/server-startup-init.md)
 
 - srv_Init is declared int but has no return statement. ServerMainThread does not read a result.
-- The source comments at srv_CreateListenSocket:37 and srv_CreateListenSocket:45 call option 0x1002 SO_SNDBUF and 0x1001 SO_RCVBUF. The log strings on the two failure paths say RCVBUF for 0x1002 and SNDBUF for 0x1001.
 
 ### [srv_LoadBuf packet routing](machines/server/server-packet-dispatch.md)
 
@@ -6815,7 +6806,7 @@ instruction, and edition differences.
 
 ### [Friedhof (graveyard) fog order dialog](machines/ui/ui-d2-friedhof-fog-dialog.md)
 
-- The source header comment calls this an arena betting page. The strings and the 0x90 action show a graveyard order: kind 0x90 is the fog of horror; the request carries the target building at +0x58, the radius at +0x5c and the intensity at +0x60.
+- The strings and the 0x90 action show a graveyard order: kind 0x90 is the fog of horror; the request carries the target building at +0x58, the radius at +0x5c and the intensity at +0x60.
 
 ### [Friedhof action menu](machines/ui/ui-d2-friedhof-actions.md)
 
@@ -7291,7 +7282,7 @@ instruction, and edition differences.
 
 ### [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md)
 
-- The file comment calls this the recruitable thief offer. The code checks actions 0x3e (ransom) and 0x3d and text ids 0x19c4 to 0x19c9. The reading as a ransom dialog follows the function name and the caller d2_RunKerkerZelleMenu (contact_LOESEGELD).
+- The code checks actions 0x3e (ransom) and 0x3d and text ids 0x19c4 to 0x19c9. The reading as a ransom dialog follows the function name and the caller d2_RunKerkerZelleMenu (contact_LOESEGELD).
 - GOLD reads the characters through g_slot_table (a macro in the C file). All three editions are RELOC.
 
 ### [Main menu screen](machines/ui/ui-main-menu.md)
@@ -7722,7 +7713,6 @@ instruction, and edition differences.
 - The row and scroll buttons are tested in every tab while their form exists, but modeled only in the tab where it is visible.
 - When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at ob_PlayerStats:48.
 - While the money form exists d2_PopulateInventoryGrid:89-98 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (ob_PlayerStats:148-156).
-- The file header comment describes a scripted scene driver. The code is the statistics panel described here.
 
 ### [Poker dialog form slot](machines/ui/ui-d2-poker-dialog-open.md)
 
@@ -7758,7 +7748,6 @@ instruction, and edition differences.
 - Only the calls and branches of the per row stock arithmetic at 0x00594b3b to 0x00594c82 (minimum over four ingredients, times the batch size at ware prototype +0x36) were checked. It does not change dialog state.
 - The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.
 - A missing room exits with return 0 and skips d2_DestroyForm, d2_RestoreHudAfterDialog and the closing d2_DispatchTutorialInput.
-- The source comment says town trade dialog, but the form name and the type 4 action requests show the workshop production dialog.
 - GOLDDETL 0x00579f90 (2311 bytes) has the same instruction sequence as GOLDTL 0x005944d0. Only absolute addresses differ (the three message texts, window fields, globals), so the machine holds for both editions.
 
 ### [Produktion dialog order checks](machines/ui/ui-d2-produktion-dialog-order.md)
@@ -7798,7 +7787,7 @@ instruction, and edition differences.
 ### [Profession select dialog](machines/ui/ui-d2-profession-select-dialog.md)
 
 - The profession dialog verifies as RELOC in both DirectDraw editions. Excluding unused sprite blitter declarations restores the native order of the stack reloads.
-- The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.
+- The dialog sends cm_RequestSetEntityLevel with the value from gm_CheckStatLevel while the function name says profession; the model keeps the function name's reading and records the cost and sent requests as the code has them.
 - The setup loop creates 15 buttons (index 0 to 14), but the click loops test index 0 to 0xf and so accept one more id (0x5b1).
 - The right and left click tests run in the same frame after MASTER returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.
 
@@ -7828,7 +7817,7 @@ instruction, and edition differences.
 
 ### [Raeuberlager (robber camp) Schutzgeld order dialog](machines/ui/ui-d2-raeuberlager-target-dialog.md)
 
-- The German comment in the source calls this the Jahrmarkt dialog of an object. The form name was read from the GOLDTL string push at 0x0059d478.
+- The form name was read from the GOLDTL string push at 0x0059d478.
 - Field +0x58 of the packet is left unset when no context character has byte +0x188 set.
 
 ### [Raeuberlager menu loop](machines/ui/ui-d2-raeuberlager-menu.md)

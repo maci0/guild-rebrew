@@ -231,6 +231,6 @@
     }
   ],
   "notes": [
-    "The source header comment calls this an arena betting page. The strings and the 0x90 action show a graveyard order: kind 0x90 is the fog of horror; the request carries the target building at +0x58, the radius at +0x5c and the intensity at +0x60."
+    "The strings and the 0x90 action show a graveyard order: kind 0x90 is the fog of horror; the request carries the target building at +0x58, the radius at +0x5c and the intensity at +0x60."
   ]
 }

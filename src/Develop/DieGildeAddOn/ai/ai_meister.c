@@ -6230,12 +6230,6 @@ void ai_TryHireWorker(ENTITY_SLOT* e)
 }
 
 /* ================================================================ */
-/* [26] ai_BuyStallGoods.c (0x00487470) */
-/* ================================================================ */
-/* Picks a trade partner for the selected market stall and sends the offer. The stall's candidate
- * list belongs to the entity table row of the current shop. The first pass prefers a partner not
- * already locked out by the guild filter; the fallback pass only accepts the first free one. */
-
 /* ADDRESS: GOLDDETL 0x00476420 */
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00487fb0 */

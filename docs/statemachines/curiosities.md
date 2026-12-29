@@ -822,7 +822,7 @@ Machine: [Timed special object expiry](machines/game-rules/timed-object-expiry.m
 
 The server never drops silent clients: nonblocking sockets return would-block; "Connection timed out" runs only when `recv` returns 0 (peer closed).
 
-Machine: [Server connection idle deadline](machines/server/server-connection-timeout.md) · Evidence: `srv_CreateListenSocket:55`, `srv_ReceivePacketHeader:23`, `srv_ReceivePacketHeader:31` · Basis: byte-verified C source
+Machine: [Server connection idle deadline](machines/server/server-connection-timeout.md) · Evidence: `srv_CreateListenSocket:53`, `srv_ReceivePacketHeader:23`, `srv_ReceivePacketHeader:31` · Basis: byte-verified C source
 
 ### Duel knockout lags one shot
 

@@ -2141,8 +2141,6 @@ void cut_FormatProzessPunishment(ENTITY_SLOT* entity, int mode, void* output)
 }
 
 #pragma optimize("y", off)
-/* Erhoeht den Diebstahls-Zaehler eines Objekts und schickt je nach
- * Objektart ein Aendern-Paket 0x69 oder die Quickjump-Meldung. */
 /* ADDRESS: GOLDTL 0x004f6d60 */
 /* ADDRESS: GOLDDETL 0x004e2b40 */
 /* ADDRESS: GOLDDE 0x004f4970 */

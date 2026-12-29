@@ -49,9 +49,6 @@ int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 	return 0;
 }
 
-/* Lobby handler: sends the lobby configuration (map, rules,
- * game settings) to a requesting client. */
-
 /* ADDRESS: SERVERDE 0x100132c0 */
 int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 {

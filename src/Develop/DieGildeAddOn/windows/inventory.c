@@ -12919,16 +12919,6 @@ int ob_PlayerStatsMeisterOpen(void)
 #endif
 
 /* --- d2_OpenPlayerStats.c --- */
-/*
- * Scripted scene driver, one step per frame.
- *
- * Creates a script object, runs its state through 0x4693b0 and then drives
- * the three side objects through the 0x471af0 gate while the selected slot
- * at 0x102cbc0 + index * 0x8c reports a state. The object table at 0x777d14
- * (stride 0x18) is refreshed for every entry whose stored handle no longer
- * matches the live handle, and the frame is re-run while 0x5373e0 accepts
- * this function.
- */
 int d2_TutorialAllowsFlag(int);
 
 int ob_PlayerStatsGeldOpen(void);

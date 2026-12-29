@@ -12003,8 +12003,6 @@ int gm_GetRangeStatId(int, int);
 #define PROFESSION_ICON_NAME 0xcc
 #endif
 unsigned int d2_RunProfessionSelectDialog(unsigned short* actor);
-/* Build the character sheet's stat-level button row: lay out the fourteen stat gauges, label them
- * from the opposite-stat table, then run the modal input loop that adjusts one stat at a time. */
 /* ADDRESS: GOLD 0x005cd550 */
 /* ADDRESS: GOLDDE 0x005cd400 */
 /* ADDRESS: GOLDDETL 0x005bb050 */

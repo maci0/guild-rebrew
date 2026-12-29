@@ -7715,8 +7715,6 @@ void d2_SelectPickpocketTarget(int building)
 	sv_ClearObjectSelection();
 }
 
-/* Oeffnet den Jahrmarkt-Dialog eines Objekts, bietet seine zwei Eintraege an
- * und schickt beim Anklicken das Nachrichtenpaket 0x62. */
 /* ADDRESS: GOLDTL 0x0059d380 */
 /* ADDRESS: GOLDDETL 0x00582620 */
 /* ADDRESS: GOLDDE 0x005944e0 */
