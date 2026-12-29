@@ -125,7 +125,7 @@ has none of these strings. [Naming](naming_conventions.md) owns adoption rules.
 - Both client images contain `ch_Create:Too many characters!`. Keep that
   spelling, including the missing space, when reviewing the GoldTL `0x00403200`
   name. The current definition is `ch_Create` in `src/Develop/Units/character/character.c`
-  and reports the string through `ReportMessage`.
+  and reports the string through `err_Inform`.
 - GoldTL `0x004050c0` and Gold `0x004047a0` use `ch_DeleteAction`, attested by
   the base catalog.
 - Both client images contain

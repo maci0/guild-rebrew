@@ -170,6 +170,8 @@ not make it a game routine or prove a selected archive provider.
 - Match `nt_Conn` through connection initialization and field accesses, and
   `nt_CommandTraffic` through the clear and count routines. Gold keeps a
   24-byte client connection and 106 traffic rows of four dwords in `net.c`.
+- Match `lc_Bauklasse` by its building ID lookup and `lc_OeffnungsZeiten`
+  by its category lookup. Keep the 1,200- and 152-byte tables in `produktion.c`.
 - Use `he_State` and `message_filter_Storage` for the Gold backing allocations.
   Qualify offset-zero fields such as `he_State.he_ActionSlots` in the atlas.
   Base `he_Handlung`, `he_RealTimeHandlung`, `he_RoundEvent`, `he_GfxInfo` and

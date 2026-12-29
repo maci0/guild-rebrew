@@ -199,7 +199,7 @@ excluded:
 | GOLDDETL | 2 | 2 |
 
 Two GOLDTL functions can therefore share one address elsewhere, for example
-`d3_RecalculateMeshNormals` and `FSCalculatePointNormals`. Two names at one address
+`CalculatePointNormals` and `FSCalculatePointNormals`. Two names at one address
 in GOLD, GOLDDE or GOLDDETL are not evidence of a duplicate name: check whether
 GOLDTL has both before merging them. `cmake/clients.cmake` now matches the original
 linker flags on all four clients: `/DEBUG` on `GOLDTL` (implying `/OPT:NOREF`), and

@@ -83,7 +83,7 @@ Proven client unit runs (one file per unit, attested name with `.c` lowercase si
 
 | File | GOLD | GOLDTL | Limits |
 | --- | --- | --- | --- |
-| `Units/d3_tools/d3_tools.c` | `0x413b30`-`0x417142` | `0x415310`-`0x418637` | 1B `d3_InflateObjectTree` to sun rays/vertex buffers |
+| `Units/d3_tools/d3_tools.c` | `0x413b30`-`0x417142` | `0x415310`-`0x418637` | 1B `d3t_InflateGroup` to sun rays/vertex buffers |
 | `Units/dd_vesa/Dd_vesa.c` | `0x418ce0`-`0x41ebb2` | none | 3D sound sources to surface scaling |
 | `Units/d8_vesa/d8_vesa.c` | none | `0x41a2a0`-`0x41bcc9` | 3D sound sources to octree quantization |
 | `Units/Msx/msx.c` | `0x423770`-`0x424502` | `0x41fa10`-`0x420892` | video list to `net.c` |
@@ -142,24 +142,24 @@ through `IDirect3DDevice8`.
 | `d2_DestroyElement` | Gold also frees surface elements and marks the area dirty without an active window; T&L frees the buffer of kind 0x47 as a surface |
 | `d2_DestroyForm` | Gold releases two surfaces; T&L releases two pairs in a loop |
 | `d2_DrawSpriteFromSet` | Gold checks the frame number and draws from a shape bank; T&L draws a tinted sprite |
-| `d2_InitHudPanels` | Gold cuts one shape for the right bar; T&L creates three tiled surfaces |
-| `d2_OpenJournalBook` | T&L puts the page textures into the materials of the book itself; Gold updates the object lighting |
+| `sv_OpenPanel` | Gold cuts one shape for the right bar; T&L creates three tiled surfaces |
+| `sv_OpenBook` | T&L puts the page textures into the materials of the book itself; Gold updates the object lighting |
 | `gfx_KillSurface`, `gfx_UnlockSurface` | Gold frees the pixel memory and calls the surface functions; T&L calls the texture and its level |
 | `d2_RenderAndPresentFrame` | Gold flushes dirty rectangles and locks the screen surface; T&L renders everything and presents |
 | `d2_RestoreHudPanels` | Gold redraws the theme, copies surfaces and fades; T&L clears, recentres the view and places the top bar |
 | `d2_SetBackdropResource` | Gold draws the resource to both surfaces; T&L stores the resource and counts the reference |
 | `opt_SetGfxOptions` | Gold changes the shadow texture size itself; T&L passes it on and sets the gamma ramp |
-| `d3_CloseBookPagerDialog` | T&L first restores the page textures in the materials of the book |
-| `d3_DestroySnowEffect` | Gold then renews colour keys, floor tiles and floor mipmaps |
-| `d3_InflateObjectTree` | empty in T&L |
+| `sv_CloseBook` | T&L first restores the page textures in the materials of the book |
+| `d3t_DeleteSnow` | Gold then renews colour keys, floor tiles and floor mipmaps |
+| `d3t_InflateGroup` | empty in T&L |
 | `d3_Init` | Gold selects the driver and device, sets the display mode, allocates the polygon lists and fills the floor noise table; T&L finds the device ready and sets up light buffers, render states, the shadow texture format and the vertex buffer |
-| `d3_PrecacheAllSceneTextures` | Gold wraps the pass in two device calls and builds the floor tile textures |
-| `d3_ReleaseMeshSlotTextures` | T&L also releases two buffers and clears two members |
+| `d3_PrecacheTextures` | Gold wraps the pass in two device calls and builds the floor tile textures |
+| `d3s_DeleteTexture` | T&L also releases two buffers and clears two members |
 | `d3_ResetSkyDomeNormals` | Gold also fills the screen vertices |
-| `d3_SetObjectColorRgb` | Gold colours the vertices of every face and updates the lighting; T&L stores one colour |
-| `d3_SetViewport` | Gold sets the projection first and resets two flags; T&L adds the aspect ratio and sets the projection last |
-| `d3sm_RaycastScreenPoint` | Gold follows the ray beyond the map edge; T&L stops at the edge |
-| `d3sm_Rebuild` | Gold centres the camera and rasterizes sorted faces; T&L draws the meshes by callback |
+| `d3t_HighlightObjectColored` | Gold colours the vertices of every face and updates the lighting; T&L stores one colour |
+| `d3_SetViewVolume` | Gold sets the projection first and resets two flags; T&L adds the aspect ratio and sets the projection last |
+| `d3sm_Screen2SuperMap` | Gold follows the ray beyond the map edge; T&L stops at the edge |
+| `d3sm_Update` | Gold centres the camera and rasterizes sorted faces; T&L draws the meshes by callback |
 
 ## Subsystem directories
 
@@ -179,7 +179,7 @@ The reconstructed `GFX.c` uses a lowercase extension for C compilation.
 The base and Gold routines share the default flags in `gfx_CopySurface`,
 the clipped bounds in `gfx_FastPlotClipped` and the byte-swap loop in
 `SYSTEM_MotorolaToIntel`. Gold keeps the renderer-specific surface bodies.
-Base `gfx_SetRGBPixel` operates on a file. Gold's `d2_WritePixelRgb` writes
+Base `gfx_SetRGBPixel` operates on a file. The Gold implementation writes
 three bytes to a supplied buffer.
 
 ### DirectDraw display unit
@@ -204,6 +204,9 @@ Base `Units/sfx/sfx.c` and `Units/sfx/sb.c` identify two separate units.
 Gold retains the digital driver, sample and stream handle tables and the
 sample bank's entry, playback and variation operations. Its additional
 backend and sample-editing routines retain their own identities.
+`sb.c` owns the four-byte sample memory cap `sb_Mem` and the separate
+usage counter `MemUsed`. In both DirectDraw clients, the 256-byte
+`sb_rootPath` occupies the zero-filled `.data` tail before `sb_Voices`.
 
 Gold's `SB_STORAGE` holds the dummy bank and the 256-byte error buffer.
 The dummy bank occupies 324 bytes in Gold. The base catalog gives a 336-byte
@@ -545,7 +548,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `d3snd_`, `d3sndw_` | `Units/d3_sound/d3sound.c` | Base positional and water sound; game voice selection with `d3snd_` remains in `DieGildeAddOn/game/` |
 | `d3q_` | `Units/d3/d3_quad.c` | base symbols and matching Gold call graph and order |
 | `d3s_` | `Units/d3/d3_shadow.c` | Base shadow routines and matching Gold cache and render calls |
-| none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
+| `d3t_`: `d3t_CreateRain` to `d3t_Open` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3t_DrawRain`, `d3t_DrawSnow` and `d3t_Open` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
 | none: `d3_ClearDisplayAdapterList` to `d3_PresentFrame` (GOLDTL 0x41a2a0 to 0x41bcc9) | `Units/d8_vesa/d8_vesa.c` | Direct3D 8 counterpart of `Dd_vesa.c`: a message of `dd_Line` names `d8_vesa.c`, the registry key is `d8_vesa`; folder inferred |
 
