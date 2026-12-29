@@ -691,6 +691,7 @@ include = "Develop/DieGildeAddOn/game/weapon_spec.h"
 stride = 0x5c
 tables = [
     "gm_WeaponSpecs",
+    "cmb_WeaponDesc",
 ]
 table_addrs = []
 table_struct_types = []

@@ -36,7 +36,7 @@ int cm_FlushCommandQueue(void);
 
 int cm_CheckCommandGroup(char* cmd_payload);
 int cm_ExKillSpieler(int cmd);
-extern unsigned char ahm_CombatActionRecords[920];
+extern unsigned char cmb_WeaponDesc[920];
 extern int cm_SimulationTickIntervalMs;
 
 #if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)

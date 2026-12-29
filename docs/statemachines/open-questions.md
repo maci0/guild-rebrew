@@ -3279,7 +3279,7 @@ instruction, and edition differences.
 
 ### [One attack of a fighter](machines/cutscenes/cut-combat-attack.md)
 
-- cmb_ActAttack:94 reads the weapon record without the null check of cmb_ActAttack:29. That cannot crash: cmb_GetPlayerWeapon falls back to cmb_GetWeaponDesc(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cmb_ActAttack:29,59 are therefore dead code.
+- cmb_ActAttack:94 reads the weapon record without the null check of cmb_ActAttack:29. That cannot crash: cmb_GetPlayerWeapon falls back to cmb_GetWeaponDesc(0), and the static weapon table cmb_WeaponDesc (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at cmb_ActAttack:29,59 are therefore dead code.
 - Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cmb_ActAttack:25-28). Only the host clears the order of a bomb thrower (cmb_ActAttack:109).
 
 ### [Order by mouse click](machines/cutscenes/cut-combat-order-click.md)

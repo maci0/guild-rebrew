@@ -514,7 +514,7 @@ void cmb_ExecuteCommandsMaster(char* kontext);
 void cmb_CombatLoop(int arg);
 
 /* 10 combat weapon records (0x5c bytes each, total 920 bytes). */
-unsigned char ahm_CombatActionRecords[920] =
+unsigned char cmb_WeaponDesc[920] =
 	/* Entity 340 */
 	"\x54\x01\x00\x00\x78\x05\x14\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x02"
 	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
@@ -641,11 +641,10 @@ int* cmb_GetWeaponDesc(int entity_id)
 	int i;
 	int* table_cursor;
 
-	for (i = 0, table_cursor = (int*) ahm_CombatActionRecords;
-		 (int) table_cursor < (int) (ahm_CombatActionRecords + 0x5c * 10);
+	for (i = 0, table_cursor = (int*) cmb_WeaponDesc; (int) table_cursor < (int) (cmb_WeaponDesc + 0x5c * 10);
 		 table_cursor += 0x17, i++) {
 		if (*table_cursor == entity_id) {
-			return (int*) (ahm_CombatActionRecords + i * 0x5c);
+			return (int*) (cmb_WeaponDesc + i * 0x5c);
 		}
 	}
 	return (int*) 0;

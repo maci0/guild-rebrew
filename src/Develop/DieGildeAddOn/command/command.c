@@ -2499,7 +2499,7 @@ unsigned char ahm_AvatarTable[0x1e84] = AVATAR_ZERO_4
 	"\x33\x00\x00"
 	"buerger3_DICKER" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2;
 
-unsigned char ahm_CombatActionRecords[920] =
+unsigned char cmb_WeaponDesc[920] =
 	/* Entity 340 */
 	"\x54\x01\x00\x00\x78\x05\x14\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x02"
 	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
