@@ -1291,6 +1291,7 @@ instruction, and edition differences.
 
 ### [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md)
 
+- After am_Open succeeds, ai_Open initializes four armor goods IDs at the start of ai_GearData and five weapon goods IDs at the start of ai_WeaponEntries. Native stores and raw-link placement verify both table extents in all four Gold clients.
 - The wrap test at ai_UpdateNPCS:68 (cursor == 0x300) can never be true because the loop reduces the cursor modulo 0x300. The hour increment and carry reset behind it are dead code.
 - After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_UpdateNPCS:56-62), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity:216) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cmb_PlayerDead:24,28), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect:61). The step is the slow healing of wounds.
 - The debug strings 'Player count: ...' and 'Next Player: %i' are formatted into a local buffer and not shown.
