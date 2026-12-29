@@ -70,6 +70,8 @@ Both DirectDraw editions use the prelude in 11 `d3_d3d.c` routines for format en
 
 The four clients use the same prelude in texture allocation, cloning, bitmap loading, and floor reading. T&L floor rebuilds use three aligned copies per edition. English T&L also uses the prelude to clear the texture bank and to copy state in `HandleKeys`. Both DirectDraw clients use a fill in `fltx_CacheInvalidate`.
 
+The German T&L link discards the bitmap writer callers, so its bitmap fill helper uses the C loop. The other clients retain their reviewed fill sequence.
+
 DirectDraw history parsing and context selection use the same fill and copy prelude. Each native `hst_ParseDate` has eight blocks, including two inlined fills and three inlined copies from its local helpers.
 
 DirectDraw event, disaster, scene, and sound handlers also retain this prelude. The disaster handlers use it to copy records, while the reviewed event and scene handlers use it to clear temporary storage.
@@ -111,6 +113,8 @@ Gold/GoldDE `0x43b300`: `lea ebx,[0xfc29c0]` (`0x43b381`), `inc`/`dec dword ptr 
 ## fltx_MMXCreateTile
 
 Gold/GoldDE `0x43ed70`: 35 MMX instructions (no `emms`), `push ebp` inside `ebp` frame (`ebp` = weight ptr/column counter). Single block with `align 16` before both loops; 18% -> `RELOC`; `NOASM` prior C.
+
+`fltx_CreateTexture` clears MMX state through the compiler intrinsic. Both MSVC and Clang emit `EMMS`.
 
 ## DrawPolys_D3D
 

@@ -60,7 +60,7 @@ float* __stdcall D3DXMatrixMultiply(float* out, const float* a, const float* b);
 #ifdef __clang__
 __inline static void _mm_empty(void)
 {
-	__asm emms
+	__builtin_ia32_emms();
 }
 #else
 #include <mmintrin.h>

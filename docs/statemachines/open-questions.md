@@ -3707,6 +3707,7 @@ instruction, and edition differences.
 
 ### [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md)
 
+- In both DirectDraw clients, fltx_CreateTexture executes EMMS after the MMX tile fill to restore x87 state.
 - Read from Europa1400Gold.exe 0x00446180. The detail step comes from tile +0x5e, or when that is 0 from bits 0x1c of the floor render flags (shifted right by 2), else 1.
 - What clears the built flag again (for example a floor texture reload) is outside this function.
 - The pass first calls d3fl_DetermineLOD (0x004461c2) and then walks 8 x 8 floor chunks; in each it asks fltx_CacheGet (0x00446297) for the texture of every tile at the detail step and skips a result that is null or whose name does not start with '*' (0x004462a9). The surface is created by ts_FinishAlloc(texture) when texture +0x60 is null (0x004462cb), locked with flags 0x20, and the picture is copied by one call to fltx_CreateTexture(locked bits, description +0x10) (0x004462ea, RELOC); the copy loop lives in that function. The return value is the number of textures drawn in this pass.

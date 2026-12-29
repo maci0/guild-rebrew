@@ -393,7 +393,7 @@ __inline static void fill0(char* dst, int size)
 
 	n = size;
 	d = dst;
-#ifdef NOASM
+#if defined(NOASM) || defined(REBREW_GOLDDETL)
 	{
 		char* fill_dst_ = (char*) (d);
 		int fill_len_ = (int) (n);
