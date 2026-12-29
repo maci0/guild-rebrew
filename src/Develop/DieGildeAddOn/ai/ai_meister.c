@@ -3687,9 +3687,6 @@ void ai_CalcMeisterFern(char* meister)
 		if (MEISTER_FLAGS(meister) & 0x20) {
 			return;
 		}
-#if defined(REBREW_GOLD)
-		flag = 0;
-#endif
 		warehouse = gm_ff_Objekt(*(int*) (*(char**) (meister + 0x16c) + 0x5d), 2, 6, 0, 0x116);
 		if (warehouse == 0) {
 			return;
