@@ -490,6 +490,13 @@ and last function proven for it, so they are lower bounds:
 | 0x5218f0 to 0x524040 | `DieGildeAddOn/loadsave/` | `loadsave.c` |
 | 0x524610 to 0x5e9da0 | Unresolved | mostly `he_` and dialogs, after `loadsave.c` |
 
+The Base catalog places `plt_SetPlantMap_` in `f3/f3_plant.c`. Its 64-slot
+search and render-object calls identify the GOLDTL routine at `0x4bcda0`, which
+links from the reconstructed `auxillary/plant.c`. The GoldTL stretch above
+uses native path evidence. The client definition and caller select the
+pointer-returning declaration. `ai_meister.c` keeps both inherited declaration
+slots because dropping one changes its client code generation.
+
 The base catalog names `Units/character/character.c`. Gold's `ch:` and `ch_t:`
 allocation tags corroborate the unit from `0x4022e0` to `0x40b8a0`. Queue
 allocation and dispatch preserve separate `ch_CreateAction` and `ch_Action`

@@ -58,7 +58,7 @@ stateDiagram-v2
 | 2 | Route by mode and owner | automatic | `mode != 0 && rec && rec_owner != -1` | Slot already owned | A worker tries to claim a plant that another worker already holds. The command is rejected so the caller can retry later. | `ret = 1` |  | `plt_ExecutePlantSlotCommand:39` |
 | 3 | Route by mode and owner | automatic | `mode == 0 && cmd_owner != -1` | Owner released or no match | A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards. | `status = 1` | `d3_KillObject` `init_SetPflanzenMap` | `plt_ExecutePlantSlotCommand:65` |
 | 4 | Route by mode and owner | automatic |  | Set slot | Neither a blocked claim nor a release: the command plants, removes or claims the plant at the cell. |  |  | `plt_ExecutePlantSlotCommand:70` |
-| 5 | Set slot | automatic | `(!info \|\| mode != 0 \|\| zone_ok) && slot` | Status 1 | The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner. | `status = 1` | `plt_SetPlantMapSlot` | `plt_ExecutePlantSlotCommand:88` |
+| 5 | Set slot | automatic | `(!info \|\| mode != 0 \|\| zone_ok) && slot` | Status 1 | The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner. | `status = 1` | `plt_SetPlantMap` | `plt_ExecutePlantSlotCommand:88` |
 | 6 | Set slot | automatic |  | Status 2 | Cell not available for a known plant type, or the table is full. | `status = 2` |  | `plt_ExecutePlantSlotCommand:98` |
 
 ## Events
@@ -78,7 +78,7 @@ stateDiagram-v2
 | `cmd_owner` | input | int | -1 |  | Worker named in the command as owner of the plant (cmd+0x1d); -1 means none is named. |
 | `rec` | input | bool | 0 |  | plt_FindPlantEntry found a used slot at the cell. |
 | `rec_owner` | input | int | -1 |  | Worker who owns the plant now (slot field +0x10). |
-| `slot` | input | bool | 1 |  | plt_SetPlantMapSlot found or created a plant entry for the map cell. |
+| `slot` | input | bool | 1 |  | plt_SetPlantMap found or created a plant entry for the map cell. |
 | `status` | output | int | 0 |  | result[0]: 1 done, 2 failed. 0 here means the result was not written. |
 | `ret` | output | int | 0 |  | Function result. 1 only on the busy exit. |
 

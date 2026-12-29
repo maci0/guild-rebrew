@@ -5,7 +5,7 @@
     "machine": "plant-model-select"
   },
   {
-    "functions": ["plt_SetPlantMapSlot"],
+    "functions": ["plt_SetPlantMap"],
     "verdict": "machine",
     "machine": "plant-slot-lifecycle"
   },
@@ -28,7 +28,7 @@
       "plt_FindPlantById",
       "plt_FindPlantByObject",
       "plt_LookupBauplatzBox",
-      "plt_SetPlantMap",
+      "SERVER.plt_SetPlantMap",
       "rd_AddBKBox"
     ],
     "verdict": "part-of",

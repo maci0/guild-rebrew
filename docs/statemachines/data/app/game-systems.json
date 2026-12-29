@@ -83,7 +83,7 @@
       "basis": "source"
     },
     {
-      "function": "plt_SetPlantMapSlot",
+      "function": "plt_SetPlantMap",
       "module": "GOLDTL",
       "va": "0x004bcda0",
       "basis": "source"

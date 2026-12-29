@@ -87,7 +87,9 @@ typedef struct player_slot {
 #include <stdlib.h>
 #include <string.h>
 #endif
+#define PLANT_DECLARE_CLIENT_SETTER
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
+#undef PLANT_DECLARE_CLIENT_SETTER
 #undef timeGetTime
 /* clang-format on */
 
@@ -11028,7 +11030,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 				)[*(unsigned char*) entity * 0x24c]],
 				1
 			);
-			found = plt_SetPlantMapSlot(
+			found = plt_SetPlantMap(
 				*(void**) (entity + 0x71),
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19),

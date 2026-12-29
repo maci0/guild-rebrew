@@ -71,7 +71,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "plt_SetPlantMapSlot found or created a plant entry for the map cell."
+      "doc": "plt_SetPlantMap found or created a plant entry for the map cell."
     },
     {
       "name": "status",
@@ -197,7 +197,7 @@
         "status = 1"
       ],
       "calls": [
-        "plt_SetPlantMapSlot"
+        "plt_SetPlantMap"
       ],
       "doc": "The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner.",
       "src": "plt_ExecutePlantSlotCommand:88"

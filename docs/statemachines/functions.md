@@ -3026,11 +3026,11 @@ Game functions cited as the source of a machine.
 | `plt_ExecutePlantSlotCommand` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `plt_HandleGrowing` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
 | `plt_InitPlantMap` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
+| `plt_SetPlantMap` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `plt_SetPlantMap` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
-| `plt_SetPlantMapSlot` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
-| `plt_SetPlantMapSlot` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
-| `plt_SetPlantMapSlot` | [Plants overview](machines/plants/plants-overview.md) | source | EXACT |
-| `plt_SetPlantMapSlot` | [plt_SetPlantMapSlot slot search and write](machines/plants/plant-slot-set.md) | source | EXACT |
+| `plt_SetPlantMap` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | EXACT |
+| `plt_SetPlantMap` | [Plants overview](machines/plants/plants-overview.md) | source | EXACT |
+| `plt_SetPlantMap` | [plt_SetPlantMap slot search and write](machines/plants/plant-slot-set.md) | source | EXACT |
 | `PopErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `PrecacheTextureEnumHelper` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `PrepareFloorWater` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |

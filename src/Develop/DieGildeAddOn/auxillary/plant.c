@@ -3,7 +3,9 @@
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include <stdlib.h>
 #endif
+#define PLANT_DECLARE_CLIENT_SETTER
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
+#undef PLANT_DECLARE_CLIENT_SETTER
 #include "Units/d3/d3_storage.h"
 #include "DieGildeAddOn/windows/windows_storage.h"
 #include "DieGildeAddOn/ai/ai_storage.h"
@@ -525,7 +527,7 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 /* ADDRESS: GOLDTL 0x004bcda0 */
 /* ADDRESS: GOLDDETL 0x004aac20 */
 /* ADDRESS: GOLDDE 0x004bc7c0 */
-char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode)
+char* plt_SetPlantMap(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode)
 {
 	PLANT_SLOT* table;
 	PLANT_SLOT* slot;
