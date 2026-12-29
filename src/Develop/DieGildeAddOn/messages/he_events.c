@@ -1592,7 +1592,7 @@ void he_AllocGottesdienst(char* u)
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
 	((HE_ACTION_RECORD*) u)->due_hour.s16 = 7;
 	((HE_ACTION_RECORD*) u)->due_minute = 0;
-	gm_FindById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
+	gm_FindById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->target_entity_id);
 	if (found == 0) {
 		cm_SendSetHE(-1, u);
 		return;
@@ -1635,7 +1635,7 @@ void he_RunGottesdienst(int action)
 		return;
 	}
 	((HE_ACTION_RECORD*) action_id)->pending_command_id = 0xffffffff;
-	gm_FindById((void**) &building_record, 0, 0, ((HE_ACTION_RECORD*) action_id)->f_10);
+	gm_FindById((void**) &building_record, 0, 0, ((HE_ACTION_RECORD*) action_id)->target_entity_id);
 	if (!building_record) {
 		((int (*)(int, int)) cm_SendSetHE)(0xffffffff, action_id);
 		return;
@@ -2205,8 +2205,8 @@ void he_AllocFest(char* e)
 			found = gm_LookupEntityRecordById(*(int*) (e + 0xac + i * 4));
 			if (found != 0) {
 				buf[4] = 0x36;
-				((HE_MESSAGE_HEADER*) buf)->f_8.s32 = found->entity_id.s32;
-				((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32 = found->entity_id.s32;
+				((HE_MESSAGE_HEADER*) buf)->target_entity_id.s32 = -1;
 				*(int*) (buf + 0x68) = 1;
 				*(FEST_CLOCK*) (buf + 0x58) = *(FEST_CLOCK*) (e + 0x52);
 				*(int*) (buf + 0x6c) = ((HE_ACTION_RECORD*) e)->serial;
@@ -4309,7 +4309,7 @@ big:
 		}
 		blk[2] = target->entity_id.s32;
 		blk[3] = blk[2];
-		((HE_MESSAGE_HEADER*) blk)->f_4.u8 = 0x46;
+		((HE_MESSAGE_HEADER*) blk)->kind.u8 = 0x46;
 		*((unsigned char*) blk + 0x36) = 9;
 		blk[0x16] = ((HE_ACTION_RECORD*) action)->serial;
 		gm_time_GetNextEvent((char*) &blk[10], target->entity_index.u16, 6, 0, 0);
@@ -5650,13 +5650,13 @@ void he_RunTalentSpieler(char* actionRecord)
 				}
 				/* clang-format on */
 #endif
-				((HE_MESSAGE_HEADER*) packet)->f_8.s32 = row->entity_id.s32;
+				((HE_MESSAGE_HEADER*) packet)->owner_entity_id.s32 = row->entity_id.s32;
 				((HE_MESSAGE_HEADER*) packet)->game_time = (*(int*) &gm_ClockTimestampNow);
 				((HE_MESSAGE_HEADER*) packet)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 				((HE_MESSAGE_HEADER*) packet)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 				((HE_MESSAGE_HEADER*) packet)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 				packet[4] = 0x6a;
-				((HE_MESSAGE_HEADER*) packet)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) packet)->target_entity_id.s32 = -1;
 				packet[0x36] = 9;
 				packet[0x58] = ((HE_ACTION_RECORD*) actionRecord)->f_ac.u8[2];
 				*(int*) (packet + 0x5c) = value;
@@ -5747,14 +5747,14 @@ void he_RunPlagueSpread(Order_551f90* o)
 			*(int*) (m + 0x68) = o->value;
 			*(int*) (m + 0x60) = -1;
 			*(int*) (m + 0x6c) = o->who;
-			((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 			m[4] = 0x78;
 			m[0x36] = 9;
 			*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
 			for (i = 0; i < 0x300; i++) {
 				if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 6 ||
 					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type == 7) {
-					((HE_MESSAGE_HEADER*) m)->f_8.s32 =
+					((HE_MESSAGE_HEADER*) m)->owner_entity_id.s32 =
 						((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_id;
 					cm_SendCopyEntityData(m);
 				}
@@ -6092,7 +6092,8 @@ void he_RunTaschendieb(int event)
 	thief_index_or_remaining_count = 0;
 	thief_entity_or_converted_amount = 0;
 	acting_entity = (int) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_d4);
-	building_or_skill_or_search_budget = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
+	building_or_skill_or_search_budget =
+		(int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->target_entity_id);
 	source_entity = acting_entity;
 	if (building_or_skill_or_search_budget != 0 &&
 		*(unsigned short*) (building_or_skill_or_search_budget + 0x27) != 0xffff) {
@@ -6256,7 +6257,8 @@ void he_RunTaschendieb(int event)
 		}
 		break;
 	case 1:
-		building_type_or_search_result = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
+		building_type_or_search_result =
+			(int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->target_entity_id);
 		thief_entity_or_converted_amount = 0;
 		victim_entity_or_total_yield = 0;
 		if (building_type_or_search_result != 0 && acting_entity != 0) {

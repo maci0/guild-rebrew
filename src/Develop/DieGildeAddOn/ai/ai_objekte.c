@@ -1221,7 +1221,8 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 		group_variant = 1;
 	}
 	event[4] = 13;
-	((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) event)->target_entity_id.s32 = ((HE_MESSAGE_HEADER*) event)->owner_entity_id.s32 =
+		*(int*) (actor + 4);
 	amt_SetMessageTime(event);
 	((HE_MESSAGE_0D*) event)->f_58 = *(int*) (actor + 4);
 	((HE_MESSAGE_0D*) event)->f_5c = *(int*) (building_spec + 4);

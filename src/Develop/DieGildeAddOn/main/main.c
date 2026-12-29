@@ -9221,10 +9221,10 @@ void main_PlayGame(int skipBuildingInit)
 		d2_StartTutorial();
 		memset(buf + 0x6c, 0, 0xf8);
 		buf[0x70] = 0x87;
-		((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) (buf + 0x6c))->target_entity_id.s32 = -1;
 		buf[0xa2] = 9;
 		{
-			((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_8.s32 =
+			((HE_MESSAGE_HEADER*) (buf + 0x6c))->owner_entity_id.s32 =
 				*(int*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c +
 						 ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2) + 2));
 			cm_SendCopyEntityData(buf + 0x6c);

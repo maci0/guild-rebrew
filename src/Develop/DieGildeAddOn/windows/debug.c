@@ -532,8 +532,8 @@ void misc_Theatre(void)
 			}
 			else if (k == item[0]) {
 				msg[4] = 0x59;
-				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+				((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 				*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;
@@ -549,8 +549,8 @@ void misc_Theatre(void)
 			}
 			else if (k == item[1]) {
 				msg[4] = 0x4e;
-				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+				((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 				msg[0x36] = 1;
 				*(int*) (msg + 0x58) = -1;
 				*(int*) (msg + 0x9c) = 0x7d0;
@@ -566,8 +566,8 @@ void misc_Theatre(void)
 			}
 			else if (k == item[3]) {
 				msg[4] = 0x50;
-				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+				((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 				*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = -1;

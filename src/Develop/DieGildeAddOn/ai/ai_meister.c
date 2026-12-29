@@ -3341,9 +3341,9 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 			msg[4] = 0x62;
 			bld = (BUILDING_RECORD*) meister->home_building.p;
 			idx = bld->slot_index.u16;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 				*(int*) ((char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + idx * sizeof(ENTITY_RECORD));
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = bld->entity_id.s32;
 			((HE_MESSAGE_HEADER*) msg)->game_time = *(int*) &gm_ClockTimestampNow;
 			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_ClockTimestampNow.b;
 			((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_ClockTimestampNow.c;
@@ -3388,9 +3388,9 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 		msg[4] = 0x48;
 		bld = (BUILDING_RECORD*) meister->home_building.p;
 		idx = bld->slot_index.u16;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 			*(int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 4 + idx * sizeof(ENTITY_RECORD));
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = bld->entity_id.s32;
 		((HE_MESSAGE_HEADER*) msg)->game_time = *(int*) &gm_ClockTimestampNow;
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_ClockTimestampNow.b;
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_ClockTimestampNow.c;
@@ -3432,7 +3432,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 				*(int*) (msg + 0x38 + i * 4) = -1;
 			}
 		}
-		if (((HE_MESSAGE_HEADER*) msg)->f_38 == -1) {
+		if (((HE_MESSAGE_HEADER*) msg)->actor_entity_id == -1) {
 			return;
 		}
 		if (scanned < 2) {
@@ -3854,9 +3854,9 @@ void ai_StartGrabpflege(char* obj)
 			memset(s, 0, sizeof(s));
 			c = (BUILDING_RECORD*) ((ENTITY_SLOT*) obj)->home_building.s32;
 			s[4] = 0x8d;
-			((HE_MESSAGE_HEADER*) s)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) s)->owner_entity_id.s32 =
 				*(int*) (c->slot_index.u16 * 0x21c + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)));
-			((HE_MESSAGE_HEADER*) s)->f_c.s32 = c->entity_id.s32;
+			((HE_MESSAGE_HEADER*) s)->target_entity_id.s32 = c->entity_id.s32;
 			((HE_MESSAGE_HEADER*) s)->game_time = gm_ClockTimestampNow.a;
 			((HE_MESSAGE_HEADER*) s)->game_time_hour.s32 = gm_ClockTimestampNow.b;
 			((HE_MESSAGE_HEADER*) s)->game_time_slice = gm_ClockTimestampNow.c;
@@ -3864,7 +3864,7 @@ void ai_StartGrabpflege(char* obj)
 			s[0x36] = 1;
 			*(int*) (s + 0x5c) = *(int*) e;
 			s[0x60] = gm_GetEntitySlotIndex((int) c->f_65.p, e);
-			((HE_MESSAGE_HEADER*) s)->f_38 = *(int*) (found + 4);
+			((HE_MESSAGE_HEADER*) s)->actor_entity_id = *(int*) (found + 4);
 			cm_SendCopyEntityData(s);
 		}
 	}
@@ -6100,9 +6100,10 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		}
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x32;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
-													   *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (meister->home_building.p + 1);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
+			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+					 *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (meister->home_building.p + 1);
 		((HE_MESSAGE_HEADER*) msg)->game_time = gm_ClockTimestampNow.a;
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -6160,9 +6161,10 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	}
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 6;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
-												   *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (meister->home_building.p + 1);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
+		*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+				 *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (meister->home_building.p + 1);
 	((HE_MESSAGE_HEADER*) msg)->game_time = gm_ClockTimestampNow.a;
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	msg[0x36] = 1;
@@ -6288,9 +6290,9 @@ void ai_MeisterUpgrades(ENTITY_SLOT* actor)
 			p = actor->home_building.p;
 			pkt1[4] = 0x1c;
 			slot = *(unsigned short*) (p + 0x27);
-			((HE_MESSAGE_HEADER*) pkt1)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) pkt1)->target_entity_id.s32 = -1;
 			pkt1[0x36] = 1;
-			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) pkt1)->owner_entity_id.s32 =
 				((ENTITY_RECORD*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable)))[slot].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
@@ -6384,10 +6386,10 @@ have:
 			memset(pkt2, 0, 0xf8);
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			pkt2[4] = 2;
-			((HE_MESSAGE_HEADER*) pkt2)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) pkt2)->owner_entity_id.s32 =
 				((ENTITY_RECORD*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable)))[building->owner_slot_index.u16]
 					.entity_id;
-			((HE_MESSAGE_HEADER*) pkt2)->f_c.s32 = building->entity_id.s32;
+			((HE_MESSAGE_HEADER*) pkt2)->target_entity_id.s32 = building->entity_id.s32;
 			((HE_MESSAGE_HEADER*) pkt2)->game_time = *(int*) &gm_ClockTimestampNow;
 			((HE_MESSAGE_HEADER*) pkt2)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 			((HE_MESSAGE_HEADER*) pkt2)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -6482,9 +6484,9 @@ void ai_MeisterLagerBauen(char* building, ENTITY_SLOT* owner, int chance)
 	}
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x12;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 		((Ent487970*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[h->slot_index.u16].handle;
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = h->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = h->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -6573,9 +6575,10 @@ void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 	}
 	memset(msg, 0, 0xf8);
 	msg[4] = 0x13;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
-												   *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity->home_building.p + 1);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
+		*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
+				 *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (entity->home_building.p + 1);
 	msg[0x36] = 1;
 	*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
 	*(int*) (msg + 0x58) = *(int*) (slot + 2);
@@ -7366,9 +7369,9 @@ void ai_SendAction0x8f(char* e)
 	memset(s, 0, 0xf8);
 	q = ((ENTITY_SLOT*) e)->home_building.p;
 	s[4] = 0x8f;
-	((HE_MESSAGE_HEADER*) s)->f_8.s32 =
+	((HE_MESSAGE_HEADER*) s)->owner_entity_id.s32 =
 		*(int*) (*(unsigned short*) (q + 0x27) * 0x21c + ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
-	((HE_MESSAGE_HEADER*) s)->f_c.s32 = *(int*) (q + 1);
+	((HE_MESSAGE_HEADER*) s)->target_entity_id.s32 = *(int*) (q + 1);
 	{
 		*(pos14_7f4c00*) (s + 0x28) = gm_ClockTimestampNow;
 		s[0x36] = 1;
@@ -7644,11 +7647,11 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 							(*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 						((HE_MESSAGE_HEADER*) pkt)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 						tailWord = *(volatile unsigned short*) ((char*) &gm_ClockTimestampNow + 0xc);
-						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = type;
+						((HE_MESSAGE_HEADER*) pkt)->owner_entity_id.s32 = type;
 						((HE_MESSAGE_HEADER*) pkt)->game_time_tail.u16 = tailWord;
 						memset(&missing, -1, sizeof(missing));
 						id = *(int*) (slot + 2);
-						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = missing;
+						((HE_MESSAGE_HEADER*) pkt)->target_entity_id.s32 = missing;
 						*(int*) (pkt + 0x58) = id;
 						*(int*) (pkt + 0x5c) = found->entity_id.s32;
 						*(int*) (pkt + 0x60) = *(int*) (e->home_building.p + 1);
@@ -7854,9 +7857,9 @@ void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 			memset(s, 0, sizeof(s));
 			o = (BUILDING_RECORD*) e->home_building.p;
 			s[4] = 0x10;
-			((HE_MESSAGE_HEADER*) s)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) s)->owner_entity_id.s32 =
 				*(int*) (o->slot_index.u16 * 0x21c + ((int) &gm_ClockTimestampNow + 0xa4));
-			((HE_MESSAGE_HEADER*) s)->f_c.s32 = o->entity_id.s32;
+			((HE_MESSAGE_HEADER*) s)->target_entity_id.s32 = o->entity_id.s32;
 
 			s[0x36] = 1;
 			*(pos14_7f4c00*) (s + 0x28) = gm_ClockTimestampNow;

@@ -2175,14 +2175,14 @@ unsigned int lc_HandleProduktion(unsigned char* building)
 										}
 										tmpl[0x04] = 4;
 										if (*(unsigned short*) (building + 0x27) != 0xffff) {
-											((HE_MESSAGE_HEADER*) tmpl)->f_8.u32 =
+											((HE_MESSAGE_HEADER*) tmpl)->owner_entity_id.u32 =
 												*(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c +
 																  ((int) (((char*)
 																			   spiel_ActorSlots.gm_EntitySlotTable) +
 																		  4)));
 										}
 										else {
-											((HE_MESSAGE_HEADER*) tmpl)->f_8.u32 =
+											((HE_MESSAGE_HEADER*) tmpl)->owner_entity_id.u32 =
 												*(unsigned int*) (gm_LocalPlayerSlot * 0x21c +
 																  ((int) (((char*)
 																			   spiel_ActorSlots.gm_EntitySlotTable) +
@@ -2201,9 +2201,9 @@ unsigned int lc_HandleProduktion(unsigned char* building)
 										*(unsigned short*) (tmpl + 0x58) =
 											(((PRODUCTION_PANEL*) produktion_Storage.d2_ProductionPanels)[(panel)])
 												.product_id;
-										((HE_MESSAGE_HEADER*) tmpl)->f_c.s32 = buildingId;
-										((HE_MESSAGE_HEADER*) tmpl)->f_10 = ok;
-										((HE_MESSAGE_HEADER*) tmpl)->f_14 = ok;
+										((HE_MESSAGE_HEADER*) tmpl)->target_entity_id.s32 = buildingId;
+										((HE_MESSAGE_HEADER*) tmpl)->request_param0 = ok;
+										((HE_MESSAGE_HEADER*) tmpl)->request_param1 = ok;
 										tmpl[0x36] = 1;
 										*(int*) (tmpl + 0x5c) = 0xffffffff;
 										*(int*) (tmpl + 0x68) = buildingId;
@@ -2588,7 +2588,7 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg,
 				row = (HE_ACTION_RECORD*) he_fn_Handlung();
 			}
 		}
-		if (row != 0 && (row->f_14 || row->f_18)) {
+		if (row != 0 && (row->request_param0 || row->request_param1)) {
 			if ((*(Panel_d2_UpdateProduktionPanels(*)[16]) produktion_Storage.d2_ProductionPanels)[i].element_ids[3] <
 				0) {
 				(*(Panel_d2_UpdateProduktionPanels(*)[16]) produktion_Storage.d2_ProductionPanels)[i]
@@ -2599,7 +2599,7 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg,
 					(*(Panel_d2_UpdateProduktionPanels(*)[16]) produktion_Storage.d2_ProductionPanels)[i].element_ids[1]
 				);
 			}
-			amount = row->f_14 + row->f_18;
+			amount = row->request_param0 + row->request_param1;
 			t1 = gm_time_DeltaTime(((char*) row + 0x44), ((char*) row + 0x52));
 			D2_CTL_V1F4_REAL(
 				(*(Panel_d2_UpdateProduktionPanels(*)[16]) produktion_Storage.d2_ProductionPanels)[i].element_ids[2]
@@ -2844,7 +2844,7 @@ void lc_DrawProdSlotInfo(int windowId, int formId, int rowCount, int filterId, i
 			}
 		}
 
-		if (found != 0 && (found->f_14 || found->f_18)) {
+		if (found != 0 && (found->request_param0 || found->request_param1)) {
 			state = 0;
 			idx = gm_time_GetRealSeason(((int*) &gm_ClockTimestampNow));
 			key = *(int*) ((char*) &gm_ClockTimestampNow + 0x4) & 0xffff;
@@ -2867,7 +2867,7 @@ void lc_DrawProdSlotInfo(int windowId, int formId, int rowCount, int filterId, i
 				produktion_Storage.d2_ProductionPanels[i].element_ids[3] =
 					d2_AddElementToWindow(0xd, 5, state, produktion_Storage.d2_ProductionPanels[i].element_ids[1]);
 			}
-			state = found->f_18 + found->f_14;
+			state = found->request_param1 + found->request_param0;
 			if (found->kind.c == 4) {
 				D2_CTL_V1F4_REAL(produktion_Storage.d2_ProductionPanels[i].element_ids[2]) =
 					1.0 - found->f_b4.f32 / *(float*) (((char*) found) + 0xb8);
@@ -3879,7 +3879,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 				obj = (HE_ACTION_RECORD*) he_fn_Handlung();
 			}
 		}
-		if (obj != 0 && (obj->f_14 != 0 || obj->f_18 != 0)) {
+		if (obj != 0 && (obj->request_param0 != 0 || obj->request_param1 != 0)) {
 			if (obj->kind.c == 4) {
 				f = obj->f_b4.f32 / *(float*) (((char*) obj) + 0xb8);
 				D2_CTL_V1F4_REAL(r->icon) = 1.0 - f;
@@ -6079,28 +6079,28 @@ void d2_RunTechTreeDialog(char* building, int category)
 					}
 					if (!item) {
 						if (*(unsigned char*) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sel]) == 6) {
-							((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
-							((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x0c;
-							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (building + 1);
-							((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+							((HE_MESSAGE_HEADER*) msg)->flags.u8 = 1;
+							((HE_MESSAGE_HEADER*) msg)->kind.u8 = 0x0c;
+							((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (building + 1);
+							((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 								*(int*) ((char*) &(
 											 (ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 										 )[(unsigned int) *(unsigned short*) (building + 0x25)] +
 										 4);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
-							*(int*) (msg + 0x5c) = ((HE_MESSAGE_HEADER*) msg)->f_8.s32;
+							*(int*) (msg + 0x5c) = ((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32;
 							*(int*) (msg + 0x58) = *(int*) (building + 1);
 							*(int*) (msg + 0x60) = sel;
 						}
 						else {
-							((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
-							((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 2;
-							((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+							((HE_MESSAGE_HEADER*) msg)->flags.u8 = 1;
+							((HE_MESSAGE_HEADER*) msg)->kind.u8 = 2;
+							((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 								*(int*) ((char*) &(
 											 (ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 										 )[(unsigned int) *(unsigned short*) (building + 0x25)] +
 										 4);
-							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (building + 1);
+							((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (building + 1);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
 							*(int*) (msg + 0x5c) = q->entity_id.s32;
 							*(short*) (msg + 0x58) = sel;
@@ -7927,7 +7927,7 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 				}
 				packet[4] = 0x40;
 				packet[0x36] = 1;
-				((HE_MESSAGE_HEADER*) packet)->f_8.s32 =
+				((HE_MESSAGE_HEADER*) packet)->owner_entity_id.s32 =
 					*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c);
 				*(int*) (packet + 0x58) = *(int*) (obj + 1);
 				*(int*) (packet + 0x5c) = *(int*) (d2_InteriorBuilding + 1);
@@ -9691,11 +9691,11 @@ void d2_ShowGeliebteDialog(char* building)
 						memset(msg, 0, sizeof(msg));
 						msg[4] = 0x6f;
 						msg[0x36] = 2;
-						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = (*(D2_RESIDENCE_ENTITY(*)[1])(
+						((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = (*(D2_RESIDENCE_ENTITY(*)[1])(
 							(char*) spiel_ActorSlots.gm_EntitySlotTable
 						))[gm_LocalPlayerSlot]
-																  .f4;
-						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (building + 1);
+																			  .f4;
+						((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (building + 1);
 						*(int*) (msg + 0x5c) = ((ENTITY_SLOT*) sel)->entity_id.s32;
 						*(int*) (msg + 0x58) = (*(D2_RESIDENCE_ENTITY(*)[1])(
 							(char*) spiel_ActorSlots.gm_EntitySlotTable
@@ -9840,9 +9840,9 @@ void d2_RunMeisterpruefungDialog(void)
 				else {
 					gm_ModifyHealth(slot->entity_id.s32, -4);
 					memset(msg, 0, sizeof(msg));
-					((HE_MESSAGE_HEADER*) msg)->f_8.s32 = slot->entity_id.s32;
+					((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = slot->entity_id.s32;
 					msg[4] = 0x26;
-					((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+					((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 					msg[0x36] = 9;
 					*(int*) (msg + 0x58) = slot->entity_id.s32;
 					*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
@@ -12722,9 +12722,9 @@ void d2_ChooseNewLoan(char* p)
 		found:
 			memset(ev, 0, sizeof(ev));
 			ev[4] = 0x23;
-			((HE_MESSAGE_HEADER*) ev)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) ev)->owner_entity_id.s32 =
 				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + *(unsigned short*) (p + 0x27) * 0x21c);
-			((HE_MESSAGE_HEADER*) ev)->f_c.s32 = *(int*) (p + 1);
+			((HE_MESSAGE_HEADER*) ev)->target_entity_id.s32 = *(int*) (p + 1);
 			((HE_MESSAGE_HEADER*) ev)->game_time = (*(int*) &(*(int*) (&gm_ClockTimestampNow)));
 			((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 			((HE_MESSAGE_HEADER*) ev)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -12816,10 +12816,10 @@ void d2_ChooseNewLoan(char* p)
 		found:
 			memset(ev, 0, sizeof(ev));
 			ev[4] = 0x23;
-			((HE_MESSAGE_HEADER*) ev)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) ev)->owner_entity_id.s32 =
 				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[*(unsigned short*) (p + 0x27)]
 					.entity_id;
-			((HE_MESSAGE_HEADER*) ev)->f_c.s32 = *(int*) (p + 1);
+			((HE_MESSAGE_HEADER*) ev)->target_entity_id.s32 = *(int*) (p + 1);
 			((HE_MESSAGE_HEADER*) ev)->game_time = (*(int*) &gm_ClockTimestampNow);
 			((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 			((HE_MESSAGE_HEADER*) ev)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -14141,9 +14141,9 @@ int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 				cm_SendSellObjekt(-1, ((BUILDING_RECORD*) who)->entity_id.s32, n, a, gm_ActiveTownIndex, 0);
 				memset(msg, 0, sizeof(msg));
 				msg[4] = 0x27;
-				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 				msg[0x36] = 1;
-				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = CONFIRM_OWNER_ID;
+				((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = CONFIRM_OWNER_ID;
 				*(int*) (msg + 0x58) = ((BUILDING_RECORD*) who)->entity_id.s32;
 				msg[0x5c] = k;
 				*(int*) (msg + 0x60) = (a - fa);
@@ -15747,9 +15747,9 @@ void d2_RunBuergerrechtDialog(char* p)
 					/* clang-format on */
 #endif
 				}
-				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ent->entity_id;
+				((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = ent->entity_id;
 				msg[4] = 0x69;
-				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 				msg[0x36] = 9;
 				*(pos14_7f4c00*) (msg + 0x28) = (*&gm_ClockTimestampNow);
 				if (d2_IsTutorialInactive() == 0) {
@@ -15810,10 +15810,10 @@ void d2_RunBuergerrechtDialog(char* p)
 							/* clang-format on */
 #endif
 						}
-						((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+						((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 							((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_id;
 						msg[4] = 0x69;
-						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+						((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 						msg[0x36] = 9;
 						*(pos14_7f4c00*) (msg + 0x28) = st;
 						msg[0x58] = 2;
@@ -18558,10 +18558,10 @@ void d2_ShowTaschendiebstahlDialog(char* obj)
 				if (n != 0) {
 					idx = *(unsigned short*) (obj + 0x27);
 					packet[4] = 0x61;
-					((HE_MESSAGE_HEADER*) packet)->f_8.s32 =
+					((HE_MESSAGE_HEADER*) packet)->owner_entity_id.s32 =
 						*(int*) (((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]) +
 								 4);
-					((HE_MESSAGE_HEADER*) packet)->f_c.s32 = *(int*) (obj + 1);
+					((HE_MESSAGE_HEADER*) packet)->target_entity_id.s32 = *(int*) (obj + 1);
 					((HE_MESSAGE_HEADER*) packet)->game_time = gm_ClockTimestampNow.a;
 					((HE_MESSAGE_HEADER*) packet)->game_time_hour.s32 = gm_ClockTimestampNow.b;
 					((HE_MESSAGE_HEADER*) packet)->game_time_slice = gm_ClockTimestampNow.c;
@@ -18860,9 +18860,9 @@ int d2_RunEntfuehrungDialog(void* target_entity)
 					for (i = 0; i < 0x3e; i++) {
 						((int*) msg)[i] = 0;
 					}
-					((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x3c;
-					((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
-					((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+					((HE_MESSAGE_HEADER*) msg)->kind.u8 = 0x3c;
+					((HE_MESSAGE_HEADER*) msg)->flags.u8 = 1;
+					((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 						((ENTITY_RECORD*) ((char*) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) -
 										   4))[*&gm_LocalPlayerSlot]
 							.entity_id;
@@ -19060,11 +19060,11 @@ void d2_RunLoesegeldDialog(char* rec)
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b1) {
 				int entityId = ent->entity_id.s32;
-				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = entityId;
-				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = ((BUILDING_RECORD*) rec)->entity_id.s32;
+				((HE_MESSAGE_HEADER*) pkt)->owner_entity_id.s32 = entityId;
+				((HE_MESSAGE_HEADER*) pkt)->target_entity_id.s32 = ((BUILDING_RECORD*) rec)->entity_id.s32;
 				*(int*) (pkt + 0x58) = entityId;
-				((HE_MESSAGE_HEADER*) pkt)->f_4.u8 = 0x3e;
-				((HE_MESSAGE_HEADER*) pkt)->f_36.u8 = 9;
+				((HE_MESSAGE_HEADER*) pkt)->kind.u8 = 0x3e;
+				((HE_MESSAGE_HEADER*) pkt)->flags.u8 = 9;
 				*(int*) (pkt + 0x60) = cnt;
 				*(int*) (pkt + 0x5c) = RANSOM_ENTITY_ID(gm_LocalPlayerSlot);
 				cm_SendCopyEntityData(pkt);

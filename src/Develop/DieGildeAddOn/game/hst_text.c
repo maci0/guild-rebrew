@@ -2351,8 +2351,8 @@ int hexc_Fest(int sel, int id, char* arg)
 	if (atoi(arg + 1) > 0) {
 		memset(m, 0, sizeof(m));
 		m[4] = 0x53;
-		((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-		((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) m)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 		m[0x36] = 1;
 		m[0x58] = 0;
 		*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
@@ -2374,7 +2374,7 @@ int hexc_BelagerungStart(void)
 	memset(m, 0, sizeof(m));
 	m[4] = 0x7f;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
-	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
 	m[0x36] = 1;
@@ -2382,7 +2382,7 @@ int hexc_BelagerungStart(void)
 		 (int) p < (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + 0x65400);
 		 p += 0x21c) {
 		if (p[-2] == 6 || p[-2] == 7) {
-			((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) p;
+			((HE_MESSAGE_HEADER*) m)->owner_entity_id.s32 = *(int*) p;
 			*(int*) (m + 0x58) = *(int*) p;
 			cm_SendCopyEntityData(m);
 		}
@@ -2399,8 +2399,8 @@ int hexc_Aufstand(void)
 
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x7d;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = 1;
 	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_ClockTimestampNow);
@@ -2419,8 +2419,8 @@ int hexc_Brand(void)
 
 	memset(m, 0, sizeof(m));
 	m[4] = 0x4e;
-	((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) m)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+	((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 	*(int*) (m + 0x58) = -1;
 	m[0x36] = 1;
 	*(int*) (m + 0x9c) = 1000;
@@ -2439,8 +2439,8 @@ int hexc_Wirbelsturm(void)
 
 	memset(m, 0, sizeof(m));
 	m[4] = 0x50;
-	((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) m)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+	((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 	*(int*) (m + 0x58) = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x9c) = 1000;
@@ -3043,9 +3043,9 @@ int hexc_Glaubenwechsel(int unused_arg1, int unused_arg2, char* argumentText)
 	batch_size = MAX(MIN(batch_size, affected_count / 3), 1);
 	memset(message_bytes, 0, sizeof(message_bytes));
 	message_bytes[4] = 0x81;
-	((HE_MESSAGE_HEADER*) message_bytes)->f_8.s32 = ((ENTITY_RECORD*) gm_CityEntity)->entity_id;
+	((HE_MESSAGE_HEADER*) message_bytes)->owner_entity_id.s32 = ((ENTITY_RECORD*) gm_CityEntity)->entity_id;
 	((CHURCH_DEBUG_MSG*) message_bytes)->faith = faith;
-	((HE_MESSAGE_HEADER*) message_bytes)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) message_bytes)->target_entity_id.s32 = -1;
 	message_bytes[0x36] = 2;
 	((CHURCH_DEBUG_MSG*) message_bytes)->count = affected_count;
 	((CHURCH_DEBUG_MSG*) message_bytes)->batch = batch_size;
@@ -3066,8 +3066,8 @@ int hexc_Aufruhr(void)
 
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x7d;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = 0;
 	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_ClockTimestampNow);
@@ -3104,8 +3104,8 @@ int hexc_GildensitzeBrach(int unused1, int unused2, char* arg)
 	atoi(arg + 1);
 	memset(m, 0, sizeof(m));
 	m[4] = 0x80;
-	((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) m)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+	((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x58) = 4;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
@@ -3268,8 +3268,8 @@ int hexc_SoeldnerPluendern(void)
 			memset(msg, 0, sizeof(msg));
 			stamp.hour = (short) (i % 4 + 0xa);
 			id = *(int*) rec;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = id;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = id;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = id;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = id;
 			msg[4] = 0x57;
 			msg[0x36] = 1;
 			*(GAME_TIMESTAMP*) (msg + 0x28) = stamp;
@@ -3299,9 +3299,9 @@ int hexc_SoeldnerMarodieren(void)
 			memset(m, 0, sizeof(m));
 			st.hour = i % 4 + 0xd;
 			m[4] = 0x58;
-			((HE_MESSAGE_HEADER*) m)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) m)->owner_entity_id.s32 =
 				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + i * 0x21c);
-			((HE_MESSAGE_HEADER*) m)->f_c.s32 =
+			((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 =
 				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + i * 0x21c);
 			m[0x36] = 1;
 			*(GAME_TIMESTAMP*) (m + 0x28) = st;
@@ -3335,9 +3335,9 @@ int hexc_FernhandelRaubritter(int unused1, int unused2, char* s)
 	if (n > 0) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x51;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
 		msg[0x58] = n;
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 		msg[0x36] = 0x12;
 		msg[0x59] = c;
 		cm_SendCopyEntityData(msg);
@@ -3371,8 +3371,8 @@ int hst_SendPlayerRoundNotice(void)
 		if (gm_IsSlotPlayerPerson(n) != 0) {
 			memset(msg, 0, sizeof(msg));
 			id = *(int*) rec;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = id;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = id;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = id;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = id;
 			msg[4] = 0x54;
 			msg[0x36] = 9;
 			*(GAME_TIMESTAMP*) (msg + 0x28) = stamp;
@@ -3411,8 +3411,8 @@ int gm_SendPlayerMorningEvents(void)
 		if (gm_IsSlotPlayerPerson(n) != 0) {
 			memset(msg, 0, sizeof(msg));
 			id = *(int*) rec;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = id;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = id;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = id;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = id;
 			msg[4] = 0x55;
 			msg[0x36] = 9;
 			*(GAME_TIMESTAMP*) (msg + 0x28) = stamp;
@@ -3619,8 +3619,8 @@ int hexc_Pest(int unused1, int unused2, char* s)
 	v = (v <= 10 ? v : 10) > 1 ? (v <= 10 ? v : 10) : 1;
 	memset(buf, 0, sizeof(buf));
 	buf[4] = 0x59;
-	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+	((HE_MESSAGE_HEADER*) buf)->target_entity_id.s32 = -1;
 	buf[0x36] = 2;
 	*(int*) (buf + 0x58) = v;
 	*(pos14_7f4c00*) (buf + 0x28) = gm_ClockTimestampNow;

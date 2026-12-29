@@ -6,20 +6,20 @@
 /* SIZE 0xf8 */
 typedef struct HE_MESSAGE_ENVELOPE {
 	unsigned char pad_0[0x4];   /* +0x000 */
-	char f_4;                   /* +0x004 */
+	char kind;                  /* +0x004 */
 	unsigned char pad_5[0x3];   /* +0x005 */
-	int f_8;                    /* +0x008 */
-	int f_c;                    /* +0x00c */
+	int owner_entity_id;        /* +0x008 */
+	int target_entity_id;       /* +0x00c */
 	int target_count;           /* +0x010 */
-	int f_14;                   /* +0x014 */
+	int request_param1;         /* +0x014 */
 	unsigned char pad_18[0x10]; /* +0x018 */
 	int game_time;              /* +0x028 */
 	int game_time_hour;         /* +0x02c */
 	int game_time_slice;        /* +0x030 */
 	short game_time_tail;       /* +0x034 */
-	char f_36;                  /* +0x036 */
+	char flags;                 /* +0x036 */
 	unsigned char pad_37[0x1];  /* +0x037 */
-	int f_38;                   /* +0x038 */
+	int actor_entity_id;        /* +0x038 */
 	unsigned char pad_3c[0xbc]; /* +0x03c */
 } HE_MESSAGE_ENVELOPE;
 #pragma pack(pop)

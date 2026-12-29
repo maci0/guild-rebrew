@@ -1111,7 +1111,7 @@ void he_StartRohstoffsuchen(char* event)
 	int* p;
 
 	found = 0;
-	obj = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
+	obj = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->target_entity_id);
 	h = gm_ff_Objekt(((BUILDING_RECORD*) obj)->object_list_head.s32, 2, found, 0xfd, 6);
 	p = (int*) (event + 0x8c);
 	for (i = 4; i != 0; i--) {
@@ -1350,7 +1350,7 @@ void he_StartGrabpflege(char* o)
 
 	x = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->first_actor_entity_id);
 	if (x != 0) {
-		r = gm_SearchTable67(((HE_ACTION_RECORD*) o)->f_10);
+		r = gm_SearchTable67(((HE_ACTION_RECORD*) o)->target_entity_id);
 		if (r != 0) {
 			q = ((char* (*)(int, int, int, int) )
 					 gm_ff_Objekt)(((BUILDING_RECORD*) r)->object_list_head.s32, 1, 0, 0xfd);
@@ -1544,7 +1544,7 @@ int he_StartUpgraden(char* p)
 	v = 0;
 	s = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_ac.s32);
 	if (s != 0 && (s->f_17c.p == 0 || *(unsigned char*) s->f_17c.p != 0x8f) &&
-		(e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_10)) != 0) {
+		(e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->target_entity_id)) != 0) {
 		if (((HE_ACTION_RECORD*) p)->f_b4.s32 != -1) {
 			v = (int)
 				gm_ff_Objekt(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 1, ((HE_ACTION_RECORD*) p)->f_b4.s32);
@@ -1585,7 +1585,7 @@ void he_RunUpgraden(char* e)
 			unsigned char add;
 			float skill;
 			double months;
-			q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_10);
+			q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->target_entity_id);
 			if (q == 0) {
 				break;
 			}
@@ -1610,7 +1610,7 @@ void he_RunUpgraden(char* e)
 			return;
 		}
 		who = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
-		q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_10);
+		q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->target_entity_id);
 		if (q == 0 || who == 0) {
 			break;
 		}
@@ -1629,7 +1629,7 @@ void he_RunUpgraden(char* e)
 						(struct house_he_RunUpgraden*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[((HE_ACTION_RECORD*) e)->house]
 						.handle,
-					((HE_ACTION_RECORD*) e)->f_10,
+					((HE_ACTION_RECORD*) e)->target_entity_id,
 					buf,
 					0,
 					0x5f2,
@@ -1664,7 +1664,7 @@ void he_StartAction0x90(char* u)
 		return;
 	}
 	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-	for (o = he_ff_Handlung(2, 0, 0x90, 3, ((HE_ACTION_RECORD*) u)->f_10); o != 0; o = he_fn_Handlung()) {
+	for (o = he_ff_Handlung(2, 0, 0x90, 3, ((HE_ACTION_RECORD*) u)->target_entity_id); o != 0; o = he_fn_Handlung()) {
 		if (o != u) {
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			return;
@@ -1981,10 +1981,10 @@ void he_UpdateNecromancerFog(char* u)
 	int saved;
 
 	q = he_ff_Handlung(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
-	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_10);
+	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->target_entity_id);
 	if (e == 0 || e->scene_object.p == 0 || q == 0 || q->action_state == -2 || q->action_state == -1) {
 		o = evt_FindById(((HE_ACTION_RECORD*) u)->f_b0);
-		if (o != 0 && o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
+		if (o != 0 && o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->target_entity_id) {
 			saved = d3_CurrentContextIndex;
 			d3_SelectUniverse(0, 1);
 			evt_ExitScript((char*) o);
@@ -1996,7 +1996,7 @@ void he_UpdateNecromancerFog(char* u)
 	if (((HE_ACTION_RECORD*) u)->f_b0 != -1) {
 		o = evt_FindById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0) {
-			if (o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
+			if (o->f_0 == 0x66675073 && o->f_4 == ((HE_ACTION_RECORD*) u)->target_entity_id) {
 				return;
 			}
 			((HE_ACTION_RECORD*) u)->f_b0 = -1;
@@ -2015,7 +2015,7 @@ void he_UpdateNecromancerFog(char* u)
 		return;
 	}
 	o->f_0 = 0x66675073;
-	o->f_4 = ((HE_ACTION_RECORD*) u)->f_10;
+	o->f_4 = ((HE_ACTION_RECORD*) u)->target_entity_id;
 	saved = d3_CurrentContextIndex;
 	d3_SelectUniverse(0, 1);
 	d3r_World(e->scene_object.p, e->scene_object.p + 0x4c, pos);

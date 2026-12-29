@@ -10519,8 +10519,8 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		}
 		if (toEntity == (void*) gm_CityEntity && type != 2 && (((unsigned char*) ent)[0x5a] & 1) == 0) {
 			pkt[4] = 0x1b;
-			((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-			((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) pkt)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+			((HE_MESSAGE_HEADER*) pkt)->target_entity_id.s32 = -1;
 			pkt[0x36] = 2;
 			*(int*) (pkt + 0x58) = ent->entity_id.s32;
 			*(int*) (pkt + 0x5c) = gm_CalculateGebaeudeValue((char*) ent, *((signed char*) ent + 0x5c));
@@ -10532,8 +10532,8 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 						*(int*) ((char*) fromEntity + 4)) {
 						memset(pkt, 0, 0xf8);
 						pkt[4] = 0x31;
-						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = ent->entity_id.s32;
+						((HE_MESSAGE_HEADER*) pkt)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+						((HE_MESSAGE_HEADER*) pkt)->target_entity_id.s32 = ent->entity_id.s32;
 						*(int*) (pkt + 0x28) = *(int*) &gm_ClockTimestampNow;
 						*(int*) (pkt + 0x2c) = *(int*) ((char*) &gm_ClockTimestampNow + 4);
 						pkt[0x36] = 1;

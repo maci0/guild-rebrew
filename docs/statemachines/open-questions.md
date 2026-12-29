@@ -139,7 +139,7 @@ instruction, and edition differences.
 ### [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md)
 
 - he_RunBarde is one example of a handler that releases the marker; others do the same with d3_FreeEventGfxSlot.
-- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CheckForNewGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:330-332 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
+- The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CheckForNewGfxInfo:9 returns while event_gfx_slot is nonzero. Only he_RunBarde:87-93/143-145 and he_RunProduktion:331-333 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.
 - Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object.
 
 ### [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md)
@@ -884,7 +884,7 @@ instruction, and edition differences.
 ### [Produktion (workshop production) action](machines/actions/action-produktion.md)
 
 - he_RunProduktion was NEAR_MATCHING at the time in all three client editions (3816 bytes), so states, state writes and guards were confirmed in the GOLDTL native code: dispatch at 0x5718d3 (action_state + 2, jump table at 0x572744 with 5 entries for -2..2). The C body in he_RunProduktion agrees with the control flow that was checked.
-- The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion:184-194,259-264,344-353: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
+- The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion:185-195,260-265,345-355: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
 - he_AllocProduktion is the creation handler for kind 4 (he_Open3:6).
 - Kind 4 is not on he_CancelInvalidBuildingAction's health list, so only an owner mismatch or house type 0xf cancels it.
 - The header comment in he_RunProduktion says the original event type and its allocation remain unresolved.
@@ -1069,9 +1069,9 @@ instruction, and edition differences.
 
 ### [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md)
 
-- A cancel request (-1) has no special handling: he_RunTaschendieb:48 overwrites action_state with 0 or 1 on the next call.
-- In state 0 the thief acts only if the field at +0x128 of its character instance is 0 (he_RunTaschendieb:59). A busy thief skips the turn; this is folded into the last transition.
-- The victim search loop at he_RunTaschendieb:82-106 is one compound condition. Since he_RunTaschendieb is RELOC in GOLDTL (0x00552a60) and GOLDDETL, its order is the native one: a random slot of 0x300 is accepted, ending the loop, when it is in use (+0 != 0xffff), +8 > 0, +2 < 10, +0x165 is neither 1 nor 2, it is not the thief's own house and its wealth (gm_AccumulateTyped2) is at least the amount to steal; a slot that passes every test but is too poor is rejected and the victim cleared; any other slot is skipped. At most 0x20 slots are tried per attempt.
+- A cancel request (-1) has no special handling: he_RunTaschendieb:49 overwrites action_state with 0 or 1 on the next call.
+- In state 0 the thief acts only if the field at +0x128 of its character instance is 0 (he_RunTaschendieb:60). A busy thief skips the turn; this is folded into the last transition.
+- The victim search loop at he_RunTaschendieb:83-107 is one compound condition. Since he_RunTaschendieb is RELOC in GOLDTL (0x00552a60) and GOLDDETL, its order is the native one: a random slot of 0x300 is accepted, ending the loop, when it is in use (+0 != 0xffff), +8 > 0, +2 < 10, +0x165 is neither 1 nor 2, it is not the thief's own house and its wealth (gm_AccumulateTyped2) is at least the amount to steal; a slot that passes every test but is too poor is rejected and the victim cleared; any other slot is skipped. At most 0x20 slots are tried per attempt.
 
 ### [Tavern visit simulation (HE_SIM_WIRTSHAUS)](machines/actions/action-sim-wirtshaus.md)
 
@@ -2087,7 +2087,7 @@ instruction, and edition differences.
 
 ### [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md)
 
-- The same bit is set by ai_CalcMeisterBank:150, ai_MeisterCollectTrans:151,185,247, ai_RequestAusbauUpgrade:44 and ai_MeisterLagerBauen:96, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:122,155,218, ai_RequestAusbauUpgrade:8 and ai_MeisterLagerBauen:17. ai_ManageMeisterWorkers:99 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
+- The same bit is set by ai_CalcMeisterBank:150, ai_MeisterCollectTrans:151,185,247, ai_RequestAusbauUpgrade:45 and ai_MeisterLagerBauen:96, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:122,155,218, ai_RequestAusbauUpgrade:8 and ai_MeisterLagerBauen:17. ai_ManageMeisterWorkers:100 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
 - main_RundenEnde clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round.
 
 ### [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md)
@@ -4824,7 +4824,7 @@ instruction, and edition differences.
 
 ### [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md)
 
-- Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, sv_MeisterAktiv (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, ob_Lager, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_CalcMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunArbeiterEinstellen, he_RunSpielerEntfuehrt, he_RunSpielerTrainieren, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion:63,129,393, he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetierFangen, he_RunLagerslotsBauen, he_RunGrabpflege:79, he_RunLagerErweitern, he_RunGebUpgraden, he_RunKraeuterSammeln, he_RunGebRenovieren, he_RunRohstoffsuchen:151,177, he_RunAction0x93 state 1. As assistant test on the character itself: sv_HandleScripts (faulenzen), sv_HandleCursorAnis (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion:219 (work rate 0.01), he_RunGrabpflege:45 (grave care at a quarter), he_RunRohstoffsuchen:46 (not counted as a contributor), ai_ClearWorkerAiFlag.
+- Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, sv_MeisterAktiv (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, ob_Lager, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_CalcMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunArbeiterEinstellen, he_RunSpielerEntfuehrt, he_RunSpielerTrainieren, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion:64,130,395, he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetierFangen, he_RunLagerslotsBauen, he_RunGrabpflege:79, he_RunLagerErweitern, he_RunGebUpgraden, he_RunKraeuterSammeln, he_RunGebRenovieren, he_RunRohstoffsuchen:151,177, he_RunAction0x93 state 1. As assistant test on the character itself: sv_HandleScripts (faulenzen), sv_HandleCursorAnis (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion:220 (work rate 0.01), he_RunGrabpflege:45 (grave care at a quarter), he_RunRohstoffsuchen:46 (not counted as a contributor), ai_ClearWorkerAiFlag.
 - The C of he_RunSpielerEntfuehrt, he_RunRohstoffsuchen, he_RunProduktion, he_RunGebSpionage, sv_HandleObjects, sv_HandleCursorAnis, main_CheckBetriebe, he_RunAction0x93 and he_RunKraeuterSammeln is not proven equal to the program. Each of their bit 0 tests was checked in GOLDTL native code (test byte ptr [reg + 0x1b4], 1 with the branch sense of the C), so the reader list holds.
 - The two meanings share one bit because gm_FindBuildingOwner only returns kind 1, 2, 6 or 7 characters while the assistant tests look at role 0x1b or 0x1c characters. Whether one character can be both was not checked.
 - ls_SaveEntities writes the 16 bytes at +0x1b4; its native code was not read.
@@ -5203,7 +5203,7 @@ instruction, and edition differences.
 
 ### [Round counters advance](machines/game-rules/round-counters-advance.md)
 
-- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 sim_BillTax (0x004fc6ea), law 0x0a sim_BillGildenSteuer (0x004fc7ea), law 0x0d sim_BillErbschaftSteuer (0x004fc92d), law 0x0c sim_BillZoll (0x004fca51), law 0x0b sim_BillKirchenzehnt (0x004fcb3d). sim_ViewTaxes (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (he_RunLoesegeld:100), robbery (he_RunAngriff:157), burglary (he_RunEinbruch:380), pickpocketing (he_RunTaschendieb:239) and combat loot (cmb_Finished:222,426,552).
+- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 sim_BillTax (0x004fc6ea), law 0x0a sim_BillGildenSteuer (0x004fc7ea), law 0x0d sim_BillErbschaftSteuer (0x004fc92d), law 0x0c sim_BillZoll (0x004fca51), law 0x0b sim_BillKirchenzehnt (0x004fcb3d). sim_ViewTaxes (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (he_RunLoesegeld:100), robbery (he_RunAngriff:157), burglary (he_RunEinbruch:380), pickpocketing (he_RunTaschendieb:241) and combat loot (cmb_Finished:222,426,552).
 - The building scan at sim_BillTaxes:67-83 fills two local arrays that are never read.
 
 ### [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md)
@@ -5618,7 +5618,7 @@ instruction, and edition differences.
 - The candidate list holds at most 16 owners. The building scan stops once 16 candidates are collected, so total can undercount in large towns.
 - The appointment is a status 1 system command for the council slot of the role. The function does not wait for it.
 - The slot of the role is found by scanning slots 36 down to 0.
-- Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:481, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection.
+- Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:482, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection.
 
 ### [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md)
 

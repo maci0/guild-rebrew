@@ -954,7 +954,7 @@ Machine: [Foreign town goods availability](machines/game-rules/market-foreign-sl
 
 Theft debits victims; return pays the action's owner a fresh independent roll per remaining thief.
 
-Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb:126`, `he_RunTaschendieb:201`, `he_RunTaschendieb:233` · Basis: byte-verified C source
+Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb:127`, `he_RunTaschendieb:203`, `he_RunTaschendieb:235` · Basis: byte-verified C source
 
 ### Visitor camera needs pos & rot
 

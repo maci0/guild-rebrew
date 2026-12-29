@@ -2443,10 +2443,10 @@ int rndm_ExGeselleKommt(int* request)
 		memset(message, 0, sizeof(message));
 		v = *(int*) (chosen + 1);
 		message[4] = 0x4a;
-		((HE_MESSAGE_HEADER*) message)->f_c.s32 = v;
+		((HE_MESSAGE_HEADER*) message)->target_entity_id.s32 = v;
 		message[0x36] = 1;
 		*(int*) (message + 0x5c) = v;
-		((HE_MESSAGE_HEADER*) message)->f_8.s32 =
+		((HE_MESSAGE_HEADER*) message)->owner_entity_id.s32 =
 			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + gm_LocalPlayerSlot * 540 + 4);
 		*(pos14_7f4c00*) (message + 0x28) = (*&gm_ClockTimestampNow);
 		*(short*) (message + 0x64) = *(unsigned short*) (request + 1) + 0x12e7;
@@ -3302,8 +3302,8 @@ int rndv_AllocRandomEvents(int maxExtra, int entityId)
 	gm_LocalPrngState = timeGetTime();
 	memset(packet, 0, sizeof(packet));
 	packet[4] = 0x42;
-	((HE_MESSAGE_HEADER*) packet)->f_8.s32 = entityId;
-	((HE_MESSAGE_HEADER*) packet)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) packet)->owner_entity_id.s32 = entityId;
+	((HE_MESSAGE_HEADER*) packet)->target_entity_id.s32 = -1;
 	*(pos14_7f4c00*) (packet + 0x28) = (*&gm_ClockTimestampNow);
 	packet[0x36] = 1;
 	for (i = 0; i < count; i++) {

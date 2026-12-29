@@ -3679,15 +3679,15 @@ void gv_UpdateGraveyardPlots(char* entity)
 				char block[0xf8];
 
 				memset(block, 0, sizeof(block));
-				((HE_MESSAGE_HEADER*) block)->f_8.s32 = slot->entity_id.s32;
-				((HE_MESSAGE_HEADER*) block)->f_c.s32 = *(int*) (entity + 1);
+				((HE_MESSAGE_HEADER*) block)->owner_entity_id.s32 = slot->entity_id.s32;
+				((HE_MESSAGE_HEADER*) block)->target_entity_id.s32 = *(int*) (entity + 1);
 				((HE_MESSAGE_HEADER*) block)->game_time = *(int*) &gm_ClockTimestampNow;
 				((HE_MESSAGE_HEADER*) block)->game_time_hour.s32 = *(int*) ((char*) &gm_ClockTimestampNow + 4);
 				((HE_MESSAGE_HEADER*) block)->game_time_slice = *(int*) ((char*) &gm_ClockTimestampNow + 8);
-				((HE_MESSAGE_HEADER*) block)->f_4.u8 = 0x92;
+				((HE_MESSAGE_HEADER*) block)->kind.u8 = 0x92;
 				((HE_MESSAGE_HEADER*) block)->game_time_tail.u16 =
 					*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0xc);
-				((HE_MESSAGE_HEADER*) block)->f_36.u8 = 9;
+				((HE_MESSAGE_HEADER*) block)->flags.u8 = 9;
 				*(int*) ((char*) block + 0x58) = *(int*) (entity + 1);
 				*(int*) ((char*) block + 0x5c) = entry[0];
 				*((char*) block + 0x60) = (char) gm_GetEntitySlotIndex((int) *(int*) (entity + 0x65), entry);

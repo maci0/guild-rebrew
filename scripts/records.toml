@@ -651,6 +651,10 @@ skip_files = [
 [records.he_action.field_records]
 
 [records.he_action.field_names]
+"0x10" = "target_entity_id"
+"0x14" = "request_param0"
+"0x18" = "request_param1"
+"0x44" = "start_year"
 "0x52" = "due_year"
 "0x56" = "due_hour"
 "0x58" = "due_minute"
@@ -2063,10 +2067,17 @@ seed_locals = [
 ]
 
 [records.he_message_header.field_names]
+"0x4" = "kind"
+"0x8" = "owner_entity_id"
+"0xc" = "target_entity_id"
+"0x10" = "request_param0"
+"0x14" = "request_param1"
 "0x28" = "game_time"
 "0x2c" = "game_time_hour"
 "0x30" = "game_time_slice"
 "0x34" = "game_time_tail"
+"0x36" = "flags"
+"0x38" = "actor_entity_id"
 
 [records.bard_event]
 existing_header = true
@@ -2362,11 +2373,17 @@ access_views = true
 field_limit = 0x58
 
 [records.he_message_envelope.field_names]
+"0x4" = "kind"
+"0x8" = "owner_entity_id"
+"0xc" = "target_entity_id"
 "0x10" = "target_count"
+"0x14" = "request_param1"
 "0x28" = "game_time"
 "0x2c" = "game_time_hour"
 "0x30" = "game_time_slice"
 "0x34" = "game_time_tail"
+"0x36" = "flags"
+"0x38" = "actor_entity_id"
 
 [records.sbs_set_record]
 struct_name = "SBS_SET_RECORD"

@@ -15,8 +15,6 @@
 #include "Develop/client_types.h"
 /* clang-format on */
 
-typedef struct Node Node;
-
 /* SIZE 0x18 */
 typedef struct {
 	unsigned char c0;
@@ -46,24 +44,13 @@ struct house {
 	unsigned char type;
 	char pad3;
 	int owner;
-	char pad8[0x15c];
+	char pad8[0x78];
+	unsigned char mood[5];
+	char pad85[0xdf];
 	unsigned char trade;
 	char pad165[7];
 	char* site;
 	char pad170[0xac];
-};
-
-typedef struct house_he_SwapZigeunerMoods house_he_SwapZigeunerMoods;
-
-/* SIZE 0x21c */
-struct house_he_SwapZigeunerMoods {
-	unsigned short id;
-	unsigned char type;
-	char pad3;
-	int owner;
-	char pad8[0x78];
-	unsigned char mood[5];
-	char pad85[0x197];
 };
 
 typedef struct house_he_SendZigeunerMsg9e house_he_SendZigeunerMsg9e;
@@ -137,7 +124,7 @@ struct level {
 };
 
 int he_Register(int, void*, void*);
-void he_UpdateEvent09e(Node* o);
+void he_UpdateEvent09e(Node_he_UpdateEvent09e* o);
 void he_UpdateEvent0a3(char* a);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void he_FreeHandlungsEinheit(char*);
@@ -173,7 +160,7 @@ int ch_StartMovement(int, int, int, char*, int, char*);
 int gm_StartFilteredEntitySearch(int, int, int);
 int gm_GetBuildingTechEffect(int, int, int);
 float gm_RandomFloat01(void);
-void he_DispatchZigeunerEvent(int actor, int target, int kind);
+void he_DispatchZigeunerEvent(void* actor, void* target, int kind);
 void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b);
 void he_ApplyZigeunerBetrothal(struct house* a, struct house* b);
 void he_SendZigeunerMsg9e(struct house_he_SendZigeunerMsg9e* a, struct house_he_SendZigeunerMsg9e* b);
@@ -247,7 +234,7 @@ void he_RunAction0x9d(char* u)
 		}
 		((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 		*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-		h2 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
+		h2 = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (h2 == 0 || (&((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])
 							   ->entity_index == 0xffff) {
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
@@ -265,7 +252,7 @@ void he_RunAction0x9d(char* u)
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(1, u);
 			break;
 		case 1:
-			he_ChargeOrCurseZigeuner(h, ((HE_ACTION_RECORD*) u)->f_ac.s32);
+			he_ChargeOrCurseZigeuner((char*) h, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			break;
 		}
@@ -277,25 +264,25 @@ void he_RunAction0x9d(char* u)
 
 /* ADDRESS: GOLDDETL 0x00561d00 */
 /* ADDRESS: GOLDDE 0x005736d0 */
-void he_DispatchZigeunerEvent(int actor, int target, int kind)
+void he_DispatchZigeunerEvent(void* actor, void* target, int kind)
 {
 	if (kind == 0) {
-		he_ShowZigeunerMessage(actor, target);
+		he_ShowZigeunerMessage((char*) actor, (char*) target);
 	}
 	else if (kind == 1) {
-		he_ApplyZigeunerFavorPenalty(actor, target);
+		he_ApplyZigeunerFavorPenalty((ENTITY_RECORD*) actor, (ENTITY_RECORD*) target);
 	}
 	else if (kind == 2) {
-		he_ApplyZigeunerBetrothal(actor, target);
+		he_ApplyZigeunerBetrothal((struct house*) actor, (struct house*) target);
 	}
 	else if (kind == 3) {
-		he_SwapZigeunerMoods(actor, target);
+		he_SwapZigeunerMoods((struct house*) actor, (struct house*) target);
 	}
 	else if (kind == 4) {
-		he_SendZigeunerMsg9e(actor, target);
+		he_SendZigeunerMsg9e((struct house_he_SendZigeunerMsg9e*) actor, (struct house_he_SendZigeunerMsg9e*) target);
 	}
 	else {
-		he_SendZigeunerMsg9f(actor, target);
+		he_SendZigeunerMsg9f((char*) actor, (char*) target);
 	}
 }
 
@@ -402,7 +389,7 @@ void he_ApplyZigeunerBetrothal(struct house* a, struct house* b)
 	m.when = gm_ClockTimestampNow;
 	m.code = 1;
 	m.who = h->owner;
-	cm_SendCopyEntityData(&m);
+	cm_SendCopyEntityData((struct msg*) &m);
 	if (b == a) {
 		id = 0x41dd;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_02");
@@ -418,7 +405,7 @@ void he_ApplyZigeunerBetrothal(struct house* a, struct house* b)
 
 /* ADDRESS: GOLDDETL 0x00562110 */
 /* ADDRESS: GOLDDE 0x00573ae0 */
-void he_SwapZigeunerMoods(struct house_he_SwapZigeunerMoods* a, struct house_he_SwapZigeunerMoods* b)
+void he_SwapZigeunerMoods(struct house* a, struct house* b)
 {
 	char name[0x64];
 	char text1[0x400];
@@ -480,7 +467,7 @@ void he_SendZigeunerMsg9e(struct house_he_SendZigeunerMsg9e* a, struct house_he_
 	m.code = 1;
 	m.who = a == b ? -1 : a->owner;
 	m.other = b->owner;
-	cm_SendCopyEntityData(&m);
+	cm_SendCopyEntityData((struct msg*) &m);
 	if (b == a) {
 		id = 0x41dd;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_02");
@@ -510,7 +497,7 @@ void he_SendZigeunerMsg9f(char* a, char* b)
 	m.fc = -1;
 	m.pos = gm_ClockTimestampNow;
 	m.b36 = 1;
-	cm_SendCopyEntityData(&m);
+	cm_SendCopyEntityData((struct msg*) &m);
 	if (b == a) {
 		id = 0x41dd;
 		memcpy(tag, "_NACHRICHTEN_ZIGEUNER_02", 25);
@@ -605,11 +592,11 @@ void he_UpdateEvent09e(Node_he_UpdateEvent09e* o)
 		}
 	}
 	if (o->f70 < 2) {
-		gm_AddTime(o->f52, 0x18, 0, 0);
+		gm_AddTime((pos14_7f4c00*) o->f52, 0x18, 0, 0);
 		return;
 	}
 cleanup:
-	he_FreeHandlungsEinheit(o);
+	he_FreeHandlungsEinheit((char*) o);
 }
 
 /* ADDRESS: GOLD 0x00574320 */
@@ -689,7 +676,7 @@ void he_AwardEvent0a0Bonus(char* action)
 	ENTITY_SLOT* ent;
 	char* p;
 
-	gm_FindById(&handle, 0, 0, ((HE_ACTION_RECORD*) action)->f_10);
+	gm_FindById((void**) &handle, 0, 0, ((HE_ACTION_RECORD*) action)->target_entity_id);
 	if (handle == 0) {
 		return;
 	}
@@ -776,11 +763,11 @@ void he_UpdateEvent0a0(char* p)
 	}
 	if (((HE_ACTION_RECORD*) p)->action_state == 0) {
 		wnd = 0;
-		s = gm_SearchTable67(((HE_ACTION_RECORD*) p)->f_10);
+		s = gm_SearchTable67(((HE_ACTION_RECORD*) p)->target_entity_id);
 		if (s != 0) {
 			wnd = gm_ff_Objekt(s->object_list_head.s32, 1, 0, 0x27f);
 		}
-		gm_AddTime(p + 0x52, 2, 0, 0);
+		gm_AddTime((pos14_7f4c00*) (p + 0x52), 2, 0, 0);
 		if (wnd != 0) {
 			w = s->slot_index.u16;
 			tbl = ((ENTITY_SLOT*) &((ENTITY_RECORD*) spiel_ActorSlots.gm_EntitySlotTable)[w]);
@@ -832,7 +819,8 @@ void he_InitEvent0a1(char* u)
 	kinds[3] = 0xa;
 	for (i = 0; i < 4; i++) {
 		h = gm_LookupEntityRecordById(*(int*) (u + 0x8c + i * 4));
-		if (h != 0 && h->home_building.p != 0 && *(int*) (h->home_building.p + 1) == ((HE_ACTION_RECORD*) u)->f_10) {
+		if (h != 0 && h->home_building.p != 0 &&
+			*(int*) (h->home_building.p + 1) == ((HE_ACTION_RECORD*) u)->target_entity_id) {
 			*(pos14_7f4c00*) (u + 0x44) = gm_ClockTimestampNow;
 			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 			gm_GenerateShuffledIndices(4, pick);
@@ -879,7 +867,7 @@ void he_AwardEvent0a1Yield(char* entity)
 	if (ownerRec == 0) {
 		return;
 	}
-	gm_FindById(&resolvedTarget, 0, 0, ((HE_ACTION_RECORD*) entity)->f_10);
+	gm_FindById(&resolvedTarget, 0, 0, ((HE_ACTION_RECORD*) entity)->target_entity_id);
 	if (resolvedTarget == 0) {
 		return;
 	}
@@ -974,7 +962,7 @@ void he_UpdateEvent0a1(char* entity)
 		do {
 			v = *ids;
 			if (v != -1) {
-				o = gm_LookupEntityRecordById(v);
+				o = (char*) gm_LookupEntityRecordById(v);
 				if (o != 0) {
 					objs[n] = (int) o;
 					n++;
@@ -999,7 +987,7 @@ void he_UpdateEvent0a1(char* entity)
 				((HE_ACTION_RECORD*) entity)->f_bc = ((HE_ACTION_RECORD*) entity)->f_bc + 1;
 			}
 			else {
-				gm_FindById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->f_10);
+				gm_FindById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->target_entity_id);
 				flag = 0;
 				if (found != 0) {
 					q = (char*) gm_SetupEntityQuery((unsigned char*) found);
@@ -1022,7 +1010,7 @@ void he_UpdateEvent0a1(char* entity)
 			}
 			((HE_ACTION_RECORD*) entity)->action_state = 1;
 			*(pos14_7f4c00*) (entity + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime(entity + 0x52, 0, 10, 0);
+			gm_AddTime((pos14_7f4c00*) (entity + 0x52), 0, 10, 0);
 			return;
 		}
 		gm_FindById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->f_d0.s32);
@@ -1049,7 +1037,7 @@ void he_UpdateEvent0a1(char* entity)
 				if (gm_IsEntityAtBuilding((char*) objs[i], (char*) found) == 0) {
 					((HE_ACTION_RECORD*) entity)->action_state = 1;
 					*(pos14_7f4c00*) (entity + 0x52) = gm_ClockTimestampNow;
-					gm_AddTime(entity + 0x52, 0, 5, 0);
+					gm_AddTime((pos14_7f4c00*) (entity + 0x52), 0, 5, 0);
 					return;
 				}
 			}
@@ -1063,7 +1051,7 @@ void he_UpdateEvent0a1(char* entity)
 				return;
 			}
 			*(pos14_7f4c00*) (entity + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime(entity + 0x52, 2, 0, 0);
+			gm_AddTime((pos14_7f4c00*) (entity + 0x52), 2, 0, 0);
 			((HE_ACTION_RECORD*) entity)->action_state = 2;
 			for (i = 0; i < n; i++) {
 				o = (char*) objs[i];
@@ -1127,11 +1115,11 @@ void he_AccumulateEvent0a1Yield(char* u, int count)
 	float g;
 	int i;
 
-	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
+	h = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 	if (h == 0) {
 		return;
 	}
-	gm_FindById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
+	gm_FindById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->target_entity_id);
 	if (found == 0) {
 		return;
 	}
@@ -1180,12 +1168,12 @@ void he_UpdateEvent0a3(char* a)
 		return;
 	}
 	((HE_ACTION_RECORD*) a)->action_state = ((HE_ACTION_RECORD*) a)->action_state + 1;
-	gm_AddTime(a + 0x52, ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 3, 0, 0);
+	gm_AddTime((pos14_7f4c00*) (a + 0x52), ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 3, 0, 0);
 	if (e->f_194.s32 >= 1) {
 		v = ((gm_RandomMod(2) + 1) < e->f_194.s32) ? (gm_RandomMod(2) + 1) : e->f_194.s32;
 		gm_ModifyHealth(e->entity_id.s32, -v);
 		if (e->entity_state.c == 6 || e->entity_state.c == 7) {
-			io_sprintf((int) buf, 0x1008, v);
+			io_sprintf(buf, 0x1008, v);
 			he_PostEntityMessage(e->entity_id.s32, -1, buf, 0, 0x5fb, 0);
 		}
 		if (((HE_ACTION_RECORD*) a)->action_state > 3) {
@@ -1208,7 +1196,7 @@ void he_InitEvent0a4(char* o)
 /* ADDRESS: GOLDDE 0x005753a0 */
 void he_UpdateEvent0a4(char* o)
 {
-	char* x;
+	ENTITY_SLOT* x;
 	float r;
 
 	x = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->owner);
@@ -1236,7 +1224,7 @@ void he_RewardRandomItemOrGold0a4(ENTITY_SLOT* h)
 
 	memset(&o, 0, sizeof(o));
 	o.good = gm_PickRandomOfferId(3, 6);
-	amt_GetPlayerInventoryInfo((char*) h, 1, &o, &lv);
+	amt_GetPlayerInventoryInfo((char*) h, 1, (HE_YIELD_SLOT*) &o, (HE_YIELD_COUNTS*) &lv);
 	if (o.seller != 0) {
 		if (*(int*) (o.seller + 0xe) >= 3) {
 			cm_RequestTransferCurrencyNoKill(

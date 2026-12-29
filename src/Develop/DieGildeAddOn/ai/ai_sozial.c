@@ -301,8 +301,8 @@ int ai_RunVerfluchen(char* actor, char* action)
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), ((char) gm_ActiveTownIndex), -*(int*) (action + 0x10));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x9d;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -404,8 +404,8 @@ int ai_RunTheater(char* actor, char* x)
 	gm_ModifyHealth(*(int*) (actor + 4), -*(int*) (x + 0x10));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0xa0;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (x + 4);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (x + 4);
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));

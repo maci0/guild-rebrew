@@ -187,8 +187,8 @@ int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req)
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x88;
 	msg[0x36] = 2;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -197,7 +197,7 @@ int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req)
 	((HE_MESSAGE_88*) msg)->f_60 = *(int*) (req + 4);
 	((HE_MESSAGE_88*) msg)->f_64 = *(int*) (req + 0x10);
 	((HE_MESSAGE_88*) msg)->f_58 = *(int*) (req + 8);
-	((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (req + 4);
+	((HE_MESSAGE_HEADER*) msg)->actor_entity_id = *(int*) (req + 4);
 	cm_SendCopyEntityData(msg);
 	return 0x3d;
 }
@@ -253,8 +253,8 @@ int ai_SendNecromancerFog(char* actor, char* home, int req, char* plan)
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x90;
 	msg[0x36] = 2;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -344,8 +344,8 @@ int ai_SendHauchDesVerfalls(char* actor, char* home, int req, char* out)
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x89;
 	msg[0x36] = 1;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -354,7 +354,7 @@ int ai_SendHauchDesVerfalls(char* actor, char* home, int req, char* out)
 	((HE_MESSAGE_89*) msg)->f_60 = *(int*) (out + 4);
 	((HE_MESSAGE_89*) msg)->f_64 = *(int*) (out + 0x10);
 	((HE_MESSAGE_89*) msg)->f_58 = *(int*) (out + 8);
-	((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (out + 4);
+	((HE_MESSAGE_HEADER*) msg)->actor_entity_id = *(int*) (out + 4);
 	cm_SendCopyEntityData(msg);
 	return 0x3d;
 }
@@ -394,14 +394,14 @@ int ai_RunDeathPact(char* actor, char* home, int req, char* out)
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x8a;
 	msg[0x36] = 1;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	*(int*) (msg + 0x58) = *(int*) (out + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (out + 4);
+	((HE_MESSAGE_HEADER*) msg)->actor_entity_id = *(int*) (out + 4);
 	cm_SendCopyEntityData(msg);
 	return 0x3d;
 }

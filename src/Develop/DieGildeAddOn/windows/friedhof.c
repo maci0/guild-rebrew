@@ -2205,10 +2205,10 @@ void d2_OpenFriedhofFogDialog(int building)
 					}
 					((char*) req)[4] = 0x90;
 					((char*) req)[0x36] = 2;
-					((HE_MESSAGE_HEADER*) req)->f_8.s32 =
+					((HE_MESSAGE_HEADER*) req)->owner_entity_id.s32 =
 						*(int*) (gm_LocalPlayerSlot * 0x21c +
 								 (unsigned long) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)));
-					((HE_MESSAGE_HEADER*) req)->f_c.s32 = *(int*) (building + 1);
+					((HE_MESSAGE_HEADER*) req)->target_entity_id.s32 = *(int*) (building + 1);
 					*(pos14_7f4c00*) ((char*) req + 0x28) = gm_ClockTimestampNow;
 					*(int*) ((char*) req + 0x5c) = d2_GetControlValue(firstControl);
 					*(int*) ((char*) req + 0x60) = d2_GetControlValue(secondControl);
@@ -2545,11 +2545,11 @@ void d2_RunSeanceTreasureDialog(char* e, char* res)
 		);
 		memset(ev, 0, sizeof(ev));
 		ev[4] = 0x8e;
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 =
+		((HE_MESSAGE_HEADER*) ev)->owner_entity_id.s32 =
 			((struct house_d2_RunSeanceTreasureDialog*) ((char*) (&spiel_ActorSlots
 																	   .gm_EntitySlotTable)))[gm_LocalPlayerSlot]
 				.handle;
-		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = *(int*) (e + 1);
+		((HE_MESSAGE_HEADER*) ev)->target_entity_id.s32 = *(int*) (e + 1);
 		((HE_MESSAGE_HEADER*) ev)->game_time = (*(int*) &gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 		((HE_MESSAGE_HEADER*) ev)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -3002,18 +3002,18 @@ void d2_ShowHauntingDialog(char* subject)
 					req[4] = 0x88;
 					req[0x36] = 2;
 					((HE_MESSAGE_88*) req)->f_64 = n;
-					((HE_MESSAGE_HEADER*) req)->f_8.s32 =
+					((HE_MESSAGE_HEADER*) req)->owner_entity_id.s32 =
 						*&((ENTITY_RECORD*) ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) -
 											 4))[*(unsigned short*) (subject + 0x27)]
 							  .entity_id;
-					((HE_MESSAGE_HEADER*) req)->f_c.s32 = *(int*) (subject + 1);
+					((HE_MESSAGE_HEADER*) req)->target_entity_id.s32 = *(int*) (subject + 1);
 					((HE_MESSAGE_HEADER*) req)->game_time = (*(int*) &gm_ClockTimestampNow);
 					((HE_MESSAGE_HEADER*) req)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 					((HE_MESSAGE_HEADER*) req)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 					((HE_MESSAGE_HEADER*) req)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 					((HE_MESSAGE_88*) req)->f_5c = ((ENTITY_SLOT*) v)->entity_id.s32;
 					((HE_MESSAGE_88*) req)->f_60 = hh->entity_id.s32;
-					((HE_MESSAGE_HEADER*) req)->f_38 = hh->entity_id.s32;
+					((HE_MESSAGE_HEADER*) req)->actor_entity_id = hh->entity_id.s32;
 					if (((ENTITY_SLOT*) v)->current_building.s32 != 0) {
 						((HE_MESSAGE_88*) req)->f_58 = *(int*) (((ENTITY_SLOT*) v)->current_building.s32 + 1);
 					}

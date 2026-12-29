@@ -776,11 +776,11 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 						char msg[0xf8];
 
 						memset(msg, 0, sizeof(msg));
-						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((KABINETT_ENTITY_SLOT*) ((
-																							char*
+						((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = ((KABINETT_ENTITY_SLOT*) ((
+																										char*
 						) spiel_ActorSlots.gm_EntitySlotTable))[*(unsigned short*) (gebaeude + 0x27)]
-																  .f4;
-						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = id = *(int*) (gebaeude + 1);
+																			  .f4;
+						((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = id = *(int*) (gebaeude + 1);
 						((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 						((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 =
 							(*(int*) ((char*) &gm_ClockTimestampNow + 0x4));

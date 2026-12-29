@@ -13484,16 +13484,16 @@ void d2_DispatchDebugHotkey(void)
 			return;
 		}
 		act_buf[4] = 0x47;
-		((HE_MESSAGE_HEADER*) act_buf)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) act_buf)->target_entity_id.s32 = -1;
 		act_buf[0x36] = 2;
-		((HE_MESSAGE_HEADER*) act_buf)->f_8.s32 =
+		((HE_MESSAGE_HEADER*) act_buf)->owner_entity_id.s32 =
 			((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 		*(pos14_7f4c00*) (act_buf + 0x28) = gm_ClockTimestampNow;
 		*(int*) (act_buf + 0x58) = ((HOTKEY_SLOT*) ((
 														char*
 		) spiel_ActorSlots.gm_EntitySlotTable))[*(unsigned short*) (hud_State.d2_SelectedBuilding + 0x27)]
 									   .entity_id;
-		*(int*) (act_buf + 0x5c) = ((HE_MESSAGE_HEADER*) act_buf)->f_8.s32;
+		*(int*) (act_buf + 0x5c) = ((HE_MESSAGE_HEADER*) act_buf)->owner_entity_id.s32;
 		*(unsigned short*) (act_buf + 0x62) = 0x1d76;
 		*(unsigned short*) (act_buf + 0x60) = 0x1d6d;
 		cm_SendCopyEntityData(act_buf);
@@ -13563,9 +13563,9 @@ void d2_DispatchDebugHotkey(void)
 		}
 		memset(seat_buf, 0, sizeof(seat_buf));
 		seat_buf[4] = 0x72;
-		((HE_MESSAGE_HEADER*) seat_buf)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) seat_buf)->target_entity_id.s32 = -1;
 		seat_buf[0x36] = 2;
-		((HE_MESSAGE_HEADER*) seat_buf)->f_8.s32 =
+		((HE_MESSAGE_HEADER*) seat_buf)->owner_entity_id.s32 =
 			((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 		*(pos14_7f4c00*) (seat_buf + 0x28) = gm_ClockTimestampNow;
 		*(int*) (seat_buf + 0x58) = *(int*) (hud_PersonMainStore.d2_SelectedPerson + 4);

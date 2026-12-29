@@ -1541,9 +1541,9 @@ void gm_UpdateDisasterState(void)
 	}
 	if (st.rest[6] == 1) {
 		ev[4] = 'Y';
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) ev)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->game_time = *(int*) &gm_ClockTimestampNow;
-		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) ev)->target_entity_id.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
 		((HE_MESSAGE_HEADER*) ev)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
@@ -1570,8 +1570,8 @@ void gm_UpdateDisasterState(void)
 	}
 	else if (st.rest[6] == 2) {
 		ev[4] = 'N';
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) ev)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) ev)->target_entity_id.s32 = -1;
 		*(int*) (ev + 0x58) = -1;
 		((HE_MESSAGE_HEADER*) ev)->game_time = *(int*) &gm_ClockTimestampNow;
 		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
@@ -1596,9 +1596,9 @@ void gm_UpdateDisasterState(void)
 	else if (st.rest[6] == 3) {
 	state3:
 		ev[4] = 'P';
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) ev)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->game_time = *(int*) &gm_ClockTimestampNow;
-		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) ev)->target_entity_id.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
 		((HE_MESSAGE_HEADER*) ev)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
@@ -3947,8 +3947,8 @@ float gm_AgeAndUpdateEntity(char* entity)
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
@@ -4074,8 +4074,8 @@ float gm_AgeAndUpdateEntity(char* entity)
 			gm_QueuedCommandCount += 1;
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
@@ -4149,8 +4149,8 @@ float gm_AgeAndUpdateEntity(char* entity)
 		gm_QueuedCommandCount += 1;
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x72;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 
 		msg[0x36] = 2;
 		*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
@@ -4342,8 +4342,8 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = e->h;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*) &(*(int*) (&gm_ClockTimestampNow)));
 			*(int*) (msg + 0x58) = e->h;
@@ -4368,8 +4368,8 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = e->h;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*) &(*(int*) (&gm_ClockTimestampNow)));
 			*(int*) (msg + 0x58) = e->h;
@@ -4677,8 +4677,8 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = e->h;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
 			*(int*) (msg + 0x58) = e->h;
@@ -4703,8 +4703,8 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = e->h;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
 			*(int*) (msg + 0x58) = e->h;

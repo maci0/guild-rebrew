@@ -454,7 +454,7 @@ void he_RunAbbau(char* self)
 		((HE_ACTION_RECORD*) self)->action_state += 1;
 		return;
 	case 1:
-		if (((HE_ACTION_RECORD*) self)->f_14 == 0 && ((HE_ACTION_RECORD*) self)->f_18 == 0) {
+		if (((HE_ACTION_RECORD*) self)->request_param0 == 0 && ((HE_ACTION_RECORD*) self)->request_param1 == 0) {
 			((HE_ACTION_RECORD*) self)->action_state = 2;
 			return;
 		}
@@ -490,7 +490,7 @@ void he_RunAbbau(char* self)
 			entry = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((HE_ACTION_RECORD*) self)->f_ac.u16]);
 			prev = ((HE_ACTION_RECORD*) self)->f_b0;
 			n = ((int (*)(char*, char*, int)) gm_CalcElapsedWorkMinutes)(self + 0x60, self + 0x52, 0) *
-				(((HE_ACTION_RECORD*) self)->f_18 + ((HE_ACTION_RECORD*) self)->f_14 * 2);
+				(((HE_ACTION_RECORD*) self)->request_param1 + ((HE_ACTION_RECORD*) self)->request_param0 * 2);
 			((HE_ACTION_RECORD*) self)->f_b0 = (prev - n * total);
 			while (((HE_ACTION_RECORD*) self)->f_b0 <= 0) {
 				gm_FindById(0, (void**) &o1, 0, ((HE_ACTION_RECORD*) self)->f_bc);
@@ -546,7 +546,7 @@ void he_RunAbbau(char* self)
 		} while (gm_VergleicheDatum(self + 0x52, ((char*) &gm_ClockTimestampNow)) < 0);
 		return;
 	case 2:
-		if (((HE_ACTION_RECORD*) self)->f_14 > 0 || ((HE_ACTION_RECORD*) self)->f_18 > 0) {
+		if (((HE_ACTION_RECORD*) self)->request_param0 > 0 || ((HE_ACTION_RECORD*) self)->request_param1 > 0) {
 			((HE_ACTION_RECORD*) self)->action_state = 1;
 			return;
 		}
@@ -668,7 +668,8 @@ void he_RunProduktion(char* action)
 	else {
 		switch (((HE_ACTION_RECORD*) action)->action_state) {
 		case 1:
-			if (((HE_ACTION_RECORD*) action)->f_14 <= 0 && ((HE_ACTION_RECORD*) action)->f_18 <= 0) {
+			if (((HE_ACTION_RECORD*) action)->request_param0 <= 0 &&
+				((HE_ACTION_RECORD*) action)->request_param1 <= 0) {
 				((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 				return;
 			}
@@ -976,9 +977,10 @@ void he_RunProduktion(char* action)
 					dauer = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int))
 								 gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (action + 0x60), naechste_zeit, 0);
 					produziert = 0;
-					((HE_ACTION_RECORD*) action)->f_b4.f32 -=
-						dauer * (((HE_ACTION_RECORD*) action)->f_14 * 1.3f + ((HE_ACTION_RECORD*) action)->f_18) *
-						leistung;
+					((HE_ACTION_RECORD*) action)->f_b4.f32 -= dauer *
+															  (((HE_ACTION_RECORD*) action)->request_param0 * 1.3f +
+															   ((HE_ACTION_RECORD*) action)->request_param1) *
+															  leistung;
 					if (((HE_ACTION_RECORD*) action)->f_b4.f32 <= 0.0f) {
 						do {
 							++produziert;
@@ -1072,7 +1074,7 @@ void he_RunProduktion(char* action)
 			((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 			return;
 		case 2:
-			if (((HE_ACTION_RECORD*) action)->f_14 > 0 || ((HE_ACTION_RECORD*) action)->f_18 > 0) {
+			if (((HE_ACTION_RECORD*) action)->request_param0 > 0 || ((HE_ACTION_RECORD*) action)->request_param1 > 0) {
 				((HE_ACTION_RECORD*) action)->action_state = 1;
 				return;
 			}
@@ -1156,7 +1158,7 @@ void he_RunVorkommenSuchen(char* e)
 		((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
 		return;
 	case 1:
-		if (((HE_ACTION_RECORD*) e)->f_14 == 0 && ((HE_ACTION_RECORD*) e)->f_18 == 0) {
+		if (((HE_ACTION_RECORD*) e)->request_param0 == 0 && ((HE_ACTION_RECORD*) e)->request_param1 == 0) {
 			break;
 		}
 		if (gm_VergleicheDatum((pos14_7f4c00*) (e + 0x52), &gm_ClockTimestampNow) >= 0) {
@@ -1169,7 +1171,7 @@ void he_RunVorkommenSuchen(char* e)
 		}
 		p = &((OBJECT_PROTOTYPE*) lpObjektePROT)[((HE_ACTION_RECORD*) e)->f_ac.u16];
 		amt = (((unsigned short (*)(unsigned short)) gm_RandomMod)((p->value_036 * 40)) + p->value_036 * 40) *
-			  (((HE_ACTION_RECORD*) e)->f_18 + ((HE_ACTION_RECORD*) e)->f_14);
+			  (((HE_ACTION_RECORD*) e)->request_param1 + ((HE_ACTION_RECORD*) e)->request_param0);
 		cm_SendSellObjekt(
 			((HE_ACTION_RECORD*) e)->f_b4.s32,
 			-1,
@@ -1256,7 +1258,7 @@ void he_RunResourceSuchen(char* obj)
 		((HE_ACTION_RECORD*) obj)->action_state = ((HE_ACTION_RECORD*) obj)->action_state + 1;
 		return;
 	case 1:
-		if (((HE_ACTION_RECORD*) obj)->f_14 != 0 || ((HE_ACTION_RECORD*) obj)->f_18 != 0) {
+		if (((HE_ACTION_RECORD*) obj)->request_param0 != 0 || ((HE_ACTION_RECORD*) obj)->request_param1 != 0) {
 			if (gm_VergleicheDatum(obj + 0x52, &gm_ClockTimestampNow) >= 0) {
 				return;
 			}
@@ -1313,7 +1315,7 @@ void he_RunResourceSuchen(char* obj)
 				total =
 					(((unsigned short (*)(unsigned short)) gm_RandomMod)(((OBJECT_PROTOTYPE*) rec)->value_036 * 0x1e) +
 					 ((OBJECT_PROTOTYPE*) rec)->value_036 * 0x1e) *
-					(((HE_ACTION_RECORD*) obj)->f_18 + ((HE_ACTION_RECORD*) obj)->f_14);
+					(((HE_ACTION_RECORD*) obj)->request_param1 + ((HE_ACTION_RECORD*) obj)->request_param0);
 				cm_SendSellObjekt(((HE_ACTION_RECORD*) obj)->f_b4.s32, -1, ent->type.u16, total, gm_ActiveTownIndex, 0);
 				io_sprintf(msg, 0x1bb8, ent->type.u16 * 2 + 0x9a8, (int) ref1, total);
 				he_MessageBoxQuickjump(
@@ -1404,7 +1406,7 @@ void he_AllocAiWatchTransport(char* c)
 	char* p44;
 	char* p52;
 
-	x = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 0xb, 3, ((HE_ACTION_RECORD*) c)->f_10);
+	x = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 0xb, 3, ((HE_ACTION_RECORD*) c)->target_entity_id);
 	if (x != 0) {
 		do {
 			if (x->f_ac.s32 == ((HE_ACTION_RECORD*) c)->f_ac.s32 && x->serial != ((HE_ACTION_RECORD*) c)->serial) {
@@ -1423,13 +1425,13 @@ void he_AllocAiWatchTransport(char* c)
 	gm_AddTime(p52, 0, 1, 0);
 	memset(buf, 0, 0xf8);
 	buf[4] = 0xf;
-	((HE_MESSAGE_HEADER*) buf)->f_8.s32 =
+	((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32 =
 		*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + ((HE_ACTION_RECORD*) c)->house * 0x21c);
 	memcpy(buf + 0x28, p44, 0xe);
-	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) buf)->target_entity_id.s32 = -1;
 	*(int*) (buf + 0x58) = ((HE_ACTION_RECORD*) c)->f_ac.s32;
 	buf[0x36] = 2;
-	*(int*) (buf + 0x5c) = ((HE_ACTION_RECORD*) c)->f_10;
+	*(int*) (buf + 0x5c) = ((HE_ACTION_RECORD*) c)->target_entity_id;
 	*(int*) (buf + 0x60) = ((HE_ACTION_RECORD*) c)->f_b0;
 	*(int*) (buf + 0xa0) = ((HE_ACTION_RECORD*) c)->serial;
 	if (gm_FindObjektById(((HE_ACTION_RECORD*) c)->f_ac.s32)) {
@@ -1722,7 +1724,7 @@ done:
 	if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
 		char* tmp;
 
-		gm_FindById((void**) &tmp, 0, 0, ((HE_ACTION_RECORD*) a)->f_10);
+		gm_FindById((void**) &tmp, 0, 0, ((HE_ACTION_RECORD*) a)->target_entity_id);
 		((HE_ACTION_RECORD*) a)->f_b0 = *(int*) (tmp + 1);
 	}
 	if (a[0xf1] != 0) {
@@ -2294,7 +2296,8 @@ void gm_HandleHausbau(char* action_record)
 		construction_building = (unsigned char*) cm_GetCommandResult(((HE_ACTION_RECORD*) buildAction)->f_cc.s32);
 		if (construction_building) {
 			((HE_ACTION_RECORD*) buildAction)->f_b8 = ((BUILDING_RECORD*) construction_building)->entity_id.s32;
-			((HE_ACTION_RECORD*) buildAction)->f_10 = ((BUILDING_RECORD*) construction_building)->entity_id.s32;
+			((HE_ACTION_RECORD*) buildAction)->target_entity_id =
+				((BUILDING_RECORD*) construction_building)->entity_id.s32;
 		}
 		else {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
@@ -2682,7 +2685,7 @@ void gm_HandleHausbau(char* action_record)
 								(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 							)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
 								.entity_id,
-							((HE_ACTION_RECORD*) buildAction)->f_10,
+							((HE_ACTION_RECORD*) buildAction)->target_entity_id,
 							messageText,
 							1,
 							0x5f6,
@@ -2699,7 +2702,7 @@ void gm_HandleHausbau(char* action_record)
 								(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 							)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
 								.entity_id,
-							((HE_ACTION_RECORD*) buildAction)->f_10,
+							((HE_ACTION_RECORD*) buildAction)->target_entity_id,
 							messageText,
 							0,
 							0x5f6,

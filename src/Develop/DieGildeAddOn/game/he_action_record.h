@@ -14,11 +14,11 @@ typedef struct HE_ACTION_RECORD {
 	unsigned short house;                    /* +0x008 */
 	unsigned char pad_a[0x2];                /* +0x00a */
 	int owner;                               /* +0x00c */
-	int f_10;                                /* +0x010 */
-	int f_14;                                /* +0x014 */
-	int f_18;                                /* +0x018 */
+	int target_entity_id;                    /* +0x010 */
+	int request_param0;                      /* +0x014 */
+	int request_param1;                      /* +0x018 */
 	unsigned char request_params_tail[0x28]; /* +0x01c */
-	int f_44;                                /* +0x044 */
+	int start_year;                          /* +0x044 */
 	unsigned char pad_48[0xa];               /* +0x048 */
 	int due_year;                            /* +0x052 */
 	union {                                  /* +0x056 */

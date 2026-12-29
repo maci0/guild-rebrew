@@ -2005,8 +2005,8 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = entity->entity_id.s32;
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = entity->entity_id.s32;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 		*(int*) (msg + 0x58) = 3;
 		*(int*) (msg + 0x5c) = 1;
 		cm_SendCopyEntityData(msg);
@@ -2019,8 +2019,8 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = entity->entity_id.s32;
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = entity->entity_id.s32;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 		*(int*) (msg + 0x58) = ((float) n * 0.03f);
 		*(int*) (msg + 0x5c) = 1;
 		cm_SendCopyEntityData(msg);
@@ -2033,8 +2033,8 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = entity->entity_id.s32;
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = entity->entity_id.s32;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 		*(int*) (msg + 0x58) = 3;
 		*(int*) (msg + 0x5c) = 3;
 		cm_SendCopyEntityData(msg);
@@ -2047,8 +2047,8 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = entity->entity_id.s32;
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = entity->entity_id.s32;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 		*(int*) (msg + 0x58) = ((float) n * 0.03f);
 		*(int*) (msg + 0x5c) = 4;
 		cm_SendCopyEntityData(msg);
@@ -2250,14 +2250,14 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 				/* clang-format on */
 #endif
 			}
-			((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x69;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = slot->entity_id.s32;
+			((HE_MESSAGE_HEADER*) msg)->kind.u8 = 0x69;
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = slot->entity_id.s32;
 			((HE_MESSAGE_HEADER*) msg)->game_time = gm_ClockTimestampNow.a;
 			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_ClockTimestampNow.b;
 			((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_ClockTimestampNow.c;
 			((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_ClockTimestampNow.d;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
-			((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 9;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
+			((HE_MESSAGE_HEADER*) msg)->flags.u8 = 9;
 			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s16 = 7;
 			*(int*) (msg + 0x2e) = 0;
 			msg[0x58] = *((unsigned char*) &entityIndex + 3);
@@ -2315,13 +2315,13 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 					/* clang-format on */
 #endif
 				}
-				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (other + 2);
+				((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (other + 2);
 				((HE_MESSAGE_HEADER*) msg)->game_time = gm_ClockTimestampNow.a;
 				((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_ClockTimestampNow.b;
 				((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_ClockTimestampNow.c;
-				((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x69;
-				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
-				((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 9;
+				((HE_MESSAGE_HEADER*) msg)->kind.u8 = 0x69;
+				((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->flags.u8 = 9;
 				((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_ClockTimestampNow.d;
 				((HE_MESSAGE_HEADER*) msg)->game_time_hour.s16 = 7;
 				*(int*) (msg + 0x2e) = 0;

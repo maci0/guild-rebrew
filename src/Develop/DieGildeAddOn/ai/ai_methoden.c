@@ -1292,8 +1292,8 @@ int am_ExecBildungBeruf(int* actor, unsigned char* action_request)
 	char entity_update_message[0xf8];
 
 	cm_RequestModifyHealth(actor[1], -(int) (*(unsigned int*) (action_request + 0x10)));
-	((HE_MESSAGE_HEADER*) entity_update_message)->f_8.u32 = actor[1];
-	((HE_MESSAGE_HEADER*) entity_update_message)->f_c.u32 = actor[1];
+	((HE_MESSAGE_HEADER*) entity_update_message)->owner_entity_id.u32 = actor[1];
+	((HE_MESSAGE_HEADER*) entity_update_message)->target_entity_id.u32 = actor[1];
 	entity_update_message[0x36] = 1;
 	entity_update_message[0x04] = 0x60;
 	entity_update_message[0x5a] = action_request[4];
@@ -2161,8 +2161,8 @@ int am_ExecGebaeudeRenovieren(char* entity, char* repair_request, char* treasury
 
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x1c;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = *(int*) (repair_request + 4);
 	*(int*) (msg + 0x5c) = *(int*) (repair_request + 0x10);
@@ -2598,8 +2598,8 @@ int am_ExecWohnsitzBauen(char* kontext, char* ziel, char* aktion)
 	if (*aktion == 4) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (kontext + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (aktion + 4);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (kontext + 4);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (aktion + 4);
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -2996,8 +2996,8 @@ int am_ExecBetriebBauen(char* actor, char* building_spec, char* target_arg)
 	if (*target_arg == 4) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (target_arg + 4);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (target_arg + 4);
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -3313,13 +3313,13 @@ int am_ExecSabotieren(char* actor, char* cmd)
 	}
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x19;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
 	o = *(char**) (actor + 0x170);
 	if (o != 0) {
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (o + 1);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (o + 1);
 	}
 	else {
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	}
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = t->entity_id.s32;
@@ -3498,8 +3498,9 @@ int am_ExecVerpruegeln(int actor, char* request)
 	}
 	memset(buf, 0, sizeof(buf));
 	buf[4] = 0x1a;
-	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = (*(int*) (actor + 0x170) != 0) ? *(int*) (*(int*) (actor + 0x170) + 1) : -1;
+	((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) buf)->target_entity_id.s32 =
+		(*(int*) (actor + 0x170) != 0) ? *(int*) (*(int*) (actor + 0x170) + 1) : -1;
 	paramVal = *(int*) (request + 0x10);
 	buf[0x36] = 1;
 	*(int*) (buf + 0x84) = paramVal;
@@ -5115,8 +5116,8 @@ int am_ExecSpionage(char* entity, char* request)
 	}
 	msg[4] = 0x18;
 	msg[0x36] = 2;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	if (*(char**) (entity + 0x170)) {
 		*(int*) (msg + 0x58) = *(int*) (*(char**) (entity + 0x170) + 1);
 	}
@@ -6051,8 +6052,8 @@ int am_ExecBuergermeister(char* objekt, char* ziel, char* aktion)
 	if (*aktion == 4) {
 		memset(paket, 0, sizeof(paket));
 		paket[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) paket)->f_8.s32 = *(int*) (objekt + 4);
-		((HE_MESSAGE_HEADER*) paket)->f_c.s32 = *(int*) (aktion + 4);
+		((HE_MESSAGE_HEADER*) paket)->owner_entity_id.s32 = *(int*) (objekt + 4);
+		((HE_MESSAGE_HEADER*) paket)->target_entity_id.s32 = *(int*) (aktion + 4);
 		paket[0x36] = 1;
 		((HE_MESSAGE_HEADER*) paket)->game_time = (*(int*) (&gm_ClockTimestampNow));
 		((HE_MESSAGE_HEADER*) paket)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -6293,9 +6294,9 @@ int am_ExecBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigne
 		return 0;
 	}
 	memset(msg, 0, sizeof(msg));
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (rec + 4);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (rec + 4);
 	msg[4] = 0x1e;
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (out + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (out + 4);
 	msg[0x36] = 1;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -6458,8 +6459,8 @@ int am_ExecBuergermeisterKerker(char* actor, char* request, char* target)
 	}
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x1e;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (target + 4);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (target + 4);
 	msg[0x36] = 1;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -6610,8 +6611,8 @@ int am_ExecBaumeister(char* entity, char* primary_order, char* secondary_order)
 	if (*secondary_order == 4) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (secondary_order + 4);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (secondary_order + 4);
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -6938,9 +6939,9 @@ int am_ExecKreditNehmen(char* actor, char* action, char* terms)
 			gm_FindById((void**) (&p2), 0, 0, credit_action->loan_target_building_id);
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x23;
-			((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[p1->slot_index.u16].entity_id;
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = p1->entity_id.s32;
+			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = p1->entity_id.s32;
 			((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 			((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -8190,8 +8191,8 @@ int am_ExecUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 		}
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (primary_order + 0xc);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (primary_order + 0xc);
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 		msg[0x36] = 1;
@@ -8364,11 +8365,11 @@ int am_ExecBerufsausbildung(char* actor, char* selected_entity_request, char* tr
 	char msg[0xf8];
 
 	if (selected_entity_request[0] == 7 && training_parameters[0] == 0x17) {
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (selected_entity_request + 4);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (selected_entity_request + 4);
 		msg[0x36] = 0x12;
 		*(int*) (msg + 0x58) = *(int*) (actor + 4);
 		msg[4] = 0x5e;
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 		msg[0x5c] = training_parameters[4];
 		*(int*) (msg + 0x60) = *(int*) (training_parameters + 0x10);
 		cm_SendCopyEntityData(msg);
@@ -8481,12 +8482,12 @@ int am_ExecStudium(char* actor, char* study_request, char* study_details)
 	if (request->kind == 7 && details->kind == 0x0e) {
 		entity = gm_LookupEntityRecordById(0);
 		if (entity != 0) {
-			((HE_MESSAGE_HEADER*) packet)->f_36.u8 = 0x12;
-			((HE_MESSAGE_HEADER*) packet)->f_4.u8 = 0x5f;
-			((HE_MESSAGE_HEADER*) packet)->f_8.s32 = entity->entity_id.s32;
+			((HE_MESSAGE_HEADER*) packet)->flags.u8 = 0x12;
+			((HE_MESSAGE_HEADER*) packet)->kind.u8 = 0x5f;
+			((HE_MESSAGE_HEADER*) packet)->owner_entity_id.s32 = entity->entity_id.s32;
 			*(int*) (packet + 0x58) = *(int*) (actor + 4);
 			*(unsigned char*) (packet + 0x64) = *(unsigned char*) &details->stat_id;
-			((HE_MESSAGE_HEADER*) packet)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) packet)->target_entity_id.s32 = -1;
 			*(unsigned char*) (packet + 0x65) = *(unsigned char*) &details->goal_stat_id;
 			*(int*) (packet + 0x60) = request->tuition_cost;
 			cm_SendCopyEntityData(packet);

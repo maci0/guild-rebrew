@@ -13,18 +13,18 @@ typedef struct HE_MESSAGE_HEADER {
 		int s32;
 		char c;
 		unsigned char u8;
-	} f_4;
+	} kind;
 	union { /* +0x008 */
 		int s32;
 		unsigned int u32;
-	} f_8;
+	} owner_entity_id;
 	union { /* +0x00c */
 		int s32;
 		unsigned int u32;
 		unsigned char u8;
-	} f_c;
-	int f_10;                   /* +0x010 */
-	int f_14;                   /* +0x014 */
+	} target_entity_id;
+	int request_param0;         /* +0x010 */
+	int request_param1;         /* +0x014 */
 	unsigned char pad_18[0x10]; /* +0x018 */
 	int game_time;              /* +0x028 */
 	union {                     /* +0x02c */
@@ -40,9 +40,9 @@ typedef struct HE_MESSAGE_HEADER {
 	union { /* +0x036 */
 		char c;
 		unsigned char u8;
-	} f_36;
+	} flags;
 	unsigned char pad_37[0x1];  /* +0x037 */
-	int f_38;                   /* +0x038 */
+	int actor_entity_id;        /* +0x038 */
 	unsigned char pad_3c[0x1c]; /* +0x03c */
 } HE_MESSAGE_HEADER;
 #pragma pack(pop)

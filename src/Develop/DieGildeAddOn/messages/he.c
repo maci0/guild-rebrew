@@ -1926,7 +1926,7 @@ void he_CheckForNewGfxInfo(HE_ACTION* event)
 		}
 		break;
 	case 2:
-		r = (BUILDING_RECORD*) gm_SearchTable67(action->f_10);
+		r = (BUILDING_RECORD*) gm_SearchTable67(action->target_entity_id);
 		if (r != 0 && r->scene_object.s32 != 0) {
 			he_CreateGfxInfo((HE_ACTION_RECORD*) p, "he_plus_hammer", (char*) r->scene_object.s32);
 		}
@@ -2311,7 +2311,7 @@ void he_SupervisorKirche(void)
 	memset(&m, 0, sizeof(m));
 	for (e = gm_StartFilteredEntitySearch(1, 5, 7); e != 0; e = gm_FindNextFilteredEntity()) {
 		for (p = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x2b); p != 0; p = (HE_ACTION_RECORD*) he_fn_Handlung()) {
-			if (p->f_10 == e->entity_id.s32) {
+			if (p->target_entity_id == e->entity_id.s32) {
 				found = 1;
 				break;
 			}
@@ -2388,7 +2388,7 @@ void he_TriggerCathedralEvent(void)
 	e = gm_StartFilteredEntitySearch(1, 5, 0xf);
 	if (e != 0 && e->slot_index.u16 != 0xffff) {
 		for (p = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x22); p != 0; p = (HE_ACTION_RECORD*) he_fn_Handlung()) {
-			if (p->f_10 == e->entity_id.s32) {
+			if (p->target_entity_id == e->entity_id.s32) {
 				return;
 			}
 		}
@@ -3378,9 +3378,9 @@ void he_PersonalSupervisor(void)
 	char msg[0xf8];
 
 	msg[4] = 0x3a;
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	msg[0x36] = 1;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 =
 		*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c);
 	cm_SendCopyEntityData(msg);
 }

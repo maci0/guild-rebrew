@@ -2468,9 +2468,9 @@ int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 	if (r == 0) {
 		return 0;
 	}
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_SLOT*) r)->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = ((ENTITY_SLOT*) r)->entity_id.s32;
 	msg[4] = 0xa3;
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));

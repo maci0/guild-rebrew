@@ -1504,8 +1504,8 @@ int aip_ExecPamphlet(char* actor, int unused, char* x)
 	gm_StartFilteredEntitySearch(1, 5, 0xa);
 	msg[4] = 0x35;
 	msg[0x36] = 2;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (actor + 4);
 	((HE_MESSAGE_35*) msg)->f_58 = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_35*) msg)->f_5c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_35*) msg)->f_60 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -1540,8 +1540,8 @@ int aip_ExecDrohen(char* actor, int unused, char* x)
 	f = gm_CalcSkillDuelScore(actor, (char*) target, 4);
 	if (gm_RandomFloat01() + f >= 1.0f) {
 		msg[4] = 0x2e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = target->entity_id.s32;
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = target->entity_id.s32;
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 		msg[0x36] = 2;
 		*(int*) (msg + 0x5c) = *(int*) (actor + 4);
 		*(int*) (msg + 0x58) = target->entity_id.s32;
@@ -1561,13 +1561,13 @@ int aip_ExecAnschwaerzen(char* actor, int unused, char* x)
 
 	(void) unused;
 
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (x + 8);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (x + 8);
 	*(int*) (msg + 0x5c) = *(int*) (actor + 4);
 	*(int*) (msg + 0x58) = *(int*) (x + 4);
 	*(int*) (msg + 0x60) = *(int*) (x + 8);
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	msg[4] = 0x2f;
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	msg[0x36] = 1;
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));

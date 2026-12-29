@@ -7767,12 +7767,12 @@ int ob_Werbung(int entity, int* request)
 
 			memset(buf, 0, 0xf8);
 			buf[0x04] = 0x41;
-			((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
-			((HE_MESSAGE_HEADER*) buf)->f_c.s32 = ((HE_MESSAGE_HEADER*) buf)->f_8.s32;
+			((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32 = *(int*) (entity + 4);
+			((HE_MESSAGE_HEADER*) buf)->target_entity_id.s32 = ((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32;
 			buf[0x36] = 2;
 			*(pos14_7f4c00*) (buf + 0x28) = gm_ClockTimestampNow;
 			*(int*) (buf + 0x5c) = p->entity_id.s32;
-			*(int*) (buf + 0x58) = ((HE_MESSAGE_HEADER*) buf)->f_8.s32;
+			*(int*) (buf + 0x58) = ((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32;
 			cm_SendCopyEntityData(buf);
 		}
 		return 0x10;

@@ -268,8 +268,8 @@ int ai_RunDomizil(char* kontext, char* ziel, char* aktion)
 	if (*aktion == 4) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (kontext + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (aktion + 4);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (kontext + 4);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (aktion + 4);
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
@@ -565,8 +565,8 @@ int ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 	gm_ModifyHealth(*(int*) (actor + 4), -16);
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x99;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (ctx + 0xc);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (ctx + 0xc);
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -613,8 +613,8 @@ int ai_RunSecretRoomMode1(char* entity, char* request, char* params)
 	gm_ModifyHealth(*(int*) (entity + 4), -*(int*) (request + 8));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x99;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (request + 0xc);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (request + 0xc);
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -662,8 +662,8 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params)
 	gm_ModifyHealth(*(int*) (entity + 4), -*(int*) (request + 8));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x99;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (request + 0xc);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (request + 0xc);
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -705,8 +705,8 @@ int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (entity + 4), ((char) gm_ActiveTownIndex), *(int*) (params + 8));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x99;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (request + 0xc);
+	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (entity + 4);
+	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (request + 0xc);
 	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
@@ -941,8 +941,8 @@ int ai_RunSculpture(char* actor, char* ctx, char* entry)
 	if (*entry == 4) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entry + 4);
+		((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
+		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (entry + 4);
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
