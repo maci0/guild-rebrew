@@ -97,7 +97,7 @@ Adopt earlier build spellings after matching behavior, calls, and native order (
 Use `rebrew source rename` (qualify ambiguous spellings with `MODULE.0xVA`). Preview scope/providers/callers/anchors, apply with digest, verify affected targets (renaming earns no byte verdict).
 
 - Update paired temporary `#define`/`#undef` guards and cast-wrapper macro names/targets together.
-- Sync [atlas](statemachines/AUTHORING.md) (`bun run refs`, `check`, `build` in `tools/fsm-atlas`) and commit with source; refresh prior refs before reusing a spelling; qualify edition-divergent body refs. Renderer-specific defs may share an attested name when native callers prove the same role.
+- Sync the [atlas](statemachines/AUTHORING.md), commit it with source; refresh prior refs before reusing a spelling; qualify edition-divergent body refs. Renderer-specific defs may share an attested name when native callers prove the same role.
 - Keep current identifier if renaming shifts raw link (e.g., COMMON hash reorder); record attested spelling, backing storage, and drift in `source-layout.md`. Recheck `rebrew-functions.toml` before citing a name/VA.
 
 ## Source file names

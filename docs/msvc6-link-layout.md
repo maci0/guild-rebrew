@@ -43,7 +43,18 @@ Hash: `h = 0; while (*name) h = (h >> 4) + h * 4 + (unsigned char)*name++; bucke
 <a id="unused-and-identical-functions"></a>
 Inspect objects, archive extraction, and map before explaining gaps (`/OPT:REF` discards code; `/OPT:NOREF` adds no omitted TUs; undefined refs in discarded code still matter; VA matches or adjacent constants prove no owner; `= 0` != auto-BSS).
 
-GOLDTL's debug dir ([CodeView](general-knowledge.md#codeview-record)) implies `/DEBUG` (inferred; original command lines are lost), flipping default `/OPT:REF` to `/OPT:NOREF` (LINK 6.00.8447 control 2026-12-24: one object with an uncalled function and two identical called ones, built through `rebrew build driver` with `/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp`, `cl /nologo /c /O2 /Gd`, `link /nologo /nodefaultlib /entry:start /subsystem:windows /incremental:no /map:t.map`; listing in `git show 68f34c5ef9:docs/msvc6-link-layout.md`. Added options: none/`/OPT:REF`/`/DEBUG /OPT:REF` strip uncalled & fold duplicates; `/DEBUG` & `/OPT:NOREF` keep both). Identical non-lib fns (equal bytes and call targets) `<0x5e0000`: GOLDTL 44 groups / 147 extra copies; others 2 groups / 2 extra each. Two names at 1 VA outside GOLDTL (e.g., `CalculatePointNormals`/`FSCalculatePointNormals`) may be folded copies, not duplicate names: check GOLDTL for both before merging. `cmake/clients.cmake` sets `/DEBUG` on GOLDTL and `/OPT:REF /OPT:ICF` on GOLD/GOLDDE/GOLDDETL. LINK `/OPT:ICF` separates `static`/external COMDATs and unstable-sorts pre-`/OPT:REF` `bucket[1]` ties, so small DE/EN diffs can flip `_strncnt` (`a_map.obj` vs `a_cmp.obj`, `-0x10` `GildeGold.exe` `.text` VSize).
+GOLDTL's debug dir ([CodeView](general-knowledge.md#codeview-record)) implies `/DEBUG` (inferred; original command lines are lost), flipping default `/OPT:REF` to `/OPT:NOREF` (LINK 6.00.8447 control 2026-12-24: one object with an uncalled function and two identical called ones, built through `rebrew build driver` with `/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp`, `cl /nologo /c /O2 /Gd`, `link /nologo /nodefaultlib /entry:start /subsystem:windows /incremental:no /map:t.map` ([source](#linker-control)). Added options: none/`/OPT:REF`/`/DEBUG /OPT:REF` strip uncalled & fold duplicates; `/DEBUG` & `/OPT:NOREF` keep both). Identical non-lib fns (equal bytes and call targets) `<0x5e0000`: GOLDTL 44 groups / 147 extra copies; others 2 groups / 2 extra each. Two names at 1 VA outside GOLDTL (e.g., `CalculatePointNormals`/`FSCalculatePointNormals`) may be folded copies, not duplicate names: check GOLDTL for both before merging. `cmake/clients.cmake` sets `/DEBUG` on GOLDTL and `/OPT:REF /OPT:ICF` on GOLD/GOLDDE/GOLDDETL. LINK `/OPT:ICF` separates `static`/external COMDATs and unstable-sorts pre-`/OPT:REF` `bucket[1]` ties, so small DE/EN diffs can flip `_strncnt` (`a_map.obj` vs `a_cmp.obj`, `-0x10` `GildeGold.exe` `.text` VSize).
+
+<a id="linker-control"></a>Control source:
+
+```c
+int g;
+int used(int a) { return a*7+g; }
+int same_a(int a) { return a*31+5; }
+int same_b(int a) { return a*31+5; }
+int unused_one(int a) { g=a; return a^0x1234; }
+int start(void) { return used(1)+same_a(g)+same_b(g+1); }
+```
 
 **T&L size diff**: GOLDTL exceeds GOLDDETL by 356,424B (+315,392 `.text`, +32,768 `.rdata`, +8,192 `.data`, +72 CodeView; unpadded `.text` 314,677B):
 - Game (`0x401000`): +128,944B; unreachable GOLDTL 593 fns (118,355B, 0 DE twins, e.g., `d2_DispatchDebugHotkey`, `misc_PlayerOptions`, `misc_SceneChecker`, `shp_GrabBit24`; a twinless GOLDTL function may be unused code DE's link removed), GOLDDETL 0. Of 119 reachable twinless fns (5,099B), 73 folded in DE; 46 (2,818B) open.

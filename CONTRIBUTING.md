@@ -17,11 +17,10 @@ Worktrees: `uv run --frozen python scripts/link_worktree_original.py` links prim
 ```sh
 make test                                                           # full parallel suite (tests/)
 make test FILE=tests/test_gate.py                                   # single file
-uv run --frozen rebrew test 0x00499950 --no-promote --json          # single native function
 make check                                                          # lint + fmt-c-check + test
 ```
 
-`FILE=` runs serially (`-n 0` in the Makefile). Native `rebrew test` exits 2 naming missing `original/` or images. Add tests as `tests/test_<thing>.py`.
+`FILE=` runs serially (`-n 0` in the Makefile). Native [`rebrew test`](README.md#contribute) exits 2 naming missing `original/` or images. Add tests as `tests/test_<thing>.py`.
 
 - `make lint`: `ruff`, `black --check`, `ty`, C89 hygiene, `check_gate_configs.py`, `bash -n`/`shellcheck`, `cmake-lint` (Python 3.14.10; [docs/build.md#check-cmake-listfiles](docs/build.md#check-cmake-listfiles)).
 - `make check` adds `fmt-c-check` (changed C/C++ vs `HEAD`), excluding commit-only hooks (`clang-tidy`, which cannot parse most MSVC TUs; `no-library-code`). Use `make lint` whole-tree (`pre-commit run --all-files` fails by design on untouched C).

@@ -350,7 +350,7 @@ Use released, pinned Rebrew/Recoverage packages (editable checkouts need explici
 
 ## Commits
 
-Log date, change, reason, evidence, owner, and verification in [docs/provenance.md](docs/provenance.md) (append reversals separately). Verify every compiling edition; for shared source/decls/function or global names/providers, relink all compiling targets with 0 new `LNK2001`/`LNK2019`/`LNK2005`. Sync [atlas](docs/statemachines/AUTHORING.md) per batch: update affected descriptions and evidence (`bun run refs && bun run check && bun run build` in `tools/fsm-atlas`), resolve opened refs, commit with source.
+Log date, change, reason, evidence, owner, and verification in [docs/provenance.md](docs/provenance.md) (append reversals separately). Verify every compiling edition; for shared source/decls/function or global names/providers, relink all compiling targets with 0 new `LNK2001`/`LNK2019`/`LNK2005`. Sync [atlas](docs/statemachines/AUTHORING.md) per batch: update affected descriptions and evidence, run its **Publish** commands, resolve opened refs, commit with source.
 
 Commit/push each finished batch, merge, move or fix immediately. `main` gate: `Europa1400Gold.exe` links; raw-link byte identity for `server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe`; 0 lint errors/warnings on all targets; no stored status falls (except [Behaviour fixes](#behaviour-fixes)/[Matching edits](#matching-edits)). Push ungated work to `wip/`.
 

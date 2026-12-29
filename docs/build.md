@@ -17,7 +17,6 @@ CMake runs tools via `unshare` (`rebrew-project.toml`). `REBREW_PE_RUNNER` (from
 
 From checkout root (`.python-version` pins 3.15.2 via `uv`; [GHCR auth](#prepare-compiler-images) before `make setup`):
 ```sh
-git clone https://github.com/maci0/guild-rebrew.git && cd guild-rebrew
 make setup-python   # Python loop: dev sync + cmake-lint cache + hooks (skips native/clang probes)
 make setup          # full native setup
 ```
@@ -30,11 +29,10 @@ Requires `--extra dev` (synced by `make setup*`; plain `uv run --frozen pytest` 
 ```sh
 uv sync --frozen --extra dev                                                                     # once
 uv run --frozen --extra dev pytest -q tests                                                      # full
-uv run --frozen --extra dev pytest -q tests/test_gate.py                                         # file
 uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rejects_drift[None]' # case
 ```
 
-`make test` / `make test-file FILE=...` wrap these (narrowed `FILE=` runs serially (`-n 0`); full suite uses `-n auto --dist loadfile`). `make coverage` runs [slipcover](https://github.com/plasma-umass/slipcover) on `scripts/` (subprocesses untraced). `make help` lists targets; `make check` runs `lint` + `fmt-c-check` + `test` (excl. commit-only `clang-tidy`/`no-library-code` and native gate). Native `rebrew test` needs `original/` + images.
+`make test` / `make test-file FILE=...` wrap these (narrowed `FILE=` runs serially (`-n 0`); full suite uses `-n auto --dist loadfile`). `make coverage` runs [slipcover](https://github.com/plasma-umass/slipcover) on `scripts/` (subprocesses untraced). `make help` lists targets; [other checks](../CONTRIBUTING.md#test--push).
 
 ## Check CMake listfiles
 
@@ -90,19 +88,13 @@ uv run --frozen cmake --build build/golddetl --config Release --target gildegold
 
 ## Link the German Gold client
 
-Needs `original/de/GildeGold.exe`, PP (`/ML`), Miles (`/OPT:REF /OPT:ICF`; clients share only `stubs/res/`):
-```sh
-uv run --frozen cmake -G "Unix Makefiles" -S . -B build/goldde -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" -DCMAKE_BUILD_TYPE=Release -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_GOLDDE=ON
-uv run --frozen cmake --build build/goldde --config Release --target gildegold --parallel "$(nproc)"
-```
+Needs `original/de/GildeGold.exe`, PP (`/ML`), Miles (`/OPT:REF /OPT:ICF`; clients share only `stubs/res/`). Use the commands above with `build/goldde`, `-DREBREW_BUILD_GOLDDE=ON` and `--target gildegold`.
 
 ## Build the server
 
-Needs `msvc-6.0-sp5` (`REBREW_LEGACY_SERVER_LAYOUT` + `REBREW_SERVER`) -> `build/server.{dll,map}` (keep maps paired; pass `--target` explicitly, default GoldTL). Compiling does not prove identity; `verify` neither compiles nor writes verdicts and exits 1 on differences:
+Needs `msvc-6.0-sp5` (`REBREW_LEGACY_SERVER_LAYOUT` + `REBREW_SERVER`) -> `build/server.{dll,map}` (keep maps paired; pass `--target` explicitly, default GoldTL). Compiling does not prove identity; `verify` neither compiles nor writes verdicts and exits 1 on differences. Configure and build with the [README commands](../README.md#build), then:
 ```sh
-uv run --frozen cmake -G "Unix Makefiles" -S . -B build -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake" -DCMAKE_BUILD_TYPE=Release -DREBREW_BUILD_SERVER=ON -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build --config Release --parallel "$(nproc)"
-cmp original/Server/server.dll build/server.dll && sha256sum original/Server/server.dll build/server.dll
+sha256sum build/server.dll
 uv run --frozen rebrew verify --target server.dll --built build/server.dll --data --whole-binary --raw-link --dry-run --json
 ```
 
@@ -120,8 +112,9 @@ Needs `original/de/server.dll`, PSDK ([hashes](platform-sdk-inputs.md#local-file
 uv run --frozen cmake -G "Unix Makefiles" -S . -B build-serverde -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" -DCMAKE_BUILD_TYPE=Release -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_SERVERDE=ON -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF -DREBREW_DEBUG_INFO=OFF
 uv run --frozen cmake --build build-serverde --config Release --target server_de_dll --parallel "$(nproc)"
 cmp original/de/server.dll build-serverde/server.dll
-uv run --frozen rebrew verify --target server_de.dll --built build-serverde/server.dll --data --whole-binary --raw-link --dry-run --json
 ```
+
+Run `verify` [as above](#build-the-server) with `--target server_de.dll --built build-serverde/server.dll`.
 
 ## Remove unused locals
 

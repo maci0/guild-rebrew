@@ -11,7 +11,7 @@ C89 source reconstruction of **Europa 1400: The Guild** (2002) Gold Edition 2.06
 
 [Docs](docs/README.md), [TODO](docs/TODO.md)
 
-<p><a href="https://maci0.github.io/guild-rebrew/#/graph"><img src="docs/assets/atlas-graph.webp" alt="Atlas graph of state machines and C functions" width="100%"></a></p>
+<p><a href="https://maci0.github.io/guild-rebrew/#/graph"><img src="docs/assets/atlas-graph.webp" alt="Atlas graph of state machines and C functions, colored by game system" width="100%"></a></p>
 
 ## State machine atlas
 
@@ -46,6 +46,8 @@ Hashes, SDKs, [German server](docs/build.md#build-the-german-server): [docs/buil
 
 ## Contribute
 
+Pick a function, read its findings, and measure it before and after your change:
+
 ```sh
 uv run --frozen rebrew todo --target Europa1400Gold_TL.exe --json   # default target; pass --target for others
 uv run --frozen rebrew source findings 0x00499950 --json
@@ -54,7 +56,7 @@ uv run --frozen rebrew test 0x00499950 --no-promote --json
 
 Replace the example address. Check library provenance and native evidence before editing C ([workflow checks](docs/workflow-traps.md)); update atlas definitions on logic edits ([AUTHORING.md](docs/statemachines/AUTHORING.md)).
 
-Layout: [src/Develop/](src/README.md) (shared C), [stubs/](stubs/README.md) (client `.rc`/`.ico`), `references/` (vendor/SDKs), `db/inventory-*.json` (native functions), `layout/` (link order), `rebrew-*.toml` (configuration, metadata), [tools/fsm-atlas/](docs/statemachines/README.md), [launcher/](launcher/README.md) (original-game launcher: edition, language, settings, in-memory bug fixes), [docs/](docs/README.md).
+Layout: [src/Develop/](src/README.md) (shared C), [stubs/](stubs/README.md) (client `.rc`/`.ico`), `references/` (vendor sources, patches, dependency inputs), `db/inventory-*.json` (native functions), `layout/` (link order, layout inputs), `rebrew-*.toml` (configuration, metadata), [tools/fsm-atlas/](docs/statemachines/README.md), [launcher/](launcher/README.md) (original-game launcher: edition, language, settings, in-memory bug fixes), [docs/](docs/README.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md). Never commit game binaries or compilers.
 
