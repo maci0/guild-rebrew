@@ -380,6 +380,8 @@ Use those Gold entries for the extent of `bgftable`.
 entries. English Gold T&L has dedicated `BFGetVersion` and `BFDoneMesh`
 handlers. The other clients retain their shared DWORD skip for version
 and material index and their shared binary and text mesh completion.
+`d3_LoadScene` indexes palette entries within each 96-byte lighting row.
+Both DirectDraw objects match the native routine after masking relocations.
 
 ### Bitmap and VFS
 

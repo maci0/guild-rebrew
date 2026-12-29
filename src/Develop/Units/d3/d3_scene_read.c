@@ -1157,6 +1157,12 @@ typedef struct {
 	float w;
 } VEC4;
 
+#define SCENE_PALETTE_ENTRY(row, slot)                                                                                 \
+	(*(D3_SCENE_PALETTE_ENTRY*) (d3_CurrentLightingPreset + offsetof(D3_SCENE_SLOT, pal) +                             \
+								 ((unsigned int) (slot) +                                                              \
+								  (row) * (sizeof(D3_SCENE_SLOT) / sizeof(D3_SCENE_PALETTE_ENTRY))) *                  \
+									 sizeof(D3_SCENE_PALETTE_ENTRY)))
+
 /* ADDRESS: GOLD 0x0044be60 */
 /* ADDRESS: GOLDTL 0x00448360 */
 /* ADDRESS: GOLDDETL 0x0043fae0 */
@@ -1260,10 +1266,10 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 						do {
 							vfs_ReadDwordTL(s, &color);
 							bio_rd_int(s, &discarded);
-							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].color = color;
-							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].f4 = discarded;
+							SCENE_PALETTE_ENTRY(index, count).color = color;
+							SCENE_PALETTE_ENTRY(index, count).f4 = discarded;
 							bio_rd_int(s, &discarded);
-							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].f8 = discarded;
+							SCENE_PALETTE_ENTRY(index, count).f8 = discarded;
 							count = count + 1;
 						} while (count < 6);
 					}
@@ -1354,6 +1360,8 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	*(int*) ((char*) d3_ActiveScene + 0x3d8) = 0;
 	return 1;
 }
+
+#undef SCENE_PALETTE_ENTRY
 
 /* --- d3_LoadObjectFile.c --- */
 int vfs_ReadDwordTL(void* stream, void* dst);

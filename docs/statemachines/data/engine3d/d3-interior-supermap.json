@@ -26,7 +26,7 @@
       "function": "d3_LoadScene",
       "module": "GOLDTL",
       "va": "0x00448360",
-      "status": "RELOC",
+      "status": "EXACT",
       "basis": "source"
     },
     {
