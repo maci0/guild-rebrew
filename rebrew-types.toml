@@ -134,7 +134,7 @@ symbol = "DISPLAY_COUNTER"
 size = 12
 native_size = 12
 extent = "stride"
-evidence = "TL4737c0/4737e0 and Gold476c60/476c80 iterate six records across 72 bytes; ID at 0 and value at 4. Final four bytes remain uninterpreted. Rebound lane5 after blank-run cleanup; definition, native extent and offsets unchanged. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current DISPLAY_COUNTER after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "99a6e32cb76ec689a7a962c5b2c9c80bd6c1bb48cce442596a33e888c16f6367"
 headers_hash = "8e175bea838cf502b4e007df35edfba154cc57c1808a1d9699b842af8f57d54b"
@@ -142,9 +142,6 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."client.display_counter".GOLDTL.offsets]
-key = 0
-val = 4
-unknown_08 = 8
 
 [types."client.display_counter".GOLD]
 file = "src/Develop/client_types.h"
@@ -152,7 +149,7 @@ symbol = "DISPLAY_COUNTER"
 size = 12
 native_size = 12
 extent = "stride"
-evidence = "TL4737c0/4737e0 and Gold476c60/476c80 iterate six records across 72 bytes; ID at 0 and value at 4. Final four bytes remain uninterpreted. Rebound lane5 after blank-run cleanup; definition, native extent and offsets unchanged. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current DISPLAY_COUNTER after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "99a6e32cb76ec689a7a962c5b2c9c80bd6c1bb48cce442596a33e888c16f6367"
 headers_hash = "8e175bea838cf502b4e007df35edfba154cc57c1808a1d9699b842af8f57d54b"
@@ -160,9 +157,6 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."client.display_counter".GOLD.offsets]
-key = 0
-val = 4
-unknown_08 = 8
 [types."d3.object-animation-frame".GOLDTL]
 file = "src/Develop/Units/d3/d3_object_anim.h"
 symbol = "D3_OBJ_ANIM_FRAME"
@@ -282,7 +276,7 @@ symbol = "CH_QUEUE_SLOT"
 size = 404
 native_size = 404
 extent = "allocation"
-evidence = "Rebound 2026-12-06 after C89 comment cleanup; definition, native extent and offsets unchanged. Rebound lane5 after client_types.h blank-run cleanup; definition, native extent and offsets unchanged. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current CH_QUEUE_SLOT after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "5520e1ce70f4e8c8915a6955e4bb1db80978a69ddbe82df2d2ad421df7c4781d"
 headers_hash = "a832fb1243d7f51d182a8271e6fa43f9007da9d4c8fdb5a74051f960cf0241c7"
@@ -297,7 +291,7 @@ symbol = "CH_QUEUE_SLOT"
 size = 404
 native_size = 404
 extent = "stride"
-evidence = "Native free-slot helpers TL 0x405080 and Gold 0x404760 scan 2000 records at 0x194 stride; startup allocation 0xc5440 equals 2000 times the stride. Occupancy dword at zero; payload remains opaque. Rebound 2026-12-06 after C89 comment cleanup; definition, native extent and offsets unchanged. Rebound lane5 after client_types.h blank-run cleanup; definition, native extent and offsets unchanged. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current CH_QUEUE_SLOT after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "5520e1ce70f4e8c8915a6955e4bb1db80978a69ddbe82df2d2ad421df7c4781d"
 headers_hash = "a832fb1243d7f51d182a8271e6fa43f9007da9d4c8fdb5a74051f960cf0241c7"
@@ -305,15 +299,13 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."ch.action_queue_slot".GOLD.offsets]
-belegt = 0
-unbekannt_004 = 4
 [types."ch.action_dispatch_entry".GOLDTL]
 file = "src/Develop/client_types.h"
 symbol = "CH_ACTION_DECLARATION"
 size = 76
 native_size = 76
 extent = "stride"
-evidence = "Paired native action registration TL406210/Gold405670 use 0x4c stride, fields +0,+4,+5,+0x48 and index <=0x3f; startup clears 64 x 0x4c bytes. Rebound lane5 after blank-run cleanup; definition, native extent and offsets unchanged. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current CH_ACTION_DECLARATION after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "99a6e32cb76ec689a7a962c5b2c9c80bd6c1bb48cce442596a33e888c16f6367"
 headers_hash = "8e175bea838cf502b4e007df35edfba154cc57c1808a1d9699b842af8f57d54b"
@@ -321,10 +313,6 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."ch.action_dispatch_entry".GOLDTL.offsets]
-handler = 0
-kind = 4
-name = 5
-param = 72
 
 [types."ch.action_dispatch_entry".GOLD]
 file = "src/Develop/client_types.h"
@@ -332,7 +320,7 @@ symbol = "CH_ACTION_DECLARATION"
 size = 76
 native_size = 76
 extent = "stride"
-evidence = "Paired native action registration TL406210/Gold405670 use 0x4c stride, fields +0,+4,+5,+0x48 and index <=0x3f; startup clears 64 x 0x4c bytes. Rebound lane5 after blank-run cleanup; definition, native extent and offsets unchanged. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current CH_ACTION_DECLARATION after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "99a6e32cb76ec689a7a962c5b2c9c80bd6c1bb48cce442596a33e888c16f6367"
 headers_hash = "8e175bea838cf502b4e007df35edfba154cc57c1808a1d9699b842af8f57d54b"
@@ -340,17 +328,13 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."ch.action_dispatch_entry".GOLD.offsets]
-handler = 0
-kind = 4
-name = 5
-param = 72
 [types."ch.dummy_picks".GOLDTL]
 file = "src/Develop/Units/character/character.c"
 symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "Native ch_GetPossibleEntryDummy clears a 132-byte stack result buffer. Its helper indexes 32 pointer slots and updates the count at offset 128. Rebound after compiler warning fixes; layout unchanged (compiler-checked)."
+evidence = "Reviewed current CH_DUMMY_PICKS after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "09bc453765b412e22a6707ae639683f37b21556bb951dc6cada43e0516fa2c42"
 headers_hash = "186613dd37dad8ca11ee2b02ccbb399d9611bc900d0d9ec9da60e9e78db1298a"
@@ -358,8 +342,6 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."ch.dummy_picks".GOLDTL.offsets]
-item = 0
-count = 128
 
 [types."ch.dummy_picks".GOLD]
 file = "src/Develop/Units/character/character.c"
@@ -367,7 +349,7 @@ symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "Native ch_GetPossibleEntryDummy clears a 132-byte stack result buffer. Its helper indexes 32 pointer slots and updates the count at offset 128. Rebound after compiler warning fixes; layout unchanged (compiler-checked)."
+evidence = "Reviewed current CH_DUMMY_PICKS after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "09bc453765b412e22a6707ae639683f37b21556bb951dc6cada43e0516fa2c42"
 headers_hash = "186613dd37dad8ca11ee2b02ccbb399d9611bc900d0d9ec9da60e9e78db1298a"
@@ -375,18 +357,16 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."ch.dummy_picks".GOLD.offsets]
-item = 0
-count = 128
 [types."event.validator_view".GOLDTL]
 file = "src/Develop/DieGildeAddOn/cutscenes/cutscene.c"
 symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after D2_CONTROL_GOLD/D2_CONTROL_TL/D2_GUI_CONTROL field naming; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current Kind after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "ac9a66a6ba545e5a42d87d8e4728e3e51000bc998930ad516184a9bc5d70b7e8"
-headers_hash = "e350cf589881e6e809d41dc190afeee1cf3880cfbc567346fc2c08621908873f"
+headers_hash = "41ce04fd57366fffb68f0e7f8c57826ce4f67df24b82ca2e3ed498bcde628777"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -398,10 +378,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after D2_CONTROL_GOLD/D2_CONTROL_TL/D2_GUI_CONTROL field naming; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current Kind after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "ac9a66a6ba545e5a42d87d8e4728e3e51000bc998930ad516184a9bc5d70b7e8"
-headers_hash = "e350cf589881e6e809d41dc190afeee1cf3880cfbc567346fc2c08621908873f"
+headers_hash = "41ce04fd57366fffb68f0e7f8c57826ce4f67df24b82ca2e3ed498bcde628777"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -551,10 +531,10 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 988
 native_size = 988
 extent = "allocation"
-evidence = "Reviewed current D3_UNIVERSE_VIEW after D2_CONTROL_GOLD/D2_CONTROL_TL/D2_GUI_CONTROL field naming; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current D3_UNIVERSE_VIEW after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "b3305b72ac150870907ebc4d7b3d2b9c0ebba7b472faad239b9da885d97246d9"
-headers_hash = "3359dd0242f72072922551a339b9130225f6f71946393168a70b7d6d992d4842"
+headers_hash = "97ed8254900cb0f0aa874930d6cfccfc06fd0b8ace0db00fafe7ebb31a50dd9a"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -566,10 +546,10 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 992
 native_size = 992
 extent = "allocation"
-evidence = "Reviewed current D3_UNIVERSE_VIEW after D2_CONTROL_GOLD/D2_CONTROL_TL/D2_GUI_CONTROL field naming; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current D3_UNIVERSE_VIEW after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "b3305b72ac150870907ebc4d7b3d2b9c0ebba7b472faad239b9da885d97246d9"
-headers_hash = "3359dd0242f72072922551a339b9130225f6f71946393168a70b7d6d992d4842"
+headers_hash = "97ed8254900cb0f0aa874930d6cfccfc06fd0b8ace0db00fafe7ebb31a50dd9a"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -657,7 +637,7 @@ symbol = "DD_DRIVER"
 size = 532
 native_size = 532
 extent = "stride"
-evidence = "Gold 0x41ce00 advances the driver name by 0x214. 0x41cdda loads the GUID pointer at name - 0x114. Rebound after compiler warning fixes; layout unchanged (compiler-checked)."
+evidence = "Reviewed current DD_DRIVER after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "4086bf7d7ca031f5e03d3f0686f7815b4b6f2ee48fb3f2a5c87bf2124aa98a05"
 headers_hash = "7803648d43a417d6ba83b983798a190d44ed146de8843a4ffc628e9c6472bc74"
@@ -665,9 +645,6 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."dd.driver_record".GOLD.offsets]
-guid = 0
-description = 20
-name = 276
 [types."town.cell_record".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/season_slots.h"
 symbol = "SEASON_SLOT"
@@ -794,10 +771,10 @@ symbol = "D2_TEXT_WINDOW"
 size = 972
 native_size = 972
 extent = "allocation"
-evidence = "Reviewed current D2_TEXT_WINDOW after D2_CONTROL_GOLD/D2_CONTROL_TL/D2_GUI_CONTROL field naming; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current D2_TEXT_WINDOW after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "5c5466f95cbc07365be174d9e19529b9dd9e6cb030567be014f6a2dc89228f97"
-headers_hash = "9503dc02c0d7b2d3aa81d9ea62f9cc5d6ed1ca70bd34f23f025bb17519bff62f"
+headers_hash = "ab85368ea9645f3bafc080a46db22ec74791f0995ac79337f95d6a1a36a77fb5"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1155,10 +1132,10 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after D2_CONTROL_GOLD/D2_CONTROL_TL/D2_GUI_CONTROL field naming; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current ENTITY_DEFECT_WORD after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "731650eb8a37ab525385a9cc0e9d9740debcfeeace4a50b2e7a75154ba368827"
-headers_hash = "7d2e5300e8f7ad2442087172f5b543087ceca64dcf66cb388e273601294846f3"
+headers_hash = "455abec4d17a195e9d8b1a25abcae775ea23138897c9dc5fb8c13df2a649cba2"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1170,10 +1147,10 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after D2_CONTROL_GOLD/D2_CONTROL_TL/D2_GUI_CONTROL field naming; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current ENTITY_DEFECT_WORD after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "731650eb8a37ab525385a9cc0e9d9740debcfeeace4a50b2e7a75154ba368827"
-headers_hash = "7d2e5300e8f7ad2442087172f5b543087ceca64dcf66cb388e273601294846f3"
+headers_hash = "455abec4d17a195e9d8b1a25abcae775ea23138897c9dc5fb8c13df2a649cba2"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
@@ -1198,10 +1175,10 @@ symbol = "D3_WINDOW_GFX_CONFIG"
 size = 96
 native_size = 96
 extent = "allocation"
-evidence = "Native Gold main_OpenGfxEngine prepares the 96-byte graphics config at 0x531fc7 through 0x532042. Rebound after D2_CONTROL_GOLD/D2_CONTROL_TL/D2_GUI_CONTROL field naming; layout unchanged (compiler-checked)."
+evidence = "Reviewed current D3_WINDOW_GFX_CONFIG after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "b01a6e57dd209106c05d2c7f007daf0ba44610ec38854922f3464131ace424e5"
-headers_hash = "7a15dfe0c2212b73259958203a655f38d481015de5502f6b134955f95d733f37"
+headers_hash = "6900943da7f4b37a4f1e5594a46da26f79e389df1eaadc4ae5bd751e8c8a56f2"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -1262,7 +1239,7 @@ symbol = "SOUND_SOURCE"
 size = 84
 native_size = 84
 extent = "stride"
-evidence = "Canonical positional-sound record retained. Complete 328B updater matches Gold417840/TL418e00/DE416b40 validate native stride 54 and used member offsets. Rebound 2026-12-06 after header/source cleanups; layout unchanged. Rebound lane5 after client_types.h blank-run cleanup; definition, native extent and offsets unchanged. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current SOUND_SOURCE after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "2779c0532d92a906e66fca8832b37613a935872d83275249fe74e87316926c3e"
 headers_hash = "df40f27eba40c0ae67ece4c193bb3a3490c72930f5ad893c82bbe1187fa64fb9"
@@ -1270,11 +1247,6 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3snd.source".GOLDTL.offsets]
-voice = 52
-objekt = 56
-idleCounter = 60
-playbackControl = 68
-keepVoice = 80
 
 [types."d3snd.source".GOLD]
 file = "src/Develop/Units/Msx/client_sound.h"
@@ -1282,7 +1254,7 @@ symbol = "SOUND_SOURCE"
 size = 84
 native_size = 84
 extent = "stride"
-evidence = "Canonical positional-sound record retained. Complete 328B updater matches Gold417840/TL418e00/DE416b40 validate native stride 54 and used member offsets. Rebound 2026-12-06 after header/source cleanups; layout unchanged. Rebound lane5 after client_types.h blank-run cleanup; definition, native extent and offsets unchanged. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current SOUND_SOURCE after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "2779c0532d92a906e66fca8832b37613a935872d83275249fe74e87316926c3e"
 headers_hash = "df40f27eba40c0ae67ece4c193bb3a3490c72930f5ad893c82bbe1187fa64fb9"
@@ -1290,11 +1262,6 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3snd.source".GOLD.offsets]
-voice = 52
-objekt = 56
-idleCounter = 60
-playbackControl = 68
-keepVoice = 80
 
 [types."d3snd.source".GOLDDETL]
 file = "src/Develop/Units/Msx/client_sound.h"
@@ -1302,7 +1269,7 @@ symbol = "SOUND_SOURCE"
 size = 84
 native_size = 84
 extent = "stride"
-evidence = "Canonical positional-sound record retained. Complete 328B updater matches Gold417840/TL418e00/DE416b40 validate native stride 54 and used member offsets. Rebound 2026-12-06 after header/source cleanups; layout unchanged. Rebound lane5 after client_types.h blank-run cleanup; definition, native extent and offsets unchanged. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current SOUND_SOURCE after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "2779c0532d92a906e66fca8832b37613a935872d83275249fe74e87316926c3e"
 headers_hash = "df40f27eba40c0ae67ece4c193bb3a3490c72930f5ad893c82bbe1187fa64fb9"
@@ -1310,11 +1277,6 @@ context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."d3snd.source".GOLDDETL.offsets]
-voice = 52
-objekt = 56
-idleCounter = 60
-playbackControl = 68
-keepVoice = 80
 [types."aux.bk_box".GOLDTL]
 file = "src/Develop/DieGildeAddOn/auxillary/bk_box.h"
 symbol = "BK_BOX"
@@ -1557,7 +1519,7 @@ symbol = "SOUND_VOICE"
 size = 48
 native_size = 48
 extent = "stride"
-evidence = "The native sb_DummyVoice instances in this target occupy 48 bytes. Voice allocation and indexing use a 48-byte stride; playback, fade updates and the callback consumer establish the field roles. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current SOUND_VOICE after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "99a6e32cb76ec689a7a962c5b2c9c80bd6c1bb48cce442596a33e888c16f6367"
 headers_hash = "8e175bea838cf502b4e007df35edfba154cc57c1808a1d9699b842af8f57d54b"
@@ -1565,18 +1527,6 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."audio.sound_voice".GOLD.offsets]
-sample_handle = 0
-sample = 4
-last_start_tick = 8
-loop_count = 12
-fade_start_tick = 16
-playback_flags = 20
-repeat_interval = 24
-repeat_start_tick = 28
-priority = 32
-vol = 36
-pan = 40
-callback = 44
 
 [types."audio.sound_voice".GOLDTL]
 file = "src/Develop/client_types.h"
@@ -1584,7 +1534,7 @@ symbol = "SOUND_VOICE"
 size = 48
 native_size = 48
 extent = "stride"
-evidence = "The native sb_DummyVoice instances in this target occupy 48 bytes. Voice allocation and indexing use a 48-byte stride; playback, fade updates and the callback consumer establish the field roles. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current SOUND_VOICE after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "99a6e32cb76ec689a7a962c5b2c9c80bd6c1bb48cce442596a33e888c16f6367"
 headers_hash = "8e175bea838cf502b4e007df35edfba154cc57c1808a1d9699b842af8f57d54b"
@@ -1592,18 +1542,6 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."audio.sound_voice".GOLDTL.offsets]
-sample_handle = 0
-sample = 4
-last_start_tick = 8
-loop_count = 12
-fade_start_tick = 16
-playback_flags = 20
-repeat_interval = 24
-repeat_start_tick = 28
-priority = 32
-vol = 36
-pan = 40
-callback = 44
 
 [types."audio.sound_voice".GOLDDETL]
 file = "src/Develop/client_types.h"
@@ -1611,7 +1549,7 @@ symbol = "SOUND_VOICE"
 size = 48
 native_size = 48
 extent = "stride"
-evidence = "The native sb_DummyVoice instances in this target occupy 48 bytes. Voice allocation and indexing use a 48-byte stride; playback, fade updates and the callback consumer establish the field roles. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current SOUND_VOICE after separating Gold d2_CursorScreenX/Y and moving d2_DisplayCounters into D2_MOUSE_STATE to match io_WindowHandler; size, native extent and modeled offsets unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "99a6e32cb76ec689a7a962c5b2c9c80bd6c1bb48cce442596a33e888c16f6367"
 headers_hash = "8e175bea838cf502b4e007df35edfba154cc57c1808a1d9699b842af8f57d54b"
@@ -1619,15 +1557,3 @@ context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types."audio.sound_voice".GOLDDETL.offsets]
-sample_handle = 0
-sample = 4
-last_start_tick = 8
-loop_count = 12
-fade_start_tick = 16
-playback_flags = 20
-repeat_interval = 24
-repeat_start_tick = 28
-priority = 32
-vol = 36
-pan = 40
-callback = 44

@@ -224,7 +224,13 @@ typedef char check_d2_MouseInputTables_tp_d2_HoveredControl_off
 extern D2_MOUSEINPUTTABLES d2_MouseInputTables;
 #endif
 
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+extern short d2_CursorScreenY;
+typedef char check_d2_CursorScreenY_size[sizeof(d2_CursorScreenY) == 2 ? 1 : -1];
+
+extern short d2_CursorScreenX;
+typedef char check_d2_CursorScreenX_size[sizeof(d2_CursorScreenX) == 2 ? 1 : -1];
+#else
 extern int d2_CursorScreenX;
 typedef char check_d2_CursorScreenX_size[sizeof(d2_CursorScreenX) == 4 ? 1 : -1];
 
@@ -410,21 +416,18 @@ typedef char check_d2_mouse_TailRegistry_d2_ActiveControlIdleState_off
 #if defined(REBREW_GOLD)
 typedef struct D2_MOUSE_STATE {
 	D2_MOUSEINPUTTABLES input_tables;
-	short d2_CursorScreenX;
-	short d2_CursorScreenY;
-	unsigned char reserved_28[8];
 	D2_MOUSE_TAILREGISTRY tail_registry;
+	DISPLAY_COUNTER display_counters[6];
+	int xfade_ptr;
 } D2_MOUSE_STATE;
-typedef char check_d2_MouseState_size[sizeof(D2_MOUSE_STATE) == 1308 ? 1 : -1];
+typedef char check_d2_MouseState_size[sizeof(D2_MOUSE_STATE) == 1372 ? 1 : -1];
 typedef char check_d2_MouseState_input_tables_off[offsetof(D2_MOUSE_STATE, input_tables) == 0 ? 1 : -1];
-typedef char check_d2_MouseState_d2_CursorScreenX_off[offsetof(D2_MOUSE_STATE, d2_CursorScreenX) == 36 ? 1 : -1];
-typedef char check_d2_MouseState_d2_CursorScreenY_off[offsetof(D2_MOUSE_STATE, d2_CursorScreenY) == 38 ? 1 : -1];
-typedef char check_d2_MouseState_tail_registry_off[offsetof(D2_MOUSE_STATE, tail_registry) == 48 ? 1 : -1];
+typedef char check_d2_MouseState_tail_registry_off[offsetof(D2_MOUSE_STATE, tail_registry) == 36 ? 1 : -1];
+typedef char check_d2_MouseState_display_counters_off[offsetof(D2_MOUSE_STATE, display_counters) == 1296 ? 1 : -1];
 extern D2_MOUSE_STATE d2_MouseState;
 #define d2_MouseInputTables d2_MouseState.input_tables
-#define d2_CursorScreenX d2_MouseState.d2_CursorScreenX
-#define d2_CursorScreenY d2_MouseState.d2_CursorScreenY
 #define d2_mouse_TailRegistry d2_MouseState.tail_registry
+#define d2_DisplayCounters d2_MouseState.display_counters
 #else
 extern D2_MOUSE_TAILREGISTRY d2_mouse_TailRegistry;
 #endif

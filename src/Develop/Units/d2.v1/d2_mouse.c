@@ -428,6 +428,8 @@ int d2_ActiveDragState = 0;
 
 #if defined(REBREW_GOLD)
 D2_MOUSE_STATE d2_MouseState;
+short d2_CursorScreenY;
+short d2_CursorScreenX;
 #else
 #if !defined(REBREW_GOLDDETL)
 D2_MOUSEINPUTTABLES d2_MouseInputTables;
@@ -437,7 +439,9 @@ int d2_CursorScreenY;
 D2_MOUSE_TAILREGISTRY d2_mouse_TailRegistry;
 #endif
 
+#if !defined(REBREW_GOLD)
 DISPLAY_COUNTER d2_DisplayCounters[6];
+#endif
 
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00476b60 */
@@ -842,8 +846,8 @@ void io_WindowHandler(void)
 	}
 done:
 	d2_mouse_TailRegistry.d2_HoverPreviousControlId = d2_mouse_TailRegistry.d2_HoveredControlId;
-	d2_MouseInputTables.d2_HoverPreviousY = d2_CursorScreenY;
 	d2_MouseInputTables.d2_HoverPreviousX = d2_CursorScreenX;
+	d2_MouseInputTables.d2_HoverPreviousY = d2_CursorScreenY;
 	if (d2_CurrentFont != -1) {
 		sel = d2_CurrentFont;
 	}
