@@ -46,20 +46,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Buttons shown | The game calls the function, which starts this dialog. | `last_action = 0` | `d2_LoadForm` `d2_GetWindowListItem` `d2_CenterDialogWindows` | `d2_RunCharacterDebugDialog:35` |
-| 1 | Buttons shown | click-kill |  | Closed | The kill button takes 2000 health from the character, meant to kill it, and closes the box. | `last_action = 1` | `gm_ApplyEntityHealthDelta` | `d2_RunCharacterDebugDialog:46` |
-| 2 | Buttons shown | click-show |  | Buttons shown | Hides and shows the form. No other call remains in the body. |  | `d2_SetFormVisibility` | `d2_RunCharacterDebugDialog:50` |
-| 3 | Buttons shown | click-marriage | `!married && target_picked` | Buttons shown | Picker filter 0x5409 when the character's gender byte is nonzero, 0x540a when it is 0 (which value is male was not traced). Writes each partner's id into the other's field 0x5c. | `last_action = 2` | `d2_OpenTargetPicker` `cm_SendLogAction` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendTraceEnd` | `d2_RunCharacterDebugDialog:58` |
-| 4 | Buttons shown | click-marriage |  | Buttons shown | The character is already married or no partner was picked, so nothing is sent. |  | `d2_SetFormVisibility` | `d2_RunCharacterDebugDialog:55` |
-| 5 | Buttons shown | click-child | `married && child_slot_free` | Buttons shown | The married character gets a child request. | `last_action = 3` | `cm_RequestAllocSpieler` | `d2_RunCharacterDebugDialog:86` |
-| 6 | Buttons shown | click-child |  | Buttons shown | No spouse or no free child slot, so nothing is sent. |  | `d2_SetFormVisibility` | `d2_RunCharacterDebugDialog:74` |
-| 7 | Buttons shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunCharacterDebugDialog:94` |
+| 0 | Not open | open |  | Buttons shown | The game calls the function, which starts this dialog. | `last_action = 0` | `d2_LoadForm` `d2_GetWindowListItem` `d2_CenterDialogWindows` | `misc_PlayerOptions:35` |
+| 1 | Buttons shown | click-kill |  | Closed | The kill button takes 2000 health from the character, meant to kill it, and closes the box. | `last_action = 1` | `gm_ApplyEntityHealthDelta` | `misc_PlayerOptions:46` |
+| 2 | Buttons shown | click-show |  | Buttons shown | Hides and shows the form. No other call remains in the body. |  | `d2_SetFormVisibility` | `misc_PlayerOptions:50` |
+| 3 | Buttons shown | click-marriage | `!married && target_picked` | Buttons shown | Picker filter 0x5409 when the character's gender byte is nonzero, 0x540a when it is 0 (which value is male was not traced). Writes each partner's id into the other's field 0x5c. | `last_action = 2` | `d2_OpenTargetPicker` `cm_SendLogAction` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendTraceEnd` | `misc_PlayerOptions:58` |
+| 4 | Buttons shown | click-marriage |  | Buttons shown | The character is already married or no partner was picked, so nothing is sent. |  | `d2_SetFormVisibility` | `misc_PlayerOptions:55` |
+| 5 | Buttons shown | click-child | `married && child_slot_free` | Buttons shown | The married character gets a child request. | `last_action = 3` | `cm_RequestAllocSpieler` | `misc_PlayerOptions:86` |
+| 6 | Buttons shown | click-child |  | Buttons shown | No spouse or no free child slot, so nothing is sent. |  | `d2_SetFormVisibility` | `misc_PlayerOptions:74` |
+| 7 | Buttons shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `misc_PlayerOptions:94` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunCharacterDebugDialog(e) | The game calls this function. |
+| `open` | misc_PlayerOptions(e) | The game calls this function. |
 | `click-kill` | [Kill player] | The player clicks this control of the dialog. |
 | `click-show` | [Show He] | The player clicks this control of the dialog. |
 | `click-marriage` | [Marriage] | The player clicks this control of the dialog. |
@@ -79,10 +79,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunCharacterDebugDialog` | C source | EXACT | GOLDTL `0x005b4660` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `misc_PlayerOptions` | C source | EXACT | GOLDTL `0x005b4660` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - Only GOLDTL has a row for this function (0x005b4660).
-- The loop flags are main_LoopFlags with mask 0x38 cleared (d2_RunCharacterDebugDialog:34).
+- The loop flags are main_LoopFlags with mask 0x38 cleared (misc_PlayerOptions:34).

@@ -280,7 +280,7 @@
     "machine": "ui-d2-save-game-dialog"
   },
   {
-    "functions": ["d2_RunSceneChecker"],
+    "functions": ["misc_SceneChecker"],
     "verdict": "machine",
     "machine": "ui-d2-scene-checker"
   },
@@ -310,7 +310,7 @@
     "machine": "ui-d2-schwarzes-brett-dialog"
   },
   {
-    "functions": ["d2_RunScrollPerga"],
+    "functions": ["misc_TestScrollPerga"],
     "verdict": "machine",
     "machine": "ui-d2-scroll-perga"
   },

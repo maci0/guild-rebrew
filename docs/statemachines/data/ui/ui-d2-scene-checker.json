@@ -8,7 +8,7 @@
   "summary": "Developer dialog misc\\scenechecker. Seven buttons open diagnostic views. Every 128th frame it redraws a map of the active scene's cell types. A right click closes it.",
   "sources": [
     {
-      "function": "d2_RunSceneChecker",
+      "function": "misc_SceneChecker",
       "module": "GOLDTL",
       "va": "0x005b4f70",
       "status": "RELOC",
@@ -44,13 +44,13 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowSmapDiagnostics",
-        "2": "d2_ShowScriptMemory",
-        "3": "d2_ShowMemoryStats",
-        "4": "d2_ShowLagerInventoryDebug",
-        "5": "d2_RunTheatreCutscenePicker",
+        "1": "misc_CheckDummies",
+        "2": "misc_CheckScripts",
+        "3": "misc_MemoryCheck",
+        "4": "misc_MarketCheck",
+        "5": "misc_Theatre",
         "6": "d2_ShowPlayerObjektCounts",
-        "7": "d2_ShowCharacterActionDebug"
+        "7": "misc_ShowPlayer"
       },
       "doc": "Last diagnostic view started."
     },
@@ -65,7 +65,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunSceneChecker()",
+      "label": "misc_SceneChecker()",
       "doc": "A developer opens the scene checker tool."
     },
     {
@@ -144,7 +144,7 @@
         "redraws = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunSceneChecker:23",
+      "src": "misc_SceneChecker:23",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -161,9 +161,9 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSceneChecker:39",
+      "src": "misc_SceneChecker:39",
       "calls": [
-        "d2_ShowSmapDiagnostics"
+        "misc_CheckDummies"
       ],
       "doc": "Shows diagnostics for the scene's dummy and map data."
     },
@@ -174,9 +174,9 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSceneChecker:43",
+      "src": "misc_SceneChecker:43",
       "calls": [
-        "d2_ShowScriptMemory"
+        "misc_CheckScripts"
       ],
       "doc": "Shows how much memory the scripts use."
     },
@@ -187,9 +187,9 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSceneChecker:46",
+      "src": "misc_SceneChecker:46",
       "calls": [
-        "d2_ShowMemoryStats"
+        "misc_MemoryCheck"
       ],
       "doc": "Shows general memory statistics."
     },
@@ -200,9 +200,9 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSceneChecker:49",
+      "src": "misc_SceneChecker:49",
       "calls": [
-        "d2_ShowLagerInventoryDebug"
+        "misc_MarketCheck"
       ],
       "doc": "Shows the storage (Lager) inventory debug view."
     },
@@ -213,10 +213,10 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSceneChecker:52",
+      "src": "misc_SceneChecker:52",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_RunTheatreCutscenePicker"
+        "misc_Theatre"
       ],
       "doc": "Lets the developer pick and play a cutscene. The form is hidden while the sub view runs, as for the potions and player buttons."
     },
@@ -227,7 +227,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunSceneChecker:57",
+      "src": "misc_SceneChecker:57",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowPlayerObjektCounts"
@@ -241,10 +241,10 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunSceneChecker:62",
+      "src": "misc_SceneChecker:62",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_ShowCharacterActionDebug"
+        "misc_ShowPlayer"
       ],
       "doc": "Shows what the characters are currently doing."
     },
@@ -255,7 +255,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSceneChecker:116",
+      "src": "misc_SceneChecker:116",
       "doc": "The developer dismisses the tool with the right mouse button."
     },
     {
@@ -263,7 +263,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSceneChecker:120",
+      "src": "misc_SceneChecker:120",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -277,7 +277,7 @@
         "redraws += has_map && frame_no % 128 == 0",
         "frame_no++"
       ],
-      "src": "d2_RunSceneChecker:69",
+      "src": "misc_SceneChecker:69",
       "calls": [
         "d2_Plot"
       ],

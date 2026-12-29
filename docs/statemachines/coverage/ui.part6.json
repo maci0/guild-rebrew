@@ -63,7 +63,7 @@
     "machine": "ui-d2-status-banner"
   },
   {
-    "functions": ["d2_ShowSupermap"],
+    "functions": ["misc_ShowSupermap"],
     "verdict": "machine",
     "machine": "ui-d2-supermap-dialog"
   },

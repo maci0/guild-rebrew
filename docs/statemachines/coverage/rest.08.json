@@ -421,10 +421,10 @@
     "reason": "Adds a centered text control of width w and the given font to the current window, first rendering the text into the window paintbox when the window has one."
   },
   {
-    "functions": ["d2_ShowCharacterActionDebug"],
+    "functions": ["misc_ShowPlayer"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-checker",
-    "reason": "Debug list of up to 0x3f entities per column with their active Handlung counts in two child windows, filled once; a click on an entry opens d2_RunCharacterDebugDialog for it, a right click closes."
+    "reason": "Debug list of up to 0x3f entities per column with their active Handlung counts in two child windows, filled once; a click on an entry opens misc_PlayerOptions for it, a right click closes."
   },
   {
     "functions": ["main_ChooseNetwork"],
@@ -593,7 +593,7 @@
     "reason": "Church top five donors list: polls gm_GetKircheTop5 every frame and redraws the five person tiles with names and amounts when a rank changes, until a right click."
   },
   {
-    "functions": ["d2_ShowLagerInventoryDebug"],
+    "functions": ["misc_MarketCheck"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-checker",
     "reason": "Debug window that rewrites, every frame, each town's active market stock slots with base, price factor, price, credit value and four stock statistics, until a right click."
@@ -627,7 +627,7 @@
     "reason": "Shows the Meisterbrief form with texts 0x1949 and 0x194e (certificate not yet available) until a right click."
   },
   {
-    "functions": ["d2_ShowMemoryStats"],
+    "functions": ["misc_MemoryCheck"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-checker",
     "reason": "Debug window opened from the scene checker that rewrites, every frame, the memory used by scene objects, textures, terrain, animations and the counts of characters and entities, until a right click."
@@ -735,7 +735,7 @@
     "reason": "Tailor Plausch (chat) dialog: finds up to building-tech-limited most wanted crime targets, and on yes links evidence for each, lowers both parties' health by one, changes bit 0x20000 of the player's +0x1cc and posts messages; with no target found it only lowers the other's health."
   },
   {
-    "functions": ["d2_ShowScriptMemory"],
+    "functions": ["misc_CheckScripts"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-checker",
     "reason": "Debug window that lists every active event script slot with its memory size and the total each frame until right click."
@@ -747,7 +747,7 @@
     "reason": "Sell-building offer: a price slider from half to one and a half times the building value, and button 2 sends message type 0x1b with the chosen price and shows a confirmation; closes when the building is gone or flagged 0x400."
   },
   {
-    "functions": ["d2_ShowSmapDiagnostics"],
+    "functions": ["misc_CheckDummies"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-checker",
     "reason": "Debug window that collects scene objects and marks each whose position is off the super map or on a blocked cell (0 or 10), then waits for right click."

@@ -66,7 +66,7 @@
     "reason": "Primary source of ui-d2-theater-interior-hud."
   },
   {
-    "functions": ["d2_RunTheatreCutscenePicker"],
+    "functions": ["misc_Theatre"],
     "verdict": "machine",
     "machine": "ui-d2-theatre-cutscene-picker",
     "reason": "Primary source of ui-d2-theatre-cutscene-picker."

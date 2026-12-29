@@ -132,7 +132,7 @@
     "machine": "ui-d2-character-actions-hud"
   },
   {
-    "functions": ["d2_RunCharacterDebugDialog"],
+    "functions": ["misc_PlayerOptions"],
     "verdict": "machine",
     "machine": "ui-d2-character-debug-dialog"
   },

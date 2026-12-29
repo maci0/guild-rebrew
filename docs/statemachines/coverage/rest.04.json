@@ -892,7 +892,7 @@
     "reason": "Counts the action's actor slots at +0x8c that are not -1."
   },
   {
-    "functions": ["he_CountActiveHandlungen"],
+    "functions": ["misc_GetHeCount"],
     "verdict": "stateless",
     "reason": "Counts action records matching an entity filter, or all of them when the filter is null."
   },

@@ -49,23 +49,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The debug window is built with its seven buttons. | `frame_no = 0`<br>`opened = 0`<br>`redraws = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `d2_RunSceneChecker:23` |
-| 1 | Dialog loop | btn-dummies |  | Dialog loop | Shows diagnostics for the scene's dummy and map data. | `opened = 1` | `d2_ShowSmapDiagnostics` | `d2_RunSceneChecker:39` |
-| 2 | Dialog loop | btn-script |  | Dialog loop | Shows how much memory the scripts use. | `opened = 2` | `d2_ShowScriptMemory` | `d2_RunSceneChecker:43` |
-| 3 | Dialog loop | btn-memory |  | Dialog loop | Shows general memory statistics. | `opened = 3` | `d2_ShowMemoryStats` | `d2_RunSceneChecker:46` |
-| 4 | Dialog loop | btn-market |  | Dialog loop | Shows the storage (Lager) inventory debug view. | `opened = 4` | `d2_ShowLagerInventoryDebug` | `d2_RunSceneChecker:49` |
-| 5 | Dialog loop | btn-theatre |  | Dialog loop | Lets the developer pick and play a cutscene. The form is hidden while the sub view runs, as for the potions and player buttons. | `opened = 5` | `d2_SetFormVisibility` `d2_RunTheatreCutscenePicker` | `d2_RunSceneChecker:52` |
-| 6 | Dialog loop | btn-potions |  | Dialog loop | Shows object counts per player. | `opened = 6` | `d2_SetFormVisibility` `d2_ShowPlayerObjektCounts` | `d2_RunSceneChecker:57` |
-| 7 | Dialog loop | btn-player |  | Dialog loop | Shows what the characters are currently doing. | `opened = 7` | `d2_SetFormVisibility` `d2_ShowCharacterActionDebug` | `d2_RunSceneChecker:62` |
-| 8 | Dialog loop | right-click |  | Dialog loop | The developer dismisses the tool with the right mouse button. | `close_requested = 1` |  | `d2_RunSceneChecker:116` |
-| 9 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSceneChecker:120` |
-| 10 | Dialog loop | frame |  | Dialog loop | The tool stays open. Every 128th frame the scene map picture is redrawn, with one colour family per group of cell types; what each cell type number stands for is not named in this function. | `redraws += has_map && frame_no % 128 == 0`<br>`frame_no++` | `d2_Plot` | `d2_RunSceneChecker:69` |
+| 0 | Not running | enter |  | Dialog loop | The debug window is built with its seven buttons. | `frame_no = 0`<br>`opened = 0`<br>`redraws = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `misc_SceneChecker:23` |
+| 1 | Dialog loop | btn-dummies |  | Dialog loop | Shows diagnostics for the scene's dummy and map data. | `opened = 1` | `misc_CheckDummies` | `misc_SceneChecker:39` |
+| 2 | Dialog loop | btn-script |  | Dialog loop | Shows how much memory the scripts use. | `opened = 2` | `misc_CheckScripts` | `misc_SceneChecker:43` |
+| 3 | Dialog loop | btn-memory |  | Dialog loop | Shows general memory statistics. | `opened = 3` | `misc_MemoryCheck` | `misc_SceneChecker:46` |
+| 4 | Dialog loop | btn-market |  | Dialog loop | Shows the storage (Lager) inventory debug view. | `opened = 4` | `misc_MarketCheck` | `misc_SceneChecker:49` |
+| 5 | Dialog loop | btn-theatre |  | Dialog loop | Lets the developer pick and play a cutscene. The form is hidden while the sub view runs, as for the potions and player buttons. | `opened = 5` | `d2_SetFormVisibility` `misc_Theatre` | `misc_SceneChecker:52` |
+| 6 | Dialog loop | btn-potions |  | Dialog loop | Shows object counts per player. | `opened = 6` | `d2_SetFormVisibility` `d2_ShowPlayerObjektCounts` | `misc_SceneChecker:57` |
+| 7 | Dialog loop | btn-player |  | Dialog loop | Shows what the characters are currently doing. | `opened = 7` | `d2_SetFormVisibility` `misc_ShowPlayer` | `misc_SceneChecker:62` |
+| 8 | Dialog loop | right-click |  | Dialog loop | The developer dismisses the tool with the right mouse button. | `close_requested = 1` |  | `misc_SceneChecker:116` |
+| 9 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `misc_SceneChecker:120` |
+| 10 | Dialog loop | frame |  | Dialog loop | The tool stays open. Every 128th frame the scene map picture is redrawn, with one colour family per group of cell types; what each cell type number stands for is not named in this function. | `redraws += has_map && frame_no % 128 == 0`<br>`frame_no++` | `d2_Plot` | `misc_SceneChecker:69` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunSceneChecker() | A developer opens the scene checker tool. |
+| `enter` | misc_SceneChecker() | A developer opens the scene checker tool. |
 | `btn-dummies` | Button ib_Dummies_checken | The developer presses the button that checks the scene's dummies (placement markers). |
 | `btn-script` | Button ib_Script_Info | The developer asks for script memory information. |
 | `btn-memory` | Button ib_Memory_Info | The developer asks for memory statistics. |
@@ -83,14 +83,14 @@ stateDiagram-v2
 | `has_map` | input | bool | 1 |  | d3_ActiveScene+0xb0 holds a map pointer. |
 | `frame_no` | internal | int | 0 |  | Local frame counter, starts at 0 and counts loop passes. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_ShowSmapDiagnostics, 2 = d2_ShowScriptMemory, 3 = d2_ShowMemoryStats, 4 = d2_ShowLagerInventoryDebug, 5 = d2_RunTheatreCutscenePicker, 6 = d2_ShowPlayerObjektCounts, 7 = d2_ShowCharacterActionDebug | Last diagnostic view started. |
+| `opened` | output | int | 0 | 0 = none, 1 = misc_CheckDummies, 2 = misc_CheckScripts, 3 = misc_MemoryCheck, 4 = misc_MarketCheck, 5 = misc_Theatre, 6 = d2_ShowPlayerObjektCounts, 7 = misc_ShowPlayer | Last diagnostic view started. |
 | `redraws` | output | int | 0 |  | Number of map redraws. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSceneChecker` | C source | EXACT | GOLDTL `0x005b4f70` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `misc_SceneChecker` | C source | EXACT | GOLDTL `0x005b4f70` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

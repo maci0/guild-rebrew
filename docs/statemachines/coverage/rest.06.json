@@ -809,9 +809,9 @@
     "reason": "Lists up to four persons named as partner in 0x6f actions started by the person and fills their status text and filter result."
   },
   {
-    "functions": ["d2_CollectDebugObject"],
+    "functions": ["misc_FindDummy"],
     "verdict": "stateless",
-    "reason": "Scene visitor callback for d2_ShowSmapDiagnostics that appends an object to a 128-entry debug list and returns 0 once it is full."
+    "reason": "Scene visitor callback for misc_CheckDummies that appends an object to a 128-entry debug list and returns 0 once it is full."
   },
   {
     "functions": ["d2_CollectDuelOrPruegelCandidates"],

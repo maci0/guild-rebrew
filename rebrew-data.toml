@@ -122908,22 +122908,24 @@ built_va = "0x778b00"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00778b20"]
-type = "char *[]"
-name = "d2_SmapDebugObjects"
-size = 4
+type = "char *[128]"
+name = "misc_dummies"
+size = 512
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:01:51+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/debug.c"
 status = "EXACT"
 
 ["GOLDTL.0x00778b20".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "9dc3323604be67fc9d0bde5365b54bc8c76880853c3e580b2304d1e0f5f893eb"
-definition_hash = "d9f876055afa943c75164bb57f4b291d5c129120a98a846994aba16e512e791a"
+input_hash = "a5c85a649fa8ec12f6927ed1650f5ec0d51e2c6f239a54a0529fe86dcef540ac"
+definition_hash = "d39453ed4b1260ea195e7866963861ec7912aa4f952224b5894ae0ab56a4bd56"
 built_va = "0x778b20"
 placement_method = "link-symbol"
-measured_at = "2026-12-27T09:46:26+00:00"
+writer = "verify"
+measured_at = "2026-12-29T05:58:56+00:00"
 ["GOLDTL.0x00778d20"]
 type = "int"
 name = "d2_CityMapHeight"

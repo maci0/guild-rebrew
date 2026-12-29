@@ -218,7 +218,7 @@ int d2_RunTaschendiebstahlDialog(int unused, char* param);
 #endif
 
 #ifndef REBREW_SERVER
-char d2_CollectDebugObject(int value);
+char misc_FindDummy(int value);
 #endif
 
 #ifndef REBREW_SERVER
@@ -668,7 +668,7 @@ void mis_ShowContinueNoMission(int flags);
 void d2_RunSpyCabinetDialog(int building);
 void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3);
 void lc_KircheTaufe(char* e, int unused);
-void d2_RunTheatreCutscenePicker(void);
+void misc_Theatre(void);
 int ob_Transport(int buildingArg, int modeFlags);
 int d2_RunUnterschlagungDialog(char* entity, int* request);
 void d2_RunWechselGebuehrenDialog(char* o);
@@ -711,7 +711,7 @@ int d2_ShowBecircenDialog(unsigned short* target);
 void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e);
 void sv_InfopanelGebaeude(unsigned char* building);
 void d2_ShowBuildingMenu(void);
-void d2_ShowCharacterActionDebug(void);
+void misc_ShowPlayer(void);
 int main_ChooseNetwork(void);
 int d2_ShowChooseProfessionDialog2(void* actor, void* request);
 int d2_ShowDuelChallengeDialog(unsigned char* e);
@@ -723,12 +723,12 @@ int d2_ShowGesetzDialog(char* entity, int* request);
 void opt_GfxOptions(void);
 int d2_ShowIncitingHatredDialog(char* actor, char* request);
 void lc_KircheTop5(void);
-void d2_ShowLagerInventoryDebug(void);
+void misc_MarketCheck(void);
 int opt_LoadGame(void);
 void main_LoadingFormAppears(void);
 void d2_ShowLoanDialog(char* p);
 void d2_ShowMeisterbriefPendingDialog(void);
-void d2_ShowMemoryStats(void);
+void misc_MemoryCheck(void);
 int d2_ShowMessageBox(char* text, unsigned int flags);
 int mis_PreviewMission(int a1, int flags);
 void mis_ShowMissionForPlayer(int key);
@@ -741,9 +741,9 @@ void d2_ShowPlayerObjektCounts(void);
 void prv_Panel(char* x, int mode, int y);
 void d2_ShowProductionSelection(char* a);
 void ob_GebaeudeRenovieren(unsigned char* eArg);
-void d2_ShowScriptMemory(void);
+void misc_CheckScripts(void);
 int main_SearchNetworkGame(int a0);
-void d2_ShowSmapDiagnostics(void);
+void misc_CheckDummies(void);
 void opt_SfxOptions(void);
 void d2_ShowSpielerInfoDialog(void* raw_person, int read_only);
 void sim_ViewTaxes(void);

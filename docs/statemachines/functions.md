@@ -1108,7 +1108,6 @@ Game functions cited as the source of a machine.
 | `d2_RunCardGameDialog` | [Tavern card game dialog](machines/ui/ui-d2-card-game-dialog.md) | native | EXACT |
 | `d2_RunCharacterActionsHud` | [Character actions HUD](machines/ui/ui-d2-character-actions-hud.md) | source | EXACT |
 | `d2_RunCharacterActionsHud` | [Residence rooms](machines/ui/map-ui-residence.md) | source | EXACT |
-| `d2_RunCharacterDebugDialog` | [Character debug dialog](machines/ui/ui-d2-character-debug-dialog.md) | source | EXACT |
 | `d2_RunChatConsole` | [Chat console](machines/ui/ui-d2-chat-console.md) | source | EXACT |
 | `d2_RunChooseIntroMenu` | [New game: difficulty menu](machines/ui/ui-d2-choose-intro-menu.md) | source | EXACT |
 | `d2_RunChooseMissionWarning` | [Mission pick with multiplayer warning](machines/ui/ui-d2-choose-mission-warning.md) | source | EXACT |
@@ -1232,11 +1231,9 @@ Game functions cited as the source of a machine.
 | `d2_RunRoutingSettingsDialog` | [Route settings dialog](machines/ui/ui-d2-routing-settings-dialog.md) | source | EXACT |
 | `d2_RunSabotageActionsHud` | [Sabotage actions menu loop](machines/ui/ui-d2-sabotage-actions-hud.md) | source | EXACT |
 | `d2_RunSabotageDialog` | [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) | source | EXACT |
-| `d2_RunSceneChecker` | [Scene checker debug dialog](machines/ui/ui-d2-scene-checker.md) | source | EXACT |
 | `d2_RunSchleichendeLaehmungDialog` | [Schleichende Laehmung dialog](machines/ui/ui-d2-schleichende-laehmung-dialog.md) | native | EXACT |
 | `d2_RunSchmiedeInteriorHud` | [Schmiede interior menu loop](machines/ui/ui-d2-schmiede-interior-hud.md) | source | EXACT |
 | `d2_RunSchneiderMenu` | [Schneider menu loop](machines/ui/ui-d2-schneider-menu.md) | source | EXACT |
-| `d2_RunScrollPerga` | [Scroll parchment loop](machines/ui/ui-d2-scroll-perga.md) | source | EXACT |
 | `d2_RunSeance` | [Seance formula playback](machines/ui/ui-d2-seance.md) | source | EXACT |
 | `d2_RunSeanceAction` | [Seance action flow](machines/ui/ui-d2-seance-action.md) | native | EXACT |
 | `d2_RunSeanceDialog` | [Seance result dialog: evidence](machines/ui/ui-d2-seance-dialog.md) | source | EXACT |
@@ -1267,7 +1264,6 @@ Game functions cited as the source of a machine.
 | `d2_RunTechTreeDialog` | [Tech tree (building upgrade) dialog](machines/ui/ui-d2-tech-tree-dialog.md) | native | EXACT |
 | `d2_RunTheaterInteriorHud` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
 | `d2_RunTheaterInteriorHud` | [Theater interior HUD](machines/ui/ui-d2-theater-interior-hud.md) | source | EXACT |
-| `d2_RunTheatreCutscenePicker` | [Theatre cutscene picker (test menu)](machines/ui/ui-d2-theatre-cutscene-picker.md) | source | EXACT |
 | `d2_RunTischlereiInteriorHud` | [Tischlerei (joinery) interior HUD](machines/ui/ui-d2-tischlerei-interior-hud.md) | source | EXACT |
 | `d2_RunTischlereiInteriorHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
 | `d2_RunTradeRouteEditor` | [Trade route editor (cart route map)](machines/ui/ui-d2-trade-route-editor.md) | source | EXACT |
@@ -1346,7 +1342,6 @@ Game functions cited as the source of a machine.
 | `d2_ShowPrivilegien` | [Privilegien (office privileges) list](machines/ui/ui-d2-privilegien-dialog.md) | source | EXACT |
 | `d2_ShowStatusBanner` | [Status banner text](machines/ui/ui-d2-status-banner.md) | source | EXACT |
 | `d2_ShowStatusBanner` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
-| `d2_ShowSupermap` | [Supermap debug view](machines/ui/ui-d2-supermap-dialog.md) | source | EXACT |
 | `d2_ShowTabbedSelectionDialog` | [Tabbed building or person list dialog](machines/ui/ui-d2-tabbed-selection-dialog.md) | source | EXACT |
 | `d2_ShowTitleAward` | [Office, title and council screens](machines/ui/map-ui-office.md) | source | EXACT |
 | `d2_ShowTitleAward` | [Title award popup](machines/ui/ui-d2-title-award-popup.md) | source | EXACT |
@@ -2915,6 +2910,11 @@ Game functions cited as the source of a machine.
 | `mis_ShowMissionOutro` | [Mission briefing dialog](machines/ui/ui-d2-mission-briefing-dialog.md) | source | EXACT |
 | `mis_ShowSlaveCooperative` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | EXACT |
 | `mis_ShowSlaveNoncooperative` | [Mission dialog](machines/ui/ui-d2-show-mission-dialog.md) | source | EXACT |
+| `misc_PlayerOptions` | [Character debug dialog](machines/ui/ui-d2-character-debug-dialog.md) | source | EXACT |
+| `misc_SceneChecker` | [Scene checker debug dialog](machines/ui/ui-d2-scene-checker.md) | source | EXACT |
+| `misc_ShowSupermap` | [Supermap debug view](machines/ui/ui-d2-supermap-dialog.md) | source | EXACT |
+| `misc_TestScrollPerga` | [Scroll parchment loop](machines/ui/ui-d2-scroll-perga.md) | source | EXACT |
+| `misc_Theatre` | [Theatre cutscene picker (test menu)](machines/ui/ui-d2-theatre-cutscene-picker.md) | source | EXACT |
 | `msg_SesselVertauschen` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `msx_CloseWaveStreams` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | EXACT |
 | `msx_Exit` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |

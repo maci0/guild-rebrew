@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_ShowSupermap(map, x0, y0, x1, y1) | Debug code opens the view for a map and two points. |
+| `open` | misc_ShowSupermap(map, x0, y0, x1, y1) | Debug code opens the view for a map and two points. |
 | `frame` | frame | One frame of the dialog loop. |
 | `right-click` | right mouse button released | The player dismisses the view. |
 
@@ -62,10 +62,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowSupermap` | C source | EXACT | GOLDTL `0x005b5290` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `misc_ShowSupermap` | C source | EXACT | GOLDTL `0x005b5290` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 
 - GOLDTL 0x005b5290. The loop flags 0x277c7, the modulo 8 test at 0x005b5302, the cell type compares and the counter increment at 0x005b5460 were read from the native code and agree with the C.
 - The meaning of the cell types is not named in the code.
-- d2_ShowSupermap (0x005b5290) is referenced only by itself (its own address passed to MASTER at 0x005b52c4 and 0x005b547c); GoldTL has no other call, jump or data reference, so the dialog is probably unused in the shipped game.
+- misc_ShowSupermap (0x005b5290) is referenced only by itself (its own address passed to MASTER at 0x005b52c4 and 0x005b547c); GoldTL has no other call, jump or data reference, so the dialog is probably unused in the shipped game.

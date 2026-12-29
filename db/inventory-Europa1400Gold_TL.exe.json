@@ -94717,7 +94717,7 @@
   {
     "va": 5977184,
     "size": 35,
-    "name": "fcn.005b3460",
+    "name": "misc_FindDummy",
     "extent_history": [
       {
         "old_size": 48,
@@ -94731,7 +94731,7 @@
   {
     "va": 5977232,
     "size": 455,
-    "name": "fcn.005b3490",
+    "name": "misc_CheckDummies",
     "extent_history": [
       {
         "old_size": 455,
@@ -94752,7 +94752,7 @@
   {
     "va": 5977696,
     "size": 356,
-    "name": "fcn.005b3660",
+    "name": "misc_CheckScripts",
     "extent_history": [
       {
         "old_size": 356,
@@ -94773,7 +94773,7 @@
   {
     "va": 5978064,
     "size": 481,
-    "name": "fcn.005b37d0",
+    "name": "misc_MemoryCheck",
     "extent_history": [
       {
         "old_size": 481,
@@ -94794,7 +94794,7 @@
   {
     "va": 5978560,
     "size": 404,
-    "name": "fcn.005b39c0",
+    "name": "misc_MarketCheck",
     "extent_history": [
       {
         "old_size": 404,
@@ -94815,7 +94815,7 @@
   {
     "va": 5978976,
     "size": 2293,
-    "name": "fcn.005b3b60",
+    "name": "misc_Theatre",
     "extent_history": [
       {
         "old_size": 2293,
@@ -94836,7 +94836,7 @@
   {
     "va": 5981280,
     "size": 78,
-    "name": "fcn.005b4460",
+    "name": "misc_TestScrollPerga",
     "extent_history": [
       {
         "old_size": 134,
@@ -94857,7 +94857,7 @@
   {
     "va": 5981360,
     "size": 54,
-    "name": "fcn.005b44b0",
+    "name": "misc_GetHeCount",
     "extent_history": [
       {
         "old_size": null,
@@ -94913,7 +94913,7 @@
   {
     "va": 5981792,
     "size": 1561,
-    "name": "fcn.005b4660",
+    "name": "misc_PlayerOptions",
     "extent_history": [
       {
         "old_size": 1561,
@@ -94934,7 +94934,7 @@
   {
     "va": 5983360,
     "size": 741,
-    "name": "fcn.005b4c80",
+    "name": "misc_ShowPlayer",
     "extent_history": [
       {
         "old_size": 741,
@@ -94955,7 +94955,7 @@
   {
     "va": 5984112,
     "size": 795,
-    "name": "fcn.005b4f70",
+    "name": "misc_SceneChecker",
     "extent_history": [
       {
         "old_size": 795,
@@ -94976,7 +94976,7 @@
   {
     "va": 5984912,
     "size": 544,
-    "name": "fcn.005b5290"
+    "name": "misc_ShowSupermap"
   },
   {
     "va": 5985456,

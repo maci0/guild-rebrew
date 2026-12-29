@@ -229,7 +229,7 @@ constants leads to it from the entry point or from a dword in a data section. An
 unused vtable still makes its methods reachable, so the counts are lower bounds.
 
 None of the 593 game functions has a German twin (see [`docs/de/README.md`](de/README.md)). Many are debug and tool code, for example
-`d2_DispatchDebugHotkey`, `d2_RunCharacterDebugDialog`, `d2_RunSceneChecker` and
+`d2_DispatchDebugHotkey`, `misc_PlayerOptions`, `misc_SceneChecker` and
 `shp_GrabBit24`. A GOLDTL function without a German twin may therefore be unused code
 that the German link removed.
 

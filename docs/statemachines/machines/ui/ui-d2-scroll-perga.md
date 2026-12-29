@@ -41,16 +41,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Scrolling | The parchment is created and starts scrolling. | `alive = 1`<br>`close_requested = 0` | `sv_OpenScrollPerga` | `d2_RunScrollPerga:3` |
-| 1 | Scrolling | right-click |  | Scrolling | The player ends the scroll with the right mouse button. | `close_requested = 1` |  | `d2_RunScrollPerga:6` |
-| 2 | Scrolling | frame | `close_requested` | Closed | The parchment is taken off the screen. | `alive = 0` | `sv_CloseScrollPerga` | `d2_RunScrollPerga:10` |
-| 3 | Scrolling | frame |  | Scrolling | The text moves on by one frame. |  | `sv_UpdateScrollPerga` | `d2_RunScrollPerga:5` |
+| 0 | Not running | enter |  | Scrolling | The parchment is created and starts scrolling. | `alive = 1`<br>`close_requested = 0` | `sv_OpenScrollPerga` | `misc_TestScrollPerga:3` |
+| 1 | Scrolling | right-click |  | Scrolling | The player ends the scroll with the right mouse button. | `close_requested = 1` |  | `misc_TestScrollPerga:6` |
+| 2 | Scrolling | frame | `close_requested` | Closed | The parchment is taken off the screen. | `alive = 0` | `sv_CloseScrollPerga` | `misc_TestScrollPerga:10` |
+| 3 | Scrolling | frame |  | Scrolling | The text moves on by one frame. |  | `sv_UpdateScrollPerga` | `misc_TestScrollPerga:5` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunScrollPerga() | The game shows a scrolling parchment text, set up in sv_OpenScrollPerga and not visible here. |
+| `enter` | misc_TestScrollPerga() | The game shows a scrolling parchment text, set up in sv_OpenScrollPerga and not visible here. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
 | `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunScrollPerga` | C source | EXACT | GOLDTL `0x005b4460` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `misc_TestScrollPerga` | C source | EXACT | GOLDTL `0x005b4460` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

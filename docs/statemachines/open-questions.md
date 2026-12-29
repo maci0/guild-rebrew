@@ -3327,7 +3327,7 @@ instruction, and edition differences.
 ### [Toby test cutscene](machines/cutscenes/cut-toby-cutscene.md)
 
 - The registration in cut_Open:9 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.
-- The scene is not reachable in GOLDTL. Cutscene entries are created only from packets sent through cm_EnqueueStagedPacket (0x004c5980; cm_RequestCreateCutscene 0x004c59b0 has no caller). All 21 call sites were read and every one sets a nonzero type at +8: 1 (main_PlayGame), 2 (he_RunProzess), 3 (raids, attacks, patrols, d2_BroadcastCutscene0xa2), 4 (duel, debug hotkey 0x00535f02), 5 (executions, Prozess punishment), 6 (courtship 0x0054d5ed, debug hotkey 0x00536416), 7 (births), 8 (character death), 0xa (Pacht), and 4 to 0xa from d2_RunTheatreCutscenePicker. Type 0 could only come back from a savegame entry. Who Toby is cannot be read from the code: the only trace is the scene file name cutscene_toby.ed3.
+- The scene is not reachable in GOLDTL. Cutscene entries are created only from packets sent through cm_EnqueueStagedPacket (0x004c5980; cm_RequestCreateCutscene 0x004c59b0 has no caller). All 21 call sites were read and every one sets a nonzero type at +8: 1 (main_PlayGame), 2 (he_RunProzess), 3 (raids, attacks, patrols, d2_BroadcastCutscene0xa2), 4 (duel, debug hotkey 0x00535f02), 5 (executions, Prozess punishment), 6 (courtship 0x0054d5ed, debug hotkey 0x00536416), 7 (births), 8 (character death), 0xa (Pacht), and 4 to 0xa from misc_Theatre. Type 0 could only come back from a savegame entry. Who Toby is cannot be read from the code: the only trace is the scene file name cutscene_toby.ed3.
 
 ### [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md)
 
@@ -4871,7 +4871,7 @@ instruction, and edition differences.
 
 ### [Debug subsystem toggles](machines/game-rules/debug-subsystem-toggles.md)
 
-- All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, d2_ShowSupermap clears and restores the characters flag (d2_ShowSupermap:17,77); that dialog is probably unused, since nothing outside it refers to 0x005b5290.
+- All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, misc_ShowSupermap clears and restores the characters flag (misc_ShowSupermap:17,77); that dialog is probably unused, since nothing outside it refers to 0x005b5290.
 - Key letters are the US layout names of the scancodes.
 
 ### [Dice game player stage](machines/game-rules/dice-game-player-stage.md)
@@ -6528,7 +6528,7 @@ instruction, and edition differences.
 
 - A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - Only GOLDTL has a row for this function (0x005b4660).
-- The loop flags are main_LoopFlags with mask 0x38 cleared (d2_RunCharacterDebugDialog:34).
+- The loop flags are main_LoopFlags with mask 0x38 cleared (misc_PlayerOptions:34).
 
 ### [Chat console](machines/ui/ui-d2-chat-console.md)
 
@@ -8211,7 +8211,7 @@ instruction, and edition differences.
 
 - GOLDTL 0x005b5290. The loop flags 0x277c7, the modulo 8 test at 0x005b5302, the cell type compares and the counter increment at 0x005b5460 were read from the native code and agree with the C.
 - The meaning of the cell types is not named in the code.
-- d2_ShowSupermap (0x005b5290) is referenced only by itself (its own address passed to MASTER at 0x005b52c4 and 0x005b547c); GoldTL has no other call, jump or data reference, so the dialog is probably unused in the shipped game.
+- misc_ShowSupermap (0x005b5290) is referenced only by itself (its own address passed to MASTER at 0x005b52c4 and 0x005b547c); GoldTL has no other call, jump or data reference, so the dialog is probably unused in the shipped game.
 
 ### [Surface creation by storage flags and pixel format](machines/ui/ui-gfx-create-surface.md)
 
