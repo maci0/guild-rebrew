@@ -498975,13 +498975,14 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00541a50"]
 size = 45
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_actions.c"
+updated_by = "rehome"
+updated_at = "2026-12-29T11:45:32+00:00"
+file = "src/Develop/DieGildeAddOn/messages/he_events.c"
 name = "he_SetActionDeadlineToCurrentTime"
 kind = "FUNCTION"
 symbol = "_he_SetActionDeadlineToCurrentTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_actions.c"
 
 ["GOLDDE.0x00541a50".verification]
 source_hash = "2d1f45b383afe0d6880df527d75cdf58366ca7f7692706b0d59b127312c61c5f"

@@ -6072,9 +6072,8 @@ void he_RunMeisterPruefung(char* action)
 	}
 }
 
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLD 0x0055ce60 */
-/* ADDRESS: GOLDDE 0x00541a50 */
 /* he_SetActionDeadlineToCurrentTime: copy 0x770ae0 block into a+0x52. */
 void he_SetActionDeadlineToCurrentTime(char* a)
 {
