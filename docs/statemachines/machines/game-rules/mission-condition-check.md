@@ -181,5 +181,5 @@ stateDiagram-v2
 
 - All test functions are RELOC in GoldTL and were read; the docs give what each one compares. The dynasty record fields are money totals: +0x2c crime, +0x30 fights, +0x34 ransom, +0x38 production, +0x3c trade. The game names of the building classes and of the town summary entries are not established.
 - gm_MissionCheckTriggerFlag is only read and cleared here (mis_CheckSuccess:10-12). No C file in the repository sets it.
-- Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of mission_ids.h.
+- Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of GM_MISSION_ID in gm_mission.c.
 - gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after mis_UpdateTime, so the callers (mis_CheckSuccess:31,49, mis_ChkGraf) receive that call's result in eax; pred is that result.

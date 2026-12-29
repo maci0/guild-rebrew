@@ -11,10 +11,29 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-#include "Develop/DieGildeAddOn/game/trial_event_view.h"
+typedef struct TRIAL_EVENT_VIEW {
+	int event_kind;
+	float severity;
+	int unknown_08;
+	char unknown_0c[8];
+	int accuser_id;
+	int accused_id;
+	int judge_id;
+	char unknown_20[8];
+	int torturer_id;
+	char unknown_2c[0x18];
+	int unknown_44;
+	int unknown_48;
+} TRIAL_EVENT_VIEW;
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
-#include "Develop/DieGildeAddOn/game/gm_torture_multiplier.h"
+/* GOLDTL 0x664260: 7 entries looked up by key. */
+typedef struct {
+	int key;
+	int mult;
+	float b;
+	float c;
+} GM_TORTURE_MULTIPLIER;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #undef gm_CalcProzessBasePenalty

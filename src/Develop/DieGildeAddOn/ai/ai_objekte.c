@@ -2,7 +2,20 @@
 #include <math.h>
 #include "DieGildeAddOn/game/game_storage.h"
 #include "DieGildeAddOn/ai/ai_storage.h"
-#include "Develop/DieGildeAddOn/game/entity_candidate.h"
+typedef struct ENTITY_CANDIDATE {
+	char* entity;
+	float score;
+	int flags;
+} ENTITY_CANDIDATE;
+/* SIZE 0x0c */
+
+extern ENTITY_CANDIDATE ai_ActionCandidates[];
+
+typedef struct {
+	ENTITY_CANDIDATE* cur;
+	int step;
+} ENTITY_CANDIDATE_RING;
+extern ENTITY_CANDIDATE_RING* const ai_CandidateRingPtr;
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
@@ -23,7 +36,22 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/game/cannon_shot.h"
+typedef struct {
+	float values[5];
+} CannonMassEntry;
+
+/* The computed cannon shot. The vectors in the middle are written one by one, through the gm_Cannon* names. */
+typedef struct {
+	int building_id;
+	char vectors[0x40];
+	int trajectory;
+	int ammo_kind;
+	int power;
+	int fx_index;
+	CannonMassEntry entry;
+	int cost;
+	int damage;
+} GM_CANNON_SHOT;
 /* clang-format on */
 
 #define PSC(o, v, f)                                                                                                   \

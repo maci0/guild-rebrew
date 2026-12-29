@@ -26,7 +26,24 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-#include "Develop/DieGildeAddOn/game/mission_ids.h"
+/* Inferred names; evidence: mis_CheckSuccess unique case predicate calls; ambiguous shared-predicate variants left numeric. */
+typedef enum GM_MISSION_ID {
+	gm_MISSION_HAS_MATURE_CATEGORY2_BUILDING = 0x8,
+	gm_MISSION_HAS_THREE_FULLY_EQUIPPED_BUILDINGS = 0xc,
+	gm_MISSION_CHECK_SECONDARY_AMOUNT_THRESHOLD = 0x1b,
+	gm_MISSION_HAS_MIN_ENTITY_GOLD = 0x1f,
+	gm_MISSION_HAS_THREE_TYPE7_ENTITIES = 0x21,
+	gm_MISSION_HAS_THREE_ENTITY_HOLDINGS = 0x26,
+	gm_MISSION_HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP = 0x27,
+	gm_MISSION_HAS_MIN_OWNED_ENTITY_PERCENT = 0x29,
+	gm_MISSION_HAS_BUILDING_GROUP_MONOPOLY = 0x2b,
+	gm_MISSION_HAS_ALL_CATEGORY_BUILDINGS = 0x2c,
+	gm_MISSION_CHECK_CITY_STAT_THRESHOLDS = 0x2d,
+	gm_MISSION_CHECK_ECONOMY_CANDIDATE_LIMIT = 0x2e,
+	gm_MISSION_HAS_MIN_BUILDING_OWNERSHIP_SHARE = 0x2f,
+	gm_MISSION_HAS_ZERO_LAW0X11_TO1C_SUM = 0x30,
+	gm_MISSION_HAS_NO_TYPE5_OWNER = 0x31
+} GM_MISSION_ID;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #undef mis_UpdateTime
 /* clang-format on */

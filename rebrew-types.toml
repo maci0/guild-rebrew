@@ -794,10 +794,10 @@ symbol = "D2_TEXT_WINDOW"
 size = 972
 native_size = 972
 extent = "allocation"
-evidence = "GoldTL d2_ShowTxt at 0x46fac0 uses a 0x3cc-byte window stride, with the children at 0x28, count at 0x2c, and active flag at 0x290. Rebound after header consolidation; layout unchanged (compiler-checked)."
+evidence = "GoldTL d2_ShowTxt at 0x46fac0 uses a 0x3cc-byte window stride, with the children at 0x28, count at 0x2c, and active flag at 0x290. Rebound after Batch 24 header consolidation; layout unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "0530e760e27487da2d72a90ec44e034982b875d9d4ecde439624ff7e9498d5cb"
-headers_hash = "2905d0e21f298dc2acbd5ddf5e24ba9dc6862acd87fb878f4b45e4aa7a0907cd"
+source_hash = "1f4b760f7ba52460478eced4706dfe186434b399cd1a007c3705f3020c0194a5"
+headers_hash = "7b75fb7612180bf9eb1c8eb98a85fb96f617f57b59d618ce95848a6a6f5ebd73"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1202,10 +1202,10 @@ symbol = "D3_WINDOW_GFX_CONFIG"
 size = 96
 native_size = 96
 extent = "allocation"
-evidence = "Native Gold main_OpenGfxEngine prepares the 96-byte graphics config at 0x531fc7 through 0x532042. Rebound after compiler warning fixes; layout unchanged (compiler-checked)."
+evidence = "Native Gold main_OpenGfxEngine prepares the 96-byte graphics config at 0x531fc7 through 0x532042. Rebound after Batch 24 header consolidation; layout unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "d8f912ca9bdba767189ca345dfe4d04671a25125603c9f0066958909431a4347"
-headers_hash = "01bdd935c61a7270e3ea985f05daaeaf0b44b813df976430722d9c09bfb58105"
+source_hash = "f94d67ca693590ddc0b93437af3d2eb31395f594da3af740acae4128a980fb8a"
+headers_hash = "bfd9d92ade374f8ba564c486ac57aa52c0e9deb7eb166ad343b14466450c780c"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

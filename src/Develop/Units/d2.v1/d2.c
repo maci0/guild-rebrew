@@ -31,9 +31,7 @@
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/d3/d3_texture.h"
-#include "Develop/Units/d2.v1/d2_plot_radius.h"
 #include "Develop/Units/d2.v1/d2_win_view.h"
-#include "Develop/Units/d2.v1/client_sprites.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include <stddef.h>
 /* clang-format on */

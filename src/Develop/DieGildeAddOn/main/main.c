@@ -57,7 +57,6 @@
 #endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/client_sprites.h"
 #include "Develop/Units/d2.v1/d2_gauge_calls.h"
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"

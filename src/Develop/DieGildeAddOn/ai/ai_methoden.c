@@ -9,7 +9,31 @@
 #include "DieGildeAddOn/game/game_storage.h"
 #include "DieGildeAddOn/ai/ai_storage.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-#include "Develop/DieGildeAddOn/game/ai_credit_method_records.h"
+typedef struct AI_CREDIT_SHORTFALL_REQUEST {
+	unsigned char kind;
+	char pad1[3];
+	int unknown_04;
+	int credit_shortfall;
+	char unknown_0c[0xc];
+} AI_CREDIT_SHORTFALL_REQUEST;
+
+typedef struct AI_CREDIT_ACTION {
+	unsigned char kind;
+	char pad1[3];
+	int lender_building_id;
+	int loan_target_building_id;
+	char unknown_0c[0xc];
+} AI_CREDIT_ACTION;
+
+typedef struct AI_CREDIT_TERMS {
+	unsigned char kind;
+	char pad1[3];
+	int principal_amount;
+	int term_days;
+	char unknown_0c[4];
+	int interest_rate_percent;
+	char unknown_14[4];
+} AI_CREDIT_TERMS;
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
@@ -26,7 +50,23 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/studium_method_records.h"
+typedef struct STUDIUM_REQUEST {
+	unsigned char kind;
+	char pad1[3];
+	int student_entity_id;
+	char unknown_08[8];
+	int tuition_cost;
+	char unknown_14[4];
+} STUDIUM_REQUEST;
+
+typedef struct STUDIUM_DETAILS {
+	unsigned char kind;
+	char pad1[3];
+	int stat_id;
+	char unknown_08[8];
+	int goal_stat_id;
+	char unknown_14[4];
+} STUDIUM_DETAILS;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"

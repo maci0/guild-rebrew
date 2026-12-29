@@ -3,7 +3,13 @@
 #include "DieGildeAddOn/windows/windows_storage.h"
 #include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
+/* GOLDTL 0x67fbb0 (hst_HistoricalEntryCount entries, kind 0x27) and 0x67fbb4
+ * (hst_HistoricalRulerEntryCount entries, kind 0x26) point to arrays of these. */
+typedef struct {
+	int key;
+	char pad4[0x28];
+} HST_HISTORICAL_ENTRY;
+/* SIZE 0x2c */
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"

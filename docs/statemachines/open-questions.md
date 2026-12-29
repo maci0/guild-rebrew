@@ -4513,7 +4513,7 @@ instruction, and edition differences.
 
 - After every handler the loop continues only while the running flag is set. The model returns to fetch unconditionally; a handler that stops the script ends the loop in the real code.
 - After an unknown symbol evt_ExitScript (GOLDTL 0x00428720, RELOC) either enters the exit function, adds the exit bit to the running bit at +0x124 and runs it at once through evt_ExecuteScript in multi step mode (+0xc84 = 2), or, without an exit function or on a second request, frees the slot, which clears +0x124 and ends the loop. In the first case the running bit stays set, so the loop of evt_ParseLine (evt_ParseLine:80-84 and the loop test at evt_ParseLine:86) goes on reading at the text position the nested run left. The model shows that case as yield.
-- Token kinds come from script_token_kinds.h. Integer, float and string tokens (5, 6, 7) at statement level fall into the unknown symbol branch.
+- Token kinds come from EVT_TOKEN_KIND in script.c. Integer, float and string tokens (5, 6, 7) at statement level fall into the unknown symbol branch.
 - Delimiter ids are positions in the 5 byte delimiter table filled by evt_Open: 8 is the opening brace, 9 the closing brace, 10 the semicolon.
 
 ### [Script step mode](machines/events/script-step-mode.md)
@@ -5018,7 +5018,7 @@ instruction, and edition differences.
 
 - All test functions are RELOC in GoldTL and were read; the docs give what each one compares. The dynasty record fields are money totals: +0x2c crime, +0x30 fights, +0x34 ransom, +0x38 production, +0x3c trade. The game names of the building classes and of the town summary entries are not established.
 - gm_MissionCheckTriggerFlag is only read and cleared here (mis_CheckSuccess:10-12). No C file in the repository sets it.
-- Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of mission_ids.h.
+- Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of GM_MISSION_ID in gm_mission.c.
 - gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after mis_UpdateTime, so the callers (mis_CheckSuccess:31,49, mis_ChkGraf) receive that call's result in eax; pred is that result.
 
 ### [Mission deed counter](machines/game-rules/mission-action-counter.md)

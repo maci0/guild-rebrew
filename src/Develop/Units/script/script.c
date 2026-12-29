@@ -15,11 +15,35 @@
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/DieGildeAddOn/game/script_flags.h"
-#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
+/* Inferred names; evidence: evt_ReadToken producer branches: atoi/atof, quote scan and symbol/definition/command/type/child lookups. */
+typedef enum EVT_TOKEN_KIND {
+	evt_TOKEN_TEXT = 0x0,
+	evt_TOKEN_DELIMITER = 0x1,
+	evt_TOKEN_SYMBOL = 0x2,
+	evt_TOKEN_DEFINITION = 0x3,
+	evt_TOKEN_COMMAND = 0x4,
+	evt_TOKEN_INTEGER = 0x5,
+	evt_TOKEN_FLOAT = 0x6,
+	evt_TOKEN_STRING = 0x7,
+	evt_TOKEN_SCRIPT_TYPE = 0x8,
+	evt_TOKEN_KEYWORD = 0xa,
+	evt_TOKEN_CHILD_SCRIPT = 0xb,
+	evt_TOKEN_END = 0xc
+} EVT_TOKEN_KIND;
 #include <ctype.h>
 #include <stdlib.h>
 #include <windows.h>
-#include "Develop/DieGildeAddOn/game/script_value_types.h"
+/* Inferred names; evidence: evt_ClassifyScriptType strcmp keywords; evt_ParseVariableAssignment and evt_ExecuteCommand typed storage branches. */
+typedef enum EVT_VALUE_TYPE {
+	evt_TYPE_UNKNOWN = 0x0,
+	evt_TYPE_INT = 0x1,
+	evt_TYPE_BYTE = 0x2,
+	evt_TYPE_VOID = 0x5,
+	evt_TYPE_STRING = 0x6,
+	evt_TYPE_FLOAT = 0x7,
+	evt_TYPE_BLOCK_BEGIN = 0x8,
+	evt_TYPE_BLOCK_END = 0x9
+} EVT_VALUE_TYPE;
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
 #include "Develop/DieGildeAddOn/game/entity.h"

@@ -4,7 +4,20 @@
 #include "DieGildeAddOn/game/game_storage.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_scene_lookup.h"
-#include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
+/* SIZE 0x124 */
+typedef struct AMBIENT_ANIMAL_SLOT {
+	char* objekt;
+	int kind;
+	int bird_count;
+	unsigned char done;
+	char unk_0d[3];
+	float pos[3];
+	char unk_1c[4];
+	unsigned int created_tick;
+	char unk_24[0x100];
+} AMBIENT_ANIMAL_SLOT;
+
+extern AMBIENT_ANIMAL_SLOT* gm_AmbientAnimals;
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -1009,7 +1009,7 @@ void m_pool_free(int* pool, int* block)
 
 /* Client-only pool helpers (TL 0x41e350..0x41e4d0, after m_pool_free; discarded). An iterator is
  * three ints: the current block, the next slot index in it, and the block's used slots left. */
-#include "m_pool.h"
+struct M_POOL_BLOCK;
 /* ADDRESS: GOLD 0x00422ba0 */
 /* ADDRESS: GOLDTL 0x0041e350 */
 /* ADDRESS: GOLDDETL 0x0041be40 */

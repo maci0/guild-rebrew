@@ -2,7 +2,7 @@
 
 One tree, `src/Develop/`, follows attested `D:\Develop` paths; mark inferred placement. Byte matches never establish original TUs. DD = DirectDraw clients (GOLD, German GOLDDE); T&L = GOLDTL, German GOLDDETL.
 
-Totals: 150 `.c` (143 `src/Develop/`, 3 `src/bss_layout/` server BSS `bss_{head,head2,late}.c`, 4 excluded `src/crt_region/` CRT experiments filtered by `cmake/{server,clients}.cmake`), 273 `.h` (`src/*.h` shared headers), 0 `.s`.
+Totals: 150 `.c` (143 `src/Develop/`, 3 `src/bss_layout/` server BSS `bss_{head,head2,late}.c`, 4 excluded `src/crt_region/` CRT experiments filtered by `cmake/{server,clients}.cmake`), 245 `.h` (`src/*.h` shared headers), 0 `.s`.
 
 `.c` counts under `src/Develop/`:
 

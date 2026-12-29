@@ -790,6 +790,7 @@ VFS_FILE* vfs_TFindFileAndDir(char* path, VFS_DIR* root, VFS_DIR** found_dir)
 	vfs_NormalizeCase(buf);
 	vfs_ConvertSlashes(buf);
 	p = buf;
+	/* NOLINTNEXTLINE(misc-redundant-expression): preserves native test+cmp sequence */
 	while (*p != 0 && *p == '/') {
 		p++;
 	}
@@ -2855,7 +2856,6 @@ int vfs_Init(char* name, char flag)
 	vfs_ItemPool = 0;
 	return vfs_RootDir != 0;
 }
-#include "../m_alloc/m_pool.h"
 /* Inferred shutdown name; closes mounted directories and remaining streams.
  * The SERVER link discards this body. */
 /* Existing client storage and native callees; these declarations allocate nothing. */
