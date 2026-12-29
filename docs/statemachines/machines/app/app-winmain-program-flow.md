@@ -163,6 +163,7 @@ stateDiagram-v2
 
 ## Notes
 
+- WinMain copies the configured server DLL path into nt_DllPathBuf and cuts it at the last path separator to keep the directory. The raw link maps place this 260-byte buffer at its native address in all four clients.
 - Every transition was read from the GOLDTL code at 0x00544c50. Addresses: GOLD 0x0053cf50, GOLDDE 0x0053ccf0, GOLDTL 0x00544c50 and GOLDDETL 0x0052b320.
 - The C source sets main_QuitAppFlag to 1 only inside the session condition. The native code stores 1 at 0x5452ff before testing gm_ClientModeFlags, which is what the session-gate entry models.
 - GoldDETL (0x52b320) uses different addresses for two setup record bytes (0x64e85c and 0x78a76e), as recorded in WinMain.
