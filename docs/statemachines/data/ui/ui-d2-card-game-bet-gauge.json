@@ -68,7 +68,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "The existing gauge is made visible.",
-      "src": "d2_UpdateCardGameBetGauge:29"
+      "src": "d2_UpdateCardGameBetGauge:30"
     },
     {
       "from": "none",

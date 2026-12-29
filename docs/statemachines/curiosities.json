@@ -76,8 +76,8 @@
     "machine": "ui-d2-equipment-dialog",
     "text": "After equipping a weapon from building storage, the same click also equips a selected trade-cart weapon without checking \"already armed\".",
     "evidence": [
-      "ob_EquipPlayer:83",
-      "ob_EquipPlayer:121"
+      "ob_EquipPlayer:84",
+      "ob_EquipPlayer:124"
     ],
     "basis": "source"
   },
@@ -1160,9 +1160,9 @@
     "text": "Theft debits victims; return pays the action's owner a fresh independent roll per remaining thief.",
     "evidence": [
       "GOLDTL 0x00552a60",
-      "he_RunTaschendieb:127",
-      "he_RunTaschendieb:203",
-      "he_RunTaschendieb:235"
+      "he_RunTaschendieb:129",
+      "he_RunTaschendieb:205",
+      "he_RunTaschendieb:237"
     ],
     "basis": "source"
   },

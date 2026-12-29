@@ -268,9 +268,9 @@ char msx_LocationTrackLogBuf[256] = {0};
 unsigned char d3snd_AmbientEnabled = 0;
 int msx_SavedTrackState = 0;
 int d3snd_VoiceQueuePaused = 0;
-Chan_14cc460* tp_msx_CurrentTrack = 0;
-Chan_14cc460* tp_msx_BackgroundTrack = 0;
-Chan_14cc460* tp_msx_MusicTrack = 0;
+MSX_TRACK_CHANNEL* tp_msx_CurrentTrack = 0;
+MSX_TRACK_CHANNEL* tp_msx_BackgroundTrack = 0;
+MSX_TRACK_CHANNEL* tp_msx_MusicTrack = 0;
 int msx_MusicOverrideActive = 0;
 int d3snd_FanfareActive = 0;
 void* snd_MarketAmbientVoice = 0;
@@ -1224,7 +1224,7 @@ void snd_UpdateAmbientSfx(void)
 			}
 			fv = (float) (ch_GetCharacterCount(d3_CurrentContextIndex, 0) * 9);
 			fv = flt_64 < fv ? flt_64 : fv;
-			msx_SetTrackVolumeByHandle((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
+			msx_SetTrackVolumeByHandle((MSX_TRACK_CHANNEL*) msx_ActiveAmbientTrackIdx, fv);
 			return;
 		}
 		if (CAT != 0x12 && CAT != 0x14 && CAT != 8 && CAT != 0x15 && CAT != 0x0e) {
@@ -1237,7 +1237,7 @@ void snd_UpdateAmbientSfx(void)
 				msx_ActiveAmbientTrackIdx = (int) msx_PlayAmbient("Athmos\\Athmo_Schreibstube.mp3", fv);
 				return;
 			}
-			msx_SetTrackVolumeByHandle((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
+			msx_SetTrackVolumeByHandle((MSX_TRACK_CHANNEL*) msx_ActiveAmbientTrackIdx, fv);
 			return;
 		}
 		fv = (float) (ch_GetCharacterCount(d3_CurrentContextIndex, 0) * 6);
@@ -1250,18 +1250,18 @@ void snd_UpdateAmbientSfx(void)
 			return;
 		}
 		if (*(int*) ((char*) d2_VisitedBuilding + 0x95) == -1) {
-			msx_StopAmbient((Chan_14cc460*) msx_ActiveAmbientTrackIdx);
+			msx_StopAmbient((MSX_TRACK_CHANNEL*) msx_ActiveAmbientTrackIdx);
 			msx_ActiveAmbientTrackIdx = 0;
 			return;
 		}
-		msx_SetTrackVolumeByHandle((Chan_14cc460*) msx_ActiveAmbientTrackIdx, fv);
+		msx_SetTrackVolumeByHandle((MSX_TRACK_CHANNEL*) msx_ActiveAmbientTrackIdx, fv);
 		return;
 	}
 label:
 	if (msx_ActiveAmbientTrackIdx == 0) {
 		return;
 	}
-	msx_StopAmbient((Chan_14cc460*) msx_ActiveAmbientTrackIdx);
+	msx_StopAmbient((MSX_TRACK_CHANNEL*) msx_ActiveAmbientTrackIdx);
 	msx_ActiveAmbientTrackIdx = 0;
 }
 #undef CAT
@@ -1283,7 +1283,7 @@ void snd_TriggerLocationMsx(void)
 	char* group_track_name;
 	MSX_LOCATION_TRACK_MAP* track_map_entry;
 	int map_index;
-	Chan_14cc460* track;
+	MSX_TRACK_CHANNEL* track;
 
 	selected_building = (unsigned char*) d2_VisitedBuilding;
 	if (selected_building == 0) {
@@ -1563,7 +1563,7 @@ void snd_UpdateMsx(void)
 	char* selected_building;
 	char* visited_building;
 	char* interior_building;
-	Chan_14cc460* current_track;
+	MSX_TRACK_CHANNEL* current_track;
 	BUILDING_PROTOTYPE* building_prototype;
 
 	now_ms = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
@@ -1590,7 +1590,7 @@ void snd_UpdateMsx(void)
 				msx_LocationTrackGroups[group_index].score -= 0x1e;
 				msx_LocationTrackGroups[group_index].active = 0;
 				if (current_track != 0) {
-					msx_StopTrackByHandle((Chan_14cc460*) current_track, 1);
+					msx_StopTrackByHandle((MSX_TRACK_CHANNEL*) current_track, 1);
 					strcpy(msx_LastOutdoorTrackName, (char*) tp_msx_CurrentTrack);
 					current_track = 0;
 					msx_PauseStartTime = 1;

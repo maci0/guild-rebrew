@@ -1196,7 +1196,7 @@ void cut_MainSitzung(char* event)
 	cut_UnloadSampleBank((char*) absetzung_bank);
 	cut_UnloadSampleBank((char*) amtswahl_bank);
 	if (ambient_handle != 0) {
-		msx_StopAmbient((Chan_14cc460*) ambient_handle);
+		msx_StopAmbient((MSX_TRACK_CHANNEL*) ambient_handle);
 	}
 	msx_RestoreMusicIfAllowed();
 	memcpy(event, event_copy, 0x114);
@@ -2662,7 +2662,7 @@ void cut_MainProzess(char* event_arg)
 	skript_hnd = evt_StartGfxScript("cutscenes\\prozess\\prozess-exit.esc", "");
 	cut_WaitForScript(skript_hnd);
 	if (athmo != 0) {
-		msx_StopAmbient((Chan_14cc460*) (athmo));
+		msx_StopAmbient((MSX_TRACK_CHANNEL*) (athmo));
 	}
 	msx_RestoreMusicIfAllowed();
 	d3snd_StopTrackedVoices();
@@ -7940,7 +7940,7 @@ typedef struct {
 	int kind;
 	char pad24[0x2d0];
 } Obj2f4;
-typedef List8c_102cbc8 List8c;
+typedef D2_RADIO_GROUP_TAIL List8c;
 
 int d2_CreateRadioGroup(int n, ...);
 void d2_UpdateRadioGroup(int);
@@ -8065,7 +8065,7 @@ int d2_ShowMessageBox(char* text, unsigned int flags)
 #else
 		if (d2_MouseInputTables.d2_DialogButtonAction == 2 && d2_mouse_TailRegistry.d2_HoveredWindow == me) {
 #endif
-			result = ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8))[list].n + 1;
+			result = ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8))[list].n + 1;
 			d2_DialogCloseRequested = 1;
 		}
 		else if (

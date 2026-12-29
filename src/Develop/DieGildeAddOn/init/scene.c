@@ -73,7 +73,7 @@ typedef struct ObjektPrototype65 {
 } ObjektPrototype65;
 
 /* SIZE 0x3e0 */
-struct s_fd7ba0 {
+struct SC_UNIVERSE_USED_SLOT {
 	char name[0x3d5];
 	char used;
 	char pad[0xa];
@@ -268,7 +268,7 @@ typedef struct {
 	int f10;
 	int f14;
 	char pad18[0x10];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	unsigned char b36;
 	char pad37[0x21];
 	int f58;
@@ -3157,7 +3157,7 @@ void init_Besitz(void)
 			*(int*) (msg + 0xc) = *(int*) (msg + 8);
 			*(int*) (msg + 0x10) = 0;
 			*(int*) (msg + 0x14) = 0;
-			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 			msg[0x36] = 1;
 			cm_SendCopyEntityData((int) msg);
 		}
@@ -4161,9 +4161,9 @@ int init_GetGebaeudeUniverse(unsigned char* e)
 				return r;
 			}
 			(d3_BuildingCategorySceneIndices)[k] = r;
-			(*(struct s_fd7ba0(*)[1]) d3_SceneCtxData.d3_Universes)[r].used = 1;
+			(*(struct SC_UNIVERSE_USED_SLOT(*)[1]) d3_SceneCtxData.d3_Universes)[r].used = 1;
 			strcpy(
-				(char*) &(*(struct s_fd7ba0(*)[1]) d3_SceneCtxData.d3_Universes)[r],
+				(char*) &(*(struct SC_UNIVERSE_USED_SLOT(*)[1]) d3_SceneCtxData.d3_Universes)[r],
 				(char*) &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*e] + 1
 			);
 		}

@@ -188,7 +188,7 @@ typedef struct APP_RUNTIMERECORDS {
 	int main_PreloadedSampleBanks[128];
 	unsigned int gm_RandomSeed;
 	unsigned char reserved_384[12];
-	pos14_7f4c00 gm_SyncGameTime;
+	GM_CLOCK_TIMESTAMP gm_SyncGameTime;
 	unsigned char reserved_39e[2];
 	char main_AppInstance[4];
 	unsigned char reserved_3a4[28];

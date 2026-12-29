@@ -51,12 +51,14 @@
 #define he_EventShutdownPreCoreNoop am_RunBuergermeisterUpgrade
 #define he_ShutdownCoreActionHandlers am_RunBuergermeisterUpgrade
 #define EVENT_BAR_WINDOW_HANDLE                                                                                        \
-	(*(int*) (((int) ((Win_1015f40*) (&d2_FramePool.d2_Windows)) + 0x26c) + d2_CurrentWindowId * 0x3c4))
+	(*(int*) (((int) ((D2_WINDOW_ENTRY_VIEW*) (&d2_FramePool.d2_Windows)) + 0x26c) + d2_CurrentWindowId * 0x3c4))
 #define POPUP_BAR_WINDOW_HANDLE                                                                                        \
-	(((GOLD_GUI_WINDOW*) ((Win_1015f40*) (&d2_FramePool.d2_Windows)))[d2_CurrentWindowId].id)
+	(((GOLD_GUI_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) (&d2_FramePool.d2_Windows)))[d2_CurrentWindowId].id)
 #else
-#define EVENT_BAR_WINDOW_HANDLE ((s_1015f4c*) ((char*) &d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].f270
-#define POPUP_BAR_WINDOW_HANDLE ((s_1015f4c*) ((char*) &d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].f270
+#define EVENT_BAR_WINDOW_HANDLE                                                                                        \
+	((D2_WINDOW_EXTENT_VIEW*) ((char*) &d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].f270
+#define POPUP_BAR_WINDOW_HANDLE                                                                                        \
+	((D2_WINDOW_EXTENT_VIEW*) ((char*) &d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId].f270
 #endif
 #define REC_SIZE 0xa9
 /* Reads both globals inside the loop: the compiler hoists them per use. */
@@ -261,7 +263,7 @@ struct unit {
 	char pada[2];
 	int owner;
 	char pad10[0x42];
-	pos14_7f4c00 dest;
+	GM_CLOCK_TIMESTAMP dest;
 	char pad60[0x10];
 	int state;
 	char pad74[0xd8];
@@ -285,7 +287,7 @@ struct ACTION_MSG {
 	int f8;
 	int fc;
 	char pad2[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad3[0xc1];
 };
@@ -300,7 +302,7 @@ struct msg_he_EnsureCityBuilding0x2bActions {
 	int f8;
 	int fc;
 	char pad2[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad3[0x21];
 	char b58;
@@ -319,7 +321,7 @@ struct msg_he_EnsureCityAction0x86And0xa2 {
 	int f8;
 	int fc;
 	char pad2[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad3[0x21];
 	char b58;
@@ -336,7 +338,7 @@ typedef struct {
 	int seed;
 	int id;
 	char pad10[0x28 - 0x10];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	unsigned char flag;
 	char pad37[0xf8 - 0x37];
 } AHM_ACTION_0X98_MSG;
@@ -404,7 +406,7 @@ struct msg_he_TriggerLeaseOffer {
 	int player;
 	int target;
 	char pad10[0x18];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	unsigned char mode;
 	char pad37[0x21];
 	int who;
@@ -422,7 +424,7 @@ struct msg_he_RestartMarktSupervisor {
 	int f8;
 	int fc;
 	char pad2[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad3[0x21];
 	char b58;
@@ -441,7 +443,7 @@ struct msg_he_ClearActivePlayerActions {
 	int f8;
 	int fc;
 	char pad2[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad3[0x21];
 	char b58;
@@ -460,7 +462,7 @@ struct msg_he_RestartAction0xa6 {
 	int f8;
 	int fc;
 	char pad2[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad3[0x21];
 	char b58;
@@ -474,7 +476,7 @@ struct msg_he_RestartAction0xa6 {
 void d2_NoOp(void);
 #endif
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
-int gm_VergleicheDatum(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
+int gm_VergleicheDatum(GM_CLOCK_TIMESTAMP* first_time, GM_CLOCK_TIMESTAMP* second_time);
 int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 int d2_LoadForm(D2_COORD, D2_COORD, int);
 void d2_CenterForm(int, int);
@@ -847,7 +849,7 @@ int he_Register(int index, int create_handler, int dispatch_handler)
 /* ADDRESS: GOLDDE 0x0053d630 */
 unsigned int d2_EvictOldestActionPopupSlot(void)
 {
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	D2_ACTION_POPUP_SLOT* r;
 	char* p;
 	char* found;
@@ -859,10 +861,10 @@ unsigned int d2_EvictOldestActionPopupSlot(void)
 	foundi = -1;
 	for (i = 0, r = d2_ActionPopupSlots; (int) r < (int) (d2_ActionPopupSlots + 16); r++, i++) {
 		if (r->p != 0 && r->h != -1) {
-			if (gm_VergleicheDatum((pos14_7f4c00*) (r->p + 0x44), &pos) < 0) {
+			if (gm_VergleicheDatum((GM_CLOCK_TIMESTAMP*) (r->p + 0x44), &pos) < 0) {
 				p = r->p;
 				foundi = i;
-				pos = *(pos14_7f4c00*) (p + 0x44);
+				pos = *(GM_CLOCK_TIMESTAMP*) (p + 0x44);
 				found = p;
 			}
 		}
@@ -2078,8 +2080,8 @@ void he_Update(void)
 		if (he_State.he_ActionSlots[i].kind != 0 && (he_State.he_ActionSlots[i].flags & 0x18) == 0) {
 			he_CheckForNewGfxInfo(&he_State.he_ActionSlots[i]);
 			if (gm_VergleicheDatum(
-					(pos14_7f4c00*) &gm_ClockTimestampNow,
-					(pos14_7f4c00*) he_State.he_ActionSlots[i].due_time
+					(GM_CLOCK_TIMESTAMP*) &gm_ClockTimestampNow,
+					(GM_CLOCK_TIMESTAMP*) he_State.he_ActionSlots[i].due_time
 				) > 0 &&
 				he_State.he_ActionSlots[i].kind < 0xa7) {
 				he_CancelInvalidBuildingAction((struct unit*) &he_State.he_ActionSlots[i]);
@@ -3441,7 +3443,7 @@ void he_LeaveActionStateUnchanged(void)
 /* ADDRESS: GOLDDE 0x00541200 */
 void he_AbortActionIfFlag2(char* e)
 {
-	*(pos14_7f4c00*) (e + 0x52) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = (*&gm_ClockTimestampNow);
 	if (e[0x78] & 2) {
 		cm_SendSetHE(-1, (unsigned char*) e);
 	}

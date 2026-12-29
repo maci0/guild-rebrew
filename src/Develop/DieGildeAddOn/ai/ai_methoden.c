@@ -451,7 +451,7 @@ typedef struct Counts_ai_StartUseObjectSicherheit {
 	int free;
 } Counts_ai_StartUseObjectSicherheit;
 
-struct rec9c760 {
+struct AM_METHOD_OFFICE_REC {
 	unsigned char tag;
 	int a;
 	int b;
@@ -5388,8 +5388,8 @@ int am_ExecAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 /* ADDRESS: GOLDDE 0x0049cd30 */
 int am_PssblUseAmt(int a, int b, int c, int* o1, int* o2)
 {
-	struct rec9c760 first;
-	struct rec9c760 second;
+	struct AM_METHOD_OFFICE_REC first;
+	struct AM_METHOD_OFFICE_REC second;
 
 	if (a != 0) {
 		return 0;

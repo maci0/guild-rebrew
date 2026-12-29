@@ -80,7 +80,7 @@ extern int gm_CurrencyUnitValues[16];
 
 char* lpObjektePROT;
 unsigned short gm_CollectedTradeItemCount;
-Rec34_7f3f00 d2_DependencyDiagramNodes[64];
+D2_DEPENDENCY_NODE_ENTRY d2_DependencyDiagramNodes[64];
 extern int d2_BuildingUiRefreshNeeded;
 extern int gm_AllEntitiesControllable;
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
@@ -112,7 +112,7 @@ unsigned short* gm_QueryCursor = 0;
 char* gm_CityEntity = 0;
 #endif
 #if !defined(REBREW_GOLDDETL)
-int amt_GetAmtProtByAmtType(int idx, Rec18_68da68* out);
+int amt_GetAmtProtByAmtType(int idx, AMT_OFFICE_RECORD* out);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
 void ch_AssignHeadIcon(char* rec);
 
@@ -340,7 +340,7 @@ void gm_SetTime(int target, unsigned char hour, unsigned int minute, unsigned in
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500c80 */
-void gm_CopyGameTime(pos14_7f4c00* out)
+void gm_CopyGameTime(GM_CLOCK_TIMESTAMP* out)
 {
 	*out = gm_ClockTimestampNow;
 }
@@ -1396,7 +1396,7 @@ int gm_Open(char* dir)
 }
 /* The registers of gm_Open depend on the number of names declared above it: new declarations go here. */
 #if defined(REBREW_GOLDDETL)
-int amt_GetAmtProtByAmtType(int idx, Rec18_68da68* out);
+int amt_GetAmtProtByAmtType(int idx, AMT_OFFICE_RECORD* out);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
 void ch_AssignHeadIcon(char* rec);
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
@@ -5178,7 +5178,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	case 5:
 	case 6:
 	case 7:
-		*(pos14_7f4c00*) (((char*) geb) + 0x69) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (((char*) geb) + 0x69) = gm_ClockTimestampNow;
 		if (owner != 0xffff) {
 			geb->f_65.s32 = ((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[owner].entity_id;
 		}
@@ -6497,7 +6497,7 @@ typedef struct {
 /* SIZE 0x88 */
 typedef struct {
 	char pad0[0x52];
-	pos14_7f4c00 stamp;
+	GM_CLOCK_TIMESTAMP stamp;
 	char pad60[0x24];
 	int event;
 } Order;
@@ -7217,11 +7217,11 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 			idx += 1;
 		} while ((int) p < (int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x65402));
 		idx = *(int*) (ent + 4);
-		cursor = (int*) ((char*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords) + 0x16);
+		cursor = (int*) ((char*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords) + 0x16);
 		do {
 			if (*cursor == idx) {
 				crime_id = *(int*) ((char*) cursor - 0x16);
-				link = (int*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks);
+				link = (int*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks);
 				do {
 					if (link[1] == crime_id) {
 						if (e != 0 && *(int*) (e + 4) == *link) {
@@ -7231,13 +7231,13 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 						*link = -1;
 					}
 					link += 2;
-				} while ((int) link < (int) &((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[0x800]);
+				} while ((int) link < (int) &((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[0x800]);
 				cursor[-1] = -1;
 				*cursor = -1;
 				*(int*) ((char*) cursor - 0x16) = -1;
 			}
 			cursor = (int*) ((char*) cursor + 0x2d);
-		} while ((int) cursor < (int) ((char*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords) + 0x5a16));
+		} while ((int) cursor < (int) ((char*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords) + 0x5a16));
 		if (expired_count != 0 && e != 0 && e != ent) {
 			msg_BeweisKilled(e, ent);
 		}
@@ -9700,7 +9700,7 @@ int gm_GetOfficeRank(unsigned short slot, int skip_parent)
 /* ADDRESS: GOLDDETL 0x004f4030 */
 int amt_GetEffectiveRoleLevel(unsigned short id, int skip_parent)
 {
-	Rec18_68da68 rec;
+	AMT_OFFICE_RECORD rec;
 	int level;
 	ENTITY_SLOT* entity;
 	int idx;
@@ -9776,7 +9776,7 @@ int gm_GetCouncilRank(unsigned short slot, int skip_parent)
 /* ADDRESS: GOLDDE 0x00505f30 */
 int gm_GetEntityOfficeRank(unsigned short slotId, int directOnly)
 {
-	Rec18_68da68 rec;
+	AMT_OFFICE_RECORD rec;
 	int value;
 	ENTITY_SLOT* entity;
 	int idx;
@@ -9999,12 +9999,12 @@ void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 			(float) *(unsigned char*) (off + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0xd)) * 0.11111111f;
 		amt_GetAmtProtByAmtType(
 			*(unsigned char*) (off + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x166)),
-			(Rec18_68da68*) tmp
+			(AMT_OFFICE_RECORD*) tmp
 		);
 		statValue = (tmp[2] & 0xff);
 		amt_GetAmtProtByAmtType(
 			*(unsigned char*) (r->id * 0x21c + ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x169)),
-			(Rec18_68da68*) tmp
+			(AMT_OFFICE_RECORD*) tmp
 		);
 		r->v10 = ((float) (tmp[2] & 0xff) + statValue) * 0.07692308f;
 		fsum = 0.0f;
@@ -10919,8 +10919,8 @@ int gm_CanDeleteEntity(unsigned char* p)
 		return 1;
 	}
 	for (i = 0; i < 512; i++) {
-		if (((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[i].x12 == id &&
-			((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[i].x25 != 0) {
+		if (((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[i].x12 == id &&
+			((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[i].x25 != 0) {
 			return 0;
 		}
 	}
@@ -13752,7 +13752,7 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 /* ADDRESS: GOLDDE 0x005096a0 */
 int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
 {
-	pos14_7f4c00 cur;
+	GM_CLOCK_TIMESTAMP cur;
 	int cursor_day;
 	int minutes;
 	int minute;
@@ -13762,7 +13762,7 @@ int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
 	if (gm_VergleicheDatum((GAME_TIMESTAMP*) startTime, (GAME_TIMESTAMP*) endTime) > 0) {
 		return 0;
 	}
-	cur = *(pos14_7f4c00*) startTime;
+	cur = *(GM_CLOCK_TIMESTAMP*) startTime;
 	cursor_day = cur.a;
 	days = endTime[0];
 	if (cursor_day < days) {
@@ -16495,7 +16495,7 @@ int gm_OpenTechTree(int arg, unsigned char* a, unsigned short* b)
 	d2_CenterDialogWindows(d2_DepGraphPanel);
 	d2_DependencyDiagramStartTick = gm_GameTicks;
 	s = &(
-		(DIAGRAM_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+		(DIAGRAM_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
 	)[*(int*) ((int) d2_TemplatePool.d2_Forms + 0x10 + d2_DepGraphPanel * DIAGRAM_FORM_STRIDE)];
 	d2_SetForm(0, 1);
 	if (*b == 0xfd) {
@@ -16622,7 +16622,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 	if (*(char*) (firstOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166))) {
 		amt_GetAmtProtByAmtType(
 			*(unsigned char*) (firstOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166)),
-			(Rec18_68da68*) q
+			(AMT_OFFICE_RECORD*) q
 		);
 		office_template_group = *(int*) (q + 4);
 		if (office_template_group == 4) {
@@ -16694,7 +16694,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 	if (*(char*) (secondOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166))) {
 		amt_GetAmtProtByAmtType(
 			*(unsigned char*) (secondOffset + ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x166)),
-			(Rec18_68da68*) q
+			(AMT_OFFICE_RECORD*) q
 		);
 		target_role_level = *(unsigned char*) (q + 8);
 		if (target_role_level > 0 && target_role_level < 4) {
@@ -17571,7 +17571,7 @@ int gm_CurrencyUnitValues[16] = {32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32,
 #endif /* !REBREW_SERVER */
 
 #if !defined(REBREW_SERVER)
-pos14_7f4c00 gm_ClockTimestampNow;
+GM_CLOCK_TIMESTAMP gm_ClockTimestampNow;
 int d2_DepGraphPanel;
 unsigned short d2_DependencyTierOffsets[64];
 SPIEL_ACTORSLOTS spiel_ActorSlots;

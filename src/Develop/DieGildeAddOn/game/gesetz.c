@@ -74,7 +74,7 @@ typedef struct {
 
 typedef struct {
 	int a;
-	pos14_7f4c00 timestamp;
+	GM_CLOCK_TIMESTAMP timestamp;
 	char b[4];
 	char c[4];
 	char d[2];
@@ -103,9 +103,9 @@ typedef struct {
 	char b[0x2d];
 } S2d_gs_FormatStraftatText;
 
-typedef Rec2d_9a3800 Rec2d;
+typedef GM_CRIME_RECORD Rec2d;
 
-typedef Pair_99f800 Pair;
+typedef CRIME_EVIDENCE_PAIR Pair;
 
 /* SIZE 0x21c */
 typedef struct {
@@ -124,7 +124,7 @@ typedef struct {
 } Obj_gs_RemoveStraftat;
 
 #pragma pack(push, 1)
-typedef Rec2d_9a3800 Rec2d_cm_UpdateStraftatState;
+typedef GM_CRIME_RECORD Rec2d_cm_UpdateStraftatState;
 
 #pragma pack(pop)
 /* SIZE 0x2d */
@@ -140,7 +140,7 @@ typedef struct {
 	char pad4[0x2d - 4];
 } Order;
 
-typedef Rec2d_9a3800 Rec2d_gs_CollectEvidenceIndicesForTarget;
+typedef GM_CRIME_RECORD Rec2d_gs_CollectEvidenceIndicesForTarget;
 
 #pragma pack(pop)
 /* SIZE 0x2d */
@@ -150,7 +150,7 @@ typedef struct {
 } Pair_gs_CollectEvidenceIndicesForTarget;
 
 #pragma pack(push, 1)
-typedef Rec2d_9a3800 Rec2d_gs_CollectEvidenceForTarget;
+typedef GM_CRIME_RECORD Rec2d_gs_CollectEvidenceForTarget;
 
 #pragma pack(pop)
 /* SIZE 0x2d */
@@ -399,15 +399,15 @@ int ls_SaveCrimeRecords(int fp)
 		return 0;
 	}
 	for (i = 0; i < 512; i++) {
-		if (((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].id != -1) {
+		if (((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].id != -1) {
 			n1++;
 		}
 	}
 	for (i = 0; i < 0x800; i++) {
-		if (((CRIME_EVIDENCE_LINK_RECORD*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].owner_entity_id !=
-				-1 &&
-			((CRIME_EVIDENCE_LINK_RECORD*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].crime_record_id !=
-				-1) {
+		if (((CRIME_EVIDENCE_LINK_RECORD*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
+					.owner_entity_id != -1 &&
+			((CRIME_EVIDENCE_LINK_RECORD*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
+					.crime_record_id != -1) {
 			n2++;
 		}
 	}
@@ -418,13 +418,17 @@ int ls_SaveCrimeRecords(int fp)
 		return 0;
 	}
 	for (i = 0; i < 512; i++) {
-		if (((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].id != -1) {
-			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].id, 4, 1, fp) ==
-				-1) {
+		if (((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].id != -1) {
+			if (vfs_fwrite(
+					&((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].id,
+					4,
+					1,
+					fp
+				) == -1) {
 				return 0;
 			}
 			if (vfs_fwrite(
-					((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].timestamp,
+					((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].timestamp,
 					0xe,
 					1,
 					fp
@@ -432,7 +436,7 @@ int ls_SaveCrimeRecords(int fp)
 				return 0;
 			}
 			if (vfs_fwrite(
-					&((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].owner_id,
+					&((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].owner_id,
 					4,
 					1,
 					fp
@@ -440,7 +444,7 @@ int ls_SaveCrimeRecords(int fp)
 				return 0;
 			}
 			if (vfs_fwrite(
-					&((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].target_id,
+					&((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].target_id,
 					4,
 					1,
 					fp
@@ -448,7 +452,7 @@ int ls_SaveCrimeRecords(int fp)
 				return 0;
 			}
 			if (vfs_fwrite(
-					&((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].count,
+					&((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].count,
 					2,
 					1,
 					fp
@@ -456,7 +460,7 @@ int ls_SaveCrimeRecords(int fp)
 				return 0;
 			}
 			if (vfs_fwrite(
-					&((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].kind,
+					&((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].kind,
 					1,
 					1,
 					fp
@@ -464,7 +468,7 @@ int ls_SaveCrimeRecords(int fp)
 				return 0;
 			}
 			if (vfs_fwrite(
-					&((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].reported_value,
+					&((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].reported_value,
 					4,
 					1,
 					fp
@@ -472,7 +476,7 @@ int ls_SaveCrimeRecords(int fp)
 				return 0;
 			}
 			if (vfs_fwrite(
-					&((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].location_entity_id,
+					&((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].location_entity_id,
 					4,
 					1,
 					fp
@@ -480,7 +484,7 @@ int ls_SaveCrimeRecords(int fp)
 				return 0;
 			}
 			if (vfs_fwrite(
-					&((SAVED_CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[i].state,
+					&((SAVED_CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[i].state,
 					4,
 					1,
 					fp
@@ -490,12 +494,12 @@ int ls_SaveCrimeRecords(int fp)
 		}
 	}
 	for (i = 0; i < 0x800; i++) {
-		if (((CRIME_EVIDENCE_LINK_RECORD*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].owner_entity_id !=
-				-1 &&
-			((CRIME_EVIDENCE_LINK_RECORD*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].crime_record_id !=
-				-1) {
+		if (((CRIME_EVIDENCE_LINK_RECORD*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
+					.owner_entity_id != -1 &&
+			((CRIME_EVIDENCE_LINK_RECORD*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
+					.crime_record_id != -1) {
 			if (vfs_fwrite(
-					&((CRIME_EVIDENCE_LINK_RECORD*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
+					&((CRIME_EVIDENCE_LINK_RECORD*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
 						 .owner_entity_id,
 					4,
 					1,
@@ -504,7 +508,7 @@ int ls_SaveCrimeRecords(int fp)
 				return 0;
 			}
 			if (vfs_fwrite(
-					&((CRIME_EVIDENCE_LINK_RECORD*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
+					&((CRIME_EVIDENCE_LINK_RECORD*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
 						 .crime_record_id,
 					4,
 					1,
@@ -557,7 +561,7 @@ int ls_LoadCrimeRecords(void* stream)
 	}
 	for (entryIndex = 0; (unsigned int) entryIndex < activeCrimeCount; entryIndex++) {
 		if (ls_memread(
-				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].id,
+				&((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].id,
 				4,
 				1,
 				stream
@@ -565,7 +569,7 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].timestamp,
+				((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].timestamp,
 				0xe,
 				1,
 				stream
@@ -573,7 +577,7 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].owner_id,
+				&((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].owner_id,
 				4,
 				1,
 				stream
@@ -581,7 +585,7 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].target_id,
+				&((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].target_id,
 				4,
 				1,
 				stream
@@ -589,7 +593,7 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].count,
+				&((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].count,
 				2,
 				1,
 				stream
@@ -597,7 +601,7 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].kind,
+				&((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].kind,
 				1,
 				1,
 				stream
@@ -605,7 +609,7 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].reported_value,
+				&((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].reported_value,
 				4,
 				1,
 				stream
@@ -613,7 +617,7 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].location_entity_id,
+				&((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].location_entity_id,
 				4,
 				1,
 				stream
@@ -621,7 +625,7 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				&((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].state,
+				&((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].state,
 				4,
 				1,
 				stream
@@ -630,16 +634,21 @@ int ls_LoadCrimeRecords(void* stream)
 		}
 	}
 	for (; entryIndex < 0x200; entryIndex++) {
-		((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].id = -1;
-		((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].owner_id = -1;
-		((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].target_id = -1;
-		((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].count = 0;
-		((CRIME_RECORD*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[entryIndex].state = 0;
+		((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].id = -1;
+		((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].owner_id = -1;
+		((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].target_id = -1;
+		((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].count = 0;
+		((CRIME_RECORD*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[entryIndex].state = 0;
 	}
-	memset(((CRIME_PAIR*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)), 0xff, 0x800 * sizeof(CRIME_PAIR));
+	memset(
+		((CRIME_PAIR*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)),
+		0xff,
+		0x800 * sizeof(CRIME_PAIR)
+	);
 	for (entryIndex = 0; (unsigned int) entryIndex < evidenceLinkCount; entryIndex++) {
 		if (ls_memread(
-				&((CRIME_PAIR*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[entryIndex].owner_entity_id,
+				&((CRIME_PAIR*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[entryIndex]
+					 .owner_entity_id,
 				4,
 				1,
 				stream
@@ -647,7 +656,8 @@ int ls_LoadCrimeRecords(void* stream)
 			return 0;
 		}
 		if (ls_memread(
-				&((CRIME_PAIR*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[entryIndex].crime_record_id,
+				&((CRIME_PAIR*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[entryIndex]
+					 .crime_record_id,
 				4,
 				1,
 				stream
@@ -1008,8 +1018,8 @@ int gs_AddBeweis(int evidence_key, int owner)
 
 	slot = gs_AllocEvidenceSlot(owner, evidence_key);
 	if (slot > -1) {
-		((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[slot].owner = owner;
-		((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[slot].key = evidence_key;
+		((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[slot].owner = owner;
+		((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[slot].key = evidence_key;
 		sprintf(buf, "gs_AddBeweis(): Executed---- owner = %i, st_id = %i, slot = %i", owner, evidence_key, slot);
 		return 1;
 	}
@@ -1111,13 +1121,13 @@ loop:
 	if (i >= 0x800) {
 		goto end;
 	}
-	if (found == 0 && ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].owner == -1 &&
-		((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].key == -1) {
+	if (found == 0 && ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].owner == -1 &&
+		((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].key == -1) {
 		res = i;
 		found = 1;
 	}
-	if (((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].owner == owner &&
-		((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].key == key) {
+	if (((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].owner == owner &&
+		((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].key == key) {
 		return -2;
 	}
 	i++;
@@ -1177,9 +1187,9 @@ int gs_RemoveStraftat(int key, int force)
 		gesetz_Storage.cm_CrimeRecords[idx].kind
 	);
 	for (i = 0; i < 2048; i++) {
-		if (key == ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].key) {
+		if (key == ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].key) {
 			if (gm_LocalPlayerSlot != 0xffff &&
-				((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].owner ==
+				((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].owner ==
 					(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
 						   .entity_id) &&
 				targetEntity != 0 && force == 0) {
@@ -1190,8 +1200,8 @@ int gs_RemoveStraftat(int key, int force)
 					targetEntity
 				);
 			}
-			((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].owner = -1;
-			((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].key = -1;
+			((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].owner = -1;
+			((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[i].key = -1;
 		}
 	}
 	gesetz_Storage.cm_CrimeRecords[idx].state = 0;
@@ -1223,8 +1233,8 @@ void gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 	char* e;
 
 	p = 0;
-	for (i = ((int) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords) + 0x16);
-		 i < ((int) (((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords) + 512) + 0x16);
+	for (i = ((int) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords) + 0x16);
+		 i < ((int) (((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords) + 512) + 0x16);
 		 i += 0x2d) {
 		if (*(int*) (i - 0x16) == straftatId) {
 			p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) i);
@@ -1241,8 +1251,9 @@ void gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 		 e += 0x21c) {
 		if ((*(e - 2) == 6 || *(e - 2) == 7) && *(int*) e != excludedId && (*(int*) (e + 0x1e4) & mask) == 0) {
 			for (i = 0; i < 0x800; i++) {
-				if (*(int*) (((int) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)) + i * 8) == *(int*) e &&
-					*(int*) (((int) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks) + 0x4) + i * 8) ==
+				if (*(int*) (((int) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)) + i * 8) ==
+						*(int*) e &&
+					*(int*) (((int) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks) + 0x4) + i * 8) ==
 						straftatId) {
 					he_PostEntityMessage(*(int*) e, -1, buf, 0, 0x5ec, "");
 					*(int*) (((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x1e8) + i * 540) &= mask;
@@ -1393,8 +1404,8 @@ int gm_CountStraftatenForEntity(int a)
 	int n;
 
 	n = 0;
-	for (p = ((int) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords) + 0x25);
-		 p < ((int) (((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords) + 512) + 0x25);
+	for (p = ((int) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords) + 0x25);
+		 p < ((int) (((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords) + 512) + 0x25);
 		 p += 0x2d) {
 		if (*(int*) (p - 0xf) == a && *(int*) p == 1) {
 			n++;
@@ -1456,8 +1467,9 @@ int gs_ClearTargetStraftaten(int target, int max)
 		if (gesetz_Storage.cm_CrimeRecords[j].target_id == target && gesetz_Storage.cm_CrimeRecords[j].state == 1) {
 			for (k = 0; k < 2048; k++) {
 				for (r = 0; r < m; r++) {
-					if (((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[k].owner == *(int*) (who[r] + 4) &&
-						((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[k].key ==
+					if (((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[k].owner ==
+							*(int*) (who[r] + 4) &&
+						((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[k].key ==
 							gesetz_Storage.cm_CrimeRecords[j].id) {
 						flag[r] = 1;
 					}
@@ -1509,7 +1521,7 @@ int gs_ClearStraftatenByIds(int target, int count, int* ids)
 		id = ids[i];
 		found = 0;
 		for (j = 0; j < 512; j++) {
-			if (((Order*) ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords))[j].id == id) {
+			if (((Order*) ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords))[j].id == id) {
 				found = 1;
 				break;
 			}
@@ -1517,8 +1529,9 @@ int gs_ClearStraftatenByIds(int target, int count, int* ids)
 		if (found) {
 			for (k = 0; k < 2048; k++) {
 				for (r = 0; r < m; r++) {
-					if (((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[k].owner == *(int*) (who[r] + 4) &&
-						((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks)[k].key == id) {
+					if (((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[k].owner ==
+							*(int*) (who[r] + 4) &&
+						((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)[k].key == id) {
 						flag[r] = 1;
 					}
 				}
@@ -1609,7 +1622,7 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 /* ADDRESS: GOLDDE 0x004f3dd0 */
 int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, unsigned int entityIndex)
 {
-	Rec2d_9a3800* found[0x200];
+	GM_CRIME_RECORD* found[0x200];
 	int k;
 	int i;
 	int n;
@@ -1620,8 +1633,8 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	int slot_id;
 	int pos;
 	int tmp;
-	Rec2d_9a3800* other;
-	Rec2d_9a3800* rec;
+	GM_CRIME_RECORD* other;
+	GM_CRIME_RECORD* rec;
 	unsigned char* p;
 	int* entity;
 
@@ -1641,13 +1654,13 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	entity = (int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + (entityIndex & 0xffff) * 0x87;
 	slot_id = entity[1];
 	n = 0;
-	for (p = (unsigned char*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks) + 4;
-		 (int) p < (int) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks) + 0x4004;
+	for (p = (unsigned char*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks) + 4;
+		 (int) p < (int) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks) + 0x4004;
 		 p += 8) {
 		if (*(int*) (p - 4) == slot_id) {
 			pos = FindStraftatIndexById(*(int*) p);
-			if (pos != -1 && ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[pos].x25 > 0) {
-				found[n] = &((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[pos];
+			if (pos != -1 && ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[pos].x25 > 0) {
+				found[n] = &((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[pos];
 				n++;
 			}
 		}
@@ -1723,12 +1736,15 @@ int gs_CollectEvidenceIndicesForTarget(int targetId, int* outIndices, unsigned s
 	}
 	memset(outIndices, 0xff, 0x20 * 4);
 	for (i = 0; i < 0x800; i++) {
-		if (((Pair_gs_CollectEvidenceIndicesForTarget*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].a ==
-			holder->entity_id.s32) {
-			idx = FindStraftatIndexById(
-				((Pair_gs_CollectEvidenceIndicesForTarget*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].b
-			);
-			if (idx != -1 && ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[idx].x16 == targetId) {
+		if ((
+				(Pair_gs_CollectEvidenceIndicesForTarget*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks)
+			)[i]
+				.a == holder->entity_id.s32) {
+			idx = FindStraftatIndexById(((Pair_gs_CollectEvidenceIndicesForTarget*) ((
+																						 CRIME_EVIDENCE_PAIR*
+			) gesetz_Storage.cm_CrimeEvidenceLinks))[i]
+											.b);
+			if (idx != -1 && ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[idx].x16 == targetId) {
 				outIndices[count] = idx;
 				count++;
 				if (count > 0x20) {
@@ -1759,13 +1775,13 @@ int gs_CollectEvidenceForTarget(int targetId, int* outIds, unsigned short holder
 	}
 	memset(outIds, 0xff, 0x20 * 4);
 	for (i = 0; i < 0x800; i++) {
-		if (((Pair_gs_CollectEvidenceForTarget*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].a ==
+		if (((Pair_gs_CollectEvidenceForTarget*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].a ==
 			holder->entity_id.s32) {
 			idx = FindStraftatIndexById(
-				((Pair_gs_CollectEvidenceForTarget*) ((Pair_99f800*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].b
+				((Pair_gs_CollectEvidenceForTarget*) ((CRIME_EVIDENCE_PAIR*) gesetz_Storage.cm_CrimeEvidenceLinks))[i].b
 			);
-			if (idx != -1 && ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[idx].x16 == targetId) {
-				outIds[count] = ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[idx].id;
+			if (idx != -1 && ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[idx].x16 == targetId) {
+				outIds[count] = ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[idx].id;
 				count++;
 				if (count > 0x20) {
 					break;

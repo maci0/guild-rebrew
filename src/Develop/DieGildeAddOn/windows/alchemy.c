@@ -28,7 +28,8 @@
 #define ALCHEMY_CTL_WIDTH(id) *(short*) ((unsigned int) d2_GuiElementTable + (id) * 0x2ec + 0x14)
 #define ALCHEMY_CTL_5C(id) *(int*) ((unsigned int) d2_GuiElementTable + (id) * 0x2ec + 0x4c)
 #define ALCHEMY_CTL_6C(id) *(int*) ((unsigned int) d2_GuiElementTable + (id) * 0x2ec + 0x5c)
-#define ALCHEMY_LIST_WIDTH *(short*) ((int) ((Win_1015f40*) d2_FramePool.d2_Windows) + 8 + dlg.list_window * 0x3c4)
+#define ALCHEMY_LIST_WIDTH                                                                                             \
+	*(short*) ((int) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + 8 + dlg.list_window * 0x3c4)
 #else
 #define ALCHEMY_SHOW_TXT d2_ShowTxt
 #define ALCHEMY_SHOW_TXT_INT d2_ShowTxt
@@ -50,7 +51,7 @@
 #if defined(REBREW_GOLD)
 #define MAIN_WINDOW_WIDTH (*window_width)
 #else
-#define MAIN_WINDOW_WIDTH (((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[ids[1]].width)
+#define MAIN_WINDOW_WIDTH (((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[ids[1]].width)
 #endif
 
 typedef struct {
@@ -122,7 +123,7 @@ typedef struct {
 	int owner;
 	int entity;
 	char p10[0x18];
-	pos14_7f4c00 timestamp;
+	GM_CLOCK_TIMESTAMP timestamp;
 
 	unsigned char flag;
 	char p37[0x21];
@@ -141,7 +142,7 @@ typedef struct {
 	int owner;
 	int entity;
 	char p10[0x18];
-	pos14_7f4c00 timestamp;
+	GM_CLOCK_TIMESTAMP timestamp;
 
 	unsigned char flag;
 	char p37[0x21];
@@ -179,7 +180,7 @@ struct msg {
 	int owner;
 	int target;
 	char pad10[0x18];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	unsigned char code;
 	char pad37[0x21];
 	int who;
@@ -571,11 +572,11 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			d2_SetElementFont(txt, 0x54);
 			d2_SetElementValue(dlg, 0, 0x64, (int) (frac * 100.0f));
 		}
-		p = &((List8c_102cbc8*) ((int*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[ids[4]].n;
+		p = &((D2_RADIO_GROUP_TAIL*) ((int*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[ids[4]].n;
 		d2_SetElementEnabled(
 			ids[3],
-			((List8c_102cbc8*) ((int*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[ids[4]].n != -1 && count != 0 &&
-				sel == 0
+			((D2_RADIO_GROUP_TAIL*) ((int*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[ids[4]].n != -1 &&
+				count != 0 && sel == 0
 		);
 		d2_SetElementEnabled(ids[2], sel == 0);
 		if (sel != prev || gm_GameTicks > (unsigned int) (stamp + 0x32)) {
@@ -613,8 +614,8 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 					p++;
 				}
 			}
-			((List8c_102cbc8*) ((int*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[ids[4]].n = two[0];
-			p = &((List8c_102cbc8*) ((int*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[ids[4]].n;
+			((D2_RADIO_GROUP_TAIL*) ((int*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[ids[4]].n = two[0];
+			p = &((D2_RADIO_GROUP_TAIL*) ((int*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[ids[4]].n;
 			d2_UpdateRadioGroup(ids[4]);
 		}
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {

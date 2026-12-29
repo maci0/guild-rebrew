@@ -870,14 +870,14 @@ void d2_UpdateCityScrollMap(int* state)
 	ox = *(int*) (gm_ActiveTownIndex * 0x2f4 + ((int) gm_TownBaseBlock.gm_TownTable + 0x2ec));
 	oy = *(int*) (gm_ActiveTownIndex * 0x2f4 + ((int) gm_TownBaseBlock.gm_TownTable + 0x2f0));
 	d2_CurrentWindowId = state[2];
-	d2_CurrentWindow = (char*) (state[2] * D2_WINDOW_SIZE + ((int) ((Win_1015f40*) d2_FramePool.d2_Windows)));
+	d2_CurrentWindow = (char*) (state[2] * D2_WINDOW_SIZE + ((int) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)));
 	t = d2_CurrentWindow;
 	if (d2_CityScrollMapDragEnabled) {
 		state[0x9e7] = 0;
-		state[0x9e7] =
-			d2_UpdateWindowDrag((char*) (state[2] * D2_WINDOW_SIZE + ((int) ((Win_1015f40*) d2_FramePool.d2_Windows))));
+		state[0x9e7] = d2_UpdateWindowDrag((char*) (state[2] * D2_WINDOW_SIZE +
+													((int) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))));
 		state[0x9e7] |=
-			MAP_SCROLL((char*) (state[2] * D2_WINDOW_SIZE + ((int) ((Win_1015f40*) d2_FramePool.d2_Windows))));
+			MAP_SCROLL((char*) (state[2] * D2_WINDOW_SIZE + ((int) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))));
 		if (state[0x9e7] != 0) {
 			state[0x9e8] = gm_GameTicks;
 		}

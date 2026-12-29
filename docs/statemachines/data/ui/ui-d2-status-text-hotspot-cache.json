@@ -117,7 +117,7 @@
       "calls": [
         "d3t_FindObject"
       ],
-      "src": "RegisterStatusText:33",
+      "src": "RegisterStatusText:34",
       "doc": "The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable."
     },
     {

@@ -368,7 +368,7 @@ SOUND_VOICE* sb_PlayByName(char* bank, const char* name, int loop, int pan, int 
 void d2_PositionControl(int x, int y, int slot);
 void d2_SetFieldTextId(int a, int b);
 int d2_MeasureTextWidth(void* p, int a);
-extern Anim_100e7a0 shp_Animation[0x30];
+extern SHP_ANIM_SLOT shp_Animation[0x30];
 void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
 void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
@@ -949,19 +949,22 @@ done:
 		sel = d2_CurrentFont;
 	}
 	for (i = 0; i < 0x60; i++) {
-		if ((((&(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i]))->style) & 0x200) != 0 &&
-			((&(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i]))->tip_on) == 1 &&
-			((&(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i]))->tip) != 0) {
-			((char* (*)(int) ) d2_SelectFont)(((&(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i]))->tip));
+		if ((((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->style) & 0x200) != 0 &&
+			((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->tip_on) == 1 &&
+			((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->tip) != 0) {
+			((char* (*)(int) ) d2_SelectFont)(
+				((&(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i]))->tip)
+			);
 		}
 	}
 	if (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
-		(w = &(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow])) != 0 &&
+		(w = &(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow])) !=
+			0 &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0 && ((w)->up_btn) != -1 &&
 		((w)->down_btn) != -1 && tp_d2_SelectedControl == 0) {
 		if (d2_CurrentElementId == ((w)->up_btn)) {
 			w = &((
-				(Win*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+				(Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
 			)[(*(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[((w)->up_btn)].value_1f0)]);
 			if (((w)->scroll) == ((w)->scroll_max) || ((w)->scroll) == 0) {
 				d = w->step;
@@ -970,7 +973,7 @@ done:
 		}
 		else if (d2_CurrentElementId == ((w)->down_btn)) {
 			w = &((
-				(Win*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+				(Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
 			)[(*(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[((w)->down_btn)].value_1f0)]);
 			if (((w)->scroll) == ((w)->scroll_max) || ((w)->scroll) == 0) {
 				d = -w->step;
@@ -979,7 +982,7 @@ done:
 		}
 	}
 	if (d2_HoverWheelWindow != -1 &&
-		(w = &(((Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_HoverWheelWindow])) != 0 &&
+		(w = &(((Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_HoverWheelWindow])) != 0 &&
 		(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x44)) -
 				(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x40)) !=
 			0 &&
@@ -2172,7 +2175,7 @@ void d2_ProcessMouseInput(void)
 	if (d2_HitWindowResult != -1) {
 		d2_mouse_TailRegistry.d2_HoveredWindow = d2_HitWindowResult;
 		d2_mouse_TailRegistry.d2_MouseChildIndex = -1;
-		hitWindow = (int*) &(((M_WIN_T*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_HitWindowResult]);
+		hitWindow = (int*) &(((M_WIN_T*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_HitWindowResult]);
 		for (idxOrCtrl = 0; idxOrCtrl < (*(M_DIM_T*) (((int) hitWindow) + (M_OFF(0x1c, 0x2c)))); idxOrCtrl++) {
 			if (((int*) (*(int*) (((int) hitWindow) + (M_OFF(0x18, 0x28)))))[idxOrCtrl] == d2_CurrentElementId) {
 				d2_mouse_TailRegistry.d2_MouseChildIndex = idxOrCtrl;
@@ -2291,7 +2294,7 @@ void d2_ProcessMouseInput(void)
 #endif
 	radioIdxOrWin = d2_mouse_TailRegistry.d2_HoveredWindow;
 	if (radioIdxOrWin != -1) {
-		idxOrCtrl = (int) &(((M_WIN_T*) ((Win_1015f40*) d2_FramePool.d2_Windows))[radioIdxOrWin]);
+		idxOrCtrl = (int) &(((M_WIN_T*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[radioIdxOrWin]);
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x10)) != 0 &&
 			(((unsigned char) (*(int*) ((idxOrCtrl) + (M_OFF(0xc, 0x14))))) & 0x20) != 0 &&
 			M_X > (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(8, 0xc)))) + (*(M_DIM_T*) ((idxOrCtrl) + (M_OFF(4, 4)))) - 0xc) {

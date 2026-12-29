@@ -1151,7 +1151,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(text, "%T %a", gold_cost, ap_cost);
@@ -1159,12 +1159,12 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
 	rec = d2_ShowTxt(
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 			2,
 		0xf,
 		txt_TextTable.txt_TextEntries[16489],
@@ -1173,7 +1173,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(
@@ -1189,7 +1189,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	);
 	rec = d2_ShowTxt(
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 			2,
 		0x23,
 		text,
@@ -1198,7 +1198,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
-				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				   (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
 	d2_ActiveCannonUiState[5] = level;
@@ -1268,7 +1268,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(text, "%T %a", gold_cost, ap_cost);
@@ -1276,12 +1276,12 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
 	rec = d2_ShowTxt(
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 			2,
 		0xf,
 		txt_TextTable.txt_TextEntries[16489],
@@ -1290,7 +1290,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(
@@ -1306,7 +1306,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	);
 	rec = d2_ShowTxt(
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 			2,
 		0x23,
 		text,
@@ -1315,7 +1315,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
-				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
+				 (unsigned long) ((D2_WINDOW_EXTENT_VIEW(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
 		2;
 	d2_SetElementFont(rec, 0x54);
 	d2_ActiveCannonUiState[5] = level;
@@ -1758,7 +1758,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 	one = 1;
 	d2_CenterForm(w->bottom_form_id, one);
 	d2_SetForm(w->bottom_form_id, 0);
-	win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
+	win = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	d2_PositionControl(win->left, v - 0x19, win->slot);
 	d2_SetForm(w->bottom_form_id, 2);
 	w->fire_button_id = d2_AddElementToWindow(0x59, 0xf, 0x7d5, *&d2_CurrentWindowId);
@@ -1795,7 +1795,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 	w->top_form_id = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_top");
 	d2_CenterForm(w->top_form_id, one);
 	d2_SetForm(w->top_form_id, 0);
-	win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
+	win = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	d2_PositionControl(win->left, half - 0x4b, win->slot);
 	d2_SetForm(w->top_form_id, one);
 	w->wind_gauge_id = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);

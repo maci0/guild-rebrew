@@ -14,7 +14,7 @@
 #elif !defined(REBREW_SERVER)
 /* Client-only storage (TL/GOLDDETL); server.dll has no d2_Windows. */
 #endif
-extern Slot_779d00 main_CameraBookmarks[];
-extern Rec18_68da68 amt_OfficeSlots[42];
+extern MAIN_CAMERA_BOOKMARK main_CameraBookmarks[];
+extern AMT_OFFICE_RECORD amt_OfficeSlots[42];
 
 #endif

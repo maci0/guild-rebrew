@@ -96,19 +96,19 @@ typedef struct AMT_SPECIAL_OFFICE_MSG {
 	char pad0[4];
 	unsigned char type; /* +0x04 */
 	char pad5[3];
-	int id;                 /* +0x08 */
-	int building_id;        /* +0x0c */
-	double unk_10;          /* +0x10 */
-	int unk_18;             /* +0x18 */
-	int unk_1c;             /* +0x1c */
-	int unk_20;             /* +0x20 */
-	int unk_24;             /* +0x24 */
-	pos14_7f4c00 timestamp; /* +0x28 */
-	unsigned char flag;     /* +0x36 */
-	char pad37[0x31];       /* +0x37 */
-	int selected_owner_id;  /* +0x68 */
-	int office_id;          /* +0x6c */
-	char pad70[0x88];       /* +0x70 */
+	int id;                       /* +0x08 */
+	int building_id;              /* +0x0c */
+	double unk_10;                /* +0x10 */
+	int unk_18;                   /* +0x18 */
+	int unk_1c;                   /* +0x1c */
+	int unk_20;                   /* +0x20 */
+	int unk_24;                   /* +0x24 */
+	GM_CLOCK_TIMESTAMP timestamp; /* +0x28 */
+	unsigned char flag;           /* +0x36 */
+	char pad37[0x31];             /* +0x37 */
+	int selected_owner_id;        /* +0x68 */
+	int office_id;                /* +0x6c */
+	char pad70[0x88];             /* +0x70 */
 } AMT_SPECIAL_OFFICE_MSG;
 
 /* SIZE 0x1d0 */

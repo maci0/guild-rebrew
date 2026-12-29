@@ -49,9 +49,9 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Slot list | The player opens the load menu for network games. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_PositionFormWindows` `d2_CenterForm` `opt_CreateSlotList` | `opt_LoadGameNetwork:13` |
 | 1 | Slot list | right-click |  | Slot list | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `opt_LoadGameNetwork:36` |
 | 2 | Slot list | click-slot |  | Confirm replace | The player clicks a save game entry. |  |  | `opt_LoadGameNetwork:39` |
-| 3 | Confirm replace | automatic | `!in_world \|\| confirm_yes` | Slot list | The choice stands: the file name is stored for the loader and the dialog will close with result 1. | `result = 1`<br>`close_requested = 1` | `opt_MessageBox` `strcpy` | `opt_LoadGameNetwork:64` |
-| 4 | Confirm replace | automatic |  | Slot list | The player declined to abandon the running game. Confirmation declined. The list stays open. |  |  | `opt_LoadGameNetwork:64` |
-| 5 | Slot list | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` | `opt_LoadGameNetwork:71` |
+| 3 | Confirm replace | automatic | `!in_world \|\| confirm_yes` | Slot list | The choice stands: the file name is stored for the loader and the dialog will close with result 1. | `result = 1`<br>`close_requested = 1` | `opt_MessageBox` `strcpy` | `opt_LoadGameNetwork:65` |
+| 4 | Confirm replace | automatic |  | Slot list | The player declined to abandon the running game. Confirmation declined. The list stays open. |  |  | `opt_LoadGameNetwork:65` |
+| 5 | Slot list | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` | `opt_LoadGameNetwork:72` |
 | 6 | Slot list | frame |  | Slot list | A frame passes with no close request. The dialog stays on screen. |  |  | `opt_LoadGameNetwork:35` |
 
 ## Events

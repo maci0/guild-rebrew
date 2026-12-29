@@ -110,7 +110,7 @@ typedef struct player_slot {
 /* g_alchemy_one/g_alchemy_half declared in game_data.h. */
 #define ai_DifficultyRate g_alchemy_half
 #define ai_DifficultyFactor g_alchemy_one
-#define CM_GAME_CLOCK ((pos14_7f4c00*) &(*(int*) (&gm_ClockTimestampNow)))
+#define CM_GAME_CLOCK ((GM_CLOCK_TIMESTAMP*) &(*(int*) (&gm_ClockTimestampNow)))
 #define cm_LastCrimeId cm_NextCrimeId
 #endif
 
@@ -388,7 +388,7 @@ typedef struct {
 #pragma pack(pop)
 
 #if !defined(REBREW_SERVER)
-typedef Msg_aed340 CM_EVENT_REQUEST;
+typedef CM_EVENT_MSG_RECORD CM_EVENT_REQUEST;
 
 #endif
 #pragma pack(push, 1)
@@ -656,7 +656,7 @@ extern int nt_Socket;
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
 void cm_RequestSysMessage(char kind, char* data);
 extern void main_PlayGame(int skipBuildingInit);
-int gm_VergleicheDatum(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
+int gm_VergleicheDatum(GM_CLOCK_TIMESTAMP* first_time, GM_CLOCK_TIMESTAMP* second_time);
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -4608,11 +4608,11 @@ int cm_SendSetHE(char mode, unsigned char* action_record)
 /* ADDRESS: GOLDTL 0x004c5700 */
 /* ADDRESS: GOLDDETL 0x004b30c0 */
 /* ADDRESS: GOLDDE 0x004c4d40 */
-int cm_RequestUpdateGameTime(pos14_7f4c00* stamp)
+int cm_RequestUpdateGameTime(GM_CLOCK_TIMESTAMP* stamp)
 {
 	char buf[0x9c];
 
-	if (gm_VergleicheDatum(stamp, (pos14_7f4c00*) CM_GAME_CLOCK) == 0) {
+	if (gm_VergleicheDatum(stamp, (GM_CLOCK_TIMESTAMP*) CM_GAME_CLOCK) == 0) {
 		return -1;
 	}
 	buf[0] = 0x1e;
@@ -10188,8 +10188,8 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 	ENTITY_RECORD_VIEW* slot;
 
 	if (gm_VergleicheDatum(
-			(pos14_7f4c00*) &(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow),
-			(pos14_7f4c00*) (GAME_TIMESTAMP*) (packet + 0x10)
+			(GM_CLOCK_TIMESTAMP*) &(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow),
+			(GM_CLOCK_TIMESTAMP*) (GAME_TIMESTAMP*) (packet + 0x10)
 		) < 0) {
 		(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow) = *(GAME_TIMESTAMP*) (packet + 0x10);
 		if (he_ActionsTickEnabled != 0) {

@@ -26,7 +26,7 @@ typedef struct {
 	int suit;
 	int count;
 	int owner;
-} Card_1007ce0;
+} CARD_DECK_ENTRY;
 
 /* g_1007ce8 */
 typedef struct {
@@ -34,7 +34,7 @@ typedef struct {
 	int flag;
 	int c;
 	int d;
-} slot_1007ce8;
+} CARD_PLAY_SLOT;
 
 /* g_100d0c0 */
 typedef struct {
@@ -44,7 +44,7 @@ typedef struct {
 	char pad40[0x14];
 	unsigned char flags;
 	char pad55[0x3];
-} entry_100d0c0;
+} AI_PRODUCTION_PLAN_VIEW;
 
 /* g_100e7a0 */
 typedef struct {
@@ -53,7 +53,7 @@ typedef struct {
 	char pad5[7];
 	char running;
 	char padd[7];
-} Anim_100e7a0;
+} SHP_ANIM_SLOT;
 
 /* DisplayCounters */
 typedef struct {
@@ -75,14 +75,14 @@ typedef struct {
 	char pad25c[0x18];
 	int x274;
 	char pad278[0x3cc - 0x278];
-} Win_1015f40;
+} D2_WINDOW_ENTRY_VIEW;
 
 /* g_1015f4c */
 typedef struct {
 	char pad[0x270];
 	int f270;
 	char pad2[0x158];
-} s_1015f4c;
+} D2_WINDOW_EXTENT_VIEW;
 
 /* g_102cbc4 */
 typedef struct {
@@ -95,7 +95,7 @@ typedef struct {
 typedef struct {
 	int n;
 	char pad4[0x88];
-} List8c_102cbc8;
+} D2_RADIO_GROUP_TAIL;
 
 /* d2_UiFields */
 typedef struct {
@@ -124,7 +124,7 @@ typedef struct {
 /* g_102d278 */
 typedef struct {
 	int i[0x160 / 4];
-} Tex_102d278;
+} D2_UI_FIELD_WORDS;
 
 /* g_1038140 */
 typedef struct {
@@ -142,14 +142,14 @@ typedef struct {
 /* g_1038144 */
 typedef struct {
 	int i[175];
-} Page_1038144;
+} D2_FORM_WINDOW_IDS;
 
 /* g_1041d20 */
 typedef struct {
 	int color;
 	float f4;
 	float f8;
-} Pal_1041d20;
+} D3_FOG_PALETTE_ENTRY;
 
 /* d3_SceneContextSlots */
 typedef struct {
@@ -174,7 +174,7 @@ typedef struct {
 } SOUND_VOICE;
 
 /* g_14cc460 */
-typedef struct Chan_14cc460 {
+typedef struct MSX_TRACK_CHANNEL {
 	char name[0x100];
 	int handle;
 	unsigned char active;
@@ -188,8 +188,8 @@ typedef struct Chan_14cc460 {
 	unsigned int target_volume;
 	int current_volume;
 	int fade_start_volume;
-	struct Chan_14cc460* next;
-} Chan_14cc460;
+	struct MSX_TRACK_CHANNEL* next;
+} MSX_TRACK_CHANNEL;
 
 /* g_14d0c40 */
 typedef struct {
@@ -225,13 +225,13 @@ typedef struct {
 	int xc;
 	unsigned char x10;
 	char pad11[7];
-} Rec18_68da68;
+} AMT_OFFICE_RECORD;
 
 /* g_68ff80 */
 typedef struct {
 	int v;
 	char pad4[0x20];
-} Slot_68ff80;
+} GM_LAW_ENTRY_VIEW;
 
 /* gm_RecipeTable */
 #pragma pack(push, 1)
@@ -247,7 +247,7 @@ typedef struct {
 	char pad[0x158];
 	int h[3];
 	char tail[8];
-} Slot170_7731b8;
+} D3_SCENE_EFFECT_SLOT;
 
 /* g_776c60 */
 typedef struct {
@@ -271,14 +271,14 @@ typedef struct {
 	int x2c;
 	int x30;
 	int x34;
-} Slot_778da0;
+} D2_TRADE_UI_SLOT;
 
 /* g_779d00 */
 typedef struct {
 	int a;
 	int b;
 	int c;
-} Slot_779d00;
+} MAIN_CAMERA_BOOKMARK;
 
 /* g_77e8c0 */
 typedef struct {
@@ -293,7 +293,7 @@ typedef struct {
 	int pad[5];
 	int v;
 	int w;
-} s_7e2ac0;
+} HE_ACTION_JOB_NAME;
 
 /* g_7e43a8 */
 typedef struct {
@@ -302,14 +302,14 @@ typedef struct {
 	int lightning_times[2]; /* start tick, length in ticks */
 	int wave_sine_samples[24];
 	int wave_cosine_samples[24];
-} Tabs_7e43a8;
+} WEATHER_HOURLY_TABLES;
 
 /* g_7e46c0 */
 typedef struct {
 	char* e;
 	char pad[0x44];
 	char name[0x80];
-} s_7e46c0;
+} D2_STATUS_TEXT_CACHE_ENTRY;
 
 /* g_7f3f00 */
 typedef struct {
@@ -318,7 +318,7 @@ typedef struct {
 	int x8;
 	unsigned short xc;
 	char pad[0x26];
-} Rec34_7f3f00;
+} D2_DEPENDENCY_NODE_ENTRY;
 
 /* g_7f4c00 */
 #pragma pack(2)
@@ -327,13 +327,13 @@ typedef struct {
 	int b;
 	int c;
 	short d;
-} pos14_7f4c00;
+} GM_CLOCK_TIMESTAMP;
 #pragma pack()
 
 /* g_868080 */
 typedef struct {
 	char pad[0x2f4];
-} trade_868080;
+} GM_TOWN_TRADE_VIEW;
 
 /* g_99ec20 */
 typedef struct {
@@ -349,7 +349,7 @@ typedef struct {
 	float f;
 	int v;
 	float pad[3];
-} Pt5d36_99ec2c;
+} GRAPH_SAMPLE_VIEW;
 
 /* g_99ef80 */
 typedef struct {
@@ -362,13 +362,13 @@ typedef struct {
 typedef struct {
 	int head;
 	int rest[8];
-} Rec24_99f5a0;
+} GM_DISASTER_STATE_VIEW;
 
 /* g_99f800 */
 typedef struct {
 	int owner;
 	int key;
-} Pair_99f800;
+} CRIME_EVIDENCE_PAIR;
 
 /* g_9a3800 */
 #pragma pack(push, 1)
@@ -382,7 +382,7 @@ typedef struct {
 	char p1d[8];
 	unsigned int x25;
 	char p29[4];
-} Rec2d_9a3800;
+} GM_CRIME_RECORD;
 #pragma pack()
 
 /* g_aed340 */
@@ -396,7 +396,7 @@ typedef struct {
 	char pad37[0x21];
 	int f58;
 	char pad5c[0x9c];
-} Msg_aed340;
+} CM_EVENT_MSG_RECORD;
 
 /* g_f8f120 */
 typedef struct {
@@ -406,7 +406,7 @@ typedef struct {
 	int x3a0;
 	int x3a4;
 	char pad3a8[0x3c4 - 0x3a8];
-} Win_f8f120;
+} D2_WINDOW_SCROLL_VIEW;
 
 /* g_fb5760 */
 #pragma pack(1)

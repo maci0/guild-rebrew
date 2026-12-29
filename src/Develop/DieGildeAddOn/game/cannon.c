@@ -80,7 +80,7 @@ typedef struct {
 	char b[14];
 } Blob14;
 
-typedef Slot170_7731b8 Slot170_d3_DestroySceneSlotObjects;
+typedef D3_SCENE_EFFECT_SLOT Slot170_d3_DestroySceneSlotObjects;
 
 typedef struct {
 	int id;
@@ -130,7 +130,7 @@ typedef struct CANNON_FX_COLOR {
 	unsigned char a;
 } CANNON_FX_COLOR;
 
-typedef Slot170_7731b8 Slot170_d3_AcquireSlot170;
+typedef D3_SCENE_EFFECT_SLOT Slot170_d3_AcquireSlot170;
 
 typedef struct {
 	int id;
@@ -186,7 +186,7 @@ typedef struct {
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int kind);
 unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
 int d2_ActiveCannonUiState[8];
-extern Slot170_7731b8 gm_CannonTowers[8];
+extern D3_SCENE_EFFECT_SLOT gm_CannonTowers[8];
 extern Set_ls_LoadRenderSlots gm_CannonTowerSlotStates[8];
 void d3_SelectUniverse(int, int);
 int gm_time_DeltaTime(char*, char*);
@@ -251,7 +251,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 
 char gm_CannonLastUpdateTime[14] = {0};
 Set_ls_LoadRenderSlots gm_CannonTowerSlotStates[8] = {0};
-Slot170_7731b8 gm_CannonTowers[8] = {0};
+D3_SCENE_EFFECT_SLOT gm_CannonTowers[8] = {0};
 int cm_LastCrimeId = 0;
 #if !defined(REBREW_SERVER)
 const float gm_CannonShotParameters[5][3] = {
@@ -612,7 +612,7 @@ void gm_ResetSlot170Table(void)
 		((Slot170*) gm_CannonTowers)[i].s[1] = 1.0f;
 		((Slot170*) gm_CannonTowers)[i].s[2] = 1.0f;
 	}
-	(*(pos14_7f4c00*) gm_CannonLastUpdateTime) = gm_ClockTimestampNow;
+	(*(GM_CLOCK_TIMESTAMP*) gm_CannonLastUpdateTime) = gm_ClockTimestampNow;
 	memset(d2_ActiveCannonUiState, 0, sizeof(d2_ActiveCannonUiState));
 	d2_ActiveCannonUiState[0] = -1;
 }
@@ -704,7 +704,7 @@ void d3_UpdateCannonProjectiles(void)
 		elapsed = 0;
 	}
 	step = (float) elapsed * 0.016666668f;
-	*(pos14_7f4c00*) gm_CannonLastUpdateTime = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) gm_CannonLastUpdateTime = gm_ClockTimestampNow;
 	step *= 0.1f;
 	save = d3_CurrentContextIndex;
 	d3_SelectUniverse(0, 1);

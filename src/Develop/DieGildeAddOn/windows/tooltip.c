@@ -233,8 +233,9 @@ void hlp_Check(void)
 		}
 		if (d2_SceneTooltipFormId != -1) {
 			d2_SceneTooltipEntityId = d2_mouse_TailRegistry.d2_HoverLatchedFlag;
-			d2_SceneTooltipWindowId = *(int*) (((char*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4))) +
-											   d2_SceneTooltipFormId * D2_FORM_SIZE);
+			d2_SceneTooltipWindowId =
+				*(int*) (((char*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4))) +
+						 d2_SceneTooltipFormId * D2_FORM_SIZE);
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28)) != 0) {
 				CursorOsBypass = 0;
 			}
@@ -326,8 +327,8 @@ int hlp_ObjekteHandelsgut(int itemId)
 	}
 	d2_CenterDialogWindows(win);
 	w = &(
-		(D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows)
-	)[*(int*) ((char*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4)) + win * D2_FORM_SIZE)];
+		(D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
+	)[*(int*) ((char*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4)) + win * D2_FORM_SIZE)];
 	if (w->left + w->width > d2_ViewportWidth - 16) {
 		d2_PositionControl(d2_ViewportWidth - w->width - 16, w->top, w->slot);
 	}
@@ -479,7 +480,7 @@ int hlp_ObjekteUpgrades(int id)
 	dlg = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Upgrades");
 	d2_CenterDialogWindows(dlg);
 	p = &(
-		(D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+		(D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
 	)[*(int*) (((char*) d2_TemplatePool.d2_Forms) + dlg * D2_FORM_SIZE + 4)];
 	if (p->left + p->width > d2_ViewportWidth - 16) {
 		d2_PositionControl(d2_ViewportWidth - p->width - 16, p->top, p->slot);

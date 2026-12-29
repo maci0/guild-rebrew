@@ -144,7 +144,7 @@
       "actions": [
         "empty_text = 1"
       ],
-      "src": "d2_RunOwnBeweiseSichtenDialog:73",
+      "src": "d2_RunOwnBeweiseSichtenDialog:74",
       "calls": [
         "io_Text",
         "d2_SetOverlayAnimation"
@@ -158,7 +158,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunOwnBeweiseSichtenDialog:78",
+      "src": "d2_RunOwnBeweiseSichtenDialog:79",
       "doc": "The player closes the list with the right mouse button."
     },
     {
@@ -169,7 +169,7 @@
       "actions": [
         "details_for = card"
       ],
-      "src": "d2_RunOwnBeweiseSichtenDialog:90",
+      "src": "d2_RunOwnBeweiseSichtenDialog:91",
       "calls": [
         "d2_ShowBeweiseDetails"
       ],
@@ -179,7 +179,7 @@
       "from": "open",
       "to": "open",
       "event": "press",
-      "src": "d2_RunOwnBeweiseSichtenDialog:83",
+      "src": "d2_RunOwnBeweiseSichtenDialog:84",
       "doc": "The player pressed something other than a person card, for example a scroll button; no details open. The pressed element is not a card."
     },
     {
@@ -187,7 +187,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunOwnBeweiseSichtenDialog:97",
+      "src": "d2_RunOwnBeweiseSichtenDialog:98",
       "calls": [
         "d2_DestroyForm",
         "sv_ZoomOut"
@@ -198,7 +198,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunOwnBeweiseSichtenDialog:97",
+      "src": "d2_RunOwnBeweiseSichtenDialog:98",
       "doc": "Nothing closed the list this frame; it stays on screen."
     }
   ],

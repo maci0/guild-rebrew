@@ -47,7 +47,7 @@ stateDiagram-v2
 | 0 | No script | update | `wants_script && file_exists` | Script running | The lowest variant number not used by another character in the room is started for this character, so two workers do not stand at the same spot. | `started++` | `evt_LoadScript` `evt_RunScriptWithCommandline` | `sv_HandleScripts:181` |
 | 1 | No script | update |  | No script | No script is wanted, or the scene has no script file for this job: the character just stands there. |  |  | `sv_HandleScripts:175` |
 | 2 | Script running | update | `wants_script` | Script running | The character is already animated and still has the same reason to be. |  | `evt_FindById` | `sv_HandleScripts:131` |
-| 3 | Script running | update | `must_stop && is_job_script` | Exit requested | Work is over (closing time, a new order, or the character is no longer employed here), so the work loop is asked to end. |  | `evt_ExitScript` | `sv_HandleScripts:209` |
+| 3 | Script running | update | `must_stop && is_job_script` | Exit requested | Work is over (closing time, a new order, or the character is no longer employed here), so the work loop is asked to end. |  | `evt_ExitScript` | `sv_HandleScripts:210` |
 | 4 | Script running | update |  | Script running | No reason to stop, or the running script is not a job script: it is left alone. |  |  | `sv_HandleScripts:188` |
 | 5 | Exit requested | update |  | Exit requested | The script is still winding down. |  |  | `sv_HandleScripts:131` |
 | 6 | Script running | script-ended |  | No script | The script ended by itself. sv_HandleScripts:134 is where the next update sees the cleared id. |  |  | `sv_HandleScripts:134` |

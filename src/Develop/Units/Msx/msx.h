@@ -6,19 +6,19 @@
 #include <stddef.h>
 #include <windows.h>
 
-typedef char MSX_TRACK_SIZE_CHECK[(sizeof(Chan_14cc460) == 0x128) ? 1 : -1];
+typedef char MSX_TRACK_SIZE_CHECK[(sizeof(MSX_TRACK_CHANNEL) == 0x128) ? 1 : -1];
 typedef char MSX_LOCK_SIZE_CHECK[(sizeof(CRITICAL_SECTION) == 24) ? 1 : -1];
 
-typedef char MSX_OFFSET_IS_AMBIENT[(offsetof(Chan_14cc460, is_ambient) == 0x106) ? 1 : -1];
-typedef char MSX_OFFSET_FADE_START_MS[(offsetof(Chan_14cc460, fade_start_ms) == 0x110) ? 1 : -1];
-typedef char MSX_OFFSET_FADE_MODE[(offsetof(Chan_14cc460, fade_mode) == 0x114) ? 1 : -1];
-typedef char MSX_OFFSET_TARGET_VOLUME[(offsetof(Chan_14cc460, target_volume) == 0x118) ? 1 : -1];
-typedef char MSX_OFFSET_CURRENT_VOLUME[(offsetof(Chan_14cc460, current_volume) == 0x11c) ? 1 : -1];
-typedef char MSX_OFFSET_FADE_START_VOLUME[(offsetof(Chan_14cc460, fade_start_volume) == 0x120) ? 1 : -1];
-typedef char MSX_OFFSET_NEXT[(offsetof(Chan_14cc460, next) == 0x124) ? 1 : -1];
+typedef char MSX_OFFSET_IS_AMBIENT[(offsetof(MSX_TRACK_CHANNEL, is_ambient) == 0x106) ? 1 : -1];
+typedef char MSX_OFFSET_FADE_START_MS[(offsetof(MSX_TRACK_CHANNEL, fade_start_ms) == 0x110) ? 1 : -1];
+typedef char MSX_OFFSET_FADE_MODE[(offsetof(MSX_TRACK_CHANNEL, fade_mode) == 0x114) ? 1 : -1];
+typedef char MSX_OFFSET_TARGET_VOLUME[(offsetof(MSX_TRACK_CHANNEL, target_volume) == 0x118) ? 1 : -1];
+typedef char MSX_OFFSET_CURRENT_VOLUME[(offsetof(MSX_TRACK_CHANNEL, current_volume) == 0x11c) ? 1 : -1];
+typedef char MSX_OFFSET_FADE_START_VOLUME[(offsetof(MSX_TRACK_CHANNEL, fade_start_volume) == 0x120) ? 1 : -1];
+typedef char MSX_OFFSET_NEXT[(offsetof(MSX_TRACK_CHANNEL, next) == 0x124) ? 1 : -1];
 
-extern Chan_14cc460 msx_trackCache[10];
-extern Chan_14cc460 msx_DummyTrack;
+extern MSX_TRACK_CHANNEL msx_trackCache[10];
+extern MSX_TRACK_CHANNEL msx_DummyTrack;
 extern char msx_rootPath[];
 extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
@@ -28,21 +28,21 @@ int sfx_GetStreamMsPosition(int streamHandle, int* outMsPos);
 int sfx_PauseStream(int handle, int mode);
 int sfx_CloseStream(int handle);
 
-void msx_SetTrackVolumeByHandle(Chan_14cc460* track, int mode);
+void msx_SetTrackVolumeByHandle(MSX_TRACK_CHANNEL* track, int mode);
 
-void msx_FadeTrack(Chan_14cc460* hTrack, int mode);
-void msx_StopTrackByHandle(Chan_14cc460* hTrack, int fade);
-void msx_StopAmbient(Chan_14cc460* hTrack);
-Chan_14cc460* msx_PlayAmbient(const char* name, int mode);
+void msx_FadeTrack(MSX_TRACK_CHANNEL* hTrack, int mode);
+void msx_StopTrackByHandle(MSX_TRACK_CHANNEL* hTrack, int fade);
+void msx_StopAmbient(MSX_TRACK_CHANNEL* hTrack);
+MSX_TRACK_CHANNEL* msx_PlayAmbient(const char* name, int mode);
 
-int msx_PlayTrackByHandle(Chan_14cc460* track, int restart);
-Chan_14cc460* msx_PlayTrackByName(const char* name, int mode);
-Chan_14cc460* msx_FindActiveTrack(void);
+int msx_PlayTrackByHandle(MSX_TRACK_CHANNEL* track, int restart);
+MSX_TRACK_CHANNEL* msx_PlayTrackByName(const char* name, int mode);
+MSX_TRACK_CHANNEL* msx_FindActiveTrack(void);
 
 void msx_SetRootPath(const char* path);
 
-Chan_14cc460* msx_FindTrack(const char* name);
-Chan_14cc460* FindFreeTrack(void);
+MSX_TRACK_CHANNEL* msx_FindTrack(const char* name);
+MSX_TRACK_CHANNEL* FindFreeTrack(void);
 
 #ifndef REBREW_SERVER
 void sb_SetMasterVolume(int volume);

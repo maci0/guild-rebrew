@@ -21,11 +21,11 @@
 int he_Register(int, void*, void*);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ahm_CalcUnlockDuration(char*, int*);
-void gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_AddTime(GM_CLOCK_TIMESTAMP*, int, int, int);
 int gm_ff_Objekt(int, int, int, int, int);
 void he_FreeHandlungsEinheit(char*);
-int gm_time_GetRealSeason(pos14_7f4c00*);
-int gm_time_DeltaTime(pos14_7f4c00*, pos14_7f4c00*);
+int gm_time_GetRealSeason(GM_CLOCK_TIMESTAMP*);
+int gm_time_DeltaTime(GM_CLOCK_TIMESTAMP*, GM_CLOCK_TIMESTAMP*);
 char* ahm_FindRecipeSlot(char*, int);
 void he_NotifyDomizil03(void* recipient, void* subject, void* targetObj, int recipeId);
 void ahm_RequestSetMatchingSlotValue(char*, int, float);
@@ -78,9 +78,9 @@ void he_StartAhmUnlockRecipe(char* u)
 			r = ahm_CalcUnlockDuration((char*) h, p);
 			((HE_ACTION_RECORD*) u)->f_b4.s32 = r;
 			((HE_ACTION_RECORD*) u)->f_b8 = r;
-			*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
-			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0xbc) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) u)->action_state = 0;
 			((void (*)(char*, int, int, char*)) he_AssignActionSlot)(
 				h->home_building.p,
@@ -125,24 +125,25 @@ void he_RunAhmUnlockRecipe(char* u)
 				return;
 			}
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
-				*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
-				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
+				*(GM_CLOCK_TIMESTAMP*) (u + 0xbc) = gm_ClockTimestampNow;
+				gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b4.s32 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xbc), &gm_ClockTimestampNow);
-			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
-			*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
+			((HE_ACTION_RECORD*) u)->f_b4.s32 -=
+				gm_time_DeltaTime((GM_CLOCK_TIMESTAMP*) (u + 0xbc), &gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 5, 0);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0xbc) = gm_ClockTimestampNow;
 			if (((HE_ACTION_RECORD*) u)->f_b4.s32 <= 0) {
 				((HE_ACTION_RECORD*) u)->action_state = 1;
 			}
 			return;
 		}
-		*(pos14_7f4c00*) (u + 0xbc) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
+		*(GM_CLOCK_TIMESTAMP*) (u + 0xbc) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 1, 0, 0);
 		return;
 	}
 	he_FreeHandlungsEinheit(u);
@@ -162,9 +163,9 @@ void he_StartAhmRefineRecipe(char* u)
 			((HE_ACTION_RECORD*) u)->f_b4.f32 = ahm_CalcResearchStep((char*) h, p, (int*) (u + 0xbc));
 			if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= 0.0f)) {
 				((HE_ACTION_RECORD*) u)->f_b8 = ((HE_ACTION_RECORD*) u)->f_bc;
-				*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
-				*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
+				*(GM_CLOCK_TIMESTAMP*) (u + 0xc0) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
+				gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 5, 0);
 				((HE_ACTION_RECORD*) u)->action_state = 0;
 				he_AssignActionSlot(
 					(struct BUILDING_RECORD*) h->home_building.p,
@@ -201,8 +202,8 @@ void he_RunAhmRefineRecipe(char* u)
 		t = (unsigned short) gm_ClockTimestampNow.b;
 		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
-				*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
-				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
+				*(GM_CLOCK_TIMESTAMP*) (u + 0xc0) = gm_ClockTimestampNow;
+				gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
 			if (((HE_ACTION_RECORD*) u)->action_state == 1) {
@@ -223,17 +224,17 @@ void he_RunAhmRefineRecipe(char* u)
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b8 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
-			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
-			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_time_DeltaTime((GM_CLOCK_TIMESTAMP*) (u + 0xc0), &gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 5, 0);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0xc0) = gm_ClockTimestampNow;
 			if (((HE_ACTION_RECORD*) u)->f_b8 <= 0) {
 				((HE_ACTION_RECORD*) u)->action_state = 1;
 			}
 			return;
 		}
-		*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
+		*(GM_CLOCK_TIMESTAMP*) (u + 0xc0) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 1, 0, 0);
 		return;
 	}
 	he_FreeHandlungsEinheit(u);
@@ -251,9 +252,9 @@ void he_StartAhmBoostEssence(char* u)
 			ahm_ConsumeEssenceCapacity((char*) h, ((HE_ACTION_RECORD*) u)->f_b0, (int*) (u + 0xbc));
 		if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= 0.0f)) {
 			((HE_ACTION_RECORD*) u)->f_b8 = ((HE_ACTION_RECORD*) u)->f_bc;
-			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
-			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0xc0) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) u)->action_state = 0;
 			he_AssignActionSlot(
 				(struct BUILDING_RECORD*) h->home_building.p,
@@ -300,24 +301,24 @@ void he_RunAhmBoostEssence(char* u)
 				return;
 			}
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
-				*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
-				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
+				*(GM_CLOCK_TIMESTAMP*) (u + 0xc0) = gm_ClockTimestampNow;
+				gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
 			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
-			((HE_ACTION_RECORD*) u)->f_b8 -= gm_time_DeltaTime((pos14_7f4c00*) (u + 0xc0), &gm_ClockTimestampNow);
-			*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
-			*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_time_DeltaTime((GM_CLOCK_TIMESTAMP*) (u + 0xc0), &gm_ClockTimestampNow);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 5, 0);
+			*(GM_CLOCK_TIMESTAMP*) (u + 0xc0) = gm_ClockTimestampNow;
 			if (((HE_ACTION_RECORD*) u)->f_b8 <= 0) {
 				((HE_ACTION_RECORD*) u)->action_state = 1;
 			}
 			return;
 		}
-		*(pos14_7f4c00*) (u + 0xc0) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
+		*(GM_CLOCK_TIMESTAMP*) (u + 0xc0) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 1, 0, 0);
 		return;
 	}
 	he_FreeHandlungsEinheit(u);
@@ -327,15 +328,15 @@ void he_RunAhmBoostEssence(char* u)
 /* ADDRESS: GOLDDE 0x0056dd20 */
 void he_StartAhmAction0x98(char* o)
 {
-	pos14_7f4c00* p;
+	GM_CLOCK_TIMESTAMP* p;
 
 	if (o[0x78] & 4) {
 		return;
 	}
-	p = (pos14_7f4c00*) (o + 0x52);
+	p = (GM_CLOCK_TIMESTAMP*) (o + 0x52);
 	*p = gm_ClockTimestampNow;
 	if (((HE_ACTION_RECORD*) o)->due_hour.u16 > 0x13) {
-		((pos14_7f4c00*) (o + 0x52))->a++;
+		((GM_CLOCK_TIMESTAMP*) (o + 0x52))->a++;
 		((HE_ACTION_RECORD*) o)->due_hour.s16 = 0xd;
 	}
 	else if (((HE_ACTION_RECORD*) o)->due_hour.u16 < 9) {
@@ -389,8 +390,8 @@ void he_RunAhmAction0x98(char* e)
 		return;
 	}
 	sp = *(char**) (((ENTITY_SLOT*) o)->home_building.p + 0x65);
-	*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-	((pos14_7f4c00*) (e + 0x52))->a++;
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
+	((GM_CLOCK_TIMESTAMP*) (e + 0x52))->a++;
 	((HE_ACTION_RECORD*) e)->due_hour.s16 =
 		gm_RandomMod((gm_BuildingCloseHours[k] - gm_BuildingOpenHours[k])) + (int) gm_BuildingOpenHours[k];
 	((HE_ACTION_RECORD*) e)->due_minute = gm_RandomMod(4) * 15;

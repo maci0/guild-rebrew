@@ -151,7 +151,7 @@
         "gm_ReplaceCardSlot"
       ],
       "doc": "Strategy 3 with one pair throws away a card of the pair: the first if it belongs to it.",
-      "src": "ai_PlayCardGameTurn:104"
+      "src": "ai_PlayCardGameTurn:107"
     },
     {
       "from": "*",
@@ -165,7 +165,7 @@
         "gm_ReplaceCardSlot"
       ],
       "doc": "Strategy 3 with one pair: neither hand card is in the pair, the second is replaced.",
-      "src": "ai_PlayCardGameTurn:108"
+      "src": "ai_PlayCardGameTurn:111"
     },
     {
       "from": "*",
@@ -175,7 +175,7 @@
         "move = -1"
       ],
       "doc": "The player is content with both hand cards or its strategy knows no better swap, so no card is replaced and move is -1.",
-      "src": "ai_PlayCardGameTurn:115"
+      "src": "ai_PlayCardGameTurn:118"
     }
   ],
   "notes": [

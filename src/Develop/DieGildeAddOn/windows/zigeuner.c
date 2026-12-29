@@ -62,15 +62,15 @@ typedef struct {
 	int f0;           /* 0x00 */
 	unsigned char b4; /* 0x04 */
 	char pad5[3];
-	int f8;            /* 0x08 */
-	int fc;            /* 0x0c */
-	char pad10[0x18];  /* 0x10 */
-	pos14_7f4c00 pos;  /* 0x28 */
-	unsigned char b36; /* 0x36 */
-	char pad37[0x21];  /* 0x37 */
-	int val;           /* 0x58 */
-	int target_id;     /* 0x5c */
-	char pad60[0x98];  /* 0x60 */
+	int f8;                 /* 0x08 */
+	int fc;                 /* 0x0c */
+	char pad10[0x18];       /* 0x10 */
+	GM_CLOCK_TIMESTAMP pos; /* 0x28 */
+	unsigned char b36;      /* 0x36 */
+	char pad37[0x21];       /* 0x37 */
+	int val;                /* 0x58 */
+	int target_id;          /* 0x5c */
+	char pad60[0x98];       /* 0x60 */
 } BLUTRACHE_PACKET_F8;
 
 /* 0xf8-byte dialog panel record handed to cm_SendCopyEntityData. */
@@ -78,14 +78,14 @@ typedef struct {
 	int f0;           /* 0x00 */
 	unsigned char b4; /* 0x04 */
 	char pad5[3];
-	int f8;            /* 0x08 */
-	int fc;            /* 0x0c */
-	char pad10[0x18];  /* 0x10 */
-	pos14_7f4c00 pos;  /* 0x28 */
-	unsigned char b36; /* 0x36 */
-	char pad37[0x21];  /* 0x37 */
-	int sel;           /* 0x58 */
-	char pad5c[0x9c];  /* 0x5c */
+	int f8;                 /* 0x08 */
+	int fc;                 /* 0x0c */
+	char pad10[0x18];       /* 0x10 */
+	GM_CLOCK_TIMESTAMP pos; /* 0x28 */
+	unsigned char b36;      /* 0x36 */
+	char pad37[0x21];       /* 0x37 */
+	int sel;                /* 0x58 */
+	char pad5c[0x9c];       /* 0x5c */
 } Panel;
 
 /* SIZE 0xf8 */
@@ -105,7 +105,7 @@ struct msg {
 	int f8;
 	int fc;
 	char pad10[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad37;
 	int ids[4];

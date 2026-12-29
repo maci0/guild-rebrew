@@ -211,7 +211,7 @@ void d2_ShowCreditsScreen(void)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) || io_LastKeyCode) {
 			d2_DialogCloseRequested = 1;
 		}
-		(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+		(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 		if (i % speed == 0) {
 			(*(int*) &(*(D2_WIN**) &d2_CurrentWindow)->pad3c[0x21c])++;
 		}
@@ -241,7 +241,7 @@ void d2_ShowCreditsScreen(void)
 	);
 	while ((*fade & 4) == 0) {
 		MASTER(0, 0x24087);
-		(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+		(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 		if (i % speed == 0) {
 			(*(int*) &(*(D2_WIN**) &d2_CurrentWindow)->pad3c[0x21c])++;
 		}

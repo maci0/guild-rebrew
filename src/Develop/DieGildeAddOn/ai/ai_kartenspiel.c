@@ -108,20 +108,20 @@ typedef struct Hand {
 	int c[5];
 } Hand;
 
-typedef Card_1007ce0 Card_gm_FindCardThreeOfAKind;
+typedef CARD_DECK_ENTRY Card_gm_FindCardThreeOfAKind;
 
-typedef Card_1007ce0 Card_gm_CheckCardFlush;
+typedef CARD_DECK_ENTRY Card_gm_CheckCardFlush;
 
-typedef Card_1007ce0 Card_gm_FindCardFourOfAKind;
+typedef CARD_DECK_ENTRY Card_gm_FindCardFourOfAKind;
 
 #endif
-typedef Card_1007ce0 Card_gm_FindCardRankGroup;
+typedef CARD_DECK_ENTRY Card_gm_FindCardRankGroup;
 
-typedef Card_1007ce0 Card_gm_GetHighestCard;
+typedef CARD_DECK_ENTRY Card_gm_GetHighestCard;
 
-typedef Card_1007ce0 Card_gm_DrawCard;
+typedef CARD_DECK_ENTRY Card_gm_DrawCard;
 
-typedef slot_1007ce8 CARD_HAND_SLOT;
+typedef CARD_PLAY_SLOT CARD_HAND_SLOT;
 
 /* SIZE 0x10 */
 typedef struct {
@@ -130,9 +130,9 @@ typedef struct {
 	int last;
 } CARD_SEAT;
 
-typedef Card_1007ce0 Card_gm_CollectCardGameBets;
+typedef CARD_DECK_ENTRY Card_gm_CollectCardGameBets;
 
-typedef Card_1007ce0 Card_gm_EvaluateCardGameBoard;
+typedef CARD_DECK_ENTRY Card_gm_EvaluateCardGameBoard;
 
 typedef struct {
 	int round;
@@ -147,9 +147,9 @@ typedef struct {
 	unsigned char level;
 } CardGameState;
 
-typedef Card_1007ce0 Card_gm_CountBoardCardRanksAndSuits;
+typedef CARD_DECK_ENTRY Card_gm_CountBoardCardRanksAndSuits;
 
-typedef Card_1007ce0 Card_gm_DealInitialCards;
+typedef CARD_DECK_ENTRY Card_gm_DealInitialCards;
 
 typedef struct {
 	int state;
@@ -279,8 +279,8 @@ int gm_InitCardGame(char* owner, Game* game)
 	((Game*) gm_CardGameState)->fb8 = 4;
 	for (i = 0; i < 6; i++) {
 		for (j = 0; j < 4; j++) {
-			((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + j].rank = i;
-			((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + j].suit = j;
+			((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + j].rank = i;
+			((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + j].suit = j;
 		}
 	}
 	for (i = 0; i < 2; i++) {
@@ -350,8 +350,8 @@ int gm_ResetCardGameRound(State* game_state)
 	*(int*) ((char*) game_state + 0xb0) = (unsigned short) gm_RandomMod(3);
 	*(int*) ((char*) game_state + 0xbc) = 0;
 	for (i = 0; i < 24; i++) {
-		((Slot10*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[i].c = 3;
-		((Slot10*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[i].d = 0;
+		((Slot10*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[i].c = 3;
+		((Slot10*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[i].d = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		for (j = 0; j < 5; j++) {
@@ -429,14 +429,14 @@ short gm_StepCardGameRound(void)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004a70c0 */
-int gm_GetCardInHand(int player_idx, int card_slot, Card_1007ce0* out)
+int gm_GetCardInHand(int player_idx, int card_slot, CARD_DECK_ENTRY* out)
 {
 	int idx;
 
 	if (player_idx <= 2 && card_slot <= 4) {
 		idx = *(int*) (*(int*) &gm_CardGameState + (player_idx * 13 + card_slot) * 4 + 0xc);
 		if (idx != -1) {
-			*out = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[idx];
+			*out = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[idx];
 			return 1;
 		}
 	}
@@ -454,13 +454,13 @@ int gm_FindCardPair(int* h, int* out, int skipFirst)
 		return 0;
 	}
 	for (; i < 4; i++) {
-		v = ((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[h[i]].v;
+		v = ((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[h[i]].v;
 		out[0] = h[i];
 		for (j = i + 1; j < 5; j++) {
 			if (h[j] < 0) {
 				return 0;
 			}
-			if (((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[h[j]].v == v) {
+			if (((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[h[j]].v == v) {
 				out[1] = h[j];
 				return 1;
 			}
@@ -488,13 +488,13 @@ int gm_FindCardTwoPair(int* a, int* b, int c)
 	if (gm_FindCardPair(a, b, 0) == 0) {
 		return 0;
 	}
-	card = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[b[0]].rank;
+	card = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[b[0]].rank;
 	if (gm_FindCardRankGroup(a, 0, card, &out) != 2) {
 		return 0;
 	}
 	j = 2;
 	for (i = 0; i < 5; i++) {
-		if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[a[i]].rank == out) {
+		if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[a[i]].rank == out) {
 			b[j] = a[i];
 			j++;
 			if (j == 4) {
@@ -520,8 +520,8 @@ int gm_FindCardLowStraight(Hand* in, Hand* out, int flag)
 	for (k = 0; k < 4 && swapped; k++) {
 		swapped = 0;
 		for (j = k + 1; j < 5; j++) {
-			if (((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[j]].v <
-				((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k]].v) {
+			if (((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[j]].v <
+				((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k]].v) {
 				t = out->c[k];
 				out->c[k] = out->c[j];
 				swapped = 1;
@@ -529,12 +529,12 @@ int gm_FindCardLowStraight(Hand* in, Hand* out, int flag)
 			}
 		}
 	}
-	if (((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[0]].v != 0) {
+	if (((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[0]].v != 0) {
 		return 0;
 	}
 	for (k = 0; k < 4; k++) {
-		if (((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k + 1]].v <=
-			((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k]].v) {
+		if (((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k + 1]].v <=
+			((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k]].v) {
 			return 0;
 		}
 	}
@@ -556,14 +556,14 @@ int gm_FindCardThreeOfAKind(int* h, int* out, int startAtTwo)
 		p = &h[s];
 		i = s + 1;
 		do {
-			rank = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*p].rank;
+			rank = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*p].rank;
 			out[0] = *p;
 			n = 1;
 			for (k = i; k < 5; k++) {
 				if (h[k] < 0) {
 					return 0;
 				}
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[h[k]].rank == rank) {
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[h[k]].rank == rank) {
 					out[n++] = h[k];
 					if (n == 3) {
 						return 1;
@@ -592,8 +592,8 @@ int gm_FindCardHighStraight(Hand* in, Hand* out, int disabled)
 	for (k = 0; k < 4 && swapped; k++) {
 		swapped = 0;
 		for (j = k + 1; j < 5; j++) {
-			if (((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[j]].v <
-				((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k]].v) {
+			if (((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[j]].v <
+				((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k]].v) {
 				t = out->c[k];
 				out->c[k] = out->c[j];
 				swapped = 1;
@@ -601,12 +601,12 @@ int gm_FindCardHighStraight(Hand* in, Hand* out, int disabled)
 			}
 		}
 	}
-	if (((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[0]].v != 1) {
+	if (((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[0]].v != 1) {
 		return 0;
 	}
 	for (k = 0; k < 4; k++) {
-		if (((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k + 1]].v <=
-			((Card*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k]].v) {
+		if (((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k + 1]].v <=
+			((Card*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out->c[k]].v) {
 			return 0;
 		}
 	}
@@ -628,14 +628,14 @@ int gm_CheckCardFullHouse(int* ids, int* out, int kind)
 	if (gm_FindCardThreeOfAKind(ids, out, 0) == 0) {
 		return 0;
 	}
-	v = ((Slot10*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[out[0]].a;
+	v = ((Slot10*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[out[0]].a;
 	if (gm_FindCardRankGroup(ids, 0, v, &kind) != 2) {
 		return 0;
 	}
 	n = 3;
 	for (i = 0; i < 5; i++) {
 		v = ids[i];
-		if (((Slot10*) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots))[v].a == kind) {
+		if (((Slot10*) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots))[v].a == kind) {
 			out[n] = v;
 			n++;
 			if (n == 5) {
@@ -653,10 +653,10 @@ int gm_CheckCardFlush(int* hand, int* out, int disabled)
 	int suit;
 
 	if (!disabled && hand[0] >= 0 && hand[1] >= 0 && hand[2] >= 0 && hand[3] >= 0 && hand[4] >= 0) {
-		suit = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[0]].suit;
+		suit = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[0]].suit;
 		out[0] = hand[0];
 		for (i = 1; i < 5; i++) {
-			if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[i]].suit != suit) {
+			if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[i]].suit != suit) {
 				return 0;
 			}
 			out[i] = hand[i];
@@ -677,14 +677,14 @@ int gm_FindCardFourOfAKind(int* hand, int* out, int flag)
 
 	if (!flag && hand[0] >= 0 && hand[1] >= 0 && hand[2] >= 0 && hand[3] >= 0) {
 		for (i = 1, p = hand; i < 3; p++, i++) {
-			rank = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*p].rank;
+			rank = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*p].rank;
 			out[0] = *p;
 			n = 1;
 			for (k = i; k < 5; k++) {
 				if (hand[k] < 0) {
 					return 0;
 				}
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[k]].rank == rank) {
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[k]].rank == rank) {
 					out[n++] = hand[k];
 					if (n == 4) {
 						return 1;
@@ -720,14 +720,14 @@ int gm_CountMatchingCardSuits(int* card_indices, int skip_first_two)
 	if (card_indices[card_index + 1] < 0) {
 		return 0;
 	}
-	reference_suit = *(int*) (((int) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots) + 0x4) +
+	reference_suit = *(int*) (((int) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots) + 0x4) +
 							  card_indices[card_index] * 16);
 	card_index++;
 	while (card_index < 5) {
 		if (card_indices[card_index] < 0) {
 			break;
 		}
-		if (reference_suit == *(int*) (((int) ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots) + 0x4) +
+		if (reference_suit == *(int*) (((int) ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots) + 0x4) +
 									   card_indices[card_index] * 16)) {
 			matching_count++;
 		}
@@ -755,9 +755,9 @@ int gm_FindCardRankGroup(int* h, int requireOwner, int skip, int* out)
 		for (g = 0; g < 6; g++) {
 			c = 0;
 			for (j = 0; j < 4; j++) {
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[g * 4 + j].count == k &&
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[g * 4 + j].count == k &&
 					(!requireOwner ||
-					 ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[g * 4 + j].owner != 0)) {
+					 ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[g * 4 + j].owner != 0)) {
 					c++;
 				}
 			}
@@ -797,23 +797,23 @@ int gm_GetHighestCard(int* hand, int skipFirstTwo)
 	if (hand[i] < 0) {
 		return best;
 	}
-	rank = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].rank;
-	suit = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].suit;
+	rank = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].rank;
+	suit = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].suit;
 	for (; i < 5; i++) {
 		if (hand[i] < 0) {
 			break;
 		}
-		if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[i]].rank > rank) {
+		if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[i]].rank > rank) {
 			best = hand[i];
-			rank = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].rank;
-			suit = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].suit;
+			rank = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].rank;
+			suit = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].suit;
 		}
 		else if (
-			((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[i]].rank == rank &&
-			((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[i]].suit > suit
+			((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[i]].rank == rank &&
+			((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[hand[i]].suit > suit
 		) {
 			best = hand[i];
-			suit = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].suit;
+			suit = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[best].suit;
 		}
 	}
 	return best;
@@ -833,16 +833,16 @@ int gm_DrawCard(int owner)
 	if ((unsigned char) gm_CardGameState[0xb4] > 10) {
 		do {
 			i = gm_RandomMod(0x18);
-		} while (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].count != 3);
+		} while (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].count != 3);
 	}
 	else {
 		for (i = 0; i < 24; i++) {
-			if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].count == 3) {
+			if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].count == 3) {
 				break;
 			}
 		}
 	}
-	((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].count = owner;
+	((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].count = owner;
 	gm_CardGameState[0xb4]--;
 	return i;
 }
@@ -878,7 +878,7 @@ void ai_PlayCardGameTurn(void)
 		for (i = 0; i < 6; i++) {
 			count = 0;
 			for (j = 0; j < 4; j++) {
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + j].count == k) {
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + j].count == k) {
 					count++;
 				}
 			}
@@ -895,7 +895,7 @@ void ai_PlayCardGameTurn(void)
 		for (j = 0; j < 4; j++) {
 			count = 0;
 			for (i = 0; i < 6; i++) {
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + j].count == k) {
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + j].count == k) {
 					count++;
 				}
 			}
@@ -912,11 +912,11 @@ void ai_PlayCardGameTurn(void)
 			break;
 		case 1:
 			if (pairs == 1) {
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].rank != best_row) {
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].rank != best_row) {
 					move = 0;
 				}
 				else if (
-					((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].rank == best_row
+					((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].rank == best_row
 				) {
 					break;
 				}
@@ -925,11 +925,12 @@ void ai_PlayCardGameTurn(void)
 				}
 			}
 			else if (pairs == 2) {
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].rank == best_row ||
-					((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].rank == best_row2) {
-					if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].rank ==
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].rank == best_row ||
+					((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].rank ==
+						best_row2) {
+					if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].rank ==
 							best_row ||
-						((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].rank ==
+						((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].rank ==
 							best_row2) {
 						break;
 					}
@@ -941,10 +942,12 @@ void ai_PlayCardGameTurn(void)
 			}
 			break;
 		case 2:
-			if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].suit != best_col) {
+			if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].suit != best_col) {
 				move = 0;
 			}
-			else if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].suit == best_col) {
+			else if (
+				((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].suit == best_col
+			) {
 				break;
 			}
 			else {
@@ -953,11 +956,11 @@ void ai_PlayCardGameTurn(void)
 			break;
 		case 3:
 			if (pairs == 1) {
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].rank == best_row) {
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 8)].rank == best_row) {
 					move = 0;
 				}
 				else if (
-					((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].rank != best_row
+					((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[*(int*) (seat + 0xc)].rank != best_row
 				) {
 					move = 1;
 				}
@@ -979,11 +982,11 @@ void gm_ReplaceCardSlot(CARD_SEAT* seat, int slotIdx)
 	int oldState;
 
 	if (slotIdx < 2) {
-		oldState = ((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[seat->slot[slotIdx]].count;
-		((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[seat->slot[slotIdx]].count = 4;
+		oldState = ((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[seat->slot[slotIdx]].count;
+		((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[seat->slot[slotIdx]].count = 4;
 		seat->last = seat->slot[slotIdx];
 		seat->slot[slotIdx] = gm_DrawCard(oldState);
-		((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[seat->slot[slotIdx]].owner = 0;
+		((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[seat->slot[slotIdx]].owner = 0;
 	}
 }
 
@@ -1037,7 +1040,7 @@ void gm_EvaluateCardGameBoard(void)
 		for (g = 0; g < 6; g++) {
 			c = 0;
 			for (j = 0; j < 4; j++) {
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[g * 4 + j].count == i) {
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[g * 4 + j].count == i) {
 					c++;
 				}
 			}
@@ -1052,7 +1055,7 @@ void gm_EvaluateCardGameBoard(void)
 		for (g = 0; g < 4; g++) {
 			c = 0;
 			for (j = 0; j < 6; j++) {
-				if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[g + j * 4].count == i) {
+				if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[g + j * 4].count == i) {
 					c++;
 				}
 			}
@@ -1072,8 +1075,8 @@ void gm_EvaluateCardGameBoard(void)
 			if (((CardGameState*) gm_CardGameState)->hands[0].round < 6 &&
 				((CardGameState*) gm_CardGameState)->level - best <= 1) {
 				for (c = 0; c < 6; c++) {
-					if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[bestColumn + c * 4].count != i &&
-						((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[bestColumn + c * 4].owner == 0) {
+					if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[bestColumn + c * 4].count != i &&
+						((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[bestColumn + c * 4].owner == 0) {
 						break;
 					}
 				}
@@ -1186,8 +1189,8 @@ void gm_CountBoardCardRanksAndSuits(int* h, int* rank_n, int* rank, int* suit_n,
 
 	n = ((unsigned char*) gm_CardGameState)[0xb5];
 	for (i = 2; i < n; i++) {
-		suits[((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[h[i + 2]].suit]++;
-		ranks[((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[h[i + 2]].rank]++;
+		suits[((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[h[i + 2]].suit]++;
+		ranks[((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[h[i + 2]].rank]++;
 	}
 	*rank_n = ranks[0];
 	*rank = 0;
@@ -1231,7 +1234,7 @@ int gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int* out4)
 	for (first = 0; first < 6; first++) {
 		n = 0;
 		for (i = 0; i < 4; i++) {
-			if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[first * 4 + i].count == value) {
+			if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[first * 4 + i].count == value) {
 				n++;
 			}
 		}
@@ -1252,7 +1255,7 @@ int gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int* out4)
 	for (first = 0; first < 4; first++) {
 		n = 0;
 		for (i = 0; i < 6; i++) {
-			if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + first].count == value) {
+			if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i * 4 + first].count == value) {
 				n++;
 			}
 		}
@@ -1296,10 +1299,10 @@ int gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int* out4)
 		*out1 = next;
 		*out2 = second;
 		for (i = 3; i >= 0; i--) {
-			if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[next * 4 + i].count == value) {
+			if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[next * 4 + i].count == value) {
 				*out3 = i;
 			}
-			if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[second * 4 + i].count == value) {
+			if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[second * 4 + i].count == value) {
 				*out4 = i;
 			}
 		}
@@ -1308,7 +1311,7 @@ int gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int* out4)
 	else if (groups2 == 1 && max1 == 2) {
 		*out1 = next;
 		for (i = 3; i >= 0; i--) {
-			if (((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[next * 4 + i].count == value) {
+			if (((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[next * 4 + i].count == value) {
 				*out3 = i;
 				return 1;
 			}
@@ -1619,13 +1622,13 @@ void gm_DealInitialCards(void)
 		for (p = 0; p < 3; p++) {
 			*(int*) (gm_CardGameState + 0xc + j * 4 + p * 0x34) = gm_DrawCard(p);
 			if (j > 1) {
-				((Card_1007ce0*) (&ai_kartenspiel_Storage
-									   .gm_CardGameSlots))[*(int*) (gm_CardGameState + 0xc + j * 4 + p * 0x34)]
+				((CARD_DECK_ENTRY*) (&ai_kartenspiel_Storage
+										  .gm_CardGameSlots))[*(int*) (gm_CardGameState + 0xc + j * 4 + p * 0x34)]
 					.owner = 1;
 			}
 			else {
-				((Card_1007ce0*) (&ai_kartenspiel_Storage
-									   .gm_CardGameSlots))[*(int*) (gm_CardGameState + 0xc + j * 4 + p * 0x34)]
+				((CARD_DECK_ENTRY*) (&ai_kartenspiel_Storage
+										  .gm_CardGameSlots))[*(int*) (gm_CardGameState + 0xc + j * 4 + p * 0x34)]
 					.owner = 0;
 			}
 		}
@@ -1643,7 +1646,7 @@ void gm_DealFourthCard(void)
 
 	for (i = 0; i < 3; i++) {
 		((FOURTH_CARD_GAME*) gm_CardGameState)->e[i].h = gm_DrawCard(i);
-		((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[((FOURTH_CARD_GAME*) gm_CardGameState)->e[i].h]
+		((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[((FOURTH_CARD_GAME*) gm_CardGameState)->e[i].h]
 			.owner = 1;
 	}
 	((FOURTH_CARD_GAME*) gm_CardGameState)->count++;
@@ -1659,8 +1662,8 @@ void gm_DealFifthCard(void)
 
 	for (i = 0; i < 3; i++) {
 		((FIFTH_CARD_GAME*) gm_CardGameState)->e[i].h = gm_DrawCard(i);
-		((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[((FIFTH_CARD_GAME*) gm_CardGameState)->e[i].h].owner =
-			1;
+		((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[((FIFTH_CARD_GAME*) gm_CardGameState)->e[i].h]
+			.owner = 1;
 	}
 	((FIFTH_CARD_GAME*) gm_CardGameState)->count++;
 }
@@ -1711,8 +1714,8 @@ void gm_SettleCardGameRound(void)
 		);
 	}
 	for (i = 0; i < 24; i++) {
-		((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].count = 3;
-		((Card_1007ce0*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].owner = 0;
+		((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].count = 3;
+		((CARD_DECK_ENTRY*) ai_kartenspiel_Storage.gm_CardGameSlots)[i].owner = 0;
 	}
 }
 

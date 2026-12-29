@@ -289,7 +289,7 @@
       "calls": [
         "ai_PlanMasterProduction"
       ],
-      "src": "ai_CalcMeister:49",
+      "src": "ai_CalcMeister:50",
       "doc": "A graveyard (category 0x1d, among building type categories 1 and 4) is planned by ai_PlanMasterProduction."
     },
     {
@@ -299,7 +299,7 @@
       "calls": [
         "ai_CalcMeisterMine"
       ],
-      "src": "ai_CalcMeister:59",
+      "src": "ai_CalcMeister:60",
       "doc": "A raw material building (type category 2) is planned by ai_CalcMeisterMine."
     },
     {
@@ -311,7 +311,7 @@
         "ai_CalcMeisterDiebe",
         "ai_CalcMeisterRaeuber"
       ],
-      "src": "ai_CalcMeister:64",
+      "src": "ai_CalcMeister:65",
       "doc": "Guard house (category 0x13), thieves (4) and robbers (0x10) run their own ai_CalcMeister function, which calls ai_CollectGoodsResources before trading."
     },
     {
@@ -321,7 +321,7 @@
       "calls": [
         "ai_CalcMeisterKraut"
       ],
-      "src": "ai_CalcMeister:46",
+      "src": "ai_CalcMeister:47",
       "doc": "The building is a workshop (type category 1 or 4) of category 0xe, 8 or 0x20."
     },
     {
@@ -331,7 +331,7 @@
       "calls": [
         "ai_RunWorkshopMaster"
       ],
-      "src": "ai_CalcMeister:52",
+      "src": "ai_CalcMeister:53",
       "doc": "The building is a workshop of category 0x1f."
     },
     {
@@ -341,7 +341,7 @@
       "calls": [
         "ai_CalcMeisterHandwerk"
       ],
-      "src": "ai_CalcMeister:55",
+      "src": "ai_CalcMeister:56",
       "doc": "Any other workshop of type category 1 or 4."
     },
     {
@@ -351,28 +351,28 @@
         "ai_CalcMeisterBank",
         "ai_CalcMeisterFern"
       ],
-      "src": "ai_CalcMeister:72",
+      "src": "ai_CalcMeister:73",
       "doc": "Banks (category 5) and warehouses (9) have their own master routines and do not produce; other buildings have none."
     },
     {
       "from": "workshop",
       "to": "idle",
       "event": "step",
-      "src": "ai_CalcMeister:55",
+      "src": "ai_CalcMeister:56",
       "doc": "The workshop's pass is complete."
     },
     {
       "from": "workshop-special",
       "to": "idle",
       "event": "step",
-      "src": "ai_CalcMeister:46",
+      "src": "ai_CalcMeister:47",
       "doc": "The workshop's pass is complete."
     },
     {
       "from": "workshop-1f",
       "to": "idle",
       "event": "step",
-      "src": "ai_CalcMeister:52",
+      "src": "ai_CalcMeister:53",
       "doc": "The building's pass is complete."
     },
     {

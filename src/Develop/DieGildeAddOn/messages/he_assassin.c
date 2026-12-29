@@ -47,7 +47,7 @@ char* he_fn_Handlung(void);
 void io_sprintf(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void he_FreeHandlungsEinheit(char*);
-void gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_AddTime(GM_CLOCK_TIMESTAMP*, int, int, int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 char* cm_GetCommandResult(int);
 char* gm_LookupEntityRecordById(int);
@@ -123,9 +123,9 @@ void he_StartAssassinAction(char* u)
 			return;
 		}
 	}
-	*(pos14_7f4c00*) (u + 0x44) = gm_ClockTimestampNow;
-	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
+	*(GM_CLOCK_TIMESTAMP*) (u + 0x44) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) (u + 0x52) = gm_ClockTimestampNow;
+	gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 1, 0);
 	((HE_ACTION_RECORD*) u)->f_cc.s32 =
 		cm_SendAllocCharacter(0xd, ((HE_ACTION_RECORD*) u)->f_b0, -1, 0x2d, 0, 0, "ASSASSIN");
 	((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(0, u);
@@ -167,13 +167,13 @@ void he_RunAssassinAction(char* e)
 			if (p != 0) {
 				((HE_ACTION_RECORD*) e)->f_b8 = *(int*) (p + 4);
 				if (((HE_ACTION_RECORD*) e)->f_bc == 3) {
-					*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+					*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 					((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(6, e);
 					break;
 				}
 				r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 				if (r == 0) {
-					*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+					*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 					((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 					break;
 				}
@@ -189,28 +189,28 @@ void he_RunAssassinAction(char* e)
 		((HE_ACTION_RECORD*) e)->f_cc.s32 = -1;
 		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b8);
 		if (p == 0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			break;
 		}
 		if (*(char**) (*(char**) (p + 0x184) + 0x128) != 0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 4, 0);
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), 0, 4, 0);
 			break;
 		}
 		if (gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32) == 0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			break;
 		}
-		*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (e + 0x52), 1, 0, 0);
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), 1, 0, 0);
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(3, e);
 		break;
 	case 3:
 		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b8);
 		if (p == 0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			break;
 		}
@@ -243,7 +243,7 @@ void he_RunAssassinAction(char* e)
 				}
 				break;
 			case 3:
-				*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 				((HE_ACTION_RECORD*) e)->f_c4.s32 = -1;
 				((HE_ACTION_RECORD*) e)->f_c8.s32 = 0;
 				((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(6, e);
@@ -257,7 +257,7 @@ void he_RunAssassinAction(char* e)
 		return;
 	case 4:
 		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b8);
-		*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 		if (p == 0) {
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			break;
@@ -269,13 +269,13 @@ void he_RunAssassinAction(char* e)
 	case 5:
 		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b8);
 		if (p == 0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			break;
 		}
 		if (*(char**) (*(char**) (p + 0x184) + 0x128) != 0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 4, 0);
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), 0, 4, 0);
 			break;
 		}
 		n = gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow);
@@ -298,21 +298,21 @@ void he_RunAssassinAction(char* e)
 		}
 		c -= n;
 		n = c > 5 ? c : 5;
-		*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (e + 0x52), n / 60, n % 60, 0);
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), n / 60, n % 60, 0);
 		cm_RequestKillSpieler(((HE_ACTION_RECORD*) e)->f_b8, 1);
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		break;
 	case 6:
 		n = gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow);
 		if (n > 0x5a0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(4, e);
 			break;
 		}
 		q = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b8);
 		if (q == 0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			break;
 		}
@@ -323,8 +323,8 @@ void he_RunAssassinAction(char* e)
 			((HE_ACTION_RECORD*) e)->f_c8.s32 = 1;
 			cm_SendCancelCharacterActions(q->entity_id.s32);
 			ch_StartMovement(q->entity_id.s32, ((HE_ACTION_RECORD*) e)->f_ac.s32, -1, 0, 1, (char*) "Spy Killer");
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 5, 0);
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(7, e);
 			break;
 		}
@@ -336,37 +336,37 @@ void he_RunAssassinAction(char* e)
 		((HE_ACTION_RECORD*) e)->f_c8.s32 = 0;
 		cm_SendCancelCharacterActions(q->entity_id.s32);
 		ch_StartMovement(q->entity_id.s32, ((HE_ACTION_RECORD*) e)->f_ac.s32, -1, 0, 1, (char*) "Spy Killer");
-		*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0xf, 0);
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), 0, 0xf, 0);
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(6, e);
 		break;
 	case 7:
 		n = gm_time_DeltaTime(e + 0x44, (char*) &gm_ClockTimestampNow);
 		q = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b8);
 		if (q == 0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			break;
 		}
 		if (n > 0x5a0) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(4, e);
 			break;
 		}
 		r = he_ff_Handlung(2, 0, 0x18, 1, ((HE_ACTION_RECORD*) e)->f_c4.s32);
 		c = he_RunSpyKillerCheck((ENTITY_SLOT*) q, e, r);
 		if (c == 0) {
-			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 6, 0);
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), 0, 6, 0);
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(7, e);
 			break;
 		}
 		if (c == 1) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(6, e);
 			break;
 		}
-		*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(6, e);
 		break;
 	}
@@ -399,12 +399,12 @@ int he_StartAction0x9a(unsigned char* e)
 {
 	int r;
 
-	*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 	if (he_HasNoActiveAction0x9a(
 			((HE_ACTION_RECORD*) e)->f_ac.s32,
 			(ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0)
 		) != 0) {
-		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), 0x18, 0, 0);
 		cm_SendSetHE(0, e);
 	}
 	r = cm_SendSetHE(-1, e);
@@ -435,8 +435,8 @@ void he_RunFreeAction(char* u)
 void he_StartAction0x9b(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
-		*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x30, 0, 0);
+		*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (e + 0x52), 0x30, 0, 0);
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
 	}
 }

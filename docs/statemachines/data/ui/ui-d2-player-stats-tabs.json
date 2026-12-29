@@ -135,7 +135,7 @@
       "id": "tab2",
       "label": "2 Meister (masters) list visible",
       "value": "2",
-      "doc": "Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (ob_PlayerStats:115-141)."
+      "doc": "Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (ob_PlayerStats:115-142)."
     },
     {
       "id": "detail",
@@ -342,7 +342,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the money tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "ob_PlayerStats:143"
+      "src": "ob_PlayerStats:144"
     },
     {
       "from": "tab1",
@@ -358,7 +358,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the buildings tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "ob_PlayerStats:143"
+      "src": "ob_PlayerStats:144"
     },
     {
       "from": "tab2",
@@ -374,12 +374,12 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the masters tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "ob_PlayerStats:143"
+      "src": "ob_PlayerStats:144"
     }
   ],
   "notes": [
     "The row and scroll buttons are tested in every tab while their form exists, but modeled only in the tab where it is visible.",
     "When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at ob_PlayerStats:48.",
-    "While the money form exists d2_PopulateInventoryGrid:89-98 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (ob_PlayerStats:148-156)."
+    "While the money form exists d2_PopulateInventoryGrid:89-98 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (ob_PlayerStats:149-157)."
   ]
 }

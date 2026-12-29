@@ -1201,7 +1201,7 @@ int amt_PssblGebaeudeBauen(char* action, char* e, char* mode, char* cmd, char* o
 /* Stamps the message with the current game time. */
 __inline static void amt_SetMessageTime(char* event)
 {
-	*(pos14_7f4c00*) (event + 0x28) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) (event + 0x28) = gm_ClockTimestampNow;
 	event[0x36] = 2;
 }
 

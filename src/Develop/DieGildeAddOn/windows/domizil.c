@@ -103,7 +103,7 @@ typedef struct {
 	int owner;
 	int target;
 	char pad10[0x18];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	unsigned char code;
 	char pad37[0x21];
 	int f58;
@@ -147,7 +147,7 @@ struct msg {
 	int owner;
 	int target;
 	char pad10[0x18];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	unsigned char code;
 	char pad37[0x21];
 	int f58;

@@ -26,10 +26,10 @@ typedef struct SOUND_SOURCE {
 
 extern int d3snd_SourceCount;
 extern SOUND_SOURCE* tp_SoundSources;
-extern Chan_14cc460* tp_cut_CombatAmbientTrack;
-extern Chan_14cc460* tp_msx_CurrentTrack;
-extern Chan_14cc460* tp_msx_BackgroundTrack;
-extern Chan_14cc460* tp_msx_MusicTrack;
+extern MSX_TRACK_CHANNEL* tp_cut_CombatAmbientTrack;
+extern MSX_TRACK_CHANNEL* tp_msx_CurrentTrack;
+extern MSX_TRACK_CHANNEL* tp_msx_BackgroundTrack;
+extern MSX_TRACK_CHANNEL* tp_msx_MusicTrack;
 
 /* Read-only eight-byte scale view; native storage owner is unresolved. */
 extern const double dbl_0_0254;

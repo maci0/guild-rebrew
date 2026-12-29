@@ -5587,7 +5587,7 @@ int ls_LoadCuts(void* saveStream)
 			}
 		}
 		else {
-			*(pos14_7f4c00*) (&cutsceneRecord->saved_game_time[0]) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (&cutsceneRecord->saved_game_time[0]) = gm_ClockTimestampNow;
 			gm_AddTime(&cutsceneRecord->saved_game_time[0], cutsceneIndex + 1, 0, 0);
 		}
 		if (ls_FileVersion >= 0x10040) {

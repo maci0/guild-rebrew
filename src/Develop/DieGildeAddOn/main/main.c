@@ -90,7 +90,7 @@
 /* Shared globals */
 char d3_GroupsPath[256];
 #if defined(REBREW_GOLD)
-Chan_14cc460* d2_MenuMusicTrack;
+MSX_TRACK_CHANNEL* d2_MenuMusicTrack;
 extern unsigned char d3_HardwareRendering;
 int ahm_ReloadProtoParam_2;
 #endif
@@ -1758,20 +1758,20 @@ int main_OpenGameEngine(void)
 	txt_ResetHistoryTextBanks();
 	d2_ClearScreen();
 	screen = d2_LoadForm(0, 0, "Misc\\Loading_main");
-	d2_PositionWindow(((Screen*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4)))[screen].image, 3);
+	d2_PositionWindow(((Screen*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4)))[screen].image, 3);
 	d2_PositionControl(
 		0,
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) -
-			((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))
-				[((Screen*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4)))[screen].window]
+			((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))
+				[((Screen*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4)))[screen].window]
 					.height -
 			0x30,
 		(
-			(D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows)
-		)[((Screen*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4)))[screen].window]
+			(D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
+		)[((Screen*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4)))[screen].window]
 			.slot
 	);
-	d2_PositionWindow(((Screen*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4)))[screen].window, 1);
+	d2_PositionWindow(((Screen*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4)))[screen].window, 1);
 #if defined(REBREW_GOLDDETL)
 	io_Text("$ADie Gilde - Gold Edition - Version 2.05$X");
 #else
@@ -2235,7 +2235,7 @@ int main_JoinNetworkGame(void)
 #define BROWSER_CONTROL_FLAGS 0x4c
 #define BROWSER_CONTROL_KIND 0x1c0
 #define BROWSER_WINDOW_STRIDE 0x3c4
-#define BROWSER_WINDOW_FONT ((int) ((Win_1015f40*) (&d2_FramePool.d2_Windows)) + 0x26c)
+#define BROWSER_WINDOW_FONT ((int) ((D2_WINDOW_ENTRY_VIEW*) (&d2_FramePool.d2_Windows)) + 0x26c)
 #define BROWSER_RADIO_SELECTION ((int) d2_FramePool.d2_RadioGroups + 0x8)
 #else
 #define BROWSER_CONTROL_STRIDE 0x2f4
@@ -2797,13 +2797,13 @@ void main_Menue(void)
 	if (msx_MusicEnabled != 0) {
 		switch (rand() % 3) {
 		case 0:
-			d2_MenuMusicTrack = (Chan_14cc460*) msx_PlayTrackByName("cd1\\Rittersleut.mp3", 1);
+			d2_MenuMusicTrack = (MSX_TRACK_CHANNEL*) msx_PlayTrackByName("cd1\\Rittersleut.mp3", 1);
 			break;
 		case 1:
-			d2_MenuMusicTrack = (Chan_14cc460*) msx_PlayTrackByName("cd1\\MauerUndTor.mp3", 1);
+			d2_MenuMusicTrack = (MSX_TRACK_CHANNEL*) msx_PlayTrackByName("cd1\\MauerUndTor.mp3", 1);
 			break;
 		case 2:
-			d2_MenuMusicTrack = (Chan_14cc460*) msx_PlayTrackByName("cd2\\KraeuterUndPhiolen.mp3", 1);
+			d2_MenuMusicTrack = (MSX_TRACK_CHANNEL*) msx_PlayTrackByName("cd2\\KraeuterUndPhiolen.mp3", 1);
 			break;
 		}
 	}
@@ -2939,7 +2939,7 @@ void main_Menue(void)
 				d2_SetSlotVisibility(menu_window_id, 1);
 				if (msx_MusicEnabled != 0) {
 					msx_SetFadeMsTime(1000);
-					msx_PlayTrackByHandle((Chan_14cc460*) d2_MenuMusicTrack, 1);
+					msx_PlayTrackByHandle((MSX_TRACK_CHANNEL*) d2_MenuMusicTrack, 1);
 				}
 			}
 		}
@@ -2957,7 +2957,7 @@ void main_Menue(void)
 	d3_KickScene();
 	msx_SetFadeMsTime(1000);
 	if (d2_MenuMusicTrack != 0) {
-		msx_StopTrackByHandle((Chan_14cc460*) d2_MenuMusicTrack, 1);
+		msx_StopTrackByHandle((MSX_TRACK_CHANNEL*) d2_MenuMusicTrack, 1);
 		d2_SuppressOverlay = 1;
 		while (*((char*) d2_MenuMusicTrack + 0x104)) {
 			MASTER(0, hud_State.main_LoopFlags);
@@ -3297,7 +3297,7 @@ void main_Menue(void)
 				d2_SetSlotVisibility(menu_window_id, 1);
 				if (msx_MusicEnabled != 0) {
 					msx_SetFadeMsTime(1000);
-					msx_PlayTrackByHandle((Chan_14cc460*) main_MenuMusicTrack, 1);
+					msx_PlayTrackByHandle((MSX_TRACK_CHANNEL*) main_MenuMusicTrack, 1);
 				}
 			}
 		}
@@ -3316,7 +3316,7 @@ void main_Menue(void)
 	msx_SetFadeMsTime(1000);
 	dialog_id_or_music_track = main_MenuMusicTrack;
 	if (dialog_id_or_music_track != 0) {
-		msx_StopTrackByHandle((Chan_14cc460*) dialog_id_or_music_track, 1);
+		msx_StopTrackByHandle((MSX_TRACK_CHANNEL*) dialog_id_or_music_track, 1);
 		d2_SuppressOverlay = 1;
 		while (*(char*) (main_MenuMusicTrack + 0x104)) {
 			MASTER(0, hud_State.main_LoopFlags);
@@ -6271,23 +6271,22 @@ void main_LoadingFormAppears(void)
 	d2_PositionControl(
 		0,
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) -
-			((struct ctlinfo*) ((char*) d2_FramePool.d2_Windows +
-								0x10))[(
-										   (struct dlgslot*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4))
-									   )[app_RuntimeRecords.d2_LoadingScreenFormId]
-										   .ctl]
-				.y -
+			((struct ctlinfo*) ((char*) d2_FramePool.d2_Windows + 0x10))
+				[((struct dlgslot*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms +
+															0x4)))[app_RuntimeRecords.d2_LoadingScreenFormId]
+					 .ctl]
+					.y -
 			0x30,
 		(
 			(struct ctlinfo*) ((char*) d2_FramePool.d2_Windows + 0x10)
-		)[((struct dlgslot*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms +
-											   0x4)))[app_RuntimeRecords.d2_LoadingScreenFormId]
+		)[((struct dlgslot*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms +
+													 0x4)))[app_RuntimeRecords.d2_LoadingScreenFormId]
 			  .ctl]
 			.h
 	);
 	d2_PositionWindow(
-		((struct dlgslot*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms +
-											 0x4)))[app_RuntimeRecords.d2_LoadingScreenFormId]
+		((struct dlgslot*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms +
+												   0x4)))[app_RuntimeRecords.d2_LoadingScreenFormId]
 			.ctl,
 		1
 	);
@@ -6734,7 +6733,7 @@ void main_RundenBeginn(void)
 
 #pragma pack(2)
 typedef struct {
-	pos14_7f4c00 clock;
+	GM_CLOCK_TIMESTAMP clock;
 	short e;
 	short f;
 	short out; /* +0x12, written by sim_eval_ReichsterEinwohner */
@@ -8043,7 +8042,7 @@ typedef struct {
 	int who;
 	int fc;
 	char pad10[0x18];
-	pos14_7f4c00 t;
+	GM_CLOCK_TIMESTAMP t;
 	unsigned char f36;
 	char pad37[0x21];
 	int f58;
@@ -8558,7 +8557,7 @@ void main_RundenEnde(void)
 	char messageText[256];
 	char timeBuf[12];
 	char* entPtr;
-	Rec24_99f5a0 st;
+	GM_DISASTER_STATE_VIEW st;
 	BUILDING_PROTOTYPE* proto;
 
 	tmpIdx = -1;
@@ -9371,7 +9370,7 @@ void main_PlayGame(int skipBuildingInit)
 			r[1].w = *(int*) ((int) (((char*) &gm_ClockTimestampNow) + 8));
 			r[1].h = *(short*) ((int) (((char*) &gm_ClockTimestampNow) + 12));
 			while ((unsigned short) r[1].y < 0x17) {
-				gm_AddTime((pos14_7f4c00*) &r[1], c, 0x1e, c);
+				gm_AddTime((GM_CLOCK_TIMESTAMP*) &r[1], c, 0x1e, c);
 				x = cm_RequestUpdateGameTime(&r[1]);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
@@ -9400,13 +9399,13 @@ void main_PlayGame(int skipBuildingInit)
 			r[0].w = *(int*) ((int) (((char*) &gm_ClockTimestampNow) + 8));
 			r[0].h = *(short*) ((int) (((char*) &gm_ClockTimestampNow) + 12));
 			while ((unsigned short) r[0].y < 0x17) {
-				gm_AddTime((pos14_7f4c00*) &r[0], 0, 0x1e, 0);
+				gm_AddTime((GM_CLOCK_TIMESTAMP*) &r[0], 0, 0x1e, 0);
 				x = cm_RequestUpdateGameTime(&r[0]);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
 			}
-			gm_AddTime((pos14_7f4c00*) &r[0], 0x18, 0, 0);
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) &r[0], 0x18, 0, 0);
 			gm_SetTime((int) &r[0], 6, 0, 0);
 			cm_RequestUpdateGameTime(&r[0]);
 			tb_PauseFunction((TIMER_CALLBACK) LOOP_PAUSE_CALLBACK, 0);

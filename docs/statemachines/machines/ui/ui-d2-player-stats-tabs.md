@@ -59,7 +59,7 @@ stateDiagram-v2
 | Restore saved tab |  | choice | The panel reopens on the tab the player used last time. |  |
 | 0 Geld (money) form visible | `0` | normal | The player sees the money overview of the dynasty. |  |
 | 1 Gebaeude (buildings) list visible | `1` | normal | The player sees the list of owned buildings. Each row is a button that opens the building's detail view. |  |
-| 2 Meister (masters) list visible | `2` | normal | Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (ob_PlayerStats:115-141). |  |
+| 2 Meister (masters) list visible | `2` | normal | Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (ob_PlayerStats:115-142). |  |
 | Building detail dialog |  | normal | The panel group is hidden while ob_PlayerStatsGebaeudeDetails runs. |  |
 
 ## Transitions
@@ -85,9 +85,9 @@ stateDiagram-v2
 | 16 | 0 Geld (money) form visible | right-click |  | 0 Geld (money) form visible | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `ob_PlayerStats:51` |
 | 17 | 1 Gebaeude (buildings) list visible | right-click |  | 1 Gebaeude (buildings) list visible | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `ob_PlayerStats:51` |
 | 18 | 2 Meister (masters) list visible | right-click |  | 2 Meister (masters) list visible | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `ob_PlayerStats:51` |
-| 19 | 0 Geld (money) form visible | automatic | `close_requested` | Not running | The panel closes while the money tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 0`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `ob_PlayerStats:143` |
-| 20 | 1 Gebaeude (buildings) list visible | automatic | `close_requested` | Not running | The panel closes while the buildings tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 1`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `ob_PlayerStats:143` |
-| 21 | 2 Meister (masters) list visible | automatic | `close_requested` | Not running | The panel closes while the masters tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 2`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `ob_PlayerStats:143` |
+| 19 | 0 Geld (money) form visible | automatic | `close_requested` | Not running | The panel closes while the money tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 0`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `ob_PlayerStats:144` |
+| 20 | 1 Gebaeude (buildings) list visible | automatic | `close_requested` | Not running | The panel closes while the buildings tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 1`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `ob_PlayerStats:144` |
+| 21 | 2 Meister (masters) list visible | automatic | `close_requested` | Not running | The panel closes while the masters tab is shown. That tab is remembered for the next opening and the tutorial is told. | `saved_tab = 2`<br>`close_requested = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_DispatchTutorialInput` | `ob_PlayerStats:144` |
 
 ## Events
 
@@ -122,4 +122,4 @@ stateDiagram-v2
 
 - The row and scroll buttons are tested in every tab while their form exists, but modeled only in the tab where it is visible.
 - When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at ob_PlayerStats:48.
-- While the money form exists d2_PopulateInventoryGrid:89-98 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (ob_PlayerStats:148-156).
+- While the money form exists d2_PopulateInventoryGrid:89-98 refills it every frame, whatever tab is shown. Closing also destroys the three sub forms (ob_PlayerStats:149-157).

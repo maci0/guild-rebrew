@@ -60,14 +60,14 @@ stateDiagram-v2
 | 1 | May open? | automatic | `owner_blocked \|\| !has_store` | Not opened | The owner is blocked, or there is no store and message txt_TextEntries[0x19de] says so. |  | `sv_MessageBox` | `ob_EquipPlayer:29` |
 | 2 | May open? | automatic |  | Nothing selected | The dialog opens with header text 0x19db. |  | `d2_LoadForm` `d2_ResetTrainingRows` `lc_InitSlotInfo` `d2_CreateWindowScrollbar` | `ob_EquipPlayer:33` |
 | 3 | Nothing selected | mark-item |  | Selection pending | The player ticks a weapon in the store or a worker's gear slot. The next click decides who gets it or where it goes. |  | `d2_SyncProduktionSlotGrid` `d2_UpdateTrainingRows` | `ob_EquipPlayer:63` |
-| 4 | Selection pending | mark-item |  | Selection pending | The player ticks something else as well. |  | `d2_UpdateTrainingRows` | `ob_EquipPlayer:184` |
-| 5 | Selection pending | click-worker | `!item_is_weapon` | Selection pending | The ticked item is not a weapon; message txt_TextEntries[0x19dd]. |  | `sv_MessageBox` | `ob_EquipPlayer:116` |
-| 6 | Selection pending | click-worker | `worker_armed` | Selection pending | The worker already carries a weapon; message txt_TextEntries[0x19df]. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned. |  | `sv_MessageBox` | `ob_EquipPlayer:84` |
-| 7 | Selection pending | click-worker | `!fits_worker` | Selection pending | This kind of worker may not carry the item; message txt_TextEntries[0x19e0]. |  | `sv_MessageBox` | `ob_EquipPlayer:112` |
-| 8 | Selection pending | click-worker |  | Selection pending | One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered. | `handed_out++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `d2_SetElementValue` `cm_EndCommandSync` `cmb_SetPlayerEquipment` | `ob_EquipPlayer:91` |
-| 9 | Selection pending | click-take-back |  | Selection pending | Every ticked gear slot of every worker goes back to the store. | `taken_back++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `cmb_SetPlayerEquipment` | `ob_EquipPlayer:186` |
-| 10 | Selection pending | right-click |  | Nothing selected | The first right click only clears all ticks. |  | `CountDisplayCounters` `ResetDisplayCounters` `d2_SetElementValue` | `ob_EquipPlayer:235` |
-| 11 | Nothing selected | right-click |  | Closed | With nothing ticked the right click closes the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `ob_EquipPlayer:231` |
+| 4 | Selection pending | mark-item |  | Selection pending | The player ticks something else as well. |  | `d2_UpdateTrainingRows` | `ob_EquipPlayer:191` |
+| 5 | Selection pending | click-worker | `!item_is_weapon` | Selection pending | The ticked item is not a weapon; message txt_TextEntries[0x19dd]. |  | `sv_MessageBox` | `ob_EquipPlayer:119` |
+| 6 | Selection pending | click-worker | `worker_armed` | Selection pending | The worker already carries a weapon; message txt_TextEntries[0x19df]. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned. |  | `sv_MessageBox` | `ob_EquipPlayer:85` |
+| 7 | Selection pending | click-worker | `!fits_worker` | Selection pending | This kind of worker may not carry the item; message txt_TextEntries[0x19e0]. |  | `sv_MessageBox` | `ob_EquipPlayer:115` |
+| 8 | Selection pending | click-worker |  | Selection pending | One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered. | `handed_out++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `d2_SetElementValue` `cm_EndCommandSync` `cmb_SetPlayerEquipment` | `ob_EquipPlayer:92` |
+| 9 | Selection pending | click-take-back |  | Selection pending | Every ticked gear slot of every worker goes back to the store. | `taken_back++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `cmb_SetPlayerEquipment` | `ob_EquipPlayer:193` |
+| 10 | Selection pending | right-click |  | Nothing selected | The first right click only clears all ticks. |  | `CountDisplayCounters` `ResetDisplayCounters` `d2_SetElementValue` | `ob_EquipPlayer:242` |
+| 11 | Nothing selected | right-click |  | Closed | With nothing ticked the right click closes the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `ob_EquipPlayer:238` |
 
 ## Events
 
@@ -101,6 +101,6 @@ stateDiagram-v2
 
 - A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).
-- The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (ob_EquipPlayer:121-168).
+- The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (ob_EquipPlayer:124-175).
 - Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (ob_EquipPlayer:56-65).
 - Loop flags are 0x7d6c6 when mask 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only.

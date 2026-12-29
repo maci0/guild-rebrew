@@ -60,7 +60,7 @@ typedef struct {
 	unsigned char r;
 	unsigned char g;
 	unsigned char b;
-} Rgb5b4f;
+} DBG_BMP_RGB_ENTRY;
 
 /* SIZE 0x1c */
 typedef struct {
@@ -79,7 +79,7 @@ typedef struct {
 	unsigned char r;
 	unsigned char g;
 	unsigned char b;
-} Rgb5b52;
+} DBG_TGA_RGB_ENTRY;
 
 /* SIZE 0x1c */
 typedef struct {
@@ -165,7 +165,7 @@ void misc_CheckDummies(void)
 	D2_WIN* win;
 
 	w = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
-	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[w].slot, 0x54);
 	d2_SmapDebugObjectCount = 0;
 	d3_EnumObjectsUniverse(((char*) d3_ActiveScene), 0, 0x100, (void*) misc_FindDummy, 0);
 	io_Text("Dummy\t\t\t\t\t\t\t\t\t\tInfo$A");
@@ -188,7 +188,7 @@ void misc_CheckDummies(void)
 		io_Text("%s:$6T%s$A", misc_dummies[i], buf);
 	}
 	if (MASTER((void*) misc_CheckDummies, 0x657c7) != 0) {
-		win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w];
+		win = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[w];
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
@@ -210,9 +210,9 @@ void misc_CheckScripts(void)
 	EVT_SCRIPT_RECORD* e;
 
 	h = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
-	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[h].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[h].slot, 0x54);
 	while (MASTER((void*) misc_CheckScripts, 0x657c7) != 0) {
-		w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[h];
+		w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[h];
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -254,9 +254,9 @@ void misc_MemoryCheck(void)
 	char* p;
 
 	h = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
-	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[h].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[h].slot, 0x54);
 	while (MASTER((void*) misc_MemoryCheck, 0x657c7) != 0) {
-		w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[h];
+		w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[h];
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -312,9 +312,9 @@ void misc_MarketCheck(void)
 	D2_WIN* window;
 
 	window_id = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
-	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[window_id].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[window_id].slot, 0x54);
 	if (MASTER((void*) misc_MarketCheck, 0x657c7) != 0) {
-		window = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[window_id];
+		window = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[window_id];
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
@@ -442,7 +442,7 @@ void misc_Theatre(void)
 					p += 0x21c;
 					i++;
 				}
-				*(pos14_7f4c00*) &m[0x18] = *&gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) &m[0x18] = *&gm_ClockTimestampNow;
 				gm_AddTime(m + 0x18, 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(m);
 			}
@@ -495,7 +495,7 @@ void misc_Theatre(void)
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				*(int*) (m + 0x38) =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
-				*(pos14_7f4c00*) &m[0x18] = *&gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) &m[0x18] = *&gm_ClockTimestampNow;
 				m[0x26] = 0x20;
 				m_record->building_entity_id = -1;
 				cut_ExecuteCutscene(m);
@@ -524,7 +524,7 @@ void misc_Theatre(void)
 					m_record->sender_entity_id =
 						((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 					*(int*) (m + 0x7c) = r->entity_id.s32;
-					*(pos14_7f4c00*) &m[0x18] = *&gm_ClockTimestampNow;
+					*(GM_CLOCK_TIMESTAMP*) &m[0x18] = *&gm_ClockTimestampNow;
 					gm_AddTime(m + 0x18, 0, 0x1e, 0);
 					cm_EnqueueStagedPacket(m);
 				}
@@ -534,10 +534,10 @@ void misc_Theatre(void)
 				msg[4] = 0x59;
 				((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
 				((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
-				*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;
-				*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 				*(int*) (msg + 0x2e) = 0;
 				if ((unsigned short) gm_ClockTimestampNow.b >= 0x17) {
 					gm_AddTime(msg + 0x28, (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
@@ -554,7 +554,7 @@ void misc_Theatre(void)
 				msg[0x36] = 1;
 				*(int*) (msg + 0x58) = -1;
 				*(int*) (msg + 0x9c) = 0x7d0;
-				*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 				*(int*) (msg + 0x2e) = 0;
 				if ((unsigned short) gm_ClockTimestampNow.b >= 0x17) {
 					gm_AddTime(msg + 0x28, (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
@@ -568,7 +568,7 @@ void misc_Theatre(void)
 				msg[4] = 0x50;
 				((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (gm_CityEntity + 4);
 				((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
-				*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = -1;
 				*(int*) (msg + 0x9c) = 0x3e8;
@@ -604,7 +604,7 @@ void misc_Theatre(void)
 					p += 0x21c;
 				}
 				m[0x7c] = 0;
-				*(pos14_7f4c00*) &m[0x18] = *&gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) &m[0x18] = *&gm_ClockTimestampNow;
 				gm_AddTime(m + 0x18, 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(m);
 				d2_DialogCloseRequested = 2;
@@ -661,9 +661,9 @@ void d2_ShowPlayerObjektCounts(void)
 	int n;
 
 	w = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
-	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[w].slot, 0x54);
 	if (MASTER((void*) d2_ShowPlayerObjektCounts, 0x657c7) != 0) {
-		win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w];
+		win = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[w];
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
@@ -813,11 +813,11 @@ void misc_ShowPlayer(void)
 	fill = 1;
 	left = d2_CreateChildWindow(0, 0, 0x140, 0x190, 0x10, win = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414));
 	right = d2_CreateChildWindow(0x140, 0, 0x140, 0x190, 0x10, win);
-	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win].slot, 0x54);
-	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[left].slot, 0x54);
-	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[right].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[left].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[right].slot, 0x54);
 	if (MASTER((void*) misc_ShowPlayer, 0x657c7)) {
-		rp = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[right];
+		rp = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[right];
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
@@ -836,7 +836,7 @@ void misc_ShowPlayer(void)
 			}
 			if (fill) {
 				d2_CurrentWindowId = left;
-				saved = *(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[left].pad3c[0x21c];
+				saved = *(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[left].pad3c[0x21c];
 				io_Text((char*) ((int) "$C"));
 				ids[0] = d2_GetWindowListItem(
 					-1,
@@ -877,10 +877,10 @@ void misc_ShowPlayer(void)
 						n = 0;
 					}
 				}
-				*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[left].pad3c[0x21c] = saved;
+				*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[left].pad3c[0x21c] = saved;
 				fill = 0;
 			}
-			d2_UpdateWindowDrag((char*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[left]);
+			d2_UpdateWindowDrag((char*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[left]);
 			d2_UpdateWindowDrag((char*) rp);
 		} while (MASTER((void*) misc_ShowPlayer, 0x657c7));
 	}
@@ -899,7 +899,7 @@ void misc_SceneChecker(void)
 	int h4;
 	int h3;
 	int h1;
-	Rgb5b4f pal[256];
+	DBG_BMP_RGB_ENTRY pal[256];
 	int t;
 	int d;
 	Map5b4f* m;
@@ -1016,7 +1016,7 @@ void misc_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 {
 	int frame;
 	int h;
-	Rgb5b52 pal[256];
+	DBG_TGA_RGB_ENTRY pal[256];
 	int x;
 	int y;
 	int c;

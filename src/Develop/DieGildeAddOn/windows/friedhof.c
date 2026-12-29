@@ -50,7 +50,7 @@
 #define CARD_WINDOW_STRIDE 0x3c4
 #define CARD_ROW_HEIGHT(w) (*(short*) ((w) * CARD_WINDOW_STRIDE + CARD_WINDOW_HEIGHT_BASE))
 #define CARD_WINDOW_WIDTH(w)                                                                                           \
-	(*(short*) ((w) * CARD_WINDOW_STRIDE + (int) ((s_1015f4c*) ((char*) &d2_FramePool.d2_Windows + 0xc))))
+	(*(short*) ((w) * CARD_WINDOW_STRIDE + (int) ((D2_WINDOW_EXTENT_VIEW*) ((char*) &d2_FramePool.d2_Windows + 0xc))))
 #define CARD_CONTROL_WIDTH(id) (((D2_CONTROL_TL_d2_RenderCandidateStatCards*) d2_GuiElementTable)[id].width)
 #else
 #define HIRE_ROW_LIMIT count
@@ -59,11 +59,11 @@
 #define HIRE_SCROLL(n) (*(unsigned int*) ((n) * 0x3cc + (char*) ((char*) &d2_FramePool.d2_Windows + 0xc) + 0x24c))
 #define D2_CONTROL_TL_d2_RenderCandidateStatCards D2_CONTROL_TL
 #define CARD_SCROLL_POSITION_BASE ((int) ((D2_WIN*) (&d2_FramePool.d2_Windows)) + 0x258)
-#define CARD_WINDOW_HEIGHT_BASE ((int) ((Win_1015f40*) (&d2_FramePool.d2_Windows)) + 0x10)
+#define CARD_WINDOW_HEIGHT_BASE ((int) ((D2_WINDOW_ENTRY_VIEW*) (&d2_FramePool.d2_Windows)) + 0x10)
 #define CARD_WINDOW_STRIDE 0x3cc
 #define CARD_ROW_HEIGHT(w) (*(int*) ((w) * CARD_WINDOW_STRIDE + CARD_WINDOW_HEIGHT_BASE))
 #define CARD_WINDOW_WIDTH(w)                                                                                           \
-	(*(int*) ((w) * CARD_WINDOW_STRIDE + (int) ((s_1015f4c*) ((char*) &d2_FramePool.d2_Windows + 0xc))))
+	(*(int*) ((w) * CARD_WINDOW_STRIDE + (int) ((D2_WINDOW_EXTENT_VIEW*) ((char*) &d2_FramePool.d2_Windows + 0xc))))
 #define CARD_CONTROL_WIDTH(id)                                                                                         \
 	(*(int*) (((char*) &((D2_CONTROL_TL_d2_RenderCandidateStatCards*) d2_GuiElementTable)[id].width)))
 #define D2_CONTROL_TL_d2_RefreshRentAGraveOptions D2_CONTROL_TL
@@ -217,7 +217,7 @@ struct msg {
 	int owner;
 	int target;
 	char pad10[0x18];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	unsigned char code;
 	char pad37;
 	int field;
@@ -372,7 +372,7 @@ struct msg_s {
 	int owner;
 	int target;
 	char pad10[0x18];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	unsigned char code;
 	char pad37;
 	int f_38;
@@ -417,7 +417,7 @@ struct D2_DEATH_PACT_MSG {
 	int f8;
 	int fc;
 	char pad10[0x18];
-	pos14_7f4c00 stamp;
+	GM_CLOCK_TIMESTAMP stamp;
 	unsigned char b36;
 	char pad37;
 	int f38;
@@ -433,7 +433,7 @@ typedef struct {
 	int x8;
 	int xc;
 	char pad10[0x18];
-	pos14_7f4c00 name;
+	GM_CLOCK_TIMESTAMP name;
 	unsigned char x36;
 	char pad37[0x21];
 	int x58;
@@ -528,7 +528,7 @@ extern void d2_RunFriedhofKapelleMenu(char* e);
 unsigned int lc_HandleProduktion();
 void ob_Lager(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(char*);
-int gm_time_GetRealSeason(pos14_7f4c00*);
+int gm_time_GetRealSeason(GM_CLOCK_TIMESTAMP*);
 int gm_MapBuildingCatToGuildSlot(int);
 char* gm_FindBuildingOwner(int);
 int evt_FindById(int);
@@ -665,7 +665,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 
 	saved = 0;
 	if (type == st->type) {
-		saved = ((Win_1015f40*) d2_FramePool.d2_Windows)[st->slot].x258;
+		saved = ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[st->slot].x258;
 	}
 	d2_SetForm(st->handle, 2);
 	io_Text(str_dollar_C);
@@ -703,8 +703,8 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 		de->kind = 0xff;
 		de->btn = -1;
 	}
-	((Win_1015f40*) d2_FramePool.d2_Windows)[st->slot].x258 = saved;
-	((Win_1015f40*) d2_FramePool.d2_Windows)[st->slot].x274 = 0x35;
+	((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[st->slot].x258 = saved;
+	((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[st->slot].x274 = 0x35;
 	d2_UpdateWindowScroll(st->slot);
 }
 
@@ -1929,7 +1929,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 #if defined(REBREW_GOLD)
 	i = ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].width / 2 - 0xa8;
 #else
-	i = ((D2_GUI_WINDOW*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId])->width / 2 - 0xa8;
+	i = ((D2_GUI_WINDOW*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId])->width / 2 - 0xa8;
 #endif
 	for (count = 0; count < n; count++) {
 		h = d2_AddElementToWindow((i + 0x28), (count * 0x50 + 0x19), ids[count] + 0xdf, d2_CurrentWindowId);
@@ -2195,7 +2195,7 @@ void d2_OpenFriedhofFogDialog(int building)
 						*(int*) (gm_LocalPlayerSlot * 0x21c +
 								 (unsigned long) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)));
 					((HE_MESSAGE_HEADER*) req)->target_entity_id.s32 = *(int*) (building + 1);
-					*(pos14_7f4c00*) ((char*) req + 0x28) = gm_ClockTimestampNow;
+					*(GM_CLOCK_TIMESTAMP*) ((char*) req + 0x28) = gm_ClockTimestampNow;
 					*(int*) ((char*) req + 0x5c) = d2_GetControlValue(firstControl);
 					*(int*) ((char*) req + 0x60) = d2_GetControlValue(secondControl);
 					*(int*) ((char*) req + 0x58) = ((BUILDING_RECORD*) rec)->entity_id.s32;

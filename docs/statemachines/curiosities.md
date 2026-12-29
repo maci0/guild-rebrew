@@ -50,7 +50,7 @@ Machine: [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) · Evidence: 
 
 After equipping a weapon from building storage, the same click also equips a selected trade-cart weapon without checking "already armed".
 
-Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `ob_EquipPlayer:83`, `ob_EquipPlayer:121` · Basis: byte-verified C source
+Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `ob_EquipPlayer:84`, `ob_EquipPlayer:124` · Basis: byte-verified C source
 
 ### Double Stammtisch favour
 
@@ -954,7 +954,7 @@ Machine: [Foreign town goods availability](machines/game-rules/market-foreign-sl
 
 Theft debits victims; return pays the action's owner a fresh independent roll per remaining thief.
 
-Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb:127`, `he_RunTaschendieb:203`, `he_RunTaschendieb:235` · Basis: byte-verified C source
+Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb:129`, `he_RunTaschendieb:205`, `he_RunTaschendieb:237` · Basis: byte-verified C source
 
 ### Visitor camera needs pos & rot
 

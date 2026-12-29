@@ -174,7 +174,7 @@
       "from": "edit-name",
       "to": "list",
       "event": "name-cancelled",
-      "src": "opt_SaveGame:116",
+      "src": "opt_SaveGame:118",
       "calls": [
         "d2_SetSlotVisibility"
       ],
@@ -185,7 +185,7 @@
       "to": "confirm-overwrite",
       "event": "name-entered",
       "guard": "file_exists",
-      "src": "opt_SaveGame:119",
+      "src": "opt_SaveGame:121",
       "calls": [
         "opt_MessageBox"
       ],
@@ -199,7 +199,7 @@
         "saved_slot = slot",
         "close_requested = 1"
       ],
-      "src": "opt_SaveGame:120",
+      "src": "opt_SaveGame:122",
       "calls": [
         "sv_AlertBox",
         "ls_SaveGame",
@@ -216,7 +216,7 @@
         "saved_slot = slot",
         "close_requested = 1"
       ],
-      "src": "opt_SaveGame:120",
+      "src": "opt_SaveGame:122",
       "calls": [
         "sv_AlertBox",
         "ls_SaveGame",
@@ -229,7 +229,7 @@
       "from": "confirm-overwrite",
       "to": "list",
       "event": "overwrite-no",
-      "src": "opt_SaveGame:128",
+      "src": "opt_SaveGame:130",
       "calls": [
         "d2_SetSlotVisibility"
       ],
@@ -240,7 +240,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "opt_SaveGame:133",
+      "src": "opt_SaveGame:135",
       "calls": [
         "d2_DestroyForm"
       ],

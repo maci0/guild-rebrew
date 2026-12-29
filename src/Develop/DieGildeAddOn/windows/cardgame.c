@@ -273,7 +273,8 @@ void d2_UpdateCardGameBetGauge(int show)
 #if defined(REBREW_GOLD)
 				((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].width - 0xb4,
 #else
-				((int*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows + 0xc)))[d2_CurrentWindowId * 243] - 0xb4,
+				((int*) ((D2_WINDOW_EXTENT_VIEW*) ((char*) d2_FramePool.d2_Windows + 0xc)))[d2_CurrentWindowId * 243] -
+					0xb4,
 #endif
 				0,
 				100,
@@ -703,8 +704,8 @@ void d2_LayoutCardGameRow(int row, int count, int* list)
 
 	d2_CurrentWindowId = d2_CardGameRowWindows[row].win;
 	io_Text((char*) ((int) "$C"));
-	w = ((D2_CARD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].w;
-	h = ((D2_CARD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].h;
+	w = ((D2_CARD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].w;
+	h = ((D2_CARD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].h;
 	x = (w - 0xc4) / 2;
 	info = ((CARD_PLAYER_SLOT*) &d2_CardGameState)[row].info;
 	sprintf(
@@ -948,8 +949,9 @@ void d2_ShowPokerHandsDialog(void)
 		(*(char**) ((int) txt_TextTable.txt_TextEntries + 0x10924))
 	);
 	d2_SetForm(dialog_id, 2);
-	description_width =
-		*(int*) ((d2_CurrentWindowId) * 0x3cc + (int) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows + 0xc))) - 0xd2;
+	description_width = *(int*) ((d2_CurrentWindowId) * 0x3cc +
+								 (int) ((D2_WINDOW_EXTENT_VIEW*) ((char*) d2_FramePool.d2_Windows + 0xc))) -
+						0xd2;
 	content_window_or_control_id = (d2_CurrentWindowId);
 	d2_SetForm(dialog_id, 4);
 	d2_CreateWindowScrollbar(
@@ -1078,7 +1080,8 @@ void d2_ShowPokerHandsDialog(void)
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	d2_MouseInputTables.d2_DialogButtonAction = 1;
-	*(int*) ((char*) &((s_1015f4c*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId] + 0x248) += 8;
+	*(int*) ((char*) &((D2_WINDOW_EXTENT_VIEW*) ((char*) d2_FramePool.d2_Windows + 0xc))[d2_CurrentWindowId] + 0x248) +=
+		8;
 	do {
 		if (((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)))) {
 			(d2_DialogCloseRequested) = 1;

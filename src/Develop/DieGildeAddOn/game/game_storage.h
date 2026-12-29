@@ -11,7 +11,7 @@
 #include <stddef.h>
 
 #if !defined(REBREW_BSS_LATE_CLOCK)
-extern pos14_7f4c00 gm_ClockTimestampNow;
+extern GM_CLOCK_TIMESTAMP gm_ClockTimestampNow;
 typedef char check_gm_ClockTimestampNow_size[sizeof(gm_ClockTimestampNow) == 14 ? 1 : -1];
 #endif
 #if defined(REBREW_SERVER)

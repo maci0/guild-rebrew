@@ -27,7 +27,7 @@
 #pragma intrinsic(memset)
 
 int d2_ScreenshotIndex = 0;
-Slot_779d00 main_CameraBookmarks[11];
+MAIN_CAMERA_BOOKMARK main_CameraBookmarks[11];
 
 /* ADDRESS: GOLDTL 0x00591c30 */
 /* ADDRESS: GOLDDETL 0x005778e0 */
@@ -112,7 +112,7 @@ void d2_DestroyForm(int);
 #define BOOKMARK_FORM_NAME ((int) "special\\geb_hotkeys")
 /* --- htk_ValidateGebKeys.c --- */
 /* SIZE 0xc */
-typedef Slot_779d00 Slot;
+typedef MAIN_CAMERA_BOOKMARK Slot;
 
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
@@ -146,7 +146,7 @@ void htk_ValidateGebKeys(void)
 
 /* --- htk_CheckForQJ.c --- */
 /* SIZE 0xc */
-typedef Slot_779d00 Slot;
+typedef MAIN_CAMERA_BOOKMARK Slot;
 
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
@@ -307,7 +307,8 @@ void htk_Show(void)
 			d2_SetForm(form_id, 1);
 			if (radio_group_id != -1) {
 				previous_selection =
-					*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset);
+					*(int*) ((char*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) +
+							 group_offset);
 				d2_ClearRadioGroup(radio_group_id);
 			}
 			d2_ClearWindowChildren(*&d2_CurrentWindowId, 1);
@@ -361,34 +362,37 @@ void htk_Show(void)
 		}
 		if (*&d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == action_buttons[1]) {
-				if (*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset) !=
-					-1) {
-					d2_ClearBookmarkSlot((
-						char*
-					) &main_CameraBookmarks[*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups +
-																				 0x8)) +
-													 group_offset)]);
+				if (*(int*) ((char*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) +
+							 group_offset) != -1) {
+					d2_ClearBookmarkSlot(
+						(char*) &main_CameraBookmarks
+							[*(int*) ((char*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) +
+									  group_offset)]
+					);
 					redraw = 1;
 				}
 			}
 			if (d2_CurrentElementId == action_buttons[0]) {
-				if (*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset) !=
-					-1) {
-					htk_SetGebKey(*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) +
-										   group_offset));
+				if (*(int*) ((char*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) +
+							 group_offset) != -1) {
+					htk_SetGebKey(
+						*(int*) ((char*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) +
+								 group_offset)
+					);
 					redraw = 1;
 				}
 			}
 		}
 		d2_UpdateRadioGroup(radio_group_id);
-		item = *(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset);
+		item = *(int*) ((char*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset);
 		if (item != -1 && *(int*) (item * 0xc + ((int) ((char*) main_CameraBookmarks + 4))) != -1) {
 			d2_SetElementEnabled(action_buttons[1], 1);
 		}
 		else {
 			d2_SetElementEnabled(action_buttons[1], 0);
 		}
-		if (*(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset) == -1) {
+		if (*(int*) ((char*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + group_offset) ==
+			-1) {
 			d2_SetElementEnabled(action_buttons[0], 0);
 		}
 		else {

@@ -97,7 +97,8 @@ void d2_ShowCenteredText(int text, int x, int y, int width, int font)
 #ifdef REBREW_GOLD
 	if (*(int*) ((char*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + WINDOW_PAINT_BOX) != 0) {
 #else
-	if (*(int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + WINDOW_PAINT_BOX) != 0) {
+	if (*(int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + WINDOW_PAINT_BOX) !=
+		0) {
 #endif
 		d2_DrawWordWrappedText(x - width / 2, y, width, 0x140, 0, text, 8);
 		d2_ClearPaintboxRect(d2_LastTextMinX, d2_LastTextMinY, d2_LastTextWidth, d2_LastTextHeight);
@@ -262,8 +263,8 @@ void d2_PopulateKreditCards(unsigned short* who, int max, DLG_5_Row* rows, int d
 		((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[rows[i].text].font = 0x56;
 		((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[rows[i].text].text_margin[0] = 0x10;
 #else
-		*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[rows[i].text].pad280[12] = 0x56;
-		*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[rows[i].text].pad14[4] = 0x10;
+		*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[rows[i].text].pad280[12] = 0x56;
+		*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[rows[i].text].pad14[4] = 0x10;
 #endif
 		t = gm_SearchTable67(*(int*) (rows[i].obj + 0xac));
 		if (t != 0) {
@@ -2699,10 +2700,10 @@ int d2_LayoutDynastyCandidateList(int dialogId, int stage, int textStage, unsign
 		return 0;
 	}
 	scroll_limit = d2_ClearAndScrollSubform(dialogId, stage, textStage);
-	half_width =
-		(((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))
-			 ->width) /
-		2;
+	half_width = (((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+									 (d2_CurrentWindowId) *D2_WINDOW_SIZE))
+					  ->width) /
+				 2;
 	d2_ShowCenteredText(((int) txt_TextTable.txt_TextEntries[TXT_DYNASTY_TITLE]), half_width, 8, half_width * 2, 0x55);
 	for (i = 0; i < item_count; i++) {
 		items[i].card_x = 0x4b;
@@ -2721,8 +2722,9 @@ int d2_LayoutDynastyCandidateList(int dialogId, int stage, int textStage, unsign
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].scroll = scroll_limit;
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].step = 0x70;
 #else
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = scroll_limit;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] =
+		scroll_limit;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 #endif
 	return 1;
 }
@@ -2750,12 +2752,13 @@ int d2_LayoutFavorCandidateList(int dialog, int selectedForm, int alternateForm,
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialog, selectedForm, alternateForm);
-	half = (((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))
+	half = (((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+							   (d2_CurrentWindowId) *D2_WINDOW_SIZE))
 				->width) /
 		   2;
 	d2_ShowCenteredText(((int) txt_TextTable.txt_TextEntries[TXT_FAVOR_TITLE]), half, 8, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
-		items[i].x10 = ((((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+		items[i].x10 = ((((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 											(d2_CurrentWindowId) *D2_WINDOW_SIZE))
 							 ->width) -
 						*(short*) (d2_FileObjTable + 0x1ebd8)) /
@@ -2768,8 +2771,8 @@ int d2_LayoutFavorCandidateList(int dialog, int selectedForm, int alternateForm,
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].scroll = y;
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].step = 0x70;
 #else
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 #endif
 	return 1;
 }
@@ -2797,18 +2800,19 @@ int d2_LayoutDialogItemGrid(int dialogId, int stage, int textStage, unsigned int
 		return 0;
 	}
 	scroll_limit = d2_ClearAndScrollSubform(dialogId, stage, textStage);
-	half_width = ((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width / 2;
+	half_width = ((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width / 2;
 	d2_ShowCenteredText((int) txt_TextTable.txt_TextEntries[5788], half_width, 8, half_width * 2, 0x55);
 	for (i = 0; i < item_count; i++) {
-		items[i].card_x = (((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width -
+		items[i].card_x = (((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width -
 						   *(short*) (d2_FileObjTable + 0x1ebd8)) /
 						  2;
 		items[i].card_y = i * 0x70 + 0x28;
 		d2_DrawPersonCard(items[i].card_x, i * 0x70 + 0x28, d2_CurrentWindowId, 0x56, (int*) &items[i], 1);
 	}
 	d2_EnableDialogItems(item_count, (char*) items);
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = scroll_limit;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] =
+		scroll_limit;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 	return 1;
 }
 #endif
@@ -2841,12 +2845,13 @@ int d2_LayoutGeliebteCandidateList(int dialog, int selectedForm, int alternateFo
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialog, selectedForm, alternateForm);
-	half = (((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))
+	half = (((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+							   (d2_CurrentWindowId) *D2_WINDOW_SIZE))
 				->width) /
 		   2;
 	d2_ShowCenteredText(GELIEBTE_TITLE, half, 8, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
-		items[i].x10 = ((((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+		items[i].x10 = ((((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 											(d2_CurrentWindowId) *D2_WINDOW_SIZE))
 							 ->width) -
 						*(short*) (d2_FileObjTable + 0x1ebd8)) /
@@ -2859,8 +2864,8 @@ int d2_LayoutGeliebteCandidateList(int dialog, int selectedForm, int alternateFo
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].scroll = y;
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].step = 0x70;
 #else
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 #endif
 	return 1;
 }
@@ -2892,7 +2897,7 @@ int d2_LayoutTrialCandidateList(int dialogId, int formId, int altFormId, unsigne
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialogId, formId, altFormId);
-	half = ((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width / 2;
+	half = ((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width / 2;
 	io_sprintf(buf, (int) "%1N3", *items[0].x0);
 	d2_ShowCenteredText((int) buf, half, 8, half * 2, 0x55);
 	d2_ShowCenteredText((int) txt_TextTable.txt_TextEntries[5790], half, 0x20, half * 2, 0x55);
@@ -2911,8 +2916,8 @@ int d2_LayoutTrialCandidateList(int dialogId, int formId, int altFormId, unsigne
 		);
 	}
 	d2_EnableDialogItems(n, (char*) items);
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 	return 1;
 }
 
@@ -2940,7 +2945,7 @@ int d2_LayoutDuelOrPruegelCandidates(int dialogId, int formId, int altFormId, un
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialogId, formId, altFormId);
-	half = ((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width / 2;
+	half = ((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width / 2;
 	d2_ShowCenteredText((int) txt_TextTable.txt_TextEntries[5796], half, 8, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
 		items[i].x10 = 0x4b;
@@ -2955,8 +2960,8 @@ int d2_LayoutDuelOrPruegelCandidates(int dialogId, int formId, int altFormId, un
 		);
 	}
 	d2_EnableDialogItems(n, (char*) items);
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 	return 1;
 }
 
@@ -2986,7 +2991,7 @@ int d2_LayoutOfficePeerList(int dialogId, int stage, int textStage, unsigned int
 		return 0;
 	}
 	scroll_limit = d2_ClearAndScrollSubform(dialogId, stage, textStage);
-	half_width = ((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width / 2;
+	half_width = ((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width / 2;
 	io_sprintf(buf, 0x16a7, items[0].x34 + 0x253);
 	d2_ShowCenteredText((int) buf, half_width, 8, half_width * 2, 0x55);
 	for (i = 0; i < item_count; i++) {
@@ -3002,8 +3007,9 @@ int d2_LayoutOfficePeerList(int dialogId, int stage, int textStage, unsigned int
 		);
 	}
 	d2_EnableDialogItems(item_count, (char*) items);
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = scroll_limit;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] =
+		scroll_limit;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 	return 1;
 }
 #else
@@ -3235,7 +3241,8 @@ int d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alternateForm
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialog, selectedForm, alternateForm);
-	half = (((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))
+	half = (((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+							   (d2_CurrentWindowId) *D2_WINDOW_SIZE))
 				->width) /
 		   2;
 	d2_ShowCenteredText(((int) txt_TextTable.txt_TextEntries[TXT_OFFICE_TITLE]), half, 8, half * 2, 0x55);
@@ -3263,8 +3270,8 @@ int d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alternateForm
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].scroll = y;
 	((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].step = 0x70;
 #else
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x21c] = y;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 #endif
 	return 1;
 }
@@ -3408,7 +3415,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 #if defined(REBREW_GOLD)
 	rem = ((GuiWin*) ((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].height - 0x107;
 #else
-	rem = ((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].height - 0x107;
+	rem = ((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].height - 0x107;
 #endif
 	step = rem / 7;
 	rem = rem % 7;
@@ -3424,7 +3431,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 		);
 #else
 		d2_SelectionDialogTabs[i].element = d2_CreateButtonOnWin(
-			(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0xb9) / 2,
+			(((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0xb9) / 2,
 			y,
 			0xbf,
 			*(int*) ((int) &txt_TextTable.txt_TextEntries[5768] + d2_SelectionDialogTabs[i].bild * 4),
@@ -4799,7 +4806,7 @@ typedef struct {
 	int x8;
 	int xc;
 	char pad10[0x18];
-	pos14_7f4c00 name;
+	GM_CLOCK_TIMESTAMP name;
 	unsigned char x36;
 	char pad37[0x21];
 	unsigned char x58;
@@ -6297,9 +6304,9 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 	d2_SetForm(fenster_id, 1);
 	baum_neu = 1;
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
-	fenster_breite =
-		(((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))
-			 ->width);
+	fenster_breite = (((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+										 (d2_CurrentWindowId) *D2_WINDOW_SIZE))
+						  ->width);
 	for (;;) {
 		if (baum_neu) {
 			ENTITY_SLOT* verwandter;
@@ -7055,9 +7062,9 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	inx = 0;
 #endif
 	d2_SetForm(h, 3);
-	stamp =
-		(((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + (d2_CurrentWindowId) *D2_WINDOW_SIZE))
-			 ->width);
+	stamp = (((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+								(d2_CurrentWindowId) *D2_WINDOW_SIZE))
+				 ->width);
 	io_sprintf(buf12, 0x1f61);
 #if defined(REBREW_GOLD)
 	idx = d2_ShowTxt(inx, 1, buf12, d2_CurrentWindowId);
@@ -7542,7 +7549,7 @@ typedef struct {
 	int x8;
 	int xc;
 	char pad10[0x18];
-	pos14_7f4c00 name;
+	GM_CLOCK_TIMESTAMP name;
 	unsigned char x36;
 	char pad37[0x21];
 	int x58;
@@ -7763,7 +7770,7 @@ int ob_Werbung(int entity, int* request)
 			((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32 = *(int*) (entity + 4);
 			((HE_MESSAGE_HEADER*) buf)->target_entity_id.s32 = ((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32;
 			buf[0x36] = 2;
-			*(pos14_7f4c00*) (buf + 0x28) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (buf + 0x28) = gm_ClockTimestampNow;
 			*(int*) (buf + 0x5c) = p->entity_id.s32;
 			*(int*) (buf + 0x58) = ((HE_MESSAGE_HEADER*) buf)->owner_entity_id.s32;
 			cm_SendCopyEntityData(buf);
@@ -7865,7 +7872,7 @@ int ob_Werbung(int entity, int* request)
 					io_sprintf(buf2, 0x1cf9, p->entity_index.u16, v);
 					e[0xb8] += n;
 					if (e[0xb8] >= e[0xb9]) {
-						*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
+						*(GM_CLOCK_TIMESTAMP*) (e + 0x52) = gm_ClockTimestampNow;
 						gm_AddTime(e + 0x52, 0, 1, 0);
 					}
 					e[0xba] = 0;
@@ -7893,14 +7900,14 @@ int ob_Werbung(int entity, int* request)
 /* --- d2_DrawHistoryGraph.c --- */
 typedef struct {
 	int f[10];
-} Arg5d36;
+} D2_HISTORY_GRAPH_SPEC;
 /* SIZE 0x28 */
 
 extern GRAPH_SAMPLE gm_CityHistorySamples[16];
 
 /* ADDRESS: GOLDDETL 0x005b4f50 */
 /* ADDRESS: GOLDDE 0x005c72d0 */
-int d2_DrawHistoryGraph(Arg5d36 s, int w, int h)
+int d2_DrawHistoryGraph(D2_HISTORY_GRAPH_SPEC s, int w, int h)
 {
 	int steps[9];
 	int step;
@@ -8191,11 +8198,12 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 	d2_ClearPaintbox();
 	d2_ClearWindowChildren(win, 1);
 	(*(unsigned char*) &d2_PlotRadius) = 1;
-	w = (((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + (win) *D2_WINDOW_SIZE))->width);
-	h = (((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + (win) *D2_WINDOW_SIZE))->height);
+	w = (((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + (win) *D2_WINDOW_SIZE))->width);
+	h = (((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + (win) *D2_WINDOW_SIZE))
+			 ->height);
 	step = (w - 0x69) / 16;
 	if (flags & 1) {
-		m = d2_DrawHistoryGraph(*(Arg5d36*) &g, w - 1, h);
+		m = d2_DrawHistoryGraph(*(D2_HISTORY_GRAPH_SPEC*) &g, w - 1, h);
 	}
 	(*(unsigned char*) &d2_PlotRadius) = 1;
 	if (flags & 2) {
@@ -8508,12 +8516,12 @@ void d2_RunStadtStatistikDialog(void)
 		d2_SetElementValue(n, mask);
 		for (j = 0; j < 10; j++) {
 			((void (*)(int, int, int, int, unsigned char, unsigned char, unsigned char)) d2_Line)(
-				(((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+				(((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 									(d2_CurrentWindowId) *D2_WINDOW_SIZE))
 					 ->width) -
 					1,
 				row * 30 + 9 + j,
-				(((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+				(((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 									(d2_CurrentWindowId) *D2_WINDOW_SIZE))
 					 ->width) -
 					0xb,
@@ -9243,7 +9251,7 @@ struct gm_ErpressungMsg {
 	int f8;
 	int fc;
 	char pad10[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad37[0x21];
 	int f58;
@@ -9264,7 +9272,7 @@ int gm_HandleErpressung(unsigned char* e, ENTITY_SLOT* o)
 {
 	int chance;
 	int dlg;
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	struct gm_ErpressungMsg m;
 	char text[0x100];
 	char buf[0x80];
@@ -9347,7 +9355,7 @@ typedef struct {
 	int f8;
 	int fc;
 	char pad10[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad37[0x21];
 	int f58;
@@ -9404,7 +9412,7 @@ int d2_RunErpressungDialog(void* entity, void* request)
 		b[0] = gs_CollectEvidenceForTarget(e->entity_id.s32, ids, *(unsigned short*) p);
 		if (b[0] >= gm_RandomMod(8)) {
 			D2_ERPRESSUNG_MSG m;
-			pos14_7f4c00 pos;
+			GM_CLOCK_TIMESTAMP pos;
 			int sender;
 			pos = gm_ClockTimestampNow;
 			gm_AddTime((char*) &pos, 0x60, 0, 0);
@@ -9462,7 +9470,7 @@ int d2_RunErpressungDialog(void* entity, void* request)
 				d2_DrawPersonCard(0x32, y, d2_CurrentWindowId, 0x56, (int*) r, 1);
 				d2_CreateRightAlignedText(
 					(int) text,
-					(((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+					(((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 										(d2_CurrentWindowId) *D2_WINDOW_SIZE))
 						 ->width) -
 						0xf,
@@ -9632,7 +9640,7 @@ struct msg {
 	int f8;
 	int fc;
 	char pad10[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad37[0x21];
 	int f58;
@@ -9752,7 +9760,7 @@ typedef struct {
 	int actor_a;
 	int actor_b;
 	unsigned char pad10[0x18];
-	pos14_7f4c00 time;
+	GM_CLOCK_TIMESTAMP time;
 	char flag36;
 	unsigned char pad37[0x21];
 	int actor_c;
@@ -9936,7 +9944,7 @@ typedef struct {
 	int x8;
 	int xc;
 	char pad10[0x18];
-	pos14_7f4c00 name;
+	GM_CLOCK_TIMESTAMP name;
 	unsigned char x36;
 	char pad37[0x21];
 	int x58;
@@ -9949,7 +9957,7 @@ typedef struct {
 int d2_ShowIntimidationDialog(unsigned short* target)
 {
 	int dlg;
-	pos14_7f4c00 nm;
+	GM_CLOCK_TIMESTAMP nm;
 	DLG_74_Packet pkt;
 	char buf[0x100];
 	int r;
@@ -10015,7 +10023,7 @@ struct gm_IntimidationMsg {
 	int f8;
 	int fc;
 	char pad10[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad37[0x21];
 	int f58;
@@ -10673,7 +10681,7 @@ struct gm_GegenspionageMsg {
 	int f8;
 	int fc;
 	char pad10[0x18];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	char b36;
 	char pad37[0x39];
 	int f70;
@@ -10686,12 +10694,12 @@ typedef struct {
 	char pad0[8];
 	unsigned short w8;
 	char pada[0x48];
-	pos14_7f4c00 pos52;
+	GM_CLOCK_TIMESTAMP pos52;
 	char pad60[0x10];
 	int f70;
 	char pad74[0x50];
 	int fc4;
-	pos14_7f4c00 posc8;
+	GM_CLOCK_TIMESTAMP posc8;
 } gm_GegenspionageObj;
 #pragma pack()
 
@@ -12016,12 +12024,12 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 		dialog = d2_LoadForm(0, 0, "privillegien\\CHOOSEPROFESSION2");
 		d2_CenterDialogWindows(dialog);
 		d2_SetForm(dialog, 0);
-		colW = ((((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+		colW = ((((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 									(d2_CurrentWindowId) *D2_WINDOW_SIZE))
 					 ->width) -
 				0x40) /
 			   5;
-		rowH = ((((D2_GUI_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+		rowH = ((((D2_GUI_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 									(d2_CurrentWindowId) *D2_WINDOW_SIZE))
 					 ->height) -
 				0x84) /
@@ -12276,7 +12284,7 @@ int gs_StartCourtTrial(gs_CourtTrialEnt* ent, gs_CourtTrialEnt* other, int count
 #include "Develop/Units/d2.v1/crime_description.h"
 
 int gs_CollectEvidenceIndicesForTarget(int targetId, int* outIndices, unsigned short holderSlot);
-void d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
+void d2_SortCrimeRecordsByKind(int n, GM_CRIME_RECORD* arr);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void d2_SetElementEnabled(int idx, int flag);
 #else
@@ -12290,7 +12298,7 @@ typedef struct {
 #include "Develop/Units/d2.v1/crime_description.h"
 
 int gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
-void d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
+void d2_SortCrimeRecordsByKind(int n, GM_CRIME_RECORD* arr);
 void d2_ShowWrappedText(int, int, int, int, int);
 int d2_AddElementToWindow(int x, int y, int id, int win);
 #endif
@@ -12310,7 +12318,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 	GM_LAW_ENTRY st;
 	int list[32];
 	int q[0x88];
-	Rec2d_9a3800 rows[32];
+	GM_CRIME_RECORD rows[32];
 	int i;
 	int k;
 	int w;
@@ -12325,7 +12333,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 		return 0x60;
 	}
 	for (i = 0; i < n; i++) {
-		rows[i] = ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[list[i]];
+		rows[i] = ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[list[i]];
 		flag |= (rows[i].x25 == 1);
 	}
 	if (entity == other) {
@@ -12591,8 +12599,8 @@ int d2_RunBeweiseSichtenDialog(char* e, char* targetEntity)
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, (int*) &rows[i], 1);
 			d2_CreateRightAlignedText(
 				(int) text,
-				((struct D2_DIALOG_WIN_EXTENT*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows +
-															   0xc)))[d2_CurrentWindowId]
+				((struct D2_DIALOG_WIN_EXTENT*) ((D2_WINDOW_EXTENT_VIEW*) ((char*) d2_FramePool.d2_Windows +
+																		   0xc)))[d2_CurrentWindowId]
 						.x -
 					0xf,
 				i * 0x69 + 10 + 0x2d,
@@ -12645,7 +12653,7 @@ typedef struct {
 } D2_ALT_TRIAL_CRIME_KIND;
 
 int gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
-void d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
+void d2_SortCrimeRecordsByKind(int n, GM_CRIME_RECORD* arr);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void d2_ShowWrappedText(int, int, int, int, int);
 int d2_AddElementToWindow(int x, int y, int id, int win);
@@ -12661,7 +12669,7 @@ int d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned short* s
 	GM_LAW_ENTRY st;
 	int list[32];
 	int q[0x88];
-	Rec2d_9a3800 rows[32];
+	GM_CRIME_RECORD rows[32];
 	int i;
 	int k;
 	int w;
@@ -12676,7 +12684,7 @@ int d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned short* s
 	}
 	flag = 0;
 	for (i = 0; i < n; i++) {
-		rows[i] = ((Rec2d_9a3800*) gesetz_Storage.cm_CrimeRecords)[list[i]];
+		rows[i] = ((GM_CRIME_RECORD*) gesetz_Storage.cm_CrimeRecords)[list[i]];
 		flag |= (rows[i].x25 == 1);
 	}
 	if (viewer == subject) {
@@ -12931,8 +12939,8 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, (int*) &rows[i], 1);
 			d2_CreateRightAlignedText(
 				(int) text,
-				(((struct D2_DIALOG_WIN_EXTENT_ALT*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows +
-																	0xc)))[d2_CurrentWindowId]
+				(((struct D2_DIALOG_WIN_EXTENT_ALT*) ((D2_WINDOW_EXTENT_VIEW*) ((char*) d2_FramePool.d2_Windows +
+																				0xc)))[d2_CurrentWindowId]
 					 .x) -
 					0xf,
 				i * 0x69 + 10 + 0x2d,
@@ -13277,7 +13285,7 @@ typedef struct {
 	int owner;
 	int entity;
 	char p10[0x18];
-	pos14_7f4c00 timestamp;
+	GM_CLOCK_TIMESTAMP timestamp;
 
 	unsigned char flag;
 	char p37[0x21];
@@ -13653,8 +13661,10 @@ int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 	form_index = d2_LoadForm(0, 0, "privillegien\\CHOOSEPROFESSION2");
 	d2_CenterDialogWindows(form_index);
 	d2_SetForm(form_index, 0);
-	column_width = ((((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width) - 0x40) / 5;
-	row_height = ((((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].height) - 0x84) / 3;
+	column_width =
+		((((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width) - 0x40) / 5;
+	row_height =
+		((((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].height) - 0x84) / 3;
 	item_inset = (column_width - ((DLG_89_ProfessionLayoutView*) d2_FileObjTable)->item_width) / 2;
 	io_Text((char*) (0x1a9a), (request_view->female != 0) + 0x1aa0, request_view->id, wealth_amount);
 	for (item_number = 1; item_number <= 15; item_number++) {

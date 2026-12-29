@@ -131,7 +131,7 @@ typedef struct {
 	int from;
 	int to;
 	char pad1[0x18];
-	pos14_7f4c00 stamp;
+	GM_CLOCK_TIMESTAMP stamp;
 	unsigned char mode;
 	char pad2[0x25];
 	int to2;

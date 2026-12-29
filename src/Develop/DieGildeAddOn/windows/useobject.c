@@ -324,7 +324,7 @@ typedef struct {
 	int owner;
 	int entity;
 	char p10[0x18];
-	pos14_7f4c00 timestamp;
+	GM_CLOCK_TIMESTAMP timestamp;
 
 	unsigned char flag;
 	char p37[0xc1];

@@ -5,7 +5,7 @@
 
 typedef struct GM_HOURLY_WEATHER_SLOTS {
 	int snow_probability;
-	Tabs_7e43a8 samples;
+	WEATHER_HOURLY_TABLES samples;
 	int snow_mode;
 	int applied_weather_hour;
 	int rain_effect;

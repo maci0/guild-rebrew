@@ -319,13 +319,13 @@ void d3sm_SuperMap23D(char*, int, int, int);
 /* ADDRESS: GOLDDE 0x004f82a0 */
 void gm_ResetCityStats(void)
 {
-	memset(&(*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState)), 0, 36);
+	memset(&(*(GM_DISASTER_STATE_VIEW*) (&sim_Globals.gm_DisasterState)), 0, 36);
 	memset(sim_Globals.gm_RoundTaxStatHistory, 0, 340);
 	memset(sim_Globals.gm_SimCityStatsRecord, 0, 104);
 	memset(((char*) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid))), 0, 1536);
 	memset(((char*) gm_CityHistorySamples), 0, 320);
 	memset(sim_Globals.gm_CityStatsBuffer, 0, 40);
-	(*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState)).head = -1;
+	(*(GM_DISASTER_STATE_VIEW*) (&sim_Globals.gm_DisasterState)).head = -1;
 	(*(int*) &gm_CityPopulation) = 0;
 }
 
@@ -1182,7 +1182,7 @@ typedef struct {
 typedef struct {
 	ECON_STATS stats;
 	float slope;
-	pos14_7f4c00 time;
+	GM_CLOCK_TIMESTAMP time;
 } ECON_PACKET;
 
 /* ADDRESS: GOLDTL 0x004fb390 */
@@ -1207,7 +1207,7 @@ void gm_UpdateEconomyStats(void)
 	gm_CityPopulationSlope = (gm_TargetCityPopulation - gm_CityPopulation) * 0.00073361823314063224;
 	((ECON_STATS*) sim_Globals.gm_CityStatsBuffer)->f18 = gm_CityPopulation;
 
-	*(pos14_7f4c00*) &(*(Blob14*) (&sim_Globals.gm_LastCityPopTime)) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) &(*(Blob14*) (&sim_Globals.gm_LastCityPopTime)) = gm_ClockTimestampNow;
 
 	pkt.stats.f00 = ((ECON_STATS*) sim_Globals.gm_CityStatsBuffer)->f00;
 	pkt.stats.f04 = ((ECON_STATS*) sim_Globals.gm_CityStatsBuffer)->f04;
@@ -1300,9 +1300,9 @@ void gm_UpdateCityEconomyStats(char* a)
 /* ADDRESS: GOLDTL 0x004fb630 */
 /* ADDRESS: GOLDDETL 0x004e7340 */
 /* ADDRESS: GOLDDE 0x004f9170 */
-void sim_GetDesasterInfo(Rec24_99f5a0* p)
+void sim_GetDesasterInfo(GM_DISASTER_STATE_VIEW* p)
 {
-	*p = (*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState));
+	*p = (*(GM_DISASTER_STATE_VIEW*) (&sim_Globals.gm_DisasterState));
 }
 
 /* --- gm_disaster_state.c --- */
@@ -1473,7 +1473,7 @@ void gm_AddTime(Time14* t, int hours, int minutes, int seconds);
 /* ADDRESS: GOLDDE 0x004f9220 */
 void gm_UpdateDisasterState(void)
 {
-	Rec24_99f5a0 st;
+	GM_DISASTER_STATE_VIEW st;
 	int copyInfo[3];
 	unsigned char ev[0xf8];
 	int msg[10];
@@ -1481,11 +1481,11 @@ void gm_UpdateDisasterState(void)
 	float f;
 	int copySize;
 
-	if ((*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState)).head != 1) {
+	if ((*(GM_DISASTER_STATE_VIEW*) (&sim_Globals.gm_DisasterState)).head != 1) {
 		return;
 	}
-	st = (*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState));
-	phase = *(int*) ((char*) &(*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState)) + 0x1c);
+	st = (*(GM_DISASTER_STATE_VIEW*) (&sim_Globals.gm_DisasterState));
+	phase = *(int*) ((char*) &(*(GM_DISASTER_STATE_VIEW*) (&sim_Globals.gm_DisasterState)) + 0x1c);
 	if (phase > 0) {
 		if (phase == 1) {
 			if (he_ff_Handlung(1, 0, 0x59)) {
@@ -1664,10 +1664,10 @@ int sim_ExSimDesaster(unsigned int* msg)
 
 	switch (msg[9]) {
 	case 0x656e626c:
-		(*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState)).head = 1;
+		(*(GM_DISASTER_STATE_VIEW*) (&sim_Globals.gm_DisasterState)).head = 1;
 		break;
 	case 0x6473626c:
-		(*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState)).head = 0;
+		(*(GM_DISASTER_STATE_VIEW*) (&sim_Globals.gm_DisasterState)).head = 0;
 		break;
 	case 0x696e6974:
 	case 0x73657420:
@@ -3957,7 +3957,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 
 			*(int*) (msg + 0x58) = *(int*) (entity + 4);
 			cm_SendCopyEntityData(msg);
@@ -4084,7 +4084,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 
 			*(int*) (msg + 0x58) = *(int*) (entity + 4);
 			cm_SendCopyEntityData(msg);
@@ -4159,7 +4159,7 @@ float gm_AgeAndUpdateEntity(char* entity)
 		((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 
 		msg[0x36] = 2;
-		*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 
 		*(int*) (msg + 0x58) = *(int*) (entity + 4);
 		cm_SendCopyEntityData(msg);
@@ -4351,7 +4351,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = e->h;
 			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*) &(*(int*) (&gm_ClockTimestampNow)));
+			*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = (*(GM_CLOCK_TIMESTAMP*) &(*(int*) (&gm_ClockTimestampNow)));
 			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
@@ -4377,7 +4377,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = e->h;
 			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*) &(*(int*) (&gm_ClockTimestampNow)));
+			*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = (*(GM_CLOCK_TIMESTAMP*) &(*(int*) (&gm_ClockTimestampNow)));
 			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
@@ -4686,7 +4686,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = e->h;
 			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
@@ -4712,7 +4712,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = e->h;
 			((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;

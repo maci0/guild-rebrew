@@ -240,7 +240,7 @@ typedef struct {
 	int top;
 	int right;
 	int bottom;
-} Rect47bf;
+} D2_QUAD_UV_RECT;
 
 typedef int(__stdcall* D2_QUAD_VB_FN)(void*, int, int, int, int, int);
 
@@ -416,7 +416,7 @@ void gfx_Plot(int, int, unsigned char, unsigned char, unsigned char, Tex*);
 int ts_LoadBMP(char* name, Tint tint, int flags, int control);
 void ts_Validate(int texture);
 int d2_GetBankEntry(char* p, int i);
-RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src);
+RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, D2_QUAD_UV_RECT* src);
 RENDER_QUAD* d2_QueueClippedTexturedQuad(float u, float v, int w, int h, Tex_d2_BuildQuadVertices* tex, int x, int y);
 int d2_FlushQueuedQuads(int idx, void* sndArg, char* src);
 int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* set, int idx);
@@ -1407,7 +1407,7 @@ int d2_DrawTintedSprite(int x, int y, D2_SPRITE* sprite, float scale, unsigned c
 }
 
 /* ADDRESS: GOLDDETL 0x0046af70 */
-RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src)
+RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, D2_QUAD_UV_RECT* src)
 {
 	int cw;
 	int ch;

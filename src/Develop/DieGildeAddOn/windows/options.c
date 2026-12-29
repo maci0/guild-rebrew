@@ -1199,10 +1199,11 @@ int opt_LoadGame(void)
 					 (d2_mouse_TailRegistry.d2_HoveredWindow != -1 &&
 					  (*(char**) (&(
 									   (D2_CONTROL_TL*) d2_GuiElementTable
-					  )[((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+					  )[((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*)
+										d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
 							.slot]
 									   .parent)) ==
-						  ((char*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[items[i].slot])))) {
+						  ((char*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[items[i].slot])))) {
 					goto found;
 				}
 			}
@@ -1276,10 +1277,11 @@ int opt_LoadGameNetwork(void)
 #else
 					  (*(char**) (&(
 									   (D2_CONTROL_TL*) d2_GuiElementTable
-					  )[((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+					  )[((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*)
+										d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
 							.slot]
 									   .parent)) ==
-						  (char*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[items[i].slot]))) {
+						  (char*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[items[i].slot]))) {
 #endif
 					goto found;
 				}
@@ -1432,7 +1434,8 @@ int opt_SaveGame(void* src_ptr)
 		}
 #else
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 &&
-			(*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[slot_list_window].pad3c[0x224]) == 0) {
+			(*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[slot_list_window].pad3c[0x224]) ==
+				0) {
 			for (i = 2; i < 16; i++) {
 				if (d2_CurrentElementId != slots[i].h && d2_mouse_TailRegistry.d2_HoveredWindow != slots[i].f8) {
 					if (d2_mouse_TailRegistry.d2_HoveredWindow == -1) {
@@ -1440,9 +1443,10 @@ int opt_SaveGame(void* src_ptr)
 					}
 					if ((
 							(Ctl*) d2_GuiElementTable
-						)[((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
+						)[((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*)
+										  d2_FramePool.d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
 							  .slot]
-							.f40 != (&((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[slots[i].f8])) {
+							.f40 != (&((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[slots[i].f8])) {
 						continue;
 					}
 				}
@@ -1558,7 +1562,8 @@ int opt_SaveGameNetwork(const char* preview)
 				}
 #else
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0 &&
-			(*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[slot_list_window].pad3c[0x224]) == 0) {
+			(*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[slot_list_window].pad3c[0x224]) ==
+				0) {
 			for (i = 2; i < 16; i++) {
 				if (d2_CurrentElementId != slots[i].h && d2_mouse_TailRegistry.d2_HoveredWindow != slots[i].window_id) {
 					if (d2_mouse_TailRegistry.d2_HoveredWindow == -1) {
@@ -1566,10 +1571,11 @@ int opt_SaveGameNetwork(const char* preview)
 					}
 					if (((D2_WIN*) ((
 							D2_CONTROL_TL*
-						) d2_GuiElementTable)[((D2_WIN*) ((Win_1015f40*) d2_FramePool
+						) d2_GuiElementTable)[((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool
 															  .d2_Windows))[d2_mouse_TailRegistry.d2_HoveredWindow]
 												  .slot]
-							 .parent) != (&((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[slots[i].window_id])) {
+							 .parent) !=
+						(&((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[slots[i].window_id])) {
 						continue;
 					}
 				}

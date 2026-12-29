@@ -2355,7 +2355,7 @@ int hexc_Fest(int sel, int id, char* arg)
 		((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 		m[0x36] = 1;
 		m[0x58] = 0;
-		*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (m + 0x28) = (*&gm_ClockTimestampNow);
 		((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 0xc;
 		*(int*) (m + 0x2e) = 0;
 		cm_SendCopyEntityData(m);
@@ -2373,7 +2373,7 @@ int hexc_BelagerungStart(void)
 
 	memset(m, 0, sizeof(m));
 	m[4] = 0x7f;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (m + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
@@ -2403,7 +2403,7 @@ int hexc_Aufstand(void)
 	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = 1;
-	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s16 = 8;
 	*(int*) (msg + 0x2e) = 0;
 	cm_SendCopyEntityData(msg);
@@ -2424,7 +2424,7 @@ int hexc_Brand(void)
 	*(int*) (m + 0x58) = -1;
 	m[0x36] = 1;
 	*(int*) (m + 0x9c) = 1000;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (m + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 7;
 	cm_SendCopyEntityData(m);
 	return 1;
@@ -2444,7 +2444,7 @@ int hexc_Wirbelsturm(void)
 	*(int*) (m + 0x58) = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x9c) = 1000;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (m + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 0x10;
 	cm_SendCopyEntityData(m);
 	return 1;
@@ -3049,7 +3049,7 @@ int hexc_Glaubenwechsel(int unused_arg1, int unused_arg2, char* argumentText)
 	message_bytes[0x36] = 2;
 	((CHURCH_DEBUG_MSG*) message_bytes)->count = affected_count;
 	((CHURCH_DEBUG_MSG*) message_bytes)->batch = batch_size;
-	*(pos14_7f4c00*) (message_bytes + 0x28) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (message_bytes + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) message_bytes)->game_time_hour.s16 = 8;
 	*(int*) (message_bytes + 0x2e) = 0;
 	cm_SendCopyEntityData(message_bytes);
@@ -3070,7 +3070,7 @@ int hexc_Aufruhr(void)
 	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = -1;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = 0;
-	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s16 = 8;
 	*(int*) (msg + 0x2e) = 0;
 	cm_SendCopyEntityData(msg);
@@ -3108,7 +3108,7 @@ int hexc_GildensitzeBrach(int unused1, int unused2, char* arg)
 	((HE_MESSAGE_HEADER*) m)->target_entity_id.s32 = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x58) = 4;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (m + 0x28) = (*&gm_ClockTimestampNow);
 	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
 	cm_SendCopyEntityData(m);
@@ -3623,7 +3623,7 @@ int hexc_Pest(int unused1, int unused2, char* s)
 	((HE_MESSAGE_HEADER*) buf)->target_entity_id.s32 = -1;
 	buf[0x36] = 2;
 	*(int*) (buf + 0x58) = v;
-	*(pos14_7f4c00*) (buf + 0x28) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) (buf + 0x28) = gm_ClockTimestampNow;
 	((HE_MESSAGE_HEADER*) buf)->game_time_hour.s16 = 0xb;
 	cm_SendCopyEntityData(buf);
 	return 1;
@@ -5518,7 +5518,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 	d2_SetForm(h, 2);
 	io_Text((char*) (0x10b0));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].pad3c[0x238] = 0x18;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[w].pad3c[0x238] = 0x18;
 	d2_SetForm(h, 1);
 	io_Text((char*) ((int) "$C%s"), text);
 	d2_SetForm(h, 3);
@@ -5620,7 +5620,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 				d2_SetForm(h, 2);
 				io_Text((char*) (0x10b0));
 				d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-				*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].pad3c[0x238] = 0x18;
+				*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[w].pad3c[0x238] = 0x18;
 				d2_SetForm(h, 1);
 				io_Text((char*) ((int) "$C%s"), text);
 				*(int*) &((D2_WIN*) d2_CurrentWindow)->pad3c[0x21c] = 0;

@@ -734,7 +734,7 @@ int io_Text(char* format_selector, ...)
 	if (hst_CommandlineErrorFlag == 0) {
 		return -1;
 	}
-	windows = (char*) ((Win_1015f40*) d2_FramePool.d2_Windows);
+	windows = (char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows);
 	window_offset = d2_CurrentWindowId * IO_WINDOW_SIZE;
 	if ((*(int*) (windows + window_offset + (IO_WINDOW_ACTIVE))) == 0) {
 		return -1;
@@ -1031,9 +1031,9 @@ int io_Text(char* format_selector, ...)
 				/* Gold keeps one copy of the 'a' and 'n' arms, the first (0x516516); the early exits select it. */
 				do {
 					if (text[text_index + 1] == 'a') {
-						if ((*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+						if ((*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x53 ||
-							(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+							(*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x55) {
 							(&(
 								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
@@ -1050,9 +1050,9 @@ int io_Text(char* format_selector, ...)
 						}
 					}
 					else if (text[text_index + 1] == 'n') {
-						if ((*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+						if ((*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x53 ||
-							(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+							(*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x55) {
 							(&(
 								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
@@ -1072,9 +1072,9 @@ int io_Text(char* format_selector, ...)
 #endif
 					}
 					else if (text[text_index + 1] == 't') {
-						if ((*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+						if ((*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x53 ||
-							(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+							(*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 												  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_FONT))) == 0x55) {
 							(&(
 								*(int*) (windows + window_offset + (IO_WINDOW_CHILDREN))
@@ -1217,16 +1217,16 @@ int io_Text(char* format_selector, ...)
 				if (result <= 0 || result >= 9) {
 					result = -1;
 				}
-				window_text = (*(char**) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+				window_text = (*(char**) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 										  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT)));
 				if (strlen(window_text) + strlen(text) < 0x17cf) {
 					strncat(window_text, text, text_index);
 					strcat(
-						(*(char**) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+						(*(char**) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 									d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT))),
 						" "
 					);
-					(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+					(*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 										  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_STATE))) = 2;
 				}
 				memmove(text, text + text_index + 2, strlen(text) - text_index);
@@ -1477,21 +1477,21 @@ int io_Text(char* format_selector, ...)
 			}
 		}
 	}
-	source = (*(char**) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + d2_CurrentWindowId * IO_WINDOW_SIZE +
-						 (IO_WINDOW_TEXT)));
+	source = (*(char**) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+						 d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_TEXT)));
 	if (strlen(source) + strlen(text) > 0x17cf) {
 		return -1;
 	}
 	strcat(source, text);
-	(*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + d2_CurrentWindowId * IO_WINDOW_SIZE +
-						  (IO_WINDOW_STATE))) = 2;
-	result = (*(IO_WINDOW_FIELD*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+	(*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+						  d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_STATE))) = 2;
+	result = (*(IO_WINDOW_FIELD*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 								   d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_LINES)));
 	if (redraw && !present_frame) {
 		saved = d2_SuppressTextOutput;
 		d2_SuppressTextOutput = 1;
 		form = *(int**) ((char*) d2_GuiElementTable +
-						 (*(int*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+						 (*(int*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 								   d2_CurrentWindowId * IO_WINDOW_SIZE + (IO_WINDOW_ELEMENT_ID))) *
 							 IO_ELEMENT_SIZE +
 						 IO_ELEMENT_FORM);
@@ -2148,7 +2148,7 @@ int io_TextFake(int text_id)
 		return -1;
 	}
 	window_offset = d2_CurrentWindowId * sizeof(TEXT_WINDOW);
-	if ((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).active == 0) {
+	if ((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset)).active == 0) {
 		return -1;
 	}
 	memset(haupt_buf, 0, 0x17d0);
@@ -2183,20 +2183,24 @@ int io_TextFake(int text_id)
 				case 'C':
 					i++;
 					memset(
-						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).text,
+						(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+							.text,
 						0,
 						0x80
 					);
-					(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icon_count = 0;
+					(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+						.icon_count = 0;
 					memset(
-						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icons,
+						(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+							.icons,
 						0,
-						sizeof(
-							(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icons
-						)
+						sizeof((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												 window_offset))
+								   .icons)
 					);
 					d2_ClearWindowChildren(
-						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).id,
+						(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+							.id,
 						0
 					);
 					break;
@@ -2304,17 +2308,21 @@ int io_TextFake(int text_id)
 					break;
 				/* NOLINTNEXTLINE(bugprone-branch-clone): native has both copies */
 				case 't':
-					((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-						 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+					((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+						 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												  window_offset))
 									.icon_count] = (0x1c70));
-					(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icon_count++;
+					(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+						.icon_count++;
 					i++;
 					break;
 				case 'l':
-					((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-						 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+					((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+						 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												  window_offset))
 									.icon_count] = (0x1c70));
-					(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset)).icon_count++;
+					(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+						.icon_count++;
 					i++;
 					break;
 				case 'T':
@@ -2338,76 +2346,91 @@ int io_TextFake(int text_id)
 				case 'i':
 					c = haupt_buf[i + 1];
 					if (c == 'i' || c == 'c' || c == 'b' || c == 'a' || c == 'n' || c == 't') {
-						if ((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						if ((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+											  window_offset))
 								.icon_count > 0x40) {
 							err_Inform("io_Text(): too many icons before redraw!");
 							i += 2;
 							break;
 						}
-						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+													  window_offset))
 										.icon_count] = (-1));
 						wort = haupt_buf + i + 1;
 						/* NOLINTBEGIN(bugprone-branch-clone): native has these equal branches */
 						if (*wort == 'a') {
-							if ((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
-									0x53 ||
-								(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
-									0x55) {
-								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+							if ((((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+										.kind == 0x53 ||
+								(((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+										.kind == 0x55) {
+								((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												   window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*)
+																		   d2_FramePool.d2_Windows) +
 															  window_offset))
 												.icon_count] = (-1));
 							}
 							else {
-								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+								((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												   window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*)
+																		   d2_FramePool.d2_Windows) +
 															  window_offset))
 												.icon_count] = (-1));
 							}
 						}
 						else if (*wort == 'n') {
-							if ((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
-									0x53 ||
-								(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
-									0x55) {
-								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+							if ((((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+										.kind == 0x53 ||
+								(((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+										.kind == 0x55) {
+								((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												   window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*)
+																		   d2_FramePool.d2_Windows) +
 															  window_offset))
 												.icon_count] = (-1));
 							}
 							else {
-								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+								((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												   window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*)
+																		   d2_FramePool.d2_Windows) +
 															  window_offset))
 												.icon_count] = (-1));
 							}
 						}
 						else if (*wort == 't') {
-							if ((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
-									0x53 ||
-								(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).kind ==
-									0x55) {
-								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+							if ((((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+										.kind == 0x53 ||
+								(((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+										.kind == 0x55) {
+								((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												   window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*)
+																		   d2_FramePool.d2_Windows) +
 															  window_offset))
 												.icon_count] = (2));
 							}
 							else {
-								((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-									 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+								((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+												   window_offset))
+									 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*)
+																		   d2_FramePool.d2_Windows) +
 															  window_offset))
 												.icon_count] = (5));
 							}
 						}
 						else {
-							((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-								 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) +
+							((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+											   window_offset))
+								 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
 														  window_offset))
 											.icon_count] = (2));
 						}
 						/* NOLINTEND(bugprone-branch-clone) */
-						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
 							.icon_count++;
 						i += 2;
 						break;
@@ -2475,31 +2498,35 @@ int io_TextFake(int text_id)
 				case 'm':
 					i++;
 					if (haupt_buf[i] == 't') {
-						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+													  window_offset))
 										.icon_count] = (0x1c70));
-						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
 							.icon_count++;
-						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+													  window_offset))
 										.icon_count] = (0x1c70));
-						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
 							.icon_count++;
 						i++;
 					}
 					else if (haupt_buf[i] == 'b') {
-						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+													  window_offset))
 										.icon_count] = (-1));
-						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
 							.icon_count++;
 						i++;
 					}
 					else {
-						((*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
-							 .icons[(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						((*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
+							 .icons[(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+													  window_offset))
 										.icon_count] = (-1));
-						(*(TEXT_WINDOW*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + window_offset))
+						(*(TEXT_WINDOW*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + window_offset))
 							.icon_count++;
 					}
 					break;
@@ -2511,19 +2538,23 @@ int io_TextFake(int text_id)
 					if (e <= 0 || e >= 9) {
 						e = -1;
 					}
-					if (strlen((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text) +
+					if (strlen((((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+								   .text) +
 							strlen(haupt_buf) <
 						0x17cf) {
 						strncat(
-							(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text,
+							(((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+								.text,
 							haupt_buf,
 							i
 						);
 						strcat(
-							(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text,
+							(((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+								.text,
 							" "
 						);
-						(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).redraw = 2;
+						(((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId])
+							.redraw = 2;
 					}
 					memmove(haupt_buf, haupt_buf + i + 2, strlen(haupt_buf) - i);
 					haupt_buf[strlen(haupt_buf) - i] = 0;
@@ -2752,12 +2783,12 @@ int io_TextFake(int text_id)
 			break;
 		}
 	}
-	if (strlen((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text) +
+	if (strlen((((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text) +
 			strlen(haupt_buf) >
 		0x17cf) {
 		return -1;
 	}
-	strcat((((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text, haupt_buf);
-	(((TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).redraw = 2;
+	strcat((((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).text, haupt_buf);
+	(((TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId]).redraw = 2;
 	return 0;
 }

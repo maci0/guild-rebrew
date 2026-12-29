@@ -50,12 +50,12 @@ void he_RunSpecialOffices(char* o)
 	switch (((HE_ACTION_RECORD*) o)->action_state) {
 	case 0:
 		amt_RetireExpiredRulers();
-		gm_AddTime((pos14_7f4c00*) (o + 0x52), 2, 0, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (o + 0x52), 2, 0, 0);
 		cm_SendSetHE(1, o);
 		break;
 	case 1:
 		amt_SpawnHistoricalOfficeHolders();
-		gm_AddTime((pos14_7f4c00*) (o + 0x52), 2, 0, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (o + 0x52), 2, 0, 0);
 		cm_SendSetHE(2, o);
 		break;
 	case 2:
@@ -66,7 +66,7 @@ void he_RunSpecialOffices(char* o)
 	case 3:
 		amt_VacateSpecialOffice();
 		gm_SetTime((int) (o + 0x52), 6, 5, 0);
-		((pos14_7f4c00*) (o + 0x52))->a++;
+		((GM_CLOCK_TIMESTAMP*) (o + 0x52))->a++;
 		cm_SendSetHE(4, o);
 		break;
 	case 4:

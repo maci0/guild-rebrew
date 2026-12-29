@@ -36,7 +36,7 @@
 /* German twins GOLDDETL 0x4ad980: paired native operands (D18) */
 #define ADDR_102CBC8 ((int) d2_FramePool.d2_RadioGroups + 0x8)
 #else
-#define ADDR_102CBC8 ((int) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))
+#define ADDR_102CBC8 ((int) ((D2_RADIO_GROUP_TAIL*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))
 #endif
 
 #if defined(REBREW_GOLD)
@@ -728,7 +728,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 			(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == closeButton)) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (((int*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23] !=
+		if (((int*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23] !=
 				previous_radio_selection ||
 			refresh_selection_list != 0) {
 			d2_SetForm(g, 2);
@@ -737,7 +737,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 			i = 0;
 			control_id_or_category_object = *(int*) (&(
 														  (D2_GUI_CONTROL*) (d2_GuiElementTable)
-			)[handles[((int*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23]]]
+			)[handles[((int*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23]]]
 														  .associated_object);
 			if (control_id_or_category_object) {
 				p = gm_ff_Objekt(*(unsigned int*) (control_id_or_category_object + 0x14), 1, 0, 0xff);
@@ -774,7 +774,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 			((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object].value_05c = 1;
 			((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id_or_category_object].flags_1d0 = 3;
 			previous_radio_selection =
-				((int*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23];
+				((int*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[k * 0x23];
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			for (i = 0; i < 0x30; i++) {

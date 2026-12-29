@@ -265,7 +265,7 @@ typedef struct {
 
 #endif
 #pragma pack(pop)
-typedef Rec18_68da68 Rec18;
+typedef AMT_OFFICE_RECORD Rec18;
 
 /* Rows map a stat or title key to favor adjustments for nine office groups. */
 /* SIZE 0x28 */
@@ -289,7 +289,7 @@ extern char* gm_CityEntity;
 int cm_SendExecuteOffice(char*);
 int cm_SendSwapOfficeOccupants(CM_SWAP_OFFICE_BODY*);
 void msg_SesselVertauschen(char*, char*, char*);
-int amt_GetAmtInstByType(int type, Rec18_68da68* out);
+int amt_GetAmtInstByType(int type, AMT_OFFICE_RECORD* out);
 int amt_GetAmtInstById(unsigned char key, void* dst);
 int amt_GetUsedAmtGroupByClass(int group, int max, OFFICE_SLOT* out);
 void amt_NotifyGotEhrenamt(unsigned char*, int);
@@ -324,7 +324,7 @@ void amt_ResolveOfficeApplications(int, int, OFFICE_SLOT*);
 int gm_GetRangeStatId(int, int);
 int cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
 int amt_VacateOfficeSlot(unsigned char id);
-int amt_GetEhrenaemter(int all, int max, Rec18_68da68* out);
+int amt_GetEhrenaemter(int all, int max, AMT_OFFICE_RECORD* out);
 int amt_CollectOfficeGroup7_4eafe0(int all, int max, AMT_GROUP7_OFFICE_REC* out);
 int he_ff_Handlung(int, int, int);
 int vfs_TFindFileName(char* a, int b, int c, char* out);
@@ -430,7 +430,7 @@ AMT_CONST float amt_OfficePayLawMultipliers[5] =
 	{1.100000023841858f, 1.0499999523162842f, 1.0f, 0.949999988079071f, 0.8999999761581421f};
 
 #if !defined(REBREW_SERVER)
-Rec18_68da68 amt_OfficeSlots[42];
+AMT_OFFICE_RECORD amt_OfficeSlots[42];
 #endif
 
 #if defined(REBREW_GOLDDETL)
@@ -1996,7 +1996,7 @@ void amt_GarbageInJail(char* entity, int arg2)
 /* ADDRESS: GOLDTL 0x004e8a80 */
 /* ADDRESS: GOLDDETL 0x004d5090 */
 /* ADDRESS: GOLDDE 0x004e6ec0 */
-int amt_GetAmtInstByType(int type, Rec18_68da68* out)
+int amt_GetAmtInstByType(int type, AMT_OFFICE_RECORD* out)
 {
 	int i;
 
@@ -2236,7 +2236,7 @@ int amt_ListCouncilSlots(int all, int max, OFFICE_SLOT* out)
 /* ADDRESS: GOLDTL 0x004e8cb0 */
 /* ADDRESS: GOLDDETL 0x004d52c0 */
 /* ADDRESS: GOLDDE 0x004e70f0 */
-int amt_GetEhrenaemter(int all, int max, Rec18_68da68* out)
+int amt_GetEhrenaemter(int all, int max, AMT_OFFICE_RECORD* out)
 {
 	int n;
 	int i;
@@ -2729,7 +2729,7 @@ void* amt_GetSuperiorHolder(int role)
 /* ADDRESS: GOLDDE 0x004e7550 */
 char* amt_GetOfficeOverlord(int kind)
 {
-	Rec18_68da68 r;
+	AMT_OFFICE_RECORD r;
 
 	if (kind == 0x24) {
 		if (amt_GetAmtInstByType(0x27, &r) != 0) {
@@ -2814,7 +2814,7 @@ int amt_IsNextRoleStep(unsigned char* entity, int role)
 /* ADDRESS: GOLDDE 0x004e75c0 */
 int amt_IsNextOfficeStep(void* rec, int role)
 {
-	Rec18_68da68 r[2];
+	AMT_OFFICE_RECORD r[2];
 
 	if (role == 0 || role > 0x1b) {
 		return 0;
@@ -2871,7 +2871,7 @@ int amt_HasIdleSuperior(int role)
 /* ADDRESS: GOLDTL 0x004e9270 */
 int amt_HasIdleSuperior(int k)
 {
-	Rec18_68da68 a;
+	AMT_OFFICE_RECORD a;
 	OFFICE_SLOT list[6];
 	int n;
 	int i;
@@ -2930,7 +2930,7 @@ int amt_ListSuperiors(int role, int max, unsigned char** out)
 /* ADDRESS: GOLDDE 0x004e76b0 */
 int amt_CollectOfficeCandidates(int k, int max, unsigned char** out)
 {
-	Rec18_68da68 a;
+	AMT_OFFICE_RECORD a;
 	OFFICE_SLOT list[6];
 	int n;
 	int i;
@@ -3112,7 +3112,7 @@ int amt_FindVacantRoleBelow(int role)
 /* ADDRESS: GOLDDE 0x004e78a0 */
 int amt_FindOfficeWantingApplicants(int n)
 {
-	Rec18_68da68 r;
+	AMT_OFFICE_RECORD r;
 
 	if (n == 0) {
 		return 0;
@@ -3277,7 +3277,7 @@ int amt_PurchaseOfficeApplication(unsigned char* entity, int office_id)
 /* ADDRESS: GOLDTL 0x004e98d0 */
 int* amt_CountRolesByLevel(void)
 {
-	Rec18_68da68 tmpl;
+	AMT_OFFICE_RECORD tmpl;
 	int p;
 	unsigned char state;
 
@@ -4456,7 +4456,7 @@ void amt_CalcEhrenamt(void)
 	int x;
 	int tt;
 
-	n = amt_GetEhrenaemter(1, 7, (Rec18_68da68*) out);
+	n = amt_GetEhrenaemter(1, 7, (AMT_OFFICE_RECORD*) out);
 	if (n > 0) {
 		for (i = 0; i < n; i++) {
 			x = out[i].x4;

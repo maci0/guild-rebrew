@@ -40,7 +40,7 @@
 typedef GOLD_GUI_WINDOW D2_WINDOW_RECORD;
 typedef GuiObj D2_FORM_ENTRY;
 #else
-typedef Win_1015f40 D2_WINDOW_RECORD;
+typedef D2_WINDOW_ENTRY_VIEW D2_WINDOW_RECORD;
 typedef D2_FORM_RECORD D2_FORM_ENTRY;
 #endif
 
@@ -951,7 +951,7 @@ int d2_AddWindowChild(int id, int win)
 	if (win < 0 || win > 0x60) {
 		return 0;
 	}
-	w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	if (w->active == 0) {
 		return 0;
 	}
@@ -2062,7 +2062,7 @@ typedef struct {
 } D2_WIN_FIELD_ENT;
 /* SIZE 0x2f4 */
 
-typedef Tex_102d278 D2_WIN_FIELD_TEX;
+typedef D2_UI_FIELD_WORDS D2_WIN_FIELD_TEX;
 /* SIZE 0x160 */
 
 #if !defined(REBREW_GOLD)
@@ -2543,7 +2543,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char fla
 	D2_WIN* par;
 	int id;
 
-	par = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	par = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	if (par->active == 0) {
 		return -1;
 	}
@@ -2559,11 +2559,11 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char fla
 	((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_bottom = par->height + par->top;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_left = par->left;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_right = par->width + par->left;
-	((D2_INPUT_ICON_TEX*) ((Tex_102d278*) ((char*) d2_FieldData.d2_UiFields +
-										   0x138)))[((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_088]
+	((D2_INPUT_ICON_TEX*) ((D2_UI_FIELD_WORDS*) ((char*) d2_FieldData.d2_UiFields +
+												 0x138)))[((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_088]
 		.i[0] = (*(int*) &par->pad280[12]);
-	((D2_INPUT_ICON_TEX*) ((Tex_102d278*) ((char*) d2_FieldData.d2_UiFields +
-										   0x138)))[((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_088]
+	((D2_INPUT_ICON_TEX*) ((D2_UI_FIELD_WORDS*) ((char*) d2_FieldData.d2_UiFields +
+												 0x138)))[((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_088]
 		.i[0x24 / 4] = par->width - ((D2_CONTROL_TL*) d2_GuiElementTable)[id].x - (*(int*) &par->pad14[8]) + par->left;
 	par->children[par->count] = id;
 	par->count++;
@@ -4047,8 +4047,8 @@ int d2_CreateButtonOnWin(int offsetX, int offsetY, int resourceId, char* text, i
 	int buttonId;
 
 	buttonId = d2_CreateButton(
-		((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win].left + offsetX,
-		((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win].top + offsetY,
+		((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win].left + offsetX,
+		((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win].top + offsetY,
 		resourceId,
 		(int) text
 	);
@@ -4510,8 +4510,8 @@ int d2_AddWindowBitmapElement(int dx, int dy, int width, int height, int src, in
 	int r;
 
 	r = d2_CreateBitmapElement(
-		((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win].left + dx,
-		((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win].top + dy,
+		((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win].left + dx,
+		((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win].top + dy,
 		width,
 		height,
 		(char*) src
@@ -4814,7 +4814,7 @@ void d2_SelectRadioGroup(int g, int sel)
 /* ADDRESS: GOLDDE 0x0046c6a0 */
 int d2_GetRadioGroupSelection(int a)
 {
-	return *(int*) ((char*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + a * 140);
+	return *(int*) ((char*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)) + a * 140);
 }
 
 /* --- d2_UpdateRadioGroup.c --- */
@@ -5291,7 +5291,7 @@ int d2_CreateElement(D2_COORD x, D2_COORD y, int resourceId)
 #define ANIMATION_SLOT_SIZE 0x14
 #endif
 
-extern Anim_100e7a0 shp_Animation[0x30];
+extern SHP_ANIM_SLOT shp_Animation[0x30];
 
 /* ADDRESS: GOLD 0x0046cd90 */
 /* ADDRESS: GOLDTL 0x00469c40 */
@@ -6868,7 +6868,7 @@ found:
 	if (windowIndex >= 0) {
 		p = q + 0x4 + windowIndex * 4;
 		do {
-			t = (char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + *(int*) p * HIT_WINDOW_STRIDE;
+			t = (char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + *(int*) p * HIT_WINDOW_STRIDE;
 			cnt = HIT_WINDOW_COUNT(t);
 			j = 0;
 			if (cnt > 0) {
@@ -7112,7 +7112,7 @@ int d2_HitTestGui(int x, int y)
 			if ((x) >= s->x && (x) <= s->x + ((s)->w) && (y) >= s->y && (y) <= s->y + ((s)->h) && !hidden &&
 				(y) >= ((s)->top) && (y) <= ((s)->bottom) && !((s)->hidden4c) && !((s)->hidden48) &&
 				((&((D2_60_Slot*) d2_GuiElementTable)[((s)->id)])->type) == 0x40 &&
-				(*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[((s)->result)].pad3c[0x238])) {
+				(*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[((s)->result)].pad3c[0x238])) {
 				d2_HoverWheelWindow = ((s)->result);
 				break;
 			}
@@ -7712,7 +7712,7 @@ int d2_DrawBankSpriteColored(int, int, int, void*, int);
 
 typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, int);
 
-#define MARKUP_WINDOW(n) ((D2_67_D2_MARKUP_WINDOW*) &((Win_1015f40*) (&d2_FramePool.d2_Windows))[n])
+#define MARKUP_WINDOW(n) ((D2_67_D2_MARKUP_WINDOW*) &((D2_WINDOW_ENTRY_VIEW*) (&d2_FramePool.d2_Windows))[n])
 #define MARKUP_FLAGS(w) (*(int*) &(w)->pad14[0])
 #define MARKUP_SKIP(t) ((t)->skip_draw)
 #define MARKUP_LENGTH(text) ((int) strlen(text))
@@ -8440,7 +8440,7 @@ void d2_UpdateWindowScroll(int win)
 	int slot;
 	int i;
 
-	w = (&((D2_SCROLL_STEP_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win]);
+	w = (&((D2_SCROLL_STEP_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win]);
 	v = SCROLL_VX(w);
 	if (v < 0) {
 		SCROLL_X(w) -= SCROLL_STEP(w);
@@ -10201,7 +10201,7 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 	/* NOLINTBEGIN(bugprone-macro-parentheses): the uses need the bare precedence to match */
 	/* NOLINTEND(bugprone-macro-parentheses) */
 
-	b = ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[windowIndex]);
+	b = ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[windowIndex]);
 	if (!*(int*) (b + 0x290)) {
 		return;
 	}
@@ -10214,7 +10214,8 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 			id = *(int*) (*(int*) (b + 0x28) + i * 4);
 			if (*(int*) (d2_GuiElementTable + 0x20 + id * 0x2f4) == 0x40) {
 				rec = *(int*) (d2_GuiElementTable + id * 0x2f4 + 0x88);
-				if ((*(unsigned int*) ((((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[rec])) + 0x14)) & 0x4000) {
+				if ((*(unsigned int*) ((((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[rec])) + 0x14)) &
+					0x4000) {
 					d2_TextOut(0, rec);
 				}
 			}
@@ -10243,7 +10244,9 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 
 	if (*(int*) (b + 0x3b8) != -1 || *(int*) (b + 0x3bc) != -1) {
 		rec = *(int*) (b + 0x3bc);
-		sw = ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[*(int*) (d2_GuiElementTable + 0x1f0 + rec * 0x2f4)]);
+		sw = ((char*) &(
+			(D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows
+		)[*(int*) (d2_GuiElementTable + 0x1f0 + rec * 0x2f4)]);
 		if (rec != -1) {
 			if (*(int*) (sw + 0x254) < *(int*) (sw + 0x274) + *(int*) (sw + 0x10)) {
 				d2_SetElementEnabled(rec, 0);
@@ -10783,33 +10786,33 @@ void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id)
 
 	wo = win * sizeof(D2_WIN);
 	if (x == -1 && y == -1) {
-		x = ((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->width - 0x20;
-		y = ((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->height - 0x20;
+		x = ((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->width - 0x20;
+		y = ((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->height - 0x20;
 	}
 	sy = y;
-	*(int*) &((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x14] =
+	*(int*) &((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x14] =
 		d2_AddElementToWindow((short) x, sy, id, win);
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[*(int*) &((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x14]]
+	)[*(int*) &((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x14]]
 		   .value_1f0) = target;
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[*(int*) &((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x14]]
+	)[*(int*) &((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x14]]
 		   .flags_1d0) = 3;
 	x -= 0x20;
-	*(int*) &((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x10] =
+	*(int*) &((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x10] =
 		d2_AddElementToWindow((short) x, sy, id + 1, win);
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[*(int*) &((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x10]]
+	)[*(int*) &((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x10]]
 		   .value_1f0) = target;
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[*(int*) &((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x10]]
+	)[*(int*) &((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->pad3a8[0x10]]
 		   .flags_1d0) = 3;
-	*(int*) &((D2_WIN*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + wo))->pad3c[0x21c] = 0;
-	*(int*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[target].pad3c[0x238] = 0x30;
+	*(int*) &((D2_WIN*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + wo))->pad3c[0x21c] = 0;
+	*(int*) &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[target].pad3c[0x238] = 0x30;
 }
 
 /* --- d2_CreateWindow.c --- */
@@ -10907,7 +10910,7 @@ int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int heig
 		d2_OpenWindowCount = 1;
 	}
 	for (i = 0; i < 0x60; i++) {
-		if (((WinRec*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i].used == 0) {
+		if (((WinRec*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i].used == 0) {
 			desc_buf[0] = i;
 			goto found;
 		}
@@ -10917,7 +10920,7 @@ found:
 	if (i == -1) {
 		return -1;
 	}
-	rec = &((WinRec*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i];
+	rec = &((WinRec*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i];
 	rec->left = x;
 	rec->top = y;
 	rec->width = width;
@@ -10990,7 +10993,7 @@ found:
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].clip_left = rec->left;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].clip_bottom = rec->height + rec->top;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].mode = 2;
-	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].data = &((WinRec*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i];
+	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].data = &((WinRec*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i];
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].parent = 0;
 	rec->x278 = 2;
 	rec->x27c = ei;
@@ -11020,7 +11023,7 @@ found:
 		rec->textStorage = (int) m_alloc(0x17d0, "d2_t:w->txt");
 	}
 	d2_CurrentWindowId = ei;
-	d2_CurrentWindow = (char*) &((WinRec*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i];
+	d2_CurrentWindow = (char*) &((WinRec*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i];
 	return ei;
 }
 
@@ -11047,31 +11050,31 @@ void d2_ScrollWindow(int delta, int step, int k)
 	int v;
 	int* sp;
 
-	scroll = *&((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].scroll;
-	base = ((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].base;
+	scroll = *&((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].scroll;
+	base = ((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].base;
 	sum = base + scroll;
 	if (sum > 0 && step < 0) {
 		v = -sum;
 		if (step > v) {
 			v = step;
 		}
-		((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].scroll = v;
+		((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].scroll = v;
 	}
 	else if (
-		sum + ((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].height <
-			((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].limit &&
+		sum + ((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].height <
+			((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].limit &&
 		step > 0
 	) {
-		v = ((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].limit -
-			*(int*) ((char*) &((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].height) - base -
-			scroll;
+		v = ((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].limit -
+			*(int*) ((char*) &((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].height) -
+			base - scroll;
 		if (step < v) {
 			v = step;
 		}
-		sp = &((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].scroll;
+		sp = &((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].scroll;
 		*sp += v;
 	}
-	((D2_80_D2_SCROLL_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k].total += delta;
+	((D2_80_D2_SCROLL_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k].total += delta;
 }
 #endif
 
@@ -11300,7 +11303,7 @@ void d2_FitWindowHeightToContents(int win)
 	int n;
 	int y;
 
-	p = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	p = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	if (p->active == 0) {
 		return;
 	}
@@ -11449,40 +11452,40 @@ int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win)
 	D2_CHILD_WIN* w;
 	int id;
 
-	w = &((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	w = &((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	if (w->i[0x290 / 4] == 0) {
 		return -1;
 	}
 	id = d2_CreateWindow(w->i[0x4 / 4] - w->i[0x268 / 4] + x, w->i[0x8 / 4] - w->i[0x258 / 4] + y, cx, cy, flags);
 	((int*) w->i[0x28 / 4])[w->i[0x2c / 4]] =
-		((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x27c / 4];
+		((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x27c / 4];
 	(*(int*) &(
 		  (D2_CONTROL_TL*) d2_GuiElementTable
-	)[((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
+	)[((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
 		  .parent) = (int) w;
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
+	)[((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
 		   .clip_top) = w->i[0x8 / 4] + y;
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
+	)[((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
 		   .clip_bottom) = w->i[0x8 / 4] + y + cy;
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
+	)[((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
 		   .clip_left) = w->i[0x4 / 4] + x;
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
+	)[((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
 		   .clip_right) = w->i[0x4 / 4] + x + cx;
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
-	)[((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
+	)[((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
 		   .owner_form) = (*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->i[0x27c / 4]].owner_form);
 	w->i[0x2c / 4]++;
-	if (y + ((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x10 / 4] > w->i[0x254 / 4]) {
-		w->i[0x254 / 4] = y + ((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x10 / 4];
+	if (y + ((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x10 / 4] > w->i[0x254 / 4]) {
+		w->i[0x254 / 4] = y + ((D2_CHILD_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[id].i[0x10 / 4];
 	}
 	return id;
 }
@@ -11620,7 +11623,7 @@ int d2_DestroyWindow(int win)
 	if (win > 0x60) {
 		return 0;
 	}
-	w = &((D2_WINDOW_REC*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	w = &((D2_WINDOW_REC*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	if (w->i[0x290 / 4] == 0) {
 		return 0;
 	}
@@ -11868,7 +11871,7 @@ void d2_BringWindowToFront(int win)
 
 	first = -1;
 	last = -1;
-	w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	for (i = d2_ELEMENT_CAPACITY - 1; i >= 0; i--) {
 		if (((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[i] != 0 &&
 			((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[i]->id == w->slot) {
@@ -12104,7 +12107,7 @@ int d2_AddElementToWindow(int x, int y, int resourceId, int win)
 	D2_WIN* w;
 	int id;
 
-	w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	if (!w->active) {
 		return -1;
 	}
@@ -12395,7 +12398,7 @@ int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win)
 	D2_TEXT_WINDOW* w;
 	int id;
 
-	w = &((D2_TEXT_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	w = &((D2_TEXT_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	if (w->active == 0) {
 		return -1;
 	}
@@ -12526,7 +12529,7 @@ int d2_AddWindowText(int x, int y, char* text, int win)
 	D2_WIN* w;
 	int id;
 
-	w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
+	w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[win];
 	if (w->active == 0) {
 		return -1;
 	}
@@ -12915,7 +12918,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	}
 	d2_CreateRenderToSurface();
 	d2_InitQuadVertexBuffer();
-	memset(((Win_1015f40*) d2_FramePool.d2_Windows), 0, 0x16c80);
+	memset(((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows), 0, 0x16c80);
 	*(int*) d2_GuiElementTable = 0;
 	*(int*) d2_FileObjTable = 0;
 	*(int*) d2_ZOrderStack = 0;
@@ -12925,7 +12928,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		*(int*) ((int) &d2_TemplatePool.d2_Forms + i * 0x2bc) = i;
 	}
 	for (i = 0; i < 0x60; i++) {
-		*(int*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + i * 0x3cc) = i;
+		*(int*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + i * 0x3cc) = i;
 	}
 	for (i = 0; i < d2_ELEMENT_CAPACITY; i++) {
 		*(int*) ((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[i]) = i;
@@ -13374,13 +13377,13 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 			number = ((FORM_FILE_WINDOW_V0*) record)->parent;
 			if (((FORM_FILE_WINDOW_V0*) record)->parent) {
 				parent_id = ((int*) d2_TemplatePool.d2_Forms)[form_word + number];
-				parent = &((D2_102_FORM_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[parent_id];
+				parent = &((D2_102_FORM_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[parent_id];
 			}
 		}
 		if (version == 2) {
 			if (record->parent) {
 				parent_id = ((int*) d2_TemplatePool.d2_Forms)[form_word + record->parent];
-				parent = &((D2_102_FORM_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[parent_id];
+				parent = &((D2_102_FORM_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[parent_id];
 			}
 			if (record->parent) {
 				((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot].windows[i] = d2_CreateChildWindow(
@@ -13575,7 +13578,7 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 	d2_LoadFormDirectFlag = 0;
 	strcpy(((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot].name, name);
 	window = &(
-		(D2_102_FORM_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+		(D2_102_FORM_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
 	)[((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot].windows[0]];
 #if defined(REBREW_GOLD)
 	if (x && y) {
@@ -13655,7 +13658,7 @@ typedef struct {
 /* SIZE 0x5c */
 
 /* Gold window table 0xf8f120; the Gold record is 0x3c4 bytes, not the shared
- * Win_1015f40 size, so rows are addressed with the native stride. */
+ * D2_WINDOW_ENTRY_VIEW size, so rows are addressed with the native stride. */
 
 #if defined(REBREW_GOLD)
 int d2_LoadForm(short, short, char*);
@@ -13717,7 +13720,7 @@ int d2_CreateRenderableForm(int x, int y, char* formName)
 	if (id != 0) {
 		p = &((D2_FORM_PAGE*) d2_TemplatePool.d2_Forms)[id];
 		for (i = 0; i < p->count; i++) {
-			w = &((D2_FORM_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[p->wins[i]];
+			w = &((D2_FORM_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[p->wins[i]];
 			(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->i[0x27c / 4]].invisible) = 1;
 			for (j = 0; j < w->i[0x2c / 4]; j++) {
 				(*&((D2_CONTROL_TL*) d2_GuiElementTable)[((int*) w->i[0x28 / 4])[j]].invisible) = 1;
@@ -14615,7 +14618,7 @@ void d2_PositionWindow(int k, unsigned char center)
 	int x;
 	int y;
 
-	w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[k];
+	w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[k];
 	if (center & 1) {
 		x = d2_ViewMidGroup.d2_ScreenHalfWidth - w->width / 2;
 	}
@@ -14761,7 +14764,7 @@ void d2_CenterForm(int k, int flags)
 #if defined(REBREW_GOLD)
 
 #define FORM_WINDOWS(i) ((char*) &((GuiObj*) d2_TemplatePool.d2_Forms)[i])
-#define FORM_WINDOW_CONTROL(i) (((GOLD_GUI_WINDOW*) ((Win_1015f40*) (&d2_FramePool.d2_Windows)))[i].id)
+#define FORM_WINDOW_CONTROL(i) (((GOLD_GUI_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) (&d2_FramePool.d2_Windows)))[i].id)
 #define FORM_CONTROL_HAS_PARENT(i) (d2_GuiElementTable[i].parent != 0)
 #define FORM_POSITION_WINDOW d2_CenterWindowAxes
 #else
@@ -14848,7 +14851,7 @@ void d2_DestroyForm(int dialogIndex)
 	if (base->used == 0) {
 		return;
 	}
-	items = (int*) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4));
+	items = (int*) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4));
 	for (i = d2_TemplatePool.d2_Forms[dialogIndex].count - 1; i >= 0; i--) {
 		d2_CloseWindow(items[dialogIndex * 175 + i]);
 	}
@@ -14881,7 +14884,7 @@ char* d2_GetFormControl(int j, int k)
 {
 	D2_WIN* m;
 
-	m = (D2_WIN*) (((char*) ((Win_1015f40*) d2_FramePool.d2_Windows)) +
+	m = (D2_WIN*) (((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)) +
 				   ((int*) (((char*) d2_TemplatePool.d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 4))[k] *
 					   D2_WINDOW_SIZE);
 	if (j > m->count) {
@@ -14982,7 +14985,7 @@ int d2_GetFormControlValue(int j, int k)
 {
 	D2_WIN* m;
 
-	m = (D2_WIN*) (((char*) ((Win_1015f40*) d2_FramePool.d2_Windows)) +
+	m = (D2_WIN*) (((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)) +
 				   ((int*) (((char*) d2_TemplatePool.d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 4))[k] *
 					   D2_WINDOW_SIZE);
 	if (j > m->count) {
@@ -15060,7 +15063,7 @@ char* d2_GetFieldData(int slot_idx, int win_idx)
 	D2_CONTROL_TL* s;
 
 	w = &(
-		(D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows)
+		(D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
 	)[d2_TemplatePool.d2_Forms[d2_CurrentFormIndex].wins[win_idx]];
 	if (slot_idx > w->count) {
 		return 0;
@@ -15159,8 +15162,8 @@ int* d2_SetChildControlHidden(int a, int b, int c)
 	int flag;
 
 	n = d2_CurrentFormIndex;
-	value = ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[n].i[b];
-	win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[value];
+	value = ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[n].i[b];
+	win = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[value];
 	count = win->count;
 	if (a > count - 1) {
 		return (int*) win;
@@ -15204,10 +15207,10 @@ int d2_GetWindowListItem(int k, int i, int j)
 	D2_WIN* w;
 
 	if (k != -1) {
-		w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_TemplatePool.d2_Forms[k].wins[i]];
+		w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_TemplatePool.d2_Forms[k].wins[i]];
 	}
 	else {
-		w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[i];
+		w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[i];
 	}
 	if (j > w->count) {
 		return -1;
@@ -15378,7 +15381,7 @@ typedef struct {
 } D2_FORM_ENTRY_VIEW;
 /* SIZE 0x2f4 */
 
-typedef Page_1038144 D2_FORM_PAGE_VIEW;
+typedef D2_FORM_WINDOW_IDS D2_FORM_PAGE_VIEW;
 /* SIZE 0x2bc */
 
 /* ADDRESS: GOLDTL 0x00472510 */
@@ -15389,8 +15392,8 @@ void d2_SetFormElementValue(int idx, int slot, int value1, int value2, int value
 	char* sub;
 
 	w = &(
-		(D2_FORM_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows)
-	)[((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[d2_CurrentFormIndex].i[slot]];
+		(D2_FORM_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)
+	)[((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4))[d2_CurrentFormIndex].i[slot]];
 	if (idx > w->i[0x2c / 4]) {
 		return;
 	}
@@ -15576,7 +15579,8 @@ int d2_SetForm(int k, int i)
 		return 0;
 	}
 	d2_CurrentWindowId = d2_TemplatePool.d2_Forms[k].wins[i];
-	(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
+	(*(D2_WIN**) &d2_CurrentWindow) =
+		&((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	return 1;
 }
 #endif
@@ -15780,7 +15784,7 @@ void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 {
 	D2_WIN* w;
 
-	w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
+	w = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	if (w->active == 0) {
 		return;
 	}
@@ -16017,7 +16021,7 @@ void d2_ClearPaintbox(void)
 {
 	char* m;
 
-	m = ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows)) + d2_CurrentWindowId * 0x3cc;
+	m = ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)) + d2_CurrentWindowId * 0x3cc;
 	if (((D2_WIN_VIEW_TL*) m)->active == 0) {
 		err_Inform("d2_ClearPaintbox:Invalidate window!");
 		return;
@@ -16035,7 +16039,7 @@ void d2_ClearPaintboxRect(int x, int y, int width, int height)
 {
 	D2_135_Win* w;
 
-	w = &((D2_135_Win*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
+	w = &((D2_135_Win*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	if (!w->used) {
 		err_Inform("d2_ClearPaintbox:Invalidate window!");
 		return;
@@ -16053,7 +16057,7 @@ void d2_DrawShape(int x, int y, int id)
 	D2_PAINTBOX_WIN* w;
 	int src;
 
-	w = &((D2_PAINTBOX_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
+	w = &((D2_PAINTBOX_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	if (w->i[0x290 / 4] == 0) {
 		err_Inform("d2_DrawShape:Invalidate window!");
 		return;
@@ -16089,7 +16093,8 @@ void d2_DrawResourceOnWindow(int x, int y, int resourceId)
 	D2_WINDOW_SURFACE_SLOT* t;
 	int resource;
 
-	t = (D2_WINDOW_SURFACE_SLOT*) ((char*) ((Win_1015f40*) d2_FramePool.d2_Windows) + 0x3cc * d2_CurrentWindowId);
+	t = (D2_WINDOW_SURFACE_SLOT*) ((char*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) +
+								   0x3cc * d2_CurrentWindowId);
 	resource = (int) d2_GetResourceData(resourceId);
 	d2_DrawSpriteFromSet(x, y, t->f38, (void*) resource, d2_ResourceOffset);
 }
@@ -16127,7 +16132,7 @@ typedef struct D2_138_Slot {
 } D2_138_Slot;
 /* SIZE 0x2f4 */
 
-typedef Anim_100e7a0 Anim;
+typedef SHP_ANIM_SLOT Anim;
 /* SIZE 0x14 */
 
 /* ADDRESS: GOLDTL 0x00473030 */

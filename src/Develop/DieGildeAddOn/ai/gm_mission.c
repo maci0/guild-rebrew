@@ -64,7 +64,7 @@ typedef enum GM_MISSION_ID {
 /* SIZE 0xe */
 typedef struct {
 	char pad0[0x8];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	char pad16[0x2];
 	int f18;
 	int f1c;
@@ -576,17 +576,21 @@ int mis_ChooseMission(int missionKey)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1 &&
-			((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst].sel !=
-				-1 &&
+			((struct MIS_RADIO_LIST_VIEW*) ((D2_RADIO_GROUP_TAIL*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
+					.sel != -1 &&
 			d2_CurrentElementId ==
-				((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
-					.items[((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups +
-																			  0x8)))[lst]
+				((struct MIS_RADIO_LIST_VIEW*) ((D2_RADIO_GROUP_TAIL*) ((char*) &d2_FramePool.d2_RadioGroups +
+																		0x8)))[lst]
+					.items[((struct MIS_RADIO_LIST_VIEW*) ((D2_RADIO_GROUP_TAIL*) ((char*) &d2_FramePool
+																					   .d2_RadioGroups +
+																				   0x8)))[lst]
 							   .sel]) {
 			e = MISSION_OBJECT(
-				((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups + 0x8)))[lst]
-					.items[((struct MIS_RADIO_LIST_VIEW*) ((List8c_102cbc8*) ((char*) &d2_FramePool.d2_RadioGroups +
-																			  0x8)))[lst]
+				((struct MIS_RADIO_LIST_VIEW*) ((D2_RADIO_GROUP_TAIL*) ((char*) &d2_FramePool.d2_RadioGroups +
+																		0x8)))[lst]
+					.items[((struct MIS_RADIO_LIST_VIEW*) ((D2_RADIO_GROUP_TAIL*) ((char*) &d2_FramePool
+																					   .d2_RadioGroups +
+																				   0x8)))[lst]
 							   .sel]
 			);
 			if (mis_PreviewMission(*e, hud_State.main_LoopFlags) != 0) {

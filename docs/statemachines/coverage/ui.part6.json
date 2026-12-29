@@ -172,7 +172,7 @@
     "functions": ["d2_SyncWareProduktionSlotGrid"],
     "verdict": "part-of",
     "machine": "ui-d2-produktion-stock-slot",
-    "reason": "Releases stock slots whose item left the storage (d2_SyncWareProduktionSlotGrid:86-95). The rest of the file was not ruled on."
+    "reason": "Releases stock slots whose item left the storage (d2_SyncWareProduktionSlotGrid:88-97). The rest of the file was not ruled on."
   },
   {
     "functions": ["d2_TickFadeOverlays"],

@@ -168,7 +168,7 @@ char* gm_FindBuildingPrimarySlot(unsigned char*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 int rndu_HandleLagerMinus(unsigned short*, int*, float);
-void gm_time_Real2Pseudo(pos14_7f4c00*, void*);
+void gm_time_Real2Pseudo(GM_CLOCK_TIMESTAMP*, void*);
 int gm_ApplyRandomEntityDefect(int*);
 int gm_ConsumeRandomEntitySlotBit(char*);
 int gm_ClearRandomSicknessBit(char*);
@@ -1765,7 +1765,7 @@ int rndm_ExFernBrichtZusammen(int* msg)
 
 		cargo = gm_fn_Objekt();
 	}
-	*(pos14_7f4c00*) (task + 0x52) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) (task + 0x52) = gm_ClockTimestampNow;
 	cm_SendRemoveLinkedObject(-1, -1, *(int*) (item + 2));
 	cm_SendSetHE(-1, task);
 	gm_FindById((void**) (&b), 0, 0, *(int*) (task + 0xb0));
@@ -2085,7 +2085,7 @@ int rndm_ExFernVerfahren(int* msg)
 	BUILDING_RECORD* x1;
 	char* x2;
 	char* y;
-	pos14_7f4c00 d;
+	GM_CLOCK_TIMESTAMP d;
 	char* ys[8];
 	char* ss[8];
 	char buf[0x200];
@@ -2448,7 +2448,7 @@ int rndm_ExGeselleKommt(int* request)
 		*(int*) (message + 0x5c) = v;
 		((HE_MESSAGE_HEADER*) message)->owner_entity_id.s32 =
 			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + gm_LocalPlayerSlot * 540 + 4);
-		*(pos14_7f4c00*) (message + 0x28) = (*&gm_ClockTimestampNow);
+		*(GM_CLOCK_TIMESTAMP*) (message + 0x28) = (*&gm_ClockTimestampNow);
 		*(short*) (message + 0x64) = *(unsigned short*) (request + 1) + 0x12e7;
 		*(int*) (message + 0x58) = ((ENTITY_SLOT*) e)->entity_id.s32;
 		*(int*) (message + 0x60) = ((OBJECT_INSTANCE*) p)->entity_id.s32;
@@ -3088,7 +3088,7 @@ int rndm_GesundheitPlus1(void* record)
 /* ADDRESS: GOLDDE 0x004bb250 */
 int rndm_GesundheitPlus2(int* msg)
 {
-	pos14_7f4c00 st;
+	GM_CLOCK_TIMESTAMP st;
 	struct PACKED_DATE_MSG d;
 	char buf[0x100];
 	ENTITY_SLOT* entity;
@@ -3305,7 +3305,7 @@ int rndv_AllocRandomEvents(int maxExtra, int entityId)
 	packet[4] = 0x42;
 	((HE_MESSAGE_HEADER*) packet)->owner_entity_id.s32 = entityId;
 	((HE_MESSAGE_HEADER*) packet)->target_entity_id.s32 = -1;
-	*(pos14_7f4c00*) (packet + 0x28) = (*&gm_ClockTimestampNow);
+	*(GM_CLOCK_TIMESTAMP*) (packet + 0x28) = (*&gm_ClockTimestampNow);
 	packet[0x36] = 1;
 	for (i = 0; i < count; i++) {
 		*(short*) (packet + 0x5c) = gm_NextRandMod(0x45);

@@ -168,7 +168,7 @@ typedef struct {
 	char pad1[4];
 	char name[0x22];
 	unsigned short owner;
-} Bld47de;
+} AI_MEISTER_BLD_VIEW;
 
 /* SIZE 0x24d */
 typedef struct {
@@ -180,19 +180,19 @@ typedef struct {
 /* SIZE 0x21c */
 typedef struct {
 	char pad0[0x21c];
-} Ent47de;
+} AI_MEISTER_ENT_VIEW;
 
 /* SIZE 0x1bc */
-typedef struct Master47de {
+typedef struct AI_MEISTER_CTX {
 	unsigned short id;
 	char pad2[0x2e];
 	char name[0x13c];
-	Bld47de* bld;
+	AI_MEISTER_BLD_VIEW* bld;
 	char pad170[0x44];
 	unsigned char flags;
 	char pad1b5[3];
 	int budget;
-} Master47de;
+} AI_MEISTER_CTX;
 
 /* Module forward declarations */
 struct AI_WORKER_FLAG_ENTITY;
@@ -202,14 +202,14 @@ struct WORKER_RECOVERY_UNIT;
 void ai_CalcMeister(char* ent);
 void ai_PlanResourceRestock(int building, char* pkt);
 void ai_ClearUnusedPlannedStorage(OBJECT_INSTANCE* x);
-void ai_CalcMeisterHandwerk(Master47de* master);
-void ai_CalcMeisterKraut(Master47de* master);
+void ai_CalcMeisterHandwerk(AI_MEISTER_CTX* master);
+void ai_CalcMeisterKraut(AI_MEISTER_CTX* master);
 void ai_CalcMeisterMine(ENTITY_SLOT* meister);
-void ai_CalcMeisterWache(Master47de* master);
+void ai_CalcMeisterWache(AI_MEISTER_CTX* master);
 int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits);
 void ai_CalcMeisterDiebe(ENTITY_SLOT* meister);
-void ai_CalcMeisterRaeuber(Master47de* master);
-void ai_CalcMeisterBank(Master47de* master);
+void ai_CalcMeisterRaeuber(AI_MEISTER_CTX* master);
+void ai_CalcMeisterBank(AI_MEISTER_CTX* master);
 void ai_CalcMeisterFern(char* meister);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_StartGrabpflege(char* obj);
@@ -217,8 +217,8 @@ void ai_StartGrabpflege(char* obj);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_ClearWorkerAiFlag(struct AI_WORKER_FLAG_ENTITY* entity);
 #endif
-void ai_PlanMasterProduction(Master47de* master);
-void ai_RunWorkshopMaster(Master47de* master);
+void ai_PlanMasterProduction(AI_MEISTER_CTX* master);
+void ai_RunWorkshopMaster(AI_MEISTER_CTX* master);
 void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, char* craft);
 void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b);
 void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell);
@@ -262,7 +262,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg);
 /* ADDRESS: GOLDDE 0x0047e990 */
 void ai_CalcMeister(char* ent)
 {
-	Master47de* m = (Master47de*) ent;
+	AI_MEISTER_CTX* m = (AI_MEISTER_CTX*) ent;
 	char buf[0x100];
 	unsigned char k;
 
@@ -277,29 +277,30 @@ void ai_CalcMeister(char* ent)
 	if (!(m->flags & 1)) {
 		return;
 	}
-	if (m == (Master47de*) ai_GearData.ai_CurrentMeisterBuilding) {
+	if (m == (AI_MEISTER_CTX*) ai_GearData.ai_CurrentMeisterBuilding) {
 		sprintf(
 			buf,
 			"Evaluation von Meister %s in %s beginnt...",
-			((Master47de*) ai_GearData.ai_CurrentMeisterBuilding)->name,
-			((Master47de*) ai_GearData.ai_CurrentMeisterBuilding)->bld->name
+			((AI_MEISTER_CTX*) ai_GearData.ai_CurrentMeisterBuilding)->name,
+			((AI_MEISTER_CTX*) ai_GearData.ai_CurrentMeisterBuilding)->bld->name
 		);
-		sprintf(buf, "Aktuelles Budget: %li", ((Master47de*) ai_GearData.ai_CurrentMeisterBuilding)->budget);
+		sprintf(buf, "Aktuelles Budget: %li", ((AI_MEISTER_CTX*) ai_GearData.ai_CurrentMeisterBuilding)->budget);
 		sprintf(
 			buf,
 			"Tats\xe4"
 			"chlich verf\xfcgbares Budget: %li",
-			gm_AccumulateTyped2(&((Ent47de*) spiel_ActorSlots.gm_EntitySlotTable)[m->bld->owner])
+			gm_AccumulateTyped2(&((AI_MEISTER_ENT_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[m->bld->owner])
 		);
 	}
 	if (m->bld->owner == m->id) {
 		m->budget = gm_AccumulateTyped2(m);
 	}
-	if (m->bld == ((Bld47de*) d2_VisitedBuilding) || m->bld == ((Bld47de*) d2_InteriorBuilding)) {
+	if (m->bld == ((AI_MEISTER_BLD_VIEW*) d2_VisitedBuilding) ||
+		m->bld == ((AI_MEISTER_BLD_VIEW*) d2_InteriorBuilding)) {
 		ai_Storage.ai_MeisterDebugState.owner = (char*) m->bld;
-		(*(Master47de**) ((char*) &ai_Storage.ai_MeisterDebugState + 0x8)) = m;
-		(*(Ent47de**) ((char*) &ai_Storage.ai_MeisterDebugState + 0xc)) =
-			&((Ent47de*) spiel_ActorSlots.gm_EntitySlotTable)[m->bld->owner];
+		(*(AI_MEISTER_CTX**) ((char*) &ai_Storage.ai_MeisterDebugState + 0x8)) = m;
+		(*(AI_MEISTER_ENT_VIEW**) ((char*) &ai_Storage.ai_MeisterDebugState + 0xc)) =
+			&((AI_MEISTER_ENT_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[m->bld->owner];
 		(*(int*) ((char*) &ai_Storage.ai_MeisterDebugState + 0x10)) = m->budget;
 	}
 	if (gm_GetBuildingTypeCategory(m->bld->office) == 1 || gm_GetBuildingTypeCategory(m->bld->office) == 4) {
@@ -459,7 +460,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x0047e270 */
 /* ADDRESS: GOLDDETL 0x0046d220 */
 /* ADDRESS: GOLDDE 0x0047edb0 */
-void ai_CalcMeisterHandwerk(Master47de* master)
+void ai_CalcMeisterHandwerk(AI_MEISTER_CTX* master)
 {
 	Bld* bld;
 	char name[0x100];
@@ -824,7 +825,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x0047ebc0 */
 /* ADDRESS: GOLDDETL 0x0046db70 */
 /* ADDRESS: GOLDDE 0x0047f700 */
-void ai_CalcMeisterKraut(Master47de* master)
+void ai_CalcMeisterKraut(AI_MEISTER_CTX* master)
 {
 	AI_KRAUT_BUILDING_VIEW* bld;
 	int prod;
@@ -1810,7 +1811,7 @@ typedef struct {
 	int f_10;
 	int f_14;
 	char f_18[0x28 - 0x18];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	char f_36;
 	char f_37;
 	int targets[8];
@@ -1832,7 +1833,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00480330 */
 /* ADDRESS: GOLDDETL 0x0046f2e0 */
 /* ADDRESS: GOLDDE 0x00480e70 */
-void ai_CalcMeisterWache(Master47de* master)
+void ai_CalcMeisterWache(AI_MEISTER_CTX* master)
 {
 	char buf[0x400];
 	int seen;
@@ -3113,7 +3114,7 @@ int gm_CalcEntityInventoryStats(void*, void*);
 /* ADDRESS: GOLDTL 0x004823c0 */
 /* ADDRESS: GOLDDETL 0x00471370 */
 /* ADDRESS: GOLDDE 0x00482f00 */
-void ai_CalcMeisterRaeuber(Master47de* master)
+void ai_CalcMeisterRaeuber(AI_MEISTER_CTX* master)
 {
 	ENTITY_SLOT* meister;
 	char buf[0x400];
@@ -3460,7 +3461,7 @@ typedef struct Stat {
 /* ADDRESS: GOLDDETL 0x00471b10 */
 /* ADDRESS: GOLD 0x00483690 */
 /* ADDRESS: GOLDDE 0x004836a0 */
-void ai_CalcMeisterBank(Master47de* master)
+void ai_CalcMeisterBank(AI_MEISTER_CTX* master)
 {
 	ENTITY_SLOT* e;
 	Stat st;
@@ -3929,7 +3930,7 @@ void ai_ClearWorkerAiFlag(AI_WORKER_FLAG_ENTITY* entity)
 /* ADDRESS: GOLDTL 0x00483480 */
 /* ADDRESS: GOLDDETL 0x00472430 */
 /* ADDRESS: GOLDDE 0x00483fc0 */
-void ai_PlanMasterProduction(Master47de* master)
+void ai_PlanMasterProduction(AI_MEISTER_CTX* master)
 {
 	ENTITY_SLOT* e;
 	OBJECT_INSTANCE* rec0;
@@ -4372,7 +4373,7 @@ __inline static int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* stk, int n, 
 /* ADDRESS: GOLDTL 0x00483f20 */
 /* ADDRESS: GOLDDETL 0x00472ed0 */
 /* ADDRESS: GOLDDE 0x00484a60 */
-void ai_RunWorkshopMaster(Master47de* master)
+void ai_RunWorkshopMaster(AI_MEISTER_CTX* master)
 {
 	AI_MASTER_ENTITY* e;
 	OBJECT_INSTANCE* rec;
@@ -6581,7 +6582,7 @@ void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 				 *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c);
 	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (entity->home_building.p + 1);
 	msg[0x36] = 1;
-	*(pos14_7f4c00*) (msg + 0x28) = gm_ClockTimestampNow;
+	*(GM_CLOCK_TIMESTAMP*) (msg + 0x28) = gm_ClockTimestampNow;
 	*(int*) (msg + 0x58) = *(int*) (slot + 2);
 	*(int*) (msg + 0x5c) = 1;
 	*(int*) (msg + 0x64) = 1;
@@ -6751,7 +6752,7 @@ typedef struct {
 	int target_count; /* +0x10 */
 	int f_14;
 	char pad_18[0x10];
-	pos14_7f4c00 when; /* +0x28 */
+	GM_CLOCK_TIMESTAMP when; /* +0x28 */
 	char f_36;
 	char pad_37;
 	int targets[8]; /* +0x38 */
@@ -7222,7 +7223,7 @@ typedef struct WORKER_RECOVERY_MSG {
 	int seed;
 	int id;
 	char pad10[0x28 - 0x10];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	unsigned char flag;
 	char pad37[0x58 - 0x37];
 	unsigned char mode;
@@ -7374,7 +7375,7 @@ void ai_SendAction0x8f(char* e)
 		*(int*) (*(unsigned short*) (q + 0x27) * 0x21c + ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4));
 	((HE_MESSAGE_HEADER*) s)->target_entity_id.s32 = *(int*) (q + 1);
 	{
-		*(pos14_7f4c00*) (s + 0x28) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (s + 0x28) = gm_ClockTimestampNow;
 		s[0x36] = 1;
 	}
 	*(int*) (s + 0x60) = r->entity_id.s32;
@@ -7863,7 +7864,7 @@ void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 			((HE_MESSAGE_HEADER*) s)->target_entity_id.s32 = o->entity_id.s32;
 
 			s[0x36] = 1;
-			*(pos14_7f4c00*) (s + 0x28) = gm_ClockTimestampNow;
+			*(GM_CLOCK_TIMESTAMP*) (s + 0x28) = gm_ClockTimestampNow;
 			gm_AddTime((AI_REPAIR_SIM_CLOCK*) (s + 0x28), 0, 0, 10);
 			*(int*) (s + 0x58) = q->entity_id.s32;
 			*(int*) (s + 0x64) = 5;

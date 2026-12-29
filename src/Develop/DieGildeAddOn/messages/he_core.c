@@ -135,7 +135,7 @@ typedef struct {
 	int owner;
 	int f0c;
 	char pad10[0x18];
-	pos14_7f4c00 when;
+	GM_CLOCK_TIMESTAMP when;
 	char code;
 	char pad37[0x21];
 	int f58;
@@ -539,7 +539,7 @@ void he_RunAbbau(char* self)
 				((HE_ACTION_RECORD*) self)->f_b0 += *(int*) &((OBJECT_PROTOTYPE*) entry)->value_022;
 				((HE_ACTION_RECORD*) self)->f_b4.f32 = ((HE_ACTION_RECORD*) self)->f_b0;
 			}
-			*(pos14_7f4c00*) (self + 0x60) = *(pos14_7f4c00*) (self + 0x52);
+			*(GM_CLOCK_TIMESTAMP*) (self + 0x60) = *(GM_CLOCK_TIMESTAMP*) (self + 0x52);
 			gm_AddTime(self + 0x52, 0, 0, 5);
 		} while (gm_VergleicheDatum(self + 0x52, ((char*) &gm_ClockTimestampNow)) < 0);
 		return;
@@ -642,7 +642,7 @@ void he_RunProduktion(char* action)
 	char* rezept;
 	struct unit* nachricht;
 	int anzahl;
-	pos14_7f4c00* naechste_zeit;
+	GM_CLOCK_TIMESTAMP* naechste_zeit;
 	char bild[260];
 	char text[1024];
 	char debug[512];
@@ -801,7 +801,7 @@ void he_RunProduktion(char* action)
 					((HE_ACTION_RECORD*) action)->f_c8.s32 = 1;
 				warten:
 					((HE_ACTION_RECORD*) action)->f_c4.s32 = -1;
-					gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 5, 0);
+					gm_AddTime((GM_CLOCK_TIMESTAMP*) (action + 0x52), 0, 5, 0);
 					return;
 				}
 			}
@@ -884,8 +884,9 @@ void he_RunProduktion(char* action)
 					(gm_CalcAvgEntityFavor(gebaeude->slot_index.u16, 8, (int*) (action + 0x8c)) - 0.5) * 0.25;
 				action[0xd0] = 0;
 			}
-			differenz = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int))
-							 gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (action + 0x60), &gm_ClockTimestampNow, 0);
+			differenz = ((
+				int (*)(GM_CLOCK_TIMESTAMP*, GM_CLOCK_TIMESTAMP*, int)
+			) gm_CalcElapsedWorkMinutes)((GM_CLOCK_TIMESTAMP*) (action + 0x60), &gm_ClockTimestampNow, 0);
 			if (differenz > 0) {
 				action[0xd0] += differenz;
 			}
@@ -964,16 +965,16 @@ void he_RunProduktion(char* action)
 						d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) action)->event_gfx_slot.ip);
 						((HE_ACTION_RECORD*) action)->event_gfx_slot.ip = 0;
 					}
-					*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) (action + 0x52);
+					*(GM_CLOCK_TIMESTAMP*) (action + 0x60) = *(GM_CLOCK_TIMESTAMP*) (action + 0x52);
 				}
-				naechste_zeit = (pos14_7f4c00*) (action + 0x52);
+				naechste_zeit = (GM_CLOCK_TIMESTAMP*) (action + 0x52);
 				if (gm_VergleicheDatum(naechste_zeit, &gm_ClockTimestampNow) >= 0) {
 					return;
 				}
 				do {
 					rezept = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((HE_ACTION_RECORD*) action)->f_ac.u16]);
-					dauer = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int))
-								 gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (action + 0x60), naechste_zeit, 0);
+					dauer = ((int (*)(GM_CLOCK_TIMESTAMP*, GM_CLOCK_TIMESTAMP*, int))
+								 gm_CalcElapsedWorkMinutes)((GM_CLOCK_TIMESTAMP*) (action + 0x60), naechste_zeit, 0);
 					produziert = 0;
 					((HE_ACTION_RECORD*) action)->f_b4.f32 -= dauer *
 															  (((HE_ACTION_RECORD*) action)->request_param0 * 1.3f +
@@ -1006,7 +1007,7 @@ void he_RunProduktion(char* action)
 						);
 					}
 				lager_done:
-					*(pos14_7f4c00*) (action + 0x60) = *naechste_zeit;
+					*(GM_CLOCK_TIMESTAMP*) (action + 0x60) = *naechste_zeit;
 					gm_AddTime(naechste_zeit, 0, 1, 0);
 				} while (gm_VergleicheDatum(naechste_zeit, &gm_ClockTimestampNow) < 0);
 				return;
@@ -1065,8 +1066,8 @@ void he_RunProduktion(char* action)
 			}
 			((HE_ACTION_RECORD*) action)->f_c8.s32 = 1;
 			((HE_ACTION_RECORD*) action)->f_c4.s32 = -1;
-			gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 5, 0);
-			*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) (action + 0x52);
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (action + 0x52), 0, 5, 0);
+			*(GM_CLOCK_TIMESTAMP*) (action + 0x60) = *(GM_CLOCK_TIMESTAMP*) (action + 0x52);
 			return;
 		case 0:
 			((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
@@ -1136,9 +1137,9 @@ void he_RunFreieArbeit(char* action)
 /* ADDRESS: GOLDDE 0x0056a100 */
 void he_AllocVorkommenSuchen(char* o)
 {
-	*(pos14_7f4c00*) (o + 0x52) = *(pos14_7f4c00*) (o + 0x44);
-	*(pos14_7f4c00*) (o + 0x60) = *(pos14_7f4c00*) (o + 0x44);
-	gm_AddTime((pos14_7f4c00*) (o + 0x52), 4, gm_RandomMod(0x3c), 0);
+	*(GM_CLOCK_TIMESTAMP*) (o + 0x52) = *(GM_CLOCK_TIMESTAMP*) (o + 0x44);
+	*(GM_CLOCK_TIMESTAMP*) (o + 0x60) = *(GM_CLOCK_TIMESTAMP*) (o + 0x44);
+	gm_AddTime((GM_CLOCK_TIMESTAMP*) (o + 0x52), 4, gm_RandomMod(0x3c), 0);
 }
 
 /* ADDRESS: GOLDDETL 0x00558780 */
@@ -1159,7 +1160,7 @@ void he_RunVorkommenSuchen(char* e)
 		if (((HE_ACTION_RECORD*) e)->request_param0 == 0 && ((HE_ACTION_RECORD*) e)->request_param1 == 0) {
 			break;
 		}
-		if (gm_VergleicheDatum((pos14_7f4c00*) (e + 0x52), &gm_ClockTimestampNow) >= 0) {
+		if (gm_VergleicheDatum((GM_CLOCK_TIMESTAMP*) (e + 0x52), &gm_ClockTimestampNow) >= 0) {
 			return;
 		}
 		gm_FindById((void**) (&r), 0, 0, ((HE_ACTION_RECORD*) e)->f_b0);
@@ -1767,9 +1768,9 @@ add5:
 /* ADDRESS: GOLDDE 0x0056b380 */
 void he_AllocObjektBauen(char* action)
 {
-	*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) (action + 0x44);
-	*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) (action + 0x44);
-	gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 1, 0);
+	*(GM_CLOCK_TIMESTAMP*) (action + 0x52) = *(GM_CLOCK_TIMESTAMP*) (action + 0x44);
+	*(GM_CLOCK_TIMESTAMP*) (action + 0x60) = *(GM_CLOCK_TIMESTAMP*) (action + 0x44);
+	gm_AddTime((GM_CLOCK_TIMESTAMP*) (action + 0x52), 0, 1, 0);
 	*(int*) (action + 0xbc) = 0;
 	*(int*) (action + 0xc0) = 0;
 	*(int*) (action + 0xc4) = 0;
@@ -1783,7 +1784,7 @@ void he_RunObjektBauen(char* u)
 
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
-		if (gm_VergleicheDatum((pos14_7f4c00*) (u + 0x52), &gm_ClockTimestampNow) > 0) {
+		if (gm_VergleicheDatum((GM_CLOCK_TIMESTAMP*) (u + 0x52), &gm_ClockTimestampNow) > 0) {
 			break;
 		}
 		((HE_ACTION_RECORD*) u)->f_c8.s32 = cm_SendSellObjekt(
@@ -1807,22 +1808,22 @@ void he_RunObjektBauen(char* u)
 		((HE_ACTION_RECORD*) u)->f_b8 = *(int*) (x + 2);
 		((HE_ACTION_RECORD*) u)->f_c0 = 0x20;
 		((HE_ACTION_RECORD*) u)->f_c4.s32 = 0;
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 1, 0);
 		(((HE_ACTION_RECORD*) u)->action_state)++;
 		break;
 	case 2:
-		if (gm_VergleicheDatum((pos14_7f4c00*) (u + 0x52), &gm_ClockTimestampNow) >= 0) {
+		if (gm_VergleicheDatum((GM_CLOCK_TIMESTAMP*) (u + 0x52), &gm_ClockTimestampNow) >= 0) {
 			break;
 		}
 		do {
 			gm_FindById(0, (void**) (&x), 0, ((HE_ACTION_RECORD*) u)->f_b8);
-			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 1, 0);
 			if (((HE_ACTION_RECORD*) u)->f_c4.s32 > ((HE_ACTION_RECORD*) u)->f_c0) {
 				init_RegisterObject((char*) *(int*) (x + 0x18), (unsigned char*) x, 1);
 				he_FreeHandlungsEinheit(u);
 				break;
 			}
-		} while (gm_VergleicheDatum((pos14_7f4c00*) (u + 0x52), &gm_ClockTimestampNow) < 0);
+		} while (gm_VergleicheDatum((GM_CLOCK_TIMESTAMP*) (u + 0x52), &gm_ClockTimestampNow) < 0);
 		break;
 	case -2:
 	case -1:
@@ -2437,7 +2438,7 @@ void gm_HandleHausbau(char* action_record)
 				((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = ((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] + 1;
 			}
 		}
-		*(pos14_7f4c00*) (buildAction + 0x52) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (buildAction + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
 		((HE_ACTION_RECORD*) buildAction)->action_state = ((HE_ACTION_RECORD*) buildAction)->action_state + 1;
 		d3_SelectUniverse(savedContext, 1);
@@ -2474,8 +2475,8 @@ void gm_HandleHausbau(char* action_record)
 			}
 			d3_KillObject((D3_OBJECT*) lot_scene_objects[stage_count_or_loop_cursor]);
 		}
-		*(pos14_7f4c00*) (buildAction + 0x60) = gm_ClockTimestampNow;
-		*(pos14_7f4c00*) (buildAction + 0x52) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (buildAction + 0x60) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (buildAction + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
 		((HE_ACTION_RECORD*) buildAction)->action_state = ((HE_ACTION_RECORD*) buildAction)->action_state + 1;
 		((HE_ACTION_RECORD*) buildAction)->f_b4.s32 = 0;
@@ -2490,7 +2491,7 @@ void gm_HandleHausbau(char* action_record)
 			gm_AddTime((void*) (buildAction + 0x52), 0, 0x1e, 0);
 			return;
 		}
-		*(pos14_7f4c00*) (buildAction + 0x60) = *(pos14_7f4c00*) (buildAction + 0x52);
+		*(GM_CLOCK_TIMESTAMP*) (buildAction + 0x60) = *(GM_CLOCK_TIMESTAMP*) (buildAction + 0x52);
 		if (!construction_building) {
 			gm_FindById((void**) &construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		}
@@ -2663,7 +2664,7 @@ void gm_HandleHausbau(char* action_record)
 			if (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2) {
 				cm_RequestChangeBits(((BUILDING_RECORD*) construction_building)->entity_id.s32, 0x5a, 2, 0, 1);
 				if (*construction_building >= 4 && *construction_building <= 7) {
-					pos14_7f4c00 completion_time;
+					GM_CLOCK_TIMESTAMP completion_time;
 
 					completion_time = gm_ClockTimestampNow;
 					cm_BeginPacketFieldDelta(
@@ -2830,11 +2831,11 @@ void he_RunGebaeudeBauen(char* action)
 /* ADDRESS: GOLDDE 0x0056cdd0 */
 void he_StartMissionCheck(char* o)
 {
-	*(pos14_7f4c00*) (o + 0x52) = *(pos14_7f4c00*) (o + 0x44);
+	*(GM_CLOCK_TIMESTAMP*) (o + 0x52) = *(GM_CLOCK_TIMESTAMP*) (o + 0x44);
 	*(int*) (o + 0x70) = 0;
-	*(pos14_7f4c00*) (o + 0x60) = *(pos14_7f4c00*) (o + 0x44);
+	*(GM_CLOCK_TIMESTAMP*) (o + 0x60) = *(GM_CLOCK_TIMESTAMP*) (o + 0x44);
 	*(int*) (o + 0xac) = -1;
-	gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 0xa, 0);
+	gm_AddTime((GM_CLOCK_TIMESTAMP*) (o + 0x52), 0, 0xa, 0);
 }
 
 /* ADDRESS: GOLDDETL 0x0055b440 */
@@ -2858,7 +2859,7 @@ void he_RunMissionCheck(char* u)
 		}
 	}
 	if (i >= 128) {
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0x1e, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 0x1e, 0);
 		return;
 	}
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
@@ -2867,14 +2868,14 @@ void he_RunMissionCheck(char* u)
 			(unsigned short) gm_ClockTimestampNow.b < 0x16 &&
 			mis_CheckSuccess((struct Cmd*) &((rec24*) gm_mission_Storage.gm_MissionJobs)[i]) != 0) {
 			((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f20 = 1;
-			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 1, 0);
 			((HE_ACTION_RECORD*) u)->action_state = 1;
 			return;
 		}
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 10, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 10, 0);
 		return;
 	case 1:
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 1, 0);
 		if (((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f20 == 1 &&
 			(unsigned short) gm_ClockTimestampNow.b < 0x16 && gm_ActiveMissionEntityId == -1) {
 			q.who = ((rec24*) gm_mission_Storage.gm_MissionJobs)[i].f4;
@@ -2882,22 +2883,22 @@ void he_RunMissionCheck(char* u)
 			((HE_ACTION_RECORD*) u)->action_state = 2;
 			return;
 		}
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 1, 0, 0);
 		((HE_ACTION_RECORD*) u)->action_state = 1;
 		return;
 	case 2:
 		r = cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_ac.s32);
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 1, 0);
 		if (r == 0) {
 			return;
 		}
 		if (r == 1) {
 			((HE_ACTION_RECORD*) u)->action_state = 0;
-			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
+			gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0x18, 0, 0);
 			return;
 		}
 		((HE_ACTION_RECORD*) u)->action_state = 1;
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0x1e, 0);
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (u + 0x52), 0, 0x1e, 0);
 		return;
 	case -2:
 	case -1:

@@ -106,7 +106,7 @@ typedef void (*D3_MODEL_RELEASE_FN)(char*);
 typedef VECTOR3 Vec3;
 
 /* SIZE 0xc */
-typedef Pal_1041d20 Pal;
+typedef D3_FOG_PALETTE_ENTRY Pal;
 
 /* SIZE 0x60 */
 typedef struct {
@@ -1170,9 +1170,9 @@ void d3_KickScene(void)
 	d3l_AmbColor.y = 200.0f;
 	d3l_AmbColor.z = 200.0f;
 	for (i = 0; i < 6; i++) {
-		((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette)[i].color = 0;
-		((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette)[i].f8 = 0.0f;
-		((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette)[i].f4 = 0.0f;
+		((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette)[i].color = 0;
+		((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette)[i].f8 = 0.0f;
+		((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette)[i].f4 = 0.0f;
 	}
 	n = 0x48;
 	for (i = 0; i < 7; i++) {
@@ -3603,10 +3603,11 @@ void d3_SaveCurrentDataToFogSet(int idx)
 	int n;
 
 	if (d3_ActiveFogPaletteIndex >= 0) {
-		((Trip*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[d3_ActiveFogPaletteIndex].a = d3_FogColor;
-		((Trip*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[d3_ActiveFogPaletteIndex].b =
+		((Trip*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[d3_ActiveFogPaletteIndex].a =
+			d3_FogColor;
+		((Trip*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[d3_ActiveFogPaletteIndex].b =
 			(*(int*) &d3_ScanHeadStorage.d3_SceneFogStart);
-		((Trip*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[d3_ActiveFogPaletteIndex].c =
+		((Trip*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[d3_ActiveFogPaletteIndex].c =
 			(*(int*) &d3_FrameDepthBuffers.d3_SceneFogEnd);
 	}
 	n = 0x48;
@@ -3735,19 +3736,19 @@ char d3_SetLightSet(unsigned int slot, float t, float scale, int updateLighting)
 	light->z = c[2] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.z;
 	inv = 1.0f - t;
 	for (i = 0; i < 6; i++) {
-		((Pal_d3_BlendSceneLightingPreset*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[i].c2 =
+		((Pal_d3_BlendSceneLightingPreset*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[i].c2 =
 			(int) (((LIGHTING_SLOT*) d3_CurrentLightingPreset)[slot].pal[i].c2 * inv +
 				   ((LIGHTING_SLOT*) d3_CurrentLightingPreset)[n].pal[i].c2 * t);
-		((Pal_d3_BlendSceneLightingPreset*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[i].c1 =
+		((Pal_d3_BlendSceneLightingPreset*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[i].c1 =
 			(int) (((LIGHTING_SLOT*) d3_CurrentLightingPreset)[slot].pal[i].c1 * inv +
 				   ((LIGHTING_SLOT*) d3_CurrentLightingPreset)[n].pal[i].c1 * t);
-		((Pal_d3_BlendSceneLightingPreset*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[i].c0 =
+		((Pal_d3_BlendSceneLightingPreset*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[i].c0 =
 			(int) (((LIGHTING_SLOT*) d3_CurrentLightingPreset)[slot].pal[i].c0 * inv +
 				   ((LIGHTING_SLOT*) d3_CurrentLightingPreset)[n].pal[i].c0 * t);
-		((Pal_d3_BlendSceneLightingPreset*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[i].f4 =
+		((Pal_d3_BlendSceneLightingPreset*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[i].f4 =
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[slot].pal[i].f4 * inv +
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[n].pal[i].f4 * t;
-		((Pal_d3_BlendSceneLightingPreset*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[i].f8 =
+		((Pal_d3_BlendSceneLightingPreset*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[i].f8 =
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[slot].pal[i].f8 * inv +
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[n].pal[i].f8 * t;
 	}
@@ -3828,30 +3829,50 @@ char d3_SetFogSet(unsigned int slotA, unsigned int slotB, float t)
 		return 0;
 	}
 	col.c2 =
-		(int) ((((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotB].c2 -
-				((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].c2) *
+		(int) (((
+					(Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette)
+				)[slotB]
+					.c2 -
+				((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*)
+													d3_interface_Globals.d3_ActiveFogPalette))[slotA]
+					.c2) *
 				   t +
-			   ((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].c2);
+			   ((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotA]
+				   .c2);
 	col.c1 =
-		(int) ((((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotB].c1 -
-				((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].c1) *
+		(int) (((
+					(Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette)
+				)[slotB]
+					.c1 -
+				((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*)
+													d3_interface_Globals.d3_ActiveFogPalette))[slotA]
+					.c1) *
 				   t +
-			   ((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].c1);
+			   ((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotA]
+				   .c1);
 	col.c0 =
-		(int) ((((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotB].c0 -
-				((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].c0) *
+		(int) (((
+					(Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette)
+				)[slotB]
+					.c0 -
+				((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*)
+													d3_interface_Globals.d3_ActiveFogPalette))[slotA]
+					.c0) *
 				   t +
-			   ((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].c0);
+			   ((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotA]
+				   .c0);
 	((void (*)(float, float, Col)) d3_SetFogMode)(
-		((((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotB].f4 -
-		  ((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].f4) *
+		((((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotB].f4 -
+		  ((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotA]
+			  .f4) *
 			 t +
-		 ((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].f4) *
+		 ((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].f4) *
 			d3_FogDistanceScale,
-		((((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotB].f8 -
-		  ((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].f8) *
+		((((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotB].f8 -
+		  ((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotA]
+			  .f8) *
 			 t +
-		 ((Pal_d3_InterpolateSceneFog*) ((Pal_1041d20*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].f8) *
+		 ((Pal_d3_InterpolateSceneFog*) ((D3_FOG_PALETTE_ENTRY*) d3_interface_Globals.d3_ActiveFogPalette))[slotA].f8) *
 			d3_FogDistanceScale,
 		col
 	);

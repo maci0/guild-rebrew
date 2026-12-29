@@ -742,7 +742,7 @@ int sv_MessageBox(char* text, int flags)
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction == D2_ACTION_CONFIRM &&
 			d2_mouse_TailRegistry.d2_HoveredWindow == screen) {
-			result = ((int*) ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[list * 35] + 1;
+			result = ((int*) ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8)))[list * 35] + 1;
 			d2_DialogCloseRequested = 1;
 		}
 		else if (
@@ -782,7 +782,7 @@ typedef struct {
 } Obj2f4;
 /* SIZE 0x2f4 */
 
-typedef List8c_102cbc8 List8c;
+typedef D2_RADIO_GROUP_TAIL List8c;
 /* SIZE 0x8c */
 
 /* removed dup: extern char* d2_CurrentWindow; */
@@ -874,7 +874,7 @@ int sv_MessageBoxGreen(char* title, char* text, unsigned int flags)
 		}
 		else {
 			d2_DialogCloseRequested = 1;
-			result = ((List8c_102cbc8*) ((char*) d2_FramePool.d2_RadioGroups + 0x8))[list].n + 1;
+			result = ((D2_RADIO_GROUP_TAIL*) ((char*) d2_FramePool.d2_RadioGroups + 0x8))[list].n + 1;
 		}
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
@@ -1875,7 +1875,10 @@ void d2_UpdateHudVisibility(int show)
 #if defined(REBREW_GOLD)
 		d2_SetSlotVisibility(((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_HudTopBarWindowId].id, show);
 #else
-		d2_SetSlotVisibility(((HUD_WINDOW*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_HudTopBarWindowId].id, show);
+		d2_SetSlotVisibility(
+			((HUD_WINDOW*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_HudTopBarWindowId].id,
+			show
+		);
 #endif
 	}
 	for (i = 0; i < 15; i++) {
@@ -2565,7 +2568,7 @@ typedef struct {
 	int top;
 	int right;
 	int bottom;
-} Rect47bf;
+} D2_QUAD_UV_RECT;
 
 typedef struct {
 	char pad0[0x18];
@@ -2581,7 +2584,7 @@ int d2_FindResourceByName(const char* name);
 #if !defined(REBREW_GOLD)
 int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* s, int idx);
 #endif
-void* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src);
+void* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, D2_QUAD_UV_RECT* src);
 /* removed conflicting: int gfx_LockSurface(void* s); */
 /* removed dup: void gfx_GetPixel(...); */
 /* removed conflicting: int gfx_UnlockSurface(void* o); */
@@ -2606,7 +2609,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 	int id;
 	char key[4];
 #if !defined(REBREW_GOLD)
-	Rect47bf r;
+	D2_QUAD_UV_RECT r;
 #endif
 	char name[128];
 	char path[128];
@@ -2922,7 +2925,7 @@ void d2_PositionControl(int, int, int);
 #endif
 /* removed conflicting: extern int gm_GameTime; */
 /* removed dup: extern const double dbl_4_0; */
-/* removed dup: extern Win_1015f40 d2_Windows[0x60]; */
+/* removed dup: extern D2_WINDOW_ENTRY_VIEW d2_Windows[0x60]; */
 
 #ifdef REBREW_GOLD
 #define WINDOW_X(i) (((GOLD_GUI_WINDOW*) (&d2_FramePool.d2_Windows))[(i)].x)
@@ -3342,7 +3345,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #ifdef REBREW_GOLD
 			w = (HUD_WINDOW*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId];
 #else
-			w = (HUD_WINDOW*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId];
+			w = (HUD_WINDOW*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId];
 #endif
 			d2_PositionControl(d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x1d, HUD_WINDOW_Y(w), HUD_WINDOW_ID(w));
 			d2_PositionControl(
@@ -3356,7 +3359,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #ifdef REBREW_GOLD
 			w = (HUD_WINDOW*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId];
 #else
-			w = (HUD_WINDOW*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId];
+			w = (HUD_WINDOW*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId];
 #endif
 			d2_PositionControl(d2_ViewportWidth - 0x7d, HUD_WINDOW_Y(w), HUD_WINDOW_ID(w));
 			d2_PositionControl(
@@ -3664,28 +3667,28 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 				}
 			}
 			if (*(int*) (old + 0x70) < 3) {
-				*(pos14_7f4c00*) (old + 0x52) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (old + 0x52) = gm_ClockTimestampNow;
 				*(int*) (old + 0x70) = -1;
 			}
 			break;
 		case 20:
 			gm_CountBuildingWorkers((char*) old);
 			if (he_CountActionActors((char*) old) <= 0) {
-				*(pos14_7f4c00*) (old + 0x52) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (old + 0x52) = gm_ClockTimestampNow;
 				cm_SendSetHE(-1, (char*) old);
 			}
 			break;
 		case 21:
 			gm_CountBuildingWorkers((char*) old);
 			if (he_CountActionActors((char*) old) <= 0) {
-				*(pos14_7f4c00*) (old + 0x52) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (old + 0x52) = gm_ClockTimestampNow;
 				cm_SendSetHE(-1, (char*) old);
 			}
 			break;
 		case 140:
 			gm_CountBuildingWorkers((char*) old);
 			if (he_CountActionActors((char*) old) <= 0) {
-				*(pos14_7f4c00*) (old + 0x52) = gm_ClockTimestampNow;
+				*(GM_CLOCK_TIMESTAMP*) (old + 0x52) = gm_ClockTimestampNow;
 				cm_SendSetHE(-1, (char*) old);
 			}
 			break;
@@ -3884,10 +3887,10 @@ int d2_GetEntityGearIcons(char* entity, int* out)
 	s = *(unsigned char**) (entity + 0x17c);
 	if (s != 0 && *s != 0) {
 		for (i = 0; i < 48; i++) {
-			if (((s_7e2ac0*) hud_State.he_ActionJobNames)[i].key == *s) {
-				out[n++] = ((s_7e2ac0*) hud_State.he_ActionJobNames)[i].v;
-				if (((s_7e2ac0*) hud_State.he_ActionJobNames)[i].w != -1) {
-					out[n++] = *(unsigned short*) (s + ((s_7e2ac0*) hud_State.he_ActionJobNames)[i].w) + 0xdf;
+			if (((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames)[i].key == *s) {
+				out[n++] = ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames)[i].v;
+				if (((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames)[i].w != -1) {
+					out[n++] = *(unsigned short*) (s + ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames)[i].w) + 0xdf;
 					break;
 				}
 			}
@@ -4338,15 +4341,15 @@ void d2_InitPlayerBar(int unused, char arg)
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[id].value_1f0 = owner;
 		*(int*) ((char*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_STEP) = 0x4e;
 #else
-		((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + WINDOW_SCROLL_CONTROLS))[0] =
-			id;
+		((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] +
+				 WINDOW_SCROLL_CONTROLS))[0] = id;
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[id].value_1f0 = owner;
 		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 1);
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[id].flags_1d0 = 3;
-		((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + WINDOW_SCROLL_CONTROLS))[1] =
-			id;
+		((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] +
+				 WINDOW_SCROLL_CONTROLS))[1] = id;
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[id].value_1f0 = owner;
-		*(int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_STEP) = 0x4e;
+		*(int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_STEP) = 0x4e;
 #endif
 		if (d2_PlayerBarFormId != -1) {
 			if (d2_InfoPanelFormId != -1) {
@@ -7033,7 +7036,7 @@ void sv_InfopanelGebaeude(unsigned char* building)
 		}
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		d2_InfoPanelBuildingIconId = d2_AddElementToWindow(
-			(((H66_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1,
+			(((H66_D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1,
 			0x48,
 			*building + 0x427,
 			d2_CurrentWindowId
@@ -7225,7 +7228,9 @@ void sv_InfopanelTransporter(unsigned short* e)
 			d2_SetForm(d2_InfoPanelFormId, 1);
 			io_Text("$Z%2N1$A%s", *parent, *e * 2 + 0x9a8);
 			d2_SetForm(d2_InfoPanelFormId, 0);
-			x = ((((H68_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) - 1;
+			x = ((((H68_D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >>
+				 1) -
+				1;
 			id = d2_AddElementToWindow(x, 0x30, *e + 0xdf, d2_CurrentWindowId);
 			((H68_D2_CONTROL_TL*) d2_GuiElementTable)[id].value_05c = 1;
 			if (*parent == gm_LocalPlayerSlot) {
@@ -7300,7 +7305,7 @@ void sv_InfopanelStandard(void)
 	io_Text("$Z%s$A%s$A%s", name, *d2_InteriorBuilding * 14 + 0x48e, d2_InteriorBuilding + 5);
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	d2_AddElementToWindow(
-		((((H69_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) - 1,
+		((((H69_D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) - 1,
 		0x4c,
 		*d2_InteriorBuilding + 0x427,
 		d2_CurrentWindowId
@@ -7445,7 +7450,7 @@ void sv_InfopanelPersonen(char* e)
 		io_SpielerNameMitUmbruch(*(unsigned short*) e, 1, 4, buf);
 		io_Text("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
-		x = (((H70_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1;
+		x = (((H70_D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
 		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
@@ -7464,7 +7469,7 @@ void sv_InfopanelPersonen(char* e)
 		io_Text(buf);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);
-	x = (((H70_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1;
+	x = (((H70_D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1;
 	if (e != 0) {
 		d2_PersonPanelPortraitId = d2_AddElementToWindow(x, 0x38, *(int*) (e + 0x18c), d2_CurrentWindowId);
 		(*(char**) &((H70_D2_CONTROL_TL*) d2_GuiElementTable)[d2_PersonPanelPortraitId].associated_object) = e;
@@ -7516,7 +7521,7 @@ void sv_UpdateInfoForm(void)
 	char name[256];
 	char buf[0x40];
 	int kinds[8];
-	pos14_7f4c00 pos;
+	GM_CLOCK_TIMESTAMP pos;
 	int pct;
 	int i;
 	int k;
@@ -7572,7 +7577,8 @@ void sv_UpdateInfoForm(void)
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
-					((((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) +
+					((((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >>
+					 1) +
 						0x2f,
 					0x4c,
 					0x4ff,
@@ -7589,7 +7595,9 @@ void sv_UpdateInfoForm(void)
 				if (d2_InfoPanelSlotIconIds[0] == -1) {
 					d2_SetForm(d2_InfoPanelFormId, 0);
 					d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
-						((((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) +
+						((((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width -
+						  0x30) >>
+						 1) +
 							0x2f,
 						0x4c,
 						0x4ff,
@@ -7610,7 +7618,8 @@ void sv_UpdateInfoForm(void)
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
-					((((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) +
+					((((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >>
+					 1) +
 						0x2f,
 					0x4c,
 					0x4ff,
@@ -7629,7 +7638,8 @@ void sv_UpdateInfoForm(void)
 			if (d2_InfoPanelSlotIconIds[0] == -1) {
 				d2_SetForm(d2_InfoPanelFormId, 0);
 				d2_InfoPanelSlotIconIds[0] = d2_AddElementToWindow(
-					((((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1) +
+					((((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >>
+					 1) +
 						0x2f,
 					0x4c,
 					0x4ff,
@@ -7659,7 +7669,7 @@ void sv_UpdateInfoForm(void)
 				}
 			}
 			d2_SetForm(d2_InfoPanelFormId, 0);
-			x = ((((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1);
+			x = ((((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width - 0x30) >> 1);
 			n = d2_GetEntityGearIcons((char*) hud_PersonMainStore.d2_SelectedPerson, kinds);
 			for (k = 0; k < n; k++) {
 				if (kinds[k] >= 0xdf && kinds[k] < 0x3bb) {
@@ -7702,7 +7712,7 @@ void sv_UpdateInfoForm(void)
 					}
 				}
 				else if (c == 0x61) {
-					pos = *(pos14_7f4c00*) (p + 0xc4);
+					pos = *(GM_CLOCK_TIMESTAMP*) (p + 0xc4);
 					gm_AddTime(&pos, 8, 0, 0);
 					elapsed = (float) gm_time_DeltaTime(p + 0xc4, &pos);
 					if (elapsed != 0.0f) {
@@ -7710,7 +7720,7 @@ void sv_UpdateInfoForm(void)
 					}
 				}
 				else if (c == 0x43) {
-					pos = *(pos14_7f4c00*) (p + 0x44);
+					pos = *(GM_CLOCK_TIMESTAMP*) (p + 0x44);
 					gm_AddTime(&pos, 0x18, 0, 0);
 					elapsed = (float) gm_time_DeltaTime(p + 0x44, &pos);
 					if (elapsed != 0.0f) {
@@ -7722,7 +7732,7 @@ void sv_UpdateInfoForm(void)
 						ratio = 0.01f;
 					}
 					else if (*(int*) (p + 0x70) == 4) {
-						pos = *(pos14_7f4c00*) (p + 0x44);
+						pos = *(GM_CLOCK_TIMESTAMP*) (p + 0x44);
 						gm_AddTime(&pos, 0x60, 0, 0);
 						elapsed = (float) gm_time_DeltaTime(p + 0x44, &pos);
 						if (elapsed != 0.0f) {
@@ -7735,7 +7745,7 @@ void sv_UpdateInfoForm(void)
 						ratio = 0.01f;
 					}
 					else {
-						pos = *(pos14_7f4c00*) (p + 0x44);
+						pos = *(GM_CLOCK_TIMESTAMP*) (p + 0x44);
 						gm_AddTime(&pos, 0x18, 0, 0);
 						elapsed = (float) gm_time_DeltaTime(p + 0x44, &pos);
 						if (elapsed != 0.0f) {
@@ -8438,13 +8448,15 @@ void sv_HandleCursorAnis(void)
 		n = 0x20;
 #endif
 		for (n = 0; n < 0x20; n++) {
-			if (((SV_STATUS_TEXT_CACHE*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[n].obj ==
+			if (((SV_STATUS_TEXT_CACHE*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[n].obj ==
 				d2_HoveredSceneObject) {
 				strcpy(
 					d2_mouse_TailRegistry.d2_HoverTextBuffer,
-					((SV_STATUS_TEXT_CACHE*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[n].text
+					((SV_STATUS_TEXT_CACHE*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[n].text
 				);
-				d2_CursorStateId = ((SV_STATUS_TEXT_CACHE*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[n].state;
+				d2_CursorStateId =
+					((SV_STATUS_TEXT_CACHE*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[n]
+						.state;
 			}
 		}
 	}
@@ -8745,7 +8757,7 @@ void ch_CollectContextCharacters(char* building)
 /* --- he_RegisterActionMeta.c --- */
 
 /* SIZE 0x20 */
-struct s_7e2ac0 {
+struct HE_ACTION_JOB_NAME {
 	int key;
 	char name[16];
 	int a;
@@ -8760,14 +8772,17 @@ int he_RegisterActionMeta(int key, char* name, int a, int v, int w)
 	int i;
 
 	for (i = 0; i < 48; i++) {
-		if (((struct s_7e2ac0*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].key == 0) {
+		if (((struct HE_ACTION_JOB_NAME*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].key == 0) {
 			if (name != 0) {
-				strcpy(((struct s_7e2ac0*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].name, name);
+				strcpy(
+					((struct HE_ACTION_JOB_NAME*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].name,
+					name
+				);
 			}
-			((struct s_7e2ac0*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].key = key;
-			((struct s_7e2ac0*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].a = a;
-			((struct s_7e2ac0*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].v = v;
-			((struct s_7e2ac0*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].w = w;
+			((struct HE_ACTION_JOB_NAME*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].key = key;
+			((struct HE_ACTION_JOB_NAME*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].a = a;
+			((struct HE_ACTION_JOB_NAME*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].v = v;
+			((struct HE_ACTION_JOB_NAME*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].w = w;
 			return 1;
 		}
 	}
@@ -8795,15 +8810,15 @@ int he_FindActionMetaName(char* ent, int owner, char* out)
 	float t;
 
 	hour = gm_time_GetRealSeason(&(*(int*) &gm_ClockTimestampNow));
-	for (i = 0; ((Job*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].kind != 0; i++) {
-		if (((Job*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].kind == *(unsigned char*) (ent + 0x180)) {
+	for (i = 0; ((Job*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].kind != 0; i++) {
+		if (((Job*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].kind == *(unsigned char*) (ent + 0x180)) {
 			if ((*(unsigned int*) (ent + 0x1cc) & 0x1000000) != 0) {
 				break;
 			}
 			if (*(int*) (ent + 0x16c) != owner) {
 				break;
 			}
-			if (((Job*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].timed != 0) {
+			if (((Job*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].timed != 0) {
 				t = ((*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) & 0xffff);
 				if (!(t < gm_BuildingCloseHours[hour])) {
 					break;
@@ -8812,7 +8827,7 @@ int he_FindActionMetaName(char* ent, int owner, char* out)
 					break;
 				}
 			}
-			strcpy(out, ((Job*) ((s_7e2ac0*) hud_State.he_ActionJobNames))[i].name);
+			strcpy(out, ((Job*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames))[i].name);
 			return 1;
 		}
 	}
@@ -9063,9 +9078,10 @@ void sv_HandleScripts(unsigned char* building)
 								if (hit) {
 									break;
 								}
-								if (((s_7e2ac0*) hud_State.he_ActionJobNames)[j].key != 0 &&
-									*(char*) ((s_7e2ac0*) hud_State.he_ActionJobNames)[j].pad != 0 &&
-									strstr(h, (char*) ((s_7e2ac0*) hud_State.he_ActionJobNames)[j].pad) != 0) {
+								if (((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames)[j].key != 0 &&
+									*(char*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames)[j].pad != 0 &&
+									strstr(h, (char*) ((HE_ACTION_JOB_NAME*) hud_State.he_ActionJobNames)[j].pad) !=
+										0) {
 									hit = 1;
 								}
 							}
@@ -10316,7 +10332,7 @@ void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
 void d2_DrawBuildingUpgradeLabels(void)
 {
 	int r[4];
-	s_7e46c0* p;
+	D2_STATUS_TEXT_CACHE_ENTRY* p;
 	char* e;
 #if defined(REBREW_GOLD)
 	int x;
@@ -10324,8 +10340,8 @@ void d2_DrawBuildingUpgradeLabels(void)
 #endif
 
 	d2_SelectFont(0x54);
-	for (p = ((s_7e46c0*) hud_State.d2_StatusTextObjectCache);
-		 (int) p < (int) &((s_7e46c0*) hud_State.d2_StatusTextObjectCache)[32];
+	for (p = ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache);
+		 (int) p < (int) &((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache)[32];
 		 p++) {
 		e = p->e;
 #if defined(REBREW_GOLD)
@@ -10486,7 +10502,7 @@ void d2_DrawBuildingItemLabels(void)
 
 /* --- d2_DrawActiveFormLabels.c --- */
 #if !defined(REBREW_GOLD)
-/* removed dup: extern Win_1015f40 d2_Windows[0x60]; */
+/* removed dup: extern D2_WINDOW_ENTRY_VIEW d2_Windows[0x60]; */
 /* removed conflicting: extern char d2_FormPageWindows[]; */
 /* removed conflicting: int d2_SelectFont(int); */
 /* removed conflicting: int d2_DrawWordWrappedText(int, int, int, int, int, int, int); */
@@ -10500,8 +10516,8 @@ void d2_DrawActiveFormLabels(void)
 	int* tbl;
 
 	d2_SelectFont(0x54);
-	for (rec = (int) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4));
-		 rec < ((int) ((Page_1038144*) ((char*) d2_TemplatePool.d2_Forms + 0x4)) + 0x8340);
+	for (rec = (int) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4));
+		 rec < ((int) ((D2_FORM_WINDOW_IDS*) ((char*) d2_TemplatePool.d2_Forms + 0x4)) + 0x8340);
 		 rec += 0x2bc) {
 		if (*(int*) (rec + 0x18c) != 1) {
 			continue;
@@ -10513,8 +10529,8 @@ void d2_DrawActiveFormLabels(void)
 			continue;
 		}
 		d2_DrawWordWrappedText(
-			*(int*) (((int) ((Win_1015f40*) d2_FramePool.d2_Windows) + 0x4) + idx),
-			*(int*) (((int) ((Win_1015f40*) d2_FramePool.d2_Windows) + 0x8) + idx) - 0x14,
+			*(int*) (((int) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + 0x4) + idx),
+			*(int*) (((int) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows) + 0x8) + idx) - 0x14,
 			0xa0,
 			0x60,
 			d2_ScreenSurface,
@@ -11112,8 +11128,8 @@ void d3_ClearSceneObjectCache(void)
 {
 	int a;
 
-	for (a = ((int) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache));
-		 a < ((int) ((s_7e46c0(*)[32])(&hud_State.d2_StatusTextObjectCache)) + 0x1900);
+	for (a = ((int) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache));
+		 a < ((int) ((D2_STATUS_TEXT_CACHE_ENTRY(*)[32])(&hud_State.d2_StatusTextObjectCache)) + 0x1900);
 		 a += 0xc8) {
 		*(int*) a = 0;
 	}
@@ -11135,8 +11151,8 @@ void d2_ClearStatusTextSlots(void)
 {
 	int a;
 
-	for (a = ((int) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache));
-		 a < ((int) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache)) + 0x1900;
+	for (a = ((int) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache));
+		 a < ((int) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache)) + 0x1900;
 		 a += 0xc8) {
 		if (*(int*) a != 0) {
 			(*(STATUS_TEXT_VIEW**) a)->STATUS_TEXT_PICK_MASK = 0;
@@ -11165,15 +11181,15 @@ char* RegisterStatusText(char* name, char* path, int arg)
 	int i;
 
 	for (i = 0; i < 32; i++) {
-		if (((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj != 0 &&
-			strcmp(((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].name, name) == 0) {
-			((STATUS_TEXT_VIEW*) ((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj)
+		if (((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].obj != 0 &&
+			strcmp(((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].name, name) == 0) {
+			((STATUS_TEXT_VIEW*) ((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].obj)
 				->STATUS_TEXT_PICK_MASK = 1;
-			return ((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj;
+			return ((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].obj;
 		}
 	}
 	for (i = 0; i < 32; i++) {
-		if (((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj == 0) {
+		if (((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].obj == 0) {
 			break;
 		}
 	}
@@ -11181,18 +11197,20 @@ char* RegisterStatusText(char* name, char* path, int arg)
 		sprintf(buf, "RegisterStatusText(): Too many Objects:%s", name);
 		return 0;
 	}
-	((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj = (char*) d3t_FindObject((int) name, 2);
-	if (((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj == 0) {
+	((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].obj =
+		(char*) d3t_FindObject((int) name, 2);
+	if (((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].obj == 0) {
 		sprintf(buf, "RegisterStatusText(): Object not found: %s", name);
 		return 0;
 	}
-	((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].arg = arg;
-	strncpy(((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].path, path, 0x80);
-	strncpy(((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].name, name, 0x40);
-	((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].path[0x7f] = 0;
-	((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].name[0x3f] = 0;
-	((STATUS_TEXT_VIEW*) ((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj)->STATUS_TEXT_PICK_MASK = 1;
-	return ((Cache*) ((s_7e46c0*) hud_State.d2_StatusTextObjectCache))[i].obj;
+	((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].arg = arg;
+	strncpy(((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].path, path, 0x80);
+	strncpy(((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].name, name, 0x40);
+	((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].path[0x7f] = 0;
+	((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].name[0x3f] = 0;
+	((STATUS_TEXT_VIEW*) ((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].obj)
+		->STATUS_TEXT_PICK_MASK = 1;
+	return ((Cache*) ((D2_STATUS_TEXT_CACHE_ENTRY*) hud_State.d2_StatusTextObjectCache))[i].obj;
 }
 
 /* --- d2_ShowStatusBanner.c --- */
@@ -11234,7 +11252,7 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 #ifdef REBREW_GOLD
 	winp = &((GuiWin*) d2_FramePool.d2_Windows)[windowId];
 #else
-	winp = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[windowId];
+	winp = &((D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[windowId];
 #endif
 	maxw = 0;
 	va_start(ap, labelCount);
@@ -11278,7 +11296,7 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 
 /* --- d2_LayoutCenteredButtonRow.c --- */
 
-/* removed dup: extern Win_1015f40 d2_Windows[0x60]; */
+/* removed dup: extern D2_WINDOW_ENTRY_VIEW d2_Windows[0x60]; */
 
 int d2_MeasureTextWidth(char* s, int font);
 /* removed conflicting: int d2_CreateButtonOnWin(int x, int y, int resource_id, int text, int window_id); */
@@ -11346,7 +11364,7 @@ void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelC
 	int step;
 	int start;
 
-	winp = &((H105_D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[windowId];
+	winp = &((H105_D2_WIN*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[windowId];
 	maxw = 0;
 	va_start(ap, labelCount);
 	for (i = 0; i < labelCount; i++) {
@@ -11532,10 +11550,14 @@ void d2_DrawPanelFrame(int wnd, int page, int icon)
 	((int*) ((char*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[2] = 0x18;
 	((int*) ((char*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[3] = 0x18;
 #else
-	((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[0] = 0x18;
-	((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[1] = 0x18;
-	((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[2] = 0x18;
-	((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[3] = 0x18;
+	((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[0] =
+		0x18;
+	((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[1] =
+		0x18;
+	((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[2] =
+		0x18;
+	((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId] + D2_WINDOW_MARGINS))[3] =
+		0x18;
 #endif
 }
 
@@ -11571,19 +11593,19 @@ int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int step, int* 
 	*id3 = d2_ShowTxt(x - 0x13, y + 0x19, "", owner);
 	((int*) ((char*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_CONTROLS))[2] = *id3;
 #else
-	window = (char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[other];
+	window = (char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[other];
 	*id1 = d2_AddElementToWindow(x, y, 3, owner);
-	((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_CONTROLS))[0] = *id1;
+	((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_CONTROLS))[0] = *id1;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id1].value_05c = 1;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id1].flags_1d0 = 3;
 	*id2 = d2_AddElementToWindow(x, y + 0x2a, 4, owner);
-	((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_CONTROLS))[1] = *id2;
+	((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_CONTROLS))[1] = *id2;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id2].value_05c = 1;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id2].flags_1d0 = 3;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id2].value_1f0 = other;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id1].value_1f0 = other;
 	*id3 = d2_ShowTxt(x - 0x13, y + 0x19, "", owner);
-	((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_CONTROLS))[2] = *id3;
+	((int*) ((char*) &((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_CONTROLS))[2] = *id3;
 #endif
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id3].font = 0x54;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id3].centered = 1;
@@ -11630,16 +11652,16 @@ void d2_InitWindowBounds(int index)
 {
 	RESOURCE_SIZE* size;
 
-	if (((WINDOW_BOUNDS*) ((Win_1015f40*) d2_FramePool.d2_Windows))[index].resource != -1) {
+	if (((WINDOW_BOUNDS*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[index].resource != -1) {
 		size = &(
 			(RESOURCE_SIZE*) d2_FileObjTable
-		)[((WINDOW_BOUNDS*) ((Win_1015f40*) d2_FramePool.d2_Windows))[index].resource];
-		((WINDOW_BOUNDS*) ((Win_1015f40*) d2_FramePool.d2_Windows))[index].width = size->width;
-		((WINDOW_BOUNDS*) ((Win_1015f40*) d2_FramePool.d2_Windows))[index].height = size->height;
-		((WINDOW_BOUNDS*) ((Win_1015f40*) d2_FramePool.d2_Windows))[index].margins[0] = 0x18;
-		((WINDOW_BOUNDS*) ((Win_1015f40*) d2_FramePool.d2_Windows))[index].margins[1] = 0x18;
-		((WINDOW_BOUNDS*) ((Win_1015f40*) d2_FramePool.d2_Windows))[index].margins[2] = 0x1b;
-		((WINDOW_BOUNDS*) ((Win_1015f40*) d2_FramePool.d2_Windows))[index].margins[3] = 0xb;
+		)[((WINDOW_BOUNDS*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[index].resource];
+		((WINDOW_BOUNDS*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[index].width = size->width;
+		((WINDOW_BOUNDS*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[index].height = size->height;
+		((WINDOW_BOUNDS*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[index].margins[0] = 0x18;
+		((WINDOW_BOUNDS*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[index].margins[1] = 0x18;
+		((WINDOW_BOUNDS*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[index].margins[2] = 0x1b;
+		((WINDOW_BOUNDS*) ((D2_WINDOW_ENTRY_VIEW*) d2_FramePool.d2_Windows))[index].margins[3] = 0xb;
 	}
 }
 
@@ -13397,7 +13419,7 @@ void mis_Win(void);
 /* removed conflicting: int cm_RequestSysMessage(int, void*); */
 char* cm_GetCommandResult(int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
-/* removed conflicting: void gm_AddTime(pos14_7f4c00*, int, int, int); */
+/* removed conflicting: void gm_AddTime(GM_CLOCK_TIMESTAMP*, int, int, int); */
 void cm_StepCommandQueue(void);
 
 /* The slot table fields the hotkeys touch. */
@@ -13454,8 +13476,8 @@ void d2_DispatchDebugHotkey(void)
 			}
 		}
 		slot_buf[0x7c] = 0;
-		*(pos14_7f4c00*) (slot_buf + 0x18) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (slot_buf + 0x18), 0, 0x1e, 0);
+		*(GM_CLOCK_TIMESTAMP*) (slot_buf + 0x18) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (slot_buf + 0x18), 0, 0x1e, 0);
 		cm_EnqueueStagedPacket(slot_buf);
 		return;
 	}
@@ -13490,7 +13512,7 @@ void d2_DispatchDebugHotkey(void)
 		act_buf[0x36] = 2;
 		((HE_MESSAGE_HEADER*) act_buf)->owner_entity_id.s32 =
 			((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
-		*(pos14_7f4c00*) (act_buf + 0x28) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (act_buf + 0x28) = gm_ClockTimestampNow;
 		*(int*) (act_buf + 0x58) = ((HOTKEY_SLOT*) ((
 														char*
 		) spiel_ActorSlots.gm_EntitySlotTable))[*(unsigned short*) (hud_State.d2_SelectedBuilding + 0x27)]
@@ -13569,7 +13591,7 @@ void d2_DispatchDebugHotkey(void)
 		seat_buf[0x36] = 2;
 		((HE_MESSAGE_HEADER*) seat_buf)->owner_entity_id.s32 =
 			((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
-		*(pos14_7f4c00*) (seat_buf + 0x28) = gm_ClockTimestampNow;
+		*(GM_CLOCK_TIMESTAMP*) (seat_buf + 0x28) = gm_ClockTimestampNow;
 		*(int*) (seat_buf + 0x58) = *(int*) (hud_PersonMainStore.d2_SelectedPerson + 4);
 		cm_SendCopyEntityData(seat_buf);
 		return;
@@ -13602,8 +13624,8 @@ void d2_DispatchDebugHotkey(void)
 		slot_buf[0x30] = 2;
 		((CM_CUTSCENE_PACKET_06*) slot_buf)->target_entity_id =
 			((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[n].entity_id;
-		*(pos14_7f4c00*) (slot_buf + 0x18) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (slot_buf + 0x18), 0, 0x1e, 0);
+		*(GM_CLOCK_TIMESTAMP*) (slot_buf + 0x18) = gm_ClockTimestampNow;
+		gm_AddTime((GM_CLOCK_TIMESTAMP*) (slot_buf + 0x18), 0, 0x1e, 0);
 		cm_EnqueueStagedPacket(slot_buf);
 		return;
 	}

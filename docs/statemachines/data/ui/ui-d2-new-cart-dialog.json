@@ -261,7 +261,7 @@
     "d2_DestroyForm",
     "d2_ClearRadioGroup"
    ],
-   "src": "ob_HandelTransportKarrenBauen:96",
+   "src": "ob_HandelTransportKarrenBauen:97",
    "doc": "The player right clicks to leave without buying."
   }
  ],

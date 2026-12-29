@@ -4,7 +4,7 @@
 #include "Develop/client_types.h"
 
 /* Two IDs occupy each eight-byte evidence entry. */
-typedef Pair_99f800 CRIME_EVIDENCE_LINK;
+typedef CRIME_EVIDENCE_PAIR CRIME_EVIDENCE_LINK;
 /* SIZE 0x8 */
 
 #endif

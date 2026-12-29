@@ -157,7 +157,7 @@ typedef struct {
 	int owner;
 	int h10;
 	int target;
-	pos14_7f4c00 timestamp;
+	GM_CLOCK_TIMESTAMP timestamp;
 
 	unsigned char flags;
 	char p27[9];
@@ -1927,7 +1927,8 @@ void d2_OpenTutorialProgress(void)
 	);
 #else
 	d2_TutorialState[27] = d2_AddWindowValueGauge(
-		(((int*) ((s_1015f4c*) ((char*) d2_FramePool.d2_Windows + 0xc)))[d2_CurrentWindowId * 243]) / 2 - 200,
+		(((int*) ((D2_WINDOW_EXTENT_VIEW*) ((char*) d2_FramePool.d2_Windows + 0xc)))[d2_CurrentWindowId * 243]) / 2 -
+			200,
 		5,
 		0x190,
 		0,

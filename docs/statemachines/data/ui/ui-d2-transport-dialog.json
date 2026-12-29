@@ -158,7 +158,7 @@
         "d2_LoadForm",
         "gm_ff_Objekt"
       ],
-      "src": "d2_RunTransportDialog:58",
+      "src": "d2_RunTransportDialog:59",
       "doc": "The trade post has no goods slots for the wanted direction, so the dialog gives up."
     },
     {
@@ -184,7 +184,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
-      "src": "d2_RunTransportDialog:56",
+      "src": "d2_RunTransportDialog:57",
       "doc": "The import page is built: goods this trade post brings in from the partner town."
     },
     {
@@ -210,7 +210,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
-      "src": "d2_RunTransportDialog:64",
+      "src": "d2_RunTransportDialog:65",
       "doc": "The export page is built: goods this trade post sends to the partner town."
     },
     {
@@ -220,7 +220,7 @@
       "actions": [
         "sel = 0"
       ],
-      "src": "d2_RunTransportDialog:90",
+      "src": "d2_RunTransportDialog:91",
       "doc": "The player switches to the export page."
     },
     {
@@ -230,7 +230,7 @@
       "actions": [
         "sel = 1"
       ],
-      "src": "d2_RunTransportDialog:87",
+      "src": "d2_RunTransportDialog:88",
       "doc": "The player switches to the import page."
     },
     {
@@ -241,7 +241,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
-      "src": "d2_RunTransportDialog:84",
+      "src": "d2_RunTransportDialog:85",
       "doc": "The import slots are kept up to date and drawn."
     },
     {
@@ -252,7 +252,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
-      "src": "d2_RunTransportDialog:84",
+      "src": "d2_RunTransportDialog:85",
       "doc": "The export slots are kept up to date and drawn."
     },
     {
