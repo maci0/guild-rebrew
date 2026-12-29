@@ -350,7 +350,7 @@ Use released, pinned Rebrew/Recoverage packages (editable checkouts need explici
 
 ## Commits
 
-Log date, change, reason, evidence, owner, and verification in [docs/provenance.md](docs/provenance.md) (append reversals separately). Verify every compiling edition; for shared source/decls/function or global names/providers, relink all compiling targets with 0 new `LNK2001`/`LNK2019`/`LNK2005`. Sync [atlas](docs/statemachines/AUTHORING.md) per batch: update affected descriptions and evidence, run its **Publish** commands, resolve opened refs, commit with source.
+Log date, change, reason, evidence, decision owner, and verification in [docs/provenance.md](docs/provenance.md) (append reversals separately). Verify every compiling edition; for shared source/decls/function or global names/providers, relink all compiling targets with 0 new `LNK2001`/`LNK2019`/`LNK2005`. Sync [atlas](docs/statemachines/AUTHORING.md) per batch: update affected descriptions and evidence, run its **Publish** commands, resolve opened refs, commit with source.
 
 Commit/push each finished batch, merge, move or fix immediately. `main` gate: `Europa1400Gold.exe` links; raw-link byte identity for `server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe`; 0 lint errors/warnings on all targets; no stored status falls (except [Behaviour fixes](#behaviour-fixes)/[Matching edits](#matching-edits)). Push ungated work to `wip/`.
 
@@ -360,7 +360,7 @@ C-only byte edits: measure before/after via `rebrew test FILE --source-targets -
 
 ## Behaviour fixes
 
-Fix divergent C (`findings` in atlas): (1) confirm native divergence in every compiling edition; (2) measure each edition via `rebrew test 0xVA --no-promote --json`, apply smallest C fix, remeasure; (3) `EXACT`->`RELOC` allowed, any other fall blocks (diagnose shifts via diff/`rebrew-matching` within bounded effort; if still falling, revert & log attempts and remaining difference); (4) work in separate clone, pass `main` gates, land on `main`, remove fixed findings, run `bun run refs`.
+Fix divergent C (`findings` in atlas): (1) confirm native divergence in every compiling edition; (2) measure each edition via `rebrew test 0xVA --no-promote --json`, apply smallest C fix, remeasure; (3) `EXACT`->`RELOC` allowed, any other fall blocks (diagnose size shifts via diff/`rebrew-matching` within bounded effort; if still falling, revert & log attempts and remaining difference); (4) work in separate clone, pass `main` gates, land on `main`, remove fixed findings, run `bun run refs`.
 
 Gates: `uv run --frozen rebrew metadata checkpoint --base REV --exceptions docs/checkpoint-exceptions.txt` (default `HEAD`; checks verdicts, lost bindings, target-sized `STUB`s across all 6 targets; linked `EXACT` needs current image/compile evidence) and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 
@@ -370,7 +370,7 @@ Apply to future Markdown/comment edits (affected scope only unless repo-wide req
 
 ## Compiler, assembly, no postlink, upstream, naming
 
-- **Compiler**: keep `__cdecl` implicit under `/Gd`; use `WINAPI`/`CALLBACK` for Win32 callbacks with `<windows.h>` (overrides scaffold). Use canonical whole-TU flags per target; per-fn searches are `--no-promote` diagnostics only, never production overrides; independently compiled libs/runtime keep own flags.
+- **Compiler**: keep `__cdecl` implicit under `/Gd`; use `WINAPI`/`CALLBACK` for Win32 entry points/callbacks with `<windows.h>` (overrides scaffold). Use canonical whole-TU flags per target; per-fn searches are `--no-promote` diagnostics only, never production overrides; independently compiled libs/runtime keep own flags.
 - <a id="assembly-and-linker-gaps"></a>**Assembly & link gaps**: asm only for evidenced padding or positively evidenced original asm (byte match/failed C/blockers/`REBREW_ALLOW_NAKED` do not qualify); record per definition and target via `source document-assembly`. Whole-fn `source = "naked"` stays open regardless of byte verdict, excluded from C recovery/padding. Check object contributions, inputs, archive extraction, and `/OPT:REF` before explaining gaps, which prove neither missing source nor room for bytes. `RELOC` masks operands and cannot validate their symbols; `EXACT` validates bytes in scope; establish providers separately.
 - **No postlink**: images MUST come solely from compiler + linker: never patch images, copy reference bytes, run `rebrew build postlink`, or commit postlink data (`layout/**/*.hex`, `calls.txt`, `operands.txt`, `layout.fingerprint`) (overrides scaffold). Fix layout via source, objects, link order or linker options. `layout/` holds linker inputs/geometry.
 - <a id="upstream-rebrew"></a>**Upstream Rebrew** (`/home/maci/Desktop/Projects/relumea/repos/rebrew`): log missing features in upstream `docs/IDEAS-GUILD.md` (problem, capability, replay); fix tooling bugs upstream with regression test + green suite before resuming (workarounds or backlog entries do not close bugs); native evidence stays here.

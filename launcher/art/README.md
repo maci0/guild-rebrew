@@ -1,10 +1,10 @@
 # The town
 
-Blender 5.3 Python scripts (no game assets): `kit.py` (walls/beams/windows/roofs/aging), `materials.py` (moss/soot/wet stone/snow), `town.py` (houses/cathedral/castle/quay/hills), `props.py` (ship/sails/pier/bank/clouds/sun/moon), `render.py` (lights/camera/passes), `fetch.py` (downloads textures/models).
+Blender 5.3 Python scripts (no game models): `kit.py` (walls/beams/windows/roofs/aging), `materials.py` (moss/soot/wet stone/snow), `town.py` (houses/cathedral/castle/quay/hills), `props.py` (ship/sails/pier/bank/clouds/sun/moon), `render.py` (lights/camera/passes), `fetch.py` (downloads textures/models).
 
 ## Lighting
 
-To cover every hour, season and weather from one file, each layer (hills/back/front) and prop renders once per light (sky, dawn, morning, afternoon, dusk, back, lamps) plus seasonal albedo passes. `src/art.c` sums linear lights by hour tint/strength and multiplies by season albedo. `marks.json` locates windows, lamps, chimneys, bells, and flags.
+For every hour, season and weather in one file, each layer (hills/back/front) and prop renders once per light (sky, dawn, morning, afternoon, dusk, back, lamps) plus seasonal albedo passes. `src/art.c` sums linear lights by hour tint/strength and multiplies by season albedo. `marks.json` locates windows, lamps, chimneys, bells, and flags.
 
 ## Render
 

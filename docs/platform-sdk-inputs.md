@@ -2,23 +2,25 @@
 
 DE server, both T&L clients, and Gold linked Windows/DirectX libs from VS .NET 2003 `Vc7\PlatformSDK\Lib` (EN server used VC6 `VC98\Lib`; [evidence](general-knowledge.md#import-libraries), [T&L order](directx-inputs.md#library-order), [toolchains](general-knowledge.md#original-toolchains-and-sdks)).
 
-Supply locally under ignored `references/vs2003-psdk/lib/` (keep unmodified; not release assets). T&L requires all; `server_de_dll` (`cmake/server.cmake`) auto-selects via `BEFORE` dir override when `kernel32.lib` exists, else links VC6's; Gold/GoldDE (`rebrew_gold_libraries`, `cmake/clients.cmake`) prefer present archives (setting `REBREW_GOLD_PSDK_DXGUID` if `dxguid.lib` exists) and fall back to VC6 `DINPUT.lib`/`LIBC.lib`. `cmake/verify-sdk-inputs.cmake` checks every present archive's size/hash at configure.
+Supply locally under ignored `references/vs2003-psdk/lib/` (keep unmodified; not release assets). T&L requires all; `server_de_dll` (`cmake/server.cmake`) auto-selects via `BEFORE` dir override when `kernel32.lib` exists, else links VC6's; Gold/GoldDE (`rebrew_gold_libraries`, `cmake/clients.cmake`) prefer present archives (setting `REBREW_GOLD_PSDK_DXGUID` if `dxguid.lib` exists) and fall back to VC6 `DINPUT.lib`/`LIBC.lib`. `cmake/verify-sdk-inputs.cmake` checks present archives' size/hash at configure.
 
 ## Local files
 
+A blank Rich stamp means Implib 7.10.2179.
+
 | Path | Bytes | SHA-256 | Rich stamp |
 |---|---:|---|---|
-| `lib/kernel32.lib` | 191,866 | `4c6f8667c02e990c496b1054429e01f3d7d1160323ac46b7771013ceaa4cb389` | Implib 7.10.2179 |
+| `lib/kernel32.lib` | 191,866 | `4c6f8667c02e990c496b1054429e01f3d7d1160323ac46b7771013ceaa4cb389` | |
 | `lib/user32.lib` | 141,666 | `8096fb794ee3a86d690f400d9ac7a043a3a047421e46b45bc069efc325473593` | Implib 7.10.2067 |
-| `lib/winmm.lib` | 46,562 | `fcee69d2bdcb20e77a88ad30fb73eeda4c08982ca8b3ba857313ec77a1000044` | Implib 7.10.2179 |
+| `lib/winmm.lib` | 46,562 | `fcee69d2bdcb20e77a88ad30fb73eeda4c08982ca8b3ba857313ec77a1000044` | |
 | `lib/ws2_32.lib` | 40,366 | `cc8b3c9a60650011c037a38fdafed1d42e52d87e6bf7b53e7ffb78ac6bb77650` | Implib 7.10.2179, 1 C 13.10.2179 |
-| `lib/advapi32.lib` | 150,732 | `faf95352b1d6070d22334384f7b3be9c5499d8095e00fa9dd9c956f6e019ae6d` | Implib 7.10.2179 |
-| `lib/gdi32.lib` | 80,910 | `52afc34ebfb1ee7b699cf3f36da11b963db1a754a725437c48c4c1f082b5041b` | Implib 7.10.2179 |
-| `lib/ole32.lib` | 73,416 | `83795e2baf174b00420286efeed81cc775f0305dabbf51f591c43ebcdd420301` | Implib 7.10.2179 |
-| `lib/winspool.lib` | 46,702 | `fbcda33ae99535827373ea8d384e541233a0b1a3e2d982b133be7544d244490e` | Implib 7.10.2179 |
-| `lib/comdlg32.lib` | 7,220 | `e3011fee53038cf3eed973c9fa86c0ed87e85a58694d982c87266b7c7062a0ce` | Implib 7.10.2179 |
+| `lib/advapi32.lib` | 150,732 | `faf95352b1d6070d22334384f7b3be9c5499d8095e00fa9dd9c956f6e019ae6d` | |
+| `lib/gdi32.lib` | 80,910 | `52afc34ebfb1ee7b699cf3f36da11b963db1a754a725437c48c4c1f082b5041b` | |
+| `lib/ole32.lib` | 73,416 | `83795e2baf174b00420286efeed81cc775f0305dabbf51f591c43ebcdd420301` | |
+| `lib/winspool.lib` | 46,702 | `fbcda33ae99535827373ea8d384e541233a0b1a3e2d982b133be7544d244490e` | |
+| `lib/comdlg32.lib` | 7,220 | `e3011fee53038cf3eed973c9fa86c0ed87e85a58694d982c87266b7c7062a0ce` | |
 | `lib/shell32.lib` | 116,044 | `79c02c68b7315f5ece8bebcdde88155b448f940f396e3dd9fd031078d8eb78cc` | Implib 7.00.9210, 1 C 13.00.9178 |
-| `lib/oleaut32.lib` | 84,486 | `3dde229ef75816c1b83a8e664dc50afbec091d766374c754c59db4f023231e8c` | Implib 7.10.2179 |
+| `lib/oleaut32.lib` | 84,486 | `3dde229ef75816c1b83a8e664dc50afbec091d766374c754c59db4f023231e8c` | |
 | `lib/uuid.lib` | 1,371,486 | `91e2caa3832f1574ee317ca53fe3db8b389856d2da5e138a20805ac1399b4bab` | 154 C + 1 C++ 13.10.2179 |
 | `lib/d3d8.lib` | 2,466 | `5f410143bdc4fd43a2de62f03837aae135009952c08a1dfef19dcf2d898e75f7` | Implib 7.00.9210 |
 | `lib/dxguid.lib` | 104,752 | `73a147b9ff6e4527e543e9a436cb244adcdae4ad89b89df51a0634f9a8c13682` | 1 C++ 13.00.9178 |
@@ -28,7 +30,7 @@ Supply locally under ignored `references/vs2003-psdk/lib/` (keep unmodified; not
 
 ## Extraction
 
-From VS .NET 2003 Disc 1 `vs_setup.msi` (archive.org `vs.-net-2003`, `VS.NET2003_Disc1.iso`, MD5 `4b98090f2e45ac001c8e165298259a04`; Win32 in `_1162_zWin32_b.common.msm`, DX in `_2759_SDK_DirectX_BLD.common.msm`; Pro Disc 1 `X09-46364` has a different MSI but byte-identical libs). Unpack in an empty directory outside the checkout; run nothing from it:
+From VS .NET 2003 Disc 1 `vs_setup.msi` (archive.org `vs.-net-2003`, `VS.NET2003_Disc1.iso`, MD5 `4b98090f2e45ac001c8e165298259a04`; Win32 in `_1162_zWin32_b.common.msm`, DX in `_2759_SDK_DirectX_BLD.common.msm`; Pro Disc 1 `X09-46364` has a different MSI but byte-identical libs, as is its `Vc7\lib\kernel32.lib`). Unpack in an empty directory outside the checkout; run nothing there:
 
 ```sh
 (

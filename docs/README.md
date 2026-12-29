@@ -5,7 +5,7 @@
 ## Build and contribute
 
 - **Servers & clients**: [EN server](build.md#build-the-server), [DE v2.06 server](build.md#build-the-german-server), [Clients](../stubs/README.md), [DE targets](de/README.md) ([decisions](de/decisions.md))
-- **Launcher**: [Launcher](../launcher/README.md), [town renders](../launcher/art/README.md)
+- [Launcher](../launcher/README.md), [town renders](../launcher/art/README.md)
 - **Work & rules**: [TODO](TODO.md), [status](status.md), [AGENTS.md](../AGENTS.md), [goal.md](../goal.md), [Git/BinSync](collaboration.md), [Tooling](tooling-upstream.md)
 - **Checks & SDKs**: [workflow](workflow-traps.md), [measurements](measure-traps.md), [verify perf](verify-performance.md), [DirectX](directx-inputs.md), [PSDK](platform-sdk-inputs.md), [Miles 6.0](../references/mss-6.0/README.md), [Miles 6.1c](../references/mss-6.1c/README.md), [vendoring](vendoring.md)
 
@@ -21,4 +21,4 @@
 
 ## Evidence & maintenance
 
-VA lookup (verify target): `uv run --frozen rebrew source findings 0x00499950 --json`; ledger: [provenance.md](provenance.md). Keep attachments in `docs/assets/`, `.obsidian/` untracked. `rebrew init --refresh-agents` refreshes generated [AGENTS.md](../AGENTS.md), [PRINCIPLES.md](../PRINCIPLES.md), `.agents/skills/`; put local rules below the marker ([skills](../AGENTS.md#agent-skills)).
+VA lookup (verify target): [`source findings`](../README.md#contribute); [ledger](provenance.md). Add results to their topic's page. Keep attachments in `docs/assets/`, `.obsidian/` untracked. `rebrew init --refresh-agents` regenerates [AGENTS.md](../AGENTS.md), [PRINCIPLES.md](../PRINCIPLES.md), `.agents/skills/`; local rules go below the marker ([skills](../AGENTS.md#agent-skills)).
