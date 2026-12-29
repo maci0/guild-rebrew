@@ -77,21 +77,6 @@ typedef struct MapPos {
 	float y;
 } MapPos;
 
-#if defined(REBREW_GOLD)
-typedef struct Control {
-	unsigned char pad_0[0x4c];
-	int f_4c;
-	unsigned char pad_50[0x6c];
-	char name[0x104];
-	int f_1c0;
-	unsigned char pad_1c4[8];
-	int f_1cc;
-	int f_1d0;
-	int f_1d4;
-	unsigned char pad_1d8[0x114];
-} Control;
-
-#endif
 typedef struct D2_ROUTE_ITEM {
 	int value;  /* 0x00 */
 	int weight; /* 0x04 */
@@ -199,7 +184,6 @@ char* gm_FindCityItemHolder(int);
 int gm_GetMsgField(char*, char*);
 int gm_eval_SlotVoll(char*, int, int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-int ls_memread(void* dst, int size, int count, int fileHandle);
 
 /* ADDRESS: GOLD 0x00602a70 */
 /* ADDRESS: GOLDTL 0x006816d8 */
@@ -1735,6 +1719,8 @@ int ls_SaveRoutes(void* stream)
 	}
 	return 1;
 }
+
+int ls_memread(void* dst, int size, int count, int fileHandle);
 
 /* Reads a table of 0x40-byte records and appends each record to its owner list. */
 /* ADDRESS: GOLD 0x004c0040 */
