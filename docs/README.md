@@ -4,48 +4,21 @@
 
 ## Build and contribute
 
-| Task | Guide |
-| --- | --- |
-| Build and verify either server DLL | [English server and gate](build.md#build-the-server) · [German v2.06 server](build.md#build-the-german-server) |
-| Link and compare the clients | [Client builds and resources](../stubs/README.md) |
-| Build and test the launcher | [Launcher](../launcher/README.md), [its rendered town](../launcher/art/README.md) |
-| German v2.06 targets and decisions | [German targets](de/README.md), [decisions](de/decisions.md) |
-| Choose work and see current measurements | [Current work](TODO.md), [status figures](status.md) |
-| Read project rules and completion criteria | [AGENTS.md](../AGENTS.md), [objective](../goal.md) |
-| Exchange native analysis | [Git and BinSync](collaboration.md) |
-| Choose a CLI command or report a tooling gap | [Rebrew tooling](tooling-upstream.md) |
-| Measure changes and handle caches | [Workflow](workflow-traps.md), [comparison results](measure-traps.md), [verification performance](verify-performance.md) |
-| Prepare SDKs or regenerate vendor sources | [DirectX](directx-inputs.md), [Platform SDK import libraries](platform-sdk-inputs.md), [Miles 6.0](../references/mss-6.0/README.md), [Miles 6.1c](../references/mss-6.1c/README.md), [vendoring](vendoring.md) |
+- **Servers & clients**: [EN server](build.md#build-the-server) · [DE v2.06 server](build.md#build-the-german-server) · [Clients](../stubs/README.md) · [DE targets](de/README.md) ([decisions](de/decisions.md))
+- **Launcher**: [Launcher](../launcher/README.md) · [town renders](../launcher/art/README.md)
+- **Work & rules**: [TODO](TODO.md) · [status](status.md) · [AGENTS.md](../AGENTS.md) · [goal.md](../goal.md) · [Git/BinSync](collaboration.md) · [Tooling](tooling-upstream.md)
+- **Checks & SDKs**: [workflow](workflow-traps.md) · [measurements](measure-traps.md) · [verify perf](verify-performance.md) · [DirectX](directx-inputs.md) · [PSDK](platform-sdk-inputs.md) · [Miles 6.0](../references/mss-6.0/README.md) · [Miles 6.1c](../references/mss-6.1c/README.md) · [vendoring](vendoring.md)
 
 <a id="reference-map"></a>
 
 ## Technical reference
 
-| Topic | Reference |
-| --- | --- |
-| Source locations and shared definitions | [Source layout](source-layout.md) |
-| Names and original spellings | [Naming conventions](naming_conventions.md) |
-| Global storage and placement | [Data ownership](data-ownership.md) |
-| Original toolchains, options, SDKs; compiler and runtime evidence | [Build facts](general-knowledge.md#original-toolchains-and-sdks) |
-| MSVC6 code generation | [C shapes](msvc6-c-shapes.md), [register allocation](msvc6-allocator.md), [search results](codegen-walls.md), [hand-written inline asm](handwritten-asm.md) |
-| Linked image layout | [Link layout](msvc6-link-layout.md) |
-| Original and reconstructed assembly | [Assembly audit](assembly-audit.md) |
-| Game systems and formats | [Game reference](game-compendium.md), [community research](community-research.md) |
-| Game state machines, with a simulator | [State machine atlas](statemachines/README.md), [coverage](statemachines/coverage.md), [open questions](statemachines/open-questions.md) |
-| Multiplayer wire format | [Network protocol](network-protocol.md) |
-| Rebrew design | [Design principles](../PRINCIPLES.md) |
+- **Structure**: [source layout](source-layout.md) · [naming](naming_conventions.md) · [data ownership](data-ownership.md) · [build facts](general-knowledge.md#original-toolchains-and-sdks) · [PRINCIPLES.md](../PRINCIPLES.md)
+- **MSVC6**: [C shapes](msvc6-c-shapes.md) · [allocator](msvc6-allocator.md) · [negative results](codegen-walls.md) · [inline asm](handwritten-asm.md) · [link layout](msvc6-link-layout.md) · [asm audit](assembly-audit.md)
+- **Game & atlas**: [game ref](game-compendium.md) · [community](community-research.md) · [protocol](network-protocol.md) · [atlas](statemachines/README.md) ([coverage](statemachines/coverage.md), [open questions](statemachines/open-questions.md))
 
 <a id="evidence-lookup"></a><a id="keep-it-short"></a>
 
-## Evidence and history
+## Evidence & maintenance
 
-- Search by the virtual address under review, e.g. `uv run --frozen rebrew source findings 0x00499950 --json`, and check that the evidence applies to your target.
-- Recorded decisions: [provenance ledger](provenance.md).
-
-Add new results to the page that covers their topic. Keep attachments in
-`docs/assets/` and local Obsidian settings in `.obsidian/` outside Git.
-
-`rebrew init --refresh-agents` refreshes the generated part of
-[AGENTS.md](../AGENTS.md), [PRINCIPLES.md](../PRINCIPLES.md) and the installed
-skills in `.agents/skills/`. Put local rules below the AGENTS marker and follow
-the [skill override instructions](../AGENTS.md#agent-skills).
+VA lookup (verify target): `uv run --frozen rebrew source findings 0x00499950 --json`; ledger: [provenance.md](provenance.md). Keep attachments in `docs/assets/`, `.obsidian/` untracked. `rebrew init --refresh-agents` refreshes generated [AGENTS.md](../AGENTS.md), [PRINCIPLES.md](../PRINCIPLES.md), `.agents/skills/`; put local rules below the marker ([skills](../AGENTS.md#agent-skills)).

@@ -1,37 +1,7 @@
 # Miles 6.1c build dependency
 
-All four clients select the SDK archive at `references/mss-6.1c/mss32.lib`.
-It is a reproducible build input, not proof of the exact archive used by the
-original linker.
+All 4 clients link ignored `references/mss-6.1c/mss32.lib` (reproducible input, not proof of original archive). Download unmodified from [ProjectDreamland/area51](https://raw.githubusercontent.com/ProjectDreamland/area51/dfaa140222e8918c47b844af15dd10150b05a9a9/xCore/3rdParty/Miles6/lib/win/Mss32.lib) (commit `dfaa140222e8918c47b844af15dd10150b05a9a9`, blob `79105dce07956c70a0e6bc4156236f3e91a36bea`, 253,742B, SHA-256 `34882ed6295c6d7937a505ccab6f32b50a47433856431565ef49860d6bd45f9d`).
 
-## Install
+Verify: `sha256sum references/mss-6.1c/mss32.lib`. `cmake/verify-mss32.cmake` enforces this hash and selection at configure and pre-link (never generate a replacement).
 
-Download the [pinned archive](https://raw.githubusercontent.com/ProjectDreamland/area51/dfaa140222e8918c47b844af15dd10150b05a9a9/xCore/3rdParty/Miles6/lib/win/Mss32.lib)
-without modification and save it at the path above. The binary stays ignored.
-
-| Property | Value |
-| --- | --- |
-| Source | ProjectDreamland/area51, commit `dfaa140222e8918c47b844af15dd10150b05a9a9` |
-| Git blob | `79105dce07956c70a0e6bc4156236f3e91a36bea` |
-| Bytes | 253,742 |
-| SHA-256 | `34882ed6295c6d7937a505ccab6f32b50a47433856431565ef49860d6bd45f9d` |
-
-## Verify
-
-```sh
-sha256sum references/mss-6.1c/mss32.lib
-```
-
-`cmake/verify-mss32.cmake` checks that hash during configuration and before each
-client link. CMake also checks that each client selects this archive. Missing,
-changed or substituted archives fail; do not generate a replacement import library.
-
-## Evidence
-
-The saved snapshot header identified 6.1c. An earlier offline probe receipt
-(`link-probe.json`, not stored in this checkout) recorded 51 GoldTL and 31 Gold
-MSS32 imports with matching names and hints. `Europa1400Gold_TL.exe` now builds
-byte-identically with this archive. The [6.0 candidate](../mss-6.0/README.md)
-supplied the names but failed every hint check.
-
-Reference game hashes belong in the [build guide](../../docs/build.md#reference-inputs).
+Evidence: snapshot header identified 6.1c; offline `link-probe.json` matched all 51 GoldTL and 31 Gold MSS32 import names/hints (`Europa1400Gold_TL.exe` builds byte-identically; [6.0](../mss-6.0/README.md) failed every hint). Game hashes: [build.md](../../docs/build.md#reference-inputs).

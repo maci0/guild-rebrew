@@ -1,39 +1,9 @@
 # MSVC6 register allocation
 
-Register and stack assignments depend on live ranges, uses, calls and the full
-translation unit. Record that context when interpreting an experiment.
-Expression-level differences belong in [C shapes](msvc6-c-shapes.md).
+Assignments depend on live ranges, calls, and TU context ([msvc6-c-shapes.md](msvc6-c-shapes.md), [codegen-walls.md](codegen-walls.md)).
 
-## Read the native value flow
-
-For ordinary x86 C conventions, EAX, ECX and EDX are caller-saved; EBX, ESI, EDI
-and EBP are callee-saved. Check unusual helpers rather than assuming their ABI.
-
-Trace a value from its definition through every reaching path. Record partial
-register writes, calls, spills, reloads and the exact consumer width. A register
-name alone does not establish which source variable it holds.
-
-## What affects allocation
-
-- A constant used across several operations may become a register candidate.
-  A single-use constant may remain immediate.
-- Keeping an index live can preserve a native induction form. Returning the
-  equivalent pointer may make the index dead and change the whole loop.
-- Loop exits and shared return blocks can change save/restore placement.
-- Address-taking, aliasing, declarations and definition order can change spills.
-- Equal access counts do not establish a unique stack-slot assignment.
-
-Declaration reordering, renaming, `register` and `volatile` are not reliable
-controls for a desired register. `volatile` also changes observable accesses;
-use it only with evidence for those accesses, not to improve a score.
+x86 ABI: `EAX`/`ECX`/`EDX` caller-saved; `EBX`/`ESI`/`EDI`/`EBP` callee-saved (check unusual helpers). Trace values across reaching paths, partial writes, calls, spills, reloads, and consumer widths; register names prove no source var. Multi-use constants may enregister; keeping an index live preserves induction (returning a pointer can reshape loops); exits, shared returns, address-taking, aliasing, decls, and def order shift spills; equal access counts fix no stack slot. Decl order, renames, `register`, and `volatile` are unreliable controls (`volatile` only with observable-access evidence).
 
 ## Stack slots
 
-Track entry ESP and every push, pop, stack adjustment and callee cleanup.
-Resolve each displacement at that instruction. Compilers can reuse dead parameter
-or saved-register slots; reserved frame bytes do not prove a local array or struct.
-A diagnostic sentinel can identify a slot. Keep it in the probe rather than
-production source.
-
-Compare all affected compiled functions after a type or context change. Keep rejected variants
-bounded and consult [negative results](codegen-walls.md) before repeating them.
+Track entry `ESP` across every push, pop, stack adjustment, and callee cleanup to resolve displacements per instruction. Compilers reuse dead arg/saved slots; frame size proves no local array/struct. Keep diagnostic sentinels probe-only; re-check affected functions after type/context edits.

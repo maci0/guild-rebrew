@@ -342,82 +342,36 @@ for `rebrew source organize review` and `rebrew source organize check`.
 
 <!-- rebrew: project rules below, kept by --refresh-agents -->
 
-`rebrew init --refresh-agents` rewrites everything above this marker; project-specific rules below survive refresh.
+Rules below survive `rebrew init --refresh-agents`.
 
 ## Local setup
 
-Use released Rebrew/Recoverage packages in the pinned environment; editable checkouts require explicit tooling-development opt-in.
-
-Run `uv run --frozen rebrew` from checkout root (GoldTL default; select `server.dll` or `Europa1400Gold.exe` explicitly). Crane supplies the `unshare` cache; GoldTL resources use the same sandbox. Review dead casts against the pinned MSVC SDK with `--image-headers`. [Build guide](docs/build.md)
-
-Metadata reads SQLite first and writes SQLite + tracked TOML; clones read TOML until first write creates ignored `rebrew-metadata.sqlite3`.
+Use pinned Rebrew/Recoverage packages (editable checkouts need explicit opt-in). Run `uv run --frozen rebrew` from root (default GoldTL; pass `--target` for others). Crane populates `unshare` cache (shared by GoldTL resources). Check dead casts with `--image-headers`. [Build](docs/build.md). Metadata reads SQLite first, writes SQLite + tracked TOML (clones read TOML until first write creates ignored `rebrew-metadata.sqlite3`).
 
 ## Commits
 
-Log each deliverable's date, change, reason, evidence, decision owner, and verification in [docs/provenance.md](docs/provenance.md); log reversals separately.
+Log date, change, reason, evidence, owner, and verification in [docs/provenance.md](docs/provenance.md) (append reversals separately). Verify every compiling edition; for shared source/decls/names/providers, relink all compiling targets with 0 new `LNK2001`/`LNK2019`/`LNK2005`. Sync [atlas](docs/statemachines/AUTHORING.md) per batch (`bun run refs && bun run check && bun run build` in `tools/fsm-atlas`), resolve opened refs, commit with source.
 
-Verify every edition compiling changed source. For shared source, declarations, function/global names, or providers, relink every compiling target and require zero new `LNK2001`, `LNK2019`, or `LNK2005`.
-
-Keep the [state machine atlas](docs/statemachines/AUTHORING.md) current in each batch. Update affected descriptions and evidence, then run `bun run refs`, `bun run check`, and `bun run build` in `tools/fsm-atlas` before committing. Resolve references opened by the batch and commit the atlas updates with their source changes.
-
-Commit and push each finished batch, merge, move, or fix immediately. Gate `main` on: `Europa1400Gold.exe` linking, raw-link byte identity for `server.dll`, `server_de.dll`, and `Europa1400Gold_TL.exe`, zero lint errors/warnings on all targets, and no stored status falls (except under [Behaviour fixes](#behaviour-fixes) and [Matching edits](#matching-edits)). Push ungated work to `wip/`.
+Commit/push finished batches immediately. `main` gate: `Europa1400Gold.exe` links; raw-link byte identity for `server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe`; 0 lint errors/warnings on all targets; no stored status falls (except [Behaviour fixes](#behaviour-fixes)/[Matching edits](#matching-edits)). Push ungated work to `wip/`.
 
 ## Matching edits
 
-Changes C only to move bytes closer to native code. Measure each affected file before and after with `rebrew test FILE --source-targets --no-promote --json`. Keep only when no row's `graded_similarity` falls, no row's instruction diff (`target_instructions + candidate_instructions - 2 * graded.level_pairs[0]`) rises, and some row's `graded_similarity` or status rises. A status may fall under this rule; list falls below `RELOC` in `docs/checkpoint-exceptions.txt` with old and new status.
+C-only byte edits: measure before/after via `rebrew test FILE --source-targets --no-promote --json`. Keep only if no row's `graded_similarity` falls, no row's instruction diff (`target_instructions + candidate_instructions - 2 * graded.level_pairs[0]`) rises, and >=1 row's `graded_similarity` or status rises. Record falls `< RELOC` in `docs/checkpoint-exceptions.txt` (`MODULE 0xVA reason`, old/new status).
 
 ## Behaviour fixes
 
-Makes C differing from native code match native behavior (recorded as `findings` in the state machine atlas):
+Fix divergent C (`findings` in atlas): (1) confirm native divergence in every compiling edition; (2) measure via `rebrew test 0xVA --no-promote --json`, apply smallest C fix, remeasure; (3) `EXACT`->`RELOC` allowed, any other fall blocks (diagnose shifts via diff/`rebrew-matching` within bounded effort; revert & log if still falling); (4) work in separate clone, pass `main` gates, land on `main`, remove fixed findings, run `bun run refs`.
 
-1. Confirm the difference in native code of every compiling edition (editions can differ).
-2. Measure each edition with `rebrew test 0xVA --no-promote --json`, apply the smallest C change, and remeasure.
-3. May lower `EXACT` to `RELOC`; any other fall blocks it. If size shifts by exposing another mismatch, diagnose via structural diff and `rebrew-matching` within bounded effort; if status still falls, revert and record attempts and remaining difference.
-4. Work in a separate clone, pass `main` gates, land on `main`, remove fixed findings from the atlas, and run `bun run refs` ([AUTHORING.md](docs/statemachines/AUTHORING.md)).
-
-Checkpoint gate: `uv run --frozen rebrew metadata checkpoint --base REV --exceptions docs/checkpoint-exceptions.txt` (`--base` defaults to `HEAD`; checks stored verdicts, lost bindings, and target-sized `STUB`s across all six targets; linked `EXACT` requires current image and compile evidence; format exceptions as `MODULE 0xVA reason`). Lint gate: `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
+Gates: `uv run --frozen rebrew metadata checkpoint --base REV --exceptions docs/checkpoint-exceptions.txt` (default `HEAD`; checks verdicts, lost bindings, target-sized `STUB`s across all 6 targets; linked `EXACT` needs current image/compile evidence) and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 
 ## Brevity
 
-Evaluate all future Markdown documentation and code-comment additions or edits against these rules before task completion. Scope routine evaluations to affected content and relevant dependencies; do not trigger repository-wide reviews unless explicitly requested.
+Apply to future Markdown/comment edits (affected scope only unless repo-wide requested): remove redundancy/filler without losing meaning, clarity, normative terms (`MUST`/`SHOULD`/`MAY`), qualifiers, conditions, order, invariants, exceptions, steps, paths, commands, refs, statuses, decisions, or tooling-sensitive code/comments. Leave concise or uncertain-equivalence text unchanged; accuracy beats brevity.
 
-- Minimize wording without altering meaning, intent, technical precision, or clarity; remove redundancy, filler, unnecessary qualifiers, and verbose phrasing.
-- Consolidate overlapping statements only when meaning, scope, applicability, and precedence remain intact.
-- Preserve normative distinctions (`MUST`, `SHOULD`, `MAY`), meaningful qualifiers, conditions, ordering, dependencies, and every constraint, invariant, requirement, prohibition, exception, verification step, path, command, reference, status, and decision.
-- Keep functional code, machine-readable directives, annotations, and tooling-sensitive comments unchanged. Do not introduce assumptions, alter behavior, weaken requirements, or omit actionable information.
-- Leave content unchanged when already concise or when semantic equivalence cannot be established confidently; prioritize semantic accuracy, completeness, and clarity over brevity.
+## Compiler, assembly, no postlink, upstream, naming
 
-## Game compiler policy
-
-Keep ordinary cdecl declarations implicit under canonical `/Gd`. Use `WINAPI`/`CALLBACK` for Win32 entry points/callbacks when `<windows.h>` is included (overrides generic scaffold examples).
-
-Use canonical flags per game TU and target. Per-function flag searches are `--no-promote` diagnostics only, never production overrides. Apply flags for an evidenced original TU/library context to the whole TU; independently compiled libraries and runtime code keep their own flags.
-
-## Assembly and linker gaps
-
-Use assembly only for evidenced padding or positively evidenced original assembly; byte agreement, failed C searches, blockers, and `REBREW_ALLOW_NAKED` do not establish provenance. Record reviewed original assembly per definition and target via `source document-assembly`. Whole-function `source = "naked"` reconstructions remain open work items regardless of byte verdict and are excluded from C recovery and padding.
-
-Before explaining a link gap, inspect object contributions, selected inputs, archive extraction, and `/OPT:REF` (targets can discard compiled contributions; gaps prove neither missing source nor room for bytes).
-
-`RELOC` masks call/data operands and cannot validate their symbols; `EXACT` establishes bytes within comparison scope. Identify selected providers separately.
-
-## No postlink
-
-Reconstructed images MUST come from compiler and linker alone. Never patch linked images or copy reference bytes: skip `rebrew build postlink` and keep postlink data (`layout/**/*.hex`, `calls.txt`, `operands.txt`, `layout.fingerprint`) out of the repository (overrides scaffold text above). Fix layout differences via source, objects, link order, or linker options. `layout/` holds linker inputs and section geometry.
-
-## Upstream Rebrew
-
-Upstream checkout: `/home/maci/Desktop/Projects/relumea/repos/rebrew`.
-
-- Log missing capabilities in upstream `docs/IDEAS-GUILD.md` (problem, proposed capability, evidence/replay command).
-- Fix tooling bugs upstream with a regression test and passing upstream suite before resuming reconstruction; local workarounds or backlog entries do not close bugs.
-
-Native evidence stays here; tooling repairs go upstream.
-
-## Naming and types
-
-[docs/naming_conventions.md](docs/naming_conventions.md) governs functions, globals, locals, types, constants, and files (preserve attested spellings, mark inferred names, use evidenced module prefixes, keep compiler literals, layout spans, and source-owned objects distinct).
-
-Keep the Gold and AddOn layout and translation-unit boundaries. Use earlier catalog paths to trace lineage and later native evidence to settle source placement.
-
-D3 definitions live in `src/Develop/Units/d3/d3_object.h`. Bindings keep stable IDs in `rebrew-types.toml`; after source/header edits, review native evidence and rebind the same IDs with `rebrew types bind`.
+- **Compiler**: keep `__cdecl` implicit under `/Gd`; use `WINAPI`/`CALLBACK` for Win32 callbacks with `<windows.h>` (overrides scaffold). Use canonical whole-TU flags per target; per-fn searches are `--no-promote` diagnostics only; external libs keep own flags.
+- <a id="assembly-and-linker-gaps"></a>**Assembly & link gaps**: asm only for evidenced padding or positively evidenced original asm (byte match/failed C/blockers/`REBREW_ALLOW_NAKED` do not qualify); record via `source document-assembly`. Whole-fn `source = "naked"` stays open, excluded from C recovery/padding. Check object contributions, inputs, archive extraction, and `/OPT:REF` before explaining gaps. `RELOC` masks operands; `EXACT` validates bytes in scope; establish providers separately.
+- **No postlink**: images MUST come solely from compiler + linker — never patch images, copy reference bytes, run `rebrew build postlink`, or commit postlink data (`layout/**/*.hex`, `calls.txt`, `operands.txt`, `layout.fingerprint`) (overrides scaffold). `layout/` holds linker inputs/geometry.
+- <a id="upstream-rebrew"></a>**Upstream Rebrew** (`/home/maci/Desktop/Projects/relumea/repos/rebrew`): log missing features in upstream `docs/IDEAS-GUILD.md` (problem, capability, replay); fix tooling bugs upstream with regression test + green suite before resuming; native evidence stays here.
+- **Naming & types**: [docs/naming_conventions.md](docs/naming_conventions.md) governs symbols/files. Keep Gold/AddOn layout & TU boundaries (earlier catalogs = lineage; native evidence = placement). D3 types live in `src/Develop/Units/d3/d3_object.h`; rebind `rebrew-types.toml` IDs with `rebrew types bind` after edits.

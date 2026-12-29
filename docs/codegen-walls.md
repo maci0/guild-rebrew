@@ -1,24 +1,7 @@
 # Bounded negative results
 
-A failed set of C variants is evidence about those variants under those inputs,
-not proof that C cannot reproduce the reference, that the residue is a floor,
-or that the original used assembly. [Assembly evidence](assembly-audit.md) has a
-separate acceptance rule.
+Failed C variants prove only that those variants failed under those inputs — never that C cannot match, that a residue is a floor, or that native used asm ([assembly-audit.md](assembly-audit.md)).
 
-## Before reopening a probe
+Reopen a probe only with a new fact (corrected call/field/stack evidence, different compilation context, missing definition, or controlled compiler result — never local renames or repeated permutations).
 
-Check current source, native body, provenance, and original TU context.
-A new attempt needs a specific new fact: corrected call/field/stack evidence,
-a different original compilation context, a missing definition, or a controlled
-compiler result. Renaming locals or repeating exhausted permutations is not one.
-
-## Record a useful negative result
-
-State the target/VA, exact inputs, variants tried, observed effect, limits and replay
-receipt. Keep one record per experiment family; add corrections without overwriting
-earlier results. Whole-project status belongs in managed metadata. A byte delta
-describes an effect, not its cause.
-
-Use [C shapes](msvc6-c-shapes.md) for expression hypotheses and
-[register allocation](msvc6-allocator.md) for value/slot analysis. Preserve canonical
-whole-TU game flags; diagnostic overrides do not become production policy.
+Log target/VA, inputs, tried variants, observed effect, limits, and replay receipt (1 record/family; append corrections, never overwrite; status lives in metadata; byte delta = effect, not cause). Use [C shapes](msvc6-c-shapes.md) and [allocator](msvc6-allocator.md); keep canonical whole-TU flags.

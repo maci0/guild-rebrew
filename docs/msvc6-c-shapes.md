@@ -1,43 +1,11 @@
 # MSVC6 C shapes
 
-Use native instructions to choose a source hypothesis, then compare the complete
-compiled function with canonical whole-TU flags. These patterns depend on compiler context.
-[Measurement](measure-traps.md) defines the proof limits;
-[register allocation](msvc6-allocator.md) covers registers and stack slots.
+Pick hypotheses from native asm, then test full functions under canonical whole-TU flags ([measure-traps.md](measure-traps.md), [msvc6-allocator.md](msvc6-allocator.md), [codegen-walls.md](codegen-walls.md)).
 
-## Diagnose before rewriting
+- **Scale**: element type, byte offset vs index, stride · **Load vs addr**: ptr vs array/object · **Extension**: access width & signedness
+- **Extra/missing call/store**: CFG & reaching defs (incl. error paths) · **Jump**: signedness, flags, unordered FP · **Frame/args**: saves, pending pushes, reused slots
+- **x87**: operand order, stack depth, store/reload rounding, helper ABI · **Switch**: index/jump tables, bias, default · **Epilogue**: return sites, loop exits, cleanup · **Reg-only**: live ranges & TU context first
 
-| Difference | Check first |
-| --- | --- |
-| Wrong addressing scale | Declared element type, byte offset versus element index, native stride |
-| Load versus address calculation | Pointer object versus array/object address |
-| Wrong byte/word extension | Access width and each consumer's signedness |
-| Extra or missing call/store | Native CFG and reaching definitions, including failure paths |
-| Different jump | Signedness, flags and unordered FP behavior |
-| Shifted frame/arguments | Saved registers, pending pushes and reused argument slots |
-| Different x87 operation | Operand order, stack depth, store/reload rounding and helper contract |
-| Different switch | Raw index/jump tables, guard bias and default target |
-| Different epilogue | Actual return sites, loop exits and cleanup paths |
-| Register-only difference | Live ranges and original TU context before expression variations |
+Decl edits change addressing/aliasing/induction/liveness globally; algebraic identities break under signed overflow, FP rounding, or reloads.
 
-A declaration change can alter addressing, aliasing, induction or register liveness.
-A change that preserves bytes at one call site may change them elsewhere.
-Algebraic equality does not establish equivalence under signed overflow,
-FP rounding or observable reloads.
-
-## Common traps
-
-- An uninitialized C local may indicate missing recovery or native indeterminate
-  data. Trace every producer before adding an initializer.
-- A `float` memory operand does not prove that an x87 intermediate was rounded to
-  float. A store/reload boundary is separate evidence.
-- `__ftol` can serve both narrow and wide source conversions. Its qword temporary
-  and EDX:EAX output do not prove the caller's declared return type.
-- Unused declarations and definition order can affect code generation. Preserve
-  the original TU context during probes.
-- A `return` inside a loop can trigger epilogue merging. Check return placement
-  before treating shared epilogues as a compiler limit.
-- Keep logging literals, argument order and even native API-format mismatches
-  faithful. Correcting the game is a separate task.
-
-Check [negative results](codegen-walls.md) before reopening an exhausted probe family.
+**Traps**: trace producers before initializing uninit locals; `float` memory ops prove no float-rounded intermediates; `__ftol` (`EDX:EAX` + qword) proves no return type; unused decls & def order affect codegen; in-loop `return` can merge epilogues; keep native log strings, arg order, and format bugs intact.
