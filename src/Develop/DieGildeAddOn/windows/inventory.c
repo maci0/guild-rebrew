@@ -2362,7 +2362,8 @@ void ob_HandelTransportKarrenBauen(int sourceObj)
 							gm_LocalPlayerSlot * 0x21c + (char*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 						);
 						if (player_entry != 0) {
-							player_entry->f_50 = player_entry->f_50 + priceValue;
+							player_entry->round_cart_purchase_cost =
+								player_entry->round_cart_purchase_cost + priceValue;
 						}
 						cm_SendSellObjekt(*(int*) (sourceObj + 1), -1, choiceIndex + 0x134, 1, gm_ActiveTownIndex, 0);
 						d2_DialogCloseRequested = 1;
@@ -6720,7 +6721,7 @@ int d2_RunPaymentTargetDialog(char* entity)
 						(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[gm_LocalPlayerSlot]));
 					if (stats != 0) {
-						stats->f_28 += amount;
+						stats->round_sabotage_cost += amount;
 					}
 					cm_RequestMoveCredits(
 						*(int*) (entity + 4),

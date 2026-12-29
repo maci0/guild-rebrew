@@ -2172,7 +2172,7 @@ int am_ExecGebaeudeRenovieren(char* entity, char* repair_request, char* treasury
 	cm_SendTraceEnd((int) "renovieren");
 	entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(entity);
 	if (entry != 0) {
-		entry->f_44 = entry->f_44 + *(float*) (repair_request + 0x14);
+		entry->round_renovation_cost = entry->round_renovation_cost + *(float*) (repair_request + 0x14);
 	}
 	return 0xf;
 }

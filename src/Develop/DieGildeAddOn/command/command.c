@@ -7297,14 +7297,14 @@ int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 	strncpy(((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x30, cmd->name, sizeof(cmd->name));
 	entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((((char*) spiel_ActorSlots.gm_EntitySlotTable) + off));
 	if (entry != 0) {
-		entry->f_0 = *(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x50);
+		entry->family_id = *(unsigned short*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x50);
 		strncpy((char*) entry + 2, cmd->family_name, sizeof(cmd->family_name));
 		strncpy(((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x40, cmd->family_name, sizeof(cmd->family_name));
 		r2 = (char*) gm_LookupEntityRecordById(*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x60));
 		if (r2 != 0) {
 			strncpy(r2 + 0x40, cmd->family_name, sizeof(cmd->family_name));
 		}
-		entry->f_88.f32 = -1.0f;
+		entry->camera_pitch_fraction.f32 = -1.0f;
 	}
 	*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0x54) = cmd->random_seed;
 	*(unsigned char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + off + 0xc) = cmd->body.u8;
@@ -8712,7 +8712,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	}
 	player_entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) owner);
 	if (player_entry != 0) {
-		player_entry->f_24 = player_entry->f_24 + (int) production_value;
+		player_entry->round_production_value = player_entry->round_production_value + (int) production_value;
 	}
 	if ((result != (char*) 0) && ((*result = '\x01', packet->building_id != -1))) {
 		result[1] = '\x03';

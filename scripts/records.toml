@@ -853,6 +853,34 @@ skip_files = [
 
 [records.entity_table_entry.field_records]
 
+[records.entity_table_entry.field_names]
+"0x0" = "family_id"
+"0x14" = "round_robbery_income"
+"0x18" = "round_pickpocket_income"
+"0x1c" = "round_raid_income"
+"0x20" = "round_ransom_income"
+"0x24" = "round_production_value"
+"0x28" = "round_sabotage_cost"
+"0x2c" = "total_theft_income"
+"0x30" = "total_raid_income"
+"0x34" = "total_ransom_income"
+"0x38" = "total_production_value"
+"0x3c" = "total_trade_balance"
+"0x40" = "round_upgrade_cost"
+"0x44" = "round_renovation_cost"
+"0x48" = "round_loan_repayment_cost"
+"0x4c" = "round_hiring_cost"
+"0x50" = "round_cart_purchase_cost"
+"0x54" = "round_construction_cost"
+"0x60" = "cardgame_trigger_chance"
+"0x88" = "camera_pitch_fraction"
+"0x8c" = "camera_pos_x"
+"0x90" = "camera_pos_y"
+"0x94" = "camera_pos_z"
+"0x9c" = "camera_rot_x"
+"0xa0" = "camera_rot_y"
+"0xa4" = "camera_rot_z"
+
 [records.d2_win]
 struct_name = "D2_WIN_VIEW_TL"
 header = "src/Develop/Units/d2.v1/d2_win_view.h"

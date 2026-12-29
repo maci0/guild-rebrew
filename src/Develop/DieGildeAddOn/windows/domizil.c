@@ -455,7 +455,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 						(((char*) spiel_ActorSlots.gm_EntitySlotTable) + (unsigned int) gm_LocalPlayerSlot * 0x21c)
 					);
 					if (p != 0) {
-						p->f_28 += ids[sel];
+						p->round_sabotage_cost += ids[sel];
 					}
 					cm_RequestTransferCurrencyNoKill(
 						-1,
@@ -760,7 +760,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 						(KABINETT_ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[gm_LocalPlayerSlot]);
 					if (rec != 0) {
-						rec->f_28 += price;
+						rec->round_sabotage_cost += price;
 					}
 					cm_RequestTransferCurrencyNoKill(
 						-1,

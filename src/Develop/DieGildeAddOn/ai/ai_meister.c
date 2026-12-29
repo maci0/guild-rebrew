@@ -6314,7 +6314,7 @@ void ai_MeisterUpgrades(ENTITY_SLOT* actor)
 				(char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x21c * slot)
 			);
 			if (other != 0) {
-				other->f_44 = ((float) other->f_44 + amountf);
+				other->round_renovation_cost = ((float) other->round_renovation_cost + amountf);
 			}
 			actor->ai_spending_budget = ((float) actor->ai_spending_budget - amountf);
 		}
@@ -6405,7 +6405,7 @@ have:
 				(char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x21c * slot)
 			);
 			if (other != 0) {
-				other->f_40 = other->f_40 + amount;
+				other->round_upgrade_cost = other->round_upgrade_cost + amount;
 			}
 			cm_SendLogAction((int) "upgrade_meister_ai");
 			building = (BUILDING_RECORD*) actor->home_building.p;

@@ -65,7 +65,7 @@ stateDiagram-v2
 | 7 | Form open | btn-buy |  | Form open | Not enough money: this function shows nothing. |  | `eval_ObjektPreis2Credits` `sv_CompareSpielerWaehrung` | `ob_HandelTransportKarrenBauen:53` |
 | 8 | Yes/no box 0xd9 | answer | `yes` | Form destroyed | The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes. | `bought = 0x134 + choice` | `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `cm_SendSellObjekt` `d2_DestroyForm` `d2_ClearRadioGroup` | `ob_HandelTransportKarrenBauen:67` |
 | 9 | Yes/no box 0xd9 | answer | `!yes` | Form open | The player answers no and returns to the cart selection. |  |  | `ob_HandelTransportKarrenBauen:66` |
-| 10 | Form open | rmb |  | Form destroyed | The player right clicks to leave without buying. |  | `d2_DestroyForm` `d2_ClearRadioGroup` | `ob_HandelTransportKarrenBauen:95` |
+| 10 | Form open | rmb |  | Form destroyed | The player right clicks to leave without buying. |  | `d2_DestroyForm` `d2_ClearRadioGroup` | `ob_HandelTransportKarrenBauen:96` |
 
 ## Events
 

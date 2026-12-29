@@ -12887,7 +12887,7 @@ void d2_AcceptLoanOffer(char* building, char* offer)
 	);
 	p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (g));
 	if (p != 0) {
-		p->f_48 += ((HE_ACTION_RECORD*) offer)->f_b4.s32;
+		p->round_loan_repayment_cost += ((HE_ACTION_RECORD*) offer)->f_b4.s32;
 	}
 	if (slot->entity_state.c != 5) {
 		io_sprintf(txt, 0x18d8, *g, building, ((HE_ACTION_RECORD*) offer)->f_b4.s32);

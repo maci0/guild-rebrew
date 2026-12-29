@@ -6813,7 +6813,7 @@ void main_RundenBeginnSpieler(void)
 	ahm_DealPlayerPrototypes();
 	lokaler_spieler->f_58 = 0.5f;
 	lokaler_spieler->f_5c = 1.0f;
-	lokaler_spieler->f_60 = 1.0f;
+	lokaler_spieler->cardgame_trigger_chance = 1.0f;
 
 	if (cut_PendingCutscenesReady != 0) {
 		d2_BoundsBlock.d2_DirtyMinX = 0;
@@ -7166,7 +7166,8 @@ void main_RundenBeginnSpieler(void)
 							cm_SendTraceEnd(TURN_TRACE_NAME);
 							entity_id_feld = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(i));
 							if (entity_id_feld != 0) {
-								entity_id_feld->f_44 = ((float) entity_id_feld->f_44 + kosten);
+								entity_id_feld->round_renovation_cost =
+									((float) entity_id_feld->round_renovation_cost + kosten);
 							}
 							rest_breite = guthaben - kosten;
 						}
@@ -7579,8 +7580,8 @@ void main_RundenEndeSpieler(void)
 		(char*) (&spiel_ActorSlots.gm_EntitySlotTable)
 	)[(((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c]);
 	k = (((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c;
-	sel->f_3c += *(int*) (k + ((int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x1a0))) +
-				 *(int*) (k + ((int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x1a4)));
+	sel->total_trade_balance += *(int*) (k + ((int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x1a0))) +
+								*(int*) (k + ((int) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x1a4)));
 	d3_SetObjectPosition((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x8c));
 	d3_SetObjectAngle((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x9c));
 	if (cut_PendingCutscenesReady == 0) {
@@ -7626,60 +7627,60 @@ void main_RundenEndeSpieler(void)
 			*(int*) ((((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c + SUMMARY_PAID)
 		);
 	}
-	if (sel->f_40 != 0) {
-		io_Text((char*) (0x2014), sel->f_40);
-		runningTotal -= sel->f_40;
-		b200 = sel->f_40;
+	if (sel->round_upgrade_cost != 0) {
+		io_Text((char*) (0x2014), sel->round_upgrade_cost);
+		runningTotal -= sel->round_upgrade_cost;
+		b200 = sel->round_upgrade_cost;
 	}
-	if (sel->f_44 != 0) {
-		io_Text((char*) (0x2016), sel->f_44);
-		runningTotal -= sel->f_44;
-		b200 += sel->f_44;
+	if (sel->round_renovation_cost != 0) {
+		io_Text((char*) (0x2016), sel->round_renovation_cost);
+		runningTotal -= sel->round_renovation_cost;
+		b200 += sel->round_renovation_cost;
 	}
-	if (sel->f_48 != 0) {
-		io_Text((char*) (0x201b), sel->f_48);
-		runningTotal -= sel->f_48;
-		b200 += sel->f_48;
+	if (sel->round_loan_repayment_cost != 0) {
+		io_Text((char*) (0x201b), sel->round_loan_repayment_cost);
+		runningTotal -= sel->round_loan_repayment_cost;
+		b200 += sel->round_loan_repayment_cost;
 	}
-	if (sel->f_4c != 0) {
-		io_Text((char*) (0x201a), sel->f_4c);
-		runningTotal -= sel->f_4c;
-		b200 += sel->f_4c;
+	if (sel->round_hiring_cost != 0) {
+		io_Text((char*) (0x201a), sel->round_hiring_cost);
+		runningTotal -= sel->round_hiring_cost;
+		b200 += sel->round_hiring_cost;
 	}
-	if (sel->f_54 != 0) {
-		io_Text((char*) (0x2015), sel->f_54);
-		runningTotal -= sel->f_54;
-		b200 += sel->f_54;
+	if (sel->round_construction_cost != 0) {
+		io_Text((char*) (0x2015), sel->round_construction_cost);
+		runningTotal -= sel->round_construction_cost;
+		b200 += sel->round_construction_cost;
 	}
-	if (sel->f_28 != 0) {
-		io_Text((char*) (0x201c), sel->f_28);
-		runningTotal -= sel->f_28;
-		b200 += sel->f_28;
+	if (sel->round_sabotage_cost != 0) {
+		io_Text((char*) (0x201c), sel->round_sabotage_cost);
+		runningTotal -= sel->round_sabotage_cost;
+		b200 += sel->round_sabotage_cost;
 	}
-	if (sel->f_14 != 0) {
-		io_Text((char*) (0x200d), sel->f_14);
-		runningTotal += sel->f_14;
-		c1fc += sel->f_14;
+	if (sel->round_robbery_income != 0) {
+		io_Text((char*) (0x200d), sel->round_robbery_income);
+		runningTotal += sel->round_robbery_income;
+		c1fc += sel->round_robbery_income;
 	}
-	if (sel->f_18 != 0) {
-		io_Text((char*) (0x200c), sel->f_18);
-		runningTotal += sel->f_18;
-		c1fc += sel->f_18;
+	if (sel->round_pickpocket_income != 0) {
+		io_Text((char*) (0x200c), sel->round_pickpocket_income);
+		runningTotal += sel->round_pickpocket_income;
+		c1fc += sel->round_pickpocket_income;
 	}
-	if (sel->f_1c != 0) {
-		io_Text((char*) (0x200b), sel->f_1c);
-		runningTotal += sel->f_1c;
-		c1fc += sel->f_1c;
+	if (sel->round_raid_income != 0) {
+		io_Text((char*) (0x200b), sel->round_raid_income);
+		runningTotal += sel->round_raid_income;
+		c1fc += sel->round_raid_income;
 	}
-	if (sel->f_20 != 0) {
-		io_Text((char*) (0x2010), sel->f_20);
-		runningTotal += sel->f_20;
-		c1fc += sel->f_20;
+	if (sel->round_ransom_income != 0) {
+		io_Text((char*) (0x2010), sel->round_ransom_income);
+		runningTotal += sel->round_ransom_income;
+		c1fc += sel->round_ransom_income;
 	}
-	if (sel->f_50 != 0) {
-		io_Text((char*) (0x201d), sel->f_50);
-		runningTotal -= sel->f_50;
-		b200 += sel->f_50;
+	if (sel->round_cart_purchase_cost != 0) {
+		io_Text((char*) (0x201d), sel->round_cart_purchase_cost);
+		runningTotal -= sel->round_cart_purchase_cost;
+		b200 += sel->round_cart_purchase_cost;
 	}
 	if (runningTotal == 0) {
 		io_Text((char*) (0x201e));
@@ -7833,22 +7834,22 @@ void main_RundenEndeSpieler(void)
 	}
 	sv_CloseScrollPerga();
 fold:
-	sel->f_2c += sel->f_14 + sel->f_18;
-	sel->f_14 = 0;
-	sel->f_30 += sel->f_1c;
-	sel->f_18 = 0;
-	sel->f_34 += sel->f_20;
-	sel->f_1c = 0;
-	sel->f_38 += sel->f_24;
-	sel->f_20 = 0;
-	sel->f_24 = 0;
-	sel->f_28 = 0;
-	sel->f_40 = 0;
-	sel->f_44 = 0;
-	sel->f_48 = 0;
-	sel->f_4c = 0;
-	sel->f_50 = 0;
-	sel->f_54 = 0;
+	sel->total_theft_income += sel->round_robbery_income + sel->round_pickpocket_income;
+	sel->round_robbery_income = 0;
+	sel->total_raid_income += sel->round_raid_income;
+	sel->round_pickpocket_income = 0;
+	sel->total_ransom_income += sel->round_ransom_income;
+	sel->round_raid_income = 0;
+	sel->total_production_value += sel->round_production_value;
+	sel->round_ransom_income = 0;
+	sel->round_production_value = 0;
+	sel->round_sabotage_cost = 0;
+	sel->round_upgrade_cost = 0;
+	sel->round_renovation_cost = 0;
+	sel->round_loan_repayment_cost = 0;
+	sel->round_hiring_cost = 0;
+	sel->round_cart_purchase_cost = 0;
+	sel->round_construction_cost = 0;
 	if (g1f4 != 0) {
 		d2_DestroyFade((unsigned char*) g1f4);
 		g1f4 = 0;

@@ -3946,7 +3946,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 				(char*) &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[action->house]
 			);
 			if (entry != 0) {
-				entry->f_28 += action->f_d0.s32;
+				entry->round_sabotage_cost += action->f_d0.s32;
 			}
 			action->f_c4.s32 = *(int*) (result + 2);
 			he_AssignActionSlot(0, 0, *result, (unsigned char*) action);
@@ -4468,7 +4468,7 @@ void he_RunSpionage(char* ctx)
 				((char*) spiel_ActorSlots.gm_EntitySlotTable) + ((HE_ACTION_RECORD*) ctx)->house * 0x21c
 			);
 			if (house != 0) {
-				house->f_28 += ((HE_ACTION_RECORD*) ctx)->f_e4;
+				house->round_sabotage_cost += ((HE_ACTION_RECORD*) ctx)->f_e4;
 			}
 			((HE_ACTION_RECORD*) ctx)->f_d8 = *(int*) (ent + 4);
 			cm_RequestTransferCurrencyNoKill(
@@ -9672,7 +9672,7 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 			tabelle = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) auftraggeber);
 			if (tabelle != 0) {
-				tabelle->f_14 += beute;
+				tabelle->round_robbery_income += beute;
 			}
 			lager->round_activity_value += beute;
 			if (auftraggeber->entity_state.c == 6 || auftraggeber->entity_state.c == 7) {

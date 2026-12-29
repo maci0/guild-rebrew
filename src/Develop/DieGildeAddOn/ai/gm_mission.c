@@ -921,7 +921,7 @@ int ai_ExceedsEntityGoldThreshold(int id, char* thr)
 	if (p == 0) {
 		return 0;
 	}
-	return gm_AmountToUnits(p->f_38, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->total_production_value, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLDDETL 0x004a29f0 */
@@ -1052,7 +1052,8 @@ int gm_CheckCombinedAmountThreshold(int id, char* thr)
 	if (p == 0) {
 		return 0;
 	}
-	return gm_AmountToUnits(p->f_34 + p->f_2c, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->total_ransom_income + p->total_theft_income, ((char) gm_ActiveTownIndex)) >
+		   *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLD 0x004b4870 */
@@ -1067,7 +1068,7 @@ int gm_CheckPrimaryAmountThreshold(int id, char* thr)
 	if (p == 0) {
 		return 0;
 	}
-	return gm_AmountToUnits(p->f_30, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->total_raid_income, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLD 0x004b48b0 */
@@ -1082,7 +1083,7 @@ int gm_CheckSecondaryAmountThreshold(int id, char* thr)
 	if (p == 0) {
 		return 0;
 	}
-	return gm_AmountToUnits(p->f_3c, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->total_trade_balance, ((char) gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLDDETL 0x004a2d50 */

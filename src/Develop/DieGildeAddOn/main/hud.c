@@ -6059,13 +6059,13 @@ int sv_HandleScrolling(void)
 					(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 				)[gm_LocalPlayerSlot])));
 				if (p != 0) {
-					p->f_8c.s32 = ((H49_View*) d3_ActiveCamera)->x;
-					p->f_90 = ((H49_View*) d3_ActiveCamera)->y;
-					p->f_94.s32 = ((H49_View*) d3_ActiveCamera)->z;
-					p->f_9c = ((H49_View*) d3_ActiveCamera)->rx;
-					p->f_a0 = ((H49_View*) d3_ActiveCamera)->ry;
-					p->f_a4 = ((H49_View*) d3_ActiveCamera)->rz;
-					p->f_88.s32 = (*(int*) &d3_CameraPitchFraction);
+					p->camera_pos_x.s32 = ((H49_View*) d3_ActiveCamera)->x;
+					p->camera_pos_y = ((H49_View*) d3_ActiveCamera)->y;
+					p->camera_pos_z.s32 = ((H49_View*) d3_ActiveCamera)->z;
+					p->camera_rot_x = ((H49_View*) d3_ActiveCamera)->rx;
+					p->camera_rot_y = ((H49_View*) d3_ActiveCamera)->ry;
+					p->camera_rot_z = ((H49_View*) d3_ActiveCamera)->rz;
+					p->camera_pitch_fraction.s32 = (*(int*) &d3_CameraPitchFraction);
 				}
 			}
 			(*(int*) hud_State.d3_CameraTargetRotation) = ((H49_View*) d3_ActiveCamera)->rx;
