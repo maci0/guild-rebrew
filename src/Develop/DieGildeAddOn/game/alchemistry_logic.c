@@ -125,7 +125,6 @@ typedef struct {
 /* SIZE 0x24d */
 void* gm_LookupEntityRecordById(int);
 #endif
-extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 #if defined(REBREW_SERVER)
 int gm_RandomMod(int range);

@@ -85,10 +85,6 @@ extern int gm_AllEntitiesControllable;
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 #if defined(REBREW_SERVER)
 extern char* gm_MarketEntity;
-extern int gm_ObjectQueryVisitedCount;
-extern char gm_ObjectQueryScanArray;
-extern char gm_ObjectQueryIncludeChildren;
-extern char gm_ObjectQueryAllowUnfilteredMatch;
 #else
 int gm_NextNonHumanFamilyId = 0;
 int gm_CurrentHumanFamilyCount = 0;
@@ -10301,7 +10297,6 @@ int gm_CountChildren(char* e, int* out_count)
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
-extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 

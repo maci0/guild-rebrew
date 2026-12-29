@@ -196,8 +196,6 @@ extern volatile int tb_TimerTicks;
 #endif
 
 #if defined(REBREW_GOLD)
-extern short io_CursorXGold;
-extern short io_CursorYGold;
 #define io_ActiveInputCursorX (*(short*) ((char*) control_ButtonStore.ctr_MouseTmp + 0x00))
 #define CursorY2 (*(short*) ((char*) control_ButtonStore.ctr_MouseTmp + 0x02))
 #define io_ActiveInputDeltaX (*(short*) ((char*) control_ButtonStore.ctr_MouseTmp + 0x06))

@@ -9803,7 +9803,6 @@ typedef struct {
 /* SIZE 0x1c */
 #pragma pack()
 
-extern int gm_CalcPersonWealth(unsigned short raw_idx);
 extern void cm_RequestAllocWarEvent(char*, char*);
 
 /* ADDRESS: GOLDTL 0x0056aef0 */
@@ -10073,12 +10072,9 @@ typedef union {
 	unsigned char msg[0x114];
 } MsgBuf;
 
-extern unsigned short gm_LocalPlayerSlot;
 extern int gm_AllEntitiesControllable;
-extern int d3_CurrentContextIndex;
 
 extern void* cut_FindCutscene(int, int);
-extern int vCmp(float*, float*, float);
 /* ADDRESS: GOLDTL 0x0056b700 */
 /* ADDRESS: GOLDDETL 0x00551700 */
 /* ADDRESS: GOLD 0x005633d0 */

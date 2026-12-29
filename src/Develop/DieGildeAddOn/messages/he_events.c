@@ -2610,8 +2610,9 @@ void he_AllocPamphlet(u8* action)
 			clockPtr = action + 0x52;
 			*(pos14_7f4c00*) clockPtr = gm_ClockTimestampNow;
 			*((u32*) (action + 0x84)) = cm_SendSetHE(-1, action);
-			return msg_PamphletFault((void*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
-											  540 * (u32) * (u16*) (action + 8)));
+			msg_PamphletFault((void*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
+									   540 * (u32) * (u16*) (action + 8)));
+			return;
 		}
 	}
 

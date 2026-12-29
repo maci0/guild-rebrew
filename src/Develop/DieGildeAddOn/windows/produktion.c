@@ -8913,7 +8913,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	sv_ClearObjectSelection();
 	d2_RestoreHudAfterDialog();
 	d2_DestroyForm(total);
-	return sv_ZoomOut();
+	sv_ZoomOut();
 }
 
 #else
@@ -9073,7 +9073,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	sv_ClearObjectSelection();
 	d2_RestoreHudAfterDialog();
 	d2_DestroyForm(total);
-	return sv_ZoomOut();
+	sv_ZoomOut();
 }
 
 #endif
@@ -13070,7 +13070,7 @@ void d2_ShowLoanDialog(char* p)
 	if (prev != -1) {
 		d2_ClearRadioGroup(prev);
 	}
-	return sv_ZoomOut();
+	sv_ZoomOut();
 }
 
 /* ADDRESS: GOLDTL 0x005a4960 */

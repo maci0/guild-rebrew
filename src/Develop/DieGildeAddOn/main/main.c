@@ -398,8 +398,6 @@ extern float msx_MasterFadeTarget;
 
 #if defined(REBREW_GOLD)
 extern char* d2_GoldUiDrawingSurface;
-#else
-extern unsigned int d3_AnimCacheBudget;
 #endif
 
 /* Shared prototypes */

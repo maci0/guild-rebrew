@@ -558,14 +558,16 @@ typedef struct {
 
 #endif
 
+#if defined(REBREW_SERVER)
 extern const float g_const_0_0;
 extern int gm_NextEntityId;
 extern int cut_ServerNextCutsceneId;
-unsigned short* gm_ff_Objekt(int, int, int, ...);
-extern int cm_SaveRequestSlot;
 #if defined(REBREW_LEGACY_SERVER_LAYOUT)
 extern unsigned char gm_ActiveTownIndex;
 #endif
+#endif
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+extern int cm_SaveRequestSlot;
 ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
 char* gm_AllocGebaeude(uchar, unsigned short);
 short* gm_ResolveParentEntity(short*);
@@ -677,8 +679,6 @@ int d2_IsPrivilegeMessageEnabled(int);
 void* evt_FindById(int);
 int evt_ExitScript(char*);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
-extern int d3_CurrentContextIndex;
-extern signed char d3_BuildingCategorySceneIndices[36];
 void d3_SelectUniverse(int a, int b);
 char* ch_Action(char*, int, ...);
 int ch_FindCharacter(void* name);

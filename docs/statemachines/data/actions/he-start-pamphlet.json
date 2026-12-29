@@ -163,7 +163,7 @@
         "msg_PamphletSchutzkreutz"
       ],
       "doc": "The target owns an item that protects against pamphlets. The actor has already paid and committed the crime, but the campaign is cancelled and both sides are notified.",
-      "src": "he_AllocPamphlet:74"
+      "src": "he_AllocPamphlet:75"
     },
     {
       "from": "created",
@@ -186,7 +186,7 @@
         "msg_PamphletTarget",
         "cm_SendSetHE"
       ],
-      "src": "he_AllocPamphlet:84",
+      "src": "he_AllocPamphlet:85",
       "doc": "The actor pays 1 action point, the smear is logged as a crime and the campaign starts with a random starting point for its walk through the characters."
     }
   ],

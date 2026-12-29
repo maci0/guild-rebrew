@@ -5452,7 +5452,6 @@ typedef struct {
 	short height;
 } D2_54_Rec;
 
-extern void* d2_GetResourceData(int);
 extern int gfx_LockSurface(void*);
 extern int gfx_UnlockSurface(void*);
 extern void d2_AddDirtyRect(int, int, int, int);

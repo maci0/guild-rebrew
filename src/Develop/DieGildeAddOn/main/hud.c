@@ -332,7 +332,6 @@ extern int d2_HudPlayerStatsButtonId;
 extern int d2_HudMsgFilterBtnId;
 extern int d2_HudCityMapButtonId;
 extern int d2_HudCompassButtonId;
-extern int d2_HudTopBarWindowId;
 extern int d2_HudThemeResourceId;
 extern int d2_InfoPanelFormId;
 extern int d2_CurrentValueBar;
@@ -4511,17 +4510,10 @@ void d3t_SetSnow(int*, int, ...);
 void d3t_SetRain(int*, int, ...);
 
 extern unsigned int d3_LastSceneScriptTick;
-extern CameraPreset d3_CameraPosPresets[3];
-extern CameraPreset d3_CameraDirPresets[3];
-extern float d3_CameraMinHeight;
 extern float d3_CameraMinPitch;
-extern float d3_CameraMaxHeight;
 extern float d3_CameraMaxPitch;
 extern int d3_CameraAnimDuration;
 extern float d3_CameraPanSpeedScale;
-extern SKY_LAYER_PRESET gm_FineSkyPresets[4];
-extern SKY_LAYER_PRESET gm_CloudySkyPresets[3];
-extern SKY_LAYER_PRESET gm_DarkSkyPresets[3];
 
 #pragma pack(1)
 /* SIZE 0xa */

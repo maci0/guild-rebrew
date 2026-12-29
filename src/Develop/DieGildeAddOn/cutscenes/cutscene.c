@@ -1776,8 +1776,12 @@ typedef struct TrialLaw {
 	unsigned char b1f[5]; /* +0x1f */
 } TrialLaw;
 
+#ifndef max
 #define max(a, b) ((a) > (b) ? (a) : (b))
+#endif
+#ifndef min
 #define min(a, b) ((a) < (b) ? (a) : (b))
+#endif
 
 /* ADDRESS: GOLDTL 0x004dcf50 */
 /* ADDRESS: GOLD 0x004db700 */
@@ -8091,14 +8095,6 @@ int d2_ShowMessageBox(char* text, unsigned int flags)
 }
 
 /* --- cut_registry.c --- */
-extern void cut_RegisterEventCallbacks(
-	int idx,
-	EVENT_RUN runEvent,
-	void* stepEvent,
-	void* handleEvent,
-	EVENT_CHECK checkEvent,
-	unsigned char flags
-);
 
 struct CUTSCENE_EVENT_SLOT {
 	int id;

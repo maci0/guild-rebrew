@@ -10666,8 +10666,6 @@ int ob_PotionActiveInBuilding(BUILDING_RECORD* entity, int objekt_id)
 }
 
 /* --- gm_TickStampedItems.c --- */
-extern unsigned short gm_LocalPlayerSlot;
-extern unsigned char gm_ActiveTownIndex;
 
 typedef struct INV_STAMPED_ENTITY_SLOT {
 	unsigned short slot_flag;

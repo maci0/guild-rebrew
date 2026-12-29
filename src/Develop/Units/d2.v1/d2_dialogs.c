@@ -8303,8 +8303,6 @@ typedef struct CityEntry {
 
 typedef short D2_TEXT_COORD;
 
-extern unsigned char gm_ActiveTownIndex;
-
 int d2_TutorialAllowsFlag(int mask);
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
@@ -9543,8 +9541,6 @@ typedef struct {
 	unsigned short w62;
 	char pad64[0x94];
 } Msg;
-
-extern unsigned short gm_LocalPlayerSlot;
 
 unsigned short gm_RandomMod(unsigned short n);
 int cm_GetCommandStatus(int i);

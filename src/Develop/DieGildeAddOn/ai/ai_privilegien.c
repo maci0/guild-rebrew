@@ -22,8 +22,12 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 /* clang-format on */
 
+#ifndef max
 #define max(a, b) ((a) > (b) ? (a) : (b))
+#endif
+#ifndef min
 #define min(a, b) ((a) < (b) ? (a) : (b))
+#endif
 
 typedef struct {
 	unsigned short id;
