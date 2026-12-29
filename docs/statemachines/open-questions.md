@@ -6849,7 +6849,7 @@ instruction, and edition differences.
 ### [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md)
 
 - d2_TickFadeOverlays is the GOLD build of d2_SweepFadeOverlays. GOLD passes 1 instead of 0 as the second texture load argument.
-- With neither flag 1 nor 2 set d2_UpdateScreenFade never assigns the opacity; no such caller was looked for.
+- With neither flag 1 nor 2 set d2_UpdateFade never assigns the opacity; no such caller was looked for.
 - MASTER:375 calls the sweep only when the render branch was skipped and d2_InsideBuildingActive is set.
 
 ### [Game options screen](machines/ui/ui-d2-game-options.md)
@@ -7091,7 +7091,7 @@ instruction, and edition differences.
 
 ### [Image cross fade element (GOLD)](machines/ui/ui-d2-image-crossfade-gold.md)
 
-- No creator of kind 0x44 elements exists in the code or the shipped resource table, so the start value 0 of step is an assumption. Examined in GOLD: d2_StepFadeOverlay has one caller, d2_RenderAllElements (0x0046dee9, case 0x44); d2_CreateGuiElement takes the kind from the resource table (d2_FileObjTable + id * 0x54 + 0x3c); the other callers of d2_AllocGuiElement set other kinds (for example 0x47 at 0x0046c2ab); no instruction in .text stores the immediate 0x44 to a control's kind field at +0x18 or to a resource record's kind at +0x3c, and no d2 function writes +0x3c of a resource record at all (the records are read whole from the GFX file). The GUI resource table holds no kind 0x44 entry either: GOLD opens it with the format '%sgfx\%s' (0x5fea48) and d2_Open reads a dword count and count records of 0x54 bytes (d2_Open:232-247). The installed gfx\GILDE_ADD_ON_ENGLISH.GFX has 2015 records whose kind dword at +0x3c is only 1, 4, 5, 7 or 8. So no shipped resource and no code creates a kind 0x44 element, and this machine does not run with the shipped data.
+- No creator of kind 0x44 elements exists in the code or the shipped resource table, so the start value 0 of step is an assumption. Examined in GOLD: d2_XFadeUpdate has one caller, d2_RenderAllElements (0x0046dee9, case 0x44); d2_CreateGuiElement takes the kind from the resource table (d2_FileObjTable + id * 0x54 + 0x3c); the other callers of d2_AllocGuiElement set other kinds (for example 0x47 at 0x0046c2ab); no instruction in .text stores the immediate 0x44 to a control's kind field at +0x18 or to a resource record's kind at +0x3c, and no d2 function writes +0x3c of a resource record at all (the records are read whole from the GFX file). The GUI resource table holds no kind 0x44 entry either: GOLD opens it with the format '%sgfx\%s' (0x5fea48) and d2_Open reads a dword count and count records of 0x54 bytes (d2_Open:232-247). The installed gfx\GILDE_ADD_ON_ENGLISH.GFX has 2015 records whose kind dword at +0x3c is only 1, 4, 5, 7 or 8. So no shipped resource and no code creates a kind 0x44 element, and this machine does not run with the shipped data.
 - The dword 0xf8abc8 cleared at the end (0x004761f9) has no other direct reader or writer in GOLD: its other seven occurrences in .text (0x00476b9c to 0x00476e85) are loop end compares for d2_DisplayCounters (0xf8ab80, 6 entries of 0x0c bytes), whose end is 0xf8abc8. Its purpose is unknown.
 
 ### [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md)
@@ -7563,7 +7563,7 @@ instruction, and edition differences.
 
 - opt_CreateOptionBackground: GOLD 0x005d70f0, GOLDDE 0x005d6fa0, GOLDTL 0x005e3b70 and GOLDDETL 0x005c50c0. opt_ReleaseOptionBackground: GOLD 0x005d71d0, GOLDDE 0x005d7080, GOLDTL 0x005e3c40 and GOLDDETL 0x005c5190. The instruction addresses on this page are those of GOLD.
 - Base v1.01 supplies both fade names. GOLD has only two callers: opt_InGameOptions at 0x005d78c0 (fade in at 0x005d78e5, return at 0x005d7c72, so it pairs the two halves) and opt_GameOptions (fade in only, at 0x005d7060). So the options menu over backdrop sprite 0x794 is between the fades, not a separate town overview.
-- d2_StartScreenFade (GOLD 0x004767c0, RELOC) stores the sixth argument as the duration in timer ticks (+0x54) and the seventh as the flags word (+0). The GOLD per frame update at 0x00476890 computes v = elapsed / duration for flag 1 (fade to black over 0x1e = 30 ticks) and 1 - elapsed / duration for flag 2, sets flag 4 when v reaches 1.0 or 0.0, and frees the sprite once flags 4 and 8 are both set (0x004769b2..0x00476a4d). So (0x32, 10) fades the black overlay out over 50 ticks and frees itself.
+- d2_CreateFade (GOLD 0x004767c0, RELOC) stores the sixth argument as the duration in timer ticks (+0x54) and the seventh as the flags word (+0). The GOLD per frame update at 0x00476890 computes v = elapsed / duration for flag 1 (fade to black over 0x1e = 30 ticks) and 1 - elapsed / duration for flag 2, sets flag 4 when v reaches 1.0 or 0.0, and frees the sprite once flags 4 and 8 are both set (0x004769b2..0x00476a4d). So (0x32, 10) fades the black overlay out over 50 ticks and frees itself.
 
 ### [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md)
 

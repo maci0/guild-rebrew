@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the first byte of the fade sprite returned by d2_StartScreenFade."
+      "doc": "Bit 4 of the first byte of the fade sprite returned by d2_CreateFade."
     },
     {
       "name": "debt_due",
@@ -106,7 +106,7 @@
     {
       "id": "fade-out",
       "label": "Fade to black",
-      "doc": "The screen fades to black before the summary scroll appears. d2_StartScreenFade(0, 0, width, height, BLACK, 0x1e, 1), then frames until the sprite reports bit 4."
+      "doc": "The screen fades to black before the summary scroll appears. d2_CreateFade(0, 0, width, height, BLACK, 0x1e, 1), then frames until the sprite reports bit 4."
     },
     {
       "id": "camera",
@@ -158,7 +158,7 @@
       "guard": "cutscenes_ready",
       "src": "0x0054164c",
       "calls": [
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The end of round presentation is active, so the screen starts fading to black."
     },
@@ -214,8 +214,8 @@
         "d2_UpdateViewportCenter",
         "sv_OpenScrollPerga",
         "d2_CenterDialogWindows",
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade",
+        "d2_DestroyFade",
+        "d2_CreateFade",
         "d2_SetForm",
         "io_Text",
         "gm_time_Real2Pseudo",
@@ -277,7 +277,7 @@
       "src": "0x00541f3f",
       "calls": [
         "gm_CheckAndCollectEntityDebt",
-        "d2_ReleaseOverlaySprite",
+        "d2_DestroyFade",
         "cut_ExecuteCutscene"
       ],
       "doc": "The costs of the round could not be covered, so the debt cutscene is started."

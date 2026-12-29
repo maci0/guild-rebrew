@@ -1430,15 +1430,7 @@ int gfx_Clear(char* surface);
 void dd_Flip(void);
 #else
 void d2_DestroyElement(int h);
-void d2_StartScreenFade(
-	int left,
-	int top,
-	int width,
-	int height,
-	char* textureName,
-	int duration_ticks,
-	int fade_flags
-);
+void d2_CreateFade(int left, int top, int width, int height, char* textureName, int duration_ticks, int fade_flags);
 void d3_PresentFrame(void);
 #endif
 
@@ -1537,7 +1529,7 @@ void sv_HandleLoadingProgress(int phase, int cur, int max)
 			d2_DestroyElement(d2_ProgressOverlayGaugeId);
 			d2_ProgressOverlayGaugeId = -1;
 			d2_SuppressOverlay = 0;
-			d2_StartScreenFade(
+			d2_CreateFade(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -3403,7 +3395,7 @@ int gfx_Clear(char* surface);
 /* removed conflicting: int gfx_LockSurface(char* s); */
 /* removed conflicting: void gfx_UnlockSurface(void* s); */
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
-void* d2_StartScreenFade(int x, int y, int w, int h, char* textureName, int duration, int flags);
+void* d2_CreateFade(int x, int y, int w, int h, char* textureName, int duration, int flags);
 /* removed conflicting: int main_RunFrameLoop(void* handler_fn, int flags); */
 
 /* ADDRESS: GOLD 0x00524050 */
@@ -3421,7 +3413,7 @@ void d2_RestoreHudPanels(void)
 	}
 	dst = *(D2_SURFACE_DIM**) &d2_GoldUiDrawingSurface;
 	gfx_CopySurface(0, 0, dst->width, dst->height, *(int*) &d2_ScreenSurface, 0, 0, (int) dst);
-	sprite = d2_StartScreenFade(
+	sprite = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -3431,7 +3423,7 @@ void d2_RestoreHudPanels(void)
 		1
 	);
 	MASTER(0, 0x1c6);
-	d2_ReleaseOverlaySprite(sprite);
+	d2_DestroyFade(sprite);
 	d2_CenterWindowAxes(d2_HudTopBarWindowId, 1);
 	gfx_CopySurface(
 		0,
@@ -14634,7 +14626,7 @@ int MASTER(int handler_fn, unsigned int flags)
 			d2_RenderAllElements();
 		}
 		gfx_UnlockSurface((void*) d2_ScreenSurface);
-		d2_DrawAllSprites();
+		d2_UpdateAllFades();
 	}
 	else if (d2_InsideBuildingActive.active != 0) {
 		d2_TickFadeOverlays();

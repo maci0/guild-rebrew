@@ -29715,7 +29715,7 @@
   {
     "va": 4665536,
     "size": 137,
-    "name": "fcn.004730c0",
+    "name": "d2_CreateFade",
     "extent_history": [
       {
         "old_size": 144,
@@ -29729,7 +29729,7 @@
   {
     "va": 4665680,
     "size": 62,
-    "name": "fcn.00473150",
+    "name": "d2_DestroyFade",
     "extent_history": [
       {
         "old_size": 64,
@@ -29743,7 +29743,7 @@
   {
     "va": 4665744,
     "size": 289,
-    "name": "fcn.00473190",
+    "name": "d2_UpdateFade",
     "extent_history": [
       {
         "old_size": 304,
@@ -29757,7 +29757,7 @@
   {
     "va": 4666048,
     "size": 41,
-    "name": "fcn.004732c0",
+    "name": "d2_UpdateAllFades",
     "extent_history": [
       {
         "old_size": 41,
@@ -29778,7 +29778,7 @@
   {
     "va": 4666096,
     "size": 40,
-    "name": "fcn.004732f0",
+    "name": "d2_DestroyAllFades",
     "extent_history": [
       {
         "old_size": 40,

@@ -923,6 +923,9 @@ Game functions cited as the source of a machine.
 | `d2_CloseWindow` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | EXACT |
 | `d2_ConfirmMeisterbrief` | [Meisterbrief request dialog](machines/ui/ui-d2-confirm-meisterbrief-dialog.md) | source | EXACT |
 | `d2_CreateElementCore` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | native | EXACT |
+| `d2_CreateFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
+| `d2_CreateFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
+| `d2_CreateFade` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d2_CreateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | EXACT |
 | `d2_CreateGauge` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
 | `d2_CreateWindow` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | native | EXACT |
@@ -931,6 +934,7 @@ Game functions cited as the source of a machine.
 | `d2_DestroyElement` | [GUI element destroy by control kind](machines/ui/ui-element-destroy.md) | source | EXACT |
 | `d2_DestroyElement` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | EXACT |
 | `d2_DestroyElement` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
+| `d2_DestroyFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_DestroyForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | EXACT |
 | `d2_DestroyForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | EXACT |
 | `d2_DestroyHudForm` | [Combat command popup form](machines/ui/ui-d2-combat-command-form.md) | source | EXACT |
@@ -1051,7 +1055,6 @@ Game functions cited as the source of a machine.
 | `d2_RefreshTownView` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | EXACT |
 | `d2_RefreshTownView` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `d2_RefreshWorkshopInventoryGrids` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | EXACT |
-| `d2_ReleaseOverlaySprite` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_ReleaseSurfaceGroup` | [Shared texture surface reference count](machines/ui/ui-d2-texture-surface-refcount.md) | source | EXACT |
 | `d2_RenderAllElements` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | native | EXACT |
 | `d2_RenderAllElements` | [Label first draw mode](machines/ui/ui-d2-label-redraw-mode.md) | native | EXACT |
@@ -1359,16 +1362,11 @@ Game functions cited as the source of a machine.
 | `d2_StartEntfuehrungDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | EXACT |
 | `d2_StartGrabpflege` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | EXACT |
 | `d2_StartRaubzugTargetSelect` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | EXACT |
-| `d2_StartScreenFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
-| `d2_StartScreenFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
-| `d2_StartScreenFade` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d2_StartThievesGuildSpyPicker` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | EXACT |
 | `d2_StartTutorial` | [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md) | source | EXACT |
 | `d2_StartZollkasseTargetSelect` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | EXACT |
 | `d2_StartZunftLevel2Action` | [Guild level 2 action start](machines/ui/ui-d2-zunft-level2-start.md) | source | EXACT |
 | `d2_StartZunftLevel2Action` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
-| `d2_StepFadeOverlay` | [Image cross fade element (GOLD)](machines/ui/ui-d2-image-crossfade-gold.md) | source | RELOC |
-| `d2_StepFadeOverlay` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
 | `d2_StepTutorialStateMachine` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | EXACT |
 | `d2_StepTutorialStateMachine` | [Tutorial hint box blink](machines/ui/ui-d2-tutorial-hint-blink.md) | native | EXACT |
 | `d2_StepTutorialStateMachine` | [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md) | native | EXACT |
@@ -1407,6 +1405,7 @@ Game functions cited as the source of a machine.
 | `d2_UpdateCombatUnitHud` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | EXACT |
 | `d2_UpdateDealSummaryLog` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | EXACT |
 | `d2_UpdateDealSummaryLog` | [Hit result log box](machines/ui/ui-d2-deal-summary-log.md) | source | EXACT |
+| `d2_UpdateFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_UpdateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | EXACT |
 | `d2_UpdateHoverSlotDialogs` | [Action popup focus](machines/ui/ui-d2-action-popup-focus.md) | source | RELOC |
 | `d2_UpdateHudVisibility` | [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md) | source | EXACT |
@@ -1432,7 +1431,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateRentGraveOptions` | [Grave choice dialog](machines/ui/ui-d2-rent-grave-dialog.md) | source | EXACT |
 | `d2_UpdateRouteMapControlStates` | [Building marker in the trade route editor](machines/ui/ui-d2-trade-route-map-marker.md) | source | EXACT |
 | `d2_UpdateRoutePointImage` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | EXACT |
-| `d2_UpdateScreenFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_UpdateSelectedControl` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | EXACT |
 | `d2_UpdateSelectedControl` | [Text caret element](machines/ui/ui-text-caret-element.md) | source | EXACT |
 | `d2_UpdateSelectedControl` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
@@ -1459,6 +1457,8 @@ Game functions cited as the source of a machine.
 | `d2_UpdateWindowScroll` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md) | source | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
+| `d2_XFadeUpdate` | [Image cross fade element (GOLD)](machines/ui/ui-d2-image-crossfade-gold.md) | source | RELOC |
+| `d2_XFadeUpdate` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
 | `d3_AcquireSlot170` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
 | `d3_AdjustCameraHeight` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
 | `d3_AdjustCameraHeight` | [Camera height following the terrain](machines/engine3d/d3-camera-height-follow.md) | source | EXACT |

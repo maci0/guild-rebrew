@@ -745,7 +745,7 @@
     "reason": "Closes the window and destroys the frame of each of the six combat unit cards that is open, marking it -1."
   },
   {
-    "functions": ["d2_ClearOverlaySprites"],
+    "functions": ["GOLD.d2_DestroyAllFades"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Frees every allocated one of the 32 overlay sprites and empties its slot."
@@ -1133,7 +1133,7 @@
     "reason": "Draws the caption text above the first window of every form whose label flag is 1 and whose element is visible; no recovered C caller."
   },
   {
-    "functions": ["d2_DrawAllSprites"],
+    "functions": ["GOLD.d2_UpdateAllFades"],
     "verdict": "stateless",
     "reason": "Draws every allocated one of the 32 overlay sprites onto the screen surface."
   },
@@ -1149,7 +1149,7 @@
     "reason": "GOLD: draws the current frame of one animation slot with an offset shadow when the slot has one."
   },
   {
-    "functions": ["d2_DrawAnimatedSprite"],
+    "functions": ["GOLD.d2_UpdateFade"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "GOLD: draws one fade overlay sprite at its time-based alpha, repairs the uncovered screen edges and sets the done flag 4 when the fade reaches its end."

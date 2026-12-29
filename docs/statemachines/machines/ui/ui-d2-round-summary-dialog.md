@@ -50,7 +50,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The round is ending and the summary has not started. |  |
 | Start |  | choice | The summary begins and decides whether it will be shown at all. Clears d2_InsideBuildingActive (0x7e2700). |  |
-| Fade to black |  | normal | The screen fades to black before the summary scroll appears. d2_StartScreenFade(0, 0, width, height, BLACK, 0x1e, 1), then frames until the sprite reports bit 4. |  |
+| Fade to black |  | normal | The screen fades to black before the summary scroll appears. d2_CreateFade(0, 0, width, height, BLACK, 0x1e, 1), then frames until the sprite reports bit 4. |  |
 | Camera and income |  | choice | The camera jumps back to the player's saved view and the round's income is booked. Adds slot fields +0x1a0 and +0x1a4 to entry field +0x3c and moves the active camera to the stored position and rotation of the player's table entry. |  |
 | Scroll open |  | normal | The player reads the balance scroll of the past round: income, costs, loan interest, office income, taxes and the resulting money. A narrator voice plays. Scroll perga form with scroll buttons, backdrop 0x79d, voice RollenKurz_s_01. sv_UpdateScrollPerga runs every frame. |  |
 | Fold counters |  | choice | The round is closed in the books: this round's income and cost counters are added to the running totals and reset. Entry +0x2c += +0x14 + +0x18, +0x30 += +0x1c, +0x34 += +0x20, +0x38 += +0x24, then fields +0x14 to +0x28 and +0x40 to +0x54 are cleared. A leftover fade sprite is released. |  |
@@ -62,16 +62,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Start | The summary starts with nothing shown yet. | `shown = 0`<br>`debt_cutscene = 0`<br>`dynasty_reset = 0`<br>`close_requested = 0` |  | `0x00541620` |
-| 1 | Start | automatic | `cutscenes_ready` | Fade to black | The end of round presentation is active, so the screen starts fading to black. |  | `d2_StartScreenFade` | `0x0054164c` |
+| 1 | Start | automatic | `cutscenes_ready` | Fade to black | The end of round presentation is active, so the screen starts fading to black. |  | `d2_CreateFade` | `0x0054164c` |
 | 2 | Start | automatic |  | Camera and income | The end of round presentation is not active, so there is no fade. |  |  | `0x0054164c` |
 | 3 | Fade to black | frame | `fade_done` | Camera and income | The screen is black and the summary can be built. |  |  | `0x00541690` |
 | 4 | Fade to black | frame |  | Fade to black | The screen is still getting darker, so the summary waits. |  | `MASTER` | `0x00541681` |
 | 5 | Camera and income | automatic | `!cutscenes_ready` | Fold counters | Without the presentation the scroll is skipped. Only the bookkeeping happens. |  | `gm_GetEntityTableEntry` `d3_SetObjectPosition` `d3_SetObjectAngle` | `0x00541714` |
-| 6 | Camera and income | automatic |  | Scroll open | The balance scroll is filled line by line and shown to the player. Releases the first fade sprite, starts the fade with mode 10 and builds all report lines before the loop. | `shown = 1` | `gm_GetEntityTableEntry` `d3_SetObjectPosition` `d3_SetObjectAngle` `d2_SetOverlayAnimation` `d2_DestroyHudOverlay` `d2_UpdateViewportCenter` `sv_OpenScrollPerga` `d2_CenterDialogWindows` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `d2_SetForm` `io_Text` `gm_time_Real2Pseudo` `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_CalcBuildingRoundBalance` `gm_FindNextFilteredEntity` `he_GetActiveKrediteByLender` `amt_ProcessPrivilegeIncome` `sim_BillPlayerTaxes` `he_GetActiveKrediteByBorrower` `gm_AccumulateTyped2` `d2_ToggleActionPopupBar` `gfx_Clear` `d2_SetBackdropResource` `d2_AddWindowScrollButtons` `sb_PlayByName` | `0x00541e57` |
+| 6 | Camera and income | automatic |  | Scroll open | The balance scroll is filled line by line and shown to the player. Releases the first fade sprite, starts the fade with mode 10 and builds all report lines before the loop. | `shown = 1` | `gm_GetEntityTableEntry` `d3_SetObjectPosition` `d3_SetObjectAngle` `d2_SetOverlayAnimation` `d2_DestroyHudOverlay` `d2_UpdateViewportCenter` `sv_OpenScrollPerga` `d2_CenterDialogWindows` `d2_DestroyFade` `d2_CreateFade` `d2_SetForm` `io_Text` `gm_time_Real2Pseudo` `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_CalcBuildingRoundBalance` `gm_FindNextFilteredEntity` `he_GetActiveKrediteByLender` `amt_ProcessPrivilegeIncome` `sim_BillPlayerTaxes` `he_GetActiveKrediteByBorrower` `gm_AccumulateTyped2` `d2_ToggleActionPopupBar` `gfx_Clear` `d2_SetBackdropResource` `d2_AddWindowScrollButtons` `sb_PlayByName` | `0x00541e57` |
 | 7 | Scroll open | accept |  | Scroll open | The player has read the summary and confirms it. | `close_requested = 1` |  | `0x00541e7b` |
 | 8 | Scroll open | frame | `close_requested` | Fold counters | The scroll is rolled up and destroyed. |  | `sv_CloseScrollPerga` | `0x00541e95` |
 | 9 | Scroll open | frame |  | Scroll open | The player is still reading. The scroll animation is advanced. |  | `sv_UpdateScrollPerga` | `0x00541e95` |
-| 10 | Fold counters | automatic | `debt_due` | Debt cutscene | The costs of the round could not be covered, so the debt cutscene is started. | `debt_cutscene = 1` | `gm_CheckAndCollectEntityDebt` `d2_ReleaseOverlaySprite` `cut_ExecuteCutscene` | `0x00541f3f` |
+| 10 | Fold counters | automatic | `debt_due` | Debt cutscene | The costs of the round could not be covered, so the debt cutscene is started. | `debt_cutscene = 1` | `gm_CheckAndCollectEntityDebt` `d2_DestroyFade` `cut_ExecuteCutscene` | `0x00541f3f` |
 | 11 | Fold counters | automatic |  | Done | The costs of the round were covered. Nothing else happens. |  | `gm_CheckAndCollectEntityDebt` | `0x00541f3f` |
 | 12 | Debt cutscene | automatic | `pending_flag` | Done | The cutscene flagged the player's dynasty slot for a reset, so it is reset. The code does not say more about the flag's meaning. d2_RoundSummaryPendingFlag is cleared afterwards. | `dynasty_reset = 1` | `main_HotseatCleanUp` | `0x00541fc4` |
 | 13 | Debt cutscene | automatic |  | Done | The cutscene ended without the reset flag. |  |  | `0x00541fdb` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `cutscenes_ready` | input | bool | 1 |  | cut_PendingCutscenesReady (0x6a3420) is nonzero. Without it the scroll is skipped. |
-| `fade_done` | input | bool | 0 |  | Bit 4 of the first byte of the fade sprite returned by d2_StartScreenFade. |
+| `fade_done` | input | bool | 0 |  | Bit 4 of the first byte of the fade sprite returned by d2_CreateFade. |
 | `debt_due` | input | bool | 0 |  | gm_CheckAndCollectEntityDebt(local slot, -(building costs + taxes + loan interest)) is nonzero. |
 | `pending_flag` | input | bool | 0 |  | d2_RoundSummaryPendingFlag (0x774968) is nonzero after the cutscene. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested (0x774654). |

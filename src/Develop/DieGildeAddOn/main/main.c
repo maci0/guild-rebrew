@@ -479,7 +479,7 @@ void msx_Init(int, int, int);
 void init_Open(void);
 void ch_Open(void);
 void ahm_ReloadAlchemyPrototypes(int);
-unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+unsigned char* d2_CreateFade(int, int, int, int, char*, int, int);
 void evt_Open(void);
 void txt_ResetHistoryTextBanks(void);
 int io_AcquireKeyboard(int);
@@ -1671,7 +1671,7 @@ int main_OpenGameEngine(void)
 	gm_LoadHistoricalTable();
 	cut_InitCombatActionWeights();
 	d2_DestroyForm(screen);
-	fade = d2_StartScreenFade(
+	fade = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -1683,7 +1683,7 @@ int main_OpenGameEngine(void)
 	while ((*fade & 4) == 0) {
 		MASTER(0, 0x24087);
 	}
-	d2_ReleaseOverlaySprite(fade);
+	d2_DestroyFade(fade);
 	n = 0x8c;
 	/*
 	 * The reference zero-fills with the hand-written block-fill prelude no
@@ -1828,7 +1828,7 @@ int main_OpenGameEngine(void)
 	gm_LoadHistoricalTable();
 	cut_InitCombatActionWeights();
 	d2_DestroyForm(screen);
-	fade = d2_StartScreenFade(
+	fade = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -1840,7 +1840,7 @@ int main_OpenGameEngine(void)
 	while ((*fade & 4) == 0) {
 		MASTER(0, 0x24087);
 	}
-	d2_ReleaseOverlaySprite(fade);
+	d2_DestroyFade(fade);
 	n = 0x8c;
 	/*
 	 * The reference zero-fills with the hand-written block-fill prelude no
@@ -2669,7 +2669,7 @@ void main_Menue(void)
 	ctr_Update();
 	io_LastKeyCode = 0;
 	evt_Reset();
-	fade_sprite = (char*) d2_StartScreenFade(
+	fade_sprite = (char*) d2_CreateFade(
 		0,
 		0,
 		(*(short*) &d2_ViewportWidth),
@@ -2810,8 +2810,8 @@ void main_Menue(void)
 			break;
 		}
 	}
-	d2_ReleaseOverlaySprite(fade_sprite);
-	d2_StartScreenFade(
+	d2_DestroyFade(fade_sprite);
+	d2_CreateFade(
 		0,
 		0,
 		(*(short*) &d2_ViewportWidth),
@@ -3016,7 +3016,7 @@ void main_Menue(void)
 	ctr_Update();
 	*(unsigned char*) &io_LastKeyCode = 0;
 	evt_Reset();
-	fade_sprite = (char*) d2_StartScreenFade(
+	fade_sprite = (char*) d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -3168,8 +3168,8 @@ void main_Menue(void)
 			break;
 		}
 	}
-	d2_ReleaseOverlaySprite((void*) fade_sprite);
-	d2_StartScreenFade(
+	d2_DestroyFade((void*) fade_sprite);
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -4328,7 +4328,7 @@ int main_ChooseCharacter(void)
 	next_frame:;
 	}
 	if (ret == 1) {
-		spr = (char*) d2_StartScreenFade(
+		spr = (char*) d2_CreateFade(
 			(int) obj2,
 			(int) obj2,
 			d2_ViewportWidth,
@@ -4397,7 +4397,7 @@ int main_ChooseCharacter(void)
 	d3_CameraAnimating = (int) obj2;
 	d3_ActiveCameraAnimation = (int) obj2;
 	if (spr != (char*) obj2) {
-		d2_ReleaseOverlaySprite(spr);
+		d2_DestroyFade(spr);
 	}
 	return ret;
 }
@@ -5326,7 +5326,7 @@ int main_ChooseMissions(void)
 	d2_ClearRadioGroup(group);
 	d2_DestroyForm(dialog);
 	if (accepted_selection != 0) {
-		list_base_or_final_control_or_fade = (int) d2_StartScreenFade(
+		list_base_or_final_control_or_fade = (int) d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -5339,7 +5339,7 @@ int main_ChooseMissions(void)
 		cut_EventLoopFlags = 0x12d6;
 		cut_WaitForScript(cut_PlayEventScript("Startmenu/C_Ende.esc"));
 		if (list_base_or_final_control_or_fade != 0) {
-			d2_ReleaseOverlaySprite((void*) list_base_or_final_control_or_fade);
+			d2_DestroyFade((void*) list_base_or_final_control_or_fade);
 			return accepted_selection;
 		}
 	}
@@ -6356,7 +6356,7 @@ void main_LoadingFormDisappears(void)
 		flags = 0x24086;
 	}
 	tb_CloseFunction(d2_LoadingScreenTimerCallback);
-	p = d2_StartScreenFade(
+	p = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -6372,7 +6372,7 @@ void main_LoadingFormDisappears(void)
 	d2_ClearBackdropResource();
 	gfx_Clear(d2_ScreenSurface);
 	d2_SuppressOverlay = 0;
-	d2_ReleaseOverlaySprite(p);
+	d2_DestroyFade(p);
 }
 
 /* ADDRESS: GOLDDETL 0x005262c0 */
@@ -6823,7 +6823,7 @@ void main_RundenBeginnSpieler(void)
 		d2_BoundsBlock.d2_DirtyMaxY = 0;
 		d2_BoundsBlock.d2_DirtyMinY = (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 		if (gm_RoundSummaryShown == 0) {
-			fade_overlay = d2_StartScreenFade(
+			fade_overlay = d2_CreateFade(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -6836,8 +6836,8 @@ void main_RundenBeginnSpieler(void)
 				MASTER(0, 0x24087);
 			}
 			d2_SetBackdropResource(0x79d);
-			d2_ReleaseOverlaySprite(fade_overlay);
-			d2_StartScreenFade(
+			d2_DestroyFade(fade_overlay);
+			d2_CreateFade(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -7021,7 +7021,7 @@ void main_RundenBeginnSpieler(void)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		fade_overlay = d2_StartScreenFade(
+		fade_overlay = d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -7056,9 +7056,9 @@ void main_RundenBeginnSpieler(void)
 	d2_RestoreHudPanels();
 	if (cut_PendingCutscenesReady != 0) {
 		if (fade_overlay != 0) {
-			d2_ReleaseOverlaySprite(fade_overlay);
+			d2_DestroyFade(fade_overlay);
 		}
-		d2_StartScreenFade(
+		d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -7561,7 +7561,7 @@ void main_RundenEndeSpieler(void)
 	g1f4 = 0;
 	*(int*) (char*) &d2_InsideBuildingActive.active = 0;
 	if (cut_PendingCutscenesReady != 0) {
-		win = (unsigned char*) d2_StartScreenFade(
+		win = (unsigned char*) d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -7595,10 +7595,10 @@ void main_RundenEndeSpieler(void)
 	dlg = sv_OpenScrollPerga();
 	d2_CenterDialogWindows(dlg);
 	if (g1f4 != 0) {
-		d2_ReleaseOverlaySprite((unsigned char*) g1f4);
+		d2_DestroyFade((unsigned char*) g1f4);
 		g1f4 = 0;
 	}
-	d2_StartScreenFade(
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -7845,7 +7845,7 @@ fold:
 	sel->f_50 = 0;
 	sel->f_54 = 0;
 	if (g1f4 != 0) {
-		d2_ReleaseOverlaySprite((unsigned char*) g1f4);
+		d2_DestroyFade((unsigned char*) g1f4);
 		g1f4 = 0;
 	}
 	n = gm_CheckAndCollectEntityDebt(
@@ -7863,7 +7863,7 @@ fold:
 			*(int*) (SUMMARY_ENTITY_ID_FIELD + (((unsigned short) (*(int*) &gm_LocalPlayerSlot)) & 0xffff) * 0x21c);
 		*(int*) (panel + 0x34) = *(int*) (panel + 0xc);
 		if (g1f4 != 0) {
-			d2_ReleaseOverlaySprite((unsigned char*) g1f4);
+			d2_DestroyFade((unsigned char*) g1f4);
 		}
 		cut_ExecuteCutscene((int*) panel);
 		if (d2_RoundSummaryPendingFlag != 0) {
@@ -9532,7 +9532,7 @@ void main_ShowOutro(void)
 		main_InitComMovieState();
 	}
 	msx_FadeMasterVolumeIfTrackActive(0.0f, 0x3e8);
-	fade_overlay = d2_StartScreenFade(
+	fade_overlay = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -9562,7 +9562,7 @@ void main_ShowOutro(void)
 		OpenMovieWindow(movie_path, 0, (void*) (*(int*) (&app_RuntimeRecords.main_AppInstance)), 0, 0, 0, 0, 0x8a);
 	Sleep(0xc8);
 	PlayVideo(main_IntroMovieHandle);
-	d2_ReleaseOverlaySprite(fade_overlay);
+	d2_DestroyFade(fade_overlay);
 	main_PumpWindowMessages();
 	SetFocus(main_GameWindow);
 	io_AcquireKeyboard(1);

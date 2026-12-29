@@ -187,8 +187,8 @@ stateDiagram-v2
 | `d2_Show` | C source | EXACT | GOLDTL `0x004659c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_QueueClippedTexturedQuad` | C source | EXACT | GOLDTL `0x0047c1f0` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 | `gfx_GetBMPData` | C source | EXACT | GOLDTL `0x004754b0` | [`GFX.c`](../../../../src/Develop/Units/d2.v1/GFX.c) |
-| `d2_StartScreenFade` | C source | EXACT | GOLDTL `0x004730c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_StepFadeOverlay` | C source | RELOC | GOLD `0x00476100` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_CreateFade` | C source | EXACT | GOLDTL `0x004730c0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `d2_XFadeUpdate` | C source | RELOC | GOLD `0x00476100` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_AddDirtyRect` | C source | EXACT | GOLD `0x00468ea0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `OpenMovieWindow` | native disassembly | EXACT | GOLDTL `0x0041e680` | [`movie.c`](../../../../src/Develop/Units/movie/movie.c) |
 | `d2_Plot` | C source | EXACT | GOLDTL `0x00472960` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |

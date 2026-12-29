@@ -90,7 +90,7 @@ void sv_OpenPanel(char* name);
 #endif
 void d2_LoadCityMapImage(void);
 void d2_RefreshTownView(unsigned char a0, int a1);
-void d2_ReleaseOverlaySprite(void* node);
+void d2_DestroyFade(void* node);
 int d2_Show(int idx, char* path);
 void cmb_UpdateHitInfos(void);
 extern void* d3_ActiveLights;

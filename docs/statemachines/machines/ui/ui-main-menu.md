@@ -61,7 +61,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not in the menu |  | initial | The main menu is not on screen: the program is starting, in a game or ending. main_Menue is not running. |  |
-| Fade to black |  | normal | d2_StartScreenFade with texture BLACK, flags 1. MASTER(0, 0x24087) runs until bit 4 of the fade sprite's first byte is set. |  |
+| Fade to black |  | normal | d2_CreateFade with texture BLACK, flags 1. MASTER(0, 0x24087) runs until bit 4 of the fade sprite's first byte is set. |  |
 | Pick music |  | choice | Choose one of three menu tracks when music is enabled. |  |
 | Menu loop |  | normal | Each frame: d2_UpdateRadioGroup on the nine buttons, optional backdrop reload, click dispatch on d2_CurrentElementId when io_LeftButtonPressed is set, Escape test. |  |
 | Close requested |  | normal | d2_DialogCloseRequested is 1. The loop ends when MASTER returns 0. |  |
@@ -72,12 +72,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not in the menu | enter |  | Fade to black | The old picture fades to black before the menu is built. The last key scancode is cleared; d2_DialogCloseRequested, main_QuitRequested and main_ExitGameLoopFlag are not written here. |  | `main_PumpWindowMessages` `ctr_Update` `evt_Reset` `d2_StartScreenFade` | `main_Menue:16` |
+| 0 | Not in the menu | enter |  | Fade to black | The old picture fades to black before the menu is built. The last key scancode is cleared; d2_DialogCloseRequested, main_QuitRequested and main_ExitGameLoopFlag are not written here. |  | `main_PumpWindowMessages` `ctr_Update` `evt_Reset` `d2_CreateFade` | `main_Menue:16` |
 | 1 | Fade to black | fade-done |  | Pick music | Behind the black screen the city and player scenes, the menu form and its buttons are set up. Seven buttons always exist; slots 5 and 6 are options for players and save tools for developers. | `clientMode = 0`<br>`menuVisible = 1`<br>`restoreBackdrop = 0` | `d3_SelectUniverse` `d3_KickScene` `d3_LoadScene` `d3_SetViewVolume` `d2_ClearScreen` `d2_SetBackdropResource` `d2_LoadForm` `d2_CenterForm` `d2_AddMainMenuButton` `d2_CreateRadioGroup` | `main_Menue:37` |
-| 2 | Pick music | automatic | `musicEnabled && trackRoll == 0` | Menu loop | The menu appears with the track Rittersleut. | `musicTrack = 1` | `msx_PlayTrackByName` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeMsTime` | `main_Menue:167` |
-| 3 | Pick music | automatic | `musicEnabled && trackRoll == 1` | Menu loop | The menu appears with the track MauerUndTor. | `musicTrack = 2` | `msx_PlayTrackByName` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeMsTime` | `main_Menue:170` |
-| 4 | Pick music | automatic | `musicEnabled && trackRoll == 2` | Menu loop | The menu appears with the track KraeuterUndPhiolen. | `musicTrack = 3` | `msx_PlayTrackByName` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeMsTime` | `main_Menue:173` |
-| 5 | Pick music | automatic |  | Menu loop | Music is off, so the menu appears in silence. With or without music a fade in replaces the black cover. |  | `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeMsTime` | `main_Menue:177` |
+| 2 | Pick music | automatic | `musicEnabled && trackRoll == 0` | Menu loop | The menu appears with the track Rittersleut. | `musicTrack = 1` | `msx_PlayTrackByName` `d2_DestroyFade` `d2_CreateFade` `msx_SetFadeMsTime` | `main_Menue:167` |
+| 3 | Pick music | automatic | `musicEnabled && trackRoll == 1` | Menu loop | The menu appears with the track MauerUndTor. | `musicTrack = 2` | `msx_PlayTrackByName` `d2_DestroyFade` `d2_CreateFade` `msx_SetFadeMsTime` | `main_Menue:170` |
+| 4 | Pick music | automatic | `musicEnabled && trackRoll == 2` | Menu loop | The menu appears with the track KraeuterUndPhiolen. | `musicTrack = 3` | `msx_PlayTrackByName` `d2_DestroyFade` `d2_CreateFade` `msx_SetFadeMsTime` | `main_Menue:173` |
+| 5 | Pick music | automatic |  | Menu loop | Music is off, so the menu appears in silence. With or without music a fade in replaces the black cover. |  | `d2_DestroyFade` `d2_CreateFade` `msx_SetFadeMsTime` | `main_Menue:177` |
 | 6 | Menu loop | click-new-game | `subOk` | Close requested | City choice confirmed: set mask 1 of the client mode flags and request the close. The menu stays hidden. | `menuVisible = 0`<br>`clientMode \|= 1`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `main_ChooseGame` | `main_Menue:197` |
 | 7 | Menu loop | click-new-game |  | Menu loop | City choice cancelled: the menu is shown again. The backdrop was cleared and is not reloaded on this path. | `menuVisible = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `main_ChooseGame` | `main_Menue:206` |
 | 8 | Menu loop | click-tutorial | `subOk` | Close requested | Player count 1, player name "Tutorial". | `menuVisible = 0`<br>`clientMode = 0x89`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ChooseTutorial` `d2_InitDefaultMenueProfile` | `main_Menue:211` |

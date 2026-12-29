@@ -599,7 +599,7 @@ extern signed char gm_SelectedMissionIndex;
 extern unsigned char d3_FloorTextureMipLevel;
 void d3q_Delete(int);
 int MASTER(int, int);
-unsigned char* d2_StartScreenFade(int, int, int, int, int, int, int);
+unsigned char* d2_CreateFade(int, int, int, int, int, int, int);
 int tb_FunctionPaused(int);
 void tb_PauseFunction(int, int);
 int d3sm_Create(Device*, int, int);
@@ -607,7 +607,7 @@ int gm_GetEntityUiFlags(int a, char* table, char* record, int mode);
 int evt_RunScriptWithCommandline(void* handle, int a, ...);
 #else
 int MASTER(void*, int);
-char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
+char* d2_CreateFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, void* context);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int evt_RunScriptWithCommandline(char* handle, int a, ...);
@@ -1262,7 +1262,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		unsigned char* fadeSprite;
 
 		flags = ((unsigned int) hud_State.main_LoopFlags & 0xfffffff7) | 0x100080;
-		fadeSprite = d2_StartScreenFade(
+		fadeSprite = d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -1274,7 +1274,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		while ((*fadeSprite & 4) == 0) {
 			MASTER(0, flags);
 		}
-		d2_ReleaseOverlaySprite(fadeSprite);
+		d2_DestroyFade(fadeSprite);
 		d2_ClearScreen();
 		progressCallback = (int) sv_HandleLoadingProgress;
 	}
@@ -1397,7 +1397,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		unsigned char* fadeSprite;
 
 		flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x100080;
-		fadeSprite = (unsigned char*) d2_StartScreenFade(
+		fadeSprite = (unsigned char*) d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -1409,7 +1409,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		while ((*fadeSprite & 4) == 0) {
 			MASTER(0, flags);
 		}
-		d2_ReleaseOverlaySprite((char*) fadeSprite);
+		d2_DestroyFade((char*) fadeSprite);
 		progressCallback = (int) sv_HandleLoadingProgress;
 	}
 	if ((gm_ClientModeFlags & 8) && !tb_FunctionPaused((TIMER_CALLBACK) main_TimerEvent)) {
@@ -1541,7 +1541,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if (*p == (char) 0xff) {
 		if (gm_InWorldHud != 0 && (d2_SceneOverlayModalCount <= 0 || d2_InsideBuildingActive.active != 0)) {
 			flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x80;
-			mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)(
+			mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_CreateFade)(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -1554,7 +1554,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 				MASTER(0, flags);
 			}
 			d2_ClearScreen();
-			d2_ReleaseOverlaySprite(mode);
+			d2_DestroyFade(mode);
 			progress = ((int) sv_HandleLoadingProgress);
 		}
 		v = d3t_GetFreeUniverse();
@@ -1595,7 +1595,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	}
 	if (gm_InWorldHud != 0 && d2_SceneOverlayModalCount <= 0) {
 		flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x80;
-		mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)(
+		mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_CreateFade)(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -1608,7 +1608,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			MASTER(0, flags);
 		}
 		d2_ClearScreen();
-		d2_ReleaseOverlaySprite(mode);
+		d2_DestroyFade(mode);
 		progress = ((int) sv_HandleLoadingProgress);
 	}
 	obj = *p;
@@ -1690,7 +1690,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	if (*p == (char) 0xff) {
 		if (gm_InWorldHud != 0 && (d2_SceneOverlayModalCount <= 0 || d2_InsideBuildingActive.active != 0)) {
 			flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x80;
-			mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)(
+			mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_CreateFade)(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -1702,7 +1702,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			while (!(*mode & 4)) {
 				MASTER(0, flags);
 			}
-			d2_ReleaseOverlaySprite(mode);
+			d2_DestroyFade(mode);
 			progress = ((int) sv_HandleLoadingProgress);
 		}
 		v = d3t_GetFreeUniverse();
@@ -1743,7 +1743,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	}
 	if (gm_InWorldHud != 0 && d2_SceneOverlayModalCount <= 0) {
 		flags = (hud_State.main_LoopFlags & 0xfffffff7) | 0x80;
-		mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)(
+		mode = ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_CreateFade)(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -1755,7 +1755,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		while (!(*mode & 4)) {
 			MASTER(0, flags);
 		}
-		d2_ReleaseOverlaySprite(mode);
+		d2_DestroyFade(mode);
 		progress = ((int) sv_HandleLoadingProgress);
 	}
 	obj = *p;

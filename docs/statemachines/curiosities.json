@@ -725,7 +725,7 @@
       "GOLDTL 0x004730c0",
       "GOLDTL 0x00473320",
       "sv_HandleLoadingProgress:94",
-      "d2_StartScreenFade:19"
+      "d2_CreateFade:19"
     ],
     "basis": "source"
   },

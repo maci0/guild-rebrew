@@ -217,7 +217,7 @@
         "gm_time_GetRealSeason",
         "gm_QuerySeason",
         "ahm_DealPlayerPrototypes",
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The screen is still lit, so it fades to black first.",
       "src": "0x00540106"
@@ -239,8 +239,8 @@
       "event": "fade-done",
       "calls": [
         "d2_SetBackdropResource",
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade"
+        "d2_DestroyFade",
+        "d2_CreateFade"
       ],
       "doc": "The screen is black. The round backdrop picture (resource 0x79d) is put up and faded in.",
       "src": "0x00540130"
@@ -329,7 +329,7 @@
       "to": "scroll-fade",
       "event": "accept",
       "calls": [
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The player closes the scroll with its button or the Enter key.",
       "src": "0x0054087c"
@@ -386,8 +386,8 @@
         "init_PrepareCity",
         "d2_UpdateHudVisibility",
         "d2_RestoreHudPanels",
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade",
+        "d2_DestroyFade",
+        "d2_CreateFade",
         "d2_SetFormVisibility",
         "he_ff_Handlung",
         "cm_SendCopyEntityData"
@@ -402,8 +402,8 @@
         "init_PrepareCity",
         "d2_UpdateHudVisibility",
         "d2_RestoreHudPanels",
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade",
+        "d2_DestroyFade",
+        "d2_CreateFade",
         "d2_SetFormVisibility"
       ],
       "doc": "The town view and interface return. A free game needs no mission action.",

@@ -153,7 +153,7 @@
     "machine": "ui-d2-zunft-level2-start"
   },
   {
-    "functions": ["d2_StepFadeOverlay"],
+    "functions": ["d2_XFadeUpdate"],
     "verdict": "machine",
     "machine": "ui-d2-image-crossfade-gold"
   },
@@ -558,7 +558,7 @@
     "reason": "d2_ShowMessageBox modal loop with lock byte. d2_UpdateProgressBar in the same file is the primary source of ui-progress-bar-countdown."
   },
   {
-    "functions": ["d2_UpdateAllScreenFades", "d2_UpdateScreenFade"],
+    "functions": ["d2_UpdateAllFades", "d2_UpdateFade"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Advances and draws the fades."
@@ -633,13 +633,13 @@
     "reason": "Book record creation with per page form loop and failure exits."
   },
   {
-    "functions": ["d2_ReleaseOverlaySprite"],
+    "functions": ["d2_DestroyFade"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Frees an overlay and its slot."
   },
   {
-    "functions": ["d2_StartScreenFade"],
+    "functions": ["d2_CreateFade"],
     "verdict": "machine",
     "machine": "ui-d2-screen-fade-overlay"
   },

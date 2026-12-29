@@ -386,7 +386,7 @@
     "reason": "Timer callback that stores the frames counted since the last tick in 0x772520 and restarts the counter d2_RenderedFrameCounter at 0."
   },
   {
-    "functions": ["d2_FreeAllSprites"],
+    "functions": ["d2_DestroyAllFades"],
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Releases every overlay sprite still held in the 32 d2_OverlaySprites slots and clears the slots."

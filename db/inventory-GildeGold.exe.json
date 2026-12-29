@@ -7872,7 +7872,7 @@
   {
     "va": 4677904,
     "size": 259,
-    "name": "fcn.00476110"
+    "name": "d2_XFadeUpdate"
   },
   {
     "va": 4678176,
@@ -7897,27 +7897,27 @@
   {
     "va": 4679632,
     "size": 144,
-    "name": "fcn.004767d0"
+    "name": "d2_CreateFade"
   },
   {
     "va": 4679776,
     "size": 64,
-    "name": "fcn.00476860"
+    "name": "d2_DestroyFade"
   },
   {
     "va": 4679840,
     "size": 612,
-    "name": "fcn.004768a0"
+    "name": "d2_UpdateFade"
   },
   {
     "va": 4680464,
     "size": 41,
-    "name": "fcn.00476b10"
+    "name": "d2_UpdateAllFades"
   },
   {
     "va": 4680512,
     "size": 40,
-    "name": "fcn.00476b40"
+    "name": "d2_DestroyAllFades"
   },
   {
     "va": 4680560,

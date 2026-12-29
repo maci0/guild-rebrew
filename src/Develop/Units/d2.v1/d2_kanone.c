@@ -178,7 +178,7 @@ int MASTER(int, unsigned int);
 void gm_SetSlotCallback(int, void*, void*);
 void d2_SetOverlayAnimation(int, int);
 void sv_ClearObjectSelection(void);
-void* d2_StartScreenFade(int, int, int, int, int, int, int);
+void* d2_CreateFade(int, int, int, int, int, int, int);
 void d3_SetViewVolume(float, float, float, float, float, float, float, int, int);
 void d3_SelectUniverse(int, char);
 void d3sky_Invalidate(char*, char);
@@ -395,7 +395,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d2_ResetUiInputAndBounds();
 	d2_InsideBuildingActive.active = 0;
 	d2_mouse_TailRegistry.d2_HoverTextBuffer[0] = 0;
-	sp = d2_StartScreenFade(
+	sp = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -525,9 +525,9 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	gfx_Clear((void*) d2_ScreenSurface);
 	MASTER(0, 0x86);
 	gfx_Clear((void*) d2_ScreenSurface);
-	d2_ReleaseOverlaySprite(sp);
+	d2_DestroyFade(sp);
 
-	sp = d2_StartScreenFade(
+	sp = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -591,7 +591,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	}
 
 	d2_ShowStatusBanner("");
-	sp = d2_StartScreenFade(
+	sp = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -653,8 +653,8 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d3_SetObjectAngle((char*) d3_ActiveCamera, v);
 	d3_UpdateSceneDetailLevel((int) d3_CurrentFloor, 0);
 	d3_PrecacheTextures(1);
-	d2_ReleaseOverlaySprite(sp);
-	d2_StartScreenFade(
+	d2_DestroyFade(sp);
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,

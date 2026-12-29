@@ -94,7 +94,7 @@
         "faded = visible"
       ],
       "calls": [
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "MASTER",
         "d3t_GetFreeUniverse",
         "d3_SelectUniverse",
@@ -114,7 +114,7 @@
         "faded = visible"
       ],
       "calls": [
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "MASTER",
         "d3t_GetFreeUniverse",
         "d3_SelectUniverse",
@@ -148,7 +148,7 @@
         "faded = visible"
       ],
       "calls": [
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "MASTER",
         "d3_SelectUniverse",
         "d3_LoadScene",
@@ -170,7 +170,7 @@
       "to": "stale",
       "event": "request",
       "calls": [
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "MASTER",
         "d3_SelectUniverse",
         "init_GetGebaeudeSceneName",

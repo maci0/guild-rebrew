@@ -54,7 +54,7 @@ stateDiagram-v2
 | Sound |  | choice | Decides whether effect sound is started. It depends on the sfx switch in game.INI. |  |
 | Music |  | choice | Decides whether the music drivers are started. A failed sound start also switches music off. |  |
 | Timers, scenes, AI, alchemy, history |  | normal | Starts the frame rate timer and resets scene contexts, the character action queue, AI goods lists, alchemy prototypes and the historical table. | [Frame rate sampling timer](app-frame-rate-timer.md) |
-| Fade to black |  | normal | d2_StartScreenFade(..., "BLACK", 0x5a, 1); frames run until the sprite reports done. |  |
+| Fade to black |  | normal | d2_CreateFade(..., "BLACK", 0x5a, 1); frames run until the sprite reports done. |  |
 | Script engine |  | normal | Clears d2_MenuPlayerSetup (0x8c bytes), sets main_WindowActivated to 1, registers core, scene, character and sound script commands, sets d3_AnimCacheBudget to 0x400000. |  |
 | Return 1 |  | final | The engine is open and the main menu can be shown. |  |
 
@@ -71,9 +71,9 @@ stateDiagram-v2
 | 6 | Sound | automatic |  | Music | Sound is switched off in game.INI; no sound system is started. | `sound_on = 0`<br>`music_on = music_enabled` |  | `main_OpenGameEngine:57` |
 | 7 | Music | automatic | `music_on` | Timers, scenes, AI, alchemy, history | Music is enabled; the music drivers start and the track path is set. |  | `msx_Init` `msx_SetRootPath` `opt_SetSfxOptions` | `main_OpenGameEngine:71` |
 | 8 | Music | automatic |  | Timers, scenes, AI, alchemy, history | No music; only the stored volume settings are applied. |  | `opt_SetSfxOptions` | `main_OpenGameEngine:76` |
-| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `init_Open` `ch_Open` `d3_InitRenderVertexBuffers` `ai_Open` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenGameEngine:77` |
+| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `init_Open` `ch_Open` `d3_InitRenderVertexBuffers` `ai_Open` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_CreateFade` | `main_OpenGameEngine:77` |
 | 10 | Fade to black | frame | `!fade_done` | Fade to black | The loading picture is still fading to black; another frame is drawn. |  | `MASTER` | `main_OpenGameEngine:100` |
-| 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_ReleaseOverlaySprite` | `main_OpenGameEngine:102` |
+| 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_DestroyFade` | `main_OpenGameEngine:102` |
 | 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_Open` `ecmd_sc_Open` `ecmd_d3_Open` `ecmd_ch_Open` `ecmd_sfx_Open` `opt_SetGameOptions` `main_PumpWindowMessages` | `main_OpenGameEngine:144` |
 
 ## Events

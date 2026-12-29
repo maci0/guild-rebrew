@@ -62,7 +62,7 @@ stateDiagram-v2
 | 6 Talent and profession dialogs | `6` | choice | Both parents are chosen. The player now goes through the talent, profession and character model dialogs. Hides the form, moves the camera to the pose at +0x114 and runs the dialog chain. |  |
 | 6 Chain not finished | `6` | normal | The player backed out of the profession or model dialog, so the scene is shown again before the talent dialog reopens. The talent dialog succeeded but the profession or model dialog did not. The form is visible again and the chain runs again on the next frame. |  |
 | Close requested |  | normal | The chooser is ending, either finished or cancelled. Waits for MASTER to return 0. |  |
-| Fade to black |  | normal | The character is complete and the screen fades to black before the game goes on. d2_StartScreenFade(0, 0, width, height, BLACK, 0x5a, 1), then MASTER(0, 0xc6) until sprite byte 0 has bit 4. |  |
+| Fade to black |  | normal | The character is complete and the screen fades to black before the game goes on. d2_CreateFade(0, 0, width, height, BLACK, 0x5a, 1), then MASTER(0, 0xc6) until sprite byte 0 has bit 4. |  |
 | Cleanup and return |  | final | The figures, the header and the scene effects are removed and the caller learns whether a character was completed. Destroys the nine figures and the form, stops the script recorded on entry (evt_LastGfxScriptId), frees scene field +0xb0, destroys the sky layer, frees the camera animation and the fade sprite. |  |
 
 ## Transitions
@@ -86,9 +86,9 @@ stateDiagram-v2
 | 14 | 6 Chain not finished | frame |  | 6 Talent and profession dialogs | With both parents chosen the dialog chain starts again. |  |  | `0x0053cac5` |
 | 15 | 4 Pick father | frame |  | 4 Pick father | The player has not chosen the father yet; the scene stays on screen. |  |  | `0x0053cb87` |
 | 16 | 5 Pick mother | frame |  | 5 Pick mother | The player has not chosen the mother yet; the scene stays on screen. |  |  | `0x0053cb87` |
-| 17 | Close requested | frame | `ret == 1` | Fade to black | The character is complete, so the screen starts fading to black. |  | `d2_StartScreenFade` | `0x0053cbb7` |
+| 17 | Close requested | frame | `ret == 1` | Fade to black | The character is complete, so the screen starts fading to black. |  | `d2_CreateFade` | `0x0053cbb7` |
 | 18 | Close requested | frame |  | Cleanup and return | The chooser was cancelled, so it is torn down without a fade. |  | `ch_Kill` `d2_DestroyForm` `evt_ExitScript` `evt_WaitForScriptExit` `d3_DestroySkyLayer` | `0x0053cb87` |
-| 19 | Fade to black | fade-done |  | Cleanup and return | The screen is black; the scene is torn down and success is reported. |  | `ch_Kill` `d2_DestroyForm` `evt_ExitScript` `evt_WaitForScriptExit` `d3_DestroySkyLayer` `d2_ReleaseOverlaySprite` | `0x0053cbc1` |
+| 19 | Fade to black | fade-done |  | Cleanup and return | The screen is black; the scene is torn down and success is reported. |  | `ch_Kill` `d2_DestroyForm` `evt_ExitScript` `evt_WaitForScriptExit` `d3_DestroySkyLayer` `d2_DestroyFade` | `0x0053cbc1` |
 
 ## Events
 

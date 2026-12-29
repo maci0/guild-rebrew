@@ -5502,7 +5502,7 @@ void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int d
 extern unsigned char* cut_BlackFadeOverlay;
 extern int he_SalonSceneFlags;
 
-unsigned char* d2_StartScreenFade(
+unsigned char* d2_CreateFade(
 	int left,
 	int top,
 	int width,
@@ -5571,9 +5571,9 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 			PRESENT_CLEARED_SCREEN()
 		}
 		if (cut_BlackFadeOverlay) {
-			d2_ReleaseOverlaySprite(cut_BlackFadeOverlay);
+			d2_DestroyFade(cut_BlackFadeOverlay);
 			cut_BlackFadeOverlay = 0;
-			d2_StartScreenFade(
+			d2_CreateFade(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -5629,9 +5629,9 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 			PRESENT_CLEARED_SCREEN()
 		}
 		if (cut_BlackFadeOverlay) {
-			d2_ReleaseOverlaySprite(cut_BlackFadeOverlay);
+			d2_DestroyFade(cut_BlackFadeOverlay);
 			cut_BlackFadeOverlay = 0;
-			d2_StartScreenFade(
+			d2_CreateFade(
 				0,
 				0,
 				d2_ViewportWidth,
@@ -5972,10 +5972,10 @@ void cut_StartSceneCutscene(char* sceneName)
 	cut_SceneScriptId = evt_LastGfxScriptId;
 	d3_PrecacheTextures(1);
 	if ((*(int*) &cut_BlackFadeOverlay) != 0) {
-		d2_ReleaseOverlaySprite((void*) (*(int*) &cut_BlackFadeOverlay));
+		d2_DestroyFade((void*) (*(int*) &cut_BlackFadeOverlay));
 		(*(int*) &cut_BlackFadeOverlay) = 0;
 	}
-	d2_StartScreenFade(
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -5995,7 +5995,7 @@ void cut_StartSceneCutscene(char* sceneName)
 void cut_FadeToBlack(void)
 {
 	if (cut_SkipMode == 0) {
-		cut_BlackFadeOverlay = d2_StartScreenFade(
+		cut_BlackFadeOverlay = d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -7081,7 +7081,7 @@ fill_tail:
 	}
 	if (cut_SkipMode == 0) {
 		flags = (hud_State.main_LoopFlags & ~8) | CUT_SCENE_DISPLAY_FLAGS;
-		cut_BlackFadeOverlay = (unsigned char*) d2_StartScreenFade(
+		cut_BlackFadeOverlay = (unsigned char*) d2_CreateFade(
 			0,
 			0,
 			d2_ViewportWidth,
@@ -7230,9 +7230,9 @@ fill_tail:
 		d3_UpdateSceneDetailLevel(d3_CurrentFloor, 0);
 		d3_PrecacheTextures(1);
 		if (cut_BlackFadeOverlay != 0) {
-			d2_ReleaseOverlaySprite((void*) cut_BlackFadeOverlay);
+			d2_DestroyFade((void*) cut_BlackFadeOverlay);
 			cut_BlackFadeOverlay = 0;
-			d2_StartScreenFade(
+			d2_CreateFade(
 				0,
 				0,
 				d2_ViewportWidth,

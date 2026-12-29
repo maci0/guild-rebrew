@@ -282,7 +282,7 @@
       ],
       "calls": [
         "tb_CloseFunction",
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
         "gfx_Clear"
@@ -296,7 +296,7 @@
       "event": "fade-out",
       "calls": [
         "tb_CloseFunction",
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
         "gfx_Clear"
@@ -310,7 +310,7 @@
       "event": "fade-out",
       "calls": [
         "tb_CloseFunction",
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
         "gfx_Clear"

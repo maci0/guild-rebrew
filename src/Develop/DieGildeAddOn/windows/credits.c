@@ -28,7 +28,7 @@ typedef struct {
 #endif
 
 extern char* d2_CurrentWindow;
-unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+unsigned char* d2_CreateFade(int, int, int, int, char*, int, int);
 int MASTER(void*, int);
 int d2_CreateWindow(int, int, int, int, int);
 int io_Text(char*, ...);
@@ -71,7 +71,7 @@ void d2_ShowCreditsScreen(void)
 	int i;
 
 	speed = 4;
-	fade = d2_StartScreenFade(
+	fade = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -83,8 +83,8 @@ void d2_ShowCreditsScreen(void)
 	while ((*fade & 4) == 0) {
 		MASTER(0, 0x24087);
 	}
-	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(
+	d2_DestroyFade(fade);
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -124,7 +124,7 @@ void d2_ShowCreditsScreen(void)
 			speed = 1;
 		}
 	}
-	fade = d2_StartScreenFade(
+	fade = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -152,8 +152,8 @@ void d2_ShowCreditsScreen(void)
 	}
 	d2_CloseWindow(win);
 	d2_SetBackdropResource(0x797);
-	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(
+	d2_DestroyFade(fade);
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -176,7 +176,7 @@ void d2_ShowCreditsScreen(void)
 	int i;
 
 	speed = 4;
-	fade = d2_StartScreenFade(
+	fade = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -188,8 +188,8 @@ void d2_ShowCreditsScreen(void)
 	while ((*fade & 4) == 0) {
 		MASTER(0, 0x24087);
 	}
-	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(
+	d2_DestroyFade(fade);
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -230,7 +230,7 @@ void d2_ShowCreditsScreen(void)
 			speed = 1;
 		}
 	}
-	fade = d2_StartScreenFade(
+	fade = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -258,8 +258,8 @@ void d2_ShowCreditsScreen(void)
 	}
 	d2_CloseWindow(win);
 	d2_SetBackdropResource(0x797);
-	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(
+	d2_DestroyFade(fade);
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,

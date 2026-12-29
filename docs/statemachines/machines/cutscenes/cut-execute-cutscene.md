@@ -61,13 +61,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting | start |  | Watch or compute | The entry is marked as running and the turn counter starts at zero. |  | `d3_ResetActionTimers` | `0x004e5a84` |
 | 1 | Watch or compute | automatic | `must_run && human_here == 0` | Opening the text window | No local player is involved, but the result matters. The scene is only computed: its text window is loaded but hidden. cut_ResetEventSlots runs here only when no other cutscene is running (0x772f40 is 0, 0x004e5e0b). | `skip = 1` | `cut_ResetEventSlots` | `0x004e5e01` |
-| 2 | Watch or compute | automatic |  | Fading to black | The scene will be shown. |  | `d2_StartScreenFade` | `0x004e5c1f` |
+| 2 | Watch or compute | automatic |  | Fading to black | The scene will be shown. |  | `d2_CreateFade` | `0x004e5c1f` |
 | 3 | Fading to black | faded |  | Preparing the stage | The screen is dark, so the stage can be changed unseen. | `world_paused = single` | `cut_PauseWorldAndCharacters` `tb_OpenFunction` | `0x004e5c7e` |
 | 4 | Preparing the stage | automatic |  | Opening the text window | The stage is ready. In widescreen events the view is narrowed first. |  | `d3_SetViewVolume` `d2_UpdateHudVisibility` | `0x004e5d2b` |
 | 5 | Opening the text window | automatic |  | Scene running | The handler of the event type takes over. |  | `d2_LoadForm` `cut_randseed` | `0x004e5eb2` |
 | 6 | Scene running | handler-done |  | Returning to the town | The story is told and its text window closes. |  | `d2_DestroyForm` | `0x004e5ebd` |
 | 7 | Returning to the town | automatic | `skip` | Releasing the participants | Nothing was shown, so there is nothing to restore. |  |  | `0x004e5ed5` |
-| 8 | Returning to the town | automatic |  | Releasing the participants | The town comes back as it was before the scene. | `world_paused = 0` | `cut_DestroyAllActiveCharacters` `gm_ResumeGame` `tb_CloseFunction` `d2_StartScreenFade` | `0x004e5edb` |
+| 8 | Returning to the town | automatic |  | Releasing the participants | The town comes back as it was before the scene. | `world_paused = 0` | `cut_DestroyAllActiveCharacters` `gm_ResumeGame` `tb_CloseFunction` `d2_CreateFade` | `0x004e5edb` |
 | 9 | Releasing the participants | automatic |  | Finished | The host clears the cutscene id of every participant, so they can be invited again. |  | `cut_ResetEventSlots` `cm_SendSetAttribute` | `0x004e60ef` |
 
 ## Events

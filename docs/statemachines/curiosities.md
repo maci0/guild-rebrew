@@ -314,7 +314,7 @@ Machine: [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/ac
 
 When the progress overlay finishes, it starts a fade with flag 2 and discards the returned pointer. The sweep frees overlays marked with flag 8, so this path leaves its slot occupied. The fade allocator returns null when all 32 slots are in use.
 
-Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `sv_HandleLoadingProgress:94`, `d2_StartScreenFade:19` · Basis: byte-verified C source
+Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `sv_HandleLoadingProgress:94`, `d2_CreateFade:19` · Basis: byte-verified C source
 
 ### A trade order can pass the reserve check below reserve
 

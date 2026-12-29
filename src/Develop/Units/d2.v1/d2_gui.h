@@ -338,7 +338,11 @@ void d2_ClearActionPopupSlots(void);
 void d2_ClearAnimationSlot(int i);
 void d2_ClearBookmarkSlot(char* p);
 void d2_ClearCombatHudSlots(void);
+#if defined(REBREW_GOLD)
+void d2_DestroyAllFades(void);
+#else
 void d2_ClearOverlaySprites(void);
+#endif
 void d2_ClearPaintbox(void);
 void d2_ClearPaintboxRect(int x, int y, int width, int height);
 void d2_ClearPreviewTexture(void);
@@ -410,7 +414,11 @@ int d2_DestroyWindow(int win);
 extern int d2_DialogCloseRequested;
 int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4);
 int d2_DispatchTutorialEvent(int a, int b, int c, int d);
+#if defined(REBREW_GOLD)
+void d2_UpdateAllFades(void);
+#else
 void d2_DrawAllSprites(void);
+#endif
 void d2_DrawAnimSlotFrame(int slot, int dst);
 void d2_DrawAnimationSlot(int i, int tex);
 void d2_DrawBitmapElement(int slot, int surface);
@@ -449,10 +457,14 @@ void d2_FormatCandidateRolePair(char* o, char* buf);
 void d2_FormatPriceText(int price, int output);
 void d2_FormatWorkerFullName(void* record, void* output);
 extern char d2_FormsPath[256];
+#if defined(REBREW_GOLD)
 void d2_FreeAllSprites(void);
+#else
+void d2_DestroyAllFades(void);
+#endif
 void d2_ClearAnimationSlot(int index);
 void io_CloseMouseWatch(int i);
-void d2_ReleaseOverlaySprite(void* node);
+void d2_DestroyFade(void* node);
 void d2_FreeSpriteRemapLut(void);
 void d2_DestroyForm(int index);
 unsigned short lr_ResolveRandomLabel(unsigned short a0, unsigned short a1);
@@ -743,7 +755,11 @@ extern int d2_TutorialPaused;
 extern int d2_TutorialSampleBanks[6];
 extern float d2_UiCenterScale;
 void d2_UpdateAllRoutePointImages(void);
+#if defined(REBREW_GOLD)
 void d2_UpdateAllScreenFades(void);
+#else
+void d2_UpdateAllFades(void);
+#endif
 void d2_UpdateAnimations(void);
 void d2_UpdateBuildingWorkerSlots(char* building);
 void d2_UpdateCardGameBetGauge(int show);

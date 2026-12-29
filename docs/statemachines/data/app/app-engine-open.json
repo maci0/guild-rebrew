@@ -123,7 +123,7 @@
     {
       "id": "fade",
       "label": "Fade to black",
-      "doc": "d2_StartScreenFade(..., \"BLACK\", 0x5a, 1); frames run until the sprite reports done."
+      "doc": "d2_CreateFade(..., \"BLACK\", 0x5a, 1); frames run until the sprite reports done."
     },
     {
       "id": "scripts",
@@ -278,7 +278,7 @@
         "gm_LoadHistoricalTable",
         "cut_InitCombatActionWeights",
         "d2_DestroyForm",
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared.",
       "src": "main_OpenGameEngine:77"
@@ -300,7 +300,7 @@
       "event": "frame",
       "guard": "fade_done",
       "calls": [
-        "d2_ReleaseOverlaySprite"
+        "d2_DestroyFade"
       ],
       "doc": "The screen is black; the fade sprite is released.",
       "src": "main_OpenGameEngine:102"

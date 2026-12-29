@@ -179,7 +179,7 @@
       "from": "decide",
       "to": "fade-out",
       "calls": [
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "src": "0x004e5c1f",
       "doc": "The scene will be shown."
@@ -245,7 +245,7 @@
         "cut_DestroyAllActiveCharacters",
         "gm_ResumeGame",
         "tb_CloseFunction",
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "src": "0x004e5edb",
       "doc": "The town comes back as it was before the scene."

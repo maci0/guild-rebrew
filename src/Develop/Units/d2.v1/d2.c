@@ -672,7 +672,7 @@ void vfs_ShutdownResources(void)
 	int bytes;
 	D2_0_VfsEntry* entry;
 
-	d2_ClearOverlaySprites();
+	d2_DestroyAllFades();
 	i = 0;
 	track = (int*) ((char*) d2_FramePool.d2_Windows + 0x280);
 	do {
@@ -760,7 +760,7 @@ void vfs_ShutdownResources(void)
 	D2_0_VfsEntry* entry;
 	void* object;
 
-	d2_FreeAllSprites();
+	d2_DestroyAllFades();
 	i = 0;
 	track = (int*) ((char (*)[])((char*) d2_FramePool.d2_Windows + 0x290));
 	do {
@@ -5414,7 +5414,7 @@ void d2_SetBackdropResource(int arg)
 		0,
 		(int) (*(D2_SURF_VIEW**) &d2_GoldUiDrawingSurface)
 	);
-	d2_DrawAllSprites();
+	d2_UpdateAllFades();
 	dd_Flip();
 	gfx_CopySurface(
 		0,
@@ -5815,7 +5815,7 @@ int d2_FindResourceByName(const char* name);
 void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
 void d2_AddDirtyRect();
 void d2_DrawWindow(int a0, int a1);
-void d2_StepFadeOverlay(void* s);
+void d2_XFadeUpdate(void* s);
 #else
 
 /* Top edge and height of the 3D view. */
@@ -6234,7 +6234,7 @@ void d2_RenderAllElements(void)
 				}
 				break;
 			case 0x44:
-				d2_StepFadeOverlay(e->data.vp);
+				d2_XFadeUpdate(e->data.vp);
 				break;
 			case 0x45:
 				if (e->parent.s32) {
@@ -6709,7 +6709,7 @@ void d2_RenderAllElements(int clearAll)
 	shp_SetClipping(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
 	d2_DrawMouseCursor(d2_CursorHotspotOffsetX, d2_CursorHotspotOffsetY);
 	d2_FlushQueuedQuads(0, 0, 0);
-	d2_UpdateAllScreenFades();
+	d2_UpdateAllFades();
 	d2_CurrentFontBank = (char*) d2_GetResourceData(d2_FindResourceByName("_FONT"));
 	d2_LineMetricSpan = 0x18;
 	d2_RenderedFrameCounter++;
@@ -7476,7 +7476,7 @@ void d2_DestroyElement(int slot)
 int gfx_LockSurface(void* surface);
 void gfx_Clear(void* surface);
 int gfx_UnlockSurface(void* obj);
-void d2_DrawAllSprites(void);
+void d2_UpdateAllFades(void);
 
 /* ADDRESS: GOLD 0x0046e980 */
 /* ADDRESS: GOLDDE 0x0046e990 */
@@ -7489,7 +7489,7 @@ void d2_ClearScreen(void)
 		gfx_Clear((char*) d2_ScreenSurface);
 		gfx_UnlockSurface((char*) d2_ScreenSurface);
 	}
-	d2_DrawAllSprites();
+	d2_UpdateAllFades();
 	dd_Flip();
 	surface_locked = gfx_LockSurface((char*) d2_ScreenSurface);
 	if (surface_locked != 0) {
@@ -11397,7 +11397,7 @@ void d2_TickFadeOverlays(void)
 		if (n != 0) {
 			f = *(int*) n;
 			if (f & 8) {
-				d2_ReleaseOverlaySprite(n);
+				d2_DestroyFade(n);
 				*p = 0;
 			}
 			else {
@@ -15735,7 +15735,7 @@ void d2_SetElementFont(int id, int font)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00476100 */
 /* ADDRESS: GOLDDE 0x00476110 */
-void d2_StepFadeOverlay(void* ptr)
+void d2_XFadeUpdate(void* ptr)
 {
 	FadeOverlay* s = (FadeOverlay*) ptr;
 	int row;
@@ -16222,7 +16222,7 @@ void d2_SetControlAnimationState(int slot, char mode)
 }
 #endif
 
-/* --- d2_StartScreenFade.c --- */
+/* --- d2_CreateFade.c --- */
 typedef struct Sprite {
 	int fade_flags;
 	char pad4[0x44 - 4];
@@ -16249,15 +16249,7 @@ void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution)
 /* ADDRESS: GOLDTL 0x004730c0 */
 /* ADDRESS: GOLDDETL 0x004660d0 */
 /* ADDRESS: GOLDDE 0x004767d0 */
-Sprite* d2_StartScreenFade(
-	int left,
-	int top,
-	int width,
-	int height,
-	int textureName,
-	int duration_ticks,
-	int fade_flags
-)
+Sprite* d2_CreateFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags)
 {
 	int i;
 	Sprite* sprite;
@@ -16284,7 +16276,7 @@ Sprite* d2_StartScreenFade(
 	return sprite;
 }
 
-/* --- d2_ReleaseOverlaySprite.c --- */
+/* --- d2_DestroyFade.c --- */
 
 /* Offset of the texture of an overlay sprite. */
 
@@ -16292,7 +16284,7 @@ Sprite* d2_StartScreenFade(
 /* ADDRESS: GOLDTL 0x00473150 */
 /* ADDRESS: GOLDDETL 0x00466160 */
 /* ADDRESS: GOLDDE 0x00476860 */
-void d2_ReleaseOverlaySprite(void* node)
+void d2_DestroyFade(void* node)
 {
 	int i;
 
@@ -16331,11 +16323,11 @@ struct Fade {
 };
 
 void d2_DrawTexturedQuad(int, int, int, int, int, float);
-void d2_ReleaseOverlaySprite(void*);
+void d2_DestroyFade(void*);
 
 /* ADDRESS: GOLDTL 0x00473190 */
 /* ADDRESS: GOLDDETL 0x004661a0 */
-void d2_UpdateScreenFade(Fade* t, int unused)
+void d2_UpdateFade(Fade* t, int unused)
 {
 	float elapsed;
 	float v;
@@ -16360,7 +16352,7 @@ void d2_UpdateScreenFade(Fade* t, int unused)
 		d2_DrawTexturedQuad(t->x44, t->x48, t->x4c, t->x50, t->link->x50, v);
 	}
 	if ((t->flags & 4) && (t->flags & 8)) {
-		d2_ReleaseOverlaySprite(t);
+		d2_DestroyFade(t);
 		return;
 	}
 	if (((t->flags & 1) && v == 1.0f) || ((t->flags & 2) && v == 0.0f)) {
@@ -16371,7 +16363,7 @@ void d2_UpdateScreenFade(Fade* t, int unused)
 
 /* ADDRESS: GOLDTL 0x004732c0 */
 /* ADDRESS: GOLDDETL 0x004662d0 */
-void d2_UpdateAllScreenFades(void)
+void d2_UpdateAllFades(void)
 {
 	int a;
 	int v;
@@ -16379,17 +16371,18 @@ void d2_UpdateAllScreenFades(void)
 	for (a = (int) &d2_IconTable; a < ((int) &d2_IconTable + 0x80); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
-			d2_UpdateScreenFade((Fade*) v, *(int*) &d2_ScreenSurface);
+			d2_UpdateFade((Fade*) v, *(int*) &d2_ScreenSurface);
 		}
 	}
 }
 
-/* --- d2_FreeAllSprites.c --- */
+/* --- d2_DestroyAllFades.c --- */
 
-void d2_ReleaseOverlaySprite(void*);
+void d2_DestroyFade(void*);
 
+/* ADDRESS: GOLDTL 0x004732f0 */
 /* ADDRESS: GOLDDETL 0x00466300 */
-void d2_FreeAllSprites(void)
+void d2_DestroyAllFades(void)
 {
 	int a;
 	int v;
@@ -16397,7 +16390,7 @@ void d2_FreeAllSprites(void)
 	for (a = (int) &d2_IconTable; a < ((int) &d2_IconTable + 0x80); a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
-			d2_ReleaseOverlaySprite((void*) v);
+			d2_DestroyFade((void*) v);
 			*(int*) a = 0;
 		}
 	}
@@ -16406,7 +16399,7 @@ void d2_FreeAllSprites(void)
 /* --- d2_SweepFadeOverlays.c --- */
 
 /* Sprites flagged 8 are released and their slot cleared; the rest get flag 4.
- * Calls d2_ReleaseOverlaySprite (GOLDTL 0x00473150), not Gold's d2_ReleaseOverlaySprite. */
+ * Calls d2_DestroyFade (GOLDTL 0x00473150), not Gold's d2_DestroyFade. */
 
 /* ADDRESS: GOLDDETL 0x00466330 */
 void d2_SweepFadeOverlays(void)
@@ -16419,7 +16412,7 @@ void d2_SweepFadeOverlays(void)
 		if (n != 0) {
 			f = *(int*) n;
 			if (f & 8) {
-				d2_ReleaseOverlaySprite((char*) n);
+				d2_DestroyFade((char*) n);
 				*(int*) p = 0;
 			}
 			else {
@@ -16433,7 +16426,7 @@ void d2_SweepFadeOverlays(void)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00476890 */
 /* ADDRESS: GOLDDE 0x004768a0 */
-int d2_DrawAnimatedSprite(void* spriteArg, char* surface)
+int d2_UpdateFade(void* spriteArg, char* surface)
 {
 	OVERLAY_SPRITE* sprite = (OVERLAY_SPRITE*) spriteArg;
 	float elapsed;
@@ -16502,7 +16495,7 @@ int d2_DrawAnimatedSprite(void* spriteArg, char* surface)
 				sprite->y + sprite->height - d2_BoundsBlock.d2_DirtyMinY
 			);
 		}
-		d2_ReleaseOverlaySprite(sprite);
+		d2_DestroyFade(sprite);
 	}
 	else {
 		if (((sprite->flags & 1) && alpha == 1.0) || ((sprite->flags & 2) && alpha == 0.0)) {
@@ -16530,25 +16523,25 @@ int d2_DrawAnimatedSprite(void* spriteArg, char* surface)
 
 /* ADDRESS: GOLDDE 0x00476b10 */
 /* ADDRESS: GOLD 0x00476b00 */
-void d2_DrawAllSprites(void)
+void d2_UpdateAllFades(void)
 {
 	int p;
 	for (p = (int) d2_IconTable; p < ((int) d2_IconTable + 0x80); p += 4) {
 		if (*(int*) p != 0) {
-			d2_DrawAnimatedSprite(*(void**) p, (char*) d2_ScreenSurface);
+			d2_UpdateFade(*(void**) p, (char*) d2_ScreenSurface);
 		}
 	}
 }
 
 /* ADDRESS: GOLDDE 0x00476b40 */
 /* ADDRESS: GOLD 0x00476b30 */
-void d2_ClearOverlaySprites(void)
+void d2_DestroyAllFades(void)
 {
 	char** p;
 	/* Native comparison treats the cursor addresses as signed 32-bit values. */
 	for (p = d2_IconTable; (int) p < (int) (d2_IconTable + 32); p++) {
 		if (*p != 0) {
-			d2_ReleaseOverlaySprite(*p);
+			d2_DestroyFade(*p);
 			*p = 0;
 		}
 	}

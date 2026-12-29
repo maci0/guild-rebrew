@@ -211,7 +211,7 @@
     {
       "id": "fade-out",
       "label": "Fade to black",
-      "doc": "d2_StartScreenFade with texture BLACK, flags 1. MASTER(0, 0x24087) runs until bit 4 of the fade sprite's first byte is set."
+      "doc": "d2_CreateFade with texture BLACK, flags 1. MASTER(0, 0x24087) runs until bit 4 of the fade sprite's first byte is set."
     },
     {
       "id": "music-pick",
@@ -250,7 +250,7 @@
         "main_PumpWindowMessages",
         "ctr_Update",
         "evt_Reset",
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The old picture fades to black before the menu is built. The last key scancode is cleared; d2_DialogCloseRequested, main_QuitRequested and main_ExitGameLoopFlag are not written here.",
       "src": "main_Menue:16"
@@ -288,8 +288,8 @@
       ],
       "calls": [
         "msx_PlayTrackByName",
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade",
+        "d2_DestroyFade",
+        "d2_CreateFade",
         "msx_SetFadeMsTime"
       ],
       "src": "main_Menue:167",
@@ -304,8 +304,8 @@
       ],
       "calls": [
         "msx_PlayTrackByName",
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade",
+        "d2_DestroyFade",
+        "d2_CreateFade",
         "msx_SetFadeMsTime"
       ],
       "src": "main_Menue:170",
@@ -320,8 +320,8 @@
       ],
       "calls": [
         "msx_PlayTrackByName",
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade",
+        "d2_DestroyFade",
+        "d2_CreateFade",
         "msx_SetFadeMsTime"
       ],
       "src": "main_Menue:173",
@@ -331,8 +331,8 @@
       "from": "music-pick",
       "to": "menu",
       "calls": [
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade",
+        "d2_DestroyFade",
+        "d2_CreateFade",
         "msx_SetFadeMsTime"
       ],
       "doc": "Music is off, so the menu appears in silence. With or without music a fade in replaces the black cover.",

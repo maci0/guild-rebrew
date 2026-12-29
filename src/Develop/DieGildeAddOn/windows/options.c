@@ -415,7 +415,7 @@ void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_SetFormVisibility(int, int);
 int sb_PlayByName(char*, char*, int, int, int, int, int);
 extern int d2_GroundplanDirtyFlag;
-void* d2_StartScreenFade();
+void* d2_CreateFade();
 void cm_StepCommandQueue(void);
 void cm_SaveGameAndWait(int, char*);
 void main_PlayGame(int skipBuildingInit);
@@ -2789,7 +2789,7 @@ void opt_CreateOptionBackground(void)
 	int flags;
 
 	flags = (hud_State.main_LoopFlags & 0xffffdfff) | 0x100000;
-	node = d2_StartScreenFade(
+	node = d2_CreateFade(
 		0,
 		0,
 		(int) d2_ViewportWidth,
@@ -2809,9 +2809,9 @@ void opt_CreateOptionBackground(void)
 	d2_MarkDialogFormControls(1);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x794);
-	d2_ReleaseOverlaySprite(node);
+	d2_DestroyFade(node);
 	d2_UpdateHudVisibility(0);
-	d2_StartScreenFade(
+	d2_CreateFade(
 		0,
 		0,
 		(int) d2_ViewportWidth,
@@ -2829,7 +2829,7 @@ void opt_ReleaseOptionBackground(void)
 {
 	unsigned char* fade;
 
-	fade = d2_StartScreenFade(
+	fade = d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
@@ -2843,7 +2843,7 @@ void opt_ReleaseOptionBackground(void)
 	}
 	if (main_ExitGameLoopFlag != 0) {
 		d2_ClearScreen();
-		d2_ReleaseOverlaySprite(fade);
+		d2_DestroyFade(fade);
 #if defined(REBREW_GOLDDE) || defined(REBREW_GOLDDETL)
 		d2_SceneOverlayModalCount = 3;
 #else
@@ -2859,8 +2859,8 @@ void opt_ReleaseOptionBackground(void)
 	d2_UpdateHudVisibility(1);
 	d2_RestoreHudPanels();
 	d2_MarkDialogFormControls(0);
-	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(
+	d2_DestroyFade(fade);
+	d2_CreateFade(
 		0,
 		0,
 		d2_ViewportWidth,
