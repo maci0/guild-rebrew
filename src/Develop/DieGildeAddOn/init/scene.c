@@ -579,7 +579,7 @@ void d3snd_DisposalUpdate(int);
 int sb_PlayByName(int, int, int, int, int, int, int);
 void gm_time_GetRealSeason(char*);
 void sb_Stop(int, int);
-int d3_ResolveTexturePath(char*);
+int ts_FindOnDisk(char*);
 void ch_AniPreload(char* view, int n, ...);
 void plt_InitPlantMap(int);
 void gm_UpdateResidenceOwnerDecor(char*);
@@ -4946,7 +4946,7 @@ void init_SelectFloorTextures(void)
 				*q = 0;
 			}
 			sprintf(name, "%s_SNOW", buf);
-			if (d3_ResolveTexturePath(name) != 0) {
+			if (ts_FindOnDisk(name) != 0) {
 				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
@@ -4989,7 +4989,7 @@ void init_SelectFloorTextures(void)
 				*q = 0;
 			}
 			sprintf(name, "%s_HERBST", buf);
-			if (d3_ResolveTexturePath(name) != 0) {
+			if (ts_FindOnDisk(name) != 0) {
 				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
@@ -5032,7 +5032,7 @@ void init_SelectFloorTextures(void)
 				*q = 0;
 			}
 			sprintf(name, "%s_FRUEHLING", buf);
-			if (d3_ResolveTexturePath(name) != 0) {
+			if (ts_FindOnDisk(name) != 0) {
 				d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) name, i);
 			}
 			else {
@@ -5075,7 +5075,7 @@ void init_SelectFloorTextures(void)
 			}
 			if (q != 0) {
 				*q = 0;
-				if (d3_ResolveTexturePath(buf) != 0) {
+				if (ts_FindOnDisk(buf) != 0) {
 					d3fl_ReplaceTexture((char*) d3_CurrentFloor, (int) buf, i);
 				}
 			}

@@ -63,7 +63,7 @@ routine. Its three short shape entry points have separate implementations.
 ## Block-fill and block-copy prelude
 
 - 395 blocks across 55 files (`and ecx, 3 ` in `src/`), all targets; `rebrew-functions.toml` blockers cite archived `codegen-walls` §6b (138 entries).
-- Native: `mov edi, p; mov ebx, n; xor eax, eax; lea ecx, [edi+edi*2]; and ecx, 3; sub ebx, ecx; jle L; rep stosb; mov ecx, ebx; and ebx, 3; shr ecx, 2; rep stosd; L: add ecx, ebx; rep stosb` (copy: `esi` + `movs`). Stack-homed operands + callee-saved `ebx` scratch match two-variable `__asm` (`d2_ShowHistoryScrollDialog` Gold `0x4b36dd-0x4b3741`); no `memset`/`memcpy` matches (probes listed above `m_pool_alloc` in `m_alloc.c`). Three sites (`d3_InflateObject`, `d3_LoadOrReuseTexture` x2) replicate fill byte via `mov ah, al; shl eax, 16`.
+- Native: `mov edi, p; mov ebx, n; xor eax, eax; lea ecx, [edi+edi*2]; and ecx, 3; sub ebx, ecx; jle L; rep stosb; mov ecx, ebx; and ebx, 3; shr ecx, 2; rep stosd; L: add ecx, ebx; rep stosb` (copy: `esi` + `movs`). Stack-homed operands + callee-saved `ebx` scratch match two-variable `__asm` (`d2_ShowHistoryScrollDialog` Gold `0x4b36dd-0x4b3741`); no `memset`/`memcpy` matches (probes listed above `m_pool_alloc` in `m_alloc.c`). Three sites (`d3_InflateObject`, `ts_LoadBMP` x2) replicate fill byte via `mov ah, al; shl eax, 16`.
 - Unchanged bytes; standardized comments across copies. `NOASM`: positive-count byte loop (native negative counts run huge `rep stosb`; `NOASM` no-ops).
 
 ## d3_FloatToInt

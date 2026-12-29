@@ -86,7 +86,7 @@
       "event": "update",
       "guard": "has_floor && season == 3",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
@@ -98,7 +98,7 @@
       "event": "update",
       "guard": "has_floor && season == 3",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
@@ -110,7 +110,7 @@
       "event": "update",
       "guard": "has_floor && season == 3",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
@@ -122,7 +122,7 @@
       "event": "update",
       "guard": "has_floor && season == 2",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "Autumn began: each slot is reloaded as name_HERBST.",
@@ -134,7 +134,7 @@
       "event": "update",
       "guard": "has_floor && season == 2",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "Autumn began: each slot is reloaded as name_HERBST.",
@@ -146,7 +146,7 @@
       "event": "update",
       "guard": "has_floor && season == 2",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to autumn (for example after loading): each slot is reloaded as name_HERBST.",
@@ -158,7 +158,7 @@
       "event": "update",
       "guard": "has_floor && season == 0",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to spring: each slot is reloaded as name_FRUEHLING.",
@@ -170,7 +170,7 @@
       "event": "update",
       "guard": "has_floor && season == 0",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to spring: each slot is reloaded as name_FRUEHLING.",
@@ -182,7 +182,7 @@
       "event": "update",
       "guard": "has_floor && season == 0",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "The snow melts: each slot is reloaded as name_FRUEHLING.",
@@ -194,7 +194,7 @@
       "event": "update",
       "guard": "has_floor && season == 1",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "Summer began: the suffix is cut off and the base texture is loaded if it exists.",
@@ -206,7 +206,7 @@
       "event": "update",
       "guard": "has_floor && season == 1",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists.",
@@ -218,7 +218,7 @@
       "event": "update",
       "guard": "has_floor && season == 1",
       "calls": [
-        "d3_ResolveTexturePath",
+        "ts_FindOnDisk",
         "d3fl_ReplaceTexture"
       ],
       "doc": "The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists.",

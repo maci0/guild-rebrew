@@ -208,7 +208,7 @@ void m_free_debug(void* p);
 void gfx_KillSurface(void* surf);
 void err_Inform(const char* msg);
 void d2_ReorderControlInWindow(int index, void* owner);
-char* d3_FindTextureByName(char* name);
+char* ts_Find(char* name);
 int gfx_CopySurface2DD(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
 void d2_PositionControl(D2_COORD x, D2_COORD y, int id);
 void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short height, short mode);
@@ -6804,7 +6804,7 @@ int d2_HitTestWindow(HIT_ARG_T x, HIT_ARG_T y)
 }
 
 /* --- d2_HitTestRenderableForm.c --- */
-char* d3_FindTextureByName(char*);
+char* ts_Find(char*);
 #if defined(REBREW_GOLD)
 #define HIT_FORM_STRIDE 0x2ac
 #define HIT_NAME_OFFSET 0x1ac
@@ -6881,7 +6881,7 @@ int d2_HitTestRenderableForm(int screenX, int screenY)
 			if (!*name) {
 				continue;
 			}
-			obj = d3_FindTextureByName(name);
+			obj = ts_Find(name);
 			if (!obj) {
 				continue;
 			}
@@ -13899,7 +13899,7 @@ void d2_RestoreFormPageTextures(int slot)
 			continue;
 		}
 		if (*name != 0) {
-			tex = d3_FindTextureByName(name);
+			tex = ts_Find(name);
 			if (tex != 0) {
 				size = *(int*) (tex + 0x74);
 				if (i == 0) {
@@ -13932,7 +13932,7 @@ typedef struct D2_108_Obj {
 } D2_108_Obj;
 /* SIZE 0x2bc */
 
-char* d3_FindTextureByName(char* name);
+char* ts_Find(char* name);
 void d2_BlitBufferToSurface(int a, int b, int c, int d, int e, int f, int g, int h);
 
 #if defined(REBREW_GOLD)
@@ -13945,7 +13945,7 @@ typedef struct ObjGold {
 	char pad22c[0x2ac - 0x22c];
 } ObjGold;
 
-void d3_SetTextureColorKey(char* tex, int flag);
+void ts_SetFormat(char* tex, int flag);
 void gfx_CopyDD2Surface(int a, int b, int c, int d, int e, int f, int g, char* h);
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
@@ -13961,9 +13961,9 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 	upperTex = 0;
 	if (upper != 0) {
 		strcpy(form->name1, upper);
-		upperTex = d3_FindTextureByName(upper);
+		upperTex = ts_Find(upper);
 		if (upperTex != 0) {
-			d3_SetTextureColorKey(upperTex, 1);
+			ts_SetFormat(upperTex, 1);
 			gfx_CopyDD2Surface(
 				0,
 				0,
@@ -13978,9 +13978,9 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 	}
 	if (lower != 0) {
 		strcpy(form->name2, lower);
-		lowerTex = d3_FindTextureByName(lower);
+		lowerTex = ts_Find(lower);
 		if (lowerTex != 0) {
-			d3_SetTextureColorKey(lowerTex, 1);
+			ts_SetFormat(lowerTex, 1);
 			gfx_CopyDD2Surface(
 				0,
 				0,
@@ -14008,9 +14008,9 @@ void d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerName)
 	upperTex = 0;
 	if (upperName) {
 		strcpy(form->name1, upperName);
-		upperTex = d3_FindTextureByName(upperName);
+		upperTex = ts_Find(upperName);
 		if (upperTex) {
-			d3_SetTextureFormatAndReload(upperTex, d8_vesa_Globals.d3_RenderPixelFormat);
+			ts_SetFormat(upperTex, d8_vesa_Globals.d3_RenderPixelFormat);
 			d2_BlitBufferToSurface(
 				0,
 				0,
@@ -14025,9 +14025,9 @@ void d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerName)
 	}
 	if (lowerName) {
 		strcpy(form->name2, lowerName);
-		lowerTex = d3_FindTextureByName(lowerName);
+		lowerTex = ts_Find(lowerName);
 		if (lowerTex) {
-			d3_SetTextureFormatAndReload(lowerTex, d8_vesa_Globals.d3_RenderPixelFormat);
+			ts_SetFormat(lowerTex, d8_vesa_Globals.d3_RenderPixelFormat);
 			d2_BlitBufferToSurface(
 				0,
 				0,
@@ -14072,7 +14072,7 @@ int gfx_LockSurface(void* surface);
 int gfx_UnlockSurface(void* surface);
 void d2_QueueDirtyRect(int x, int y, int w, int h, void* form);
 void shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char index);
-char* d3_FindTextureByName(char* name);
+char* ts_Find(char* name);
 int gfx_CopySurface2DD(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
 
 /* ADDRESS: GOLD 0x00474e70 */
@@ -14283,7 +14283,7 @@ void d2_RenderFormToTextures(int slot)
 	gfx_UnlockSurface((void*) surf);
 	if (*((form) + 0x1ac) != 0 || *((form) + 0x1ec) != 0) {
 		if (*((form) + 0x1ac) != 0) {
-			upper = d3_FindTextureByName(((form) + 0x1ac));
+			upper = ts_Find(((form) + 0x1ac));
 			if (upper != 0) {
 				gfx_CopySurface2DD(
 					0,
@@ -14298,7 +14298,7 @@ void d2_RenderFormToTextures(int slot)
 			}
 		}
 		if (*((form) + 0x1ec) != 0) {
-			lower = d3_FindTextureByName(((form) + 0x1ec));
+			lower = ts_Find(((form) + 0x1ec));
 			if (lower != 0) {
 				gfx_CopySurface2DD(
 					0,

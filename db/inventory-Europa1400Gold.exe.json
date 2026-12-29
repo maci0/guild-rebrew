@@ -9355,7 +9355,7 @@
   {
     "va": 4584960,
     "size": 60,
-    "name": "fcn.0045f600",
+    "name": "tssc_Init",
     "extent_history": [
       {
         "old_size": 64,
@@ -9369,12 +9369,12 @@
   {
     "va": 4585024,
     "size": 124,
-    "name": "fcn.0045f640"
+    "name": "tssc_Done"
   },
   {
     "va": 4585152,
     "size": 185,
-    "name": "fcn.0045f6c0",
+    "name": "tssc_FinishAdd",
     "extent_history": [
       {
         "old_size": 192,
@@ -9388,7 +9388,7 @@
   {
     "va": 4585344,
     "size": 193,
-    "name": "fcn.0045f780",
+    "name": "tssc_Add",
     "extent_history": [
       {
         "old_size": 208,
@@ -9402,7 +9402,7 @@
   {
     "va": 4585552,
     "size": 108,
-    "name": "fcn.0045f850",
+    "name": "tssc_Create",
     "extent_history": [
       {
         "old_size": 112,
@@ -9416,7 +9416,7 @@
   {
     "va": 4585664,
     "size": 173,
-    "name": "fcn.0045f8c0",
+    "name": "tssc_Get",
     "extent_history": [
       {
         "old_size": 176,
@@ -9430,37 +9430,37 @@
   {
     "va": 4585840,
     "size": 112,
-    "name": "fcn.0045f970"
+    "name": "ts_Find"
   },
   {
     "va": 4585952,
     "size": 135,
-    "name": "fcn.0045f9e0"
+    "name": "ts_FindOnDisk"
   },
   {
     "va": 4586096,
     "size": 175,
-    "name": "fcn.0045fa70"
+    "name": "ts_Init"
   },
   {
     "va": 4586272,
     "size": 25,
-    "name": "fcn.0045fb20"
+    "name": "ts_InitDir"
   },
   {
     "va": 4586304,
     "size": 110,
-    "name": "fcn.0045fb40"
+    "name": "ts_DeallocData"
   },
   {
     "va": 4586416,
     "size": 318,
-    "name": "fcn.0045fbb0"
+    "name": "ts_Delete"
   },
   {
     "va": 4586736,
     "size": 208,
-    "name": "fcn.0045fcf0",
+    "name": "ts_Done",
     "extent_history": [
       {
         "old_size": 272,
@@ -9488,12 +9488,12 @@
   {
     "va": 4587008,
     "size": 342,
-    "name": "fcn.0045fe00"
+    "name": "AddColor"
   },
   {
     "va": 4587360,
     "size": 436,
-    "name": "fcn.0045ff60",
+    "name": "MakeHiColorTable",
     "extent_history": [
       {
         "old_size": 448,
@@ -9507,12 +9507,12 @@
   {
     "va": 4587808,
     "size": 128,
-    "name": "fcn.00460120"
+    "name": "ts_GetNextFree"
   },
   {
     "va": 4587936,
     "size": 103,
-    "name": "fcn.004601a0",
+    "name": "ts_IncRefCount",
     "extent_history": [
       {
         "old_size": 112,
@@ -9531,7 +9531,7 @@
   {
     "va": 4588400,
     "size": 563,
-    "name": "fcn.00460370",
+    "name": "LoadTextureAnim",
     "extent_history": [
       {
         "old_size": 576,
@@ -9545,7 +9545,7 @@
   {
     "va": 4588976,
     "size": 1246,
-    "name": "fcn.004605b0",
+    "name": "ts_LoadBMP",
     "extent_history": [
       {
         "old_size": 1248,
@@ -9559,12 +9559,12 @@
   {
     "va": 4590224,
     "size": 83,
-    "name": "fcn.00460a90"
+    "name": "ts_CreateLoadValues"
   },
   {
     "va": 4590320,
     "size": 141,
-    "name": "fcn.00460af0",
+    "name": "ts_GetFrame",
     "extent_history": [
       {
         "old_size": 144,
@@ -9578,27 +9578,27 @@
   {
     "va": 4590464,
     "size": 281,
-    "name": "fcn.00460b80"
+    "name": "ts_AdvanceObjectAnim"
   },
   {
     "va": 4590752,
     "size": 291,
-    "name": "fcn.00460ca0"
+    "name": "ts_AdvanceAnims"
   },
   {
     "va": 4591056,
     "size": 110,
-    "name": "fcn.00460dd0"
+    "name": "ts_UpdateReference"
   },
   {
     "va": 4591168,
     "size": 563,
-    "name": "fcn.00460e40"
+    "name": "ts_Validate"
   },
   {
     "va": 4591744,
     "size": 166,
-    "name": "fcn.00461080",
+    "name": "ts_ValidateAll",
     "extent_history": [
       {
         "old_size": 176,
@@ -9612,12 +9612,12 @@
   {
     "va": 4591920,
     "size": 101,
-    "name": "fcn.00461130"
+    "name": "ts_ReloadFromDisk"
   },
   {
     "va": 4592032,
     "size": 127,
-    "name": "fcn.004611a0",
+    "name": "ts_SetFormat",
     "extent_history": [
       {
         "old_size": 128,
@@ -9631,7 +9631,7 @@
   {
     "va": 4592160,
     "size": 377,
-    "name": "fcn.00461220",
+    "name": "ts_Create",
     "extent_history": [
       {
         "old_size": 384,
@@ -9645,7 +9645,7 @@
   {
     "va": 4592544,
     "size": 258,
-    "name": "fcn.004613a0",
+    "name": "ts_Alloc",
     "extent_history": [
       {
         "old_size": 272,
@@ -9659,7 +9659,7 @@
   {
     "va": 4592816,
     "size": 43,
-    "name": "fcn.004614b0",
+    "name": "ts_FinishAlloc",
     "extent_history": [
       {
         "old_size": 48,
@@ -9673,7 +9673,7 @@
   {
     "va": 4592864,
     "size": 278,
-    "name": "fcn.004614e0",
+    "name": "ts_Clone",
     "extent_history": [
       {
         "old_size": 288,
@@ -9687,7 +9687,7 @@
   {
     "va": 4593152,
     "size": 140,
-    "name": "fcn.00461600",
+    "name": "ts_Unclone",
     "extent_history": [
       {
         "old_size": 144,
@@ -9701,7 +9701,7 @@
   {
     "va": 4593296,
     "size": 47,
-    "name": "fcn.00461690"
+    "name": "ts_MakeTransparent"
   },
   {
     "va": 4593344,

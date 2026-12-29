@@ -37,14 +37,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `dt != 0 && (up + dt * speed > 1000 \|\| down - dt * speed < 0)` | Wrapped | A texture has scrolled across its whole width, so its offset jumps back by one full repeat. The picture does not jump because the texture tiles. | `up = up + dt * speed`<br>`up = up > 1000 ? up - 1000 : up`<br>`down = down - dt * speed`<br>`down = down < 0 ? down + 1000 : down` |  | `d3_UpdateTextureScrollOffsets:15` |
-| 1 | any state | update | `dt != 0` | Scrolling | Time passed, so every moving texture is shifted a little further. | `up = up + dt * speed`<br>`down = down - dt * speed` |  | `d3_UpdateTextureScrollOffsets:12` |
+| 0 | any state | update | `dt != 0 && (up + dt * speed > 1000 \|\| down - dt * speed < 0)` | Wrapped | A texture has scrolled across its whole width, so its offset jumps back by one full repeat. The picture does not jump because the texture tiles. | `up = up + dt * speed`<br>`up = up > 1000 ? up - 1000 : up`<br>`down = down - dt * speed`<br>`down = down < 0 ? down + 1000 : down` |  | `ts_AdvanceAnims:15` |
+| 1 | any state | update | `dt != 0` | Scrolling | Time passed, so every moving texture is shifted a little further. | `up = up + dt * speed`<br>`down = down - dt * speed` |  | `ts_AdvanceAnims:12` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d3_UpdateTextureScrollOffsets(now) | Called once per scene update with the current game tick. |
+| `update` | ts_AdvanceAnims(now) | Called once per scene update with the current game tick. |
 
 ## Variables
 
@@ -59,10 +59,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateTextureScrollOffsets` | C source | EXACT | GOLDTL `0x0045ccf0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `ts_AdvanceAnims` | C source | EXACT | GOLDTL `0x0045ccf0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Notes
 
 - The wrap is one subtraction or addition, not a modulo. A step larger than 1.0 leaves the offset outside the range.
-- With dt == 0 the function returns at d3_UpdateTextureScrollOffsets:8 and the tick is not rewritten.
-- Other writers: d3_InitTextures (d3_InitTextures:8-11, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. d3_ShutdownTextures (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.
+- With dt == 0 the function returns at ts_AdvanceAnims:8 and the tick is not rewritten.
+- Other writers: ts_Init (ts_Init:8-11, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. ts_Reset (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.

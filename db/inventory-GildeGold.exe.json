@@ -6668,67 +6668,67 @@
   {
     "va": 4584976,
     "size": 60,
-    "name": "fcn.0045f610"
+    "name": "tssc_Init"
   },
   {
     "va": 4585040,
     "size": 124,
-    "name": "fcn.0045f650"
+    "name": "tssc_Done"
   },
   {
     "va": 4585168,
     "size": 185,
-    "name": "fcn.0045f6d0"
+    "name": "tssc_FinishAdd"
   },
   {
     "va": 4585360,
     "size": 193,
-    "name": "fcn.0045f790"
+    "name": "tssc_Add"
   },
   {
     "va": 4585568,
     "size": 108,
-    "name": "fcn.0045f860"
+    "name": "tssc_Create"
   },
   {
     "va": 4585680,
     "size": 173,
-    "name": "fcn.0045f8d0"
+    "name": "tssc_Get"
   },
   {
     "va": 4585856,
     "size": 112,
-    "name": "fcn.0045f980"
+    "name": "ts_Find"
   },
   {
     "va": 4585968,
     "size": 135,
-    "name": "fcn.0045f9f0"
+    "name": "ts_FindOnDisk"
   },
   {
     "va": 4586112,
     "size": 175,
-    "name": "fcn.0045fa80"
+    "name": "ts_Init"
   },
   {
     "va": 4586288,
     "size": 25,
-    "name": "fcn.0045fb30"
+    "name": "ts_InitDir"
   },
   {
     "va": 4586320,
     "size": 110,
-    "name": "fcn.0045fb50"
+    "name": "ts_DeallocData"
   },
   {
     "va": 4586432,
     "size": 318,
-    "name": "fcn.0045fbc0"
+    "name": "ts_Delete"
   },
   {
     "va": 4586752,
     "size": 208,
-    "name": "fcn.0045fd00"
+    "name": "ts_Done"
   },
   {
     "va": 4586960,
@@ -6738,22 +6738,22 @@
   {
     "va": 4587024,
     "size": 342,
-    "name": "fcn.0045fe10"
+    "name": "AddColor"
   },
   {
     "va": 4587376,
     "size": 436,
-    "name": "fcn.0045ff70"
+    "name": "MakeHiColorTable"
   },
   {
     "va": 4587824,
     "size": 128,
-    "name": "fcn.00460130"
+    "name": "ts_GetNextFree"
   },
   {
     "va": 4587952,
     "size": 103,
-    "name": "fcn.004601b0"
+    "name": "ts_IncRefCount"
   },
   {
     "va": 4588064,
@@ -6763,87 +6763,87 @@
   {
     "va": 4588416,
     "size": 563,
-    "name": "fcn.00460380"
+    "name": "LoadTextureAnim"
   },
   {
     "va": 4588992,
     "size": 1246,
-    "name": "fcn.004605c0"
+    "name": "ts_LoadBMP"
   },
   {
     "va": 4590240,
     "size": 83,
-    "name": "fcn.00460aa0"
+    "name": "ts_CreateLoadValues"
   },
   {
     "va": 4590336,
     "size": 141,
-    "name": "fcn.00460b00"
+    "name": "ts_GetFrame"
   },
   {
     "va": 4590480,
     "size": 281,
-    "name": "fcn.00460b90"
+    "name": "ts_AdvanceObjectAnim"
   },
   {
     "va": 4590768,
     "size": 291,
-    "name": "fcn.00460cb0"
+    "name": "ts_AdvanceAnims"
   },
   {
     "va": 4591072,
     "size": 110,
-    "name": "fcn.00460de0"
+    "name": "ts_UpdateReference"
   },
   {
     "va": 4591184,
     "size": 563,
-    "name": "fcn.00460e50"
+    "name": "ts_Validate"
   },
   {
     "va": 4591760,
     "size": 166,
-    "name": "fcn.00461090"
+    "name": "ts_ValidateAll"
   },
   {
     "va": 4591936,
     "size": 101,
-    "name": "fcn.00461140"
+    "name": "ts_ReloadFromDisk"
   },
   {
     "va": 4592048,
     "size": 127,
-    "name": "fcn.004611b0"
+    "name": "ts_SetFormat"
   },
   {
     "va": 4592176,
     "size": 377,
-    "name": "fcn.00461230"
+    "name": "ts_Create"
   },
   {
     "va": 4592560,
     "size": 258,
-    "name": "fcn.004613b0"
+    "name": "ts_Alloc"
   },
   {
     "va": 4592832,
     "size": 43,
-    "name": "fcn.004614c0"
+    "name": "ts_FinishAlloc"
   },
   {
     "va": 4592880,
     "size": 278,
-    "name": "fcn.004614f0"
+    "name": "ts_Clone"
   },
   {
     "va": 4593168,
     "size": 140,
-    "name": "fcn.00461610"
+    "name": "ts_Unclone"
   },
   {
     "va": 4593312,
     "size": 47,
-    "name": "fcn.004616a0"
+    "name": "ts_MakeTransparent"
   },
   {
     "va": 4593360,

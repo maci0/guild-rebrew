@@ -107,7 +107,7 @@
     {
       "id": "walk-contexts",
       "label": "Walk other scene contexts",
-      "doc": "Scenes the player does not see right now (other rooms, the town while indoors) are animated as well. For each context entry from 0x1043340 (stride 0x3dc) except d3_CurrentContextIndex, every node of its list is visited with the tick ORed with 0x80000000. The high bit makes the callback skip d3_UpdateAnimatedTextures.",
+      "doc": "Scenes the player does not see right now (other rooms, the town while indoors) are animated as well. For each context entry from 0x1043340 (stride 0x3dc) except d3_CurrentContextIndex, every node of its list is visited with the tick ORed with 0x80000000. The high bit makes the callback skip ts_AdvanceObjectAnim.",
       "machine": "d3-path-anim-playback"
     },
     {
@@ -163,7 +163,7 @@
       "to": "scroll",
       "event": "step",
       "calls": [
-        "d3_UpdateTextureScrollOffsets"
+        "ts_AdvanceAnims"
       ],
       "src": "0x0043b1c4",
       "doc": "Animation starts with the scrolling textures."

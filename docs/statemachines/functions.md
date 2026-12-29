@@ -6,6 +6,7 @@ Game functions cited as the source of a machine.
 
 | Function | Machine | Evidence | Byte verdict |
 | --- | --- | --- | --- |
+| `AddColor` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `AdvanceRandomLight` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | native | RELOC |
 | `AdvanceRandomLight` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
 | `ahm_AccumulateClampedValue` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
@@ -1458,16 +1459,13 @@ Game functions cited as the source of a machine.
 | `d2_UpdateWindowScroll` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md) | source | EXACT |
 | `d2_UpdateWorkerOverlaySlots` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | EXACT |
-| `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
 | `d3_AcquireSlot170` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
-| `d3_AddPaletteColor` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `d3_AdjustCameraHeight` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | EXACT |
 | `d3_AdjustCameraHeight` | [Camera height following the terrain](machines/engine3d/d3-camera-height-follow.md) | source | EXACT |
 | `d3_Advance` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_Advance` | [Scene frame rate counters](machines/engine3d/d3-scene-frame-rate-counters.md) | source | EXACT |
 | `d3_Advance` | [Scene update cycle (d3_Advance)](machines/engine3d/d3-scene-update-cycle.md) | source | EXACT |
 | `d3_AdvanceMatSlot` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
-| `d3_AllocateTexturePalette` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `d3_AllocRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
 | `d3_AttachStockHelper` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
 | `d3_BeginScenePass` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | EXACT |
@@ -1494,7 +1492,6 @@ Game functions cited as the source of a machine.
 | `d3_DeflateUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
 | `d3_DeleteUniverse` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
 | `d3_DeleteUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | EXACT |
-| `d3_DetachAndReleaseTexture` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
 | `d3_DisplaySetupDlgProc` | [Display setup dialog procedure](machines/engine3d/d3-display-setup-dialog.md) | native | EXACT |
 | `d3_DisposeObject` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | EXACT |
 | `d3_DisposeObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
@@ -1505,13 +1502,11 @@ Game functions cited as the source of a machine.
 | `d3_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | EXACT |
 | `d3_DrawPolys` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | RELOC |
 | `d3_EndScenePass` | [Direct3D scene pass bracket](machines/engine3d/d3-scene-pass.md) | source | EXACT |
-| `d3_EnsureTextureSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_EntangleObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_EntangleObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_EnumerateDisplayAdapters` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | EXACT |
 | `d3_EnumerateDisplayAdapters` | [Display mode filter per adapter](machines/engine3d/d3-display-adapter-enumeration.md) | native | EXACT |
 | `d3_EnumerateDisplayAdapters` | [Display mode filter per adapter](machines/engine3d/d3-display-adapter-enumeration.md) | native | EXACT |
-| `d3_EvictOrCacheSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
 | `d3_FillCameCoord` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_FillCameCoordObject` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_FinalizeMeshSection` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
@@ -1537,8 +1532,6 @@ Game functions cited as the source of a machine.
 | `d3_Init` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_InitRenderVertexBuffer` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | EXACT |
 | `d3_InitRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | EXACT |
-| `d3_InitSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
-| `d3_InitTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
 | `d3_InitUniverse` | [d3_SelectUniverse call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | EXACT |
 | `d3_InitUniverse` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
 | `d3_InvalidateAll` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
@@ -1569,12 +1562,7 @@ Game functions cited as the source of a machine.
 | `d3_ReduceOctreeColors` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | EXACT |
 | `d3_ReleaseAGFMesh` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
 | `d3_ReleaseAGFMesh` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | EXACT |
-| `d3_ReleaseAllRenderTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
 | `d3_ReleaseLightSlot` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | EXACT |
-| `d3_ReleaseTextureData` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
-| `d3_ReloadAllTextures` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
-| `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
-| `d3_ReloadAllTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | EXACT |
 | `d3_RenderSceneCameras` | [Viewport and debug camera dispatch](machines/engine3d/d3-render-scene-cameras.md) | source | EXACT |
 | `d3_ResetDeviceObjects` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | EXACT |
@@ -1603,8 +1591,6 @@ Game functions cited as the source of a machine.
 | `d3_SetZEnableMode` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | EXACT |
 | `d3_SetZEnableMode` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | EXACT |
 | `d3_ShowDisplaySetupDialog` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | EXACT |
-| `d3_ShutdownSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
-| `d3_ShutdownTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
 | `d3_SpawnBombObject` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | EXACT |
 | `d3_SpawnObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | EXACT |
 | `d3_SpawnObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
@@ -1614,7 +1600,6 @@ Game functions cited as the source of a machine.
 | `d3_StepProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
 | `d3_StepProjectileHeun` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
 | `d3_StepProjectilePhysics` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | EXACT |
-| `d3_StoreSurfaceCacheSlot` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ToggleObjectHighlightCallback` | [Node kind 5 and 6 switch](machines/engine3d/d3-object-highlight-mode.md) | source | EXACT |
 | `d3_ToggleObjectHighlightCallback` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | EXACT |
 | `d3_ToggleSceneObjFlag` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | EXACT |
@@ -1652,7 +1637,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSelectionBoxCharacters` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3_UpdateSelectionBoxCharacters` | [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md) | source | EXACT |
 | `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | native | RELOC |
-| `d3_UpdateTextureScrollOffsets` | [Texture scroll offsets](machines/engine3d/d3-texture-scroll-offsets.md) | source | EXACT |
 | `d3_UpdateWeatherAndSkyBlend` | [Hourly weather and sky blend](machines/engine3d/d3-weather-sky-blend.md) | source | EXACT |
 | `d3_UpdateWeatherAndSkyBlend` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | EXACT |
 | `d3_UpdateWeatherAndSkyBlend` | [Weather sky layer crossfade](machines/engine3d/d3-weather-sky-layer-crossfade.md) | source | EXACT |
@@ -2901,6 +2885,7 @@ Game functions cited as the source of a machine.
 | `main_TimerEvent` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `main_UpdateLoadingForm` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `MakeAnimCacheSpace` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
+| `MakeHiColorTable` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `MASTER` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
 | `MASTER` | [Deferred save requests in the frame loop](machines/app/app-pending-save.md) | source | EXACT |
 | `MASTER` | [Fast-forward dialog (main_RunAdvanceGameDialog)](machines/app/app-advance-game-dialog.md) | source | EXACT |
@@ -3430,6 +3415,21 @@ Game functions cited as the source of a machine.
 | `tr_log` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `tr_shutdown` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
 | `tr_startup` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | EXACT |
+| `ts_AdvanceAnims` | [Texture scroll offsets](machines/engine3d/d3-texture-scroll-offsets.md) | source | EXACT |
+| `ts_DeallocData` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | EXACT |
+| `ts_Done` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
+| `ts_FinishAlloc` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
+| `ts_Init` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | EXACT |
+| `ts_Reset` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
+| `ts_Unclone` | [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md) | source | EXACT |
+| `ts_ValidateAll` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
+| `ts_ValidateAll` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
+| `ts_ValidateAll` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | EXACT |
+| `tssc_Add` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
+| `tssc_Done` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
+| `tssc_FinishAdd` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
+| `tssc_Get` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
+| `tssc_Init` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `txt_CompileTextResources` | [Game text compile at start](machines/runtime/runtime-txt-compile.md) | native | RELOC |
 | `txt_loadTextFile` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `txt_loadTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |

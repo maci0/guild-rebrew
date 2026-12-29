@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | acquire |  | Bound to a shadow | The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size. |  | `d3s_CacheReturn` `d3_CreateTexture` | `d3s_CacheGet:16` |
+| 0 | Empty | acquire |  | Bound to a shadow | The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size. |  | `d3s_CacheReturn` `GOLDTL.ts_Create` | `d3s_CacheGet:16` |
 | 1 | Bound to a shadow | acquire | `no_empty && same_size && oldest && age > max_age` | Bound to a shadow | The oldest slot of the right size was unused for long enough. It changes owner and keeps its texture, so nothing is allocated. |  | `d3s_CacheReturn` | `d3s_CacheGet:20` |
-| 2 | Bound to a shadow | acquire | `no_empty && same_flag && oldest && age > 1` | Bound to a shadow | No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created. |  | `d3s_CacheReturn` `d3_ReleaseTexture` `d3_CreateTexture` | `d3s_CacheGet:32` |
+| 2 | Bound to a shadow | acquire | `no_empty && same_flag && oldest && age > 1` | Bound to a shadow | No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created. |  | `d3s_CacheReturn` `ts_Delete` `GOLDTL.ts_Create` | `d3s_CacheGet:32` |
 
 ## Events
 
@@ -70,6 +70,6 @@ stateDiagram-v2
 - Binding (d3s_CacheReturn:1) clears the previous owner's pointer (*t->owner = 0), so the shadow that lost its texture sees an empty record and has to ask again.
 - If nothing can be taken the function returns 0 and the shadow gets no texture in this frame (d3s_CacheGet:35).
 - The owner field index differs: owner[3] in the TL builds, owner[2] in Gold.
-- The texture is recreated only when size or flag differ (d3s_CacheReturn:15). Gold calls d3_CreateSceneTexture and d3_ReleaseTexture.
+- A change in size or flag causes d3s_CacheReturn to release any existing texture with ts_Delete. DirectDraw calls nine-argument GOLD.ts_Create with d3s_pal. T&L calls eight-argument GOLDTL.ts_Create with the texture format and capability flag.
 - The parent machine d3-shadow-map-slot belongs to another part. It has no state link to this machine. The caller is CalculateShadow:81.
 - max_age has a placeholder initial value. The real one is set by d3s_CreateCache.

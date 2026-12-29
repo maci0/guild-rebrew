@@ -1420,7 +1420,7 @@ int main_OpenGfxEngine(int mode)
 				ctr_Init(main_GameWindow, *(int*) app_RuntimeRecords.main_AppInstance, 6);
 			}
 			opt_SetGameOptions();
-			d3_SetTextureRootPath((int) "textures/");
+			ts_InitDir((int) "textures/");
 			strcpy(d3_AnimDir, "animations/");
 			d3_InitObjectDir((int) "objects/");
 			strcpy(d3_GroupsPath, "groups/");
@@ -1559,7 +1559,7 @@ int main_OpenGfxEngine(int topmost)
 		ctr_Init((HWND) main_GameWindow, (*(int*) (&app_RuntimeRecords.main_AppInstance)), 6);
 	}
 	opt_SetGameOptions();
-	d3_SetTextureRootPath((int) "textures/");
+	ts_InitDir((int) "textures/");
 	strcpy(d3_AnimDir, "animations/");
 	d3_SetObjectBasePath((int) "objects/");
 	strcpy(d3_GroupsPath, "groups/");

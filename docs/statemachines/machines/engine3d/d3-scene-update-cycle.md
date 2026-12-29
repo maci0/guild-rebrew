@@ -49,7 +49,7 @@ stateDiagram-v2
 | Lock taken | `1` | normal | The scene belongs to this update (d3_SceneRenderLock is 1). Other code that wants to change it must wait. | [Scene render lock counter](d3-scene-render-lock.md) |
 | Texture scroll offsets |  | normal | Moving textures such as water and smoke are shifted by the time that passed since the last update. | [Texture scroll offsets](d3-texture-scroll-offsets.md) |
 | Walk active scene |  | normal | Models, cameras and effects of the scene the player sees are animated. d3_EnumObjectsUniverse(d3_ActiveScene, 0, flags \| 0x181, d3a_AdvanceObject, now). | [Model animation slot playback](d3-anim-slot-playback.md) |
-| Walk other scene contexts |  | normal | Scenes the player does not see right now (other rooms, the town while indoors) are animated as well. For each context entry from 0x1043340 (stride 0x3dc) except d3_CurrentContextIndex, every node of its list is visited with the tick ORed with 0x80000000. The high bit makes the callback skip d3_UpdateAnimatedTextures. | [Object path animation playback](d3-path-anim-playback.md) |
+| Walk other scene contexts |  | normal | Scenes the player does not see right now (other rooms, the town while indoors) are animated as well. For each context entry from 0x1043340 (stride 0x3dc) except d3_CurrentContextIndex, every node of its list is visited with the tick ORed with 0x80000000. The high bit makes the callback skip ts_AdvanceObjectAnim. | [Object path animation playback](d3-path-anim-playback.md) |
 | Frame rate counters |  | normal | The two updates-per-second figures of the scene are refreshed. | [Scene frame rate counters](d3-scene-frame-rate-counters.md) |
 | Scene pass |  | normal | The update is closed: the pass counter moves on and the scene is given back. d3_IncrementScenePass(mode), then the lock is decremented. |  |
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | 1 | Entry gate | automatic | `!initialized \|\| lock != 0 \|\| !camera` | Idle | The engine is not ready, has no camera, or the scene is in use, so this update is skipped entirely. Returns without touching the lock. A call made while the lock is held is dropped. |  |  | `0x0043b180` |
 | 2 | Entry gate | automatic |  | Lock taken | The scene is claimed so that loading, saving or lighting code cannot change it while it is animated. | `lock = 1` |  | `0x0043b1ab` |
 | 3 | Lock taken | step | `!force` | Scene pass | The caller only wants the pass counter advanced, so all animation work is skipped. |  |  | `0x0043b1b5` |
-| 4 | Lock taken | step |  | Texture scroll offsets | Animation starts with the scrolling textures. |  | `d3_UpdateTextureScrollOffsets` | `0x0043b1c4` |
+| 4 | Lock taken | step |  | Texture scroll offsets | Animation starts with the scrolling textures. |  | `ts_AdvanceAnims` | `0x0043b1c4` |
 | 5 | Texture scroll offsets | step |  | Walk active scene | Every object of the visible scene gets its animations and path movement advanced. |  | `d3_EnumObjectsUniverse` `d3a_AdvanceObject` | `0x0043b1e2` |
 | 6 | Walk active scene | step | `deep` | Walk other scene contexts | The caller asked for a deep update, so scenes not shown (other rooms and maps) keep animating too. | `walked_contexts = 1` | `d3_EnumObjectsUniverse` `d3a_AdvanceObject` | `0x0043b236` |
 | 7 | Walk active scene | step |  | Frame rate counters | Only the visible scene is animated. Hidden scenes stay frozen. |  |  | `0x0043b1f0` |

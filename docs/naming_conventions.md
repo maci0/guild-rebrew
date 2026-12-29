@@ -62,6 +62,7 @@ Prefix witnesses in the current source tree:
 | `d3r_`, `vMat` | Base `Units/d3/d3_rotate.c` and `d3_math.c`. Match coordinate spaces and matrix operations. `vMatInverse` transposes the matrix. `vMatInverseReal` computes the general inverse. |
 | `d3l_`, `d3sky_` | Base `Units/d3/d3_light.c` and `d3_sky.c`. Corroborate lighting updates, sky mesh fields and layer transitions within each renderer. Preserve helper spellings such as `calclight` and `CreateLightCacheHelper`. |
 | `d3l_AmbColor`, `d3l_ACosTable` | Base lighting storage corroborated by Gold RGB reads and indexed attenuation. Preserve the four-float ambient allocation and the 1,024-entry falloff table. |
+| `ts_`, `tssc_` | Base `Units/d3/ts_texture.c` names texture creation, loading and surface caching. Keep the DirectDraw and T&L `ts_Create` signatures in their renderer branches. |
 | `d3s_size_table`, `d3s_pal` | Base shadow size thresholds and two-color palette. The thresholds are shared by all four Gold clients and the palette belongs to the software renderer. |
 | `d3fl_`, `fltx_` | Base floor geometry, LOD, water-region lookup and software tile cache, corroborated by Gold's call sequences and run records. Preserve the scalar `fltx_CreateTile` and MMX `fltx_MMXCreateTile` dispatch entries in Gold's `Units/d3/d3_floor.c`. |
 | `pf_` | Base `Units/pathfind/pathfind.c` names `pf_FindPath`, `pf_DoFindPath`, `pf_EvalFlds` and `pf_InvertPath`. Gold retains their call relationships and adds a separate forward search. |
@@ -162,6 +163,11 @@ Keep `vMatConcenate`, `FSCalculatePointNormals` and `FSCalculateObjectSize`
 as spelled in the base catalog.
 Keep `LoadTextureSoft` for the DirectDraw palette loader. The T&L texture
 creation path has its own binding.
+
+Keep the unused `d3_CreateSceneTexture` declaration under T&L and
+`d3_SetTextureFormatAndReload` under DirectDraw in their original slots in
+`d3_object.h`. Removing the first changed 37 German T&L code bytes. Removing
+the second displaced DirectDraw code after the council cutscene.
 Keep `wr_object`, `rd_floor` and `wr_floor` for the scene stream routines.
 Match object queries by their lookup arguments and traversal callbacks.
 The T&L callback uses `DeletePSystemHelper`. DirectDraw keeps

@@ -3592,7 +3592,7 @@ void d3_SetHardwareStatus(int enabled)
 	}
 	if (old != (*(unsigned int*) &d3_HardwareRendering & 255) && d3_Initialized != 0) {
 		d3_InvalidateAll(0);
-		d3_ReloadAllTextures(1, 0);
+		ts_ValidateAll(1, 0);
 		d3l_Calc(1);
 	}
 }
@@ -3845,7 +3845,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	d3l_Init(0x200, 1);
 	d3_CurrentTick = 0;
 	(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).f20 = 0;
-	d3_InitTextures(
+	ts_Init(
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).texA,
 		0,
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).texB,
@@ -4046,7 +4046,7 @@ char d3_Init(D3C_52_D3_INIT_CONFIG* cfg, int window, int instance)
 	}
 	d3_InitLightBuffers(0x200, n);
 	d3_CurrentTick = 0;
-	d3_InitTextures(
+	ts_Init(
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).a18,
 		(*(D3C_52_D3_INIT_CONFIG*) (&d3_SceneCtxData.d3_InitConfig)).a1c
 	);
@@ -4226,7 +4226,7 @@ void d3_ResetScene(void)
 	while ((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)) != d3_SceneCtxData.d3_AnimListSentinel) {
 		d3a_Delete((*(char**) ((char*) d3_RootData.d3_AnimListEndSentinel + 0x160)), 1);
 	}
-	d3_ShutdownTextures();
+	ts_Reset();
 }
 #endif
 
@@ -4349,7 +4349,7 @@ void d3_Close(void)
 	d3sky_Done();
 	d3s_Done();
 	d3fl_Done();
-	d3_ReleaseAllRenderTextures();
+	ts_Done();
 	d3l_Done();
 	d3_ObjectBasePathDir = 0;
 	if (d3_HardwareAvailable != 0) {
@@ -4372,7 +4372,7 @@ void m_free_debug(void* p);
 void d3_ReleaseRenderVertexBuffer(void);
 void d3sky_Done(void);
 void d3_ShutdownNoop(void);
-void d3_ReleaseAllRenderTextures(void);
+void ts_Done(void);
 void d3_ResetLightBuffers(void);
 void d3_ShutdownFinalNoop(void);
 
@@ -4445,7 +4445,7 @@ void d3_Close(void)
 	d3sky_Done();
 	d3s_ReleaseCache();
 	d3_ShutdownNoop();
-	d3_ReleaseAllRenderTextures();
+	ts_Done();
 	d3_ResetLightBuffers();
 	d3_ObjectBasePathDir = 0;
 	d3_ShutdownFinalNoop();
@@ -4475,7 +4475,7 @@ void d3_ChangeDetailSettings(
 	if (d3_TextureMipSkip != detail) {
 		fltx_CacheInvalidate();
 		d3_TextureMipSkip = detail;
-		d3_ReloadAllTextures(1, progress);
+		ts_ValidateAll(1, progress);
 	}
 }
 
@@ -4568,7 +4568,7 @@ void d3_ConfigureSceneRenderQuality(
 	d3_SetFloorMipmapping(floor_mipmapping);
 	if (d3_TextureMipSkip != texture_mip_skip) {
 		d3_TextureMipSkip = texture_mip_skip;
-		d3_ReloadAllTextures(progress);
+		ts_ValidateAll(progress);
 	}
 }
 
@@ -5088,9 +5088,9 @@ void FreeOneLOD(char* part)
 			for (i = 0; i < *(int*) (*(char**) (part + PART_MESH) + MESH_TEXTURE_COUNT); i++) {
 				if ((*(int**) (part + PART_TEXTURES))[i] != 0) {
 #ifdef REBREW_GOLD
-					d3_ReleaseTexture((SCENE_RESOURCE*) (*(int**) (part + PART_TEXTURES))[i]);
+					ts_Delete((SCENE_RESOURCE*) (*(int**) (part + PART_TEXTURES))[i]);
 #else
-					d3_ReleaseTexture((*(int**) (part + PART_TEXTURES))[i]);
+					ts_Delete((*(int**) (part + PART_TEXTURES))[i]);
 #endif
 				}
 			}
@@ -5636,8 +5636,8 @@ Obj* d3_CloneObject(Obj* src)
 /* V43a3f0 defined above */
 
 typedef struct Tex Tex;
-void* d3_DetachAndReleaseTexture(Tex* t, char all);
-int d3_CloneTextureIfOpaque(int h, V43a3f0 c, int flag);
+void* ts_Unclone(Tex* t, char all);
+int ts_MakeTransparent(int h, V43a3f0 c, int flag);
 
 /* forward decl removed: m_alloc from m_alloc.h */
 void m_free_debug(void*);
@@ -5676,7 +5676,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 				}
 				if (j == n) {
 					tbl[j * 2] = tex;
-					tbl[j * 2 + 1] = (int) d3_DetachAndReleaseTexture((Tex*) tex, 1);
+					tbl[j * 2 + 1] = (int) ts_Unclone((Tex*) tex, 1);
 					n++;
 				}
 				*(int*) (*(char**) (b + 4) + i * 0x28 + 0x14) = tbl[j * 2 + 1];
@@ -5700,7 +5700,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 				}
 				if (j == n) {
 					tbl[j * 2] = tex;
-					tbl[j * 2 + 1] = d3_CloneTextureIfOpaque(tex, c, 1);
+					tbl[j * 2 + 1] = ts_MakeTransparent(tex, c, 1);
 					n++;
 				}
 				*(int*) (*(char**) (b + 4) + i * 0x28 + 0x14) = tbl[j * 2 + 1];
@@ -5732,7 +5732,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 		v->r = 0xff;
 		for (i = 0; i < *(int*) (*(char**) (b + 0x318) + 0x1e4); i++) {
 			h = *(int**) (b + 0x31c);
-			x = (int) d3_DetachAndReleaseTexture((Tex*) h[i], 1);
+			x = (int) ts_Unclone((Tex*) h[i], 1);
 			(*(int**) (b + 0x31c))[*(int*) (*(char**) (b + 0x318) + 0x1e4) + i] = x;
 			(*(int**) (b + 0x31c))[i] = x;
 		}
@@ -5741,7 +5741,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 	if (v->r == 0xff && !v->f0) {
 		a[0x215] |= 0x20;
 		for (i = 0; i < *(int*) (*(char**) (b + 0x318) + 0x1e4); i++) {
-			x = d3_CloneTextureIfOpaque((*(int**) (b + 0x31c))[i], c, 1);
+			x = ts_MakeTransparent((*(int**) (b + 0x31c))[i], c, 1);
 			(*(int**) (b + 0x31c))[*(int*) (*(char**) (b + 0x318) + 0x1e4) + i] = x;
 			(*(int**) (b + 0x31c))[i] = x;
 		}
@@ -6529,7 +6529,7 @@ void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, mask, (char (*)(char*, void*)) EnumChangeLODModeHelper, &s);
 	s.skip = 0;
 	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, mask, (char (*)(char*, void*)) EnumChangeLODModeHelper, &s);
-	d3_ReloadAllTextures(0, a);
+	ts_ValidateAll(0, a);
 #else
 	d3_EnumObjectsUniverse(
 		(char*) d3_ActiveScene,
@@ -6546,7 +6546,7 @@ void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 		(char (*)(char*, void*)) d3_ReloadObjectResourcesCallback,
 		&s
 	);
-	d3_ReloadAllTextures(a);
+	ts_ValidateAll(a);
 #endif
 	d3l_Calc(1);
 }
@@ -7002,7 +7002,7 @@ void d3_Advance(unsigned int flags, char force, unsigned int mode, char deep)
 		char* node;
 
 		now = gm_GameTicks;
-		d3_UpdateTextureScrollOffsets(now);
+		ts_AdvanceAnims(now);
 		fl = flags | 0x181;
 		d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, fl, d3a_AdvanceObject, (void*) now);
 		if (deep) {

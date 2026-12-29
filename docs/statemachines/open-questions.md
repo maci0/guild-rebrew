@@ -2668,7 +2668,7 @@ instruction, and edition differences.
 
 ### [Scene object record reader (rd_object)](machines/characters/rd-object-reader.md)
 
-- This machine describes rd_object in GOLDTL 0x00447110 and GOLDDETL 0x0043e890; GOLD has its own body (0x0044abb0, 3432 bytes). The GOLD native was disassembled and compared with GOLDTL: both make the same 89 calls in the same order (GOLD uses d3_AttachStockObject, d3_GetScenePresetCount, d3_RegisterObject and d3_LoadTextureSurface where GOLDTL has the TL variants) and test the same constants, so the version gates and kind blocks of this machine hold for GOLD. Differences found: the object flag bits are packed at other positions, the three texture records have a stride of 0x198 instead of 0x4a4 (0x0044b8b4), and after positioning GOLD clears bit 0x20 of +0x210 when the scene kind at +0x220 is 1 (0x0044b682..0x0044b687), a step GOLDTL does not have. Matched branch by branch, every kind block reads the same fields in the same order; the remaining differences are layout and two stored values. GOLD keeps the object fields 4 bytes lower (+0x200, +0x1f8 and flag bytes +0x210..+0x212 for GOLDTL +0x204, +0x1fc and +0x214..+0x216; +0x218 and +0x220 are unchanged), with the bits moved: GOLDTL +0x214 bit 0x20 is GOLD +0x210 bit 0x80, 0x214/0x40 is 0x211/0x01, 0x214/0x80 is 0x211/0x02, 0x215/0x01 is 0x211/0x04, 0x215/0x04 is 0x211/0x10, and 0x216 bits 0x03, 0x04, 0x08, 0x10 are 0x212 bits 0x0c, 0x10, 0x20, 0x40. GOLD stores two values GOLDTL reads and drops (rd_object:89,186): the second model byte and the first light byte both go to +0x210 bit 0x20 (0x0044ad8b, 0x0044b185), the bit later cleared for scene kind 1. GOLD also stores the first model dword at +0x214 (0x0044aea6; GOLDTL drops it, rd_object:111). In the draw records the model pointer and texture entries are at +0x104 and +0x108 (GOLDTL +0x40c and +0x410), the model's texture count at +0x1e0 (GOLDTL +0x1e4), and the GOLD texture load passes an extra argument 0 (0x0044b89f).
+- This machine describes rd_object in GOLDTL 0x00447110 and GOLDDETL 0x0043e890; GOLD has its own body (0x0044abb0, 3432 bytes). The GOLD native was disassembled and compared with GOLDTL: both make the same 89 calls in the same order (GOLD uses d3_AttachStockObject, d3_GetScenePresetCount, d3_RegisterObject and ts_Validate where GOLDTL has the TL variants) and test the same constants, so the version gates and kind blocks of this machine hold for GOLD. Differences found: the object flag bits are packed at other positions, the three texture records have a stride of 0x198 instead of 0x4a4 (0x0044b8b4), and after positioning GOLD clears bit 0x20 of +0x210 when the scene kind at +0x220 is 1 (0x0044b682..0x0044b687), a step GOLDTL does not have. Matched branch by branch, every kind block reads the same fields in the same order; the remaining differences are layout and two stored values. GOLD keeps the object fields 4 bytes lower (+0x200, +0x1f8 and flag bytes +0x210..+0x212 for GOLDTL +0x204, +0x1fc and +0x214..+0x216; +0x218 and +0x220 are unchanged), with the bits moved: GOLDTL +0x214 bit 0x20 is GOLD +0x210 bit 0x80, 0x214/0x40 is 0x211/0x01, 0x214/0x80 is 0x211/0x02, 0x215/0x01 is 0x211/0x04, 0x215/0x04 is 0x211/0x10, and 0x216 bits 0x03, 0x04, 0x08, 0x10 are 0x212 bits 0x0c, 0x10, 0x20, 0x40. GOLD stores two values GOLDTL reads and drops (rd_object:89,186): the second model byte and the first light byte both go to +0x210 bit 0x20 (0x0044ad8b, 0x0044b185), the bit later cleared for scene kind 1. GOLD also stores the first model dword at +0x214 (0x0044aea6; GOLDTL drops it, rd_object:111). In the draw records the model pointer and texture entries are at +0x104 and +0x108 (GOLDTL +0x40c and +0x410), the model's texture count at +0x1e0 (GOLDTL +0x1e4), and the GOLD texture load passes an extra argument 0 (0x0044b89f).
 - A hidden marker makes the object invisible and prefixes its name with '!'.
 - Kind numbers: d3_OBJECT_HIDDEN 1, d3_OBJECT_CAMERA 3, d3_OBJECT_MODEL 4 (object_kinds.h).
 - The model block has two formats: from version 0x3a6c00a4 one optional LOD name, before that a list of model names plus a shadow model.
@@ -3702,7 +3702,7 @@ instruction, and edition differences.
 
 - Read from Europa1400Gold.exe 0x00446180. The detail step comes from tile +0x5e, or when that is 0 from bits 0x1c of the floor render flags (shifted right by 2), else 1.
 - What clears the built flag again (for example a floor texture reload) is outside this function.
-- The pass first calls d3fl_DetermineLOD (0x004461c2) and then walks 8 x 8 floor chunks; in each it asks fltx_CacheGet (0x00446297) for the texture of every tile at the detail step and skips a result that is null or whose name does not start with '*' (0x004462a9). The surface is created by d3_EnsureTextureSurface(texture) when texture +0x60 is null (0x004462cb), locked with flags 0x20, and the picture is copied by one call to fltx_CreateTexture(locked bits, description +0x10) (0x004462ea, RELOC); the copy loop lives in that function. The return value is the number of textures drawn in this pass.
+- The pass first calls d3fl_DetermineLOD (0x004461c2) and then walks 8 x 8 floor chunks; in each it asks fltx_CacheGet (0x00446297) for the texture of every tile at the detail step and skips a result that is null or whose name does not start with '*' (0x004462a9). The surface is created by ts_FinishAlloc(texture) when texture +0x60 is null (0x004462cb), locked with flags 0x20, and the picture is copied by one call to fltx_CreateTexture(locked bits, description +0x10) (0x004462ea, RELOC); the copy loop lives in that function. The return value is the number of textures drawn in this pass.
 - The built flag sits in the texture description (+0x4c, then +0x40) and the cache bit in the texture resource; a texture whose description is already built skips the drawing and only goes through the cache check (0x004462ba to 0x0044631f).
 
 ### [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md)
@@ -3751,10 +3751,10 @@ instruction, and edition differences.
 
 ### [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md)
 
-- The full check (d3_AllocateTexturePalette:13) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.
+- The full check (MakeHiColorTable:13) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.
 - The search counts matches over every pair of texture color and entry color, so duplicate colors in the entry raise the match count.
-- d3_AddPaletteColor stores the packed color and 63 shade levels (lerp from black) for each new color and decrements the free count at entry+0x304.
-- d3_AllocateTexturePalette and d3_AddPaletteColor were read from native code (0x0045ff60, 0x0045fe00); both follow the C bodies.
+- AddColor stores the packed color and 63 shade levels (lerp from black) for each new color and decrements the free count at entry+0x304.
+- MakeHiColorTable and AddColor were read from native code (0x0045ff60, 0x0045fe00); both follow the C bodies.
 
 ### [GOLD model object creation](machines/engine3d/d3-spawn-model-object.md)
 
@@ -3776,9 +3776,9 @@ instruction, and edition differences.
 ### [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md)
 
 - Slot layout: +0 surface interface, +4 second interface, +8 width (0 = empty), +0xc store tick (0x63343c), +0x10 format bit (texture+0x68 bit 2), +0x11 bit 3 of texture+0x68. Slot array 0x633f08.
-- d3_ReleaseTextureData (d3_ReleaseTextureData:3) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.
-- When the pool is not full but no slot has width 0 (d3_EvictOrCacheSurface:24-32), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.
-- d3_EvictOrCacheSurface and d3_AcquireCachedSurface were read from native code (0x0045f780, 0x0045f8c0); both follow the C bodies.
+- ts_DeallocData (GOLD.ts_DeallocData:3) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.
+- When the pool is not full but no slot has width 0 (tssc_Add:24-32), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.
+- tssc_Add and tssc_Get were read from native code (0x0045f780, 0x0045f8c0); both follow the C bodies.
 
 ### [Hourly weather and sky blend](machines/engine3d/d3-weather-sky-blend.md)
 
@@ -3864,9 +3864,9 @@ instruction, and edition differences.
 ### [Object transparency mode](machines/engine3d/d3-object-transparency-mode.md)
 
 - The mode test uses the stored style (alpha 0xff and no color key), not the flag bit.
-- A restore request on an object already opaque still runs d3_DetachAndReleaseTexture on each texture; for a texture without a source texture that call returns the texture unchanged.
+- A restore request on an object already opaque still runs ts_Unclone on each texture; for a texture without a source texture that call returns the texture unchanged.
 - GOLD stores the style at b+0x190 and calls d3l_UpdateAlphaValues with 0 on restore and 1 after storing a translucent style (GOLD.d3_ChangeObjectTransparency:39,65); TL has no such call.
-- d3l_UpdateAlphaValues in calls is GOLD only; d3_ReleaseTexture is called inside d3_DetachAndReleaseTexture for each clone.
+- d3l_UpdateAlphaValues in calls is GOLD only; ts_Delete is called inside ts_Unclone for each clone.
 
 ### [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md)
 
@@ -3886,7 +3886,7 @@ instruction, and edition differences.
 - Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3t_PartUpdExpSpray is not covered by this machine (see d3-rock-debris-particles).
 - d3t_PartCreateExpSpray creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.
 - d3t_UpdateRain is not a +0x310 callback and is not a source of this machine: its only caller is d3t_DrawRain (call at 0x00415e7c) and it returns nothing. Read natively at 0x00415710: it moves the rain anchor to the camera, adds wind and camera motion to every drop and wraps each coordinate into the range -1 to 1 by steps of 2 (constants at 0x00662a50, 0x00662a48, 0x006629c8). A coordinate beyond -1000 or 1000 is formatted into a local buffer (Drop %li: X is %f, 0x00415a60) and set to 0. It keeps no state outside the rain record.
-- GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3ps_Delete 0x0045632c, GOLDTL d3ps_Delete 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3r_MakeMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from d3_FindTextureVariant or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too.
+- GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3ps_Delete 0x0045632c, GOLDTL d3ps_Delete 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3r_MakeMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from ts_GetFrame or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too.
 
 ### [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md)
 
@@ -3899,7 +3899,7 @@ instruction, and edition differences.
 
 ### [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md)
 
-- The cursor advances by cnt, the particle count of the whole effect, after every texture group (d3ps_Add2DrawingQueue:147, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
+- The cursor advances by cnt, the particle count of the whole effect, after every texture group (d3ps_Add2DrawingQueue:146, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
 - Native GOLDTL 0x00452740 was read for the cursor logic only (compare at 0x004528bd, reset at 0x004528c3, lock flag at 0x004528eb-0x004528f7, draw at 0x00452b45, advance at 0x00452b52); it matches the C body. The rest of the function body was not compared.
 - GOLD d3ps_Add2DrawingQueue (0x00455a80) draws without this vertex buffer and has no cursor; its body is separate.
 
@@ -4053,7 +4053,7 @@ instruction, and edition differences.
 
 - GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The order was read from the GOLDTL bytes; the call sequence matches the C.
 - GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3fl_Draw, d3s_FillSLights, scene objects through d3_EnumObjectsUniverse, the effect list through d3ps_Add2DrawingQueue, d3sky_Draw, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_DrawPolys. Its lock is the same counter (0x633b04).
-- GOLD d3fl_Draw is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3fl_DetermineLOD, fltx_CacheGet, ClipObject, UpdateWaterRegions, then d3_EnsureTextureSurface, dd_LockSurfaceFlags, fltx_CreateTexture, dd_UnlockSurface and d3d_SetMipMaps for the tile texture, and DrawFloorWater. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
+- GOLD d3fl_Draw is at 0x004439e0 (10143 bytes). Read natively: it returns at once when the byte at 0x00633450 or the camera at 0x00fc2dec is 0 (0x004439f0, 0x004439fd), and bit 1 of floor+0x1c70 picks full bright light (zero ambient, white diffuse) over the scene ambient and floor colours (0x00443a3b). Its calls in order are d3fl_DetermineLOD, fltx_CacheGet, ClipObject, UpdateWaterRegions, then ts_FinishAlloc, dd_LockSurfaceFlags, fltx_CreateTexture, dd_UnlockSurface and d3d_SetMipMaps for the tile texture, and DrawFloorWater. The per vertex and per cell arithmetic between these calls was not reversed; it sets no state this machine uses.
 - d3_UpdateFloorVisibility matches its C in the GOLDTL bytes: per cell it stores the frustum test result at +0x11 (0x00441277) and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). For a visible cell it averages the 8 projected corner points (factor 0.125 at 0x00662a34), stores the centre and its distance from the camera (fsqrt at 0x004412f5) and counts the cell; the return value is the number of visible cells.
 
 ### [Scene object binding to a game entity](machines/engine3d/d3-bind-entity-scene-object.md)
@@ -4174,7 +4174,7 @@ instruction, and edition differences.
 
 - A slot is free when its texture pointer is 0. The release of slots is not in this file; the cached texture entry carries a last used tick (+8) for the cache owner.
 - Direction tolerance is 0.01 for directional lights (mask 4 of the light byte +0x215) and 1.0 for point lights.
-- The function always returns 0. GOLDDETL twin at 0x0044ca50. GOLD 0x0045c610 was compared natively with GOLDTL: same slot search, texture binding (d3_LoadOrReuseTexture and d3_LoadTextureSurface for blobs, d3s_CacheGet otherwise), the same transform and tolerance calls, then RecalcShadowTexture and GenerateShadowPolys; it also returns 0 (0x0045c9a9). Differences: GOLD tests bit 2 of +0x211 instead of bit 0 of +0x215, keeps the four slots at model data +0x754 with stride 0x80 (GOLDTL +0x1384, stride 0x9c), skips the node when the face count at (0x00633448)->+0x1ec->+0x100 has reached 2 * cells - 2 (cells at 0x00633dc4, test at 0x0045c679), and after a successful decal submit sets bit 2 of (0x00633448)+0x210 (0x0045c99f). The listed GOLD size of 976 bytes includes a separate 48 byte routine at 0x0045c9b0 that adds a flagged object to the light list at 0x00fb91e0.
+- The function always returns 0. GOLDDETL twin at 0x0044ca50. GOLD 0x0045c610 was compared natively with GOLDTL: same slot search, texture binding (ts_LoadBMP and ts_Validate for blobs, d3s_CacheGet otherwise), the same transform and tolerance calls, then RecalcShadowTexture and GenerateShadowPolys; it also returns 0 (0x0045c9a9). Differences: GOLD tests bit 2 of +0x211 instead of bit 0 of +0x215, keeps the four slots at model data +0x754 with stride 0x80 (GOLDTL +0x1384, stride 0x9c), skips the node when the face count at (0x00633448)->+0x1ec->+0x100 has reached 2 * cells - 2 (cells at 0x00633dc4, test at 0x0045c679), and after a successful decal submit sets bit 2 of (0x00633448)+0x210 (0x0045c99f). The listed GOLD size of 976 bytes includes a separate 48 byte routine at 0x0045c9b0 that adds a flagged object to the light list at 0x00fb91e0.
 - GOLD d3s_CalculateHelper calls it for each of the lights listed at 0x00fb91e0 when bit 2 of the object byte +0x211 is set.
 - GOLD submits the decal (GenerateShadowPolys) on every update that reaches the change test, also when the shadow map is not re-rendered: the unchanged branches jump to the submit at 0x0045c986 (0x0045c8e3, 0x0045c8ee, 0x0045c956, 0x0045c960). GOLDTL submits only after a re-render. A zero largest cell LOD skips the submit in both.
 
@@ -4190,7 +4190,7 @@ instruction, and edition differences.
 - Binding (d3s_CacheReturn:1) clears the previous owner's pointer (*t->owner = 0), so the shadow that lost its texture sees an empty record and has to ask again.
 - If nothing can be taken the function returns 0 and the shadow gets no texture in this frame (d3s_CacheGet:35).
 - The owner field index differs: owner[3] in the TL builds, owner[2] in Gold.
-- The texture is recreated only when size or flag differ (d3s_CacheReturn:15). Gold calls d3_CreateSceneTexture and d3_ReleaseTexture.
+- A change in size or flag causes d3s_CacheReturn to release any existing texture with ts_Delete. DirectDraw calls nine-argument GOLD.ts_Create with d3s_pal. T&L calls eight-argument GOLDTL.ts_Create with the texture format and capability flag.
 - The parent machine d3-shadow-map-slot belongs to another part. It has no state link to this machine. The caller is CalculateShadow:81.
 - max_age has a placeholder initial value. The real one is set by d3s_CreateCache.
 
@@ -4301,8 +4301,8 @@ instruction, and edition differences.
 ### [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md)
 
 - d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.
-- GOLD d3_ReloadAllTextures (0x00461080) is the same loop with an extra selector argument passed to d3_LoadTextureSurface. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.
-- d3_ShutdownTextures is RELOC in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.
+- GOLD ts_ValidateAll (0x00461080) is the same loop with an extra selector argument passed to ts_Validate. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.
+- ts_Reset is RELOC in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.
 - The shutdown zeroes every slot, so a reload of a cleared bank finds no eligible slot unless textures were registered again; with slots = 0 the bank stays empty.
 
 ### [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md)
@@ -4314,8 +4314,8 @@ instruction, and edition differences.
 ### [Texture scroll offsets](machines/engine3d/d3-texture-scroll-offsets.md)
 
 - The wrap is one subtraction or addition, not a modulo. A step larger than 1.0 leaves the offset outside the range.
-- With dt == 0 the function returns at d3_UpdateTextureScrollOffsets:8 and the tick is not rewritten.
-- Other writers: d3_InitTextures (d3_InitTextures:8-11, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. d3_ShutdownTextures (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.
+- With dt == 0 the function returns at ts_AdvanceAnims:8 and the tick is not rewritten.
+- Other writers: ts_Init (ts_Init:8-11, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. ts_Reset (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.
 
 ### [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md)
 

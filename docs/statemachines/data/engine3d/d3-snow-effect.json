@@ -141,8 +141,8 @@
       "calls": [
         "m_alloc",
         "rand",
-        "d3_LoadOrReuseTexture",
-        "d3_LoadTextureSurface"
+        "ts_LoadBMP",
+        "ts_Validate"
       ],
       "doc": "The snowfall exists: flakes are scattered at random around the camera and the flake picture is loaded. All four count fields get the request, field +0x10 is 5, the camera angles and position are stored, and a count below 1 still allocates one flake.",
       "src": "d3t_CreateSnow:15"

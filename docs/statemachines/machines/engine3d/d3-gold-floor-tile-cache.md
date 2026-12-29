@@ -51,13 +51,13 @@ stateDiagram-v2
 | 0 | Not allocated | init | `capacity > 0` | Empty entries left | 68 bytes per entry are allocated; texture, tick, extent and patch are cleared. | `filled = 0` | `m_alloc` `fltx_CalcAlphaTable` | `0x0043f1a3` |
 | 1 | Empty entries left | request | `hit` | Empty entries left | The same patch was built before; its entry gets the current tick and its texture is returned. |  |  | `0x0043fbf2` |
 | 2 | All entries hold textures | request | `hit` | All entries hold textures | The same patch was built before; its entry gets the current tick and its texture is returned. |  |  | `0x0043fbf2` |
-| 3 | Empty entries left | request |  | Entry filled | Miss: the first entry without a texture is stamped, gets the patch, key and position, and a new texture named after the extent. | `filled++` | `fltx_CacheGetFree` `d3_CreateHardwareTexture` | `fltx_CacheGetFree:16` |
+| 3 | Empty entries left | request |  | Entry filled | Miss: the first entry without a texture is stamped, gets the patch, key and position, and a new texture named after the extent. | `filled++` | `fltx_CacheGetFree` `ts_Alloc` | `fltx_CacheGetFree:16` |
 | 4 | All entries hold textures | request | `older` | All entries hold textures | Miss on a full cache: the entry with the oldest tick is taken, its texture's +0x58 is cleared and the texture is renamed and refilled for the new patch. |  | `fltx_CacheGetFree` | `fltx_CacheGetFree:25` |
 | 5 | All entries hold textures | request |  | All entries hold textures | Every entry was used in this tick, so no texture is returned for the tile. | returns `0` |  | `fltx_CacheGet:60` |
 | 6 | Entry filled | automatic | `filled >= capacity` | All entries hold textures | The last empty entry was filled. |  |  | `fltx_CacheGetFree:16` |
 | 7 | Entry filled | automatic |  | Empty entries left | Empty entries remain. |  |  | `fltx_CacheGetFree:16` |
-| 8 | Empty entries left | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `d3_ReleaseTexture` `d3fl_ForceRedraw` | `fltx_CacheInvalidate:10` |
-| 9 | All entries hold textures | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `d3_ReleaseTexture` `d3fl_ForceRedraw` | `fltx_CacheInvalidate:10` |
+| 8 | Empty entries left | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `ts_Delete` `d3fl_ForceRedraw` | `fltx_CacheInvalidate:10` |
+| 9 | All entries hold textures | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `ts_Delete` `d3fl_ForceRedraw` | `fltx_CacheInvalidate:10` |
 
 ## Events
 

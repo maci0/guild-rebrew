@@ -130,7 +130,7 @@
       ],
       "calls": [
         "d3_GetStock",
-        "d3_AddRefTexture"
+        "ts_IncRefCount"
       ],
       "doc": "An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference.",
       "src": "d3_AttachStockHelper:45"
@@ -162,7 +162,7 @@
         "refs = refs - 1"
       ],
       "calls": [
-        "d3_ReleaseTexture",
+        "ts_Delete",
         "m_free_debug"
       ],
       "doc": "The last reference is gone: the model is unlinked from d3_ModelListSentinel, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed.",

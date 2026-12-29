@@ -674,9 +674,9 @@ typedef struct pick_ctx_d3_CollectObjectScreenCorners {
 	char found; /* 0x84 */
 } pick_ctx_d3_CollectObjectScreenCorners;
 
-void d3_LoadTextureSurface(int* texture);
+void ts_Validate(int* texture);
 void d3_RegisterObject(char* object);
-Tex* d3_LoadOrReuseTexture(Cell* name, int style, int flags, int control);
+Tex* ts_LoadBMP(Cell* name, int style, int flags, int control);
 void d3_EnumObjectsUniverse(int scene, int node, int mask, void* fn, void* arg);
 void d3_ReleaseRenderDeviceContext(char*);
 void d3_EnumObjectsUniverseNoUserData(int, int, int, void*);
@@ -847,9 +847,9 @@ MODEL_SCENE_OBJ* d3_CreateObject(MODEL_SCENE_OBJ* parent, float* position, float
 				for (; n > 0; n--) {
 					if (*texture != 0) {
 #ifdef REBREW_GOLD
-						d3_LoadTextureSurface((SCENE_RESOURCE*) *texture, 0);
+						ts_Validate((SCENE_RESOURCE*) *texture, 0);
 #else
-						d3_LoadTextureSurface(*texture);
+						ts_Validate(*texture);
 #endif
 					}
 					texture++;
@@ -912,12 +912,12 @@ char d3_SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, ch
 			if (d->name[0] != 0) {
 				t = o->tex[i];
 				if (t != 0) {
-					d3_PackTextureFlags((unsigned char*) t, (unsigned char*) &flags, (unsigned char*) &control);
-					r = d3_LoadOrReuseTexture(d->name, *(unsigned int*) ((char*) t + 0x6c), flags, control);
+					ts_CreateLoadValues((unsigned char*) t, (unsigned char*) &flags, (unsigned char*) &control);
+					r = ts_LoadBMP(d->name, *(unsigned int*) ((char*) t + 0x6c), flags, control);
 					if (r != 0) {
 						found = 0;
 						if (refresh) {
-							d3_LoadTextureSurface(r, 0);
+							ts_Validate(r, 0);
 						}
 						o->tex[i] = r;
 						for (k = 0, poly = o->polys; k < o->poly_count; k++, poly++) {
@@ -929,7 +929,7 @@ char d3_SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, ch
 						if (found == 0) {
 							sprintf(buf1, "SelectTextureSet: no polys w/ %s found to replace w/ %s in %s", t, d, e);
 						}
-						d3_ReleaseTexture(t);
+						ts_Delete(t);
 					}
 					else {
 						sprintf(buf2, "SelectTextureSet: cannot replace %s with %s (new not found) in %s", t, d, e);
@@ -975,15 +975,15 @@ char d3_SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
 			if (d->used != 0) {
 				t = o->tex[i];
 				if (t != 0) {
-					d3_PackTextureFlags((unsigned char*) t, (unsigned char*) &flags, (unsigned char*) &control);
-					r = d3_LoadOrReuseTexture(d, t->x58, flags, control);
+					ts_CreateLoadValues((unsigned char*) t, (unsigned char*) &flags, (unsigned char*) &control);
+					r = ts_LoadBMP(d, t->x58, flags, control);
 					if (r != 0) {
 						if (refresh) {
-							d3_LoadTextureSurface((int*) r);
+							ts_Validate((int*) r);
 						}
 						o->tex[i] = r;
 						o->tex[m->count + i] = r;
-						((void (*)(Tex*)) d3_ReleaseTexture)(t);
+						((void (*)(Tex*)) ts_Delete)(t);
 					}
 					else {
 						sprintf(buf, "SelectTextureSet: cannot replace %s with %s (new not found) in %s", t, d, e);
@@ -1107,14 +1107,14 @@ char d3_ReplaceObject(char* object, int name)
 	d3_LoadObj2Stock((const char*) name, (const char*) name);
 	d3_AttachStockObject(object, 0, (char*) name);
 #ifdef REBREW_GOLD
-	d3_ReloadAllTextures(0, 0);
+	ts_ValidateAll(0, 0);
 	model = *(char**) (object + 0x1ec);
 	if (model != 0 && *(int*) (model + MODEL_LODS) != 0) {
 		d3l_CalcObject((void*) object);
 		return 1;
 	}
 #else
-	d3_ReloadAllTextures(0);
+	ts_ValidateAll(0);
 	model = *(char**) (object + 0x1ec);
 	if (model != 0 && *(int*) (model + MODEL_LODS) != 0) {
 		return 1;
@@ -2108,7 +2108,7 @@ char d3_MoveObject2Universe(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* t
 void d3_DoneTransparency(SCENE_RESOURCE* resource)
 {
 	if (resource != 0) {
-		d3_ReleaseTexture(resource);
+		ts_Delete(resource);
 	}
 }
 
@@ -2123,9 +2123,9 @@ SCENE_RESOURCE* d3_InitTransparency(const char* name, unsigned char flag)
 	style.bits.alpha = 0x7f;
 	style.bits.flag = flag;
 	if (d3d_Device != 0 && d3d_UsedCard.info.alphaShade) {
-		resource = d3_LoadOrReuseTexture(name, style.value, 0, 0);
+		resource = ts_LoadBMP(name, style.value, 0, 0);
 		if (resource != 0) {
-			d3_LoadTextureSurface(resource, 0);
+			ts_Validate(resource, 0);
 		}
 		return resource;
 	}

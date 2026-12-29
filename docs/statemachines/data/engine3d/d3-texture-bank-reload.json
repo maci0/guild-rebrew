@@ -5,22 +5,22 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank.",
+  "summary": "The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; ts_Reset releases every reference and clears the bank.",
   "sources": [
     {
-      "function": "d3_ReloadAllTextures",
+      "function": "ts_ValidateAll",
       "module": "GOLDTL",
       "va": "0x0045cfa0",
       "basis": "source"
     },
     {
-      "function": "d3_ReloadAllTextures",
+      "function": "ts_ValidateAll",
       "module": "GOLD",
       "va": "0x00461080",
       "basis": "source"
     },
     {
-      "function": "d3_ShutdownTextures",
+      "function": "ts_Reset",
       "module": "GOLDTL",
       "va": "0x0045c110",
       "basis": "source"
@@ -68,7 +68,7 @@
   "events": [
     {
       "id": "reload",
-      "label": "d3_ReloadAllTextures(cb), GOLD (selector, cb)",
+      "label": "ts_ValidateAll(cb), GOLD (selector, cb)",
       "doc": "A scene load or a changed graphics option requires all texture surfaces to be created again."
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "id": "shutdown",
-      "label": "d3_ShutdownTextures()",
+      "label": "ts_Reset()",
       "doc": "The engine shuts down or the scene is torn down, and all textures are released."
     }
   ],
@@ -92,7 +92,7 @@
     {
       "id": "reloading",
       "label": "Reloading surfaces",
-      "doc": "Each eligible slot goes through d3_LoadTextureSurface, then the callback gets (1, done, total)."
+      "doc": "Each eligible slot goes through ts_Validate, then the callback gets (1, done, total)."
     },
     {
       "id": "empty",
@@ -110,7 +110,7 @@
         "done = 0",
         "total = has_callback ? slots : 0"
       ],
-      "src": "d3_ReloadAllTextures:17",
+      "src": "ts_ValidateAll:17",
       "doc": "There are textures in use: start reloading them one by one, with the total reported so the loading bar can be scaled."
     },
     {
@@ -120,7 +120,7 @@
       "actions": [
         "reset_state = 0"
       ],
-      "src": "d3_ReloadAllTextures:28",
+      "src": "ts_ValidateAll:28",
       "doc": "No texture qualifies for a reload: the call ends at once."
     },
     {
@@ -133,7 +133,7 @@
         "total = has_callback ? slots : 0"
       ],
       "doc": "Textures were registered again after the wipe (by scene loading, outside this machine), so their surfaces are reloaded one by one.",
-      "src": "d3_ReloadAllTextures:17"
+      "src": "ts_ValidateAll:17"
     },
     {
       "from": "empty",
@@ -143,7 +143,7 @@
         "reset_state = 0"
       ],
       "doc": "No slot qualifies in a cleared bank.",
-      "src": "d3_ReloadAllTextures:28"
+      "src": "ts_ValidateAll:28"
     },
     {
       "from": "reloading",
@@ -154,9 +154,9 @@
         "done++"
       ],
       "calls": [
-        "d3_LoadTextureSurface"
+        "ts_Validate"
       ],
-      "src": "d3_ReloadAllTextures:21",
+      "src": "ts_ValidateAll:21",
       "doc": "More slots remain: reload the next one and advance the loading bar."
     },
     {
@@ -168,9 +168,9 @@
         "reset_state = 0"
       ],
       "calls": [
-        "d3_LoadTextureSurface"
+        "ts_Validate"
       ],
-      "src": "d3_ReloadAllTextures:28",
+      "src": "ts_ValidateAll:28",
       "doc": "The last slot is reloaded: the bank is usable again."
     },
     {
@@ -181,7 +181,7 @@
         "reset_state = 0"
       ],
       "calls": [
-        "d3_ReleaseTexture"
+        "ts_Delete"
       ],
       "src": "0x0045c1c8",
       "doc": "Every texture reference is released and the bank is wiped, as done when the 3D engine shuts down."
@@ -189,8 +189,8 @@
   ],
   "notes": [
     "d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.",
-    "GOLD d3_ReloadAllTextures (0x00461080) is the same loop with an extra selector argument passed to d3_LoadTextureSurface. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.",
-    "d3_ShutdownTextures is RELOC in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.",
+    "GOLD ts_ValidateAll (0x00461080) is the same loop with an extra selector argument passed to ts_Validate. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.",
+    "ts_Reset is RELOC in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.",
     "The shutdown zeroes every slot, so a reload of a cleared bank finds no eligible slot unless textures were registered again; with slots = 0 the bank stays empty."
   ]
 }

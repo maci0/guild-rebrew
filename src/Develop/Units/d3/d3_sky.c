@@ -139,7 +139,7 @@ struct SKY_DEVICE {
 	SKY_DEVICE_VTBL* vtbl;
 };
 #define SKY_DEVICE3 ((SKY_DEVICE*) d3d_Device)
-#define SKY_LOAD_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
+#define SKY_LOAD_SURFACE(texture) ts_Validate(texture, 0)
 
 /* ADDRESS: GOLD 0x0045ce50 */
 /* ADDRESS: GOLDDE 0x0045ce60 */
@@ -236,8 +236,8 @@ void d3_SetRenderMaterialState(
 	unsigned char alpha_test,
 	unsigned char cull
 );
-SKY_TEXTURE* d3_LoadOrReuseTexture(const char* name, unsigned int style, int flags, int control);
-void d3_LoadTextureSurface(SKY_TEXTURE* texture);
+SKY_TEXTURE* ts_LoadBMP(const char* name, unsigned int style, int flags, int control);
+void ts_Validate(SKY_TEXTURE* texture);
 
 /* IDirect3DDevice8 view */
 typedef struct SKY_DEVICE SKY_DEVICE;
@@ -283,7 +283,7 @@ struct SKY_DEVICE {
 	SKY_DEVICE_VTBL* vtbl;
 };
 #define SKY_DEVICE8 ((SKY_DEVICE*) d3_Direct3DDevice8)
-#define SKY_LOAD_SURFACE(texture) d3_LoadTextureSurface(texture)
+#define SKY_LOAD_SURFACE(texture) ts_Validate(texture)
 
 /* ADDRESS: GOLDTL 0x00458e00 */
 /* ADDRESS: GOLDDETL 0x0044e5c0 */
@@ -745,7 +745,7 @@ void d3sky_DeleteLayer(char* owner, char* n)
 			p->next = layer->next;
 		}
 	}
-	((void (*)(SKY_TEXTURE*)) d3_ReleaseTexture)(layer->texture);
+	((void (*)(SKY_TEXTURE*)) ts_Delete)(layer->texture);
 	m_free_debug(layer);
 }
 
@@ -781,7 +781,7 @@ SKY_LAYER* d3sky_CreateLayer(
 			layer->alpha_progress = 1.0f;
 			layer->alpha_rate = 0;
 			layer->style.value = style;
-			layer->texture = d3_LoadOrReuseTexture(texture_name, style, 0, 0);
+			layer->texture = ts_LoadBMP(texture_name, style, 0, 0);
 			if (layer->texture != 0) {
 				SKY_LOAD_SURFACE(layer->texture);
 			}
@@ -858,8 +858,8 @@ void d3sky_LayerReplaceTexture(void* owner, const char* name)
 	SKY_LAYER* layer = (SKY_LAYER*) owner;
 	SKY_TEXTURE* texture;
 
-	((void (*)(SKY_TEXTURE*)) d3_ReleaseTexture)(layer->texture);
-	texture = d3_LoadOrReuseTexture(name, layer->style.value, 0, 0);
+	((void (*)(SKY_TEXTURE*)) ts_Delete)(layer->texture);
+	texture = ts_LoadBMP(name, layer->style.value, 0, 0);
 	layer->texture = texture;
 	if (texture != 0) {
 		SKY_LOAD_SURFACE(texture);

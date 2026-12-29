@@ -6460,122 +6460,122 @@
   {
     "va": 4525728,
     "size": 96,
-    "name": "fcn.00450ea0"
+    "name": "ts_Find"
   },
   {
     "va": 4525824,
     "size": 135,
-    "name": "fcn.00450f00"
+    "name": "ts_FindOnDisk"
   },
   {
     "va": 4525968,
     "size": 114,
-    "name": "fcn.00450f90"
+    "name": "ts_Init"
   },
   {
     "va": 4526096,
     "size": 25,
-    "name": "fcn.00451010"
+    "name": "ts_InitDir"
   },
   {
     "va": 4526128,
     "size": 64,
-    "name": "fcn.00451030"
+    "name": "ts_DeallocData"
   },
   {
     "va": 4526192,
     "size": 337,
-    "name": "fcn.00451070"
+    "name": "ts_Delete"
   },
   {
     "va": 4526544,
     "size": 98,
-    "name": "fcn.004511d0"
+    "name": "ts_Done"
   },
   {
     "va": 4526656,
     "size": 128,
-    "name": "fcn.00451240"
+    "name": "ts_GetNextFree"
   },
   {
     "va": 4526784,
     "size": 112,
-    "name": "fcn.004512c0"
+    "name": "ts_IncRefCount"
   },
   {
     "va": 4526896,
     "size": 560,
-    "name": "fcn.00451330"
+    "name": "LoadTextureAnim"
   },
   {
     "va": 4527456,
     "size": 1280,
-    "name": "fcn.00451560"
+    "name": "ts_LoadBMP"
   },
   {
     "va": 4528736,
     "size": 82,
-    "name": "fcn.00451a60"
+    "name": "ts_CreateLoadValues"
   },
   {
     "va": 4528832,
     "size": 208,
-    "name": "fcn.00451ac0"
+    "name": "ts_GetFrame"
   },
   {
     "va": 4529040,
     "size": 260,
-    "name": "fcn.00451b90"
+    "name": "ts_AdvanceObjectAnim"
   },
   {
     "va": 4529312,
     "size": 291,
-    "name": "fcn.00451ca0"
+    "name": "ts_AdvanceAnims"
   },
   {
     "va": 4529616,
     "size": 112,
-    "name": "fcn.00451dd0"
+    "name": "ts_UpdateReference"
   },
   {
     "va": 4529728,
     "size": 264,
-    "name": "fcn.00451e40"
+    "name": "ts_Validate"
   },
   {
     "va": 4530000,
     "size": 160,
-    "name": "fcn.00451f50"
+    "name": "ts_ValidateAll"
   },
   {
     "va": 4530160,
     "size": 65,
-    "name": "fcn.00451ff0"
+    "name": "ts_ReloadFromDisk"
   },
   {
     "va": 4530240,
     "size": 64,
-    "name": "fcn.00452040"
+    "name": "ts_SetFormat"
   },
   {
     "va": 4530304,
     "size": 272,
-    "name": "fcn.00452080"
+    "name": "ts_Create"
   },
   {
     "va": 4530576,
     "size": 320,
-    "name": "fcn.00452190"
+    "name": "ts_Clone"
   },
   {
     "va": 4530896,
     "size": 144,
-    "name": "fcn.004522d0"
+    "name": "ts_Unclone"
   },
   {
     "va": 4531040,
     "size": 60,
-    "name": "fcn.00452360"
+    "name": "ts_MakeTransparent"
   },
   {
     "va": 4531104,

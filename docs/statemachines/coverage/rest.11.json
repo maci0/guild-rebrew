@@ -100,7 +100,7 @@
   {
     "functions": ["d3_SafeReleaseSceneResource"],
     "verdict": "stateless",
-    "reason": "Null-checked wrapper that passes a resource to d3_ReleaseTexture."
+    "reason": "Null-checked wrapper that passes a resource to ts_Delete."
   },
   {
     "functions": ["d3_SampleAnimationBlend"],

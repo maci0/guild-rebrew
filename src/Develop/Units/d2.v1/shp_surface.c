@@ -413,8 +413,8 @@ long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, u
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void gfx_GetPixel(int, int, Tex*, RGB_COLOR*);
 void gfx_Plot(int, int, unsigned char, unsigned char, unsigned char, Tex*);
-int d3_LoadOrReuseTexture(char* name, Tint tint, int flags, int control);
-void d3_LoadTextureSurface(int texture);
+int ts_LoadBMP(char* name, Tint tint, int flags, int control);
+void ts_Validate(int texture);
 int d2_GetBankEntry(char* p, int i);
 RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src);
 RENDER_QUAD* d2_QueueClippedTexturedQuad(float u, float v, int w, int h, Tex_d2_BuildQuadVertices* tex, int x, int y);
@@ -1948,9 +1948,9 @@ int d3_LoadTextureWithDefaultTint(char* name, unsigned char force_full_resolutio
 	*(int*) &tint = 0;
 	tint.level = 0x7f;
 	tint.force_full_resolution = force_full_resolution;
-	texture = d3_LoadOrReuseTexture(name, tint, 0, 0);
+	texture = ts_LoadBMP(name, tint, 0, 0);
 	if (texture != 0) {
-		d3_LoadTextureSurface(texture);
+		ts_Validate(texture);
 	}
 	return texture;
 }
@@ -1961,7 +1961,7 @@ void d3_SafeReleaseSceneResource(int resource)
 	if (resource == 0) {
 		return;
 	}
-	d3_ReleaseTexture(resource);
+	ts_Delete(resource);
 }
 
 /* ADDRESS: GOLDTL 0x0047ce70 */

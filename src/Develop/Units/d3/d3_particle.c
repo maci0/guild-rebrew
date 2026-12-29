@@ -350,8 +350,8 @@ extern int d3_FrameSubmittedVertexCount;
 extern int d3_FrameSubmittedFaceCount;
 extern int d3_PolyListCount;
 extern EFFECT_SORT_ENTRY* d3_PolyListWritePtr;
-SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
-void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
+SCENE_RESOURCE* ts_LoadBMP(const char* name, unsigned int style, unsigned char flags, unsigned char control);
+void ts_Validate(SCENE_RESOURCE* resource, int selector);
 int bio_rd_int(void* a, void* b);
 void d3r_MakeMatrix(char* source, char* view, int flags, float* out);
 char* d3ps_Create(unsigned int entryCount, char* assetName, unsigned int a2, float initialPointSize, int a4, int a5);
@@ -361,10 +361,10 @@ char* d3ps_Create(unsigned int entryCount, char* assetName, unsigned int a2, flo
 #else
 extern char* d3_TextureBank;
 #endif
-int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
-void d3_LoadTextureSurface(int texture);
+int ts_LoadBMP(char* name, int style, int flags, int control);
+void ts_Validate(int texture);
 int vfs_ReadDwordTL(void* stream, void* dst);
-char* d3_FindTextureVariant(int texture_index, char animation_frame_index);
+char* ts_GetFrame(int texture_index, char animation_frame_index);
 void d3ps_Add2DrawingQueue(void* arg);
 
 int d3_RenderVertexBufferCapacity = 4096;
@@ -552,7 +552,7 @@ void d3ps_Delete(char* effect)
 		d3ps_RemoveFromList(effect);
 	}
 	if (*(int*) (effect + EFFECT_TEXTURE) != 0) {
-		d3_ReleaseTexture(*(int*) (effect + EFFECT_TEXTURE));
+		ts_Delete(*(int*) (effect + EFFECT_TEXTURE));
 	}
 	m_free_debug(*(void**) (effect + 0x28));
 	*(void**) (effect + 0x28) = 0;
@@ -582,9 +582,9 @@ char* d3ps_Create(
 
 	s = 0;
 	if (particleParameter > 0.0 && entryCount > 0) {
-		assetHandle = d3_LoadOrReuseTexture(assetName, textureFlags, 0, 0);
+		assetHandle = ts_LoadBMP(assetName, textureFlags, 0, 0);
 		if (assetHandle != 0) {
-			d3_LoadTextureSurface(assetHandle);
+			ts_Validate(assetHandle);
 			s = m_alloc(0x31c, "d3_par:ParticleSystem");
 			s->f_dc = assetHandle;
 			i = (assetHandle - (int) d3_TextureBank) / 0x70;
@@ -655,9 +655,9 @@ char* d3ps_Create(
 
 	s = 0;
 	if (initialPointSize > 0.0 && entryCount > 0) {
-		assetHandle = (int) d3_LoadOrReuseTexture(assetName, textureFlags, 0, 0);
+		assetHandle = (int) ts_LoadBMP(assetName, textureFlags, 0, 0);
 		if (assetHandle != 0) {
-			d3_LoadTextureSurface((SCENE_RESOURCE*) assetHandle, 0);
+			ts_Validate((SCENE_RESOURCE*) assetHandle, 0);
 			s = (D3_PARTICLE_SYSTEM_d3_CreateParticleSystem*) m_alloc(0x31c, "d3_par:ParticleSystem");
 			s->f_d4 = assetHandle;
 			i = (assetHandle - d3_TextureBank) >> 7;
@@ -815,7 +815,7 @@ void d3ps_Add2DrawingQueue(void* arg)
 			vertBR = v + 1;
 			vertBL = v + 2;
 			vertTR = v + 3;
-			texture = p->variant > 0 ? (char*) d3_FindTextureVariant(obj->texture_index, p->variant) : obj->texture;
+			texture = p->variant > 0 ? (char*) ts_GetFrame(obj->texture_index, p->variant) : obj->texture;
 			face->verts[0] = v;
 			face->verts[1] = vertBR;
 			face->verts[2] = vertBL;
@@ -945,9 +945,8 @@ void d3ps_Add2DrawingQueue(void* arg)
 	for (i = 0; i < obj->count; i++) {
 		particle = obj->particles + i;
 		if ((particle->flags & 1) && particle->color[3] > 0) {
-			obj->textures[cnt++] = particle->variant > 0
-									   ? (char*) d3_FindTextureVariant(obj->texture_index, particle->variant)
-									   : obj->texture;
+			obj->textures[cnt++] =
+				particle->variant > 0 ? (char*) ts_GetFrame(obj->texture_index, particle->variant) : obj->texture;
 			obj->visible[cnt - 1] = particle;
 		}
 	}

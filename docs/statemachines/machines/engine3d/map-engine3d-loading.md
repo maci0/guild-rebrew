@@ -56,7 +56,7 @@ stateDiagram-v2
 | Resource visit marks for memory count and |  | normal | Models, animations and texture slots carry a one-bit visit mark so that a scene walk counts or precaches each shared resource once. | [Resource visit marks for memory count and precache](d3-resource-visit-marks.md) |
 | Scene tree writer record types |  | normal | Writes a scene tree to a stream, one record per node, recursing first into the first saved child, then the next saved sibling. Only nodes with flag bit 0x80 are saved. | [Scene tree writer record types](d3-scene-node-tree-writer.md) |
 | Text model block parser |  | normal | d3_ParseTextBlock reads one brace block of a text model or material file line by line. The first word of a line selects a table entry: a leaf handler, or a nested block parsed recursively. Blocks with an unknown keyword are skipped by counting braces. | [Text model block parser](d3-text-block-parser.md) |
-| Texture bank reload and shutdown |  | normal | The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank. | [Texture bank reload and shutdown](d3-texture-bank-reload.md) |
+| Texture bank reload and shutdown |  | normal | The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; ts_Reset releases every reference and clears the bank. | [Texture bank reload and shutdown](d3-texture-bank-reload.md) |
 | Texture mip chain build |  | normal | GOLD d3d_SetMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call. | [Texture mip chain build (GOLD)](d3-gold-mip-chain-build.md) |
 
 ## Transitions
@@ -104,7 +104,7 @@ stateDiagram-v2
 | `d3_ResetMemoryCountFlags` | C source | EXACT | GOLDTL `0x00459be0` | [`d3_memory.c`](../../../../src/Develop/Units/d3/d3_memory.c) |
 | `wr_object` | C source | EXACT | GOLDTL `0x00446540` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 | `d3_ParseTextBlock` | C source | EXACT | GOLDTL `0x0044cdb0` | [`d3_io_a.c`](../../../../src/Develop/Units/d3/d3_io_a.c) |
-| `d3_ReloadAllTextures` | C source | EXACT | GOLDTL `0x0045cfa0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `ts_ValidateAll` | C source | EXACT | GOLDTL `0x0045cfa0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 | `d3d_SetMipMaps` | native disassembly | RELOC | GOLD `0x004371d0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Sub-machines
@@ -115,7 +115,7 @@ stateDiagram-v2
 - [Resource visit marks for memory count and precache](d3-resource-visit-marks.md): Models, animations and texture slots carry a one-bit visit mark so that a walk over the scene counts or precaches each shared resource once. A pass starts by clearing the marks (d3_ResetMemoryCountFlags for memory counts, a bank loop for precache); each visit then acts only on an unmarked resource and marks it. The marks are model+0x2a1 bit 0, animation byte +0x16a, and texture flag bit 0x40 at +0x54 (GOLD precache: bit 0x80 at +0x68).
 - [Scene tree writer record types](d3-scene-node-tree-writer.md): Writes a scene tree to a stream, one record per node, recursing first into the first saved child and then into the next saved sibling. Only nodes with flag bit 0x80 are saved. The record body depends on the object kind: models, plain transform nodes, cameras, the root kind 0 and the light kinds 5 to 8 each have their own field list.
 - [Text model block parser](d3-text-block-parser.md): d3_ParseTextBlock reads one brace block of a text model or material file line by line. The first word of a line selects a table entry: a leaf handler, or a nested block parsed recursively. Blocks with an unknown keyword are skipped by counting braces.
-- [Texture bank reload and shutdown](d3-texture-bank-reload.md): The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank.
+- [Texture bank reload and shutdown](d3-texture-bank-reload.md): The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; ts_Reset releases every reference and clears the bank.
 - [Texture mip chain build (GOLD)](d3-gold-mip-chain-build.md): GOLD d3d_SetMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.
 
 ## Notes

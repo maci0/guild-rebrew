@@ -14,10 +14,10 @@ typedef struct SCENE_PROGRESS_CONTEXT {
 } SCENE_PROGRESS_CONTEXT;
 
 #ifdef REBREW_GOLD
-void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress);
+void ts_ValidateAll(int selector, SCENE_PROGRESS progress);
 char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
 #else
-void d3_ReloadAllTextures(SCENE_PROGRESS progress);
+void ts_ValidateAll(SCENE_PROGRESS progress);
 void d3_ConfigureSceneRenderQuality(
 	unsigned char floor_mipmapping,
 	int unused,
@@ -68,7 +68,7 @@ int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* terrain, char flag);
 #endif
 
 #ifndef REBREW_SERVER
-void d3_PackTextureFlags(unsigned char* a, unsigned char* o1, unsigned char* o2);
+void ts_CreateLoadValues(unsigned char* a, unsigned char* o1, unsigned char* o2);
 #endif
 
 #ifndef REBREW_SERVER
@@ -119,6 +119,6 @@ int d3_FreeRenderVertexBuffers(void);
 char d3t_CheckName(int scene_object, int search_name);
 int d3fl_ReplaceTexture(char* floor, int name, int idx);
 void d3_SetHighlightMode(unsigned char a);
-void d3_SetTextureRootPath(int path);
+void ts_InitDir(int path);
 char cmb_CreateEscapeFlagsHelper(char* dummy);
 #endif

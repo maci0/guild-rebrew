@@ -146,8 +146,8 @@ extern unsigned char d3_TextureMipSkip;
 int vfs_TFindFileName(int path, int root, int a3, int a4);
 struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
 
-void d3_ReleaseTexture(D3_TEXTURE* texture);
-D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned int flags, unsigned int control);
+void ts_Delete(D3_TEXTURE* texture);
+D3_TEXTURE* ts_LoadBMP(char* name, D3_TEXTURE_STYLE style, unsigned int flags, unsigned int control);
 
 #ifdef REBREW_GOLD
 
@@ -207,11 +207,11 @@ void d3d_LoadTexture(
 	unsigned int source_bits
 );
 
-void d3_AllocTextureSurface(D3_TEXTURE* texture, unsigned int paletteCount, unsigned char* rgb);
+void tssc_Create(D3_TEXTURE* texture, unsigned int paletteCount, unsigned char* rgb);
 
 /* ADDRESS: GOLD 0x0045f600 */
 /* ADDRESS: GOLDDE 0x0045f610 */
-void d3_InitSurfaceCache(unsigned int capacity)
+void tssc_Init(unsigned int capacity)
 {
 	unsigned int zero;
 
@@ -229,7 +229,7 @@ void d3_InitSurfaceCache(unsigned int capacity)
 
 /* ADDRESS: GOLD 0x0045f640 */
 /* ADDRESS: GOLDDE 0x0045f650 */
-void d3_ShutdownSurfaceCache(void)
+void tssc_Done(void)
 {
 	unsigned int slot_index;
 	SURFACE_CACHE_SLOT* slot;
@@ -260,7 +260,7 @@ void d3_ShutdownSurfaceCache(void)
 }
 
 /* ADDRESS: GOLDDE 0x0045f6d0 */
-void d3_StoreSurfaceCacheSlot(SURFACE_CACHE_SLOT* slot, D3_TEXTURE* texture)
+void tssc_FinishAdd(SURFACE_CACHE_SLOT* slot, D3_TEXTURE* texture)
 {
 	TEXTURE_COM* surface;
 
@@ -300,7 +300,7 @@ void d3_StoreSurfaceCacheSlot(SURFACE_CACHE_SLOT* slot, D3_TEXTURE* texture)
 }
 
 /* ADDRESS: GOLDDE 0x0045f790 */
-void d3_EvictOrCacheSurface(D3_TEXTURE* texture)
+void tssc_Add(D3_TEXTURE* texture)
 {
 	SURFACE_CACHE_SLOT* slot;
 	unsigned int slot_index;
@@ -318,7 +318,7 @@ void d3_EvictOrCacheSurface(D3_TEXTURE* texture)
 			}
 		}
 		if (oldest_slot != 0) {
-			d3_StoreSurfaceCacheSlot(oldest_slot, texture);
+			tssc_FinishAdd(oldest_slot, texture);
 			return;
 		}
 	}
@@ -326,7 +326,7 @@ void d3_EvictOrCacheSurface(D3_TEXTURE* texture)
 		slot = d3_SurfaceCacheSlots;
 		for (slot_index = 0; slot_index < d3_SurfaceCacheCapacity; slot_index++, slot++) {
 			if (slot->width == 0) {
-				d3_StoreSurfaceCacheSlot(slot, texture);
+				tssc_FinishAdd(slot, texture);
 				d3_SurfaceCacheUsed++;
 				return;
 			}
@@ -344,7 +344,7 @@ void d3_EvictOrCacheSurface(D3_TEXTURE* texture)
 }
 
 /* ADDRESS: GOLDDE 0x0045f860 */
-void d3_AllocTextureSurface(D3_TEXTURE* texture, unsigned int paletteCount, unsigned char* rgb)
+void tssc_Create(D3_TEXTURE* texture, unsigned int paletteCount, unsigned char* rgb)
 {
 	unsigned char mip_levels;
 
@@ -380,7 +380,7 @@ void d3_AllocTextureSurface(D3_TEXTURE* texture, unsigned int paletteCount, unsi
 
 /* ADDRESS: GOLD 0x0045f8c0 */
 /* ADDRESS: GOLDDE 0x0045f8d0 */
-void d3_AcquireCachedSurface(D3_TEXTURE* texture, unsigned int paletteCount, unsigned char* rgb)
+void tssc_Get(D3_TEXTURE* texture, unsigned int paletteCount, unsigned char* rgb)
 {
 	unsigned int slot_index;
 	SURFACE_CACHE_SLOT* slot;
@@ -400,7 +400,7 @@ void d3_AcquireCachedSurface(D3_TEXTURE* texture, unsigned int paletteCount, uns
 			}
 		}
 	}
-	d3_AllocTextureSurface(texture, paletteCount, rgb);
+	tssc_Create(texture, paletteCount, rgb);
 }
 
 #else
@@ -431,7 +431,7 @@ void d3_CreateTextureSurface(D3_TEXTURE* texture, int format, int usage)
 /* ADDRESS: GOLDTL 0x0045bde0 */
 /* ADDRESS: GOLDDETL 0x00450ea0 */
 /* ADDRESS: GOLDDE 0x0045f980 */
-D3_TEXTURE* d3_FindTextureByName(const char* name)
+D3_TEXTURE* ts_Find(const char* name)
 {
 	char texture_name[0x40];
 	unsigned int texture_index;
@@ -449,7 +449,7 @@ D3_TEXTURE* d3_FindTextureByName(const char* name)
 
 /* ADDRESS: GOLDDETL 0x00450f00 */
 /* ADDRESS: GOLDDE 0x0045f9f0 */
-char* d3_ResolveTexturePath(char* name)
+char* ts_FindOnDisk(char* name)
 {
 	char buf[0x100];
 
@@ -468,7 +468,7 @@ char* d3_ResolveTexturePath(char* name)
 
 /* ADDRESS: GOLD 0x0045fa70 */
 /* ADDRESS: GOLDDE 0x0045fa80 */
-void d3_InitTextures(int textures, int hicol, int flags, int mode)
+void ts_Init(int textures, int hicol, int flags, int mode)
 {
 	int zero;
 
@@ -490,13 +490,13 @@ void d3_InitTextures(int textures, int hicol, int flags, int mode)
 	d3_tex_StatusData.d3_NextTextureId = zero;
 	memset(ts_texture_Globals.d3_TextureScrollVOffsets, 0, sizeof(ts_texture_Globals.d3_TextureScrollVOffsets));
 	d3_tex_StatusData.d3_TextureScrollLastTick = gm_GameTicks;
-	d3_InitSurfaceCache(mode);
+	tssc_Init(mode);
 }
 
 #else
 
 /* ADDRESS: GOLDDETL 0x00450f90 */
-void d3_InitTextures(unsigned int texture_slot_count, int default_mip_levels)
+void ts_Init(unsigned int texture_slot_count, int default_mip_levels)
 {
 	d3_tex_StatusData.d3_TextureRootDir = 0;
 	D3_TEXTURE_BANK_COUNT = texture_slot_count;
@@ -513,7 +513,7 @@ void d3_InitTextures(unsigned int texture_slot_count, int default_mip_levels)
 
 /* ADDRESS: GOLDDE 0x0045fb30 */
 /* ADDRESS: GOLDDETL 0x00451010 */
-void d3_SetTextureRootPath(char* path)
+void ts_InitDir(char* path)
 {
 	d3_tex_StatusData.d3_TextureRootDir = (int) vfs_TFindDir(path, vfs_RootDir);
 }
@@ -522,10 +522,10 @@ void d3_SetTextureRootPath(char* path)
 
 /* ADDRESS: GOLD 0x0045fb40 */
 /* ADDRESS: GOLDDE 0x0045fb50 */
-void d3_ReleaseTextureData(D3_TEXTURE* texture)
+void ts_DeallocData(D3_TEXTURE* texture)
 {
 	if (d3_HardwareRendering && texture->name[0] == '*' && texture->surface && texture->handle) {
-		d3_EvictOrCacheSurface(texture);
+		tssc_Add(texture);
 		texture->handle = 0;
 		texture->surface = 0;
 	}
@@ -548,7 +548,7 @@ void d3_ReleaseTextureData(D3_TEXTURE* texture)
 #else
 
 /* ADDRESS: GOLDDETL 0x00451030 */
-void d3_ReleaseTextureInterface(D3_TEXTURE* texture)
+void ts_DeallocData(D3_TEXTURE* texture)
 {
 	if (texture->name[0] == '*') {
 		if (texture->handle != 0) {
@@ -569,7 +569,7 @@ void d3_ReleaseTextureInterface(D3_TEXTURE* texture)
 /* ADDRESS: GOLD 0x0045fbb0 */
 /* ADDRESS: GOLDDETL 0x00451070 */
 /* ADDRESS: GOLDDE 0x0045fbc0 */
-void d3_ReleaseTexture(D3_TEXTURE* texture)
+void ts_Delete(D3_TEXTURE* texture)
 {
 	D3_TEXTURE* candidate;
 	unsigned int candidate_index;
@@ -585,7 +585,7 @@ void d3_ReleaseTexture(D3_TEXTURE* texture)
 		for (candidate_index = 0; candidate_index < D3_TEXTURE_BANK_COUNT; candidate_index++, candidate++) {
 			if (candidate->reference_count > 0 && candidate->animation_id == texture->animation_id &&
 				candidate->animation.frame.index > 0) {
-				d3_ReleaseTexture(candidate);
+				ts_Delete(candidate);
 			}
 		}
 	}
@@ -621,9 +621,9 @@ void d3_ReleaseTexture(D3_TEXTURE* texture)
 		}
 		if (candidate_index == D3_TEXTURE_BANK_COUNT) {
 #ifdef REBREW_GOLD
-			d3_ReleaseTextureData(texture);
+			ts_DeallocData(texture);
 #else
-			d3_ReleaseTextureInterface(texture);
+			ts_DeallocData(texture);
 #endif
 		}
 	}
@@ -634,7 +634,7 @@ void d3_ReleaseTexture(D3_TEXTURE* texture)
 #if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x0045c110 */
-void d3_ShutdownTextures(void)
+void ts_Reset(void)
 {
 	unsigned int texture_index;
 	unsigned int fill_size;
@@ -643,7 +643,7 @@ void d3_ShutdownTextures(void)
 	texture = d3_TextureBank;
 	for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, texture++) {
 		while (texture->reference_count > 0) {
-			d3_ReleaseTexture(texture);
+			ts_Delete(texture);
 		}
 	}
 	fill_size = D3_TEXTURE_BANK_COUNT * sizeof(D3_TEXTURE);
@@ -698,7 +698,7 @@ void d3_ShutdownTextures(void)
 /* ADDRESS: GOLD 0x0045fcf0 */
 /* ADDRESS: GOLDDETL 0x004511d0 */
 /* ADDRESS: GOLDDE 0x0045fd00 */
-void d3_ReleaseAllRenderTextures(void)
+void ts_Done(void)
 {
 	unsigned int texture_index;
 	D3_TEXTURE* texture;
@@ -706,7 +706,7 @@ void d3_ReleaseAllRenderTextures(void)
 	texture = d3_TextureBank;
 	for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, texture++) {
 		while (texture->reference_count > 0) {
-			d3_ReleaseTexture(texture);
+			ts_Delete(texture);
 		}
 	}
 	m_free_debug(d3_TextureBank);
@@ -728,7 +728,7 @@ void d3_ReleaseAllRenderTextures(void)
 	d3_tex_StatusData.d3_TextureCount = 0;
 	d3_DefaultMipLevels = 0;
 #ifdef REBREW_GOLD
-	d3_ShutdownSurfaceCache();
+	tssc_Done();
 #endif
 }
 
@@ -749,7 +749,7 @@ int d3_LerpRangeInt(float a, float b, float c, float d)
 #ifdef REBREW_GOLD
 
 /* ADDRESS: GOLDDE 0x0045fe10 */
-unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char b, D3_PALETTE* palette)
+unsigned char AddColor(unsigned char r, unsigned char g, unsigned char b, D3_PALETTE* palette)
 {
 	unsigned int index;
 	unsigned int used;
@@ -780,7 +780,7 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 }
 
 /* ADDRESS: GOLDDE 0x0045ff70 */
-unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap)
+unsigned int MakeHiColorTable(unsigned char* colors, unsigned int colorCount, unsigned char* remap)
 {
 	unsigned int i;
 	unsigned int c;
@@ -816,12 +816,12 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 		d3_HiColorTextureBank[d3_HiColorTextureCount].free = 256;
 		entry = &d3_HiColorTextureBank[d3_HiColorTextureCount];
 		if (colorCount < 256) {
-			d3_AddPaletteColor(0, 0, 0, entry);
+			AddColor(0, 0, 0, entry);
 		}
 		d3_HiColorTextureCount++;
 	}
 	for (c = 0; c < colorCount; c++) {
-		remap[c] = d3_AddPaletteColor(colors[c * 3], colors[c * 3 + 1], colors[c * 3 + 2], entry);
+		remap[c] = AddColor(colors[c * 3], colors[c * 3 + 1], colors[c * 3 + 2], entry);
 	}
 	return (unsigned int) entry->shades;
 }
@@ -832,7 +832,7 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 /* ADDRESS: GOLD 0x00460120 */
 /* ADDRESS: GOLDDETL 0x00451240 */
 /* ADDRESS: GOLDDE 0x00460130 */
-D3_TEXTURE* d3_AllocTextureSlot(D3_TEXTURE_STYLE style, int* out_slot_index)
+D3_TEXTURE* ts_GetNextFree(D3_TEXTURE_STYLE style, int* out_slot_index)
 {
 	D3_TEXTURE* slot;
 	int slot_index;
@@ -860,7 +860,7 @@ D3_TEXTURE* d3_AllocTextureSlot(D3_TEXTURE_STYLE style, int* out_slot_index)
 
 /* ADDRESS: GOLDDETL 0x004512c0 */
 /* ADDRESS: GOLDDE 0x004601b0 */
-void d3_AddRefTexture(D3_TEXTURE* texture, char include_animation_frames)
+void ts_IncRefCount(D3_TEXTURE* texture, char include_animation_frames)
 {
 	unsigned int texture_index;
 	D3_TEXTURE* texture_bank;
@@ -919,7 +919,7 @@ void LoadTextureSoft(const char* name, void* tex)
 	for (i = 0; i < (unsigned int) (texture->width * texture->width); i++) {
 		tempPixels[i] = remap[tempPixels[i]];
 	}
-	texture->palette = d3_AllocateTexturePalette(pal, compactCount, remap);
+	texture->palette = MakeHiColorTable(pal, compactCount, remap);
 	texture->pixels = m_alloc(texture->width * texture->width, "d3_ts:LoadTextureSoft(data)");
 	for (i = 0; i < (unsigned int) texture->width; i++) {
 		for (compactCount = 0; compactCount < (unsigned int) texture->width; compactCount++) {
@@ -935,7 +935,7 @@ void LoadTextureSoft(const char* name, void* tex)
 /* ADDRESS: GOLD 0x00460370 */
 /* ADDRESS: GOLDDETL 0x00451330 */
 /* ADDRESS: GOLDDE 0x00460380 */
-void d3_LoadAnimatedTextureFrames(D3_TEXTURE* texture, D3_TEXTURE_STYLE style, unsigned int flags, unsigned int control)
+void LoadTextureAnim(D3_TEXTURE* texture, D3_TEXTURE_STYLE style, unsigned int flags, unsigned int control)
 {
 	char next_frame_path[0x100];
 	char upper_texture_name[0x40];
@@ -970,7 +970,7 @@ void d3_LoadAnimatedTextureFrames(D3_TEXTURE* texture, D3_TEXTURE_STYLE style, u
 			texture->animation_id = d3_tex_StatusData.d3_NextTextureId;
 			texture->animation.frame.index = frame_index;
 			frame_name_prefix[suffix_boundary + 1] = 0;
-			resolved_path = d3_ResolveTexturePath(texture_name);
+			resolved_path = ts_FindOnDisk(texture_name);
 			if (resolved_path != 0) {
 				directory_separator = strrchr(resolved_path, '/');
 				if (directory_separator != 0) {
@@ -980,7 +980,7 @@ void d3_LoadAnimatedTextureFrames(D3_TEXTURE* texture, D3_TEXTURE_STYLE style, u
 				/* The native caller tests the low byte of the boolean result. */
 				if ((char) bio_fileexists(next_frame_path) != 0) {
 					sprintf(next_frame_path, "%s%i", frame_name_prefix, frame_index + 1);
-					d3_LoadOrReuseTexture(next_frame_path, frame_style, flags, control);
+					ts_LoadBMP(next_frame_path, frame_style, flags, control);
 				}
 				else {
 					candidate = d3_TextureBank;
@@ -1006,7 +1006,7 @@ void d3_LoadAnimatedTextureFrames(D3_TEXTURE* texture, D3_TEXTURE_STYLE style, u
 /* ADDRESS: GOLD 0x004605b0 */
 /* ADDRESS: GOLDDETL 0x00451560 */
 /* ADDRESS: GOLDDE 0x004605c0 */
-D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned int flags, unsigned int control)
+D3_TEXTURE* ts_LoadBMP(char* name, D3_TEXTURE_STYLE style, unsigned int flags, unsigned int control)
 {
 	unsigned int texture_index = 0;
 	unsigned char style_condition_met;
@@ -1036,7 +1036,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 	flag_bits_2_to_5 = ((unsigned char) flags >> 2) & 0xf;
 	flag_bit_1 = ((unsigned char) flags >> 1) & 1;
 	flag_bit_0 = (unsigned char) flags & 1;
-	new_texture = d3_FindTextureByName(name);
+	new_texture = ts_Find(name);
 	if (new_texture != 0) {
 		texture_index = new_texture - d3_TextureBank;
 		candidate = new_texture;
@@ -1053,7 +1053,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 			}
 		}
 		if (new_texture == candidate) {
-			d3_AddRefTexture(new_texture, 1);
+			ts_IncRefCount(new_texture, 1);
 			return new_texture;
 		}
 		{
@@ -1061,7 +1061,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 			int clear_size;
 			D3_TEXTURE* new_texture;
 
-			new_texture = d3_AllocTextureSlot(style, 0);
+			new_texture = ts_GetNextFree(style, 0);
 			clear_size = sizeof(D3_TEXTURE);
 #ifdef NOASM
 			{
@@ -1139,11 +1139,11 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 			new_texture->reference_count = 1;
 			new_texture->animation_id = -1;
 			d3_tex_StatusData.d3_TextureCount++;
-			d3_LoadAnimatedTextureFrames(new_texture, style, flags, control);
+			LoadTextureAnim(new_texture, style, flags, control);
 			return new_texture;
 		}
 	}
-	src = d3_ResolveTexturePath(name);
+	src = ts_FindOnDisk(name);
 	if (src != 0) {
 		avail = (unsigned char) bmp_GetSize(src, &width, &height, &source_bits);
 	}
@@ -1153,7 +1153,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 		height = 0;
 		width = 0;
 	}
-	new_texture = d3_AllocTextureSlot(style, 0);
+	new_texture = ts_GetNextFree(style, 0);
 #ifdef REBREW_GOLD
 	strcpy(upper_name, name);
 	strcpy(original_name, name);
@@ -1249,7 +1249,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 		new_texture->reference_count = 1;
 		new_texture->animation_id = -1;
 		d3_tex_StatusData.d3_TextureCount++;
-		d3_LoadAnimatedTextureFrames(new_texture, style, flags, control);
+		LoadTextureAnim(new_texture, style, flags, control);
 		return new_texture;
 	}
 	return 0;
@@ -1259,7 +1259,7 @@ D3_TEXTURE* d3_LoadOrReuseTexture(char* name, D3_TEXTURE_STYLE style, unsigned i
 /* ADDRESS: GOLDDE 0x00460aa0 */
 /* ADDRESS: GOLDTL 0x0045cab0 */
 /* ADDRESS: GOLDDETL 0x00451a60 */
-void d3_PackTextureFlags(D3_TEXTURE* texture, unsigned char* flags, unsigned char* control)
+void ts_CreateLoadValues(D3_TEXTURE* texture, unsigned char* flags, unsigned char* control)
 {
 	if (texture != 0 && flags != 0 && control != 0) {
 		*flags = ((texture->animation.frame.rate | (texture->style_condition_bit << 4)) << 2) |
@@ -1270,7 +1270,7 @@ void d3_PackTextureFlags(D3_TEXTURE* texture, unsigned char* flags, unsigned cha
 
 /* ADDRESS: GOLDDETL 0x00451ac0 */
 /* ADDRESS: GOLDDE 0x00460b00 */
-D3_TEXTURE* d3_FindTextureVariant(int texture_index, unsigned char frame_index)
+D3_TEXTURE* ts_GetFrame(int texture_index, unsigned char frame_index)
 {
 	D3_TEXTURE* candidate;
 	int animation_id;
@@ -1347,7 +1347,7 @@ typedef struct TEXTURED_OBJECT {
 /* ADDRESS: GOLDTL 0x0045cbe0 */
 /* ADDRESS: GOLDDETL 0x00451b90 */
 /* ADDRESS: GOLDDE 0x00460b90 */
-char d3_UpdateAnimatedTextures(TEXTURED_OBJECT* object, unsigned int animation_time)
+char ts_AdvanceObjectAnim(TEXTURED_OBJECT* object, unsigned int animation_time)
 {
 	TEXTURED_CONTEXT* context;
 	D3_TEXTURE** textures;
@@ -1380,7 +1380,7 @@ char d3_UpdateAnimatedTextures(TEXTURED_OBJECT* object, unsigned int animation_t
 				base_frame->animation.frame.rate > 0 && base_frame->reference_count > 0) {
 #ifdef REBREW_GOLD
 				animation_id = base_frame->animation_id;
-				active_frame = d3_FindTextureVariant(
+				active_frame = ts_GetFrame(
 					base_frame - d3_TextureBank,
 					(animation_time / d3_TextureFramePeriods[base_frame->animation.frame.rate - 1] + object_phase) %
 						base_frame->animation.frame.count
@@ -1393,7 +1393,7 @@ char d3_UpdateAnimatedTextures(TEXTURED_OBJECT* object, unsigned int animation_t
 					}
 				}
 #else
-				textures[texture_count + texture_index] = d3_FindTextureVariant(
+				textures[texture_count + texture_index] = ts_GetFrame(
 					base_frame - d3_TextureBank,
 					(animation_time / d3_TextureFramePeriods[base_frame->animation.frame.rate - 1] + object_phase) %
 						base_frame->animation.frame.count
@@ -1410,7 +1410,7 @@ typedef void (*SCENE_PROGRESS)(int stage, int done, int total);
 /* ADDRESS: GOLDTL 0x0045ccf0 */
 /* ADDRESS: GOLDDETL 0x00451ca0 */
 /* ADDRESS: GOLDDE 0x00460cb0 */
-void d3_UpdateTextureScrollOffsets(unsigned int now)
+void ts_AdvanceAnims(unsigned int now)
 {
 	float dt;
 	float d;
@@ -1449,7 +1449,7 @@ void d3_UpdateTextureScrollOffsets(unsigned int now)
 
 /* ADDRESS: GOLD 0x00460dd0 */
 /* ADDRESS: GOLDDE 0x00460de0 */
-void d3_SyncClonedTextureHandles(D3_TEXTURE* texture)
+void ts_UpdateReference(D3_TEXTURE* texture)
 {
 	int source_index;
 	unsigned int texture_index;
@@ -1472,7 +1472,7 @@ void d3_SyncClonedTextureHandles(D3_TEXTURE* texture)
 
 /* ADDRESS: GOLD 0x00460e40 */
 /* ADDRESS: GOLDDE 0x00460e50 */
-void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
+void ts_Validate(D3_TEXTURE* texture, unsigned char reload)
 {
 	D3_TEXTURE* candidate;
 	char* path;
@@ -1499,7 +1499,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 					texture->pixels = 0;
 				}
 				if (texture->source != 0 && texture->name[0] != '*') {
-					path = d3_ResolveTexturePath(texture->name);
+					path = ts_FindOnDisk(texture->name);
 					if (path != 0) {
 						int mip_levels = texture->no_mip_levels ? 0 : d3_DefaultMipLevels;
 
@@ -1549,20 +1549,20 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 			}
 			texture->pixels = 0;
 			if (texture->name[0] == '*') {
-				d3_ReleaseTexture(texture);
+				ts_Delete(texture);
 			}
 			else if (texture->source != 0) {
-				LoadTextureSoft(d3_ResolveTexturePath(texture->name), texture);
+				LoadTextureSoft(ts_FindOnDisk(texture->name), texture);
 				texture->bits = 8;
 			}
 		}
-		d3_SyncClonedTextureHandles(texture);
+		ts_UpdateReference(texture);
 		d3_TextureMipSkip = saved_mip_skip;
 		if (texture->animation.frame.count > 1 && texture->animation.frame.index == 0) {
 			for (i = 0, candidate = d3_TextureBank; i < D3_TEXTURE_BANK_COUNT; i++, candidate++) {
 				if (candidate->reference_count > 0 && candidate->animation_id == texture->animation_id &&
 					candidate->animation.frame.index > 0) {
-					d3_LoadTextureSurface(candidate, reload);
+					ts_Validate(candidate, reload);
 				}
 			}
 		}
@@ -1571,7 +1571,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 
 /* ADDRESS: GOLD 0x00461080 */
 /* ADDRESS: GOLDDE 0x00461090 */
-void d3_ReloadAllTextures(int reload, SCENE_PROGRESS progress)
+void ts_ValidateAll(int reload, SCENE_PROGRESS progress)
 {
 	D3_TEXTURE* texture;
 	unsigned int i;
@@ -1591,7 +1591,7 @@ void d3_ReloadAllTextures(int reload, SCENE_PROGRESS progress)
 	texture = d3_TextureBank;
 	for (i = 0; i < D3_TEXTURE_BANK_COUNT; i++, texture++) {
 		if (texture->reference_count > 0 && !texture->is_alias) {
-			d3_LoadTextureSurface(texture, reload);
+			ts_Validate(texture, reload);
 			if (progress != 0) {
 				progress(1, done, total);
 			}
@@ -1603,7 +1603,7 @@ void d3_ReloadAllTextures(int reload, SCENE_PROGRESS progress)
 
 /* ADDRESS: GOLD 0x00461130 */
 /* ADDRESS: GOLDDE 0x00461140 */
-char d3_ReloadTexture(D3_TEXTURE* texture)
+char ts_ReloadFromDisk(D3_TEXTURE* texture)
 {
 	if (texture && d3_HardwareRendering && !texture->is_alias) {
 		if (texture->surface) {
@@ -1615,7 +1615,7 @@ char d3_ReloadTexture(D3_TEXTURE* texture)
 			texture->handle = 0;
 		}
 		if (texture->source && texture->name[0] != '*') {
-			d3_LoadTextureSurface(texture, 0);
+			ts_Validate(texture, 0);
 		}
 	}
 	return 0;
@@ -1623,7 +1623,7 @@ char d3_ReloadTexture(D3_TEXTURE* texture)
 
 /* ADDRESS: GOLD 0x004611a0 */
 /* ADDRESS: GOLDDE 0x004611b0 */
-unsigned char d3_SetTextureColorKey(D3_TEXTURE* texture, unsigned char enabled)
+unsigned char ts_SetFormat(D3_TEXTURE* texture, unsigned char enabled)
 {
 	if (texture == 0 || d3_HardwareRendering == 0) {
 		return 0;
@@ -1640,11 +1640,12 @@ unsigned char d3_SetTextureColorKey(D3_TEXTURE* texture, unsigned char enabled)
 		return 0;
 	}
 	texture->alpha_format = enabled;
-	return d3_ReloadTexture(texture);
+	return ts_ReloadFromDisk(texture);
 }
 
+/* ADDRESS: GOLD 0x00461220 */
 /* ADDRESS: GOLDDE 0x00461230 */
-D3_TEXTURE* d3_CreateSceneTexture(
+D3_TEXTURE* ts_Create(
 	char* name,
 	int texSize,
 	char mipFlag,
@@ -1662,7 +1663,7 @@ D3_TEXTURE* d3_CreateSceneTexture(
 	unsigned char remap[256];
 
 	/* The slot index lands in fill and is overwritten unread. */
-	texture = d3_AllocTextureSlot(style, (int*) &fill);
+	texture = ts_GetNextFree(style, (int*) &fill);
 	fill = texture;
 	if (texture == 0) {
 		return 0;
@@ -1727,10 +1728,10 @@ D3_TEXTURE* d3_CreateSceneTexture(
 	texture->animation_id = -1;
 	d3_tex_StatusData.d3_TextureCount++;
 	if (d3_HardwareRendering != 0) {
-		d3_AcquireCachedSurface(texture, colorCount, colors);
+		tssc_Get(texture, colorCount, colors);
 		return texture;
 	}
-	texture->palette = d3_AllocateTexturePalette(colors, colorCount, remap);
+	texture->palette = MakeHiColorTable(colors, colorCount, remap);
 	texture->pixels = m_alloc(texture->width * texture->width, "d3_ts:LoadTextureSoft(data)");
 	return texture;
 }
@@ -1744,7 +1745,7 @@ typedef struct {
 /* SIZE 0x08 */
 
 /* ADDRESS: GOLDDE 0x004613b0 */
-D3_TEXTURE* d3_CreateHardwareTexture(
+D3_TEXTURE* ts_Alloc(
 	char* name,
 	int texSize,
 	D3_TEXTURE_STYLE style,
@@ -1757,7 +1758,7 @@ D3_TEXTURE* d3_CreateHardwareTexture(
 	FILL_RANGE fill;
 
 	/* The slot index lands in fill.dst and is overwritten unread. */
-	texture = d3_AllocTextureSlot(style, (int*) &fill.dst);
+	texture = ts_GetNextFree(style, (int*) &fill.dst);
 	fill.dst = (char*) texture;
 	if (texture != 0 && d3_HardwareRendering != 0) {
 		fill.len = sizeof(texture);
@@ -1820,10 +1821,10 @@ D3_TEXTURE* d3_CreateHardwareTexture(
 
 /* ADDRESS: GOLD 0x004614b0 */
 /* ADDRESS: GOLDDE 0x004614c0 */
-D3_TEXTURE* d3_EnsureTextureSurface(D3_TEXTURE* texture)
+D3_TEXTURE* ts_FinishAlloc(D3_TEXTURE* texture)
 {
 	if (d3_HardwareRendering != 0 && texture->alpha_format) {
-		d3_AcquireCachedSurface(texture, 0, 0);
+		tssc_Get(texture, 0, 0);
 	}
 	return texture;
 }
@@ -1831,7 +1832,7 @@ D3_TEXTURE* d3_EnsureTextureSurface(D3_TEXTURE* texture)
 #else
 
 /* ADDRESS: GOLDDETL 0x00451dd0 */
-void d3_SyncClonedTextureHandles(D3_TEXTURE* texture)
+void ts_UpdateReference(D3_TEXTURE* texture)
 {
 	D3_TEXTURE* texture_bank;
 	int source_index;
@@ -1853,7 +1854,7 @@ void d3_SyncClonedTextureHandles(D3_TEXTURE* texture)
 
 /* ADDRESS: GOLDTL 0x0045ce90 */
 /* ADDRESS: GOLDDETL 0x00451e40 */
-void d3_LoadTextureSurface(D3_TEXTURE* texture)
+void ts_Validate(D3_TEXTURE* texture)
 {
 	D3_TEXTURE* candidate;
 	char* path;
@@ -1866,7 +1867,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture)
 		}
 		saved_mip_skip = d3_TextureMipSkip;
 		if (texture->handle == 0 && texture->source != 0 && texture->name[0] != '*') {
-			path = d3_ResolveTexturePath(texture->name);
+			path = ts_FindOnDisk(texture->name);
 			if (path != 0) {
 				int mip_levels = d3_DefaultMipLevels;
 
@@ -1882,14 +1883,14 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture)
 				texture->width = (unsigned int) texture->source_width >> d3_TextureMipSkip;
 			}
 		}
-		d3_SyncClonedTextureHandles(texture);
+		ts_UpdateReference(texture);
 		d3_TextureMipSkip = saved_mip_skip;
 		if (texture->animation.frame.count > 1 && texture->animation.frame.index == 0) {
 			candidate = d3_TextureBank;
 			for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++, candidate++) {
 				if (candidate->reference_count > 0 && candidate->animation_id == texture->animation_id &&
 					candidate->animation.frame.index > 0) {
-					d3_LoadTextureSurface(candidate);
+					ts_Validate(candidate);
 				}
 			}
 		}
@@ -1897,7 +1898,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture)
 }
 
 /* ADDRESS: GOLDDETL 0x00451f50 */
-void d3_ReloadAllTextures(SCENE_PROGRESS progress)
+void ts_ValidateAll(SCENE_PROGRESS progress)
 {
 	D3_TEXTURE* texture;
 	unsigned int i;
@@ -1917,7 +1918,7 @@ void d3_ReloadAllTextures(SCENE_PROGRESS progress)
 	texture = d3_TextureBank;
 	for (i = 0; i < D3_TEXTURE_BANK_COUNT; i++, texture++) {
 		if (texture->reference_count > 0 && !texture->is_alias) {
-			d3_LoadTextureSurface(texture);
+			ts_Validate(texture);
 			if (progress != 0) {
 				progress(1, done, total);
 			}
@@ -1929,7 +1930,7 @@ void d3_ReloadAllTextures(SCENE_PROGRESS progress)
 
 /* ADDRESS: GOLDTL 0x0045d040 */
 /* ADDRESS: GOLDDETL 0x00451ff0 */
-char d3_ReloadTexture(D3_TEXTURE* texture)
+char ts_ReloadFromDisk(D3_TEXTURE* texture)
 {
 	if (texture != 0 && !texture->is_alias) {
 		if (texture->handle != 0) {
@@ -1937,7 +1938,7 @@ char d3_ReloadTexture(D3_TEXTURE* texture)
 			texture->handle = 0;
 		}
 		if (texture->source != 0 && texture->name[0] != '*') {
-			d3_LoadTextureSurface(texture);
+			ts_Validate(texture);
 		}
 	}
 	return 0;
@@ -1945,7 +1946,7 @@ char d3_ReloadTexture(D3_TEXTURE* texture)
 
 /* ADDRESS: GOLDTL 0x0045d090 */
 /* ADDRESS: GOLDDETL 0x00452040 */
-char d3_SetTextureFormatAndReload(D3_TEXTURE* texture, int format)
+char ts_SetFormat(D3_TEXTURE* texture, int format)
 {
 	if (texture != 0) {
 		if (texture->is_alias) {
@@ -1953,7 +1954,7 @@ char d3_SetTextureFormatAndReload(D3_TEXTURE* texture, int format)
 		}
 		if (texture->format != format) {
 			texture->format = format;
-			return d3_ReloadTexture(texture);
+			return ts_ReloadFromDisk(texture);
 		}
 	}
 	return 0;
@@ -1961,7 +1962,7 @@ char d3_SetTextureFormatAndReload(D3_TEXTURE* texture, int format)
 
 /* ADDRESS: GOLDTL 0x0045d0d0 */
 /* ADDRESS: GOLDDETL 0x00452080 */
-D3_TEXTURE* d3_CreateTexture(
+D3_TEXTURE* ts_Create(
 	char* name,
 	int texSize,
 	int format,
@@ -1980,7 +1981,7 @@ D3_TEXTURE* d3_CreateTexture(
 	int color_byte;
 
 	/* The unused out index goes to the fill operands, which are set below. */
-	texture = d3_AllocTextureSlot(style, (int*) &fill);
+	texture = ts_GetNextFree(style, (int*) &fill);
 	fill.dst = (char*) texture;
 	if (texture == 0) {
 		return 0;
@@ -2044,7 +2045,7 @@ D3_TEXTURE* d3_CreateTexture(
 /* ADDRESS: GOLDTL 0x0045d1e0 */
 /* ADDRESS: GOLDDETL 0x00452190 */
 /* ADDRESS: GOLDDE 0x004614f0 */
-D3_TEXTURE* d3_CloneTexture(D3_TEXTURE* source, D3_TEXTURE_STYLE style, char clone_animation_frames)
+D3_TEXTURE* ts_Clone(D3_TEXTURE* source, D3_TEXTURE_STYLE style, char clone_animation_frames)
 {
 	D3_TEXTURE* clone;
 	int record_bytes;
@@ -2056,7 +2057,7 @@ D3_TEXTURE* d3_CloneTexture(D3_TEXTURE* source, D3_TEXTURE_STYLE style, char clo
 	if (source == 0) {
 		return 0;
 	}
-	clone = d3_AllocTextureSlot(style, 0);
+	clone = ts_GetNextFree(style, 0);
 	if (clone != 0) {
 		record_bytes = sizeof(D3_TEXTURE);
 #ifdef NOASM
@@ -2113,7 +2114,7 @@ D3_TEXTURE* d3_CloneTexture(D3_TEXTURE* source, D3_TEXTURE_STYLE style, char clo
 			for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++) {
 				if (d3_TextureBank[texture_index].reference_count > 0 &&
 					d3_TextureBank[texture_index].animation_id == source->animation_id) {
-					d3_CloneTexture(&d3_TextureBank[texture_index], style, 0);
+					ts_Clone(&d3_TextureBank[texture_index], style, 0);
 				}
 			}
 			d3_tex_StatusData.d3_NextTextureId++;
@@ -2124,7 +2125,7 @@ D3_TEXTURE* d3_CloneTexture(D3_TEXTURE* source, D3_TEXTURE_STYLE style, char clo
 
 /* ADDRESS: GOLDDETL 0x004522d0 */
 /* ADDRESS: GOLDDE 0x00461610 */
-D3_TEXTURE* d3_DetachAndReleaseTexture(D3_TEXTURE* texture, char include_animation_frames)
+D3_TEXTURE* ts_Unclone(D3_TEXTURE* texture, char include_animation_frames)
 {
 	D3_TEXTURE* detached_texture;
 	unsigned int texture_index;
@@ -2142,11 +2143,11 @@ D3_TEXTURE* d3_DetachAndReleaseTexture(D3_TEXTURE* texture, char include_animati
 			for (texture_index = 0; texture_index < D3_TEXTURE_BANK_COUNT; texture_index++) {
 				if (d3_TextureBank[texture_index].reference_count > 0 &&
 					d3_TextureBank[texture_index].animation_id == texture->animation_id) {
-					d3_DetachAndReleaseTexture(&d3_TextureBank[texture_index], 0);
+					ts_Unclone(&d3_TextureBank[texture_index], 0);
 				}
 			}
 		}
-		d3_ReleaseTexture(texture);
+		ts_Delete(texture);
 	}
 	return detached_texture;
 }
@@ -2155,11 +2156,11 @@ D3_TEXTURE* d3_DetachAndReleaseTexture(D3_TEXTURE* texture, char include_animati
 
 /* ADDRESS: GOLD 0x00461690 */
 /* ADDRESS: GOLDDE 0x004616a0 */
-void d3_CloneTextureIfOpaque(D3_TEXTURE* source, char style_lo, char clone_animation_frames)
+void ts_MakeTransparent(D3_TEXTURE* source, char style_lo, char clone_animation_frames)
 {
 	/* The char parameters match the measured object. */
 	if (source->style.bits.alpha >= 0xff && !source->style.bits.color_key_enabled && style_lo != -1) {
-		((void (*)(D3_TEXTURE*, char, char)) d3_CloneTexture)(source, style_lo, clone_animation_frames);
+		((void (*)(D3_TEXTURE*, char, char)) ts_Clone)(source, style_lo, clone_animation_frames);
 	}
 }
 
@@ -2167,11 +2168,11 @@ void d3_CloneTextureIfOpaque(D3_TEXTURE* source, char style_lo, char clone_anima
 
 /* ADDRESS: GOLDTL 0x0045d3b0 */
 /* ADDRESS: GOLDDETL 0x00452360 */
-void d3_CloneTextureIfOpaque(D3_TEXTURE* source, D3_TEXTURE_STYLE style, char clone_animation_frames)
+void ts_MakeTransparent(D3_TEXTURE* source, D3_TEXTURE_STYLE style, char clone_animation_frames)
 {
 	if (source->style.bits.alpha >= 0xff && !source->style.bits.color_key_enabled &&
 		(style.alpha != 0xff || style.color_key_enabled)) {
-		d3_CloneTexture(source, style, clone_animation_frames);
+		ts_Clone(source, style, clone_animation_frames);
 	}
 }
 
