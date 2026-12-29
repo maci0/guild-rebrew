@@ -3582,6 +3582,7 @@ instruction, and edition differences.
 - The mode distance is |format difference| + 4 * (|height difference| + |width difference|); an exact match stops the search.
 - The retry calls pass the same arguments; nothing in this function changes the present parameters between the first call and its repeat.
 - No GOLD address is recorded for this function.
+- Both T&L editions include two aligned byte, dword and tail copies in device setup. Both 1,031-byte object bodies verify EXACT.
 
 ### [Direct3D scene pass bracket](machines/engine3d/d3-scene-pass.md)
 
@@ -3894,6 +3895,7 @@ instruction, and edition differences.
 
 ### [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md)
 
+- Emitter creation copies its settings with a destination-aligned byte, dword and tail sequence in all four client editions.
 - Both callbacks return 1 without any work when the tick equals the stored last update tick (+0x24).
 - The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.
 - d3ps_UpdEmitterCylinder (d3ps_UpdEmitterCylinder:1) has the same flag handling as the directed variant (d3ps_UpdEmitterCylinder:18,54,274-284). It differs only in spawn geometry.

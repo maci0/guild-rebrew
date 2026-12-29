@@ -106,6 +106,7 @@ stateDiagram-v2
 
 ## Notes
 
+- Emitter creation copies its settings with a destination-aligned byte, dword and tail sequence in all four client editions.
 - Both callbacks return 1 without any work when the tick equals the stored last update tick (+0x24).
 - The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.
 - d3ps_UpdEmitterCylinder (d3ps_UpdEmitterCylinder:1) has the same flag handling as the directed variant (d3ps_UpdEmitterCylinder:18,54,274-284). It differs only in spawn geometry.

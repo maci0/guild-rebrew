@@ -76,6 +76,8 @@ DirectDraw event, disaster, scene, and sound handlers also retain this prelude. 
 
 Native scene-context, AI planning, and dialog routines contain 214 verified fill and copy sequences across 27 client bindings. Each DirectDraw `am_Open1` contains 60 sequences, as does the English T&L build.
 
+Object collection, particle emitter creation, and the T&L graphics device setup retain the alignment prelude. Each DirectDraw edition also uses it for 11, nine, and five zero fills in tutorial chapters one, two, and four.
+
 ## d3_FloatToInt
 
 - 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3fl_Draw` Gold `0x4439e0` x30, `d3fl_CalcLight` GoldTL `0x43ef20` x13, `AdvanceRandomLight` Gold `0x451f00` x7).
