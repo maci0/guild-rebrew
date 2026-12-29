@@ -41,7 +41,8 @@
       "ts_AdvanceAnims"
     ],
     "verdict": "machine",
-    "machine": "d3-texture-bank-reload"
+    "machine": "d3-texture-bank-reload",
+    "reason": "Creation, cloning, and bitmap loading retain native aligned fill and copy blocks in all four clients. English T&L also uses an aligned fill in ts_Reset."
   },
   {
     "functions": ["copy0", "copy0_d3_RenderFloor", "d3fl_Draw"],

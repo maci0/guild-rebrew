@@ -189,7 +189,7 @@
   {
     "functions": ["rd_floor"],
     "verdict": "stateless",
-    "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's body was checked at 0x0044b920 and branches on the same version constants."
+    "reason": "Reads a floor description whose optional blocks depend on scene versions 0x3a6c0009 through 0x3a6c00bb. The Gold body at 0x0044b920 confirms those branches. All four clients use an aligned zero fill."
   },
   {
     "functions": ["d3q_AddAllInside", "d3q_SplitNode"],

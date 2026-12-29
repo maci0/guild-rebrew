@@ -1020,7 +1020,7 @@
     "functions": ["d3_RebuildFloorMeshes"],
     "verdict": "part-of",
     "machine": "d3-universe-state-flags",
-    "reason": "Recreates the vertex and index buffers of all 64 floor chunks from their system copies and relights the floor when floor geometry is restored."
+    "reason": "Recreates the vertex and index buffers of all 64 floor chunks and relights restored geometry. Both T&L editions use three aligned block copies in this routine."
   },
   {
     "functions": ["d3_RebuildSceneQuadtreeAndLighting"],

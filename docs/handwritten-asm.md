@@ -68,6 +68,8 @@ routine. Its three short shape entry points have separate implementations.
 
 Both DirectDraw editions use the prelude in 11 `d3_d3d.c` routines for format enumeration, renderer setup, and texture preparation. All 24 blocks per edition retain their byte, dword, and tail operations.
 
+The four clients use the same prelude in texture allocation, cloning, bitmap loading, and floor reading. T&L floor rebuilds use three aligned copies per edition. English T&L also uses the prelude to clear the texture bank and to copy state in `HandleKeys`. Both DirectDraw clients use a fill in `fltx_CacheInvalidate`.
+
 ## d3_FloatToInt
 
 - 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3fl_Draw` Gold `0x4439e0` x30, `d3fl_CalcLight` GoldTL `0x43ef20` x13, `AdvanceRandomLight` Gold `0x451f00` x7).
