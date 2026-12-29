@@ -12290,7 +12290,7 @@ char* d3_SpawnCityMarkerObject(char* name)
 		return 0;
 	}
 	d3r_World(e, e + 0x4c, pos);
-	o = (Obj*) d3_CreateObject(0, pos, d3_ZeroVec4, MARKER_MODEL);
+	o = (Obj*) d3_CreateObject(0, pos, (float*) d3_ZeroVec4, MARKER_MODEL);
 #if defined(REBREW_GOLD)
 	o->flags_211 |= 4;
 	o->x220 = 4;

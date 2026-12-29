@@ -8897,7 +8897,7 @@ void d2_ShowPrivilegien(void)
 			}
 		have:
 			q.p = (char*) ptr;
-			if (ptr != prev || (ptr == 0 && (q.kind == 2 || sel != -1))) {
+			if ((char*) ptr != prev || (ptr == 0 && (q.kind == 2 || sel != -1))) {
 				changed = 1;
 				mode = 2;
 			}

@@ -1199,7 +1199,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		s = stream;
 	}
 	else {
-		s = vfs_Tfopen(filename, "rb", vfs_RootDir);
+		s = vfs_Tfopen((char*) filename, "rb", vfs_RootDir);
 	}
 	if (s == 0) {
 		return 0;

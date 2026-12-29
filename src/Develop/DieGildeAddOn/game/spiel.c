@@ -3621,7 +3621,7 @@ int gm_RemoveObjectByType(int a, int b)
 	int index;
 	head = (LinkedNode**) a;
 	prev = NULL;
-	if (a == NULL) {
+	if (a == 0) {
 		return -1;
 	}
 	node = *head;

@@ -2560,7 +2560,7 @@ int ob_CheckTransporterNearLocation(BUILDING_RECORD* building, OBJECT_INSTANCE* 
 			return 0;
 		}
 		if (owner != 0) {
-			return owner == building;
+			return owner == (char*) building;
 		}
 		if (next != 0) {
 			id = next->parent_entity_id.s32;

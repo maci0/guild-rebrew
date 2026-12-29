@@ -426,8 +426,8 @@ void ain_WSEvalWurf(char* gameContext, char* playerEntity, int initialRoll)
 	unsigned char* dice;
 	unsigned char* diceCount;
 	char* entity;
-	float* tab;
-	float* p;
+	const float* tab;
+	const float* p;
 	unsigned char skillTier;
 	int mode;
 	int i;
@@ -1374,7 +1374,7 @@ GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key)
 
 	for (i = 0; i < 7; i++) {
 		if (gm_TortureMultipliers[i].key == key) {
-			return &gm_TortureMultipliers[i];
+			return (GM_TORTURE_MULTIPLIER*) &gm_TortureMultipliers[i];
 		}
 	}
 	return 0;

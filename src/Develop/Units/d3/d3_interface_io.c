@@ -715,7 +715,7 @@ void d3_SaveSceneFile(char* name, void* stream)
 
 	s = stream;
 	if (s == 0) {
-		s = vfs_Tfopen(name, "wb", vfs_RootDir);
+		s = vfs_Tfopen((char*) name, "wb", vfs_RootDir);
 		if (s == 0) {
 			return;
 		}
@@ -785,7 +785,7 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 		s = stream;
 	}
 	else {
-		s = vfs_Tfopen(name, "rb", vfs_RootDir);
+		s = vfs_Tfopen((char*) name, "rb", vfs_RootDir);
 	}
 	if (s == 0) {
 		return;
@@ -852,7 +852,7 @@ void d3_SaveScene(const char* name, void* stream)
 
 	s = stream;
 	if (s == 0) {
-		s = vfs_Tfopen(name, "wb", vfs_RootDir);
+		s = vfs_Tfopen((char*) name, "wb", vfs_RootDir);
 		if (s == 0) {
 			return;
 		}

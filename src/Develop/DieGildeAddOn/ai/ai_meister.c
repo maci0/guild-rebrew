@@ -1902,7 +1902,7 @@ void ai_CalcMeisterWache(Master47de* master)
 			count++;
 		}
 	}
-	if (ai_Storage.ai_MeisterDebugState.owner == ((ENTITY_SLOT*) master)->home_building.s32) {
+	if (ai_Storage.ai_MeisterDebugState.owner == ((ENTITY_SLOT*) master)->home_building.p) {
 		(*(int*) ((char*) &ai_Storage.ai_MeisterDebugState + 0x14)) = count;
 		if (((ENTITY_SLOT*) master)->ai_target_entity_id != -1) {
 			(*(int*) ((char*) &ai_Storage.ai_MeisterDebugState + 0x4)) =
@@ -7638,7 +7638,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 					}
 				}
 				if (found != 0) {
-					if (found != e->home_building.p) {
+					if ((char*) found != e->home_building.p) {
 						memset(pkt, 0, 0xf8);
 						pkt[4] = 0xf;
 						type = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +

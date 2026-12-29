@@ -372,7 +372,7 @@ int ai_PlanDeathPact(int unused, char* actor, char* req, char* out)
 	if (!gm_ff_Objekt(((BUILDING_RECORD*) actor)->object_list_head.s32, 2, 0, 0x1fb, 6)) {
 		return 0;
 	}
-	worker = ai_PickIdleGraveyardWorker(actor);
+	worker = (char*) ai_PickIdleGraveyardWorker((int) actor);
 	if (!worker) {
 		return 0;
 	}
@@ -446,10 +446,10 @@ int ai_StartGraveyardOwner(int action, char* e, int busy, Blk24* o1, Blk24* o2)
 	if (target == 0) {
 		return 0;
 	}
-	res[0] = ai_FindGraveyardTargets(e, target, &b1[0], &b2[0]);
-	res[1] = ai_PlanGraveyardAction0x90(e, target, &b1[1], &b2[1]);
-	res[2] = ai_PlanHauchDesVerfalls(e, target, &b1[2], &b2[2]);
-	res[3] = ai_PlanDeathPact(e, target, &b1[3], &b2[3]);
+	res[0] = ai_FindGraveyardTargets(e, (BUILDING_RECORD*) target, &b1[0], &b2[0]);
+	res[1] = ai_PlanGraveyardAction0x90(e, (BUILDING_RECORD*) target, (char*) &b1[1], (char*) &b2[1]);
+	res[2] = ai_PlanHauchDesVerfalls(e, (BUILDING_RECORD*) target, &b1[2], &b2[2]);
+	res[3] = ai_PlanDeathPact((int) e, target, (char*) &b1[3], (char*) &b2[3]);
 	k = gm_RandomMod(4);
 	for (n = 4; n != 0;) {
 		if (res[k] != 0) {

@@ -406,7 +406,7 @@ void ch_InflateCharacter(char* character)
 /* --- ch_SetPosition.c --- */
 void d3_SetObjectPosition(void* obj, void* pos);
 
-char* ch_ActionCallback(char*, void (*)(), unsigned char, int, ...);
+char* ch_ActionCallback(char*, void (*)(CH_ACTION*), unsigned char, int, ...);
 void evt_ScriptError(char*, int, const char*);
 
 void d3_SetObjectAngle(void* obj, void* rot);
@@ -1135,7 +1135,7 @@ void ch_Updatelowpoly(char* character)
 #else
 
 void ch_InflateCharacter(char*);
-char* ch_ActionCallback(char*, void (*)(), unsigned char, int, ...);
+char* ch_ActionCallback(char*, void (*)(CH_ACTION*), unsigned char, int, ...);
 void evt_ScriptError(char*, int, const char*);
 
 void d3fl_Project(char*, float*, int, int*, int*, float*);

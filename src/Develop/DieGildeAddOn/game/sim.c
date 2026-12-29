@@ -2423,7 +2423,7 @@ float gm_ApplyEntityHealthDelta(unsigned short, int);
 /* ADDRESS: GOLDTL 0x004fcc20 */
 /* ADDRESS: GOLDDETL 0x004e8750 */
 /* ADDRESS: GOLDDE 0x004fa580 */
-int gm_UpdateBuildingSubsidies()
+void gm_UpdateBuildingSubsidies(void)
 {
 	int handle;
 	GM_LAW_ENTRY law;

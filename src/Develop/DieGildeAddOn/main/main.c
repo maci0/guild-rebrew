@@ -694,7 +694,7 @@ void gm_UpdateEconomyStats(void);
 void sim_GetDesasterInfo(void*);
 void gm_InitDisasterState(int, int, int, float);
 void gm_UpdateDisasterState(void);
-int gm_UpdateBuildingSubsidies(void);
+void gm_UpdateBuildingSubsidies(void);
 int sim_BillTaxes(int);
 int init_GetGebaeudeUniverse(unsigned char*);
 int sv_MessageBox(void*, int);

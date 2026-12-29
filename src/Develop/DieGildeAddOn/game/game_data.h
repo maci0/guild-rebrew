@@ -915,7 +915,7 @@ int gm_TradeUnitsToAmount(int a, int b);
 int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity);
 int gm_TransferDynastyEstate(int sourceId, int targetId);
 void anm_Update(void);
-int gm_UpdateBuildingSubsidies(void);
+void gm_UpdateBuildingSubsidies(void);
 void gm_UpdateDisasterState(void);
 void main_CheckMeister(int index);
 void gm_UpdateEntityPregnancy(char* entity);

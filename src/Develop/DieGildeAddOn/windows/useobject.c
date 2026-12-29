@@ -1397,7 +1397,7 @@ unsigned int ob_act_BriefAusRom(ENTITY_RECORD_VIEW* actor, unsigned int* request
 	else {
 		target = (ENTITY_RECORD_VIEW*) gm_LookupEntityRecordById(request[1]);
 	}
-	if (target != zeroFlag) {
+	if ((int) target != zeroFlag) {
 		zeroFlag = (ob_PotionActive(actor, 0x2c5) != 0) + 1;
 		slotIdx = gm_RandomMod(0x300) & 0xffff;
 		remaining = 0x300;

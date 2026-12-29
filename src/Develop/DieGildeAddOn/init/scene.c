@@ -1456,7 +1456,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 					character = *characterSlot;
 					if (character != 0 &&
 						*(int*) (character + 0x88) == (int) (d3_SceneCtxData.d3_Universes + contextIndex * 0xf7 * 4)) {
-						if (vCmp((float*) (character + 0x38), d3_ZeroVec4, 0.5f) != 0) {
+						if (vCmp((float*) (character + 0x38), (float*) d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
 								 (placementNode = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_GetPossibleEntryDummy()) != 0 ||

@@ -2091,7 +2091,7 @@ int gv_SetGraveHolder(void* a)
 	if (rec == 0 || *(unsigned short*) ((char*) rec + 0x27) == limit ||
 		(unsigned int) spiel_ActorSlots.gm_EntitySlotTable +
 				(unsigned int) (*(unsigned short*) ((char*) rec + 0x27) & limit) * 540 ==
-			gm_CityEntity) {
+			(unsigned int) gm_CityEntity) {
 		return -1;
 	}
 	type = *(unsigned char*) rec;
@@ -2513,7 +2513,7 @@ int gv_MoveSlotEntry(void* a)
 	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
 		(unsigned int) spiel_ActorSlots.gm_EntitySlotTable +
 				(*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 ==
-			(char*) gm_CityEntity) {
+			(unsigned int) gm_CityEntity) {
 		return -1;
 	}
 	if (*(unsigned char*) (((char*) gm_QueryBaseRegistry.lpGebaeudePROT) + *(unsigned char*) rec2 +
@@ -2644,7 +2644,7 @@ fail1:
 	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
 		(unsigned int) spiel_ActorSlots.gm_EntitySlotTable +
 				(*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 ==
-			(char*) gm_CityEntity) {
+			(unsigned int) gm_CityEntity) {
 		goto fail1;
 	}
 	if (*(unsigned char*) (((char*) gm_QueryBaseRegistry.lpGebaeudePROT) + *(unsigned char*) rec2 +
