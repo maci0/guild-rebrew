@@ -81,7 +81,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `AdvanceRandomLight` | native disassembly | RELOC | GOLD `0x00451f00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
-| `d3l_AdvanceRandom` | C source | RELOC | GOLD `0x00452e00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3l_AdvanceRandom` | C source | EXACT | GOLD `0x00452e00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `d3_UpdateLightFlicker` | C source | EXACT | GOLDTL `0x004508a0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `d3_UpdateSceneLightFlickers` | C source | EXACT | GOLDTL `0x004509c0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 

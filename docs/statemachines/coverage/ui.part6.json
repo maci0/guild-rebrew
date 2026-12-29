@@ -301,7 +301,7 @@
     "functions": ["io_WindowHandler"],
     "verdict": "machine",
     "machine": "ui-d2-hover-latch",
-    "reason": "The same function also feeds ui-d2-window-scroll-input."
+    "reason": "Also feeds ui-d2-window-scroll-input. The DirectDraw handler saves the previous cursor coordinates after processing hover, with native stores ordered X then Y."
   },
   {
     "functions": ["d2_UpdatePagedPanel"],

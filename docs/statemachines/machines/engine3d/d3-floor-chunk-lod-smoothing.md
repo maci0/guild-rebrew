@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3fl_DetermineLOD` | native disassembly | RELOC | GOLD `0x004437f0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3fl_DetermineLOD` | native disassembly | EXACT | GOLD `0x004437f0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 
 ## Notes
 

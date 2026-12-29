@@ -82,7 +82,7 @@ stateDiagram-v2
 | `d3l_CalcObject` | native disassembly | RELOC | GOLD `0x00453270` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `d3l_PrepObject` | C source | RELOC | GOLD `0x00452ee0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `LightCalcRandomHelper` | C source | RELOC | GOLD `0x00452d80` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
-| `d3l_CalcObjectTree` | C source | RELOC | GOLD `0x00453570` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3l_CalcObjectTree` | C source | EXACT | GOLD `0x00453570` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 
 ## Notes
 

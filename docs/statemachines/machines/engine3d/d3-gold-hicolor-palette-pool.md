@@ -87,7 +87,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `MakeHiColorTable` | native disassembly | RELOC | GOLD `0x0045ff60` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
-| `AddColor` | native disassembly | RELOC | GOLD `0x0045fe00` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `AddColor` | native disassembly | EXACT | GOLD `0x0045fe00` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 | `ts_Init` | C source | EXACT | GOLD `0x0045fa70` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 | `ts_Done` | C source | EXACT | GOLD `0x0045fcf0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 

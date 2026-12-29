@@ -77,7 +77,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `txt_loadTextFile` | C source | EXACT | GOLDTL `0x0042d880` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
-| `txt_LoadTextPointerTable` | C source | RELOC | GOLD `0x0042e530` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
+| `txt_LoadTextPointerTable` | C source | EXACT | GOLD `0x0042e530` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `txt_ReloadTextFile` | C source | EXACT | GOLDTL `0x0042d6b0` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `io_FreeTextFile` | C source | EXACT | GOLDDETL `0x00427610` | [`text.c`](../../../../src/Develop/Units/text/text.c) |
 | `io_CloseText` | C source | EXACT | GOLDTL `0x0042d5f0` | [`text.c`](../../../../src/Develop/Units/text/text.c) |

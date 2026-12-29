@@ -69,8 +69,8 @@ stateDiagram-v2
 | `d3fl_Draw` | native disassembly | RELOC | GOLD `0x004439e0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3fl_CalcDivision` | C source | EXACT | GOLDTL `0x0043c2c0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_MarkFloorUniformBlocks` | C source | EXACT | GOLDTL `0x0043c1d0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
-| `PrepFloorAlloc` | C source | RELOC | GOLD `0x00441f50` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
-| `d3fl_Inflate` | C source | RELOC | GOLD `0x00441ea0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `PrepFloorAlloc` | C source | EXACT | GOLD `0x00441f50` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
+| `d3fl_Inflate` | C source | EXACT | GOLD `0x00441ea0` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3_InvalidateAll` | C source | EXACT | GOLDTL `0x00438af0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `PrepareFloorWater` | C source | EXACT | GOLD `0x00440360` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |
 | `d3fl_ReplaceTexture` | C source | EXACT | GOLDDETL `0x00438540` | [`d3_floor.c`](../../../../src/Develop/Units/d3/d3_floor.c) |

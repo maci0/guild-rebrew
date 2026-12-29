@@ -72,6 +72,8 @@ The four clients use the same prelude in texture allocation, cloning, bitmap loa
 
 DirectDraw history parsing and context selection use the same fill and copy prelude. Each native `hst_ParseDate` has eight blocks, including two inlined fills and three inlined copies from its local helpers.
 
+DirectDraw event, disaster, scene, and sound handlers also retain this prelude. The disaster handlers use it to copy records, while the reviewed event and scene handlers use it to clear temporary storage.
+
 ## d3_FloatToInt
 
 - 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3fl_Draw` Gold `0x4439e0` x30, `d3fl_CalcLight` GoldTL `0x43ef20` x13, `AdvanceRandomLight` Gold `0x451f00` x7).

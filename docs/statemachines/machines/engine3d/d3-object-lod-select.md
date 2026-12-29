@@ -84,7 +84,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_GetActiveLOD` | C source | EXACT | GOLDTL `0x004382e0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3_FillCameCoordObject` | C source | RELOC | GOLD `0x0043d7c0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
-| `d3_FillCameCoord` | C source | RELOC | GOLD `0x0043d840` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_FillCameCoord` | C source | EXACT | GOLD `0x0043d840` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 | `d3l_PrepObject` | C source | RELOC | GOLD `0x00452ee0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `d3_UpdateSceneObjectLodAndBounds` | native disassembly | EXACT | GOLDTL `0x00438450` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 

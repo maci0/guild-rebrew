@@ -842,8 +842,8 @@ void io_WindowHandler(void)
 	}
 done:
 	d2_mouse_TailRegistry.d2_HoverPreviousControlId = d2_mouse_TailRegistry.d2_HoveredControlId;
-	d2_MouseInputTables.d2_HoverPreviousX = d2_CursorScreenX;
 	d2_MouseInputTables.d2_HoverPreviousY = d2_CursorScreenY;
+	d2_MouseInputTables.d2_HoverPreviousX = d2_CursorScreenX;
 	if (d2_CurrentFont != -1) {
 		sel = d2_CurrentFont;
 	}

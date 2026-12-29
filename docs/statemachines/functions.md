@@ -6,7 +6,7 @@ Game functions cited as the source of a machine.
 
 | Function | Machine | Evidence | Byte verdict |
 | --- | --- | --- | --- |
-| `AddColor` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
+| `AddColor` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | EXACT |
 | `AdvanceRandomLight` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | native | RELOC |
 | `AdvanceRandomLight` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
 | `ahm_AccumulateClampedValue` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
@@ -1499,7 +1499,7 @@ Game functions cited as the source of a machine.
 | `d3_EnumerateDisplayAdapters` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | EXACT |
 | `d3_EnumerateDisplayAdapters` | [Display mode filter per adapter](machines/engine3d/d3-display-adapter-enumeration.md) | native | EXACT |
 | `d3_EnumerateDisplayAdapters` | [Display mode filter per adapter](machines/engine3d/d3-display-adapter-enumeration.md) | native | EXACT |
-| `d3_FillCameCoord` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
+| `d3_FillCameCoord` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | EXACT |
 | `d3_FillCameCoordObject` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_FinalizeMeshSection` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
 | `d3_FreeEventGfxSlot` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
@@ -1666,22 +1666,22 @@ Game functions cited as the source of a machine.
 | `d3e_RegisterSceneEvent` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3fl_CalcDivision` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `d3fl_CalcLight` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
-| `d3fl_ChangeLOD` | [GOLD floor render mode switch](machines/engine3d/d3-floor-render-mode.md) | source | RELOC |
-| `d3fl_DetermineLOD` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | RELOC |
+| `d3fl_ChangeLOD` | [GOLD floor render mode switch](machines/engine3d/d3-floor-render-mode.md) | source | EXACT |
+| `d3fl_DetermineLOD` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | EXACT |
 | `d3fl_Draw` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | native | RELOC |
 | `d3fl_Draw` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | RELOC |
 | `d3fl_ForceRedraw` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
-| `d3fl_Inflate` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
+| `d3fl_Inflate` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `d3fl_Precache` | [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md) | native | RELOC |
 | `d3fl_Precache` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | native | RELOC |
 | `d3fl_ReplaceTexture` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `d3fl_SetMipMap` | [GOLD floor texture mode switch](machines/engine3d/d3-floor-texture-mode.md) | source | RELOC |
-| `d3l_AdvanceRandom` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
+| `d3l_AdvanceRandom` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | EXACT |
 | `d3l_Calc` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | EXACT |
 | `d3l_Calc` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | EXACT |
 | `d3l_CalcObject` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | native | RELOC |
 | `d3l_CalcObject` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | RELOC |
-| `d3l_CalcObjectTree` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
+| `d3l_CalcObjectTree` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | EXACT |
 | `d3l_PrepObject` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
 | `d3l_PrepObject` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3ps_Add2DrawingQueue` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | EXACT |
@@ -1765,7 +1765,7 @@ Game functions cited as the source of a machine.
 | `dd_Close` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
 | `dd_CreateDD` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | source | RELOC |
 | `dd_EndLines` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | EXACT |
-| `dd_EnumVideoModesCallback` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
+| `dd_EnumVideoModesCallback` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | EXACT |
 | `dd_EraseBack` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
 | `dd_EraseBack` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
 | `dd_Flip` | [Frame clear and present cycle (GOLD)](machines/engine3d/dd-gold-frame-present.md) | native | RELOC |
@@ -3036,7 +3036,7 @@ Game functions cited as the source of a machine.
 | `PrepareFloorWater` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `PrepareFloorWater` | [Floor tile water build](machines/runtime/runtime-d3-floor-water-prepare.md) | native | EXACT |
 | `PrepareFloorWater` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
-| `PrepFloorAlloc` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
+| `PrepFloorAlloc` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | EXACT |
 | `ProcessSendData` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
 | `ProcessSendData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |
 | `prv_EvalPriv` | [Crimes, privileges and laws](machines/game-rules/map-game-rules-law.md) | source | EXACT |
@@ -3434,7 +3434,7 @@ Game functions cited as the source of a machine.
 | `txt_loadTextFile` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `txt_loadTextFile` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_LoadTextFileDefinition` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
-| `txt_LoadTextPointerTable` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | RELOC |
+| `txt_LoadTextPointerTable` | [Text bank slot](machines/runtime/runtime-txt-text-bank-slot.md) | source | EXACT |
 | `txt_OpenText` | [Game text compile at start](machines/runtime/runtime-txt-compile.md) | native | EXACT |
 | `txt_OpenText` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | EXACT |
 | `txt_OpenText` | [Text source line scanner](machines/runtime/runtime-txt-source-tokenizer.md) | native | EXACT |
