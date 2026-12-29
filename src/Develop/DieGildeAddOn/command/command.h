@@ -85,7 +85,7 @@ void cm_RequestModifyHealth(int entityId, int delta);
 void cm_RequestFightPoisonDamage(int entityId, int amount, int flag);
 void cm_RequestRemoveCutscene(int cutsceneId);
 void cm_RequestRemoveCutsceneParticipant(int cutsceneId, int participantId);
-int cm_RequestSendCutInfo(int a1, int a2);
+int cm_RequestSendCutInfo(int playerId, int cutsceneId);
 void cm_RequestSendGameHeader(int totalBytes);
 void cm_RequestSetWohnsitz(int entity_id, int building_id);
 void cm_RequestUpdateBuildingSmoke(int building_id);
@@ -133,13 +133,13 @@ void cm_SendTraceEnd(int source);
 int cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
 void cm_SendUpdateSlot80(char* data, char slot_kind);
 int cm_StageRawPacketPayload(unsigned short payload_size, void* payload);
-int am_PssblUseTrank(int a1, int a2, int a3, unsigned char* a4);
+int am_PssblUseTrank(int unused1, int unused2, int action_type, unsigned char* state);
 void cm_SubtractCrimeGrid(int key, unsigned char kind);
 int am_PssblDummyUnversehrtheit(int cmd, int dummy, char* result);
 extern int* cut_ActiveCutscene;
 extern int cut_NextCutsceneId;
 void lb_AppendChatLog(int a, int b, char* s);
-int lb_RequestToggleReady(int a1);
+int lb_RequestToggleReady(int ready);
 extern char str_dummy_TUER[];
 #endif
 

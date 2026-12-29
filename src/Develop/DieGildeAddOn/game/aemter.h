@@ -41,7 +41,7 @@ int amt_AmtPossible(unsigned char* entity, int role, float* out);
 
 /* Reconstructed byte-access contracts; original declarations are unproved. */
 int amt_RequestSetAmtInst(unsigned char id, unsigned char* ea, unsigned char* eb, int x1, int x2);
-int amt_RequestKickAmtstraeger(unsigned char* a1, unsigned char* a2);
+int amt_RequestKickAmtstraeger(unsigned char* entity, unsigned char* other_entity);
 int amt_GetAmtGroupByClass(int kind, int max, OFFICE_SLOT* out);
 
 #ifndef REBREW_SERVER
@@ -50,7 +50,7 @@ struct ENTITY_RECORD* am_CalcZunftLevel3ForParfuemer(struct ENTITY_RECORD* subje
 #endif
 
 #ifndef REBREW_SERVER
-int ai_StartTheater(int a1, unsigned short* entity, int a3, char* action);
+int ai_StartTheater(int action, unsigned short* entity, int busy, char* action_out);
 #endif
 
 #endif

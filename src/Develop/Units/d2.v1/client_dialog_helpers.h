@@ -134,7 +134,7 @@ float gm_GetSeasonPrice(int id, unsigned char kind);
  * action code; am_PssblKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
  * amt_PssblGebaeudeBauen checks whether the unit can start the action. Types and
  * argument shapes come from their own definitions; see conflicts above. */
-int am_PssblWohnsitzBauen(int action, short* target, int a2, Cmd* out1, Cmd* out2);
+int am_PssblWohnsitzBauen(int action, short* target, int phaseFlag, Cmd* out1, Cmd* out2);
 int am_PssblKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 int amt_PssblGebaeudeBauen(int action, short* ent, int mode, Cmd* cmd, Cmd* out, int want);
 
@@ -202,7 +202,7 @@ void he_RunDuellIntro(char* o);
 #endif
 void he_RunMeisterpruefung(char* a);
 void he_RunMeisterpruefungNoticePrompt(char* u);
-void he_RunSchutzgeldMsg(int dlg, int a1, int a2);
+void he_RunSchutzgeldMsg(int dlg, int unused1, int unused2);
 
 int d2_CheckTutCh4Cat12Action78Gate(int* m);
 int d2_ConfirmPatrol(int unused, char* str);

@@ -54,19 +54,19 @@ int am_ExecVerpruegeln(int actor, char* request);
 int StopScript(int* p);
 int ai_RunAlchemistryItems(char* e, char* p, char* q);
 int am_ExecBetriebBauen(char* actor, char* building_spec, char* target_arg);
-int am_ExecBuergermeisterKerker(char* actor, char* a2, char* target);
-int ai_RunCannonTower(int a1, char* firstEntry, char* secondEntry);
-int am_ExecDrohen(int actor, int a2, int a3);
-int am_ExecErpressung(int a1, int a2, int a3);
+int am_ExecBuergermeisterKerker(char* actor, char* request, char* target);
+int ai_RunCannonTower(int actor, char* firstEntry, char* secondEntry);
+int am_ExecDrohen(int actor, int unused_request, int target_request);
+int am_ExecErpressung(int actor, int request, int context);
 int am_ExecMedicusAufsuchen(char* name);
 int am_ExecGebaeudeRenovieren(char* entity, char* repairReq, char* treasuryReq);
-int ai_RunSecretRoom(int a1, char* p, int a3);
+int ai_RunSecretRoom(int actor, char* p, int entry);
 int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params);
-int am_ExecStammtisch(char* a1, char* a2);
-int am_ExecUseAmt(int a1, int a2, int a3);
+int am_ExecStammtisch(char* actor, char* request);
+int am_ExecUseAmt(int entity, int command, int parameters);
 int am_ExecUseObjGemeinheit(char* e, int* p, int* q);
 int am_ExecUsePrivs(int a, int b, int c);
-int am_ExecWohnsitzKaufen(int a1, char* a2);
+int am_ExecWohnsitzKaufen(int actor, char* request);
 int am_EvalDesireAmtsbewerbung(
 	float* o1,
 	float* o2,
@@ -79,16 +79,16 @@ int am_EvalDesireAmtsbewerbung(
 int am_EvalDesireBuergermeister(
 	float* scoreFirst,
 	float* scoreSecond,
-	int a2,
+	int methodIndex,
 	unsigned char* candidateRecord,
-	int a4,
+	int skip,
 	int* firstResult,
 	int* secondResult
 );
 int am_EvalDesireErpressung(
 	float* firstOut,
 	float* secondOut,
-	int a3,
+	int methodIndex,
 	unsigned char* entity,
 	int flag,
 	int* firstResult,
@@ -96,17 +96,17 @@ int am_EvalDesireErpressung(
 );
 int am_EvalDesireUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
 int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req);
-unsigned int am_PssblChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
+unsigned int am_PssblChangeProfession(int context, char* actor, int phaseFlag, int* primaryOut, int* secondaryOut);
 int am_PssblDummyFortpflanzung(int action, int entity, int phase);
-int ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result);
+int ai_StartEhrerbietung(int action, unsigned short* entity, int busy, char* result);
 int am_PssblMedicusAufsuchen(int busy, char* name);
 int am_PssblGebaeudeRenovieren(int unused, char* e, int unused2, char* out, char* out2);
 int am_PssblSpionage(int code, short* target, int zero, char* out1, char* out2);
-int am_PssblWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
+int am_PssblWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char* decisionMsg, int secondaryMsg);
 void d2_EnterObjektInterior(void* objMessage);
 void ob_TransportImport(void* p);
 void d2_OpenSpionageTargetPicker(void);
-int d2_RunEntfuehrungDialog(void* a0);
+int d2_RunEntfuehrungDialog(void* target_entity);
 void d2_RunFriedhofInteriorHud(int a);
 void d2_RunTheaterInteriorHud(int a);
 void d2_RunUpgradeTechTreeHud(int a);
@@ -130,7 +130,7 @@ int ai_RunGraveyardOwner(char* e, struct Msg* m, struct Msg* out);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_RunBlutrache(int actor, char* a2, char* a3);
+int ai_RunBlutrache(int actor, char* primary_request, char* additional_participants_request);
 #endif
 
 #ifndef REBREW_SERVER
@@ -138,7 +138,7 @@ int ai_RunDomizil(char* kontext, char* ziel, char* aktion);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_RunSculpture(char* a1, char* a2, char* a3);
+int ai_RunSculpture(char* actor, char* ctx, char* entry);
 #endif
 
 #ifndef REBREW_SERVER
@@ -159,7 +159,7 @@ void he_RunAction0x7f(char* u);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p);
+int ai_SendHauchDesVerfalls(char* actor, char* home, int req, char* p);
 #endif
 
 #ifndef REBREW_SERVER
@@ -171,7 +171,7 @@ int he_TryDispatchNpcAction(char* s, int n, int m);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4);
+int ai_StartCannonTower(int action, char* actor, int busy, char* firstAction, char* secondAction);
 #endif
 
 #ifndef REBREW_SERVER
@@ -189,7 +189,7 @@ int ai_ShouldAcquitTrial(unsigned short* assessor, char* trial);
 #ifndef REBREW_SERVER
 int ai_RunEhrerbietung(char* entity, char* action);
 int ai_RunDeathPact(char* actor, char* home, int req, char* out);
-int ai_RunHandleGrave(int a1, char* p, char* q);
+int ai_RunHandleGrave(int actor_id, char* p, char* q);
 int am_ExecPamphlet(char* a, int b, int c);
 int am_EvalDesireBerufsausbildung(
 	float* s1,
@@ -221,7 +221,7 @@ int am_EvalDesireSabotage(
 int amt_EvalDesireUpgradeZunft(
 	float* o1,
 	float* o2,
-	int a3,
+	int methodIndex,
 	unsigned char* entity,
 	int extra,
 	int* firstResult,
@@ -237,10 +237,10 @@ int am_EvalDesireVerpruegeln(
 	int* secondResult
 );
 void ai_SendAction0x8f(char* e);
-int am_PssblDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
+int am_PssblDrohen(int unusedContext, unsigned short* actor, int phaseFlag, int* primaryOut, int* secondaryOut);
 void ai_StartGrabpflege(char* obj);
-int am_PssblUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut);
-int am_PssblZunftAufruhr(int a1, char* e, int a3, char* out);
+int am_PssblUsePrivs(int action_kind, int entity, int busy, void* firstOut, void* secondOut);
+int am_PssblZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out);
 void ai_CalcBeduerfnisByTime(char* e);
 int aip_ExecPamphlet(char* actor, int unused, char* x);
 #endif
@@ -343,14 +343,14 @@ int mis_ChkMonopol(int ownerRef);
 unsigned int amt_SelectPlayerWerbung(
 	unsigned short* e,
 	unsigned int max,
-	int a2,
+	int flagsOrRank,
 	float lo,
 	float hi,
 	unsigned short* out
 );
 void gm_UpdateDaylightSchedule(int date);
 int gs_RemoveStraftat(int key, int force);
-int gv_MatchEntityGraveyardSlot(void* a0, void* a1);
+int gv_MatchEntityGraveyardSlot(void* entity_record, void* grave_slot);
 int gv_SendAllocGraveyardWorker(char* obj, int fieldId, int slotIndex, int workerId, int actionKind);
 #endif
 
@@ -369,7 +369,7 @@ void he_AllocSmokeEffect(char* o);
 #endif
 
 #ifndef REBREW_SERVER
-int aimp_ExecActivePrivs(unsigned short* a0, char* request, char* a2);
+int aimp_ExecActivePrivs(unsigned short* actor, char* request, char* context);
 #endif
 
 #ifndef REBREW_SERVER
@@ -383,7 +383,7 @@ int lc_BetriebOffen(unsigned char* p, int* lo, int* hi);
 
 #ifndef REBREW_SERVER
 int _ob_TalentObjekt(unsigned char* e, int idx);
-int ahm_CalcWorkshopOutputScore(char* a0);
+int ahm_CalcWorkshopOutputScore(char* building);
 int sim_eval_ReichsterEinwohner(short* out, int* value);
 int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* out);
 #endif

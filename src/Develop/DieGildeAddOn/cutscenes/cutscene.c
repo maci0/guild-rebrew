@@ -517,8 +517,8 @@ void msx_RestoreMusicIfAllowed(void);
 void d2_DispatchTutorialInput(int, int, int, int);
 
 #if defined(REBREW_GOLD)
-void d2_UpdateVoteTallyMarkers(int a1, int reset, int row);
-void d2_AddPageCounterElement(int a1, void* ctx);
+void d2_UpdateVoteTallyMarkers(int unused, int reset, int row);
+void d2_AddPageCounterElement(int unused, void* ctx);
 #define d2_UpdateVoteTallyIcons d2_UpdateVoteTallyMarkers
 #define d2_AddCouncilSeatMarker d2_AddPageCounterElement
 #endif
@@ -1725,11 +1725,11 @@ int cut_ChkProzess(char* cmd)
 }
 
 /* --- cut_MainProzess.c --- */
-int d3snd_PlaySoundEffectIfAllowed(int a1, int a2, char* name, int mode);
+int d3snd_PlaySoundEffectIfAllowed(int voice, int object, char* name, int mode);
 #if !defined(REBREW_GOLD)
 int cut_rnd(int straftat_zahl);
 #endif
-int sb_IsSamplePlaying(int a1);
+int sb_IsSamplePlaying(int voice);
 unsigned int strlen(const char*);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
@@ -4940,7 +4940,7 @@ void cut_MainPleite(char* arg)
 
 /* --- cut_ChkPacht.c --- */
 
-void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra);
+void he_SendCmdMessage(int* sender, char* target, char* text, char* extra);
 
 /* ADDRESS: GOLDTL 0x004e32c0 */
 /* ADDRESS: GOLDDETL 0x004cfcd0 */
@@ -8113,10 +8113,10 @@ int d2_ShowMessageBox(char* text, unsigned int flags)
 extern void cut_RegisterEventCallbacks(
 	int idx,
 	EVENT_RUN runEvent,
-	void* a3,
-	void* a4,
+	void* stepEvent,
+	void* handleEvent,
 	EVENT_CHECK checkEvent,
-	unsigned char a6
+	unsigned char flags
 );
 
 struct CUTSCENE_EVENT_SLOT {

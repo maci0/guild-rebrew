@@ -382,7 +382,15 @@ struct job;
 char* ch_SitDown(char* owner, char* name);
 int FindStraftatIndexById(int a);
 int IsRandomSecondChoice(int* unused_event);
-int ObjectFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
+int ObjectFlight(
+	int* animated_object,
+	int* script_duration,
+	int* waypoint_name_1,
+	int* waypoint_name_2,
+	int* waypoint_name_3,
+	int* waypoint_name_4,
+	int* waypoint_name_5
+);
 int am_PssblBuergerrecht(void* kontext, char* objekt, int modus, char* ergebnis);
 extern int SonnenstrahlenAktiv;
 extern int SonnenstrahlenStartZeit;
@@ -414,7 +422,7 @@ int ai_RegisterDomizilMethods(char* e);
 int ai_RegisterGraveyardMethods(char* e);
 int ai_RegisterSocialMethods(char* e);
 int aip_ExecDunkleEcke(char* actor, char* good, char* target);
-int am_ExecBeleidigen(int a1, int a2, int a3);
+int am_ExecBeleidigen(int actor, int request, int context);
 int ai_RunBetriebUpgraden(void);
 int ai_RunBetriebUpgradenAP(void);
 int am_ExecChangeProfession(char* a, char* b, int c);
@@ -432,26 +440,34 @@ int am_ExecUseParfuem(char* actor, int* itemArgs, int* animData);
 int ai_RunUseSeance(void);
 int ai_RunWohnsitzUpgraden(void);
 int am_ExecZunftAufruhr(int a, char* e);
-int am_EvalDesireBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, int a7);
+int am_EvalDesireBeleidigen(
+	float* o1,
+	float* o2,
+	int method_index,
+	char* e,
+	int skip,
+	int first_result,
+	int second_result
+);
 int amt_EvalDesireChangeProfession(
 	float* firstScore,
 	float* secondScore,
-	int a3,
+	int methodIndex,
 	unsigned char* e,
 	int skip,
-	int* a6,
-	int* a7
+	int* firstResult,
+	int* secondResult
 );
 int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result);
 int ai_SelectEntityMethod(int entityId);
 int ai_SelectPamphletTarget(char* actor, char* unused, char* out);
 int am_CalcZunftLevel3ForSteinmetz(char* e);
-int am_PssblDummyBeruf(int a1, int a2, int a3);
+int am_PssblDummyBeruf(int action_kind, int unused_entity, int busy);
 int am_PssblDummyVergnuegen(int mode, int unused, int flag);
-int am_PssblObjektKaufenMarkt(int a1, int a2, int k, char* it, char* out);
-int am_PssblUseParfuem(int a1, int a2, int a3, unsigned char* a4);
+int am_PssblObjektKaufenMarkt(int unusedParam, int actor, int k, char* it, char* out);
+int am_PssblUseParfuem(int unusedParam, int unusedContext, int phaseFlag, unsigned char* state);
 int ai_StartUseSeance(void);
-int am_PssblZunftLevel3(int a1, char* e, int a3, char* out);
+int am_PssblZunftLevel3(int hasTarget, char* e, int phaseFlag, char* out);
 void ai_UpdateNPCS(void);
 extern void* ai_TradeCartList[16];
 void ai_BeduerfnisUpdate(void);
@@ -465,7 +481,7 @@ int am_RunDummyRechtschaffenheit(void);
 int am_RunDummySicherheit(void);
 int am_StartBetriebUpgradenAP(void);
 int am_StartBuyObjektAP(void);
-int am_PssblDummyRechtschaffenheit(int a1, int a2, int a3);
+int am_PssblDummyRechtschaffenheit(int hasTarget, int unusedParam, int phaseFlag);
 int amt_RequestBewerbung(char* entityRecord, int officeKind);
 void amt_AssignSpecialOffices(void);
 int amt_GetAmtCost(void);
@@ -475,7 +491,7 @@ void amt_FillOffice0x22FromRichest(void);
 char* amt_FindOfficeHolderByType(int value);
 int amt_FindOfficeWantingApplicants(int n);
 int amt_GetDesireByName(char* name);
-int amt_GetEffectiveRoleLevel(unsigned short id, int a1);
+int amt_GetEffectiveRoleLevel(unsigned short id, int skip_parent);
 int amt_GetAmtClassByType(int role);
 char* amt_GetOfficeOverlord(int kind);
 int amt_GetSpecialOfficeId(void);
@@ -521,7 +537,7 @@ extern unsigned int ch_LastUpdateTime;
 char* ch_AttachNextAni(char* obj, char* name, char slot);
 extern char ch_MorphAnimFmt[];
 int ch_MoveCharacter2Universe(char* obj, void* universe);
-char* ch_PlayAnimationSpeed(int a1, char* s, int a3, float a4);
+char* ch_PlayAnimationSpeed(int actor, char* s, int param, float speed);
 extern char ch_PickupAnimName[36];
 void ch_WalkOnPathSound(char* obj, int surface);
 int ch_GetUp(char* p, char* s);
@@ -534,7 +550,7 @@ void ch_Init(void);
 int ch_GetNextPosition(float* pos, int marker);
 char* ch_GetPossibleEntryDummy(void);
 void ch_AttachObject(char* e, int mode, char* name);
-void ch_SetCamera(char* a1, int a2);
+void ch_SetCamera(char* object, int view);
 void ch_Close(void);
 extern char ch_cur_stepsample[];
 void ch_TakingObject(char* ev);
@@ -566,7 +582,7 @@ int cmb_PlayerDead(char* e);
 void cut_InitCombatActionWeights(void);
 void cut_Open(void);
 void cut_InitShufflePool(int count);
-void cut_MainDuell(char* a0);
+void cut_MainDuell(char* event_slot);
 void cut_NoopTobyCutsceneStep(void);
 void cut_PauseWorldAndCharacters(void);
 void cmb_StartFormation(int* arr, int teamTag);
@@ -761,7 +777,7 @@ int sim_GetGBSpec(int idx, int* out);
 float gm_GetCannonPowerScale(char* p);
 float gm_CalcEntityFlatDistance(char* b, char* a);
 unsigned char sim_GetAverageTalent(int index);
-float gm_GetEntityGridDistance(void* a0, int gridX, int gridZ);
+float gm_GetEntityGridDistance(void* entity, int gridX, int gridZ);
 float sim_GetPlayerHealthRatio(char* ent);
 int gm_GetEntityOfficeRank(unsigned short slotId, int directOnly);
 float gm_GetEntitySkill(char* entity, int skill_index);
@@ -774,7 +790,7 @@ void gm_GetKircheTop5(int* ids, int* vals);
 int gm_time_GetSeason(char* date);
 float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
 int* cmb_GetPlayerWeaponPlayerBar(char* obj);
-void gm_HandleHausbau(char* a0);
+void gm_HandleHausbau(char* action_record);
 int mis_MissionExists(int key);
 void init_Kontor(void);
 void gm_InitCivicBuildings(unsigned int ownerSlot);
@@ -857,7 +873,7 @@ void gm_ObjectsAvailble(int season);
 void gm_RemoveClientEntityLink(char* p);
 int gm_SubObjekt(int a, int b, int c);
 void gm_RemoveSpecialTableItems(char* entity);
-int gm_ReplaceActivePlayerCardSlot(int a1);
+int gm_ReplaceActivePlayerCardSlot(int slot_index);
 void gm_ReplenishOfficeCandidates(void);
 void gm_ResetCityStats(void);
 void main_HotseatCleanUp(int idx);
@@ -925,7 +941,7 @@ int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_
 #endif
 void gv_FreeFieldAllocs(int* slot);
 int gm_GetEntitySlotIndex(int owner, void* item);
-int gv_MatchEntityGraveyardSlot(void* a0, void* a1);
+int gv_MatchEntityGraveyardSlot(void* entity_record, void* grave_slot);
 int gv_RentGravePlot(char* req);
 void gv_UpdateGraveyardPlots(char* entity);
 void he_AbortActionIfFlag2(char* e);
@@ -934,7 +950,7 @@ void he_AddActionActor(int slot_idx, char* action);
 void he_AllocAction0x7f(char* o);
 void he_AllocDummyEvent(void);
 void he_AllocGebaeudeBauen(char* u);
-void he_AllocNone(void* a1);
+void he_AllocNone(void* event);
 void he_AllocProduktion(char* e);
 void he_ApplyAction0x92Favor(char* o);
 void he_ApplyTransportSpeedModifiers(char* a, char* b);
@@ -992,7 +1008,14 @@ int he_RegisterFriedhofHandlers(void);
 int he_RegisterZigeunerHandlers(void);
 void he_RemoveAction0x92Favor(char* u);
 void he_RemoveActionActor(int slot_idx, char* action);
-void he_ResolveAccidentOutcome(char* a1, char* entity, char* a3, char* a4, int a5, float value);
+void he_ResolveAccidentOutcome(
+	char* source_event,
+	char* entity,
+	char* owner,
+	char* building,
+	int kind_offset,
+	float value
+);
 void he_RestartAction0xa6(void);
 void he_MarktSupervisor(void);
 void he_RollTripletEventScores(char* action, unsigned short* first_ent, unsigned short* second_ent);
@@ -1003,7 +1026,7 @@ void he_RunDailyActionMaintenance(void);
 void he_Update(void);
 void he_RunDummyEvent(void);
 void he_RunFriedhofStealAction(char* e);
-void he_RunGrabpflege(char* a0);
+void he_RunGrabpflege(char* action);
 void he_RunAiWatchTransport(char* a);
 void he_RunBerufsausbildung(char* t);
 void he_RunMissionCheck(char* u);
@@ -1028,7 +1051,7 @@ void he_StartElectionCampaign(char* p);
 void he_StartFriedhofStealAction(char* object);
 void he_AllocAiWatchTransport(char* c);
 void he_StartMissionCheck(char* o);
-void he_StartNightWatchmanAnnouncements(char* a0);
+void he_StartNightWatchmanAnnouncements(char* action);
 void he_AllocNeueVorkommenSuchen(char* p);
 void he_StartSimPersonal(char* h);
 void he_AllocVorkommenSuchen(char* o);
@@ -1046,7 +1069,7 @@ extern int hst_HistoryTextSize;
 int hst_IsCandidateUnlisted(int id);
 void hst_LoadHistoryText(void);
 int hst_ParseCommandline_2nd_Pass(int textRef);
-int hst_ReadNextChronicleEntry(char* a0, char* outputText, int a2);
+int hst_ReadNextChronicleEntry(char* text, char* outputText, int parse_commandline);
 void hst_ResetHistoryState(void);
 void hst_SetHistoryScrollModeFlag(unsigned char value);
 void hst_ShowDueTextScroll(void);
@@ -1135,9 +1158,9 @@ unsigned short pf_FindPath(struct path_421350* path, char* map, int x0, int y0, 
 int rt_CountRoutePoints(char* p);
 int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z);
 int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance);
-int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4);
+int SetEmitterRndVelocity(void** emitter, int* vx, int* vy, int* vz);
 int ecmd_SetFogSet(int* a, int* b, int* pct);
-int ecmd_SetLightSet(int* a1);
+int ecmd_SetLightSet(int* preset);
 int ecmd_NoTextures(int* value);
 #endif
 
@@ -1180,7 +1203,7 @@ extern char ai_MeisterDebugProdRecords[];
 int am_EvalDesirePamphlet(
 	float* firstScore,
 	float* secondScore,
-	int a3,
+	int methodIndex,
 	unsigned char* entity,
 	int skip,
 	int* firstResult,

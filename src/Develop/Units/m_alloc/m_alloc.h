@@ -89,7 +89,7 @@ void sv_OpenPanel(int resource_id);
 void sv_OpenPanel(char* name);
 #endif
 void d2_LoadCityMapImage(void);
-void d2_RefreshTownView(unsigned char a0, int a1);
+void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId);
 void d2_DestroyFade(void* node);
 int d2_Show(int idx, char* path);
 void cmb_UpdateHitInfos(void);
@@ -136,11 +136,19 @@ int main_InitRuntime(void);
 int sfx_OpenDigOutput(int* out, int channels, int bits, int rate);
 int sfx_CloseDigOutput(int* waveDriver);
 int sb_Init(int id, int count, int a, int b, int c);
-int sb_UnloadSampleBank(char* a0);
+int sb_UnloadSampleBank(char* bank_to_release);
 int sbs_DeleteSampleFromVariation(char* set, char* name);
 int shp_Convert24To16(char* raw);
 int shp_Convert8To16(char* raw);
-char* shp_GrabBit16(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
+char* shp_GrabBit16(
+	int originX,
+	int originY,
+	int width,
+	int height,
+	int sourcePixels,
+	unsigned char spriteMode,
+	int rowStride
+);
 void sb_UnloadAll(void);
 extern char str_ch_Create_Character[20];
 int tr_startup(unsigned short count);
