@@ -16,7 +16,7 @@ typedef struct {
 } Anim;
 #pragma pack(pop)
 
-extern Anim d2_AnimationSlots[16];
+extern Anim shp_Animation[16];
 #else
 struct SHP_BANK;
 /* SIZE 0x14 */
@@ -33,7 +33,7 @@ typedef struct {
 	short pad12;
 } Anim;
 
-extern Anim d2_AnimationSlots[48];
+extern Anim shp_Animation[48];
 #endif
 
 #endif

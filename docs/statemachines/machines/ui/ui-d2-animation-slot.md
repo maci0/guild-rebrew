@@ -10,7 +10,7 @@ Advances the 48 animation slots of the 2D UI (animated buttons, cursors, overlay
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 3 | 11 | `d2_AnimationSlots[i].frame` |
+| fsm | 3 (Component) | 3 | 11 | `shp_Animation[i].frame` |
 
 Reviewed: a second reader compared every transition with the code.
 

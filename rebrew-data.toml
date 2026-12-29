@@ -78889,11 +78889,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0100e7a0"]
 type = "Anim_100e7a0[48]"
-name = "d2_AnimationSlots"
+name = "shp_Animation"
 size = 960
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:16:43+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x0100e7a0".verification]
@@ -79131,11 +79131,11 @@ storage_kind = "object"
 
 ["GOLDDETL.0x00fb62e0"]
 type = "Anim_100e7a0[48]"
-name = "d2_AnimationSlots"
+name = "shp_Animation"
 size = 960
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T01:21:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:16:03+00:00"
 
 ["GOLDDETL.0x00fe7470"]
 type = "float[3]"
@@ -98646,22 +98646,22 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00f8a120"]
 type = "unsigned char[1024]"
-name = "shp_ActivePalette"
+name = "shp_Palette"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_at = "2026-12-29T06:16:43+00:00"
 storage_kind = "object"
-status = "DISPLACED"
+status = "EXACT"
 
 ["GOLD.0x00f8a120".verification]
-status = "DISPLACED"
 writer = "verify"
-input_hash = "af656b48185f9c230fa9d585bfb04edb29073a0b0766077f13b7def98358b828"
+status = "EXACT"
+input_hash = "c9ece12fcfe6b46565163773d29a54767aa354ef14c5991de0b00bab30824067"
 definition_hash = "b3fa373155eec5612070e80b306b73f56e3d7e9d4d23a1101d54b3e1bfa41545"
-built_va = "0x769acc"
+built_va = "0xf8a120"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-29T06:16:43+00:00"
 ["GOLD.0x00f8a654"]
 type = "int"
 name = "d2_HoverStartTime"
@@ -124962,11 +124962,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0100eb80"]
 type = "unsigned char[1024]"
-name = "shp_ActivePalette"
+name = "shp_Palette"
 size = 1024
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:16:43+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -192169,13 +192169,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00f8a120"]
-name = "shp_ActivePalette"
+name = "shp_Palette"
 type = "unsigned char[1024]"
 size = 1024
 section = ".data"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:15:50+00:00"
 
 ["GOLDDE.0x00f8a630"]
 name = "shp_SuppressDraw"
@@ -196226,22 +196226,22 @@ backing = "d3_InitConfig"
 
 ["GOLD.0x00f8a520"]
 type = "Anim[16]"
-name = "d2_AnimationSlots"
+name = "shp_Animation"
 size = 272
 section = ".bss"
 file = "src/Develop/Units/d2.v1/shp.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:16:03+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c"
 
 ["GOLDDE.0x00f8a520"]
 type = "Anim[16]"
-name = "d2_AnimationSlots"
+name = "shp_Animation"
 size = 272
 section = ".bss"
 file = "src/Develop/Units/d2.v1/shp.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:16:03+00:00"
 moved_from = "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c"
 
 ["GOLD.0x005eb8e0"]
@@ -199320,8 +199320,10 @@ updated_at = "2026-12-26T04:58:00+00:00"
 ["GOLD.0x00f8a52d"]
 name = "g_f8a52d"
 storage_kind = "alias"
-backing = "d2_AnimationSlots"
+backing = "shp_Animation"
 type = "unsigned char[]"
+updated_by = "data"
+updated_at = "2026-12-29T06:16:06+00:00"
 
 ["GOLD.0x00f8a650"]
 name = "d2_HoverPreviousX"
@@ -211637,8 +211639,10 @@ updated_at = "2026-12-26T04:58:02+00:00"
 ["GOLDDE.0x00f8a52d"]
 name = "g_f8a52d"
 storage_kind = "alias"
-backing = "d2_AnimationSlots"
+backing = "shp_Animation"
 type = "unsigned char[]"
+updated_by = "data"
+updated_at = "2026-12-29T06:16:06+00:00"
 
 ["GOLDDE.0x00f8a650"]
 name = "d2_HoverPreviousX"
@@ -221311,11 +221315,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0100efa0"]
 type = "unsigned short[256]"
-name = "shp_LoadedPalette16"
+name = "shp_HighColorTable"
 size = 512
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:16:43+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x0100efa0".verification]

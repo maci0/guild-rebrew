@@ -6,7 +6,7 @@
   "subsystem": "ui",
   "kind": "fsm",
   "summary": "Advances the 48 animation slots of the 2D UI (animated buttons, cursors, overlays). A slot steps one frame every two animation ticks, forward or backward, and at the end of the strip loops, stops or frees itself depending on the animation's end mode.",
-  "stateVar": "d2_AnimationSlots[i].frame",
+  "stateVar": "shp_Animation[i].frame",
   "sources": [
     {
       "function": "shp_Timer",

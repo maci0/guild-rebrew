@@ -212,7 +212,7 @@ typedef struct Bank_d2_SetShapeBankPalette {
 	unsigned char type;
 } Bank_d2_SetShapeBankPalette;
 
-extern unsigned char shp_ActivePalette[1024];
+extern unsigned char shp_Palette[1024];
 int shp_AddShapeToBank(Shape_d2_SetShapeBankPalette* shape, Bank_d2_SetShapeBankPalette* bank);
 
 extern volatile int tb_AnimationTicks;
@@ -235,10 +235,10 @@ int shp_ShowShapeFromBank(int x, int y, int dst, char* rec, unsigned char frame)
 unsigned short* shp_ActivePalette16 = 0;
 /* ADDRESS: GOLD 0x00f8a520 */
 /* ADDRESS: GOLDDE 0x00f8a520 */
-Anim d2_AnimationSlots[16];
+Anim shp_Animation[16];
 #else
 #if defined(REBREW_GOLDDETL)
-Anim d2_AnimationSlots[48];
+Anim shp_Animation[48];
 #else
 int shp_SuppressDraw;
 #endif
@@ -252,7 +252,7 @@ int dd_Colword(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT b);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 short dd_Colword(unsigned char r, unsigned char g, unsigned char b);
-unsigned short shp_LoadedPalette16[256];
+unsigned short shp_HighColorTable[256];
 #endif
 #if !defined(REBREW_GOLD)
 void dd_UnColword(int, unsigned char*, unsigned char*, unsigned char*);
@@ -1189,10 +1189,10 @@ unsigned int* shp_GrabBit8(
 	/* The game indexes by row only here: no pitch, no column. */
 	for (y = 0; y < (int) height; y++) {
 		for (x = 0; x < (int) width; x++) {
-			if (shp_ActivePalette[((unsigned char*) pixelData)[y] * 4] == SHP_KEY_COLOR.r &&
-				shp_ActivePalette[((unsigned char*) pixelData)[y] * 4 + 1] ==
+			if (shp_Palette[((unsigned char*) pixelData)[y] * 4] == SHP_KEY_COLOR.r &&
+				shp_Palette[((unsigned char*) pixelData)[y] * 4 + 1] ==
 					(unsigned char) (*(unsigned short*) &SHP_KEY_COLOR.g) &&
-				shp_ActivePalette[((unsigned char*) pixelData)[y] * 4 + 2] == SHP_KEY_COLOR.b) {
+				shp_Palette[((unsigned char*) pixelData)[y] * 4 + 2] == SHP_KEY_COLOR.b) {
 				((unsigned char*) pixelData)[y] = 0;
 			}
 		}
@@ -1200,17 +1200,17 @@ unsigned int* shp_GrabBit8(
 	for (y = 0; y < (int) height; y++) {
 		for (x = 0; x < (int) width; x++) {
 			c = ((unsigned char*) pixelData)[(yOffset + y) * SHP_PITCH(stride) + xOffset + x];
-			if (shp_ActivePalette[c * 4] == ((RGB_COLOR*) shp_KeyColorBlue)->r &&
-				shp_ActivePalette[c * 4 + 1] == ((RGB_COLOR*) shp_KeyColorBlue)->g &&
-				shp_ActivePalette[c * 4 + 2] == ((RGB_COLOR*) shp_KeyColorBlue)->b) {
+			if (shp_Palette[c * 4] == ((RGB_COLOR*) shp_KeyColorBlue)->r &&
+				shp_Palette[c * 4 + 1] == ((RGB_COLOR*) shp_KeyColorBlue)->g &&
+				shp_Palette[c * 4 + 2] == ((RGB_COLOR*) shp_KeyColorBlue)->b) {
 				minx = x;
 				miny = y;
 				((unsigned char*) pixelData)[(yOffset + y) * SHP_PITCH(stride) + xOffset + x] = 0;
 			}
-			if (shp_ActivePalette[c * 4] == ((RGB_COLOR*) &shp_KeyColorRedMask)->r) {
+			if (shp_Palette[c * 4] == ((RGB_COLOR*) &shp_KeyColorRedMask)->r) {
 				gb = *(unsigned short*) &((RGB_COLOR*) &shp_KeyColorRedMask)->g;
-				if (shp_ActivePalette[c * 4 + 1] == (unsigned char) gb &&
-					shp_ActivePalette[c * 4 + 2] == ((unsigned char*) &gb)[1]) {
+				if (shp_Palette[c * 4 + 1] == (unsigned char) gb &&
+					shp_Palette[c * 4 + 2] == ((unsigned char*) &gb)[1]) {
 					maxx = x;
 					maxy = y;
 					((unsigned char*) pixelData)[(yOffset + y) * SHP_PITCH(stride) + xOffset + x] = 0;
@@ -2141,9 +2141,9 @@ int shp_Convert8To16(char* raw)
 	color = pal;
 	for (i = 0; i < 0x100; i++) {
 		*color++ = ((unsigned short (*)(unsigned char, unsigned char, unsigned char)) dd_Colword)(
-			((unsigned char*) ((char*) shp_ActivePalette))[i * 4],
-			((unsigned char*) ((char*) shp_ActivePalette))[i * 4 + 1],
-			((unsigned char*) ((char*) shp_ActivePalette))[i * 4 + 2]
+			((unsigned char*) ((char*) shp_Palette))[i * 4],
+			((unsigned char*) ((char*) shp_Palette))[i * 4 + 1],
+			((unsigned char*) ((char*) shp_Palette))[i * 4 + 2]
 		);
 	}
 	for (i = 0; i < ((SHP_SHAPE_HEADER*) raw)->f_a.u16; i++) {
@@ -2383,8 +2383,8 @@ int shp_GetPalette(unsigned char* src)
 	if (src == 0) {
 		return 0;
 	}
-	memcpy((void*) ((char*) shp_ActivePalette), src, 0x400);
-	out = (unsigned short*) shp_LoadedPalette16;
+	memcpy((void*) ((char*) shp_Palette), src, 0x400);
+	out = (unsigned short*) shp_HighColorTable;
 	shp_Storage.shp_LoadedPalettePointer = (int) out;
 	end = (unsigned short*) &SHP_KEY_COLOR;
 	p = src + 1;
@@ -2427,7 +2427,7 @@ int shp_AddShapeToBank(Shape_d2_SetShapeBankPalette* shape, Bank_d2_SetShapeBank
 		bank->ver = 1;
 		bank->type = shape->type;
 		if (!bank->type) {
-			shp_SetPalette((char*) bank, ((char*) shp_ActivePalette));
+			shp_SetPalette((char*) bank, ((char*) shp_Palette));
 		}
 	}
 	if (bank->type != shape->type) {
@@ -2960,7 +2960,7 @@ void shp_Timer(void)
 	delta = (unsigned int) (tb_AnimationTicks - d2_AnimLastTick) < 1U ? 1 : tb_AnimationTicks - d2_AnimLastTick;
 	d2_AnimLastTick = tb_AnimationTicks;
 	index = 0;
-	for (p = (char*) d2_AnimationSlots + 4; (int) p < (int) ((char*) d2_AnimationSlots + 0x114); index++, p += 0x11) {
+	for (p = (char*) shp_Animation + 4; (int) p < (int) ((char*) shp_Animation + 0x114); index++, p += 0x11) {
 		obj = *(char**) (p - 4);
 		if (obj == 0 || *(signed char*) p < 0) {
 			continue;
@@ -3030,64 +3030,64 @@ void shp_Timer(void)
 	delta = (unsigned int) (tb_AnimationTicks - d2_AnimLastTick) < 1U ? 1 : tb_AnimationTicks - d2_AnimLastTick;
 	d2_AnimLastTick = tb_AnimationTicks;
 	for (index = 0; index < 48; index++) {
-		obj = (char*) d2_AnimationSlots[index].seq;
-		if (obj == 0 || (signed char) d2_AnimationSlots[index].frame < 0) {
+		obj = (char*) shp_Animation[index].seq;
+		if (obj == 0 || (signed char) shp_Animation[index].frame < 0) {
 			continue;
 		}
-		d2_AnimationSlots[index].b5 += (char) delta;
-		if (d2_AnimationSlots[index].b5 <= 1) {
+		shp_Animation[index].b5 += (char) delta;
+		if (shp_Animation[index].b5 <= 1) {
 			continue;
 		}
-		if (d2_AnimationSlots[index].running == 0) {
-			d2_AnimationSlots[index].frame++;
+		if (shp_Animation[index].running == 0) {
+			shp_Animation[index].frame++;
 		}
-		if (d2_AnimationSlots[index].running == 1) {
-			d2_AnimationSlots[index].frame--;
+		if (shp_Animation[index].running == 1) {
+			shp_Animation[index].frame--;
 		}
-		d2_AnimationSlots[index].b5 = 0;
-		if ((signed char) d2_AnimationSlots[index].frame == 0x19) {
-			d2_AnimationSlots[index].frame = 0x19;
+		shp_Animation[index].b5 = 0;
+		if ((signed char) shp_Animation[index].frame == 0x19) {
+			shp_Animation[index].frame = 0x19;
 		}
-		if ((signed char) d2_AnimationSlots[index].frame >= *(unsigned short*) (obj + 4) &&
-			d2_AnimationSlots[index].running == 0) {
+		if ((signed char) shp_Animation[index].frame >= *(unsigned short*) (obj + 4) &&
+			shp_Animation[index].running == 0) {
 			if (obj[0x14] == 0) {
-				d2_AnimationSlots[index].frame = 0;
-				d2_AnimationSlots[index].w6 = 0;
+				shp_Animation[index].frame = 0;
+				shp_Animation[index].w6 = 0;
 			}
 			if (obj[0x14] == 1) {
-				d2_AnimationSlots[index].frame = (unsigned char) 0xff;
-				d2_AnimationSlots[index].w6 = 0;
+				shp_Animation[index].frame = (unsigned char) 0xff;
+				shp_Animation[index].w6 = 0;
 			}
 			if (obj[0x14] == 3) {
-				d2_AnimationSlots[index].frame = 0;
-				d2_AnimationSlots[index].w6 = 0;
+				shp_Animation[index].frame = 0;
+				shp_Animation[index].w6 = 0;
 				shp_CloseAnimation(index);
 			}
 			ebp = 0;
 		}
-		if ((signed char) d2_AnimationSlots[index].frame < 0 && d2_AnimationSlots[index].running == 1) {
+		if ((signed char) shp_Animation[index].frame < 0 && shp_Animation[index].running == 1) {
 			if (obj[0x14] == 0) {
-				d2_AnimationSlots[index].frame = (unsigned char) (obj[4] - 2);
-				d2_AnimationSlots[index].w6 = (signed char) d2_AnimationSlots[index].frame;
+				shp_Animation[index].frame = (unsigned char) (obj[4] - 2);
+				shp_Animation[index].w6 = (signed char) shp_Animation[index].frame;
 			}
 			if (obj[0x14] == 1) {
-				d2_AnimationSlots[index].frame = (unsigned char) 0xff;
-				d2_AnimationSlots[index].w6 = 0;
+				shp_Animation[index].frame = (unsigned char) 0xff;
+				shp_Animation[index].w6 = 0;
 			}
 			if (obj[0x14] == 3) {
-				d2_AnimationSlots[index].frame = 0;
-				d2_AnimationSlots[index].w6 = 0;
+				shp_Animation[index].frame = 0;
+				shp_Animation[index].w6 = 0;
 				shp_CloseAnimation(index);
 			}
 			ebp = 0;
 		}
 		else if (ebp != 0) {
-			d2_AnimationSlots[index].w6 = (signed char) d2_AnimationSlots[index].frame;
+			shp_Animation[index].w6 = (signed char) shp_Animation[index].frame;
 		}
-		obj = (char*) d2_AnimationSlots[index].seq;
+		obj = (char*) shp_Animation[index].seq;
 		ax = *(unsigned short*) (obj + 4);
-		if (d2_AnimationSlots[index].w6 > ax) {
-			d2_AnimationSlots[index].w6 = (ax - 1);
+		if (shp_Animation[index].w6 > ax) {
+			shp_Animation[index].w6 = (ax - 1);
 		}
 	}
 #endif
@@ -3101,25 +3101,25 @@ int shp_OpenAnimation(short x, short y, unsigned char* img, unsigned char flag)
 {
 	int i;
 
-	for (i = 0; i < (int) (sizeof(d2_AnimationSlots) / sizeof(d2_AnimationSlots[0])); i++) {
-		if (d2_AnimationSlots[i].seq == 0) {
+	for (i = 0; i < (int) (sizeof(shp_Animation) / sizeof(shp_Animation[0])); i++) {
+		if (shp_Animation[i].seq == 0) {
 			break;
 		}
 	}
-	if (i >= (int) (sizeof(d2_AnimationSlots) / sizeof(d2_AnimationSlots[0]))) {
+	if (i >= (int) (sizeof(shp_Animation) / sizeof(shp_Animation[0]))) {
 		return -1;
 	}
-	d2_AnimationSlots[i].seq = (void*) img;
-	d2_AnimationSlots[i].x = x;
-	d2_AnimationSlots[i].frame = 0;
-	d2_AnimationSlots[i].b5 = 0;
-	d2_AnimationSlots[i].y = y;
-	d2_AnimationSlots[i].w6 = 0;
+	shp_Animation[i].seq = (void*) img;
+	shp_Animation[i].x = x;
+	shp_Animation[i].frame = 0;
+	shp_Animation[i].b5 = 0;
+	shp_Animation[i].y = y;
+	shp_Animation[i].w6 = 0;
 #ifdef REBREW_GOLD
-	d2_AnimationSlots[i].w6 = img[*(int*) (img + 0x3e)];
+	shp_Animation[i].w6 = img[*(int*) (img + 0x3e)];
 #endif
 	if (flag & 1) {
-		d2_AnimationSlots[i].looping = 1;
+		shp_Animation[i].looping = 1;
 	}
 	return i;
 }
@@ -3132,27 +3132,27 @@ void shp_UpdateAnimation(int slot, int dst)
 	short x;
 	short y;
 
-	if (d2_AnimationSlots[slot].seq != 0) {
-		x = d2_AnimationSlots[slot].x;
-		y = d2_AnimationSlots[slot].y;
-		if (d2_AnimationSlots[slot].looping != 0) {
+	if (shp_Animation[slot].seq != 0) {
+		x = shp_Animation[slot].x;
+		y = shp_Animation[slot].y;
+		if (shp_Animation[slot].looping != 0) {
 			((void (*)(int, int, int, void*, unsigned char)) shp_ShowShadowFromBank)(
 				x + 6,
 				y + 6,
 				dst,
-				d2_AnimationSlots[slot].seq,
-				(unsigned char) d2_AnimationSlots[slot].w6
+				shp_Animation[slot].seq,
+				(unsigned char) shp_Animation[slot].w6
 			);
 		}
-		shp_ShowShapeFromBank(x, y, dst, d2_AnimationSlots[slot].seq, (unsigned char) d2_AnimationSlots[slot].w6);
+		shp_ShowShapeFromBank(x, y, dst, shp_Animation[slot].seq, (unsigned char) shp_Animation[slot].w6);
 	}
 }
 #else
 /* ADDRESS: GOLDTL 0x0047a280 */
 void d2_OffsetAnimationSlot(unsigned short firstDelta, unsigned short secondDelta, int index)
 {
-	*(unsigned short*) (index * 20 + ((int) d2_AnimationSlots + 0xe)) += firstDelta;
-	*(unsigned short*) (index * 20 + ((int) d2_AnimationSlots + 0x10)) += secondDelta;
+	*(unsigned short*) (index * 20 + ((int) shp_Animation + 0xe)) += firstDelta;
+	*(unsigned short*) (index * 20 + ((int) shp_Animation + 0x10)) += secondDelta;
 }
 #endif
 
@@ -3162,13 +3162,13 @@ void d2_OffsetAnimationSlot(unsigned short firstDelta, unsigned short secondDelt
 /* ADDRESS: GOLDDETL 0x00469530 */
 void shp_CloseAnimation(int index)
 {
-	memset(&d2_AnimationSlots[index], 0, sizeof(d2_AnimationSlots[index]));
+	memset(&shp_Animation[index], 0, sizeof(shp_Animation[index]));
 }
 
 #if !defined(REBREW_GOLD)
 void d2_ClearAllAnimationSlots(void)
 {
-	memset(d2_AnimationSlots, 0, 0x3c0);
+	memset(shp_Animation, 0, 0x3c0);
 }
 
 /* ADDRESS: GOLDTL 0x0047a300 */

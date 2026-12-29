@@ -51,7 +51,7 @@ int d2_RleSpriteDataOffset = 50;
 #else
 #endif
 
-unsigned char shp_ActivePalette[1024];
+unsigned char shp_Palette[1024];
 
 #if defined(REBREW_GOLD)
 

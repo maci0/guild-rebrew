@@ -368,7 +368,7 @@ SOUND_VOICE* sb_PlayByName(char* bank, const char* name, int loop, int pan, int 
 void d2_PositionControl(int x, int y, int slot);
 void d2_SetFieldTextId(int a, int b);
 int d2_MeasureTextWidth(void* p, int a);
-extern Anim_100e7a0 d2_AnimationSlots[0x30];
+extern Anim_100e7a0 shp_Animation[0x30];
 void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
 void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
@@ -614,8 +614,8 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		d2_DrawSpriteFromSet(x, y, (int) obj, d2_CursorShapeBank, (unsigned char) d2_CursorStateId);
 	}
 	else {
-		d2_AnimationSlots[d2_OverlayAnimSlotId].x = x;
-		d2_AnimationSlots[d2_OverlayAnimSlotId].y = y;
+		shp_Animation[d2_OverlayAnimSlotId].x = x;
+		shp_Animation[d2_OverlayAnimSlotId].y = y;
 		shp_UpdateAnimation(d2_OverlayAnimSlotId, (int) obj);
 	}
 	old_font = d2_CurrentFont;
@@ -699,8 +699,8 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 		d2_DrawSpriteFromSet(x, y, c, (*(int*) &d2_CursorShapeBank), (*(int*) &d2_CursorStateId) & 0xffff);
 	}
 	else {
-		((Slot*) d2_AnimationSlots)[d2_OverlayAnimSlotId].x = x;
-		((Slot*) d2_AnimationSlots)[d2_OverlayAnimSlotId].y = y;
+		((Slot*) shp_Animation)[d2_OverlayAnimSlotId].x = x;
+		((Slot*) shp_Animation)[d2_OverlayAnimSlotId].y = y;
 		d2_DrawAnimationSlot(d2_OverlayAnimSlotId, (int) c);
 	}
 	old = d2_CurrentFont;

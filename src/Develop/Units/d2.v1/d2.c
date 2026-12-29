@@ -5312,7 +5312,7 @@ int d2_CreateElement(D2_COORD x, D2_COORD y, int resourceId)
 #define ANIMATION_SLOT_SIZE 0x14
 #endif
 
-extern Anim_100e7a0 d2_AnimationSlots[0x30];
+extern Anim_100e7a0 shp_Animation[0x30];
 
 /* ADDRESS: GOLD 0x0046cd90 */
 /* ADDRESS: GOLDTL 0x00469c40 */
@@ -5361,9 +5361,9 @@ void d2_PositionControl(D2_COORD x, D2_COORD y, int id)
 	}
 	switch (kind) {
 	case 4:
-		*(short*) (((char*) d2_AnimationSlots + (control->value_088) * ANIMATION_SLOT_SIZE) + ANIMATION_SLOT_X) =
+		*(short*) (((char*) shp_Animation + (control->value_088) * ANIMATION_SLOT_SIZE) + ANIMATION_SLOT_X) =
 			control->x;
-		*(short*) (((char*) d2_AnimationSlots + (control->value_088) * ANIMATION_SLOT_SIZE) + ANIMATION_SLOT_X + 2) =
+		*(short*) (((char*) shp_Animation + (control->value_088) * ANIMATION_SLOT_SIZE) + ANIMATION_SLOT_X + 2) =
 			control->y;
 		break;
 	case 0x40:
@@ -5974,7 +5974,7 @@ void d2_RenderAllElements(void)
 			case 4:
 				shp_UpdateAnimation(e->f_78.s32, d2_ScreenSurface);
 				if (!e->parent.s32) {
-					if (*(int*) ((char*) d2_AnimationSlots + e->f_78.s32 * 0x11 + 8)) {
+					if (*(int*) ((char*) shp_Animation + e->f_78.s32 * 0x11 + 8)) {
 						d2_AddDirtyRect(x, y, e->width + 8, e->height + 8);
 					}
 					else {
@@ -16171,13 +16171,13 @@ void d2_SetControlAnimationState(int slot, char mode)
 		return;
 	}
 	if (mode == 0) {
-		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].frame = 0;
-		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].running = 0;
+		shp_Animation[((D2_CONTROL_TL*) s)->value_088].frame = 0;
+		shp_Animation[((D2_CONTROL_TL*) s)->value_088].running = 0;
 	}
 	else if (mode == 1) {
-		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].frame =
-			d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].seq[0x16] - 1;
-		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].running = 1;
+		shp_Animation[((D2_CONTROL_TL*) s)->value_088].frame =
+			shp_Animation[((D2_CONTROL_TL*) s)->value_088].seq[0x16] - 1;
+		shp_Animation[((D2_CONTROL_TL*) s)->value_088].running = 1;
 	}
 }
 #endif

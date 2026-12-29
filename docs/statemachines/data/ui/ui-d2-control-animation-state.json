@@ -6,7 +6,7 @@
   "subsystem": "ui",
   "kind": "flags",
   "summary": "Per animation slot run flag of a control of kind 4. Mode 0 rewinds and stops the animation, mode 1 jumps to the last frame and marks it running.",
-  "stateVar": "d2_AnimationSlots[control.value_088].running",
+  "stateVar": "shp_Animation[control.value_088].running",
   "sources": [
     {
       "function": "d2_SetControlAnimationState",
@@ -37,7 +37,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "d2_AnimationSlots[n].frame."
+      "doc": "shp_Animation[n].frame."
     }
   ],
   "events": [

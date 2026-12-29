@@ -16,7 +16,7 @@
 #include <math.h>
 #include <string.h>
 #if !defined(REBREW_GOLDDETL)
-Anim d2_AnimationSlots[48];
+Anim shp_Animation[48];
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/render_quad.h"
@@ -1907,25 +1907,19 @@ void d2_DrawAnimationSlot(int i, int tex)
 	short x;
 	short y;
 
-	if (((Anim*) d2_AnimationSlots)[i].seq) {
-		x = ((Anim*) d2_AnimationSlots)[i].x;
-		y = ((Anim*) d2_AnimationSlots)[i].y;
-		if (((Anim*) d2_AnimationSlots)[i].looping) {
+	if (((Anim*) shp_Animation)[i].seq) {
+		x = ((Anim*) shp_Animation)[i].x;
+		y = ((Anim*) shp_Animation)[i].y;
+		if (((Anim*) shp_Animation)[i].looping) {
 			d2_DrawDimmedSpriteFrame(
 				x + 6,
 				y + 6,
 				tex,
-				(D2_SPRITE_FRAME_SET*) ((Anim*) d2_AnimationSlots)[i].seq,
-				((Anim*) d2_AnimationSlots)[i].w6
+				(D2_SPRITE_FRAME_SET*) ((Anim*) shp_Animation)[i].seq,
+				((Anim*) shp_Animation)[i].w6
 			);
 		}
-		d2_DrawSpriteFromSet(
-			x,
-			y,
-			tex,
-			(D2_SPRITE_SET*) ((Anim*) d2_AnimationSlots)[i].seq,
-			((Anim*) d2_AnimationSlots)[i].w6
-		);
+		d2_DrawSpriteFromSet(x, y, tex, (D2_SPRITE_SET*) ((Anim*) shp_Animation)[i].seq, ((Anim*) shp_Animation)[i].w6);
 	}
 }
 
