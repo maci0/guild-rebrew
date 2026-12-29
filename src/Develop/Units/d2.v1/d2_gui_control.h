@@ -6,9 +6,9 @@
 #ifdef REBREW_GOLD
 /* SIZE 0x2ec */
 typedef struct D2_GUI_CONTROL {
-	int value_000;              /* 0x000 */
-	int value_004;              /* 0x004 */
-	int value_008;              /* 0x008 */
+	int id;                     /* 0x000 */
+	int used;                   /* 0x004 */
+	int resource_id;            /* 0x008 */
 	void* data;                 /* 0x00c */
 	short x;                    /* 0x010 */
 	short y;                    /* 0x012 */
@@ -21,27 +21,27 @@ typedef struct D2_GUI_CONTROL {
 	short clip_top;             /* 0x022 */
 	short clip_bottom;          /* 0x024 */
 	unsigned char unk_026[0x2]; /* 0x026 */
-	int value_038;              /* 0x028 */
-	int value_03c;              /* 0x02c */
+	int focused;                /* 0x028 */
+	int highlighted;            /* 0x02c */
 	void* parent;               /* 0x030 */
 	unsigned char unk_034[0x4]; /* 0x034 */
-	int value_048;              /* 0x038 */
+	int invisible;              /* 0x038 */
 	int disabled;               /* 0x03c */
-	int value_050;              /* 0x040 */
-	int value_054;              /* 0x044 */
+	int owner_form;             /* 0x040 */
+	int drop_shadow;            /* 0x044 */
 	int value_058;              /* 0x048 */
 	int value_05c;              /* 0x04c */
-	int value_060;              /* 0x050 */
+	int dimmed;                 /* 0x050 */
 	int value_064;              /* 0x054 */
-	int value_068;              /* 0x058 */
-	int value_06c;              /* 0x05c */
-	int value_070;              /* 0x060 */
-	int value_074;              /* 0x064 */
-	int value_078;              /* 0x068 */
+	int grayed;                 /* 0x058 */
+	int centered;               /* 0x05c */
+	int right_aligned;          /* 0x060 */
+	int show_value_label;       /* 0x064 */
+	int text_hidden;            /* 0x068 */
 	unsigned char value_07c;    /* 0x06c */
 	unsigned char value_07d;    /* 0x06d */
 	unsigned char unk_06e[0x2]; /* 0x06e */
-	int value_080;              /* 0x070 */
+	int scale;                  /* 0x070 */
 	short font;                 /* 0x074 */
 	unsigned char unk_076[0x2]; /* 0x076 */
 	int value_088;              /* 0x078 */
@@ -62,8 +62,8 @@ typedef struct D2_GUI_CONTROL {
 	int flags_1d0;                  /* 0x1c0 */
 	int value_1d4;                  /* 0x1c4 */
 	int value_1d8;                  /* 0x1c8 */
-	int value_1dc;                  /* 0x1cc */
-	int value_1e0;                  /* 0x1d0 */
+	int label_offset_x;             /* 0x1cc */
+	int label_offset_y;             /* 0x1d0 */
 	int overlay_sprite_resource_id; /* 0x1d4 */
 	int overlay_sprite_offset_x;    /* 0x1d8 */
 	int overlay_sprite_offset_y;    /* 0x1dc */
@@ -71,7 +71,7 @@ typedef struct D2_GUI_CONTROL {
 	union {
 		float real;
 		int bits;
-	} value_1f4;                  /* 0x1e4 */
+	} progress;                   /* 0x1e4 */
 	unsigned char unk_1e8[0x100]; /* 0x1e8 */
 	void* associated_object;      /* 0x2e8 */
 } D2_GUI_CONTROL;

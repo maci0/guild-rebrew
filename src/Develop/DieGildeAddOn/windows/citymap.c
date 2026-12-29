@@ -35,8 +35,8 @@
 #define CITY_VISIBLE(i) CITY_CONTROL(i).value_05c
 #define CITY_FLAGS(i) CITY_CONTROL(i).flags_1d0
 #define CITY_MODE(i) CITY_CONTROL(i).value_1cc
-#define CITY_FIRST(i) CITY_CONTROL(i).value_1dc
-#define CITY_SECOND(i) CITY_CONTROL(i).value_1e0
+#define CITY_FIRST(i) CITY_CONTROL(i).label_offset_x
+#define CITY_SECOND(i) CITY_CONTROL(i).label_offset_y
 #define CITY_WIDTH(i) CITY_CONTROL(i).width
 #define CITY_HEIGHT(i) CITY_CONTROL(i).height
 #define CITY_TEXT(i) ((char*) &CITY_CONTROL(i).payload.bytes[0x40])
@@ -45,7 +45,7 @@
 #define MAP_CLIP_RIGHT (CITY_CONTROL(*slot).clip_right)
 #define MAP_CLIP_TOP (CITY_CONTROL(*slot).clip_top)
 #define MAP_CLIP_BOTTOM (CITY_CONTROL(*slot).clip_bottom)
-#define MAP_FORM (*(char**) &CITY_CONTROL(*slot).value_050)
+#define MAP_FORM (*(char**) &CITY_CONTROL(*slot).owner_form)
 
 #if defined(REBREW_GOLD)
 #define CITY_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)

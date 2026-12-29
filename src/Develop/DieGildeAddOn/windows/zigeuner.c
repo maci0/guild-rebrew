@@ -483,10 +483,10 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i].control].flags_1d0 = 3;
 					*(char**) (&((D2_CONTROL_TL*) d2_GuiElementTable)[items[i].control].associated_object) =
 						items[i].entity;
-					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i].control].value_060 = 0;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i].control].dimmed = 0;
 				}
 				else {
-					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i].control].value_060 = 1;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i].control].dimmed = 1;
 #endif
 				}
 				cost +=

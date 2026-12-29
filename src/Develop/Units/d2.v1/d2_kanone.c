@@ -130,16 +130,16 @@ typedef struct D2_CONTROL_TL {
 	char pad16[2];
 	int kind;
 	char pad1c[0x28 - 0x1c];
-	int value_038;
-	int value_03c;
+	int focused;
+	int highlighted;
 	char pad30[0x38 - 0x30];
-	int value_048;
+	int invisible;
 	char pad3c[0x40 - 0x3c];
-	int value_050;
+	int owner_form;
 	char pad44[0x4c - 0x44];
 	int value_05c;
 	char pad50[0x5c - 0x50];
-	int value_06c;
+	int centered;
 	char pad60[0x1c0 - 0x60];
 	int flags_1d0;
 	char pad1c4[0x2ec - 0x1c4];
@@ -420,14 +420,14 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 			if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].kind == 0) {
 				continue;
 			}
-			if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_050 != tbl - 0x1a0) {
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].owner_form != tbl - 0x1a0) {
 				continue;
 			}
-			if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_048 != 0) {
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[id].invisible != 0) {
 				continue;
 			}
 			idx[count++] = id;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_048 = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[id].invisible = 1;
 		}
 	}
 
@@ -626,7 +626,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	d3_SetObjectTreeVisible(obj->scene_object.s32, 1);
 	he_SetGfxInfoEnabledByKey(obj->scene_object.s32, 1);
 	for (i = 0; i < count; i++) {
-		((D2_CONTROL_TL*) d2_GuiElementTable)[idx[i]].value_048 = 0;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[idx[i]].invisible = 0;
 	}
 	d3_SetViewVolume(
 		(d3_ViewportRight_2 - d3_ViewportLeft_2),
@@ -1118,12 +1118,12 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementValue(panel->ammo_gauge_id, 0, max, level);
 	d2_SetElementEnabled(panel->double_barrel_btn_id, 1 <= panel->max_barrel_mode);
 	d2_SetElementEnabled(panel->triple_barrel_btn_id, 2 <= panel->max_barrel_mode);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].value_03c = panel->barrel_mode == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].value_03c = panel->barrel_mode == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].value_03c = panel->barrel_mode == 2;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].value_038 = panel->barrel_mode == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].value_038 = panel->barrel_mode == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].value_038 = panel->barrel_mode == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].highlighted = panel->barrel_mode == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].highlighted = panel->barrel_mode == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].highlighted = panel->barrel_mode == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].focused = panel->barrel_mode == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].focused = panel->barrel_mode == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].focused = panel->barrel_mode == 2;
 	rec = gm_CanFireCannonShot(
 		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 		level,
@@ -1148,7 +1148,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetForm(panel->top_form_id, 2);
 	io_Text((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
 				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
@@ -1156,7 +1156,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
 				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
@@ -1170,7 +1170,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 		txt_TextTable.txt_TextEntries[16489],
 		*&d2_CurrentWindowId
 	);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
 				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
@@ -1195,7 +1195,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 		text,
 		*&d2_CurrentWindowId
 	);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 +
 				   (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
@@ -1235,12 +1235,12 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementValue(panel->ammo_gauge_id, 0, max, level);
 	d2_SetElementEnabled(panel->double_barrel_btn_id, 1 <= panel->max_barrel_mode);
 	d2_SetElementEnabled(panel->triple_barrel_btn_id, 2 <= panel->max_barrel_mode);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].value_03c = panel->barrel_mode == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].value_03c = panel->barrel_mode == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].value_03c = panel->barrel_mode == 2;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].value_038 = panel->barrel_mode == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].value_038 = panel->barrel_mode == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].value_038 = panel->barrel_mode == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].highlighted = panel->barrel_mode == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].highlighted = panel->barrel_mode == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].highlighted = panel->barrel_mode == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].focused = panel->barrel_mode == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].focused = panel->barrel_mode == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].focused = panel->barrel_mode == 2;
 	rec = gm_CanFireCannonShot(
 		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 		level,
@@ -1265,7 +1265,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetForm(panel->top_form_id, 2);
 	io_Text((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
 				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
@@ -1273,7 +1273,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementFont(rec, 0x54);
 	io_sprintf(text, "%T %a", gold_cost, ap_cost);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
 				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
@@ -1287,7 +1287,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 		txt_TextTable.txt_TextEntries[16489],
 		*&d2_CurrentWindowId
 	);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
 				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /
@@ -1312,7 +1312,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 		text,
 		*&d2_CurrentWindowId
 	);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].centered = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc +
 				 (unsigned long) ((s_1015f4c(*)[])((char*) d2_FramePool.d2_Windows + 0xc))) /

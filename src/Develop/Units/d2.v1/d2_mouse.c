@@ -1118,7 +1118,7 @@ void d2_ResetSelectedControl(void)
 void d2_ClearSelectedControl(void)
 {
 	if ((*(char**) &tp_d2_SelectedControl) != 0) {
-		((D2_CONTROL_TL*) d2_GuiElementTable)[*(int*) ((*(char**) &tp_d2_SelectedControl) + 0x134)].value_03c = 0;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[*(int*) ((*(char**) &tp_d2_SelectedControl) + 0x134)].highlighted = 0;
 		(*(char**) &tp_d2_SelectedControl) = 0;
 		if (d2_SelectedControlMouseClip != -1) {
 			d2_SelectedControlMouseClip = -1;
@@ -1153,7 +1153,7 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	}
 	case 28:
-		((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+		((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = 0;
 		d2_ActiveButtonLatch = 0;
 		if (d2_TextCaretElementId != -1) {
@@ -1207,12 +1207,12 @@ void d2_HandleTextInput(void)
 			}
 			for (i = d2_MouseInputTables.d2_ComboCycleIndex + 1; i < list->count; i++) {
 				if (((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].value_038 == 0) {
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].invisible == 0) {
 					d2_MouseInputTables.d2_ComboCycleIndex = i;
-					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 0;
 					(*(Combo**) &tp_d2_SelectedControl) =
 						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].data);
-					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 1;
 					d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_mouse_TailRegistry.d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					d2_mouse_TailRegistry.d2_ActiveControlIdleState = 0;
@@ -1226,12 +1226,12 @@ void d2_HandleTextInput(void)
 			}
 			for (i = d2_MouseInputTables.d2_ComboCycleIndex - 1; i >= 0; i--) {
 				if (((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].value_038 == 0) {
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].invisible == 0) {
 					d2_MouseInputTables.d2_ComboCycleIndex = i;
-					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 0;
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 0;
 					(*(Combo**) &tp_d2_SelectedControl) =
 						(Combo*) *(int*) (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[list->items[i]].data);
-					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_02c = 1;
+					((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 1;
 					d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_mouse_TailRegistry.d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					d2_mouse_TailRegistry.d2_ActiveControlIdleState = 0;
@@ -1382,7 +1382,7 @@ void d2_HandleSliderInput(void)
 	if (s->kind != 0x45 || (((s)->payload.fields.value_098) & 0x40) != 0) {
 		return;
 	}
-	if (((Owner*) (s)->value_050) != 0 && ((Owner*) (s)->value_050)->captured != 0) {
+	if (((Owner*) (s)->owner_form) != 0 && ((Owner*) (s)->owner_form)->captured != 0) {
 		mx = d2_CaptureOfs.d2_SliderCaptureX;
 		my = d2_CaptureOfs.d2_SliderCaptureY;
 	}
@@ -1460,7 +1460,7 @@ void d2_HandleSliderInput(void)
 			else if (pos > max) {
 				pos = max;
 			}
-			((s)->value_074) = 1;
+			((s)->show_value_label) = 1;
 			((&(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]))->payload.fields.value_08c) = pos;
 		}
 	}
@@ -1508,7 +1508,7 @@ keyboard:;
 		else if (pos > max) {
 			pos = max;
 		}
-		((s)->value_074) = 1;
+		((s)->show_value_label) = 1;
 		((&(((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId]))->payload.fields.value_08c) = pos;
 	}
 }
@@ -1536,7 +1536,7 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	}
 	case 28:
-		((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = 0;
 		d2_ActiveButtonLatch = 0;
 		if (d2_TextCaretElementId != -1) {
@@ -1591,12 +1591,12 @@ void d2_HandleTextInput(void)
 			}
 			for (i = d2_MouseInputTables.d2_ComboCycleIndex + 1; i < list->count; i++) {
 				if (((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].value_048 == 0) {
+					((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].invisible == 0) {
 					d2_MouseInputTables.d2_ComboCycleIndex = i;
-					((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 0;
 					controls = (D2_CONTROL_TL*) d2_GuiElementTable;
 					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
-					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 1;
+					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 1;
 					d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_mouse_TailRegistry.d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					d2_mouse_TailRegistry.d2_ActiveControlIdleState = 0;
@@ -1610,12 +1610,12 @@ void d2_HandleTextInput(void)
 			}
 			for (i = d2_MouseInputTables.d2_ComboCycleIndex - 1; i >= 0; i--) {
 				if (((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].kind == 0x41 &&
-					((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].value_048 == 0) {
+					((D2_CONTROL_TL*) d2_GuiElementTable)[list->items[i]].invisible == 0) {
 					d2_MouseInputTables.d2_ComboCycleIndex = i;
-					((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 0;
 					controls = (D2_CONTROL_TL*) d2_GuiElementTable;
 					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
-					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 1;
+					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].highlighted = 1;
 					d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_mouse_TailRegistry.d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					d2_mouse_TailRegistry.d2_ActiveControlIdleState = 0;
@@ -1793,10 +1793,10 @@ haveSelection:
 				}
 				if ((*(unsigned int**) &tp_d2_SelectedControl) != zero) {
 					(((D2_GUI_CONTROL*) d2_GuiElementTable)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]]
-						 .value_03c) = zero;
+						 .highlighted) = zero;
 				}
 				(*(unsigned int**) &tp_d2_SelectedControl) = candidateControl;
-				(((D2_GUI_CONTROL*) d2_GuiElementTable)[candidateControl[0x4d]].value_03c) = one;
+				(((D2_GUI_CONTROL*) d2_GuiElementTable)[candidateControl[0x4d]].highlighted) = one;
 				d2_MouseInputTables.d2_ActiveSliderOffsetY = io_MouseBottomBound - mouseYOrCtrl;
 				d2_mouse_TailRegistry.d2_ActiveControlMaxLen = candidateControl[0x4b];
 				d2_mouse_TailRegistry.d2_ActiveControlIdleState = zero;
@@ -1904,7 +1904,7 @@ handle_selection_release:
 		if (*(unsigned char*) ((char*) (*(unsigned int**) &tp_d2_SelectedControl) + 0x28) & one) {
 			io_ClearInputButtonFlags(0x10);
 		}
-		(((D2_GUI_CONTROL*) d2_GuiElementTable)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]].value_03c) = zero;
+		(((D2_GUI_CONTROL*) d2_GuiElementTable)[(*(unsigned int**) &tp_d2_SelectedControl)[0x4d]].highlighted) = zero;
 		(*(unsigned int**) &tp_d2_SelectedControl) = (unsigned int*) zero;
 		d2_ActiveButtonLatch = zero;
 		if (d2_TextCaretElementId == minusOne) {
@@ -2199,8 +2199,8 @@ void d2_ProcessMouseInput(void)
 				}
 				if ((*(int*) ((idxOrCtrl) + (M_OFF(0x48, 0x58)))) != 0) {
 					(*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) = (*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) ^ 1;
-					(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).value_03c) =
-						(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).value_038);
+					(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).highlighted) =
+						(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).focused);
 					sb_PlayByName(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				else if (d2_mouse_TailRegistry.d2_HoveredControlId == 1) {

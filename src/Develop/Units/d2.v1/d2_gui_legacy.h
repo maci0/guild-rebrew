@@ -90,7 +90,7 @@ typedef struct GuiObj {
  * separately reviewed byte views. */
 /* SIZE 0x2ec */
 typedef struct D2_CONTROL_GOLD {
-	int value_000;                  /* 0x000 */
+	int id;                         /* 0x000 */
 	int used;                       /* 0x004 */
 	int resource_id;                /* 0x008 */
 	void* data;                     /* 0x00c */
@@ -105,23 +105,23 @@ typedef struct D2_CONTROL_GOLD {
 	short clip_top;                 /* 0x022 */
 	short clip_bottom;              /* 0x024 */
 	unsigned char unk_026[2];       /* 0x026 */
-	int value_028;                  /* 0x028 */
-	int value_02c;                  /* 0x02c */
+	int focused;                    /* 0x028 */
+	int highlighted;                /* 0x02c */
 	void* parent;                   /* 0x030 */
 	unsigned char unk_034[4];       /* 0x034 */
-	int value_038;                  /* 0x038 */
+	int invisible;                  /* 0x038 */
 	int hidden;                     /* 0x03c */
-	int value_040;                  /* 0x040 */
+	int owner_form;                 /* 0x040 */
 	int drop_shadow;                /* 0x044 */
 	int value_048;                  /* 0x048 */
 	int value_04c;                  /* 0x04c */
 	int dimmed;                     /* 0x050 */
 	int value_054;                  /* 0x054 */
-	int value_058;                  /* 0x058 */
-	int value_05c;                  /* 0x05c */
+	int grayed;                     /* 0x058 */
+	int centered;                   /* 0x05c */
 	int right_aligned;              /* 0x060 */
-	int value_064;                  /* 0x064 */
-	int value_068;                  /* 0x068 */
+	int show_value_label;           /* 0x064 */
+	int text_hidden;                /* 0x068 */
 	unsigned char value_06c;        /* 0x06c */
 	unsigned char value_06d;        /* 0x06d */
 	unsigned char unk_06e[2];       /* 0x06e */
@@ -134,8 +134,8 @@ typedef struct D2_CONTROL_GOLD {
 	int flags_1c0;                  /* 0x1c0; low-byte access also used */
 	int value_1c4;                  /* 0x1c4 */
 	int value_1c8;                  /* 0x1c8 */
-	int value_1cc;                  /* 0x1cc */
-	int value_1d0;                  /* 0x1d0 */
+	int label_offset_x;             /* 0x1cc */
+	int label_offset_y;             /* 0x1d0 */
 	int overlay_sprite_resource_id; /* 0x1d4 */
 	int overlay_sprite_offset_x;    /* 0x1d8 */
 	int overlay_sprite_offset_y;    /* 0x1dc */
@@ -143,7 +143,7 @@ typedef struct D2_CONTROL_GOLD {
 	union {
 		float real;
 		int bits;
-	} value_1e4;                     /* 0x1e4 */
+	} progress;                      /* 0x1e4 */
 	unsigned char unknown_1e8[0xf8]; /* 0x1e8 */
 	unsigned char direction_2e0;     /* 0x2e0 */
 	unsigned char direction_2e1;     /* 0x2e1 */

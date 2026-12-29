@@ -83,7 +83,7 @@ typedef struct H75_D2_CONTROL_TL {
 } H75_D2_CONTROL_TL;
 
 typedef struct H97_D2_CONTROL_TL {
-	int value_000;
+	int id;
 #ifdef REBREW_GOLD
 	char pad04[0x2ec - 0x04];
 #else
@@ -122,9 +122,9 @@ typedef struct H106_D2_CONTROL_TL {
 	char pad00[0x20];
 	int kind;
 	char pad24[0x24];
-	int value_048;
+	int invisible;
 	char pad4c[0x04];
-	void* value_050;
+	void* owner_form;
 	char pad54[0x2f4 - 0x54];
 } H106_D2_CONTROL_TL;
 
@@ -3068,9 +3068,9 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			""
 		);
 #ifdef REBREW_GOLD
-		HUD_CONTROL(d2_HudTreasuryLabelId).value_05c = 1;
+		HUD_CONTROL(d2_HudTreasuryLabelId).centered = 1;
 #else
-		HUD_CONTROL(d2_HudTreasuryLabelId).value_06c = 1;
+		HUD_CONTROL(d2_HudTreasuryLabelId).centered = 1;
 #endif
 		HUD_CONTROL(d2_HudTreasuryLabelId).font = 0x54;
 		HUD_CONTROL(d2_HudTreasuryLabelId).width = 0x6b;
@@ -3307,7 +3307,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #ifdef REBREW_GOLD
 		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).resource_id !=
 #else
-		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).value_008 !=
+		if (HUD_CONTROL(d2_HudFamilyTreeButtonId).resource_id !=
 #endif
 			*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + 0x54 + gm_LocalPlayerSlot * 0x21c)) {
 			d2_DestroyElement(d2_HudFamilyTreeButtonId);
@@ -4036,7 +4036,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[j].label =
 					d2_ShowTxt(0, j * 0x4e + 4, "", d2_CurrentWindowId);
 				((D2_GUI_CONTROL*) d2_GuiElementTable)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[j].label]
-					.value_06c = 1;
+					.centered = 1;
 				((D2_GUI_CONTROL*) d2_GuiElementTable)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[j].label]
 					.width = 0x5f;
 				((D2_GUI_CONTROL*) d2_GuiElementTable)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[j].item]
@@ -4087,7 +4087,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].entity != 0xffff &&
 				d2_CurrentElementId == ((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].item) {
 				if (((D2_GUI_CONTROL*) d2_GuiElementTable)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].item]
-						.value_038 != 0) {
+						.focused != 0) {
 					((WorkerEntity*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))
 						[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].entity]
 							.selected = 1;
@@ -4132,7 +4132,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 						(
 							(D2_GUI_CONTROL*) d2_GuiElementTable
 						)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].item]
-							.value_008,
+							.resource_id,
 						1
 					);
 					d2_SetElementValue(((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].item, 1);
@@ -4194,7 +4194,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 							first != ((
 										 D2_GUI_CONTROL*
 									 ) d2_GuiElementTable)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].gear1]
-										 .value_008
+										 .resource_id
 						) {
 							d2_DestroyElement(((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].gear1);
 							((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].gear1 = -1;
@@ -4223,7 +4223,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 							second !=
 							((D2_GUI_CONTROL*)
 								 d2_GuiElementTable)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].gear2]
-								.value_008
+								.resource_id
 						) {
 							d2_DestroyElement(((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].gear2);
 							((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].gear2 = -1;
@@ -4247,9 +4247,9 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 									  .selected != 0;
 				((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].selected = is_selected;
 				((D2_GUI_CONTROL*) d2_GuiElementTable)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].item]
-					.value_038 = is_selected;
+					.focused = is_selected;
 				((D2_GUI_CONTROL*) d2_GuiElementTable)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].item]
-					.value_03c = is_selected;
+					.highlighted = is_selected;
 			}
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction == 0x51d) {
@@ -6938,7 +6938,7 @@ int d2_CreateWindowTextButton(int a, int b, int c)
 #ifdef REBREW_GOLD
 	*(int*) ((char*) &d2_GuiElementTable[h] + 0x5c) = 1;
 #else
-	((D2_CONTROL_TL*) (d2_GuiElementTable))[h].value_06c = 1;
+	((D2_CONTROL_TL*) (d2_GuiElementTable))[h].centered = 1;
 #endif
 	d2_SetElementWidth(h, 0x60);
 	return h;
@@ -7481,13 +7481,13 @@ void sv_InfopanelPersonen(char* e)
 int d2_AddWindowImage(short x, short y, int image, int window_id, int context);
 typedef GuiWin D2_WIN;
 typedef D2_CONTROL_GOLD D2_CONTROL_TL;
-#define SELECTION_PROGRESS value_1e4
+#define SELECTION_PROGRESS progress
 #define SELECTION_VALUE_A value_04c
-#define SELECTION_VALUE_B value_05c
+#define SELECTION_VALUE_B centered
 #else
-#define SELECTION_PROGRESS value_1f4
+#define SELECTION_PROGRESS progress
 #define SELECTION_VALUE_A value_05c
-#define SELECTION_VALUE_B value_06c
+#define SELECTION_VALUE_B centered
 #endif
 /* removed conflicting: extern unsigned char* d2_SelectedBuilding; */
 
@@ -11431,10 +11431,10 @@ void d2_MarkDialogFormControls(int mark)
 				/* Gold's native compares against 0x300 here, like GOLDDETL (d2_capacity.h gives English 0x400) */
 				for (k = 0; k < 0x300; k++) {
 					if (((D2_CONTROL_GOLD*) d2_GuiElementTable)[k].kind != 0 &&
-						((D2_CONTROL_GOLD*) d2_GuiElementTable)[k].value_040 == (int) h &&
-						((D2_CONTROL_GOLD*) d2_GuiElementTable)[k].value_038 == 0) {
+						((D2_CONTROL_GOLD*) d2_GuiElementTable)[k].owner_form == (int) h &&
+						((D2_CONTROL_GOLD*) d2_GuiElementTable)[k].invisible == 0) {
 						d2_MarkedDialogControlIds[d2_MarkedDialogControlCount++] = (unsigned short) k;
-						((D2_CONTROL_GOLD*) d2_GuiElementTable)[k].value_038 = 1;
+						((D2_CONTROL_GOLD*) d2_GuiElementTable)[k].invisible = 1;
 					}
 				}
 			}
@@ -11442,7 +11442,7 @@ void d2_MarkDialogFormControls(int mark)
 	}
 	else {
 		for (i = 0; i < d2_MarkedDialogControlCount; i++) {
-			((D2_CONTROL_GOLD*) d2_GuiElementTable)[d2_MarkedDialogControlIds[i]].value_038 = 0;
+			((D2_CONTROL_GOLD*) d2_GuiElementTable)[d2_MarkedDialogControlIds[i]].invisible = 0;
 		}
 	}
 #else
@@ -11455,10 +11455,10 @@ void d2_MarkDialogFormControls(int mark)
 				h = &((Home*) d2_TemplatePool.d2_Forms)[i];
 				for (k = 0; k < d2_ELEMENT_CAPACITY; k++) {
 					if ((*&((H106_D2_CONTROL_TL*) d2_GuiElementTable)[k].kind) != 0 &&
-						(*(void**) &((H106_D2_CONTROL_TL*) d2_GuiElementTable)[k].value_050) == h &&
-						(*&((H106_D2_CONTROL_TL*) d2_GuiElementTable)[k].value_048) == 0) {
+						(*(void**) &((H106_D2_CONTROL_TL*) d2_GuiElementTable)[k].owner_form) == h &&
+						(*&((H106_D2_CONTROL_TL*) d2_GuiElementTable)[k].invisible) == 0) {
 						d2_MarkedDialogControlIds[d2_MarkedDialogControlCount++] = k;
-						(*&((H106_D2_CONTROL_TL*) d2_GuiElementTable)[k].value_048) = 1;
+						(*&((H106_D2_CONTROL_TL*) d2_GuiElementTable)[k].invisible) = 1;
 					}
 				}
 			}
@@ -11466,7 +11466,7 @@ void d2_MarkDialogFormControls(int mark)
 	}
 	else {
 		for (i = 0; i < d2_MarkedDialogControlCount; i++) {
-			(*&((H106_D2_CONTROL_TL*) d2_GuiElementTable)[d2_MarkedDialogControlIds[i]].value_048) = 0;
+			(*&((H106_D2_CONTROL_TL*) d2_GuiElementTable)[d2_MarkedDialogControlIds[i]].invisible) = 0;
 		}
 	}
 #endif
@@ -11584,7 +11584,7 @@ int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int step, int* 
 	((int*) ((char*) &((Win_1015f40*) d2_FramePool.d2_Windows)[owner] + WINDOW_SCROLL_CONTROLS))[2] = *id3;
 #endif
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id3].font = 0x54;
-	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id3].value_06c = 1;
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id3].centered = 1;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[*id3].width = 0x30;
 	*(int*) (window + WINDOW_SCROLL) = 0;
 	*(int*) (window + WINDOW_SCROLL_STEP) = step;

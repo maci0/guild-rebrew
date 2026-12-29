@@ -81,7 +81,7 @@ typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
 	short width;
 	char pad16[0x5c - 0x16];
-	int value_06c;
+	int centered;
 	char pad60[0x2ec - 0x60];
 } D2_CONTROL_TL;
 
@@ -248,7 +248,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
 	i = d2_ShowTxt(0, 3, txt_TextTable.txt_TextEntries[0x4020], d2_CurrentWindowId);
-	((D2_GUI_CONTROL*) d2_GuiElementTable)[i].value_06c = 1;
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[i].centered = 1;
 #if defined(REBREW_GOLD)
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[i].width =
 		(((WINDOW_BOUNDS*) ((char*) (*(char (*)[1])((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)) +
@@ -404,7 +404,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
 	elem = d2_ShowTxt(0, 3, txt_TextTable.txt_TextEntries[0x4010], d2_CurrentWindowId);
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[elem].value_06c)) = 1;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[elem].centered)) = 1;
 #if defined(REBREW_GOLD)
 	((D2_CONTROL_TL*) d2_GuiElementTable)[elem].width =
 		*(short*) (d2_CurrentWindowId * 0x3c4 + (int) ((int*) ((char*) d2_FramePool.d2_Windows + 0xc)));

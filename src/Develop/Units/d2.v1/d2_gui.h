@@ -9,7 +9,7 @@
  *   alternate view of the same records, not another object.
  * - D2_TEXT_ENTRY remains local: w/f16/f1c/f1e/f20/f22/f24/f40/bild_offset correspond to
  *   width/height/mode/clip_left/clip_right/clip_top/clip_bottom/
- *   value_050/value_088. Preserve its typed parent and char *data casts when migrating; no typedef
+ *   owner_form/value_088. Preserve its typed parent and char *data casts when migrating; no typedef
  *   or pointer-type substitution is implied here.
  * - The payload byte/int overlap and low-byte flags views remain intact; no universal string
  *   capacity or cross-target pointer correspondence is claimed. Migrating any existing declaration
@@ -31,9 +31,9 @@ typedef GuiEnt D2_GUI_ITEM;
 #else
 /* SIZE 0x2f4 */
 typedef struct D2_CONTROL_TL {
-	int value_000;   /* 0x000, 4 byte(s): allocation/index field; address and whole-record views also occur */
-	int value_004;   /* 0x004, 4 byte(s): used state in some views */
-	int value_008;   /* 0x008, 4 byte(s): element id or value */
+	int id;          /* 0x000, 4 byte(s): allocation/index field; address and whole-record views also occur */
+	int used;        /* 0x004, 4 byte(s): used state in some views */
+	int resource_id; /* 0x008, 4 byte(s): element id or value */
 	void* data;      /* 0x00c, 4 byte(s): type-specific data pointer; some sources use an integer view */
 	int x;           /* 0x010, 4 byte(s): x coordinate */
 	int y;           /* 0x014, 4 byte(s): y coordinate */
@@ -45,27 +45,27 @@ typedef struct D2_CONTROL_TL {
 	int clip_right;  /* 0x02c, 4 byte(s): right clip bound */
 	int clip_top;    /* 0x030, 4 byte(s): top clip bound */
 	int clip_bottom; /* 0x034, 4 byte(s): bottom clip bound */
-	int value_038;   /* 0x038, 4 byte(s): selection or text value */
-	int value_03c;   /* 0x03c, 4 byte(s): selection state */
+	int focused;     /* 0x038, 4 byte(s): selection or text value */
+	int highlighted; /* 0x03c, 4 byte(s): selection state */
 	void* parent;    /* 0x040, 4 byte(s): parent window view; some sources use integer */
 	unsigned char unk_044[0x4]; /* 0x044..0x047 */
-	int value_048;              /* 0x048, 4 byte(s): visibility or inherited value */
+	int invisible;              /* 0x048, 4 byte(s): visibility or inherited value */
 	int disabled;               /* 0x04c, 4 byte(s): disabled state in some users */
-	int value_050;              /* 0x050, 4 byte(s): window/context value; pointer view also used */
-	int value_054;              /* 0x054, 4 byte(s): display setting */
+	int owner_form;             /* 0x050, 4 byte(s): window/context value; pointer view also used */
+	int drop_shadow;            /* 0x054, 4 byte(s): display setting */
 	int value_058;              /* 0x058, 4 byte(s): display or dirty state */
 	int value_05c;              /* 0x05c, 4 byte(s): visibility or display flag */
-	int value_060;              /* 0x060, 4 byte(s): display state */
+	int dimmed;                 /* 0x060, 4 byte(s): display state */
 	int value_064;              /* 0x064, 4 byte(s): element state */
-	int value_068;              /* 0x068, 4 byte(s): element state */
-	int value_06c;              /* 0x06c, 4 byte(s): center/alignment flag */
-	int value_070;              /* 0x070, 4 byte(s): display state */
-	int value_074;              /* 0x074, 4 byte(s): dirty state */
-	int value_078;              /* 0x078, 4 byte(s): element flag */
+	int grayed;                 /* 0x068, 4 byte(s): element state */
+	int centered;               /* 0x06c, 4 byte(s): center/alignment flag */
+	int right_aligned;          /* 0x070, 4 byte(s): display state */
+	int show_value_label;       /* 0x074, 4 byte(s): dirty state */
+	int text_hidden;            /* 0x078, 4 byte(s): element flag */
 	unsigned char value_07c;    /* 0x07c, 1 byte(s): byte setting */
 	unsigned char value_07d;    /* 0x07d, 1 byte(s): byte setting */
 	unsigned char unk_07e[0x2]; /* 0x07e..0x07f */
-	int value_080;              /* 0x080, 4 byte(s): scale or integer field */
+	int scale;                  /* 0x080, 4 byte(s): scale or integer field */
 	int font;                   /* 0x084, 4 byte(s): font id or control setting */
 	int value_088;              /* 0x088, 4 byte(s): type-dependent value, including stored pointer views */
 	/* Provisional overlapping views; bytes[] does not establish a text bound.
@@ -96,8 +96,8 @@ typedef struct D2_CONTROL_TL {
 	int flags_1d0;                  /* 0x1d0, 4 byte(s): style flags; low-byte accesses also reported */
 	int value_1d4;                  /* 0x1d4, 4 byte(s): integer field */
 	int value_1d8;                  /* 0x1d8, 4 byte(s): integer field */
-	int value_1dc;                  /* 0x1dc, 4 byte(s): display parameter */
-	int value_1e0;                  /* 0x1e0, 4 byte(s): display parameter */
+	int label_offset_x;             /* 0x1dc, 4 byte(s): display parameter */
+	int label_offset_y;             /* 0x1e0, 4 byte(s): display parameter */
 	int overlay_sprite_resource_id; /* 0x1e4, 4 byte(s): image/resource or display value */
 	int overlay_sprite_offset_x;    /* 0x1e8, 4 byte(s): display parameter */
 	int overlay_sprite_offset_y;    /* 0x1ec, 4 byte(s): display parameter */
@@ -105,7 +105,7 @@ typedef struct D2_CONTROL_TL {
 	union {
 		float real;
 		int bits;
-	} value_1f4;                 /* 0x1f4, 4 byte(s): float progress or integer bit-pattern view */
+	} progress;                  /* 0x1f4, 4 byte(s): float progress or integer bit-pattern view */
 	unsigned char unk_1f8[0xf4]; /* 0x1f8..0x2eb */
 	unsigned char value_2ec;     /* 0x2ec, 1 byte(s): interaction byte */
 	unsigned char value_2ed;     /* 0x2ed, 1 byte(s): interaction byte */

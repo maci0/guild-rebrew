@@ -961,14 +961,14 @@ int d2_AddWindowChild(int id, int win)
 	}
 	d2_InsertControlAfterWindow(id, w);
 	(*(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].parent) = (int) w;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_050) =
-		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].value_050);
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].owner_form) =
+		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].owner_form);
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_top) = w->top;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_bottom) = w->height + w->top;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_left) = w->left;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_right) = w->width + w->left;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_048) =
-		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].value_048);
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].invisible) =
+		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].invisible);
 	bottom =
 		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].height) + (*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].y) - w->top;
 	if (bottom > (*(int*) &w->pad3c[0x218])) {
@@ -1750,7 +1750,7 @@ void d2_DrawField(int idx, int surf)
 		}
 		shp_SetClipping(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
 		((D2_CONTROL_TL*) (d2_GuiElementTable))[f->ent].width = f->w;
-		if (((D2_CONTROL_TL*) (d2_GuiElementTable))[f->ent].value_03c != 0 || d2_CurrentElementId == f->ent) {
+		if (((D2_CONTROL_TL*) (d2_GuiElementTable))[f->ent].highlighted != 0 || d2_CurrentElementId == f->ent) {
 			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 2);
 		}
 		else {
@@ -1833,26 +1833,26 @@ void d2_DrawField(int idx, int surf)
 			font = d2_GetResourceData(f->def);
 			((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].value_1d4 = *(unsigned short*) (font + 6);
 			((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].value_1d8 = *(unsigned short*) (font + 8);
-			if (((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].value_060 != 0 &&
-				((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].value_1f4.real == 0.0f) {
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].dimmed != 0 &&
+				((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].progress.real == 0.0f) {
 				d2_DrawDimmedSpriteFrame(f->x, f->y, surf, font, d2_ResourceOffset);
 			}
 			else {
 				d2_DrawSpriteFromSet(f->x, f->y, surf, font, d2_ResourceOffset);
 			}
-			if (((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].value_1f4.real != 0.0f) {
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].progress.real != 0.0f) {
 				e = (D2_GLYPH_ENT*) &((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent];
 				clip = d2_ClipBottom;
-				y = ((1.0 - ((D2_CONTROL_TL*) e)->value_1f4.real) * ((D2_CONTROL_TL*) e)->height + f->y);
+				y = ((1.0 - ((D2_CONTROL_TL*) e)->progress.real) * ((D2_CONTROL_TL*) e)->height + f->y);
 				y = (d2_ClipBottom < y) ? d2_ClipBottom : y;
 				shp_SetClipping(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
 				d2_DrawDimmedSpriteFrame(f->x, f->y, d2_ScreenSurface, font, d2_ResourceOffset);
 				shp_SetClipping(d2_ClipLeft, d2_ClipTop, d2_ClipRight, clip);
-				if (d2_CurrentElementId != ((D2_CONTROL_TL*) e)->value_000) {
+				if (d2_CurrentElementId != ((D2_CONTROL_TL*) e)->id) {
 					width =
-						(((((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].value_1f4.real > 1.0)
+						(((((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].progress.real > 1.0)
 							  ? 1.0
-							  : ((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].value_1f4.real) *
+							  : ((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].progress.real) *
 						 100.0);
 					sprintf(buf3, "%i%%", width);
 					d2_SelectFont(d2_DefaultFontId + 1);
@@ -1869,7 +1869,7 @@ void d2_DrawField(int idx, int surf)
 			}
 		}
 		if (f->def != -1 && !(f->flags & 0x100) && f->f12c != 0 && !(f->flags & 0x20)) {
-			if (((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].value_03c != 0) {
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[f->ent].highlighted != 0) {
 				d2_DrawDefaultFontText(f->x, f->y + *(short*) (d2_FileObjTable + f->def * 0x54 + 0x52), surf, buf, 2);
 			}
 			else {
@@ -2038,7 +2038,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].y) = f->y;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].width) = f->w;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].height) = f->h;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_008) = def;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].resource_id) = def;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_088) = i;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].mode) = 2;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_top) = 0;
@@ -2133,7 +2133,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 	id = d2_CreateField(w->left + x, w->top - (*(int*) &w->pad3c[0x21c]) + y, def, flags);
 	d2_InsertControlAfterWindow(id, w);
 	*(int*) (&((D2_CONTROL_TL*) d2_GuiElementTable)[id].parent) = (int) w;
-	((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_050 = ((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].value_050;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[id].owner_form = ((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].owner_form;
 	d2_FieldData.d2_UiFields[((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_088].font = (*(int*) &w->pad280[12]);
 	w->children[w->count] = id;
 	w->count++;
@@ -2448,14 +2448,14 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 		input_field->max = 0x20;
 	}
 	if (flags & 0x30) {
-		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].value_078) = 1;
+		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].text_hidden) = 1;
 	}
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].kind) = 0x41;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].x) = input_field->x;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].y) = input_field->y;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].width) = input_field->w;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].height) = input_field->h;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].value_008) = 0;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].resource_id) = 0;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].value_088) = input_field->idx;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].mode) = 2;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[control_id].clip_top) = input_field->y;
@@ -2554,7 +2554,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char fla
 	id = d2_OpenInputIcon(par->left + x, par->top - (*(int*) &par->pad3c[0x21c]) + y, width, height, flags);
 	d2_InsertControlAfterWindow(id, par);
 	*(int*) (&((D2_CONTROL_TL*) d2_GuiElementTable)[id].parent) = (int) par;
-	((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_050 = ((D2_CONTROL_TL*) d2_GuiElementTable)[par->slot].value_050;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[id].owner_form = ((D2_CONTROL_TL*) d2_GuiElementTable)[par->slot].owner_form;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_top = par->top;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_bottom = par->height + par->top;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_left = par->left;
@@ -2759,7 +2759,7 @@ int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int reso
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_05c)) = 1;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].x)) = x;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].y)) = y;
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_008)) = 0;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].resource_id)) = 0;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id] + 0x08c)) = value;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].payload.fields.value_094)) = maxValue;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].payload.fields.value_098)) = flags;
@@ -3620,8 +3620,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 
 		if (!(flags & 0x20)) {
 			/* 0x4681f0: end mark hit test */
-			if (d2_CurrentElementId == e->value_000 && !(flags & 0x40)) {
-				if (e->value_050 && (*(int*) ((char*) (e->value_050) + (0x198)))) {
+			if (d2_CurrentElementId == e->id && !(flags & 0x40)) {
+				if (e->owner_form && (*(int*) ((char*) (e->owner_form) + (0x198)))) {
 					mx = d2_CaptureOfs.d2_SliderCaptureX;
 				}
 				else {
@@ -3646,7 +3646,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 			*((char*) e + 0x2ec) = left;
 			*((char*) e + 0x2ed) = right;
-			if (e->value_060) {
+			if (e->dimmed) {
 				d2_DrawDimmedSpriteFrame(e->x, e->y + (knob->h - cap->h) / 2, surface, bank, 0);
 				if (!d2_DrawDimmedSpriteFrame(e->x + cap->w + page, e->y + (knob->h - cap->h) / 2, surface, bank, 5)) {
 					d2_DrawDimmedSpriteFrame(e->x + cap->w + page, e->y + (knob->h - cap->h) / 2, surface, bank, 0);
@@ -3742,7 +3742,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			else {
 				d2_SelectFont(d2_DefaultFontId + 1);
 			}
-			if (e->value_074) {
+			if (e->show_value_label) {
 				itoa(value, num, 10);
 				shp_SetClipping(
 					0,
@@ -3828,7 +3828,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		}
 	}
 
-	e->value_074 = 0;
+	e->show_value_label = 0;
 }
 
 /* --- d2_SetValueGaugeLabel.c --- */
@@ -4105,23 +4105,23 @@ void d2_UpdateButton(int slotIndex, int surface)
 	slot = &((D2_GUI_CONTROL*) d2_GuiElementTable)[slotIndex];
 	flags = slot->flags_1d0;
 	if ((flags & 2) && tp_d2_SelectedControl == 0) {
-		if (!((&((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId] != slot) && slot->value_038 == 0) &&
+		if (!((&((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId] != slot) && slot->focused == 0) &&
 			slot->disabled == 0) {
 			if (flags & 1) {
-				slot->value_03c = 1;
+				slot->highlighted = 1;
 			}
 		}
 		else if (flags & 1) {
-			slot->value_03c = 0;
+			slot->highlighted = 0;
 		}
 	}
 	if (!(flags & 2) && slot->value_058 != 0 && slot->disabled == 0) {
-		slot->value_03c = slot->value_038;
+		slot->highlighted = slot->focused;
 	}
-	if (slot->value_03c != 0) {
+	if (slot->highlighted != 0) {
 		textFlags |= 2;
 	}
-	else if (slot->value_060 != 0) {
+	else if (slot->dimmed != 0) {
 		textFlags |= 1;
 	}
 	d2_SelectFont(slot->font);
@@ -4130,7 +4130,7 @@ void d2_UpdateButton(int slotIndex, int surface)
 	rightGlyph = shp_GetShapePointer(font, 1);
 	middleGlyph = shp_GetShapePointer(font, 2);
 	innerWidth = (slot->width - rightGlyph->width) - leftGlyph->width;
-	if (slot->value_03c != 0) {
+	if (slot->highlighted != 0) {
 		glyphBase = 3;
 	}
 	((int (*)(int, int, int, void*, unsigned char))
@@ -4184,23 +4184,23 @@ void d2_UpdateButton(int slotIndex, int surface)
 	flags = *&slot->flags_1d0;
 	if ((flags & 2) && tp_d2_SelectedControl == 0) {
 		if (!(((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[d2_CurrentElementId] != ((char*) slot)) &&
-			  *&slot->value_038 == 0) &&
+			  *&slot->focused == 0) &&
 			*&slot->disabled == 0) {
 			if (flags & 1) {
-				*&slot->value_03c = 1;
+				*&slot->highlighted = 1;
 			}
 		}
 		else if (flags & 1) {
-			*&slot->value_03c = 0;
+			*&slot->highlighted = 0;
 		}
 	}
 	if (!(flags & 2) && *&slot->value_058 != 0 && *&slot->disabled == 0) {
-		*&slot->value_03c = *&slot->value_038;
+		*&slot->highlighted = *&slot->focused;
 	}
-	if (*&slot->value_03c != 0) {
+	if (*&slot->highlighted != 0) {
 		color = 10;
 	}
-	else if (*&slot->value_060 != 0) {
+	else if (*&slot->dimmed != 0) {
 		color = 9;
 	}
 	d2_SelectFont(*&slot->font);
@@ -4209,7 +4209,7 @@ void d2_UpdateButton(int slotIndex, int surface)
 	rightGlyph = d2_GetBankEntry(font, 1);
 	middleGlyph = d2_GetBankEntry(font, 2);
 	innerWidth = (*&slot->width - rightGlyph->width) - leftGlyph->width;
-	if (*&slot->value_03c != 0) {
+	if (*&slot->highlighted != 0) {
 		glyphBase = 3;
 	}
 	d2_DrawSpriteFromSet(*&slot->x, *&slot->y, surface, font, glyphBase);
@@ -4300,7 +4300,7 @@ void d2_CenterElement(int slot)
 	int y;
 
 	s = (D2_CENTER_ELEMENT_SLOT*) &((D2_CONTROL_TL*) d2_GuiElementTable)[slot];
-	if (((D2_CONTROL_TL*) s)->value_06c != 0) {
+	if (((D2_CONTROL_TL*) s)->centered != 0) {
 		r = ((D2_CONTROL_TL*) s)->parent;
 		if (r != 0) {
 			x = r->width / 2 - ((D2_CONTROL_TL*) s)->width / 2 + r->left;
@@ -4347,7 +4347,7 @@ int d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].y = y;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].height = h;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width = w;
-	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_008 = -1;
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].resource_id = -1;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].clip_top = 0;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].clip_bottom =
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
@@ -4477,7 +4477,7 @@ int d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].y = y;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].height = h;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width = w;
-	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_008 = -1;
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].resource_id = -1;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].clip_top = 0;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].clip_bottom =
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
@@ -4828,7 +4828,7 @@ int ctr_SetMouse(int, int);
 typedef struct RadioCtrlGold {
 	int id;
 	int pad04;
-	int value_008;
+	int resource_id;
 	void* data;
 	short x;
 	short y;
@@ -4952,7 +4952,7 @@ void d2_UpdateRadioGroup(int groupIndex)
 		}
 #endif
 		else {
-			d2_MouseInputTables.d2_DialogButtonAction = alt->value_008;
+			d2_MouseInputTables.d2_DialogButtonAction = alt->resource_id;
 		}
 		return;
 	}
@@ -5125,8 +5125,8 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	d2_ResolveResourceEntry(resourceId, (void**) &resolvedResourceData, &resourceKindIndex);
 	tp = (char*) resolvedResourceData;
 	slot->data = tp;
-	slot->value_008 = resourceKindIndex;
-	*&slot->kind = *(int*) (d2_FileObjTable + slot->value_008 * 0x54 + 0x3c);
+	slot->resource_id = resourceKindIndex;
+	*&slot->kind = *(int*) (d2_FileObjTable + slot->resource_id * 0x54 + 0x3c);
 	*&slot->x = x;
 	*&slot->y = y;
 	*&slot->clip_left = d2_ClipLeft;
@@ -5135,7 +5135,7 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	*&slot->clip_bottom = d2_ClipBottom;
 	*&slot->mode = 2;
 	*&slot->font = d2_DefaultFontId;
-	d2_AddRefcount(slot->value_008);
+	d2_AddRefcount(slot->resource_id);
 	kind = *&slot->kind;
 	if (kind == 8) {
 		*&slot->value_05c = 1;
@@ -5169,8 +5169,8 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 		r = d2_GetBankEntry((char*) tp, *&((D2_CONTROL_TL*) d2_GuiElementTable)[idx].value_088);
 		*&slot->width = r->width.u16;
 		*&slot->height = r->height.u16;
-		*&slot->value_1dc = -1;
-		*&slot->value_1e0 = -1;
+		*&slot->label_offset_x = -1;
+		*&slot->label_offset_y = -1;
 		*&slot->value_1d4 = *(unsigned short*) (tp + 6);
 		*&slot->value_1d8 = *(unsigned short*) (tp + 8);
 		*(char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[idx].value_07c = 8;
@@ -6276,15 +6276,15 @@ void d2_RenderAndPresentFrame(void)
 typedef D2_CONTROL_GOLD HitObj;
 typedef short HIT_ARG_T;
 #define HIT_CAPACITY 0x300
-#define HIT_OWNER(o) ((char*) (o)->value_040)
+#define HIT_OWNER(o) ((char*) (o)->owner_form)
 #define HIT_X(o) ((o)->x)
 #define HIT_Y(o) ((o)->y)
 #define HIT_WIDTH(o) ((o)->width)
 #define HIT_HEIGHT(o) ((o)->height)
 #define HIT_TOP(o) ((o)->clip_top)
 #define HIT_BOTTOM(o) ((o)->clip_bottom)
-#define HIT_HIDDEN(o) ((o)->hidden || (o)->value_038)
-#define HIT_KIND(o) (((HitObj*) d2_GuiElementTable)[(o)->value_000].kind)
+#define HIT_HIDDEN(o) ((o)->hidden || (o)->invisible)
+#define HIT_KIND(o) (((HitObj*) d2_GuiElementTable)[(o)->id].kind)
 #define HIT_VALUE(o) ((o)->value_078)
 #else
 /* ADDRESS: GOLDTL 0x0046a110 */
@@ -6377,7 +6377,7 @@ void d2_RenderAllElements(int clearAll)
 		e = ((D2_CONTROL_TL**) d2_ZOrderStack)[i];
 		x = e->x;
 		y = e->y;
-		if ((!e->value_050 || !*(int*) (e->value_050 + 0x198)) && e->value_004 && !e->value_048) {
+		if ((!e->owner_form || !*(int*) (e->owner_form + 0x198)) && e->used && !e->invisible) {
 			left = e->clip_left;
 			right = e->clip_right;
 			top = e->clip_top;
@@ -6419,20 +6419,20 @@ void d2_RenderAllElements(int clearAll)
 					);
 				}
 				if (e->flags_1d0 & 2) {
-					if ((&((D2_CONTROL_TL*) d2_GuiElementTable)[d2_CurrentElementId] == e || e->value_038) &&
+					if ((&((D2_CONTROL_TL*) d2_GuiElementTable)[d2_CurrentElementId] == e || e->focused) &&
 						!e->disabled) {
 						if (e->flags_1d0 & 1) {
-							e->value_03c = 1;
+							e->highlighted = 1;
 						}
 					}
 					else if (e->flags_1d0 & 1) {
-						e->value_03c = 0;
+						e->highlighted = 0;
 					}
 				}
-				if (e->value_080 != 0 && e->value_080 != 1 && e->value_080 != -1) {
-					float scale = d2_SpriteQuadScaleTable[e->value_080];
+				if (e->scale != 0 && e->scale != 1 && e->scale != -1) {
+					float scale = d2_SpriteQuadScaleTable[e->scale];
 
-					if (e->value_03c) {
+					if (e->highlighted) {
 						d2_DrawScaledSpriteQuad(x, y, d2_ScreenSurface, e->data, 0, scale, 1);
 					}
 					else {
@@ -6440,16 +6440,16 @@ void d2_RenderAllElements(int clearAll)
 					}
 				}
 				else {
-					if (!e->value_068) {
+					if (!e->grayed) {
 						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data, 0);
 					}
-					if (e->value_03c) {
+					if (e->highlighted) {
 						d2_DrawHighlightSprite(x, y, d2_ScreenSurface, e->data, 0);
 					}
-					else if (e->value_068) {
+					else if (e->grayed) {
 						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data, 0);
 					}
-					else if (e->value_060) {
+					else if (e->dimmed) {
 						d2_DrawDimmedSpriteFrame(x, y, d2_ScreenSurface, e->data, 0);
 					}
 				}
@@ -6469,18 +6469,18 @@ void d2_RenderAllElements(int clearAll)
 						d2_ResourceOffset
 					);
 				}
-				if (&((D2_CONTROL_TL*) d2_GuiElementTable)[d2_CurrentElementId] != e && !e->value_038) {
+				if (&((D2_CONTROL_TL*) d2_GuiElementTable)[d2_CurrentElementId] != e && !e->focused) {
 					if (e->flags_1d0 & 1) {
-						e->value_03c = 0;
+						e->highlighted = 0;
 					}
 				}
 				else if (e->flags_1d0 & 1) {
-					e->value_03c = 1;
+					e->highlighted = 1;
 				}
-				if (e->value_080 != 0 && e->value_080 != 1 && e->value_080 != -1) {
-					float scale = d2_SpriteQuadScaleTable[e->value_080];
+				if (e->scale != 0 && e->scale != 1 && e->scale != -1) {
+					float scale = d2_SpriteQuadScaleTable[e->scale];
 
-					if (e->value_03c) {
+					if (e->highlighted) {
 						d2_DrawScaledSpriteQuad(x, y, d2_ScreenSurface, e->data, e->value_088, scale, 1);
 					}
 					else {
@@ -6488,28 +6488,28 @@ void d2_RenderAllElements(int clearAll)
 					}
 				}
 				else {
-					if (e->value_03c) {
+					if (e->highlighted) {
 						d2_DrawHighlightSprite(x, y, d2_ScreenSurface, e->data, e->value_088);
 					}
-					else if (e->value_060 && e->value_1f4.real == 0.0f) {
+					else if (e->dimmed && e->progress.real == 0.0f) {
 						d2_DrawDimmedSpriteFrame(x, y, d2_ScreenSurface, e->data, e->value_088);
 					}
 					else {
 						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data, e->value_088);
 					}
-					if (e->value_1f4.real != 0.0f) {
+					if (e->progress.real != 0.0f) {
 						data = e->data;
-						split = (int) ((1.0f - e->value_1f4.real) * e->height) + y;
+						split = (int) ((1.0f - e->progress.real) * e->height) + y;
 						if (bottom < split) {
 							split = bottom;
 						}
 						shp_SetClipping(left, top, right, split);
 						d2_DrawDimmedSpriteFrame(x, y, d2_ScreenSurface, data, e->value_088);
 						shp_SetClipping(left, top, right, bottom);
-						if (d2_CurrentElementId != e->value_000) {
+						if (d2_CurrentElementId != e->id) {
 							char buf[64];
 
-							sprintf(buf, "%i%%", (int) ((e->value_1f4.real > 1.0 ? 1.0 : e->value_1f4.real) * 100.0));
+							sprintf(buf, "%i%%", (int) ((e->progress.real > 1.0 ? 1.0 : e->progress.real) * 100.0));
 							d2_SelectFont(d2_DefaultFontId + 1);
 							d2_DrawWordWrappedText(
 								e->x,
@@ -6534,29 +6534,29 @@ void d2_RenderAllElements(int clearAll)
 						shp_SetClipping(0, 0, 800, 600);
 					}
 					flags = 0;
-					if (e->value_03c) {
+					if (e->highlighted) {
 						flags = 2;
 					}
-					else if (e->value_060) {
+					else if (e->dimmed) {
 						flags = 1;
 					}
-					if (e->value_06c) {
+					if (e->centered) {
 						flags |= 8;
 					}
-					if (e->value_070) {
+					if (e->right_aligned) {
 						flags |= 0x10;
 					}
-					d2_GetElementResourceSize(e->value_000, &w2, &h2);
-					if (e->value_1dc != -1) {
-						tx = e->x + e->value_1dc;
+					d2_GetElementResourceSize(e->id, &w2, &h2);
+					if (e->label_offset_x != -1) {
+						tx = e->x + e->label_offset_x;
 						width = e->width;
 					}
 					else {
 						tx = e->x + w2 + 6;
 						width = e->width;
 					}
-					if (e->value_1e0 != -1) {
-						ty = e->y + e->value_1e0;
+					if (e->label_offset_y != -1) {
+						ty = e->y + e->label_offset_y;
 					}
 					else {
 						ty = e->y - 1;
@@ -6580,15 +6580,15 @@ void d2_RenderAllElements(int clearAll)
 				d2_DrawField(e->value_088, d2_ScreenSurface);
 				break;
 			case 0x43:
-				if (e->mode > 0 && !e->value_078) {
+				if (e->mode > 0 && !e->text_hidden) {
 					if (e->flags_1d0 & 2) {
-						if (&((D2_CONTROL_TL*) d2_GuiElementTable)[d2_CurrentElementId] != e && !e->value_038) {
+						if (&((D2_CONTROL_TL*) d2_GuiElementTable)[d2_CurrentElementId] != e && !e->focused) {
 							if (e->flags_1d0 & 1) {
-								e->value_03c = 0;
+								e->highlighted = 0;
 							}
 						}
 						else if (e->flags_1d0 & 1) {
-							e->value_03c = 1;
+							e->highlighted = 1;
 						}
 					}
 					if (e->mode == 2) {
@@ -6597,19 +6597,19 @@ void d2_RenderAllElements(int clearAll)
 					font = d2_CurrentFont;
 					d2_SelectFont(e->font);
 					flags = 0;
-					if (e->value_03c) {
+					if (e->highlighted) {
 						flags = 2;
 					}
-					else if (e->value_060) {
+					else if (e->dimmed) {
 						flags = 1;
 					}
-					if (e->value_06c) {
+					if (e->centered) {
 						flags |= 8;
 					}
-					if (e->value_070) {
+					if (e->right_aligned) {
 						flags |= 0x10;
 					}
-					if (e->value_054) {
+					if (e->drop_shadow) {
 						flags |= 4;
 					}
 					d2_DrawWordWrappedText(
@@ -6635,7 +6635,7 @@ void d2_RenderAllElements(int clearAll)
 						(char*) d2_ScreenSurface
 					);
 				}
-				d2_DrawValueGauge(e->value_000, d2_ScreenSurface);
+				d2_DrawValueGauge(e->id, d2_ScreenSurface);
 				gfx_SetClipping(
 					0,
 					0,
@@ -6645,12 +6645,12 @@ void d2_RenderAllElements(int clearAll)
 				);
 				break;
 			case 9:
-				d2_UpdateButton(e->value_000, d2_ScreenSurface);
+				d2_UpdateButton(e->id, d2_ScreenSurface);
 				break;
 			case 0x47:
 				e->clip_top = top;
 				e->clip_bottom = bottom;
-				d2_DrawBitmapElement(e->value_000, d2_ScreenSurface);
+				d2_DrawBitmapElement(e->id, d2_ScreenSurface);
 				break;
 			}
 		}
@@ -7487,7 +7487,7 @@ void d2_DestroyElement(int id)
 	int state;
 
 	e = (char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id];
-	if ((*(D2_CONTROL_TL*) e).value_004 == 0) {
+	if ((*(D2_CONTROL_TL*) e).used == 0) {
 		return;
 	}
 	state = (*(D2_CONTROL_TL*) e).kind;
@@ -7529,7 +7529,7 @@ void d2_DestroyElement(int id)
 		break;
 	}
 	if ((*(D2_CONTROL_TL*) e).kind < d2_CONTROL_WINDOW) {
-		d2_SubRefcount((*(D2_CONTROL_TL*) e).value_008);
+		d2_SubRefcount((*(D2_CONTROL_TL*) e).resource_id);
 	}
 	list = *(char**) (&(*(D2_CONTROL_TL*) e).parent);
 	if (list != 0) {
@@ -7543,7 +7543,7 @@ void d2_DestroyElement(int id)
 		}
 		(*(int*) (list + 0x2c))--;
 	}
-	list = *(char**) (&(*(D2_CONTROL_TL*) e).value_050);
+	list = *(char**) (&(*(D2_CONTROL_TL*) e).owner_form);
 	if (list != 0 && *(int*) (list + 0x198) != 0) {
 		d2_AddDirtyRect(
 			(*(D2_CONTROL_TL*) e).x,
@@ -8495,7 +8495,7 @@ y_axis:
 		if (w->limit < w->height) {
 			d2_SetSlotVisibility(slot, 0);
 		}
-		else if (ctl[w->id].value_038 == 0) {
+		else if (ctl[w->id].invisible == 0) {
 			d2_SetSlotVisibility(slot, 1);
 		}
 		SCROLL_X(w) = SCROLL_X(w) < 0 ? 0 : SCROLL_X(w);
@@ -8605,7 +8605,7 @@ void d2_NormalizeWindowButtonWidths(int win)
 	}
 	for (i = 0; i < w->count; i++) {
 		if (((D2_CONTROL_TL*) d2_GuiElementTable)[w->children[i]].kind == d2_CONTROL_TEXT_BUTTON) {
-			((D2_CONTROL_TL*) d2_GuiElementTable)[w->children[i]].value_06c = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[w->children[i]].centered = 1;
 			d2_SetElementWidth(w->children[i], maxw);
 		}
 	}
@@ -9011,7 +9011,7 @@ void d2_TextOut(int surface, int window)
 							0x10,
 							window
 						);
-						((D2_GUI_CONTROL*) d2_GuiElementTable)[slot].value_078 = 1;
+						((D2_GUI_CONTROL*) d2_GuiElementTable)[slot].text_hidden = 1;
 						field = ((D2_GUI_CONTROL*) d2_GuiElementTable)[slot].value_088;
 						((D2_MARKUP_FIELD*) ((char*) d2_FieldData.d2_UiFields))[field].id = win->images[image];
 						((D2_MARKUP_FIELD*) ((char*) d2_FieldData.d2_UiFields))[field].label = win->images[image + 1];
@@ -9041,7 +9041,7 @@ void d2_TextOut(int surface, int window)
 						(char*) win->images[image],
 						window
 					);
-					((D2_GUI_CONTROL*) d2_GuiElementTable)[slot].value_078 = 1;
+					((D2_GUI_CONTROL*) d2_GuiElementTable)[slot].text_hidden = 1;
 					((D2_GUI_CONTROL*) d2_GuiElementTable)[slot].payload.fields.value_08c = (int) &win->text[pos];
 					d2_SetEditControlText(slot, (char*) win->images[image]);
 					win->images[image] = -1;
@@ -9379,7 +9379,7 @@ void d2_TextOut(int surface, int window)
 					D2_GUI_CONTROL* control;
 
 					control = &((D2_GUI_CONTROL*) d2_GuiElementTable)[win->children[child]];
-					while (!control->value_078 && width + d2_CursorLayoutHoriz > control->x &&
+					while (!control->text_hidden && width + d2_CursorLayoutHoriz > control->x &&
 						   d2_CursorLayoutHoriz < control->x + control->width &&
 						   d2_CursorPtTop + d2_LineMetricSpan > control->y &&
 						   d2_CursorPtTop < control->y + control->height) {
@@ -10983,7 +10983,7 @@ found:
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].y = rec->top;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].width = rec->width;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].height = rec->height;
-	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].value_008 = desc_buf[0] + 0x400;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].resource_id = desc_buf[0] + 0x400;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].value_088 = desc_buf[0];
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].clip_top = rec->top;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[ei].clip_right = rec->width + rec->left;
@@ -11479,7 +11479,7 @@ int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win)
 	(*&(
 		   (D2_CONTROL_TL*) d2_GuiElementTable
 	)[((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x27c / 4]]
-		   .value_050) = (*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->i[0x27c / 4]].value_050);
+		   .owner_form) = (*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->i[0x27c / 4]].owner_form);
 	w->i[0x2c / 4]++;
 	if (y + ((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x10 / 4] > w->i[0x254 / 4]) {
 		w->i[0x254 / 4] = y + ((D2_CHILD_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[id].i[0x10 / 4];
@@ -12196,10 +12196,10 @@ int d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleType)
 			(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_left) = 0;
 		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_right) = d2_ViewportWidth;
-		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_050) =
-			(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].value_050);
-		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_048) =
-			(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].value_048);
+		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].owner_form) =
+			(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].owner_form);
+		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].invisible) =
+			(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].invisible);
 		d2_SetElementScale(id, scaleType);
 		w->count++;
 		if ((*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].height) + y > (*(int*) &w->pad3c[0x218])) {
@@ -12228,8 +12228,8 @@ void d2_SetLabelText(int index, char* text)
 		c = *source++;
 		*destination++ = c;
 	} while (c != 0);
-	if (((D2_GUI_CONTROL*) d2_GuiElementTable)[index].value_06c == 0 &&
-		((D2_GUI_CONTROL*) d2_GuiElementTable)[index].value_070 == 0) {
+	if (((D2_GUI_CONTROL*) d2_GuiElementTable)[index].centered == 0 &&
+		((D2_GUI_CONTROL*) d2_GuiElementTable)[index].right_aligned == 0) {
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[index].width =
 			d2_MeasureTextWidth(text, ((D2_GUI_CONTROL*) d2_GuiElementTable)[index].font);
 	}
@@ -12332,7 +12332,7 @@ void d2_SetControlText(int idx, char* text)
 		w = 0x18;
 	}
 	strncpy((char*) (D2_CTRL_TEXT_ENT*) &((D2_CONTROL_TL*) d2_GuiElementTable)[idx] + 0x8c, text, 0x3f);
-	if (((D2_CONTROL_TL*) d2_GuiElementTable)[idx].value_06c == 0) {
+	if (((D2_CONTROL_TL*) d2_GuiElementTable)[idx].centered == 0) {
 		((D2_CONTROL_TL*) d2_GuiElementTable)[idx].width =
 			d2_MeasureTextWidth(text, ((D2_CONTROL_TL*) d2_GuiElementTable)[idx].font) + w + 6;
 	}
@@ -12372,7 +12372,7 @@ typedef D2_CONTROL_TL D2_TEXT_ENTRY;
 #define D2E_f20 clip_right
 #define D2E_f22 clip_top
 #define D2E_f24 clip_bottom
-#define D2E_f40 value_050
+#define D2E_f40 owner_form
 #define D2E_bild_offset value_088
 
 typedef int D2_TEXT_COORD;
@@ -12556,8 +12556,8 @@ int d2_AddWindowText(int x, int y, char* text, int win)
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_left) = 0;
 	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].clip_right) = d2_ViewportWidth;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_050) =
-		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].value_050);
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].owner_form) =
+		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->slot].owner_form);
 	d2_InsertControlAfterWindow(id, w);
 	w->children[w->count] = id;
 	w->count++;
@@ -12765,7 +12765,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		*(int*) &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[i] = i;
 	}
 	for (i = 0; i < 0x300; i++) {
-		((D2_CONTROL_GOLD*) d2_GuiElementTable)[i].value_000 = i;
+		((D2_CONTROL_GOLD*) d2_GuiElementTable)[i].id = i;
 	}
 	d2_PixelFormatCode = dd_PixelFormatCode;
 	if (d2_ResourceFile) {
@@ -13238,9 +13238,9 @@ typedef struct D2_102_FORM_WINDOW {
 /* Gold view of a control record; the member names follow the T&L record. */
 typedef struct D2_LOADFORM_CONTROL_GOLD {
 	char unk_000[8];
-	int value_008;
+	int resource_id;
 	char unk_00c[0x34];
-	int value_050; /* 0x040 */
+	int owner_form; /* 0x040 */
 	char unk_044[4];
 	int value_058; /* 0x048 */
 	int value_05c; /* 0x04c */
@@ -13463,7 +13463,7 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 		CONTROLS[((D2_102_FORM_WINDOW*)
 					  d2_FramePool.d2_Windows)[((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot].windows[i]]
 					 .frame]
-			.value_050 = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
+			.owner_form = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
 		window_id = ((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot].windows[i];
 		((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot].window_count++;
 		for (j = 0; j < current->control_count; j++) {
@@ -13480,7 +13480,7 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 						CONTROLS[control].value_058 = 0;
 						CONTROLS[control].value_05c = 1;
 					}
-					CONTROLS[control].value_050 =
+					CONTROLS[control].owner_form =
 						(int) &((D2_102_FORM_SLOT*) ((GuiObj*) d2_TemplatePool.d2_Forms))[slot];
 				}
 #else
@@ -13502,7 +13502,7 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 					*(int*) (d2_GuiElementTable + off + 0x58) = 0;
 					*(int*) (d2_GuiElementTable + off + 0x5c) = 1;
 				}
-				CONTROLS[control].value_050 = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
+				CONTROLS[control].owner_form = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
 #endif
 			}
 			if (current->control_kind[j] == 'C' && strcmp(current->control_name[j], "") != 0) {
@@ -13514,8 +13514,8 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 						txt_TextTable.txt_TextEntries[text],
 						window_id
 					);
-					CONTROLS[text_control].value_008 = txt_FindEntryIndex(current->control_name[j]);
-					CONTROLS[text_control].value_050 = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
+					CONTROLS[text_control].resource_id = txt_FindEntryIndex(current->control_name[j]);
+					CONTROLS[text_control].owner_form = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
 				}
 			}
 			else if (current->control_kind[j] == 'A') {
@@ -13524,7 +13524,7 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 				high = (current->control_param[j] >> 16) & 0xff;
 				control =
 					d2_AddWindowInputIcon(current->control_x[j], current->control_y[j], wide, high, param, window_id);
-				CONTROLS[control].value_050 = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
+				CONTROLS[control].owner_form = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
 			}
 			else if (current->control_kind[j] == 'E') {
 				param = (unsigned char) current->control_param[j];
@@ -13538,7 +13538,7 @@ int d2_LoadForm(D2_COORD x, D2_COORD y, char* name)
 					param,
 					window_id
 				);
-				CONTROLS[control].value_050 = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
+				CONTROLS[control].owner_form = (int) &((D2_102_FORM_SLOT*) d2_TemplatePool.d2_Forms)[slot];
 			}
 		}
 		if (current->caption[0]) {
@@ -13718,9 +13718,9 @@ int d2_CreateRenderableForm(int x, int y, char* formName)
 		p = &((D2_FORM_PAGE*) d2_TemplatePool.d2_Forms)[id];
 		for (i = 0; i < p->count; i++) {
 			w = &((D2_FORM_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[p->wins[i]];
-			(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->i[0x27c / 4]].value_048) = 1;
+			(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->i[0x27c / 4]].invisible) = 1;
 			for (j = 0; j < w->i[0x2c / 4]; j++) {
-				(*&((D2_CONTROL_TL*) d2_GuiElementTable)[((int*) w->i[0x28 / 4])[j]].value_048) = 1;
+				(*&((D2_CONTROL_TL*) d2_GuiElementTable)[((int*) w->i[0x28 / 4])[j]].invisible) = 1;
 			}
 		}
 		p->ready = 1;
@@ -14066,7 +14066,7 @@ void d2_RenderFormToTextures(int slot)
 				switch (obj->kind) {
 				case 1:
 					d2_DrawSpriteFromSet(x, y, surf, (char*) obj->data, 0);
-					if (obj->value_02c != 0) {
+					if (obj->highlighted != 0) {
 						d2_DrawShapeFrameHighlighted(x, y, surf, (char*) obj->data, 0);
 					}
 					if (obj->parent == 0) {
@@ -14087,14 +14087,13 @@ void d2_RenderFormToTextures(int slot)
 				case 5:
 				case 8:
 					if (obj->flags_1c0 & 2) {
-						if (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] == obj ||
-							obj->value_028 != 0) {
+						if (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] == obj || obj->focused != 0) {
 							if (obj->flags_1c0 & 1) {
-								obj->value_02c = 1;
+								obj->highlighted = 1;
 							}
 						}
 						else if (obj->flags_1c0 & 1) {
-							obj->value_02c = 0;
+							obj->highlighted = 0;
 						}
 					}
 					if (obj->drop_shadow != 0) {
@@ -14102,7 +14101,7 @@ void d2_RenderFormToTextures(int slot)
 					}
 					((void (*)(int, int, int, char*, unsigned char))
 						 d2_DrawSpriteFromSet)(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);
-					if (obj->value_02c != 0) {
+					if (obj->highlighted != 0) {
 						d2_DrawShapeFrameHighlighted(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);
 					}
 					if (obj->parent == 0) {
@@ -14127,32 +14126,32 @@ void d2_RenderFormToTextures(int slot)
 						d2_SelectFont(obj->font);
 					}
 					flags = 0;
-					if (obj->value_02c != 0) {
+					if (obj->highlighted != 0) {
 						flags = 2;
 					}
 					else if (obj->dimmed != 0) {
 						flags = 1;
 					}
-					if (obj->value_05c != 0) {
+					if (obj->centered != 0) {
 						flags |= 8;
 					}
 					if (obj->right_aligned != 0) {
 						flags |= 0x10;
 					}
-					d2_QueryElementResourceSize(obj->value_000, &w, &h);
-					if (obj->value_1cc == -1) {
+					d2_QueryElementResourceSize(obj->id, &w, &h);
+					if (obj->label_offset_x == -1) {
 						x = obj->x + w + 6;
 						width = obj->width + w * 3;
 					}
 					else {
-						x = obj->value_1cc;
+						x = obj->label_offset_x;
 						width = obj->width;
 					}
-					if (obj->value_1d0 == -1) {
+					if (obj->label_offset_y == -1) {
 						y = obj->y - 1;
 					}
 					else {
-						y = obj->value_1d0;
+						y = obj->label_offset_y;
 					}
 					d2_DrawWordWrappedText(x, y, width, obj->height, surf, text, flags);
 					break;
@@ -14170,13 +14169,13 @@ void d2_RenderFormToTextures(int slot)
 						font = d2_CurrentFont;
 						d2_SelectFont(obj->font);
 						flags = 0;
-						if (obj->value_02c != 0) {
+						if (obj->highlighted != 0) {
 							flags = 2;
 						}
 						else if (obj->dimmed != 0) {
 							flags = 1;
 						}
-						if (obj->value_05c != 0) {
+						if (obj->centered != 0) {
 							flags |= 8;
 						}
 						d2_DrawWordWrappedText(
@@ -14202,7 +14201,7 @@ void d2_RenderFormToTextures(int slot)
 							(char*) surf
 						);
 					}
-					d2_DrawValueGauge(obj->value_000, surf);
+					d2_DrawValueGauge(obj->id, surf);
 					if (obj->parent == 0) {
 						d2_QueueDirtyRect(obj->x, obj->y - 4, obj->width, obj->height + 8, (Window*) form);
 					}
@@ -14320,7 +14319,7 @@ void d2_RenderFormToTextures(int k)
 				obj = &((D2_CONTROL_TL*) d2_GuiElementTable)[win->children[col]];
 				sx = ((D2_CONTROL_TL*) d2_GuiElementTable)[win->children[col]].x - *(int*) (base + 0x188);
 				sy = ybase - *(int*) (base + 0x18c) + (*obj).y;
-				if ((*obj).value_004 != 0) {
+				if ((*obj).used != 0) {
 					ctop = (*obj).clip_bottom + ybase < 0x100 ? (*obj).clip_bottom + ybase : 0x100;
 					cright = (*obj).clip_right < 0x100 ? (*obj).clip_right : 0x100;
 					cleft = (*obj).clip_top + ybase;
@@ -14329,7 +14328,7 @@ void d2_RenderFormToTextures(int k)
 					shp_SetClipping(cw, cleft, cright, ctop);
 					switch ((*obj).kind) {
 					case 1:
-						if ((*obj).value_03c) {
+						if ((*obj).highlighted) {
 							d2_DrawHighlightSprite(sx, sy, (int) surf, *(char**) (&(*obj).data), 0);
 						}
 						else {
@@ -14343,18 +14342,18 @@ void d2_RenderFormToTextures(int k)
 					case 8:
 						if ((*obj).flags_1d0 & 2) {
 							if ((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[d2_CurrentElementId] == ((char*) obj) ||
-								(*obj).value_038 != 0) {
+								(*obj).focused != 0) {
 								if ((*obj).flags_1d0 & 1) {
-									(*obj).value_03c = 1;
+									(*obj).highlighted = 1;
 								}
 							}
 							else {
 								if ((*obj).flags_1d0 & 1) {
-									(*obj).value_03c = 0;
+									(*obj).highlighted = 0;
 								}
 							}
 						}
-						if ((*obj).value_03c) {
+						if ((*obj).highlighted) {
 							d2_DrawHighlightSprite(sx, sy, (int) surf, *(char**) (&(*obj).data), (*obj).value_088);
 						}
 						else {
@@ -14367,21 +14366,21 @@ void d2_RenderFormToTextures(int k)
 							d2_SelectFont((*obj).font);
 						}
 						tflags = 0;
-						if ((*obj).value_03c) {
+						if ((*obj).highlighted) {
 							tflags = 2;
 						}
-						else if ((*obj).value_060) {
+						else if ((*obj).dimmed) {
 							tflags = 1;
 						}
-						if ((*obj).value_06c) {
+						if ((*obj).centered) {
 							tflags |= 8;
 						}
-						if ((*obj).value_070) {
+						if ((*obj).right_aligned) {
 							tflags |= 0x10;
 						}
-						d2_GetElementResourceSize(obj->value_000, &w, &h);
-						if ((*obj).value_1dc != -1) {
-							sx = (*obj).value_1dc - *(int*) (base + 0x188);
+						d2_GetElementResourceSize(obj->id, &w, &h);
+						if ((*obj).label_offset_x != -1) {
+							sx = (*obj).label_offset_x - *(int*) (base + 0x188);
 							top = (*obj).width;
 						}
 						else {
@@ -14389,9 +14388,9 @@ void d2_RenderFormToTextures(int k)
 							sx = sx + (*obj).x + 6;
 							top = w + w * 2 + (*obj).width;
 						}
-						if ((*obj).value_1e0 != -1) {
+						if ((*obj).label_offset_y != -1) {
 							sy = ybase - *(int*) (base + 0x18c);
-							sy = sy + (*obj).value_1e0;
+							sy = sy + (*obj).label_offset_y;
 						}
 						else {
 							sy = ybase - *(int*) (base + 0x18c);
@@ -14414,13 +14413,13 @@ void d2_RenderFormToTextures(int k)
 							surfInt = d2_CurrentFont;
 							d2_SelectFont((*obj).font);
 							flags = 0;
-							if ((*obj).value_03c) {
+							if ((*obj).highlighted) {
 								flags = 2;
 							}
-							else if ((*obj).value_060) {
+							else if ((*obj).dimmed) {
 								flags = 1;
 							}
-							if ((*obj).value_06c) {
+							if ((*obj).centered) {
 								flags |= 8;
 							}
 							d2_DrawWordWrappedText(
@@ -14442,7 +14441,7 @@ void d2_RenderFormToTextures(int k)
 						v = ybase - *(int*) (base + 0x18c);
 						v = v + oh2;
 						(*obj).y = v;
-						d2_DrawValueGauge(obj->value_000, (int) surf);
+						d2_DrawValueGauge(obj->id, (int) surf);
 						(*obj).x = oh1;
 						(*obj).y = oh2;
 						break;
@@ -14554,8 +14553,8 @@ void d2_SetFormVisibility(int formId, int visible)
 	if (form->used) {
 		for (i = 0; i < d2_ELEMENT_CAPACITY; i++) {
 			if (((D2_CONTROL_TL*) d2_GuiElementTable)[i].kind &&
-				*(D2_111_Obj**) &((D2_CONTROL_TL*) d2_GuiElementTable)[i].value_050 == form) {
-				((D2_CONTROL_TL*) d2_GuiElementTable)[i].value_048 = (visible == 0);
+				*(D2_111_Obj**) &((D2_CONTROL_TL*) d2_GuiElementTable)[i].owner_form == form) {
+				((D2_CONTROL_TL*) d2_GuiElementTable)[i].invisible = (visible == 0);
 			}
 		}
 		form->active = visible;
@@ -14874,7 +14873,7 @@ void d2_SetControlValue(int i, int v)
 	*(&(
 		   (D2_GUI_CONTROL*) d2_GuiElementTable
 	)[(*(int*) (((char*) d2_TemplatePool.d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 0x194) + i)]
-		   .value_038) = v;
+		   .focused) = v;
 }
 
 /* ADDRESS: GOLDTL 0x00471f20 */
@@ -14968,7 +14967,7 @@ int d2_GetControlValue(int slot)
 		}
 	}
 	if ((*&((D2_CONTROL_TL*) s)->value_058)) {
-		return (*&((D2_CONTROL_TL*) s)->value_038);
+		return (*&((D2_CONTROL_TL*) s)->focused);
 	}
 	if ((*&((D2_CONTROL_TL*) s)->kind) == 0x45) {
 		return (int) (*(char**) &((D2_CONTROL_TL*) s)->payload.fields.value_08c);
@@ -15005,7 +15004,7 @@ int d2_GetElementResourceSize(int slot, int* w, int* h)
 	if (slot != -1) {
 		s = &((D2_CONTROL_TL*) d2_GuiElementTable)[slot];
 		if (s->kind == 1 || s->kind == 8 || s->kind == 5) {
-			f = d2_GetResourceData(s->value_008);
+			f = d2_GetResourceData(s->resource_id);
 			if (f) {
 				if (s->kind != 8 && s->kind != 5) {
 					*w = *(unsigned short*) (f + 6);
@@ -15125,7 +15124,7 @@ void d2_SetSlotVisibility(int id, int visible)
 	int i;
 
 	control = &((D2_GUI_CONTROL*) d2_GuiElementTable)[id];
-	control->value_048 = (visible == 0);
+	control->invisible = (visible == 0);
 	if (control->kind == d2_CONTROL_WINDOW) {
 		window = (D2_GUI_WINDOW*) &((D2_WINDOW_RECORD*) d2_FramePool.d2_Windows)[control->value_088];
 		for (i = 0; i < window->control_count; i++) {
@@ -15169,7 +15168,7 @@ int* d2_SetChildControlHidden(int a, int b, int c)
 	arr = win->children;
 	idx = arr[a];
 	flag = (c == 0);
-	((D2_CONTROL_TL*) d2_GuiElementTable)[idx].value_048 =
+	((D2_CONTROL_TL*) d2_GuiElementTable)[idx].invisible =
 		flag; /* no return: native leaves the base in eax, no callers */
 }
 
@@ -15421,7 +15420,7 @@ void d2_SetFormElementValue(int idx, int slot, int value1, int value2, int value
 		}
 	}
 	else if ((*&e->value_058) != 0 || (*&e->value_05c) != 0) {
-		(*&e->value_03c) = (*&e->value_038) = (unsigned char) value1;
+		(*&e->highlighted) = (*&e->focused) = (unsigned char) value1;
 	}
 }
 #endif
@@ -15439,7 +15438,7 @@ void d2_SetElementEnabled(int elementId, int enabled)
 	if (elementId != -1) {
 		disabled = enabled == 0;
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[elementId].disabled = disabled;
-		((D2_GUI_CONTROL*) d2_GuiElementTable)[elementId].value_060 = disabled;
+		((D2_GUI_CONTROL*) d2_GuiElementTable)[elementId].dimmed = disabled;
 	}
 }
 
@@ -15496,7 +15495,7 @@ void d2_SetElementScale(int id, int scale)
 	}
 	w0 = w;
 	h0 = h;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_080) = scale;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].scale) = scale;
 	if (scale > 1) {
 		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].width) = h0 * scale;
 		(*&((D2_CONTROL_TL*) d2_GuiElementTable)[id].height) = w0 * scale;

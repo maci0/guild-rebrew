@@ -139,9 +139,9 @@ typedef struct {
 	short width;
 	short pad;
 	int b[5];
-	int value_02c;
+	int highlighted;
 	int c[8];
-	int value_050;
+	int dimmed;
 	int rest[166];
 } D2CONTROL;
 
@@ -494,19 +494,19 @@ int d2_RunCardGameDialog(void)
 				io_sprintf(text_buf, 0x4252, d2_CardGameState.pot);
 				io_Text(text_buf);
 				io_Text(txt_TextTable.txt_TextEntries[0x425b]);
-				CONTROL(0).value_060 = 0;
-				CONTROL(1).value_060 = 0;
-				CONTROL(2).value_060 = 1;
-				CONTROL(3).value_060 = 1;
+				CONTROL(0).dimmed = 0;
+				CONTROL(1).dimmed = 0;
+				CONTROL(2).dimmed = 1;
+				CONTROL(3).dimmed = 1;
 				CONTROL(0).value_05c = 1;
 				CONTROL(0).flags_1d0 = 3;
 				CONTROL(1).value_05c = 1;
 				CONTROL(1).flags_1d0 = 3;
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 					if (d2_CardGameRowWindows[0].items[0] == d2_CurrentElementId) {
-						CONTROL(0).value_038 = !CONTROL(0).value_038;
-						CONTROL(1).value_038 = 0;
-						if (CONTROL(0).value_038) {
+						CONTROL(0).focused = !CONTROL(0).focused;
+						CONTROL(1).focused = 0;
+						if (CONTROL(0).focused) {
 							d2_SetElementEnabled(d2_CardGameButtonIds[2], 1);
 						}
 						else {
@@ -514,9 +514,9 @@ int d2_RunCardGameDialog(void)
 						}
 					}
 					else if (d2_CardGameRowWindows[0].items[1] == d2_CurrentElementId) {
-						CONTROL(1).value_038 = !CONTROL(1).value_038;
-						CONTROL(0).value_038 = 0;
-						if (CONTROL(1).value_038) {
+						CONTROL(1).focused = !CONTROL(1).focused;
+						CONTROL(0).focused = 0;
+						if (CONTROL(1).focused) {
 							d2_SetElementEnabled(d2_CardGameButtonIds[2], 1);
 						}
 						else {
@@ -525,10 +525,10 @@ int d2_RunCardGameDialog(void)
 					}
 					else if (d2_CardGameButtonIds[2] == d2_CurrentElementId) {
 						d2_SetElementEnabled(d2_CardGameButtonIds[2], 0);
-						if (CONTROL(0).value_038) {
+						if (CONTROL(0).focused) {
 							gm_ReplaceActivePlayerCardSlot(0);
 						}
-						else if (CONTROL(1).value_038) {
+						else if (CONTROL(1).focused) {
 							gm_ReplaceActivePlayerCardSlot(1);
 						}
 						flags = gm_StepCardGameRound();
@@ -549,10 +549,10 @@ int d2_RunCardGameDialog(void)
 				}
 				break;
 			case 7:
-				CONTROL(0).value_060 = 1;
-				CONTROL(1).value_060 = 1;
-				CONTROL(2).value_060 = 0;
-				CONTROL(3).value_060 = 0;
+				CONTROL(0).dimmed = 1;
+				CONTROL(1).dimmed = 1;
+				CONTROL(2).dimmed = 0;
+				CONTROL(3).dimmed = 0;
 				CONTROL(0).value_05c = 0;
 				CONTROL(0).flags_1d0 = 0;
 				CONTROL(1).value_05c = 0;
@@ -811,106 +811,106 @@ void d2_ShowPokerHandsDialog(void)
 	io_Text((char*) 0x4247);
 	io_Text((char*) 0x4248);
 	ui_index = d2_AddElementToWindow(5, 0xa0, 0x779, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0xa0, 0x77a, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x45, 0xa0, 0x77f, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_050 = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].dimmed = 1;
 	ui_index = d2_AddElementToWindow(0x65, 0xa0, 0x784, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_050 = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].dimmed = 1;
 	ui_index = d2_AddElementToWindow(0x85, 0xa0, 0x78a, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_050 = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].dimmed = 1;
 	ui_index = d2_ShowTxt(0xcb, 0xc9, txt_TextTable.txt_TextEntries[16959], d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x10d, 0x779, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x10d, 0x77a, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x45, 0x10d, 0x785, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x65, 0x10d, 0x786, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x85, 0x10d, 0x78a, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_050 = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].dimmed = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x136, txt_TextTable.txt_TextEntries[16960], d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x17a, 0x781, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x17a, 0x782, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x45, 0x17a, 0x783, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x65, 0x17a, 0x777, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_050 = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].dimmed = 1;
 	ui_index = d2_AddElementToWindow(0x85, 0x17a, 0x77b, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_050 = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].dimmed = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x1a3, txt_TextTable.txt_TextEntries[16961], d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x1e7, 0x775, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x1e7, 0x77a, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x45, 0x1e7, 0x77f, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x65, 0x1e7, 0x782, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x85, 0x1e7, 0x786, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x210, txt_TextTable.txt_TextEntries[16962], d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x254, 0x781, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x254, 0x782, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x45, 0x254, 0x783, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x65, 0x254, 0x789, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x85, 0x254, 0x78a, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x27d, txt_TextTable.txt_TextEntries[16963], d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x2c1, 0x777, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x2c1, 0x77b, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x45, 0x2c1, 0x783, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x65, 0x2c1, 0x787, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x85, 0x2c1, 0x78b, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x2ea, txt_TextTable.txt_TextEntries[16964], d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x32e, 0x789, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x32e, 0x78a, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x45, 0x32e, 0x78b, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x65, 0x32e, 0x78c, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x85, 0x32e, 0x77b, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_050 = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].dimmed = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x357, txt_TextTable.txt_TextEntries[16965], d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x39b, 0x778, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x39b, 0x77c, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x45, 0x39b, 0x780, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x65, 0x39b, 0x784, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_AddElementToWindow(0x85, 0x39b, 0x788, d2_CurrentWindowId);
-	((D2CONTROL*) d2_GuiElementTable)[ui_index].value_02c = 1;
+	((D2CONTROL*) d2_GuiElementTable)[ui_index].highlighted = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x3c4, txt_TextTable.txt_TextEntries[16966], d2_CurrentWindowId);
 	((D2CONTROL*) d2_GuiElementTable)[ui_index].width = text_width;
 	d2_SetElementFont(ui_index, 0x54);
@@ -972,113 +972,113 @@ void d2_ShowPokerHandsDialog(void)
 	io_Text((char*) 0x4247);
 	io_Text((char*) 0x4248);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0xa0, 0x779, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0xa0, 0x77a, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x45, 0xa0, 0x77f, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_060 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].dimmed = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x65, 0xa0, 0x784, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_060 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].dimmed = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0xa0, 0x78a, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_060 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].dimmed = 1;
 	content_window_or_control_id =
 		d2_ShowTxt(0xcb, 0xc9, (*(char**) ((int) txt_TextTable.txt_TextEntries + 0x108fc)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x10d, 0x779, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x10d, 0x77a, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x10d, 0x785, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x10d, 0x786, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x10d, 0x78a, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_060 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].dimmed = 1;
 	content_window_or_control_id =
 		d2_ShowTxt(0xcb, 0x136, (*(char**) ((int) txt_TextTable.txt_TextEntries + 0x10900)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x17a, 0x781, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x17a, 0x782, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x17a, 0x783, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x17a, 0x777, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_060 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].dimmed = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x17a, 0x77b, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_060 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].dimmed = 1;
 	content_window_or_control_id =
 		d2_ShowTxt(0xcb, 0x1a3, (*(char**) ((int) txt_TextTable.txt_TextEntries + 0x10904)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x1e7, 0x775, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x1e7, 0x77a, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x1e7, 0x77f, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x1e7, 0x782, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x1e7, 0x786, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id =
 		d2_ShowTxt(0xcb, 0x210, (*(char**) ((int) txt_TextTable.txt_TextEntries + 0x10908)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x254, 0x781, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x254, 0x782, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x254, 0x783, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x254, 0x789, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x254, 0x78a, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id =
 		d2_ShowTxt(0xcb, 0x27d, (*(char**) ((int) txt_TextTable.txt_TextEntries + 0x1090c)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x2c1, 0x777, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x2c1, 0x77b, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x2c1, 0x783, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x2c1, 0x787, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x2c1, 0x78b, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id =
 		d2_ShowTxt(0xcb, 0x2ea, (*(char**) ((int) txt_TextTable.txt_TextEntries + 0x10910)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x32e, 0x789, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x32e, 0x78a, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x32e, 0x78b, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x32e, 0x78c, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x32e, 0x77b, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_060 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].dimmed = 1;
 	content_window_or_control_id =
 		d2_ShowTxt(0xcb, 0x357, (*(char**) ((int) txt_TextTable.txt_TextEntries + 0x10914)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;
 	d2_SetElementFont(content_window_or_control_id, 0x54);
 	content_window_or_control_id = d2_AddElementToWindow(5, 0x39b, 0x778, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x39b, 0x77c, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x39b, 0x780, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x39b, 0x784, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x39b, 0x788, (d2_CurrentWindowId));
-	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].value_03c = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].highlighted = 1;
 	content_window_or_control_id =
 		d2_ShowTxt(0xcb, 0x3c4, (*(char**) ((int) txt_TextTable.txt_TextEntries + 0x10918)), (d2_CurrentWindowId));
 	((D2_CONTROL_TL*) d2_GuiElementTable)[content_window_or_control_id].width = description_width;

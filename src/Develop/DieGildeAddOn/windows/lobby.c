@@ -343,7 +343,7 @@ int d2_RunNetLobbySetup(void)
 				while (cm_GetCommandStatus(d) == 0) {
 					cm_StepCommandQueue();
 				}
-				CONTROL(d2_NetLobbyReadyEditButtonIds[0]).value_038 =
+				CONTROL(d2_NetLobbyReadyEditButtonIds[0]).focused =
 					(*(LB_PLAYER_RECORD**) (&lobby_Storage.d2_LobbyLocalPlayerEntry))->ready;
 				if (lb_AreAllPlayersReady()) {
 					d2_DialogCloseRequested = 1;
@@ -355,7 +355,7 @@ int d2_RunNetLobbySetup(void)
 					while (cm_GetCommandStatus(d) == 0) {
 						cm_StepCommandQueue();
 					}
-					CONTROL(d2_NetLobbyReadyEditButtonIds[0]).value_038 =
+					CONTROL(d2_NetLobbyReadyEditButtonIds[0]).focused =
 						(*(LB_PLAYER_RECORD**) (&lobby_Storage.d2_LobbyLocalPlayerEntry))->ready;
 				}
 				if ((*(LB_PLAYER_RECORD**) (&lobby_Storage.d2_LobbyLocalPlayerEntry))->ready == 0 &&
@@ -401,10 +401,10 @@ int d2_RunNetLobbySetup(void)
 				int sel;
 				for (i = 0; i < lb_LobbyPlayerList->count; i++) {
 					if (i != d2_NetLobbySelectedPlayerIdx && d2_CurrentElementId == d2_LobbyPlayerSlotButtons[i]) {
-						CONTROL(d2_LobbyPlayerSlotButtons[i]).value_038 =
-							(CONTROL(d2_LobbyPlayerSlotButtons[i]).value_038 == 0);
+						CONTROL(d2_LobbyPlayerSlotButtons[i]).focused =
+							(CONTROL(d2_LobbyPlayerSlotButtons[i]).focused == 0);
 						sel = i;
-						if (CONTROL(d2_LobbyPlayerSlotButtons[i]).value_038 != 0) {
+						if (CONTROL(d2_LobbyPlayerSlotButtons[i]).focused != 0) {
 							lobby_Storage.d2_NetLobbySelectedPlayerId = lb_LobbyPlayerList->ids[i];
 						}
 						else {
@@ -413,7 +413,7 @@ int d2_RunNetLobbySetup(void)
 						if (sel >= 0) {
 							for (i = 0; i < lb_LobbyPlayerList->count; i++) {
 								if (sel != i) {
-									CONTROL(d2_LobbyPlayerSlotButtons[i]).value_038 = 0;
+									CONTROL(d2_LobbyPlayerSlotButtons[i]).focused = 0;
 								}
 							}
 						}
@@ -701,7 +701,7 @@ void d2_PopulateNetLobbyPlayerList(void)
 				CONTROL(h).flags_1d0 = 3;
 			}
 			if (lobby_Storage.d2_NetLobbySelectedPlayerId == p->client_id) {
-				CONTROL(h).value_038 = 1;
+				CONTROL(h).focused = 1;
 			}
 		}
 	}
@@ -806,9 +806,9 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		ids[i] =
 			d2_AddElementToWindow((i % cols) * 0x30 + 0x50, (i / cols) * 0x30 + 0x20, i + 0x59a, d2_CurrentWindowId);
 		CONTROL(ids[i]).value_058 = 1;
-		CONTROL(ids[i]).value_038 = 0;
-		CONTROL(ids[i]).value_03c = 0;
-		CONTROL(ids[i]).value_060 = 1;
+		CONTROL(ids[i]).focused = 0;
+		CONTROL(ids[i]).highlighted = 0;
+		CONTROL(ids[i]).dimmed = 1;
 		CONTROL(ids[i]).flags_1d0 = 3;
 		d2_AddToRadioGroup(group, ids[i]);
 	}
@@ -817,7 +817,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	d2_SetElementValue(first, (d2_NewGameSlots.d2_MenuPlayerSetup + 0x0a));
 	d2_SetElementValue(second, (d2_NewGameSlots.d2_MenuPlayerSetup + 0x2a));
 	for (i = 0; i < 8; i++) {
-		if (CONTROL(ids[i]).value_008 == (*(int*) (d2_NewGameSlots.d2_MenuPlayerSetup + 0x04))) {
+		if (CONTROL(ids[i]).resource_id == (*(int*) (d2_NewGameSlots.d2_MenuPlayerSetup + 0x04))) {
 			d2_SelectRadioGroup(group, i);
 			break;
 		}
@@ -840,10 +840,10 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			if (n != 0) {
 				if (n->client_id != 0 && n != (*(LB_PLAYER_RECORD**) (&lobby_Storage.d2_LobbyLocalPlayerEntry))) {
 					CONTROL(ids[n->coat_of_arms]).disabled = 1;
-					if (CONTROL(ids[n->coat_of_arms]).value_038 != 0) {
-						CONTROL(ids[n->coat_of_arms]).value_038 = 0;
+					if (CONTROL(ids[n->coat_of_arms]).focused != 0) {
+						CONTROL(ids[n->coat_of_arms]).focused = 0;
 						CONTROL(ids[(*(LB_PLAYER_RECORD**) (&lobby_Storage.d2_LobbyLocalPlayerEntry))->coat_of_arms])
-							.value_038 = 1;
+							.focused = 1;
 					}
 				}
 			}
@@ -868,7 +868,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 						if (n->client_id != 0 &&
 							n != (*(LB_PLAYER_RECORD**) (&lobby_Storage.d2_LobbyLocalPlayerEntry))) {
 							CONTROL(ids[n->coat_of_arms]).disabled = 1;
-							CONTROL(ids[n->coat_of_arms]).value_038 = 0;
+							CONTROL(ids[n->coat_of_arms]).focused = 0;
 						}
 					}
 				}
@@ -960,9 +960,9 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 				d2_MouseInputTables.d2_DialogButtonAction < 0x5a2) {
 				for (i = 0; i < 8; i++) {
 					if ((char*) &CONTROL(ids[i]) != (*(char**) (&d2_MouseInputTables.tp_d2_HoveredControl))) {
-						CONTROL(ids[i]).value_038 = 0;
-						CONTROL(ids[i]).value_03c = 0;
-						CONTROL(ids[i]).value_060 = 1;
+						CONTROL(ids[i]).focused = 0;
+						CONTROL(ids[i]).highlighted = 0;
+						CONTROL(ids[i]).dimmed = 1;
 					}
 				}
 				sel = sel + 1;
@@ -975,7 +975,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			(*(int*) (d2_NewGameSlots.d2_MenuPlayerSetup + 0x04)) =
 				CONTROL((((D2_RADIO_GROUP*) (d2_FramePool.d2_RadioGroups + 4))[(group)]
 							 .ids[((D2_RADIO_GROUP*) (d2_FramePool.d2_RadioGroups + 4))[(group)].sel]))
-					.value_008;
+					.resource_id;
 			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 			if (gm_SelectedMissionIndex != -1 && param != 0) {
 				result = 1;

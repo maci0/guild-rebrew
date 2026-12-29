@@ -2612,7 +2612,7 @@ int d2_AddMainMenuButton(int index, int text, int windowId)
 	int id;
 
 	id = d2_CreateButtonOnWin(0x20, index * 0x2b + 0xa, 0xbf, text, windowId);
-	((D2_CONTROL_TL*) (d2_GuiElementTable))[id].value_06c = 1;
+	((D2_CONTROL_TL*) (d2_GuiElementTable))[id].centered = 1;
 	d2_SetElementWidth(id, 0x12c);
 	return id;
 }
@@ -3785,22 +3785,22 @@ int main_ChooseCharacterTalentInfo(void)
 					if (st[6 + i] > (((int*) &(*(ParentSelection*) (&app_RuntimeRecords.d2_ParentSelection))) + 6)[i]) {
 						id = ids[2 * i];
 						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].disabled) = 0;
-						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_060) = 0;
+						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].dimmed) = 0;
 					}
 					else {
 						id = ids[2 * i];
 						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].disabled) = 1;
-						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_060) = 1;
+						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].dimmed) = 1;
 					}
 					if (v_len > 0 && st[6 + i] < 126.0f) {
 						id = ids[2 * i + 1];
 						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].disabled) = 0;
-						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_060) = 0;
+						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].dimmed) = 0;
 					}
 					else {
 						id = ids[2 * i + 1];
 						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].disabled) = 1;
-						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_060) = 1;
+						(((D2_CONTROL_TL*) d2_GuiElementTable)[id].dimmed) = 1;
 					}
 				}
 				v_first = 0;
@@ -4613,23 +4613,23 @@ unsigned int main_ChoosePlayer(int flags)
 		slot = d2_AddElementToWindow((i % n) * 0x30, (i / n) * 0x30, i + 0x59a, d2_CurrentWindowId);
 		items[i] = slot;
 		((D2_CONTROL_TL*) d2_GuiElementTable)[slot].value_058 = 1;
-		((D2_CONTROL_TL*) d2_GuiElementTable)[slot].value_038 = 0;
-		((D2_CONTROL_TL*) d2_GuiElementTable)[slot].value_03c = 0;
-		((D2_CONTROL_TL*) d2_GuiElementTable)[slot].value_060 = 1;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[slot].focused = 0;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[slot].highlighted = 0;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[slot].dimmed = 1;
 	}
 	for (i = 0; i < 8; i++) {
 		if ((*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x4)) == i + 0x59a) {
 			slot = items[i];
 			((D2_CONTROL_TL*) d2_GuiElementTable)[slot].disabled = 1;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[slot].value_068 = 1;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[slot].value_060 = 0;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[slot].value_03c = 0;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[slot].grayed = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[slot].dimmed = 0;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[slot].highlighted = 0;
 		}
 	}
 	for (i = 0; i < 8; i++) {
 		if (((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].disabled == 0) {
-			((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].value_038 = 1;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].value_03c = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].focused = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].highlighted = 1;
 			sel = items[i];
 			break;
 		}
@@ -4649,10 +4649,10 @@ unsigned int main_ChoosePlayer(int flags)
 		d2_SetElementValue(w3, ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0xa));
 		d2_SetElementValue(w4, ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x2a));
 		for (i = 0; i < 8; i++) {
-			if (((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].value_008 ==
+			if (((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].resource_id ==
 				(*(int*) ((char*) d2_NewGameSlots.d2_MenuPlayerSetup + 0x4))) {
-				((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].value_038 = 1;
-				((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].value_03c = 1;
+				((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].focused = 1;
+				((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].highlighted = 1;
 				sel = items[i];
 				break;
 			}
@@ -4668,7 +4668,7 @@ unsigned int main_ChoosePlayer(int flags)
 			d2_NewGameSlots.d2_MenuPlayerSetup[0] = 0;
 			d2_NewGameSlots.d2_MenuPlayerSetup[1] = 0;
 			d2_NewGameSlots.d2_MenuPlayerSetup[2] = 0x12;
-			*(int*) (d2_NewGameSlots.d2_MenuPlayerSetup + 4) = ((D2_CONTROL_TL*) d2_GuiElementTable)[sel].value_008;
+			*(int*) (d2_NewGameSlots.d2_MenuPlayerSetup + 4) = ((D2_CONTROL_TL*) d2_GuiElementTable)[sel].resource_id;
 			d2_NewGameSlots.d2_MenuPlayerSetup[8] = (d2_GetControlValue(r3) + 'w');
 			d2_NewGameSlots.d2_MenuPlayerSetup[9] = (d2_GetControlValue(r4) + 'z');
 			src = (char*) d2_GetControlValue(w3);
@@ -4697,9 +4697,9 @@ unsigned int main_ChoosePlayer(int flags)
 				elementAddress = (int) &((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]];
 				found = 0;
 				if (elementAddress != d2_MouseInputTables.tp_d2_HoveredControl) {
-					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].value_038 = 0;
-					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].value_03c = 0;
-					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].value_060 = 1;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].focused = 0;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].highlighted = 0;
+					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i]].dimmed = 1;
 				}
 				else {
 					sel = items[i];
@@ -4707,8 +4707,8 @@ unsigned int main_ChoosePlayer(int flags)
 				}
 			}
 			if (!found) {
-				((D2_CONTROL_TL*) d2_GuiElementTable)[sel].value_038 = 1;
-				((D2_CONTROL_TL*) d2_GuiElementTable)[sel].value_03c = 1;
+				((D2_CONTROL_TL*) d2_GuiElementTable)[sel].focused = 1;
+				((D2_CONTROL_TL*) d2_GuiElementTable)[sel].highlighted = 1;
 			}
 		}
 		id = MASTER((int) main_ChoosePlayer, flags);
@@ -4724,8 +4724,8 @@ unsigned int main_ChoosePlayer(int flags)
 #define PLAYER_WINDOW_EXTENT (*(short*) (((int) d2_FramePool.d2_Windows + 0x8) + d2_CurrentWindowId * 0x3c4))
 #define PLAYER_CONTROL_ADDRESS(id) ((char*) &((D2_CONTROL_GOLD*) d2_GuiElementTable)[id])
 #define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].value_048)
-#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].value_028)
-#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].value_02c)
+#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].focused)
+#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].highlighted)
 #define PLAYER_CONTROL_DIRTY(id) (*(int*) (PLAYER_CONTROL_ADDRESS(id) + 0x50))
 #define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].flags_1c0)
 #define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].resource_id)
@@ -4733,11 +4733,11 @@ unsigned int main_ChoosePlayer(int flags)
 #define PLAYER_WINDOW_EXTENT (*(int*) (d2_CurrentWindowId * 0x3cc + ((int) d2_FramePool.d2_Windows + 0xc)))
 #define PLAYER_CONTROL_ADDRESS(id) ((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id])
 #define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_058)
-#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_038)
-#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_03c)
-#define PLAYER_CONTROL_DIRTY(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_060)
+#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].focused)
+#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].highlighted)
+#define PLAYER_CONTROL_DIRTY(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].dimmed)
 #define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].flags_1d0)
-#define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_008)
+#define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].resource_id)
 #endif
 
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)

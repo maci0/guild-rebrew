@@ -500,7 +500,7 @@ typedef struct {
 #define IST_MASTER                                                                                                     \
 	(*(int*) (event + 0xc) == *(int*) (((char*) ((char*) &spiel_ActorSlots.gm_EntitySlotTable + 0x4)) +                \
 									   (unsigned int) gm_LocalPlayerSlot * 0x21c))
-#define ELEMENT_AKTIV(n) (((D2_GUI_CONTROL*) d2_GuiElementTable)[n].value_03c)
+#define ELEMENT_AKTIV(n) (((D2_GUI_CONTROL*) d2_GuiElementTable)[n].highlighted)
 #define KARTEN_BREITE (*(short*) (d2_FileObjTable + 0x1ebd8))
 
 void cm_WaitNetworkSyncBanner(char*);
@@ -7103,9 +7103,9 @@ fill_tail:
 		d2_mouse_TailRegistry.d2_HoverTextBuffer[0] = 0;
 		for (i = 0; i < CUT_SCENE_CONTROL_COUNT; i++) {
 			if (((D2_GUI_CONTROL*) d2_GuiElementTable)[i].kind != 0 &&
-				((D2_GUI_CONTROL*) d2_GuiElementTable)[i].value_048 == 0) {
+				((D2_GUI_CONTROL*) d2_GuiElementTable)[i].invisible == 0) {
 				cutscene_Workspace.cut_HiddenControlIndices[count] = i;
-				((D2_GUI_CONTROL*) d2_GuiElementTable)[i].value_048 = 1;
+				((D2_GUI_CONTROL*) d2_GuiElementTable)[i].invisible = 1;
 				count++;
 			}
 		}
@@ -7173,7 +7173,7 @@ fill_tail:
 		cut_TurnDurationTicks = 0xa;
 		tb_CloseFunction(cut_UpdateClock);
 		for (i = 0; i < count; i++) {
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[cutscene_Workspace.cut_HiddenControlIndices[i]].value_048 = 0;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[cutscene_Workspace.cut_HiddenControlIndices[i]].invisible = 0;
 		}
 		if (e[0x26] & 0x20) {
 			if (!(e[0x26] & 0x40) || (e[0x26] & 1)) {

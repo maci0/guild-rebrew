@@ -556,8 +556,8 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 				POINT_FIELD(t, value_05c, 0x4c) = 1;
 				POINT_FIELD(t, flags_1d0, 0x1c0) = 0x23;
 				POINT_FIELD(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
-				POINT_FIELD(t, value_1dc, 0x1cc) = 4;
-				POINT_FIELD(t, value_1e0, 0x1d0) = 0xf;
+				POINT_FIELD(t, label_offset_x, 0x1cc) = 4;
+				POINT_FIELD(t, label_offset_y, 0x1d0) = 0xf;
 				sprintf(
 					ROUTE_NAME(t),
 					"%s",
@@ -823,8 +823,8 @@ int d2_CreateRouteWareSlot(
 	out[2] = r;
 #if defined(REBREW_GOLD)
 	((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].flags_1c0 = 0x22;
-	((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].value_1cc = 4;
-	((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].value_1d0 = 0xf;
+	((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].label_offset_x = 4;
+	((D2_CONTROL_GOLD*) d2_GuiElementTable)[id].label_offset_y = 0xf;
 	sprintf(
 		((char*) &((D2_CONTROL_GOLD*) d2_GuiElementTable)[id] + 0xbc),
 		"%s",
@@ -832,8 +832,8 @@ int d2_CreateRouteWareSlot(
 	);
 #else
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].flags_1d0)) = 0x22;
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_1dc)) = 4;
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_1e0)) = 0xf;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].label_offset_x)) = 4;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].label_offset_y)) = 0xf;
 	sprintf(
 		((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id] + 0x0cc),
 		"%s",
@@ -940,11 +940,11 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	}
 	d2_AddElementToWindow(0x6e, 0x1a, *(unsigned short*) rec + 0x4ae, first);
 	i = d2_ShowTxt(0x6e, 2, txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_POINT_UPPER_LABEL], first);
-	POINT_FIELD(i, value_06c, 0x5c) = 1;
+	POINT_FIELD(i, centered, 0x5c) = 1;
 	POINT_WIDTH(i) = 0xcd;
 	d2_AddElementToWindow(0x6e, 0x88, *(unsigned short*) rec + 0x4ae, first);
 	i = d2_ShowTxt(0x6e, 0x70, txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_POINT_LOWER_LABEL], first);
-	POINT_FIELD(i, value_06c, 0x5c) = 1;
+	POINT_FIELD(i, centered, 0x5c) = 1;
 	POINT_WIDTH(i) = 0xcd;
 	if (n > 0) {
 		iconTypes[0][0] = 0x51;
@@ -1286,7 +1286,7 @@ void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
 				d2_GuiElementTable[panel->slots[i].id].f2c = 0;
 #else
 				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].flags_1d0)) |= 1;
-				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].value_03c)) = 0;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].highlighted)) = 0;
 #endif
 			}
 			else {
@@ -1295,7 +1295,7 @@ void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
 				d2_GuiElementTable[panel->slots[i].id].f2c = 1;
 #else
 				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].flags_1d0)) &= ~1;
-				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].value_03c)) = 1;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].highlighted)) = 1;
 #endif
 			}
 		}
@@ -1310,7 +1310,7 @@ void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
 					d2_GuiElementTable[panel->slots[i].id].f2c = 1;
 					d2_GuiElementTable[panel->slots[i].id].flags &= ~1;
 #else
-					*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].value_03c)) = 1;
+					*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].highlighted)) = 1;
 					*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[panel->slots[i].id].flags_1d0)) &= ~1;
 #endif
 					*p++ = panel->slots[i].obj;

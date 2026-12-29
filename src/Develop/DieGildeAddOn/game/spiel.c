@@ -15825,10 +15825,10 @@ int d2_DependencyDiagramStartTick;
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];
 	int value_05c;
-	int value_060;
+	int dimmed;
 	int value_064;
 	char pad58[0x1e4 - 0x58];
-	int value_1f4;
+	int progress;
 	char pad1e8[0x2ec - 0x1e8];
 } D2_CONTROL_TL;
 typedef struct {
@@ -16161,14 +16161,14 @@ void gm_TechTreeSetStatus(unsigned char* a, OBJECT_INSTANCE* b)
 							(gm_ff_Objekt(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
 							 gm_ff_Objekt(b->children, 1, 0, p->item_id) != 0) &&
 							/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
-							*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[p->icon_id].value_060)) == 0) {
+							*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[p->icon_id].dimmed)) == 0) {
 							n++;
 						}
 						else if (
 							p->item_id == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b &&
 							(gm_ff_Objekt(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
 							 gm_ff_Objekt(b->children, 1, 0, p->item_id) != 0) &&
-							*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[p->icon_id].value_060)) == 0
+							*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[p->icon_id].dimmed)) == 0
 						) {
 							n++;
 						}
@@ -16473,13 +16473,13 @@ void gm_TechTreeSetStatus(unsigned char* a, OBJECT_INSTANCE* b)
 				*(float*) (&(
 								(D2_CONTROL_TL*) d2_GuiElementTable
 				)[((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_id]
-								.value_1f4) = (float) elapsed / duration;
+								.progress) = (float) elapsed / duration;
 			}
 			else {
 				*(int*) (&(
 							  (D2_CONTROL_TL*) d2_GuiElementTable
 				)[((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_id]
-							  .value_1f4) = 0;
+							  .progress) = 0;
 			}
 		}
 	}

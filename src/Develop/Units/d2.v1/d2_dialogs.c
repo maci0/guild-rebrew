@@ -103,7 +103,7 @@ void d2_ShowCenteredText(int text, int x, int y, int width, int font)
 		d2_ClearPaintboxRect(d2_LastTextMinX, d2_LastTextMinY, d2_LastTextWidth, d2_LastTextHeight);
 	}
 	id = d2_ShowTxt(x - width / 2, y, (char*) text, d2_CurrentWindowId);
-	((D2_GUI_CONTROL*) d2_GuiElementTable)[id].value_06c = 1;
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[id].centered = 1;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[id].width = width;
 	d2_SetElementFont(id, font);
 }
@@ -118,7 +118,7 @@ void d2_CreateRightAlignedText(int text, int right, int y, int width, int font)
 	int control;
 
 	control = d2_ShowTxt(right - width, y, (char*) text, d2_CurrentWindowId);
-	((D2_GUI_CONTROL*) d2_GuiElementTable)[control].value_070 = 1;
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[control].right_aligned = 1;
 	((D2_GUI_CONTROL*) d2_GuiElementTable)[control].width = (D2_COORD) width;
 	d2_SetElementFont(control, font);
 }
@@ -146,7 +146,7 @@ void d2_ShowWrappedText(int text, int x, int y, int d, int e)
 	((D2_CONTROL_GOLD*) d2_GuiElementTable)[idx].right_aligned = 0;
 	((D2_CONTROL_GOLD*) d2_GuiElementTable)[idx].width = d;
 #else
-	((D2_CONTROL_TL*) d2_GuiElementTable)[idx].value_070 = 0;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[idx].right_aligned = 0;
 	((D2_CONTROL_TL*) d2_GuiElementTable)[idx].width = d;
 #endif
 	d2_SetElementFont(idx, e);
@@ -5034,7 +5034,7 @@ void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
 			d2_GuiElementTable[h].f28 = list[i].b5 == 0;
 #else
 			((D2_CONTROL_TL*) d2_GuiElementTable)[h].value_05c = 1;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[h].value_038 = list[i].b5 == 0;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[h].focused = list[i].b5 == 0;
 #endif
 			icons[i] = h;
 			bars[i] = d2_AddWindowValueGauge(0x64, i * 0x30 + 0xc, 0xc8, 0, 0x64, 0x7b, 0x802, d2_CurrentWindowId);
@@ -5204,7 +5204,7 @@ void d2_RunProdSettingsDialog(int building, unsigned short* actor)
 #if defined(REBREW_GOLD)
 					*(unsigned int*) &d2_GuiElementTable[share_index_or_control_id].f28 = (*share_lock_cursor == 0);
 #else
-					*(unsigned int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[share_index_or_control_id].value_038 =
+					*(unsigned int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[share_index_or_control_id].focused =
 						(*share_lock_cursor == 0);
 #endif
 					d2_SetElementEnabled(
@@ -6058,13 +6058,13 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* filter, int t
 						((int (*)(int, char, int)) io_sprintf)((int) text, (int) "%1N3", slots[i].id);
 						name = d2_ShowTxt(0x96 - (0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
 						slots[i].name = name;
-						((D2_GUI_CONTROL*) (d2_GuiElementTable))[name].value_06c = 1;
+						((D2_GUI_CONTROL*) (d2_GuiElementTable))[name].centered = 1;
 						(((D2_GUI_CONTROL*) (d2_GuiElementTable))[name]).width = 0xa0;
 						d2_SetElementFont(name, 0x56);
 						((D2_GUI_CONTROL*) (d2_GuiElementTable))[btn].value_05c = flag;
 						{
 							register int _reg_2;
-							((D2_GUI_CONTROL*) (d2_GuiElementTable))[btn].value_060 = (!flag);
+							((D2_GUI_CONTROL*) (d2_GuiElementTable))[btn].dimmed = (!flag);
 							slider = d2_AddWindowValueGauge(
 								0x8c,
 								dy + y + 4,
@@ -7068,7 +7068,7 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	io_sprintf(buf12, 0x1f61);
 #if defined(REBREW_GOLD)
 	idx = d2_ShowTxt(inx, 1, buf12, d2_CurrentWindowId);
-	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 	y = 2;
 	for (i = 0; i < 5; i++) {
@@ -7081,12 +7081,12 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	inx++;
 	io_sprintf(buf12, 0x1f63);
 	idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 	inx++;
 #else
 	idx = d2_ShowTxt(0, 1, buf12, d2_CurrentWindowId);
-	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 	inx = 2;
 	i = 0;
@@ -7100,70 +7100,70 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	io_sprintf(buf12, 0x1f63);
 	idx = d2_ShowTxt(0, 0x9a, buf12, d2_CurrentWindowId);
 	inx = 7;
-	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 	(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 #endif
 	if (*(int*) ((char*) person + 0x2c) != 0) {
 		if (*(int*) ((char*) person + 0x2c) & 0xf) {
 			io_sprintf(buf12, 0x161e);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 			inx++;
 		}
 		if (*(int*) ((char*) person + 0x2c) & 0xf0) {
 			io_sprintf(buf12, 0x161f);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 			inx++;
 		}
 		if (*(int*) ((char*) person + 0x2c) & 0xf00) {
 			io_sprintf(buf12, 0x1620);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 			inx++;
 		}
 		if (*(int*) ((char*) person + 0x2c) & 0x3000) {
 			io_sprintf(buf12, 0x1621);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 			inx++;
 		}
 		if (*(int*) ((char*) person + 0x2c) & 0x1c000) {
 			io_sprintf(buf12, 0x1622);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 			inx++;
 		}
 		if (*(int*) ((char*) person + 0x2c) & 0xe0000) {
 			io_sprintf(buf12, 0x1623);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 			inx++;
 		}
 		if (*(int*) ((char*) person + 0x2c) & 0x700000) {
 			io_sprintf(buf12, 0x1624);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 			inx++;
 		}
 		if (*(int*) ((char*) person + 0x2c) & 0x1800000) {
 			io_sprintf(buf12, 0x1625);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 			inx++;
 		}
 		if (*(int*) ((char*) person + 0x2c) & 0x1e000000) {
 			io_sprintf(buf12, 0x1626);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].value_06c) = 1;
+			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].centered) = 1;
 			(((D2_GUI_CONTROL*) d2_GuiElementTable)[idx].width) = stamp;
 		}
 	}
@@ -8231,7 +8231,7 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 		io_sprintf(loc.buf, (int) "%i%", n);
 		id = d2_ShowTxt(3, (t * y + 5.0f), loc.buf, d2_CurrentWindowId);
 		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].width) = 0x23;
-		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].value_070) = 1;
+		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].right_aligned) = 1;
 	}
 	if (m != 0) {
 		x1 = w - 0x3c;
@@ -8243,11 +8243,11 @@ void d2_DrawCityHistoryCharts(unsigned short flags, DLG_66_Gfx g, int win)
 		d = d2_MeasureTextWidth(loc.buf, 0x55) + 2;
 		id = d2_ShowTxt(w - 0x3c, 5, loc.buf, d2_CurrentWindowId);
 		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].width) = d;
-		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].value_070) = 1;
+		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].right_aligned) = 1;
 		io_sprintf(loc.buf, (int) "%i", m / 2);
 		id = d2_ShowTxt(w - 0x3c, (h - 0x1e) / 2 + 5, loc.buf, d2_CurrentWindowId);
 		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].width) = d;
-		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].value_070) = 1;
+		(((D2_GUI_CONTROL*) d2_GuiElementTable)[id].right_aligned) = 1;
 	}
 	loc.src[0] = gm_ClockTimestampNow.a;
 	loc.src[1] = *(int*) ((char*) &gm_ClockTimestampNow + 0x4);
@@ -8976,7 +8976,7 @@ void d2_ShowPrivilegien(void)
 						h = d2_GetWindowListItem((int) dlg, 2, io_Text((char*) ((int) fmt), q.name));
 						keys[i] = -1;
 						(((D2_GUI_CONTROL*) d2_GuiElementTable)[h].disabled) = 1;
-						(((D2_GUI_CONTROL*) d2_GuiElementTable)[h].value_060) = 1;
+						(((D2_GUI_CONTROL*) d2_GuiElementTable)[h].dimmed) = 1;
 						count++;
 					}
 				}
@@ -12055,9 +12055,9 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId].value_05c = 1;
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId].flags_1d0 = 3;
 			d2_SetElementFont(ctrlId, 0x56);
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId].value_06c = 1;
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId].value_1dc = 0xffffffce;
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId].value_1e0 = 0x44;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId].centered = 1;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId].label_offset_x = 0xffffffce;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[ctrlId].label_offset_y = 0x44;
 			if (profId) {
 				sprintf(
 					buf,

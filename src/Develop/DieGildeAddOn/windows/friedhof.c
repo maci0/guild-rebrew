@@ -78,12 +78,12 @@ typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
 	short width; /* 0x014 */
 	char pad16[0x28 - 0x16];
-	int value_038; /* 0x028 */
-	int value_03c; /* 0x02c */
+	int focused;     /* 0x028 */
+	int highlighted; /* 0x02c */
 	char pad30[0x4c - 0x30];
 	int value_05c; /* 0x04c */
 	char pad50[0x5c - 0x50];
-	int value_06c; /* 0x05c */
+	int centered; /* 0x05c */
 	char pad60[0x1c0 - 0x60];
 	int flags_1d0; /* 0x1c0 */
 	char pad1c4[0x2e8 - 0x1c4];
@@ -160,7 +160,7 @@ typedef struct D2_CONTROL_TL_d2_RenderCandidateStatCards {
 	char pad16[0x4c - 0x16];
 	int value_05c;
 	char pad50[0x5c - 0x50];
-	int value_06c;
+	int centered;
 	char pad60[0x1c0 - 0x60];
 	int flags_1d0;
 	char pad1c4[0x2ec - 0x1c4];
@@ -188,8 +188,8 @@ struct icon {
 #if defined(REBREW_GOLD)
 typedef struct D2_CONTROL_TL_d2_RefreshRentAGraveOptions {
 	char pad00[0x28];
-	int value_038;
-	int value_03c;
+	int focused;
+	int highlighted;
 	char pad30[0xc];
 	int disabled;
 	char pad40[0xc];
@@ -568,19 +568,19 @@ void d2_InitGraveyardSelectionList(char* a, DialogState* d)
 	d2_SetElementEnabled(d->ids[2], (unsigned char) s[0x1a]);
 	d2_SetElementEnabled(d->ids[3], (unsigned char) s[0x1b]);
 	if (d->type == 3 && s[0x1b] == 1) {
-		((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[3]].value_03c = 1;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[3]].highlighted = 1;
 	}
 	else if (d->type == 2 && s[0x1a] == 1) {
-		((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[2]].value_03c = 1;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[2]].highlighted = 1;
 	}
 	else if (d->type == 1 && s[0x19] == 1) {
-		((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[1]].value_03c = 1;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[1]].highlighted = 1;
 	}
 	else {
-		((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[0]].value_03c = 1;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[0]].highlighted = 1;
 		d->type = 0;
 	}
-	((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[d->type]].value_038 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[d->ids[d->type]].focused = 1;
 }
 
 #if defined(REBREW_GOLD)
@@ -631,8 +631,8 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 	if (st->selected >= count) {
 		st->selected = 0;
 	}
-	((D2_CONTROL_TL*) d2_GuiElementTable)[st->selected].value_03c = 1;
-	((D2_CONTROL_TL*) d2_GuiElementTable)[st->entries[st->selected].btn].value_038 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[st->selected].highlighted = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[st->entries[st->selected].btn].focused = 1;
 	if (count < 16) {
 		int* clear_p;
 		int clear_n;
@@ -696,8 +696,8 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 	if (st->selected >= count) {
 		st->selected = 0;
 	}
-	((D2_CONTROL_TL*) d2_GuiElementTable)[st->selected].value_03c = 1;
-	((D2_CONTROL_TL*) d2_GuiElementTable)[st->entries[st->selected].btn].value_038 = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[st->selected].highlighted = 1;
+	((D2_CONTROL_TL*) d2_GuiElementTable)[st->entries[st->selected].btn].focused = 1;
 	for (i = count; i < 16; i++) {
 		de = &st->entries[i];
 		de->item = 0;
@@ -814,14 +814,12 @@ void d2_PopulateHireCandidateRows(
 			d2_FormatCandidateRolePair((char*) *candidate_row_record_slot, candidate_role_text);
 			text_y = HIRE_HEIGHT(state[3]) * rowIndex + 0x38;
 			window_control_or_row_index = d2_ShowTxt(0, text_y, display_text, state[3]);
-			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_GuiElementTable))[window_control_or_row_index].value_06c) =
-				1;
+			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_GuiElementTable))[window_control_or_row_index].centered) = 1;
 			HIRE_CONTROL_WIDTH(window_control_or_row_index) = HIRE_WIDTH(state[3]);
 			d2_SetElementFont(window_control_or_row_index, 0x54);
 			text_y += 0xd;
 			window_control_or_row_index = d2_ShowTxt(0, text_y, candidate_role_text, state[3]);
-			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_GuiElementTable))[window_control_or_row_index].value_06c) =
-				1;
+			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_GuiElementTable))[window_control_or_row_index].centered) = 1;
 			HIRE_CONTROL_WIDTH(window_control_or_row_index) = HIRE_WIDTH(state[3]);
 			d2_SetElementFont(window_control_or_row_index, 0x54);
 			text_y += 0x12;
@@ -1182,12 +1180,12 @@ void d2_RenderCandidateStatCards(int* ctx)
 			d2_FormatCandidateRolePair((char*) *row_cursor, role_text);
 			y = CARD_ROW_HEIGHT(ctx[2]) * i + 0x38;
 			h = d2_ShowTxt(0, y, display_text, ctx[2]);
-			((D2_CONTROL_TL_d2_RenderCandidateStatCards*) d2_GuiElementTable)[h].value_06c = 1;
+			((D2_CONTROL_TL_d2_RenderCandidateStatCards*) d2_GuiElementTable)[h].centered = 1;
 			CARD_CONTROL_WIDTH(h) = CARD_WINDOW_WIDTH(ctx[2]);
 			d2_SetElementFont(h, 0x54);
 			y += 0xd;
 			h = d2_ShowTxt(0, y, role_text, ctx[2]);
-			((D2_CONTROL_TL_d2_RenderCandidateStatCards*) d2_GuiElementTable)[h].value_06c = 1;
+			((D2_CONTROL_TL_d2_RenderCandidateStatCards*) d2_GuiElementTable)[h].centered = 1;
 			CARD_CONTROL_WIDTH(h) = CARD_WINDOW_WIDTH(ctx[2]);
 			d2_SetElementFont(h, 0x54);
 			y += 0x12;
@@ -1275,19 +1273,19 @@ void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 	d2_SetElementEnabled(ids[2], (unsigned char) s[0x1a]);
 	d2_SetElementEnabled(ids[3], (unsigned char) s[0x1b]);
 	if (*sel == 3 && s[0x1b] == 1) {
-		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[3]].value_03c = 1;
+		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[3]].highlighted = 1;
 	}
 	else if (*sel == 2 && s[0x1a] == 1) {
-		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[2]].value_03c = 1;
+		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[2]].highlighted = 1;
 	}
 	else if (*sel == 1 && s[0x19] == 1) {
-		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[1]].value_03c = 1;
+		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[1]].highlighted = 1;
 	}
 	else {
-		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[0]].value_03c = 1;
+		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[0]].highlighted = 1;
 		*sel = 0;
 	}
-	((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[*sel]].value_038 = 1;
+	((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[ids[*sel]].focused = 1;
 }
 
 /* ADDRESS: GOLDDETL 0x00572330 */
@@ -1344,7 +1342,7 @@ int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int
 	sel = -1;
 	for (i = 0; i < unlockedCount + 1; i++) {
 		d2_SetElementEnabled(controlIds[i], 0);
-		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[controlIds[i]].value_038 = 0;
+		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[controlIds[i]].focused = 0;
 	}
 	for (i = unlockedCount + 1; i < 4; i++) {
 		if (gv_CheckSlotActive(*(void**) (building + 0x65), i)) {
@@ -1356,13 +1354,13 @@ int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int
 		}
 		else {
 			d2_SetElementEnabled(controlIds[i], 0);
-			((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[controlIds[i]].value_038 = 0;
+			((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[controlIds[i]].focused = 0;
 		}
 	}
 	if (((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[controlIds[*selectedIndex]].disabled != 0 &&
 		sel != -1) {
 		*selectedIndex = sel;
-		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[controlIds[sel]].value_038 = 1;
+		((D2_CONTROL_TL_d2_RefreshRentAGraveOptions*) d2_GuiElementTable)[controlIds[sel]].focused = 1;
 	}
 	return r;
 }
@@ -1947,8 +1945,8 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		h = d2_AddElementToWindow((i + 0x28), (count * 0x50 + 0x19), ids[count] + 0xdf, d2_CurrentWindowId);
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[h].value_05c = 1;
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[h].flags_1d0 = 3;
-		((D2_GUI_CONTROL*) d2_GuiElementTable)[h].value_1dc = 100;
-		((D2_GUI_CONTROL*) d2_GuiElementTable)[h].value_1e0 = 0x10;
+		((D2_GUI_CONTROL*) d2_GuiElementTable)[h].label_offset_x = 100;
+		((D2_GUI_CONTROL*) d2_GuiElementTable)[h].label_offset_y = 0x10;
 		((D2_GUI_CONTROL*) d2_GuiElementTable)[h].font = 0x54;
 		d2_SetControlText(h, *(int*) ((char*) &txt_TextTable.txt_TextEntries[TXT_OBJEKT_NAMES] + ids[count] * 8));
 		handles[count] = h;

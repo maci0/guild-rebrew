@@ -189,7 +189,7 @@ typedef struct D2_CONTROL_TL {
 	char pad16[0x48 - 0x16];
 	int value_058;
 	char pad4c[0x5c - 0x4c];
-	int value_06c;
+	int centered;
 	char pad60[0x74 - 0x60];
 	short font;
 	char pad76[0x2ec - 0x76];
@@ -199,11 +199,11 @@ typedef struct D2_CONTROL_TL {
 #define D2_WIN_F2(w) (*(int*) &((D2_WIN*) &d2_FramePool.d2_Windows)[w].pad280[12])
 
 typedef struct {
-	int value_000;
-	int value_004;
-	int value_008;
+	int id;
+	int used;
+	int resource_id;
 	unsigned char pad_00c[0x2c];
-	int value_038;
+	int focused;
 	unsigned char pad_03c[0x2b8];
 } D2_CONTROL_VIEW;
 #endif
@@ -2541,7 +2541,7 @@ void d2_UpdateCombatUnitHud(void)
 		q = ((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards);
 		do {
 			if (q->win != -1 && d2_CurrentElementId == q->icon) {
-				if (((D2_CONTROL_VIEW*) d2_GuiElementTable)[q->icon].value_038 != 0) {
+				if (((D2_CONTROL_VIEW*) d2_GuiElementTable)[q->icon].focused != 0) {
 					*(char*) ((int) q->unit + 0x188) = 1;
 				}
 				else {
@@ -2594,7 +2594,7 @@ void d2_UpdateCombatUnitHud(void)
 					if (((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].name != -1) {
 						val = ((D2_CONTROL_VIEW*)
 								   d2_GuiElementTable)[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].name]
-								  .value_008;
+								  .resource_id;
 						if (val != *r + 0xdf) {
 							saved = ((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[i].name;
 							if (saved != -1) {
@@ -2682,7 +2682,7 @@ void d2_InitCombatUnitCards(void)
 				((D2_CONTROL_TL*) d2_GuiElementTable)[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[k].label]
 					.width = 0x18;
 				((D2_CONTROL_TL*) d2_GuiElementTable)[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[k].label]
-					.value_06c = 1;
+					.centered = 1;
 			}
 			((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[k].unit = unit;
 			D2_WIN_F1(((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[k].win) = 0;
@@ -2697,7 +2697,7 @@ void d2_InitCombatUnitCards(void)
 			((D2_CONTROL_TL*) d2_GuiElementTable)[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[k].text].width =
 				0x80;
 			((D2_CONTROL_TL*) d2_GuiElementTable)[((GUI_ENTRY*) cut_combat_Globals.d2_CombatUnitCards)[k].text]
-				.value_06c = 1;
+				.centered = 1;
 			length = (gm_GetScaledEntitySkill(unit, 3));
 			d2_DrawSegmentedBar(0x24, 0x41, length, 0x4df);
 			k++;
@@ -5827,14 +5827,14 @@ int d2_DrawPartyStoreItems(int x, int y, int mode)
 			lbl = d2_ShowTxt(tx, py - 0xf, "", d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_GuiElementTable)[lbl].font = 0x56;
 			((D2_CONTROL_TL*) d2_GuiElementTable)[lbl].width = 0x50;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[lbl].value_06c = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[lbl].centered = 1;
 			sprintf(text, "%i ", e->count);
 			strcat(text, txt_TextTable.txt_TextEntries[16360]);
 			d2_SetLabelText(lbl, text);
 			lbl = d2_ShowTxt(tx, py + 0x34, "", d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_GuiElementTable)[lbl].font = 0x56;
 			((D2_CONTROL_TL*) d2_GuiElementTable)[lbl].width = 0x50;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[lbl].value_06c = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[lbl].centered = 1;
 			io_sprintf(text, (int) "%T", (int) gm_GetSeasonPrice(e->id, gm_ActiveTownIndex) * e->count);
 			d2_SetLabelText(lbl, text);
 			total = (gm_GetSeasonPrice(e->id, gm_ActiveTownIndex) * e->count + total);
@@ -5899,7 +5899,7 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 		d2_DrawSegmentedBar(x, y + 0x3c, f, 0x4eb);
 		h = d2_ShowTxt(x - 0x24, y - 0x11, "", d2_CurrentWindowId);
 		((D2_CONTROL_TL*) (d2_GuiElementTable))[h].width = 0x78;
-		((D2_CONTROL_TL*) (d2_GuiElementTable))[h].value_06c = 1;
+		((D2_CONTROL_TL*) (d2_GuiElementTable))[h].centered = 1;
 		((D2_CONTROL_TL*) (d2_GuiElementTable))[h].font = 0x56;
 		io_sprintf(
 			buf,

@@ -92,18 +92,18 @@
 #define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)] + 0xbc)
 #define D2_CTL_STRIDE 0x2ec
 #define D2_CTL_V008(i) (*&((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].resource_id)
-#define D2_CTL_V038(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(id)].value_028)
-#define D2_CTL_V03C(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].value_02c)
+#define D2_CTL_V038(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(id)].focused)
+#define D2_CTL_V03C(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].highlighted)
 #define D2_CTL_V058(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(id)].value_048)
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].value_04c)
 #define D2_CTL_V060(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].dimmed)
-#define D2_CTL_V06C(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(id)].value_05c)
+#define D2_CTL_V06C(id) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(id)].centered)
 #define D2_CTL_V070(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].right_aligned)
 #define D2_CTL_V1CC(id) (*(int*) ((char*) &((D2_CONTROL_GOLD*) d2_GuiElementTable)[(id)] + 0x1bc))
-#define D2_CTL_V1DC(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].value_1cc)
-#define D2_CTL_V1E0(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].value_1d0)
-#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_GOLD*) (d2_GuiElementTable))[(i)].value_1e4.bits)
-#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_GOLD*) (d2_GuiElementTable))[(i)].value_1e4.real)
+#define D2_CTL_V1DC(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].label_offset_x)
+#define D2_CTL_V1E0(i) (((D2_CONTROL_GOLD*) d2_GuiElementTable)[(i)].label_offset_y)
+#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_GOLD*) (d2_GuiElementTable))[(i)].progress.bits)
+#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_GOLD*) (d2_GuiElementTable))[(i)].progress.real)
 #define D2_FORM_PAGE_IDX(d, f) ((d) * 171 + (f))
 #define D2_FORM_PAGE_STRIDE 0xab
 #define D2_MOVE_SLOT(r, p)                                                                                             \
@@ -191,19 +191,19 @@
 #define D2_CTL_HIDE_OFF 0x48
 #define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[(i)] + 0xcc)
 #define D2_CTL_STRIDE 0x2f4
-#define D2_CTL_V008(i) (*&((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].value_008)
-#define D2_CTL_V038(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[(id)].value_038)
-#define D2_CTL_V03C(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].value_03c)
+#define D2_CTL_V008(i) (*&((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].resource_id)
+#define D2_CTL_V038(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[(id)].focused)
+#define D2_CTL_V03C(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].highlighted)
 #define D2_CTL_V058(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[(id)].value_058)
 #define D2_CTL_V05C(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].value_05c)
-#define D2_CTL_V060(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].value_060)
-#define D2_CTL_V06C(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[(id)].value_06c)
-#define D2_CTL_V070(i) (((D2_CONTROL_TL*) (d2_GuiElementTable))[(i)].value_070)
+#define D2_CTL_V060(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].dimmed)
+#define D2_CTL_V06C(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[(id)].centered)
+#define D2_CTL_V070(i) (((D2_CONTROL_TL*) (d2_GuiElementTable))[(i)].right_aligned)
 #define D2_CTL_V1CC(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[(id)].value_1cc)
-#define D2_CTL_V1DC(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].value_1dc)
-#define D2_CTL_V1E0(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].value_1e0)
-#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_TL*) (d2_GuiElementTable))[(i)].value_1f4.bits)
-#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_TL*) (d2_GuiElementTable))[(i)].value_1f4.real)
+#define D2_CTL_V1DC(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].label_offset_x)
+#define D2_CTL_V1E0(i) (((D2_CONTROL_TL*) d2_GuiElementTable)[(i)].label_offset_y)
+#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_TL*) (d2_GuiElementTable))[(i)].progress.bits)
+#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_TL*) (d2_GuiElementTable))[(i)].progress.real)
 #define D2_FORM_PAGE_IDX(d, f) ((d) * 175 + (f))
 #define D2_FORM_PAGE_STRIDE 0xaf
 #define D2_MOVE_SLOT(r, p) d2_PositionControl((r)[1] + (p)[-4], (r)[2] + (p)[-3], *(p))
@@ -228,7 +228,7 @@
 	(*(int*) (gm_LocalPlayerSlot * 0x21c + ((char*) ((char*) &spiel_ActorSlots.gm_EntitySlotTable + 0x4))))
 #define EXCH_PLAYER_LIST                                                                                               \
 	(*(int*) (gm_LocalPlayerSlot * 0x21c + ((int) (((char*) (&spiel_ActorSlots.gm_EntitySlotTable)) + 0x178))))
-#define EXCH_VALUE54(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].value_054)
+#define EXCH_VALUE54(id) (((D2_CONTROL_TL*) d2_GuiElementTable)[id].drop_shadow)
 #define FLOOR_FLAGS_OFFSET 0x8036
 #define FREIGABE_ENTITIES ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)))
 #define FREIGABE_REGIONS ((int) ((char (*)[])((char*) &gm_TownBaseBlock.gm_TownTable + 0x54)))
@@ -2382,7 +2382,7 @@ unsigned int lc_HandleProduktion(unsigned char* building)
 			}
 			itoa(count, (char*) list, 10);
 			d2_SetLabelText(listControl, (char*) list);
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[listControl].value_06c = 1;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[listControl].centered = 1;
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[listControl].width = 0x30;
 			lc_DrawProdSlotInfo(window, 2, count, entry, 0);
 			if (idx) {
@@ -3355,11 +3355,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	p = (int*) ((int) ((char*) d2_WareInputLanes + 0x10));
 	do {
 		if (p[-2] >= 2) {
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[p[0]].value_048 = 0;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[p[0]].invisible = 0;
 			d2_PositionControl(r->x + p[-4], r->y + p[-3], *p);
 		}
 		else {
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[p[0]].value_048 = 1;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[p[0]].invisible = 1;
 		}
 		p += 5;
 #if defined(REBREW_GOLD)
@@ -3398,11 +3398,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 		}
 		lane[i].x8 = lane[i].xc;
 		if (lane[i].xc >= 2) {
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[lane[i].x10].value_048 = 0;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[lane[i].x10].invisible = 0;
 			d2_PositionControl(lane[i].x0 + r->x, lane[i].x4 + r->y, lane[i].x10);
 		}
 		else {
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[lane[i].x10].value_048 = 1;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[lane[i].x10].invisible = 1;
 		}
 	}
 
@@ -3724,11 +3724,11 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
 	do {
 		if (p[-2] >= 2) {
-			*(unsigned int*) (((char*) &((D2_GUI_CONTROL*) d2_GuiElementTable)[p[0]].value_048)) = 0;
+			*(unsigned int*) (((char*) &((D2_GUI_CONTROL*) d2_GuiElementTable)[p[0]].invisible)) = 0;
 			d2_PositionControl(r->x + p[-4], r->y + p[-3], *p);
 		}
 		else {
-			*(unsigned int*) (((char*) &((D2_GUI_CONTROL*) d2_GuiElementTable)[p[0]].value_048)) = 1;
+			*(unsigned int*) (((char*) &((D2_GUI_CONTROL*) d2_GuiElementTable)[p[0]].invisible)) = 1;
 		}
 		p += 5;
 	} while ((int) p < ((int) &d2_WareInputLanes + 0x60));
@@ -5554,14 +5554,14 @@ void d2_RunStadtBauenDialog(void)
 		d2_SetLabelText(ent, key);
 		ofs += 0x60;
 		((D2_CONTROL_TL*) (d2_GuiElementTable))[ent].width = 0x8c;
-		((D2_CONTROL_TL*) (d2_GuiElementTable))[ent].value_06c = 1;
+		((D2_CONTROL_TL*) (d2_GuiElementTable))[ent].centered = 1;
 	}
 	for (;;) {
 		if (d2_MouseInputTables.d2_DialogButtonAction >= 0x427 && d2_MouseInputTables.d2_DialogButtonAction <= 0x47f) {
 			cat = d2_MouseInputTables.d2_DialogButtonAction - 0x427;
 			if (selected != -1) {
-				((D2_CONTROL_TL*) (d2_GuiElementTable))[selected].value_038 = 0;
-				((D2_CONTROL_TL*) (d2_GuiElementTable))[selected].value_03c = 0;
+				((D2_CONTROL_TL*) (d2_GuiElementTable))[selected].focused = 0;
+				((D2_CONTROL_TL*) (d2_GuiElementTable))[selected].highlighted = 0;
 			}
 			selected = d2_CurrentElementId;
 			ent = ((int (*)(int, int, int, char)) sv_CompareInventarBarvermoegen)(
@@ -8261,7 +8261,7 @@ typedef struct D2_CTRL_TR {
 	char pad0[0x4c];
 	int disabled;
 	char pad50[0x10];
-	int value_060;
+	int dimmed;
 	char pad64[0x290];
 } D2_CTRL_TR;
 #define D2_CONTROL_TL D2_CTRL_TR
@@ -8341,9 +8341,9 @@ void d2_RunTransportDialog(char* b)
 				io_Text((char*) (0x1c48), gm_TownBaseBlock.gm_TownTable + *(int*) (b + 0x65) * 0x2f4);
 			}
 			((D2_CONTROL_TL*) d2_GuiElementTable)[a].disabled = sel;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[a].value_060 = sel;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[a].dimmed = sel;
 			((D2_CONTROL_TL*) d2_GuiElementTable)[c].disabled = sel == 0;
-			((D2_CONTROL_TL*) d2_GuiElementTable)[c].value_060 = sel == 0;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[c].dimmed = sel == 0;
 			lc_InitSlotInfo();
 			shown = sel;
 		}
@@ -8637,8 +8637,8 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 			h = d2_AddElementToWindow(y + 0x28, SEARCH_ROW_Y, ids[i] + 0xdf, d2_CurrentWindowId);
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[h].value_05c = 1;
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[h].flags_1d0 = 3;
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[h].value_1dc = 100;
-			((D2_GUI_CONTROL*) d2_GuiElementTable)[h].value_1e0 = 0x10;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[h].label_offset_x = 100;
+			((D2_GUI_CONTROL*) d2_GuiElementTable)[h].label_offset_y = 0x10;
 			((D2_GUI_CONTROL*) d2_GuiElementTable)[h].font = 0x54;
 			d2_SetControlText(h, *(int*) (ids[i] * 8 + ((int) txt_TextTable.txt_TextEntries + 0x26a0)));
 			handles[i] = h;
@@ -12122,7 +12122,7 @@ int d2_DrawPricedItemSlot(int x, int y, int layer, int itemId, int priceMode)
 	w = d2_ShowTxt(x + 7, y + 0x3a, text, d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (d2_GuiElementTable))[w].width = 0x24;
 	((D2_CONTROL_TL*) (d2_GuiElementTable))[w].font = 0x54;
-	((D2_CONTROL_TL*) (d2_GuiElementTable))[w].value_070 = 1;
+	((D2_CONTROL_TL*) (d2_GuiElementTable))[w].right_aligned = 1;
 	return r;
 }
 
@@ -13454,7 +13454,7 @@ int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int window, int form
 						0x82,
 						d2_CurrentWindowId
 					);
-					(*&((D2_GUI_CONTROL*) d2_GuiElementTable)[r->icon].value_054) = 1;
+					(*&((D2_GUI_CONTROL*) d2_GuiElementTable)[r->icon].drop_shadow) = 1;
 					r->label = d2_ShowTxt(
 						(((D2_GUI_WINDOW*) d2_CurrentWindow)->width - 0xbe) >> 1,
 						j * 76 + 0x2e,
@@ -13463,7 +13463,7 @@ int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int window, int form
 					);
 					d2_SetElementFont(r->icon, 0x54);
 					d2_SetElementFont(r->label, 0x54);
-					(*&((D2_GUI_CONTROL*) d2_GuiElementTable)[r->label].value_06c) = 1;
+					(*&((D2_GUI_CONTROL*) d2_GuiElementTable)[r->label].centered) = 1;
 					(*&((D2_GUI_CONTROL*) d2_GuiElementTable)[r->label].width) = 0xbe;
 					if (sel) {
 						(*&((D2_GUI_CONTROL*) d2_GuiElementTable)[r->icon].disabled) = 1;
@@ -13608,21 +13608,21 @@ void d2_PopulateGeldleiheRows(Row* rows, int window, int form, int includeHeader
 			);
 			((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].icon].value_05c = 1;
 		}
-		((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].icon].value_054 = 1;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].icon].drop_shadow = 1;
 		rows[i].name =
 			d2_ShowTxt((((Screen*) d2_CurrentWindow)->width - 0xbe) >> 1, i * 0x4c + 0x30, "", d2_CurrentWindowId);
 		io_sprintf(buf, (int) "%S", (int) txt_TextTable.txt_TextEntries[TXT_OBJEKT_NAMES + rows[i].id * 2]);
 		d2_SetLabelText(rows[i].name, buf);
 		d2_SetElementFont(rows[i].icon, 0x54);
 		d2_SetElementFont(rows[i].name, 0x54);
-		((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].name].value_06c = 1;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].name].centered = 1;
 		((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].name].width = 0xbe;
 		rows[i].info =
 			d2_ShowTxt((((Screen*) d2_CurrentWindow)->width - 0xbe) >> 1, i * 0x4c + 0x3f, "", d2_CurrentWindowId);
 		io_sprintf(buf, (int) "%s", gm_TownBaseBlock.gm_TownTable + rows[i].owner * 0x2f4);
 		d2_SetLabelText(rows[i].info, buf);
 		d2_SetElementFont(rows[i].info, 0x54);
-		((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].info].value_06c = 1;
+		((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].info].centered = 1;
 		((D2_CONTROL_TL*) d2_GuiElementTable)[rows[i].info].width = 0xbe;
 	}
 }

@@ -355,8 +355,8 @@ void d2_RunMessageFilterDialog(void)
 		d2_SetElementFont(b, 0x55);
 		d2_SetControlText(b, (int) txt_TextTable.txt_TextEntries[7376 + i]);
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[b].value_1d4)) = 0x78;
-		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[b].value_1dc)) = 0x1e;
-		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[b].value_1e0)) = 3;
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[b].label_offset_x)) = 0x1e;
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[b].label_offset_y)) = 3;
 		d2_SetElementValue(b, d2_IsPrivilegeMessageEnabled(0x605 + i) == 0);
 	}
 	while (MASTER(d2_RunMessageFilterDialog, 0x677c7) != 0) {

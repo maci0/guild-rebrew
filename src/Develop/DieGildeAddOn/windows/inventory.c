@@ -389,10 +389,10 @@ void d2_CreateGauge(int x, int y, D2_GAUGE* s)
 	s->name_label =
 		d2_ShowTxt(x - 0x36, y - 0x11, txt_TextTable.txt_TextEntries[TXT_NO_ENTITY_NAME], d2_CurrentWindowId);
 	GUI(s->name_label).width = 0xa0;
-	GUI(s->name_label).value_06c = 1;
+	GUI(s->name_label).centered = 1;
 	s->value_label = d2_ShowTxt(x - 0x36, y + 0x44, "", d2_CurrentWindowId);
 	GUI(s->value_label).width = 0xa0;
-	GUI(s->value_label).value_06c = 1;
+	GUI(s->value_label).centered = 1;
 	s->portrait_element = -1;
 	s->relation_gauge = -1;
 	s->entity_record = 0;
@@ -427,7 +427,7 @@ void d2_UpdateGauge(unsigned char* e, void* g_arg, int full)
 	g->portrait_element = d2_AddElementToWindow(g->row_x + 2, g->row_y, *(int*) (e + 0x18c), d2_CurrentWindowId);
 	io_SpielerName(*(unsigned short*) e, 1, 1, buf);
 	d2_SetLabelText(g->name_label, buf);
-	GUI(g->name_label).value_06c = 1;
+	GUI(g->name_label).centered = 1;
 	GUI(g->name_label).width = 0xa0;
 	g->relation_gauge =
 		d2_AddWindowValueGauge(g->row_x - 8, g->row_y + 0x32, 0x40, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
@@ -442,7 +442,7 @@ void d2_UpdateGauge(unsigned char* e, void* g_arg, int full)
 			io_sprintf(buf, (int) "%i %s", *(int*) (e + 0x174), 0x1a3a);
 		}
 		d2_SetLabelText(g->value_label, buf);
-		GUI(g->value_label).value_06c = 1;
+		GUI(g->value_label).centered = 1;
 		GUI(g->value_label).width = 0xa0;
 	}
 	else if (e[0x164] == 0) {
@@ -453,7 +453,7 @@ void d2_UpdateGauge(unsigned char* e, void* g_arg, int full)
 			io_sprintf(buf, (int) "%s", 0x1a3c);
 		}
 		d2_SetLabelText(g->value_label, buf);
-		GUI(g->value_label).value_06c = 1;
+		GUI(g->value_label).centered = 1;
 		GUI(g->value_label).width = 0xa0;
 	}
 	if (full != 0) {
@@ -531,7 +531,7 @@ void d2_PopulateBookActionGauge(char* e, void* g_arg, int action_type, int field
 	if (g->entity_record != 0 && g->entity_record[8] != 0) {
 		io_SpielerName(*(unsigned short*) g->entity_record, 1, 1, buf);
 		d2_SetLabelText(g->name_label, buf);
-		GUI(g->name_label).value_06c = 1;
+		GUI(g->name_label).centered = 1;
 		GUI(g->name_label).width = 0xa0;
 		g->row_state = 1;
 		return;
@@ -825,7 +825,7 @@ void ob_Personalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 			txt_TextTable.txt_TextEntries[6701],
 			d2_CurrentWindowId
 		);
-		GUI(element).value_06c = 1;
+		GUI(element).centered = 1;
 		GUI(element).width = 0xa0;
 	}
 	for (buchseite = 0; buchseite < 4; buchseite++) {
@@ -1438,11 +1438,11 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 			d2_ShowTxt(x - 0x36, y - 0x11, txt_TextTable.txt_TextEntries[TXT_NO_ENTITY_NAME], d2_CurrentWindowId);
 		GUI(zeilen[i].selection_element).value_05c = 1;
 		GUI(zeilen[i].name_label).width = 0xa0;
-		GUI(zeilen[i].name_label).value_06c = 1;
+		GUI(zeilen[i].name_label).centered = 1;
 		zeilen[i].value_label = d2_ShowTxt(x - 0x36, y + 0x44, "", d2_CurrentWindowId);
 		zeilen[i].entity_record = 0;
 		GUI(zeilen[i].value_label).width = 0xa0;
-		GUI(zeilen[i].value_label).value_06c = 1;
+		GUI(zeilen[i].value_label).centered = 1;
 		zeilen[i].portrait_element = -1;
 		zeilen[i].relation_gauge = -1;
 		for (j = 0; j < 6; j++) {
@@ -1558,7 +1558,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 					);
 					io_SpielerName(*(unsigned short*) zeilen[i].entity_record, 1, 1, zahl_text);
 					d2_SetLabelText(zeilen[i].name_label, zahl_text);
-					GUI(zeilen[i].name_label).value_06c = 1;
+					GUI(zeilen[i].name_label).centered = 1;
 					GUI(zeilen[i].name_label).width = 0xa0;
 					zeilen[i].relation_gauge = d2_AddWindowValueGauge(
 						zeilen[i].row_x + 0xc,
@@ -1944,11 +1944,11 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 			d2_ShowTxt(x - 0x36, y - 0x11, txt_TextTable.txt_TextEntries[TXT_NO_ENTITY_NAME], d2_CurrentWindowId);
 		GUI(zeilen[i].selection_element).value_05c = 1;
 		GUI(zeilen[i].name_label).width = 0xa0;
-		GUI(zeilen[i].name_label).value_06c = 1;
+		GUI(zeilen[i].name_label).centered = 1;
 		zeilen[i].value_label = d2_ShowTxt(x - 0x36, y + 0x44, "", d2_CurrentWindowId);
 		zeilen[i].entity_record = 0;
 		GUI(zeilen[i].value_label).width = 0xa0;
-		GUI(zeilen[i].value_label).value_06c = 1;
+		GUI(zeilen[i].value_label).centered = 1;
 		zeilen[i].portrait_element = -1;
 		zeilen[i].relation_gauge = -1;
 		for (j = 0; j < 6; j++) {
@@ -1961,7 +1961,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 	d2_SetForm(fenster[0x8a], 3);
 	d2_CreateGauge(d2_CurrentWindow->w / 2 - 0x18, 0x20, &meister);
 	i = d2_ShowTxt(meister.row_x, meister.row_y - 0x20, txt_TextTable.txt_TextEntries[6701], d2_CurrentWindowId);
-	GUI(i).value_06c = 1;
+	GUI(i).centered = 1;
 	GUI(i).width = 0x64;
 	d2_InitWorkerOverlaySlots((char*) fenster, (char*) gebaeude);
 	d2_SetOverlayAnimation(0, 0);
@@ -2163,7 +2163,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 					);
 					io_SpielerName(*(unsigned short*) zeilen[i].entity_record, 1, 1, zahl_text);
 					d2_SetLabelText(zeilen[i].name_label, zahl_text);
-					GUI(zeilen[i].name_label).value_06c = 1;
+					GUI(zeilen[i].name_label).centered = 1;
 					GUI(zeilen[i].name_label).width = 0xa0;
 					zeilen[i].relation_gauge = d2_AddWindowValueGauge(
 						zeilen[i].row_x + 0xc,
@@ -3239,8 +3239,8 @@ int ob_Transport(int buildingArg, int modeFlags)
 						int k;
 
 						k = d * sizeof(D2_GUI_CONTROL);
-						ROW(k)->value_038 = 1;
-						ROW(k)->value_03c = 1;
+						ROW(k)->focused = 1;
+						ROW(k)->highlighted = 1;
 					}
 				}
 				trade_building = *(int*) ((int) &gm_MarketEntity);
@@ -3781,7 +3781,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 								int icon_id = entity_slots[v30].entity_icon_id;
 
 								i = (int) (*(signed char*) (idx + 0x28)) + 0x5e8;
-								if (GUI(icon_id).value_008 != i) {
+								if (GUI(icon_id).resource_id != i) {
 									d2_SetElementImage(icon_id, i);
 								}
 								j = gm_CalcEscortCost(stats.load_value, (*(signed char*) (idx + 0x28)));
@@ -3833,16 +3833,16 @@ int ob_Transport(int buildingArg, int modeFlags)
 						{
 							if ((*(char*) (idx + 0x13) & 0x20) != 0 || (*(char*) (idx + 0x20) & 1) != 0) {
 								entity_slots[v30].is_selected = 0;
-								GUI(entity_slots[v30].entity_control_id).value_060 = 1;
+								GUI(entity_slots[v30].entity_control_id).dimmed = 1;
 							}
 							else {
-								GUI(entity_slots[v30].entity_control_id).value_060 = 0;
+								GUI(entity_slots[v30].entity_control_id).dimmed = 0;
 							}
 							if (entity_slots[v30].is_selected != 0) {
-								GUI(entity_slots[v30].entity_control_id).value_03c = 1;
+								GUI(entity_slots[v30].entity_control_id).highlighted = 1;
 							}
 							else {
-								GUI(entity_slots[v30].entity_control_id).value_03c = 0;
+								GUI(entity_slots[v30].entity_control_id).highlighted = 0;
 							}
 						}
 						gm_CalcEntityInventoryStats((char*) idx, (char*) &stats);
@@ -3853,7 +3853,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 								for (i = 0; i < stats.ware_count; i++) {
 									if (entity_slots[v30].item_control_ids[slot_index] != -1 && stats.ware[i] != 0 &&
 										(int) stats.ware[i] + 0xdf ==
-											GUI(entity_slots[v30].item_control_ids[slot_index]).value_008) {
+											GUI(entity_slots[v30].item_control_ids[slot_index]).resource_id) {
 										j = i;
 										break;
 									}
@@ -3877,7 +3877,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 							}
 							for (v20 = 0; v20 < stats.slot_count; v20++) {
 								if (entity_slots[v30].item_control_ids[v20] != -1 &&
-									GUI(entity_slots[v30].item_control_ids[v20]).value_008 ==
+									GUI(entity_slots[v30].item_control_ids[v20]).resource_id ==
 										(int) stats.ware[v24] + 0xdf) {
 									int* qty_ptr;
 									int rem;
@@ -3895,9 +3895,9 @@ int ob_Transport(int buildingArg, int modeFlags)
 									d2_SetElementValue(entity_slots[v30].item_capacity_gauge_ids[v20], 0, row_qty, rem);
 									{
 										GUI(i).flags_1d0 = 0x22;
-										GUI(i).value_1dc = -1;
-										GUI(i).value_1e0 = 0;
-										GUI(i).value_06c = 1;
+										GUI(i).label_offset_x = -1;
+										GUI(i).label_offset_y = 0;
+										GUI(i).centered = 1;
 									}
 									sprintf(
 										(char*) &GUI(i).payload.bytes[0x40],
@@ -4006,14 +4006,14 @@ int ob_Transport(int buildingArg, int modeFlags)
 						int k;
 						k = s4.destination_button_id * sizeof(D2_GUI_CONTROL);
 						ROW(k)->disabled = 0;
-						ROW(k)->value_060 = 0;
+						ROW(k)->dimmed = 0;
 					}
 					if (s2.sell_button_id != -1) {
 						{
 							int k;
 							k = s2.sell_button_id * sizeof(D2_GUI_CONTROL);
 							ROW(k)->disabled = 0;
-							ROW(k)->value_060 = 0;
+							ROW(k)->dimmed = 0;
 						}
 					}
 					if (s4.cart_management_mode != 0) {
@@ -4021,12 +4021,12 @@ int ob_Transport(int buildingArg, int modeFlags)
 						if (j == 0 || s2.repair_button_id == -1) {
 							int k = s2.repair_button_id * sizeof(D2_GUI_CONTROL);
 							ROW(k)->disabled = 1;
-							ROW(k)->value_060 = 1;
+							ROW(k)->dimmed = 1;
 						}
 						else {
 							int k = s2.repair_button_id * sizeof(D2_GUI_CONTROL);
 							ROW(k)->disabled = 0;
-							ROW(k)->value_060 = 0;
+							ROW(k)->dimmed = 0;
 						}
 					}
 				}
@@ -4035,7 +4035,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 						int k;
 						k = s4.destination_button_id * sizeof(D2_GUI_CONTROL);
 						ROW(k)->disabled = 1;
-						ROW(k)->value_060 = 1;
+						ROW(k)->dimmed = 1;
 					}
 					if (s4.cart_management_mode != 0) {
 						if (s2.sell_button_id != -1) {
@@ -4043,7 +4043,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 								int k;
 								k = s2.sell_button_id * sizeof(D2_GUI_CONTROL);
 								ROW(k)->disabled = 1;
-								ROW(k)->value_060 = 1;
+								ROW(k)->dimmed = 1;
 							}
 						}
 						if (s2.repair_button_id != -1) {
@@ -4051,7 +4051,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 								int k;
 								k = s2.repair_button_id * sizeof(D2_GUI_CONTROL);
 								ROW(k)->disabled = 1;
-								ROW(k)->value_060 = 1;
+								ROW(k)->dimmed = 1;
 							}
 						}
 					}
@@ -4066,7 +4066,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 							for (j = 0; j < 3; j++) {
 								if (entity_slots[v10].item_capacity_gauge_ids[j] != -1) {
 									i = entity_slots[v10].item_control_ids[j];
-									d2_AddDisplayCounter(GUI(i).value_008, d2_GetControlValue(i));
+									d2_AddDisplayCounter(GUI(i).resource_id, d2_GetControlValue(i));
 								}
 							}
 						}
@@ -4389,7 +4389,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 							continue;
 						}
 						idx = 1;
-						slot_value = GUI(j).value_008 - 0xdf;
+						slot_value = GUI(j).resource_id - 0xdf;
 						if (s1.v40 != 0) {
 							if (s3.is_building_kind_10 != 0) {
 								unit_price = (int) (gm_GetSeasonPrice(slot_value, TRADE_TOWN_INDEX) * 0.9);
@@ -4504,7 +4504,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 							if (j == -1) {
 								continue;
 							}
-							slot_value = GUI(j).value_008 - 0xdf;
+							slot_value = GUI(j).resource_id - 0xdf;
 							idx = 1;
 							if (s1.item_filter_object != 0 &&
 								gm_ff_Objekt(*(int*) (s1.item_filter_object + 0x14), 1, 0, slot_value) == 0) {
@@ -4576,12 +4576,12 @@ int ob_Transport(int buildingArg, int modeFlags)
 						}
 					}
 					ROW(s4.trade_control_offset)->value_05c = 1;
-					ROW(s4.trade_control_offset)->value_060 = 0;
+					ROW(s4.trade_control_offset)->dimmed = 0;
 					ROW(s4.trade_control_offset)->flags_1d0 = 3;
 					goto l_done;
 				l_dis:
 					ROW(s4.trade_control_offset)->value_05c = 0;
-					ROW(s4.trade_control_offset)->value_060 = 1;
+					ROW(s4.trade_control_offset)->dimmed = 1;
 				l_done:;
 				}
 
@@ -4653,7 +4653,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 										if (j == -1) {
 											continue;
 										}
-										slot_value = GUI(j).value_008 - 0xdf;
+										slot_value = GUI(j).resource_id - 0xdf;
 										i = d2_GetControlValue(j);
 										if (i <= 0) {
 											continue;
@@ -5656,7 +5656,7 @@ void ob_Lager(unsigned char* buildingRecord, int ownerEntityId)
 			}
 			if (storage->f_1c.u8[0] >= x_limit && storage->f_1c.u8[1] >= y_limit) {
 				if (slot_button != -1) {
-					GUI(slot_button).value_060 = 1;
+					GUI(slot_button).dimmed = 1;
 					GUI(slot_button).disabled = 1;
 				}
 			}
@@ -5669,14 +5669,14 @@ void ob_Lager(unsigned char* buildingRecord, int ownerEntityId)
 			}
 			if (storage->f_1c.u8[0] >= x_limit) {
 				if (slot_button != -1) {
-					GUI(slot_button).value_060 = 1;
+					GUI(slot_button).dimmed = 1;
 					GUI(slot_button).disabled = 1;
 				}
 			}
 		}
 		if (storage->quantity >= 3 || pending_capacity) {
 			if (capacity_button != -1) {
-				GUI(capacity_button).value_060 = 1;
+				GUI(capacity_button).dimmed = 1;
 				GUI(capacity_button).disabled = 1;
 				if (pending_capacity) {
 					d2_SetControlText(capacity_button, (*(char**) ((int) txt_TextTable.txt_TextEntries + (0x3f4))));
@@ -5688,7 +5688,7 @@ void ob_Lager(unsigned char* buildingRecord, int ownerEntityId)
 		}
 		else {
 			if (capacity_button != -1) {
-				GUI(capacity_button).value_060 = 0;
+				GUI(capacity_button).dimmed = 0;
 				GUI(capacity_button).disabled = 0;
 			set_capacity_text:
 				d2_SetControlText(capacity_button, (*(char**) ((int) txt_TextTable.txt_TextEntries + (0x3f0))));
@@ -5955,7 +5955,7 @@ void ob_TalentTrainieren(int unused1, int unused2, int broadcastSlot)
 			t = *(Tbebe*) (slot + 0x44);
 			gm_AddTime(&t, 5, 0, 0);
 			dur = gm_time_DeltaTime(slot + 0x44, slot + 0x52);
-			*(float*) (((char*) &((D2_GUI_CONTROL*) d2_GuiElementTable)[found].value_1f4)) =
+			*(float*) (((char*) &((D2_GUI_CONTROL*) d2_GuiElementTable)[found].progress)) =
 				(float) gm_time_DeltaTime(slot + 0x44, &gm_ClockTimestampNow) / dur;
 		}
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 && tp_d2_SelectedControl == 0) {
@@ -6211,11 +6211,11 @@ int d2_RunSpionageDialog(char* rec)
 	d2_SetForm((int) h, 2);
 	row = d2_ShowTxt(0, 3, txt_TextTable.txt_TextEntries[0x42be], d2_CurrentWindowId);
 #if defined(REBREW_GOLD)
-	((D2_CONTROL_GOLD*) d2_GuiElementTable)[row].value_05c = 1;
+	((D2_CONTROL_GOLD*) d2_GuiElementTable)[row].centered = 1;
 	((D2_CONTROL_GOLD*) d2_GuiElementTable)[row].width =
 		((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[d2_CurrentWindowId].width;
 #else
-	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[row].value_06c)) = 1;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[row].centered)) = 1;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[row].width)) =
 		((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId].width;
 #endif
@@ -8396,7 +8396,7 @@ void ob_GebaeudeRaumErweitern(unsigned char* productionBuilding)
 		r = (char*) he_ff_Handlung(2, 0, 0x1f, 3, ((BUILDING_RECORD*) productionBuilding)->entity_id.s32);
 		while (r != 0) {
 			for (room_index = 0; room_index < room_count; room_index++) {
-				((D2_GUI_CONTROL*) (d2_GuiElementTable))[room_slots[room_index * 3 + 1]].value_1f4.bits = 0;
+				((D2_GUI_CONTROL*) (d2_GuiElementTable))[room_slots[room_index * 3 + 1]].progress.bits = 0;
 				if ((unsigned short) *(short*) (r + 0xb0) == room_slots[room_index * 3]) {
 					float duration;
 					int elapsed_minutes;
@@ -8409,7 +8409,7 @@ void ob_GebaeudeRaumErweitern(unsigned char* productionBuilding)
 					duration_minutes = gm_time_DeltaTime(r + 0x44, r + 0x52);
 					duration = (float) duration_minutes;
 					elapsed_minutes = gm_time_DeltaTime(r + 0x44, (char*) &gm_ClockTimestampNow);
-					((D2_GUI_CONTROL*) (d2_GuiElementTable))[room_button_id].value_1f4.real =
+					((D2_GUI_CONTROL*) (d2_GuiElementTable))[room_button_id].progress.real =
 						(float) elapsed_minutes / duration;
 					break;
 				}
@@ -9895,8 +9895,8 @@ void ob_HandleBepflanzung(char* building)
 			plant_control_ids[tmp] = control_id;
 			if (plant_radio_group_id == -1) {
 				plant_radio_group_id = d2_CreateRadioGroup(1, control_id);
-				*(unsigned int*) (&((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id].value_038) = 1;
-				*(unsigned int*) (&((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id].value_03c) = 1;
+				*(unsigned int*) (&((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id].focused) = 1;
+				*(unsigned int*) (&((D2_GUI_CONTROL*) (d2_GuiElementTable))[control_id].highlighted) = 1;
 			}
 			else {
 				d2_AddToRadioGroup(plant_radio_group_id, control_id);
@@ -11091,8 +11091,8 @@ void d2_ResetTrainingRows(void)
 
 typedef struct D2_CONTROL_TL {
 	char pad00[0x28];
-	int value_038;
-	int value_03c;
+	int focused;
+	int highlighted;
 	char pad30[0x4c - 0x30];
 	int value_05c;
 	char pad50[0x1c0 - 0x50];

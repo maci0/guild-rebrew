@@ -647,7 +647,7 @@ int opt_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* 
 	for (i = 0; i < count; i++) {
 		recs[i].id = d2_ShowTxt(0, (short) (i * 24), recs[i].name, d2_CurrentWindowId);
 		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].value_05c) = 1;
-		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].value_06c) = 1;
+		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].centered) = 1;
 		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].width) = (((Win*) d2_CurrentWindow)->fc);
 		(((D2_CONTROL_TL*) d2_GuiElementTable)[recs[i].id].flags_1d0) = 3;
 	}
@@ -2774,7 +2774,7 @@ int d2_AddMenuOptionButton(int option, int text, int window)
 	int control;
 
 	control = d2_CreateButtonOnWin(0x20, option * 46 + 10, 0xbf, text, window);
-	((D2_GUI_CONTROL*) d2_GuiElementTable)[control].value_06c = 1;
+	((D2_GUI_CONTROL*) d2_GuiElementTable)[control].centered = 1;
 	d2_SetElementWidth(control, 300);
 	return control;
 }

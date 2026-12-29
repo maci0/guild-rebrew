@@ -102,7 +102,7 @@ typedef struct D2_CONTROL_TL {
 	char pad16[0x4c - 0x16];
 	int value_05c;
 	char pad50[0x5c - 0x50];
-	int value_06c;
+	int centered;
 	char pad60[0x2e8 - 0x60];
 	void* associated_object;
 } D2_CONTROL_TL;
@@ -167,7 +167,7 @@ typedef struct D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog {
 	char pad00[0x14];
 	short width;
 	char pad16[0x5c - 0x16];
-	int value_06c;
+	int centered;
 	char pad60[0x2ec - 0x60];
 } D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog;
 
@@ -573,7 +573,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			}
 			txt = d2_ShowTxt(0, 0, buf[0], d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_GuiElementTable)[txt].width = WINDOW_WIDTH(d2_CurrentWindow, 0);
-			((D2_CONTROL_TL*) d2_GuiElementTable)[txt].value_06c = 1;
+			((D2_CONTROL_TL*) d2_GuiElementTable)[txt].centered = 1;
 			d2_SetElementFont(txt, 0x54);
 			d2_SetElementValue(dlg, 0, 0x64, (int) (frac * 100.0f));
 		}
@@ -799,26 +799,26 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 	control_offset = text_id * sizeof(D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog);
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))->width =
 		MAIN_WINDOW_WIDTH;
-	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))->value_06c = 1;
+	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))->centered = 1;
 #else
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = MAIN_WINDOW_WIDTH;
-	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
+	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].centered = 1;
 #endif
 	d2_SetElementFont(text_id, 0x53);
 	io_sprintf(label, 0x403f, *(unsigned short*) (workshop_owner + 0xa));
 	text_id = d2_ShowTxt(0x12c, 0x64, label, ids[1]);
 	d2_SetElementFont(text_id, 0x53);
-	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
+	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].centered = 1;
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = 0xc8;
 	io_sprintf(label, 0x4040, ahm_CalcWorkshopOutputScore(e));
 	text_id = d2_ShowTxt(0x12c, 0x82, label, ids[1]);
 	d2_SetElementFont(text_id, 0x53);
 #ifdef REBREW_GOLD
 	control_offset = text_id * sizeof(D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog);
-	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))->value_06c = 1;
+	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))->centered = 1;
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))->width = 0xc8;
 #else
-	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
+	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].centered = 1;
 	((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = 0xc8;
 #endif
 	io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
@@ -876,13 +876,13 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 #ifdef REBREW_GOLD
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width =
 				((D2_WIN*) d2_CurrentWindow)->width;
-			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
+			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].centered = 1;
 #else
 			control_offset = text_id * sizeof(D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog);
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))->width =
 				((D2_WIN*) d2_CurrentWindow)->width;
-			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))
-				->value_06c = 1;
+			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) ((char*) d2_GuiElementTable + control_offset))->centered =
+				1;
 #endif
 			d2_SetElementFont(text_id, 0x54);
 			d2_SetElementValue(*gauge_id, 0, 0x64, (int) (progress.fraction * 100.0f));
@@ -919,23 +919,23 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 #if defined(REBREW_GOLD)
 			text_id = d2_ShowTxt(0, 0, label, ids[1]);
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = MAIN_WINDOW_WIDTH;
-			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
+			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].centered = 1;
 			d2_SetElementFont(text_id, 0x53);
 #else
 			ids[9] = d2_ShowTxt(0, 0, label, ids[1]);
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[ids[9]].width = MAIN_WINDOW_WIDTH;
-			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[ids[9]].value_06c = 1;
+			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[ids[9]].centered = 1;
 			d2_SetElementFont(ids[9], 0x53);
 #endif
 			io_sprintf(label, 0x403f, *(unsigned short*) (workshop_owner + 0xa));
 			text_id = d2_ShowTxt(0x12c, 0x64, label, ids[1]);
 			d2_SetElementFont(text_id, 0x53);
-			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
+			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].centered = 1;
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = 0xc8;
 			io_sprintf(label, 0x4040, ahm_CalcWorkshopOutputScore(e));
 			text_id = d2_ShowTxt(0x12c, 0x82, label, ids[1]);
 			d2_SetElementFont(text_id, 0x53);
-			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].value_06c = 1;
+			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].centered = 1;
 			((D2_CONTROL_TL_d2_RunAlchemistryWorkshopDialog*) d2_GuiElementTable)[text_id].width = 0xc8;
 			io_sprintf(label, (int) "%s", txt_TextTable.txt_TextEntries[0x4172]);
 			ids[4] = d2_CreateButtonOnWin(0x14a, 0xbe, 0xc5, txt_TextTable.txt_TextEntries[0x42f9], ids[1]);

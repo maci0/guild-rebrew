@@ -1309,7 +1309,7 @@ void d2_InitDefaultMenueProfile(void)
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x28];
-	int value_038;
+	int focused;
 	char pad2c[0x48 - 0x2c];
 	int value_058;
 	char pad4c[0x1c0 - 0x4c];
@@ -1347,7 +1347,7 @@ int d2_ChooseTutorial(void)
 		ids[i] = (int) item;
 		index = (int) item;
 		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].value_058) = 1;
-		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].value_038) = d2_CompletedTutorialFlags[i];
+		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].focused) = d2_CompletedTutorialFlags[i];
 		(*&((D2_CONTROL_TL*) ((char*) d2_GuiElementTable))[index].flags_1d0) &= -3;
 	}
 	item = (char*) io_Text("%ia[%s]$N", 0x3f20);
@@ -1367,7 +1367,7 @@ int d2_ChooseTutorial(void)
 				index = index * 0x40 - index;
 				index = index * 0xc;
 #endif
-				if (*&((D2_CONTROL_TL*) (((char*) d2_GuiElementTable) + index))->value_038 != 0) {
+				if (*&((D2_CONTROL_TL*) (((char*) d2_GuiElementTable) + index))->focused != 0) {
 					d2_SetElementEnabled(result, 1);
 					break;
 				}
@@ -1395,7 +1395,7 @@ int d2_ChooseTutorial(void)
 						index = index * 0x40 - index;
 						index = index * 0xc;
 #endif
-						if (*&((D2_CONTROL_TL*) (((char*) d2_GuiElementTable) + index))->value_038 != 0) {
+						if (*&((D2_CONTROL_TL*) (((char*) d2_GuiElementTable) + index))->focused != 0) {
 							n++;
 							d2_CompletedTutorialFlags[k] = 1;
 						}

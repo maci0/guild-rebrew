@@ -23,7 +23,7 @@ typedef struct GOLD_GUI_WINDOW {
 	int step;
 	char unk_268[4];
 	int id;
-	int unk_270;            /* 0x270: redraw countdown */
+	int redraw_countdown;   /* 0x270 */
 	int unk_274;            /* 0x274 */
 	int border_resource_id; /* 0x278 */
 	short font;
@@ -40,8 +40,5 @@ typedef struct GOLD_GUI_WINDOW {
 } GOLD_GUI_WINDOW;
 /* SIZE 0x3c4 */
 typedef char GOLD_GUI_WINDOW_size_check[(sizeof(GOLD_GUI_WINDOW) == 0x3c4) ? 1 : -1];
-
-#ifdef REBREW_GOLD
-#endif
 
 #endif
