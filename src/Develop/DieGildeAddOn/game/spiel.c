@@ -2967,7 +2967,7 @@ void* gm_fn_Objekt(void)
 	if (gm_QueryActive != 0) {
 		gm_QueryActive = 0;
 		if (gm_ObjectQueryIncludeChildren != 0 && *(int*) ((char*) current + 0x14) != 0) {
-			((int*) spiel_DiplomacyRecords.g_8f9500)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
+			((int*) spiel_DiplomacyRecords.gm_ObjectQueryStack)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
 				*(int*) ((char*) current + 0x14);
 			gm_QueryBaseRegistry.gm_QueryMatchCount++;
 		}
@@ -3044,18 +3044,19 @@ void* gm_fn_Objekt(void)
 				int fld;
 				fld = *(int*) ((char*) current + 0x14);
 				if (fld != 0 && gm_ObjectQueryIncludeChildren != 0) {
-					((int*) spiel_DiplomacyRecords.g_8f9500)[gm_QueryBaseRegistry.gm_QueryMatchCount] = fld;
+					((int*) spiel_DiplomacyRecords.gm_ObjectQueryStack)[gm_QueryBaseRegistry.gm_QueryMatchCount] = fld;
 					goto lab_43e;
 				}
 			}
 			else {
 				if (gm_ObjectQueryIncludeChildren != 0 && gm_QueryBaseRegistry.gm_QueryMatchCount != 0) {
 					current =
-						(unsigned short*) spiel_DiplomacyRecords.g_8f94fc[gm_QueryBaseRegistry.gm_QueryMatchCount];
+						(unsigned short*)
+							spiel_DiplomacyRecords.gm_ObjectQueryStackPre[gm_QueryBaseRegistry.gm_QueryMatchCount];
 					gm_QueryBaseRegistry.gm_QueryMatchCount--;
 					gm_QueryCursor = current;
 					if (*(int*) ((char*) current + 0x14) != 0) {
-						((int*) spiel_DiplomacyRecords.g_8f9500)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
+						((int*) spiel_DiplomacyRecords.gm_ObjectQueryStack)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
 							*(int*) ((char*) current + 0x14);
 					lab_43e:
 						gm_QueryBaseRegistry.gm_QueryMatchCount++;
@@ -3091,7 +3092,7 @@ int* gm_FindNextQueryItem(void)
 		gm_QueryActive = 0;
 		if (inc_children && *(int*) ((char*) gm_QueryCursor + 0x14)) {
 			match_count = gm_QueryBaseRegistry.gm_QueryMatchCount;
-			spiel_DiplomacyRecords.g_8f9500[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
+			spiel_DiplomacyRecords.gm_ObjectQueryStack[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
 			match_count++;
 			gm_QueryBaseRegistry.gm_QueryMatchCount = match_count;
 		}
@@ -3125,7 +3126,7 @@ int* gm_FindNextQueryItem(void)
 		if (gm_QueryCursor) {
 			if (inc_children && *(int*) ((char*) gm_QueryCursor + 0x14)) {
 				match_count = gm_QueryBaseRegistry.gm_QueryMatchCount;
-				spiel_DiplomacyRecords.g_8f9500[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
+				spiel_DiplomacyRecords.gm_ObjectQueryStack[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
 				match_count++;
 				gm_QueryBaseRegistry.gm_QueryMatchCount = match_count;
 				goto match;
@@ -3135,12 +3136,12 @@ int* gm_FindNextQueryItem(void)
 			if (!inc_children || !(match_count = gm_QueryBaseRegistry.gm_QueryMatchCount)) {
 				return 0;
 			}
-			next = (unsigned short*) spiel_DiplomacyRecords.g_8f94fc[match_count];
+			next = (unsigned short*) spiel_DiplomacyRecords.gm_ObjectQueryStackPre[match_count];
 			match_count--;
 			gm_QueryBaseRegistry.gm_QueryMatchCount = match_count;
 			gm_QueryCursor = next;
 			if (*(int*) ((char*) gm_QueryCursor + 0x14)) {
-				spiel_DiplomacyRecords.g_8f9500[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
+				spiel_DiplomacyRecords.gm_ObjectQueryStack[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
 				match_count++;
 				gm_QueryBaseRegistry.gm_QueryMatchCount = match_count;
 			}
@@ -3214,7 +3215,7 @@ match:
 			goto unlink;
 		}
 		if (inc_children && *(int*) ((char*) gm_QueryCursor + 0x14)) {
-			spiel_DiplomacyRecords.g_8f9500[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
+			spiel_DiplomacyRecords.gm_ObjectQueryStack[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
 			match_count++;
 			gm_QueryBaseRegistry.gm_QueryMatchCount = match_count;
 		}
@@ -3229,12 +3230,12 @@ match:
 		if (!match_count) {
 			return 0;
 		}
-		next = (unsigned short*) spiel_DiplomacyRecords.g_8f94fc[match_count];
+		next = (unsigned short*) spiel_DiplomacyRecords.gm_ObjectQueryStackPre[match_count];
 		match_count--;
 		gm_QueryBaseRegistry.gm_QueryMatchCount = match_count;
 		gm_QueryCursor = next;
 		if (*(int*) ((char*) gm_QueryCursor + 0x14)) {
-			spiel_DiplomacyRecords.g_8f9500[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
+			spiel_DiplomacyRecords.gm_ObjectQueryStack[match_count] = *(int*) ((char*) gm_QueryCursor + 0x14);
 			match_count++;
 			gm_QueryBaseRegistry.gm_QueryMatchCount = match_count;
 		}
@@ -3371,7 +3372,7 @@ void* gm_NextQueryItemMatch(void)
 	if (gm_QueryActive != 0) {
 		gm_QueryActive = 0;
 		if (gm_ObjectQueryIncludeChildren != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-			((int*) spiel_DiplomacyRecords.g_8f9500)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
+			((int*) spiel_DiplomacyRecords.gm_ObjectQueryStack)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
 				*(int*) ((char*) cur + 0x14);
 			gm_QueryBaseRegistry.gm_QueryMatchCount++;
 		}
@@ -3395,7 +3396,7 @@ void* gm_NextQueryItemMatch(void)
 		gm_QueryCursor = cur;
 		if (cur != 0) {
 			if (gm_ObjectQueryIncludeChildren != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-				((int*) spiel_DiplomacyRecords.g_8f9500)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
+				((int*) spiel_DiplomacyRecords.gm_ObjectQueryStack)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
 					*(int*) ((char*) cur + 0x14);
 				gm_QueryBaseRegistry.gm_QueryMatchCount++;
 			}
@@ -3404,11 +3405,12 @@ void* gm_NextQueryItemMatch(void)
 			if (gm_ObjectQueryIncludeChildren == 0 || gm_QueryBaseRegistry.gm_QueryMatchCount == 0) {
 				return 0;
 			}
-			cur = (unsigned short*) spiel_DiplomacyRecords.g_8f94fc[gm_QueryBaseRegistry.gm_QueryMatchCount];
+			cur = (unsigned short*)
+					  spiel_DiplomacyRecords.gm_ObjectQueryStackPre[gm_QueryBaseRegistry.gm_QueryMatchCount];
 			gm_QueryBaseRegistry.gm_QueryMatchCount--;
 			gm_QueryCursor = cur;
 			if (*(int*) ((char*) cur + 0x14) != 0) {
-				((int*) spiel_DiplomacyRecords.g_8f9500)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
+				((int*) spiel_DiplomacyRecords.gm_ObjectQueryStack)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
 					*(int*) ((char*) cur + 0x14);
 				gm_QueryBaseRegistry.gm_QueryMatchCount++;
 			}
@@ -3466,7 +3468,7 @@ void* gm_NextQueryItemMatch(void)
 			gm_QueryCursor = cur;
 			if (cur != 0) {
 				if (gm_ObjectQueryIncludeChildren != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-					((int*) spiel_DiplomacyRecords.g_8f9500)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
+					((int*) spiel_DiplomacyRecords.gm_ObjectQueryStack)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
 						*(int*) ((char*) cur + 0x14);
 					gm_QueryBaseRegistry.gm_QueryMatchCount++;
 				}
@@ -3475,11 +3477,12 @@ void* gm_NextQueryItemMatch(void)
 				if (gm_ObjectQueryIncludeChildren == 0 || gm_QueryBaseRegistry.gm_QueryMatchCount == 0) {
 					return 0;
 				}
-				cur = (unsigned short*) spiel_DiplomacyRecords.g_8f94fc[gm_QueryBaseRegistry.gm_QueryMatchCount];
+				cur = (unsigned short*)
+						  spiel_DiplomacyRecords.gm_ObjectQueryStackPre[gm_QueryBaseRegistry.gm_QueryMatchCount];
 				gm_QueryBaseRegistry.gm_QueryMatchCount--;
 				gm_QueryCursor = cur;
 				if (*(int*) ((char*) cur + 0x14) != 0) {
-					((int*) spiel_DiplomacyRecords.g_8f9500)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
+					((int*) spiel_DiplomacyRecords.gm_ObjectQueryStack)[gm_QueryBaseRegistry.gm_QueryMatchCount] =
 						*(int*) ((char*) cur + 0x14);
 					gm_QueryBaseRegistry.gm_QueryMatchCount++;
 				}

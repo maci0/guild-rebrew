@@ -237,7 +237,7 @@
         "ret = 0"
       ],
       "doc": "No further object matches, the lookup is over.",
-      "src": "gm_fn_Objekt:114"
+      "src": "gm_fn_Objekt:115"
     },
     {
       "from": "exhausted",

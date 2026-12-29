@@ -88,8 +88,8 @@ typedef struct SPIEL_DIPLOMACYRECORDS {
 	char gm_EntityRelationMatrix[768][768];
 	int gm_ManufacturerPrototypeByType[25];
 	unsigned char reserved_90064[24];
-	int g_8f94fc[1];
-	int g_8f9500[20488];
+	int gm_ObjectQueryStackPre[1];
+	int gm_ObjectQueryStack[20488];
 } SPIEL_DIPLOMACYRECORDS;
 typedef char check_spiel_DiplomacyRecords_size[sizeof(SPIEL_DIPLOMACYRECORDS) == 671904 ? 1 : -1];
 extern SPIEL_DIPLOMACYRECORDS spiel_DiplomacyRecords;
@@ -111,16 +111,18 @@ extern SPIEL_DIPLOMACYDELTASTORE spiel_DiplomacyDeltaStore;
 typedef struct SPIEL_DIPLOMACYRECORDS {
 	char gm_EntityRelationMatrix[768][768];
 	unsigned char reserved_90000[124];
-	int g_8f94fc[1];
-	int g_8f9500[20480];
+	int gm_ObjectQueryStackPre[1];
+	int gm_ObjectQueryStack[20480];
 	unsigned char reserved_a4080[32];
 	int gm_CollectedTradeItemIds[732];
 } SPIEL_DIPLOMACYRECORDS;
 typedef char check_spiel_DiplomacyRecords_size[sizeof(SPIEL_DIPLOMACYRECORDS) == 674832 ? 1 : -1];
 typedef char check_spiel_DiplomacyRecords_gm_EntityRelationMatrix_off
 	[offsetof(SPIEL_DIPLOMACYRECORDS, gm_EntityRelationMatrix) == 0 ? 1 : -1];
-typedef char check_spiel_DiplomacyRecords_g_8f94fc_off[offsetof(SPIEL_DIPLOMACYRECORDS, g_8f94fc) == 589948 ? 1 : -1];
-typedef char check_spiel_DiplomacyRecords_g_8f9500_off[offsetof(SPIEL_DIPLOMACYRECORDS, g_8f9500) == 589952 ? 1 : -1];
+typedef char check_spiel_DiplomacyRecords_gm_ObjectQueryStackPre_off
+	[offsetof(SPIEL_DIPLOMACYRECORDS, gm_ObjectQueryStackPre) == 589948 ? 1 : -1];
+typedef char check_spiel_DiplomacyRecords_gm_ObjectQueryStack_off
+	[offsetof(SPIEL_DIPLOMACYRECORDS, gm_ObjectQueryStack) == 589952 ? 1 : -1];
 typedef char check_spiel_DiplomacyRecords_gm_CollectedTradeItemIds_off
 	[offsetof(SPIEL_DIPLOMACYRECORDS, gm_CollectedTradeItemIds) == 671904 ? 1 : -1];
 extern SPIEL_DIPLOMACYRECORDS spiel_DiplomacyRecords;

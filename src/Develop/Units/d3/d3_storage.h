@@ -271,7 +271,7 @@ extern char d3_ModelListSentinel[516];
 extern float d3_FrustumHalfFovY;
 extern int d3_DefaultEffectMaterial[26];
 extern char d3_ModelListTailSentinel[516];
-extern void* g_633448;
+extern void* d3s_ShadowFakeObject;
 #define D3_INV_VIEWPORT_ZFAR d3_InvViewportZFar
 #define D3_FOG_END d3_FogEnd
 #define D3_RASTER_LEFT_X_STEP d3_RasterLeftXStep
@@ -285,7 +285,7 @@ extern void* g_633448;
 #define D3_MODEL_LIST_END_SENTINEL (d3_ModelListTailSentinel + 4)
 #define D3_FRUSTUM_HALF_FOV_Y d3_FrustumHalfFovY
 #define D3_DEFAULT_EFFECT_MATERIAL (d3_DefaultEffectMaterial[0])
-#define D3_FRAME_VERTEX_COUNT (*(int*) &g_633448)
+#define D3_FRAME_VERTEX_COUNT (*(int*) &d3s_ShadowFakeObject)
 #else
 typedef struct D3_MODELLISTTABLES {
 	int d3_CurrentSceneStat;
@@ -491,7 +491,7 @@ typedef char
 #else
 typedef struct D3_SCENECTXDATA {
 	char d3_Universes[63232];
-	int g_10529c0;
+	int d3_RasterSpanWidth;
 	float d3_ViewportX;
 	float d3_ViewportZNear;
 	int d3_RasterSpanZStep;
@@ -513,7 +513,8 @@ typedef struct D3_SCENECTXDATA {
 } D3_SCENECTXDATA;
 typedef char check_d3_SceneCtxData_size[sizeof(D3_SCENECTXDATA) == 63752 ? 1 : -1];
 typedef char check_d3_SceneCtxData_d3_Universes_off[offsetof(D3_SCENECTXDATA, d3_Universes) == 0 ? 1 : -1];
-typedef char check_d3_SceneCtxData_g_10529c0_off[offsetof(D3_SCENECTXDATA, g_10529c0) == 63232 ? 1 : -1];
+typedef char
+	check_d3_SceneCtxData_d3_RasterSpanWidth_off[offsetof(D3_SCENECTXDATA, d3_RasterSpanWidth) == 63232 ? 1 : -1];
 typedef char check_d3_SceneCtxData_d3_ViewportX_off[offsetof(D3_SCENECTXDATA, d3_ViewportX) == 63236 ? 1 : -1];
 typedef char check_d3_SceneCtxData_d3_ViewportZNear_off[offsetof(D3_SCENECTXDATA, d3_ViewportZNear) == 63240 ? 1 : -1];
 typedef char

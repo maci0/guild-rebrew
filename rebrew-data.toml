@@ -204689,8 +204689,10 @@ backing = "nt_LocalSessionInfo"
 type = "char[]"
 
 ["GOLDTL.0x007e25a0"]
-name = "g_7e25a0"
+name = "main_WindowVersionBuf"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-29T19:42:01+00:00"
 
 ["GOLDTL.0x007e25e0"]
 name = "nt_ServerDllDir"
@@ -205027,14 +205029,18 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x008f94fc"]
-name = "g_8f94fc"
+name = "gm_ObjectQueryStackPre"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T19:42:01+00:00"
 
 ["GOLDTL.0x008f9500"]
-name = "g_8f9500"
+name = "gm_ObjectQueryStack"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T19:42:01+00:00"
 
 ["GOLDTL.0x0090d520"]
 name = "g_90d520"
@@ -216785,8 +216791,10 @@ name = "g_7e254a"
 type = "char[]"
 
 ["GOLDDETL.0x0078a920"]
-name = "g_7e25a0"
+name = "main_WindowVersionBuf"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-29T19:42:04+00:00"
 
 ["GOLDDETL.0x0078a960"]
 name = "nt_ServerDllDir"

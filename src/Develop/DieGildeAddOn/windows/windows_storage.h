@@ -274,12 +274,13 @@ extern D2_NEWGAMESLOTS d2_NewGameSlots;
 typedef struct MAIN_CONNENTRIES {
 	struct NT_SESSION_INFO nt_LocalSessionInfo;
 	unsigned char reserved_6a[22];
-	char g_7e25a0[64];
+	char main_WindowVersionBuf[64];
 } MAIN_CONNENTRIES;
 typedef char check_main_ConnEntries_size[sizeof(MAIN_CONNENTRIES) == 192 ? 1 : -1];
 typedef char
 	check_main_ConnEntries_nt_LocalSessionInfo_off[offsetof(MAIN_CONNENTRIES, nt_LocalSessionInfo) == 0 ? 1 : -1];
-typedef char check_main_ConnEntries_g_7e25a0_off[offsetof(MAIN_CONNENTRIES, g_7e25a0) == 128 ? 1 : -1];
+typedef char
+	check_main_ConnEntries_main_WindowVersionBuf_off[offsetof(MAIN_CONNENTRIES, main_WindowVersionBuf) == 128 ? 1 : -1];
 extern MAIN_CONNENTRIES main_ConnEntries;
 
 extern char nt_DllPathBuf[260];

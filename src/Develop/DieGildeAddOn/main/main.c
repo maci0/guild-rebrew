@@ -1621,7 +1621,7 @@ int main_OpenGameEngine(void)
 #if defined(REBREW_GOLDDE)
 	io_Text("$ADie Gilde - Gold Edition - Version 2.05$X");
 #else
-	io_Text((char*) 0x73, main_ConnEntries.g_7e25a0);
+	io_Text((char*) 0x73, main_ConnEntries.main_WindowVersionBuf);
 #endif
 	nt_InitTCP(0, 0);
 	cm_ResetCommandQueue();
@@ -1778,7 +1778,7 @@ int main_OpenGameEngine(void)
 #if defined(REBREW_GOLDDETL)
 	io_Text("$ADie Gilde - Gold Edition - Version 2.05$X");
 #else
-	io_Text((char*) 0x73, main_ConnEntries.g_7e25a0);
+	io_Text((char*) 0x73, main_ConnEntries.main_WindowVersionBuf);
 #endif
 	nt_InitTCP(0, 0);
 	cm_ResetCommandQueue();
@@ -1896,10 +1896,10 @@ int main_OpenGameEngine(void)
 #endif
 
 #if defined(REBREW_GOLD)
-#define WINDOW_VERSION_BUF main_ConnEntries.g_7e25a0
+#define WINDOW_VERSION_BUF main_ConnEntries.main_WindowVersionBuf
 #define WINDOW_FULLSCREEN_MODE 3
 #else
-#define WINDOW_VERSION_BUF main_ConnEntries.g_7e25a0
+#define WINDOW_VERSION_BUF main_ConnEntries.main_WindowVersionBuf
 #define WINDOW_FULLSCREEN_MODE 0
 #endif
 /* ADDRESS: GOLDDETL 0x00520890 */

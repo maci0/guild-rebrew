@@ -121,7 +121,7 @@ int d3_ObjectsUnused1 = 0;
 int d3_CurrentContextIndex = 0;
 #if defined(REBREW_GOLD)
 char* d3_ActiveCamera;
-void* g_633448 = 0;
+void* d3s_ShadowFakeObject = 0;
 void* d3_MirrorObject = 0;
 unsigned char d3_HardwareRendering = 0;
 unsigned char d3_FloorNoise[256][256];
@@ -419,7 +419,6 @@ extern void* d3_PolyList1;
 extern void* d3_PolyList2;
 #endif
 extern char d3_HardwareAvailable;
-extern void* g_633448;
 
 /* ADDRESS: GOLD 0x00438f60 */
 /* ADDRESS: GOLDDE 0x00438f60 */
@@ -4271,10 +4270,10 @@ void d3_Close(void)
 	}
 	d3_Initialized = 0;
 	saved = d3_CurrentContextIndex;
-	(*(int**) ((char*) g_633448 + 0x1ec))[0x3f] = (d3s_ShadowCellCount >> 4) * 25;
-	(*(int**) ((char*) g_633448 + 0x1ec))[0x40] = d3s_ShadowCellCount * 2;
-	d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) g_633448);
-	g_633448 = 0;
+	(*(int**) ((char*) d3s_ShadowFakeObject + 0x1ec))[0x3f] = (d3s_ShadowCellCount >> 4) * 25;
+	(*(int**) ((char*) d3s_ShadowFakeObject + 0x1ec))[0x40] = d3s_ShadowCellCount * 2;
+	d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) d3s_ShadowFakeObject);
+	d3s_ShadowFakeObject = 0;
 	i = 0;
 	context = (char*) d3_SceneCtxData.d3_Universes + 0x80;
 	do {
@@ -6620,8 +6619,8 @@ void d3_ResetSceneState(char increment)
 		++d3_CurrentTick;
 	}
 	d3_LightingUpdatePending = 0;
-	((ResetOwner*) g_633448)->state->face_count = 0;
-	((ResetOwner*) g_633448)->state->vert_count = 0;
+	((ResetOwner*) d3s_ShadowFakeObject)->state->face_count = 0;
+	((ResetOwner*) d3s_ShadowFakeObject)->state->vert_count = 0;
 	d3s_BuildingPolyCount = 0;
 	d3s_BuildingPointCount = 0;
 }
@@ -6696,13 +6695,13 @@ void d3_Draw(unsigned int pass, int overlay)
 			d3_FogColor & 0xff
 		);
 	}
-	object = g_633448;
+	object = d3s_ShadowFakeObject;
 	d3_SineTableReady = 0;
 	d3_FrameUpdatedObjectCount = 0;
 	d3_FrameDepthBuffers.d3_FrameMaxDepth = 0.0f;
 	d3_FrameDepthBuffers.d3_FrameMinDepth = 10000000000.0f;
 	*(int*) (*(char**) (object + 0x1ec) + 0x100) = 0;
-	object = g_633448;
+	object = d3s_ShadowFakeObject;
 	*(int*) (*(char**) (object + 0x1ec) + 0xfc) = 0;
 	if ((void*) d3_CurrentFloor) {
 		if (d3_FogEnabled && d3_FloorFogClampEnabled) {
@@ -6725,7 +6724,7 @@ void d3_Draw(unsigned int pass, int overlay)
 	d3_FrameVisibleObjectCount = 0;
 	d3_FrameTestedObjectCount = 0;
 	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, pass, d3_AddObject2DrawingQueue, 0);
-	object = g_633448;
+	object = d3s_ShadowFakeObject;
 	if (*(int*) (*(char**) (object + 0x1ec) + 0x100) > 0 && d3d_UsedZBufferFormat.applied.shadows) {
 		d3_AddObject2DrawingQueue(object, 0);
 	}
@@ -6754,7 +6753,7 @@ void d3_Draw(unsigned int pass, int overlay)
 	d3_LastFrameVisibleVertexCount = d3_FrameVisibleVertexCount;
 	d3_LastFrameFaceCount = d3_FrameSubmittedFaceCount;
 	d3_LastFrameVertexCount = d3_FrameSubmittedVertexCount;
-	object = *(char**) ((char*) g_633448 + 0x1cc);
+	object = *(char**) ((char*) d3s_ShadowFakeObject + 0x1cc);
 	d3_LastFrameShadowFaceCount = *(int*) (object + 0xc);
 	d3_DrawPolys();
 	d3_LastFrameTextureBytes = d3_FrameTextureBytes;

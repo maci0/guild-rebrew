@@ -626,7 +626,6 @@ extern char* d3_FlaggedObjects[];
 extern int d3_FlaggedObjectCount;
 extern int* shadow_supermap;
 extern void* d3s_BuildingPointBuffer;
-extern void* g_633448;
 extern char d3s_ShadowsInitialized;
 
 #if !defined(REBREW_GOLD)
@@ -1301,7 +1300,7 @@ char GenerateShadowPolys(int* decal, D3_FLOOR_GOLD* floor)
 
 	s = (ShadowDecal*) decal;
 	ok = 0;
-	mesh = (ShadowDecalMesh*) (*(char**) ((char*) g_633448 + 0x1ec) + 0xf4);
+	mesh = (ShadowDecalMesh*) (*(char**) ((char*) d3s_ShadowFakeObject + 0x1ec) + 0xf4);
 	light = s->light;
 	tex = s->tex;
 	c[2] = (unsigned char) (int) *(float*) (light + 0x5c);
@@ -1716,7 +1715,7 @@ char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* 
 	rec = 0;
 	if (d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 && node->p1ec != 0 &&
 		(other->flags & NODE_CASTS_SHADOW) != 0 &&
-		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < d3s_ShadowCellCount * 2 - 2 && other->f94 != 0.0) {
+		((D3_SHADOW_MAP_NODE*) d3s_ShadowFakeObject)->p1ec->f100 < d3s_ShadowCellCount * 2 - 2 && other->f94 != 0.0) {
 		m = node->p1ec;
 		i = 0;
 		do {
@@ -1858,7 +1857,7 @@ char CalculateShadow(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* 
 			 RecalcShadowTexture)((char*) node, (char*) q, p1, grid, va, vb, (char*) other, rec);
 	unchanged:
 		if (((char (*)(D3_SHADOW_MAP_ITEM*, int)) GenerateShadowPolys)(rec, d3_CurrentFloor)) {
-			((D3_SHADOW_MAP_NODE*) g_633448)->f210 |= 4;
+			((D3_SHADOW_MAP_NODE*) d3s_ShadowFakeObject)->f210 |= 4;
 		}
 	}
 end:

@@ -163,13 +163,13 @@ void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int u
 	}
 	do {
 		leftInt = (d3_FrameDepthBuffers.d3_RasterLeftX + 0xffff) >> 16;
-		d3_SceneCtxData.g_10529c0 = ((d3_FrameDepthBuffers.d3_RasterRightX + 0xffff) >> 16) - leftInt;
-		if (d3_SceneCtxData.g_10529c0 > 0) {
+		d3_SceneCtxData.d3_RasterSpanWidth = ((d3_FrameDepthBuffers.d3_RasterRightX + 0xffff) >> 16) - leftInt;
+		if (d3_SceneCtxData.d3_RasterSpanWidth > 0) {
 			cb((((leftInt << 16) - d3_FrameDepthBuffers.d3_RasterLeftX) * d3_SceneCtxData.d3_RasterSpanZStep >> 16) +
 				   D3_RASTER_LEFT_Z,
 			   d3_SceneCtxData.d3_RasterSpanZStep,
 			   mode,
-			   d3_SceneCtxData.g_10529c0,
+			   d3_SceneCtxData.d3_RasterSpanWidth,
 			   d3_ScanHeadStorage.d3_RasterRowOffset + leftInt,
 			   d3_scan_Storage.d3_RasterHeightGrid,
 			   leftInt,

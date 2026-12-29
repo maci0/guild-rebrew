@@ -62,7 +62,7 @@ stateDiagram-v2
 | 6 | Armed on old cursor | next | `more` | Match returned | Continues from the previous query's cursor with the new filters. | `active = 0`<br>`ret = 1` |  | `gm_fn_Objekt:14` |
 | 7 | Armed on old cursor | next | `!more` | End of walk | Nothing passes the filters from the old position on. | `active = 0`<br>`ret = 0` |  | `gm_fn_Objekt:11` |
 | 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `gm_fn_Objekt:22` |
-| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `gm_fn_Objekt:114` |
+| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `gm_fn_Objekt:115` |
 | 10 | End of walk | next |  | End of walk | The search is over and finds no further object. | `ret = 0` |  | `gm_fn_Objekt:11` |
 | 11 | No query | next |  | No query | No lookup is running, so there is nothing to return. | `ret = 0` |  | `gm_fn_Objekt:11` |
 
