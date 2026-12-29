@@ -228,6 +228,7 @@
   ],
   "notes": [
     "Month names are text ids month + 0x4f.",
-    "Labels with ids of 0x4800 and above are treated as direct string pointers."
+    "Labels with ids of 0x4800 and above are treated as direct string pointers.",
+    "Both DirectDraw editions use eight aligned fill and copy blocks for scratch buffers, date fields, and the remembered label (GOLD and GOLDDE 0x004b2ed0)."
   ]
 }

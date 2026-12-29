@@ -4401,6 +4401,7 @@ instruction, and edition differences.
 
 - Month names are text ids month + 0x4f.
 - Labels with ids of 0x4800 and above are treated as direct string pointers.
+- Both DirectDraw editions use eight aligned fill and copy blocks for scratch buffers, date fields, and the remembered label (GOLD and GOLDDE 0x004b2ed0).
 
 ### [Chronicle demand change](machines/events/history-demand-command.md)
 
@@ -4431,7 +4432,8 @@ instruction, and edition differences.
 - RND_AMTSTRAEGER and RND_AMTSTRAEGERIN share one code; RND_AMTSTRAEGERIN stands first in the table, so the longer name is found.
 - The BISCHOF search accepts a person with office 0x15 without testing that he is active, because the active test only belongs to office 0x1a. With _USE only office 0x15 is accepted.
 - hst_ResetHistoryGroup clears only the first four of the eight slots, while hst_IsCandidateUnlisted checks all eight. Slots 4 to 7 can keep people from an earlier entry.
-- hst_SplitFormatPrefix takes the text between the dashes as format string; one character after the second dash is the handler's option digit.
+- hst_SplitFormatPrefix takes the text between the dashes as the format string. The character after the second dash is the handler's option digit.
+- DirectDraw context handlers use native aligned zero fills for temporary records, including the mayor, bishop, and random officeholder handlers.
 
 ### [Event script slot lifecycle](machines/events/script-slot-lifecycle.md)
 
