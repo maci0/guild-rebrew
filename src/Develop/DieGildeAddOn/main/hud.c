@@ -2081,7 +2081,6 @@ void d2_LoadBuildingGroundplan(void)
 	char* building_prototype;
 	unsigned char* building_record;
 	int surface_or_category_or_y;
-	int ware_icon_id;
 	int pixel_coordinate;
 	int prototype_item_index;
 	int matching_item_index;
@@ -2278,7 +2277,8 @@ have_surface:
 					(OBJECT_INSTANCE*) gm_ff_Objekt(*(unsigned int*) (building_record + 0x5d), 1, 0, prototype_item_id);
 			found:
 				if (ware_instance != 0) {
-					ware_icon_id = gm_GetWareIconId(ware_instance);
+					int ware_icon_id = gm_GetWareIconId(ware_instance);
+
 					if (ware_icon_id != -1) {
 						created_element_id = d2_CreateElement(
 							(short) (*(short*) ((int) &d2_ViewportWidth) + (short) pixel_coordinate - 0x7e),
