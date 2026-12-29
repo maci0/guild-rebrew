@@ -4,4 +4,4 @@ All 4 clients link ignored `references/mss-6.1c/mss32.lib` (reproducible input, 
 
 Verify: `sha256sum references/mss-6.1c/mss32.lib`. `cmake/verify-mss32.cmake` enforces this hash and selection at configure and pre-link (never generate a replacement).
 
-Evidence: snapshot header identified 6.1c; offline `link-probe.json` matched all 51 GoldTL and 31 Gold MSS32 import names/hints (`Europa1400Gold_TL.exe` builds byte-identically; [6.0](../mss-6.0/README.md) failed every hint). Game hashes: [build.md](../../docs/build.md#reference-inputs).
+Evidence: snapshot header identified 6.1c; offline `link-probe.json` (not in this checkout) matched all 51 GoldTL and 31 Gold MSS32 import names/hints (`Europa1400Gold_TL.exe` builds byte-identically; [6.0](../mss-6.0/README.md) failed every hint).

@@ -1,14 +1,14 @@
 # Vendored libraries
 
-zlib and minizip generate from `references/zlib-1.1.3/` + `references/vendor/<name>/{vendor.toml,NNNN-*.patch}` into tracked `references/{zlib,minizip}/` (`unzip.{c,h}`; CMake enforces manifests). Edit manifests/patches, never generated trees or stock archives.
+zlib and minizip generate from `references/zlib-1.1.3/` + `references/vendor/<name>/{vendor.toml,NNNN-*.patch}` into tracked `references/{zlib,minizip}/` (`unzip.{c,h}`; CMake enforces manifests). `zlib-1.1.3/` stays untouched. Edit manifests/patches (one evidenced change per patch, no fuzz), never generated trees or stock archives.
 
 Check (default, no writes on failure) or regenerate (`--apply`, then reconfigure):
 ```sh
 uv run --frozen rebrew library vendor references/vendor/zlib/vendor.toml references/vendor/minizip/vendor.toml
 ```
 
-**Patches** (reproduce evidence, not original distribution; removing stand-ins needs original evidence + full image checks):
+**Patches** (reproduce evidence, not original distribution; removing link-layout stand-ins needs original ownership evidence + full image checks, not equal imports or section sizes):
 - zlib `0001`: native `malloc` diff (authorship unresolved); `0002`: EN server `g_zlib_version` in `deflate.c` (DE/clients use macro `ZLIB_VERSION`; DE links stock `compress.c`); `0003`/`0004`: server `selectany` tables / `inflateSync` mark (stand-ins; clients use stock).
-- minizip `0001`/`0003`: `0.15a` version / file-position extensions (unresolved); `0002`: server `selectany` copyright (stand-in).
+- minizip `0001`: native `0.15a` version (upstream fork not located); `0003`: native file-position extensions (authorship unresolved); `0002`: server `selectany` copyright (stand-in).
 
-Keep library attribution, raw-link provider, and game recovery separate (verify full body/operands on target). Miles 6.1c is a pinned import lib ([mss-6.1c](../references/mss-6.1c/README.md)); clients link unpatched local DirectX/PSDK archives ([directx-inputs.md](directx-inputs.md)) from pure C89 + stock CRT.
+Keep library attribution, raw-link provider, and game recovery separate (verify full body/operands with the target's own runtime/callees, not a family-wide address shift or matching wrapper). [Miles 6.1c](../references/mss-6.1c/README.md) and [DirectX](directx-inputs.md) inputs stay pinned and unpatched.

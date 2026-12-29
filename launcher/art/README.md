@@ -4,7 +4,7 @@ Blender 5.3 Python scripts (no game assets): `kit.py` (walls/beams/windows/roofs
 
 ## Lighting
 
-Each layer (hills/back/front) and prop renders once per light (sky, dawn, morning, afternoon, dusk, back, lamps) plus seasonal albedo passes. `src/art.c` sums linear lights by hour tint/strength and multiplies by season albedo. `marks.json` locates windows, lamps, chimneys, bells, and flags.
+To cover every hour, season and weather from one file, each layer (hills/back/front) and prop renders once per light (sky, dawn, morning, afternoon, dusk, back, lamps) plus seasonal albedo passes. `src/art.c` sums linear lights by hour tint/strength and multiplies by season albedo. `marks.json` locates windows, lamps, chimneys, bells, and flags.
 
 ## Render
 

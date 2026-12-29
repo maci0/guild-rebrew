@@ -64,7 +64,7 @@
     "title": "Ransom cap rerolls",
     "category": "bug",
     "machine": "ui-d2-loesegeld-dialog",
-    "text": "Ransom base targets 1.2-2.0M capped by wealth, but if the first roll is below wealth it uses a second roll instead (can exceed wealth); ransom asks 2-10% by remaining rounds.",
+    "text": "Ransom base should be a 1.2-2.0M roll capped by wealth, but if the first roll is below wealth an independent second roll is used, which can exceed a wealth of 1.2-2.0M; ransom asks 2-10% of base by remaining rounds.",
     "evidence": [
       "d2_RunLoesegeldDialog:64"
     ],
@@ -85,7 +85,7 @@
     "title": "Dead robber knights command",
     "category": "dead",
     "machine": "history-command-dispatch",
-    "text": "`FERNHANDEL_RAUBRITTER` requires a leading direction letter (N/S/O/W/A), then runs `atoi` on it, gets 0, and skips event 0x51.",
+    "text": "History command `FERNHANDEL_RAUBRITTER` (robber knights on a long-distance trade route) requires a leading direction letter (N/S/O/W/A), then runs `atoi` on it, gets 0, and skips event 0x51.",
     "evidence": [
       "hexc_FernhandelRaubritter:13",
       "hexc_FernhandelRaubritter:17",
@@ -165,7 +165,7 @@
     "title": "\"Show all improvements\" misroutes",
     "category": "bug",
     "machine": "ui-d2-gebaeude-optionen-dialog",
-    "text": "Building options checks element `-1` against every option handle before the overview check; absent options keep `-1`, opening the first missing option instead.",
+    "text": "A click on no element (`-1`) should open the overview, but is first compared with every option handle; absent options keep `-1`, so the first missing option's dialog opens unless all earlier options are present.",
     "evidence": [
       "GOLDTL 0x005c410b",
       "GOLDTL 0x005c4531",
@@ -177,7 +177,7 @@
     "title": "Unreachable shooting gallery",
     "category": "dead",
     "machine": "cannon-aim-input",
-    "text": "An unreferenced input handler turns the cursor into a crosshair under Right Shift (left click shoots/flinches person, right click drops bomb).",
+    "text": "An unreferenced input handler turns the cursor into a crosshair under Right Shift (left click plays a shot and makes the person flinch, right click drops a bomb on the ground).",
     "evidence": [
       "GOLDTL 0x00536740"
     ],
@@ -187,7 +187,7 @@
     "title": "Never-ending object build",
     "category": "bug",
     "machine": "action-0x0c-objekt-bauen",
-    "text": "Action 0x0c (`HE_OBJEKT_BAUEN`) sets its progress counter to 0 and polls once/minute for `>32`, but nothing increments it.",
+    "text": "Action 0x0c (`HE_OBJEKT_BAUEN`) polls its progress counter once/minute for `>32` before binding the 3D model and freeing itself, but sets it to 0 and nothing increments it.",
     "evidence": [
       "he_RunObjektBauen:30",
       "he_RunObjektBauen:41"
@@ -198,7 +198,7 @@
     "title": "Tavern dice AI never folds",
     "category": "dead",
     "machine": "ai-blackjack-action",
-    "text": "AI fold check runs only when ratio `<1` and requires `ratio - 3.5*dice > 6 - seat`, where `seat` is always 0.",
+    "text": "AI fold check runs only when ratio `<1` and requires `ratio - 3.5*dice > 6 - seat`, where the `seat` field is always 0 in this dialog.",
     "evidence": [
       "GOLDTL 0x00492f7b",
       "GOLDTL 0x00492fc1"
@@ -209,7 +209,7 @@
     "title": "Uninit favour window",
     "category": "bug",
     "machine": "ai-start-cannon-tower",
-    "text": "AI favour-range target search compares candidate favour against an uninitialized local for both bounds, matching only equal stale values.",
+    "text": "AI favour-range target search (such as cannon tower shots, at most 32-63) compares candidate favour against an uninitialized local for both bounds, matching only equal stale values.",
     "evidence": [
       "amt_SelectBuilding:38",
       "GOLDTL 0x004a5f6d",
@@ -221,7 +221,7 @@
     "title": "5-coin blood feud curse",
     "category": "bug",
     "machine": "ui-d2-blutrache-curse-dialog",
-    "text": "The fortune teller's blood feud curse costs 32000/level, but the cash check tests only level (0-5) coins before charging full price.",
+    "text": "The fortune teller's blood feud curse costs 32000/level, but the cash check tests only level (0-5) coins before requesting full price.",
     "evidence": [
       "GOLDTL 0x005e5cdb",
       "GOLDTL 0x005e5d37",
@@ -244,7 +244,7 @@
     "title": "Spring music outstays spring",
     "category": "bug",
     "machine": "music-scheduler",
-    "text": "`snd_UpdateMsx` treats stored season `0` (spring) as \"unknown\" and only updates it instead of stopping outdoor music.",
+    "text": "Season changes stop outdoor music except when spring ends: `snd_UpdateMsx` treats stored season `0` (spring) as \"unknown\" and only records the new season.",
     "evidence": [
       "snd_UpdateMsx:23",
       "gm_time_GetRealSeason"
@@ -255,7 +255,7 @@
     "title": "Half of won carts fail",
     "category": "bug",
     "machine": "entity-turn-event-handlers-1d-38",
-    "text": "Random event 0x31 flips a coin for downward person search, whose loop tests `index < end` (always false counting down), silently failing.",
+    "text": "Random event 0x31 (winning a cart in a bet) silently fails half the time: a coin toss picks a downward search for the person to name, whose loop tests `index < end` (always false counting down).",
     "evidence": [
       "rndm_ExKarrenPlus:41",
       "rndm_ExKarrenPlus:58",
@@ -279,7 +279,7 @@
     "title": "Timeout requires disconnect",
     "category": "odd",
     "machine": "server-connection-timeout",
-    "text": "Nonblocking server sockets return would-block on silence; \"Connection timed out\" runs only when `recv` returns 0 (peer closed).",
+    "text": "The server never drops silent clients: nonblocking sockets return would-block; \"Connection timed out\" runs only when `recv` returns 0 (peer closed).",
     "evidence": [
       "srv_CreateListenSocket:55",
       "srv_ReceivePacketHeader:23",
@@ -291,7 +291,7 @@
     "title": "Dead Rainier copy check",
     "category": "dead",
     "machine": "app-rainier-protection-check",
-    "text": "GoldTL loads `math64.dll` and calls `_Rainier@0`, but its sole caller has no code/data references.",
+    "text": "GoldTL loads `math64.dll` and computes on `_Rainier@0`'s result, but its sole caller has no code/data references.",
     "evidence": [
       "main_RunRainierProtectionCheck:18",
       "GOLDTL 0x00544a90",
@@ -314,7 +314,7 @@
     "title": "Unused End-round dialog",
     "category": "dead",
     "machine": "app-round-end-request",
-    "text": "A \"Runde beenden\" dialog exists in GoldTL with only self-references; rounds end via End key or HUD clock.",
+    "text": "A \"Runde beenden\" dialog (second button ends the round) exists in GoldTL with only self-references; rounds end via End key or HUD clock.",
     "evidence": [
       "GOLDTL 0x00538480",
       "GOLDTL 0x005384e5"
@@ -373,7 +373,7 @@
     "title": "Doctor rejects cheating duellists",
     "category": "odd",
     "machine": "cut-duel",
-    "text": "AI duellists turn early ~1/5 of duels; afterward the doctor heals honest fighters 5 HP/damage taken, but refuses cheaters.",
+    "text": "AI duellists turn early ~1/5 of duels; afterward the doctor heals honest fighters 5 HP/damage taken, but refuses cheaters with only a remark.",
     "evidence": [
       "cut_AIDuell:6",
       "GOLDTL 0x004e0f4a",
@@ -385,7 +385,7 @@
     "title": "Blood feud hits one ally",
     "category": "bug",
     "machine": "ai-run-blutrache",
-    "text": "AI blood feud increments its count only on failed lookups, affecting only the first valid ally and reading empty entries for failures.",
+    "text": "AI blood feud should turn up to 4 people against the victim, but its count grows only on failed lookups, affecting only the first valid participant and reading empty entries for failures.",
     "evidence": [
       "ai_RunBlutrache:24",
       "ai_RunBlutrache:30",
@@ -422,7 +422,7 @@
     "title": "Dead quick-start switch",
     "category": "dead",
     "machine": "app-winmain-program-flow",
-    "text": "`WinMain`'s quick-start skip-menu flag (`0x7747ec`) is read twice, never written, and zero-initialized.",
+    "text": "`WinMain`'s quick-start flag (`0x7747ec`; skips the menu, randomizes the character) is read twice, never written, and zero-initialized.",
     "evidence": [
       "GOLDTL 0x0054518d",
       "GOLDTL 0x00545329"
@@ -433,7 +433,7 @@
     "title": "Lobby seat collision",
     "category": "bug",
     "machine": "lb-player-has-joined",
-    "text": "On duplicate seat request, `lb_ExPlayerHasJoined` marks taken seats by connection index rather than seat number, assigning an occupied seat.",
+    "text": "On duplicate seat request, `lb_ExPlayerHasJoined` marks taken seats by connection index rather than seat number, so the assigned seat may be occupied.",
     "evidence": [
       "lb_ExPlayerHasJoined:110",
       "lb_ExPlayerHasJoined:116"
@@ -456,7 +456,7 @@
     "title": "Unused citizen parent search",
     "category": "dead",
     "machine": "sim-create-citizen",
-    "text": "GoldTL's only caller passes flags 6, leaving bit 0 clear so random parent search and its slot-0 failure never run.",
+    "text": "The citizen generator's only GoldTL caller, the employment command, passes flags 6, leaving bit 0 clear so random parent search and its slot-0 failure never run.",
     "evidence": [
       "GOLDTL 0x004cbe8f",
       "GOLDTL 0x00500585",
@@ -471,7 +471,7 @@
     "title": "Curse pays AI caster",
     "category": "bug",
     "machine": "ai-method-verfluchen",
-    "text": "`ai_RunVerfluchen` sends a negated cost to destination -1; the debit handler subtracts the negative value, crediting the caster.",
+    "text": "GoldTL: `ai_RunVerfluchen` sends a negated cost to destination -1; the debit handler subtracts the negative value, crediting the caster.",
     "evidence": [
       "GOLDTL 0x004abb47",
       "ai_RunVerfluchen:5",
@@ -484,7 +484,7 @@
     "title": "Action 0x9A matches itself",
     "category": "odd",
     "machine": "he-start-action0x9a",
-    "text": "Creation searches for an existing matching action and can hit the newly created record, skipping 24h scheduling.",
+    "text": "GoldTL: creation searches for another matching action and can hit the newly created record, skipping 24h scheduling.",
     "evidence": [
       "GOLDTL 0x005776e4",
       "GOLDTL 0x005776f4",
@@ -496,7 +496,7 @@
     "title": "Late storm overflows weather table",
     "category": "bug",
     "machine": "he-run-weather-storm",
-    "text": "A storm starting >=21:00 writes both weather tables at the next 3 hour indices past the 24-slot end without wrapping/clamping.",
+    "text": "GoldTL: a storm starting >=21:00 writes both weather tables at the next 3 hour indices past the 24-slot end without wrapping/clamping.",
     "evidence": [
       "GOLDTL 0x0056da4f",
       "GOLDTL 0x0056da5e",
@@ -508,7 +508,7 @@
     "title": "Multi-class immigrant draw",
     "category": "odd",
     "machine": "round-update",
-    "text": "Every 5th round, the random draw searches the eligibility mask, but the subsequent allocation loop still tests the full mask.",
+    "text": "GoldTL: every 5th round, if the probability check passes, the random draw starts an eligibility-mask search, but the allocation loop still tests the full mask, so several classes can immigrate.",
     "evidence": [
       "GOLDTL 0x0054856a",
       "GOLDTL 0x00548589",
@@ -523,7 +523,7 @@
     "machines": [
       "he-run-set-geb-upgrade"
     ],
-    "text": "Upgrade dialog charges before sending the order; if the building's upgrade bit is set, the start handler frees it without refund.",
+    "text": "GoldTL's upgrade dialog charges before sending a repeat order; if the building's upgrade bit is set, the start handler frees it without refund.",
     "evidence": [
       "GOLDTL 0x005c3452",
       "GOLDTL 0x005c345c",
@@ -536,7 +536,7 @@
     "title": "9th cannon writes before table",
     "category": "bug",
     "machine": "d3-cannon-projectile-slots",
-    "text": "When all 8 cannon slots are full, free-index `-1` passes the bounds check, writing one record before the table and returning success.",
+    "text": "GoldTL: when all 8 cannon slots are full, free-index `-1` passes the bounds check, writing one record before the table and returning success.",
     "evidence": [
       "GOLDTL 0x004f0995",
       "GOLDTL 0x004f09a5"
@@ -547,7 +547,7 @@
     "title": "Left-to-right script math",
     "category": "odd",
     "machine": "script-expression-eval",
-    "text": "Script expressions evaluate left-to-right (`2 + 3 * 4 = 20`), recursing only for parentheses and comparison RHS.",
+    "text": "GoldTL script expressions evaluate left-to-right (`2 + 3 * 4 = 20`), recursing only for parentheses and comparison RHS.",
     "evidence": [
       "GOLDTL 0x00428800",
       "evt_ParseExpression:145",
@@ -559,7 +559,7 @@
     "title": "Prefix-matched script keywords",
     "category": "odd",
     "machine": "script-expression-eval",
-    "text": "Script lexer matches tokens starting with a keyword even with trailing characters.",
+    "text": "GoldTL's script lexer matches tokens starting with a keyword even with trailing characters.",
     "evidence": [
       "GOLDTL 0x00426680",
       "evt_GetToken:61",
@@ -571,7 +571,7 @@
     "title": "Action points cap at 50",
     "category": "odd",
     "machine": "cm-health-clamp",
-    "text": "Command 0x5a adds a signed delta and clamps AP to 0..50 (46 + 14 -> 50).",
+    "text": "GoldTL command 0x5a adds a signed delta and clamps AP to 0..50 (46 + 14 -> 50).",
     "evidence": [
       "GOLDTL 0x004cd620",
       "cm_ExChangePlayerAp:15",
@@ -583,7 +583,7 @@
     "title": "Cancelled sound preview sticks",
     "category": "bug",
     "machine": "ui-d2-sound-options-dialog",
-    "text": "Dragging sliders changes live music/SFX volumes; Cancel/Esc closes without restoring them (only OK saves).",
+    "text": "Dragging GoldTL sliders changes live music/SFX volumes; Cancel/Esc closes without restoring them (only OK saves).",
     "evidence": [
       "GOLDTL 0x005e3150",
       "opt_SfxOptions:73",
@@ -596,7 +596,7 @@
     "title": "Cannon window ignores Esc",
     "category": "odd",
     "machine": "ui-d2-kanone-ui",
-    "text": "Cannon UI exits only on right-button release or exit button while idle, not Esc.",
+    "text": "GoldTL's cannon UI exits only on right-button release or exit button while idle, not Esc.",
     "evidence": [
       "GOLDTL 0x00586c10",
       "d2_RunKanoneUI:236"
@@ -607,7 +607,7 @@
     "title": "Cancelled hire checks ticket 0",
     "category": "bug",
     "machine": "action-hire-journeyman",
-    "text": "Cancelling/losing building frees and clears the action, then falls into state 0 checking command ticket 0.",
+    "text": "Cancelling the hire or losing its building frees and clears the action, then falls into state 0 checking command ticket 0.",
     "evidence": [
       "GOLDTL 0x00550150",
       "GOLDTL 0x00546190",
@@ -620,7 +620,7 @@
     "title": "Stack removal leaks child slots",
     "category": "bug",
     "machine": "gm-objekt-lifecycle",
-    "text": "`gm_RemoveObjectByType` clears parent type/count, but recursive cleanup unlinks children leaving their slot types set.",
+    "text": "`gm_RemoveObjectByType` clears parent type/count, but recursive cleanup unlinks children and releases their resources, leaving their slot types set.",
     "evidence": [
       "GOLDTL 0x00502e30",
       "GOLDTL 0x00502f80",
@@ -671,7 +671,7 @@
     "title": "Failed death pact double-frees",
     "category": "bug",
     "machine": "action-death-pact-collection",
-    "text": "When treasury <= debt, `he_RunDeathPactCollection` frees the action in the branch and again at exit, double-decrementing active count.",
+    "text": "When treasury <= debt, `he_RunDeathPactCollection` frees the action in the branch and again at exit, double-decrementing active count if the first free succeeds.",
     "evidence": [
       "GOLDTL 0x0057a180",
       "GOLDTL 0x00546190",
@@ -736,7 +736,7 @@
     "title": "Trial timeout keeps preset sentence",
     "category": "odd",
     "machine": "cut-prozess-prompt",
-    "text": "When trial timer expires, it exits with the preset middle sentence without reevaluating buttons.",
+    "text": "The trial prompt can preset the middle sentence; when its timer expires, it exits with the saved selection without reevaluating buttons.",
     "evidence": [
       "GOLDTL 0x004dfa5f",
       "GOLDTL 0x004dfafc",
@@ -748,7 +748,7 @@
     "title": "Cleared crime leaks slot",
     "category": "bug",
     "machine": "cm-straftat-record-state",
-    "text": "`gm_KillSpieler` clears crime IDs matching `+0x16` but leaves nonzero state, so `cm_FindFreeCrimeSlot` skips the slot.",
+    "text": "`gm_KillSpieler` clears IDs of crimes matching the person at `+0x16` but keeps their state; if nonzero, `cm_FindFreeCrimeSlot` skips the slot.",
     "evidence": [
       "GOLDTL 0x00506ab0",
       "GOLDTL 0x004f57e0",
@@ -798,7 +798,7 @@
     "title": "Missed cannon carries stale hit",
     "category": "bug",
     "machine": "d3-cannon-projectile-slots",
-    "text": "Out-of-bounds cannonball clears only hit ID before the cannon window copies the full shared buffer.",
+    "text": "Out-of-bounds cannonball clears only its hit ID before the cannon window copies the full shared buffer, including older fields.",
     "evidence": [
       "GOLDTL 0x004efde0",
       "GOLDTL 0x00586bd0",
@@ -823,7 +823,7 @@
     "title": "Woodcutter compares against 0",
     "category": "bug",
     "machine": "ui-d2-holzfaeller-interior-hud",
-    "text": "Product order lookup compares against a zero-initialized slot field, missing nonzero active orders and allowing duplicates.",
+    "text": "When assigning workers, product order lookup compares against a zero-initialized slot field, missing nonzero active orders and allowing duplicates.",
     "evidence": [
       "GOLDTL 0x0059c000",
       "lc_InitSlotInfo:33",
@@ -849,7 +849,7 @@
     "title": "Remark clicks advance RNG",
     "category": "odd",
     "machine": "ui-d2-person-speech-click",
-    "text": "`sv_HandleCitizenComments` discards one RNG draw before picking topic/text from the shared stream.",
+    "text": "`sv_HandleCitizenComments` discards one shared-RNG draw before picking topic/text, which can draw again.",
     "evidence": [
       "GOLDTL 0x00531d20",
       "GOLDTL 0x0042e410",
@@ -888,7 +888,7 @@
     "title": "Deaths & accidents share filter",
     "category": "odd",
     "machine": "ui-d2-message-filter-mask",
-    "text": "Both use message category `0x60A`.",
+    "text": "Employee death and accident notices both use message category `0x60A`.",
     "evidence": [
       "GOLDTL 0x004fe5f0",
       "GOLDTL 0x00549580",
@@ -901,7 +901,7 @@
     "title": "Wealth checks first owner field",
     "category": "odd",
     "machine": "gm-gebaeude-filter-search",
-    "text": "`gm_CalcPersonWealth` uses filter 3 (`+0x25`), crediting original owner when current holder (`+0x27`) differs.",
+    "text": "`gm_CalcPersonWealth` uses filter 3 (`+0x25`), crediting that owner even when current holder (`+0x27`) differs.",
     "evidence": [
       "GOLDTL 0x0050dac0",
       "GOLDTL 0x00503e80",
@@ -941,7 +941,7 @@
     "title": "Protection text only 2 languages",
     "category": "bug",
     "machine": "he-run-schutzgeld-dialog",
-    "text": "Formats demand only for language indices 0 and 1; others open an empty form.",
+    "text": "Formats demand only for language indices 0 and 1; others open the form without that text.",
     "evidence": [
       "GOLDTL 0x00553110",
       "he_RunSchutzgeldMsg:80",
@@ -953,7 +953,7 @@
     "title": "Sabotage charge arg order bugs",
     "category": "bug",
     "machine": "gs-straftat-text-format",
-    "text": "Reverses victim/building for French vs DE/EN; Italian/Spanish skip formatting.",
+    "text": "One template reverses victim/building for French vs DE/EN; Italian/Spanish leave the output untouched.",
     "evidence": [
       "GOLDTL 0x004f53a0",
       "gs_FormatStraftatTextHigh:42"
@@ -975,7 +975,7 @@
     "title": "Lender ignores global loan count",
     "category": "bug",
     "machine": "ui-d2-loan-dialog",
-    "text": "Both 9-loan global and 3-loan local refusals check only current-bank loans.",
+    "text": "Both 9-loan global and 3-loan local refusals check only current-bank loans, so nine loans elsewhere don't block.",
     "evidence": [
       "GOLDTL 0x005a45c8",
       "GOLDTL 0x005a45e9",
@@ -988,7 +988,7 @@
     "title": "Death pact skips players",
     "category": "bug",
     "machine": "action-death-pact",
-    "text": "Prompt charges player and sets rescue flag, but `gm_AgeAndUpdateEntity` consumes it only for non-player kinds (not 6/7).",
+    "text": "Prompt charges player and sets rescue flag, but `gm_AgeAndUpdateEntity` consumes it (restoring health) only for non-player kinds (not 6/7).",
     "evidence": [
       "GOLDTL 0x00579460",
       "GOLDTL 0x00579390",
@@ -1003,7 +1003,7 @@
     "title": "Progress overlay leaks fade slot",
     "category": "bug",
     "machine": "ui-d2-screen-fade-overlay",
-    "text": "Starts fade with flag 2 and drops pointer; sweep only frees flag 8, eventually exhausting 32 slots.",
+    "text": "Starts fade with flag 2 and drops pointer; sweep only frees flag 8, so the slot stays occupied. With all 32 used, allocation returns null.",
     "evidence": [
       "GOLDTL 0x00526bf0",
       "GOLDTL 0x004730c0",
@@ -1043,7 +1043,7 @@
     "title": "Two AP items share label",
     "category": "odd",
     "machine": "app-round-loop",
-    "text": "Round report formats both +6 (`0x2C1`) and +1 (`0x15B`) AP bonuses with text `0x2052`.",
+    "text": "Round report formats both +6 (`0x2C1`) and +1 (`0x15B`) AP bonuses with text `0x2052` but different arguments.",
     "evidence": [
       "GOLDTL 0x0053fc80",
       "main_RundenBeginn:60",
@@ -1067,7 +1067,7 @@
     "title": "Object-build never increments counter",
     "category": "bug",
     "machine": "action-0x0c-objekt-bauen",
-    "text": "State 2 zeroes progress counter and advances due time, never raising it above 32.",
+    "text": "State 2 zeroes the progress counter and only advances due time; it finishes normally only if something else raises the counter above 32.",
     "evidence": [
       "GOLDTL 0x00573a80",
       "he_RunObjektBauen:29",
@@ -1105,7 +1105,7 @@
     "title": "Essence boost rechecks strength",
     "category": "odd",
     "machine": "action-0x97-ahm-boost-essence",
-    "text": "Start consumes positive capacity; run separately aborts if existing essence `<=0`.",
+    "text": "Start consumes positive capacity and schedules the boost; run separately aborts if existing essence `<=0`.",
     "evidence": [
       "GOLDTL 0x00576070",
       "GOLDTL 0x00576180",
@@ -1118,7 +1118,7 @@
     "title": "Path generation wraps at 65,536",
     "category": "odd",
     "machine": "grid-path-search",
-    "text": "Forward and bidirectional pathfinding share a 16-bit generation counter.",
+    "text": "Forward and bidirectional pathfinding share a 16-bit generation counter, stamped on the starting node.",
     "evidence": [
       "GOLDTL 0x00421890",
       "GOLDTL 0x004214c0",
@@ -1131,7 +1131,7 @@
     "title": "Foreign market drains command queue",
     "category": "odd",
     "machine": "market-foreign-slot",
-    "text": "Foreign stock update drains the entire command queue; active-town branch skips that drain.",
+    "text": "Foreign stock update drains the entire command queue; active-town branch only waits for individual sale commands.",
     "evidence": [
       "GOLDTL 0x005019d3",
       "GOLDTL 0x00501bba",
@@ -1157,7 +1157,7 @@
     "title": "Pickpocket take & payout separate",
     "category": "odd",
     "machine": "he-run-taschendieb",
-    "text": "Theft debits victims; return rolls a fresh independent payout per surviving thief.",
+    "text": "Theft debits victims; return pays the action's owner a fresh independent roll per remaining thief.",
     "evidence": [
       "GOLDTL 0x00552a60",
       "he_RunTaschendieb:126",
@@ -1182,7 +1182,7 @@
     "title": "Unknown inverse room = type 0",
     "category": "bug",
     "machine": "d3-building-slot-visibility",
-    "text": "`gm_GetObjektByName` returns 0 on miss; inverse visibility skips only `-1`, querying type 0 and showing subtree.",
+    "text": "`gm_GetObjektByName` returns 0 on miss; inverse visibility skips only `-1`, querying type 0 and showing subtree if none is found.",
     "evidence": [
       "GOLDTL 0x00501490",
       "GOLDTL 0x005156a0",
@@ -1195,7 +1195,7 @@
     "title": "Visitor camera needs pos & rot",
     "category": "odd",
     "machine": "gebaeude-visit",
-    "text": "Category 1/8 visitor cam uses 6th pair only if both pos and rot have a component `>0.1` from zero.",
+    "text": "In others' category 1/8 buildings, visitor cam uses the 6th pair only if both pos and rot have a component `>0.1` from zero, else the original camera.",
     "evidence": [
       "GOLDTL 0x005a76b0",
       "GOLDTL 0x00451840",
@@ -1208,7 +1208,7 @@
     "title": "Tied church donors share lower rank",
     "category": "odd",
     "machine": "ui-d2-ablass-dialog",
-    "text": "Rank counts `>=` totals, while top-5 inserts with strict `>`, showing ties separately.",
+    "text": "Rank after an indulgence purchase counts others with `>=` totals, while top-5 inserts with strict `>`, showing ties separately.",
     "evidence": [
       "GOLDTL 0x0050e600",
       "GOLDTL 0x0050e670",
@@ -1222,7 +1222,7 @@
     "title": "Only master ad blocks master ad",
     "category": "odd",
     "machine": "ui-d2-confirm-meisterbrief-dialog",
-    "text": "Master ad checks only hiring actions with job byte 0; worker vacancies don't block it.",
+    "text": "Master ad checks only hiring actions at that building with job byte 0; worker vacancies don't block it.",
     "evidence": [
       "GOLDTL 0x005ceb20",
       "d2_ConfirmMeisterbrief:39"
@@ -1233,7 +1233,7 @@
     "title": "Indulgence price/proceeds owner split",
     "category": "odd",
     "machine": "ui-d2-ablass-dialog",
-    "text": "Calculates price from church owner at open, then re-reads current owner to pay proceeds.",
+    "text": "Fixes price and crime count from church owner at open, then re-reads current owner to pay proceeds.",
     "evidence": [
       "GOLDTL 0x005ab3e0",
       "lc_KircheAblass:23",
@@ -1245,7 +1245,7 @@
     "title": "Save load resets product locks",
     "category": "odd",
     "machine": "ui-d2-prod-settings-dialog",
-    "text": "Loader zeroes `HP_PROD_SHARE` records before reading saved fields, resetting locks and cursor.",
+    "text": "Loader zeroes `HP_PROD_SHARE` records before reading saved fields, resetting locks and share-adjustment cursor.",
     "evidence": [
       "GOLDTL 0x005b1f10",
       "GOLDTL 0x005b1ff0",
@@ -1311,7 +1311,7 @@
     "title": "Sabotage prompt/receipt owner split",
     "category": "bug",
     "machine": "ui-d2-sabotage-dialog",
-    "text": "Order prompt names holder (`+0x27`); receipt names original owner (`+0x25`).",
+    "text": "Order prompt names current holder (`+0x27`); receipt names the `+0x25` owner, who may differ.",
     "evidence": [
       "GOLDTL 0x005bf0d0",
       "d2_RunSabotageDialog:93",
@@ -1335,7 +1335,7 @@
     "title": "Secret room compares wealth to AP",
     "category": "bug",
     "machine": "ai-secret-room-mode-setup",
-    "text": "Compares combined wealth against rank-derived AP thresholds and takes the lower tier for price.",
+    "text": "Compares participants' combined wealth against AP thresholds from the target's rank, then prices by the lower of the wealth and AP tiers.",
     "evidence": [
       "GOLDTL 0x0048ddd0",
       "ai_SetupSecretRoomMode2:19",
@@ -1347,7 +1347,7 @@
     "title": "AI requires 4x cannon price",
     "category": "odd",
     "machine": "cannon-shot-solution",
-    "text": "Planner rejects cannon shots if 1/4 of actor cash cannot cover the cost.",
+    "text": "After the normal cost check, planner rejects cannon shots if 1/4 of actor cash cannot cover the cost.",
     "evidence": [
       "GOLDTL 0x004a6210",
       "gm_ComputeCannonShot:85",
@@ -1383,7 +1383,7 @@
     "title": "Wine cellar sends 0-credit transfers",
     "category": "odd",
     "machine": "ui-d2-weinkeller-dialog",
-    "text": "Confirming always sends the balance delta, including 0 when unchanged.",
+    "text": "Confirming always sends the hidden-money balance delta, including 0 when unchanged.",
     "evidence": [
       "GOLDTL 0x005a3e10",
       "d2_RunWeinkellerDialog:26",
@@ -1422,7 +1422,7 @@
     "title": "Ambient animal RNG tied to FPS",
     "category": "odd",
     "machine": "ambient-animal-slot",
-    "text": "Each frame visits 1 slot and may roll retirement, tying RNG consumption to frame rate.",
+    "text": "Each frame update with the ambient flag set visits 1 slot and may roll retirement of older animals, tying RNG consumption to frame count.",
     "evidence": [
       "GOLDTL 0x004bbd70",
       "GOLDTL 0x005331cf",
@@ -1436,7 +1436,7 @@
     "title": "Alchemy panel rebuilds every frame",
     "category": "bug",
     "machine": "ui-d2-alchemistry-workshop-dialog",
-    "text": "Stats rebuild checks `>50` ticks from opening tick without updating baseline, staying true forever.",
+    "text": "Stats rebuild if activity differs or `>50` ticks passed since opening; the baseline never updates, so this stays true.",
     "evidence": [
       "GOLDTL 0x00585910",
       "d2_RunAlchemistryWorkshopDialog:37",
@@ -1460,7 +1460,7 @@
     "title": "Skipping birth skips RNG draws",
     "category": "odd",
     "machine": "cut-birth-cutscene",
-    "text": "Interrupting waits before baby cries skips the cry loop and its RNG draws.",
+    "text": "Interrupting either wait before baby cries skips the cry loop and its RNG draws.",
     "evidence": [
       "GOLDTL 0x004e2890",
       "cut_MainGeburt:31",
@@ -1472,7 +1472,7 @@
     "title": "Cart dispatch cancels msgs early",
     "category": "odd",
     "machine": "cm-cart-transfer",
-    "text": "`ob_StartTransport` sets matching msg actions due now / state `-1` locally before tutorial check or send.",
+    "text": "`ob_StartTransport` sets matching msg actions due now / state `-1` locally before tutorial check or send, even if no order follows.",
     "evidence": [
       "GOLDTL 0x005b9df0",
       "ob_StartTransport:9",
@@ -1521,7 +1521,7 @@
     "title": "Charter re-offered each round",
     "category": "odd",
     "machine": "title-rank-advance",
-    "text": "`gm_AdvanceTitle` sets charter flag and notifies without checking if already set.",
+    "text": "After checking rank, wealth and charter-office availability, `gm_AdvanceTitle` sets charter flag and notifies without checking if already set.",
     "evidence": [
       "GOLDTL 0x004f6d60",
       "gm_AdvanceTitle:32",
@@ -1533,7 +1533,7 @@
     "title": "Missing borrower notifies bank twice",
     "category": "bug",
     "machine": "action-kredit",
-    "text": "Interest update notifies bank & queues `-1`; cleanup branch notifies again before freeing.",
+    "text": "Interest update notifies bank & queues `-1`; cleanup branch notifies again if the borrower is still missing, then frees the loan.",
     "evidence": [
       "GOLDTL 0x00564b90",
       "he_RunKredit:31",
@@ -1545,7 +1545,7 @@
     "title": "Borrower notice needs player banker",
     "category": "odd",
     "machine": "action-kredit",
-    "text": "Liquidation/interest notice goes to borrower only if bank owner is a player.",
+    "text": "When the borrower cannot cover interest, goods may be liquidated; the borrower is notified only if bank owner is a player.",
     "evidence": [
       "GOLDTL 0x00564b90",
       "he_RunKredit:39",
@@ -1593,7 +1593,7 @@
     "title": "Freed building aura keeps running",
     "category": "bug",
     "machine": "action-0x90-building-aura",
-    "text": "States `-1`/`-2` free/clear aura record then continue with cleared building ID, potentially queuing a 2nd cancel.",
+    "text": "States `-1`/`-2` free/clear aura record then continue with cleared building ID, queuing a 2nd cancel if lookup fails.",
     "evidence": [
       "GOLDTL 0x0057ad50",
       "GOLDTL 0x00546190",
@@ -1607,7 +1607,7 @@
     "title": "Stench curse helps commoners",
     "category": "bug",
     "machine": "action-zigeuner-event-dispatch",
-    "text": "For non-player commoners, `he_ApplyZigeunerFavorPenalty` adds +20..35 favour with a random office tier (others subtract).",
+    "text": "For non-player commoners, `he_ApplyZigeunerFavorPenalty` adds +20..35 favour with a random office tier (officeholder and player branches subtract).",
     "evidence": [
       "GOLDTL 0x0057c020",
       "he_ApplyZigeunerFavorPenalty:11",
@@ -1619,7 +1619,7 @@
     "title": "Cart departure rolls unused stop",
     "category": "odd",
     "machine": "he-transport-stadt-stadt",
-    "text": "Calculates random transporter stop position, then walks to earlier grid coords instead.",
+    "text": "Can calculate a random transporter stop position, then walks to earlier grid coords instead.",
     "evidence": [
       "GOLDTL 0x0055e0eb",
       "GOLDTL 0x0055e101",
@@ -1732,7 +1732,7 @@
     "title": "Combat target caches wrong score",
     "category": "bug",
     "machine": "cut-combat-team-ai",
-    "text": "Ranks by `distance * health_ratio` but saves raw distance as threshold.",
+    "text": "Ranks by `distance * health_ratio` but saves raw distance as threshold, so a candidate with a worse score can win.",
     "evidence": [
       "GOLDTL 0x004d2f70",
       "cut_FindCombatTarget:16",
@@ -1757,7 +1757,7 @@
     "title": "Healing shares combat/stealth cap",
     "category": "bug",
     "machine": "ui-d2-worker-training-dialog",
-    "text": "Order loop starts from `stealth + combat` active count (cap 3), blocking healing orders.",
+    "text": "Order loop starts from `stealth + combat` active count (cap 3), so those can block healing despite its separately displayed count.",
     "evidence": [
       "GOLDTL 0x005c79a0",
       "ob_HandleTraining:120",
@@ -1782,7 +1782,7 @@
     "title": "Rich guild hall picks donation",
     "category": "odd",
     "machine": "ai-start-upgrade-zunft",
-    "text": "Missing ware becomes subgoal only if `market_price >= hall_cash`; lower prices take funding path.",
+    "text": "Missing ware becomes subgoal only if `market_price >= hall_cash`; lower prices take the separate funding path.",
     "evidence": [
       "GOLDTL 0x004a04b0",
       "am_PssblUpgradeZunft:46",
@@ -1820,7 +1820,7 @@
     "title": "Lone AI regular divides 0/0",
     "category": "bug",
     "machine": "ai-start-stammtisch",
-    "text": "If 1-in-4 leave draw fails, favour average divides `0/0`, failing subsequent comparisons.",
+    "text": "If 1-in-4 leave draw fails, favour average divides `0/0`, failing the comparison that would produce a further plan.",
     "evidence": [
       "GOLDTL 0x0049f290",
       "am_PssblStammtisch:76",
@@ -1856,7 +1856,7 @@
     "title": "Ending anim suppresses later slots",
     "category": "bug",
     "machine": "ui-d2-animation-slot",
-    "text": "`shp_Timer` reuses one flag across slots, so an earlier wrap/end skips later sprite redraws.",
+    "text": "`shp_Timer` reuses one flag across slots, so an earlier wrap/end lets later slots advance without redrawing that pass.",
     "evidence": [
       "GOLDTL 0x0047a090",
       "shp_Timer:83",
@@ -1881,7 +1881,7 @@
     "title": "Quick chat hidden first 570 ticks",
     "category": "bug",
     "machine": "ui-d2-quick-chat-overlay",
-    "text": "Unsigned `tick - 570` wraps huge before tick 570, failing timestamp checks.",
+    "text": "Unsigned `tick - 570` wraps huge before tick 570, failing ordinary chat timestamps.",
     "evidence": [
       "GOLDTL 0x00536b10",
       "d2_UpdateQuickChatOverlay:6"
@@ -2022,7 +2022,7 @@
     "title": "Failed cat spawn leaks animal count",
     "category": "bug",
     "machine": "ambient-animal-slot",
-    "text": "Allocator increments count before spawn; failed `anm_CreateCat` leaves empty slot skipped by updater.",
+    "text": "Allocator increments count before spawn; `anm_CreateCat` finding no position leaves an empty slot, which the updater skips without decrementing.",
     "evidence": [
       "GOLDTL 0x004bc010",
       "GOLDTL 0x004bc1e0",
@@ -2037,7 +2037,7 @@
     "title": "Animal retirement depends on spawn tick",
     "category": "bug",
     "machine": "ambient-animal-slot",
-    "text": "Checks `(create_tick + grace) / elapsed < 1`, making later spawns wait longer (winter still retires).",
+    "text": "With `t = create_tick + grace`, retirement can roll only when `t / (now - t) < 1`, so later spawns can wait longer (winter retires separately).",
     "evidence": [
       "GOLDTL 0x004bbf18",
       "GOLDTL 0x004bbf2f",
@@ -2050,7 +2050,7 @@
     "title": "Vanished voter stalls cutscene",
     "category": "bug",
     "machine": "cut-combat-turn-round",
-    "text": "`cut_AreAllPlayersDone` checks used/handle flags without verifying person still exists.",
+    "text": "`cut_AreAllPlayersDone` checks used/handle/done flags without verifying person still exists.",
     "evidence": [
       "GOLDTL 0x004e4fc0",
       "cut_AreAllPlayersDone:7"
@@ -2122,7 +2122,7 @@
     "title": "Night watch option affects RNG",
     "category": "odd",
     "machine": "action-night-watchman-announcements",
-    "text": "Disabling announcements skips both speech and its shared game-RNG draws.",
+    "text": "Disabling announcements skips some lines' speech and their shared game-RNG draws.",
     "evidence": [
       "GOLDTL 0x0056e980",
       "he_RunNachtwaechter:24",
@@ -2171,7 +2171,7 @@
     "title": "Stage-play dialog advances RNG",
     "category": "odd",
     "machine": "ui-d2-show-blutrache-dialog",
-    "text": "Draws random hour on open and on timed refresh/re-selection without confirming.",
+    "text": "Draws random hour on open and, if no play is running, on timed refresh/re-selection without confirming.",
     "evidence": [
       "GOLDTL 0x005e5ea0",
       "d2_ShowBlutracheDialog:18",
@@ -2196,7 +2196,7 @@
     "title": "Deselect clears cart bits locally",
     "category": "odd",
     "machine": "app-sv-click-target",
-    "text": "`sv_DeselectAllObjects` clears mask 2 directly on carts in the active building.",
+    "text": "`sv_DeselectAllObjects` clears mask 2 directly on carts in the relevant building.",
     "evidence": [
       "GOLDTL 0x00530510",
       "sv_DeselectAllObjects:9",
@@ -2259,7 +2259,7 @@
     "title": "Animated dice consume game RNG",
     "category": "odd",
     "machine": "ui-d2-wirtshaus-dice-step",
-    "text": "Each face-icon refresh during roll draws from shared game RNG.",
+    "text": "Each face-icon refresh during roll draws from shared game RNG, at growing intervals.",
     "evidence": [
       "GOLDTL 0x005a0a40",
       "GOLDTL 0x005a0ad0",
@@ -2338,7 +2338,7 @@
     "title": "Width before `%I` leaves `%`",
     "category": "bug",
     "machine": "app-io-format-text-directives",
-    "text": "Grouped-int width reserves 1 separator per 3 chars and copies backward, leaving leading `%` on 3-char positives.",
+    "text": "Grouped-int width reserves 1 separator per 3 chars but inserts them only between groups, copying backward, so 3-char positives can keep a leading `%`.",
     "evidence": [
       "GOLDTL 0x0051b6fa",
       "GOLDTL 0x0051b71d",
@@ -2392,7 +2392,7 @@
     "title": "Imperial office notice lacks popup bit",
     "category": "bug",
     "machine": "ui-d2-title-award-popup",
-    "text": "Requests action with flag 1 instead of bit 8; `d2_ShowTitleAward` frees announcements without popup.",
+    "text": "Requests action with flag 1, but popups need bit 8; `d2_ShowTitleAward` frees announcements without popup.",
     "evidence": [
       "GOLDTL 0x004ad6a0",
       "GOLDTL 0x00545670",
@@ -2434,7 +2434,7 @@
     "title": "Route picker reuses stale goods",
     "category": "bug",
     "machine": "ui-d2-route-point-edit-dialog",
-    "text": "Load picker ignores `gm_CollectTradeItemsByKind` failure and filters previous list against current stock.",
+    "text": "Load picker ignores `gm_CollectTradeItemsByKind` failure (building type without goods row) and filters previous list against current stock.",
     "evidence": [
       "GOLDTL 0x004be7a2",
       "GOLDTL 0x004be7c0",
@@ -2448,7 +2448,7 @@
     "title": "Fortune teller reward picks item 0",
     "category": "bug",
     "machine": "he-update-event0a4",
-    "text": "Compares 3..6 against text ID (`+24`) across 66 offers; 0 match, passing item ID 0.",
+    "text": "The reward seeks an offer valued 3..6, but GoldTL compares text ID (`+24`); none of 66 offers match, passing item ID 0 to the inventory check.",
     "evidence": [
       "GOLDTL 0x0057dc4a",
       "GOLDTL 0x0057dc69",
@@ -2477,7 +2477,7 @@
     "title": "Reusable item timer accumulates",
     "category": "bug",
     "machine": "special-object-use",
-    "text": "Uses additive attribute update (adds delay, counter, and clock); repeated uses stack timestamps if reached.",
+    "text": "Each success additively updates reuse delay, active counter and clock timestamp. Inventory disables the button while the counter is nonzero; any further use reaching the handler accumulates them again.",
     "evidence": [
       "GOLDTL 0x005dc05c",
       "GOLDTL 0x005dc077",
@@ -2492,7 +2492,7 @@
     "title": "Combat deselection leaves fighter grey",
     "category": "bug",
     "machine": "cut-combat-selection-box",
-    "text": "Applies grey when mesh flag `0x80` is clear without setting it, but deselect clears tint only when `0x80` is set.",
+    "text": "GoldTL applies grey when mesh flag `0x80` is clear without setting it, but deselect clears tint only when `0x80` is set (combat effects may set it).",
     "evidence": [
       "GOLDTL 0x004d18cc",
       "GOLDTL 0x004d18e5",
@@ -2506,7 +2506,7 @@
     "title": "Interior view skips build map rebuild",
     "category": "bug",
     "machine": "hausbau-action",
-    "text": "Stage-2 construction sends sysmsg `0xc` only in main scene context; skipped and unretried if host is indoors.",
+    "text": "At exactly stage 2, GoldTL's authoritative side sends sysmsg `0xc` (rebuilds every client's outdoor map) only in main scene context; skipped and unretried if host is indoors. The completion message triggers the next rebuild.",
     "evidence": [
       "GOLDTL 0x00574e7b",
       "GOLDTL 0x00574ec9",
@@ -2519,7 +2519,7 @@
     "title": "Terrain scan misses triangle footprint",
     "category": "bug",
     "machine": "map-engine3d-terrain",
-    "text": "Starts lower edge at middle vertex minus 1 slope step despite scanning 1 row later, misaligning object heights.",
+    "text": "For triangles with 3 distinct vertex rows, GoldTL starts the lower edge at middle vertex minus 1 slope step despite scanning 1 row later. It can include outside cells and miss inside ones, changing object height on uneven terrain.",
     "evidence": [
       "GOLDTL 0x00413b8c",
       "GOLDTL 0x00413bb4",
@@ -2533,7 +2533,7 @@
     "title": "Player party invite faults at 0x27",
     "category": "bug",
     "machine": "action-invitation",
-    "text": "Opening popup reads unresolved host building at address `0x27`, faulting if unmapped.",
+    "text": "If a player house's invitation creates its first popup, GoldTL reads unresolved host building at address `0x27`, faulting if unmapped.",
     "evidence": [
       "GOLDTL 0x0054b8cb",
       "GOLDTL 0x0054b8f7",
@@ -2548,7 +2548,7 @@
     "title": "Missing raider sends uninit fine",
     "category": "bug",
     "machine": "action-raubzug",
-    "text": "If raiding house lookup fails when releasing raid, sends uninitialized stack delta to patrol building `+0x65`.",
+    "text": "If raiding house lookup fails when releasing a caught raid but target and patrol building resolve, GoldTL sends an uninitialized stack value as the fine, a delta to patrol building `+0x65`.",
     "evidence": [
       "GOLDTL 0x0056f3ce",
       "GOLDTL 0x0056f3f6",
@@ -2563,7 +2563,7 @@
     "title": "Failed graveyard hire reports success",
     "category": "bug",
     "machine": "cm-graveyard-worker-allocation",
-    "text": "Allocator returns negative on invalid requests; command checks only `0xffff`, reporting success and returning ptr before person table.",
+    "text": "GoldTL's allocator returns negatives for several invalid requests; command checks only `0xffff`, reporting success without a worker. A supplied result buffer gets a pointer before the person table.",
     "evidence": [
       "GOLDTL 0x004f332b",
       "GOLDTL 0x004f33a6",

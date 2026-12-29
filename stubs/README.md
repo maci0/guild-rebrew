@@ -2,8 +2,7 @@
 
 `stubs/` holds only shared client PE resources (`stubs/res/{client.rc,client.ico}`, identical across all 4 originals). All 4 clients build in pure C89 (0 `.s` layout/stub files; status: [TODO.md](../docs/TODO.md)):
 - **`Europa1400Gold_TL.exe`**: byte-identical (2,850,888B, `/DEBUG`, `scripts/goldtl_link.py` NB10 link: sig `0x3ffd22bc`, age 2, PE timestamp `0x3ffed232`).
-- **`GildeGold_TL.exe`**: pure C (`/OPT:REF /OPT:ICF`, exact headers/entry/image/section/`.bss`; appends 5 `/OPT:REF`-stripped TUs from `cmake/clients.cmake`).
-- **`Europa1400Gold.exe` / `GildeGold.exe`**: pure C (`/OPT:REF /OPT:ICF`, exact 2,301,952B size & entry).
+- **Other three**: `/OPT:REF /OPT:ICF`, not yet identical.
 
 Needs [prerequisites](../docs/build.md#prerequisites), [project environment](../docs/build.md#project-environment), [references](../docs/build.md#reference-inputs), [PP image](../docs/build.md#prepare-compiler-images), [Miles 6.1c](../references/mss-6.1c/README.md); T&L also needs [DirectX](../docs/directx-inputs.md) & [PSDK](../docs/platform-sdk-inputs.md).
 

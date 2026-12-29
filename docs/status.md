@@ -10,12 +10,12 @@ Code/file figures: [README](../README.md#status). Next tasks: [TODO.md](TODO.md)
 
 <p><img src="assets/naming.svg" alt="Named vs generated functions, data, and source variables per file" width="100%"></p>
 
-- **Code bytes**: accounted `.text` (incl. libs & padding). **C functions**: object/linked `EXACT` + `RELOC` (masked VAs), excl. whole-fn asm. **File bytes**: same-offset raw comparison. Verdicts are stored and can predate edits ([measure-traps.md](measure-traps.md)).
+- **Code bytes**: accounted `.text` (incl. libs & padding). **C functions**: object/linked `EXACT` + `RELOC` (relocated addresses masked), excl. whole-fn asm. **File bytes**: same-offset raw comparison. Verdicts are stored and can predate edits ([measure-traps.md](measure-traps.md)).
 - **Externs**: explicit `src/` decls (libs/SDK/scaffolds may supply definitions). **Names**: functions exclude libs; data uses `rebrew data status`; source vars count parsed non-extern `src/` decls (placeholders: `g_00401234`, `local_10`, `uVar1`, `param_1`, `a2`; [naming_conventions.md](naming_conventions.md)).
 
 ## Refresh & dashboard
 
-[scripts/refresh_readme_status.py](../scripts/refresh_readme_status.py) + [scripts/readme_figures.py](../scripts/readme_figures.py) update figures (need refs + raw builds); [scripts/gen_decompilati_report.py](../scripts/gen_decompilati_report.py) writes `report.json` uploaded by [decompilati-report.yml](../.github/workflows/decompilati-report.yml). Pre-push hook auto-runs and blocks stale figures:
+[scripts/refresh_readme_status.py](../scripts/refresh_readme_status.py) + [scripts/readme_figures.py](../scripts/readme_figures.py) update figures (need refs + raw builds); [scripts/gen_decompilati_report.py](../scripts/gen_decompilati_report.py) reads the committed reconstruction-status figure and writes `report.json`, uploaded from `main` by [decompilati-report.yml](../.github/workflows/decompilati-report.yml). Pre-push hook auto-runs and blocks stale figures:
 
 ```sh
 uv run --frozen python scripts/refresh_readme_status.py

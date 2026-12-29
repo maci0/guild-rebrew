@@ -2,7 +2,7 @@
 
 DE server, both T&L clients, and Gold linked Windows/DirectX libs from VS .NET 2003 `Vc7\PlatformSDK\Lib` (EN server used VC6 `VC98\Lib`; [evidence](general-knowledge.md#import-libraries), [T&L order](directx-inputs.md#library-order), [toolchains](general-knowledge.md#original-toolchains-and-sdks)).
 
-Supply locally under ignored `references/vs2003-psdk/lib/` (keep unmodified; not release assets). T&L requires all; `server_de_dll` (`cmake/server.cmake`) auto-selects via `BEFORE` dir override when `kernel32.lib` exists; Gold/GoldDE (`rebrew_gold_libraries`, `cmake/clients.cmake`) prefer present archives (setting `REBREW_GOLD_PSDK_DXGUID` if `dxguid.lib` exists) and fall back to VC6 `DINPUT.lib`/`LIBC.lib`. `cmake/verify-sdk-inputs.cmake` checks every present archive's size/hash at configure.
+Supply locally under ignored `references/vs2003-psdk/lib/` (keep unmodified; not release assets). T&L requires all; `server_de_dll` (`cmake/server.cmake`) auto-selects via `BEFORE` dir override when `kernel32.lib` exists, else links VC6's; Gold/GoldDE (`rebrew_gold_libraries`, `cmake/clients.cmake`) prefer present archives (setting `REBREW_GOLD_PSDK_DXGUID` if `dxguid.lib` exists) and fall back to VC6 `DINPUT.lib`/`LIBC.lib`. `cmake/verify-sdk-inputs.cmake` checks every present archive's size/hash at configure.
 
 ## Local files
 
@@ -28,7 +28,7 @@ Supply locally under ignored `references/vs2003-psdk/lib/` (keep unmodified; not
 
 ## Extraction
 
-From VS .NET 2003 Disc 1 `vs_setup.msi` (archive.org `vs.-net-2003`, `VS.NET2003_Disc1.iso`, MD5 `4b98090f2e45ac001c8e165298259a04`; Win32 in `_1162_zWin32_b.common.msm`, DX in `_2759_SDK_DirectX_BLD.common.msm`; Pro Disc 1 `X09-46364` holds byte-identical libs). Unpack outside checkout:
+From VS .NET 2003 Disc 1 `vs_setup.msi` (archive.org `vs.-net-2003`, `VS.NET2003_Disc1.iso`, MD5 `4b98090f2e45ac001c8e165298259a04`; Win32 in `_1162_zWin32_b.common.msm`, DX in `_2759_SDK_DirectX_BLD.common.msm`; Pro Disc 1 `X09-46364` has a different MSI but byte-identical libs). Unpack in an empty directory outside the checkout; run nothing from it:
 
 ```sh
 (
@@ -49,6 +49,6 @@ SUMS
 )
 ```
 
-Rename `msm/` members: `Kernel32_Lib.1D186BB7_0E01_4EF7_A17F_6F37CEEEE822`->`kernel32.lib`, `User32_Lib.95CE7DF8_A68D_11D2_A852_00C04FC2A854`->`user32.lib`, `WinMM_Lib.95CE7E01_A68D_11D2_A852_00C04FC2A854`->`winmm.lib`, `WS2_32_Lib.95CE7E07_A68D_11D2_A852_00C04FC2A854`->`ws2_32.lib`, `AdvAPI32_Lib.5671A8BE_0CD8_42AB_9777_E3AEA0E078CD`->`advapi32.lib`, `Gdi32_Lib.EE6D822F_F27C_44A2_8A2F_707E2C2210B7`->`gdi32.lib`, `Ole32_Lib.E720EA89_D136_4D53_90D8_CBD30115B841`->`ole32.lib`, `WinSpool_Lib.95CE7E02_A68D_11D2_A852_00C04FC2A854`->`winspool.lib`, `ComDlg32_Lib.1F9B3F65_9514_416A_A068_BE7F5852B391`->`comdlg32.lib`, `Shell32_Lib.D543F2F1_42B7_4047_83F7_333348DC5255`->`shell32.lib`, `OleAut32_Lib.440EE26E_EDA5_46CC_9CA1_2C86652D5A53`->`oleaut32.lib`, `Uuid_Lib.95CE7DFA_A68D_11D2_A852_00C04FC2A854`->`uuid.lib`. In `msm-dx/`, `{d3d8,dxguid,ddraw,strmiids,dinput8}_lib.B852612B_74FB_4B5A_958E_0094CF155511` map to `<name>.lib`.
+Copy `msm/` members to library names: `Kernel32_Lib.1D186BB7_0E01_4EF7_A17F_6F37CEEEE822`->`kernel32.lib`, `User32_Lib.95CE7DF8_A68D_11D2_A852_00C04FC2A854`->`user32.lib`, `WinMM_Lib.95CE7E01_A68D_11D2_A852_00C04FC2A854`->`winmm.lib`, `WS2_32_Lib.95CE7E07_A68D_11D2_A852_00C04FC2A854`->`ws2_32.lib`, `AdvAPI32_Lib.5671A8BE_0CD8_42AB_9777_E3AEA0E078CD`->`advapi32.lib`, `Gdi32_Lib.EE6D822F_F27C_44A2_8A2F_707E2C2210B7`->`gdi32.lib`, `Ole32_Lib.E720EA89_D136_4D53_90D8_CBD30115B841`->`ole32.lib`, `WinSpool_Lib.95CE7E02_A68D_11D2_A852_00C04FC2A854`->`winspool.lib`, `ComDlg32_Lib.1F9B3F65_9514_416A_A068_BE7F5852B391`->`comdlg32.lib`, `Shell32_Lib.D543F2F1_42B7_4047_83F7_333348DC5255`->`shell32.lib`, `OleAut32_Lib.440EE26E_EDA5_46CC_9CA1_2C86652D5A53`->`oleaut32.lib`, `Uuid_Lib.95CE7DFA_A68D_11D2_A852_00C04FC2A854`->`uuid.lib`. In `msm-dx/`, `{d3d8,dxguid,ddraw,strmiids,dinput8}_lib.B852612B_74FB_4B5A_958E_0094CF155511` map to `<name>.lib`.
 
 Matching hints/Rich stamps prove library contents, not installation source.

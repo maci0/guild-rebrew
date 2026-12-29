@@ -10,7 +10,7 @@ Embedded paths confirm one shared tree (case varies within a client by project r
 
 `rebrew-project.toml`: EN server = `msvc-6.0-sp5`, `/MT` (`LIBCMT.lib`); T&L & DE server = `msvc-6.0-sp5-pp`, `/MT`; Gold/GoldDE = `msvc-6.0-sp5-pp`, `/ML` (`LIBC.lib`).
 
-Same `CL.EXE` pairs with different `c2.dll` backends. Game-only x87 compares & same-source controls separate plain VC6 from PP (round 1379: EN server plain; GoldTL game outside D3DX8 PP; 1 function never proves a profile; Rich also covers libs). Default game flags: `/O2 /Gd` (overrides live in `rebrew-project.toml`/metadata; flag probes are diagnostic-only; external libs keep own flags).
+Same `CL.EXE` pairs with different `c2.dll` backends. Game-only x87 compares & same-source controls separate plain VC6 from PP (round 1379: EN server plain; GoldTL game outside D3DX8 PP; identical bodies occur, so 1 function never proves a profile; Rich also covers libs). Default game flags: `/O2 /Gd` (overrides live in `rebrew-project.toml`/metadata; flag probes never override; external libs keep own flags).
 
 ## Original toolchains and SDKs
 
@@ -29,12 +29,12 @@ All compiled with VC6 (not VC7); VS .NET 2003 (2003-04-24) supplied only `Vc7\Pl
 
 ### Linker, CodeView record, and Rich entries
 
-All 6: LINK 6.00.8447 (`0x04`, opt hdr 6.00), GUI 4.0, OS 4.0, image 0.0, align `0x1000`, stack/heap `0x100000`/`0x1000`, checksum 0, no DLL chars/lines/locals. DLLs: base `0x10000000`, `.reloc`, exports `Exit`(1)/`Init`(2). EXEs: base `0x400000`, no `.reloc`, `0x508`B `.rsrc` (icon 101, lang `0x407`); T&L adds 2,272B `.data1` (`d3dx8.lib` SSE).
+All 6: LINK 6.00.8447 (`0x04`, opt hdr 6.00), GUI 4.0, OS 4.0, image 0.0, align `0x1000`, stack/heap `0x100000`/`0x1000`, checksum 0, no DLL characteristics, line numbers and local symbols stripped. DLLs: base `0x10000000`, `.reloc`, exports `Exit`(1)/`Init`(2). EXEs: base `0x400000`, no `.reloc`, `0x508`B `.rsrc` (icon 101, lang `0x407`); T&L adds 2,272B `.data1` (`d3dx8.lib` SSE).
 
 <a id="codeview-record"></a>
-**CodeView record** (only `Europa1400Gold_TL.exe`, final 72 unmapped bytes; PDB unavailable): `NB10` off 0, sig `0x3ffd22bc` (2004-01-08 09:28:28 UTC), age 2 (relink 2004-01-09 16:09:22 UTC), path `D:\develop\DieGildeAddOnVc\Release\Europa1400Exp_TL.pdb` (implies `Europa1400Exp_TL.exe` renamed). Linked `/DEBUG` ([unused/duplicate fns](msvc6-link-layout.md#unused-and-identical-functions)). `scripts/goldtl_link.py` reproduces both timestamps, age 2, and 72B `NB10` natively via `LINK.EXE` in a Wine sandbox mapping `D:` (seed `1073554108`, relink `1073664562`).
+**CodeView record** (only `Europa1400Gold_TL.exe`, final 72 unmapped bytes; identifies a PDB, holds no symbols; PDB unavailable): `NB10` off 0, sig `0x3ffd22bc` (2004-01-08 09:28:28 UTC), age 2 (relink 2004-01-09 16:09:22 UTC), path `D:\develop\DieGildeAddOnVc\Release\Europa1400Exp_TL.pdb` (implies `Europa1400Exp_TL.exe` renamed). Linked `/DEBUG` ([unused/duplicate fns](msvc6-link-layout.md#unused-and-identical-functions)). `scripts/goldtl_link.py` reproduces both timestamps, age 2, and 72B `NB10` natively via `LINK.EXE` in a Wine sandbox mapping `D:` (seed `1073554108`, relink `1073664562`).
 
-**Rich entries**: `0x04` Linker600 8447 (DLL ×1, client ×53, `mss32`); `0x0a` Utc12_C 8966 (EN server); `0x30` Utc12_2_C 9044 (DE server ×37, clients, `mss32` ×1); `0x0a`/`0x0b` 8047 (CRT; DE server +1 `_beginthread`); `0x0e` Masm613 7299 (CRT asm); `0x0c` AliasObj60 7291 (`OLDNAMES`, T&L ×10); `0x01` Import0 0 (EN server 126, DE 127); `0x13` Linker512 8034 (EN server ×9) & 9049 (GoldDE ×3 DX7 `dinput.lib`, [inputs](directx-inputs.md#directinput-of-german-gold)); `0x5d` Implib710 2179/2067 (`user32.lib`=2067, [inputs](platform-sdk-inputs.md)); `0x5f` Utc1310_C 2179 (T&L ×1 `uuid`); `0x06` Cvtres500 1735 (resources); `0x19` Implib700 9210 (VS2003 DX: T&L ×6, Gold ×4, GoldDE ×2); `0x1d`/`0x1c` Utc13_CPP/C 9178 (T&L ×81/×4 `d3dx8`/`dxguid`/`strmiids`/`dinput8`, Gold ×1/×3, GoldDE ×1/×1); `0x12` Masm614 8444 (T&L ×1 `d3dx8`); `0x00` unstamped (T&L ×8 `d3dx8`, GoldDE ×2 DX7 `dinput`).
+**Rich entries**: `0x04` Linker600 8447 (DLL ×1, client ×53, `mss32`); `0x0a` Utc12_C 8966 (EN server); `0x30` Utc12_2_C 9044 (DE server ×37, clients, `mss32` ×1); `0x0a`/`0x0b` 8047 (CRT; DE server +1 `_beginthread`); `0x0e` Masm613 7299 (CRT asm); `0x0c` AliasObj60 7291 (`OLDNAMES`, T&L ×10); `0x01` Import0 0 (EN server 126, DE 127); `0x13` Linker512 8034 (EN server ×9) & 9049 (GoldDE ×3 DX7 `dinput.lib`, [inputs](directx-inputs.md#directinput-of-german-gold)); `0x5d` Implib710 2179/2067 (`user32.lib`=2067, [inputs](platform-sdk-inputs.md)); `0x5f` Utc1310_C 2179 (T&L ×1 `uuid`); `0x06` Cvtres500 1735 (resources); `0x19` Implib700 9210 (VS2003 DX: T&L ×6, Gold ×4, GoldDE ×2); `0x1d`/`0x1c` Utc13_CPP/C 9178 (T&L ×81 = 80 `d3dx8` + `dxguid`, ×4 `strmiids`/`dinput8`, Gold ×1/×3, GoldDE ×1/×1); `0x12` Masm614 8444 (T&L ×1 `d3dx8`); `0x00` unstamped (T&L ×8 `d3dx8`, GoldDE ×2 DX7 `dinput`).
 
 ### Import libraries
 
@@ -42,20 +42,20 @@ VS .NET 2003 matches 100% of KERNEL32/USER32/WINMM/ADVAPI32/GDI32/OLE32 hints in
 
 ### Why the English server differs
 
-DE server & clients linked within 16 min (2003-10-01); EN clients followed EN server by 3 weeks. `SERVER_GAME_PATH`: `\project\DieGilde\game\` (EN) vs `\project\DieGildeAddon\game\` (DE). `rebrew toolchain detect` locks `msvc-6.0-sp5` for EN server only and `msvc-6.0-sp5-pp` for the other 5 (matching `/O2 /Gd` + runtime; per-fn `cflags` `/G6`/`/Oa`/`/Oy-`/`/O1` are probes only).
+DE server & clients linked within 16 min (2003-10-01); EN clients followed EN server by 3 weeks. `SERVER_GAME_PATH`: `\project\DieGilde\game\` (EN) vs `\project\DieGildeAddon\game\` (DE). `rebrew toolchain detect` locks `msvc-6.0-sp5` for EN server only and `msvc-6.0-sp5-pp` for the other 5 (matching `/O2 /Gd` + runtime, including server zlib/minizip except DE `inflate_blocks`, which needs `/Op`; recorded per-fn `cflags` `/G6`/`/Oa`/`/Oy-`/`/O1` are matching measurements, not original settings).
 
-- **Established**: PP replaces `c2.dll` install-wide (no switch); import libs follow `LIB`. EN server used plain VC6 SP5 without PP or VS2003.
-- **Inferred**: Built on a separate dev workstation/checkout (explaining logging + base `DieGilde` path; no SIMD/D3D), or after a release-machine change.
+- **Established**: PP replaces `c2.dll` install-wide (no switch); import libs follow `LIB` (default `VC98\Lib`). EN server used plain VC6 SP5 without PP or VS2003.
+- **Inferred, unproven**: Built on a separate dev workstation/checkout (explaining logging + base `DieGilde` path; no SIMD/D3D), or after a release-machine change affecting only the server relink.
 - **Ruled out**: compiler switch; VC6 SP6 (matches 251 EN server fns but grows CRT formatting +93B); identical setup across all 6.
-- **Open**: DE `amt_ValidateAndAssignOffice`/`gm_FreeObjectListRecursive` ([O10](de/decisions.md)).
+- **Resolved**: DE `amt_ValidateAndAssignOffice`/`gm_FreeObjectListRecursive` first matched only plain SP5, now PP; no mixed toolchain ([O10](de/decisions.md)).
 
 ### Why the Processor Pack
 
-VC6 SP5 add-on (removed by SP6; [KB 872907](https://ftp.zx.net.nz/pub/archive/ftp.microsoft.com/MISC/KB/en-us/872/907.HTM), [compat](https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/186207/visual-studio-6-processor-pack-compatibility)) adding MMX/SSE/SSE2/3DNow! headers (`mmintrin.h`, `xmmintrin.h`, `mm3dnow.h`), MASM, and `c2.dll` 13.00.9044 (`cl` 12.00.8804 + `c1` 12.00.8867 + `c2` 13.00.9044, [O19](de/decisions.md)), changing x87 compares (`fnstsw ax; test ah,0x44/0x05` vs plain `0x40/0x01`).
+VC6 SP5 add-on (removed by SP6; [KB 872907](https://ftp.zx.net.nz/pub/archive/ftp.microsoft.com/MISC/KB/en-us/872/907.HTM), [compat](https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/186207/visual-studio-6-processor-pack-compatibility)) adding MMX/SSE/SSE2/3DNow! headers (`mmintrin.h`, `xmmintrin.h`, `mm3dnow.h`), assembler support, and `c2.dll` 13.00.9044 (`cl` 12.00.8804 + `c1` 12.00.8867 + `c2` 13.00.9044, [O19](de/decisions.md)), changing non-SIMD codegen too, chiefly x87 compares (`fnstsw ax; test ah,0x44/0x05` vs plain `0x40/0x01`).
 
-`.text` `objdump -d` SIMD counts (2026-12-21, linear sweep): Gold/GoldDE >=22 MMX + 1 `emms` (floor blitter), 2 `movups` (unattributed), 0 3DNow!; GoldTL ~3,600 MMX / ~2,300 SSE / ~2,300 3DNow! (`d3dx8.lib`); GoldDETL ~3,400 / ~1,500 / ~2,200; servers 0 / 1 `movups` / 0.
+`.text` `objdump -d` SIMD counts (2026-12-21; linear sweep can decode data, so single hits prove nothing): Gold/GoldDE >=22 MMX + 1 `emms` (floor blitter), 2 `movups` (unattributed), 0 3DNow!; GoldTL ~3,600 MMX / ~2,300 SSE / ~2,300 3DNow! (mostly `d3dx8.lib`, game code unattributed); GoldDETL ~3,400 / ~1,500 / ~2,200; servers 0 / 1 `movups` (unattributed) / 0.
 
-DD dispatch: `fltx_Init` (Gold `0x0043f180`) stores `fltx_MMXCreateTile` (`0x0043ed70`, 8-reg MMX `pcmpeqb`/`psrlw`/`punpcklbw`/`pmaddwd`/`movd`/`movq`) in `0x005fb970` when flag `0x00631220` is set, else `fltx_CreateTile` (`0x0043eab0`); `fltx_CreateTexture` (`0x0043eef0`) emits `emms` (`_mm_empty()`). Plain VC6 inline asm accepts MMX ([Q154853](https://jeffpar.github.io/kbarchive/kb/154/Q154853)), though intrinsics need PP headers; PP was likely installed for unshipped intrinsics, team D3D setup, or newer codegen.
+DD dispatch: `fltx_Init` (Gold `0x0043f180`) stores `fltx_MMXCreateTile` (`0x0043ed70`, 8-reg MMX `pcmpeqb`/`psrlw`/`punpcklbw`/`pmaddwd`/`movd`/`movq`) in `0x005fb970` when flag `0x00631220` (presumed MMX capability, writer unidentified) is set, else `fltx_CreateTile` (`0x0043eab0`); `fltx_CreateTexture` (`0x0043eef0`) emits `emms` (`_mm_empty()`) under the same flag. No binary instruction strictly requires PP: plain VC6 inline asm accepts MMX ([Q154853](https://jeffpar.github.io/kbarchive/kb/154/Q154853)), though intrinsics need PP headers. Why developers had PP is unproven: perhaps unshipped intrinsics, team D3D setup, or newer codegen.
 
 ## Cross-target recovery
 

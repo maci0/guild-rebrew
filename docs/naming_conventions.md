@@ -23,7 +23,7 @@ Use evidenced prefixes; never invent one for an unprefixed unit (error/broadcast
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, methods |
 | `evt_`, `ecmd_`, `hst_`, `msx_`, `sfx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts/commands, script host, MSX, SFX, sample banks, D3 sound |
 
-Prefix witnesses:
+Prefix witnesses (Base = German v1.01 catalog; `A -> B` = Base unit to Gold unit). Confirm each role in Gold by calls, fields, or literals, and check renderer, client, and server bodies before sharing a name:
 
 | Prefix | Witness |
 | --- | --- |
@@ -50,29 +50,29 @@ Prefix witnesses:
 | `d3s_size_table`, `d3s_pal` | Base shadow thresholds (all 4 clients) & 2-color palette (software renderer) |
 | `d3fl_`, `fltx_` | Base floor/LOD/water/tile cache -> `Units/d3/d3_floor.c` (keep `fltx_CreateTile`, `fltx_MMXCreateTile`) |
 | `pf_`, `tb_` | Base `pathfind.c` (`pf_FindPath`/`DoFindPath`/`EvalFlds`/`InvertPath` + forward search); `timebase.c` (7 routines, 32-slot table) |
-| `cfg_`, `ctr_`, `ch_`, `bio_`, `bc_`, `err_`, `vfs_` | Base `config`/`controls`/`character`/`basic_io` (keep lowercase suffixes & T&L entries)/`broadcast`/`Error`/`vfs` (verify per client/server before sharing) |
+| `cfg_`, `ctr_`, `ch_`, `bio_`, `bc_`, `err_`, `vfs_` | Base `config`/`controls`/`character`/`basic_io` (keep lowercase suffixes & T&L entries)/`broadcast`/`Error`/`vfs` |
 | `shp_`, `gfx_`, `d2_` | Base `Units/d2/shapes/` ([blitters](handwritten-asm.md#gold-directdraw-rle-blitters)), `gfx.c` (Gold cites `Units/d2.v1/GFX.C` in `gfx_CreateSurface`), `d2.c` -> `Units/d2.v1/d2.c` |
 | `ob_`, `obj_` | Base `f3_objekte.c` (keep 66-row `gm_SpecialObjectOffers`, both `ob_PlayerInventory` bodies, `_ob_TalentObjekt`) |
 | `lc_` | Base `f3_locations{,2}.c` -> `windows/produktion.c` (keep both `lc_KircheTop5` bodies) |
-| `anm_`, `av_`, `plt_`, `rd_` | Base `f3_animals`/`f3_avatar` (244B Gold stride), `f3_plant`/`f3_road` -> `auxillary/plant.c` (`rd_AllBauplatzToSupermap` -> `rd_BauplatzToSupermap`) |
-| `stt_`, `ls_`, `cut_`, `cmb_` | Base `f3_stats` -> `cutscenes/debug_dump.c` (6 formatters); `loadsave.c` (keep `ls_memread`); `f3_cuts` -> `cutscenes/cutscene.c`; `f3_combat` -> `game/cut_combat.c` |
-| `init_`, `lr_`, `opt_`, `mis_`, `gs_fio_` | `init/{scene,ini}.c`; `ai/hst_ruler.c`; `windows/options.c` (separate DD/T&L screenshot); `ai/gm_mission.c` (both `mis_ChooseMissionLevel` bodies, wider Gold save IDs) |
+| `anm_`, `av_`, `plt_`, `rd_` | Base `f3_animals`/`f3_avatar` (244B Gold avatar stride); `f3_plant`/`f3_road` -> `auxillary/plant.c` (`rd_AllBauplatzToSupermap` calls `rd_BauplatzToSupermap` per site) |
+| `stt_`, `ls_`, `cut_`, `cmb_` | Base `f3_stats` -> `cutscenes/debug_dump.c` (6 formatters); `loadsave.c` (keep `ls_memread`); `f3_cuts` -> `cutscenes/cutscene.c`; `f3_combat` -> `game/cut_combat.c` (keep Gold renderer bodies, shared server providers) |
+| `init_`, `lr_`, `opt_`, `mis_`, `gs_fio_` | `init/{scene,ini}.c` (keep edition bodies); `ai/hst_ruler.c` (keep entry stride); `windows/options.c` (separate DD/T&L screenshot); `ai/gm_mission.c` (both `mis_ChooseMissionLevel` bodies, wider Gold save IDs) |
 | `dd_`, `d3d_`, `can_mipmap` | Base `dd_vesa.c` (keep `mDDEnumCallback`); `d3_d3d.c` (COM calls; 1B `can_mipmap` mip-filter capability) |
 | `d3_`, `d3io_`, `bmp_`, `dl1quant`, `BFGet*` | `d3_io.c` (keep `d3_AnimDir`, `CalculateObjectSize`, `CalculatePointNormals`); bitmap/octree (keep literal labels); `d3_io_binary.c` (keep `LoadBF`, `GetBFTagID`) |
-| `rndm_`, `rndu_`, `rndv_` | Base `f3_randomevents.c` (69-entry `rndv_ExFunc`; verify per edition) |
+| `rndm_`, `rndu_`, `rndv_` | Base `f3_randomevents.c` (69-entry `rndv_ExFunc`) |
 
 ## Function naming
 
-Inferred names: `prefix_VerbNoun` (English verbs + German nouns where binary uses them). `cm_Chk*` validates and `cm_Ex*` executes, but recover actual contracts/returns from native table slot, packet fields, and effects (preserve shared/edition-specific callbacks). For events, trace alloc/exec pointers from native registrations (`he_Open` calls numbered registrars in base order; match AP expiry/cost by stride/fields, event bar/construction by panel/mesh tokens).
+Inferred names: `prefix_VerbNoun` (English verbs + German nouns where binary uses them). `cm_Chk*` usually validates and `cm_Ex*` executes, but names prove no signature or return; recover them from native table slot, packet fields, and effects (preserve shared/edition-specific callbacks). For events, trace alloc/exec pointers from native registrations (`he_Open` calls numbered registrars in base order; match AP expiry/cost by stride/fields, event bar/construction by panel/mesh tokens).
 
 Adopt earlier build spellings after matching behavior, calls, and native order (prefer attested Gold spelling; strip Watcom decoration; resolve Gold VA independently; keep catalog vs validated base VAs distinct):
 
 - Keep `d2_ShowPlayerObjektCounts` (broader special-object count than base `misc_ShowPotions` testing `ob_ObjectIsPotion`).
 - Keep both decl slots: DD `d3_InitObjectDir` (base `d3_InitObjectDir_`) vs T&L `d3_SetObjectBasePath` (sharing alters EN DD HUD order and DE T&L cutscene size).
-- Keep attested cases/spellings: `ch_Updatelowpoly`, `vfs_Init` (from `vfs_Init_`, diagnostic literal stays lowercase `vfs_init`), `d3q_Delete` (from `d3q_Delete_`, recursive free), `io_Text`, `io_sprintf`, `txt_ParseRandomText`, `sv_HandleRotation`, `sv_HandleCursorAnis` (`tp_TUER`, `contact_gate_`), `htk_CheckForQJ`, `hlp_Gebaeude`, `hlp_Contact`, `MASTER` (shared modal loop in `main/hud.c`), `sv_DrawSelFrame`, `sv_ShowStatusText` (DD; T&L separate), `main_ChooseProfession` (DE DD folds with lobby at `0x0058b880`), `snd_` (base `f3_sound.c`; shop callback keeps edition offsets), `hchk_RndNPCEinwohner`, `hexc_Glaubenwechsel`, `io_Open`/`io_Close` (paired overlay mouse calls).
+- Keep attested cases/spellings: `ch_Updatelowpoly`, `vfs_Init` (from `vfs_Init_`, diagnostic literal stays lowercase `vfs_init`), `d3q_Delete` (from `d3q_Delete_`, recursive free), `io_Text` (writes the active window), `io_sprintf` (formats a caller buffer), `txt_ParseRandomText`, `sv_HandleRotation`, `sv_HandleCursorAnis` (`tp_TUER`, `contact_gate_`), `htk_CheckForQJ`, `hlp_Gebaeude`, `hlp_Contact`, `MASTER` (shared modal loop in `main/hud.c`), `sv_DrawSelFrame`, `sv_ShowStatusText` (DD; T&L separate), `main_ChooseProfession` (DE DD folds with lobby at `0x0058b880`), `snd_` (base `f3_sound.c`; shop callback keeps edition offsets), history callbacks by native slot and token (`hchk_` context checks, `hexc_` commands; e.g., `hchk_RndNPCEinwohner`, `hexc_Glaubenwechsel`), `io_Open`/`io_Close` (paired overlay mouse calls).
 - Nonstandard D3 spellings kept: `CalcConvexHullGiftWrap`, `CreateClippingPlanes4Texture`, `mirror_func`, `enumcheck`, `DrawPolys_D3D`, `ClipPoly2ArbPlanes`, `d3_ElementalDraw`, `vMatConcenate`, `FSCalculatePointNormals`, `FSCalculateObjectSize`, `LoadTextureSoft` (DD; T&L separate), `wr_object`, `rd_floor`, `wr_floor`, `DeletePSystemHelper` (T&L) vs `d3_RefreshObjectEffects` (DD, original decl slot).
 - Keep unused `d3_object.h` decl slots: `d3_CreateSceneTexture` (T&L; removing changed 37 DE T&L bytes) and `d3_SetTextureFormatAndReload` (DD; removing shifted DD code after council cutscene).
-- Script callbacks: match registered token, return, and arg descriptors per edition; token and C name may differ (e.g., `SetCameraToDummy` vs `emcd_SetCameraToDummy`).
+- Script callbacks: match registered token, return, and arg descriptors per edition; keep native tokens and shared bindings; token and C name may differ (e.g., `SetCameraToDummy` vs `emcd_SetCameraToDummy`).
 - Use CRT headers for library routines; a private helper identity implies neither game ownership nor archive provider.
 
 ## Variable naming
@@ -83,7 +83,7 @@ Adopt earlier build spellings after matching behavior, calls, and native order (
   - `d3q_marker_root` (3 alloc sites); `rstart` (3 camera-space floor-origin stores); `shadow_supermap` (4B ptr in `d3_supermap.c`).
   - `nt_Conn` (24B) and `nt_CommandTraffic` (106×4 dwords) in `net.c`; `lc_Bauklasse` (1,200B) and `lc_OeffnungsZeiten` (152B) in `produktion.c`.
   - `he_State` and `message_filter_Storage` (qualify offset-0 fields like `he_State.he_ActionSlots` in atlas; base `he_Handlung`/`he_RealTimeHandlung`/`he_RoundEvent`/`he_GfxInfo`/`he_ApEvent` = lineage; keep `he_ApEvents` separate).
-- Kept for placement constraints: `d3_PrefixObjectCount` (4B in `produktion.c`, base `bauplatz_cnt`; DD places 16B below native), `d2_IconTable` (32 ptrs, base `d2_FadeStock` reorders 5 COMMONs/client), `err_LogPath` (260B, base `err_Path`, [source-layout.md](source-layout.md)).
+- Gold spellings kept for placement constraints: `d3_PrefixObjectCount` (4B in `produktion.c`, base `bauplatz_cnt`; DD links place it 16B below native, unresolved), `d2_IconTable` (32 ptrs, base `d2_FadeStock` reorders 5 COMMONs/client), `err_LogPath` (260B, base `err_Path`, [source-layout.md](source-layout.md)).
 - Conventions: inferred globals `<module>_CamelCase`; heap tables `lp<GermanNoun>{PROT,INST}`; typed ptrs `tp_`; file statics `s_`; packet/struct fields German `snake_case`; compiler literals `str_<content>`, `flt_<value>`, `dbl_<value>`.
 - Keep unresolved address/span names until evidence confirms backing/owner; add no new `g_` convention. Local names are inferred (preserve compiler-sensitive ones until measured).
 
@@ -94,7 +94,7 @@ Adopt earlier build spellings after matching behavior, calls, and native order (
 
 ## Rename safely
 
-Use `rebrew source rename` (qualify ambiguous spellings with `MODULE.0xVA`). Preview scope/providers/callers/anchors, apply with digest, verify affected targets (renaming earns no byte verdict; placement: [source-layout.md](source-layout.md)).
+Use `rebrew source rename` (qualify ambiguous spellings with `MODULE.0xVA`). Preview scope/providers/callers/anchors, apply with digest, verify affected targets (renaming earns no byte verdict).
 
 - Update paired temporary `#define`/`#undef` guards and cast-wrapper macro names/targets together.
 - Sync [atlas](statemachines/AUTHORING.md) (`bun run refs`, `check`, `build` in `tools/fsm-atlas`) and commit with source; refresh prior refs before reusing a spelling; qualify edition-divergent body refs. Renderer-specific defs may share an attested name when native callers prove the same role.
