@@ -8,7 +8,7 @@
   "summary": "Modal dialog shown when the local player's mission job is found in gm_MissionJobs. It clears the job, replays the briefing, then offers up to three buttons: next mission (only for level 0 to 3), back to the game, and quit. After the loop it either allocates the next mission and shows its spec, exits to the game loop, or just returns.",
   "sources": [
     {
-      "function": "d2_RunMissionDialog",
+      "function": "mis_ShowMasterNoncooperative",
       "module": "GOLDTL",
       "va": "0x004b5df0",
       "status": "RELOC",
@@ -80,7 +80,7 @@
       "values": {
         "0": "none",
         "1": "plain return",
-        "2": "gm_AllocRandomMissionJob and d2_ShowMissionSpecDialog",
+        "2": "mis_GetRandMission and mis_ShowMission",
         "3": "main_ExitToGameLoop"
       },
       "doc": "What ran after the loop."
@@ -89,7 +89,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunMissionDialog(flags)",
+      "label": "mis_ShowMasterNoncooperative(flags)",
       "doc": "The game calls the function and the screen or dialog opens."
     },
     {
@@ -109,7 +109,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
     }
   ],
@@ -130,7 +130,7 @@
       "id": "briefing",
       "label": "Briefing replay",
       "kind": "choice",
-      "doc": "The finished mission's briefing is shown once more before the player decides how to go on. d2_ShowMissionSuccessCongrats(spec, (flags & ~9) | 0x100) completes before the form is loaded."
+      "doc": "The finished mission's briefing is shown once more before the player decides how to go on. mis_ShowMissionOutro(spec, (flags & ~9) | 0x100) completes before the form is loaded."
     },
     {
       "id": "open",
@@ -147,7 +147,7 @@
       "id": "next-mission",
       "label": "Next mission started",
       "kind": "final",
-      "doc": "A follow-up mission one level higher has been assigned and its description is shown to the player. gm_AllocRandomMissionJob(entity_id, level, 1), sys message 10 with x10 = 0, wait for the command, d2_ShowMissionSpecDialog."
+      "doc": "A follow-up mission one level higher has been assigned and its description is shown to the player. mis_GetRandMission(entity_id, level, 1), sys message 10 with x10 = 0, wait for the command, mis_ShowMission."
     },
     {
       "id": "exit-game",
@@ -175,7 +175,7 @@
         "sysmsg_x10 = -1",
         "outcome = 0"
       ],
-      "src": "d2_RunMissionDialog:19",
+      "src": "mis_ShowMasterNoncooperative:19",
       "doc": "The game opens the mission result dialog for the local player."
     },
     {
@@ -185,7 +185,7 @@
       "actions": [
         "level = spec_level + 1"
       ],
-      "src": "d2_RunMissionDialog:28",
+      "src": "mis_ShowMasterNoncooperative:28",
       "calls": [
         "gm_LookupMissionSpec",
         "memset"
@@ -195,19 +195,19 @@
     {
       "from": "job-scan",
       "to": "briefing",
-      "src": "d2_RunMissionDialog:25",
+      "src": "mis_ShowMasterNoncooperative:25",
       "doc": "The player has no mission job, so no follow-up mission can be offered: the spec pointer stays 0 and level stays -1."
     },
     {
       "from": "briefing",
       "to": "open",
-      "src": "d2_RunMissionDialog:35",
+      "src": "mis_ShowMasterNoncooperative:35",
       "calls": [
-        "d2_ShowMissionSuccessCongrats",
+        "mis_ShowMissionOutro",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The briefing is replayed, then the choice dialog appears. Text 0x1b94 is the heading 'Your assignment' with the player's name and the line that the assignment is completed. Texts 0x1b98 'Accept new assignment', 0x1b99 'Continue without assignment' and 0x1b9a 'End Game' label the three buttons (read from the game's text data, keys _M5_MASTER and _M5_SPIEL_ENDE)."
@@ -221,7 +221,7 @@
         "done = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog:49",
+      "src": "mis_ShowMasterNoncooperative:49",
       "doc": "The player accepts a follow-up mission. The dialog closes and the new mission is set up after the loop."
     },
     {
@@ -232,7 +232,7 @@
         "sysmsg_x10 = 0",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog:53",
+      "src": "mis_ShowMasterNoncooperative:53",
       "calls": [
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
@@ -249,7 +249,7 @@
         "cancel = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog:63",
+      "src": "mis_ShowMasterNoncooperative:63",
       "calls": [
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
@@ -262,7 +262,7 @@
       "to": "after",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunMissionDialog:75",
+      "src": "mis_ShowMasterNoncooperative:75",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -272,7 +272,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunMissionDialog:75",
+      "src": "mis_ShowMasterNoncooperative:75",
       "doc": "No button was pressed this frame; the dialog stays on screen."
     },
     {
@@ -283,12 +283,12 @@
         "sysmsg_x10 = 0",
         "outcome = 2"
       ],
-      "src": "d2_RunMissionDialog:77",
+      "src": "mis_ShowMasterNoncooperative:77",
       "calls": [
-        "gm_AllocRandomMissionJob",
+        "mis_GetRandMission",
         "cm_RequestSysMessage",
         "cm_StepCommandQueue",
-        "d2_ShowMissionSpecDialog"
+        "mis_ShowMission"
       ],
       "doc": "A random mission of the next level is allocated for the player, announced to the server and its description shown."
     },
@@ -299,7 +299,7 @@
       "actions": [
         "outcome = 3"
       ],
-      "src": "d2_RunMissionDialog:88",
+      "src": "mis_ShowMasterNoncooperative:88",
       "calls": [
         "main_ExitToGameLoop"
       ],
@@ -311,14 +311,14 @@
       "actions": [
         "outcome = 1"
       ],
-      "src": "d2_RunMissionDialog:91",
+      "src": "mis_ShowMasterNoncooperative:91",
       "doc": "The player chose to keep playing; the function returns to the running game."
     }
   ],
   "notes": [
-    "When no job is found the code still calls d2_ShowMissionSuccessCongrats with a null spec.",
+    "When no job is found the code still calls mis_ShowMissionOutro with a null spec.",
     "b_ok starts at -1 and is only assigned when level is 0 to 3, so the next mission button cannot match otherwise.",
     "Addresses: GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080, 711 bytes each.",
-    "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside main_RunFrameLoop that this file does not show."
+    "The exit condition of MASTER is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside MASTER that this file does not show."
   ]
 }

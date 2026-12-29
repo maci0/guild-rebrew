@@ -1,21 +1,21 @@
 {
   "id": "gm-objekt-query-iterator",
-  "title": "gm_QueryEntities object query iterator",
+  "title": "gm_ff_Objekt object query iterator",
   "level": 3,
   "parent": "gm-objekt-lifecycle",
   "subsystem": "game-core",
   "kind": "fsm",
-  "summary": "One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_NextEntityQueryMatch each further one. A new start overwrites a running query, so queries cannot nest.",
+  "summary": "One global iterator over object records. gm_ff_Objekt resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_fn_Objekt each further one. A new start overwrites a running query, so queries cannot nest.",
   "stateVar": "gm_QueryCursor, gm_QueryActive",
   "sources": [
     {
-      "function": "gm_QueryEntities",
+      "function": "gm_ff_Objekt",
       "module": "SERVER",
       "va": "0x10016460",
       "basis": "source"
     },
     {
-      "function": "gm_NextEntityQueryMatch",
+      "function": "gm_fn_Objekt",
       "module": "GOLDTL",
       "va": "0x00502850",
       "basis": "source"
@@ -79,12 +79,12 @@
   "events": [
     {
       "id": "start",
-      "label": "gm_QueryEntities(list, n, tags...)",
+      "label": "gm_ff_Objekt(list, n, tags...)",
       "doc": "Some game code looks something up in an inventory, for example how much of a good a store holds."
     },
     {
       "id": "next",
-      "label": "gm_NextEntityQueryMatch()",
+      "label": "gm_fn_Objekt()",
       "doc": "The same code asks for the next object of the lookup."
     }
   ],
@@ -129,7 +129,7 @@
         "ret = 0"
       ],
       "doc": "Nothing is written. Shown as idle for simplicity.",
-      "src": "SERVER.gm_QueryEntities:8"
+      "src": "SERVER.gm_ff_Objekt:8"
     },
     {
       "from": "*",
@@ -141,7 +141,7 @@
         "ret = 0"
       ],
       "doc": "Logs 'gm_ff_Objekt: Invalid Combination of Flags'. Filters are already reset.",
-      "src": "SERVER.gm_QueryEntities:65"
+      "src": "SERVER.gm_ff_Objekt:65"
     },
     {
       "from": "*",
@@ -153,7 +153,7 @@
         "ret = 0"
       ],
       "doc": "The container is empty, so there is nothing to find. The old cursor is left in place, which is a quirk of the code.",
-      "src": "SERVER.gm_QueryEntities:79"
+      "src": "SERVER.gm_ff_Objekt:79"
     },
     {
       "from": "*",
@@ -163,7 +163,7 @@
         "active = 1"
       ],
       "doc": "With tag 7 the cursor is the base of lpObjekteINST.",
-      "src": "SERVER.gm_QueryEntities:83"
+      "src": "SERVER.gm_ff_Objekt:83"
     },
     {
       "from": "armed",
@@ -174,10 +174,10 @@
         "ret = 1"
       ],
       "calls": [
-        "gm_NextEntityQueryMatch"
+        "gm_fn_Objekt"
       ],
       "doc": "The first object that passes the filters is handed to the caller.",
-      "src": "SERVER.gm_QueryEntities:84"
+      "src": "SERVER.gm_ff_Objekt:84"
     },
     {
       "from": "armed",
@@ -188,10 +188,10 @@
         "ret = 0"
       ],
       "calls": [
-        "gm_NextEntityQueryMatch"
+        "gm_fn_Objekt"
       ],
       "doc": "Nothing in the container passes the filters.",
-      "src": "SERVER.gm_QueryEntities:84"
+      "src": "SERVER.gm_ff_Objekt:84"
     },
     {
       "from": "stale",
@@ -203,7 +203,7 @@
         "ret = 1"
       ],
       "doc": "Continues from the previous query's cursor with the new filters.",
-      "src": "gm_NextEntityQueryMatch:14"
+      "src": "gm_fn_Objekt:14"
     },
     {
       "from": "stale",
@@ -215,7 +215,7 @@
         "ret = 0"
       ],
       "doc": "Nothing passes the filters from the old position on.",
-      "src": "gm_NextEntityQueryMatch:11"
+      "src": "gm_fn_Objekt:11"
     },
     {
       "from": "matched",
@@ -226,7 +226,7 @@
         "ret = 1"
       ],
       "doc": "The next matching object is handed to the caller.",
-      "src": "gm_NextEntityQueryMatch:22"
+      "src": "gm_fn_Objekt:22"
     },
     {
       "from": "matched",
@@ -237,7 +237,7 @@
         "ret = 0"
       ],
       "doc": "No further object matches, the lookup is over.",
-      "src": "gm_NextEntityQueryMatch:114"
+      "src": "gm_fn_Objekt:114"
     },
     {
       "from": "exhausted",
@@ -247,7 +247,7 @@
         "ret = 0"
       ],
       "doc": "The search is over and finds no further object.",
-      "src": "gm_NextEntityQueryMatch:11"
+      "src": "gm_fn_Objekt:11"
     },
     {
       "from": "idle",
@@ -257,13 +257,13 @@
         "ret = 0"
       ],
       "doc": "No lookup is running, so there is nothing to return.",
-      "src": "gm_NextEntityQueryMatch:11"
+      "src": "gm_fn_Objekt:11"
     }
   ],
   "notes": [
-    "Filter order in gm_NextEntityQueryMatch: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.",
+    "Filter order in gm_fn_Objekt: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.",
     "The visited count is incremented only in array mode. In list mode the walk ends on a null sibling pointer with an empty traversal stack.",
     "gm_NextQueryItemMatch (gm_NextQueryItemMatch:1) is a second iterator over the same globals that returns on the first match without advancing past it. No target has a row for it, and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.",
-    "gm_QueryEntities: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (SERVER.gm_QueryEntities:1): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_ObjectQueryVisitedCount and gm_QueryMatchCount for the visited count and traversal depth)."
+    "gm_ff_Objekt: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (SERVER.gm_ff_Objekt:1): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_fn_Objekt. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_ObjectQueryVisitedCount and gm_QueryMatchCount for the visited count and traversal depth)."
   ]
 }

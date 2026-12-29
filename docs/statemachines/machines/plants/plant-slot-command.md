@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No plant command is being executed. |  |
 | Route by mode and owner |  | choice | The garden building exists. The mode byte and the owner field decide whether a worker claims a plant, releases one, or a plant is set or removed. |  |
-| Set slot |  | choice | The plant is written into the map cell named by the command. A known plant type without a claim gets here only when plt_CheckZoneAvailability found the cell and its footprint unused, so planting never replaces a used cell; an unknown type (id 0, clearing) or a claim skips that check. |  |
+| Set slot |  | choice | The plant is written into the map cell named by the command. A known plant type without a claim gets here only when plt_PlantEntryValid found the cell and its footprint unused, so planting never replaces a used cell; an unknown type (id 0, clearing) or a claim skips that check. |  |
 | Slot already owned |  | normal | Another worker already holds the plant, so the command is turned away. Returns 1 and leaves the result record untouched. |  |
 | Owner released or no match |  | normal | Status 1 is reported whether or not a slot matched the owner. |  |
 | Status 1 |  | normal | The command took effect. The reply tells the sender it is done and carries the slot. |  |
@@ -56,9 +56,9 @@ stateDiagram-v2
 | 0 | any state | command | `entity` | Route by mode and owner | A plant command for an existing garden building arrives from the command queue. | `status = 0`<br>`ret = 0` |  | `plt_ExecutePlantSlotCommand:19` |
 | 1 | any state | command |  | Status 2 | The building whose garden the command names does not exist, so the command fails. | `status = 2`<br>`ret = 0` |  | `plt_ExecutePlantSlotCommand:98` |
 | 2 | Route by mode and owner | automatic | `mode != 0 && rec && rec_owner != -1` | Slot already owned | A worker tries to claim a plant that another worker already holds. The command is rejected so the caller can retry later. | `ret = 1` |  | `plt_ExecutePlantSlotCommand:39` |
-| 3 | Route by mode and owner | automatic | `mode == 0 && cmd_owner != -1` | Owner released or no match | A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards. | `status = 1` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_ExecutePlantSlotCommand:65` |
+| 3 | Route by mode and owner | automatic | `mode == 0 && cmd_owner != -1` | Owner released or no match | A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards. | `status = 1` | `d3_KillObject` `init_SetPflanzenMap` | `plt_ExecutePlantSlotCommand:65` |
 | 4 | Route by mode and owner | automatic |  | Set slot | Neither a blocked claim nor a release: the command plants, removes or claims the plant at the cell. |  |  | `plt_ExecutePlantSlotCommand:70` |
-| 5 | Set slot | automatic | `(!info \|\| mode != 0 \|\| zone_ok) && slot` | Status 1 | The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner. | `status = 1` | `plt_SetPlantMapSlot` | `plt_ExecutePlantSlotCommand:88` |
+| 5 | Set slot | automatic | `(!info \|\| mode != 0 \|\| zone_ok) && slot` | Status 1 | The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner. | `status = 1` | `plt_SetPlantMap` | `plt_ExecutePlantSlotCommand:88` |
 | 6 | Set slot | automatic |  | Status 2 | Cell not available for a known plant type, or the table is full. | `status = 2` |  | `plt_ExecutePlantSlotCommand:98` |
 
 ## Events
@@ -72,13 +72,13 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `entity` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, cmd+0x14) found the building. |
-| `info` | input | bool | 1 |  | plt_FindPlantInfo(cmd+0x1a) found the plant type. |
-| `zone_ok` | input | bool | 1 |  | plt_CheckZoneAvailability returned nonzero for the cell and footprint. |
+| `info` | input | bool | 1 |  | plt_GetInfo(cmd+0x1a) found the plant type. |
+| `zone_ok` | input | bool | 1 |  | plt_PlantEntryValid returned nonzero for the cell and footprint. |
 | `mode` | input | int | 0 | 0..255 | What the command does with the plant (command byte +0x1c): 0 releases it or sets it without a worker, nonzero claims it for a worker. |
 | `cmd_owner` | input | int | -1 |  | Worker named in the command as owner of the plant (cmd+0x1d); -1 means none is named. |
-| `rec` | input | bool | 0 |  | plt_FindRecord found a used slot at the cell. |
+| `rec` | input | bool | 0 |  | plt_FindPlantEntry found a used slot at the cell. |
 | `rec_owner` | input | int | -1 |  | Worker who owns the plant now (slot field +0x10). |
-| `slot` | input | bool | 1 |  | plt_SetPlantMapSlot found or created a plant entry for the map cell. |
+| `slot` | input | bool | 1 |  | plt_SetPlantMap found or created a plant entry for the map cell. |
 | `status` | output | int | 0 |  | result[0]: 1 done, 2 failed. 0 here means the result was not written. |
 | `ret` | output | int | 0 |  | Function result. 1 only on the busy exit. |
 

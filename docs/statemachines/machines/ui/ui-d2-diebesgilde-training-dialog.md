@@ -44,7 +44,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Owner allowed? |  | choice | The owner check decides whether the dialog opens at all. |  |
-| Not opened |  | final | The building's master runs the business, so the training form does not open; d2_CheckOwnerBlocked shows message 0x78 with the master's name instead. |  |
+| Not opened |  | final | The building's master runs the business, so the training form does not open; sv_MeisterAktiv shows message 0x78 with the master's name instead. |  |
 | No row selected |  | normal | The rows are shown and no selection is pending. A right click now closes the dialog. |  |
 | Rows selected |  | normal | At least one display counter is in use. A right click or the reset button only clears the row element values and the counters. |  |
 | Closed |  | final | The form is destroyed and the camera mode ends. |  |
@@ -53,15 +53,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Owner allowed? | The player opens the training in the guild. |  | `d2_CheckOwnerBlocked` | `d2_RunDiebesgildeTraining:6` |
-| 1 | Owner allowed? | automatic | `owner_blocked` | Not opened | The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it. |  | `gm_FindBuildingOwner` `d2_ShowModalMessageBox` | `d2_RunDiebesgildeTraining:6` |
+| 0 | Not open | open |  | Owner allowed? | The player opens the training in the guild. |  | `sv_MeisterAktiv` | `d2_RunDiebesgildeTraining:6` |
+| 1 | Owner allowed? | automatic | `owner_blocked` | Not opened | The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it. |  | `gm_FindBuildingOwner` `sv_MessageBox` | `d2_RunDiebesgildeTraining:6` |
 | 2 | Owner allowed? | automatic |  | No row selected | The form locations\diebesgilde\diebesgilde_trainieren appears with fresh rows. |  | `d2_LoadForm` `d2_ResetTrainingRows` `d2_SetOverlayAnimation` | `d2_RunDiebesgildeTraining:7` |
 | 3 | No row selected | select-row |  | Rows selected | The player ticks a training row. |  | `d2_UpdateTrainingRows` | `d2_RunDiebesgildeTraining:11` |
 | 4 | Rows selected | select-row |  | Rows selected | The player ticks another row. |  | `d2_UpdateTrainingRows` | `d2_RunDiebesgildeTraining:11` |
 | 5 | Rows selected | right-click |  | No row selected | The first right click only withdraws the pending selection. |  | `CountDisplayCounters` `d2_SetElementValue` `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:17` |
 | 6 | Rows selected | click-reset |  | No row selected | The reset button withdraws the pending selection. |  | `d2_SetElementValue` `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:26` |
 | 7 | No row selected | click-reset |  | No row selected | Nothing is selected, so the reset has no visible effect. |  | `ResetDisplayCounters` | `d2_RunDiebesgildeTraining:26` |
-| 8 | No row selected | right-click |  | Closed | With nothing selected the right click leaves the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunDiebesgildeTraining:13` |
+| 8 | No row selected | right-click |  | Closed | With nothing selected the right click leaves the dialog. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunDiebesgildeTraining:13` |
 
 ## Events
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 
 ## Sources
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog:6-37).
 - d2_UpdateTrainingRows, not covered by this machine, maintains the rows and counters. Loop flags 0x677c7.
 - The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows:144-155), so the machine's return to clean lasts only while no item field is set.

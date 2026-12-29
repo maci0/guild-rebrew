@@ -37,7 +37,7 @@
       "init": 0,
       "min": 0,
       "max": 2,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop treats it as the number of nested frame loops to end, one per call. The clear button writes 2."
+      "doc": "d2_DialogCloseRequested. MASTER treats it as the number of nested frame loops to end, one per call. The clear button writes 2."
     },
     {
       "name": "route_cleared",
@@ -89,7 +89,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7."
     }
   ],
@@ -115,7 +115,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The dialog is gone. Changed settings are on their way to the server. d2_DestroyForm and io_ClearInputState."
+      "doc": "The dialog is gone. Changed settings are on their way to the server. d2_DestroyForm and ctr_ClearMouseButtons."
     }
   ],
   "transitions": [
@@ -134,7 +134,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CreateButtonRow",
         "d2_SetElementValue",
         "d2_SetValueGaugeFlags",
@@ -226,7 +226,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute",
         "d2_DestroyForm",
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "The player moved the slider, so the new step is sent to the server before the form is destroyed."
     },
@@ -236,13 +236,13 @@
       "src": "d2_RunRoutingSettingsDialog:89",
       "calls": [
         "d2_DestroyForm",
-        "io_ClearInputState"
+        "ctr_ClearMouseButtons"
       ],
       "doc": "The slider is unchanged, so nothing is sent and the form is destroyed."
     }
   ],
   "notes": [
-    "The loop is a while loop: main_RunFrameLoop runs before the first input check.",
+    "The loop is a while loop: MASTER runs before the first input check.",
     "GOLD includes d2_gold_gauge_calls.h for the gauge helpers. The control flow in the source is the same for GOLD, GOLDDETL and GOLDTL, all RELOC.",
     "Byte p+0x31 of the cart is the route's frequency, 0 to 4, and p+0x33 tells whether the route is active. The labels come from txt_TextEntries[0x42e5] to [0x42e9] and [0x42ee] on."
   ]

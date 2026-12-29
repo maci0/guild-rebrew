@@ -28,14 +28,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(building, 2, 6, 0, 0x34) != 0."
+      "doc": "gm_ff_Objekt(building, 2, 6, 0, 0x34) != 0."
     },
     {
       "name": "hasStrohpuppe",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(building, 2, 6, 0, 0x35) != 0."
+      "doc": "gm_ff_Objekt(building, 2, 6, 0, 0x35) != 0."
     },
     {
       "name": "opened",
@@ -48,7 +48,7 @@
   "events": [
     {
       "id": "exit",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends (the player leaves the room or a close was requested)."
     },
     {
@@ -84,7 +84,7 @@
     {
       "id": "click-training",
       "label": "Click ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy)",
-      "doc": "The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_QueryEntities finds upgrade 0x34 or 0x35 respectively in the building."
+      "doc": "The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_ff_Objekt finds upgrade 0x34 or 0x35 respectively in the building."
     },
     {
       "id": "returned",
@@ -101,13 +101,13 @@
     },
     {
       "id": "in-lager",
-      "label": "In d2_ShowLagerOptions",
-      "doc": "The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends."
+      "label": "In ob_Lager",
+      "doc": "The player is inside the screen opened by ob_Lager. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-gelage",
-      "label": "In d2_RunGelageDialog",
-      "doc": "The player is inside the screen opened by d2_RunGelageDialog. The room HUD is suspended until that screen ends."
+      "label": "In ob_Gelage",
+      "doc": "The player is inside the screen opened by ob_Gelage. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-abbau",
@@ -121,8 +121,8 @@
     },
     {
       "id": "in-transport",
-      "label": "In d2_OpenTransportPanel",
-      "doc": "The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends."
+      "label": "In ob_TransportNormal",
+      "doc": "The player is inside the screen opened by ob_TransportNormal. The room HUD is suspended until that screen ends."
     },
     {
       "id": "in-prod",
@@ -131,8 +131,8 @@
     },
     {
       "id": "in-training",
-      "label": "In d2_RunWorkerTrainingDialog",
-      "doc": "The player is inside the screen opened by d2_RunWorkerTrainingDialog. The room HUD is suspended until that screen ends."
+      "label": "In ob_HandleTraining",
+      "doc": "The player is inside the screen opened by ob_HandleTraining. The room HUD is suspended until that screen ends."
     },
     {
       "id": "closed",
@@ -153,9 +153,9 @@
       "calls": [
         "RegisterStatusText",
         "d3_UpdateBuildingInteriorState",
-        "d2_ShowLagerOptions"
+        "ob_Lager"
       ],
-      "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
+      "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens ob_Lager on top of the room view.",
       "src": "d2_RunSteinbruchInteriorHud:43"
     },
     {
@@ -176,9 +176,9 @@
       "calls": [
         "RegisterStatusText",
         "d3_UpdateBuildingInteriorState",
-        "d2_RunGelageDialog"
+        "ob_Gelage"
       ],
-      "doc": "The player clicked contact_GELAGE (feast) while it is offered, so the game opens d2_RunGelageDialog on top of the room view.",
+      "doc": "The player clicked contact_GELAGE (feast) while it is offered, so the game opens ob_Gelage on top of the room view.",
       "src": "d2_RunSteinbruchInteriorHud:46"
     },
     {
@@ -245,9 +245,9 @@
       "calls": [
         "RegisterStatusText",
         "d3_UpdateBuildingInteriorState",
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
-      "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
+      "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens ob_TransportNormal on top of the room view.",
       "src": "d2_RunSteinbruchInteriorHud:55"
     },
     {
@@ -289,12 +289,12 @@
         "opened = 7"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "RegisterStatusText",
         "d3_UpdateBuildingInteriorState",
-        "d2_RunWorkerTrainingDialog"
+        "ob_HandleTraining"
       ],
-      "doc": "The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
+      "doc": "The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens ob_HandleTraining on top of the room view.",
       "src": "d2_RunSteinbruchInteriorHud:61"
     },
     {

@@ -60,7 +60,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x46) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartTheater:1` |
 | 3 | Preconditions | automatic | `(a1 != 0x46 && a1 != 0) \|\| a3 != 0 \|\| stat_level == 0 \|\| kind3 \|\| x194 < 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartTheater:14` |
 | 4 | Preconditions | automatic |  | Free theater building? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartTheater:14` |
-| 5 | Free theater building? | automatic | `best == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `he_HasActiveAction0xa0` | `ai_StartTheater:46` |
+| 5 | Free theater building? | automatic | `best == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `he_HasActiveAction0xa0` | `ai_StartTheater:46` |
 | 6 | Free theater building? | automatic |  | Cap by action points | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartTheater:49` |
 | 7 | Cap by action points | automatic | `x194 >= 4` | Roll size | With 4 or more points the building alone limits the size. | `cap = min(best, 10)` |  | `ai_StartTheater:50` |
 | 8 | Cap by action points | automatic | `x194 >= 3` | Roll size | With 3 points the size is capped at 7. | `cap = min(best, 7)` |  | `ai_StartTheater:55` |

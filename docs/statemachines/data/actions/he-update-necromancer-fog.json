@@ -34,14 +34,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "evt_FindScriptById(+0xb0) returns a script tagged 'sPgf' whose owner field equals +0x10."
+      "doc": "evt_FindById(+0xb0) returns a script tagged 'sPgf' whose owner field equals +0x10."
     },
     {
       "name": "load_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "evt_LoadGfxScript returns a script."
+      "doc": "evt_OpenScript returns a script."
     },
     {
       "name": "size",
@@ -90,7 +90,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The tower no longer needs its fog. he_FreeAction released the record.",
+      "doc": "The tower no longer needs its fog. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -108,10 +108,10 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_StartFilteredEntitySearch",
-        "evt_FindScriptById",
-        "he_FreeAction"
+        "evt_FindById",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateNecromancerFog:19",
       "doc": "The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends."
@@ -122,13 +122,13 @@
       "event": "step",
       "guard": "load_ok",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_StartFilteredEntitySearch",
-        "evt_FindScriptById",
-        "evt_LoadGfxScript",
-        "d3_SelectSceneContext",
-        "d3_TransformPoint",
-        "evt_CallScriptFunction"
+        "evt_FindById",
+        "evt_OpenScript",
+        "d3_SelectUniverse",
+        "d3r_World",
+        "evt_RunScriptWithCommandline"
       ],
       "doc": "Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0.",
       "src": "he_UpdateNecromancerFog:52"
@@ -146,12 +146,12 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_StartFilteredEntitySearch",
-        "evt_FindScriptById",
-        "d3_SelectSceneContext",
-        "evt_RequestScriptExit",
-        "he_FreeAction"
+        "evt_FindById",
+        "d3_SelectUniverse",
+        "evt_ExitScript",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateNecromancerFog:19",
       "doc": "The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends."
@@ -170,13 +170,13 @@
       "event": "step",
       "guard": "load_ok",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_StartFilteredEntitySearch",
-        "evt_FindScriptById",
-        "evt_LoadGfxScript",
-        "d3_SelectSceneContext",
-        "d3_TransformPoint",
-        "evt_CallScriptFunction"
+        "evt_FindById",
+        "evt_OpenScript",
+        "d3_SelectUniverse",
+        "d3r_World",
+        "evt_RunScriptWithCommandline"
       ],
       "doc": "Script lost: a new one is loaded in the same call.",
       "src": "he_UpdateNecromancerFog:52"
@@ -193,6 +193,6 @@
     "action_state is written once (0) and never read by this handler; the working state is the script id in +0xb0.",
     "When the stored id resolves to a script with a different tag or owner, +0xb0 is reset to -1 before reloading. When the id does not resolve at all, +0xb0 keeps the stale id until a load succeeds.",
     "Addresses: GOLD 0x005729b0, GOLDDE 0x005726b0, GOLDTL 0x0057ae50 and GOLDDETL 0x00560cb0.",
-    "Registered in he_RegisterFriedhofHandlers:29."
+    "Registered in he_RegisterFriedhofHandlers:25."
   ]
 }

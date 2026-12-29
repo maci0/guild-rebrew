@@ -51,7 +51,7 @@ stateDiagram-v2
 | 0 No message box | `0` | initial | No message box is open and the lock byte is 0. |  |
 | Pick form |  | choice | Choose the form from the flag bits, first match wins. |  |
 | 1 Open, frame loop | `1` | normal | Each pass first runs d2_UpdateRadioGroup on the button group. |  |
-| Close requested |  | normal | d2_DialogCloseRequested is 1. The loop body can still run until main_RunFrameLoop returns 0. |  |
+| Close requested |  | normal | d2_DialogCloseRequested is 1. The loop body can still run until MASTER returns 0. |  |
 
 ## Transitions
 
@@ -60,11 +60,11 @@ stateDiagram-v2
 | 0 | 1 Open, frame loop | show |  | 1 Open, frame loop | Nested call while a box is open: returns 0 without showing anything. | `result = 0` |  | `d2_ShowMessageBox:17` |
 | 1 | Close requested | show |  | Close requested | Nested call during the close: returns 0. | `result = 0` |  | `d2_ShowMessageBox:17` |
 | 2 | 0 No message box | show |  | Pick form | Record the start tick, clear the result and pass the lock test. | `result = 0`<br>`gauge = 0` |  | `d2_ShowMessageBox:14` |
-| 3 | Pick form | automatic | `flags & 2` | 1 Open, frame loop | Flag 0x02: load misc\Messagebox_Autosize. | `form = 2`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:22` |
-| 4 | Pick form | automatic | `flags & 0x10` | 1 Open, frame loop | Flag 0x10: load misc\Messagebox_BIG. | `form = 3`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:25` |
-| 5 | Pick form | automatic | `flags & 0x20` | 1 Open, frame loop | Flag 0x20: load misc\Messagebox_VERY_BIG. | `form = 4`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:28` |
-| 6 | Pick form | automatic | `flags & 0x100` | 1 Open, frame loop | Flag 0x100: load misc\Messagebox_NONE_PERGA and select it with d2_SetForm(h, 1). | `form = 5`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `d2_SetForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:31` |
-| 7 | Pick form | automatic |  | 1 Open, frame loop | Default form. In every branch: the text is appended, the windows are centered, every control of the form that is not of kind 0x40 (window) joins a new radio group, and entry 0 is selected. | `form = 1`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:35` |
+| 3 | Pick form | automatic | `flags & 2` | 1 Open, frame loop | Flag 0x02: load misc\Messagebox_Autosize. | `form = 2`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_Text` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:22` |
+| 4 | Pick form | automatic | `flags & 0x10` | 1 Open, frame loop | Flag 0x10: load misc\Messagebox_BIG. | `form = 3`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_Text` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:25` |
+| 5 | Pick form | automatic | `flags & 0x20` | 1 Open, frame loop | Flag 0x20: load misc\Messagebox_VERY_BIG. | `form = 4`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_Text` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:28` |
+| 6 | Pick form | automatic | `flags & 0x100` | 1 Open, frame loop | Flag 0x100: load misc\Messagebox_NONE_PERGA and select it with d2_SetForm(h, 1). | `form = 5`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `d2_SetForm` `io_Text` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:31` |
+| 7 | Pick form | automatic |  | 1 Open, frame loop | Default form. In every branch: the text is appended, the windows are centered, every control of the form that is not of kind 0x40 (window) joins a new radio group, and entry 0 is selected. | `form = 1`<br>`locked = 1`<br>`gauge = (flags & 0x80) != 0` | `d2_LoadForm` `io_Text` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowMessageBox:35` |
 | 8 | 1 Open, frame loop | frame | `action == 2 && overBox` | Close requested | Confirm: the result is the selected button index plus 1. | `result = selIndex + 1`<br>`closeRequested = 1` | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_ShowMessageBox:91` |
 | 9 | 1 Open, frame loop | frame | `action == 1 && overBox` | Close requested | Cancel button over the box: result 0 and close. | `result = 0`<br>`closeRequested = 1` | `d2_UpdateRadioGroup` `d2_BringFormToFront` `d2_SetElementValue` | `d2_ShowMessageBox:98` |
 | 10 | 1 Open, frame loop | frame | `(flags & 4) && elapsed > 500` | Close requested | Timeout. The result keeps its value (0 unless a confirm came first). | `closeRequested = 1` | `d2_UpdateRadioGroup` `d2_SetElementValue` | `d2_ShowMessageBox:112` |
@@ -82,10 +82,10 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `show` | d2_ShowMessageBox(text, flags) | Game code has a message or question for the player. |
-| `frame` | main_RunFrameLoop returns nonzero | One pass of the loop body. Set action, overBox, selIndex and elapsed first. |
+| `frame` | MASTER returns nonzero | One pass of the loop body. Set action, overBox, selIndex and elapsed first. |
 | `key-escape` | Escape (scancode 1) | The player dismisses the message with Escape. |
 | `right-click` | io_RightButtonReleased | The player dismisses the message with the right mouse button. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop of the box has handled the close request. |
+| `loop-end` | MASTER returns 0 | The frame loop of the box has handled the close request. |
 
 ## Variables
 
@@ -99,7 +99,7 @@ stateDiagram-v2
 | `locked` | internal | bool | 0 |  | d2_MessageBoxActiveLock. |
 | `form` | output | int | 0 | 0 = none, 1 = misc\Messagebox, 2 = misc\Messagebox_Autosize, 3 = misc\Messagebox_BIG, 4 = misc\Messagebox_VERY_BIG, 5 = misc\Messagebox_NONE_PERGA | Form loaded for this call. |
 | `gauge` | output | bool | 0 |  | The elapsed time gauge (0..500, resource 0x83) exists. |
-| `closeRequested` | output | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `closeRequested` | output | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `result` | output | int | 0 |  | Return value. |
 
 ## Sources

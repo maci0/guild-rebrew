@@ -21,14 +21,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sbs_IsReady() is nonzero."
+      "doc": "sbs_IsInitialized() is nonzero."
     },
     {
       "name": "script_loaded",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "evt_LoadGfxScript found LOCATIONS\\KRYPTA\\SEANCE_KRYPTA."
+      "doc": "evt_OpenScript found LOCATIONS\\KRYPTA\\SEANCE_KRYPTA."
     },
     {
       "name": "line",
@@ -58,7 +58,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The script handle is returned to the caller, which later calls evt_RequestScriptExit."
+      "doc": "The script handle is returned to the caller, which later calls evt_ExitScript."
     }
   ],
   "events": [
@@ -69,12 +69,12 @@
     },
     {
       "id": "voice-started",
-      "label": "sb_CheckVoicePlaying becomes nonzero",
+      "label": "sb_IsSamplePlaying becomes nonzero",
       "doc": "The spoken clip of the current formula line begins."
     },
     {
       "id": "voice-ended",
-      "label": "sb_CheckVoicePlaying becomes 0",
+      "label": "sb_IsSamplePlaying becomes 0",
       "doc": "The spoken clip of the current formula line is over."
     },
     {
@@ -84,7 +84,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -141,9 +141,9 @@
         "d2_SetOverlayAnimation",
         "d2_PositionFormWindows",
         "d2_SetForm",
-        "evt_LoadGfxScript",
-        "gm_FindOrAllocHeadSet",
-        "evt_RunScriptLine"
+        "evt_OpenScript",
+        "sim_GetCharacterInfoDirect",
+        "evt_ParseCommandline"
       ],
       "doc": "The incantation screen opens and the crypt scene starts."
     },
@@ -153,8 +153,8 @@
       "guard": "sound_ready",
       "src": "d2_RunSeance:45",
       "calls": [
-        "sbs_IsReady",
-        "d3snd_QueueSound"
+        "sbs_IsInitialized",
+        "snd_SpeechQueued"
       ],
       "doc": "Sound is available, so all eight formula lines are queued as speech."
     },
@@ -174,7 +174,7 @@
       "src": "d2_RunSeance:55",
       "calls": [
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The narrator starts a line and its text appears on screen."
     },
@@ -214,7 +214,7 @@
       "src": "d2_RunSeance:82",
       "calls": [
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The pause is over and the next formula line appears."
     },

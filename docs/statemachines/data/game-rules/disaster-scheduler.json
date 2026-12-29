@@ -33,13 +33,13 @@
       "basis": "source"
     },
     {
-      "function": "gm_DispatchDisasterCommand",
+      "function": "sim_ExSimDesaster",
       "module": "GOLDTL",
       "va": "0x004fbc90",
       "basis": "source"
     },
     {
-      "function": "gm_RunRoundUpdate",
+      "function": "main_RundenEnde",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
@@ -87,7 +87,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(1, 0, kind) finds an action of the started disaster kind still active."
+      "doc": "he_ff_Handlung(1, 0, kind) finds an action of the started disaster kind still active."
     },
     {
       "name": "pick",
@@ -207,7 +207,7 @@
         "cm_SendRandomEventState"
       ],
       "doc": "The state is created: base step 1.0, random part 0.5, and a threshold of 10 - 2.5 * (4 - gm_DifficultyLevel), so lower levels (which also give more starting money) get disasters more often.",
-      "src": "gm_RunRoundUpdate:144"
+      "src": "main_RundenEnde:144"
     },
     {
       "from": "charging",
@@ -364,7 +364,7 @@
         "enabled = 0"
       ],
       "doc": "Disasters are switched off on every machine.",
-      "src": "gm_DispatchDisasterCommand:10"
+      "src": "sim_ExSimDesaster:10"
     },
     {
       "from": "off",
@@ -374,7 +374,7 @@
         "enabled = 1"
       ],
       "doc": "Disasters are switched on again; the meter keeps its old value.",
-      "src": "gm_DispatchDisasterCommand:7"
+      "src": "sim_ExSimDesaster:7"
     },
     {
       "from": "off",
@@ -386,7 +386,7 @@
   ],
   "notes": [
     "gm_UpdateDisasterState was SIZE_MISMATCH at the time in every edition. The GoldTL native code at 0x004fb7a0 (1253 bytes) was read in full and agrees with the C body on every branch used here.",
-    "The state is nine ints at gm_DisasterState (GoldTL 0x0099f5a0): [0] enabled, [1] count, [2] time of last start, [3] base step, [4] random scale, [5] meter, [6] threshold, [7] phase, [8] last kind. It is never written directly on the host: every change goes out through cm_SendRandomEventState and comes back through gm_DispatchDisasterCommand, which copies 0x24 bytes for tags \"init\" and \"set \" and sets [0] for \"enbl\" and \"dsbl\".",
+    "The state is nine ints at gm_DisasterState (GoldTL 0x0099f5a0): [0] enabled, [1] count, [2] time of last start, [3] base step, [4] random scale, [5] meter, [6] threshold, [7] phase, [8] last kind. It is never written directly on the host: every change goes out through cm_SendRandomEventState and comes back through sim_ExSimDesaster, which copies 0x24 bytes for tags \"init\" and \"set \" and sets [0] for \"enbl\" and \"dsbl\".",
     "Weight table (index from gm_RandomMod(16)): entries 0 and 1 plague; 2 to 6 fire after a plague, else plague; 7 and 8 fire; 9 to 13 storm after a plague or fire, else fire; 14 and 15 storm.",
     "The kind names come from the action machines action-plague-event (0x59), action-fire-event (0x4e) and he-run-weather-storm (0x50) of the actions slice.",
     "Disabling while a disaster runs is possible; the diagram shows it from the charging state only. enable and disable have no caller in this file set.",

@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_RunFrameLoop(d2_RunKerkerplanHotspot, 0x67fff) returned nonzero."
+      "doc": "MASTER(d2_RunKerkerplanHotspot, 0x67fff) returned nonzero."
     },
     {
       "name": "dialogs",
@@ -82,7 +82,7 @@
       "event": "frame",
       "guard": "loop_alive",
       "calls": [
-        "main_RunFrameLoop",
+        "MASTER",
         "RegisterStatusText"
       ],
       "doc": "Another frame passes with the hotspot on screen.",

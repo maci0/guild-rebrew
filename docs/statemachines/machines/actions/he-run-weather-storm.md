@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-weather-storm.json`](../../data/actions/he-run-weather-storm.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Forces storm weather for the next three hours (hourly slots hour + 1 to hour + 3), then at hour + 2, while that storm still lasts, damages the condition of up to 16 Gebaeude around the storm center and frees the record. Kind 0x50 is HE_EVT_WIRBELSTURM (event: whirlwind) in he_ActionNames.
 
@@ -48,18 +48,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | New record | start |  | 0 Raise storm | The storm picks a center building and the neighbours within its radius to damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_CheckEntityType` `gm_IsWarehouse` `gm_RandomMod` `CompareVector3WithinTolerance` | `he_StartWeatherStorm:12` |
-| 1 | any state | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunWeatherStorm:36` |
-| 2 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWeatherStorm:38` |
-| 3 | 0 Raise storm | step |  | 1 Apply damage | The storm breaks: hourly weather slots hour+1..hour+3 get strength 1000 and variant 3, a strong storm for three hours. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly. |  |  | `he_RunWeatherStorm:9` |
-| 4 | 1 Apply damage | step | `authority && damage_armed` | Freed | In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_FreeAction` | `he_RunWeatherStorm:22` |
-| 5 | 1 Apply damage | step |  | Freed | The storm ends without damage, because this machine does not apply it or the damage was already applied. |  | `he_FreeAction` | `he_RunWeatherStorm:34` |
+| 0 | New record | start |  | 0 Raise storm | The storm picks a center building and the neighbours within its radius to damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_CheckEntityType` `gm_IsWarehouse` `gm_RandomMod` `vCmp` | `he_AllocEvtWirbelsturm:12` |
+| 1 | any state | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunEvtWirbelsturm:36` |
+| 2 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeHandlungsEinheit` | `he_RunEvtWirbelsturm:38` |
+| 3 | 0 Raise storm | step |  | 1 Apply damage | The storm breaks: hourly weather slots hour+1..hour+3 get strength 1000 and variant 3, a strong storm for three hours. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly. |  |  | `he_RunEvtWirbelsturm:9` |
+| 4 | 1 Apply damage | step | `authority && damage_armed` | Freed | In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `gm_ChangeGebaeudeZustand` `he_FreeHandlungsEinheit` | `he_RunEvtWirbelsturm:22` |
+| 5 | 1 Apply damage | step |  | Freed | The storm ends without damage, because this machine does not apply it or the damage was already applied. |  | `he_FreeHandlungsEinheit` | `he_RunEvtWirbelsturm:34` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | he_StartWeatherStorm() | Start handler call for a new record. |
+| `start` | he_AllocEvtWirbelsturm() | Start handler call for a new record. |
 | `step` | Run handler call | One call of the Run function for this action record, made when the due time at +0x52 is reached. |
 | `cancel` | action_state := -1 or -2 | Something outside the handler (a cancel command or a cm_SendSetHE(-1) from another step) ends the action early. |
 
@@ -75,11 +75,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunWeatherStorm` | C source | EXACT | GOLDTL `0x0056da20` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartWeatherStorm` | C source | EXACT | GOLDTL `0x0056d8c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunEvtWirbelsturm` | C source | EXACT | GOLDTL `0x0056da20` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocEvtWirbelsturm` | C source | EXACT | GOLDTL `0x0056d8c0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
 - RELOC in GOLD, GOLDTL (0x0056da20, start 0x0056d8c0) and GOLDDETL.
-- he_StartWeatherStorm indexes its candidate list with gm_RandomMod(n) without testing n for 0.
+- he_AllocEvtWirbelsturm indexes its candidate list with gm_RandomMod(n) without testing n for 0.
 - The cancel event is modeled from every state including the new record; in the code it only matters once the Run handler is called.

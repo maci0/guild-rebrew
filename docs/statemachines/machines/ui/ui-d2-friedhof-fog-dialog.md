@@ -51,14 +51,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Action already running? | The player chose the graveyard action. The game first looks for an action of the same kind that is still running. |  |  | `d2_OpenFriedhofFogDialog:19` |
-| 1 | Action already running? | automatic | `already_running` | Closed | The graveyard already runs this action. A sound plays, a message box tells the player, and no dialog opens. |  | `d3snd_QueueSound` `d2_ShowModalMessageBox` | `d2_OpenFriedhofFogDialog:19` |
+| 1 | Action already running? | automatic | `already_running` | Closed | The graveyard already runs this action. A sound plays, a message box tells the player, and no dialog opens. |  | `snd_SpeechQueued` `sv_MessageBox` | `d2_OpenFriedhofFogDialog:19` |
 | 2 | Action already running? | automatic |  | City map target picker | No such action is running. The city map opens so the player can pick the target building. |  | `d2_RunCityScrollMapDialog` | `d2_OpenFriedhofFogDialog:71` |
-| 3 | City map target picker | automatic | `!target_picked` | Closed | The player left the city map without picking a building. The camera returns to normal and nothing is ordered. |  | `d3_EndCameraAndUiMode` | `d2_OpenFriedhofFogDialog:72` |
+| 3 | City map target picker | automatic | `!target_picked` | Closed | The player left the city map without picking a building. The camera returns to normal and nothing is ordered. |  | `sv_ZoomOut` | `d2_OpenFriedhofFogDialog:72` |
 | 4 | City map target picker | automatic |  | Gauge dialog open | The player picked a target building. The gauge dialog opens and shows the cost for the default gauge settings. | `cost = (gauge2 + 2) * (gauge1 + 2)` | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_GetWindowListItem` | `d2_OpenFriedhofFogDialog:76` |
 | 5 | Gauge dialog open | order | `blocker_ok` | Gauge dialog open | The player presses the order button and can afford the cost. The order with both gauge values is sent and the dialog closes. | `cost = (gauge2 + 2) * (gauge1 + 2)`<br>`sent = 1`<br>`close_requested = 1` | `cm_SendCopyEntityData` | `d2_OpenFriedhofFogDialog:120` |
 | 6 | Gauge dialog open | cancel |  | Gauge dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFriedhofFogDialog:144` |
 | 7 | Gauge dialog open | right-click |  | Gauge dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFriedhofFogDialog:116` |
-| 8 | Gauge dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_OpenFriedhofFogDialog:148` |
+| 8 | Gauge dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_OpenFriedhofFogDialog:148` |
 
 ## Events
 
@@ -73,12 +73,12 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `already_running` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 0x90, 3, building id) found an action. |
+| `already_running` | input | bool | 0 |  | he_ff_Handlung(2, 0, 0x90, 3, building id) found an action. |
 | `target_picked` | input | bool | 1 |  | d2_RunCityScrollMapDialog returned a building record. |
 | `gauge1` | input | int | 0 | 0..2 | Radius of the fog, 0 to 2, chosen on the first gauge; sent as +0x5c of the 0x90 request (d2_OpenFriedhofFogDialog:136). |
 | `gauge2` | input | int | 0 | 0..2 | Intensity of the fog, 0 to 2, chosen on the second gauge; sent as +0x60 of the 0x90 request (d2_OpenFriedhofFogDialog:137). |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, cost) returned 1. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, cost) returned 1. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `cost` | output | int | 0 |  | (gauge2 + 2) * (gauge1 + 2), shown every frame. |
 | `sent` | output | bool | 0 |  | The graveyard order (packet 0x90) was sent to the server. |
 

@@ -76,9 +76,9 @@
       "event": "frame",
       "guard": "cloak && own_side",
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_GetEntityControlMask",
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "d3_ChangeObjectTransparency"
       ],
       "src": "0x004d017b",
@@ -90,11 +90,11 @@
       "event": "frame",
       "guard": "cloak && distance < 100",
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_GetEntityControlMask",
         "gm_EntitiesDifferByOwnerPtr",
         "gm_CalcEntityFlatDistance",
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "d3_ChangeObjectTransparency"
       ],
       "src": "0x004d02b7",
@@ -106,11 +106,11 @@
       "event": "frame",
       "guard": "cloak",
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_GetEntityControlMask",
         "gm_EntitiesDifferByOwnerPtr",
         "gm_CalcEntityFlatDistance",
-        "d3_SetSubtreeVisible"
+        "d3_SetObjectTreeVisible"
       ],
       "src": "0x004d0251",
       "doc": "Nobody is near, so he stays unseen."
@@ -122,7 +122,7 @@
       "src": "0x004d015a",
       "doc": "Without the item there is nothing to hide.",
       "calls": [
-        "gm_GetEquippedCombatGear"
+        "cmb_GetPlayerWeapon"
       ]
     }
   ],

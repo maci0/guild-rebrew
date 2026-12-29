@@ -8,7 +8,7 @@
   "summary": "The trade and transport panel: the storage of a building or market on one side, up to 16 carts with three cargo places each, and the inventory of the player character. The player drags amounts between them, sends carts to a destination, sets escorts and trade routes, repairs, buys and sells carts. One function serves the own business, foreign buildings, the market, the market stalls and the import and export counters.",
   "sources": [
     {
-      "function": "d2_RunTradeInventoryPanel",
+      "function": "ob_Transport",
       "module": "GOLDTL",
       "va": "0x005ba910",
       "basis": "native"
@@ -85,7 +85,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock finds enough money for the repair."
+      "doc": "sv_CompareSpielerWaehrung finds enough money for the repair."
     },
     {
       "name": "multi",
@@ -234,13 +234,13 @@
     },
     {
       "id": "new-cart",
-      "label": "In d2_ShowNewCartDialog",
+      "label": "In ob_HandelTransportKarrenBauen",
       "doc": "The panel is hidden while the player chooses a cart to buy.",
       "machine": "ui-d2-new-cart-dialog"
     },
     {
       "id": "sell-carts",
-      "label": "In d2_SellObjectsDialog",
+      "label": "In ob_KarrenVerkaufen",
       "doc": "The marked carts are offered for sale in their own dialog.",
       "machine": "ui-d2-sell-objects-dialog"
     },
@@ -269,10 +269,10 @@
       "to": "open",
       "event": "frame",
       "calls": [
-        "gm_IsGebaeudeOpen",
-        "d2_UpdateActiveItemSlots",
-        "d2_CalcTradeCartCost",
-        "main_RunFrameLoop"
+        "lc_BetriebOffen",
+        "ob_UpdateInventory",
+        "ob_TransportPreview",
+        "MASTER"
       ],
       "doc": "Each frame the panel checks whether the building is still open for trade, redraws carts and cargo, and shows what the pending cart loads would cost. Loop flags are 0x657c7.",
       "src": "0x005bb193"
@@ -286,7 +286,7 @@
         "stallPicked = 1"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The player picks another market stall. Its building is looked up and a close is requested, so the caller can reopen the panel for it.",
       "src": "0x005bb279"
@@ -373,7 +373,7 @@
       "guard": "tutClose",
       "calls": [
         "d2_CanCloseWindowDuringTutorial",
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm",
         "d2_DispatchTutorialInput"
       ],
@@ -385,7 +385,7 @@
       "to": "confirm-clear",
       "event": "btn-clear",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player wants to throw goods away and is asked to confirm.",
       "src": "0x005bcdbf"
@@ -415,7 +415,7 @@
       "event": "btn-destination",
       "calls": [
         "d2_SetFormVisibility",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_RunCityScrollMapDialog"
       ],
       "doc": "The player sends the marked carts on a trip and picks the target on the town map.",
@@ -430,9 +430,9 @@
         "sent = sent + cartsSelected"
       ],
       "calls": [
-        "d3snd_PlayWorkerOrderVoice",
-        "cm_CompleteAction0x0f",
-        "cm_DispatchCartTransfer",
+        "snd_WorkerComment",
+        "ob_AbortTransport",
+        "ob_StartTransport",
         "d2_ShowStatusBanner",
         "d2_SetFormVisibility"
       ],
@@ -457,8 +457,8 @@
       "calls": [
         "eval_ObjektPreis2Credits",
         "gm_AddTime",
-        "gm_PackGameTime",
-        "d2_ShowModalMessageBox"
+        "gm_time_Real2Pseudo",
+        "sv_MessageBox"
       ],
       "doc": "The repair price and finishing time for the marked carts are worked out and shown for confirmation.",
       "src": "0x005bd3cf"
@@ -469,7 +469,7 @@
       "event": "answer",
       "guard": "yes && canPay",
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "cm_RequestMoveCredits",
         "cm_SendCopyEntityData"
       ],
@@ -490,7 +490,7 @@
       "guard": "!multi",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_ShowNewCartDialog"
+        "ob_HandelTransportKarrenBauen"
       ],
       "doc": "The player opens the cart purchase dialog.",
       "src": "0x005bd56f"
@@ -515,7 +515,7 @@
       "event": "btn-sell",
       "guard": "!multi",
       "calls": [
-        "d2_SellObjectsDialog"
+        "ob_KarrenVerkaufen"
       ],
       "doc": "The marked carts are handed to the sale dialog.",
       "src": "0x005bd62a"
@@ -543,8 +543,8 @@
   ],
   "notes": [
     "Reversed from the native GOLDTL code; src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
-    "GOLDDETL (0x0059d110) has the same size, 11948 bytes. GOLD carries the same panel as d2_RunTradeInventoryPanel (0x005af320, 11961 bytes); neither was compared instruction by instruction.",
-    "The per frame cart list rebuild (0x005bb30b to 0x005bbdd5) was compared with d2_RunTradeInventoryPanel:471-865 statement by statement: release loop, fill loop, action rebinding, per slot refresh (escort cycle, route editor, selection frame, item removal, item value and text update, new item fields) agree. The button logic (0x005bbeb7 to 0x005bc052) was checked against the native code: it counts selected carts and notes whether one has byte +0x12 below 100; with a selection it writes 0 to control fields +0x4c and +0x60 of the destination and sell buttons, and in cart mode to the repair button if a damaged cart is selected, else 1. Without a selection it writes 1 to destination, and in cart mode to sell and repair. Native writes through row -1 when the repair button id is -1 (0x005bbfb8), as the C mirror does. d2_ShowNewCartDialog returns to 0x005bd574.",
+    "GOLDDETL (0x0059d110) has the same size, 11948 bytes. GOLD carries the same panel as ob_Transport (0x005af320, 11961 bytes); neither was compared instruction by instruction.",
+    "The per frame cart list rebuild (0x005bb30b to 0x005bbdd5) was compared with ob_Transport:469-863 statement by statement: release loop, fill loop, action rebinding, per slot refresh (escort cycle, route editor, selection frame, item removal, item value and text update, new item fields) agree. The button logic (0x005bbeb7 to 0x005bc052) was checked against the native code: it counts selected carts and notes whether one has byte +0x12 below 100; with a selection it writes 0 to control fields +0x4c and +0x60 of the destination and sell buttons, and in cart mode to the repair button if a damaged cart is selected, else 1. Without a selection it writes 1 to destination, and in cart mode to sell and repair. Native writes through row -1 when the repair button id is -1 (0x005bbfb8), as the C mirror does. ob_HandelTransportKarrenBauen returns to 0x005bd574.",
     "The destination button is the only button of the row outside cart management mode. For a foreign building the repair, new cart and sell buttons are hidden again every frame (0x005bd632).",
     "Two dispatch loops exist for the destination (0x005bd0a1 and 0x005bd177), chosen by gm_CheckEntityType of the target and of the current building; their bodies are the same in the C mirror."
   ]

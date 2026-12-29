@@ -5,11 +5,11 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration). There it moves along its direction by the progress fraction, and its level rises linearly until peakProgress, then decays.",
+  "summary": "One keyframe record of a smoke track updated by d3t_PartUpdExpSmoke. A puff is active only while the tick lies inside its window (startTick to startTick + duration). There it moves along its direction by the progress fraction, and its level rises linearly until peakProgress, then decays.",
   "stateVar": "keyframe+0x51 mask 0x01",
   "sources": [
     {
-      "function": "d3_UpdateSmokeParticles",
+      "function": "d3t_PartUpdExpSmoke",
       "module": "GOLDTL",
       "va": "0x00417f00",
       "basis": "source"
@@ -45,7 +45,7 @@
   "events": [
     {
       "id": "update",
-      "label": "d3_UpdateSmokeParticles(track, tick)",
+      "label": "d3t_PartUpdExpSmoke(track, tick)",
       "doc": "One frame of the smoke track."
     }
   ],
@@ -73,7 +73,7 @@
       "to": "inactive",
       "event": "update",
       "guard": "!in_window",
-      "src": "d3_UpdateSmokeParticles:26",
+      "src": "d3t_PartUpdExpSmoke:26",
       "doc": "The puff has not started yet or its time is over, so it is not drawn."
     },
     {
@@ -81,19 +81,19 @@
       "to": "rising",
       "event": "update",
       "guard": "progress < peak",
-      "src": "d3_UpdateSmokeParticles:18",
+      "src": "d3t_PartUpdExpSmoke:18",
       "doc": "Early in its time the puff thickens while it drifts away from the source."
     },
     {
       "from": "*",
       "to": "decaying",
       "event": "update",
-      "src": "d3_UpdateSmokeParticles:21",
+      "src": "d3t_PartUpdExpSmoke:21",
       "doc": "Past its peak the puff thins out until its time ends."
     }
   ],
   "notes": [
-    "The function returns 1 while at least one record is active and 0 when all are inactive (d3_UpdateSmokeParticles:32).",
+    "The function returns 1 while at least one record is active and 0 when all are inactive (d3t_PartUpdExpSmoke:32).",
     "Gold stores the keyframe count at track+0xd0, the add-ons at +0xd8."
   ]
 }

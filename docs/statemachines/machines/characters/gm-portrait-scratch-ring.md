@@ -4,7 +4,7 @@ Generated from [`data/characters/gm-portrait-scratch-ring.json`](../../data/char
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. gm_SelectEntityHeadSet keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.
+Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. sim_GetCharacterInfo keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-portrait-scratch-ring)
 
@@ -37,15 +37,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | select |  | Pick source | Code that draws or spawns a character asks for its head set. |  |  | `gm_SelectEntityHeadSet:13` |
+| 0 | Idle | select |  | Pick source | Code that draws or spawns a character asks for its head set. |  |  | `sim_GetCharacterInfo:13` |
 | 1 | Pick source | automatic | `custom` | Idle | The next scratch entry is overwritten with this character's portrait and returned. The entry handed out eight requests earlier is reused, so a caller must not keep the pointer for long. | `cursor = (cursor + 1) % 8` |  | `0x004fdaa8` |
-| 2 | Pick source | automatic |  | Idle | Characters of kind 0x11 get one of three fixed head sets at random; characters selected by the entity bytes +0x164 or +0x165 and all others get an entry of the fixed head set tables, and the ring is not touched. What the bytes +0x164 and +0x165 stand for is not named in the code. |  |  | `gm_SelectEntityHeadSet:44` |
+| 2 | Pick source | automatic |  | Idle | Characters of kind 0x11 get one of three fixed head sets at random; characters selected by the entity bytes +0x164 or +0x165 and all others get an entry of the fixed head set tables, and the ring is not touched. What the bytes +0x164 and +0x165 stand for is not named in the code. |  |  | `sim_GetCharacterInfo:44` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `select` | gm_SelectEntityHeadSet(entity) | Code that draws or spawns a character asks for its head set. |
+| `select` | sim_GetCharacterInfo(entity) | Code that draws or spawns a character asks for its head set. |
 
 ## Variables
 
@@ -58,10 +58,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_SelectEntityHeadSet` | native disassembly | EXACT | GOLDTL `0x004fda30` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `gm_SelectEntityHeadSet` | native disassembly | EXACT | GOLD `0x004fb390` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_GetCharacterInfo` | native disassembly | EXACT | GOLDTL `0x004fda30` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_GetCharacterInfo` | native disassembly | EXACT | GOLD `0x004fb390` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Notes
 
-- The cursor update in gm_SelectEntityHeadSet was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).
-- GOLD names the function gm_SelectEntityHeadSet and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420.
+- The cursor update in sim_GetCharacterInfo was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).
+- GOLD names the function sim_GetCharacterInfo and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420.

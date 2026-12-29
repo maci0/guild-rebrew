@@ -8,7 +8,7 @@
   "summary": "Shows one of the five talents of the local player and offers to train it for action points. The cost comes from the talent value band, minus 1 when the matching privilege is held. Button 2 starts training only in the affordable state.",
   "sources": [
     {
-      "function": "d2_RunTalenteDialog",
+      "function": "ob_TalentTrainieren",
       "module": "GOLDTL",
       "va": "0x005bebe0",
       "basis": "source"
@@ -38,14 +38,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckPrivilege(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19."
+      "doc": "prv_EvalPriv(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19."
     },
     {
       "name": "training",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 2, local slot, 0, 0x60) found a running training action."
+      "doc": "he_ff_Handlung(2, 2, local slot, 0, 0x60) found a running training action."
     },
     {
       "name": "points",
@@ -149,7 +149,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The Talente (talents) sheet is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The Talente (talents) sheet is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],
@@ -159,7 +159,7 @@
       "to": "rejected",
       "event": "call",
       "guard": "talent >= 5",
-      "src": "d2_RunTalenteDialog:28",
+      "src": "ob_TalentTrainieren:28",
       "doc": "An invalid talent index was passed."
     },
     {
@@ -170,11 +170,11 @@
         "cost = (value < 0x2a ? 1 : value < 0x54 ? 2 : value < 0x7e ? 4 : value < 0xa8 ? 6 : value < 0xd2 ? 9 : 12) - (privilege ? 1 : 0)"
       ],
       "calls": [
-        "gm_CheckPrivilege",
+        "prv_EvalPriv",
         "d2_LoadForm",
         "d2_DrawSegmentedBar"
       ],
-      "src": "d2_RunTalenteDialog:43",
+      "src": "ob_TalentTrainieren:43",
       "doc": "The talent sheet opens and the training price in action points is worked out from the current talent level."
     },
     {
@@ -184,7 +184,7 @@
       "actions": [
         "textId = 0x16b3"
       ],
-      "src": "d2_RunTalenteDialog:90",
+      "src": "ob_TalentTrainieren:90",
       "doc": "The character is already training a talent, so the sheet only shows the progress."
     },
     {
@@ -194,7 +194,7 @@
       "actions": [
         "textId = 0x16b2"
       ],
-      "src": "d2_RunTalenteDialog:93",
+      "src": "ob_TalentTrainieren:93",
       "doc": "The talent is at its maximum and cannot be trained further."
     },
     {
@@ -204,7 +204,7 @@
       "actions": [
         "textId = privilege ? 0x16b0 : 0x16b1"
       ],
-      "src": "d2_RunTalenteDialog:102",
+      "src": "ob_TalentTrainieren:102",
       "doc": "The player has enough action points, so training is offered."
     },
     {
@@ -213,7 +213,7 @@
       "actions": [
         "textId = 0x16b4"
       ],
-      "src": "d2_RunTalenteDialog:155",
+      "src": "ob_TalentTrainieren:155",
       "doc": "The player lacks the action points for this training."
     },
     {
@@ -227,21 +227,21 @@
         "cm_RequestModifyHealth",
         "cm_SendCopyEntityData",
         "d2_DispatchTutorialInput",
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c.",
-      "src": "d2_RunTalenteDialog:171"
+      "src": "ob_TalentTrainieren:171"
     },
     {
       "from": "running",
       "to": "closed",
       "event": "btn1",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog:196",
+      "src": "ob_TalentTrainieren:196",
       "doc": "The player closes the sheet."
     },
     {
@@ -249,10 +249,10 @@
       "to": "closed",
       "event": "btn1",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog:196",
+      "src": "ob_TalentTrainieren:196",
       "doc": "The player closes the sheet."
     },
     {
@@ -260,10 +260,10 @@
       "to": "closed",
       "event": "btn1",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog:196",
+      "src": "ob_TalentTrainieren:196",
       "doc": "The player closes the sheet without training."
     },
     {
@@ -271,10 +271,10 @@
       "to": "closed",
       "event": "btn1",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog:196",
+      "src": "ob_TalentTrainieren:196",
       "doc": "The player closes the sheet."
     },
     {
@@ -283,11 +283,11 @@
       "event": "rmb",
       "guard": "!dragging",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog:168"
+      "src": "ob_TalentTrainieren:168"
     },
     {
       "from": "maxed",
@@ -295,11 +295,11 @@
       "event": "rmb",
       "guard": "!dragging",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog:168"
+      "src": "ob_TalentTrainieren:168"
     },
     {
       "from": "offer",
@@ -307,11 +307,11 @@
       "event": "rmb",
       "guard": "!dragging",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog:168"
+      "src": "ob_TalentTrainieren:168"
     },
     {
       "from": "poor",
@@ -319,11 +319,11 @@
       "event": "rmb",
       "guard": "!dragging",
       "calls": [
-        "d3_EndCameraAndUiMode",
+        "sv_ZoomOut",
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog:168"
+      "src": "ob_TalentTrainieren:168"
     }
   ],
   "notes": [

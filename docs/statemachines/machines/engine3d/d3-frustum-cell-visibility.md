@@ -40,24 +40,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | visit | `has_cell` | Frustum result? | A real cell: transform its bounding box and test it against the camera view volume. |  | `d3_TransformBoundsCorners` `d3_TestBoxAgainstFrustum` | `d3_UpdateFrustumCellVisibility:12` |
-| 1 | Idle | visit |  | Idle | An empty branch of the tree: nothing to examine. |  |  | `d3_UpdateFrustumCellVisibility:8` |
-| 2 | Frustum result? | automatic | `bit6` | Idle | The whole cell lies outside the camera view, so every object linked to it is marked culled for this frame without testing the smaller cells. The tick argument is written to +0xb0 of the model data of every such object. | `stamped++` |  | `d3_UpdateFrustumCellVisibility:16` |
-| 3 | Frustum result? | automatic | `low_bits != 0` | Idle | Recurse into the non-null children. |  | `d3_UpdateFrustumCellVisibility` | `d3_UpdateFrustumCellVisibility:23` |
-| 4 | Frustum result? | automatic |  | Idle | Result 0: nothing to do for this cell. |  |  | `d3_UpdateFrustumCellVisibility:20` |
+| 0 | Idle | visit | `has_cell` | Frustum result? | A real cell: transform its bounding box and test it against the camera view volume. |  | `d3q_GetBBox` `d3_IsBBoxVisible` | `d3q_MarkHidden:12` |
+| 1 | Idle | visit |  | Idle | An empty branch of the tree: nothing to examine. |  |  | `d3q_MarkHidden:8` |
+| 2 | Frustum result? | automatic | `bit6` | Idle | The whole cell lies outside the camera view, so every object linked to it is marked culled for this frame without testing the smaller cells. The tick argument is written to +0xb0 of the model data of every such object. | `stamped++` |  | `d3q_MarkHidden:16` |
+| 3 | Frustum result? | automatic | `low_bits != 0` | Idle | Recurse into the non-null children. |  | `d3q_MarkHidden` | `d3q_MarkHidden:23` |
+| 4 | Frustum result? | automatic |  | Idle | Result 0: nothing to do for this cell. |  |  | `d3q_MarkHidden:20` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `visit` | d3_UpdateFrustumCellVisibility(cell, camera, tick) | The frame loop, or the walk itself for a child cell, examines one cell of the scene tree. |
+| `visit` | d3q_MarkHidden(cell, camera, tick) | The frame loop, or the walk itself for a child cell, examines one cell of the scene tree. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_cell` | input | bool | 1 |  | Cell pointer is not null. |
-| `bit6` | input | bool | 0 |  | Mask 0x40 of the d3_TestBoxAgainstFrustum result byte. |
+| `bit6` | input | bool | 0 |  | Mask 0x40 of the d3_IsBBoxVisible result byte. |
 | `low_bits` | input | int | 0 | 0..63 | The result byte masked with 0x3f. |
 | `stamped` | output | int | 0 |  | Cells whose objects were stamped. |
 
@@ -65,10 +65,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateFrustumCellVisibility` | C source | EXACT | GOLDTL `0x00454f80` | [`d3_quadtree.c`](../../../../src/Develop/Units/d3/d3_quadtree.c) |
+| `d3q_MarkHidden` | C source | EXACT | GOLDTL `0x00454f80` | [`d3_quad.c`](../../../../src/Develop/Units/d3/d3_quad.c) |
 
 ## Notes
 
-- main_RunFrameLoop calls it with d3_SceneCellTree, the active camera and d3_CurrentTick.
+- MASTER calls it with d3_SceneCellTree, the active camera and d3_CurrentTick.
 - The stamp is read by d3_UpdateSceneObjectLodAndBounds (GOLDTL 0x00438450, read natively): when +0xb0 of the model data equals d3_CurrentTick (compare at 0x004384dd) it ORs 0x40 into the object's frustum result byte +0x163d and returns it without running the object's own frustum test. d3_UpdateFloorVisibility likewise treats bit 0x40 of the same test as not visible, so the stamp marks objects of a cell that is entirely outside the view.
 - GOLD 0x00458640 and GOLDDETL 0x0044a830 are RELOC twins.

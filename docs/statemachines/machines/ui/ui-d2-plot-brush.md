@@ -54,13 +54,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting for a point | plot |  | May the point be drawn? | Drawing code asks for a point in the current window. |  |  | `d2_Plot:5` |
 | 1 | May the point be drawn? | automatic | `!window_active` | Nothing drawn | The current window is not in use, so the point is dropped. |  |  | `d2_Plot:7` |
-| 2 | May the point be drawn? | automatic | `!has_surface` | Nothing drawn | The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported. |  | `ReportMessage` | `d2_Plot:10` |
+| 2 | May the point be drawn? | automatic | `!has_surface` | Nothing drawn | The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported. |  | `err_Inform` | `d2_Plot:10` |
 | 3 | May the point be drawn? | automatic | `!in_bounds` | Nothing drawn | The brush would cross the window edge, so the point is dropped to avoid writing outside the surface. |  |  | `d2_Plot:15` |
-| 4 | May the point be drawn? | automatic |  | Pick the brush | The point is valid. The window surface is locked for writing. |  | `d2_LockSurface` | `d2_Plot:17` |
-| 5 | Pick the brush | automatic | `radius == 0` | Point drawn | Thin brush: exactly the one pixel is colored. | `pixels = 1` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot:20` |
-| 6 | Pick the brush | automatic | `radius == 1` | Point drawn | Medium brush: the pixel and its four direct neighbors are colored. | `pixels = 5` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot:23` |
-| 7 | Pick the brush | automatic | `radius == 2` | Point drawn | Thick brush: a diamond two pixels wide around the point is colored. | `pixels = 13` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot:30` |
-| 8 | Pick the brush | automatic |  | Point drawn | Any other radius draws nothing. The surface is only locked and unlocked. |  | `d2_UnlockSurface` | `d2_Plot:45` |
+| 4 | May the point be drawn? | automatic |  | Pick the brush | The point is valid. The window surface is locked for writing. |  | `gfx_LockSurface` | `d2_Plot:17` |
+| 5 | Pick the brush | automatic | `radius == 0` | Point drawn | Thin brush: exactly the one pixel is colored. | `pixels = 1` | `gfx_Plot` `gfx_UnlockSurface` | `d2_Plot:20` |
+| 6 | Pick the brush | automatic | `radius == 1` | Point drawn | Medium brush: the pixel and its four direct neighbors are colored. | `pixels = 5` | `gfx_Plot` `gfx_UnlockSurface` | `d2_Plot:23` |
+| 7 | Pick the brush | automatic | `radius == 2` | Point drawn | Thick brush: a diamond two pixels wide around the point is colored. | `pixels = 13` | `gfx_Plot` `gfx_UnlockSurface` | `d2_Plot:30` |
+| 8 | Pick the brush | automatic |  | Point drawn | Any other radius draws nothing. The surface is only locked and unlocked. |  | `gfx_UnlockSurface` | `d2_Plot:45` |
 
 ## Events
 
@@ -88,4 +88,4 @@ stateDiagram-v2
 
 - References are for the GOLDTL body.
 - Other code sets d2_PlotRadius; this function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts:18-105).
-- The result of d2_LockSurface is not checked; the pixels are written even when the lock fails.
+- The result of gfx_LockSurface is not checked; the pixels are written even when the lock fails.

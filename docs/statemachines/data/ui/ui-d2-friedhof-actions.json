@@ -125,7 +125,7 @@
     },
     {
       "id": "leave",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
     }
   ],
@@ -178,7 +178,7 @@
     },
     {
       "id": "in-transport",
-      "label": "d2_OpenTransportPanel",
+      "label": "ob_TransportNormal",
       "doc": "Nested call. The menu loop resumes when it returns."
     },
     {
@@ -195,7 +195,7 @@
       "id": "left",
       "label": "Loop ended",
       "kind": "final",
-      "doc": "The player has left the Friedhof (graveyard) and its menu. main_RunFrameLoop returned 0."
+      "doc": "The player has left the Friedhof (graveyard) and its menu. MASTER returned 0."
     }
   ],
   "transitions": [
@@ -292,7 +292,7 @@
       "event": "click-transport",
       "guard": "ui_flags & 0x200",
       "calls": [
-        "d2_OpenTransportPanel"
+        "ob_TransportNormal"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
       "src": "d2_RunFriedhofActions:69"

@@ -69,7 +69,7 @@ stateDiagram-v2
 | Clear the window text (C) |  | normal | $C wipes the text and icon list collected so far for the window and removes its child controls. |  |
 | Replace with a value (w I W u U b B e E N a r D T S s) |  | normal | Most of these letters insert fixed sample text, not live game data: I the number 9999, i with a digit 999 with thousands dots, S and s the string XXXXXXXXX (or ten spaces after $), N the text Spielername, D the season of a zeroed date, r a random entry of a text family (gm_RandomMod). u U b B e E insert nothing: they remove themselves and set the article case that the next S, s or G uses for its prefix. W copies the text scanned so far into the window text, marks the window field 0x10161b8 with 2 and calls d2_SetForm with the digit arguments. |  |
 | Record an icon slot (t l m i) |  | normal | The directive reserves an entry in the window's icon list (value 0x1c70 for t, l and mt, -1 for the i family). More than 0x40 icons are reported as an error text and skipped. |  |
-| Start a group (G) |  | normal | G inserts text entry 0x48e + 14 * rec[0]. rec is a local record whose first byte is always 0x0b (0x0051c8b7), so the entry is 0x528, optionally narrowed by the digit through io_SelectDelimitedString and prefixed with the article chosen by an earlier u U b B e E. What entry 0x528 says was not looked up. |  |
+| Start a group (G) |  | normal | G inserts text entry 0x48e + 14 * rec[0]. rec is a local record whose first byte is always 0x0b (0x0051c8b7), so the entry is 0x528, optionally narrowed by the digit through io_GetCase and prefixed with the article chosen by an earlier u U b B e E. What entry 0x528 says was not looked up. |  |
 | Literal percent sign (%) |  | normal | A doubled percent sign becomes the control character 0x16, which the text drawer shows as a percent sign. |  |
 | Leave as is (F and all others) |  | normal | F and unknown letters are stepped over without change. |  |
 | Does the result fit? |  | choice | The window text plus the expanded text may not exceed 0x17cf characters. |  |
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `append` | d2_AppendPlaceholderMarkup(id) | Some screen adds a line of text to the window it is filling. |
+| `append` | io_TextFake(id) | Some screen adds a line of text to the window it is filling. |
 | `next` | Directive handled | The directive was expanded or skipped and the scan goes on with the rest of the text. |
 
 ## Variables
@@ -128,11 +128,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_AppendPlaceholderMarkup` | native disassembly | EXACT | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `io_TextFake` | native disassembly | EXACT | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 
 ## Notes
 
 - The function has 6048 bytes in GOLDTL, the only edition with a row for it. Scanner in the GOLDTL listing: trigger test up to 0x0051c9be, dispatch at 0x0051ca00 through the jump table at 0x0051df28 with index bytes at 0x0051df88 for characters 0x25 to 0x77.
 - Native case targets: C 0x51ca07, S and s 0x51ca43, F 0x51caa2, t 0x51ceb0, l 0x51ced4, T 0x51cef8, w 0x51cf9f, i 0x51cfe2, I 0x51d39f, m 0x51d491, W 0x51d523, u 0x51d63e, U 0x51d674, b 0x51d6bd, B 0x51d715, e 0x51d76d, E 0x51d777, N 0x51d7ef, a 0x51d890, r 0x51d96d, D 0x51da9f, G 0x51db24, percent 0x51de36, all others 0x51c9af. The set of letters matches the C switch.
-- Entry checks read natively: return -1 when the dword 0x1052de0 (C name hst_CommandlineErrorFlag) is 0 (0x0051c8a0), when the current window has no text storage (+0x10161d0, 0x0051c8ee), when a text id below 0x4800 has no entry in txt_TextEntries (0x0051c929) or its text is longer than 0x17c0 (0x0051c947); an empty text skips to the end (0x0051c999). The scanner triggers on '%', '$' and '{' (0x0051c9b6..0x0051c9be) and takes one following digit as argument (0x0051c9c6..0x0051c9dc). The final length test (cmp with 0x17cf at 0x0051debd) was read from the listing. The letter case bodies were compared with the binary by named calls per case: C d2_ClearWindowChildren; s and S io_SelectDelimitedString, io_CopyTrailingDigits and main_GetLanguage for the three gender pairs (native 0x0051cbe4, 0x0051ccaa, 0x0051cd79 pass 4 or 8 to one merged call where the C has two calls); w io_SelectDelimitedString; i ReportMessage (more than 0x40 icon slots); W d2_SetForm; r ReportMessage and gm_RandomMod; D gm_PackGameTime and gm_GetSeasonFromDate; G io_SelectDelimitedString and main_GetLanguage. Order and arguments agree; the remaining constant differences are stack offsets and inlined memset counts. The buffer arithmetic inside each case was not compared instruction by instruction.
+- Entry checks read natively: return -1 when the dword 0x1052de0 (C name hst_CommandlineErrorFlag) is 0 (0x0051c8a0), when the current window has no text storage (+0x10161d0, 0x0051c8ee), when a text id below 0x4800 has no entry in txt_TextEntries (0x0051c929) or its text is longer than 0x17c0 (0x0051c947); an empty text skips to the end (0x0051c999). The scanner triggers on '%', '$' and '{' (0x0051c9b6..0x0051c9be) and takes one following digit as argument (0x0051c9c6..0x0051c9dc). The final length test (cmp with 0x17cf at 0x0051debd) was read from the listing. The letter case bodies were compared with the binary by named calls per case: C d2_ClearWindowChildren; s and S io_GetCase, io_GetDigitString and main_GetLanguage for the three gender pairs (native 0x0051cbe4, 0x0051ccaa, 0x0051cd79 pass 4 or 8 to one merged call where the C has two calls); w io_GetCase; i err_Inform (more than 0x40 icon slots); W d2_SetForm; r err_Inform and gm_RandomMod; D gm_time_Real2Pseudo and gm_time_GetSeason; G io_GetCase and main_GetLanguage. Order and arguments agree; the remaining constant differences are stack offsets and inlined memset counts. The buffer arithmetic inside each case was not compared instruction by instruction.
 - Grouping letters into substitution and icon classes is a reading aid of this model; the code has a case for each letter.

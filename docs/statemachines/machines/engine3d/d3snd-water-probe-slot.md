@@ -70,7 +70,7 @@ stateDiagram-v2
 | `reset-on-land` | update starts, camera cell is land | The camera cell has no water or an id above 3. |
 | `probe-water` | ring probe hits water | The probe point of this direction lies on a cell with a water id. |
 | `probe-land` | ring probe hits land | The probe point lies on the map but not on water. |
-| `probe-off-map` | ring probe leaves the map | d3_GetFloorHeight fails for the probe point. |
+| `probe-off-map` | ring probe leaves the map | d3fl_Project fails for the probe point. |
 
 ## Variables
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateAmbientSources` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3snd.c`](../../../../src/Develop/Units/d3_tools/d3snd.c) |
+| `d3sndw_WaterUpdate` | native disassembly | EXACT | GOLDTL `0x00419990` | [`d3sound.c`](../../../../src/Develop/Units/d3_sound/d3sound.c) |
 
 ## Notes
 

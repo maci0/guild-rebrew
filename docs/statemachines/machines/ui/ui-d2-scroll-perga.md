@@ -34,38 +34,38 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
-| Scrolling |  | normal | The parchment is on screen and its text scrolls. Frame mask 0x657c7. d2_UpdateScrollPerga runs every frame. |  |
+| Scrolling |  | normal | The parchment is on screen and its text scrolls. Frame mask 0x657c7. sv_UpdateScrollPerga runs every frame. |  |
 | Closed |  | final | The parchment is removed. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Scrolling | The parchment is created and starts scrolling. | `alive = 1`<br>`close_requested = 0` | `d2_CreateScrollPerga` | `d2_RunScrollPerga:3` |
-| 1 | Scrolling | right-click |  | Scrolling | The player ends the scroll with the right mouse button. | `close_requested = 1` |  | `d2_RunScrollPerga:6` |
-| 2 | Scrolling | frame | `close_requested` | Closed | The parchment is taken off the screen. | `alive = 0` | `d2_DestroyScrollPerga` | `d2_RunScrollPerga:10` |
-| 3 | Scrolling | frame |  | Scrolling | The text moves on by one frame. |  | `d2_UpdateScrollPerga` | `d2_RunScrollPerga:5` |
+| 0 | Not running | enter |  | Scrolling | The parchment is created and starts scrolling. | `alive = 1`<br>`close_requested = 0` | `sv_OpenScrollPerga` | `misc_TestScrollPerga:3` |
+| 1 | Scrolling | right-click |  | Scrolling | The player ends the scroll with the right mouse button. | `close_requested = 1` |  | `misc_TestScrollPerga:6` |
+| 2 | Scrolling | frame | `close_requested` | Closed | The parchment is taken off the screen. | `alive = 0` | `sv_CloseScrollPerga` | `misc_TestScrollPerga:10` |
+| 3 | Scrolling | frame |  | Scrolling | The text moves on by one frame. |  | `sv_UpdateScrollPerga` | `misc_TestScrollPerga:5` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunScrollPerga() | The game shows a scrolling parchment text, set up in d2_CreateScrollPerga and not visible here. |
+| `enter` | misc_TestScrollPerga() | The game shows a scrolling parchment text, set up in sv_OpenScrollPerga and not visible here. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
-| `alive` | output | bool | 0 |  | The parchment exists (between d2_CreateScrollPerga and d2_DestroyScrollPerga). |
+| `alive` | output | bool | 0 |  | The parchment exists (between sv_OpenScrollPerga and sv_CloseScrollPerga). |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunScrollPerga` | C source | EXACT | GOLDTL `0x005b4460` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `misc_TestScrollPerga` | C source | EXACT | GOLDTL `0x005b4460` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

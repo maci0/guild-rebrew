@@ -50,9 +50,9 @@ stateDiagram-v2
 | 1 | Enough buildings | automatic | `found < 3 \|\| candidates == 0` | Done | Fewer than three such buildings or no fitting owner: the seats are left as they are. |  |  | `amt_FillOffice0x1c0x1dFromRichest:89` |
 | 2 | Enough buildings | automatic |  | Pick by wealth | Enough candidates exist. Their wealth is compared. |  | `gm_CalcPersonWealth` | `amt_FillOffice0x1c0x1dFromRichest:123` |
 | 3 | Pick by wealth | automatic | `!richer` | Done | Nobody is richer than the current holder, so nothing changes. |  |  | `amt_FillOffice0x1c0x1dFromRichest:131` |
-| 4 | Pick by wealth | automatic | `has_holder && same_class` | Done | Same class: the candidate gets the office of his class. The messages name the old holder's office byte. | `office = best_low_class ? 0x1c : 0x1d` | `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` `amt_SendOfficeCommand` | `amt_FillOffice0x1c0x1dFromRichest:135` |
-| 5 | Pick by wealth | automatic | `has_holder` | Done | Other class: the candidate gets the office of his class and the other office is emptied. | `office = best_low_class ? 0x1c : 0x1d`<br>`other_emptied = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `amt_FillOffice0x1c0x1dFromRichest:147` |
-| 6 | Pick by wealth | automatic |  | Done | Both seats were empty. The richest candidate takes the seat of his class and players are told. | `office = best_low_class ? 0x1c : 0x1d` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `amt_FillOffice0x1c0x1dFromRichest:162` |
+| 4 | Pick by wealth | automatic | `has_holder && same_class` | Done | Same class: the candidate gets the office of his class. The messages name the old holder's office byte. | `office = best_low_class ? 0x1c : 0x1d` | `amt_NotifyLostEhrenamt` `amt_NotifyGotEhrenamt` `amt_RequestSetAmtInst` | `amt_FillOffice0x1c0x1dFromRichest:135` |
+| 5 | Pick by wealth | automatic | `has_holder` | Done | Other class: the candidate gets the office of his class and the other office is emptied. | `office = best_low_class ? 0x1c : 0x1d`<br>`other_emptied = 1` | `amt_RequestSetAmtInst` `amt_NotifyLostEhrenamt` `amt_NotifyGotEhrenamt` | `amt_FillOffice0x1c0x1dFromRichest:147` |
+| 6 | Pick by wealth | automatic |  | Done | Both seats were empty. The richest candidate takes the seat of his class and players are told. | `office = best_low_class ? 0x1c : 0x1d` | `amt_RequestSetAmtInst` `amt_NotifyGotEhrenamt` | `amt_FillOffice0x1c0x1dFromRichest:162` |
 
 ## Events
 

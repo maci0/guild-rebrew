@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckEntityObjectSlots fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked."
+      "doc": "amt_GetPlayerInventoryInfo fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked."
     },
     {
       "name": "outcome",
@@ -76,7 +76,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -108,7 +108,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running."
+      "doc": "The result screen is removed (d2_DestroyForm), then evt_ExitScript stops the crypt scene script when it is running."
     }
   ],
   "transitions": [
@@ -133,7 +133,7 @@
       "event": "ritual-done",
       "src": "d2_RunSeanceItemsDialog:33",
       "calls": [
-        "gm_CheckEntityObjectSlots",
+        "amt_GetPlayerInventoryInfo",
         "gm_RandomMod",
         "gv_CalcSeanceBonus",
         "gm_RandomFloat01",
@@ -150,8 +150,8 @@
       ],
       "src": "d2_RunSeanceItemsDialog:91",
       "calls": [
-        "io_AppendText",
-        "d3snd_PlaySoundEffect"
+        "io_Text",
+        "snd_Speech"
       ],
       "doc": "The spirit does not come. The player gets nothing."
     },
@@ -166,8 +166,8 @@
       "calls": [
         "cm_SendSellObjekt",
         "gm_IncreaseEntityStat",
-        "io_AppendText",
-        "d3snd_PlaySoundEffect"
+        "io_Text",
+        "snd_Speech"
       ],
       "doc": "The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2)."
     },
@@ -180,8 +180,8 @@
       "src": "d2_RunSeanceItemsDialog:80",
       "calls": [
         "cm_RequestMoveCredits",
-        "io_AppendText",
-        "d3snd_PlaySoundEffect"
+        "io_Text",
+        "snd_Speech"
       ],
       "doc": "The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5."
     },
@@ -203,7 +203,7 @@
       "src": "d2_RunSeanceItemsDialog:99",
       "calls": [
         "d2_DestroyForm",
-        "evt_RequestScriptExit"
+        "evt_ExitScript"
       ],
       "doc": "The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit."
     },

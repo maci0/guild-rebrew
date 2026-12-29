@@ -4,7 +4,7 @@ Generated from [`data/app/app-io-mouse-secondary-button.json`](../../data/app/ap
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Per-frame input polling order](app-io-input-frame-poll.md)
 
-The right and the middle button share one pattern in io_UpdateMouseClickState. An update while the button is down that finds the press older than 15 ticks or the cursor more than 3 pixels away sets a drag latch. For the right button a release without the latch passes through as a right click and a release after a drag is swallowed. The states use the right button fields.
+The right and the middle button share one pattern in ctr_MouseButtonEvent. An update while the button is down that finds the press older than 15 ticks or the cursor more than 3 pixels away sets a drag latch. For the right button a release without the latch passes through as a right click and a release after a drag is swallowed. The states use the right button fields.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-mouse-secondary-button)
 
@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Button up | down |  | Down, timing a click | The press point and time are remembered. | `t0 = now`<br>`released = 0` |  | `io_UpdateMouseClickState:61` |
-| 1 | Down, timing a click | tick | `now - t0 > 0xf \|\| moved` | Drag latch set | Held too long or moved: this is a drag, not a click. | `drag = 1`<br>`t0 = 0` |  | `io_UpdateMouseClickState:68` |
-| 2 | Down, timing a click | tick |  | Down, timing a click | Still within the click limits. |  |  | `io_UpdateMouseClickState:65` |
-| 3 | Down, timing a click | up |  | Button up | Without the drag latch the release is reported as a right click. Time and distance are not checked on the release itself (the held flag is already clear), so only an earlier update while the button was down can turn a press into a drag. | `released = 1`<br>`t0 = 0` |  | `io_UpdateMouseClickState:86` |
-| 4 | Drag latch set | tick |  | Drag latch set | The player still holds the button; the drag goes on. |  |  | `io_UpdateMouseClickState:65` |
-| 5 | Drag latch set | up |  | Button up | The drag ends. The release is swallowed, and the left held and left drag fields are cleared with it. | `released = 0`<br>`drag = 0`<br>`t0 = 0` |  | `io_UpdateMouseClickState:81` |
+| 0 | Button up | down |  | Down, timing a click | The press point and time are remembered. | `t0 = now`<br>`released = 0` |  | `ctr_MouseButtonEvent:60` |
+| 1 | Down, timing a click | tick | `now - t0 > 0xf \|\| moved` | Drag latch set | Held too long or moved: this is a drag, not a click. | `drag = 1`<br>`t0 = 0` |  | `ctr_MouseButtonEvent:67` |
+| 2 | Down, timing a click | tick |  | Down, timing a click | Still within the click limits. |  |  | `ctr_MouseButtonEvent:64` |
+| 3 | Down, timing a click | up |  | Button up | Without the drag latch the release is reported as a right click. Time and distance are not checked on the release itself (the held flag is already clear), so only an earlier update while the button was down can turn a press into a drag. | `released = 1`<br>`t0 = 0` |  | `ctr_MouseButtonEvent:85` |
+| 4 | Drag latch set | tick |  | Drag latch set | The player still holds the button; the drag goes on. |  |  | `ctr_MouseButtonEvent:64` |
+| 5 | Drag latch set | up |  | Button up | The drag ends. The release is swallowed, and the left held and left drag fields are cleared with it. | `released = 0`<br>`drag = 0`<br>`t0 = 0` |  | `ctr_MouseButtonEvent:80` |
 
 ## Events
 
@@ -71,13 +71,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_UpdateMouseClickState` | C source | EXACT | GOLDTL `0x00411b80` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `ctr_MouseButtonEvent` | C source | EXACT | GOLDTL `0x00411b80` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 
 ## Notes
 
 - Read from the GoldTL bytes at 0x411cd0 to 0x411da9 (right) and 0x411da9 to 0x411e7e (middle).
-- io_PollMouseInput sets the held and released fields before each call and calls this function for wheel and button events and once after the event loop, not for cursor movement events, so a press that moves and is released within one poll still counts as a click.
+- ctr_GetMouse sets the held and released fields before each call and calls this function for wheel and button events and once after the event loop, not for cursor movement events, so a press that moves and is released within one poll still counts as a click.
 - Middle button differences: fields 12 (released), 13 (held), 14 (drag), timer 0x6b5ca0. Its release field is always cleared by this function (0x411e61), with or without a drag, so the game never sees a middle click edge from here.
 - While the latch is set and the button stays down the timer restarts on each update without further effect.
-- The repository symbol for index 10 is io_MiddleButtonHeld although the right button writes the field. main_RunFrameLoop tests it to skip hover handling.
+- The repository symbol for index 10 is io_MiddleButtonHeld although the right button writes the field. MASTER tests it to skip hover handling.
 - The press point globals are shared with the left button detector.

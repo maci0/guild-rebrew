@@ -27,21 +27,21 @@ TRACKED_MEMORY_BLOCK* m_TrackedSlotArray = 0;
 
 /* The first allocation group, "_main_:"; its link starts the list of the others. */
 #ifdef REBREW_SERVER
-extern struct ALLOC_GROUP_NODE m_AllocRoot;
+extern struct ALLOC_GROUP_NODE m_groups;
 #else
-struct ALLOC_GROUP_NODE m_AllocRoot;
+struct ALLOC_GROUP_NODE m_groups;
 #endif
 
 #pragma intrinsic(memset, strcmp, strcpy)
 
-void ReportFatalError(char*, unsigned int, char*);
-void ReportMessage(char* msg);
+void err_DoMessage(char*, unsigned int, char*);
+void err_Inform(char* msg);
 
 void free(void* ptr);
-void m_ReportGroupInfo(const char* toggle);
+void m_print_statistics(const char* toggle);
 void* m_alloc(unsigned int size, const char* file_and_line);
-void m_FreeTracked(void*);
-extern void LogMessageInternal(const char*, int, const char*, int);
+void m_free_debug(void*);
+extern void err_DoLog(const char*, int, const char*, int);
 
 /* Allocates memory through malloc and records its group and source tag. */
 
@@ -50,7 +50,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * holding only the FIRST BYTE of a string the reference has in full at that VA. This TU already
  * emits every one of those strings as a real `??_C@` COMDAT literal, from the call sites above:
  *
- *   0x10028888  "D:\Develop\Units\m_alloc\m_alloc.c"    (LogMessageInternal)
+ *   0x10028888  "D:\Develop\Units\m_alloc\m_alloc.c"    (err_DoLog)
  *   0x10028aec  "-> Pointer not freed:%s"               (sprintf)
  *   0x10028b04  "[*] Memory-Shutdown-Anomaly: [*]..."   (sprintf)
  *   0x10028b60  "m:pool_alloc(tp_m_pool)"               (m_AllocTracked)
@@ -69,7 +69,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * ebx,ecx; jle; rep stosb; ...; rep stosd; ...; rep stosb), an
  * unreproducible msvc6 expansion on this toolchain: msvc6 SP6 always
  * materializes runtime counts fresh into ecx and emits the plain
- * dword+tail form (archived docs/msvc6-allocator.md, "m_PoolAlloc /
+ * dword+tail form (archived docs/msvc6-allocator.md, "m_pool_alloc /
  * srv_InitBuildingTypeTable" section). Probed 2026-08-27 for this exact
  * body: 15 C formulations (locals, unsigned/volatile/memory-resident
  * counts, dest-copy, reordered statements) x /O2 /Gd /Oy- plus an
@@ -124,7 +124,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * All below the 105 baseline, so the split stays out.
  * The /Oy- conflict is resolved: `#pragma optimize("y", off)` around this
  * one function emits `push ebp; mov ebp,esp` with no CFLAGS header and no
- * effect on the file-mate m_FreeTracked (0x10006820, still RELOC 188/188).
+ * effect on the file-mate m_free_debug (0x10006820, still RELOC 188/188).
  * That fixed instructions 0-2 and the epilogue; see msvc6-c-shapes.md section 13.
  * Note this entry's toml also carries cflags "/O2 /Gd /Oy-" from an earlier
  * attempt, so removing the pragma today scores the same 105; the pragma is
@@ -143,7 +143,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  *       three reps against the template's two, in a different order.
  * So the asm conclusion stands for a byte match.
  * Everything else matches: prologue, malloc call, the six zero stores,
- * and the tail (m_AllocRoot.name assignments hoisted above the
+ * and the tail (m_groups.name assignments hoisted above the
  * zero stores, per the target's scheduling).
  * Current best 110/162 matched bytes, object 146. Correction 2026-09-09: the
  * earlier note that the `mov edi,[m_TrackedSlotArray]` reload is only a consequence of
@@ -181,12 +181,12 @@ extern void LogMessageInternal(const char*, int, const char*, int);
 #pragma function(memset)
 
 void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
-/* m_AllocRoot: the reference cannot prove its address nonzero and keeps the loop-head test. */
+/* m_groups: the reference cannot prove its address nonzero and keeps the loop-head test. */
 /* Allocates tracked memory: wraps the CRT allocator, records the source location string, updates
  * group counters, and maintains the allocation list. */
 
 /* Matching invariants for m_alloc (exact 0x118 frame across all editions):
- * - &m_AllocRoot is an extern symbol so MSVC6 preserves the loop-head null test.
+ * - &m_groups is an extern symbol so MSVC6 preserves the loop-head null test.
  * - buf[0x10] matches the native 16-byte stack slot at [ebp-0x18] (preserving the
  *   original OOM sprintf overflow layout); do not widen buf.
  * - The inline-asm zero-fill prelude homes sz at [ebp-8] and matches native span. */
@@ -214,7 +214,7 @@ void* m_alloc(unsigned int size, const char* tag)
 
 	if (m_TrackedSlotArray == 0) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError(
+		err_DoMessage(
 			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
 			0x93,
 			"m_alloc() called without prior call to m_init()!"
@@ -226,18 +226,18 @@ void* m_alloc(unsigned int size, const char* tag)
 		return 0;
 	}
 	m_AllocationBalance++;
-	node = &m_AllocRoot;
+	node = &m_groups;
 	if (tag != 0) {
 		p = strchr(tag, ':');
 		if (p != 0) {
 			taglen = (int) (p - tag) + 1;
 			if (taglen >= 0x10) {
 				sprintf(name, "m_alloc_debug: GroupInformation too long: %s", tag);
-				ReportMessage(name);
+				err_Inform(name);
 			}
 			strncpy(buf, tag, taglen);
 			buf[taglen] = 0;
-			node = &m_AllocRoot;
+			node = &m_groups;
 			while (node != 0) {
 				if (strcmp(buf, node->name) == 0) {
 					break;
@@ -279,7 +279,7 @@ void* m_alloc(unsigned int size, const char* tag)
 	if (mem == 0) {
 		sprintf(buf, "Out of Memory Error: Malloc - Failed %s for %u bytes", tag, size);
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0xcd, buf);
+		err_DoMessage("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0xcd, buf);
 #endif
 		return 0;
 	}
@@ -373,7 +373,7 @@ void* m_alloc(unsigned int size, const char* tag)
 	}
 	else {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError(
+		err_DoMessage(
 			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
 			0xf0,
 			"No more free memory slots...\nCall m_init() with more slots!"
@@ -397,21 +397,21 @@ void* m_alloc(unsigned int size, const char* tag)
  * array therefore lands FIRST, at 0x100288e0, where the reference has "Memory-Underflow Error",
  * as in round 511's first attempt. The reference puts "_main_:" LAST in this TU's run, after both
  * Memory* strings, so it has to be a literal too. */
-extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
+extern void err_DoMessage(char* modulePath, unsigned int lineNumber, char* message);
 
 /* Returns 1 when ptr is null or a tracked allocation. */
 /* ADDRESS: GOLD 0x004225e0 */
 /* ADDRESS: GOLDTL 0x0041dd90 */
 /* ADDRESS: GOLDDETL 0x0041b880 */
 /* ADDRESS: GOLDDE 0x004225e0 */
-int m_is_tracked(void* ptr)
+int m_is_valid_ptr(void* ptr)
 {
 	char* entry;
 	int i;
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 695, "m_is_tracked(): enter", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 695, "m_is_tracked(): enter", 1);
 #endif
 	if (ptr != 0) {
 		entry = (char*) m_TrackedSlotArray;
@@ -432,7 +432,7 @@ int m_is_tracked(void* ptr)
 /* ADDRESS: SERVER 0x10006820 */
 /* ADDRESS: SERVERDE 0x100063b0 */
 /* ADDRESS: GOLDDE 0x00422620 */
-void m_FreeTracked(void* ptr)
+void m_free_debug(void* ptr)
 {
 #ifdef REBREW_SERVER
 	char* pool;
@@ -454,7 +454,7 @@ void m_FreeTracked(void* ptr)
 		pool += 0x10;
 	}
 	if (i == count) {
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
 			0x149,
 			"Memory freed more than once or tried to free invalid pointer",
@@ -473,7 +473,7 @@ void m_FreeTracked(void* ptr)
 	block[4] -= size;
 #if !defined(REBREW_SERVERDE) /* the German server build has no underflow check */
 	if (m_AllocatedBytes < 0) {
-		ReportFatalError("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x17a, "Memory-Underflow Error");
+		err_DoMessage("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x17a, "Memory-Underflow Error");
 	}
 #endif
 #else
@@ -589,13 +589,13 @@ void m_init(int n)
 	}
 	/* clang-format on */
 #endif
-	strcpy(m_AllocRoot.name, "_main_:");
-	m_AllocRoot.count_total = 0;
-	m_AllocRoot.size_total = 0;
-	m_AllocRoot.count_max = 0;
-	m_AllocRoot.size_max = 0;
-	m_AllocRoot.count = 0;
-	m_AllocRoot.next = 0;
+	strcpy(m_groups.name, "_main_:");
+	m_groups.count_total = 0;
+	m_groups.size_total = 0;
+	m_groups.count_max = 0;
+	m_groups.size_max = 0;
+	m_groups.count = 0;
+	m_groups.next = 0;
 }
 #pragma optimize("", on)
 
@@ -615,7 +615,7 @@ void m_init(int n)
 /* ADDRESS: SERVER 0x10006990 */
 /* ADDRESS: SERVERDE 0x100064e0 */
 /* ADDRESS: GOLDDE 0x00422750 */
-void m_ReportGroupInfo(const char* toggle)
+void m_print_statistics(const char* toggle)
 {
 	char buf[0x400];
 	char buf2[0x10];
@@ -648,10 +648,10 @@ void m_ReportGroupInfo(const char* toggle)
 		);
 	}
 #ifdef REBREW_SERVER
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b5, buf, 1);
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b6, "---g-r-o-u-p---i-n-f-o-s---", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b5, buf, 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b6, "---g-r-o-u-p---i-n-f-o-s---", 1);
 #endif
-	node = &m_AllocRoot;
+	node = &m_groups;
 	while (node != 0) {
 		if (toggle != 0 && strstr(node->name, toggle) != 0) {
 			match = 1;
@@ -693,7 +693,7 @@ void m_ReportGroupInfo(const char* toggle)
 						);
 					}
 #ifdef REBREW_SERVER
-					LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1cc, buf, 1);
+					err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1cc, buf, 1);
 #endif
 					if (match != 0) {
 						for (i = 0, slot = (char*) m_TrackedSlotArray; i < m_TrackedSlotCapacity; i++, slot += 0x10) {
@@ -706,17 +706,12 @@ void m_ReportGroupInfo(const char* toggle)
 									*(int*) (slot + 0xc) >> 10
 								);
 #ifdef REBREW_SERVER
-								LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1d5, buf, 1);
+								err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1d5, buf, 1);
 #endif
 							}
 						}
 #ifdef REBREW_SERVER
-						LogMessageInternal(
-							"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
-							0x1d8,
-							"---g-r-o-u-p---d-o-n-e---",
-							1
-						);
+						err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1d8, "---g-r-o-u-p---d-o-n-e---", 1);
 #endif
 					}
 				}
@@ -725,7 +720,7 @@ void m_ReportGroupInfo(const char* toggle)
 		node = node->next;
 	}
 #ifdef REBREW_SERVER
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1dc, "---d-u-m-p---d-o-n-e---", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1dc, "---d-u-m-p---d-o-n-e---", 1);
 #endif
 }
 
@@ -738,7 +733,7 @@ void m_ReportGroupInfo(const char* toggle)
 /* ADDRESS: SERVER 0x10006c00 */
 /* ADDRESS: SERVERDE 0x100066a0 */
 /* ADDRESS: GOLDDE 0x00422910 */
-void m_ShutdownAllocator(void)
+void m_done_debug(void)
 {
 	char buf[0x400];
 	int i;
@@ -755,16 +750,16 @@ void m_ShutdownAllocator(void)
 			m_AllocatedBlockCount,
 			m_AllocatedBytes
 		);
-		ReportMessage(buf);
+		err_Inform(buf);
 		if (m_ReportGroupsOnShutdown != 0) {
-			m_ReportGroupInfo(0);
+			m_print_statistics(0);
 		}
 	}
 	else {
 		if (m_ReportGroupsOnShutdown == 0) {
 			goto cleanup;
 		}
-		m_ReportGroupInfo(0);
+		m_print_statistics(0);
 	}
 	i = 0;
 	if (m_TrackedSlotCapacity <= 0) {
@@ -775,7 +770,7 @@ void m_ShutdownAllocator(void)
 		if (*(char**) item != 0) {
 			sprintf(buf, "-> Pointer not freed:%s", *(char**) (item - 4));
 #ifdef REBREW_SERVER
-			LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x203, buf, 1);
+			err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x203, buf, 1);
 #endif
 			free(*(void**) item);
 			*(char**) item = 0;
@@ -789,7 +784,7 @@ cleanup:
 	m_PeakBytes = 0;
 	m_AllocatedBytes = 0;
 	m_TrackedSlotCapacity = 0;
-	node = (char*) m_AllocRoot.next;
+	node = (char*) m_groups.next;
 	while (node != 0) {
 		next = *(char**) (node + 0x24);
 		free(node);
@@ -800,7 +795,7 @@ cleanup:
 }
 
 #ifndef REBREW_SERVER
-#undef ReportMessage
+#undef err_Inform
 #endif
 
 /* Allocates a block from the packet pool free list. Falls back
@@ -822,7 +817,7 @@ struct M_POOL_BLOCK {
  * The mismatched bytes are offsets 0xe9 and 0xeb-0x101, one contiguous run covering the prelude and
  * the epilogue it displaces; the first 0xe8 bytes are byte-identical. Sequence-aligning the two
  * instruction streams gives 96 of 102 candidate instructions identical at zero shift, with the 6
- * differing pairs all inside the prelude window. See docs/msvc6-allocator.md, "m_PoolAlloc
+ * differing pairs all inside the prelude window. See docs/msvc6-allocator.md, "m_pool_alloc
  * (0x10006d20) / srv_InitBuildingTypeTable (0x1000b040)".
  *
  * Re-measured: the delta is 24 bytes, all of them the prelude and the epilogue it displaces. The
@@ -841,7 +836,7 @@ struct M_POOL_BLOCK {
 /* ADDRESS: SERVER 0x10006d20 */
 /* ADDRESS: SERVERDE 0x100067b0 */
 /* ADDRESS: GOLDDE 0x00422a20 */
-void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
+void* m_pool_alloc(struct M_POOL_BLOCK** head, int size, int max_items)
 {
 	int asize;
 	struct M_POOL_BLOCK* block;
@@ -965,7 +960,7 @@ void m_pool_free(int* pool, int* block)
 	slot = (int*) ((char*) block - 4);
 	if (slot == 0 || *slot == 0) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError(
+		err_DoMessage(
 			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
 			0x279,
 			"m_pool_free: tried to free invalid pool-entry (or overwritten void*)!"
@@ -977,7 +972,7 @@ void m_pool_free(int* pool, int* block)
 	if ((unsigned int) (char*) block < (unsigned int) ((char*) blk + 0x10) ||
 		(unsigned int) (char*) block >= (unsigned int) ((char*) blk + 0x10 + blk[2] * blk[1])) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError(
+		err_DoMessage(
 			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
 			0x279,
 			"m_pool_free: tried to free invalid pool-entry (or overwritten void*)!"
@@ -990,7 +985,7 @@ void m_pool_free(int* pool, int* block)
 	if (blk[0] == 0) {
 		if (blk == (int*) *pool) {
 			*pool = blk[3];
-			m_FreeTracked(blk);
+			m_free_debug(blk);
 			return;
 		}
 		prev = (int*) *pool;
@@ -998,7 +993,7 @@ void m_pool_free(int* pool, int* block)
 			prev = (int*) prev[3];
 		}
 		prev[3] = blk[3];
-		m_FreeTracked(blk);
+		m_free_debug(blk);
 	}
 }
 
@@ -1009,7 +1004,7 @@ void m_pool_free(int* pool, int* block)
 /* ADDRESS: GOLDTL 0x0041e350 */
 /* ADDRESS: GOLDDETL 0x0041be40 */
 /* ADDRESS: GOLDDE 0x00422ba0 */
-void* m_pool_next(int* it)
+void* m_pool_fn(int* it)
 {
 	int idx;
 	int stride;
@@ -1017,7 +1012,7 @@ void* m_pool_next(int* it)
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1126, "m_pool_next(): enter", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1126, "m_pool_next(): enter", 1);
 #endif
 	if (it != 0 && it[0] != 0) {
 		idx = it[1];
@@ -1052,17 +1047,17 @@ void* m_pool_next(int* it)
 /* ADDRESS: GOLDTL 0x0041e3e0 */
 /* ADDRESS: GOLDDETL 0x0041bed0 */
 /* ADDRESS: GOLDDE 0x00422c30 */
-void* m_pool_first(struct M_POOL_BLOCK* head, int* it)
+void* m_pool_ff(struct M_POOL_BLOCK* head, int* it)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1158, "m_pool_first(): enter", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1158, "m_pool_first(): enter", 1);
 #endif
 	if (head != 0 && it != 0) {
 		it[0] = (int) head;
 		it[1] = 0;
 		it[2] = 0;
-		return m_pool_next(it);
+		return m_pool_fn(it);
 	}
 	return 0;
 }
@@ -1078,7 +1073,7 @@ void m_pool_free_all(struct M_POOL_BLOCK** head)
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1174, "m_pool_free_all(): enter", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1174, "m_pool_free_all(): enter", 1);
 #endif
 	if (head == 0) {
 		return;
@@ -1086,7 +1081,7 @@ void m_pool_free_all(struct M_POOL_BLOCK** head)
 	block = *head;
 	while (block != 0) {
 		next = block->next;
-		m_FreeTracked(block);
+		m_free_debug(block);
 		block = next;
 	}
 	*head = 0;
@@ -1103,7 +1098,7 @@ int m_pool_clear(struct M_POOL_BLOCK** head)
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1195, "m_pool_clear(): enter", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1195, "m_pool_clear(): enter", 1);
 #endif
 	n = 0;
 	if (head != 0) {
@@ -1134,7 +1129,7 @@ void m_pool_info(struct M_POOL_BLOCK** head, int* count, int* max, int* size)
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1223, "m_pool_info(): enter", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1223, "m_pool_info(): enter", 1);
 #endif
 	a = 0;
 	b = 0;
@@ -1168,7 +1163,7 @@ void m_pool_stats(struct M_POOL_BLOCK* block, int* blocks, int* used, int* slots
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1254, "m_pool_stats(): enter", 1);
+	err_DoLog("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1254, "m_pool_stats(): enter", 1);
 #endif
 	c = 0;
 	a = 0;

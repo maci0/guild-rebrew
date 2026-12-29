@@ -58,7 +58,7 @@ stateDiagram-v2
 | Tool object 0x154 allocated |  | normal | The job needs a tool the worker does not have. It gets one and is shown holding it. |  |
 | Held tool object removed |  | normal | The job needs no tool but the worker still holds one from an earlier job. It is taken away. |  |
 | Tool unchanged |  | normal | The worker's tool situation already fits the job. |  |
-| Worker attached, status 1 |  | normal | The character now works for the building. Role, occupation and state byte come from the packet; the workplace pointer +0x16c is set, the residence (if any) passed to sim_PriorityUpdate, field +0x174 cleared, flag mask 0x2000 cleared in +0x1c8, the AI state reset, and 16 bytes from building +0x99 copied to +0x1b4. With a worker kind set, the dword at +0x1b8 is then overwritten with building +0x39 (ai_spending_budget). |  |
+| Worker attached, status 1 |  | normal | The character now works for the building. Role, occupation and state byte come from the packet; the workplace pointer +0x16c is set, the residence (if any) passed to sim_SetResidence, field +0x174 cleared, flag mask 0x2000 cleared in +0x1c8, the AI state reset, and 16 bytes from building +0x99 copied to +0x1b4. With a worker kind set, the dword at +0x1b8 is then overwritten with building +0x39 (ai_spending_budget). |  |
 | No citizen, returns 2 |  | normal | No townsman could be created for the job. Hiring fails. Status 2 with result kind 1. |  |
 | Rejected, returns 1 |  | normal | The employer building or the home does not exist. Nobody is hired. |  |
 
@@ -73,12 +73,12 @@ stateDiagram-v2
 | 4 | Pick or create the worker | automatic | `reusable` | Adjust tool object | An existing unemployed townsman takes the job. |  |  | `cm_ClientExEmployWorker:54` |
 | 5 | Pick or create the worker | automatic | `!create_ok` | No citizen, returns 2 | A new townsman was needed and could not be created. | `ret = 2` |  | `cm_ClientExEmployWorker:52` |
 | 6 | Pick or create the worker | automatic |  | Adjust tool object | A new townsman is created for the job. |  | `sim_CreateCitizen` | `cm_ClientExEmployWorker:36` |
-| 7 | Adjust tool object | automatic | `tool_role && !has_tool` | Tool object 0x154 allocated | The role is one of the six that carry a tool. |  | `gm_AllocObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker:95` |
-| 8 | Adjust tool object | automatic | `!tool_role && has_tool` | Held tool object removed | The job needs no tool, so the tool from the earlier job is taken from the worker. |  | `gm_SubObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker:102` |
+| 7 | Adjust tool object | automatic | `tool_role && !has_tool` | Tool object 0x154 allocated | The role is one of the six that carry a tool. |  | `gm_AllocObjekt` `cmb_SetPlayerEquipment` | `cm_ClientExEmployWorker:95` |
+| 8 | Adjust tool object | automatic | `!tool_role && has_tool` | Held tool object removed | The job needs no tool, so the tool from the earlier job is taken from the worker. |  | `gm_SubObjekt` `cmb_SetPlayerEquipment` | `cm_ClientExEmployWorker:102` |
 | 9 | Adjust tool object | automatic |  | Tool unchanged | The worker already has the right tool, or needs none and has none. |  |  | `cm_ClientExEmployWorker:106` |
-| 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker:106` |
-| 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker:106` |
-| 12 | Tool unchanged | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker:106` |
+| 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ai_InitMeister` | `cm_ClientExEmployWorker:106` |
+| 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ai_InitMeister` | `cm_ClientExEmployWorker:106` |
+| 12 | Tool unchanged | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ai_InitMeister` | `cm_ClientExEmployWorker:106` |
 | 13 | Worker attached, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker:122` |
 | 14 | No citizen, returns 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker:52` |
 | 15 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker:20` |
@@ -100,7 +100,7 @@ stateDiagram-v2
 | `reusable` | input | bool | 0 |  | The worker id resolves to a character whose workplace pointer +0x16c is 0. |
 | `create_ok` | input | bool | 1 |  | sim_CreateCitizen succeeded. |
 | `tool_role` | input | bool | 0 |  | Role is 1, 2, 0xf, 0x10, 0x13 or 0x14. |
-| `has_tool` | input | bool | 0 |  | gm_GetEquippedCombatGear reports a held tool object. |
+| `has_tool` | input | bool | 0 |  | cmb_GetPlayerWeapon reports a held tool object. |
 | `ret` | output | int | 0 |  | Return value. |
 
 ## Sources
@@ -113,7 +113,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twin cm_ExEmployWorker: cm_ExEmployWorker:1-107. It writes gm_NextEntityId and rand() into the packet first and has no scene work.
+- Server twin cm_ExEmployWorker: cm_ExEmployWorker:1-102. It writes gm_NextEntityId and rand() into the packet first and has no scene work.
 - Client only: a worker without a character instance is spawned at the residence or at the employer building (cm_ClientExEmployWorker:64-88).
 - The packet field names in cm_employ_worker_cmd.h are partly misleading: 'player_id' is the employer building id and 'residence_id' the worker's home building.
 - Without a residence id the worker's current building is used as its home (cm_ClientExEmployWorker:30).

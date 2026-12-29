@@ -52,13 +52,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Scene setup | The player enters the Raeuberlager (robber camp) main room. | `opened = 0`<br>`sword_visible = -1` | `d2_ClearStatusTextSlots` | `d2_RunRaeuberlagerMenu:20` |
-| 1 | Scene setup | automatic | `sword_found` | Menu loop | The sword object exists in the scene, so it is shown for a level 2 camp and hidden for a level 1 camp. | `sword_visible = level_ge_2` | `d3_FindSceneObject` `d3_SetSubtreeVisible` | `d2_RunRaeuberlagerMenu:22` |
-| 2 | Scene setup | automatic |  | Menu loop | The scene has no sword object, so nothing is changed. |  | `d3_FindSceneObject` | `d2_RunRaeuberlagerMenu:34` |
+| 1 | Scene setup | automatic | `sword_found` | Menu loop | The sword object exists in the scene, so it is shown for a level 2 camp and hidden for a level 1 camp. | `sword_visible = level_ge_2` | `d3_FindObject` `d3_SetObjectTreeVisible` | `d2_RunRaeuberlagerMenu:22` |
+| 2 | Scene setup | automatic |  | Menu loop | The scene has no sword object, so nothing is changed. |  | `d3_FindObject` | `d2_RunRaeuberlagerMenu:34` |
 | 3 | Menu loop | click-einbruch | `ui_flag_200` | Menu loop | Starts choosing the building to break into. | `opened = 1` | `d2_StartEinbruchTargetSelect` | `d2_RunRaeuberlagerMenu:59` |
 | 4 | Menu loop | click-ausspionieren | `ui_flag_200` | Menu loop | Opens the thieves guild spy picker to choose a building to scout. | `opened = 2` | `d2_StartThievesGuildSpyPicker` | `d2_RunRaeuberlagerMenu:62` |
 | 5 | Menu loop | click-angriff | `ui_flag_200 && level_ge_2` | Menu loop | Opens the attack dialog. A level 1 camp does not offer it. | `opened = 3` | `d2_OpenAngriffDialog` | `d2_RunRaeuberlagerMenu:65` |
 | 6 | Menu loop | click-taschendiebstahl | `ui_flag_200` | Menu loop | Opens the pickpocketing dialog. | `opened = 4` | `d2_ShowTaschendiebstahlDialog` | `d2_RunRaeuberlagerMenu:68` |
-| 7 | Menu loop | click-personalbuch | `ui_flag_400` | Menu loop | Opens the staff book to hire, pay or dismiss workers. | `opened = 5` | `d2_ShowPersonalbuch` | `d2_RunRaeuberlagerMenu:71` |
+| 7 | Menu loop | click-personalbuch | `ui_flag_400` | Menu loop | Opens the staff book to hire, pay or dismiss workers. | `opened = 5` | `ob_Personalbuch` | `d2_RunRaeuberlagerMenu:71` |
 | 8 | Menu loop | click-info | `ui_flag_200` | Menu loop | Opens the Diebesgilde (thieves guild) information dialog. | `opened = 6` | `d2_RunDiebesgildeInfoDialog` | `d2_RunRaeuberlagerMenu:74` |
 | 9 | Menu loop | click-meisterbrief | `ui_flag_400` | Menu loop | Opens the master certificate dialog of this business. | `opened = 7` | `d2_OpenMeisterbriefDialog` | `d2_RunRaeuberlagerMenu:77` |
 | 10 | Menu loop | loop-end |  | Closed | The player leaves the room and the menu ends. |  |  | `d2_RunRaeuberlagerMenu:80` |
@@ -75,18 +75,18 @@ stateDiagram-v2
 | `click-personalbuch` | Click ob_PERSONALBUCH | The player clicks the Personalbuch (staff book) object. |
 | `click-info` | Click ob_INFORMATIONSPERGAMENT | The player clicks the Informationspergament (information parchment). |
 | `click-meisterbrief` | Click ob_MEISTERBRIEF | The player clicks the Meisterbrief (master certificate) on the wall. |
-| `loop-end` | main_RunFrameLoop returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
+| `loop-end` | MASTER returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `level_ge_2` | input | bool | 1 |  | Byte +0x247 of the building's lpGebaeudePROT record (size 0x24d, index building[0]) is 2 or more. |
-| `sword_found` | input | bool | 1 |  | d3_FindSceneObject(0, 0xc0, 0, ub_GROSSSCHWERT) found the object. |
+| `sword_found` | input | bool | 1 |  | d3_FindObject(0, 0xc0, 0, ub_GROSSSCHWERT) found the object. |
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. |
 | `ui_flag_400` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x400. Enables ob_PERSONALBUCH and ob_MEISTERBRIEF. |
 | `sword_visible` | output | int | -1 | 0 = hidden, 1 = shown, -1 = not touched | Visibility set on ub_GROSSSCHWERT at entry. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_StartEinbruchTargetSelect, 2 = d2_StartThievesGuildSpyPicker, 3 = d2_OpenAngriffDialog, 4 = d2_ShowTaschendiebstahlDialog, 5 = d2_ShowPersonalbuch, 6 = d2_RunDiebesgildeInfoDialog, 7 = d2_OpenMeisterbriefDialog | Last dialog started. |
+| `opened` | output | int | 0 | 0 = none, 1 = d2_StartEinbruchTargetSelect, 2 = d2_StartThievesGuildSpyPicker, 3 = d2_OpenAngriffDialog, 4 = d2_ShowTaschendiebstahlDialog, 5 = ob_Personalbuch, 6 = d2_RunDiebesgildeInfoDialog, 7 = d2_OpenMeisterbriefDialog | Last dialog started. |
 
 ## Sources
 

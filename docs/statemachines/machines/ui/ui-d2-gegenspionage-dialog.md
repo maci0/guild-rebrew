@@ -68,9 +68,9 @@ stateDiagram-v2
 | 3 | Valid command and rank? | automatic |  | Player or computer? | All 768 entity slots are scanned for the two lower ranks. |  |  | `d2_RunGegenspionageDialog:43` |
 | 4 | Player or computer? | automatic | `!is_player && ai_threshold_ok && both_filled && order_ok` | Returned 0x10 or 0x20 | The computer character has the two officials swap seats. | `ret = 0x10` | `amt_SendAndWaitOfficeCommand` | `d2_RunGegenspionageDialog:60` |
 | 5 | Player or computer? | automatic | `!is_player` | Returned 0x10 or 0x20 | The computer character lacks the points or the officials, or the swap failed. | `ret = 0x20` |  | `d2_RunGegenspionageDialog:58` |
-| 6 | Player or computer? | automatic | `!both_filled` | Returned 0 | An office is vacant; text 0x1dcb says the swap cannot be made. | `ret = 0` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunGegenspionageDialog:63` |
+| 6 | Player or computer? | automatic | `!both_filled` | Returned 0 | An office is vacant; text 0x1dcb says the swap cannot be made. | `ret = 0` | `io_sprintf` `sv_MessageBox` | `d2_RunGegenspionageDialog:63` |
 | 7 | Player or computer? | automatic |  | Confirmation shown | The player is asked to confirm. |  | `d2_LoadForm` | `d2_RunGegenspionageDialog:67` |
-| 8 | Confirmation shown | click-yes | `can_act` | Returned 1 | The swap is sent. Text 0x1dca reports success, 0x1dcb failure. | `ret = 1` | `d2_CheckActionBlocker` `amt_SendAndWaitOfficeCommand` `d2_ShowModalMessageBox` | `d2_RunGegenspionageDialog:79` |
+| 8 | Confirmation shown | click-yes | `can_act` | Returned 1 | The swap is sent. Text 0x1dca reports success, 0x1dcb failure. | `ret = 1` | `sv_CompareSpielerAps` `amt_SendAndWaitOfficeCommand` `sv_MessageBox` | `d2_RunGegenspionageDialog:79` |
 | 9 | Confirmation shown | click-yes |  | Confirmation shown | The player lacks the 6 action points; nothing happens. |  |  | `d2_RunGegenspionageDialog:78` |
 | 10 | Confirmation shown | click-no |  | Returned 1 | The player declines, so the seats stay as they are. | `ret = 1` |  | `d2_RunGegenspionageDialog:89` |
 | 11 | Confirmation shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. | `ret = 1` |  | `d2_RunGegenspionageDialog:93` |
@@ -93,7 +93,7 @@ stateDiagram-v2
 | `both_filled` | input | bool | 1 |  | Both subordinate ranks were found among the entity slots. |
 | `is_player` | input | bool | 1 |  | Entity state is 6 or 7. |
 | `ai_threshold_ok` | input | bool | 1 |  | Non player path: role_threshold is at least 6. |
-| `can_act` | input | bool | 1 |  | d2_CheckActionBlocker(ent, 6) is nonzero. |
+| `can_act` | input | bool | 1 |  | sv_CompareSpielerAps(ent, 6) is nonzero. |
 | `order_ok` | input | bool | 1 |  | amt_SendAndWaitOfficeCommand returned nonzero: the seat swap was accepted. |
 | `ret` | output | int | 0 | 0 = officials missing, 1 = dialog shown, 16 = 0x10 ordered by computer, 32 = 0x20 not possible, 96 = 0x60 bad command | Return value. |
 
@@ -105,7 +105,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The rank to subordinate mapping (d2_RunGegenspionageDialog:28-42) is a lookup embedded in this function.
 - The frame loop key is gm_HandleGegenspionage, not this function (d2_RunGegenspionageDialog:96). Loop flags 0x657c7.
 - The dialog loads the form privillegien\sessel_vertauschen (string at 0x006acd38, loaded at 0x005d7778), so the privilege is the seat swap despite the source name.

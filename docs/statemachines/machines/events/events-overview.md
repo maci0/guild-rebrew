@@ -36,7 +36,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No script running |  | initial | No script slot is in use. |  |
 | Event script slot lifecycle |  | normal | The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. | [Event script slot lifecycle](script-slot-lifecycle.md) |
-| Shop greeting script start |  | normal | evt_StartShopIntroScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer. | [Shop greeting script start](shop-intro-script-start.md) |
+| Shop greeting script start |  | normal | init_StartPurchaseScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer. | [Shop greeting script start](shop-intro-script-start.md) |
 | Town chronicle reader |  | normal | Each town has a history text file (historie\text_H_<town>) with dated entries. | [Town chronicle reader](history-text-reader.md) |
 
 ## Transitions
@@ -63,14 +63,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_InitScriptEngine` | native disassembly | EXACT | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_StartShopIntroScript` | C source | EXACT | GOLDTL `0x00515c60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `evt_Open` | native disassembly | EXACT | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `init_StartPurchaseScript` | C source | EXACT | GOLDTL `0x00515c60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `hst_LoadHistoryText` | C source | EXACT | GOLDTL `0x004b1e60` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Sub-machines
 
-- [Event script slot lifecycle](script-slot-lifecycle.md): The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). ProcessActiveContexts steps every running slot once per call through evt_RunGfxScript.
-- [Shop greeting script start](shop-intro-script-start.md): evt_StartShopIntroScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer. It finds the building owner among the characters present in the scene, builds the script path locations\<name>\Einkauf_<name>.esc from the building or object prototype name, ends a script the owner may still be running and starts the new one with the owner's scene record and the greeting sound callback.
+- [Event script slot lifecycle](script-slot-lifecycle.md): The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). evt_ExecuteScripts steps every running slot once per call through evt_ExecuteScript. The client executor saves and restores the current script pointer through the 32-entry script_stack.
+- [Shop greeting script start](shop-intro-script-start.md): init_StartPurchaseScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer. It finds the building owner among the characters present in the scene, builds the script path locations\<name>\Einkauf_<name>.esc from the building or object prototype name, ends a script the owner may still be running and starts the new one with the owner's scene record and the greeting sound callback.
 - [Town chronicle reader](history-text-reader.md): Each town has a history text file (historie\text_H_<town>) with dated entries. An entry is three labels: the date, the text shown to the player and a command line with effects on the town. hst_HistoryTextActive says whether the chronicle can still be read; the cursor moves forward through the entries as the years pass.
 
 ## Notes

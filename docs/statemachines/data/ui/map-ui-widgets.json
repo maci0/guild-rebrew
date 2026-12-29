@@ -8,7 +8,7 @@
   "summary": "Windows and controls: the 25 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d2_UpdateAnimations",
+      "function": "shp_Timer",
       "module": "GOLDTL",
       "va": "0x0047a090",
       "basis": "source"
@@ -51,7 +51,7 @@
       "basis": "native"
     },
     {
-      "function": "d2_UpdateMouseHoverAndScroll",
+      "function": "io_WindowHandler",
       "module": "GOLDTL",
       "va": "0x00473b10",
       "basis": "source"
@@ -76,7 +76,7 @@
       "basis": "source"
     },
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source"
@@ -131,14 +131,14 @@
       "basis": "source"
     },
     {
-      "function": "d2_RenderMarkupText",
+      "function": "d2_TextOut",
       "module": "GOLDTL",
       "va": "0x0046c5a0",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "d2_AppendPlaceholderMarkup",
+      "function": "io_TextFake",
       "module": "GOLDTL",
       "va": "0x0051c840",
       "basis": "native"
@@ -365,7 +365,7 @@
     {
       "id": "ui-dialog-loop",
       "label": "Modal dialog run loop",
-      "doc": "Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame.",
+      "doc": "Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls MASTER(handler, flags) once per frame.",
       "machine": "ui-dialog-loop"
     },
     {

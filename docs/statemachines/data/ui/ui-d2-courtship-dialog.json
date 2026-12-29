@@ -8,7 +8,7 @@
   "summary": "Entry point for courting a person. The running courtship Handlung (type 0x41) of the suitor selects the mode: start a new courtship, show progress, show the waiting text, or offer three gifts.",
   "sources": [
     {
-      "function": "d2_RunCourtshipDialog",
+      "function": "ob_Werbung",
       "module": "GOLDTL",
       "va": "0x005d3120",
       "status": "RELOC",
@@ -44,20 +44,20 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local player, gift price, town)."
+      "doc": "sv_CompareSpielerWaehrung(local player, gift price, town)."
     },
     {
       "name": "ret",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value: 0x20 refused, 0x10 request sent, 2 dialog shown, or the d2_RunWerbungSelectDialog result."
+      "doc": "Return value: 0x20 refused, 0x10 request sent, 2 dialog shown, or the ob_WerbungChoosePartner result."
     }
   ],
   "events": [
     {
       "id": "open",
-      "label": "d2_RunCourtshipDialog(entity, request)",
+      "label": "ob_Werbung(entity, request)",
       "doc": "The game calls this function."
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "id": "select-closed",
-      "label": "d2_RunWerbungSelectDialog returns",
+      "label": "ob_WerbungChoosePartner returns",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "id": "select",
-      "label": "d2_RunWerbungSelectDialog",
+      "label": "ob_WerbungChoosePartner",
       "doc": "Mode 1: its result is returned unchanged."
     },
     {
@@ -152,7 +152,7 @@
       "to": "c-type",
       "event": "open",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "doc": "A character wants to court someone.",
@@ -198,7 +198,7 @@
       "to": "select",
       "guard": "mode == 1",
       "calls": [
-        "d2_RunWerbungSelectDialog"
+        "ob_WerbungChoosePartner"
       ],
       "doc": "No courtship is running, so the player chooses whom to court.",
       "src": "0x005d3293"
@@ -252,13 +252,13 @@
         "ret = 2"
       ],
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "gm_RandomMod",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_AddTime",
         "cm_SendSetHE",
         "cm_RequestMoveCredits",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "Progress byte +0xb8 rises by 0 to 3 depending on how far the gift level exceeds the target's value. When it reaches byte +0xb9 the Handlung time is set to one minute from now (gm_AddTime(time, 0, 1, 0)). Byte +0xba is cleared, the gift price is paid by the suitor and the reaction text 0x1cf9 is shown.",
       "src": "0x005d34da"
@@ -272,7 +272,7 @@
       ],
       "calls": [
         "cm_SendSetHE",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player gives no gift, so the courtship makes no progress this time. Clears byte +0xba and shows text 0x1cfa.",
       "src": "0x005d365b"
@@ -293,7 +293,7 @@
   ],
   "notes": [
     "Read from GoldTL 0x005d3120; it agrees with the C body.",
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "Buttons are handled only in mode 4 (0x005d348c). A gift click that the player cannot pay leaves the dialog open.",
     "Gift reaction text: 0x1d02 plus a random index; the range depends on the progress step (0x005d353b to 0x005d3594).",
     "Loop flags 0x657c7."

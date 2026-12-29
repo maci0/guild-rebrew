@@ -4,7 +4,7 @@ Generated from [`data/engine3d/cut-active-bombs.json`](../../data/engine3d/cut-a
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
 
-A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.
+A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cmb_UpdateBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-active-bombs)
 
@@ -38,17 +38,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Slot empty | spawn |  | Bomb lying on the ground | The first free slot gets a bomb model at the given place, with the current tick stored as fuse start. |  | `d3_CreateSceneModelObject` | `d3_SpawnBombObject:12` |
-| 1 | Bomb lying on the ground | update | `age <= 0x15e` | Bomb lying on the ground | The fuse of 0x15e (350) ticks has not run out; the bomb is counted as alive. | `alive += 1` |  | `cut_UpdateActiveBombs:23` |
-| 2 | Bomb lying on the ground | update |  | Slot empty | The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed. | `alive += 1` | `sb_PlayVoice` `d3_CreateSmokeEmitter` `d3_SpawnRockDebrisEffect` `d3_CreateExplosionEmitter` `d3_ScheduleActionTimer` `cut_HandleUnitDefeat` `ch_QueuePlayAnimation` `d3_DestroyObject` | `cut_UpdateActiveBombs:89` |
-| 3 | Slot empty | update |  | Slot empty | No bomb lies here, so nothing can explode. |  |  | `cut_UpdateActiveBombs:21` |
+| 0 | Slot empty | spawn |  | Bomb lying on the ground | The first free slot gets a bomb model at the given place, with the current tick stored as fuse start. |  | `d3_CreateObject` | `d3_SpawnBombObject:11` |
+| 1 | Bomb lying on the ground | update | `age <= 0x15e` | Bomb lying on the ground | The fuse of 0x15e (350) ticks has not run out; the bomb is counted as alive. | `alive += 1` |  | `cmb_UpdateBombs:23` |
+| 2 | Bomb lying on the ground | update |  | Slot empty | The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed. | `alive += 1` | `sb_PlayByName` `d3t_PartCreateExpSmoke` `d3t_PartCreateExpSpray` `d3t_PartCreateExp` `d3_ScheduleActionTimer` `cmb_PlayerDead` `ch_PlayAnimation` `d3_KillObject` | `cmb_UpdateBombs:89` |
+| 3 | Slot empty | update |  | Slot empty | No bomb lies here, so nothing can explode. |  |  | `cmb_UpdateBombs:21` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `spawn` | d3_SpawnBombObject(pos) | A fighter throws a bomb to a place on the battlefield. |
-| `update` | cut_UpdateActiveBombs() | The fight loop checks all bombs once per update. |
+| `update` | cmb_UpdateBombs() | The fight loop checks all bombs once per update. |
 
 ## Variables
 
@@ -61,11 +61,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_UpdateActiveBombs` | C source | EXACT | GOLDTL `0x004cf180` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_UpdateBombs` | C source | EXACT | GOLDTL `0x004cf180` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `d3_SpawnBombObject` | C source | EXACT | GOLDTL `0x004cf110` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Notes
 
-- The GOLDTL C text of cut_UpdateActiveBombs was used.
+- The GOLDTL C text of cmb_UpdateBombs was used.
 - d3_SpawnBombObject returns 0 when all 32 slots are used. The slot table is zeroed in main_InitFrameProfile:5 (seen by grep only).
 - The damage timer argument is 1 when the fighter belongs to the defender's side and 2 otherwise.

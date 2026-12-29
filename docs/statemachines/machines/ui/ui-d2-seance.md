@@ -53,13 +53,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Setup | The incantation screen opens and the crypt scene starts. | `line = 0`<br>`lines_shown = 0`<br>`close_requested = 0`<br>`script_running = script_loaded` | `d2_RollSeanceAudioPairs` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_PositionFormWindows` `d2_SetForm` `evt_LoadGfxScript` `gm_FindOrAllocHeadSet` `evt_RunScriptLine` | `d2_RunSeance:18` |
-| 1 | Setup | automatic | `sound_ready` | Voiced: waiting for clip start | Sound is available, so all eight formula lines are queued as speech. |  | `sbs_IsReady` `d3snd_QueueSound` | `d2_RunSeance:45` |
+| 0 | Not running | enter |  | Setup | The incantation screen opens and the crypt scene starts. | `line = 0`<br>`lines_shown = 0`<br>`close_requested = 0`<br>`script_running = script_loaded` | `d2_RollSeanceAudioPairs` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_PositionFormWindows` `d2_SetForm` `evt_OpenScript` `sim_GetCharacterInfoDirect` `evt_ParseCommandline` | `d2_RunSeance:18` |
+| 1 | Setup | automatic | `sound_ready` | Voiced: waiting for clip start | Sound is available, so all eight formula lines are queued as speech. |  | `sbs_IsInitialized` `snd_SpeechQueued` | `d2_RunSeance:45` |
 | 2 | Setup | automatic |  | Timed: waiting for the next line | Sound is not available, so the lines are paced by game ticks. |  |  | `d2_RunSeance:63` |
-| 3 | Voiced: waiting for clip start | voice-started |  | Voiced: line shown, clip playing | The narrator starts a line and its text appears on screen. | `lines_shown++` | `d2_SetForm` `io_AppendText` | `d2_RunSeance:55` |
+| 3 | Voiced: waiting for clip start | voice-started |  | Voiced: line shown, clip playing | The narrator starts a line and its text appears on screen. | `lines_shown++` | `d2_SetForm` `io_Text` | `d2_RunSeance:55` |
 | 4 | Voiced: line shown, clip playing | voice-ended | `line < 7` | Voiced: waiting for clip start | The line is finished and the next one is awaited. | `line++` |  | `d2_RunSeance:57` |
 | 5 | Voiced: line shown, clip playing | voice-ended |  | Closed | The eighth line is finished, which ends the incantation. | `line++` | `d2_DestroyForm` | `d2_RunSeance:88` |
-| 6 | Timed: waiting for the next line | timer-elapsed | `line < 8` | Timed: waiting for the next line | The pause is over and the next formula line appears. | `line++`<br>`lines_shown++` | `d2_SetForm` `io_AppendText` | `d2_RunSeance:82` |
+| 6 | Timed: waiting for the next line | timer-elapsed | `line < 8` | Timed: waiting for the next line | The pause is over and the next formula line appears. | `line++`<br>`lines_shown++` | `d2_SetForm` `io_Text` | `d2_RunSeance:82` |
 | 7 | Timed: waiting for the next line | timer-elapsed |  | Timed: waiting for the next line | All eight lines were shown and the last pause is over, so the screen is marked to close. | `close_requested = 1` |  | `d2_RunSeance:78` |
 | 8 | Timed: waiting for the next line | frame | `close_requested` | Closed | The incantation screen is removed. |  | `d2_DestroyForm` | `d2_RunSeance:88` |
 | 9 | Timed: waiting for the next line | frame |  | Timed: waiting for the next line | The screen stays up while the timer runs. |  |  | `d2_RunSeance:86` |
@@ -69,21 +69,21 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `enter` | d2_RunSeance(a1, subject) | A result dialog starts the incantation that precedes every seance result. |
-| `voice-started` | sb_CheckVoicePlaying becomes nonzero | The spoken clip of the current formula line begins. |
-| `voice-ended` | sb_CheckVoicePlaying becomes 0 | The spoken clip of the current formula line is over. |
+| `voice-started` | sb_IsSamplePlaying becomes nonzero | The spoken clip of the current formula line begins. |
+| `voice-ended` | sb_IsSamplePlaying becomes 0 | The spoken clip of the current formula line is over. |
 | `timer-elapsed` | wait[line] + t0 < gm_GameTicks | The pause before the next formula line is over. The delay is 0x47 ticks before the first line and 0xf8 ticks for every later step. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `sound_ready` | input | bool | 1 |  | sbs_IsReady() is nonzero. |
-| `script_loaded` | input | bool | 1 |  | evt_LoadGfxScript found LOCATIONS\KRYPTA\SEANCE_KRYPTA. |
+| `sound_ready` | input | bool | 1 |  | sbs_IsInitialized() is nonzero. |
+| `script_loaded` | input | bool | 1 |  | evt_OpenScript found LOCATIONS\KRYPTA\SEANCE_KRYPTA. |
 | `line` | internal | int | 0 | 0..8 | Index of the next formula line, 0 to 8. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `lines_shown` | output | int | 0 |  | Number of formula texts appended to the form. |
-| `script_running` | output | bool | 0 |  | The script handle is returned to the caller, which later calls evt_RequestScriptExit. |
+| `script_running` | output | bool | 0 |  | The script handle is returned to the caller, which later calls evt_ExitScript. |
 
 ## Sources
 

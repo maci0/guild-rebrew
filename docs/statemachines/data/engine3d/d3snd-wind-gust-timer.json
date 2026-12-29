@@ -9,7 +9,7 @@
   "stateVar": "d3snd_WindGustLastTick",
   "sources": [
     {
-      "function": "d3snd_UpdateRainSoundTier",
+      "function": "snd_UpdateWeatherSfx",
       "module": "GOLDTL",
       "va": "0x004c0cd0",
       "basis": "source"
@@ -80,7 +80,7 @@
     {
       "id": "tick",
       "label": "rain sound update",
-      "doc": "One enabled call of d3snd_UpdateRainSoundTier in an unchanged season."
+      "doc": "One enabled call of snd_UpdateWeatherSfx in an unchanged season."
     }
   ],
   "initial": "waiting",
@@ -108,10 +108,10 @@
       ],
       "calls": [
         "rand",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "A gust blows. In dry or light weather it is always light, with more rain a medium one may be picked, and above 650 (scaled) also the strong one.",
-      "src": "d3snd_UpdateRainSoundTier:348"
+      "src": "snd_UpdateWeatherSfx:348"
     },
     {
       "from": "*",
@@ -125,7 +125,7 @@
         "rand"
       ],
       "doc": "The timer ran out but the roll failed, so it stays quiet and the wait starts again.",
-      "src": "d3snd_UpdateRainSoundTier:347"
+      "src": "snd_UpdateWeatherSfx:347"
     },
     {
       "from": "*",
@@ -135,7 +135,7 @@
         "elapsed = elapsed + dt"
       ],
       "doc": "It is not yet time for a gust; the wait goes on.",
-      "src": "d3snd_UpdateRainSoundTier:343"
+      "src": "snd_UpdateWeatherSfx:343"
     }
   ],
   "notes": [

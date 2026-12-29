@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(entity, 6) is nonzero: the player has at least 6 action points (entity +0x194). Otherwise it shows text 0x74 in a message box."
+      "doc": "sv_CompareSpielerAps(entity, 6) is nonzero: the player has at least 6 action points (entity +0x194). Otherwise it shows text 0x74 in a message box."
     },
     {
       "name": "result",
@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The actor can pay the cost. NPC: gm_AccumulateTyped2 >= cost. Player: gm_CheckEntityStock(cost) is nonzero; when it fails it shows text 0x75 in a message box."
+      "doc": "The actor can pay the cost. NPC: gm_AccumulateTyped2 >= cost. Player: sv_CompareSpielerWaehrung(cost) is nonzero; when it fails it shows text 0x75 in a message box."
     }
   ],
   "events": [
@@ -98,7 +98,7 @@
     {
       "id": "dialog",
       "label": "Modal dialog open",
-      "doc": "The player sees the confirmation form. main_RunFrameLoop runs until d2_DialogCloseRequested is set."
+      "doc": "The player sees the confirmation form. MASTER runs until d2_DialogCloseRequested is set."
     },
     {
       "id": "closed",
@@ -171,7 +171,7 @@
       "calls": [
         "gm_CalcPersonWealth",
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player sees a confirmation form whose text 0x1de1 names the price.",
@@ -187,16 +187,16 @@
         "result = 1"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerAps",
+        "sv_CompareSpielerWaehrung",
         "cm_RequestMoveCredits",
         "cm_RequestModifyHealth",
         "gm_RandomMod",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and message 0x1de2 reports how many converted.",
       "src": "gm_HandleBekehren:65"
@@ -207,9 +207,9 @@
       "event": "ok",
       "guard": "!(blocker_ok && funds_ok)",
       "calls": [
-        "d2_CheckActionBlocker",
-        "gm_CheckEntityStock",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerAps",
+        "sv_CompareSpielerWaehrung",
+        "sv_MessageBox"
       ],
       "doc": "The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open.",
       "src": "gm_HandleBekehren:69"

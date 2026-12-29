@@ -189,16 +189,16 @@ typedef struct D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting {
 } D3_LIGHT_QUERY_d3_UpdateAnimatedObjectLighting;
 
 extern unsigned char d3_HardwareRendering;
-void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
-void d3_TransformPointToRef(char*, char*, float*, float*);
-int d3_TraverseSceneObjects(int, int, int, int);
-void d3_RestoreItemStates(struct Context* context);
-void d3_ApplyLightFlicker();
-char* d3_SelectObjectLod(char* object);
-void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
-void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame);
-char d3_FreeObjectLightNodes(char* obj, int id);
+void d3r_MakeMatrix(char* source, char* view, int flags, float* out);
+void d3r_Cam(char*, char*, float*, float*);
+int d3_EnumObjectsUniverseNoUserData(int, int, int, int);
+void ResetRandomLight(struct Context* context);
+void AdvanceRandomLight();
+char* d3_GetActiveLOD(char* object);
+void d3r_CamNormal(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
+char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
+void d3r_AnimPNormals(char* object, char* mesh, char* morph_frame);
+char d3l_FreeRandomData(char* obj, int id);
 #else
 typedef struct D3_FLICKER_ANIM {
 	char pad0[0x24];
@@ -307,9 +307,9 @@ typedef struct {
 
 typedef int(__stdcall* D3D8_SET_LIGHT_FN)(D3D_DEVICE_VIEW*, int, D3_D3DLIGHT8*);
 
-void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, void* callback, int context);
 void d3_TransformDirectionToRef(char* o, char* a, float* v, char* m);
-void d3_TransformPointToRef(char* o, char* a, char* v, char* m);
+void d3r_Cam(char* o, char* a, char* v, char* m);
 void __stdcall D3DXVec3TransformCoord(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
 void __stdcall D3DXVec3TransformNormal(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
 #endif
@@ -320,7 +320,7 @@ extern float d3_UnitAxisVectors[3];
 int d3_MaxGeometryUpdateVerts = 128;
 int d3_MaxLightingUpdateVerts = 512;
 float d3_SceneFogDistance = 200.0f;
-D3_VECTOR4 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f, 0.0f};
+D3_VECTOR4 d3l_AmbColor = {200.0f, 200.0f, 200.0f, 0.0f};
 int d3_SceneRenderLock = 0;
 int d3_SineTableReady = 0;
 int d3_FrameUpdatedObjectCount = 0;
@@ -329,9 +329,9 @@ unsigned char d3_LightingUpdatePending = 0;
 float d3_MorphLightRadius = 0;
 VECTOR3 d3_SceneLightingVec = {0};
 int d3_MirrorRenderFlags;
-float d3_FloorLightFalloffTable[1024];
+float d3l_ACosTable[1024];
 #else
-D3_VECTOR4 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f, 0.0f};
+D3_VECTOR4 d3l_AmbColor = {200.0f, 200.0f, 200.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_DefaultMaterialDiffuse = {1.0f, 1.0f, 1.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_LightAttenBase = {0.0f, 0.0f, 1.0f, 0.0f};
 D3_SCENE_VECTOR4 d3_LightAttenScale = {0.0f, 0.0f, 1.0f, 0.0f};
@@ -354,7 +354,7 @@ int d3_LightBufferResetSlot = 0;
 int d3_MaxLightListCount = 0;
 int d3_LightSortCount = 0;
 void* d3_ActiveLights = 0;
-float d3_FloorLightFalloffTable[1024];
+float d3l_ACosTable[1024];
 char* d3_CulledObjectListHead;
 void* d3_LightSortList;
 #endif
@@ -362,7 +362,7 @@ void* d3_LightSortList;
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00451e70 */
 /* ADDRESS: GOLDDE 0x00451e80 */
-void d3_RestoreItemStates(Context* context)
+void ResetRandomLight(Context* context)
 {
 	Node* node;
 	Owner* owner;
@@ -413,7 +413,7 @@ void d3_RestoreItemStates(Context* context)
  * In software mode each listed object receives a quarter of the previous one's strength. */
 /* ADDRESS: GOLD 0x00451f00 */
 /* ADDRESS: GOLDDE 0x00451f10 */
-void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
+void AdvanceRandomLight(D3_FLICKER_LIGHT* light)
 {
 	D3_LIGHT_NODE* node;
 	D3_FLICKER_VERTEX* vertex;
@@ -514,7 +514,7 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 
 /* ADDRESS: GOLD 0x004522a0 */
 /* ADDRESS: GOLDDE 0x004522b0 */
-char d3_AccumulateObjectLights(char* o, void* qArg)
+char calclight(char* o, void* qArg)
 {
 	D3_LIGHT_ACCUM_QUERY* q = (D3_LIGHT_ACCUM_QUERY*) qArg;
 	int* mesh;
@@ -562,12 +562,12 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 				vec[2] = vert[2] - *(float*) (light + 0x1e0);
 				distSq = vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2];
 				if (distSq < radiusSq) {
-					d3_NormalizeVector(vec);
+					vNormalize(vec);
 					dot = vec[2] * vert[10] + vec[1] * vert[9] + vec[0] * vert[8];
 					if (dot < 0.0) {
 						d3_FloatToInt(&idx, dot * -1023.0f);
 						att = (1.0f / (distSq * falloff)) * intensity;
-						att *= d3_FloorLightFalloffTable[idx];
+						att *= d3l_ACosTable[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);
@@ -604,7 +604,7 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 	}
 	if (i < q->count) {
 		if (((D3_OBJECT*) o)->scene_kind == 1) {
-			d3_BuildViewMatrix(
+			d3r_MakeMatrix(
 				o,
 				(char*) ((unsigned int) d3_ActiveCamera & ~((*(unsigned char*) (o + 0x210) & 0x80) ? -1 : 0)),
 				1,
@@ -631,11 +631,11 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 					delta[0] = mat[0] * vec[0] + mat[4] * vec[1] + mat[8] * vec[2];
 					delta[1] = mat[1] * vec[0] + mat[5] * vec[1] + mat[9] * vec[2];
 					delta[2] = mat[2] * vec[0] + mat[6] * vec[1] + mat[10] * vec[2];
-					d3_NormalizeVector(delta);
+					vNormalize(delta);
 					dot = normal[2] * delta[2] + normal[1] * delta[1] + normal[0] * delta[0];
 					if (dot < 0.0) {
 						d3_FloatToInt(&idx, dot * -1023.0f);
-						att = intensity * d3_FloorLightFalloffTable[idx];
+						att = intensity * d3l_ACosTable[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);
@@ -649,7 +649,7 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 		else {
 			face = (float*) mesh[1];
 			for (j = 0; j < mesh[3]; j++, face += 10) {
-				d3_CalculateTriangleNormal(*(float**) face, *(float**) (face + 1), *(float**) (face + 2), normal);
+				vNormal(*(float**) face, *(float**) (face + 1), *(float**) (face + 2), normal);
 				accum[0] = 0.0f;
 				accum[1] = 0.0f;
 				accum[2] = 0.0f;
@@ -662,7 +662,7 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 							  normal[0] * *(float*) (ltBase + 0x188);
 						if (dot < 0.0f) {
 							d3_FloatToInt(&idx, dot * -1023.0f);
-							att = intensity * d3_FloorLightFalloffTable[idx];
+							att = intensity * d3l_ACosTable[idx];
 							delta[0] = att * *(float*) (light + 0x5c);
 							delta[1] = att * *(float*) (light + 0x60);
 							delta[2] = att * *(float*) (light + 0x64);
@@ -685,7 +685,7 @@ char d3_AccumulateObjectLights(char* o, void* qArg)
 
 /* ADDRESS: GOLD 0x00452930 */
 /* ADDRESS: GOLDDE 0x00452940 */
-char d3_CollectObjectPointLighting(char* object, char* context)
+char calcrlight(char* object, char* context)
 {
 	char *mesh, *light, *vertex, *node, *tail, *entry;
 	float delta[4];
@@ -698,7 +698,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	if (mesh == 0) {
 		return 1;
 	}
-	d3_TransformPointToRef(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
+	d3r_Cam(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
 
 	range_squared = d3_MorphLightRadius;
 	*(float*) (object + 0x1e4) = (range_squared + *(float*) (*(char**) (mesh + 0x10) + 0x1d4)) *
@@ -727,7 +727,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			if (!(distance_squared < range_squared)) {
 				continue;
 			}
-			d3_NormalizeVector(delta);
+			vNormalize(delta);
 			dot = delta[2] * *(float*) (vertex + 0x28) + delta[1] * *(float*) (vertex + 0x24) +
 				  delta[0] * *(float*) (vertex + 0x20);
 			if (!(dot < 0.0)) {
@@ -740,7 +740,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			factor = 1.0f / factor;
 			factor *= strength;
 			factor *= 10.0f;
-			factor *= d3_FloorLightFalloffTable[index];
+			factor *= d3l_ACosTable[index];
 			++count;
 			*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
 			*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
@@ -822,34 +822,34 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 
 /* ADDRESS: GOLD 0x00452d80 */
 /* ADDRESS: GOLDDE 0x00452d90 */
-char d3_UpdateChildObjectLightCallback(char* light, char* obj)
+char LightCalcRandomHelper(char* light, char* obj)
 {
 	D3_LIGHT_CTX ctx;
 
 	ctx.light = light;
 	ctx.flag = (*(unsigned char*) (obj + 0x210) >> 5) & 1;
-	d3_FreeObjectLightNodes(light, (int) obj);
+	d3l_FreeRandomData(light, (int) obj);
 	if (*(float*) (light + 0x94) != 0.0) {
-		d3_TransformPointToRef(light, *(void**) &d3_ActiveCamera, (float*) (light + 0x4c), (float*) (light + 0x1d8));
+		d3r_Cam(light, *(void**) &d3_ActiveCamera, (float*) (light + 0x4c), (float*) (light + 0x1d8));
 		*(float*) (light + 0x1e4) = *(float*) (light + 0x90) * *(float*) (light + 0x90);
-		d3_CollectObjectPointLighting(obj, (char*) &ctx);
+		calcrlight(obj, (char*) &ctx);
 	}
 	return 1;
 }
 
 /* GOLD 0x00451f00, GOLDDE 0x00451f10 */
 /* ADDRESS: GOLDDE 0x00452e10 */
-void d3_UpdateSceneOverlayObjects(void)
+void d3l_AdvanceRandom(void)
 {
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 4, (int) d3_RestoreItemStates);
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 4, (int) d3_ApplyLightFlicker);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 4, (int) ResetRandomLight);
+	d3_EnumObjectsUniverseNoUserData(d3_ActiveScene, 0, 4, (int) AdvanceRandomLight);
 }
 
 /* Frees the light node with the given id from the object's list at
  * +0x1e8 -> +0x198 (next at +8, id at +4); id 0 frees the whole list. */
 /* ADDRESS: GOLD 0x00452e30 */
 /* ADDRESS: GOLDDE 0x00452e40 */
-char d3_FreeObjectLightNodes(char* obj, int id)
+char d3l_FreeRandomData(char* obj, int id)
 {
 	char* n;
 	char* next;
@@ -861,7 +861,7 @@ char d3_FreeObjectLightNodes(char* obj, int id)
 		n = *(char**) (*(char**) (obj + 0x1e8) + 0x198);
 		while (n != 0) {
 			next = *(char**) (n + 8);
-			m_FreeTracked(n);
+			m_free_debug(n);
 			n = next;
 		}
 		*(char**) (*(char**) (obj + 0x1e8) + 0x198) = 0;
@@ -873,14 +873,14 @@ char d3_FreeObjectLightNodes(char* obj, int id)
 	}
 	if (*(int*) (n + 4) == id) {
 		*(char**) (*(char**) (obj + 0x1e8) + 0x198) = *(char**) (n + 8);
-		m_FreeTracked(n);
+		m_free_debug(n);
 		return 1;
 	}
 	do {
 		next = *(char**) (n + 8);
 		if (next != 0 && *(int*) (next + 4) == id) {
 			*(char**) (n + 8) = *(char**) (next + 8);
-			m_FreeTracked(next);
+			m_free_debug(next);
 			return 1;
 		}
 		n = next;
@@ -890,7 +890,7 @@ char d3_FreeObjectLightNodes(char* obj, int id)
 
 /* ADDRESS: GOLD 0x00452ee0 */
 /* ADDRESS: GOLDDE 0x00452ef0 */
-void d3_UpdateObjectLodAndLighting(char* o)
+void d3l_PrepObject(char* o)
 {
 	float len;
 	char* rec;
@@ -898,12 +898,12 @@ void d3_UpdateObjectLodAndLighting(char* o)
 
 	len = 0.0f;
 	if (*(int*) (o + 0x1cc) == 0) {
-		*(char**) (o + 0x1cc) = d3_SelectObjectLod(o);
+		*(char**) (o + 0x1cc) = d3_GetActiveLOD(o);
 		if (*(int*) (o + 0x1cc) == 0) {
 			return;
 		}
 	}
-	d3_TransformPointToRef(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
+	d3r_Cam(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 	rec = *(char**) (o + 0x1cc);
 	vt = *(char**) (rec + 0x10);
 	if (vt != 0) {
@@ -911,7 +911,7 @@ void d3_UpdateObjectLodAndLighting(char* o)
 	}
 	*(float*) (o + 0x1e4) = len * len;
 	if (o[0x210] & 4) {
-		d3_UpdateObjectLodMesh(o);
+		d3_FillCameCoordObject(o);
 	}
 	if (o[0x210] & 0x20) {
 		rec = *(char**) (o + 0x1cc);
@@ -924,7 +924,7 @@ void d3_UpdateObjectLodAndLighting(char* o)
 
 /* ADDRESS: GOLD 0x00452f90 */
 /* ADDRESS: GOLDDE 0x00452fa0 */
-void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
+void d3l_UpdateAlphaValues(char* mesh, char* obj)
 {
 	unsigned char flags;
 	unsigned char b211;
@@ -1003,7 +1003,7 @@ void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 
 /* ADDRESS: GOLD 0x00453100 */
 /* ADDRESS: GOLDDE 0x00453110 */
-char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
+char CreateLightCacheHelper(char* o, D3_LIGHT_QUERY* q)
 {
 	char* ref;
 	float dx;
@@ -1013,10 +1013,10 @@ char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 
 	if (q->list == 0) {
 		*(*(char**) (o + 0x1e8) + 0x1a8) = 0;
-		d3_TransformPointToRef(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
+		d3r_Cam(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 		if (*(int*) (o + 0x218) == 7) {
 			if (*(float*) (o + 0x94) != 0.0 && (*(unsigned char*) (o + 0x211) & 0x10) == 0) {
-				d3_TransformDirectionToView(
+				d3r_CamNormal(
 					o,
 					d3_ActiveCamera,
 					(D3_LIGHT_VEC3*) d3_UnitAxisVectors,
@@ -1050,7 +1050,7 @@ char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 
 /* ADDRESS: GOLD 0x00453270 */
 /* ADDRESS: GOLDDE 0x00453280 */
-char d3_UpdateObjectLighting(char* o)
+char d3l_CalcObject(char* o)
 {
 	char* mesh;
 	char* p;
@@ -1063,7 +1063,7 @@ char d3_UpdateObjectLighting(char* o)
 	float s;
 
 	if (*(int*) (o + 0x1cc) == 0) {
-		*(char**) (o + 0x1cc) = d3_SelectObjectLod(o);
+		*(char**) (o + 0x1cc) = d3_GetActiveLOD(o);
 	}
 	mesh = *(char**) (o + 0x1cc);
 	if (mesh == 0 || (o[0x212] & 2)) {
@@ -1072,25 +1072,25 @@ char d3_UpdateObjectLighting(char* o)
 	color.u = 0;
 	color.b[0] = 0xff;
 	d3_SceneRenderLock++;
-	d3_UpdateObjectLodAndLighting(o);
+	d3l_PrepObject(o);
 	d3_MorphLightRadius = 0.0f;
 	p = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
-		*(int*) (p + 0x30) = *(int*) &d3_SceneAmbientColor.x;
-		*(int*) (p + 0x34) = *(int*) &d3_SceneAmbientColor.y;
-		*(int*) (p + 0x38) = *(int*) &d3_SceneAmbientColor.z;
+		*(int*) (p + 0x30) = *(int*) &d3l_AmbColor.x;
+		*(int*) (p + 0x34) = *(int*) &d3l_AmbColor.y;
+		*(int*) (p + 0x38) = *(int*) &d3l_AmbColor.z;
 	}
 	q.count = 0;
 	q.list = 0;
 	q.ref = o;
 	q.flag = ((unsigned char) o[0x210] >> 5) & 1;
-	d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
+	d3_EnumObjectsUniverse(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) CreateLightCacheHelper, &q);
 	if (q.count > 0) {
 		q.list = m_alloc(q.count * 4, "d3_light:cache");
 		q.count = 0;
-		d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
-		d3_AccumulateObjectLights(o, &q);
-		m_FreeTracked(q.list);
+		d3_EnumObjectsUniverse(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) CreateLightCacheHelper, &q);
+		calclight(o, &q);
+		m_free_debug(q.list);
 		q.list = 0;
 	}
 	if (d3_HardwareRendering) {
@@ -1130,8 +1130,8 @@ char d3_UpdateObjectLighting(char* o)
 			*(int*) (p + 0x40) = *(int*) (p + 0x44);
 		}
 	}
-	((void (*)(char*, char*, int, unsigned int)) d3_ApplyMaterialVertexColors)(o, mesh, 0, color.u);
-	d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 4, (char (*)(char*, void*)) d3_UpdateChildObjectLightCallback, o);
+	((void (*)(char*, char*, int, unsigned int)) d3l_UpdateAlphaValues)(o, mesh, 0, color.u);
+	d3_EnumObjectsUniverse(*(char**) (o + 0x208), 0, 4, (char (*)(char*, void*)) LightCalcRandomHelper, o);
 	d3_MorphLightRadius = 0.0f;
 	o[0x210] |= 4;
 	*(int*) (o + 0x44) = gm_GameTicks;
@@ -1141,17 +1141,17 @@ char d3_UpdateObjectLighting(char* o)
 }
 
 /* ADDRESS: GOLDDE 0x00453580 */
-void d3_UpdateObjectHierarchyLighting(char* a)
+void d3l_CalcObjectTree(char* a)
 {
 	if (a != 0) {
-		d3_TraverseSceneObjects(*(int*) (a + 0x208), (int) a, 0x240, (int) d3_UpdateObjectLighting);
+		d3_EnumObjectsUniverseNoUserData(*(int*) (a + 0x208), (int) a, 0x240, (int) d3l_CalcObject);
 	}
 }
 
 /* Relights the current mesh of an animated object with the lights around it. */
 /* ADDRESS: GOLD 0x004535a0 */
 /* ADDRESS: GOLDDE 0x004535b0 */
-void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
+void d3l_CalcAnimObject(char* object, char* morph_frame)
 {
 	char* mesh;
 	D3_LIT_VERTEX* vertex;
@@ -1166,14 +1166,14 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 		return;
 	}
 	if (*(char**) (object + 0x1cc) == 0) {
-		*(char**) (object + 0x1cc) = d3_SelectObjectLod(object);
+		*(char**) (object + 0x1cc) = d3_GetActiveLOD(object);
 		if (*(char**) (object + 0x1cc) == 0) {
 			return;
 		}
 	}
 	mesh = *(char**) (object + 0x1cc);
 	d3_SceneRenderLock++;
-	d3_TransformPointToRef(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
+	d3r_Cam(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
 	if (morph_frame != 0) {
 		d3_MorphLightRadius = *(float*) (morph_frame + 0x38);
 	}
@@ -1182,36 +1182,30 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 	}
 	radius = d3_MorphLightRadius + *(float*) (*(char**) (mesh + 0x10) + 0x1d4);
 	*(float*) (object + 0x1e4) = radius * radius;
-	d3_TransformMorphNormalsToView(object, mesh, morph_frame);
+	d3r_AnimPNormals(object, mesh, morph_frame);
 	vertex = *(D3_LIT_VERTEX**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex++) {
-		vertex->color.r = ((float*) &d3_SceneAmbientColor)[0];
-		vertex->color.g = ((float*) &d3_SceneAmbientColor)[1];
-		vertex->color.b = ((float*) &d3_SceneAmbientColor)[2];
+		vertex->color.r = ((float*) &d3l_AmbColor)[0];
+		vertex->color.g = ((float*) &d3l_AmbColor)[1];
+		vertex->color.b = ((float*) &d3l_AmbColor)[2];
 	}
 	query.count = 0;
 	query.list = 0;
 	query.ref = object;
 	query.flag = ((unsigned char) object[0x210] >> 5) & 1;
-	d3_VisitSceneObjects(
-		*(char**) (object + 0x208),
-		0,
-		0xe,
-		(char (*)(char*, void*)) d3_CollectAffectingLights,
-		&query
-	);
+	d3_EnumObjectsUniverse(*(char**) (object + 0x208), 0, 0xe, (char (*)(char*, void*)) CreateLightCacheHelper, &query);
 	if (query.count > 0) {
 		query.list = m_alloc(query.count * sizeof(char*), "d3_light:cache");
 		query.count = 0;
-		d3_VisitSceneObjects(
+		d3_EnumObjectsUniverse(
 			*(char**) (object + 0x208),
 			0,
 			0xe,
-			(char (*)(char*, void*)) d3_CollectAffectingLights,
+			(char (*)(char*, void*)) CreateLightCacheHelper,
 			&query
 		);
-		d3_AccumulateObjectLights(object, &query);
-		m_FreeTracked(query.list);
+		calclight(object, &query);
+		m_free_debug(query.list);
 		query.list = 0;
 	}
 	if (d3_HardwareRendering) {
@@ -1258,7 +1252,7 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 
 /* ADDRESS: GOLD 0x00453890 */
 /* ADDRESS: GOLDDE 0x004538a0 */
-void UpdateSceneLighting(unsigned char mode)
+void d3l_Calc(unsigned char mode)
 {
 	d3_SceneRenderLock = d3_SceneRenderLock + 1;
 	LightingUpdateCount = LightingUpdateCount + 1;
@@ -1269,22 +1263,22 @@ void UpdateSceneLighting(unsigned char mode)
 		}
 	}
 	else if (mode > 1) {
-		d3_TraverseSceneObjects((int) d3_ActiveScene, 0, 0x40, (int) d3_UpdateObjectLighting);
+		d3_EnumObjectsUniverseNoUserData((int) d3_ActiveScene, 0, 0x40, (int) d3l_CalcObject);
 		goto lDone;
 	}
 
-	d3_VisitSceneObjects(
+	d3_EnumObjectsUniverse(
 		(char*) d3_ActiveScene,
 		(char*) 0,
 		2,
-		(char (*)(char*, void*)) d3_FreeObjectLightNodes,
+		(char (*)(char*, void*)) d3l_FreeRandomData,
 		(void*) 0
 	);
 	d3_LightingUpdatePending = 1;
 
 lDone:
 	if (d3_CurrentFloor != 0) {
-		d3_UpdateFloorLighting((char*) d3_CurrentFloor);
+		d3fl_CalcLight((char*) d3_CurrentFloor);
 	}
 
 	d3_SceneRenderLock = d3_SceneRenderLock - 1;
@@ -1293,12 +1287,12 @@ lDone:
 
 /* ADDRESS: GOLD 0x00453910 */
 /* ADDRESS: GOLDDE 0x00453920 */
-void d3_InitSineTable(int max_lighting_verts, int max_geometry_verts)
+void d3l_Init(int max_lighting_verts, int max_geometry_verts)
 {
 	int i;
 
 	for (i = 0; i < 0x400; i++) {
-		d3_FloorLightFalloffTable[i] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
+		d3l_ACosTable[i] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
 	}
 
 	d3_MaxLightingUpdateVerts = max_lighting_verts;
@@ -1310,7 +1304,7 @@ void d3_InitSineTable(int max_lighting_verts, int max_geometry_verts)
 
 /* ADDRESS: GOLD 0x00453980 */
 /* ADDRESS: GOLDDE 0x00453990 */
-int d3_ResetGeometryScratchState(void)
+int d3l_Done(void)
 {
 	int zero = 0;
 
@@ -1385,11 +1379,11 @@ void d3_UpdateSceneLightFlickers(void)
 /* The TL build ignores the flag; Gold has native flag-dependent work. */
 /* ADDRESS: GOLDTL 0x00450a00 */
 /* ADDRESS: GOLDDETL 0x00446620 */
-void UpdateSceneLighting(unsigned char flag)
+void d3l_Calc(unsigned char flag)
 {
 	d3_SceneRenderLock++;
 	if (d3_CurrentFloor != 0) {
-		((void (*)(int)) d3_UpdateFloorLighting)(d3_CurrentFloor);
+		((void (*)(int)) d3fl_CalcLight)(d3_CurrentFloor);
 	}
 	d3_SceneRenderLock--;
 }
@@ -1402,7 +1396,7 @@ void d3_InitLightBuffers(int nlist, int nactive)
 
 	d3_SceneRenderLock = 0;
 	for (i = 0; i < 0x400; i++) {
-		d3_FloorLightFalloffTable[i] = 1.0f - (float) acos(i * 0.0009765625f) * 0.63661975f;
+		d3l_ACosTable[i] = 1.0f - (float) acos(i * 0.0009765625f) * 0.63661975f;
 	}
 	d3_MaxActiveLights = nactive;
 	d3_LightBufferResetSlot = 0;
@@ -1417,11 +1411,11 @@ void d3_ResetLightBuffers(void)
 {
 	d3_LightSortCount = 0;
 	d3_MaxLightListCount = 0;
-	m_FreeTracked(d3_LightSortList);
+	m_free_debug(d3_LightSortList);
 	(*(int*) &d3_LightSortList) = 0;
 	d3_LightBufferResetSlot = 0;
 	d3_MaxActiveLights = 0;
-	m_FreeTracked(d3_ActiveLights);
+	m_free_debug(d3_ActiveLights);
 	(*(int*) &d3_ActiveLights) = 0;
 	d3_SceneRenderLock = 0;
 }
@@ -1489,7 +1483,7 @@ void d3_CollectSceneRenderLists(int ctx, unsigned char mask)
 	d3_ShadowLightCount = 0;
 	d3_PointLightCount = 0;
 	d3_DirLightCount = 0;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, (mask << 4) | 0x4e, d3_ClassifySceneRenderNode, ctx);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, (mask << 4) | 0x4e, d3_ClassifySceneRenderNode, ctx);
 }
 
 /* ADDRESS: GOLDTL 0x00450d40 */
@@ -1524,7 +1518,7 @@ char d3_ClassifySceneRenderNode(char* node, char* cam)
 		return 1;
 	}
 	if (*(float*) (node + 0x94) > 0.0f) {
-		d3_TransformPointToRef(node, cam, node + 0x4c, node + 0x1d8);
+		d3r_Cam(node, cam, node + 0x4c, node + 0x1d8);
 		*(char**) (node + 0x1f0) = d3_SceneLightListHead;
 		d3_SceneLightListHead = node;
 		d3_PointLightCount++;

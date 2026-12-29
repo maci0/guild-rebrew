@@ -46,16 +46,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `op == 0x6a6f696e` | Joined | The character takes a seat at the table. | `ret = 0x35`<br>`decided = 1`<br>`request = 1`<br>returns `0x35` | `cm_RequestRegularsTableAction` `cm_RequestChangeBits` | `ai_RunStammtisch:5` |
-| 1 | any state | run | `op == 0x6c656176` | Left | The character leaves the table. | `ret = 0x35`<br>`decided = 1`<br>`request = 2`<br>returns `0x35` | `cm_RequestRegularsTableAction` `cm_RequestChangeBits` | `ai_RunStammtisch:15` |
-| 2 | any state | run | `op == 0x6e6f6f70` | No change | The character considered the Stammtisch and keeps its current seat. | `ret = 0x35`<br>`decided = 1`<br>`request = 0`<br>returns `0x35` | `cm_RequestChangeBits` | `ai_RunStammtisch:25` |
-| 3 | any state | run |  | Rejected | The character does nothing about the regulars' table, because the order holds an operation code other than join, leave or stay. | `ret = 0`<br>`request = 0`<br>returns `0` |  | `ai_RunStammtisch:29` |
+| 0 | any state | run | `op == 0x6a6f696e` | Joined | The character takes a seat at the table. | `ret = 0x35`<br>`decided = 1`<br>`request = 1`<br>returns `0x35` | `cm_RequestRegularsTableAction` `cm_RequestChangeBits` | `am_ExecStammtisch:5` |
+| 1 | any state | run | `op == 0x6c656176` | Left | The character leaves the table. | `ret = 0x35`<br>`decided = 1`<br>`request = 2`<br>returns `0x35` | `cm_RequestRegularsTableAction` `cm_RequestChangeBits` | `am_ExecStammtisch:15` |
+| 2 | any state | run | `op == 0x6e6f6f70` | No change | The character considered the Stammtisch and keeps its current seat. | `ret = 0x35`<br>`decided = 1`<br>`request = 0`<br>returns `0x35` | `cm_RequestChangeBits` | `am_ExecStammtisch:25` |
+| 3 | any state | run |  | Rejected | The character does nothing about the regulars' table, because the order holds an operation code other than join, leave or stay. | `ret = 0`<br>`request = 0`<br>returns `0` |  | `am_ExecStammtisch:29` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunStammtisch() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecStammtisch() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -64,15 +64,15 @@ stateDiagram-v2
 | `op` | input | int | 1785686382 | 1785686382 = join, 1818583414 = leav, 1852796784 = noop | Field +8 of the order: 'join' 0x6a6f696e, 'leav' 0x6c656176, 'noop' 0x6e6f6f70. |
 | `decided` | output | bool | 0 |  | f_1c8 bit 0x2000000 was set. |
 | `request` | output | int | 0 |  | 1 join request sent, 2 leave request sent, 0 none. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunStammtisch` | C source | EXACT | GOLDTL `0x0049f5c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecStammtisch` | C source | EXACT | GOLDTL `0x0049f5c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
 - Addresses: GOLD 0x0049fb80, GOLDDE 0x0049fb80, GOLDTL 0x0049f5c0 and GOLDDETL 0x0048dff0.
-- f_1c8 bit 0x2000000 lasts for one round: gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
+- f_1c8 bit 0x2000000 lasts for one round: main_RundenEnde clears it at every round change (see round-entity-flag-reset).

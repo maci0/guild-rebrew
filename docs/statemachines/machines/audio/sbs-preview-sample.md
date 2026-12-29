@@ -50,17 +50,17 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No handle | play | `is_file && !alloc_ok` | No handle | No sample handle is free on the wave driver, so nothing plays. | `ret = -1` |  | `sbs_PlaySample:15` |
-| 1 | No handle | play | `is_file && load_ok` | Playing | The first preview allocates the handle, loads the file and starts it. | `ret = 0` | `msx_AllocateSampleHandle` `msx_InitSample` `sbs_GetFileSize` `m_alloc` `fopen` `fread` `sbs_GetAudioFormat` `msx_SetSampleData` `msx_StartSample` | `sbs_PlaySample:53` |
-| 2 | No handle | play | `is_file && !load_ok` | Handle, idle | The handle is kept but the file could not be loaded; the loaded bytes are freed. | `ret = -1` | `msx_AllocateSampleHandle` `msx_InitSample` | `sbs_PlaySample:59` |
-| 3 | Handle, idle | play | `is_file && load_ok` | Playing | The old bytes are freed and the new file is loaded and started on the same handle. | `ret = 0` | `msx_InitSample` `m_FreeTracked` `m_alloc` `fopen` `fread` `sbs_GetAudioFormat` `msx_SetSampleData` `msx_StartSample` | `sbs_PlaySample:53` |
-| 4 | Playing | play | `is_file && load_ok` | Playing | A new preview cuts off the running one: msx_InitSample resets the handle before the new file starts. | `ret = 0` | `msx_InitSample` `m_FreeTracked` `m_alloc` `fopen` `fread` `sbs_GetAudioFormat` `msx_SetSampleData` `msx_StartSample` | `sbs_PlaySample:19` |
+| 1 | No handle | play | `is_file && load_ok` | Playing | The first preview allocates the handle, loads the file and starts it. | `ret = 0` | `sfx_CreateSample` `sfx_InitSample` `sbs_GetFileSize` `m_alloc` `fopen` `fread` `sbs_GetCompiledSampleType` `sfx_SetNamedSample` `sfx_StartSample` | `sbs_PlaySample:53` |
+| 2 | No handle | play | `is_file && !load_ok` | Handle, idle | The handle is kept but the file could not be loaded; the loaded bytes are freed. | `ret = -1` | `sfx_CreateSample` `sfx_InitSample` | `sbs_PlaySample:59` |
+| 3 | Handle, idle | play | `is_file && load_ok` | Playing | The old bytes are freed and the new file is loaded and started on the same handle. | `ret = 0` | `sfx_InitSample` `m_free_debug` `m_alloc` `fopen` `fread` `sbs_GetCompiledSampleType` `sfx_SetNamedSample` `sfx_StartSample` | `sbs_PlaySample:53` |
+| 4 | Playing | play | `is_file && load_ok` | Playing | A new preview cuts off the running one: sfx_InitSample resets the handle before the new file starts. | `ret = 0` | `sfx_InitSample` `m_free_debug` `m_alloc` `fopen` `fread` `sbs_GetCompiledSampleType` `sfx_SetNamedSample` `sfx_StartSample` | `sbs_PlaySample:19` |
 | 5 | Handle, idle | play | `is_file && !load_ok` | Handle, idle | The file could not be loaded; nothing plays. | `ret = -1` |  | `sbs_PlaySample:73` |
 | 6 | Playing | play | `is_file && !load_ok` | Handle, idle | The running preview is reset before the load fails, so it falls silent. | `ret = -1`<br>`playing = 0` |  | `sbs_PlaySample:19` |
-| 7 | any state | play | `!is_file` | same state | A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample:92). A set with no entries divides by zero in rand() % size. |  | `sbs_CountSetEntries` `rand` `sbs_FindSet` `sbs_PlaySample` | `sbs_PlaySample:78` |
+| 7 | any state | play | `!is_file` | same state | A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample:92). A set with no entries divides by zero in rand() % size. |  | `sbs_SamplesInVariationCount` `rand` `sbs_FindVariation` `sbs_PlaySample` | `sbs_PlaySample:78` |
 | 8 | Playing | finish |  | Handle, idle | The sample ends on its own; the status poll stops reporting 4. | `playing = 0` |  | `sbs_IsSamplePlaying:7` |
-| 9 | Playing | stop |  | Handle, idle | The preview is stopped; the handle and bytes stay. | `playing = 0` | `msx_StopSample` | `msx_StopActiveSample:4` |
-| 10 | Handle, idle | shutdown |  | No handle | Audio shutdown releases the preview handle and frees the loaded bytes. |  | `sbs_DestroySB` `msx_ReleaseSampleHandle` `m_FreeTracked` `d3snd_Shutdown` | `sb_ShutdownAudio:5` |
-| 11 | Playing | shutdown |  | No handle | Audio shutdown releases the handle of a sample that is still playing. | `playing = 0` | `sbs_DestroySB` `msx_ReleaseSampleHandle` `m_FreeTracked` `d3snd_Shutdown` | `sb_ShutdownAudio:5` |
+| 9 | Playing | stop |  | Handle, idle | The preview is stopped; the handle and bytes stay. | `playing = 0` | `sfx_StopSample` | `msx_StopActiveSample:4` |
+| 10 | Handle, idle | shutdown |  | No handle | Audio shutdown releases the preview handle and frees the loaded bytes. |  | `sbs_DestroySampleBank` `sfx_DestroySample` `m_free_debug` `sb_Exit` | `sb_ShutdownAudio:5` |
+| 11 | Playing | shutdown |  | No handle | Audio shutdown releases the handle of a sample that is still playing. | `playing = 0` | `sbs_DestroySampleBank` `sfx_DestroySample` `m_free_debug` `sb_Exit` | `sb_ShutdownAudio:5` |
 
 ## Events
 
@@ -76,19 +76,19 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `is_file` | input | bool | 1 |  | The name contains a '.', so it is a file name. Otherwise it names a sample set and one member is picked with rand(). |
-| `alloc_ok` | input | bool | 1 |  | msx_AllocateSampleHandle returns a handle on sb_WaveDriver. |
-| `load_ok` | input | bool | 1 |  | The file (with the language placeholder replaced) has a nonzero size, memory is available, the file reads in full and msx_SetSampleData accepts it as .wav or .mp3. |
-| `playing` | output | bool | 0 |  | sbs_IsSamplePlaying: the handle exists and msx_GetSampleStatus reports 4 (playing). |
+| `alloc_ok` | input | bool | 1 |  | sfx_CreateSample returns a handle on sb_WaveDriver. |
+| `load_ok` | input | bool | 1 |  | The file (with the language placeholder replaced) has a nonzero size, memory is available, the file reads in full and sfx_SetNamedSample accepts it as .wav or .mp3. |
+| `playing` | output | bool | 0 |  | sbs_IsSamplePlaying: the handle exists and sfx_GetSampleStatus reports 4 (playing). |
 | `ret` | output | int | 0 |  | Return value of sbs_PlaySample: 0 started, -1 failed. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sbs_PlaySample` | C source | EXACT | GOLDTL `0x00425550` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sbs_IsSamplePlaying` | C source | EXACT | GOLDTL `0x00425520` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `msx_StopActiveSample` | C source | EXACT | GOLDTL `0x004257f0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_ShutdownAudio` | C source | EXACT | GOLDTL `0x00425880` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `sbs_PlaySample` | C source | EXACT | GOLDTL `0x00425550` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
+| `sbs_IsSamplePlaying` | C source | EXACT | GOLDTL `0x00425520` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
+| `msx_StopActiveSample` | C source | EXACT | GOLDTL `0x004257f0` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
+| `sb_ShutdownAudio` | C source | EXACT | GOLDTL `0x00425880` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
 
 ## Notes
 

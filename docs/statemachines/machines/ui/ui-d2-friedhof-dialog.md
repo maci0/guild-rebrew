@@ -47,9 +47,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Question shown | A grave slot was picked and must be confirmed. | `ret = 0` | `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunFriedhofDialog:15` |
-| 1 | Question shown | click-ok | `!is_owner && !can_pay` | Question shown | The player cannot pay the 16000, so nothing happens. |  | `gm_CheckEntityStock` | `d2_RunFriedhofDialog:38` |
-| 2 | Question shown | click-ok | `server_ok` | Returned 1 | The server accepted the move. | `ret = 1` | `gv_SendMoveSlotEntry` `cm_GetCommandStatus` `main_RunFrameLoop` | `d2_RunFriedhofDialog:64` |
-| 3 | Question shown | click-ok |  | Question shown | The server rejected the move (status 2); text 0x411b tells the player and the question stays. |  | `gv_SendMoveSlotEntry` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunFriedhofDialog:60` |
+| 1 | Question shown | click-ok | `!is_owner && !can_pay` | Question shown | The player cannot pay the 16000, so nothing happens. |  | `sv_CompareSpielerWaehrung` | `d2_RunFriedhofDialog:38` |
+| 2 | Question shown | click-ok | `server_ok` | Returned 1 | The server accepted the move. | `ret = 1` | `gv_SendMoveSlotEntry` `cm_GetCommandStatus` `MASTER` | `d2_RunFriedhofDialog:64` |
+| 3 | Question shown | click-ok |  | Question shown | The server rejected the move (status 2); text 0x411b tells the player and the question stays. |  | `gv_SendMoveSlotEntry` `io_sprintf` `sv_MessageBox` | `d2_RunFriedhofDialog:60` |
 | 4 | Question shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunFriedhofDialog:69` |
 | 5 | Question shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFriedhofDialog:33` |
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `is_owner` | input | bool | 0 |  | The graveyard owner slot is the local player. |
-| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, 16000, town). |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(local player, 16000, town). |
 | `server_ok` | input | bool | 1 |  | cm_GetCommandStatus of the move is not 2. |
 | `ret` | output | int | 0 |  | Return value: 1 when the slot was taken. |
 
@@ -79,5 +79,5 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- While waiting for the server the dialog pumps main_RunFrameLoop with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (d2_RunFriedhofDialog:55-58).
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
+- While waiting for the server the dialog pumps MASTER with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (d2_RunFriedhofDialog:55-58).

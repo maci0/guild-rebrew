@@ -6,7 +6,7 @@
 #include "Develop/client_types.h"
 /* clang-format on */
 
-int he_RegisterHandler(int, void*, void*);
+int he_Register(int, void*, void*);
 void gm_AddTime(void*, int, int, int);
 int cm_SendSetHE(int, char*);
 void amt_RetireExpiredRulers(void);
@@ -19,7 +19,7 @@ void amt_AssignSpecialOffices(void);
 /* ADDRESS: GOLDDE 0x00573260 */
 int he_RegisterAction0xa2Handler(void)
 {
-	return he_RegisterHandler(0xa2, (void*) he_InitSpecialOffices, (void*) he_RunSpecialOffices) != 0;
+	return he_Register(0xa2, (void*) he_InitSpecialOffices, (void*) he_RunSpecialOffices) != 0;
 }
 
 /* ADDRESS: GOLDTL 0x0057ba50 */
@@ -60,18 +60,18 @@ void he_RunSpecialOffices(char* o)
 		break;
 	case 2:
 		amt_NominateSpecialOfficeCandidates();
-		sim_SetSyncParams((int) (o + 0x52), 0x16, 0, 0);
+		gm_SetTime((int) (o + 0x52), 0x16, 0, 0);
 		cm_SendSetHE(3, o);
 		break;
 	case 3:
 		amt_VacateSpecialOffice();
-		sim_SetSyncParams((int) (o + 0x52), 6, 5, 0);
+		gm_SetTime((int) (o + 0x52), 6, 5, 0);
 		((pos14_7f4c00*) (o + 0x52))->a++;
 		cm_SendSetHE(4, o);
 		break;
 	case 4:
 		amt_AssignSpecialOffices();
-		sim_SetSyncParams((int) (o + 0x52), 0xa, 0, 0);
+		gm_SetTime((int) (o + 0x52), 0xa, 0, 0);
 		cm_SendSetHE(0, o);
 		break;
 	}

@@ -147,3 +147,4 @@ stateDiagram-v2
 - The mode distance is |format difference| + 4 * (|height difference| + |width difference|); an exact match stops the search.
 - The retry calls pass the same arguments; nothing in this function changes the present parameters between the first call and its repeat.
 - No GOLD address is recorded for this function.
+- Both T&L editions include two aligned byte, dword and tail copies in device setup. Both 1,031-byte object bodies verify EXACT.

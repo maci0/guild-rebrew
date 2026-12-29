@@ -125,8 +125,8 @@
       ],
       "calls": [
         "vfs_Tfopen",
-        "vfs_ReadData",
-        "CloseVfsStream",
+        "vfs_fread",
+        "vfs_fclose",
         "d2_PositionControl"
       ],
       "src": "d2_LoadForm:272",
@@ -194,7 +194,7 @@
       ],
       "calls": [
         "d2_CloseWindow",
-        "d2_ReleaseSurface"
+        "gfx_KillSurface"
       ],
       "src": "d2_DestroyForm:19",
       "doc": "Windows are closed from last to first, the two page surface pairs are released and the 700 byte record is zeroed."

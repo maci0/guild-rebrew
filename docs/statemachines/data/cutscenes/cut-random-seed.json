@@ -9,31 +9,31 @@
   "stateVar": "cut_RandomSeed",
   "sources": [
     {
-      "function": "cut_SetRandSeed",
+      "function": "cut_randseed",
       "module": "GOLDTL",
       "va": "0x004e6c60",
       "basis": "source"
     },
     {
-      "function": "cut_RandMod",
+      "function": "cut_rnd",
       "module": "GOLDTL",
       "va": "0x004e6cb0",
       "basis": "source"
     },
     {
-      "function": "cut_RandFloat",
+      "function": "cut_rndfloat",
       "module": "GOLDTL",
       "va": "0x004e6d20",
       "basis": "source"
     },
     {
-      "function": "cut_GetRandSeed",
+      "function": "cut_getrandseed",
       "module": "GOLDTL",
       "va": "0x004e6c80",
       "basis": "source"
     },
     {
-      "function": "cut_SetRandSeed",
+      "function": "cut_randseed",
       "module": "GOLD",
       "va": "0x004e52a0",
       "basis": "source"
@@ -52,7 +52,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Value passed to cut_SetRandSeed: the seed field +0x78 of the cutscene record when a cutscene starts, or a value saved earlier with cut_GetRandSeed."
+      "doc": "Value passed to cut_randseed: the seed field +0x78 of the cutscene record when a cutscene starts, or a value saved earlier with cut_getrandseed."
     },
     {
       "name": "n",
@@ -60,42 +60,42 @@
       "type": "int",
       "init": 6,
       "min": 0,
-      "doc": "Range of a cut_RandMod draw. The result lies in 0..n-1; n = 0 returns 0 without advancing the seed."
+      "doc": "Range of a cut_rnd draw. The result lies in 0..n-1; n = 0 returns 0 without advancing the seed."
     },
     {
       "name": "result",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Last integer result: cut_RandMod returns the high 16 bits of the new seed modulo 0x7fff, then modulo n; cut_GetRandSeed returns the seed itself."
+      "doc": "Last integer result: cut_rnd returns the high 16 bits of the new seed modulo 0x7fff, then modulo n; cut_getrandseed returns the seed itself."
     },
     {
       "name": "raw15",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "High 16 bits of the seed after the last draw, modulo 0x7fff. cut_RandFloat returns raw15 / 32767 as a fraction between 0 and 1."
+      "doc": "High 16 bits of the seed after the last draw, modulo 0x7fff. cut_rndfloat returns raw15 / 32767 as a fraction between 0 and 1."
     }
   ],
   "events": [
     {
       "id": "seed",
-      "label": "cut_SetRandSeed(new_seed)",
+      "label": "cut_randseed(new_seed)",
       "doc": "A cutscene starts with its record's seed, or a caller puts back a saved seed after a decision so that thinking time does not change the outcome."
     },
     {
       "id": "rand-mod",
-      "label": "cut_RandMod(n)",
+      "label": "cut_rnd(n)",
       "doc": "A cutscene step draws a whole number below n, for example a duel move or a fight's damage spread."
     },
     {
       "id": "rand-float",
-      "label": "cut_RandFloat()",
+      "label": "cut_rndfloat()",
       "doc": "A cutscene step draws a fraction between 0 and 1."
     },
     {
       "id": "get",
-      "label": "cut_GetRandSeed()",
+      "label": "cut_getrandseed()",
       "doc": "A caller reads the seed to save it before a player decision."
     }
   ],
@@ -120,7 +120,7 @@
       "actions": [
         "seed = new_seed"
       ],
-      "src": "cut_SetRandSeed:5",
+      "src": "cut_randseed:5",
       "doc": "The first cutscene sets its fixed starting seed."
     },
     {
@@ -130,7 +130,7 @@
       "actions": [
         "seed = new_seed"
       ],
-      "src": "cut_SetRandSeed:5",
+      "src": "cut_randseed:5",
       "doc": "The cutscene gets its fixed starting seed, so all machines in a network game roll the same numbers."
     },
     {
@@ -141,7 +141,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "cut_RandMod:5",
+      "src": "cut_rnd:5",
       "doc": "A draw over an empty range returns 0 and leaves the seed alone."
     },
     {
@@ -153,7 +153,7 @@
         "raw15 = ((seed >> 16) & 0xffff) % 0x7fff",
         "result = raw15 % n"
       ],
-      "src": "cut_RandMod:8",
+      "src": "cut_rnd:8",
       "doc": "The seed advances one step and the caller gets a number below n taken from its high half."
     },
     {
@@ -164,7 +164,7 @@
         "seed = seed * 0x41c64e6d + 0x3039",
         "raw15 = ((seed >> 16) & 0xffff) % 0x7fff"
       ],
-      "src": "cut_RandFloat:5",
+      "src": "cut_rndfloat:5",
       "doc": "The seed advances one step and the caller gets raw15 / 32767 as a fraction."
     },
     {
@@ -174,13 +174,13 @@
       "actions": [
         "result = seed"
       ],
-      "src": "cut_GetRandSeed:6",
+      "src": "cut_getrandseed:6",
       "doc": "The current seed is handed out unchanged so it can be restored later."
     }
   ],
   "notes": [
-    "Callers that seed: cut_ExecuteCutscene:238 (from cutscene record +0x78); cut_RunTurnRound:199 and cut_RunCombatCutscene:67 restore a saved seed.",
+    "Callers that seed: cut_ExecuteCutscene:242 (from cutscene record +0x78); cut_RunTurnRound:199 and cut_RunCombatCutscene:67 restore a saved seed.",
     "Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.",
-    "cut_SetRandSeed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480."
+    "cut_randseed: GOLD 0x004e52a0, GOLDDE 0x004e52a0, GOLDTL 0x004e6c60 and GOLDDETL 0x004d3480."
   ]
 }

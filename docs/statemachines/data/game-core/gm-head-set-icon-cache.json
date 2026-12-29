@@ -77,7 +77,7 @@
     {
       "id": "resolve",
       "label": "gm_ResolveHeadSetIcons()",
-      "doc": "Head set selection (gm_SelectEntityHeadSet, gm_FindOrAllocHeadSet) makes sure the set's icons are known, without assigning a portrait."
+      "doc": "Head set selection (sim_GetCharacterInfo, sim_GetCharacterInfoDirect) makes sure the set's icons are known, without assigning a portrait."
     }
   ],
   "initial": "unresolved",

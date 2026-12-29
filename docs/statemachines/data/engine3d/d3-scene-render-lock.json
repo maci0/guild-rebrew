@@ -5,10 +5,10 @@
   "parent": "d3-render-scene-frame",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_RenderScene takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.",
+  "summary": "d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_Draw takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.",
   "sources": [
     {
-      "function": "d3_RenderScene",
+      "function": "d3_Draw",
       "module": "GOLDTL",
       "va": "0x0043ad20",
       "basis": "native"
@@ -20,19 +20,19 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateAndRenderSky",
+      "function": "d3sky_Draw",
       "module": "GOLD",
       "va": "0x0045d4f0",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateAndRenderSky",
+      "function": "d3sky_Draw",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateObjectLighting",
+      "function": "d3l_CalcObject",
       "module": "GOLD",
       "va": "0x00453270",
       "basis": "native"
@@ -57,27 +57,27 @@
   "events": [
     {
       "id": "scene-begin",
-      "label": "d3_RenderScene entry",
+      "label": "d3_Draw entry",
       "doc": "A frame driver asks to draw the 3D scene."
     },
     {
       "id": "scene-end",
-      "label": "d3_RenderScene exit",
+      "label": "d3_Draw exit",
       "doc": "The scene pass reached its end and releases its hold."
     },
     {
       "id": "sky",
       "label": "Sky pass request",
-      "doc": "d3_UpdateAndRenderSky."
+      "doc": "The renderer asks d3sky_Draw to advance the sky layers and draw them if the lock permits."
     },
     {
       "id": "relight-begin",
-      "label": "GOLD d3_UpdateObjectLighting entry",
+      "label": "GOLD d3l_CalcObject entry",
       "doc": "GOLD only: an object starts recomputing its vertex colours and blocks scene drawing while its buffers change."
     },
     {
       "id": "relight-end",
-      "label": "GOLD d3_UpdateObjectLighting exit",
+      "label": "GOLD d3l_CalcObject exit",
       "doc": "GOLD only: the object finished relighting and releases its hold."
     }
   ],
@@ -93,7 +93,7 @@
       "id": "held",
       "label": "Held",
       "value": ">0",
-      "doc": "A scene pass or relight is running. A second d3_RenderScene call returns at once."
+      "doc": "A scene pass or relight is running. A second d3_Draw call returns at once."
     },
     {
       "id": "eval",
@@ -138,8 +138,8 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "doc": "GOLD d3_UpdateAndRenderSky also increments the lock around its layers and decrements it after (GOLD.d3_UpdateAndRenderSky:43,50).",
-      "src": "d3_UpdateAndRenderSky:42"
+      "doc": "GOLD d3sky_Draw also increments the lock around its layers and decrements it after (GOLD.d3sky_Draw:43,50).",
+      "src": "d3sky_Draw:42"
     },
     {
       "from": "held",
@@ -149,7 +149,7 @@
         "sky_drawn = 0"
       ],
       "doc": "Nested deeper than one level: layers are advanced but not drawn.",
-      "src": "d3_UpdateAndRenderSky:42"
+      "src": "d3sky_Draw:42"
     },
     {
       "from": "free",
@@ -158,7 +158,7 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "src": "GOLD.d3_UpdateAndRenderSky:42",
+      "src": "GOLD.d3sky_Draw:42",
       "doc": "GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself."
     },
     {
@@ -196,7 +196,7 @@
       "to": "free",
       "guard": "lock <= 0",
       "src": "0x0043b159",
-      "doc": "Nobody holds the lock any more, so the next d3_RenderScene call will draw."
+      "doc": "Nobody holds the lock any more, so the next d3_Draw call will draw."
     },
     {
       "from": "eval",
@@ -206,8 +206,8 @@
     }
   ],
   "notes": [
-    "Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_UpdateScene, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
-    "scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_RenderScene returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.",
+    "Other files not covered by this machine also change the counter (d3a_Attach, d3_Advance, d3_LoadScene, d3_SelectUniverse, d3_Update, d3_InitTransparency, d3_SaveSceneFile, d3l_Calc, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
+    "scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_Draw returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.",
     "The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, read from bytes)."
   ]
 }

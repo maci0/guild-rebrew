@@ -86,6 +86,6 @@ extern unsigned int d3_ClipOutputCount;
 extern D3_QUEUE_VERTEX* d3_ClipVertexLists[2][128];
 extern float d3_ViewportCenterY;
 
-int d3_ClipVertexList(unsigned int* planes);
+int ClipPoly2ArbPlanes(unsigned int* planes);
 
 #endif

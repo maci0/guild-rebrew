@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 4 && both_exist && fired` | Volley fired | The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired. | `ret = 0x42`<br>returns `0x42` | `gm_ResolveEntityById` `ai_FireCannonVolley` | `ai_RunCannonTower:17` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 4 && both_exist && fired` | Volley fired | The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired. | `ret = 0x42`<br>returns `0x42` | `gm_FindById` `ai_FireCannonVolley` | `ai_RunCannonTower:17` |
 | 1 | any state | run |  | Rejected | Tower or target missing, or the tower could not fire. | `ret = 0`<br>returns `0` |  | `ai_RunCannonTower:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunCannonTower() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunCannonTower() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `o2_kind` | input | int | 4 | 0..32 | Kind of the second order: must be 4, the target building. |
 | `both_exist` | input | bool | 1 |  | Tower and target resolve. |
 | `fired` | input | bool | 1 |  | ai_FireCannonVolley succeeded. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 

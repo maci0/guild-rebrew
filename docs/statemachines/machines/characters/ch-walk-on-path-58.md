@@ -62,19 +62,19 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Blocked, waiting 200 ticks | tick | `!block_elapsed` | Blocked, waiting 200 ticks | The pause after a block is not over yet. |  |  | `0x0040aa21` |
 | 1 | Blocked, waiting 200 ticks | tick |  | Walking | Animation speed (+0x60) back to 1.0, time stamp back to -1, then the call continues. |  |  | `0x0040aa53` |
-| 2 | New entry (call counter 0) | tick | `!ctx_match` | Entry removed | The character is no longer in the scene context the walk was queued for, so the walk is dropped. Its morph and animation slots, flag 0x8 and blocker cache were already cleared. |  | `d3_RemoveObjectAnimation` `d3_RemoveObjectAnim` `d3_GetContextIndex` `ch_RemoveQueueEntry` | `0x0040ab0a` |
-| 3 | New entry (call counter 0) | tick |  | Buffer ready, animation not started | Morph, pending and current animation slots are cleared, the speed ramp (+0x1a4) is set to 1.0, flag 0x8 is cleared, the blocker cache is zeroed and the target cell (+0x30, +0x34) is converted to the world position at +0x124. | `index = 0`<br>`count = 256`<br>`started = 0` | `d3_RemoveObjectAnim` `m_alloc` `d3_GridPointToWorld` | `0x0040abac` |
-| 4 | Buffer ready, animation not started | tick | `!foreign_clip && !attach_ok` | Entry removed | The walk animation could not be attached, so the buffer is freed and the walk is dropped. |  | `ch_AttachAni` `m_FreeTracked` `ch_RemoveQueueEntry` | `0x0040acad` |
-| 5 | Buffer ready, animation not started | tick | `cancel` | Entry removed | The walk was cancelled before the first step, but after the walk clip was attached, so that clip is removed again, the character is put on the ground, the buffer is freed and the action removed. |  | `ch_AttachAni` `d3_RemoveObjectAnimation` `ch_AdjustHeightToGround` `m_FreeTracked` `ch_RemoveQueueEntry` | `0x0040ad63` |
+| 2 | New entry (call counter 0) | tick | `!ctx_match` | Entry removed | The character is no longer in the scene context the walk was queued for, so the walk is dropped. Its morph and animation slots, flag 0x8 and blocker cache were already cleared. |  | `d3a_Detach` `d3t_KillAllAnimations` `d3t_GetUniverseByPtr` `ch_DeleteAction` | `0x0040ab0a` |
+| 3 | New entry (call counter 0) | tick |  | Buffer ready, animation not started | Morph, pending and current animation slots are cleared, the speed ramp (+0x1a4) is set to 1.0, flag 0x8 is cleared, the blocker cache is zeroed and the target cell (+0x30, +0x34) is converted to the world position at +0x124. | `index = 0`<br>`count = 256`<br>`started = 0` | `d3t_KillAllAnimations` `m_alloc` `d3sm_SuperMap23D` | `0x0040abac` |
+| 4 | Buffer ready, animation not started | tick | `!foreign_clip && !attach_ok` | Entry removed | The walk animation could not be attached, so the buffer is freed and the walk is dropped. |  | `ch_AttachAni` `m_free_debug` `ch_DeleteAction` | `0x0040acad` |
+| 5 | Buffer ready, animation not started | tick | `cancel` | Entry removed | The walk was cancelled before the first step, but after the walk clip was attached, so that clip is removed again, the character is put on the ground, the buffer is freed and the action removed. |  | `ch_AttachAni` `d3a_Detach` `ch_SetCharacterHeight` `m_free_debug` `ch_DeleteAction` | `0x0040ad63` |
 | 6 | Buffer ready, animation not started | tick | `foreign_clip` | Buffer ready, animation not started | Another clip in +0x70 has not finished, so the walk waits without attaching its own clip. A cancel request still removes the entry first. |  |  | `0x0040ae02` |
-| 7 | Buffer ready, animation not started | tick |  | Walking | Target speed (+0x5c) 30, 60 or 15 by walker class. The first walking step follows in the same call. | `started = 1` | `ch_EnsureCharacterMeshes` `ch_AttachAni` | `0x0040ad59` |
-| 8 | Walking | tick | `cancel` | Entry removed | The walk was cancelled. The animation stops, the character is put on the ground and the buffer is freed. |  | `d3_RemoveObjectAnimation` `ch_AdjustHeightToGround` `m_FreeTracked` `ch_RemoveQueueEntry` | `0x0040ad63` |
-| 9 | No waypoint ahead, animation flagged as arrived | tick | `cancel` | Entry removed | The walk was cancelled while the character held its place. |  | `d3_RemoveObjectAnimation` `ch_AdjustHeightToGround` `m_FreeTracked` `ch_RemoveQueueEntry` | `0x0040ad63` |
-| 10 | Walking | tick | `index != 0 && !anim_arrived` | Walking | Still moving to the current waypoint: footstep, turn and speed only. |  | `ch_AdjustHeightToGround` `d3_ComputeYawToTarget` `d3_SetObjectEulerRotation` | `0x0040b241` |
+| 7 | Buffer ready, animation not started | tick |  | Walking | Target speed (+0x5c) 30, 60 or 15 by walker class. The first walking step follows in the same call. | `started = 1` | `ch_InflateCharacter` `ch_AttachAni` | `0x0040ad59` |
+| 8 | Walking | tick | `cancel` | Entry removed | The walk was cancelled. The animation stops, the character is put on the ground and the buffer is freed. |  | `d3a_Detach` `ch_SetCharacterHeight` `m_free_debug` `ch_DeleteAction` | `0x0040ad63` |
+| 9 | No waypoint ahead, animation flagged as arrived | tick | `cancel` | Entry removed | The walk was cancelled while the character held its place. |  | `d3a_Detach` `ch_SetCharacterHeight` `m_free_debug` `ch_DeleteAction` | `0x0040ad63` |
+| 10 | Walking | tick | `index != 0 && !anim_arrived` | Walking | Still moving to the current waypoint: footstep, turn and speed only. |  | `ch_SetCharacterHeight` `d3_GetYRotationAngle` `d3_SetObjectAngleDirect` | `0x0040b241` |
 | 11 | Walking | tick | `!has_waypoint` | No waypoint ahead, animation flagged as arrived | All of the next 32 entries are zero. Animation bits: +0x74 loses 0x2 and gains 0x8, +0x6d gains 0x20. |  |  | `0x0040b011` |
-| 12 | Walking | tick | `index + 1 >= count` | Entry removed | The last waypoint is reached, so the animation ends and the action is removed. | `index++` | `ch_FinishAni` `m_FreeTracked` `ch_RemoveQueueEntry` | `0x0040b09e` |
-| 13 | Walking | tick |  | Walking | Zero entries are skipped first (0x0040b07e). The next waypoint goes to +0x124, yaw to +0x108, segment length to +0x10c. | `index++` | `d3_GridPointToWorld` `d3_ComputeYawToTarget` | `0x0040b093` |
-| 14 | No waypoint ahead, animation flagged as arrived | tick | `has_waypoint && index + 1 < count` | Walking | A waypoint was filled in, so the character turns toward it and walks on. | `index++` | `d3_GridPointToWorld` `d3_ComputeYawToTarget` | `0x0040b093` |
+| 12 | Walking | tick | `index + 1 >= count` | Entry removed | The last waypoint is reached, so the animation ends and the action is removed. | `index++` | `ch_CreateMorph` `m_free_debug` `ch_DeleteAction` | `0x0040b09e` |
+| 13 | Walking | tick |  | Walking | Zero entries are skipped first (0x0040b07e). The next waypoint goes to +0x124, yaw to +0x108, segment length to +0x10c. | `index++` | `d3sm_SuperMap23D` `d3_GetYRotationAngle` | `0x0040b093` |
+| 14 | No waypoint ahead, animation flagged as arrived | tick | `has_waypoint && index + 1 < count` | Walking | A waypoint was filled in, so the character turns toward it and walks on. | `index++` | `d3sm_SuperMap23D` `d3_GetYRotationAngle` | `0x0040b093` |
 | 15 | No waypoint ahead, animation flagged as arrived | tick |  | No waypoint ahead, animation flagged as arrived | The character keeps standing where it is, because it still has no waypoint to walk to. |  |  | `0x0040b011` |
 | 16 | Walking | block |  | Blocked, waiting 200 ticks | The walk gets blocked and the block time is stored. |  |  | `0x0040aa21` |
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | ch_WalkOnPath58() | One handler call per ch_Update pass. |
+| `tick` | ch_WalkOnPathRC() | One handler call per ch_Update pass. |
 | `block` | +0x154 set | The block time stamp is written outside this function. |
 
 ## Variables
@@ -93,7 +93,7 @@ stateDiagram-v2
 | `attach_ok` | input | bool | 1 |  | ch_AttachAni returned bewegung/gehen or bewegung/karren_ziehen. |
 | `foreign_clip` | input | bool | 0 |  | A clip other than the walk clip is in +0x70 and has not finished (+0x6d mask 0x20 clear) while +0x104 is 0. |
 | `cancel` | input | bool | 0 |  | cancel_requested byte (+0x190). |
-| `block_elapsed` | input | bool | 0 |  | ch_UpdateTime reached the block time stamp (+0x154) plus 200. |
+| `block_elapsed` | input | bool | 0 |  | ch_Timer reached the block time stamp (+0x154) plus 200. |
 | `anim_arrived` | input | bool | 0 |  | Bit 0x8 at +0x74 of the walk animation. |
 | `has_waypoint` | input | bool | 0 |  | A non-zero waypoint exists within the next 32 buffer entries. |
 | `index` | internal | int | 0 | 0.. | Waypoint index (+0xf8). |
@@ -104,15 +104,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_WalkOnPath58` | native disassembly | EXACT | GOLDTL `0x0040aa00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_WalkOnPath58` | native disassembly | EXACT | GOLD `0x00409bd0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_WalkOnPath58` | native disassembly | EXACT | GOLDDETL `0x00409900` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_WalkOnPathRC` | native disassembly | EXACT | GOLDTL `0x0040aa00` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_WalkOnPathRC` | native disassembly | EXACT | GOLD `0x00409bd0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_WalkOnPathRC` | native disassembly | EXACT | GOLDDETL `0x00409900` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
-- Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPath58 agrees with it on every branch used here.
+- In English Gold T&L, ch_InflateCharacter returns immediately. The rebuilt executable retains all six native calls to it.
+- Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPathRC agrees with it on every branch used here.
 - Nothing in this function writes a non-zero waypoint into the buffer at +0xf4, and the reconstructed C has no other writer. With an all-zero buffer the entry goes from walking to holding and stays there until cancelled. Whether another function fills the buffer is unverified.
-- No writer of the block time stamp (+0x154) for kind 58 was found. ch_ReplanBlockedPath only accepts kind 0x2d.
+- No writer of the block time stamp (+0x154) for kind 58 was found. ch_GetNewPath only accepts kind 0x2d.
 - The missed waypoint check uses 1.2 times the segment length here, 1.4 in ch_WalkOnPathRotation.
 - Unverified remainder: the float constants of the inlined turn and speed code (0x0040b241 to 0x0040b6ff) were compared structurally with the C body, not value by value.
 - GOLD (0x00409bd0) and GOLDDETL (0x00409900) have the same 3370 byte size; only the GOLDTL body was read.

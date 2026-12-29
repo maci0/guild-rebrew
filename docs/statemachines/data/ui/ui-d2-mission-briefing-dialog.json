@@ -8,7 +8,7 @@
   "summary": "Shows the special mission briefing as four timed pages in the form special_mission. Each page waits for its voice line to end, or for 0xfa game ticks when sound is not ready. The single button skips the current page.",
   "sources": [
     {
-      "function": "d2_ShowMissionSuccessCongrats",
+      "function": "mis_ShowMissionOutro",
       "module": "GOLDTL",
       "va": "0x004b5630",
       "status": "RELOC",
@@ -21,14 +21,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sbs_IsReady() is nonzero."
+      "doc": "sbs_IsInitialized() is nonzero."
     },
     {
       "name": "voice_started",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_CheckVoicePlaying is true right after d3snd_PlaySoundEffect."
+      "doc": "sb_IsSamplePlaying is true right after snd_Speech."
     },
     {
       "name": "page",
@@ -43,7 +43,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_ShowMissionSuccessCongrats(mission, loopFlags)",
+      "label": "mis_ShowMissionOutro(mission, loopFlags)",
       "doc": "The game calls this function to open the screen."
     },
     {
@@ -54,7 +54,7 @@
     {
       "id": "voice-end",
       "label": "Voice line finished",
-      "doc": "sb_CheckVoicePlaying returns 0."
+      "doc": "sb_IsSamplePlaying returns 0."
     },
     {
       "id": "timeout",
@@ -78,7 +78,7 @@
     {
       "id": "p1",
       "label": "Page 1 shown",
-      "doc": "The player reads and hears part 1 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+      "doc": "The player reads and hears part 1 of the general mission introduction. Loops on MASTER(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
     },
     {
       "id": "p2-start",
@@ -89,7 +89,7 @@
     {
       "id": "p2",
       "label": "Page 2 shown",
-      "doc": "The player reads and hears part 2 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+      "doc": "The player reads and hears part 2 of the general mission introduction. Loops on MASTER(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
     },
     {
       "id": "p3-start",
@@ -100,7 +100,7 @@
     {
       "id": "p3",
       "label": "Page 3 shown",
-      "doc": "The player reads and hears part 3 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+      "doc": "The player reads and hears part 3 of the general mission introduction. Loops on MASTER(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
     },
     {
       "id": "p4-start",
@@ -128,12 +128,12 @@
       "actions": [
         "page = 1"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:10",
+      "src": "mis_ShowMissionOutro:10",
       "calls": [
         "d3snd_StopTrackedVoices",
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "A special mission starts. Running voices are stopped and the briefing form opens."
@@ -145,17 +145,17 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:20",
+      "src": "mis_ShowMissionOutro:20",
       "doc": "Sound is on but the narration for page 1 did not start, so the page is passed over at once."
     },
     {
       "from": "p1-start",
       "to": "p1",
-      "src": "d2_ShowMissionSuccessCongrats:18",
+      "src": "mis_ShowMissionOutro:18",
       "calls": [
-        "sbs_IsReady",
-        "d3snd_PlaySoundEffect",
-        "sb_CheckVoicePlaying"
+        "sbs_IsInitialized",
+        "snd_Speech",
+        "sb_IsSamplePlaying"
       ],
       "doc": "Page 1 of the general mission introduction appears and its narration starts."
     },
@@ -166,9 +166,9 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:23",
+      "src": "mis_ShowMissionOutro:23",
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "The player presses the continue button. The narration is cut off and the next page follows."
     },
@@ -180,7 +180,7 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:29",
+      "src": "mis_ShowMissionOutro:29",
       "doc": "The narrator has finished page 1 and the next page follows."
     },
     {
@@ -191,7 +191,7 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:41",
+      "src": "mis_ShowMissionOutro:41",
       "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
     },
     {
@@ -201,17 +201,17 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:48",
+      "src": "mis_ShowMissionOutro:48",
       "doc": "Sound is on but the narration for page 2 did not start, so the page is passed over at once."
     },
     {
       "from": "p2-start",
       "to": "p2",
-      "src": "d2_ShowMissionSuccessCongrats:46",
+      "src": "mis_ShowMissionOutro:46",
       "calls": [
-        "sbs_IsReady",
-        "d3snd_PlaySoundEffect",
-        "sb_CheckVoicePlaying"
+        "sbs_IsInitialized",
+        "snd_Speech",
+        "sb_IsSamplePlaying"
       ],
       "doc": "Page 2 of the general mission introduction appears and its narration starts."
     },
@@ -222,9 +222,9 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:51",
+      "src": "mis_ShowMissionOutro:51",
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "The player presses the continue button. The narration is cut off and the next page follows."
     },
@@ -236,7 +236,7 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:57",
+      "src": "mis_ShowMissionOutro:57",
       "doc": "The narrator has finished page 2 and the next page follows."
     },
     {
@@ -247,7 +247,7 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:69",
+      "src": "mis_ShowMissionOutro:69",
       "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
     },
     {
@@ -257,17 +257,17 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:76",
+      "src": "mis_ShowMissionOutro:76",
       "doc": "Sound is on but the narration for page 3 did not start, so the page is passed over at once."
     },
     {
       "from": "p3-start",
       "to": "p3",
-      "src": "d2_ShowMissionSuccessCongrats:74",
+      "src": "mis_ShowMissionOutro:74",
       "calls": [
-        "sbs_IsReady",
-        "d3snd_PlaySoundEffect",
-        "sb_CheckVoicePlaying"
+        "sbs_IsInitialized",
+        "snd_Speech",
+        "sb_IsSamplePlaying"
       ],
       "doc": "Page 3 of the general mission introduction appears and its narration starts."
     },
@@ -278,9 +278,9 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:79",
+      "src": "mis_ShowMissionOutro:79",
       "calls": [
-        "sb_StopVoice"
+        "sb_Stop"
       ],
       "doc": "The player presses the continue button. The narration is cut off and the next page follows."
     },
@@ -292,7 +292,7 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:85",
+      "src": "mis_ShowMissionOutro:85",
       "doc": "The narrator has finished page 3 and the next page follows."
     },
     {
@@ -303,7 +303,7 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:97",
+      "src": "mis_ShowMissionOutro:97",
       "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
     },
     {
@@ -313,18 +313,18 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:107",
+      "src": "mis_ShowMissionOutro:107",
       "doc": "Sound is on but the mission narration did not start, so the briefing ends at once."
     },
     {
       "from": "p4-start",
       "to": "p4",
-      "src": "d2_ShowMissionSuccessCongrats:104",
+      "src": "mis_ShowMissionOutro:104",
       "calls": [
-        "sbs_IsReady",
+        "sbs_IsInitialized",
         "sprintf",
-        "d3snd_PlaySoundEffect",
-        "sb_CheckVoicePlaying"
+        "snd_Speech",
+        "sb_IsSamplePlaying"
       ],
       "doc": "The last page shows the goal of this mission and its own narration starts."
     },
@@ -335,9 +335,9 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:115",
+      "src": "mis_ShowMissionOutro:115",
       "calls": [
-        "sb_StopVoice",
+        "sb_Stop",
         "d2_DestroyForm"
       ],
       "doc": "The player presses the continue button and the briefing ends."
@@ -350,7 +350,7 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:111",
+      "src": "mis_ShowMissionOutro:111",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -364,7 +364,7 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_ShowMissionSuccessCongrats:129",
+      "src": "mis_ShowMissionOutro:129",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -372,7 +372,7 @@
     }
   ],
   "notes": [
-    "The loops pass handler 0 to main_RunFrameLoop and ignore its return value, so d2_DialogCloseRequested and right clicks do not end this dialog.",
+    "The loops pass handler 0 to MASTER and ignore its return value, so d2_DialogCloseRequested and right clicks do not end this dialog.",
     "Addresses: GOLD 0x004b5460, GOLDDE 0x004b5460, GOLDTL 0x004b5630 and GOLDDETL 0x004a38c0."
   ]
 }

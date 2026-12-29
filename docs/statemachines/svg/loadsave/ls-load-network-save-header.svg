@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 798" width="420" height="798" role="img" aria-labelledby="t d" data-machine="ls-load-network-save-header" data-key="c5f60b2f89ab" data-body="0 74 420 724">
-<title id="t">ls_LoadNetworkSaveHeader: host picks a saved network game</title><desc id="d">Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 798" width="420" height="798" role="img" aria-labelledby="t d" data-machine="ls-load-network-save-header" data-key="f6ae02a21423" data-body="0 74 420 724">
+<title id="t">main_LoadNetworkGame: host picks a saved network game</title><desc id="d">Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="420" height="798" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · loadsave · 6 states · 7 transitions</text>
-<text class="fa-title" x="24" y="53">ls_LoadNetworkSaveHeader: host pic…</text>
+<text class="fa-title" x="24" y="53">main_LoadNetworkGame: host picks a…</text>
 <line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(1.0,74)">
 <g class="fa-edge" data-init="1">

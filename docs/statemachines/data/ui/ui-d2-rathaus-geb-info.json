@@ -35,14 +35,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, price, town) returned nonzero."
+      "doc": "sv_CompareSpielerWaehrung(player, price, town) returned nonzero."
     },
     {
       "name": "close_requested",
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "entered",
@@ -120,7 +120,7 @@
       "calls": [
         "d2_ClearWindowChildren",
         "gm_StartFilteredEntitySearch",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_GetWindowListItem"
       ],
       "doc": "The rows are filled with every building that is flagged for sale, so the list matches the current market.",
@@ -145,7 +145,7 @@
         "entered = 1"
       ],
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "d2_EnterBuildingObjekt"
       ],
       "doc": "The player clicks a building that belongs to someone else and has enough money for it. The game enters that building.",
@@ -157,9 +157,9 @@
       "event": "row-click",
       "guard": "!own_building",
       "calls": [
-        "gm_CheckEntityStock"
+        "sv_CompareSpielerWaehrung"
       ],
-      "doc": "The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays.",
+      "doc": "The player clicks a foreign building but has less money than its price (action +0xb0). sv_CompareSpielerWaehrung shows message 0x75 and the list stays.",
       "src": "d2_OpenRathausGebInfo:76"
     },
     {
@@ -177,7 +177,7 @@
         "close_requested = 1"
       ],
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player right-clicks to leave. The camera and UI mode are restored and the list closes at the end of this frame.",
       "src": "d2_OpenRathausGebInfo:68"

@@ -8,7 +8,7 @@
   "summary": "Executes method 0x17: the character orders a sabotage of a rival's building. Action message 0x19 names the actor, the building it acts from (its current building at +0x170, or -1 when it is in none), the target and a strength value.",
   "sources": [
     {
-      "function": "ai_RunSabotieren",
+      "function": "am_ExecSabotieren",
       "module": "GOLDTL",
       "va": "0x004994c0",
       "basis": "source"
@@ -43,14 +43,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+      "doc": "Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done."
     }
   ],
   "events": [
     {
       "id": "run",
-      "label": "ai_RunSabotieren()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecSabotieren()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -89,7 +89,7 @@
       ],
       "returns": "0x17",
       "doc": "The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent.",
-      "src": "ai_RunSabotieren:14"
+      "src": "am_ExecSabotieren:14"
     },
     {
       "from": "*",
@@ -100,7 +100,7 @@
       ],
       "returns": "0",
       "doc": "No sabotage takes place, because the order names no building or the building no longer exists.",
-      "src": "ai_RunSabotieren:7"
+      "src": "am_ExecSabotieren:7"
     }
   ],
   "notes": [

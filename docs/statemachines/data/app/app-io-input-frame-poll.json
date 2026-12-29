@@ -8,28 +8,28 @@
   "summary": "Order in which one frame reads input. At its start the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained. Near its end the DirectInput mouse buffer is drained event by event; each button or wheel event updates the click detectors, and changed states are queued as snapshots for later frames. So game code always sees one consistent mouse state per frame and no click is lost when several happen within one frame.",
   "sources": [
     {
-      "function": "io_PopQueuedInputState",
+      "function": "ctr_Update",
       "module": "GOLDTL",
       "va": "0x00412630",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_PollKeyboardInput",
+      "function": "ctr_GetKeys",
       "module": "GOLDTL",
       "va": "0x004124b0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_PollMouseInput",
+      "function": "ctr_GetMouse",
       "module": "GOLDTL",
       "va": "0x00411fe0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_UpdateMouseClickState",
+      "function": "ctr_MouseButtonEvent",
       "module": "GOLDTL",
       "va": "0x00411b80",
       "basis": "source",
@@ -43,7 +43,7 @@
       "status": "RELOC"
     },
     {
-      "function": "io_SetMouseCursorPos",
+      "function": "ctr_SetMouse",
       "module": "GOLDTL",
       "va": "0x004125c0",
       "basis": "source",
@@ -57,7 +57,7 @@
       "status": "RELOC"
     },
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source",
@@ -104,7 +104,7 @@
   "events": [
     {
       "id": "frame-start",
-      "label": "main_RunFrameLoop begins",
+      "label": "MASTER begins",
       "doc": "A new frame begins and the frame loop starts reading the input devices."
     },
     {
@@ -172,37 +172,37 @@
       "event": "frame-start",
       "calls": [
         "main_PumpWindowMessages",
-        "io_PopQueuedInputState"
+        "ctr_Update"
       ],
       "doc": "A new frame begins and fixes the mouse state it will work with.",
-      "src": "main_RunFrameLoop:21"
+      "src": "MASTER:21"
     },
     {
       "from": "pop-snapshot",
       "to": "keyboard",
       "event": "step",
       "calls": [
-        "io_PollKeyboardInput"
+        "ctr_GetKeys"
       ],
-      "doc": "The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found.",
-      "src": "io_PopQueuedInputState:40"
+      "doc": "The keys pressed since the last frame are read next. ctr_Update always ends by polling the keyboard, whether or not a mouse snapshot was found.",
+      "src": "ctr_Update:40"
     },
     {
       "from": "keyboard",
       "to": "frame-body",
       "event": "step",
       "doc": "Input for this frame is complete.",
-      "src": "main_RunFrameLoop:22"
+      "src": "MASTER:22"
     },
     {
       "from": "frame-body",
       "to": "mouse-events",
       "event": "step",
       "calls": [
-        "io_PollMouseInput"
+        "ctr_GetMouse"
       ],
       "doc": "After drawing, the mouse device is read so the next frame has fresh data.",
-      "src": "main_RunFrameLoop:377"
+      "src": "MASTER:377"
     },
     {
       "from": "mouse-events",
@@ -213,7 +213,7 @@
         "frames++"
       ],
       "doc": "Without a DirectInput mouse the poll only clears the movement deltas and returns: no clamping, no Windows cursor and no click update.",
-      "src": "io_PollMouseInput:11"
+      "src": "ctr_GetMouse:11"
     },
     {
       "from": "mouse-events",
@@ -221,18 +221,18 @@
       "event": "step",
       "guard": "more_events",
       "calls": [
-        "io_SwapMouseButtons",
-        "io_UpdateMouseClickState"
+        "ctr_SwapButtons",
+        "ctr_MouseButtonEvent"
       ],
       "doc": "Another buffered event is applied. Button and wheel events run the click detectors at once, so each event can produce its own snapshot.",
-      "src": "io_PollMouseInput:24"
+      "src": "ctr_GetMouse:24"
     },
     {
       "from": "mouse-events",
       "to": "clamp",
       "event": "step",
       "doc": "All mouse events since the last frame have been applied; the device buffer is empty.",
-      "src": "io_PollMouseInput:110"
+      "src": "ctr_GetMouse:110"
     },
     {
       "from": "clamp",
@@ -244,10 +244,10 @@
         "ScreenToClient",
         "ClientToScreen",
         "SetCursorPos",
-        "io_UpdateMouseClickState"
+        "ctr_MouseButtonEvent"
       ],
       "doc": "Relative mode: the Windows cursor's movement is added to the game cursor and the Windows cursor is put back where the game cursor was.",
-      "src": "io_PollMouseInput:126"
+      "src": "ctr_GetMouse:126"
     },
     {
       "from": "clamp",
@@ -257,20 +257,20 @@
       "calls": [
         "GetCursorPos",
         "ScreenToClient",
-        "io_UpdateMouseClickState"
+        "ctr_MouseButtonEvent"
       ],
       "doc": "Absolute mode: the game cursor takes the clamped Windows cursor position.",
-      "src": "io_PollMouseInput:141"
+      "src": "ctr_GetMouse:140"
     },
     {
       "from": "clamp",
       "to": "click-state",
       "event": "step",
       "calls": [
-        "io_UpdateMouseClickState"
+        "ctr_MouseButtonEvent"
       ],
       "doc": "The Windows cursor is not followed: the cursor keeps the clamped DirectInput position.",
-      "src": "io_PollMouseInput:145"
+      "src": "ctr_GetMouse:144"
     },
     {
       "from": "click-state",
@@ -279,16 +279,16 @@
       "actions": [
         "frames++"
       ],
-      "doc": "The poll is finished. main_RunFrameLoop then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used.",
-      "src": "main_RunFrameLoop:378"
+      "doc": "The poll is finished. MASTER then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used.",
+      "src": "MASTER:378"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "reset",
       "calls": [
-        "io_PollMouseInput",
-        "io_PollKeyboardInput"
+        "ctr_GetMouse",
+        "ctr_GetKeys"
       ],
       "doc": "A caller wants input to start clean: mouse and keyboard are polled once and the published cursor is overwritten with the polled one, skipping the queue.",
       "src": "io_ResetInputToCursor:1"
@@ -298,7 +298,7 @@
       "to": "idle",
       "event": "immediate-poll",
       "calls": [
-        "io_FormatInputError",
+        "Complain",
         "ClientToScreen",
         "SetCursorPos"
       ],
@@ -307,9 +307,9 @@
     }
   ],
   "notes": [
-    "The part in io_UpdateMouseClickState was read from the GoldTL bytes at 0x411b80. The other functions are RELOC in GoldTL.",
-    "io_PopQueuedInputState: GOLD 0x00411440, GOLDDE 0x00411440, GOLDTL 0x00412630 and GOLDDETL 0x00411160.",
-    "io_SetMouseCursorPos writes one position into the polled state, the device state and the published state and, unless CursorOsBypass is set, moves the Windows cursor too.",
+    "The part in ctr_MouseButtonEvent was read from the GoldTL bytes at 0x411b80. The other functions are RELOC in GoldTL.",
+    "ctr_Update: GOLD 0x00411440, GOLDDE 0x00411440, GOLDTL 0x00412630 and GOLDDETL 0x00411160.",
+    "ctr_SetMouse writes one position into the polled state, the device state and the published state and, unless CursorOsBypass is set, moves the Windows cursor too.",
     "io_PollDirectInputMouse exists only in GoldTL (0x4123a0). It reports DirectInput errors as text (\"Access to Input Device Lost\", \"Device not aquired\" and others) and sets CursorOsBypass to 1."
   ]
 }

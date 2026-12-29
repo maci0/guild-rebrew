@@ -173,7 +173,7 @@
       "to": "build-records",
       "event": "step",
       "calls": [
-        "amt_ClearEntityOffices"
+        "amt_GarbageAmt"
       ],
       "doc": "Offices do not pass to the heir.",
       "src": "gm_ChangePlayerIdentityImpl:57"

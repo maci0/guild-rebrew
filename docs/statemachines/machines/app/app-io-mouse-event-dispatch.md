@@ -4,7 +4,7 @@ Generated from [`data/app/app-io-mouse-event-dispatch.json`](../../data/app/app-
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Per-frame input polling order](app-io-input-frame-poll.md)
 
-io_PollMouseInput reads buffered DirectInput mouse events one at a time and switches on the data offset: 0 and 4 are X and Y movement, 8 is the wheel, 12, 13 and 14 are the three buttons. Before each event the one-shot edge fields of the device-side state are cleared, so every event stands alone.
+ctr_GetMouse reads buffered DirectInput mouse events one at a time and switches on the data offset: 0 and 4 are X and Y movement, 8 is the wheel, 12, 13 and 14 are the three buttons. Before each event the one-shot edge fields of the device-side state are cleared, so every event stands alone.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-mouse-event-dispatch)
 
@@ -65,21 +65,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fetch next event | event | `ofs == 0` | X movement | Horizontal mouse movement arrived. | `events++` |  | `io_PollMouseInput:35` |
-| 1 | Fetch next event | event | `ofs == 4` | Y movement | Vertical mouse movement arrived. | `events++` |  | `io_PollMouseInput:40` |
-| 2 | Fetch next event | event | `ofs == 8` | Wheel | The wheel was turned; the click state is updated so the wheel flags get queued. | `events++` | `io_UpdateMouseClickState` | `io_PollMouseInput:45` |
-| 3 | Fetch next event | event | `ofs == 12` | Button 0 (left) | The left button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput:58` |
-| 4 | Fetch next event | event | `ofs == 13` | Button 1 (right) | The right button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput:76` |
-| 5 | Fetch next event | event | `ofs == 14` | Button 2 (middle) | The middle button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput:92` |
-| 6 | Fetch next event | event |  | Other offset | An event the game has no use for. | `events++` |  | `io_PollMouseInput:34` |
-| 7 | X movement | handled |  | Fetch next event | Position updated; movement does not run the click detectors. |  |  | `io_PollMouseInput:39` |
-| 8 | Y movement | handled |  | Fetch next event | Position updated; movement does not run the click detectors. |  |  | `io_PollMouseInput:44` |
-| 9 | Wheel | handled |  | Fetch next event | Wheel total and wheel flags updated. |  |  | `io_PollMouseInput:57` |
-| 10 | Button 0 (left) | handled |  | Fetch next event | With the swap flag set the left and right fields are exchanged before the click detectors run. |  |  | `io_PollMouseInput:75` |
-| 11 | Button 1 (right) | handled |  | Fetch next event | With the swap flag set the left and right fields are exchanged before the click detectors run. |  |  | `io_PollMouseInput:91` |
-| 12 | Button 2 (middle) | handled |  | Fetch next event | The middle button fields are updated; the swap does not touch them. |  |  | `io_PollMouseInput:107` |
-| 13 | Other offset | handled |  | Fetch next event | The event changed nothing and the next one is read. |  |  | `io_PollMouseInput:108` |
-| 14 | Fetch next event | buffer-empty |  | Buffer empty | GetDeviceData failed or returned no event, which ends the loop. |  |  | `io_PollMouseInput:32` |
+| 0 | Fetch next event | event | `ofs == 0` | X movement | Horizontal mouse movement arrived. | `events++` |  | `ctr_GetMouse:35` |
+| 1 | Fetch next event | event | `ofs == 4` | Y movement | Vertical mouse movement arrived. | `events++` |  | `ctr_GetMouse:40` |
+| 2 | Fetch next event | event | `ofs == 8` | Wheel | The wheel was turned; the click state is updated so the wheel flags get queued. | `events++` | `ctr_MouseButtonEvent` | `ctr_GetMouse:45` |
+| 3 | Fetch next event | event | `ofs == 12` | Button 0 (left) | The left button went down or up. | `events++` | `ctr_SwapButtons` `ctr_MouseButtonEvent` | `ctr_GetMouse:58` |
+| 4 | Fetch next event | event | `ofs == 13` | Button 1 (right) | The right button went down or up. | `events++` | `ctr_SwapButtons` `ctr_MouseButtonEvent` | `ctr_GetMouse:76` |
+| 5 | Fetch next event | event | `ofs == 14` | Button 2 (middle) | The middle button went down or up. | `events++` | `ctr_SwapButtons` `ctr_MouseButtonEvent` | `ctr_GetMouse:92` |
+| 6 | Fetch next event | event |  | Other offset | An event the game has no use for. | `events++` |  | `ctr_GetMouse:34` |
+| 7 | X movement | handled |  | Fetch next event | Position updated; movement does not run the click detectors. |  |  | `ctr_GetMouse:39` |
+| 8 | Y movement | handled |  | Fetch next event | Position updated; movement does not run the click detectors. |  |  | `ctr_GetMouse:44` |
+| 9 | Wheel | handled |  | Fetch next event | Wheel total and wheel flags updated. |  |  | `ctr_GetMouse:57` |
+| 10 | Button 0 (left) | handled |  | Fetch next event | With the swap flag set the left and right fields are exchanged before the click detectors run. |  |  | `ctr_GetMouse:75` |
+| 11 | Button 1 (right) | handled |  | Fetch next event | With the swap flag set the left and right fields are exchanged before the click detectors run. |  |  | `ctr_GetMouse:91` |
+| 12 | Button 2 (middle) | handled |  | Fetch next event | The middle button fields are updated; the swap does not touch them. |  |  | `ctr_GetMouse:107` |
+| 13 | Other offset | handled |  | Fetch next event | The event changed nothing and the next one is read. |  |  | `ctr_GetMouse:108` |
+| 14 | Fetch next event | buffer-empty |  | Buffer empty | GetDeviceData failed or returned no event, which ends the loop. |  |  | `ctr_GetMouse:32` |
 
 ## Events
 
@@ -96,19 +96,19 @@ stateDiagram-v2
 | `ofs` | input | int | 12 | 0 = X axis, 4 = Y axis, 8 = wheel, 12 = button 0, 13 = button 1, 14 = button 2 | Offset field of the DirectInput event: it names the axis or button the event is about. |
 | `down` | input | bool | 1 |  | Bit 0x80 of ev.dwData for button events. |
 | `delta` | input | int | 1 |  | ev.dwData for axis events, scaled by the mouse speed value at 0x6772b8 divided by 256. |
-| `swap` | input | bool | 0 |  | io_SwapMouseButtonsFlag: left-handed mouse. |
+| `swap` | input | bool | 0 |  | ctr_SwapMouseButtons: left-handed mouse. |
 | `events` | output | int | 0 |  | Events handled in this poll. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_PollMouseInput` | C source | EXACT | GOLDTL `0x00411fe0` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
-| `io_SwapMouseButtons` | C source | EXACT | GOLDTL `0x00411f90` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `ctr_GetMouse` | C source | EXACT | GOLDTL `0x00411fe0` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
+| `ctr_SwapButtons` | C source | EXACT | GOLDTL `0x00411f90` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 
 ## Notes
 
 - RELOC in all three client editions (GoldTL 0x411fe0, GoldDETL 0x410c40, Gold 0x410f20). Gold uses its own globals and a mouse sensitivity level instead of the scale at 0x6772b8.
 - The function returns at once when io_MouseDevice is null.
-- Field indices refer to the 19-int state at io_ActiveInputState (0x14ce920): 3 left released, 4 left held, 6 left pressed, 8 right released, 9 right held, 11 right pressed, 12 middle released, 13 middle held, 15 middle pressed, 16 and 17 wheel.
-- io_SwapMouseButtons exchanges fields 3 with 8 and 6 with 11 when io_SwapMouseButtonsFlag is set. The held fields 4 and 9 are not exchanged in that function.
+- Field indices refer to the 19-int state at ctr_MouseTmp (0x14ce920): 3 left released, 4 left held, 6 left pressed, 8 right released, 9 right held, 11 right pressed, 12 middle released, 13 middle held, 15 middle pressed, 16 and 17 wheel.
+- ctr_SwapButtons exchanges fields 3 with 8 and 6 with 11 when ctr_SwapMouseButtons is set. The held fields 4 and 9 are not exchanged in that function.

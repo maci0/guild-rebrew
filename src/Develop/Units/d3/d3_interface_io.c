@@ -18,14 +18,14 @@
 char d3_DebugMouseAxisXEnabled = 1;
 char d3_DebugMouseAxisYEnabled = 1;
 
-void vfs_WriteByte(void* stream, unsigned char val);
-void vfs_WriteCString(void* stream, const char* str);
+void bio_wr_byte(void* stream, unsigned char val);
+void bio_wr_string(void* stream, const char* str);
 void vfs_WriteInt32(void* stream, int val);
-void vfs_WriteInt(void* stream, int val);
-void vfs_WriteVec3(void* stream, void* vec);
-void vfs_WriteVec4(void* stream, int* vec);
+void bio_wr_int(void* stream, int val);
+void bio_wr_vec(void* stream, void* vec);
+void bio_wr_vec4(void* stream, int* vec);
 void d3_WriteEventTable(void* stream, void* ev);
-void ReportMessage(const char* msg);
+void err_Inform(const char* msg);
 char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
 
 #if defined(REBREW_GOLD)
@@ -117,7 +117,7 @@ void wr_object(int stream_arg, Node* n)
 
 	stream = (void*) stream_arg;
 
-	vfs_WriteByte(stream, (n->b211 >> 1) & 1);
+	bio_wr_byte(stream, (n->b211 >> 1) & 1);
 	if ((n->b211 & 2) == 0) {
 		goto tail;
 	}
@@ -125,98 +125,98 @@ void wr_object(int stream_arg, Node* n)
 	if (kind == 1) {
 		kind = n->kind;
 		if (n->name[0] == '!') {
-			vfs_WriteCString(stream, n->name + 1);
+			bio_wr_string(stream, n->name + 1);
 		}
 		else {
-			vfs_WriteCString(stream, n->name);
+			bio_wr_string(stream, n->name);
 		}
 	}
 	else {
-		vfs_WriteCString(stream, n->name);
+		bio_wr_string(stream, n->name);
 	}
-	vfs_WriteInt(stream, n->i200);
-	vfs_WriteInt(stream, n->i220);
-	vfs_WriteInt(stream, kind);
-	vfs_WriteByte(stream, n->type == 1);
+	bio_wr_int(stream, n->i200);
+	bio_wr_int(stream, n->i220);
+	bio_wr_int(stream, kind);
+	bio_wr_byte(stream, n->type == 1);
 	switch (kind) {
 	case d3_OBJECT_HIDDEN:
 	case d3_OBJECT_MODEL:
-		vfs_WriteByte(stream, n->flags >> 7);
-		vfs_WriteByte(stream, (n->flags >> 5) & 1);
-		vfs_WriteByte(stream, (n->b211 >> 2) & 1);
-		vfs_WriteByte(stream, (n->b212 >> 2) & 3);
-		vfs_WriteByte(stream, (n->b212 >> 4) & 1);
-		vfs_WriteByte(stream, (n->b212 >> 5) & 1);
-		vfs_WriteByte(stream, (n->b212 >> 6) & 1);
-		vfs_WriteInt(stream, n->i214);
+		bio_wr_byte(stream, n->flags >> 7);
+		bio_wr_byte(stream, (n->flags >> 5) & 1);
+		bio_wr_byte(stream, (n->b211 >> 2) & 1);
+		bio_wr_byte(stream, (n->b212 >> 2) & 3);
+		bio_wr_byte(stream, (n->b212 >> 4) & 1);
+		bio_wr_byte(stream, (n->b212 >> 5) & 1);
+		bio_wr_byte(stream, (n->b212 >> 6) & 1);
+		bio_wr_int(stream, n->i214);
 		if (n->model != 0) {
-			vfs_WriteInt(stream, n->model->count);
+			bio_wr_int(stream, n->model->count);
 			if (n->model->count > 0) {
 				strcpy(buf, n->model->name);
 				p = strrchr(buf, '_');
 				if (p != 0 && strlen(p) == 2 && isdigit(p[1])) {
 					p[0] = 0;
 				}
-				vfs_WriteCString(stream, buf);
+				bio_wr_string(stream, buf);
 			}
 		}
 		else {
-			vfs_WriteInt(stream, 0);
+			bio_wr_int(stream, 0);
 		}
 	case 2:
 	case d3_OBJECT_CAMERA:
-		vfs_WriteVec3(stream, &n->pos.x);
-		vfs_WriteVec3(stream, &n->v84.x);
-		vfs_WriteByte(stream, n->b211 & 1);
+		bio_wr_vec(stream, &n->pos.x);
+		bio_wr_vec(stream, &n->v84.x);
+		bio_wr_byte(stream, n->b211 & 1);
 		if (n->b211 & 1) {
-			vfs_WriteVec3(stream, &n->v5c.x);
-			vfs_WriteVec3(stream, &n->v90.x);
+			bio_wr_vec(stream, &n->v5c.x);
+			bio_wr_vec(stream, &n->v90.x);
 		}
 		for (i = 0; i < 10; i++) {
-			vfs_WriteVec3(stream, &n->pairs[i].a.x);
-			vfs_WriteVec3(stream, &n->pairs[i].b.x);
+			bio_wr_vec(stream, &n->pairs[i].a.x);
+			bio_wr_vec(stream, &n->pairs[i].b.x);
 		}
 		break;
 	case 0:
-		vfs_WriteByte(stream, n->b211 & 1);
-		vfs_WriteInt(stream, n->i68);
-		vfs_WriteVec3(stream, &n->pos.x);
-		vfs_WriteVec3(stream, &n->v5c.x);
-		vfs_WriteVec3(stream, &n->v90.x);
+		bio_wr_byte(stream, n->b211 & 1);
+		bio_wr_int(stream, n->i68);
+		bio_wr_vec(stream, &n->pos.x);
+		bio_wr_vec(stream, &n->v5c.x);
+		bio_wr_vec(stream, &n->v90.x);
 		break;
 	case 5:
 	case 6:
 	case 7:
 	case 8:
-		vfs_WriteByte(stream, (n->flags >> 5) & 1);
-		vfs_WriteByte(stream, (n->b211 >> 4) & 1);
-		vfs_WriteInt(stream, *(int*) &n->v90.x);
-		vfs_WriteInt(stream, *(int*) &n->v90.y);
-		vfs_WriteInt(stream, *(int*) &n->v90.z);
-		vfs_WriteVec3(stream, &n->v5c.x);
-		vfs_WriteVec3(stream, &n->pos.x);
-		vfs_WriteVec3(stream, &n->v84.x);
-		vfs_WriteInt(stream, n->data->i19c);
-		vfs_WriteInt(stream, n->data->i1a0);
+		bio_wr_byte(stream, (n->flags >> 5) & 1);
+		bio_wr_byte(stream, (n->b211 >> 4) & 1);
+		bio_wr_int(stream, *(int*) &n->v90.x);
+		bio_wr_int(stream, *(int*) &n->v90.y);
+		bio_wr_int(stream, *(int*) &n->v90.z);
+		bio_wr_vec(stream, &n->v5c.x);
+		bio_wr_vec(stream, &n->pos.x);
+		bio_wr_vec(stream, &n->v84.x);
+		bio_wr_int(stream, n->data->i19c);
+		bio_wr_int(stream, n->data->i1a0);
 		for (i = 0; i < 7; i++) {
-			vfs_WriteInt(stream, n->data->items[i].i28);
-			vfs_WriteInt(stream, n->data->items[i].i24);
-			vfs_WriteInt(stream, n->data->items[i].i2c);
-			vfs_WriteVec3(stream, &n->data->items[i].c.x);
-			vfs_WriteVec3(stream, &n->data->items[i].a.x);
-			vfs_WriteVec3(stream, &n->data->items[i].b.x);
-			vfs_WriteInt(stream, n->data->items[i].i30);
-			vfs_WriteInt(stream, n->data->items[i].i34);
+			bio_wr_int(stream, n->data->items[i].i28);
+			bio_wr_int(stream, n->data->items[i].i24);
+			bio_wr_int(stream, n->data->items[i].i2c);
+			bio_wr_vec(stream, &n->data->items[i].c.x);
+			bio_wr_vec(stream, &n->data->items[i].a.x);
+			bio_wr_vec(stream, &n->data->items[i].b.x);
+			bio_wr_int(stream, n->data->items[i].i30);
+			bio_wr_int(stream, n->data->items[i].i34);
 		}
 		break;
 	default:
-		ReportMessage("Unknown Object-Type in wr_object()!");
+		err_Inform("Unknown Object-Type in wr_object()!");
 		break;
 	}
 tail:
 	for (p2 = n->child; p2 != 0 && (p2->b211 & 2) == 0; p2 = p2->next)
 		;
-	vfs_WriteByte(stream, p2 != 0);
+	bio_wr_byte(stream, p2 != 0);
 	if (p2 != 0) {
 		wr_object((int) stream, p2);
 	}
@@ -228,7 +228,7 @@ tail:
 			break;
 		}
 	}
-	vfs_WriteByte(stream, p2 != 0);
+	bio_wr_byte(stream, p2 != 0);
 	if (p2 != 0) {
 		wr_object((int) stream, p2);
 	}
@@ -314,7 +314,7 @@ struct WntNode {
 
 /* ADDRESS: GOLDTL 0x00446540 */
 /* ADDRESS: GOLDDETL 0x0043dfa0 */
-void d3_WriteSceneNodeTree(int stream_arg, struct Node* n_arg)
+void wr_object(int stream_arg, struct Node* n_arg)
 {
 	void* stream;
 	WntNode* n;
@@ -327,7 +327,7 @@ void d3_WriteSceneNodeTree(int stream_arg, struct Node* n_arg)
 	stream = (void*) stream_arg;
 	n = (WntNode*) n_arg;
 
-	vfs_WriteByte(stream, n->flags >> 7);
+	bio_wr_byte(stream, n->flags >> 7);
 	if ((n->flags & 0x80) == 0) {
 		goto tail;
 	}
@@ -335,101 +335,101 @@ void d3_WriteSceneNodeTree(int stream_arg, struct Node* n_arg)
 	if (kind == 1) {
 		kind = n->kind;
 		if (n->name[0] == '!') {
-			vfs_WriteCString(stream, n->name + 1);
+			bio_wr_string(stream, n->name + 1);
 		}
 		else {
-			vfs_WriteCString(stream, n->name);
+			bio_wr_string(stream, n->name);
 		}
 	}
 	else {
-		vfs_WriteCString(stream, n->name);
+		bio_wr_string(stream, n->name);
 	}
-	vfs_WriteInt(stream, n->i204);
-	vfs_WriteInt(stream, n->i220);
-	vfs_WriteInt(stream, kind);
-	vfs_WriteByte(stream, n->type == d3_OBJECT_HIDDEN);
+	bio_wr_int(stream, n->i204);
+	bio_wr_int(stream, n->i220);
+	bio_wr_int(stream, kind);
+	bio_wr_byte(stream, n->type == d3_OBJECT_HIDDEN);
 	switch (kind) {
 	case d3_OBJECT_HIDDEN:
 	case d3_OBJECT_MODEL:
-		vfs_WriteByte(stream, (n->flags >> 5) & 1);
-		vfs_WriteByte(stream, 1);
-		vfs_WriteByte(stream, n->b215 & 1);
-		vfs_WriteByte(stream, n->b216 & 3);
-		vfs_WriteByte(stream, (n->b216 >> 2) & 1);
-		vfs_WriteByte(stream, (n->b216 >> 3) & 1);
-		vfs_WriteByte(stream, (n->b216 >> 4) & 1);
-		vfs_WriteInt(stream, 0);
+		bio_wr_byte(stream, (n->flags >> 5) & 1);
+		bio_wr_byte(stream, 1);
+		bio_wr_byte(stream, n->b215 & 1);
+		bio_wr_byte(stream, n->b216 & 3);
+		bio_wr_byte(stream, (n->b216 >> 2) & 1);
+		bio_wr_byte(stream, (n->b216 >> 3) & 1);
+		bio_wr_byte(stream, (n->b216 >> 4) & 1);
+		bio_wr_int(stream, 0);
 		if (n->model != 0) {
-			vfs_WriteInt(stream, n->model->count);
+			bio_wr_int(stream, n->model->count);
 			if (n->model->count > 0) {
 				strcpy(buf, n->model->name);
 				p = strrchr(buf, '_');
 				if (p != 0 && strlen(p) == 2 && isdigit(p[1])) {
 					p[0] = 0;
 				}
-				vfs_WriteCString(stream, buf);
+				bio_wr_string(stream, buf);
 			}
 		}
 		else {
-			vfs_WriteInt(stream, 0);
+			bio_wr_int(stream, 0);
 		}
 		/* Native flow continues into the 2/3 body: no break in the original. */
 	case 2:
 	case d3_OBJECT_CAMERA:
-		vfs_WriteVec3(stream, &n->pos.x);
-		vfs_WriteVec3(stream, &n->v84.x);
-		vfs_WriteByte(stream, (n->flags >> 6) & 1);
+		bio_wr_vec(stream, &n->pos.x);
+		bio_wr_vec(stream, &n->v84.x);
+		bio_wr_byte(stream, (n->flags >> 6) & 1);
 		if (n->flags & 0x40) {
-			vfs_WriteVec3(stream, &n->v5c.x);
-			vfs_WriteVec3(stream, &n->v90.x);
+			bio_wr_vec(stream, &n->v5c.x);
+			bio_wr_vec(stream, &n->v90.x);
 		}
 		for (i = 0; i < 10; i++) {
-			vfs_WriteVec3(stream, &n->pairs[i].a.x);
-			vfs_WriteVec3(stream, &n->pairs[i].b.x);
+			bio_wr_vec(stream, &n->pairs[i].a.x);
+			bio_wr_vec(stream, &n->pairs[i].b.x);
 		}
 		break;
 	case 0:
-		vfs_WriteByte(stream, (n->flags >> 6) & 1);
+		bio_wr_byte(stream, (n->flags >> 6) & 1);
 		vfs_WriteInt32(stream, n->i68);
-		vfs_WriteVec3(stream, &n->pos.x);
-		vfs_WriteVec3(stream, &n->v5c.x);
-		vfs_WriteVec3(stream, &n->v90.x);
+		bio_wr_vec(stream, &n->pos.x);
+		bio_wr_vec(stream, &n->v5c.x);
+		bio_wr_vec(stream, &n->v90.x);
 		break;
 	case 5:
 	case 6:
 	case 7:
 	case 8:
-		vfs_WriteByte(stream, 1);
-		vfs_WriteByte(stream, (n->b215 >> 2) & 1);
+		bio_wr_byte(stream, 1);
+		bio_wr_byte(stream, (n->b215 >> 2) & 1);
 		vfs_WriteInt32(stream, *(int*) &n->v90.x);
 		vfs_WriteInt32(stream, *(int*) &n->v90.y);
 		vfs_WriteInt32(stream, *(int*) &n->v90.z);
-		vfs_WriteVec3(stream, &n->v5c.x);
-		vfs_WriteVec3(stream, &n->pos.x);
-		vfs_WriteVec3(stream, &n->v84.x);
+		bio_wr_vec(stream, &n->v5c.x);
+		bio_wr_vec(stream, &n->pos.x);
+		bio_wr_vec(stream, &n->v84.x);
 		vfs_WriteInt32(stream, n->data->i198);
-		vfs_WriteInt(stream, n->data->i19c);
+		bio_wr_int(stream, n->data->i19c);
 		for (i = 0; i < 7; i++) {
 			vfs_WriteInt32(stream, n->data->items[i].i28);
 			vfs_WriteInt32(stream, n->data->items[i].i24);
 			vfs_WriteInt32(stream, n->data->items[i].i2c);
-			vfs_WriteVec3(stream, n->data->items[i].c);
-			vfs_WriteVec3(stream, n->data->items[i].a);
-			vfs_WriteVec3(stream, n->data->items[i].b);
+			bio_wr_vec(stream, n->data->items[i].c);
+			bio_wr_vec(stream, n->data->items[i].a);
+			bio_wr_vec(stream, n->data->items[i].b);
 			vfs_WriteInt32(stream, n->data->items[i].i30);
-			vfs_WriteInt(stream, n->data->items[i].i34);
+			bio_wr_int(stream, n->data->items[i].i34);
 		}
 		break;
 	default:
-		ReportMessage("Unknown Object-Type in wr_object()!");
+		err_Inform("Unknown Object-Type in wr_object()!");
 		break;
 	}
 tail:
 	for (p2 = n->child; p2 != 0 && (p2->flags & 0x80) == 0; p2 = p2->next)
 		;
-	vfs_WriteByte(stream, p2 != 0);
+	bio_wr_byte(stream, p2 != 0);
 	if (p2 != 0) {
-		d3_WriteSceneNodeTree((int) stream, (struct Node*) p2);
+		wr_object((int) stream, (struct Node*) p2);
 	}
 	for (p2 = n->next; p2 != 0; p2 = p2->next) {
 		if ((p2->flags & 1) == 1) {
@@ -439,9 +439,9 @@ tail:
 			break;
 		}
 	}
-	vfs_WriteByte(stream, p2 != 0);
+	bio_wr_byte(stream, p2 != 0);
 	if (p2 != 0) {
-		d3_WriteSceneNodeTree((int) stream, (struct Node*) p2);
+		wr_object((int) stream, (struct Node*) p2);
 	}
 	d3_WriteEventTable(stream, n->event);
 }
@@ -477,7 +477,7 @@ typedef struct {
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044a770 */
 /* ADDRESS: GOLDDE 0x0044a770 */
-void d3_SaveFloor(void* stream, char* model)
+void wr_floor(void* stream, char* model)
 {
 	char* name;
 	char* row;
@@ -487,20 +487,20 @@ void d3_SaveFloor(void* stream, char* model)
 	int count;
 
 	name = model + 0x19e4;
-	vfs_WriteCString(stream, name);
+	bio_wr_string(stream, name);
 	if (*name) {
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
-		vfs_WriteInt(stream, count);
+		bio_wr_int(stream, count);
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
-		vfs_WriteArray((int) stream, count, count, ((D3_FLOOR_GOLD*) model)->heightMap.s32);
+		bio_wr_array((int) stream, count, count, ((D3_FLOOR_GOLD*) model)->heightMap.s32);
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
-		vfs_WriteArray((int) stream, count * 4, count, ((D3_FLOOR_GOLD*) model)->lightOffsets.s32);
-		vfs_WriteByte(stream, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32 != 0);
+		bio_wr_array((int) stream, count * 4, count, ((D3_FLOOR_GOLD*) model)->lightOffsets.s32);
+		bio_wr_byte(stream, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32 != 0);
 		if (((D3_FLOOR_GOLD*) model)->waterHeightMap.s32) {
-			vfs_WriteInt(stream, ((D3_FLOOR_GOLD*) model)->waterRegionCount);
+			bio_wr_int(stream, ((D3_FLOOR_GOLD*) model)->waterRegionCount);
 			if (0 < ((D3_FLOOR_GOLD*) model)->waterRegionCount) {
 				count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
-				vfs_WriteArray((int) stream, count, count, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32);
+				bio_wr_array((int) stream, count, count, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32);
 			}
 			index = 0;
 			while (index < ((D3_FLOOR_GOLD*) model)->waterRegionCount) {
@@ -508,88 +508,88 @@ void d3_SaveFloor(void* stream, char* model)
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
 				object = *(char**) row;
 				if (object) {
-					vfs_WriteCString(stream, object);
-					vfs_WriteByte(stream, 0);
+					bio_wr_string(stream, object);
+					bio_wr_byte(stream, 0);
 					row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
 					object = *(char**) row;
-					vfs_WriteByte(stream, object[0x72] & 0xf);
+					bio_wr_byte(stream, object[0x72] & 0xf);
 					row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
 					object = *(char**) row;
-					vfs_WriteByte(stream, object[0x68] & 1);
+					bio_wr_byte(stream, object[0x68] & 1);
 				}
 				else {
-					vfs_WriteCString(stream, "");
-					vfs_WriteByte(stream, 0);
-					vfs_WriteByte(stream, 0);
-					vfs_WriteByte(stream, 0);
+					bio_wr_string(stream, "");
+					bio_wr_byte(stream, 0);
+					bio_wr_byte(stream, 0);
+					bio_wr_byte(stream, 0);
 				}
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteByte(stream, row[8]);
+				bio_wr_byte(stream, row[8]);
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteByte(stream, row[9]);
+				bio_wr_byte(stream, row[9]);
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteByte(stream, row[0xa] & 1);
+				bio_wr_byte(stream, row[0xa] & 1);
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteByte(stream, ((unsigned char) row[0xa] >> 1) & 1);
+				bio_wr_byte(stream, ((unsigned char) row[0xa] >> 1) & 1);
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteInt(stream, *(unsigned int*) (row + 0x14));
+				bio_wr_int(stream, *(unsigned int*) (row + 0x14));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteInt(stream, *(unsigned int*) (row + 0xc));
+				bio_wr_int(stream, *(unsigned int*) (row + 0xc));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteInt(stream, *(unsigned int*) (row + 0x10));
+				bio_wr_int(stream, *(unsigned int*) (row + 0x10));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteVec4(stream, (int*) (row + 0x18));
+				bio_wr_vec4(stream, (int*) (row + 0x18));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteVec4(stream, (int*) (row + 0x28));
+				bio_wr_vec4(stream, (int*) (row + 0x28));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteInt(stream, *(unsigned int*) (row + 0x154));
+				bio_wr_int(stream, *(unsigned int*) (row + 0x154));
 				index++;
 			}
 		}
 	}
 	else {
-		vfs_WriteByte(stream, 0);
+		bio_wr_byte(stream, 0);
 	}
-	vfs_WriteCString(stream, model + 0x1a24);
+	bio_wr_string(stream, model + 0x1a24);
 	if (model[0x1a24]) {
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
-		vfs_WriteArray((int) stream, count, count, (int) ((D3_FLOOR_GOLD*) model)->textureMap);
+		bio_wr_array((int) stream, count, count, (int) ((D3_FLOOR_GOLD*) model)->textureMap);
 	}
 	name = ((D3_FLOOR_GOLD*) model)->textureNames;
 	count = 8;
 	do {
-		vfs_WriteCString(stream, name);
+		bio_wr_string(stream, name);
 		name += 0x40;
 	} while (--count);
-	vfs_WriteInt(stream, ((D3_FLOOR_GOLD*) model)->horizontalCellSize.u32);
-	vfs_WriteInt(stream, ((D3_FLOOR_GOLD*) model)->heightUnitScale.u32);
-	vfs_WriteVec3(stream, (int*) (model + 0x90));
+	bio_wr_int(stream, ((D3_FLOOR_GOLD*) model)->horizontalCellSize.u32);
+	bio_wr_int(stream, ((D3_FLOOR_GOLD*) model)->heightUnitScale.u32);
+	bio_wr_vec(stream, (int*) (model + 0x90));
 }
 #else
 /* ADDRESS: GOLDTL 0x004469e0 */
 /* ADDRESS: GOLDDETL 0x0043e440 */
-void d3_SaveFloor(void* s, char* o)
+void wr_floor(void* s, char* o)
 {
 	void* buf;
 	int i;
 
-	vfs_WriteCString(s, o + 0x7da4);
+	bio_wr_string(s, o + 0x7da4);
 	if (o[0x7da4] != 0) {
-		vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->heightGridSide);
-		vfs_WriteArray(
+		bio_wr_int(s, ((D3_FLOOR_TL*) o)->heightGridSide);
+		bio_wr_array(
 			(int) s,
 			((D3_FLOOR_TL*) o)->heightGridSide,
 			((D3_FLOOR_TL*) o)->heightGridSide,
 			(int) ((D3_FLOOR_TL*) o)->heightMap.vp
 		);
 		buf = m_alloc(((D3_FLOOR_TL*) o)->heightGridSide * ((D3_FLOOR_TL*) o)->heightGridSide * 4, "!d3:LOfs");
-		vfs_WriteArray((int) s, ((D3_FLOOR_TL*) o)->heightGridSide * 4, ((D3_FLOOR_TL*) o)->heightGridSide, (int) buf);
-		m_FreeTracked(buf);
-		vfs_WriteByte(s, ((D3_FLOOR_TL*) o)->waterHeightMap.s32 != 0);
+		bio_wr_array((int) s, ((D3_FLOOR_TL*) o)->heightGridSide * 4, ((D3_FLOOR_TL*) o)->heightGridSide, (int) buf);
+		m_free_debug(buf);
+		bio_wr_byte(s, ((D3_FLOOR_TL*) o)->waterHeightMap.s32 != 0);
 		if (((D3_FLOOR_TL*) o)->waterHeightMap.s32 != 0) {
-			vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->waterRegionCount);
+			bio_wr_int(s, ((D3_FLOOR_TL*) o)->waterRegionCount);
 			if (((D3_FLOOR_TL*) o)->waterRegionCount > 0) {
-				vfs_WriteArray(
+				bio_wr_array(
 					(int) s,
 					((D3_FLOOR_TL*) o)->heightGridSide,
 					((D3_FLOOR_TL*) o)->heightGridSide,
@@ -598,36 +598,36 @@ void d3_SaveFloor(void* s, char* o)
 			}
 			for (i = 0; i < ((D3_FLOOR_TL*) o)->waterRegionCount; i++) {
 				if ((*(FLOOR_PART_REC**) (o + 0x7da0))[i].model != 0) {
-					vfs_WriteCString(s, (const char*) (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model);
-					vfs_WriteByte(s, 0);
-					vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model->f5e & 0xf);
-					vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model->f54 & 1);
+					bio_wr_string(s, (const char*) (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model);
+					bio_wr_byte(s, 0);
+					bio_wr_byte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model->f5e & 0xf);
+					bio_wr_byte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].model->f54 & 1);
 				}
 				else {
-					vfs_WriteCString(s, "");
-					vfs_WriteByte(s, 0);
-					vfs_WriteByte(s, 0);
-					vfs_WriteByte(s, 0);
+					bio_wr_string(s, "");
+					bio_wr_byte(s, 0);
+					bio_wr_byte(s, 0);
+					bio_wr_byte(s, 0);
 				}
-				vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].b8);
-				vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].b9);
-				vfs_WriteByte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].flags & 1);
-				vfs_WriteByte(s, ((*(FLOOR_PART_REC**) (o + 0x7da0))[i].flags >> 1) & 1);
+				bio_wr_byte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].b8);
+				bio_wr_byte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].b9);
+				bio_wr_byte(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].flags & 1);
+				bio_wr_byte(s, ((*(FLOOR_PART_REC**) (o + 0x7da0))[i].flags >> 1) & 1);
 				vfs_WriteInt32(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].e);
 				vfs_WriteInt32(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].c);
 				vfs_WriteInt32(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].d);
-				vfs_WriteVec4(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].v18);
-				vfs_WriteVec4(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].v28);
-				vfs_WriteInt(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].f154);
+				bio_wr_vec4(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].v18);
+				bio_wr_vec4(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].v28);
+				bio_wr_int(s, (*(FLOOR_PART_REC**) (o + 0x7da0))[i].f154);
 			}
 		}
 	}
 	else {
-		vfs_WriteByte(s, 0);
+		bio_wr_byte(s, 0);
 	}
-	vfs_WriteCString(s, o + 0x7de4);
+	bio_wr_string(s, o + 0x7de4);
 	if (o[0x7de4] != 0) {
-		vfs_WriteArray(
+		bio_wr_array(
 			(int) s,
 			((D3_FLOOR_TL*) o)->heightGridSide,
 			((D3_FLOOR_TL*) o)->heightGridSide,
@@ -635,11 +635,11 @@ void d3_SaveFloor(void* s, char* o)
 		);
 	}
 	for (i = 0; i < 8; i++) {
-		vfs_WriteCString(s, ((D3_FLOOR_TL*) o)->textureNames + i * 0x40);
+		bio_wr_string(s, ((D3_FLOOR_TL*) o)->textureNames + i * 0x40);
 	}
 	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->cellXAxisX.s32);
 	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->cellZAxisY.s32);
-	vfs_WriteVec3(s, o + 0x50);
+	bio_wr_vec(s, o + 0x50);
 }
 #endif
 
@@ -663,10 +663,10 @@ char d3_WriteSceneObjectCallback(void* node, void* stream)
 {
 	int saved;
 
-	vfs_WriteByte(stream, 1);
+	bio_wr_byte(stream, 1);
 	saved = *(int*) ((char*) node + 0x1f4);
 	*(int*) ((char*) node + 0x1f4) = 0;
-	d3_WriteSceneNodeTree((int) stream, (struct Node*) node);
+	wr_object((int) stream, (struct Node*) node);
 	*(int*) ((char*) node + 0x1f4) = saved;
 	return 1;
 }
@@ -704,7 +704,7 @@ typedef struct {
 
 extern VECTOR3 d3_SceneLightingVec;
 
-void d3_VisitSceneObjects(int scene, int node, int kind, void* callback, void* ctx);
+void d3_EnumObjectsUniverse(int scene, int node, int kind, void* callback, void* ctx);
 
 /* ADDRESS: GOLDTL 0x00446cd0 */
 void d3_SaveSceneFile(char* name, void* stream)
@@ -721,26 +721,26 @@ void d3_SaveSceneFile(char* name, void* stream)
 		}
 	}
 	d3_SceneRenderLock++;
-	vfs_WriteInt(s, 0x3a6c00bb);
+	bio_wr_int(s, 0x3a6c00bb);
 	vfs_WriteInt32(s, 0);
-	vfs_WriteVec3(s, ((int*) &d3_SceneAmbientColor));
-	vfs_WriteVec3(s, ((int*) &d3_SceneLightingVec));
-	vfs_WriteInt(s, d3_FogColor);
+	bio_wr_vec(s, ((int*) &d3l_AmbColor));
+	bio_wr_vec(s, ((int*) &d3_SceneLightingVec));
+	bio_wr_int(s, d3_FogColor);
 	vfs_WriteInt32(s, (*(int*) &d3_ScanHeadStorage.d3_SceneFogStart));
 	vfs_WriteInt32(s, (*(int*) &d3_FrameDepthBuffers.d3_SceneFogEnd));
 	for (i = 0; i < 7; i++) {
-		vfs_WriteVec3(s, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
-		vfs_WriteVec3(s, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
+		bio_wr_vec(s, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
+		bio_wr_vec(s, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
 		for (j = 0; j < 6; j++) {
-			vfs_WriteInt(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[j].color);
+			bio_wr_int(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[j].color);
 			vfs_WriteInt32(s, *(int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[j].f4);
 			vfs_WriteInt32(s, *(int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[j].f8);
 		}
 	}
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x18, (void*) d3_WriteSceneObjectCallback, s);
-	vfs_WriteByte(s, 0);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x18, (void*) d3_WriteSceneObjectCallback, s);
+	bio_wr_byte(s, 0);
 	if (stream == 0) {
-		CloseVfsStream(s);
+		vfs_fclose(s);
 	}
 	d3_SceneRenderLock--;
 }
@@ -763,9 +763,9 @@ typedef struct {
 } Slot;
 
 int vfs_ReadDwordTL(void* stream, void* dst);
-int vfs_ReadDword(void* stream, void* dst);
-void vfs_ReadVec3(void* stream, void* dst);
-int vfs_ReadByte(void* stream, void* dst);
+int bio_rd_int(void* stream, void* dst);
+void bio_rd_vec(void* stream, void* dst);
+int bio_rd_byte(void* stream, void* dst);
 int d3_GetSceneVersionSlotCount(unsigned version);
 /* ADDRESS: GOLDTL 0x00446df0 */
 void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
@@ -793,31 +793,31 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 	vfs_ReadDwordTL(s, &ver);
 	if ((ver & 0xffff0000) == 0x3a6c0000 && ver >= 0x3a6c00b9) {
 		n = d3_GetSceneVersionSlotCount(ver);
-		vfs_ReadDword(s, &f);
-		vfs_ReadVec3(s, &d3_SceneAmbientColor);
-		vfs_ReadVec3(s, &d3_SceneLightingVec);
+		bio_rd_int(s, &f);
+		bio_rd_vec(s, &d3l_AmbColor);
+		bio_rd_vec(s, &d3_SceneLightingVec);
 		vfs_ReadDwordTL(s, &color);
-		vfs_ReadDword(s, &f);
-		vfs_ReadDword(s, &g);
-		d3_SetFog(f, g, color);
+		bio_rd_int(s, &f);
+		bio_rd_int(s, &g);
+		d3_SetFogMode(f, g, color);
 		for (i = 0; i < n; i++) {
-			vfs_ReadVec3(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
-			vfs_ReadVec3(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
+			bio_rd_vec(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
+			bio_rd_vec(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
 			for (k = 0; k < 6; k++) {
 				vfs_ReadDwordTL(s, &col);
 				((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].color = col;
-				vfs_ReadDword(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f4);
-				vfs_ReadDword(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f8);
+				bio_rd_int(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f4);
+				bio_rd_int(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f8);
 			}
 		}
-		vfs_ReadByte(s, &more);
+		bio_rd_byte(s, &more);
 		while (more) {
 			rd_object(s, 0, ver, 0);
-			vfs_ReadByte(s, &more);
+			bio_rd_byte(s, &more);
 		}
 	}
 	if (stream == 0) {
-		CloseVfsStream(s);
+		vfs_fclose(s);
 	}
 }
 #endif
@@ -857,50 +857,50 @@ void d3_SaveScene(const char* name, void* stream)
 			return;
 		}
 	}
-	vfs_WriteInt(s, 0x3a6c00bb);
-	vfs_WriteCString(s, (const char*) d3_MegaCamera);
+	bio_wr_int(s, 0x3a6c00bb);
+	bio_wr_string(s, (const char*) d3_MegaCamera);
 #ifdef REBREW_GOLD
-	((void (*)(void*, float)) vfs_WriteInt)(s, d3_SceneFogDistance);
-	vfs_WriteVec3(s, &d3_SceneAmbientColor);
-	vfs_WriteVec3(s, &d3_SceneLightingVec);
-	vfs_WriteInt(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
-	vfs_WriteInt(s, d3_FogColor);
-	((void (*)(void*, float)) vfs_WriteInt)(s, d3_ScanHeadStorage.d3_SceneFogStart);
-	((void (*)(void*, float)) vfs_WriteInt)(s, d3_FrameDepthBuffers.d3_SceneFogEnd);
+	((void (*)(void*, float)) bio_wr_int)(s, d3_SceneFogDistance);
+	bio_wr_vec(s, &d3l_AmbColor);
+	bio_wr_vec(s, &d3_SceneLightingVec);
+	bio_wr_int(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
+	bio_wr_int(s, d3_FogColor);
+	((void (*)(void*, float)) bio_wr_int)(s, d3_ScanHeadStorage.d3_SceneFogStart);
+	((void (*)(void*, float)) bio_wr_int)(s, d3_FrameDepthBuffers.d3_SceneFogEnd);
 	for (i = 0; i < 7; i++) {
-		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
-		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
+		bio_wr_vec(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
+		bio_wr_vec(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
 		for (k = 0; k < 6; k++) {
-			vfs_WriteInt(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].color);
-			((void (*)(void*, float)) vfs_WriteInt)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f4);
-			((void (*)(void*, float)) vfs_WriteInt)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f8);
+			bio_wr_int(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].color);
+			((void (*)(void*, float)) bio_wr_int)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f4);
+			((void (*)(void*, float)) bio_wr_int)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f8);
 		}
 	}
 	n = 0;
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
-		 p = d3_GetNextSceneNode(p)) {
+		 p = d3_GetNextObject(p)) {
 		n++;
 	}
-	vfs_WriteInt(s, n);
+	bio_wr_int(s, n);
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
-		 p = d3_GetNextSceneNode(p)) {
+		 p = d3_GetNextObject(p)) {
 		wr_object((int) s, (Node*) p);
 	}
 #else
 	((void (*)(void*, float)) vfs_WriteInt32)(s, 0.0f);
-	vfs_WriteVec3(s, &d3_SceneAmbientColor);
-	vfs_WriteVec3(s, &d3_SceneLightingVec);
-	vfs_WriteInt(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
-	vfs_WriteInt(s, d3_FogColor);
+	bio_wr_vec(s, &d3l_AmbColor);
+	bio_wr_vec(s, &d3_SceneLightingVec);
+	bio_wr_int(s, ((SCENE_CONFIG*) d3_ActiveScene)->xb4);
+	bio_wr_int(s, d3_FogColor);
 	((void (*)(void*, float)) vfs_WriteInt32)(s, d3_ScanHeadStorage.d3_SceneFogStart);
 	((void (*)(void*, float)) vfs_WriteInt32)(s, d3_FrameDepthBuffers.d3_SceneFogEnd);
 	for (i = 0; i < 7; i++) {
-		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
-		vfs_WriteVec3(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
+		bio_wr_vec(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
+		bio_wr_vec(s, (VECTOR3*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
 		for (k = 0; k < 6; k++) {
-			vfs_WriteInt(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].color);
+			bio_wr_int(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].color);
 			((void (*)(void*, float)) vfs_WriteInt32)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f4);
 			((void (*)(void*, float)) vfs_WriteInt32)(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f8);
 		}
@@ -908,22 +908,22 @@ void d3_SaveScene(const char* name, void* stream)
 	n = 0;
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
-		 p = d3_GetNextSceneNode(p)) {
+		 p = d3_GetNextObject(p)) {
 		n++;
 	}
-	vfs_WriteInt(s, n);
+	bio_wr_int(s, n);
 	for (p = (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 		 p != d3_RootData.d3_SceneRootSentinel;
-		 p = d3_GetNextSceneNode(p)) {
-		d3_WriteSceneNodeTree((int) s, (struct Node*) p);
+		 p = d3_GetNextObject(p)) {
+		wr_object((int) s, (struct Node*) p);
 	}
 #endif
-	vfs_WriteByte(s, d3_CurrentFloor != 0);
+	bio_wr_byte(s, d3_CurrentFloor != 0);
 	if (d3_CurrentFloor != 0) {
-		d3_SaveFloor(s, (char*) d3_CurrentFloor);
+		wr_floor(s, (char*) d3_CurrentFloor);
 	}
 	d3_WriteEventTable(s, (void*) ((SCENE_CONFIG*) d3_ActiveScene)->x3c8);
 	if (stream == 0) {
-		CloseVfsStream(s);
+		vfs_fclose(s);
 	}
 }

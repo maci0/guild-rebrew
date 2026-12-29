@@ -82,7 +82,7 @@
       "guard": "box_active && alive && controllable && in_scene && inside",
       "calls": [
         "gm_GetEntityControlMask",
-        "d3_UpdateObjectCameraTransform",
+        "d3_UpdateObjectMatrices",
         "D3DXVec3Project"
       ],
       "doc": "The player's rectangle covers this character, so it is marked.",

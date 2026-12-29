@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-daily-council-event.json`](../../data/actions/action-daily-council-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs every day at 17:00. While an Amt (public office) still wants applicants it spawns one or two candidate characters, waits for both spawn commands, files their applications and looks for the next office 5 minutes later. When no office is left it sleeps until 17:00 of the next day. The record never finishes by itself.
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record allocated |  | initial | The record was just allocated by he_CreateEventFromRequest and the create handler is about to run. |  |
+| Record allocated |  | initial | The record was just allocated by he_AllocHandlungsEinheit and the create handler is about to run. |  |
 | 0 Find office wanting applicants | `0` | normal | The event looks for an Amt (public office) that still wants applicants. |  |
 | 1 Wait for candidate spawns | `1` | normal | Candidate characters were requested for the office. The event waits until both requests are answered. | [Office candidate spawn slot](action-daily-council-candidate-slot.md) |
 | -1 Cancelled | `-1` | normal | The action is over or was cancelled. The next dispatch only cleans up and frees the record. |  |
@@ -59,8 +59,8 @@ stateDiagram-v2
 | 1 | Record allocated | create |  | 0 Find office wanting applicants | The town will look for applicants for its vacant offices every day at 17:00. Due today at 17:00, or tomorrow when the current hour is 17 or later. +0xac = 0, +0xb0 = 0x1b, +0xb4 = +0xb8 = -1. | `search_arg = 27`<br>`slot1 = 0`<br>`slot2 = 0` | `gm_AddTime` `cm_SendSetHE` | `he_AllocDailyCouncilEvent:16` |
 | 2 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | any state | set-he-cancel |  | -1 Cancelled | Another part of the game ends the event through a state update. No sender was found in the reviewed code. |  |  | `cm_ExSetHE:19` |
-| 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `he_RunDailyCouncilEvent:7` |
-| 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `he_RunDailyCouncilEvent:7` |
+| 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeHandlungsEinheit` | `he_RunDailyCouncilEvent:7` |
+| 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeHandlungsEinheit` | `he_RunDailyCouncilEvent:7` |
 | 6 | 0 Find office wanting applicants | tick | `!replica && cmd_done && search_arg == 0` | 0 Find office wanting applicants | Same reschedule as the next transition. Not reachable through the writers in these two functions. | `search_arg = 27`<br>`days_slept++` | `gm_AddTime` `cm_SendSetHE` | `he_RunDailyCouncilEvent:27` |
 | 7 | 0 Find office wanting applicants | tick | `!replica && cmd_done && !office_found` | 0 Find office wanting applicants | No office wants applicants: due + 24 hours at 17:00, fields reset, cm_SendSetHE(0). | `days_slept++` | `amt_FindOfficeWantingApplicants` `gm_AddTime` `cm_SendSetHE` | `he_RunDailyCouncilEvent:39` |
 | 8 | 0 Find office wanting applicants | tick | `!replica && cmd_done && 1` | 1 Wait for candidate spawns | Spawns one candidate and, in 2 of 3 cases, a second one for the office at +0xac. Due = now. | `slot1 = 1`<br>`slot2 = second_candidate` | `amt_FindOfficeWantingApplicants` `amt_SpawnOfficeCandidate` `gm_RandomMod` `cm_SendSetHE` | `he_RunDailyCouncilEvent:90` |
@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_AllocDailyCouncilEvent() | Create handler called from he_CreateEventFromRequest. |
-| `tick` | dispatch from he_RunDueActions | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
+| `create` | he_AllocDailyCouncilEvent() | Create handler called from he_AllocHandlungsEinheit. |
+| `tick` | dispatch from he_Update | One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid. |
 | `set-he-cancel` | cm_ExSetHE with mode -1 | Another function cancels the record. The handler itself never sends -1. |
 
@@ -109,4 +109,4 @@ stateDiagram-v2
 
 - he_RunDailyCouncilEvent and he_AllocDailyCouncilEvent are RELOC in GOLDTL; the C bodies are the evidence.
 - The name DailyCouncilEvent is the reconstruction's. The code only shows office applicant handling through amt_FindOfficeWantingApplicants, amt_SpawnOfficeCandidate and amt_PurchaseOfficeApplication.
-- 0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (amt_FindOfficeWantingApplicants:1, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b.
+- 0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (amt_FindOfficeWantingApplicants:1, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_GetAmtInstByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b.

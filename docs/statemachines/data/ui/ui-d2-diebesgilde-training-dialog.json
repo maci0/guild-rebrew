@@ -29,7 +29,7 @@
    "role": "input",
    "type": "bool",
    "init": 0,
-   "doc": "d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+   "doc": "sv_MeisterAktiv(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
   }
  ],
  "events": [
@@ -71,7 +71,7 @@
    "id": "blocked",
    "label": "Not opened",
    "kind": "final",
-   "doc": "The building's master runs the business, so the training form does not open; d2_CheckOwnerBlocked shows message 0x78 with the master's name instead."
+   "doc": "The building's master runs the business, so the training form does not open; sv_MeisterAktiv shows message 0x78 with the master's name instead."
   },
   {
    "id": "clean",
@@ -96,7 +96,7 @@
    "to": "c-owner",
    "event": "open",
    "calls": [
-    "d2_CheckOwnerBlocked"
+    "sv_MeisterAktiv"
    ],
    "doc": "The player opens the training in the guild.",
    "src": "d2_RunDiebesgildeTraining:6"
@@ -107,7 +107,7 @@
    "guard": "owner_blocked",
    "calls": [
     "gm_FindBuildingOwner",
-    "d2_ShowModalMessageBox"
+    "sv_MessageBox"
    ],
    "doc": "The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it.",
    "src": "d2_RunDiebesgildeTraining:6"
@@ -182,14 +182,14 @@
    "event": "right-click",
    "calls": [
     "d2_DestroyForm",
-    "d3_EndCameraAndUiMode"
+    "sv_ZoomOut"
    ],
    "doc": "With nothing selected the right click leaves the dialog.",
    "src": "d2_RunDiebesgildeTraining:13"
   }
  ],
  "notes": [
-  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
   "d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog:6-37).",
   "d2_UpdateTrainingRows, not covered by this machine, maintains the rows and counters. Loop flags 0x677c7.",
   "The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows:144-155), so the machine's return to clean lasts only while no item field is set."

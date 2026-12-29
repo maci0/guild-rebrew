@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, 0x140, gm_ActiveTownIndex) returned nonzero: the player's store list (player +0x178) holds at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex (gm_QueryEntitySum)."
+      "doc": "sv_CompareSpielerWaehrung(player, 0x140, gm_ActiveTownIndex) returned nonzero: the player's store list (player +0x178) holds at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex (gm_QueryEntitySum)."
     },
     {
       "name": "amount",
@@ -37,7 +37,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "ret",
@@ -80,7 +80,7 @@
       "id": "check",
       "label": "Stock check",
       "kind": "choice",
-      "doc": "Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. d2_RunAblassDialog passes the same id with its price to gm_CheckEntityStock and to cm_RequestMoveCredits, so it is the stock the game pays prices from."
+      "doc": "Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. lc_KircheAblass passes the same id with its price to sv_CompareSpielerWaehrung and to cm_RequestMoveCredits, so it is the stock the game pays prices from."
     },
     {
       "id": "open",
@@ -99,7 +99,7 @@
       "from": "idle",
       "to": "check",
       "event": "enter",
-      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog:166) or the Personalbuch (d2_ShowPersonalbuch:277).",
+      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog:166) or the Personalbuch (ob_Personalbuch:277).",
       "src": "d2_PromptSoeldnerAmountDialog:11"
     },
     {
@@ -110,26 +110,26 @@
         "ret = 0"
       ],
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "gm_QueryEntitySum",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
-      "doc": "The store holds too little: gm_CheckEntityStock shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned.",
+      "doc": "The store holds too little: sv_CompareSpielerWaehrung shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned.",
       "src": "d2_PromptSoeldnerAmountDialog:11"
     },
     {
       "from": "check",
       "to": "open",
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "gm_AccumulateTyped2",
         "d2_SetElementValue",
         "d2_CenterDialogWindows",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32.",
       "src": "d2_PromptSoeldnerAmountDialog:18"
@@ -143,7 +143,7 @@
         "close_requested = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "d2_GetControlValue"
       ],
       "doc": "The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book.",

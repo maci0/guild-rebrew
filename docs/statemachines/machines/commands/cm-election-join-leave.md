@@ -81,13 +81,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ChkJoinLeaveElection` | C source | EXACT | GOLDTL `0x004c7400` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ChkHandleStammtisch` | C source | EXACT | GOLDTL `0x004c7400` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExJoinLeaveElection` | C source | EXACT | SERVER `0x1000fd50` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ChkJoinLeaveElection` | C source | EXACT | SERVER `0x1000d110` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ChkHandleStammtisch` | C source | EXACT | SERVER `0x1000d110` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- Check twins: client cm_ChkJoinLeaveElection at cm_ChkJoinLeaveElection:1, server at SERVER.cm_ChkJoinLeaveElection:1. They return the same verdicts without writing.
+- Check twins: client cm_ChkHandleStammtisch at cm_ChkHandleStammtisch:1, server at SERVER.cm_ChkHandleStammtisch:1. They return the same verdicts without writing.
 - The client handler for slot 0x54 is cm_ClientExJoinLeaveElection in command.c (GOLDTL 0x004cd090). The transitions cite the server handler.
 - The handler presets status 2 and writes status 1 on the accepting paths.
-- For 'cler' the check returns 1 when the election object is missing, the handler likewise (cm_ChkJoinLeaveElection:81, cm_ExJoinLeaveElection:95).
+- For 'cler' the check returns 1 when the election object is missing, the handler likewise (cm_ChkHandleStammtisch:81, cm_ExJoinLeaveElection:95).

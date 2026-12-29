@@ -8,7 +8,7 @@
   "summary": "Builds the battlefield for a shown fight: picks the scenario scene from the fight type and the target building, clears all per-battle tables, loads weapon sounds and the voice sets of both sides, spawns the fighters, puts the raided carts and their goods on the map and blocks the map border.",
   "sources": [
     {
-      "function": "cut_SetupBattleArena",
+      "function": "cmb_Init",
       "module": "GOLDTL",
       "va": "0x004d1ff0",
       "basis": "native"
@@ -377,8 +377,8 @@
       "to": "spawn",
       "event": "advance",
       "calls": [
-        "cut_SpawnCombatActor",
-        "SelectTextureSet"
+        "cmb_CopyPlayer",
+        "d3_SelectTextureSet"
       ],
       "src": "0x004d2608",
       "doc": "No cart bookkeeping is needed."
@@ -388,8 +388,8 @@
       "to": "spawn",
       "event": "advance",
       "calls": [
-        "cut_SpawnCombatActor",
-        "SelectTextureSet"
+        "cmb_CopyPlayer",
+        "d3_SelectTextureSet"
       ],
       "src": "0x004d2604",
       "doc": "All queued commands are confirmed."
@@ -399,17 +399,17 @@
       "to": "carts",
       "event": "advance",
       "calls": [
-        "d3_TraverseSceneObjects",
-        "d3_FindSceneObject",
+        "d3_EnumObjectsUniverseNoUserData",
+        "d3_FindObject",
         "d3_SetObjectVisible",
         "gm_ShuffleBytes",
-        "gm_QueryEntities",
-        "gm_FindRecordById",
-        "gm_NextEntityQueryMatch",
-        "d3_TransformPoint",
-        "d3_LoadObjectFile",
-        "d3_SetNodePosition",
-        "d3_SetSubtreeVisible"
+        "gm_ff_Objekt",
+        "gm_FindObjektById",
+        "gm_fn_Objekt",
+        "d3r_World",
+        "d3_LoadObjectGroup",
+        "d3_SetObjectPosition",
+        "d3_SetObjectTreeVisible"
       ],
       "src": "0x004d270b",
       "doc": "The units standing in the arena scene are collected into ch_ContextCharacters."
@@ -419,7 +419,7 @@
       "to": "border",
       "event": "advance",
       "calls": [
-        "d3sm_Rebuild"
+        "d3sm_Update"
       ],
       "src": "0x004d297a",
       "doc": "Carts and crates are placed."
@@ -437,7 +437,7 @@
   ],
   "notes": [
     "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
-    "Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. The table resets (0x4d2170 to 0x4d21f0: start and end addresses, counts 0x20, 0x400, 0x40, 0x80, 0x10e0, strides 0x14, 0x21c and 0x20), the float constants (1.1 at 0x664ef8 for the arena scale, 1.2 at 0x6629d8, 1.4f at 0x662998 for the damage factor) and the four index formulas of the border loop (0x4d2988 to 0x4d2a1a) were also compared and agree with cut_SetupBattleArena:99-130,219,253,369,358-367.",
+    "Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. The table resets (0x4d2170 to 0x4d21f0: start and end addresses, counts 0x20, 0x400, 0x40, 0x80, 0x10e0, strides 0x14, 0x21c and 0x20), the float constants (1.1 at 0x664ef8 for the arena scale, 1.2 at 0x6629d8, 1.4f at 0x662998 for the damage factor) and the four index formulas of the border loop (0x4d2988 to 0x4d2a1a) were also compared and agree with cmb_Init:99-130,219,253,369,358-367.",
     "Cart entity types 0x134, 0x135 and 0x136 select the small, medium and large cart model.",
     "The sample bank globals are named Attacker* for the building at +0x10c and Defender* for the building at +0x14."
   ]

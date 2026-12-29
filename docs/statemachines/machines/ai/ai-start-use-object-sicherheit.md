@@ -62,27 +62,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit:1` |
-| 2 | Selected (returns 0x22 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit:1` |
-| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `ai_StartUseObjectSicherheit:12` |
-| 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectSicherheit:12` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 10` | Rejected (returns 0) | The inventory is full without one of the ten objects, or every one of them is blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectSicherheit:25` |
-| 6 | Inventory usable? | automatic |  | Owns a safety object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectSicherheit:26` |
-| 7 | Owns a safety object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate to sub-method | The character owns no safety object, so it first wants to buy a random missing one. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}. | `request_code = 2` | `gm_RandomMod` | `ai_StartUseObjectSicherheit:30` |
-| 8 | Owns a safety object? | automatic | `cnt_free != 0` | How is the object used? | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectSicherheit:52` |
-| 9 | Owns a safety object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectSicherheit:85` |
-| 10 | How is the object used? | automatic | `idx == 0` | Delegate to sub-method | Object 0x17c is offered with request code 4, the code the health method uses for its own objects 0x17e and 0x175 and the APS method for 0x173. | `request_code = 4` |  | `ai_StartUseObjectSicherheit:64` |
-| 11 | How is the object used? | automatic | `idx < 4` | Delegate to sub-method | Slots 1 to 3 are offered with request code 3. | `request_code = 3` |  | `ai_StartUseObjectSicherheit:72` |
-| 12 | How is the object used? | automatic |  | Selected (returns 0x22 or sub-method id) | The character will use the object that gives it safety. out1 = {type 1, object id}, out2 = {type 0, -1, -1, d 0x22}. | `request_code = 0`<br>`ret = 0x22`<br>returns `0x22` |  | `ai_StartUseObjectSicherheit:79` |
-| 13 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x22 or sub-method id) | A method takes the request and is returned in place of 0x22. Call sites at ai_StartUseObjectSicherheit:41,64,72. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectSicherheit:41` |
-| 14 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectSicherheit:46` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjSicherheit:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjSicherheit:1` |
+| 2 | Selected (returns 0x22 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjSicherheit:1` |
+| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `am_PssblUseObjSicherheit:12` |
+| 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblUseObjSicherheit:12` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 10` | Rejected (returns 0) | The inventory is full without one of the ten objects, or every one of them is blocked, so the method is refused. | returns `0` | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjSicherheit:25` |
+| 6 | Inventory usable? | automatic |  | Owns a safety object? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjSicherheit:26` |
+| 7 | Owns a safety object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate to sub-method | The character owns no safety object, so it first wants to buy a random missing one. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}. | `request_code = 2` | `gm_RandomMod` | `am_PssblUseObjSicherheit:30` |
+| 8 | Owns a safety object? | automatic | `cnt_free != 0` | How is the object used? | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `am_PssblUseObjSicherheit:52` |
+| 9 | Owns a safety object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `am_PssblUseObjSicherheit:85` |
+| 10 | How is the object used? | automatic | `idx == 0` | Delegate to sub-method | Object 0x17c is offered with request code 4, the code the health method uses for its own objects 0x17e and 0x175 and the APS method for 0x173. | `request_code = 4` |  | `am_PssblUseObjSicherheit:64` |
+| 11 | How is the object used? | automatic | `idx < 4` | Delegate to sub-method | Slots 1 to 3 are offered with request code 3. | `request_code = 3` |  | `am_PssblUseObjSicherheit:72` |
+| 12 | How is the object used? | automatic |  | Selected (returns 0x22 or sub-method id) | The character will use the object that gives it safety. out1 = {type 1, object id}, out2 = {type 0, -1, -1, d 0x22}. | `request_code = 0`<br>`ret = 0x22`<br>returns `0x22` |  | `am_PssblUseObjSicherheit:79` |
+| 13 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x22 or sub-method id) | A method takes the request and is returned in place of 0x22. Call sites at am_PssblUseObjSicherheit:41,64,72. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjSicherheit:41` |
+| 14 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjSicherheit:46` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartUseObjectSicherheit() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblUseObjSicherheit() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -96,15 +96,15 @@ stateDiagram-v2
 | `idx` | input | int | 5 | 0..9 | Slot index of the owned object reached from the random start. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |
 | `request_code` | output | int | 0 | 2 = buy, 3 = use, code 3, 4 = use, code 4 | Request code passed to ai_SelectBestMethod, 0 for direct use. |
-| `ret` | output | int | 0 |  | Return value of ai_StartUseObjectSicherheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblUseObjSicherheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectSicherheit` | C source | EXACT | GOLDTL `0x0049b7c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblUseObjSicherheit` | C source | EXACT | GOLDTL `0x0049b7c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
 - Addresses: GOLD 0x0049bd80, GOLDDE 0x0049bd90, GOLDTL 0x0049b7c0 and GOLDDETL 0x0048a200.
-- Slot order: 0x17c, 0x171, 0x16f, 0x15c, 0x15a, 0x22e, 0x22a, 0x2b4, 0x2b5, 0x2b3. The run callback is ai_RunSecurityObject, outside this slice part.
+- Slot order: 0x17c, 0x171, 0x16f, 0x15c, 0x15a, 0x22e, 0x22a, 0x2b4, 0x2b5, 0x2b3. The run callback is am_ExecUseObjSicherheit, outside this slice part.

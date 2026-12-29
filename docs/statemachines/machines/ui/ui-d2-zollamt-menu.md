@@ -20,7 +20,7 @@ Reviewed: a second reader compared every transition with the code.
 stateDiagram-v2
     direction LR
     state "Frame loop∶ hotspots registered" as s0
-    state "In d2_ShowPersonalbuch" as s1
+    state "In ob_Personalbuch" as s1
     state "In d2_ShowProductionSelection" as s2
     state "In d2_SelectPatrolTarget" as s3
     state "In d2_StartZollkasseTargetSelect" as s4
@@ -46,7 +46,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
-| In d2_ShowPersonalbuch |  | normal | The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends. |  |
+| In ob_Personalbuch |  | normal | The player is inside the screen opened by ob_Personalbuch. The room HUD is suspended until that screen ends. |  |
 | In d2_ShowProductionSelection |  | normal | The player is inside the screen opened by d2_ShowProductionSelection. The room HUD is suspended until that screen ends. |  |
 | In d2_SelectPatrolTarget |  | normal | The player is inside the screen opened by d2_SelectPatrolTarget. The room HUD is suspended until that screen ends. |  |
 | In d2_StartZollkasseTargetSelect |  | normal | The player is inside the screen opened by d2_StartZollkasseTargetSelect. The room HUD is suspended until that screen ends. |  |
@@ -57,8 +57,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x200) != 0` | In d2_ShowPersonalbuch | The player clicked staff book (string 0x6aa34c) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 1` | `d2_ShowPersonalbuch` | `d2_RunZollamtMenu:35` |
-| 1 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu:35` |
+| 0 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x200) != 0` | In ob_Personalbuch | The player clicked staff book (string 0x6aa34c) while it is offered, so the game opens ob_Personalbuch on top of the room view. | `opened = 1` | `ob_Personalbuch` | `d2_RunZollamtMenu:35` |
+| 1 | In ob_Personalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu:35` |
 | 2 | Frame loop: hotspots registered | click-a | `(uiFlags & 0x200) != 0` | In d2_ShowProductionSelection | The player clicked hotspot at string 0x6ab3a0 while it is offered, so the game opens d2_ShowProductionSelection on top of the room view. | `opened = 2` | `d2_ShowProductionSelection` | `d2_RunZollamtMenu:38` |
 | 3 | In d2_ShowProductionSelection | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu:38` |
 | 4 | Frame loop: hotspots registered | click-b | `(uiFlags & 0x200) != 0` | In d2_SelectPatrolTarget | The player clicked hotspot at string 0x6ab394 while it is offered, so the game opens d2_SelectPatrolTarget on top of the room view. | `opened = 3` | `d2_SelectPatrolTarget` | `d2_RunZollamtMenu:41` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-personal` | Click staff book (string 0x6aa34c) | The player clicks the room object or contact point staff book (string 0x6aa34c). |
 | `click-a` | Click hotspot at string 0x6ab3a0 | The player clicks the room object or contact point hotspot at string 0x6ab3a0. |
 | `click-b` | Click hotspot at string 0x6ab394 | The player clicks the room object or contact point hotspot at string 0x6ab394. |
@@ -86,7 +86,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Mask 0x200 gates both registering all hotspots and the click test; mask 0x400 is not read here. |
-| `hasKasse` | input | bool | 0 |  | gm_QueryEntities(building, 2, 6, 0, 0x147) or (..., 0x148) is nonzero. The two upgrades register different hotspot strings (0x6ab384, 0x6ab368). |
+| `hasKasse` | input | bool | 0 |  | gm_ff_Objekt(building, 2, 6, 0, 0x147) or (..., 0x148) is nonzero. The two upgrades register different hotspot strings (0x6ab384, 0x6ab368). |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

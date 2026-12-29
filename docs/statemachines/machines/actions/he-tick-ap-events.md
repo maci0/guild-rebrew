@@ -4,7 +4,7 @@ Generated from [`data/actions/he-tick-ap-events.json`](../../data/actions/he-tic
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md)
 
-Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_TickApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.
+Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. main_RundenEnde calls he_DeleteApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-tick-ap-events)
 
@@ -37,15 +37,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Active | round | `countdown - 1 <= 0` | Cleared | The event in this slot has run for its last round. Its data is wiped so the slot is free. | `countdown--` |  | `he_TickApEvents:9` |
-| 1 | Active | round |  | Active | A round passes and the event in this slot has one round less to live. | `countdown--` |  | `he_TickApEvents:8` |
-| 2 | Cleared | round | `countdown > -128` | Cleared | Empty slots keep counting down and are cleared again each round. | `countdown--` |  | `he_TickApEvents:9` |
+| 0 | Active | round | `countdown - 1 <= 0` | Cleared | The event in this slot has run for its last round. Its data is wiped so the slot is free. | `countdown--` |  | `he_DeleteApEvents:9` |
+| 1 | Active | round |  | Active | A round passes and the event in this slot has one round less to live. | `countdown--` |  | `he_DeleteApEvents:8` |
+| 2 | Cleared | round | `countdown > -128` | Cleared | Empty slots keep counting down and are cleared again each round. | `countdown--` |  | `he_DeleteApEvents:9` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `round` | he_TickApEvents() | One call from gm_RunRoundUpdate. |
+| `round` | he_DeleteApEvents() | One call from main_RundenEnde. |
 
 ## Variables
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_TickApEvents` | C source | EXACT | GOLDTL `0x00546f80` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
+| `he_DeleteApEvents` | C source | EXACT | GOLDTL `0x00546f80` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 

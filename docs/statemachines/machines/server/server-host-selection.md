@@ -43,7 +43,7 @@ stateDiagram-v2
 | Host in lobby | `0x400` | normal | The client in the first seat is the host of the session. |  |
 | Host uploads savegame | `0x400 \| 0x8` | normal | The host is the client that sends the world savegame to the server. |  |
 | Session ended by host |  | final | Log "Terminating, serving host requested <<END OF SESSION>>". |  |
-| Started without host |  | final | No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets runs at ServerMainThread:172: it closes every client socket and the listen socket, calls WSACleanup, frees the entities and shuts down the allocator and the log. ServerMainThread then still sends the start commands (payload 2) into the slot buffers; their sockets are closed, and what follows was not traced further. |  |
+| Started without host |  | final | No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets runs at ServerMainThread:157: it closes every client socket and the listen socket, calls WSACleanup, frees the entities and shuts down the allocator and the log. ServerMainThread then still sends the start commands (payload 2) into the slot buffers; their sockets are closed, and what follows was not traced further. |  |
 
 ## Transitions
 
@@ -53,9 +53,9 @@ stateDiagram-v2
 | 1 | No host slot | accept |  | No host slot | A client in another seat joins as a normal player. |  |  | `srv_AcceptConnections:63` |
 | 2 | No host slot | hello |  | No host slot | A normal player is told its connection id and that it is not the host. | `is_host_reply = 2` | `srv_PutConnSCommand` | `srv_LoadBuf:57` |
 | 3 | Host in lobby | hello |  | Host in lobby | The host is told its connection id and that it is the host. | `is_host_reply = 1` | `srv_PutConnSCommand` | `srv_LoadBuf:57` |
-| 4 | Host in lobby | leave |  | Session ended by host | The host left the lobby, so the server shuts the session down. |  |  | `ServerMainThread:137` |
-| 5 | Host in lobby | lobby-end |  | Host uploads savegame | The lobby is over and the host is told to send the savegame. | `start_payload = 9` |  | `ServerMainThread:222` |
-| 6 | No host slot | lobby-end |  | Started without host | No host exists when the lobby ends. Instead of asking for a savegame the server tears down its sockets and game state with srv_CleanupSockets. | `start_payload = 2` | `srv_CleanupSockets` `srv_PutConnSCommand` | `ServerMainThread:172` |
+| 4 | Host in lobby | leave |  | Session ended by host | The host left the lobby, so the server shuts the session down. |  |  | `ServerMainThread:122` |
+| 5 | Host in lobby | lobby-end |  | Host uploads savegame | The lobby is over and the host is told to send the savegame. | `start_payload = 9` |  | `ServerMainThread:207` |
+| 6 | No host slot | lobby-end |  | Started without host | No host exists when the lobby ends. Instead of asking for a savegame the server tears down its sockets and game state with srv_CleanupSockets. | `start_payload = 2` | `srv_CleanupSockets` `srv_PutConnSCommand` | `ServerMainThread:157` |
 
 ## Events
 
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- A leave request from a non host slot only closes that slot (ServerMainThread:146).
+- A leave request from a non host slot only closes that slot (ServerMainThread:131).
 - The reply to command 3 carries the connection id at +0x14 and 1 for the host or 2 for other clients at +0x18 (srv_LoadBuf:54).
 - SERVERDE writes the same two reply fields with an if and else instead of a conditional expression (srv_LoadBuf:45).

@@ -53,8 +53,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Chronicle on | load | `!file_ok` | Chronicle off | The town has no history file, so there is no chronicle in this game. | `entries_passed = 0` | `txt_FindTextBank` `txt_ReloadTextFile` | `hst_LoadHistoryText:19` |
-| 1 | Chronicle on | load |  | Chronicle on | The cursor is set to the first entry of the town's file and the four person groups are emptied. | `entries_passed = 0` | `txt_FindTextBank` | `hst_LoadHistoryText:26` |
+| 0 | Chronicle on | load | `!file_ok` | Chronicle off | The town has no history file, so there is no chronicle in this game. | `entries_passed = 0` | `io_GetTextFile` `txt_ReloadTextFile` | `hst_LoadHistoryText:19` |
+| 1 | Chronicle on | load |  | Chronicle on | The cursor is set to the first entry of the town's file and the four person groups are emptied. | `entries_passed = 0` | `io_GetTextFile` | `hst_LoadHistoryText:26` |
 | 2 | Chronicle off | load |  | Chronicle off | Loading sets the cursor but never switches the chronicle on by itself. | `entries_passed = 0` |  | `hst_LoadHistoryText:26` |
 | 3 | Chronicle off | enable |  | Chronicle on | The chronicle is allowed to appear in this game. |  | `hst_SetHistoryScrollModeFlag` | `0x005452de` |
 | 4 | Chronicle on | disable |  | Chronicle off | The chronicle is suppressed for a session started with mask 4 of the client mode byte (test al, 4 at 0x005438f3). What this mask stands for is not decided here. |  | `hst_SetHistoryScrollModeFlag` | `0x00543905` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `load` | hst_LoadHistoryText() | The game loop prepares the chronicle of the active town for a game. |
 | `enable` | hst_SetHistoryScrollModeFlag(1) | WinMain switches the chronicle on in its start-up path. |
-| `disable` | hst_SetHistoryScrollModeFlag(0) | main_RunGameLoop switches the chronicle off when mask 4 of the client mode byte (0x7747b0) is set. |
+| `disable` | hst_SetHistoryScrollModeFlag(0) | main_PlayGame switches the chronicle off when mask 4 of the client mode byte (0x7747b0) is set. |
 | `read` | hst_ReadNextChronicleEntry / hst_ReadDueText | A scroll window asks for the next due entry. |
 
 ## Variables
@@ -101,7 +101,7 @@ stateDiagram-v2
 | `hst_ReadDueText` | C source | EXACT | GOLDTL `0x004b33c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `hst_ParseTextPasses` | C source | EXACT | GOLDTL `0x004b2dd0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `WinMain` | native disassembly | EXACT | GOLDTL `0x00544c50` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
-| `main_RunGameLoop` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_PlayGame` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 

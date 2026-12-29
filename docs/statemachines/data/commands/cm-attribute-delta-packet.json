@@ -136,7 +136,7 @@
         "count = 0"
       ],
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "src": "cm_BeginPacketFieldDelta:7",
       "doc": "Game code starts describing changes to one record."

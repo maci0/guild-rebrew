@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-hauch-des-verfalls.json`](../../data/actions/he-start-hauch-des-verfalls.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Hauch des Verfalls (breath of decay) action](action-hauch-des-verfalls.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Hauch des Verfalls (breath of decay) action](action-hauch-des-verfalls.md)
 
 Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of action-hauch-des-verfalls.
 
@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Untouched (hold flag) | `0` | final | The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game. |  |
-| Cancel sent and freed | `-1` | final | The house already has this spell on the same target, so the second cast is dropped: cm_SendSetHE(-1) and he_FreeAction run in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists. |  |
+| Cancel sent and freed | `-1` | final | The house already has this spell on the same target, so the second cast is dropped: cm_SendSetHE(-1) and he_FreeHandlungsEinheit run in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists. |  |
 | Freed: f_b4 entity missing |  | final | The entity referenced by f_b4 is gone, so the cast is discarded silently. What f_b4 identifies is unknown. |  |
 | 0 Armed | `0` | final | The Hauch des Verfalls (breath of decay) is active on the target. action_state = 0 written directly, f_bc = 0, due time now + 1 minute, the acting house loses f_b8 action points, crime type 0x1b is recorded. |  |
 
@@ -49,15 +49,15 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartHauchDesVerfalls:7` |
-| 1 | Record filled, action_state 0 | create | `duplicate` | Cancel sent and freed | A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately. | `requested_state = -1`<br>`freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls:12` |
-| 2 | Record filled, action_state 0 | create | `!f_b4_entity_found` | Freed: f_b4 entity missing | A required participant of the spell no longer exists. | `freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `he_FreeAction` | `he_StartHauchDesVerfalls:33` |
-| 3 | Record filled, action_state 0 | create |  | 0 Armed | The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute. | `requested_state = 0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls:37` |
+| 1 | Record filled, action_state 0 | create | `duplicate` | Cancel sent and freed | A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately. | `requested_state = -1`<br>`freed = 1` | `gm_LookupEntityRecordById` `he_ff_Handlung` `he_fn_Handlung` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_StartHauchDesVerfalls:12` |
+| 2 | Record filled, action_state 0 | create | `!f_b4_entity_found` | Freed: f_b4 entity missing | A required participant of the spell no longer exists. | `freed = 1` | `gm_LookupEntityRecordById` `he_ff_Handlung` `he_fn_Handlung` `he_FreeHandlungsEinheit` | `he_StartHauchDesVerfalls:33` |
+| 3 | Record filled, action_state 0 | create |  | 0 Armed | The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute. | `requested_state = 0` | `gm_LookupEntityRecordById` `he_ff_Handlung` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls:37` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -66,8 +66,8 @@ stateDiagram-v2
 | `hold` | input | bool | 0 |  | flags & 4 at +0x78 of the action record. The handler returns at once when it is set. |
 | `duplicate` | input | bool | 0 |  | Another kind 0x89 record of the same house with the same f_b0 exists. |
 | `f_b4_entity_found` | input | bool | 1 |  | gm_LookupEntityRecordById(f_b4) returned a record. |
-| `freed` | output | bool | 0 |  | 1 when the handler called he_FreeAction on the record. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `freed` | output | bool | 0 |  | 1 when the handler called he_FreeHandlungsEinheit on the record. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 

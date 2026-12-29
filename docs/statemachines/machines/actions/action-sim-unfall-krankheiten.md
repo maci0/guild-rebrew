@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-sim-unfall-krankheiten.json`](../../data/actions/action-sim-unfall-krankheiten.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Two standing actions, kind 0x66 HE_SIM_UNFALL (accidents) and kind 0x70 HE_SIM_KRANKHEITEN (illnesses), walk the 768 person slots with the same cursor. Every 30 game minutes between 10:00 and 17:30 one run rolls an accident or an illness for the next 12 slots, stepping the slot index by a random stride. After 768 visits the sweep restarts the next day at 10:00 with a new start slot and stride.
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Sweeping | The first run is due at 10:00 of the current day with no sweep set up yet. | `due_minute = 600`<br>`stride = 0`<br>`visited = 0` |  | `he_StartSimUnfall:3` |
 | 1 | any state | cancel |  | -2 Cancelled | The framework cancels the action; both run handlers test for -2 first. |  |  | `RunSimUnfall:13` |
-| 2 | -2 Cancelled | tick |  | Record freed | A cancelled sweep is freed without rolling anything. |  | `he_FreeAction` | `RunSimUnfall:14` |
+| 2 | -2 Cancelled | tick |  | Record freed | A cancelled sweep is freed without rolling anything. |  | `he_FreeHandlungsEinheit` | `RunSimUnfall:14` |
 | 3 | 0 Sweeping | tick | `visited + 12 >= 768` | 0 Sweeping | The last 12 slots of the sweep are rolled. The cursor is cleared and the next sweep starts the next day at 10:00 with a new stride and start slot. | `runs++`<br>`visited = 0`<br>`stride = 0`<br>`due_minute = 600`<br>`days++` | `gm_RandomMod` `gm_RandomFloat01` `gm_GetBuildingTechEffect` `he_IsEntityEligibleForAccident` `gm_ApplyEntityHealthDelta` `he_HandleAccidentOutcome` | `RunSimUnfall:82` |
 | 4 | 0 Sweeping | tick | `due_minute + 30 >= 1080` | 0 Sweeping | The 17:30 run rolls 12 slots. Adding 30 minutes reaches 18:00, so the next run is moved to 10:00 of the next day. | `runs++`<br>`visited += 12`<br>`due_minute = 600`<br>`days++` | `gm_RandomMod` `gm_RandomFloat01` `gm_GetBuildingTechEffect` `he_IsEntityEligibleForAccident` `gm_ApplyEntityHealthDelta` `he_HandleAccidentOutcome` `gm_AddTime` | `RunSimUnfall:92` |
 | 5 | 0 Sweeping | tick |  | 0 Sweeping | Twelve slots are rolled, a new stride being chosen first when none is set, and the next run is due 30 minutes later. | `runs++`<br>`visited += 12`<br>`due_minute += 30` | `gm_RandomMod` `gm_RandomFloat01` `gm_GetBuildingTechEffect` `he_IsEntityEligibleForAccident` `gm_ApplyEntityHealthDelta` `he_HandleAccidentOutcome` `gm_AddTime` | `RunSimUnfall:91` |
@@ -58,7 +58,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `create` | he_StartSimUnfall() / he_InitSimKrankheiten() | Create handler. Both set the due time to the current game day at 10:00 and clear +0xac, +0xb0 and +0xb4. |
-| `tick` | RunSimUnfall() / RunSimKrankheiten() | Run handler, called by he_RunDueActions once the due time has passed. |
+| `tick` | RunSimUnfall() / RunSimKrankheiten() | Run handler, called by he_Update once the due time has passed. |
 | `cancel` | action_state = -2 | The action framework marks the record cancelled. |
 
 ## Variables
@@ -88,4 +88,4 @@ stateDiagram-v2
 - Strides 3 and 765 share the factor 3 with 768, so a sweep with one of them visits only every third slot, each three times. All other strides are coprime with 768 and visit every slot once.
 - Any action_state other than 0 and -2 makes both run handlers return after setting up the stride, without rolling or rescheduling. No code path that sets such a state for these kinds was found.
 - The creator is the turn start code (see player-turn-begin), which creates one action of each kind when none exists.
-- GOLD has one create handler for both kinds: he_RegisterEventHandlers (GOLD 0x005532b0) registers he_InitTimedActionState (GOLD 0x0054c710) for kind 0x66 with RunSimUnfall (push at 0x005537fb) and for kind 0x70 with RunSimKrankheiten (push at 0x005538eb). Its body equals he_InitSimKrankheiten: due time = current game time with the hour set to 10, minute +0x58, +0x5c, +0xac, +0xb0 and +0xb4 cleared.
+- GOLD has one create handler for both kinds: he_Open1 (GOLD 0x005532b0) registers he_InitTimedActionState (GOLD 0x0054c710) for kind 0x66 with RunSimUnfall (push at 0x005537fb) and for kind 0x70 with RunSimKrankheiten (push at 0x005538eb). Its body equals he_InitSimKrankheiten: due time = current game time with the hour set to 10, minute +0x58, +0x5c, +0xac, +0xb0 and +0xb4 cleared.

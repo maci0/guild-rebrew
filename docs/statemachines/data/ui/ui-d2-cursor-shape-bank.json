@@ -5,7 +5,7 @@
   "parent": "map-ui-places",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). d2_InitOverlayState clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.",
+  "summary": "The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). io_Open clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.",
   "stateVar": "d2_CursorShapeBank != 0",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_InitOverlayState",
+      "function": "io_Open",
       "module": "GOLDTL",
       "va": "0x00473df0",
       "basis": "source"
@@ -51,8 +51,8 @@
   "events": [
     {
       "id": "init",
-      "label": "d2_InitOverlayState()",
-      "doc": "Display setup in main_CreateGameWindowAndDevice and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id."
+      "label": "io_Open()",
+      "doc": "Display setup in main_OpenGfxEngine and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id."
     },
     {
       "id": "draw",
@@ -120,14 +120,14 @@
       "actions": [
         "bank = 0"
       ],
-      "src": "d2_InitOverlayState:6",
+      "src": "io_Open:6",
       "doc": "The overlay reset forgets the bank pointer; the next draw fetches it again."
     },
     {
       "from": "unloaded",
       "to": "unloaded",
       "event": "init",
-      "src": "d2_InitOverlayState:6",
+      "src": "io_Open:6",
       "doc": "The pointer is already 0; the reset recreates the overlay surfaces only."
     }
   ],

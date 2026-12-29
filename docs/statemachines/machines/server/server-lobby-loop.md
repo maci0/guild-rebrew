@@ -71,15 +71,15 @@ stateDiagram-v2
 | 1 | Loop top | pass |  | Count and accept | The server counts the players present and lets one more client in. |  | `srv_AcceptConnections` | `ServerMainThread:77` |
 | 2 | Count and accept | automatic | `connected == max_players && all_ready` | Announce due? | The table is full and everyone ticked ready, so the lobby can close. | `phase_complete = 1` |  | `ServerMainThread:88` |
 | 3 | Count and accept | automatic |  | Announce due? | Players are still missing or not ready. | `phase_complete = 0` |  | `ServerMainThread:93` |
-| 4 | Announce due? | automatic | `elapsed_ms > 3000 \|\| phase_complete` | srv_LoadBuf, ProcessSendData | The session record is broadcast so that searching clients see the game and its player count. | `announces++`<br>`elapsed_ms = 0` | `SendBroadcastPacket` | `ServerMainThread:108` |
-| 5 | Announce due? | automatic |  | srv_LoadBuf, ProcessSendData | No broadcast is due in this pass. |  |  | `ServerMainThread:108` |
-| 6 | srv_LoadBuf, ProcessSendData | automatic | `io_fail` | Datatransfer failed | A client connection failed, which ends the server. |  | `srv_LoadBuf` `ProcessSendData` | `ServerMainThread:114` |
-| 7 | srv_LoadBuf, ProcessSendData | automatic |  | Slots with 0x1000 | Lobby traffic was handled without errors. |  | `srv_LoadBuf` `ProcessSendData` | `ServerMainThread:134` |
-| 8 | Slots with 0x1000 | automatic | `leave_flag && leaver_is_host` | Host ended session | The host left, so the session ends for everybody. |  |  | `ServerMainThread:137` |
-| 9 | Slots with 0x1000 | automatic | `leave_flag` | Sleep | A normal player left and its seat is freed. | `closed_slots++`<br>`leave_flag = 0` | `cm_ClosePlayerConnection` | `ServerMainThread:146` |
-| 10 | Slots with 0x1000 | automatic |  | Sleep | Nobody wants to leave the lobby. |  |  | `ServerMainThread:149` |
+| 4 | Announce due? | automatic | `elapsed_ms > 3000 \|\| phase_complete` | srv_LoadBuf, ProcessSendData | The session record is broadcast so that searching clients see the game and its player count. | `announces++`<br>`elapsed_ms = 0` | `SendBroadcastPacket` | `ServerMainThread:103` |
+| 5 | Announce due? | automatic |  | srv_LoadBuf, ProcessSendData | No broadcast is due in this pass. |  |  | `ServerMainThread:103` |
+| 6 | srv_LoadBuf, ProcessSendData | automatic | `io_fail` | Datatransfer failed | A client connection failed, which ends the server. |  | `srv_LoadBuf` `ProcessSendData` | `ServerMainThread:109` |
+| 7 | srv_LoadBuf, ProcessSendData | automatic |  | Slots with 0x1000 | Lobby traffic was handled without errors. |  | `srv_LoadBuf` `ProcessSendData` | `ServerMainThread:119` |
+| 8 | Slots with 0x1000 | automatic | `leave_flag && leaver_is_host` | Host ended session | The host left, so the session ends for everybody. |  |  | `ServerMainThread:122` |
+| 9 | Slots with 0x1000 | automatic | `leave_flag` | Sleep | A normal player left and its seat is freed. | `closed_slots++`<br>`leave_flag = 0` | `cm_ClosePlayerConnection` | `ServerMainThread:131` |
+| 10 | Slots with 0x1000 | automatic |  | Sleep | Nobody wants to leave the lobby. |  |  | `ServerMainThread:134` |
 | 11 | Sleep | automatic | `phase_complete` | All players ready | The lobby is complete and the server moves on to starting the game. |  |  | `ServerMainThread:73` |
-| 12 | Sleep | automatic |  | Loop top | The server rests briefly before the next poll. |  |  | `ServerMainThread:151` |
+| 12 | Sleep | automatic |  | Loop top | The server rests briefly before the next poll. |  |  | `ServerMainThread:136` |
 
 ## Events
 

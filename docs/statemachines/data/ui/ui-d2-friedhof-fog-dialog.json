@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 0x90, 3, building id) found an action."
+      "doc": "he_ff_Handlung(2, 0, 0x90, 3, building id) found an action."
     },
     {
       "name": "target_picked",
@@ -53,14 +53,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, cost) returned 1."
+      "doc": "sv_CompareSpielerAps(player, cost) returned 1."
     },
     {
       "name": "close_requested",
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "cost",
@@ -143,8 +143,8 @@
       "to": "closed",
       "guard": "already_running",
       "calls": [
-        "d3snd_QueueSound",
-        "d2_ShowModalMessageBox"
+        "snd_SpeechQueued",
+        "sv_MessageBox"
       ],
       "doc": "The graveyard already runs this action. A sound plays, a message box tells the player, and no dialog opens.",
       "src": "d2_OpenFriedhofFogDialog:19"
@@ -163,7 +163,7 @@
       "to": "closed",
       "guard": "!target_picked",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player left the city map without picking a building. The camera returns to normal and nothing is ordered.",
       "src": "d2_OpenFriedhofFogDialog:72"
@@ -224,7 +224,7 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
       "src": "d2_OpenFriedhofFogDialog:148"

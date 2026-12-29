@@ -22,6 +22,6 @@ extern char d3_EditorModeEnabled;
 #endif
 
 /* Gold uses the byte flag; TL's native implementation ignores it. */
-void UpdateSceneLighting(unsigned char flag);
+void d3l_Calc(unsigned char flag);
 
 #endif

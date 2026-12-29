@@ -131,7 +131,7 @@
       "to": "pick",
       "event": "trigger",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_RandomMod"
       ],
       "src": "he_TriggerAhmLabEvent:44",

@@ -9,7 +9,7 @@
  "stateVar": "d2_GreenMsgBoxActiveLock",
  "sources": [
   {
-   "function": "d2_ShowGreenMessageBox",
+   "function": "sv_MessageBoxGreen",
    "module": "GOLDTL",
    "va": "0x005263d0",
    "basis": "source"
@@ -106,12 +106,12 @@
    ],
    "calls": [
     "d2_LoadForm",
-    "io_AppendText",
+    "io_Text",
     "d2_CenterDialogWindows",
     "d2_CreateRadioGroup",
     "d2_SelectRadioGroup"
    ],
-   "src": "d2_ShowGreenMessageBox:20",
+   "src": "sv_MessageBoxGreen:20",
    "doc": "A message or question is put in front of the player and the game waits for the answer."
   },
   {
@@ -120,7 +120,7 @@
    "event": "call",
    "guard": "locked",
    "doc": "Only reachable from code that runs inside the box frame loop.",
-   "src": "d2_ShowGreenMessageBox:16"
+   "src": "sv_MessageBoxGreen:16"
   },
   {
    "from": "open",
@@ -134,7 +134,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowGreenMessageBox:68",
+   "src": "sv_MessageBoxGreen:68",
    "doc": "The player confirms. The caller gets the chosen button number, so any nonzero value means yes."
   },
   {
@@ -149,7 +149,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowGreenMessageBox:62",
+   "src": "sv_MessageBoxGreen:62",
    "doc": "The player cancels with the cancel button or Escape; the caller gets 0, meaning no."
   },
   {
@@ -164,7 +164,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The result keeps its value, 0 unless a button fired in the same frame.",
-   "src": "d2_ShowGreenMessageBox:71"
+   "src": "sv_MessageBoxGreen:71"
   },
   {
    "from": "open",
@@ -178,7 +178,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowGreenMessageBox:77",
+   "src": "sv_MessageBoxGreen:77",
    "doc": "The box was opened with the auto close flag and closes itself because its 500 game ticks are over."
   }
  ],

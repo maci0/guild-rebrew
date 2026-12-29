@@ -9,13 +9,13 @@
   "stateVar": "task + 0x22",
   "sources": [
     {
-      "function": "gm_UpdateTaskProgress",
+      "function": "cmb_ExecuteCommandsMaster",
       "module": "GOLDTL",
       "va": "0x004d8d00",
       "basis": "native"
     },
     {
-      "function": "gm_StartGroundCollectAction",
+      "function": "cmb_ActRobTakeGood",
       "module": "GOLDTL",
       "va": "0x004d8660",
       "basis": "source"
@@ -68,7 +68,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The unit's field +0x16c equals cut_CombatDefenderEntity (GoldTL 0x00772e9c). cut_SetupBattleArena gives that value to the units it spawns at dummy_OFFENSE_ENTRY, so these are the units of the OFF side."
+      "doc": "The unit's field +0x16c equals cut_CombatDefenderEntity (GoldTL 0x00772e9c). cmb_Init gives that value to the units it spawns at dummy_OFFENSE_ENTRY, so these are the units of the OFF side."
     },
     {
       "name": "carrying",
@@ -81,7 +81,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "gm_UpdateTaskProgress, case 6",
+      "label": "cmb_ExecuteCommandsMaster, case 6",
       "doc": "One battle frame for a unit with a carry task."
     }
   ],
@@ -145,7 +145,7 @@
       "calls": [
         "cm_SendCutCommand55",
         "cm_SendCutCommand51",
-        "gm_StartGroundCollectAction"
+        "cmb_ActRobTakeGood"
       ],
       "doc": "The unit reached the item: the collect action starts (cut command 4) and the phase byte is sent as 1.",
       "src": "0x004d99bd"
@@ -171,7 +171,7 @@
       "event": "tick",
       "guard": "tile_found",
       "calls": [
-        "d3_FindSceneObject",
+        "d3_FindObject",
         "d3sm_3D2SuperMap",
         "gm_FindNearestWalkableTile",
         "cm_SendCutCommand51",
@@ -213,8 +213,8 @@
   ],
   "notes": [
     "Phase changes are sent with cm_SendCutCommand51 (the whole task record with the new phase byte), not written locally.",
-    "gm_StartGroundCollectAction (EXACT or RELOC) queues the character action cut_CollectGroundItem with the pickup animation and writes the home building id of the unit into the item. gm_StartGroundPickupAnimation makes the carried object (unit field +0x1ac) visible at the position of the unit and clears the field. Both are reached through the cut command dispatcher cm_ExDispatchCutsceneAction, codes 4 and 5.",
-    "The marker choice is consistent with the spawn: cut_SetupBattleArena (GoldTL 0x004d1ff0) spawns the units of list +0xc0 at dummy_OFFENSE_ENTRY and sets their +0x16c to 0x00772e9c (cut_CombatDefenderEntity) (0x004d2621..0x004d2635), and the units of list +0x80 at dummy_DEFENSE_ENTRY with 0x00772e98 (cut_CombatAttackerEntity) (0x004d267b..0x004d268f). A unit whose +0x16c is cut_CombatDefenderEntity entered at the OFF side and carries loot to the OFF store. The repository names of the two entity globals read the other way round from the entry markers.",
+    "cmb_ActRobTakeGood (EXACT or RELOC) queues the character action cut_CollectGroundItem with the pickup animation and writes the home building id of the unit into the item. gm_StartGroundPickupAnimation makes the carried object (unit field +0x1ac) visible at the position of the unit and clears the field. Both are reached through the cut command dispatcher cm_ExDispatchCutsceneAction, codes 4 and 5.",
+    "The marker choice is consistent with the spawn: cmb_Init (GoldTL 0x004d1ff0) spawns the units of list +0xc0 at dummy_OFFENSE_ENTRY and sets their +0x16c to 0x00772e9c (cut_CombatDefenderEntity) (0x004d2621..0x004d2635), and the units of list +0x80 at dummy_DEFENSE_ENTRY with 0x00772e98 (cut_CombatAttackerEntity) (0x004d267b..0x004d268f). A unit whose +0x16c is cut_CombatDefenderEntity entered at the OFF side and carries loot to the OFF store. The repository names of the two entity globals read the other way round from the entry markers.",
     "The native call order of this case and the tolerance of 50.0 were verified in GoldTL (0x004d987c to 0x004d9b11)."
   ]
 }

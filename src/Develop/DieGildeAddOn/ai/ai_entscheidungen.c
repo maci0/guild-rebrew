@@ -143,10 +143,10 @@ int gm_AmountToUnits(int a, unsigned char k);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void* gm_LookupEntityRecordById(int id);
-int amt_GetRoleTemplate(int kind, int* out);
-int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
+int amt_GetAmtProtByAmtType(int kind, int* out);
+int amt_GetAmtGroupByClass(int kind, int max, void* out);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-unsigned int gm_FindEntityCandidatesInRange(
+unsigned int amt_SelectPlayer(
 	unsigned short* actor,
 	unsigned int requestedCount,
 	unsigned int* queryFlags,
@@ -156,16 +156,16 @@ unsigned int gm_FindEntityCandidatesInRange(
 );
 void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
 void cm_RequestChangeAttribute(void);
-int cut_RandMod(int);
-int gm_HasActiveSpecialObject(char* entity, int objId);
+int cut_rnd(int);
+int ob_PotionActive(char* entity, int objId);
 
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int, int, int);
 unsigned char gm_GetRangeStatId(int, int);
 void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
 float gm_GetTileDistance(int x0, int y0, int x1, int y1);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
-int gm_CheckPrivilege(int index, char* a2, int a3);
+int prv_EvalPriv(int index, char* a2, int a3);
 GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key);
 
 /* Dice value and stage that go together. */
@@ -203,7 +203,7 @@ unsigned char gm_WirtshausGuestScratch[540] = {0};
 /* ADDRESS: GOLDDETL 0x00481440 */
 /* ADDRESS: GOLD 0x00492fc0 */
 /* ADDRESS: GOLDDE 0x00492fd0 */
-int gm_PickWirtshausGuest(int kind)
+int ain_WSSetupAIPlayer(int kind)
 {
 	float tab[15];
 	float r;
@@ -320,7 +320,7 @@ int gm_PickWirtshausGuest(int kind)
 /* ADDRESS: GOLDTL 0x004927c0 */
 /* ADDRESS: GOLDDETL 0x00481670 */
 /* ADDRESS: GOLDDE 0x00493200 */
-int gm_SetupDiceGame(unsigned char* e, Deal* o, int kind)
+int ain_InitWuerfelspiel(unsigned char* e, Deal* o, int kind)
 {
 	ENTITY_TABLE_ENTRY* d;
 	int k;
@@ -335,7 +335,7 @@ int gm_SetupDiceGame(unsigned char* e, Deal* o, int kind)
 		return 0;
 	}
 	o->price = 0;
-	k = gm_PickWirtshausGuest(kind);
+	k = ain_WSSetupAIPlayer(kind);
 	o->x54 = 0;
 	pr = gm_AmountToUnits(gm_CalcPersonWealth(((ENTITY_SLOT*) e)->entity_index.u16), gm_ActiveTownIndex);
 	x = pr;
@@ -371,7 +371,7 @@ int gm_SetupDiceGame(unsigned char* e, Deal* o, int kind)
 /* ADDRESS: GOLDTL 0x00492950 */
 /* ADDRESS: GOLDDETL 0x00481800 */
 /* ADDRESS: GOLDDE 0x00493390 */
-int gm_IsDiceStageValid(char* p, int entity, int stage)
+int ain_WSCommandPossible(char* p, int entity, int stage)
 {
 	int value;
 	int e;
@@ -395,7 +395,7 @@ int gm_IsDiceStageValid(char* p, int entity, int stage)
 
 /* ADDRESS: GOLDDETL 0x00481840 */
 /* ADDRESS: GOLDDE 0x004933d0 */
-int gm_AdvanceDiceStage(char* p, int entity, int stage)
+int ain_WSUpdateCommandStatus(char* p, int entity, int stage)
 {
 	int* slot;
 	int i;
@@ -421,7 +421,7 @@ int gm_AdvanceDiceStage(char* p, int entity, int stage)
 /* ADDRESS: GOLDTL 0x004929e0 */
 /* ADDRESS: GOLDDETL 0x00481890 */
 /* ADDRESS: GOLDDE 0x00493420 */
-void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll)
+void ain_WSEvalWurf(char* gameContext, char* playerEntity, int initialRoll)
 {
 	unsigned char* dice;
 	unsigned char* diceCount;
@@ -613,9 +613,9 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 /* ADDRESS: GOLDTL 0x00492d60 */
 /* ADDRESS: GOLDDETL 0x00481c10 */
 /* ADDRESS: GOLDDE 0x004937a0 */
-int gm_ExecuteDiceStage(int* p, char* q, int kind)
+int ain_WSExecCommand(int* p, char* q, int kind)
 {
-	if (!gm_IsDiceStageValid((char*) p, (int) q, kind)) {
+	if (!ain_WSCommandPossible((char*) p, (int) q, kind)) {
 		return 0;
 	}
 	switch (kind) {
@@ -624,26 +624,26 @@ int gm_ExecuteDiceStage(int* p, char* q, int kind)
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (q + 4), 0, *p);
 		}
 		p[0x15] += *p;
-		ai_RollWirtshausDice((char*) p, q, 1);
-		gm_AdvanceDiceStage((char*) p, (int) q, kind);
+		ain_WSEvalWurf((char*) p, q, 1);
+		ain_WSUpdateCommandStatus((char*) p, (int) q, kind);
 		return 1;
 	case 2:
 		if (q[2] == 6) {
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (q + 4), 0, p[1]);
 		}
 		p[0x15] += p[1];
-		ai_RollWirtshausDice((char*) p, q, 0);
-		gm_AdvanceDiceStage((char*) p, (int) q, kind);
+		ain_WSEvalWurf((char*) p, q, 0);
+		ain_WSUpdateCommandStatus((char*) p, (int) q, kind);
 		return 1;
 	case 3:
 		if (q[2] == 6) {
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (q + 4), 0, p[1]);
 		}
 		p[0x15] += p[1];
-		gm_AdvanceDiceStage((char*) p, (int) q, kind);
+		ain_WSUpdateCommandStatus((char*) p, (int) q, kind);
 		return 1;
 	case 4:
-		gm_AdvanceDiceStage((char*) p, (int) q, kind);
+		ain_WSUpdateCommandStatus((char*) p, (int) q, kind);
 		return 1;
 	default:
 		return 0;
@@ -654,7 +654,7 @@ int gm_ExecuteDiceStage(int* p, char* q, int kind)
 /* ADDRESS: GOLDTL 0x00492e50 */
 /* ADDRESS: GOLDDETL 0x00481d00 */
 /* ADDRESS: GOLDDE 0x00493890 */
-int ai_EvalBlackjackAction(BLACKJACK_STATE* blackjack_state, char* player)
+int ain_WS_AIEvalCommand(BLACKJACK_STATE* blackjack_state, char* player)
 {
 	int hand_total;
 	int count;
@@ -727,7 +727,7 @@ int ai_EvalBlackjackAction(BLACKJACK_STATE* blackjack_state, char* player)
 
 /* ADDRESS: GOLD 0x00493a30 */
 /* ADDRESS: GOLDDE 0x00493a40 */
-void gm_UpdateDiceGameState(unsigned char* game)
+void ain_WS_UpdateStatus(unsigned char* game)
 {
 	int state;
 	int left;
@@ -845,10 +845,10 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		if (*(unsigned char*) (actorEntity + 0x166) == 0) {
 			goto other;
 		}
-		if (amt_GetRoleTemplate(*(unsigned char*) (actorEntity + 0x166), rec) == 0) {
+		if (amt_GetAmtProtByAmtType(*(unsigned char*) (actorEntity + 0x166), rec) == 0) {
 			return 0;
 		}
-		count = amt_FindOfficeSlotsByKind(rec[1], 6, slots);
+		count = amt_GetAmtGroupByClass(rec[1], 6, slots);
 		if (count == 0) {
 			return 0;
 		}
@@ -876,7 +876,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		unsigned int pos;
 
 		code = 0xc00;
-		if (gm_FindEntityCandidatesInRange(
+		if (amt_SelectPlayer(
 				(unsigned short*) actorEntity,
 				1,
 				&code,
@@ -1127,11 +1127,11 @@ int cut_EvaluateTortureStep(char* e)
 		if (*(int*) (e + 0x40) == 0) {
 			weight = 1.0f;
 		}
-		delta = cut_RandFloat() * *(float*) (rec + 0xc) * weight + *(float*) (rec + 8);
+		delta = cut_rndfloat() * *(float*) (rec + 0xc) * weight + *(float*) (rec + 8);
 		t = sum + delta;
 		if (t >= limit) {
 			sum = sum + delta;
-			if (cut_RandMod(4) != 0) {
+			if (cut_rnd(4) != 0) {
 				sum = sum * 0.75;
 			}
 			*(int*) (e + 0x48) = 1;
@@ -1180,7 +1180,7 @@ int ai_ShouldAcquitTrial(unsigned short* assessor_entity, char* trial_record)
 	accuser_entity = gm_LookupEntityRecordById(trial_event->accuser_id);
 	accused_favor = gm_CalcEntityFavor(((ENTITY_SLOT*) accused_entity)->entity_index.u16, *assessor_entity, 1) * 0.01f;
 	accuser_favor = gm_CalcEntityFavor(((ENTITY_SLOT*) accuser_entity)->entity_index.u16, *assessor_entity, 1) * 0.01f;
-	if (gm_HasActiveSpecialObject(accused_entity, 0x22e) != 0) {
+	if (ob_PotionActive(accused_entity, 0x22e) != 0) {
 		accused_favor = accused_favor + 0.1f;
 		accuser_favor = accuser_favor - 0.1f;
 	}
@@ -1262,7 +1262,7 @@ int gm_CalcProzessBasePenalty(Action* action)
 		k = 7;
 		break;
 	}
-	if (gm_HasActiveSpecialObject(v, 0x22e) != 0) {
+	if (ob_PotionActive(v, 0x22e) != 0) {
 		k--;
 	}
 	return k;
@@ -1473,8 +1473,7 @@ void ai_ScheduleLevelTraining(void)
 				}
 				else if (
 					candidate->health.u8 > 0 && (float) (candidate->profession_type + 3) >= candidate->rotation.f32 &&
-					!candidate->occupation_code.u8 &&
-					!he_StartHandlungSearch(2, 2, candidate->entity_index.u16, 0, 0x5e)
+					!candidate->occupation_code.u8 && !he_ff_Handlung(2, 2, candidate->entity_index.u16, 0, 0x5e)
 				) {
 					candidates[candidate_count] = candidate;
 					candidate_count++;
@@ -1735,11 +1734,11 @@ int gm_EvalSkill3PrivilegeCheck(int actor, int entity, int* level_out, int unuse
 		level = 0x3b;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = 1;
-		if ((gm_CheckPrivilege(0xd, (char*) entity, (int) buf) & 2) != 0) {
+		if ((prv_EvalPriv(0xd, (char*) entity, (int) buf) & 2) != 0) {
 			f = -0.25f;
 			level = 0xd;
 		}
-		else if ((gm_CheckPrivilege(0xa, (char*) entity, (int) buf) & 2) != 0) {
+		else if ((prv_EvalPriv(0xa, (char*) entity, (int) buf) & 2) != 0) {
 			f = 0.1f;
 			level = 0xa;
 		}

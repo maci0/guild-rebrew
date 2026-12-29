@@ -39,7 +39,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_ResetBuildingUiSlots",
+      "function": "lc_InitSlotInfo",
       "module": "GOLDTL",
       "va": "0x00594340",
       "basis": "source"
@@ -73,7 +73,7 @@
   "events": [
     {
       "id": "reset",
-      "label": "d2_ResetBuildingUiSlots()",
+      "label": "lc_InitSlotInfo()",
       "doc": "Called when the trade, trade inventory or equipment panel opens."
     },
     {
@@ -205,7 +205,7 @@
         "header_id = -1",
         "shown = -1"
       ],
-      "src": "d2_ResetBuildingUiSlots:7",
+      "src": "lc_InitSlotInfo:7",
       "doc": "A panel opens: the lane forgets its header id so the next pass creates one in the new form."
     },
     {
@@ -216,13 +216,13 @@
         "header_id = -1",
         "shown = -1"
       ],
-      "src": "d2_ResetBuildingUiSlots:7",
+      "src": "lc_InitSlotInfo:7",
       "doc": "Same as from hidden; the old element is not destroyed here."
     }
   ],
   "notes": [
     "The input lane pass in d2_DrawProduktionSlotGrid and d2_LayoutProduktionSlotGrid uses a row pitch of resource height + 0x23 and + 0x16; d2_RefreshWorkshopInventoryGrids uses + 0x16 and places the output lanes 0xb6 pixels lower.",
-    "d2_ResetBuildingUiSlots sets the shown count of output lanes to 0 and of input lanes to -1, so a new output header with a wanted count of 0 keeps image 0x743 while an input header is re-imaged to 0x741.",
+    "lc_InitSlotInfo sets the shown count of output lanes to 0 and of input lanes to -1, so a new output header with a wanted count of 0 keeps image 0x743 while an input header is re-imaged to 0x741.",
     "The reset only overwrites the header id; destroying the old element is left to the form teardown. That the form teardown destroys it was not traced.",
     "The tile placement after the lane pass walks the 16 stock tiles lane by lane, skipping lanes with fewer than one slot (d2_DrawProduktionSlotGrid:74)."
   ]

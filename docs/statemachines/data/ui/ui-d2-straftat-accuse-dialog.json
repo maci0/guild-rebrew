@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(local player, 2) != 0."
+      "doc": "sv_CompareSpielerAps(local player, 2) != 0."
     },
     {
       "name": "targetFree",
@@ -130,7 +130,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The dialog for accusing someone of a Straftat (crime) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The dialog for accusing someone of a Straftat (crime) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],
@@ -155,7 +155,7 @@
         "textId = 0x409f"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_RunStraftatAccuseDialog:27",
       "doc": "A court action against the target is already running."
@@ -169,7 +169,7 @@
         "textId = 0x1756"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_RunStraftatAccuseDialog:40",
       "doc": "The player holds no evidence for any crime of this person."
@@ -182,7 +182,7 @@
         "d2_LoadForm",
         "d2_DrawLawCandidateStatus"
       ],
-      "doc": "d2_CheckActionBlocker is tested a second time at d2_RunStraftatAccuseDialog:45 and returns 0 on failure.",
+      "doc": "sv_CompareSpielerAps is tested a second time at d2_RunStraftatAccuseDialog:45 and returns 0 on failure.",
       "src": "d2_RunStraftatAccuseDialog:49"
     },
     {
@@ -227,7 +227,7 @@
       "calls": [
         "cm_RequestModifyHealth",
         "cm_SendCopyEntityData",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "Sends command type 0x2e with flag 2 against the target.",
       "src": "d2_RunStraftatAccuseDialog:73"
@@ -243,7 +243,7 @@
       ],
       "calls": [
         "cm_RequestModifyHealth",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_RunStraftatAccuseDialog:84",
       "doc": "The player accuses but loses the skill duel on skill 4 (gm_CalcSkillDuelScore kind 4, its name is not shown in the code), so no accusation is sent. The action points are spent anyway."

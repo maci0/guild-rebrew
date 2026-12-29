@@ -38,17 +38,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Spent this round | round-change |  | May spend | The new round lifts the block; the master may spend again. | `spent = 0`<br>`sent = 0` |  | `gm_RunRoundUpdate:21` |
+| 0 | Spent this round | round-change |  | May spend | The new round lifts the block; the master may spend again. | `spent = 0`<br>`sent = 0` |  | `main_RundenEnde:21` |
 | 1 | Spent this round | visit | `spent` | Spent this round | The master already spent; no further upgrade. | `sent = 0` |  | `ai_RequestAusbauUpgrade:8` |
-| 2 | May spend | visit | `!store \|\| roll < chance \|\| upgrade_running \|\| level >= 3 \|\| budget < 0x9600` | May spend | No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600). | `sent = 0` | `gm_RandomMod` `he_StartHandlungSearch` | `ai_RequestAusbauUpgrade:5` |
-| 3 | May spend | visit |  | Spent this round | The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget. | `sent = 1`<br>`spent = 1` | `gm_RandomMod` `he_StartHandlungSearch` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `cm_SendTraceEnd` | `ai_RequestAusbauUpgrade:23` |
+| 2 | May spend | visit | `!store \|\| roll < chance \|\| upgrade_running \|\| level >= 3 \|\| budget < 0x9600` | May spend | No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600). | `sent = 0` | `gm_RandomMod` `he_ff_Handlung` | `ai_RequestAusbauUpgrade:5` |
+| 3 | May spend | visit |  | Spent this round | The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget. | `sent = 1`<br>`spent = 1` | `gm_RandomMod` `he_ff_Handlung` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `cm_SendTraceEnd` | `ai_RequestAusbauUpgrade:23` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `visit` | ai_RequestAusbauUpgrade(store, meister, chance) | Called in every upkeep pass. |
-| `round-change` | gm_RunRoundUpdate() | A new round (game year turn) begins. |
+| `round-change` | main_RundenEnde() | A new round (game year turn) begins. |
 
 ## Variables
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `store` | input | bool | 1 |  | The store object passed by the caller exists. |
 | `spent` | internal | bool | 0 |  | f_1c8 bit 8 of the master. |
 | `roll` | input | int | 50 | 0..99 | gm_RandomMod(100). |
-| `chance` | input | int | 10 | 0..100 | Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x19 from the workshop, resource and production masters (ai_UpdateMeisterBuilding, ai_StartMeisterProduction, ai_PlanMasterProduction, ai_RunWorkshopMaster, ai_RunResourceMaster), 0x32 from the warehouse master. |
+| `chance` | input | int | 10 | 0..100 | Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x19 from the workshop, resource and production masters (ai_CalcMeisterHandwerk, ai_CalcMeisterKraut, ai_PlanMasterProduction, ai_RunWorkshopMaster, ai_CalcMeisterMine), 0x32 from the warehouse master. |
 | `upgrade_running` | input | bool | 0 |  | An action of kind 0x13 for the building already exists. |
 | `level` | input | int | 0 | 0..3 | Field +0x0e of the store, its upgrade level. |
 | `budget` | input | int | 40960 | 0..131072 | ai_spending_budget of the master. |
@@ -68,9 +68,9 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_RequestAusbauUpgrade` | C source | EXACT | GOLDTL `0x00487c00` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenEnde` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- f_1c8 bit 8 is cleared by gm_RunRoundUpdate at each round change (see round-entity-flag-reset).
+- f_1c8 bit 8 is cleared by main_RundenEnde at each round change (see round-entity-flag-reset).
 - The random test skips when roll < chance, so a higher 'chance' argument makes the upgrade less likely.

@@ -66,7 +66,7 @@ stateDiagram-v2
 | 0x30 Production settings | `0x30` | normal | d2_RunProdSettingsDialog(building, owner record). | [Production settings dialog](ui-d2-prod-settings-dialog.md) |
 | 0x40 Meisterbrief info | `0x40` | normal | d2_ShowMeisterbriefDialog(building). |  |
 | 0x50 Request pending | `0x50` | normal | d2_ShowMeisterbriefPendingDialog(building). |  |
-| Returned |  | final | d3_EndCameraAndUiMode. |  |
+| Returned |  | final | The dialog returned and the interior camera and UI mode ended. |  |
 | Ignored |  | final | The building does not belong to the local player. Nothing opens. |  |
 
 ## Transitions
@@ -79,18 +79,18 @@ stateDiagram-v2
 | 3 | Derive mode | automatic | `has_owner_record` | Queued action override | The workshop already has an owner record, so the production settings open instead of a request. | `mode = 0x30` |  | `d2_OpenMeisterbriefDialog:20` |
 | 4 | Derive mode | automatic | `level_listed` | Queued action override | The workshop accepts the player's skill level. The request can be confirmed with a single button. | `mode = 0x10` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog:30` |
 | 5 | Derive mode | automatic |  | Queued action override | The player's skill level is not listed for this workshop. The request dialog offers confirm and decline. | `mode = 0x20` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog:24` |
-| 6 | Queued action override | automatic | `action_queued` | Route by mode | A request for this building is already queued, so the player only sees the pending notice. | `mode = 0x50` | `he_StartHandlungSearch` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog:37` |
-| 7 | Queued action override | automatic |  | Route by mode | No request is queued. The mode from the previous step stands. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog:36` |
+| 6 | Queued action override | automatic | `action_queued` | Route by mode | A request for this building is already queued, so the player only sees the pending notice. | `mode = 0x50` | `he_ff_Handlung` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog:37` |
+| 7 | Queued action override | automatic |  | Route by mode | No request is queued. The mode from the previous step stands. |  | `he_ff_Handlung` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog:36` |
 | 8 | Route by mode | automatic | `mode == 0x10` | 0x10 Confirm, level reached | Opens the one button request dialog. |  | `d2_ConfirmMeisterbrief` | `d2_OpenMeisterbriefDialog:43` |
 | 9 | Route by mode | automatic | `mode == 0x20` | 0x20 Confirm, level not listed | Opens the two button request dialog. |  | `d2_ConfirmMeisterbrief` | `d2_OpenMeisterbriefDialog:44` |
 | 10 | Route by mode | automatic | `mode == 0x30` | 0x30 Production settings | Opens the production settings of the workshop. |  | `d2_RunProdSettingsDialog` | `d2_OpenMeisterbriefDialog:47` |
 | 11 | Route by mode | automatic | `mode == 0x40` | 0x40 Meisterbrief info | Opens the Meisterbrief information screen. |  | `d2_ShowMeisterbriefDialog` | `d2_OpenMeisterbriefDialog:50` |
 | 12 | Route by mode | automatic |  | 0x50 Request pending | Opens the notice that the request is still pending. |  | `d2_ShowMeisterbriefPendingDialog` | `d2_OpenMeisterbriefDialog:53` |
-| 13 | 0x10 Confirm, level reached | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
-| 14 | 0x20 Confirm, level not listed | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
-| 15 | 0x30 Production settings | dialog-returns |  | Returned | The production settings returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
-| 16 | 0x40 Meisterbrief info | dialog-returns |  | Returned | The information screen returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
-| 17 | 0x50 Request pending | dialog-returns |  | Returned | The pending notice returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
+| 13 | 0x10 Confirm, level reached | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
+| 14 | 0x20 Confirm, level not listed | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
+| 15 | 0x30 Production settings | dialog-returns |  | Returned | The production settings returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
+| 16 | 0x40 Meisterbrief info | dialog-returns |  | Returned | The information screen returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
+| 17 | 0x50 Request pending | dialog-returns |  | Returned | The pending notice returned. The interior camera and UI mode end. |  | `sv_ZoomOut` | `d2_OpenMeisterbriefDialog:57` |
 
 ## Events
 
@@ -123,4 +123,4 @@ stateDiagram-v2
 ## Notes
 
 - Same code in GOLD 0x005c3350 and GOLDDETL 0x005b0f80 (all RELOC, 437 bytes).
-- Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog. Classes 5 and 9 are building prototype categories (byte 0 of the lpGebaeudePROT record, the field other code reads as category). Other code treats them specially (start buildings in gm_InitStartingBuildingsAndWorkers, category 9 goods query 0x116 Storage Area in d2_ShowRoutingChooseGoodDialog, a sale of object 0x136 Horse Cart in init_SetupBetriebWorkers). The building prototype data and the game's text data name them: class 5 holds Money Exchange, Money Lender and Banking House (types 0xe to 0x10), class 9 holds Storage Shed, Storage House and Storage Hall (types 0x1a to 0x1c).
+- Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog. Classes 5 and 9 are building prototype categories (byte 0 of the lpGebaeudePROT record, the field other code reads as category). Other code treats them specially (start buildings in init_HandwerksMeister, category 9 goods query 0x116 Storage Area in d2_ShowRoutingChooseGoodDialog, a sale of object 0x136 Horse Cart in init_SetupBetriebWorkers). The building prototype data and the game's text data name them: class 5 holds Money Exchange, Money Lender and Banking House (types 0xe to 0x10), class 9 holds Storage Shed, Storage House and Storage Hall (types 0x1a to 0x1c).

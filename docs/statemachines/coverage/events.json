@@ -1,21 +1,21 @@
 [
   {
-    "functions": ["hst_HandleFaithChange"],
+    "functions": ["hexc_Glaubenwechsel"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["PlayAnimation"],
+    "functions": ["PlayCharacterAni"],
     "verdict": "part-of",
     "machine": "script-step-mode"
   },
   {
-    "functions": ["ProcessActiveContexts"],
+    "functions": ["evt_ExecuteScripts"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle"
   },
   {
-    "functions": ["ecmd_RunScriptInt"],
+    "functions": ["RunScriptInt"],
     "verdict": "part-of",
     "machine": "script-run-line"
   },
@@ -25,7 +25,7 @@
     "machine": "script-command-call"
   },
   {
-    "functions": ["evt_CallScriptFunction"],
+    "functions": ["evt_RunScriptWithCommandline"],
     "verdict": "part-of",
     "machine": "script-run-line"
   },
@@ -35,7 +35,7 @@
     "machine": "script-step-mode"
   },
   {
-    "functions": ["evt_CloseAllScripts"],
+    "functions": ["evt_FreeAllScripts"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle"
   },
@@ -45,7 +45,7 @@
     "machine": "script-call-frame-stack"
   },
   {
-    "functions": ["evt_EvaluateExpression"],
+    "functions": ["evt_ParseExpression"],
     "verdict": "machine",
     "machine": "script-expression-eval"
   },
@@ -55,32 +55,32 @@
     "machine": "script-command-call"
   },
   {
-    "functions": ["evt_ExecuteStatements"],
+    "functions": ["evt_ParseLine"],
     "verdict": "machine",
     "machine": "script-statement-dispatch"
   },
   {
-    "functions": ["evt_InvokeExternalCommand"],
+    "functions": ["evt_ReenterCommand"],
     "verdict": "machine",
     "machine": "script-command-call"
   },
   {
-    "functions": ["evt_NormalizeScriptSource"],
+    "functions": ["evt_ClearSourceCode"],
     "verdict": "stateless",
     "reason": "Copies a script text once and replaces tabs, line breaks and block comments by single spaces, with a table of line starts. The switch only classifies characters; nothing persists between calls."
   },
   {
-    "functions": ["evt_ParseVariableAssignment"],
+    "functions": ["evt_ProcessSymbol"],
     "verdict": "machine",
     "machine": "script-variable-assignment"
   },
   {
-    "functions": ["evt_ParseWhile"],
+    "functions": ["evt_ProcessWhile"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch"
   },
   {
-    "functions": ["evt_PopCallFrame"],
+    "functions": ["evt_ExitFunction"],
     "verdict": "part-of",
     "machine": "script-call-frame-stack"
   },
@@ -90,10 +90,10 @@
     "reason": "Copies one quoted string up to the closing quote or logs a missing quote. No state persists between calls."
   },
   {
-    "functions": ["evt_RequestScriptExit"],
+    "functions": ["evt_ExitScript"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
-    "reason": "evt_RequestScriptExit starts a script's exit function or frees its slot. Also a source of cut-evt-script-exit, which calls it for every waiting gfx script."
+    "reason": "evt_ExitScript starts a script's exit function or frees its slot. Also a source of cut-evt-script-exit, which calls it for every waiting gfx script."
   },
   {
     "functions": ["evt_ReturnFromFunction"],
@@ -101,7 +101,7 @@
     "machine": "script-call-frame-stack"
   },
   {
-    "functions": ["evt_RunGfxScript"],
+    "functions": ["evt_ExecuteScript"],
     "verdict": "machine",
     "machine": "script-slot-lifecycle"
   },
@@ -111,7 +111,7 @@
     "machine": "script-slot-lifecycle"
   },
   {
-    "functions": ["evt_RunScriptLine"],
+    "functions": ["evt_ParseCommandline"],
     "verdict": "machine",
     "machine": "script-run-line"
   },
@@ -131,17 +131,17 @@
     "machine": "script-run-line"
   },
   {
-    "functions": ["evt_StartShopIntroScript"],
+    "functions": ["init_StartPurchaseScript"],
     "verdict": "machine",
     "machine": "shop-intro-script-start"
   },
   {
-    "functions": ["evt_TrySkipIfFalseBlock"],
+    "functions": ["evt_ProcessElse"],
     "verdict": "part-of",
     "machine": "script-keyword-dispatch"
   },
   {
-    "functions": ["gm_ParsePlagueCommand"],
+    "functions": ["hexc_Pest"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
@@ -151,132 +151,132 @@
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleMercenaryPlunder"],
+    "functions": ["hexc_SoeldnerPluendern"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_AdjustMarketCategoryPrices"],
+    "functions": ["hexc_Nachfrage"],
     "verdict": "machine",
     "machine": "history-demand-command"
   },
   {
-    "functions": ["hst_CmdAmtstraegerInventarPlus"],
+    "functions": ["hexc_AmtstraegerInventarPlus"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_CmdBrand"],
+    "functions": ["hexc_Brand"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_CmdFernhandelRaubritter"],
+    "functions": ["hexc_FernhandelRaubritter"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_CmdInventarPlus"],
+    "functions": ["hexc_InventarPlus"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_CmdSoeldnerMarodieren"],
+    "functions": ["hexc_SoeldnerMarodieren"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_CmdStadtkasse"],
+    "functions": ["hexc_Stadtkasse"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleAnsehenBeiAmtstraegern"],
+    "functions": ["hexc_AnsehenBeiAmtstraegern"],
     "verdict": "machine",
     "machine": "history-signed-person-command"
   },
   {
-    "functions": ["hst_HandleAufruhr"],
+    "functions": ["hexc_Aufruhr"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleAufstand"],
+    "functions": ["hexc_Aufstand"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleBelagerungStart"],
+    "functions": ["hexc_BelagerungStart"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleBestesWirtshaus"],
+    "functions": ["hchk_BestesWirtshaus"],
     "verdict": "part-of",
     "machine": "history-context-dispatch"
   },
   {
-    "functions": ["hst_HandleFest"],
+    "functions": ["hexc_Fest"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleGesetz"],
+    "functions": ["hexc_Gesetz"],
     "verdict": "machine",
     "machine": "history-law-command"
   },
   {
-    "functions": ["hst_HandleGesetzRel"],
+    "functions": ["hexc_GesetzRel"],
     "verdict": "machine",
     "machine": "history-law-command"
   },
   {
-    "functions": ["hst_HandleGildensitzeBrach"],
+    "functions": ["hexc_GildensitzeBrach"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleKillPlayer"],
+    "functions": ["hexc_KillPlayer"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleRndHandelsherr"],
+    "functions": ["hchk_RndHandelsherr"],
     "verdict": "machine",
     "machine": "history-top-five-pick"
   },
   {
-    "functions": ["hst_HandleRndNpcEinwohner"],
+    "functions": ["hchk_RndNPCEinwohner"],
     "verdict": "part-of",
     "machine": "history-context-dispatch"
   },
   {
-    "functions": ["hst_HandleRndReich"],
+    "functions": ["hchk_RndReich"],
     "verdict": "machine",
     "machine": "history-top-five-pick"
   },
   {
-    "functions": ["hst_HandleStadtkasse"],
+    "functions": ["hchk_Stadtkasse"],
     "verdict": "part-of",
     "machine": "history-context-dispatch"
   },
   {
-    "functions": ["hst_HandleStrafeKerker"],
+    "functions": ["hexc_StrafeKerker"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleVermoegen"],
+    "functions": ["hexc_Vermoegen"],
     "verdict": "machine",
     "machine": "history-signed-person-command"
   },
   {
-    "functions": ["hst_HandleVermoegenSteuer"],
+    "functions": ["hexc_VermoegenSteuer"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
   {
-    "functions": ["hst_HandleWirbelsturm"],
+    "functions": ["hexc_Wirbelsturm"],
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
@@ -316,7 +316,7 @@
     "machine": "history-text-reader"
   },
   {
-    "functions": ["hst_SelectRichestPerson"],
+    "functions": ["hchk_ReichsterEinwohner"],
     "verdict": "part-of",
     "machine": "history-context-dispatch"
   },
@@ -340,16 +340,16 @@
       "gm_IsSlotActivePerson",
       "gm_IsSlotNpcPerson",
       "gm_IsSlotPlayerPerson",
-      "hst_HandleBischof",
-      "hst_HandleBuergermeister",
-      "hst_HandleGeld",
-      "hst_HandleRndAmtsperson",
-      "hst_HandleRndAmtstraeger",
-      "hst_HandleRndAmtstraegerin",
-      "hst_HandleRndGildenmeister",
-      "hst_HandleRndKirchenberuf",
-      "hst_HandleRndSpieler",
-      "hst_HandleStrafeHinrichtung"
+      "hchk_Bischof",
+      "hchk_Buergermeister",
+      "hchk_Geld",
+      "hchk_RndAmtsperson",
+      "hchk_RndAmtstraeger",
+      "hchk_RndAmtstraegerin",
+      "hchk_RndGildenmeister",
+      "hchk_RndKirchenberuf",
+      "hchk_RndSpieler",
+      "hexc_StrafeHinrichtung"
     ],
     "verdict": "machine",
     "machine": "history-random-person"

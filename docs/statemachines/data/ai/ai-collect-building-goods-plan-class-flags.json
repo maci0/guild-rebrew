@@ -5,7 +5,7 @@
   "parent": "ai-collect-building-goods-plan",
   "subsystem": "ai",
   "kind": "flags",
-  "summary": "Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. Every table build resets and sets them again; ai_RunResourceMaster and ai_PlanGoodIngredients also set them.",
+  "summary": "Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. Every table build resets and sets them again; ai_CalcMeisterMine and ai_PlanGoodIngredients also set them.",
   "stateVar": "ai_ProductionGoodsPlans[i].flags & 0x666",
   "sources": [
     {
@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_RunResourceMaster",
+      "function": "ai_CalcMeisterMine",
       "module": "GOLDTL",
       "va": "0x0047f6b0",
       "status": "RELOC",
@@ -86,7 +86,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "0x04: not a direct product. ai_RunResourceMaster skips such rows in its ranked scan (0x0047f9fe) and fallback scan (0x0047fc80)."
+      "doc": "0x04: not a direct product. ai_CalcMeisterMine skips such rows in its ranked scan (0x0047f9fe) and fallback scan (0x0047fc80)."
     },
     {
       "name": "bit20",
@@ -132,7 +132,7 @@
     },
     {
       "id": "mark-intermediate",
-      "label": "ai_RunResourceMaster ingredient scan",
+      "label": "ai_CalcMeisterMine ingredient scan",
       "doc": "The resource pass walks every plan row's ingredients."
     },
     {
@@ -199,7 +199,7 @@
   ],
   "notes": [
     "ai_ResourceRequests[i].flags (+0x3c) uses the same bit values for the same goods. The build sets them side by side (ai_CollectBuildingGoodsPlan:86,120,161,359).",
-    "Readers checked natively: ai_StartMeisterProduction (GOLDTL 0x0047ebc0) skips plan rows with bit 0x20 or 0x200 in each of its product scans (test al,0x20 / test ah,2 on 0x0100d114 + row * 0x58 at 0x0047efdd/0x0047efe5, 0x0047f153/0x0047f15b, 0x0047f323/0x0047f327, 0x0047f34e/0x0047f352 and 0x0047f56f/0x0047f5c0), as ai_StartMeisterProduction:150 says. ai_RunWorkshopMaster (GOLDTL 0x00483f20) skips rows with bit 0x400 (test ah,4 at 0x0048433d, 0x004844b0, 0x00484620, 0x00484647, 0x004848a9).",
-    "ai_MeisterTrade:248 tests bit 2 of an ai_ResourceRequests record (GOLDTL 0x0100b0c0, stride 0x40, flags at +0x3c), not of a plan row: the search loop at 0x0048a263..0x0048a281 walks that table and 0x0048a295 tests byte +0x3c with 2. On requests the bit is set by ai_PlanGoodIngredients (0x00486919, an ingredient a chosen product needs) and by ai_PlanMeisterSupplies (ai_PlanMeisterSupplies:25,43,62, RELOC: weapons and armour for the building's workers). Goods without it are not unloaded into the building."
+    "Readers checked natively: ai_CalcMeisterKraut (GOLDTL 0x0047ebc0) skips plan rows with bit 0x20 or 0x200 in each of its product scans (test al,0x20 / test ah,2 on 0x0100d114 + row * 0x58 at 0x0047efdd/0x0047efe5, 0x0047f153/0x0047f15b, 0x0047f323/0x0047f327, 0x0047f34e/0x0047f352 and 0x0047f56f/0x0047f5c0), as ai_CalcMeisterKraut:150 says. ai_RunWorkshopMaster (GOLDTL 0x00483f20) skips rows with bit 0x400 (test ah,4 at 0x0048433d, 0x004844b0, 0x00484620, 0x00484647, 0x004848a9).",
+    "ai_MeisterTrade:248 tests bit 2 of an ai_ResourceRequests record (GOLDTL 0x0100b0c0, stride 0x40, flags at +0x3c), not of a plan row: the search loop at 0x0048a263..0x0048a281 walks that table and 0x0048a295 tests byte +0x3c with 2. On requests the bit is set by ai_PlanGoodIngredients (0x00486919, an ingredient a chosen product needs) and by ai_PlanMeisterSupplies (ai_PlanMeisterSupplies:20,38,57, RELOC: weapons and armour for the building's workers). Goods without it are not unloaded into the building."
   ]
 }

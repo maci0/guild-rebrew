@@ -1,17 +1,17 @@
 [
   {
-    "functions": ["AttachAnim"],
+    "functions": ["ecmd_AttachAnim"],
     "verdict": "machine",
     "machine": "script-attach-anim-wait"
   },
   {
-    "functions": ["AttachAnimLooped"],
+    "functions": ["ecmd_AttachAnimLooped"],
     "verdict": "part-of",
     "machine": "script-attach-anim-wait",
-    "reason": "Same wait protocol as AttachAnim with other animation options; differences are in the notes."
+    "reason": "Same wait protocol as ecmd_AttachAnim with other animation options; differences are in the notes."
   },
   {
-    "functions": ["RunBidirectionalPathSearch"],
+    "functions": ["pf_DoFindPath"],
     "verdict": "machine",
     "machine": "grid-path-search"
   },
@@ -22,10 +22,10 @@
     "reason": "Forward only variant of the same search; described in the notes."
   },
   {
-    "functions": ["UpdateSceneLighting"],
+    "functions": ["d3l_Calc"],
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
-    "reason": "Holds d3_SceneRenderLock one level up while d3_UpdateFloorLighting runs, the same nesting as d3_UpdateObjectLighting in the machine, so a d3_RenderScene call meanwhile finds the lock taken. Native GOLDTL 0x00450a00 checked: inc 0x6b86d4, call, dec 0x6b86d4. The d3_LightingUpdatePending branch is REBREW_GOLD only and has no Gold address; GOLD has a body of its own (d3-gold-scene-lighting-update)."
+    "reason": "Holds d3_SceneRenderLock one level up while d3fl_CalcLight runs, the same nesting as d3l_CalcObject in the machine, so a d3_Draw call meanwhile finds the lock taken. Native GOLDTL 0x00450a00 checked: inc 0x6b86d4, call, dec 0x6b86d4. The d3_LightingUpdatePending branch is REBREW_GOLD only and has no Gold address; GOLD has a body of its own (d3-gold-scene-lighting-update)."
   },
   {
     "functions": ["gm_AdjustProductionShare"],
@@ -33,13 +33,13 @@
     "machine": "production-share-adjust"
   },
   {
-    "functions": ["gm_AdvanceDiceStage"],
+    "functions": ["ain_WSUpdateCommandStatus"],
     "verdict": "part-of",
     "machine": "dice-game-player-stage",
-    "reason": "Writes the stage slot that gm_ExecuteDiceStage validated."
+    "reason": "Writes the stage slot that ain_WSExecCommand validated."
   },
   {
-    "functions": ["gm_AdvanceGameClock"],
+    "functions": ["main_TimerEvent"],
     "verdict": "machine",
     "machine": "game-clock-advance"
   },
@@ -49,7 +49,7 @@
     "machine": "historical-entry-cursor"
   },
   {
-    "functions": ["gm_AdvanceRoundCounters"],
+    "functions": ["sim_BillTaxes"],
     "verdict": "machine",
     "machine": "round-counters-advance"
   },
@@ -65,18 +65,18 @@
     "machine": "title-rank-advance"
   },
   {
-    "functions": ["gm_ApplyFaithLaw"],
+    "functions": ["sim_Religion"],
     "verdict": "machine",
     "machine": "faith-law-tick"
   },
   {
-    "functions": ["gm_BeginPlayerTurn"],
+    "functions": ["main_RundenBeginnSpieler"],
     "verdict": "machine",
     "machine": "player-turn-begin",
     "reason": "Primary source of player-turn-begin. Also a source of action-daily-routine-worker-flags."
   },
   {
-    "functions": ["gm_BindBuildingSceneObjects"],
+    "functions": ["init_AllocGebaeude"],
     "verdict": "part-of",
     "machine": "gm-gebaeude-lifecycle",
     "reason": "Scene load path that allocates and binds building records."
@@ -92,13 +92,13 @@
     "reason": "Returns a strength figure computed from fields of one entity record."
   },
   {
-    "functions": ["gm_ChangeBuildingRoom"],
+    "functions": ["lc_ZimmerWechseln"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
     "reason": "Sets the visited building's current room and asks the room loop of gebaeude-visit to close and reload. Also a source of d3-camera-edge-preset-view: resets both view indices to 0."
   },
   {
-    "functions": ["gm_CheckMissionCondition"],
+    "functions": ["mis_CheckSuccess"],
     "verdict": "machine",
     "machine": "mission-condition-check"
   },
@@ -113,19 +113,19 @@
     "machine": "cannon-shot-solution"
   },
   {
-    "functions": ["gm_DamageRandomBuilding"],
+    "functions": ["rndm_ExKarrenPlus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of turn event 0x31."
   },
   {
-    "functions": ["gm_DispatchBekehrenAction"],
+    "functions": ["prvc_Bekehren"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_DispatchCourtTrialAction"],
+    "functions": ["prvc_InquisitorBestellen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -162,7 +162,7 @@
     "reason": "Classifies the cards of the 6x4 grid gm_CardGameSlots whose field equals the value argument (pairs, rows and columns of five) into a hand class 0 to 8 and returns the group positions. Read only."
   },
   {
-    "functions": ["gm_ExecuteDiceStage"],
+    "functions": ["ain_WSExecCommand"],
     "verdict": "machine",
     "machine": "dice-game-player-stage"
   },
@@ -173,24 +173,24 @@
     "reason": "The file also holds ai_EvaluateCardGameFold, the main source of the machine."
   },
   {
-    "functions": ["gm_FindEntityCandidatesInRange"],
+    "functions": ["amt_SelectPlayer"],
     "verdict": "stateless",
     "reason": "Random search over the entity table with a favor range filter. Its counters are locals."
   },
   {
-    "functions": ["gm_FindFilteredEntity"],
+    "functions": ["amt_SelectPlayerFiltered"],
     "verdict": "stateless",
     "reason": "Random search over the entity table with a filter mask. Its counters are locals."
   },
   {
-    "functions": ["gm_FindSimilarEntities"],
+    "functions": ["amt_SelectPlayerWerbung"],
     "verdict": "stateless",
     "reason": "Random search for entities similar to a given one. Its counters are locals."
   },
   {
-    "functions": ["gm_FormatEntityTitleAndName"],
+    "functions": ["io_SpielerName"],
     "verdict": "lookup",
-    "reason": "Text formatter: GOLDTL and GOLDDETL twin of gm_FormatEntityTitleAndName with the same nine modes. Native GOLDTL 0x00517c00 checked: no global writes."
+    "reason": "Text formatter: GOLDTL and GOLDDETL twin of io_SpielerName with the same nine modes. Native GOLDTL 0x00517c00 checked: no global writes."
   },
   {
     "functions": ["gm_FormatLawName"],
@@ -203,13 +203,13 @@
     "machine": "abbitte-action"
   },
   {
-    "functions": ["gm_HandleAbbittePrivilege"],
+    "functions": ["prvc_AbbitteLeisten"],
     "verdict": "machine",
     "machine": "privilege-request",
     "reason": "Reference handler: the references of the machine cite this function."
   },
   {
-    "functions": ["gm_HandleAbsetzenPrivilege"],
+    "functions": ["prvc_AbsetzungBeantragen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -220,7 +220,7 @@
     "machine": "alliance-command-dispatch"
   },
   {
-    "functions": ["gm_HandleBaumeisterPrivilege"],
+    "functions": ["prvc_StaedischesBauen1"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -231,7 +231,7 @@
     "machine": "becircen-action"
   },
   {
-    "functions": ["gm_HandleBecircenPrivilege"],
+    "functions": ["prvc_Becircen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -242,7 +242,7 @@
     "machine": "bekehren-action"
   },
   {
-    "functions": ["gm_HandleBuergermeisterPrivilege"],
+    "functions": ["prvc_StaedischesBauen2"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -259,13 +259,13 @@
     "machine": "cannon-aim-input"
   },
   {
-    "functions": ["gm_HandleChooseProfessionCommand"],
+    "functions": ["prvc_BerufWechseln"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleCourtshipCommand"],
+    "functions": ["prvc_Werbung"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler of slot 0, read from GoldTL 0x004f7210; described in the notes."
@@ -282,49 +282,49 @@
     "machine": "drain-target-ap-action"
   },
   {
-    "functions": ["gm_HandleDrainTargetApPrivilege"],
+    "functions": ["prvc_Verhoeren"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleDrainWorkerHealthMsg"],
+    "functions": ["rndm_ExPersonalUnfall"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "First of the handlers the machine covers."
   },
   {
-    "functions": ["gm_HandleDuelChallengeCommand"],
+    "functions": ["prvc_Beleidigung"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleEntityMsg0c"],
+    "functions": ["rndm_ExSteuermin"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleEntityMsg17"],
+    "functions": ["rndm_ExUeberfall"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleEntityMsg18"],
+    "functions": ["rndm_ExWaisenhaus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleEntityMsg26"],
+    "functions": ["rndm_ExUmlandRadbruch"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleEntityMsg38"],
+    "functions": ["rndm_TaschendiebGelungen"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
@@ -335,7 +335,7 @@
     "machine": "frieden-stiften-action"
   },
   {
-    "functions": ["gm_HandleFriedenStiftenPrivilege"],
+    "functions": ["prvc_FriedenStiften"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -346,7 +346,7 @@
     "machine": "gegenspionage-action"
   },
   {
-    "functions": ["gm_HandleGegenspionagePrivilege"],
+    "functions": ["prvc_Gegenspionage"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -363,25 +363,25 @@
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleImperialRankPrivilege"],
+    "functions": ["prvc_BilligesHandwerkskunstTraining"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleIntimidationPrivilege"],
+    "functions": ["prvc_FurchtEinfloessen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleKerkermeisterPrivilege"],
+    "functions": ["prvc_FolterVortaeuschen"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleKerkermeisterSecondaryPrivilege"],
+    "functions": ["prvc_VorzeitigeEntlassung"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
@@ -393,174 +393,174 @@
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleLoanCapRank6Privilege"],
+    "functions": ["prvc_KreditwuerdigkeitPlus100"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "functions": ["gm_HandleLocalTransportTheft"],
+    "functions": ["rndm_ExUmlandDiebstahl"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleLoesegeld"],
+    "functions": ["he_RunLoesegeld"],
     "verdict": "machine",
     "machine": "loesegeld-action"
   },
   {
-    "functions": ["gm_HandleLostLongDistanceTransport"],
+    "functions": ["rndm_ExFernVerfahren"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg00DebitWealth"],
+    "functions": ["rndm_ExSteuerplus"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "First of the handlers the machine covers."
   },
   {
-    "functions": ["gm_HandleMsg01DebitWealth"],
+    "functions": ["rndm_ExSpekulationplus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg02PayOfficeHolder"],
+    "functions": ["rndm_ExBestechung"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg03DebitWealth"],
+    "functions": ["rndm_ExGluecksspiel"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg04DebitWealth"],
+    "functions": ["rndm_ExKirchenzehntPlus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg0aGrantBonus"],
+    "functions": ["rndm_ExSchmuggel"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg0bGrantBonus"],
+    "functions": ["rndm_ExScherben"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg0dGrantBonus"],
+    "functions": ["rndm_ExSpekulationmin"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg0eGrantBonus"],
+    "functions": ["rndm_ExTaschendieb"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg11GrantBonus"],
+    "functions": ["rndm_ExLieder"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg14FineEntity"],
+    "functions": ["rndm_ExLaendereien"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg15BoostFavor"],
+    "functions": ["rndm_ExAnschlag"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg16BoostFavor"],
+    "functions": ["rndm_ExBeinkleid"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg19GrantBonusAndFavor"],
+    "functions": ["rndm_ExGildenausstellung"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg1aDropFavor"],
+    "functions": ["rndm_ExKleidung"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg1bDropFavor"],
+    "functions": ["rndm_ExTomate"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg1eDamageWorker"],
+    "functions": ["rndm_ExPersonalTod"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg1fDrainHealth"],
+    "functions": ["rndm_ExSpielerUnfall"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg20SpendActionPts"],
+    "functions": ["rndm_ExSpielerApMinus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg21ModifyHealth"],
+    "functions": ["rndm_ExSpielerApPlus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg24FineWorkshop"],
+    "functions": ["rndm_ExFernAchsenbruch"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg24PostHandlungNews"],
+    "functions": ["rndm_ExFernBauern"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg27PostTradeNews"],
+    "functions": ["rndm_ExUmlandGuteWege"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg2aSendAction31"],
+    "functions": ["rndm_ExPersonalVerlaesst"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "functions": ["gm_HandleMsg2cPostWorkerNews"],
+    "functions": ["rndm_ExPersonalGeschenk"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
@@ -572,19 +572,19 @@
     "reason": "Not in the candidate list; consumer of the stored solution. Only its entry test was read (native)."
   },
   {
-    "functions": ["gm_IsDiceStageValid"],
+    "functions": ["ain_WSCommandPossible"],
     "verdict": "part-of",
     "machine": "dice-game-player-stage",
-    "reason": "Not in the candidate list; edge table test used by gm_ExecuteDiceStage."
+    "reason": "Not in the candidate list; edge table test used by ain_WSExecCommand."
   },
   {
-    "functions": ["d3_AnimateBuildStage"],
+    "functions": ["GebBauScriptCallback"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Not in the candidate list; completion callback of the lot clearing scripts."
   },
   {
-    "functions": ["gm_CheckPrivilege"],
+    "functions": ["prv_EvalPriv"],
     "verdict": "machine",
     "machine": "privilege-dispatch",
     "reason": "Not in the candidate list; used as the source of the dispatcher."

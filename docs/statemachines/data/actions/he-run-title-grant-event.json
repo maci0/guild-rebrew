@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_RunTitleGrantEvent",
+      "function": "he_RunTitelVergabe",
       "module": "GOLDTL",
       "va": "0x00554f00",
       "basis": "native"
@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(due at +0x52, now) is not 1."
+      "doc": "gm_VergleicheDatum(due at +0x52, now) is not 1."
     },
     {
       "name": "valid",
@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The slot pointer at +0x74 is set after d2_CreateActionPopupSlot."
+      "doc": "The slot pointer at +0x74 is set after he_OpenForm."
     },
     {
       "name": "popup_lost",
@@ -108,7 +108,7 @@
   "events": [
     {
       "id": "step",
-      "label": "he_RunTitleGrantEvent()",
+      "label": "he_RunTitelVergabe()",
       "doc": "One call of the run handler for this action record."
     },
     {
@@ -141,7 +141,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -182,8 +182,8 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00555419",
       "doc": "Cancelled: an open announcement is closed and the record released."
@@ -194,7 +194,7 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00554f7d",
       "doc": "The house or the honoured character no longer exists, so there is nothing to announce."
@@ -205,8 +205,8 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00554f7d",
       "doc": "The house or the honoured character vanished while the popup was open: it is closed."
@@ -217,8 +217,8 @@
       "event": "step",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_OpenForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00555046",
       "doc": "The popup could not be created; the announcement is dropped."
@@ -232,14 +232,14 @@
         "applied = 1"
       ],
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "io_AppendText",
-        "d3snd_QueueSound"
+        "io_Text",
+        "snd_SpeechQueued"
       ],
       "doc": "The player learns that his own character has a new title or citizenship, and the title takes effect. Popup SPECIAL\\TITEL (0x5fd). If f_b4 is 0 the title byte f_ac is written to character field 0xd and f_b4 becomes 1. Text by title: 9 = 0x42a3, 8 = 0x42a1, 7 = 0x429f, 2 = 0x1618 (citizenship), else 0x1617. Fanfare short for titles up to 3, medium for 4 and 5, long from 6.",
       "src": "0x0055540d"
@@ -249,11 +249,11 @@
       "to": "s1",
       "event": "step",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
-        "d3snd_QueueSound"
+        "io_Text",
+        "snd_SpeechQueued"
       ],
       "doc": "The player learns that another character has a new title or citizenship. Popup SPECIAL\\TITEL_ANDERE (0x5fe). Text by title: 9 = 0x42a4, 8 = 0x42a2, 7 = 0x42a0, 2 = 0x161b, else 0x161a.",
       "src": "0x0055540d"
@@ -280,8 +280,8 @@
       "event": "step",
       "guard": "button == 2",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00554fd1",
       "doc": "The player pressed the confirm button: the popup closes and the event is over."
@@ -292,8 +292,8 @@
       "event": "step",
       "guard": "modal && hud_is_popup",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player did something else in the interface, which closes the announcement. d2_UiActionModalActive is cleared first.",
       "src": "0x00554ff9"
@@ -307,7 +307,7 @@
     }
   ],
   "notes": [
-    "GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 have 1335 bytes. The GoldTL control flow was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitleGrantEvent. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared with the C body by string references only.",
+    "GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 have 1335 bytes. The GoldTL control flow was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitelVergabe. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared with the C body by string references only.",
     "In state 0 an existing popup (slot pointer set) is reused instead of created.",
     "The create handler he_InitAction0x69 is not covered by this machine."
   ]

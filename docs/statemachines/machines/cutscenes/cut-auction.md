@@ -103,11 +103,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunAuction` | native disassembly | EXACT | GOLDTL `0x004e33a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
+| `cut_MainPacht` | native disassembly | EXACT | GOLDTL `0x004e33a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Sub-machines
 
-- [Bid of a computer character](cut-auction-ai-bid.md): Decides whether a computer character bids in an auction round and how much. He spends at most 30 to about 47 percent of his wealth (cut_RandFloat() / 6 + 0.3).
+- [Bid of a computer character](cut-auction-ai-bid.md): Decides whether a computer character bids in an auction round and how much. He spends at most 30 to about 47 percent of his wealth (cut_rndfloat() / 6 + 0.3).
 
 ## Notes
 

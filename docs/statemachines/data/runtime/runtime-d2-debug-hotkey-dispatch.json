@@ -196,7 +196,7 @@
         "action = 3"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "G frees the 3D character object of the selected person and clears the pointer to it. A test for the code that recreates character models.",
       "src": "0x00535ff2"
@@ -285,9 +285,9 @@
         "action = 8"
       ],
       "calls": [
-        "gm_SetMissionOverrideFlag"
+        "mis_Win"
       ],
-      "doc": "I sets the mission override flag, a tail jump into gm_SetMissionOverrideFlag.",
+      "doc": "I sets the mission override flag, a tail jump into mis_Win.",
       "src": "0x00536204"
     },
     {
@@ -346,7 +346,7 @@
         "action = 11"
       ],
       "calls": [
-        "d3_DestroyObject"
+        "d3_KillObject"
       ],
       "doc": "L destroys the 3D object of the selected building, so the building vanishes from the scene.",
       "src": "0x0053638d"
@@ -428,10 +428,10 @@
       "from": "sit-toggle",
       "to": "idle",
       "calls": [
-        "ch_CancelActionQueue",
-        "ch_QueueStandUpAnimation",
-        "CreateAnimationEvent",
-        "ch_QueuePlayAnimation"
+        "ch_Abort",
+        "ch_GetUp",
+        "ch_SitDown",
+        "ch_PlayAnimation"
       ],
       "doc": "The public office byte +0x166 of the local player's slot is flipped and a selected person has been told to sit down or stand up.",
       "src": "0x00536498"
@@ -442,9 +442,9 @@
       "event": "command-done",
       "calls": [
         "cm_GetCommandResult",
-        "ch_SetBodyAttachment",
-        "CreateAnimationEvent",
-        "ch_QueuePlayAnimation"
+        "ch_AttachObject",
+        "ch_SitDown",
+        "ch_PlayAnimation"
       ],
       "doc": "The new character exists. If it has a 3D model it is flagged as seated, gets a beer mug (\"ub_BIERKRUG\") in its hand, sits down (\"sitzend/hinsetzen\") and plays the seated writing animation (\"sitzend/sitz_schreiben\").",
       "src": "0x0053626f"
@@ -458,7 +458,7 @@
     "gm_DispatchDebugMode (0x005365d0) belongs to another slice and was only read for the call condition gm_CachedDebugMode == 2.",
     "The time offset in the two cutscene requests is gm_AddTime(time, 0, 0x1e, 0). gm_AddTime (GOLDTL 0x00500bb0, EXACT) takes hours, minutes and seconds of the game clock, so the cutscenes are stamped 30 game minutes ahead.",
     "The key to handler mapping was read from the byte table at 0x005365a8 and the jump table at 0x0053656c. Every handler agrees with the C text.",
-    "The function does not clear io_LastKeyScancode (0x014cf950), but io_PollKeyboardInput sets it to 0 at the start of every input drain (0x004124b3, io_PollKeyboardInput:12), so a key stays set only until the next drain.",
+    "The function does not clear io_LastKeyScancode (0x014cf950), but ctr_GetKeys sets it to 0 at the start of every input drain (0x004124b3, ctr_GetKeys:12), so a key stays set only until the next drain.",
     "Scancode letters are the DirectInput set 1 keys on a US layout. The key names are added here, the code only has the numbers.",
     "Record field +0x02 is the person kind (8 child of a family, 0x0A the town, see entity-kind-lifecycle) and +0x166 the public office. The purpose of +0x08, +0x09, +0x24, +0x50 and +0x5c is not named in the source. The meaning of action kinds 0x47 and 0x72 comes from the actions slice.",
     "The caller is gm_DispatchDebugMode (gm_DispatchDebugMode:20): numpad scancodes 0x4f, 0x50 and 0x52 set gm_CachedDebugMode to 1, 2 and 0, and mode 2 routes keys here. That file belongs to another slice and is not a source of this machine.",

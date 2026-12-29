@@ -1,10 +1,10 @@
-# Dialog text directives (io_AppendText)
+# Dialog text directives (io_Text)
 
 Generated from [`data/app/app-io-append-text-directives.json`](../../data/app/app-io-append-text-directives.json). Do not edit.
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md)
 
-io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it. It knows the same directives plus four that act on the window: W, X, l or t, and m.
+io_Text(text, ...) expands a game text like io_sprintf and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it. It knows the same directives plus four that act on the window: W, X, l or t, and m.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-append-text-directives)
 
@@ -14,7 +14,7 @@ io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and append
 
 Reviewed: a second reader compared every transition with the code.
 
-![Dialog text directives (io_AppendText)](../../svg/app/app-io-append-text-directives.svg)
+![Dialog text directives (io_Text)](../../svg/app/app-io-append-text-directives.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -117,7 +117,7 @@ stateDiagram-v2
 | Render directive F | `'F'` | normal | Left in the text for the text renderer. Its meaning is decided there, not here. |  |
 | Gebaeude name | `'G'` | normal | Inserts the type name of a Gebaeude (building) argument, followed by the building's own name if it has one, with the pending article in front. |  |
 | Integer 'I' | `'I'` | normal | Inserts an integer argument without thousands dots, zero padded to the width given by a digit before I. |  |
-| Person name | `'N'` | normal | Inserts a character argument's title and name through gm_FormatEntityTitleAndName. It needs a digit before N (grammatical variant) and one after it (name layout). |  |
+| Person name | `'N'` | normal | Inserts a character argument's title and name through io_SpielerName. It needs a digit before N (grammatical variant) and one after it (name layout). |  |
 | Text or noun | `'S'/'s'` | normal | Inserts a text argument (text number or string). For a noun with variants the digit picks the grammatical form, s uses the short variant list unless a number that is 0 or above 1 was printed before, and a pending article is put in front. Written with a dollar sign ($S or $s) the directive is replaced by ten spaces instead. |  |
 | Money amount | `'T'` | normal | Inserts an amount of money in the currency format of the active town (d2_FormatCurrencyString). Only honoured directly after a percent sign. |  |
 | Article case 2 | `'U'` | normal | Asks for an article of table U with a capital first letter before the next noun. |  |
@@ -147,19 +147,19 @@ stateDiagram-v2
 | 3 | Article case 4 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a464` |
 | 4 | Copy plain text | directive | `ch == 0x43` | Clear | The letter after the marker and optional digit selects this handler through the jump table. |  | `d2_ClearWindowChildren` | `0x005192fd` |
 | 5 | Clear | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x005192fd` |
-| 6 | Copy plain text | directive | `ch == 0x44` | Season of a date | The letter after the marker and optional digit selects this handler through the jump table. |  | `gm_PackGameTime` `gm_GetSeasonFromDate` | `0x0051a86d` |
+| 6 | Copy plain text | directive | `ch == 0x44` | Season of a date | The letter after the marker and optional digit selects this handler through the jump table. |  | `gm_time_Real2Pseudo` `gm_time_GetSeason` | `0x0051a86d` |
 | 7 | Season of a date | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a86d` |
 | 8 | Copy plain text | directive | `ch == 0x45` | Article case 6 | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051a4ce` |
 | 9 | Article case 6 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a4ce` |
 | 10 | Copy plain text | directive | `ch == 0x46` | Render directive F | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051939d` |
 | 11 | Render directive F | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051939d` |
-| 12 | Copy plain text | directive | `ch == 0x47` | Gebaeude name | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_SelectDelimitedString` `main_GetLanguage` | `0x0051a930` |
+| 12 | Copy plain text | directive | `ch == 0x47` | Gebaeude name | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_GetCase` `main_GetLanguage` | `0x0051a930` |
 | 13 | Gebaeude name | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a930` |
 | 14 | Copy plain text | directive | `ch == 0x49` | Integer 'I' | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x00519df1` |
 | 15 | Integer 'I' | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x00519df1` |
-| 16 | Copy plain text | directive | `ch == 0x4e` | Person name | The letter after the marker and optional digit selects this handler through the jump table. |  | `gm_FormatEntityTitleAndName` | `0x0051a54a` |
+| 16 | Copy plain text | directive | `ch == 0x4e` | Person name | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_SpielerName` | `0x0051a54a` |
 | 17 | Person name | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a54a` |
-| 18 | Copy plain text | directive | `ch == 0x53 \|\| ch == 0x73` | Text or noun | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_SelectDelimitedString` `io_CopyTrailingDigits` `main_GetLanguage` | `0x00519335` |
+| 18 | Copy plain text | directive | `ch == 0x53 \|\| ch == 0x73` | Text or noun | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_GetCase` `io_GetDigitString` `main_GetLanguage` | `0x00519335` |
 | 19 | Text or noun | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x00519335` |
 | 20 | Copy plain text | directive | `ch == 0x54` | Money amount | The letter after the marker and optional digit selects this handler through the jump table. |  | `d2_FormatCurrencyString` | `0x0051985e` |
 | 21 | Money amount | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051985e` |
@@ -177,19 +177,19 @@ stateDiagram-v2
 | 33 | Article case 5 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a4c4` |
 | 34 | Copy plain text | directive | `ch == 0x66` | Decimal number | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x00519eca` |
 | 35 | Decimal number | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x00519eca` |
-| 36 | Copy plain text | directive | `ch == 0x69` | Integer | The letter after the marker and optional digit selects this handler through the jump table. |  | `ReportMessage` | `0x005199cb` |
+| 36 | Copy plain text | directive | `ch == 0x69` | Integer | The letter after the marker and optional digit selects this handler through the jump table. |  | `err_Inform` | `0x005199cb` |
 | 37 | Integer | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x005199cb` |
 | 38 | Copy plain text | directive | `ch == 0x6c \|\| ch == 0x74` | Window parameter | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x00519828` |
 | 39 | Window parameter | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x00519828` |
 | 40 | Copy plain text | directive | `ch == 0x6d` | Render directive m | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051a1bb` |
 | 41 | Render directive m | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a1bb` |
-| 42 | Copy plain text | directive | `ch == 0x72` | Random text | The letter after the marker and optional digit selects this handler through the jump table. |  | `ReportMessage` `gm_RandomMod` | `0x0051a705` |
+| 42 | Copy plain text | directive | `ch == 0x72` | Random text | The letter after the marker and optional digit selects this handler through the jump table. |  | `err_Inform` `gm_RandomMod` | `0x0051a705` |
 | 43 | Random text | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a705` |
 | 44 | Copy plain text | directive | `ch == 0x75` | Article case 1 | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051a3a6` |
 | 45 | Article case 1 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a3a6` |
 | 46 | Copy plain text | directive | `ch == 0x76` | Render directive v | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051a1a1` |
 | 47 | Render directive v | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051a1a1` |
-| 48 | Copy plain text | directive | `ch == 0x77` | Objekt name | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_SelectDelimitedString` | `0x0051990c` |
+| 48 | Copy plain text | directive | `ch == 0x77` | Objekt name | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_GetCase` | `0x0051990c` |
 | 49 | Objekt name | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051990c` |
 | 50 | Copy plain text | directive |  | Unknown letter | No handler exists for this letter. |  |  | `0x00519299` |
 | 51 | Unknown letter | done |  | Copy plain text | Scanning goes on with the next character. |  |  | `0x00519299` |
@@ -214,13 +214,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_AppendText` | native disassembly | EXACT | GOLDTL `0x00519190` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `io_Text` | native disassembly | EXACT | GOLDTL `0x00519190` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 
 ## Notes
 
-- The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51aea4, targets at 0x51ae3c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source. For every jump target the named calls of the native handler were compared in order with the C case and agree: C d2_ClearWindowChildren; S and s io_SelectDelimitedString, io_CopyTrailingDigits and main_GetLanguage; T d2_FormatCurrencyString; w io_SelectDelimitedString; i itoa, sprintf and ReportMessage; I and a two sprintf each; f itoa and sprintf; W strncat and d2_SetForm; N gm_FormatEntityTitleAndName; r ReportMessage and gm_RandomMod; D gm_PackGameTime, gm_GetSeasonFromDate and sprintf; G io_SelectDelimitedString, sprintf and main_GetLanguage. Constants and branches inside a handler were not compared.
+- The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51aea4, targets at 0x51ae3c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source. For every jump target the named calls of the native handler were compared in order with the C case and agree: C d2_ClearWindowChildren; S and s io_GetCase, io_GetDigitString and main_GetLanguage; T d2_FormatCurrencyString; w io_GetCase; i itoa, sprintf and err_Inform; I and a two sprintf each; f itoa and sprintf; W strncat and d2_SetForm; N io_SpielerName; r err_Inform and gm_RandomMod; D gm_time_Real2Pseudo, gm_time_GetSeason and sprintf; G io_GetCase, sprintf and main_GetLanguage. Constants and branches inside a handler were not compared.
 - Returns -1 when no text engine is loaded (0x1052de0), when the window has no text buffer, or when the text entry is missing or too long.
 - The C handler for C also clears the window's parameter list and child controls.
 - After the loop the expanded text is appended to the window text and the window is marked for redraw (value 2 at +0x10161b8). Only when a parameter directive (l, t, m or an i icon code) was seen is the window drawn: d2_RenderAndPresentFrame with an X directive, else d2_RenderFormToTextures when the form's +0x198 is set, else d2_DrawWindow. Without such a directive only X causes a redraw (d2_RenderAndPresentFrame). Checked in native code at 0x0051ad5d to 0x0051ae33.
-- The article states used by u, U, b, B, e and E follow the same scheme as app-io-format-text-article; io_AppendText keeps its own local copy of that state.
+- The article states used by u, U, b, B, e and E follow the same scheme as app-io-format-text-article; io_Text keeps its own local copy of that state.
 - GoldDETL 0x503c00 has the same size (7527 bytes); Gold 0x515990 is 9 bytes longer.

@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | Not reserved | reserve | `cut_id == -1` | Not reserved | A reservation without a cutscene id is refused. | `ret = 1` |  | `SERVER.cm_ChkCutsceneReady:8` |
 | 1 | Not reserved | reserve |  | Reserved for a cutscene | A cutscene casts the character. | `owner = cut_id`<br>`ret = 0` |  | `SERVER.cm_ExCutsceneReady:19` |
 | 2 | Reserved for a cutscene | reserve | `cut_id == -1` | Reserved for a cutscene | A reservation without a cutscene id is refused. | `ret = 1` |  | `SERVER.cm_ChkCutsceneReady:8` |
-| 3 | Reserved for a cutscene | reserve | `player_kind && owner != cut_id` | Reserved for a cutscene | Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2. | `ret = 1` |  | `SERVER.cm_ChkCutsceneReady:20` |
+| 3 | Reserved for a cutscene | reserve | `player_kind && owner != cut_id` | Reserved for a cutscene | Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2. | `ret = 1` |  | `SERVER.cm_ChkCutsceneReady:15` |
 | 4 | Reserved for a cutscene | reserve |  | Reserved for a cutscene | Same cutscene, or a record of another kind, which is overwritten without a test. | `owner = cut_id`<br>`ret = 0` |  | `SERVER.cm_ExCutsceneReady:19` |
 
 ## Events
@@ -69,6 +69,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The server handles the release command 0x58 with cm_ChainNoop, so it never clears field +0x20c. Clients clear it in cut_RemoveCutsceneCommand (command 0x58, GOLDTL 0x004cd500, cut_RemoveCutsceneCommand:17) for each participant still holding that cutscene's id. Character creation (gm_AllocClientSpieler:80) and loading saves older than version 0x1003e (ls_LoadEntities:52) also set -1. At the end of a cutscene cut_ExecuteCutscene (GOLDTL 0x004e5a00) also writes -1 into +0x20c of the participants through cm_SendSetAttribute (command 0x17) at 0x004e6143 and 0x004e6197.
+- The server handles the release command 0x58 with cm_ChainNoop, so it never clears field +0x20c. Clients clear it in cm_ExKillCutscene (command 0x58, GOLDTL 0x004cd500, cm_ExKillCutscene:17) for each participant still holding that cutscene's id. Character creation (gm_AllocClientSpieler:80) and loading saves older than version 0x1003e (ls_LoadEntities:52) also set -1. At the end of a cutscene cut_ExecuteCutscene (GOLDTL 0x004e5a00) also writes -1 into +0x20c of the participants through cm_SendSetAttribute (command 0x17) at 0x004e6143 and 0x004e6197.
 - The handler calls the check itself (SERVER.cm_ExCutsceneReady:7), so the test also runs outside a group.
 - Client handler: the client branch of cm_ExCutsceneReady in command.c (GOLDTL 0x004cd590), not a candidate of this slice.

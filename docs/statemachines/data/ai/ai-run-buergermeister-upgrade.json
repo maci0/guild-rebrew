@@ -8,13 +8,13 @@
   "summary": "Executes methods 0x3c (Kerker, dungeon) and 0x31 (Rathaus, town hall) for the holder of office 0x0f (Buergermeister, mayor). Both routines are the same code with a different log tag and return value: an upgrade action for the public building is sent and 30 percent of its type value is taken from the public treasury.",
   "sources": [
     {
-      "function": "ai_RunBuergermeisterKerker",
+      "function": "am_ExecBuergermeisterKerker",
       "module": "GOLDTL",
       "va": "0x0049e0c0",
       "basis": "source"
     },
     {
-      "function": "ai_RunBuergermeisterRathaus",
+      "function": "am_ExecBuergermeisterRathaus",
       "module": "GOLDTL",
       "va": "0x0049dc70",
       "basis": "source"
@@ -73,13 +73,13 @@
   "events": [
     {
       "id": "run-kerker",
-      "label": "ai_RunBuergermeisterKerker()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecBuergermeisterKerker()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-rathaus",
-      "label": "ai_RunBuergermeisterRathaus()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecBuergermeisterRathaus()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -117,7 +117,7 @@
       ],
       "returns": "0",
       "doc": "Only the mayor may spend the treasury on the dungeon.",
-      "src": "ai_RunBuergermeisterKerker:7",
+      "src": "am_ExecBuergermeisterKerker:7",
       "calls": [
         "gm_FindPublicTreasury"
       ]
@@ -139,7 +139,7 @@
       ],
       "returns": "0x3c",
       "doc": "The mayor orders the dungeon upgrade (log tag upgr_kerker).",
-      "src": "ai_RunBuergermeisterKerker:16"
+      "src": "am_ExecBuergermeisterKerker:16"
     },
     {
       "from": "*",
@@ -152,7 +152,7 @@
       ],
       "returns": "0",
       "doc": "Only the mayor may spend the treasury on the town hall.",
-      "src": "ai_RunBuergermeisterRathaus:7",
+      "src": "am_ExecBuergermeisterRathaus:7",
       "calls": [
         "gm_FindPublicTreasury"
       ]
@@ -174,12 +174,12 @@
       ],
       "returns": "0x31",
       "doc": "The mayor orders the town hall upgrade (log tag upgr_rathaus).",
-      "src": "ai_RunBuergermeisterRathaus:16"
+      "src": "am_ExecBuergermeisterRathaus:16"
     }
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
-    "The comment block above ai_RunBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.",
+    "The comment block above am_ExecBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.",
     "Kerker: GOLD 0x0049e680, GOLDDE 0x0049e680, GOLDTL 0x0049e0c0 and GOLDDETL 0x0048caf0. Rathaus: GOLD 0x0049e230, GOLDDE 0x0049e230, GOLDTL 0x0049dc70 and GOLDDETL 0x0048c6a0."
   ]
 }

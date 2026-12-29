@@ -2,9 +2,9 @@
 
 Generated from [`data/actions/action-0x42-random-event.json`](../../data/actions/action-0x42-random-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
-Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for today between 10:00 and 19:58. The single dispatch delivers the entity message stored in the payload at +0xac with gm_DispatchEntityMessage, unless the owner became invalid, and frees the record.
+Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for today between 10:00 and 19:58. The single dispatch delivers the entity message stored in the payload at +0xac with rndv_ExecEvent, unless the owner became invalid, and frees the record.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x42-random-event)
 
@@ -34,28 +34,28 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Scheduled | `0` | initial | due hour = 10 + gm_RandomMod(10), minute = gm_RandomMod(59). |  |
 | -2 Owner invalid | `-2` | normal | The character the event belongs to no longer exists, so its message is never delivered. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The event message was delivered or dropped. he_FreeAction cleared the record. |  |
+| Freed |  | final | The event message was delivered or dropped. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Scheduled | tick |  | Freed | The time picked for the random event has come. The prepared message is delivered to its entity and the record is removed. | `dispatched = 1` | `gm_DispatchEntityMessage` `he_FreeAction` | `he_RunAction0x42EntityMsg:4` |
+| 0 | 0 Scheduled | tick |  | Freed | The time picked for the random event has come. The prepared message is delivered to its entity and the record is removed. | `dispatched = 1` | `rndv_ExecEvent` `he_FreeHandlungsEinheit` | `he_RunAction0x42EntityMsg:4` |
 | 1 | 0 Scheduled | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x42 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 2 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x42EntityMsg:6` |
+| 2 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunAction0x42EntityMsg:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `dispatched` | output | bool | 0 |  | 1 after gm_DispatchEntityMessage ran. |
+| `dispatched` | output | bool | 0 |  | 1 after rndv_ExecEvent ran. |
 
 ## Sources
 

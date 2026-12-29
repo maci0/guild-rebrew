@@ -37,17 +37,17 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Count office slots |  | initial | The player asks to see the agenda of the next council meeting. |  |
 | Returned: no slots |  | final | This office level has no seats, so there is no agenda. |  |
-| Form special\tagesordnung open |  | normal | The player reads the agenda: window 2 lists the dismissal votes (text 0x139f per vote), window 3 the vacancies or the special office holders; both windows have scroll buttons. Loop flags 0x657c7. The loop is registered under d2_OpenTagesordnungDialog. |  |
-| Form destroyed |  | final | The Tagesordnung (council agenda) is put away and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form special\tagesordnung open |  | normal | The player reads the agenda: window 2 lists the dismissal votes (text 0x139f per vote), window 3 the vacancies or the special office holders; both windows have scroll buttons. Loop flags 0x657c7. The loop is registered under ob_Tagesordnung_Overwiev. |  |
+| Form destroyed |  | final | The Tagesordnung (council agenda) is put away and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Count office slots | call | `slots <= 0` | Returned: no slots | No office seats exist for this level. |  |  | `d2_RunTagesordnungDialog:19` |
-| 1 | Count office slots | call | `level < 8` | Form special\tagesordnung open | Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id. | `page = 1` | `d2_LoadForm` `io_AppendText` | `d2_RunTagesordnungDialog:57` |
-| 2 | Count office slots | call |  | Form special\tagesordnung open | Window 3 lists up to 4 holders of the special office: id 0x24 selects mask 0x8000, 0x25 mask 0x10000, any other nonzero id mask 0x4000 in entity field +0x1cc. Id 0 matches nobody and shows text 0x139d. | `page = 2` | `d2_LoadForm` `amt_GetSpecialOfficeId` `io_AppendText` | `d2_RunTagesordnungDialog:85` |
-| 3 | Form special\tagesordnung open | rmb |  | Form destroyed | The player right clicks to put the agenda away. |  | `d2_DestroyForm` | `d2_RunTagesordnungDialog:132` |
+| 0 | Count office slots | call | `slots <= 0` | Returned: no slots | No office seats exist for this level. |  |  | `ob_RenderTagesordnung:19` |
+| 1 | Count office slots | call | `level < 8` | Form special\tagesordnung open | Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id. | `page = 1` | `d2_LoadForm` `io_Text` | `ob_RenderTagesordnung:57` |
+| 2 | Count office slots | call |  | Form special\tagesordnung open | Window 3 lists up to 4 holders of the special office: id 0x24 selects mask 0x8000, 0x25 mask 0x10000, any other nonzero id mask 0x4000 in entity field +0x1cc. Id 0 matches nobody and shows text 0x139d. | `page = 2` | `d2_LoadForm` `amt_GetSpecialOfficeId` `io_Text` | `ob_RenderTagesordnung:85` |
+| 3 | Form special\tagesordnung open | rmb |  | Form destroyed | The player right clicks to put the agenda away. |  | `d2_DestroyForm` | `ob_RenderTagesordnung:132` |
 
 ## Events
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `slots` | input | int | 1 | 0..6 | amt_FindOfficeSlotsByKind(a0, 6, rec). |
+| `slots` | input | int | 1 | 0..6 | amt_GetAmtGroupByClass(a0, 6, rec). |
 | `level` | input | int | 0 | 0..9 | First argument a0, the office level. |
 | `page` | output | int | 0 |  | 1 when the vacancy list was written, 2 when the special office list was written. |
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTagesordnungDialog` | C source | EXACT | GOLDTL `0x005ce110` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
+| `ob_RenderTagesordnung` | C source | EXACT | GOLDTL `0x005ce110` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 
 ## Notes
 

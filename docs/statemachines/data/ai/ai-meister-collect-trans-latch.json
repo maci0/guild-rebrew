@@ -38,7 +38,7 @@
     {
       "id": "call",
       "label": "collect call",
-      "doc": "One call of ai_MeisterCollectTrans for this Meister, from ai_RunResourceMaster, ai_CalcMeisterRaeuber or ai_CalcMeisterLager."
+      "doc": "One call of ai_MeisterCollectTrans for this Meister, from ai_CalcMeisterMine, ai_CalcMeisterRaeuber or ai_CalcMeisterFern."
     }
   ],
   "initial": "clear",

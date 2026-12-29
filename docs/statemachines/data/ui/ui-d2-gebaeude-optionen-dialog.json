@@ -274,7 +274,7 @@
     },
     {
       "id": "in-renovate",
-      "label": "d2_ShowRenovationDialog",
+      "label": "ob_GebaeudeRenovieren",
       "doc": "The renovation dialog is open. The panel is hidden meanwhile."
     },
     {
@@ -289,7 +289,7 @@
     },
     {
       "id": "in-rooms",
-      "label": "d2_RunRoomUpgradeDialog",
+      "label": "ob_GebaeudeRaumErweitern",
       "doc": "The room extension dialog is open. The panel is hidden meanwhile."
     },
     {
@@ -300,13 +300,13 @@
     },
     {
       "id": "in-fire",
-      "label": "d2_RunFireExtinguishDialog",
+      "label": "ob_GebaeudeBrandLoeschen",
       "doc": "The fire fighting dialog is open. The panel is hidden meanwhile.",
       "machine": "ui-d2-fire-extinguish-dialog"
     },
     {
       "id": "in-effects",
-      "label": "d2_ShowTechTreeEffects",
+      "label": "ob_GebaeudeAuswirkungen",
       "doc": "The list of active tech effects is shown. The panel is hidden meanwhile."
     },
     {
@@ -347,7 +347,7 @@
         "gm_GetBuildingTypeCategory",
         "d2_LoadForm",
         "gm_CalculateGebaeudeValue",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The panel opens. For a foreign building on sale the sale Handlung (type 0x1b) is looked up.",
       "src": "0x005c3ffd"
@@ -383,7 +383,7 @@
       "guard": "(owns || runs) && !locked && !net_lock",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_ShowRenovationDialog"
+        "ob_GebaeudeRenovieren"
       ],
       "doc": "The owner wants to repair the building.",
       "src": "0x005c4598"
@@ -419,7 +419,7 @@
       "guard": "(owns || runs) && has_rooms && !net_lock",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_RunRoomUpgradeDialog"
+        "ob_GebaeudeRaumErweitern"
       ],
       "doc": "The owner wants to extend the rooms. Offered when the prototype has more than one room.",
       "src": "0x005c45ef"
@@ -443,7 +443,7 @@
       "guard": "runs && burning",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_RunFireExtinguishDialog"
+        "ob_GebaeudeBrandLoeschen"
       ],
       "doc": "The building burns and the owner tries to put the fire out.",
       "src": "0x005c493f"
@@ -453,7 +453,7 @@
       "to": "in-effects",
       "event": "click-effects",
       "calls": [
-        "d2_ShowTechTreeEffects"
+        "ob_GebaeudeAuswirkungen"
       ],
       "doc": "A button action without a current element is meant to open the overview of the building's upgrade effects. The handles are compared in order without a -1 test (0x005c4531 to 0x005c480d), so the action first matches any earlier option whose handle is -1: the tech tree for strangers, else the first unoffered option whose net_lock test passes, else the Wohnsitz request (no net_lock test). This branch is reached only when all of those fail.",
       "src": "0x005c481b"
@@ -475,8 +475,8 @@
       "event": "click-demolish",
       "guard": "(owns || runs) && mode != 2 && !locked && !net_lock && confirm",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox",
+        "io_sprintf",
+        "sv_MessageBox",
         "cm_SendCopyEntityData"
       ],
       "doc": "After the question 0x17c7 is confirmed, message type 0x20 is sent for the building and the panel closes. The option is hidden while flags 0x18 are set; the text suggests giving the building up, the exact effect is not named in this function.",
@@ -488,7 +488,7 @@
       "event": "click-demolish",
       "guard": "(owns || runs) && mode != 2 && !locked && !net_lock",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player answers no to the question.",
       "src": "0x005c4695"
@@ -500,7 +500,7 @@
       "guard": "!(owns || runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && !can_build",
       "calls": [
         "gm_CanBuildBuildingType",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player may not own this type of building; message txt_TextEntries[0x17dd].",
       "src": "0x005c4759"
@@ -512,8 +512,8 @@
       "guard": "!(owns || runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && cash_ok && confirm",
       "calls": [
         "gm_AccumulateTyped2",
-        "d2_ShowModalMessageBox",
-        "gm_BuyBuilding"
+        "sv_MessageBox",
+        "gm_GebaeudeKaufen"
       ],
       "doc": "The player has more cash than the asking price and confirms question 0x17db, so the building is bought.",
       "src": "0x005c47f6"
@@ -532,7 +532,7 @@
       "event": "click-return",
       "guard": "(owns || runs) && mode == 2 && confirm",
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "cm_RequestMoveCredits",
         "cm_SendSetGebBesitzer",
         "cm_RequestChangeAttribute"
@@ -669,7 +669,7 @@
   ],
   "notes": [
     "Read from GoldTL 0x005c3f10; the dispatch agrees with the C body.",
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "Guards combine the conditions under which an option is added to the list (0x005c4160 to 0x005c4494) with the click test; the click handlers themselves only compare control ids.",
     "The stranger view also needs prototype kind other than 1; the tech tree needs kinds other than 3 and 0x21; the 0x17a6 item needs kind other than 0x10. These prototype kinds are not modelled as variables.",
     "A stranger gets the purchase request item (0x17ad) for a category 2 building only when its prototype kind is 0x10 (0x17aa is offered instead whenever a sale Handlung exists). The fire Handlung is looked up only when the local player is the user (+0x27), so the extinguish item never appears for an owner who is not the user (0x005c40b9).",

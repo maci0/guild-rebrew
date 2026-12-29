@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_FindOfficeSlotByType(0x11) found the office record."
+      "doc": "amt_GetAmtInstByType(0x11) found the office record."
     },
     {
       "name": "holder_found",
@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 0x39, 2, local slot) found an action of type 0x39 by this player."
+      "doc": "he_ff_Handlung(2, 0, 0x39, 2, local slot) found an action of type 0x39 by this player."
     },
     {
       "name": "close_requested",
@@ -82,7 +82,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. Returns 0 once d2_DialogCloseRequested is set."
     }
   ],
@@ -108,7 +108,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The bribe dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+      "doc": "The bribe dialog is gone and the camera returns to normal play. d2_DestroyForm and sv_ZoomOut."
     },
     {
       "id": "rejected",
@@ -146,8 +146,8 @@
       ],
       "src": "d2_RunKerkermeisterBribeDialog:18",
       "calls": [
-        "d2_ShowModalMessageBox",
-        "d3_EndCameraAndUiMode"
+        "sv_MessageBox",
+        "sv_ZoomOut"
       ],
       "doc": "The jailer office is vacant. A message box tells the player and the attempt ends."
     },
@@ -160,8 +160,8 @@
       ],
       "src": "d2_RunKerkermeisterBribeDialog:24",
       "calls": [
-        "d2_ShowModalMessageBox",
-        "d3_EndCameraAndUiMode"
+        "sv_MessageBox",
+        "sv_ZoomOut"
       ],
       "doc": "The player already has a bribe action (type 0x39) under way. A message box with text 0x19b6 names the jailer and the attempt ends."
     },
@@ -173,7 +173,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_SetElementValue"
       ],
       "doc": "All checks passed. The bribe form opens with an amount slider that runs from 0x96 units up to the player's money in units and starts at 0xfa (d2_SetElementValue stores minimum, maximum, then current value)."
@@ -213,7 +213,7 @@
       "src": "d2_RunKerkermeisterBribeDialog:61",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
     },

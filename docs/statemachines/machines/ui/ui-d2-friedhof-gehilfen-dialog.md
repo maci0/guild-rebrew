@@ -49,21 +49,21 @@ stateDiagram-v2
 | Returned 0 without a form |  | final | No helper can be hired, so no offer is shown. |  |
 | Form open |  | normal | Texts 0x4132 and 0x4133. Loop flags 0x677c7. |  |
 | Waiting for allocation command |  | normal | The hire request is on its way to the server; the game keeps drawing frames until it is answered. |  |
-| Form destroyed |  | final | The question whether to hire a Gehilfe (graveyard helper) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The question whether to hire a Gehilfe (graveyard helper) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Hire check | call | `canHire == 0` | Message 0x4135: cannot hire | Hiring is refused for a reason that can be explained, so a message with the detail value is shown. |  | `gv_CanHireGraveyardWorker` `d2_ShowModalMessageBox` | `d2_ShowFriedhofGehilfenDialog:18` |
+| 0 | Hire check | call | `canHire == 0` | Message 0x4135: cannot hire | Hiring is refused for a reason that can be explained, so a message with the detail value is shown. |  | `gv_CanHireGraveyardWorker` `sv_MessageBox` | `d2_ShowFriedhofGehilfenDialog:18` |
 | 1 | Message 0x4135: cannot hire | ok |  | Returned 0 without a form | The player closes the refusal message. |  |  | `d2_ShowFriedhofGehilfenDialog:22` |
 | 2 | Hire check | call | `canHire != 1` | Returned 0 without a form | Hiring is refused without an explanation. |  | `gv_CanHireGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog:17` |
 | 3 | Hire check | call |  | Form open | A helper can be hired and the offer scroll opens. |  | `d2_LoadForm` | `d2_ShowFriedhofGehilfenDialog:24` |
 | 4 | Form open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:37` |
 | 5 | Form open | pick-yes | `!reqValid` | Form destroyed | The request has no valid target, so agreeing just closes the dialog. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:42` |
 | 6 | Form open | pick-yes |  | Waiting for allocation command | The player agrees to hire the helper and the request is sent. |  | `gv_SendAllocGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog:46` |
-| 7 | Waiting for allocation command | wait-frame | `!acked` | Waiting for allocation command | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `main_RunFrameLoop` | `d2_ShowFriedhofGehilfenDialog:47` |
-| 8 | Waiting for allocation command | wait-frame | `acked && haveResult` | Form destroyed | The helper was created. A graphics script is started with the new person id, presumably to make the helper appear. | `scriptRan = 1`<br>`result = 1` | `cm_GetCommandResult` `evt_LoadGfxScript` `evt_CallScriptFunction` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:50` |
+| 7 | Waiting for allocation command | wait-frame | `!acked` | Waiting for allocation command | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `MASTER` | `d2_ShowFriedhofGehilfenDialog:47` |
+| 8 | Waiting for allocation command | wait-frame | `acked && haveResult` | Form destroyed | The helper was created. A graphics script is started with the new person id, presumably to make the helper appear. | `scriptRan = 1`<br>`result = 1` | `cm_GetCommandResult` `evt_OpenScript` `evt_RunScriptWithCommandline` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:50` |
 | 9 | Waiting for allocation command | wait-frame | `acked` | Form destroyed | The server answered but returned no new person, so the dialog just closes and still reports success. | `result = 1` | `cm_GetCommandResult` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:56` |
 | 10 | Form open | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:60` |
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 | `reqValid` | input | bool | 1 |  | *request->xc is not -1. |
 | `acked` | input | bool | 1 |  | cm_GetCommandStatus(handle) != 0 (or the handle is -1). |
 | `haveResult` | input | bool | 1 |  | cm_GetCommandResult(handle) is not null. |
-| `scriptRan` | output | bool | 0 |  | evt_CallScriptFunction ran. |
+| `scriptRan` | output | bool | 0 |  | evt_RunScriptWithCommandline ran. |
 | `result` | output | int | 0 |  | Value returned to the caller. |
 
 ## Sources

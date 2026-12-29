@@ -133,7 +133,7 @@
       ],
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "Past the last cue with no form open the code does not return: the lesson callback runs, then the cue record at the index past the end is read. If its side value equals the state 4, the same side path writes into form handle -1. What that record holds is not determined by this function.",
@@ -182,7 +182,7 @@
       ],
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "A cue with side 4 while no form exists matches the state value 4, so the same side path runs and writes the text into form handle -1 instead of failing.",
@@ -195,11 +195,11 @@
       "guard": "kind == 0",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
-        "d3snd_PlaySoundEffect"
+        "sb_IsSamplePlaying",
+        "sb_Stop",
+        "snd_Speech"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
       "src": "d2_ShowTutorialStep:21",
@@ -214,11 +214,11 @@
       "guard": "kind == 1",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
-        "d3snd_PlaySoundEffect"
+        "sb_IsSamplePlaying",
+        "sb_Stop",
+        "snd_Speech"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
       "src": "d2_ShowTutorialStep:21",
@@ -233,11 +233,11 @@
       "guard": "kind == 2",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
-        "d3snd_PlaySoundEffect"
+        "sb_IsSamplePlaying",
+        "sb_Stop",
+        "snd_Speech"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
       "src": "d2_ShowTutorialStep:21",
@@ -252,11 +252,11 @@
       "guard": "kind == 3",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice",
-        "d3snd_PlaySoundEffect"
+        "sb_IsSamplePlaying",
+        "sb_Stop",
+        "snd_Speech"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
       "src": "d2_ShowTutorialStep:21",
@@ -296,9 +296,9 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Side 0: the box is placed at the left edge.",
       "src": "d2_ShowTutorialStep:41",
@@ -314,9 +314,9 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Side 1: the box is placed at the right edge.",
       "src": "d2_ShowTutorialStep:44",
@@ -332,9 +332,9 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Side 2: the box is placed at the top edge.",
       "src": "d2_ShowTutorialStep:47",
@@ -349,9 +349,9 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Side 3: the box is placed at the bottom edge.",
       "src": "d2_ShowTutorialStep:50",

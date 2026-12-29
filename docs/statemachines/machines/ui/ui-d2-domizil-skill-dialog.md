@@ -53,11 +53,11 @@ stateDiagram-v2
 | 0 | Not open | open |  | Alchemist hired? | The player chooses to pay the alchemist a bonus. | `ret = 0` | `ahm_CalcWorkshopOutputScore` `ahm_GetWorkshopOwner` | `d2_RunDomizilSkillDialog:16` |
 | 1 | Alchemist hired? | automatic | `!owner` | Returned 0 | No alchemist is under contract, so there is nobody to pay and no dialog opens. |  |  | `d2_RunDomizilSkillDialog:19` |
 | 2 | Alchemist hired? | automatic |  | Amount slider shown | An alchemist is under contract, so the player is asked how much bonus to pay. The slider dialog opens. |  | `ahm_GetEssenceValue` `d2_LoadForm` `d2_SetElementValue` | `d2_RunDomizilSkillDialog:22` |
-| 3 | Amount slider shown | click-ok | `can_pay` | Returned 1 | The player pays the chosen bonus. The value sent is amount / score * essence value 3 * 0.75. | `ret = 1` | `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `ahm_SendSetFloatValue` `cm_RequestMoveCredits` | `d2_RunDomizilSkillDialog:54` |
+| 3 | Amount slider shown | click-ok | `can_pay` | Returned 1 | The player pays the chosen bonus. The value sent is amount / score * essence value 3 * 0.75. | `ret = 1` | `gm_ConvertUnitsToAmount` `sv_CompareSpielerWaehrung` `ahm_SendSetFloatValue` `cm_RequestMoveCredits` | `d2_RunDomizilSkillDialog:54` |
 | 4 | Amount slider shown | click-ok |  | Amount slider shown | The player cannot afford the chosen amount; the dialog stays. |  |  | `d2_RunDomizilSkillDialog:55` |
 | 5 | Amount slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunDomizilSkillDialog:74` |
 | 6 | Amount slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillDialog:49` |
-| 7 | Amount slider shown | owner-lost |  | Returned 0 | The dialog closes itself at once. |  | `main_RunFrameLoop` `d2_DestroyForm` | `d2_RunDomizilSkillDialog:43` |
+| 7 | Amount slider shown | owner-lost |  | Returned 0 | The dialog closes itself at once. |  | `MASTER` `d2_DestroyForm` | `d2_RunDomizilSkillDialog:43` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `owner` | input | bool | 1 |  | ahm_GetWorkshopOwner(e) is not null: the country seat has an alchemist under contract. Read again every frame. |
-| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, slider amount, town). |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerWaehrung(local player, slider amount, town). |
 | `ret` | output | int | 0 |  | Return value: 1 when the bonus was paid. |
 
 ## Sources
@@ -85,6 +85,6 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The ahm_ functions belong to the alchemist hired in a Domizil workshop: ahm_GetWorkshopOwner returns that alchemist, ahm_GetEssenceValue(p, 3) is his byte [0xb] of the info block at building +0x65 divided by 252, and the dialog is opened from d2_RunAlchemistryWorkshopDialog:263. ahm_SendSetFloatValue sends command ahm_ACCUMULATE_CLAMPED_VALUE; on receipt ahm_AccumulateClampedValue (RELOC) adds the value to the float at +4 of that info block and clamps the sum to 0..1. That float starts at (byte / 252 + 1) / 2 when the alchemist is set up (ahm_ExAllocAlchemist:280). The game's text data names the dialog: 0x403a "Pay bonus" (key _MN_ALCHIMISTENVERTRAG_PRAEMIE) and the feedback 0x403c says the alchemist "is happy about the bonus and will henceforth be better disposed towards you", so the float is his disposition towards the player. 0x403c is not formatted by this dialog. No reader of the float was found in the client sources, so which game rule uses the disposition stays open.
 - Loop flags 0x677c7.

@@ -8,7 +8,7 @@
   "summary": "Sells a Waldstueck (piece of forest), a Mine or a Steinbruch (quarry) to the highest bidder. Every bidder names one price per round, for at most five rounds. The machine that hosts the event moves the money and the property.",
   "sources": [
     {
-      "function": "cut_RunAuction",
+      "function": "cut_MainPacht",
       "module": "GOLDTL",
       "va": "0x004e33a0",
       "basis": "native"

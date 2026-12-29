@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "ch_ExecuteAction",
+      "function": "ch_UpdateAction",
       "module": "GOLDTL",
       "va": "0x004054b0",
       "basis": "source"
@@ -32,7 +32,7 @@
       "basis": "source"
     },
     {
-      "function": "rd_ConnectBuildingToSupermap",
+      "function": "rd_SetRoad",
       "module": "GOLDTL",
       "va": "0x004bd4e0",
       "basis": "native"
@@ -44,19 +44,19 @@
       "basis": "native"
     },
     {
-      "function": "ch_CreateCharacterAtSceneObject",
+      "function": "main_CreateCharacter",
       "module": "GOLDTL",
       "va": "0x0053b090",
       "basis": "source"
     },
     {
-      "function": "gm_SelectEntityHeadSet",
+      "function": "sim_GetCharacterInfo",
       "module": "GOLDTL",
       "va": "0x004fda30",
       "basis": "native"
     },
     {
-      "function": "ch_UpdateHeldObjectAttachment",
+      "function": "cmb_SetPlayerEquipment",
       "module": "GOLDTL",
       "va": "0x004ce9e0",
       "basis": "source"
@@ -100,7 +100,7 @@
     {
       "id": "to-ch-character-slot-lifecycle",
       "label": "Character slot table",
-      "doc": "A figure is created, loaded from a savegame or removed: Character slot table (ch_CharacterSlots)."
+      "doc": "A figure is created, loaded from a savegame or removed: Character slot table (ch_CharacterStock)."
     },
     {
       "id": "to-ch-update-frame",
@@ -169,7 +169,7 @@
     {
       "id": "ch-action-queue",
       "label": "Character action dispatch",
-      "doc": "Each character owns a linked queue of action entries. ch_ExecuteAction runs the handler of the head entry once per ch_Update pass. ch_InitActionQueue registers one handler per action kind in ch_ActionDefinitions.",
+      "doc": "Each character owns a linked queue of action entries. ch_UpdateAction runs the handler of the head entry once per ch_Update pass. ch_Open registers one handler per action kind in ch_Functions.",
       "machine": "ch-action-queue"
     },
     {
@@ -181,7 +181,7 @@
     {
       "id": "ch-character-slot-lifecycle",
       "label": "Character slot table",
-      "doc": "ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_AllocateCharacterSlot. ch_DestroyCharacter empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects.",
+      "doc": "ch_CharacterStock holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_CreateByHandle. ch_Kill empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects.",
       "machine": "ch-character-slot-lifecycle"
     },
     {
@@ -193,7 +193,7 @@
     {
       "id": "rd-connect-building-to-supermap",
       "label": "Connect building to the city path map",
-      "doc": "rd_ConnectBuildingToSupermap draws a path from a new building to the city's walkable network.",
+      "doc": "rd_SetRoad draws a path from a new building to the city's walkable network.",
       "machine": "rd-connect-building-to-supermap"
     },
     {
@@ -205,13 +205,13 @@
     {
       "id": "ch-create-at-scene-object",
       "label": "Create character at scene object",
-      "doc": "ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
+      "doc": "main_CreateCharacter spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
       "machine": "ch-create-at-scene-object"
     },
     {
       "id": "gm-portrait-scratch-ring",
       "label": "Custom portrait head set ring",
-      "doc": "Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. gm_SelectEntityHeadSet keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.",
+      "doc": "Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. sim_GetCharacterInfo keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight are valid at once.",
       "machine": "gm-portrait-scratch-ring"
     },
     {

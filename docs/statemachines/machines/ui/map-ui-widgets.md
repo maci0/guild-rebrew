@@ -112,7 +112,7 @@ stateDiagram-v2
 | Hide and restore the controls of open |  | normal | d2_MarkDialogFormControls(1) hides every control not hidden yet that belongs to a used form with +0x1a0 set, and remembers the ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly those controls again. | [Hide and restore the controls of open forms](ui-d2-dialog-controls-mark.md) |
 | Input field creation |  | normal | Creates an edit field: finds a free slot in the 128 entry field table, fills in defaults and binds a control of kind 0x41 to it. The flags decide whether it is a number field sized to its digits, a short text field, or starts inactive. | [Input field creation](ui-d2-input-field-open.md) |
 | Message filter mask bits |  | normal | Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. | [Message filter mask bits](ui-d2-message-filter-mask.md) |
-| Modal dialog run loop |  | normal | Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame. | [Modal dialog run loop](ui-dialog-loop.md) |
+| Modal dialog run loop |  | normal | Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls MASTER(handler, flags) once per frame. | [Modal dialog run loop](ui-dialog-loop.md) |
 | Mouse overlay animation slot |  | normal | Owns the single animation slot that follows the mouse. A nonzero resource id replaces the current overlay; 0 frees it and resets the cursor state id to 0. | [Mouse overlay animation slot](ui-d2-overlay-animation.md) |
 | Per frame mouse click dispatch |  | normal | Once per frame the UI turns the mouse state into the values every dialog loop reads. A left click on a clickable control publishes that control's action code in d2_DialogButtonAction, flips toggle controls and switches radio groups. | [Per frame mouse click dispatch](ui-d2-mouse-click-dispatch.md) |
 | Person relation gauge widget |  | normal | A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player. d2_ClearGauge removes the portrait, the bar and the id arrays again. | [Person relation gauge widget](ui-relation-gauge.md) |
@@ -217,18 +217,18 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateAnimations` | C source | EXACT | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_Timer` | C source | EXACT | GOLDTL `0x0047a090` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 | `d2_SetControlAnimationState` | C source | EXACT | GOLDTL `0x00473030` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_PositionControl` | C source | EXACT | GOLDTL `0x00469c40` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_UpdateProgressBar` | C source | EXACT | GOLDTL `0x004e6e20` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `d2_LoadForm` | native disassembly | EXACT | GOLDTL `0x00470820` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_DestroyElement` | C source | EXACT | GOLDTL `0x0046b2b0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_CreateWindow` | native disassembly | EXACT | GOLDTL `0x0046e940` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_UpdateMouseHoverAndScroll` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `io_WindowHandler` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_MarkDialogFormControls` | C source | EXACT | GOLDTL `0x00533cf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_OpenInputIcon` | C source | EXACT | GOLDTL `0x00467240` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_ToggleMessageFilterFlag` | C source | EXACT | GOLDTL `0x0057df50` | [`message_filter.c`](../../../../src/Develop/DieGildeAddOn/messages/message_filter.c) |
-| `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `MASTER` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_SetOverlayAnimation` | C source | EXACT | GOLDTL `0x00473a90` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_ProcessMouseInput` | C source | EXACT | GOLDTL `0x00474e80` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 | `d2_CreateGauge` | C source | EXACT | GOLDTL `0x005b58a0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
@@ -237,8 +237,8 @@ stateDiagram-v2
 | `d2_SetElementValue` | C source | EXACT | GOLDTL `0x00472380` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 | `d2_AppendShapeNode` | C source | EXACT | GOLDTL `0x0047ac20` | [`shp_surface.c`](../../../../src/Develop/Units/d2.v1/shp_surface.c) |
 | `d2_HandleSliderInput` | C source | EXACT | GOLDTL `0x00474040` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_RenderMarkupText` | native disassembly | EXACT | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
-| `d2_AppendPlaceholderMarkup` | native disassembly | EXACT | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
+| `d2_TextOut` | native disassembly | EXACT | GOLDTL `0x0046c5a0` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
+| `io_TextFake` | native disassembly | EXACT | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 | `d2_UpdateWindowDrag` | C source | EXACT | GOLDTL `0x005b0f00` | [`citymap.c`](../../../../src/Develop/DieGildeAddOn/windows/citymap.c) |
 | `d2_UpdateWindowScroll` | native disassembly | EXACT | GOLDTL `0x0046c310` | [`d2.c`](../../../../src/Develop/Units/d2.v1/d2.c) |
 
@@ -255,7 +255,7 @@ stateDiagram-v2
 - [Hide and restore the controls of open forms](ui-d2-dialog-controls-mark.md): d2_MarkDialogFormControls(1) hides every control not hidden yet that belongs to a used form with +0x1a0 set, and remembers the ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly those controls again. The progress overlay, the town view fade and the pause screen use it to clear open dialogs off the screen and bring them back.
 - [Input field creation](ui-d2-input-field-open.md): Creates an edit field: finds a free slot in the 128 entry field table, fills in defaults and binds a control of kind 0x41 to it. The flags decide whether it is a number field sized to its digits, a short text field, or starts inactive.
 - [Message filter mask bits](ui-d2-message-filter-mask.md): Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. The mask is read from the ini file ([Game] message_filter_mask) at start, the message filter dialog writes single bits, and message code tests them before showing a message of that type.
-- [Modal dialog run loop](ui-dialog-loop.md): Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame. The first call pushes the handler on main_FrameHandlerStack, later calls return 1 while the handler is on top. The dialog body reads d2_DialogButtonAction and d2_CurrentElementId, and ends the loop by writing d2_DialogCloseRequested. The next call pops the handler and returns 0, after which the dialog destroys its form.
+- [Modal dialog run loop](ui-dialog-loop.md): Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls MASTER(handler, flags) once per frame. The first call pushes the handler on main_FrameHandlerStack, later calls return 1 while the handler is on top. The dialog body reads d2_DialogButtonAction and d2_CurrentElementId, and ends the loop by writing d2_DialogCloseRequested. The next call pops the handler and returns 0, after which the dialog destroys its form.
 - [Mouse overlay animation slot](ui-d2-overlay-animation.md): Owns the single animation slot that follows the mouse. A nonzero resource id replaces the current overlay; 0 frees it and resets the cursor state id to 0.
 - [Per frame mouse click dispatch](ui-d2-mouse-click-dispatch.md): Once per frame the UI turns the mouse state into the values every dialog loop reads. A left click on a clickable control publishes that control's action code in d2_DialogButtonAction, flips toggle controls and switches radio groups. A frame without a click resets the action to -1.
 - [Person relation gauge widget](ui-relation-gauge.md): A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player. d2_ClearGauge removes the portrait, the bar and the id arrays again.

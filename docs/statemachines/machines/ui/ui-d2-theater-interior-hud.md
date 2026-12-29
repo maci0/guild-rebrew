@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-stueck` | Click contact_THEATERSTUECK (stage play) | The player clicks the room object or contact point contact_THEATERSTUECK (stage play). |
 | `click-karten` | Click contact_KARTENSPIEL (card game) | The player clicks the room object or contact point contact_KARTENSPIEL (card game). |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |

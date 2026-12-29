@@ -80,7 +80,7 @@ stateDiagram-v2
 | 6 | Word +0x50 valid? | automatic |  | Own time slot? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartHandleGrave:19` |
 | 7 | Own time slot? | automatic | `!slot_match` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartHandleGrave:22` |
 | 8 | Own time slot? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartHandleGrave:22` |
-| 9 | Partner record allows it? | automatic | `partner_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartHandleGrave:31` |
+| 9 | Partner record allows it? | automatic | `partner_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `ai_IsSimulated` | `ai_StartHandleGrave:31` |
 | 10 | Partner record allows it? | automatic |  | Existing grave? | Scans the building table for graveyards and stops at the first one that holds a grave slot of the entity (gv_MatchEntityGraveyardSlot). |  | `gv_FindSlotEntryFiltered` | `ai_StartHandleGrave:45` |
 | 11 | Existing grave? | automatic | `grave_grade >= 0` | Better free slot? | The family already owns a grave and considers a better one. |  |  | `ai_StartHandleGrave:61` |
 | 12 | Existing grave? | automatic | `graveyards != 0 && rnd8 + age >= 0x23` | Free slot and affordable? | The family has no grave and the actor is old enough (age plus a random 0..7 reaches 35) to think about one. |  | `gm_RandomMod` | `ai_StartHandleGrave:91` |
@@ -107,7 +107,7 @@ stateDiagram-v2
 | `a0` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `x50_7fff` | input | bool | 0 |  | Entity word +0x50 == 0x7fff. |
 | `slot_match` | input | bool | 1 |  | game hour % 6 == entity id % 6 and game time % 3 == entity id % 3. |
-| `partner_blocks` | input | bool | 0 |  | Entity is not kind 5 and the record at +0x5c is kind 5, or has byte +9 == 0 and gm_IsNpcEntityState != 0. |
+| `partner_blocks` | input | bool | 0 |  | Entity is not kind 5 and the record at +0x5c is kind 5, or has byte +9 == 0 and ai_IsSimulated != 0. |
 | `graveyards` | input | int | 1 | 0.. | Number of category 0x1d buildings without flag 1 at +0x5a seen before the scan stops (at most 8 kept). |
 | `grave_grade` | input | int | -1 | -1..3 | Grade of the entity's existing grave slot, -1 when it has none. |
 | `better_grade` | input | int | 3 | 0..3 | Highest grade above the current one (3 downwards) with a free slot on that graveyard, 0 when none. |

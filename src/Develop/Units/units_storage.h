@@ -83,15 +83,15 @@ typedef char check_txt_TextTable_size[sizeof(TEXT_ENTRY_TABLE) == 147456 ? 1 : -
 extern TEXT_ENTRY_TABLE txt_TextTable;
 
 typedef struct SCRIPT_STORAGE {
-	int evt_NormalizeDebugOffsets[2048];
+	int DebugInfo[2048];
 	char evt_Keywords[9][16];
 	int evt_LoadedScriptLen;
 	unsigned char reserved_2094[12];
-	char evt_StringResult[256];
-	char evt_StringArguments[8][96];
-	char evt_Delimiters[30][5];
+	char evt_StringBuffer[256];
+	char evt_CommandLineStr[8][96];
+	char evt_Operators[30][5];
 	unsigned char reserved_2536[10];
-	unsigned char evt_GlobalVariables[12];
+	unsigned char evt_GlobalSymbols[12];
 	int evt_NativeMathResultBits;
 	void* evt_ScriptErrorLog;
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
@@ -105,30 +105,28 @@ typedef char check_script_Storage_size[sizeof(SCRIPT_STORAGE) == 9568 ? 1 : -1];
 #else
 typedef char check_script_Storage_size[sizeof(SCRIPT_STORAGE) == 9696 ? 1 : -1];
 #endif
-typedef char check_script_Storage_evt_NormalizeDebugOffsets_off
-	[offsetof(SCRIPT_STORAGE, evt_NormalizeDebugOffsets) == 0 ? 1 : -1];
+typedef char check_script_Storage_evt_NormalizeDebugOffsets_off[offsetof(SCRIPT_STORAGE, DebugInfo) == 0 ? 1 : -1];
 typedef char check_script_Storage_evt_Keywords_off[offsetof(SCRIPT_STORAGE, evt_Keywords) == 8192 ? 1 : -1];
 typedef char
 	check_script_Storage_evt_LoadedScriptLen_off[offsetof(SCRIPT_STORAGE, evt_LoadedScriptLen) == 8336 ? 1 : -1];
-typedef char check_script_Storage_evt_StringResult_off[offsetof(SCRIPT_STORAGE, evt_StringResult) == 8352 ? 1 : -1];
+typedef char check_script_Storage_evt_StringResult_off[offsetof(SCRIPT_STORAGE, evt_StringBuffer) == 8352 ? 1 : -1];
 typedef char
-	check_script_Storage_evt_StringArguments_off[offsetof(SCRIPT_STORAGE, evt_StringArguments) == 8608 ? 1 : -1];
-typedef char check_script_Storage_evt_Delimiters_off[offsetof(SCRIPT_STORAGE, evt_Delimiters) == 9376 ? 1 : -1];
-typedef char
-	check_script_Storage_evt_GlobalVariables_off[offsetof(SCRIPT_STORAGE, evt_GlobalVariables) == 9536 ? 1 : -1];
+	check_script_Storage_evt_StringArguments_off[offsetof(SCRIPT_STORAGE, evt_CommandLineStr) == 8608 ? 1 : -1];
+typedef char check_script_Storage_evt_Delimiters_off[offsetof(SCRIPT_STORAGE, evt_Operators) == 9376 ? 1 : -1];
+typedef char check_script_Storage_evt_GlobalVariables_off[offsetof(SCRIPT_STORAGE, evt_GlobalSymbols) == 9536 ? 1 : -1];
 typedef char check_script_Storage_evt_NativeMathResultBits_off
 	[offsetof(SCRIPT_STORAGE, evt_NativeMathResultBits) == 9548 ? 1 : -1];
 typedef char check_script_Storage_evt_ScriptErrorLog_off[offsetof(SCRIPT_STORAGE, evt_ScriptErrorLog) == 9552 ? 1 : -1];
 extern SCRIPT_STORAGE script_Storage;
 
 typedef struct SB_STORAGE {
-	char sb_NullSampleBank[324];
+	char sb_DummyHSAMPLEBANK[324];
 	unsigned char reserved_144[28];
-	char sb_LogBuffer[256];
+	char errBuf[256];
 } SB_STORAGE;
 typedef char check_sb_Storage_size[sizeof(SB_STORAGE) == 608 ? 1 : -1];
-typedef char check_sb_Storage_sb_NullSampleBank_off[offsetof(SB_STORAGE, sb_NullSampleBank) == 0 ? 1 : -1];
-typedef char check_sb_Storage_sb_LogBuffer_off[offsetof(SB_STORAGE, sb_LogBuffer) == 352 ? 1 : -1];
+typedef char check_sb_Storage_sb_DummyHSAMPLEBANK_off[offsetof(SB_STORAGE, sb_DummyHSAMPLEBANK) == 0 ? 1 : -1];
+typedef char check_sb_Storage_errBuf_off[offsetof(SB_STORAGE, errBuf) == 352 ? 1 : -1];
 extern SB_STORAGE sb_Storage;
 
 typedef struct PATH_WALKSTATE {
@@ -189,21 +187,20 @@ typedef char check_io_MouseTable_io_KeyboardDevice_off[offsetof(IO_MOUSETABLE, i
 extern IO_MOUSETABLE io_MouseTable;
 
 typedef struct CONTROL_BUTTONSTORE {
-	int io_ActiveInputState[19];
+	int ctr_MouseTmp[19];
 	unsigned char reserved_4c[20];
 } CONTROL_BUTTONSTORE;
 typedef char check_control_ButtonStore_size[sizeof(CONTROL_BUTTONSTORE) == 96 ? 1 : -1];
-typedef char
-	check_control_ButtonStore_io_ActiveInputState_off[offsetof(CONTROL_BUTTONSTORE, io_ActiveInputState) == 0 ? 1 : -1];
+typedef char check_control_ButtonStore_ctr_MouseTmp_off[offsetof(CONTROL_BUTTONSTORE, ctr_MouseTmp) == 0 ? 1 : -1];
 extern CONTROL_BUTTONSTORE control_ButtonStore;
 
 typedef struct CONTROL_QUEUEBUFFERS {
-	unsigned char io_QueuedInputStates[2432];
-	unsigned short io_KeyTranslateTable[256];
+	unsigned char ctr_MouseEvent[2432];
+	unsigned short ctr_KeyMap[256];
 	unsigned char reserved_b80[512];
-	unsigned char io_KeyDownTable[256];
+	unsigned char ctr_KeyDown[256];
 	unsigned char reserved_e80[256];
-	int io_PolledCursorState[19];
+	int ctr_MouseIntern[19];
 	void* io_MouseEventHandle;
 #if defined(REBREW_GOLD)
 	unsigned char reserved_fd0[4];
@@ -218,14 +215,12 @@ typedef char check_control_QueueBuffers_io_InputHwnd_off[offsetof(CONTROL_QUEUEB
 #else
 typedef char check_control_QueueBuffers_size[sizeof(CONTROL_QUEUEBUFFERS) == 4048 ? 1 : -1];
 #endif
-typedef char check_control_QueueBuffers_io_QueuedInputStates_off
-	[offsetof(CONTROL_QUEUEBUFFERS, io_QueuedInputStates) == 0 ? 1 : -1];
-typedef char check_control_QueueBuffers_io_KeyTranslateTable_off
-	[offsetof(CONTROL_QUEUEBUFFERS, io_KeyTranslateTable) == 2432 ? 1 : -1];
 typedef char
-	check_control_QueueBuffers_io_KeyDownTable_off[offsetof(CONTROL_QUEUEBUFFERS, io_KeyDownTable) == 3456 ? 1 : -1];
-typedef char check_control_QueueBuffers_io_PolledCursorState_off
-	[offsetof(CONTROL_QUEUEBUFFERS, io_PolledCursorState) == 3968 ? 1 : -1];
+	check_control_QueueBuffers_ctr_MouseEvent_off[offsetof(CONTROL_QUEUEBUFFERS, ctr_MouseEvent) == 0 ? 1 : -1];
+typedef char check_control_QueueBuffers_ctr_KeyMap_off[offsetof(CONTROL_QUEUEBUFFERS, ctr_KeyMap) == 2432 ? 1 : -1];
+typedef char check_control_QueueBuffers_ctr_KeyDown_off[offsetof(CONTROL_QUEUEBUFFERS, ctr_KeyDown) == 3456 ? 1 : -1];
+typedef char
+	check_control_QueueBuffers_ctr_MouseIntern_off[offsetof(CONTROL_QUEUEBUFFERS, ctr_MouseIntern) == 3968 ? 1 : -1];
 typedef char check_control_QueueBuffers_io_MouseEventHandle_off
 	[offsetof(CONTROL_QUEUEBUFFERS, io_MouseEventHandle) == 4044 ? 1 : -1];
 extern CONTROL_QUEUEBUFFERS control_QueueBuffers;
@@ -242,41 +237,41 @@ typedef char check_io_DInputApi_size[sizeof(io_DInputApi) == 4 ? 1 : -1];
 #endif
 
 typedef struct IO_KEYUPBLOCK {
-	unsigned char io_KeyUpTable[256];
+	unsigned char ctr_KeyUp[256];
 	unsigned char reserved_100[256];
 } IO_KEYUPBLOCK;
 typedef char check_io_KeyUpBlock_size[sizeof(IO_KEYUPBLOCK) == 512 ? 1 : -1];
-typedef char check_io_KeyUpBlock_io_KeyUpTable_off[offsetof(IO_KEYUPBLOCK, io_KeyUpTable) == 0 ? 1 : -1];
+typedef char check_io_KeyUpBlock_ctr_KeyUp_off[offsetof(IO_KEYUPBLOCK, ctr_KeyUp) == 0 ? 1 : -1];
 extern IO_KEYUPBLOCK io_KeyUpBlock;
 
 typedef struct CH_STORAGE {
-	void* ch_CharacterSlots[768];
-	struct path_421350 ch_WalkPathState;
+	void* ch_CharacterStock[768];
+	struct path_421350 ch_Path;
 	unsigned char reserved_c0c[20];
-	CH_ACTION_DECLARATION ch_ActionDefinitions[64];
-	int ch_GridBackupLayerA[65536];
+	CH_ACTION_DECLARATION ch_Functions[64];
+	int ch_SmapBackupCity[65536];
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 	unsigned char reserved_de_41f20[32];
 #endif
-	int ch_GridBackupLayerB[65536];
-	int ch_FadeSlots[48];
+	int ch_SmapBackupScene[65536];
+	int ch_FadeInfo[48];
 } CH_STORAGE;
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 typedef char check_ch_Storage_size[sizeof(CH_STORAGE) == 532480 ? 1 : -1];
-typedef char check_ch_Storage_ch_CharacterSlots_off[offsetof(CH_STORAGE, ch_CharacterSlots) == 0 ? 1 : -1];
-typedef char check_ch_Storage_ch_WalkPathState_off[offsetof(CH_STORAGE, ch_WalkPathState) == 3072 ? 1 : -1];
-typedef char check_ch_Storage_ch_ActionDefinitions_off[offsetof(CH_STORAGE, ch_ActionDefinitions) == 3104 ? 1 : -1];
-typedef char check_ch_Storage_ch_GridBackupLayerA_off[offsetof(CH_STORAGE, ch_GridBackupLayerA) == 7968 ? 1 : -1];
-typedef char check_ch_Storage_ch_GridBackupLayerB_off[offsetof(CH_STORAGE, ch_GridBackupLayerB) == 270144 ? 1 : -1];
-typedef char check_ch_Storage_ch_FadeSlots_off[offsetof(CH_STORAGE, ch_FadeSlots) == 532288 ? 1 : -1];
+typedef char check_ch_Storage_ch_CharacterStock_off[offsetof(CH_STORAGE, ch_CharacterStock) == 0 ? 1 : -1];
+typedef char check_ch_Storage_ch_Path_off[offsetof(CH_STORAGE, ch_Path) == 3072 ? 1 : -1];
+typedef char check_ch_Storage_ch_Functions_off[offsetof(CH_STORAGE, ch_Functions) == 3104 ? 1 : -1];
+typedef char check_ch_Storage_ch_SmapBackupCity_off[offsetof(CH_STORAGE, ch_SmapBackupCity) == 7968 ? 1 : -1];
+typedef char check_ch_Storage_ch_SmapBackupScene_off[offsetof(CH_STORAGE, ch_SmapBackupScene) == 270144 ? 1 : -1];
+typedef char check_ch_Storage_ch_FadeInfo_off[offsetof(CH_STORAGE, ch_FadeInfo) == 532288 ? 1 : -1];
 #else
 typedef char check_ch_Storage_size[sizeof(CH_STORAGE) == 532448 ? 1 : -1];
-typedef char check_ch_Storage_ch_CharacterSlots_off[offsetof(CH_STORAGE, ch_CharacterSlots) == 0 ? 1 : -1];
-typedef char check_ch_Storage_ch_WalkPathState_off[offsetof(CH_STORAGE, ch_WalkPathState) == 3072 ? 1 : -1];
-typedef char check_ch_Storage_ch_ActionDefinitions_off[offsetof(CH_STORAGE, ch_ActionDefinitions) == 3104 ? 1 : -1];
-typedef char check_ch_Storage_ch_GridBackupLayerA_off[offsetof(CH_STORAGE, ch_GridBackupLayerA) == 7968 ? 1 : -1];
-typedef char check_ch_Storage_ch_GridBackupLayerB_off[offsetof(CH_STORAGE, ch_GridBackupLayerB) == 270112 ? 1 : -1];
-typedef char check_ch_Storage_ch_FadeSlots_off[offsetof(CH_STORAGE, ch_FadeSlots) == 532256 ? 1 : -1];
+typedef char check_ch_Storage_ch_CharacterStock_off[offsetof(CH_STORAGE, ch_CharacterStock) == 0 ? 1 : -1];
+typedef char check_ch_Storage_ch_Path_off[offsetof(CH_STORAGE, ch_Path) == 3072 ? 1 : -1];
+typedef char check_ch_Storage_ch_Functions_off[offsetof(CH_STORAGE, ch_Functions) == 3104 ? 1 : -1];
+typedef char check_ch_Storage_ch_SmapBackupCity_off[offsetof(CH_STORAGE, ch_SmapBackupCity) == 7968 ? 1 : -1];
+typedef char check_ch_Storage_ch_SmapBackupScene_off[offsetof(CH_STORAGE, ch_SmapBackupScene) == 270112 ? 1 : -1];
+typedef char check_ch_Storage_ch_FadeInfo_off[offsetof(CH_STORAGE, ch_FadeInfo) == 532256 ? 1 : -1];
 #endif
 extern CH_STORAGE ch_Storage;
 

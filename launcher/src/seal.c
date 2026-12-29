@@ -1,0 +1,362 @@
+#include "seal.h"
+
+#include "text.h"
+
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define PI 3.14159265f
+#define ROOM (SEAL_R + 8)
+
+static struct {
+	float zoom;
+	int size;
+	float* from; /* heights in units */
+	float* to;
+	float* mix;
+	Image lit;
+	/* What `lit` shows, to light it again only after a change. */
+	Point light;
+	float melt;
+	float glow;
+	int fresh;
+	int pouring;
+} se;
+
+void seal_free(void)
+{
+	free(se.from);
+	free(se.to);
+	free(se.mix);
+	image_free(&se.lit);
+	memset(&se, 0, sizeof(se));
+}
+
+/* The wax ran out unevenly before it set. */
+static float edge(float a)
+{
+	float run = (float) sin(2 * a + 0.4f) * (float) sin(7 * a + 1.1f);
+
+	return SEAL_R * (0.947f + 0.016f * (float) sin(3 * a + 1) + 0.013f * (float) sin(5 * a + 2.3f) +
+					 0.012f * (float) sin(8 * a + 0.7f) + 0.006f * (float) sin(17 * a) + 0.022f * run * run);
+}
+
+int seal_hit(float dx, float dy)
+{
+	return dx * dx + dy * dy < SEAL_R * SEAL_R;
+}
+
+static float bump(float t)
+{
+	return t <= -1 || t >= 1 ? 0 : (float) sqrt(1 - t * t);
+}
+
+int seal_shape(float zoom, const Arms* arms, const char* legend)
+{
+	int size = (int) (2 * ROOM * zoom) + 1;
+	unsigned int area = (unsigned int) (size * size);
+	Image blank = {0, 0, 0};
+	Gfx g;
+	u8* high;
+	u8* soft;
+	u8* line;
+	int x;
+	int y;
+	int i;
+
+	if (size != se.size || zoom != se.zoom) {
+		seal_free();
+		se.from = (float*) gfx_alloc(area * sizeof(float));
+		se.to = (float*) gfx_alloc(area * sizeof(float));
+		se.mix = (float*) gfx_alloc(area * sizeof(float));
+		if (!se.from || !se.to || !se.mix || !image_new(&se.lit, size, size)) {
+			seal_free();
+			return 0;
+		}
+		se.size = size;
+		se.zoom = zoom;
+	}
+	else {
+		memcpy(se.from, se.mix, area * sizeof(float));
+	}
+	high = (u8*) gfx_alloc(area);
+	soft = (u8*) gfx_alloc(area);
+	line = (u8*) gfx_alloc(area);
+	if (!high || !soft || !line || !image_new(&blank, size, size)) {
+		free(high);
+		free(soft);
+		free(line);
+		return 0;
+	}
+	memset(high, 0, area);
+	memset(line, 0, area);
+	gfx_begin(&g, &blank, zoom);
+	arms_relief(&g, arms, ROOM - 27, ROOM - 31, 54, high, line, size, size);
+	/* The legend between two rings, and a circle of beads. */
+	{
+		const char* p = legend;
+		float ring = SEAL_R * 0.632f;
+		int letters = 0;
+
+		while (utf8_next(&p)) {
+			letters++;
+		}
+		ring = (2 * PI * ring - text_width(&g, FACE_TITLE, 13, legend)) / (float) (letters ? letters : 1);
+		text_ring(&g, FACE_TITLE, 13, ROOM, ROOM, SEAL_R * 0.632f, 0, ring, legend);
+	}
+	gfx_mask(&g, high, size, size);
+	gfx_ellipse(&g, ROOM, ROOM, SEAL_R * 0.785f, SEAL_R * 0.785f);
+	gfx_hole(&g, ROOM, ROOM, SEAL_R * 0.765f, SEAL_R * 0.765f);
+	gfx_mask(&g, high, size, size);
+	for (i = 0; i < 56; i++) {
+		float a = (float) i * PI / 28;
+
+		gfx_ellipse(&g, ROOM + SEAL_R * 0.57f * (float) cos(a), ROOM + SEAL_R * 0.57f * (float) sin(a), 1.25f, 1.25f);
+	}
+	gfx_mask(&g, high, size, size);
+	gfx_end(&g);
+	image_free(&blank);
+	memcpy(soft, high, area);
+	mask_blur(soft, size, size, (int) (0.7f * zoom + 0.5f));
+	mask_blur(line, size, size, (int) (0.3f * zoom + 0.5f));
+	for (y = 0; y < size; y++) {
+		for (x = 0; x < size; x++) {
+			float dx = ((float) x + 0.5f) / zoom - ROOM;
+			float dy = ((float) y + 0.5f) / zoom - ROOM;
+			float r = (float) sqrt(dx * dx + dy * dy);
+			float a = (float) atan2(dy, dx);
+			float e = edge(a);
+			float in = SEAL_R * (0.815f + 0.006f * (float) sin(4 * a + 2));
+			float mid = (in + e) / 2;
+			float half = (e - in) / 2;
+			float h;
+			int k = y * size + x;
+
+			if (r > e + 1) {
+				se.to[k] = 0;
+				continue;
+			}
+			/* The matrix pushed the wax down in the middle and up into a rim. */
+			h = 7.6f * bump((r - mid) / (half + 0.8f)) * (1 + 0.1f * noise1(a * 5 + 40, 3) - 0.05f);
+			if (r < in + 3) {
+				float t = smooth(clampf((in + 3 - r) / 5, 0, 1));
+				float floor_ = 2.6f + 0.35f * noise2(dx / 9 + 50, dy / 9 + 50, 7) - r * r * 0.00016f;
+
+				h = h * (1 - t) + floor_ * t;
+			}
+			h += ((float) high[k] * 0.45f + (float) soft[k] * 0.55f) * (2.5f / 255);
+			h -= (float) line[k] * (0.45f / 255);
+			h += 0.13f * noise2(dx / 2.2f + 70, dy / 2.2f + 70, 12) + 0.3f * noise2(dx / 7 + 90, dy / 7 + 90, 15);
+			se.to[k] = h;
+		}
+	}
+	if (!se.fresh) {
+		memcpy(se.from, se.to, area * sizeof(float));
+		se.fresh = 1;
+	}
+	se.melt = -1;
+	se.pouring = 0;
+	free(high);
+	free(soft);
+	free(line);
+	return 1;
+}
+
+void seal_pour(float t)
+{
+	int n = se.size;
+	int x;
+	int y;
+
+	for (y = 0; y < n; y++) {
+		for (x = 0; x < n; x++) {
+			float dx = ((float) x + 0.5f) / se.zoom - ROOM;
+			float dy = ((float) y + 0.5f) / se.zoom - ROOM;
+			float r = (float) sqrt(dx * dx + dy * dy);
+			float e = edge((float) atan2(dy, dx)) * (0.12f + 0.88f * smooth(t));
+
+			se.mix[y * n + x] = r >= e ? 0 : (float) sqrt(1 - r * r / (e * e)) * (11 - 5 * t);
+		}
+	}
+	se.pouring = 1;
+}
+
+static u32 byte_(float v)
+{
+	return v <= 0 ? 0 : v >= 255 ? 255 : (u32) (int) v;
+}
+
+static void light_wax(Point light, float glow)
+{
+	int n = se.size;
+	float z = se.zoom;
+	float len = (float) sqrt(light.x * light.x + light.y * light.y);
+	float reach = len > 1 ? clampf(len / 260, 0.35f, 0.95f) / len : 0;
+	float lx = light.x * reach;
+	float ly = light.y * reach;
+	float lz = 0.92f;
+	float s = (float) sqrt(lx * lx + ly * ly + lz * lz);
+	float hx;
+	float hy;
+	float hz;
+	int x;
+	int y;
+
+	lx /= s;
+	ly /= s;
+	lz /= s;
+	hx = lx;
+	hy = ly;
+	hz = lz + 1;
+	s = (float) sqrt(hx * hx + hy * hy + hz * hz);
+	hx /= s;
+	hy /= s;
+	hz /= s;
+	for (y = 0; y < n; y++) {
+		const float* m = se.mix + y * n;
+		u32* o = se.lit.px + y * n;
+
+		for (x = 0; x < n; x++) {
+			float h = m[x];
+			float nx;
+			float ny;
+			float nz;
+			float light_;
+			float spec;
+			float cover;
+			float far_;
+			float cavity;
+			float red;
+			float green;
+			float blue;
+
+			if (h <= 0.02f || x < 2 || y < 2 || x >= n - 2 || y >= n - 2) {
+				o[x] = 0;
+				continue;
+			}
+			nx = (m[x - 1] - m[x + 1]) * z * 0.62f;
+			ny = (m[x - n] - m[x + n]) * z * 0.62f;
+			nz = 1 / (float) sqrt(nx * nx + ny * ny + 1);
+			nx *= nz;
+			ny *= nz;
+			light_ = nx * lx + ny * ly + nz * lz;
+			if (light_ < 0) {
+				light_ = 0;
+			}
+			spec = nx * hx + ny * hy + nz * hz;
+			if (spec < 0) {
+				spec = 0;
+			}
+			spec *= spec;
+			spec *= spec;
+			spec *= spec;
+			far_ = spec; /* a broad sheen */
+			spec *= spec;
+			spec *= spec;
+			spec *= spec;
+			/* Creases lie in shadow. */
+			cavity = (m[x - 2] + m[x + 2] + m[x - 2 * n] + m[x + 2 * n]) * 0.25f - h;
+			cavity = 1 - clampf(cavity * 0.7f * z, -0.14f, 0.36f);
+			light_ = (0.26f + 0.8f * light_) * cavity;
+			/* Old wax is dull: most of its sheen is broad and takes the color of the wax. */
+			red = 22 + 116 * light_ + 22 * light_ * light_ + far_ * 34 + spec * 70 + glow * 30;
+			green = 5 + 16 * light_ + 14 * light_ * light_ + far_ * 17 + spec * 50 + glow * 15;
+			blue = 8 + 17 * light_ + 11 * light_ * light_ + far_ * 16 + spec * 43 + glow * 6;
+			cover = clampf(h * 0.62f * (0.6f + 0.4f * z), 0, 1);
+			o[x] = byte_(255 * cover) << 24 | byte_(byte_(red) * cover) << 16 | byte_(byte_(green) * cover) << 8 |
+				   byte_(byte_(blue) * cover);
+		}
+	}
+}
+
+void seal_draw(Gfx* g, float cx, float cy, Point light, float melt, float press, float glow)
+{
+	int i;
+	int area = se.size * se.size;
+	int left;
+	int top;
+
+	if (!se.fresh) {
+		return;
+	}
+	light.x = (float) below(light.x / 4) * 4;
+	light.y = (float) below(light.y / 4) * 4;
+	glow = (float) below(glow * 32) / 32;
+	if (melt != se.melt || se.pouring || light.x != se.light.x || light.y != se.light.y || glow != se.glow) {
+		if (melt != se.melt && !se.pouring) {
+			float t = smooth(clampf(melt, 0, 1));
+
+			for (i = 0; i < area; i++) {
+				se.mix[i] = se.from[i] + (se.to[i] - se.from[i]) * t;
+			}
+		}
+		light_wax(light, glow);
+		se.melt = melt;
+		se.light = light;
+		se.glow = glow;
+	}
+	/* Its shadow shrinks when a finger presses it down. */
+	for (i = 0; i < 2; i++) {
+		float r = SEAL_R * (i ? 1.05f : 1.16f - 0.06f * press);
+		float x = cx + 2 - press;
+		float y = cy + 5 - press * 3;
+
+		gfx_ellipse(g, x, y, r, r);
+		gfx_fill_radial(g, x, y, r, color_alpha(HEX(0x2b1206), 0.95f), color_alpha(HEX(0x2b1206), 0));
+	}
+	left = below((cx - ROOM) * se.zoom + 0.5f);
+	top = below((cy - ROOM + press * 2) * se.zoom + 0.5f);
+	image_blend(g->im, &se.lit, left, top, &g->clip, 1);
+}
+
+static void tail(Gfx* g, float x, float y, float lean, float sway, u32 color, u32 stripe)
+{
+	float tx = x + lean + sway;
+	float ty = y + 52;
+	int i;
+
+	for (i = 0; i < 2; i++) {
+		float w = i ? 5.0f : 12.0f;
+
+		gfx_move(g, x - w, y);
+		gfx_cubic(g, x - w + lean * 0.2f, y + 20, tx - w - lean * 0.2f, y + 30, tx - w, ty);
+		if (!i) {
+			gfx_line(g, tx, ty - 9);
+		}
+		else {
+			gfx_line(g, tx - w, ty - 5);
+			gfx_line(g, tx, ty - 9);
+			gfx_line(g, tx + w, ty - 5);
+		}
+		gfx_line(g, tx + w, i ? ty - 5 : ty);
+		gfx_cubic(g, tx + w - lean * 0.2f, y + 30, x + w + lean * 0.2f, y + 20, x + w, y);
+		gfx_fill_linear(
+			g,
+			tx - 12,
+			0,
+			color_mix(i ? stripe : color, HEX(0xffffff), 0.1f),
+			tx + 12,
+			0,
+			color_mix(i ? stripe : color, HEX(0x1a0d08), 0.42f)
+		);
+	}
+}
+
+void seal_ribbon(Gfx* g, float cx, float cy, const Arms* arms, float seconds)
+{
+	u32 color = tincture_color(arms->tincture[0]);
+	u32 stripe = tincture_color(arms->charge_tincture);
+	float sway = 1.6f * (float) sin(seconds * 0.8f);
+
+	tail(
+		g,
+		cx - 20,
+		cy + 52,
+		-26,
+		sway,
+		color_mix(color, HEX(0x1a0d08), 0.15f),
+		color_mix(stripe, HEX(0x1a0d08), 0.12f)
+	);
+	tail(g, cx + 20, cy + 54, 24, sway * 0.8f, color, stripe);
+}

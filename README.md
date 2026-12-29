@@ -4,6 +4,9 @@
 
 # guild-rebrew
 
+[![Decompiled](https://decompilati.onl/badge/europa-1400-the-guild.svg)](https://decompilati.onl/projects/europa-1400-the-guild)
+[![Matching](https://decompilati.onl/badge/europa-1400-the-guild/matching.svg)](https://decompilati.onl/projects/europa-1400-the-guild)
+
 Learn a trade, run workshops, marry well, and bribe, sue and scheme your way into the town's offices. **Europa 1400: The Guild** came out in 2002. This project reconstructs the C source of its Gold Edition 2.06 and rebuilds the original programs with the compiler of the time, Microsoft Visual C++ 6. Both servers and the English Direct3D client already come out byte for byte identical.
 
 <p><a href="https://maci0.github.io/guild-rebrew/"><img src="docs/assets/open-atlas.svg" alt="Open the state machine atlas" width="330"></a></p>
@@ -89,6 +92,7 @@ When an edit changes game logic, update the atlas definitions with it ([authorin
 | `layout/` | Link order and layout inputs |
 | `rebrew-*.toml` | Project configuration and managed metadata |
 | [tools/fsm-atlas/](docs/statemachines/README.md) | Atlas generator and site |
+| [launcher/](launcher/README.md) | Launcher for the original game: edition, language, settings and bug fixes in memory |
 | [docs/](docs/README.md) | Guides, measurements and research |
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [project rules](AGENTS.md). Do not commit original game files or compilers.

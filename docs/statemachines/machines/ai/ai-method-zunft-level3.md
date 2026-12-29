@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-method-zunft-level3.json`](../../data/ai/ai-method-z
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_HandleOfficeAction.
+Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_ExecUseEhrenamtLevel3.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-method-zunft-level3)
 
@@ -62,39 +62,39 @@ stateDiagram-v2
 | Picker returned a target? |  | choice | The privilege pickers return the id of the entity to act on, or 0. |  |
 | Selected (returns 0x38) | `0x38` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Record type 7 or 0x16? |  | choice | The stored request must be one of the two record types the pick callback writes: a rival entity (7) or a privilege target (0x16). |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftLevel3:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftLevel3:1` |
-| 2 | Selected (returns 0x38) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftLevel3:1` |
-| 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftLevel3:1` |
-| 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftLevel3:1` |
-| 5 | Selected (returns 0x38) | run |  | Record type 7 or 0x16? | The decision loop executes the stored method for the entity. |  |  | `ai_RunZunftLevel3:1` |
-| 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartZunftLevel3:7` |
-| 7 | Top-level call? | automatic |  | High office eligible? | The call is top-level, so eligibility is checked. |  |  | `ai_StartZunftLevel3:7` |
-| 8 | High office eligible? | automatic | `!eligible` | Rejected (returns 0) | The actor holds no high guild office. | returns `0` | `amt_CheckHighOfficeEligibility` | `ai_StartZunftLevel3:13` |
-| 9 | High office eligible? | automatic |  | Office code at +0x169 | The actor is eligible. Its office decides the action. |  | `amt_CheckHighOfficeEligibility` | `ai_StartZunftLevel3:16` |
-| 10 | Office code at +0x169 | automatic | `office == 0x1e && picker_ret == 0` | Rejected (returns 0) | Office 0x1e has no rival to act against. | returns `0` | `ai_PickOfficeRival` | `ai_StartZunftLevel3:20` |
-| 11 | Office code at +0x169 | automatic | `office == 0x1e` | Selected (returns 0x38) | Office 0x1e found a rival: the action targets that entity with mode 1. | `out_type = 7`<br>`out_mode = 1`<br>`ret = 0x38`<br>returns `0x38` | `ai_PickOfficeRival` | `ai_StartZunftLevel3:22` |
-| 12 | Office code at +0x169 | automatic | `office == 0x20` | Picker returned a target? | Office 0x20 uses its own privilege picker. |  | `ai_SelectZunftPrivilege0x20Target` | `ai_StartZunftLevel3:28` |
-| 13 | Office code at +0x169 | automatic | `office == 0x1f \|\| office == 0x21` | Picker returned a target? | Offices 0x1f and 0x21 share the group privilege picker. |  | `ai_SelectZunftPrivilegeGroup` | `ai_StartZunftLevel3:31` |
-| 14 | Office code at +0x169 | automatic |  | Rejected (returns 0) | The office code has no high guild action. | returns `0` |  | `ai_StartZunftLevel3:34` |
-| 15 | Picker returned a target? | automatic | `picker_ret == 0` | Rejected (returns 0) | The picker found nobody to act on. | returns `0` |  | `ai_StartZunftLevel3:37` |
-| 16 | Picker returned a target? | automatic |  | Selected (returns 0x38) | The picker found a target: the action is stored with mode 4. | `out_type = 0x16`<br>`out_mode = 4`<br>`ret = 0x38`<br>returns `0x38` |  | `ai_StartZunftLevel3:39` |
-| 17 | Record type 7 or 0x16? | automatic | `rec_type != 7 && rec_type != 0x16` | Run failed (returns 0) | The stored request is not a guild office action, so nothing is done. | returns `0` |  | `ai_RunZunftLevel3:6` |
-| 18 | Record type 7 or 0x16? | automatic |  | Executed | Message {out+0x10, out+4, 0}. | `run_ret = 0x38`<br>returns `0x38` | `amt_HandleOfficeAction` | `ai_RunZunftLevel3:8` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftLevel3:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftLevel3:1` |
+| 2 | Selected (returns 0x38) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftLevel3:1` |
+| 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftLevel3:1` |
+| 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `am_PssblZunftLevel3:1` |
+| 5 | Selected (returns 0x38) | run |  | Record type 7 or 0x16? | The decision loop executes the stored method for the entity. |  |  | `am_ExecZunftLevel3:1` |
+| 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblZunftLevel3:7` |
+| 7 | Top-level call? | automatic |  | High office eligible? | The call is top-level, so eligibility is checked. |  |  | `am_PssblZunftLevel3:7` |
+| 8 | High office eligible? | automatic | `!eligible` | Rejected (returns 0) | The actor holds no high guild office. | returns `0` | `amt_PossblUseEhrenamtLevel3` | `am_PssblZunftLevel3:13` |
+| 9 | High office eligible? | automatic |  | Office code at +0x169 | The actor is eligible. Its office decides the action. |  | `amt_PossblUseEhrenamtLevel3` | `am_PssblZunftLevel3:16` |
+| 10 | Office code at +0x169 | automatic | `office == 0x1e && picker_ret == 0` | Rejected (returns 0) | Office 0x1e has no rival to act against. | returns `0` | `am_CalcZunftLevel3ForParfuemer` | `am_PssblZunftLevel3:20` |
+| 11 | Office code at +0x169 | automatic | `office == 0x1e` | Selected (returns 0x38) | Office 0x1e found a rival: the action targets that entity with mode 1. | `out_type = 7`<br>`out_mode = 1`<br>`ret = 0x38`<br>returns `0x38` | `am_CalcZunftLevel3ForParfuemer` | `am_PssblZunftLevel3:22` |
+| 12 | Office code at +0x169 | automatic | `office == 0x20` | Picker returned a target? | Office 0x20 uses its own privilege picker. |  | `am_CalcZunftLevel3ForSteinmetz` | `am_PssblZunftLevel3:28` |
+| 13 | Office code at +0x169 | automatic | `office == 0x1f \|\| office == 0x21` | Picker returned a target? | Offices 0x1f and 0x21 share the group privilege picker. |  | `am_CalcZunftLevel3ForSchmiedTischler` | `am_PssblZunftLevel3:31` |
+| 14 | Office code at +0x169 | automatic |  | Rejected (returns 0) | The office code has no high guild action. | returns `0` |  | `am_PssblZunftLevel3:34` |
+| 15 | Picker returned a target? | automatic | `picker_ret == 0` | Rejected (returns 0) | The picker found nobody to act on. | returns `0` |  | `am_PssblZunftLevel3:37` |
+| 16 | Picker returned a target? | automatic |  | Selected (returns 0x38) | The picker found a target: the action is stored with mode 4. | `out_type = 0x16`<br>`out_mode = 4`<br>`ret = 0x38`<br>returns `0x38` |  | `am_PssblZunftLevel3:39` |
+| 17 | Record type 7 or 0x16? | automatic | `rec_type != 7 && rec_type != 0x16` | Run failed (returns 0) | The stored request is not a guild office action, so nothing is done. | returns `0` |  | `am_ExecZunftLevel3:6` |
+| 18 | Record type 7 or 0x16? | automatic |  | Executed | Message {out+0x10, out+4, 0}. | `run_ret = 0x38`<br>returns `0x38` | `amt_ExecUseEhrenamtLevel3` | `am_ExecZunftLevel3:8` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartZunftLevel3() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunZunftLevel3() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `start` | am_PssblZunftLevel3() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `run` | am_ExecZunftLevel3() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -102,18 +102,18 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `a1` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `eligible` | input | bool | 1 |  | amt_CheckHighOfficeEligibility(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject. |
+| `eligible` | input | bool | 1 |  | amt_PossblUseEhrenamtLevel3(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject. |
 | `office` | input | int | 30 | 30 = 0x1e, 31 = 0x1f, 32 = 0x20, 33 = 0x21 | Byte at entity+0x169. |
 | `picker_ret` | input | int | 1 |  | Result of the picker for this office (rival record or target id). 0 means none. |
 | `rec_type` | input | int | 7 |  | First byte of the stored argument record at run time. |
 | `out_type` | output | int | 0 | 7 = rival entity, 22 = 0x16 privilege target | Record type written to out[0]. |
 | `out_mode` | output | int | 0 |  | Value written to out+0x10. |
-| `ret` | output | int | 0 |  | Return value of ai_StartZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunZunftLevel3. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `ret` | output | int | 0 |  | Return value of am_PssblZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `run_ret` | output | int | 0 |  | Return value of am_ExecZunftLevel3. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartZunftLevel3` | C source | EXACT | GOLDTL `0x004a02d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunZunftLevel3` | C source | EXACT | GOLDTL `0x004a0380` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblZunftLevel3` | C source | EXACT | GOLDTL `0x004a02d0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecZunftLevel3` | C source | EXACT | GOLDTL `0x004a0380` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |

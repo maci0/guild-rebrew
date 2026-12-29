@@ -5,7 +5,7 @@
   "parent": "ch-update-frame",
   "subsystem": "characters",
   "kind": "lifecycle",
-  "summary": "ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_UpdateFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.",
+  "summary": "ch_FadeInfo holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.",
   "sources": [
     {
       "function": "ch_StartFade",
@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "ch_UpdateFades",
+      "function": "ch_HandleFades",
       "module": "GOLDTL",
       "va": "0x004027b0",
       "basis": "source"
@@ -42,7 +42,7 @@
       "init": 0,
       "min": 0,
       "max": 100,
-      "doc": "(ch_UpdateTime - start) * 2 in percent."
+      "doc": "(ch_Timer - start) * 2 in percent."
     },
     {
       "name": "visible",
@@ -67,7 +67,7 @@
     },
     {
       "id": "update",
-      "label": "ch_UpdateFades()",
+      "label": "ch_HandleFades()",
       "doc": "The end of the per frame character update steps all running slot fades."
     }
   ],
@@ -107,7 +107,7 @@
         "ch_SetVisible",
         "d3_ChangeObjectTransparency"
       ],
-      "doc": "Start time is ch_UpdateTime - 1 and alpha starts at 0xff.",
+      "doc": "Start time is ch_Timer - 1 and alpha starts at 0xff.",
       "src": "ch_StartFade:15"
     },
     {
@@ -123,7 +123,7 @@
         "d3_ChangeObjectTransparency",
         "ch_SetVisible"
       ],
-      "src": "ch_UpdateFades:36",
+      "src": "ch_HandleFades:36",
       "doc": "The fade reached its end, the model is fully shown or hidden and the slot is released."
     },
     {
@@ -133,13 +133,13 @@
       "calls": [
         "d3_ChangeObjectTransparency"
       ],
-      "src": "ch_UpdateFades:26",
+      "src": "ch_HandleFades:26",
       "doc": "One fade step: the model's transparency moves toward the target."
     }
   ],
   "notes": [
     "ch_StartFade exists as a separate function only in GOLDTL (0x00402950).",
-    "The intermediate alpha of an attached model is written with the main model's material pointer (ch_UpdateFades:31); the final reset uses the attached model's own pointer (ch_UpdateFades:43).",
+    "The intermediate alpha of an attached model is written with the main model's material pointer (ch_HandleFades:31); the final reset uses the attached model's own pointer (ch_HandleFades:43).",
     "Unlike the fade action, the slots do not touch the low poly model."
   ]
 }

@@ -2,7 +2,7 @@
 
 Generated from [`data/engine3d/d3-anim-slot-weight-fade.json`](../../data/engine3d/d3-anim-slot-weight-fade.json). Do not edit.
 
-[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_UpdateScene)](d3-scene-update-cycle.md) / [Model animation slot playback](d3-anim-slot-playback.md)
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_Advance)](d3-scene-update-cycle.md) / [Model animation slot playback](d3-anim-slot-playback.md)
 
 Linear fade of the slot blend weight at slot+0x40 from slot+0x44 to slot+0x48 between the ticks at slot+0x34 and slot+0x38. When the end tick is reached the weight snaps to the target and both ticks are cleared. A target of exactly 0 stops the slot.
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | attach |  | Steady | A newly attached animation has full influence and no fade is running. | `t0 = 0`<br>`t1 = 0`<br>`from = 1000`<br>`to = 1000`<br>`weight = 1000`<br>`stop = 0` |  | `d3_AttachAnimationToContext:47` |
+| 0 | any state | attach |  | Steady | A newly attached animation has full influence and no fade is running. | `t0 = 0`<br>`t1 = 0`<br>`from = 1000`<br>`to = 1000`<br>`weight = 1000`<br>`stop = 0` |  | `d3a_Attach:47` |
 | 1 | Steady | fade-to-zero |  | Fading | Code asks to blend the animation out over a short time, typically when another takes over. Start values are examples. Only the test t0 != t1 is native evidence. | `t0 = now`<br>`t1 = now + 100`<br>`from = weight`<br>`to = 0` |  | `0x004325d9` |
 | 2 | Fading | update | `t1 <= now` | Steady | The fade time is over. The animation has its final influence, and if that is zero it is stopped. | `weight = to`<br>`t0 = 0`<br>`t1 = 0`<br>`stop = to == 0` |  | `0x004325f3` |
 | 3 | Fading | update |  | Fading | The fade is under way, so the influence is moved towards the target in proportion to the time passed. | `weight = from + (to - from) * (now - t0) / (t1 - t0)` |  | `0x00432613` |
@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `attach` | d3_AttachAnimationToContext | A new animation is bound to the slot. |
+| `attach` | d3a_Attach | A new animation is bound to the slot. |
 | `fade-to-zero` | fade towards 0 started | The writer of slot+0x34, +0x38, +0x44 and +0x48 is not covered by this machine. Sample values are used. |
 | `update` | scene update | One scene update for the owning object. |
 
@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectAnimCallback` | native disassembly | EXACT | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
-| `d3_AttachAnimationToContext` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_AdvanceObject` | native disassembly | EXACT | GOLDTL `0x00432480` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
+| `d3a_Attach` | C source | EXACT | GOLDTL `0x00434970` | [`d3_core.c`](../../../../src/Develop/Units/d3/d3_core.c) |
 
 ## Notes
 

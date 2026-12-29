@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-heimsuchung.json`](../../data/actions/action-heimsuchung.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x88, Heimsuchung (a Friedhof character haunts a building). State changes go through cm_SendSetHE and each call first waits for the pending command. The haunter walks to the target building (0 to 2), the haunting is announced and a wait is scheduled (2 to 3), the haunter walks home (3 to 4), is released (4 to 5) and the action ends (5 to -1).
 
@@ -67,17 +67,17 @@ stateDiagram-v2
 | 4 Walking home | `4` | normal | The haunting is over and the haunter walks back to its home building. |  |
 | 5 Done | `5` | normal | The haunter is back home and released; the next call ends the action. |  |
 | -1 / -2 Ending | `-1` | normal | The haunting is finished or was cancelled; the next call releases the haunter and frees the record. |  |
-| Freed |  | final | The haunting is over or was never started, and the action no longer exists. he_FreeAction released the record. |  |
+| Freed |  | final | The haunting is over or was never started, and the action no longer exists. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | -1 / -2 Ending | Duplicate haunting: cm_SendSetHE(-1) and message 0x5fa with text 0x4096 to the house. |  | `he_StartHandlungSearch` `cm_SendSetHE` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_StartAction0x88:12` |
+| 0 | Created | start | `duplicate` | -1 / -2 Ending | Duplicate haunting: cm_SendSetHE(-1) and message 0x5fa with text 0x4096 to the house. |  | `he_ff_Handlung` `cm_SendSetHE` `io_sprintf` `he_PostEntityMessage` | `he_StartAction0x88:12` |
 | 1 | Created | start | `!duplicate && !haunter_found` | -1 / -2 Ending | No haunting character was chosen, so the haunting ends before it begins. +0xb4 is -1: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_StartAction0x88:29` |
 | 2 | Created | start | `!duplicate && haunter_found` | 0 Depart | First call at now + 1 minute, cm_SendSetHE(0), and the house entity pays action points: gm_ModifyHealth(house entity, -(+0xb8)). |  | `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88:32` |
-| 3 | any state | tick | `!haunter_found` | Freed | Checked first on every call, in every state. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_RunHeimsuchung:10` |
-| 4 | -1 / -2 Ending | tick |  | Freed | The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter no longer assigned to it (released in state 4 or taken off the action) is assigned again just before he_FreeAction zeroes the record. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunHeimsuchung:16` |
+| 3 | any state | tick | `!haunter_found` | Freed | Checked first on every call, in every state. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `he_RunHeimsuchung:10` |
+| 4 | -1 / -2 Ending | tick |  | Freed | The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter no longer assigned to it (released in state 4 or taken off the action) is assigned again just before he_FreeHandlungsEinheit zeroes the record. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunHeimsuchung:16` |
 | 5 | 0 Depart | tick | `blocked` | 0 Depart | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung:20` |
 | 6 | 2 Walking to target | tick | `blocked` | 2 Walking to target | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung:20` |
 | 7 | 3 Haunting | tick | `blocked` | 3 Haunting | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung:20` |

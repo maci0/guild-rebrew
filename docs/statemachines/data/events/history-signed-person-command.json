@@ -8,13 +8,13 @@
   "summary": "The commands VERMOEGEN (here: the cash a person holds) and ANSEHEN_BEI_AMTSTRAEGERN (reputation with office holders) give something to the person in the named slot or take it away. Both read -PLUS_<n> or -MINUS_<n>.",
   "sources": [
     {
-      "function": "hst_HandleVermoegen",
+      "function": "hexc_Vermoegen",
       "module": "GOLDTL",
       "va": "0x004b04a0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleAnsehenBeiAmtstraegern",
+      "function": "hexc_AnsehenBeiAmtstraegern",
       "module": "GOLDTL",
       "va": "0x004b05e0",
       "basis": "source"
@@ -115,7 +115,7 @@
       ],
       "returns": "0",
       "doc": "The person is gone or the command word is written wrongly.",
-      "src": "hst_HandleVermoegen:10"
+      "src": "hexc_Vermoegen:10"
     },
     {
       "from": "check",
@@ -130,7 +130,7 @@
       ],
       "returns": "1",
       "doc": "Every active person with a town or guild office changes his opinion of the person by twice the number.",
-      "src": "hst_HandleAnsehenBeiAmtstraegern:40"
+      "src": "hexc_AnsehenBeiAmtstraegern:40"
     },
     {
       "from": "check",
@@ -145,7 +145,7 @@
       ],
       "returns": "1",
       "doc": "The person loses a share of his cash; the money goes to nobody (counterpart id -1).",
-      "src": "hst_HandleVermoegen:37"
+      "src": "hexc_Vermoegen:37"
     },
     {
       "from": "check",
@@ -159,7 +159,7 @@
       ],
       "returns": "1",
       "doc": "The person receives new money in proportion to the cash he already has.",
-      "src": "hst_HandleVermoegen:40"
+      "src": "hexc_Vermoegen:40"
     }
   ],
   "notes": [

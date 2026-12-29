@@ -148,13 +148,13 @@
       "id": "ended",
       "label": "Ended",
       "kind": "final",
-      "doc": "The seance is over and the camera and UI return to normal play. d3_EndCameraAndUiMode (tail jump)."
+      "doc": "The seance is over and the camera and UI return to normal play. sv_ZoomOut (tail jump)."
     },
     {
       "id": "rejected",
       "label": "Rejected",
       "kind": "final",
-      "doc": "The player has no rented grave here and is told so. The seance never starts. Message box only, no d3_EndCameraAndUiMode."
+      "doc": "The player has no rented grave here and is told so. The seance never starts. Message box only, no sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -182,7 +182,7 @@
       ],
       "src": "0x0058eeb1",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No rented grave was found, so a message box explains that the seance is not possible. Branch to 0x58eff9, call at 0x58f002."
     },
@@ -193,7 +193,7 @@
       "src": "0x0058ef0a",
       "calls": [
         "d2_CreateRentAGraveDialog",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The grave list could not be built, so the seance ends without a menu. Tail jump at 0x58ef14."
     },
@@ -203,7 +203,7 @@
       "src": "0x0058ef24",
       "calls": [
         "gm_GetEntitySlotIndex",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_CreateRentAGraveDialog",
         "d2_RunSeanceMenu"
       ],
@@ -216,7 +216,7 @@
       "src": "0x0058ef3a",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player backed out; nothing is charged."
     },
@@ -271,7 +271,7 @@
       "to": "ended",
       "src": "0x0058efa6",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "No known ritual kind was returned, so nothing more happens."
     },
@@ -281,7 +281,7 @@
       "event": "dialog-closed",
       "src": "0x0058eff4",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The evidence seance is over."
     },
@@ -291,7 +291,7 @@
       "event": "dialog-closed",
       "src": "0x0058efd9",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player closes the result of the object seance and the seance is over."
     },
@@ -301,14 +301,14 @@
       "event": "dialog-closed",
       "src": "0x0058efbe",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The treasure seance is over."
     }
   ],
   "notes": [
     "All transitions were read from the GOLDTL listing at 0x0058ee70 (419 bytes). The control flow equals the C body.",
-    "d2_OpenSeanceDialog sets kind from the pressed ritual button times d2_CheckActionBlocker(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.",
+    "d2_OpenSeanceDialog sets kind from the pressed ritual button times sv_CompareSpielerAps(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.",
     "The only caller is d2_RunFriedhofSeanceMenu."
   ]
 }

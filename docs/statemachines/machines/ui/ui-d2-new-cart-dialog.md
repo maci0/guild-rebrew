@@ -55,17 +55,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Cart count check | call | `carts >= 3` | Message 0xf1: already 3 carts | The business already owns three carts, so the purchase is refused with a message. |  | `gm_CollectEntityCarts` `d2_ShowModalMessageBox` | `d2_ShowNewCartDialog:16` |
-| 1 | Message 0xf1: already 3 carts | ok |  | Returned without a form | The player closes the message. |  |  | `d2_ShowNewCartDialog:19` |
-| 2 | Cart count check | call |  | Form open | Fewer than three carts exist, so the three cart types are offered. | `choice = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_GetWindowListItem` `d2_DrawPanelFrame` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_ShowNewCartDialog:21` |
-| 3 | Form open | opt0 |  | Form open | The player selects the first cart type. | `choice = 0` |  | `d2_ShowNewCartDialog:39` |
-| 4 | Form open | opt1 |  | Form open | The player selects the second cart type. | `choice = 1` |  | `d2_ShowNewCartDialog:39` |
-| 5 | Form open | opt2 |  | Form open | The player selects the third cart type. | `choice = 2` |  | `d2_ShowNewCartDialog:39` |
-| 6 | Form open | btn-buy | `fundsOk` | Yes/no box 0xd9 | The player can pay for the chosen cart and is asked to confirm. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` `main_GetLanguage` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_ShowNewCartDialog:52` |
-| 7 | Form open | btn-buy |  | Form open | Not enough money: this function shows nothing. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` | `d2_ShowNewCartDialog:53` |
-| 8 | Yes/no box 0xd9 | answer | `yes` | Form destroyed | The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes. | `bought = 0x134 + choice` | `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `cm_SendSellObjekt` `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog:67` |
-| 9 | Yes/no box 0xd9 | answer | `!yes` | Form open | The player answers no and returns to the cart selection. |  |  | `d2_ShowNewCartDialog:66` |
-| 10 | Form open | rmb |  | Form destroyed | The player right clicks to leave without buying. |  | `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog:95` |
+| 0 | Cart count check | call | `carts >= 3` | Message 0xf1: already 3 carts | The business already owns three carts, so the purchase is refused with a message. |  | `gm_CollectEntityCarts` `sv_MessageBox` | `ob_HandelTransportKarrenBauen:16` |
+| 1 | Message 0xf1: already 3 carts | ok |  | Returned without a form | The player closes the message. |  |  | `ob_HandelTransportKarrenBauen:19` |
+| 2 | Cart count check | call |  | Form open | Fewer than three carts exist, so the three cart types are offered. | `choice = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_GetWindowListItem` `d2_DrawPanelFrame` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `ob_HandelTransportKarrenBauen:21` |
+| 3 | Form open | opt0 |  | Form open | The player selects the first cart type. | `choice = 0` |  | `ob_HandelTransportKarrenBauen:39` |
+| 4 | Form open | opt1 |  | Form open | The player selects the second cart type. | `choice = 1` |  | `ob_HandelTransportKarrenBauen:39` |
+| 5 | Form open | opt2 |  | Form open | The player selects the third cart type. | `choice = 2` |  | `ob_HandelTransportKarrenBauen:39` |
+| 6 | Form open | btn-buy | `fundsOk` | Yes/no box 0xd9 | The player can pay for the chosen cart and is asked to confirm. |  | `eval_ObjektPreis2Credits` `sv_CompareSpielerWaehrung` `main_GetLanguage` `io_sprintf` `sv_MessageBox` | `ob_HandelTransportKarrenBauen:52` |
+| 7 | Form open | btn-buy |  | Form open | Not enough money: this function shows nothing. |  | `eval_ObjektPreis2Credits` `sv_CompareSpielerWaehrung` | `ob_HandelTransportKarrenBauen:53` |
+| 8 | Yes/no box 0xd9 | answer | `yes` | Form destroyed | The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes. | `bought = 0x134 + choice` | `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `cm_SendSellObjekt` `d2_DestroyForm` `d2_ClearRadioGroup` | `ob_HandelTransportKarrenBauen:67` |
+| 9 | Yes/no box 0xd9 | answer | `!yes` | Form open | The player answers no and returns to the cart selection. |  |  | `ob_HandelTransportKarrenBauen:66` |
+| 10 | Form open | rmb |  | Form destroyed | The player right clicks to leave without buying. |  | `d2_DestroyForm` `d2_ClearRadioGroup` | `ob_HandelTransportKarrenBauen:95` |
 
 ## Events
 
@@ -86,15 +86,15 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `carts` | input | int | 0 | 0..3 | gm_CollectEntityCarts(building, 0). |
 | `choice` | internal | int | 0 | 0..2 | Chosen option 0 to 2. |
-| `fundsOk` | input | bool | 1 |  | gm_CheckEntityStock(player, price, town) != 0. |
-| `yes` | input | bool | 1 |  | d2_ShowModalMessageBox(text 0xd9, 0x101) != 0. |
+| `fundsOk` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, price, town) != 0. |
+| `yes` | input | bool | 1 |  | sv_MessageBox(text 0xd9, 0x101) != 0. |
 | `bought` | output | int | 0 |  | Object type requested, 0 for none. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowNewCartDialog` | C source | EXACT | GOLDTL `0x005b9980` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_HandelTransportKarrenBauen` | C source | EXACT | GOLDTL `0x005b9980` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

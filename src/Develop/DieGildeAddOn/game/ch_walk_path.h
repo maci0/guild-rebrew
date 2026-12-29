@@ -10,6 +10,6 @@ struct path_421350 {
 };
 
 /* Scratch path of the walk orders with its 512 cells. Defined in ch_BuildWalkPath.c. */
-extern char ch_WalkPathCells[];
+extern char ch_PE[];
 
 #endif

@@ -28,7 +28,7 @@ void* d3_OctreeAuxBuffer = 0;
 
 /* ADDRESS: GOLDDETL 0x00419970 */
 /* ADDRESS: GOLDDE 0x004206d0 */
-int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, int fmt)
+int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, int fmt)
 {
 	if (d3_OctreeTablesInitialized == 0) {
 		d3_OctreeTablesInitialized = 1;

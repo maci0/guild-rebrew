@@ -1,10 +1,10 @@
-# Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)
+# Meister production pass, ordinary workshop (ai_CalcMeisterHandwerk)
 
 Generated from [`data/ai/ai-meister-building-update.json`](../../data/ai/ai-meister-building-update.json). Do not edit.
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md)
 
-ai_UpdateMeisterBuilding is the production pass of an AI Meister (workshop master) for a building of building class 1 or 4 whose category is none of 0xe, 8, 0x20, 0x1d and 0x1f (the ordinary workshops), called from ai_EvaluateMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.
+ai_CalcMeisterHandwerk is the production pass of an AI Meister (workshop master) for a building of building class 1 or 4 whose category is none of 0xe, 8, 0x20, 0x1d and 0x1f (the ordinary workshops), called from ai_CalcMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-building-update)
 
@@ -14,7 +14,7 @@ ai_UpdateMeisterBuilding is the production pass of an AI Meister (workshop maste
 
 Reviewed: a second reader compared every transition with the code.
 
-![Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](../../svg/ai/ai-meister-building-update.svg)
+![Meister production pass, ordinary workshop (ai_CalcMeisterHandwerk)](../../svg/ai/ai-meister-building-update.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -72,10 +72,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not in a pass | pass |  | Production list and craft store present? | A new pass starts for this Meister. | `choice = 0`<br>`dispatched = 0`<br>`marked = 0` | `gm_QueryEntities` | `0x0047e270` |
+| 0 | Not in a pass | pass |  | Production list and craft store present? | A new pass starts for this Meister. | `choice = 0`<br>`dispatched = 0`<br>`marked = 0` | `gm_ff_Objekt` | `0x0047e270` |
 | 1 | Production list and craft store present? | automatic | `!has_stores` | Not in a pass | The building has no production list or no craft store, so the pass ends at once. |  |  | `0x0047e270` |
 | 2 | Production list and craft store present? | automatic |  | Plan table and routine jobs | Both records exist and the pass goes on. |  |  | `0x0047e270` |
-| 3 | Plan table and routine jobs | automatic |  | Reconsider the product? | With the plan table built, the Meister turns to the product choice. |  | `ai_CollectBuildingGoodsPlan` `ai_ManageMeisterWorkers` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` | `0x0047e270` |
+| 3 | Plan table and routine jobs | automatic |  | Reconsider the product? | With the plan table built, the Meister turns to the product choice. |  | `ai_CollectBuildingGoodsPlan` `ai_ManageMeisterWorkers` `ai_MeisterLagerBauen` `ai_RequestAusbauUpgrade` `ai_MeisterUpgrades` | `0x0047e270` |
 | 4 | Reconsider the product? | automatic | `(hour == 8 \|\| hour == 0xd) && !latch` | Human owner's wish? | First pass in hour 8 or 13: the remembered product is dropped and the latch is set so that this happens once per hour. | `latch = 1`<br>`remembered = 0` |  | `0x0047e270` |
 | 5 | Reconsider the product? | automatic | `hour == 8 \|\| hour == 0xd` | Remembered product still producible? | A later pass in the same hour: the product chosen earlier in this hour is tried again. |  |  | `0x0047e270` |
 | 6 | Reconsider the product? | automatic |  | Remembered product still producible? | Any other hour: the latch is cleared and the Meister tries to keep his product. | `latch = 0` |  | `0x0047e270` |
@@ -91,13 +91,13 @@ stateDiagram-v2
 | 16 | Workers and tasks? | automatic | `workers == 0 \|\| (marked == 0 && other_rows == 0)` | Trade pass | No free worker or no task: nothing is dispatched and only the trade pass runs. |  | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047e8cf` |
 | 17 | Workers and tasks? | automatic |  | Hand out tasks | There are workers and tasks. The task count is clamped to the number of workers. |  | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047e8cf` |
 | 18 | Hand out tasks | automatic |  | Trade pass | Each row marked 8 is dispatched as production (action kind 4). Rows with flag 0x10 are counted as tasks but not dispatched by this routine. | `dispatched = marked + 0` | `ai_DispatchMeisterAction` | `0x0047e8cf` |
-| 19 | Trade pass | automatic |  | Not in a pass | The pass ends with the trade pass and returns to ai_EvaluateMeister. |  | `ai_MeisterCollectTrans` `ai_MeisterTrade` | `0x0047e8cf` |
+| 19 | Trade pass | automatic |  | Not in a pass | The pass ends with the trade pass and returns to ai_CalcMeister. |  | `ai_MeisterCollectTrans` `ai_MeisterTrade` | `0x0047e8cf` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `pass` | ai_UpdateMeisterBuilding() | ai_EvaluateMeister runs the Meister of this building, once per AI tick after 06:30. |
+| `pass` | ai_CalcMeisterHandwerk() | ai_CalcMeister runs the Meister of this building, once per AI tick after 06:30. |
 
 ## Variables
 
@@ -124,16 +124,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateMeisterBuilding` | native disassembly | EXACT | GOLDTL `0x0047e270` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterHandwerk` | native disassembly | EXACT | GOLDTL `0x0047e270` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Sub-machines
 
-- [Meister product reset latch (bit 0x100)](ai-meister-building-update-hour-latch.md): Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.
+- [Meister product reset latch (bit 0x100)](ai-meister-building-update-hour-latch.md): Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once in hour 8 and once in hour 13. In all other hours the bit is cleared. ai_CalcMeisterKraut and ai_RunWorkshopMaster contain the same code.
 
 ## Notes
 
-- Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047e270 and agree with ai_UpdateMeisterBuilding.
-- Checked in the GOLDTL native code of ai_UpdateMeisterBuilding, matching the C: when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x0047e8e0..0x0047e9a8); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0047e9bf..0x0047ea2e), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x0047eae4..0x0047eb06). The snapshots do not change the planning.
+- Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047e270 and agree with ai_CalcMeisterHandwerk.
+- Checked in the GOLDTL native code of ai_CalcMeisterHandwerk, matching the C: when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x0047e8e0..0x0047e9a8); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0047e9bf..0x0047ea2e), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x0047eae4..0x0047eb06). The snapshots do not change the planning.
 - ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.
 - The owner wish search covers all 0x20 table rows. The scans visit order[0] to order[ai_ProductionGoodsCount - 1], where order is a shuffled list of 0..31 (0x0047e67e reads [esp + ebp*4 + 0x40] for ebp below [0x100b0ac]); ai_CollectBuildingGoodsPlan rewrites only rows below the count, so the scanned rows are a random subset that can include stale rows of another building.
 - The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.

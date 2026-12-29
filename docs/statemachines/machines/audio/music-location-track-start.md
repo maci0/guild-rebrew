@@ -4,7 +4,7 @@ Generated from [`data/audio/music-location-track-start.json`](../../data/audio/m
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md) / [Background music scheduler](music-scheduler.md)
 
-msx_StartLocationTrack starts the music of the building the player visits. It settles the score of the previously active track group, finds the group for the building category, and either resumes the group's remembered track or draws a new one from msx_LocationTrackTable by category, owner and season.
+snd_TriggerLocationMsx starts the music of the building the player visits. It settles the score of the previously active track group, finds the group for the building category, and either resumes the group's remembered track or draws a new one from msx_LocationTrackTable by category, owner and season.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/music-location-track-start)
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | Settle previous group |  | choice | The group whose music played until now is retired and its interrupt score is lowered. |  |
 | Find group for category |  | choice | The music group that covers the category of the visited building is looked up. |  |
 | Search msx_LocationTrackTable |  | choice | The group has no remembered piece, so the location table is searched for a row that fits the building category, its owner and the season. |  |
-| Remembered track resumed |  | normal | The group's earlier piece is playing or queued again. msx_StartTrack continues it where it was interrupted. |  |
+| Remembered track resumed |  | normal | The group's earlier piece is playing or queued again. msx_PlayTrackByName continues it where it was interrupted. |  |
 | New track started |  | normal | A newly drawn piece for this kind of building is playing or queued. |  |
 | Nothing started |  | normal | No location music was started. Whatever played before keeps playing, but when this state follows the settle step its group has already lost its active flag and its points. |  |
 
@@ -55,22 +55,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | call | `building` | Settle previous group | The player is in or at a building, so its music is prepared. | `prev_delta = 0`<br>`new_delta = 0`<br>`started = 0` |  | `msx_StartLocationTrack:26` |
-| 1 | any state | call |  | Nothing started | No building is visited or entered, so there is no location to play music for. | `prev_delta = 0`<br>`new_delta = 0`<br>`started = 0` |  | `msx_StartLocationTrack:20` |
-| 2 | Settle previous group | automatic | `!prev` | Find group for category | No music group was active before, so there is nothing to retire. |  |  | `msx_StartLocationTrack:50` |
-| 3 | Settle previous group | automatic | `prev_outdoor \|\| prev_owned` | Find group for category | The group that played before no longer counts as active. active = 0 for the previous group in every case. | `prev_delta = -0x1e` |  | `msx_StartLocationTrack:38` |
-| 4 | Settle previous group | automatic |  | Find group for category | The previous group was a location group with no link to the player's own buildings. It loses 20 points of interrupt score. | `prev_delta = -0x14` |  | `msx_StartLocationTrack:43` |
-| 5 | Find group for category | automatic | `!group` | Nothing started | No music group covers this building category, so the building has no music of its own. |  |  | `msx_StartLocationTrack:52` |
-| 6 | Find group for category | automatic | `has_name` | Remembered track resumed | The piece from the last visit goes on. active = 1. Logs with the format at s_68a14c ("Resuming location-track ..."). | `new_delta = owned ? 0x1e : 0x14`<br>`started = 1` | `msx_StartTrack` | `msx_StartLocationTrack:72` |
-| 7 | Find group for category | automatic |  | Search msx_LocationTrackTable | The group has no remembered piece. A new one must be drawn from the table. |  |  | `msx_StartLocationTrack:80` |
-| 8 | Search msx_LocationTrackTable | automatic | `!row \|\| !name_ok` | Nothing started | No table row fits this building, owner and season, or the drawn name is empty. Nothing is started. |  |  | `msx_StartLocationTrack:92` |
-| 9 | Search msx_LocationTrackTable | automatic |  | New track started | A new piece is drawn for this kind of building. The variant is names[gm_RandomMod(count)] with up to 6 names per row. The name is copied into the group, active = 1. | `new_delta = owned ? 0x1e : 0x14`<br>`started = 2` | `gm_RandomMod` `msx_StartTrack` | `msx_StartLocationTrack:111` |
+| 0 | any state | call | `building` | Settle previous group | The player is in or at a building, so its music is prepared. | `prev_delta = 0`<br>`new_delta = 0`<br>`started = 0` |  | `snd_TriggerLocationMsx:26` |
+| 1 | any state | call |  | Nothing started | No building is visited or entered, so there is no location to play music for. | `prev_delta = 0`<br>`new_delta = 0`<br>`started = 0` |  | `snd_TriggerLocationMsx:20` |
+| 2 | Settle previous group | automatic | `!prev` | Find group for category | No music group was active before, so there is nothing to retire. |  |  | `snd_TriggerLocationMsx:50` |
+| 3 | Settle previous group | automatic | `prev_outdoor \|\| prev_owned` | Find group for category | The group that played before no longer counts as active. active = 0 for the previous group in every case. | `prev_delta = -0x1e` |  | `snd_TriggerLocationMsx:38` |
+| 4 | Settle previous group | automatic |  | Find group for category | The previous group was a location group with no link to the player's own buildings. It loses 20 points of interrupt score. | `prev_delta = -0x14` |  | `snd_TriggerLocationMsx:43` |
+| 5 | Find group for category | automatic | `!group` | Nothing started | No music group covers this building category, so the building has no music of its own. |  |  | `snd_TriggerLocationMsx:52` |
+| 6 | Find group for category | automatic | `has_name` | Remembered track resumed | The piece from the last visit goes on. active = 1. Logs with the format at s_68a14c ("Resuming location-track ..."). | `new_delta = owned ? 0x1e : 0x14`<br>`started = 1` | `msx_PlayTrackByName` | `snd_TriggerLocationMsx:72` |
+| 7 | Find group for category | automatic |  | Search msx_LocationTrackTable | The group has no remembered piece. A new one must be drawn from the table. |  |  | `snd_TriggerLocationMsx:80` |
+| 8 | Search msx_LocationTrackTable | automatic | `!row \|\| !name_ok` | Nothing started | No table row fits this building, owner and season, or the drawn name is empty. Nothing is started. |  |  | `snd_TriggerLocationMsx:92` |
+| 9 | Search msx_LocationTrackTable | automatic |  | New track started | A new piece is drawn for this kind of building. The variant is names[gm_RandomMod(count)] with up to 6 names per row. The name is copied into the group, active = 1. | `new_delta = owned ? 0x1e : 0x14`<br>`started = 2` | `gm_RandomMod` `msx_PlayTrackByName` | `snd_TriggerLocationMsx:111` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | msx_StartLocationTrack() | The scheduler wants music for the building the player is visiting. |
+| `call` | snd_TriggerLocationMsx() | The scheduler wants music for the building the player is visiting. |
 
 ## Variables
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | `prev` | input | bool | 0 |  | msx_FindActiveGroup found an active group. |
 | `prev_outdoor` | input | bool | 0 |  | The music before this was the outdoor group (first id 0x2694), so the player comes from outside. |
 | `prev_owned` | input | bool | 0 |  | gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, id) found an entity for one of the previous group's ids. |
-| `group` | input | bool | 1 |  | msx_FindGroupByKey(category) found a group. |
+| `group` | input | bool | 1 |  | snd_GetTrackByGebType(category) found a group. |
 | `has_name` | input | bool | 0 |  | The group holds a remembered track name. |
 | `owned` | input | bool | 0 |  | The same entity search succeeds for one of the new group's ids. |
 | `row` | input | bool | 1 |  | A table row matches the category, the owner (0 or the selected building's word) and the season (-1 or current). |
@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StartLocationTrack` | C source | EXACT | GOLDTL `0x004c2100` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `snd_TriggerLocationMsx` | C source | EXACT | GOLDTL `0x004c2100` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_RunFrameLoop(0, flags) returned nonzero."
+      "doc": "MASTER(0, flags) returned nonzero."
     },
     {
       "name": "timer_paused",
@@ -49,11 +49,11 @@
     {
       "id": "pause",
       "label": "d2_PauseGameLoop()",
-      "doc": "main_RunFrameLoop calls it when the space bar (0x39) is pressed in the world view while no pause menu is open, client mode flag 4 is clear and no alternate selection mode is active."
+      "doc": "MASTER calls it when the space bar (0x39) is pressed in the world view while no pause menu is open, client mode flag 4 is clear and no alternate selection mode is active."
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop(0, flags)",
+      "label": "MASTER(0, flags)",
       "doc": "One frame while paused, with no key or another key pressed."
     },
     {
@@ -98,7 +98,7 @@
       "event": "frame",
       "guard": "loop_alive",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The game stays paused and keeps drawing frames.",
       "src": "d2_PauseGameLoop:9"
@@ -136,7 +136,7 @@
   ],
   "notes": [
     "gm_InWorldHud is set to 1 on exit whatever its value was before the pause.",
-    "Loop flag 0x2000 probably enables keyboard handling in main_RunFrameLoop (an inference, not checked); 0x100000 suppresses picking with the mouse.",
+    "Loop flag 0x2000 probably enables keyboard handling in MASTER (an inference, not checked); 0x100000 suppresses picking with the mouse.",
     "The function shared a file with d2_RunKerkerplanHotspot, hence its place in this slice."
   ]
 }

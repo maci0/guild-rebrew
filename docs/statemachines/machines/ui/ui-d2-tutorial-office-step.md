@@ -43,8 +43,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | action0 |  | Office action type 1 triggered | The tutorial script wants the office event to start now. |  | `amt_TriggerOfficeActionByType` | `d2_RunTutorialOfficeStep:8` |
-| 1 | any state | action1 | `haveType5 && candidates > 0` | Applied for office | The tutorial script asks for an application: the first character slot in state 5 (a computer-controlled dynasty member) applies for the first office amt_SelectOfficeCandidates offers it. | `applied = 1` | `amt_SelectOfficeCandidates` `amt_ApplyForOffice` | `d2_RunTutorialOfficeStep:20` |
+| 0 | any state | action0 |  | Office action type 1 triggered | The tutorial script wants the office event to start now. |  | `amt_HackAmt` | `d2_RunTutorialOfficeStep:8` |
+| 1 | any state | action1 | `haveType5 && candidates > 0` | Applied for office | The tutorial script asks for an application: the first character slot in state 5 (a computer-controlled dynasty member) applies for the first office amt_SelectOfficeCandidates offers it. | `applied = 1` | `amt_SelectOfficeCandidates` `amt_RequestBewerbung` | `d2_RunTutorialOfficeStep:20` |
 | 2 | any state | action1 |  | Nothing applied | The tutorial asked for an application but no character is in state 5 or nothing is open to it. |  |  | `d2_RunTutorialOfficeStep:15` |
 
 ## Events
@@ -60,7 +60,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `haveType5` | input | bool | 1 |  | Some character slot has state byte +2 equal to 5, the state of a computer-controlled dynasty member (6 and 7 are human players). |
 | `candidates` | input | int | 1 | 0..3 | amt_SelectOfficeCandidates(slot, 1, out). |
-| `applied` | output | bool | 0 |  | amt_ApplyForOffice was called. |
+| `applied` | output | bool | 0 |  | amt_RequestBewerbung was called. |
 
 ## Sources
 

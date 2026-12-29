@@ -33,16 +33,16 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Form open with slider |  | initial | Slider range 0 to stock plus player money, start value stock. Loop flags 0x677c7. |  |
-| Form destroyed |  | final | The money dialog of the Weinkeller (wine cellar) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The money dialog of the Weinkeller (wine cellar) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form open with slider | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:30` |
-| 1 | Form open with slider | btn1 |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:30` |
-| 2 | Form open with slider | btn2 | `stock < slider` | Form destroyed | The player raised the amount above what is stored, so the difference is paid in from the player's money. | `deposit = slider - stock` | `cm_RequestMoveCredits` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:36` |
-| 3 | Form open with slider | btn2 |  | Form destroyed | Also taken when the slider equals the stock; the request then carries amount 0. | `withdraw = stock - slider` | `cm_RequestMoveCredits` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunWeinkellerDialog:46` |
+| 0 | Form open with slider | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunWeinkellerDialog:30` |
+| 1 | Form open with slider | btn1 |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunWeinkellerDialog:30` |
+| 2 | Form open with slider | btn2 | `stock < slider` | Form destroyed | The player raised the amount above what is stored, so the difference is paid in from the player's money. | `deposit = slider - stock` | `cm_RequestMoveCredits` `d2_DestroyForm` `sv_ZoomOut` | `d2_RunWeinkellerDialog:36` |
+| 3 | Form open with slider | btn2 |  | Form destroyed | Also taken when the slider equals the stock; the request then carries amount 0. | `withdraw = stock - slider` | `cm_RequestMoveCredits` `d2_DestroyForm` `sv_ZoomOut` | `d2_RunWeinkellerDialog:46` |
 
 ## Events
 

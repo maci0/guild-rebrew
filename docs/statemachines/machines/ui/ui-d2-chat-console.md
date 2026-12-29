@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Typing | d2_QuickChatLastTick is reset. A checkbox is added for every entity slot of kind 7, preset from d2_ChatFilterChannelFlags. | `sent = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_AddWindowTextButton` | `d2_RunChatConsole:20` |
+| 0 | Not open | open |  | Typing | d2_QuickChatLastTick is reset. A checkbox is added for every entity slot of kind 7, preset from d2_ChatFilterChannelFlags. | `sent = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_CreateButtonOnWin` | `d2_RunChatConsole:20` |
 | 1 | Typing | click-send |  | Closed | The player sends the typed line to the ticked receivers. | `sent = 1` | `d2_GetControlValue` `cm_RequestSendChat` | `d2_RunChatConsole:52` |
 | 2 | Typing | key-enter |  | Closed | The player sends the typed line with Enter. | `sent = 1` | `d2_GetControlValue` `cm_RequestSendChat` | `d2_RunChatConsole:52` |
 | 3 | Typing | key-esc |  | Closed | The player presses Esc to leave the dialog. |  |  | `d2_RunChatConsole:48` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (d2_RunChatConsole:63).
 - Loop flags 0x657c7.
 - The receiver array chat.names[8] is a stack local never cleared: only entries of ticked checkboxes are written (d2_RunChatConsole:54-59), the others keep the stack's content. How the server treats them was not traced.

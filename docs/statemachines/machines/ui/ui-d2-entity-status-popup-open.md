@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No popup for this character | enter |  | Find place and slot | The game asks where the character is on screen. |  | `d3_GetObjectScreenRect` | `d2_OpenEntityStatusPopup:10` |
+| 0 | No popup for this character | enter |  | Find place and slot | The game asks where the character is on screen. |  | `d3_GetRect` | `d2_OpenEntityStatusPopup:10` |
 | 1 | Find place and slot | automatic | `!on_screen` | Not shown | The character is not visible on screen, so there is nowhere to put a popup. |  |  | `d2_OpenEntityStatusPopup:11` |
 | 2 | Find place and slot | automatic | `!free_slot` | Not shown | All 32 popup slots are in use. The request is dropped without a message. |  |  | `d2_OpenEntityStatusPopup:37` |
 | 3 | Find place and slot | automatic |  | Popup shown | A window is created over the character with two corner pieces, the skill bar and the health gauge, and its id is stored in the free slot. |  | `gm_FindOrCreateEntitySlot` `d2_CreateWindow` `d2_AddElementToWindow` `d2_DrawSegmentedBar` `d2_AddWindowValueGauge` | `d2_OpenEntityStatusPopup:26` |
@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `on_screen` | input | bool | 1 |  | d3_GetObjectScreenRect found a screen rectangle for the character's 3D object. |
+| `on_screen` | input | bool | 1 |  | d3_GetRect found a screen rectangle for the character's 3D object. |
 | `free_slot` | input | bool | 1 |  | One of the 32 popup slots holds -1. |
 
 ## Sources

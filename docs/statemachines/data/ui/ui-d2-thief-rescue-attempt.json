@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, cost) is nonzero. cost is byte +0x1b1 (rounds the character is still held) times 2."
+      "doc": "sv_CompareSpielerAps(player, cost) is nonzero. cost is byte +0x1b1 (rounds the character is still held) times 2."
     },
     {
       "name": "roll_wins",
@@ -70,7 +70,7 @@
     {
       "id": "confirm",
       "label": "Confirmation box",
-      "doc": "Text 0x3fea with the cost, d2_ShowModalMessageBox flags 0x11."
+      "doc": "Text 0x3fea with the cost, sv_MessageBox flags 0x11."
     },
     {
       "id": "check",
@@ -113,8 +113,8 @@
       ],
       "calls": [
         "d2_SetOverlayAnimation",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "doc": "The player asks to break out. A yes/no box states the cost of the attempt.",
       "src": "d2_AttemptThiefRescue:16"
@@ -127,7 +127,7 @@
         "outcome = 3"
       ],
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player answers no, so nothing is attempted.",
       "src": "d2_AttemptThiefRescue:18"
@@ -137,7 +137,7 @@
       "to": "check",
       "event": "yes",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
       "doc": "The player answers yes and the cost check follows.",
       "src": "d2_AttemptThiefRescue:21"
@@ -150,7 +150,7 @@
         "outcome = 3"
       ],
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player lacks the action points for the attempt, so it is dropped without a roll.",
       "src": "d2_AttemptThiefRescue:21"
@@ -177,10 +177,10 @@
         "cm_RequestChangeAttribute",
         "cm_SendBlockCharacter",
         "ch_StartMovement",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE",
         "he_PostEntityMessage",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The breakout works: the player's character is free and walks home. Field +0x65 of the building (the prisoner) is set to -1, the character is unblocked and the type 0x3d action (kidnapping) ends. The player gets message 0x3feb, the owner of the building 0x3fed.",
       "src": "d2_AttemptThiefRescue:29"
@@ -193,7 +193,7 @@
       ],
       "calls": [
         "he_PostEntityMessage",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The breakout fails and the player's character stays in the cell. The player gets message 0x3fec, the owner of the building 0x3fee.",
       "src": "d2_AttemptThiefRescue:60"

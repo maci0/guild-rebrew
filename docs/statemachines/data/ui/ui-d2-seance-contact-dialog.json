@@ -37,8 +37,8 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
-      "doc": "The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here."
+      "label": "MASTER returns 0",
+      "doc": "The shared frame loop returns 0, which ends the menu. The cause is decided inside MASTER and is not visible here."
     }
   ],
   "initial": "idle",
@@ -52,7 +52,7 @@
       "id": "menu",
       "label": "Menu loop",
       "machine": "ui-d2-seance-action",
-      "doc": "The seance hot spot is offered for clicking. Frame mask 0x67fff. The first main_RunFrameLoop call happens before the text is registered."
+      "doc": "The seance hot spot is offered for clicking. Frame mask 0x67fff. The first MASTER call happens before the text is registered."
     },
     {
       "id": "closed",

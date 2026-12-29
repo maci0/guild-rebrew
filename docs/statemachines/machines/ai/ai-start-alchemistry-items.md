@@ -73,7 +73,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x48) | start |  | Top-level call for 0x48? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartAlchemistryItems:1` |
 | 3 | Top-level call for 0x48? | automatic | `busy != 0 \|\| (kind != 0x48 && kind != 0)` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:8` |
 | 4 | Top-level call for 0x48? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAlchemistryItems:8` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartAlchemistryItems:31` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetPlayerInventoryInfo` | `ai_StartAlchemistryItems:31` |
 | 6 | Inventory usable? | automatic |  | Owns an alchemy object? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAlchemistryItems:32` |
 | 7 | Owns an alchemy object? | automatic | `cnt_total < 6 && cnt_free == 0` | Allowed to acquire now? | The actor owns none and has a free slot, so it considers acquiring one. |  |  | `ai_StartAlchemistryItems:33` |
 | 8 | Owns an alchemy object? | automatic | `cnt_total >= 6 && cnt_free == 0` | Rejected (returns 0) | The inventory holds 6 or more items (kind 9 not counted) and none is a usable alchemy object. The earlier check only rejects exactly 6. Whether an inventory can hold more than 6 such items was not checked. | returns `0` |  | `ai_StartAlchemistryItems:60` |
@@ -83,12 +83,12 @@ stateDiagram-v2
 | 12 | Allowed to acquire now? | automatic | `!slot_match` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:41` |
 | 13 | Allowed to acquire now? | automatic | `flag_30` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:44` |
 | 14 | Allowed to acquire now? | automatic |  | Selected (returns 0x48) | The character will get itself an alchemy object it does not have yet. a = {type 2, id of a random slot with availability 0, count 1, f 0.05, d 1}. | `request = 1`<br>`target_type = 0`<br>`ret = 0x48`<br>returns `0x48` | `gm_RandomMod` | `ai_StartAlchemistryItems:46` |
-| 15 | Target by slot index | automatic | `idx < 6 && victim_found` | Selected (returns 0x48) | The first six objects are used against a disliked rival, who becomes the target. | `request = 3`<br>`target_type = 7`<br>`ret = 0x48`<br>returns `0x48` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartAlchemistryItems:79` |
-| 16 | Target by slot index | automatic | `idx < 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:115` |
-| 17 | Target by slot index | automatic | `idx == 6 && favor_found` | Selected (returns 0x48) | Object 0x2bd is used on a building: that of the feud target, or one found through the favor filter. | `request = 3`<br>`target_type = 4`<br>`ret = 0x48`<br>returns `0x48` | `ai_FindEntityInFavorRange` `gm_RandomMod` | `ai_StartAlchemistryItems:100` |
-| 18 | Target by slot index | automatic | `idx == 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:106` |
-| 19 | Target by slot index | automatic | `idx == 7 && x194 < 3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:109` |
-| 20 | Target by slot index | automatic |  | Selected (returns 0x48) | The remaining objects need no target and are used. | `request = 3`<br>`target_type = 0`<br>`ret = 0x48`<br>returns `0x48` |  | `ai_StartAlchemistryItems:111` |
+| 15 | Target by slot index | automatic | `idx < 6 && victim_found` | Selected (returns 0x48) | The first six objects are used against a disliked rival, who becomes the target. | `request = 3`<br>`target_type = 7`<br>`ret = 0x48`<br>returns `0x48` | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_StartAlchemistryItems:79` |
+| 16 | Target by slot index | automatic | `idx < 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:114` |
+| 17 | Target by slot index | automatic | `idx == 6 && favor_found` | Selected (returns 0x48) | Object 0x2bd is used on a building: that of the feud target, or one found through the favor filter. | `request = 3`<br>`target_type = 4`<br>`ret = 0x48`<br>returns `0x48` | `amt_SelectBuilding` `gm_RandomMod` | `ai_StartAlchemistryItems:99` |
+| 18 | Target by slot index | automatic | `idx == 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:105` |
+| 19 | Target by slot index | automatic | `idx == 7 && x194 < 3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:108` |
+| 20 | Target by slot index | automatic |  | Selected (returns 0x48) | The remaining objects need no target and are used. | `request = 3`<br>`target_type = 0`<br>`ret = 0x48`<br>returns `0x48` |  | `ai_StartAlchemistryItems:110` |
 
 ## Events
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `kind` | input | int | 0 |  | First argument (parent method id). Must be 0 or 0x48. |
-| `cnt_total` | input | int | 0 | 0..6 | Counts.total from gm_CheckEntityObjectSlots. |
+| `cnt_total` | input | int | 0 | 0..6 | Counts.total from amt_GetPlayerInventoryInfo. |
 | `cnt_blocked` | input | int | 0 | 0..15 | Counts.blocked over the 15 slots. |
 | `cnt_free` | input | int | 0 |  | Counts.free: number of owned usable alchemy objects. |
 | `game_time` | input | int | 24 |  | First dword of gm_GameTime. |
@@ -110,7 +110,7 @@ stateDiagram-v2
 | `slot_match` | input | bool | 1 |  | game time % 8 == (entity id & 7). |
 | `flag_30` | input | bool | 0 |  | Bit 0x40000000 of entity+0x1cc. |
 | `idx` | input | int | 0 | 0..14 | Slot index reached after the random start and linear probe. |
-| `victim_found` | input | bool | 1 |  | Slots 0..5: ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+10) finds a target. |
+| `victim_found` | input | bool | 1 |  | Slots 0..5: amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x20)+10) finds a target. |
 | `favor_found` | input | bool | 1 |  | Slot 6: a target is found through the feud target (range 0..100) or the entity itself (kind 6, gm_RandomMod(0x20)+16). |
 | `x194` | input | int | 5 |  | Action points of the actor (field +0x194). |
 | `request` | output | int | 0 | 1 = acquire object, 3 = use object | a.d written to the first record. |

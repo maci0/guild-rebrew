@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-hauch-des-verfalls.json`](../../data/actions/action-hauch-des-verfalls.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x89, Hauch des Verfalls (a Friedhof character curses a victim). The agent at +0xb4 is bound to the action (0), walks to the building at +0xac (1), on arrival a skill duel against the victim at +0xb0 decides whether the curse lands (2), the agent walks home (3) and on arrival a second roll decides whether the house is identified, then the result is reported (4). The function writes -1 itself; the next call releases the agent and frees the record.
 
@@ -70,21 +70,21 @@ stateDiagram-v2
 | 3 Return | `3` | normal | The curse attempt is over and the agent is about to walk home. |  |
 | 4 Walking home | `4` | normal | The agent walks home; on arrival the house learns the outcome. |  |
 | -1 / -2 Ending | `-1` | normal | The curse is finished or was cancelled; the next call releases the agent and frees the record. |  |
-| Freed |  | final | The curse is over and the agent is free again. he_FreeAction released the record. |  |
+| Freed |  | final | The curse is over and the agent is free again. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | Freed | Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls:29` |
-| 1 | Created | start | `!duplicate && !agent_found` | Freed | The agent does not exist, so the curse is never started. |  | `he_FreeAction` | `he_StartHauchDesVerfalls:34` |
+| 0 | Created | start | `duplicate` | Freed | Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free. |  | `he_ff_Handlung` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_StartHauchDesVerfalls:29` |
+| 1 | Created | start | `!duplicate && !agent_found` | Freed | The agent does not exist, so the curse is never started. |  | `he_FreeHandlungsEinheit` | `he_StartHauchDesVerfalls:34` |
 | 2 | Created | start | `!duplicate && agent_found` | 0 Bind agent | The house orders the curse, pays for it with action points and has committed a crime. First call at now + 1 minute, the house entity loses +0xb8 action points, action_state = 0, crime type 0x1b is recorded against the house. | `success = 0` | `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls:45` |
-| 3 | -1 / -2 Ending | tick |  | Freed | Release the agent if it exists (he_AssignActionSlot(0, 0, agent, 0)), free. |  | `he_AssignActionSlot` `he_FreeAction` | `0x00578dc8` |
-| 4 | 0 Bind agent | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
-| 5 | 1 Depart | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
-| 6 | 2 Walking to target | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
-| 7 | 3 Return | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
-| 8 | 4 Walking home | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
+| 3 | -1 / -2 Ending | tick |  | Freed | Release the agent if it exists (he_AssignActionSlot(0, 0, agent, 0)), free. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `0x00578dc8` |
+| 4 | 0 Bind agent | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeHandlungsEinheit` | `0x00578a40` |
+| 5 | 1 Depart | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeHandlungsEinheit` | `0x00578a40` |
+| 6 | 2 Walking to target | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeHandlungsEinheit` | `0x00578a40` |
+| 7 | 3 Return | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeHandlungsEinheit` | `0x00578a40` |
+| 8 | 4 Walking home | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeHandlungsEinheit` | `0x00578a40` |
 | 9 | 0 Bind agent | tick |  | 1 Depart | The agent takes on the curse and is no longer free for other work. he_AssignActionSlot(0, 0, agent, action); pending_command_id = -1; action_state++. |  | `he_AssignActionSlot` | `0x00578a73` |
 | 10 | 1 Depart | tick | `!target_found` | -1 / -2 Ending | The building where the victim should be cursed is gone, so the agent does not leave. action_state = -1. |  | `gm_StartFilteredEntitySearch` | `0x00578a92` |
 | 11 | 1 Depart | tick | `target_found` | 2 Walking to target | Walk to the target building (tag "HAUCH DES VERFALLS", flag 1); action_state++. |  | `ch_StartMovement` | `0x00578c75` |

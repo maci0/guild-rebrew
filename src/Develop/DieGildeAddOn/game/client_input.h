@@ -50,10 +50,10 @@ extern HWND io_InputHwnd;
 #endif
 
 int io_AcquireKeyboard(int acquire);
-int io_AcquireMouse(int acquire);
-int io_ReadRegistryDword(int key, int value_name);
+int ctr_AcquireMouse(int acquire);
+int cfg_GetInt(int key, int value_name);
 #ifndef REBREW_SERVER
-int io_TryReadRegistryDword(int key, int value_name, int* out);
+int cfg_GetIntSafe(int key, int value_name, int* out);
 #endif
 
 #endif

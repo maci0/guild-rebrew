@@ -15,14 +15,14 @@
       "status": "RELOC"
     },
     {
-      "function": "io_AppendText",
+      "function": "io_Text",
       "module": "GOLDTL",
       "va": "0x00519190",
       "basis": "native",
       "status": "RELOC"
     },
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source",
@@ -36,35 +36,35 @@
       "status": "RELOC"
     },
     {
-      "function": "main_WindowProc",
+      "function": "WindowProc",
       "module": "GOLDTL",
       "va": "0x00538250",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_PopQueuedInputState",
+      "function": "ctr_Update",
       "module": "GOLDTL",
       "va": "0x00412630",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_FormatEntityNameMarkup",
+      "function": "io_SpielerNameMitUmbruch",
       "module": "GOLDTL",
       "va": "0x005186c0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_OpenRegistryKey",
+      "function": "cfg_OpenConfig",
       "module": "GOLDTL",
       "va": "0x004112b0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "io_FormatTextBuffer",
+      "function": "io_sprintf",
       "module": "GOLDTL",
       "va": "0x0051af00",
       "basis": "native",
@@ -88,12 +88,12 @@
     {
       "id": "to-app-io-append-text-directives",
       "label": "Dialog text directives",
-      "doc": "A dialog adds a game text to its window: Dialog text directives (io_AppendText)."
+      "doc": "A dialog adds a game text to its window: Dialog text directives (io_Text)."
     },
     {
       "id": "to-app-frame-loop",
       "label": "Frame loop body",
-      "doc": "A modal loop asks for the next frame: Frame loop body (main_RunFrameLoop)."
+      "doc": "A modal loop asks for the next frame: Frame loop body (MASTER)."
     },
     {
       "id": "to-app-init-scene-context",
@@ -103,7 +103,7 @@
     {
       "id": "to-app-window-messages",
       "label": "Main window message dispatch",
-      "doc": "Windows sends a message to the game window: Main window message dispatch (main_WindowProc)."
+      "doc": "Windows sends a message to the game window: Main window message dispatch (WindowProc)."
     },
     {
       "id": "to-app-io-input-frame-poll",
@@ -113,7 +113,7 @@
     {
       "id": "to-app-io-entity-name-format",
       "label": "Person name layouts",
-      "doc": "A text needs the name of a person: Person name layouts (io_FormatEntityNameMarkup)."
+      "doc": "A text needs the name of a person: Person name layouts (io_SpielerNameMitUmbruch)."
     },
     {
       "id": "to-app-io-registry-key",
@@ -123,7 +123,7 @@
     {
       "id": "to-app-io-format-text-directives",
       "label": "Text formatting directives",
-      "doc": "The game fills names and numbers into a text: Text formatting directives (io_FormatTextBuffer)."
+      "doc": "The game fills names and numbers into a text: Text formatting directives (io_sprintf)."
     },
     {
       "id": "to-app-rainier-protection-check",
@@ -152,13 +152,13 @@
     {
       "id": "app-io-append-text-directives",
       "label": "Dialog text directives",
-      "doc": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it.",
+      "doc": "io_Text(text, ...) expands a game text like io_sprintf and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it.",
       "machine": "app-io-append-text-directives"
     },
     {
       "id": "app-frame-loop",
       "label": "Frame loop body",
-      "doc": "One call of main_RunFrameLoop(handler, flags) is one client frame. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word.",
+      "doc": "One call of MASTER(handler, flags) is one client frame. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word.",
       "machine": "app-frame-loop"
     },
     {
@@ -188,13 +188,13 @@
     {
       "id": "app-io-registry-key",
       "label": "Registry key handle for display settings",
-      "doc": "io_OpenRegistryKey(sub, mode) opens Software\\Ahead Entertainment\\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle.",
+      "doc": "cfg_OpenConfig(sub, mode) opens Software\\Ahead Entertainment\\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); cfg_CloseConfig closes the handle.",
       "machine": "app-io-registry-key"
     },
     {
       "id": "app-io-format-text-directives",
       "label": "Text formatting directives",
-      "doc": "io_FormatTextBuffer(output, text, ...) expands a game text into a buffer. The text is a text number below 0x4800 or a string.",
+      "doc": "io_sprintf(output, text, ...) expands a game text into a buffer. The text is a text number below 0x4800 or a string.",
       "machine": "app-io-format-text-directives"
     },
     {

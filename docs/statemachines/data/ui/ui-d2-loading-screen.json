@@ -9,25 +9,25 @@
   "stateVar": "d2_LoadingScreenFormId",
   "sources": [
     {
-      "function": "d2_ShowLoadingScreen",
+      "function": "main_LoadingFormAppears",
       "module": "GOLDTL",
       "va": "0x0053f4c0",
       "basis": "source"
     },
     {
-      "function": "d2_SetProgressPercent",
+      "function": "main_UpdateLoadingForm",
       "module": "GOLDTL",
       "va": "0x0053f630",
       "basis": "source"
     },
     {
-      "function": "d2_ShowNetworkLoadStatus",
+      "function": "init_UpdateNetworkInit",
       "module": "GOLDTL",
       "va": "0x00514570",
       "basis": "source"
     },
     {
-      "function": "main_FadeOutToBlack",
+      "function": "main_LoadingFormDisappears",
       "module": "GOLDTL",
       "va": "0x0053f720",
       "basis": "source"
@@ -39,7 +39,7 @@
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only d2_ShowLoadingScreen stores to it (GOLDTL 0x0053f577). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored."
+      "doc": "d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only main_LoadingFormAppears stores to it (GOLDTL 0x0053f577). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored."
     },
     {
       "name": "load_ok",
@@ -62,7 +62,7 @@
       "init": 0,
       "min": 0,
       "max": 100,
-      "doc": "Progress percentage passed to d2_SetProgressPercent."
+      "doc": "Progress percentage passed to main_UpdateLoadingForm."
     },
     {
       "name": "bar",
@@ -75,22 +75,22 @@
   "events": [
     {
       "id": "show",
-      "label": "d2_ShowLoadingScreen()",
-      "doc": "A game session starts loading (from main_RunGameLoop and the network start and load paths)."
+      "label": "main_LoadingFormAppears()",
+      "doc": "A game session starts loading (from main_PlayGame and the network start and load paths)."
     },
     {
       "id": "progress",
-      "label": "d2_SetProgressPercent(a, pct)",
+      "label": "main_UpdateLoadingForm(a, pct)",
       "doc": "A loading step reports how far it is."
     },
     {
       "id": "status",
-      "label": "d2_ShowNetworkLoadStatus(text)",
+      "label": "init_UpdateNetworkInit(text)",
       "doc": "A network load step writes its status text into window 2 of the form."
     },
     {
       "id": "fade-out",
-      "label": "main_FadeOutToBlack()",
+      "label": "main_LoadingFormDisappears()",
       "doc": "Loading is finished and the screen fades to black before the world appears."
     }
   ],
@@ -130,14 +130,14 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_LoadForm",
         "d2_AddWindowValueGauge",
         "d2_RenderAndPresentFrame",
         "tb_OpenFunction"
       ],
       "doc": "The screen is cleared, one of two loading pictures (0x78e or 0x791, chosen at random) becomes the backdrop, the network or single player loading form is placed near the bottom with an empty bar, and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen:30",
+      "src": "main_LoadingFormAppears:30",
       "guard": "load_ok"
     },
     {
@@ -151,7 +151,7 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_LoadForm",
         "d2_SetForm",
         "d2_AddWindowValueGauge",
@@ -159,7 +159,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen:30"
+      "src": "main_LoadingFormAppears:30"
     },
     {
       "from": "destroyed",
@@ -172,14 +172,14 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_LoadForm",
         "d2_AddWindowValueGauge",
         "d2_RenderAndPresentFrame",
         "tb_OpenFunction"
       ],
       "doc": "The next session load builds a fresh loading screen and overwrites the stale handle.",
-      "src": "d2_ShowLoadingScreen:30",
+      "src": "main_LoadingFormAppears:30",
       "guard": "load_ok"
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d3_SetViewport",
+        "d3_SetViewVolume",
         "d2_LoadForm",
         "d2_SetForm",
         "d2_AddWindowValueGauge",
@@ -201,7 +201,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen:30"
+      "src": "main_LoadingFormAppears:30"
     },
     {
       "from": "shown",
@@ -215,14 +215,14 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The bar is set to the reported percentage and a frame is presented so the player sees it move during the blocking load.",
-      "src": "d2_SetProgressPercent:5"
+      "src": "main_UpdateLoadingForm:5"
     },
     {
       "from": "none",
       "to": "none",
       "event": "progress",
       "doc": "Before any loading screen the handle is 0, which passes the -1 test, so the update goes to form 0.",
-      "src": "d2_SetProgressPercent:5",
+      "src": "main_UpdateLoadingForm:5",
       "calls": [
         "d2_SetElementValue",
         "d2_RenderAndPresentFrame"
@@ -236,7 +236,7 @@
       "to": "failed",
       "event": "progress",
       "doc": "With the -1 handle of a failed load the report is dropped.",
-      "src": "d2_SetProgressPercent:5"
+      "src": "main_UpdateLoadingForm:5"
     },
     {
       "from": "destroyed",
@@ -247,7 +247,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The stale handle passes the -1 test, so the update is applied to whatever the handle now refers to.",
-      "src": "d2_SetProgressPercent:5"
+      "src": "main_UpdateLoadingForm:5"
     },
     {
       "from": "shown",
@@ -255,11 +255,11 @@
       "event": "status",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The status window is cleared and the network load message is written into it.",
-      "src": "d2_ShowNetworkLoadStatus:3"
+      "src": "init_UpdateNetworkInit:3"
     },
     {
       "from": "*",
@@ -267,11 +267,11 @@
       "event": "status",
       "calls": [
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_RenderAndPresentFrame"
       ],
-      "doc": "d2_ShowNetworkLoadStatus does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",
-      "src": "d2_ShowNetworkLoadStatus:3"
+      "doc": "init_UpdateNetworkInit does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",
+      "src": "init_UpdateNetworkInit:3"
     },
     {
       "from": "shown",
@@ -282,13 +282,13 @@
       ],
       "calls": [
         "tb_CloseFunction",
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again.",
-      "src": "main_FadeOutToBlack:23"
+      "src": "main_LoadingFormDisappears:23"
     },
     {
       "from": "failed",
@@ -296,13 +296,13 @@
       "event": "fade-out",
       "calls": [
         "tb_CloseFunction",
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1.",
-      "src": "main_FadeOutToBlack:23"
+      "src": "main_LoadingFormDisappears:23"
     },
     {
       "from": "destroyed",
@@ -310,18 +310,18 @@
       "event": "fade-out",
       "calls": [
         "tb_CloseFunction",
-        "d2_StartScreenFade",
+        "d2_CreateFade",
         "d2_DestroyForm",
         "d2_ClearBackdropResource",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "A second fade without a new loading screen destroys the stale handle again; nothing resets it.",
-      "src": "main_FadeOutToBlack:23"
+      "src": "main_LoadingFormDisappears:23"
     }
   ],
   "notes": [
-    "d2_LoadingScreenFormId (GOLDTL 0x007e1d40) lies past the raw data of .data, so it starts at 0; the -1 test in d2_SetProgressPercent therefore only skips a failed d2_LoadForm.",
-    "d2_ShowNetworkLoadStatus does not test the handle at all.",
+    "d2_LoadingScreenFormId (GOLDTL 0x007e1d40) lies past the raw data of .data, so it starts at 0; the -1 test in main_UpdateLoadingForm therefore only skips a failed d2_LoadForm.",
+    "init_UpdateNetworkInit does not test the handle at all.",
     "GOLD maps the same flow to d2_GoldLoadingScreenFormId (0x75df00) and replaces the timer callback with a no-op."
   ]
 }

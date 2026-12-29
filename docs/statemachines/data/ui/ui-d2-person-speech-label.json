@@ -141,7 +141,7 @@
       "event": "frame",
       "guard": "on_screen",
       "calls": [
-        "d3_GetObjectScreenRect",
+        "d3_GetRect",
         "d2_DrawWordWrappedText"
       ],
       "doc": "The line is drawn above the character.",

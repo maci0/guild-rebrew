@@ -141,8 +141,8 @@
       "to": "gear-effect",
       "event": "next",
       "calls": [
-        "gm_LookupWeaponSpec",
-        "cut_RandMod",
+        "cmb_GetWeaponDesc",
+        "cut_rnd",
         "cm_RequestFightPoisonDamage"
       ],
       "src": "0x004cf0a7",
@@ -156,9 +156,9 @@
         "turned = 0"
       ],
       "calls": [
-        "gm_GetEquippedCombatGear",
+        "cmb_GetPlayerWeapon",
         "gm_GetEntityControlMask",
-        "d3_SetSubtreeVisible",
+        "d3_SetObjectTreeVisible",
         "d3_ChangeObjectTransparency"
       ],
       "src": "0x004cf260",
@@ -175,8 +175,8 @@
       "calls": [
         "gm_FindEntitySlot",
         "gm_LookupEntityRecordIn32SlotTable",
-        "d3_ComputeYawToTarget",
-        "d3_SetObjectEulerRotation"
+        "d3_GetYRotationAngle",
+        "d3_SetObjectAngleDirect"
       ],
       "src": "0x004cf343",
       "doc": "The character stands away from its target and looks elsewhere, so it turns toward it. Then the next character follows."
@@ -198,8 +198,8 @@
         "turned = 1"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation",
-        "d2_UpdateFloatingStatTexts"
+        "d3_SetObjectAngleDirect",
+        "cmb_UpdateHitInfos"
       ],
       "src": "0x004cf343",
       "doc": "The last character turns toward its target and the pass goes on to the damage numbers."
@@ -209,7 +209,7 @@
       "to": "popups",
       "event": "next",
       "calls": [
-        "d2_UpdateFloatingStatTexts"
+        "cmb_UpdateHitInfos"
       ],
       "src": "0x004cf260",
       "doc": "The last character needs no turn and the pass goes on to the damage numbers."
@@ -218,12 +218,12 @@
       "from": "popups",
       "to": "idle",
       "event": "next",
-      "doc": "d2_UpdateFloatingStatTexts (0x004cee20) is reached by a tail call.",
+      "doc": "cmb_UpdateHitInfos (0x004cee20) is reached by a tail call.",
       "src": "0x004cf000"
     }
   ],
   "notes": [
-    "The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.",
+    "The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to cmb_UpdateHitInfos. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.",
     "Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. Its GOLDTL and GOLDDETL counterpart is cut_UpdateCombatEffects at another address.",
     "The table spans 0x007603a0 to 0x00760420 in GOLD, 32 pointers."
   ]

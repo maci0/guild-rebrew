@@ -56,8 +56,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free | alloc |  | Being created | The first slot with id 0xffff is taken for the new person. | `count++`<br>`alive = 100` |  | `gm_AllocSpieler:37` |
 | 1 | Dead, data kept | alloc |  | Being created | No free slot is left, so the first dead person's slot is recycled. The population counter is lowered and raised again. | `alive = 100` |  | `gm_AllocSpieler:43` |
-| 2 | Being created | automatic | `family_overflow` | Alive | A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code. | `ret = 0xffff` |  | `gm_AllocSpieler:371` |
-| 3 | Being created | automatic |  | Alive | The person is complete and the caller gets the slot index. | `ret = 1` |  | `gm_AllocSpieler:620` |
+| 2 | Being created | automatic | `family_overflow` | Alive | A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code. | `ret = 0xffff` |  | `gm_AllocSpieler:366` |
+| 3 | Being created | automatic |  | Alive | The person is complete and the caller gets the slot index. | `ret = 1` |  | `gm_AllocSpieler:615` |
 | 4 | Alive | kill | `mode == 0` | Dead, data kept | The person dies. Offices are cleared, the year of death stored and belongings dropped; the record stays for the family tree. | `alive = 0` | `gm_InitEntityIfValid` `gm_FreeObjectListRecursive` | `SERVER.gm_KillSpieler:12` |
 | 5 | Alive | kill | `mode != 0` | Free | The person is deleted outright. Every other slot forgets it as parent, spouse or child. | `alive = 0`<br>`count--` | `gm_FreeObjectListRecursive` | `SERVER.gm_KillSpieler:19` |
 | 6 | Dead, data kept | kill | `mode != 0` | Free | A dead person's record is finally erased. | `count--` |  | `SERVER.gm_KillSpieler:19` |

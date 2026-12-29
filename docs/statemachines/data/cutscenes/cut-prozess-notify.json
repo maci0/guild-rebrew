@@ -8,7 +8,7 @@
   "summary": "One hour before a trial the host checks whether all parties can come. If so, the human players among them get a summons. If not, they learn why the trial is cancelled and the crime returns to its former state.",
   "sources": [
     {
-      "function": "cut_NotifyProzess",
+      "function": "cut_ChkProzess",
       "module": "GOLDTL",
       "va": "0x004dc7d0",
       "basis": "source"
@@ -131,7 +131,7 @@
       "from": "idle",
       "to": "checking",
       "event": "check",
-      "src": "cut_NotifyProzess:15",
+      "src": "cut_ChkProzess:15",
       "doc": "The list is opened."
     },
     {
@@ -142,7 +142,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "cut_NotifyProzess:35",
+      "src": "cut_ChkProzess:35",
       "doc": "The next party is looked up."
     },
     {
@@ -152,7 +152,7 @@
       "calls": [
         "he_SendCmdMessage"
       ],
-      "src": "cut_NotifyProzess:136",
+      "src": "cut_ChkProzess:136",
       "doc": "All can come and the summonses go out."
     },
     {
@@ -166,7 +166,7 @@
         "he_PostEntityMessage",
         "cm_RequestUpdateStraftatState"
       ],
-      "src": "cut_NotifyProzess:169",
+      "src": "cut_ChkProzess:169",
       "doc": "This party is gone, dead (health 0) or in entity state 15, so the trial cannot go ahead."
     },
     {
@@ -177,11 +177,11 @@
         "error = 6"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_PostEntityMessage",
         "cm_RequestUpdateStraftatState"
       ],
-      "src": "cut_NotifyProzess:45",
+      "src": "cut_ChkProzess:45",
       "doc": "This party cannot come because kidnappers hold it (action 0x3d)."
     },
     {
@@ -195,7 +195,7 @@
         "he_PostEntityMessage",
         "cm_RequestUpdateStraftatState"
       ],
-      "src": "cut_NotifyProzess:41",
+      "src": "cut_ChkProzess:41",
       "doc": "This party is blocked."
     },
     {
@@ -204,12 +204,12 @@
       "actions": [
         "party++"
       ],
-      "src": "cut_NotifyProzess:56",
+      "src": "cut_ChkProzess:56",
       "doc": "This party can come."
     }
   ],
   "notes": [
-    "The check of the defendant looks at the blocked byte of the accuser by mistake (cut_NotifyProzess:39). A blocked defendant is therefore not noticed. The shipped code does the same.",
+    "The check of the defendant looks at the blocked byte of the accuser by mistake (cut_ChkProzess:39). A blocked defendant is therefore not noticed. The shipped code does the same.",
     "The text 0x11d7 is appended to every summons."
   ]
 }

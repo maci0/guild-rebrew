@@ -14,19 +14,19 @@
       "basis": "source"
     },
     {
-      "function": "gm_CheckMissionCondition",
+      "function": "mis_CheckSuccess",
       "module": "GOLDTL",
       "va": "0x004b5070",
       "basis": "source"
     },
     {
-      "function": "gm_IncrementMissionActionCount",
+      "function": "mis_Notify",
       "module": "GOLDTL",
       "va": "0x004b4650",
       "basis": "source"
     },
     {
-      "function": "AttachAnim",
+      "function": "ecmd_AttachAnim",
       "module": "GOLDTL",
       "va": "0x0040ed40",
       "basis": "source"
@@ -51,8 +51,8 @@
     },
     {
       "id": "to-script-attach-anim-wait",
-      "label": "Script command AttachAnim wait",
-      "doc": "A mission, a script command or a debug key is checked: Script command AttachAnim wait."
+      "label": "Script command ecmd_AttachAnim wait",
+      "doc": "A mission, a script command or a debug key is checked: Script command ecmd_AttachAnim wait."
     },
     {
       "id": "done",
@@ -76,19 +76,19 @@
     {
       "id": "mission-condition-check",
       "label": "Mission condition check",
-      "doc": "gm_CheckMissionCondition decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town.",
+      "doc": "mis_CheckSuccess decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town.",
       "machine": "mission-condition-check"
     },
     {
       "id": "mission-action-counter",
       "label": "Mission deed counter",
-      "doc": "Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.",
+      "doc": "Campaign missions of five kinds count the player's deeds: mis_Notify adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.",
       "machine": "mission-action-counter"
     },
     {
       "id": "script-attach-anim-wait",
-      "label": "Script command AttachAnim wait",
-      "doc": "The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.",
+      "label": "Script command ecmd_AttachAnim wait",
+      "doc": "The scene script commands ecmd_AttachAnim and ecmd_AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.",
       "machine": "script-attach-anim-wait"
     }
   ],
@@ -139,7 +139,7 @@
       "from": "script-attach-anim-wait",
       "to": "idle",
       "event": "done",
-      "doc": "Script command AttachAnim wait has finished its step and control returns to the caller."
+      "doc": "Script command ecmd_AttachAnim wait has finished its step and control returns to the caller."
     }
   ],
   "notes": [

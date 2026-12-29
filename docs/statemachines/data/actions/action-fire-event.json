@@ -9,13 +9,13 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunFireEvent",
+      "function": "he_RunEvtGrossBrand",
       "module": "GOLDTL",
       "va": "0x0056caf0",
       "basis": "native"
     },
     {
-      "function": "he_StartFireEvent",
+      "function": "he_AllocEvtGrossBrand",
       "module": "GOLDTL",
       "va": "0x0056c8f0",
       "basis": "source"
@@ -73,8 +73,8 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunFireEvent(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "label": "he_RunEvtGrossBrand(action)",
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -117,7 +117,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The town fire is over or was called off. he_FreeAction released the record.",
+      "doc": "The town fire is over or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -129,9 +129,9 @@
       "actions": [
         "sound = 1"
       ],
-      "doc": "d3snd_QueueSound(-8, 0, \"Brand_Beginn\", -1, 100); action_state++.",
+      "doc": "snd_SpeechQueued(-8, 0, \"Brand_Beginn\", -1, 100); action_state++.",
       "calls": [
-        "d3snd_QueueSound"
+        "snd_SpeechQueued"
       ],
       "src": "0x0056cb25"
     },
@@ -145,7 +145,7 @@
       "doc": "Scans the 16 ids, skipping -1 and the current building, and keeps the candidate with the smallest distance between the scene object positions (start value 1.0e8). Writes its id or -1 to +0xec (0x56cc28 / 0x56cc30), copies gm_GameTime to +0x52, action_state++ (0x56cc65).",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "d3_TransformPoint"
+        "d3r_World"
       ],
       "src": "0x0056cb4b"
     },
@@ -180,7 +180,7 @@
       "guard": "fires_active",
       "doc": "Houses lit by this fire are still burning. The controller looks again in 10 minutes (+0x52 = now + 10 minutes).",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime"
       ],
@@ -194,12 +194,12 @@
       "actions": [
         "sound = 2"
       ],
-      "doc": "d3snd_QueueSound(-8, 0, \"Brand_Ende\", -1, 100), he_FreeAction.",
+      "doc": "snd_SpeechQueued(-8, 0, \"Brand_Ende\", -1, 100), he_FreeHandlungsEinheit.",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
-        "d3snd_QueueSound",
-        "he_FreeAction"
+        "snd_SpeechQueued",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056cdd9"
     },
@@ -208,7 +208,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ce40",
       "doc": "The cancelled fire controller is released without playing the fire end sound."
@@ -225,7 +225,7 @@
     "GOLDTL 0x0056caf0 and GOLDDETL 0x00552af0 have 892 bytes. GOLD 0x00564780 (896 bytes) was disassembled: its 276 instructions equal the GOLDTL ones apart from addresses, and the 4 extra bytes are trailing nop padding at 0x00564afc. The machine was read from the GOLDTL disassembly; the C body agrees with it.",
     "The dispatch is a 6-entry jump table at 0x56ce54 indexed by action_state + 2.",
     "In state 2, when the building named by +0xec no longer exists, no fire is queued and the id stays in the list, but state 1 then finds no current building and writes +0xec = -1, which ends the spread.",
-    "he_StartFireEvent fills the list: slot 0 (+0xac) is the origin (random non-warehouse building with a scene object when +0xac was -1), further slots are buildings within the radius at +0xf0, and +0xec starts as the origin (he_StartFireEvent:23 and following). Because state 1 skips the current building, the origin itself is ignited only after the fire has moved on.",
-    "Kind 0x4f is he_RunHausbrand (house fire), documented by another machine of this slice."
+    "he_AllocEvtGrossBrand fills the list: slot 0 (+0xac) is the origin (random non-warehouse building with a scene object when +0xac was -1), further slots are buildings within the radius at +0xf0, and +0xec starts as the origin (he_AllocEvtGrossBrand:23 and following). Because state 1 skips the current building, the origin itself is ignited only after the fire has moved on.",
+    "Kind 0x4f is he_RunEvtBrand (house fire), documented by another machine of this slice."
   ]
 }

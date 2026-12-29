@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-pruegel.json`](../../data/actions/action-pruegel.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x1a, Pruegel (pay a thug to beat up a person). The record waits for the thug character to be allocated, walks him to the victim's building, checks for a nearby patrol and resolves the beating by a skill check, then removes him. Only a thug released by a patrol (state 9) is sent home first; after a beating no walk is started, so state 5 normally finds him standing and ends the action. Each he_RunPruegel call handles the current action_state. Kind 0x1a is HE_PRUEGEL (beating) in he_ActionNames.
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Wait for thug | `0` | initial | A house has ordered a beating and waits for the thug to appear. he_AllocPruegelAction queued cm_SendAllocCharacter(0x11, ..., "PRUEGEL") and stored the command id in +0xcc. |  |
+| 0 Wait for thug | `0` | initial | A house has ordered a beating and waits for the thug to appear. he_AllocPruegel queued cm_SendAllocCharacter(0x11, ..., "PRUEGEL") and stored the command id in +0xcc. |  |
 | 1 Send thug to victim | `1` | normal | The thug exists and has been paid. He is about to be sent to the building where the victim is. |  |
 | 2 Walking to victim | `2` | normal | Polls the thug every 4 minutes until he stops moving. |  |
 | 4 Resolve beating | `4` | normal | The thug has reached the victim. After the wait, the beating is decided by a skill check and by protective items the victim holds. |  |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | 9 Held by patrol | `9` | normal | The patrol holds the thug. The action waits until the patrol action lets go of him. |  |
 | -1 Abort or done | `-1` | normal | Written by this function. The next call removes the thug and frees the record. |  |
 | -2 Cancelled | `-2` | normal | Written by he_CancelInvalidBuildingAction, or by the pre-switch check in the same call. |  |
-| Freed |  | final | The beating is over or was called off. he_FreeAction released the record. |  |
+| Freed |  | final | The beating is over or was called off. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
@@ -98,37 +98,37 @@ stateDiagram-v2
 | 0 | 0 Wait for thug | tick | `cmd_pending` | 0 Wait for thug | Character allocation still pending. |  | `cm_GetCommandStatus` | `he_RunPruegel:31` |
 | 1 | 0 Wait for thug | tick | `!cmd_pending && cmd_ok` | 1 Send thug to victim | Thug exists. Adds the fee +0xd8 to field +0x28 of the house's table entry, stores the thug id in +0xc8, transfers the fee, binds the action slot, clears +0xcc. |  | `cm_GetCommandResult` `gm_GetEntityTableEntry` `cm_RequestTransferCurrencyNoKill` `he_AssignActionSlot` | `he_RunPruegel:50` |
 | 2 | 0 Wait for thug | tick | `!cmd_pending && !cmd_ok` | -1 Abort or done | No thug could be found for the job, so the beating is called off. The character allocation failed. |  |  | `he_RunPruegel:54` |
-| 3 | 1 Send thug to victim | tick | `!fighter_id_set` | Freed | Pre-switch check writes -2 and the -2 case frees the record in the same call. cm_RequestKillSpieler runs only if +0xc8 is not -1. |  | `he_FreeAction` | `he_RunPruegel:25` |
+| 3 | 1 Send thug to victim | tick | `!fighter_id_set` | Freed | Pre-switch check writes -2 and the -2 case frees the record in the same call. cm_RequestKillSpieler runs only if +0xc8 is not -1. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
 | 4 | 1 Send thug to victim | tick | `dest_found` | 2 Walking to victim | Starts the walk to the building +0xd0 and stores the movement command in +0xcc. |  | `gm_StartFilteredEntitySearch` `ch_StartMovement` | `he_RunPruegel:62` |
 | 5 | 1 Send thug to victim | tick | `!dest_found` | 4 Resolve beating | No destination building: goes straight to the resolution. |  |  | `he_RunPruegel:107` |
-| 6 | 2 Walking to victim | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeAction` | `he_RunPruegel:25` |
+| 6 | 2 Walking to victim | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
 | 7 | 2 Walking to victim | tick | `!fighter_found` | -1 Abort or done | The thug no longer exists, so the beating is called off. |  |  | `he_RunPruegel:70` |
 | 8 | 2 Walking to victim | tick | `fighter_found && fighter_moving` | 2 Walking to victim | The thug is still walking to the victim. The next check is 4 minutes from now (+0x52). |  | `gm_AddTime` | `he_RunPruegel:77` |
 | 9 | 2 Walking to victim | tick | `fighter_found && !fighter_moving` | 7 Patrol check | The thug has stopped walking: he is at the victim's building and the patrol check follows. |  |  | `he_RunPruegel:80` |
-| 10 | 7 Patrol check | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeAction` | `he_RunPruegel:25` |
+| 10 | 7 Patrol check | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
 | 11 | 7 Patrol check | tick | `dest_found && target_found && patrol_detected` | 8 Caught, wait for crime record | A patrol saw the thug. Records crime 0x15 (command id to +0xcc), stores the patrol entity id in +0xd4, sets +0x52 to now. | `crime_recorded = 1` | `he_DetectNearbyPatrolAction` `gm_TryRecordCrime` | `he_RunPruegel:100` |
 | 12 | 7 Patrol check | tick | `!(dest_found && target_found && patrol_detected)` | 4 Resolve beating | No patrol nearby, or the building or victim is missing: the thug proceeds to the beating unobserved. |  |  | `he_RunPruegel:107` |
-| 13 | 8 Caught, wait for crime record | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeAction` | `he_RunPruegel:25` |
+| 13 | 8 Caught, wait for crime record | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
 | 14 | 8 Caught, wait for crime record | tick | `cmd_pending` | 8 Caught, wait for crime record | Crime record command still pending. |  |  | `he_RunPruegel:112` |
-| 15 | 8 Caught, wait for crime record | tick | `!cmd_pending && arrest_valid` | 9 Held by patrol | Links the evidence to the patrol entity if both exist, adds 10 minutes to +0x52. |  | `he_StartHandlungSearch` `cm_GetCommandResult` `cm_RequestLinkEvidence` `gm_AddTime` | `he_RunPruegel:123` |
+| 15 | 8 Caught, wait for crime record | tick | `!cmd_pending && arrest_valid` | 9 Held by patrol | Links the evidence to the patrol entity if both exist, adds 10 minutes to +0x52. |  | `he_ff_Handlung` `cm_GetCommandResult` `cm_RequestLinkEvidence` `gm_AddTime` | `he_RunPruegel:123` |
 | 16 | 8 Caught, wait for crime record | tick | `!cmd_pending && !arrest_valid` | -1 Abort or done | The arrest cannot be completed because the building, the patrol or the crime record is gone, so the action is aborted. |  |  | `he_RunPruegel:127` |
-| 17 | 9 Held by patrol | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeAction` | `he_RunPruegel:25` |
-| 18 | 9 Held by patrol | tick | `patrol_holds == 2` | -1 Abort or done | The patrol action that held the thug no longer exists, so the action is aborted and the thug removed. |  | `he_StartHandlungSearch` | `he_RunPruegel:132` |
+| 17 | 9 Held by patrol | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
+| 18 | 9 Held by patrol | tick | `patrol_holds == 2` | -1 Abort or done | The patrol action that held the thug no longer exists, so the action is aborted and the thug removed. |  | `he_ff_Handlung` | `he_RunPruegel:132` |
 | 19 | 9 Held by patrol | tick | `patrol_holds == 1` | 9 Held by patrol | The patrol still holds the thug. The next check is 6 minutes later (added to +0x52). |  | `gm_AddTime` | `he_RunPruegel:136` |
 | 20 | 9 Held by patrol | tick | `patrol_holds == 0` | 5 Wait until thug stops | Patrol let go: thug walks back to +0x10, +0x52 = now + 4 minutes. |  | `ch_StartMovement` `gm_AddTime` | `he_RunPruegel:142` |
-| 21 | 4 Resolve beating | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeAction` | `he_RunPruegel:25` |
+| 21 | 4 Resolve beating | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
 | 22 | 4 Resolve beating | tick | `!due` | 4 Resolve beating | The thug is still waiting for the moment of the beating. |  |  | `he_RunPruegel:150` |
 | 23 | 4 Resolve beating | tick | `due && !target_found` | -1 Abort or done | The victim no longer exists, so the action is aborted. |  |  | `he_RunPruegel:156` |
-| 24 | 4 Resolve beating | tick | `due && target_found && target_has_2c0` | 5 Wait until thug stops | Victim holds object 0x2c0: the house entity loses 1 action point. Messages 0x1012 (to the instigator) and 0x1010 (to the victim) go only to entity types 6 and 7. | `outcome = 1`<br>`attacker_ap_delta = -1` | `gm_EvalSkill3PrivilegeCheck` `gm_HasActiveSpecialObject` `gm_ModifyHealth` `he_PostEntityMessage` | `he_RunPruegel:170` |
-| 25 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && target_has_17c` | 5 Wait until thug stops | Victim holds object 0x17c: no damage, message 0xff3 to the instigator. | `outcome = 2` | `gm_EvalSkill3PrivilegeCheck` `gm_HasActiveSpecialObject` `he_PostEntityMessage` | `he_RunPruegel:178` |
+| 24 | 4 Resolve beating | tick | `due && target_found && target_has_2c0` | 5 Wait until thug stops | Victim holds object 0x2c0: the house entity loses 1 action point. Messages 0x1012 (to the instigator) and 0x1010 (to the victim) go only to entity types 6 and 7. | `outcome = 1`<br>`attacker_ap_delta = -1` | `gm_EvalSkill3PrivilegeCheck` `ob_PotionActive` `gm_ModifyHealth` `he_PostEntityMessage` | `he_RunPruegel:170` |
+| 25 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && target_has_17c` | 5 Wait until thug stops | Victim holds object 0x17c: no damage, message 0xff3 to the instigator. | `outcome = 2` | `gm_EvalSkill3PrivilegeCheck` `ob_PotionActive` `he_PostEntityMessage` | `he_RunPruegel:178` |
 | 26 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && !target_has_17c && skill_win` | 5 Wait until thug stops | Success: messages 0x173b and 0x173a, victim loses 2 action points (1 with object 0x2b4), crime 0x15 recorded, cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7. | `outcome = 3`<br>`target_ap_delta = target_has_2b4 ? -1 : -2`<br>`crime_recorded = 1` | `gm_EvalSkill3PrivilegeCheck` `gm_ModifyHealth` `gm_TryRecordCrime` `cm_RequestCopyEntityData` | `he_RunPruegel:222` |
 | 27 | 4 Resolve beating | tick | `due && target_found && !target_has_2c0 && !target_has_17c && !skill_win` | 5 Wait until thug stops | Failure: messages 0x173d and 0x173c, no damage, crime 0x15 still recorded, and cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7, as on success. | `outcome = 4`<br>`crime_recorded = 1` | `gm_EvalSkill3PrivilegeCheck` `gm_TryRecordCrime` `cm_RequestCopyEntityData` | `he_RunPruegel:222` |
-| 28 | 5 Wait until thug stops | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeAction` | `he_RunPruegel:25` |
+| 28 | 5 Wait until thug stops | tick | `!fighter_id_set` | Freed | The thug's entity id is missing, so the action cannot continue. It is cancelled and released in the same call. |  | `he_FreeHandlungsEinheit` | `he_RunPruegel:25` |
 | 29 | 5 Wait until thug stops | tick | `!fighter_found` | -1 Abort or done | The thug is gone before reaching home; the action ends. |  |  | `he_RunPruegel:227` |
 | 30 | 5 Wait until thug stops | tick | `fighter_found && fighter_moving` | 5 Wait until thug stops | The thug is still walking. The next check is 4 minutes from now (+0x52). |  | `gm_AddTime` | `he_RunPruegel:233` |
 | 31 | 5 Wait until thug stops | tick | `fighter_found && !fighter_moving` | -1 Abort or done | The thug has stopped moving (home again after a patrol release, or still at the victim after a beating) and his job is done. |  |  | `he_RunPruegel:235` |
-| 32 | -1 Abort or done | tick |  | Freed | The job is over or failed: the hired thug is removed from the game and the record is released. | `fighter_killed = fighter_id_set` | `cm_RequestKillSpieler` `he_FreeAction` | `he_RunPruegel:242` |
-| 33 | -2 Cancelled | tick |  | Freed | The action was cancelled: the hired thug is removed from the game and the record is released. | `fighter_killed = fighter_id_set` | `cm_RequestKillSpieler` `he_FreeAction` | `he_RunPruegel:242` |
+| 32 | -1 Abort or done | tick |  | Freed | The job is over or failed: the hired thug is removed from the game and the record is released. | `fighter_killed = fighter_id_set` | `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `he_RunPruegel:242` |
+| 33 | -2 Cancelled | tick |  | Freed | The action was cancelled: the hired thug is removed from the game and the record is released. | `fighter_killed = fighter_id_set` | `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `he_RunPruegel:242` |
 | 34 | 0 Wait for thug | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 35 | 1 Send thug to victim | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 36 | 2 Walking to victim | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
@@ -159,11 +159,11 @@ stateDiagram-v2
 | `patrol_detected` | input | bool | 0 |  | he_DetectNearbyPatrolAction found a patrol action near the building (radius constant 0x457a0000 = 4000.0f). |
 | `arrest_valid` | input | bool | 1 |  | State 8: the building +0xac exists, the patrol action +0xd4 exists, its +0xd4 equals this action's serial and +0xcc is not -1. |
 | `patrol_holds` | input | int | 1 | 0 = released, 1 = still holding, 2 = gone | State 9: 1 = patrol action exists and its +0xd4 still equals this serial, 0 = it exists but points elsewhere, 2 = patrol action no longer exists. |
-| `due` | input | bool | 0 |  | gm_CompareGameTime(action+0x52, gm_GameTime) < 0: the wait time has passed. |
-| `target_has_2c0` | input | bool | 0 |  | gm_HasActiveSpecialObject(victim, 0x2c0): the beating backfires. |
-| `target_has_17c` | input | bool | 0 |  | gm_HasActiveSpecialObject(victim, 0x17c): the beating has no effect. |
+| `due` | input | bool | 0 |  | gm_VergleicheDatum(action+0x52, gm_GameTime) < 0: the wait time has passed. |
+| `target_has_2c0` | input | bool | 0 |  | ob_PotionActive(victim, 0x2c0): the beating backfires. |
+| `target_has_17c` | input | bool | 0 |  | ob_PotionActive(victim, 0x17c): the beating has no effect. |
 | `skill_win` | input | bool | 0 |  | gm_EvalSkill3PrivilegeCheck(house entity, victim) returned nonzero: the beating succeeds. |
-| `target_has_2b4` | input | bool | 0 |  | gm_HasActiveSpecialObject(victim, 0x2b4): damage is 1 instead of 2. |
+| `target_has_2b4` | input | bool | 0 |  | ob_PotionActive(victim, 0x2b4): damage is 1 instead of 2. |
 | `outcome` | output | int | 0 | 0 = none, 1 = backfired (0x2c0), 2 = blocked (0x17c), 3 = beaten, 4 = failed | Result of the state 4 resolution. |
 | `target_ap_delta` | output | int | 0 |  | Change of the victim's action points (gm_ModifyHealth). |
 | `attacker_ap_delta` | output | int | 0 |  | Change of the action points of the instigating house entity. |
@@ -175,14 +175,14 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunPruegel` | C source | EXACT | GOLDTL `0x00562ba0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_AllocPruegelAction` | C source | EXACT | GOLDTL `0x00562a60` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocPruegel` | C source | EXACT | GOLDTL `0x00562a60` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 
 - Case 3 (he_RunPruegel:144) starts the walk back to +0x10 and advances to 4, but nothing in he_RunPruegel writes 3: states 1 and 7 go straight to 4, so only state 9 starts the walk home. State 3 is unreachable and left out of the machine. State 6 has no case.
-- States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.
+- States 2, 5 and 9 have no due-time test; they only move +0x52 forward. he_Update (he_Update:11) calls a handler only when gm_GameTime is past the record's due time at +0x52, so those writes set the delay until the next tick. That gate is not modelled here.
 - The pre-switch check treats +0xc8 == 0 as unset but the -1/-2 case only skips cm_RequestKillSpieler for -1, so a 0 id is passed to cm_RequestKillSpieler. fighter_killed approximates this.
-- he_AllocPruegelAction (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.
+- he_AllocPruegel (creation handler for kind 0x1a) sets +0xc8 = -1, queues the thug allocation and picks the destination building +0xd0.
 - GOLD 0x0055a980 and GOLDDETL 0x00548d70 have the same size (2104) and status RELOC.
 - gm_ModifyHealth changes entity field +0x194, the action points (0 to 50, main_RundenBeginn adds 4 plus a personal bonus each round), not the character's life; the word Health in its name is wrong.

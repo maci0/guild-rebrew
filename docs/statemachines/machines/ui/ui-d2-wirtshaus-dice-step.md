@@ -53,16 +53,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not displaying | show |  | Pick display | A step is requested with a duration in game ticks. |  |  | `d2_ShowWirtshausDiceStep:16` |
-| 1 | Pick display | automatic | `fast \|\| mode == 3 \|\| mode == 4` | Still dice | Fast display, or mode 3 or 4: the result dice are drawn once. |  | `io_FormatTextBuffer` `d2_SetForm` `d2_RenderPlayerDiceIcons` | `d2_ShowWirtshausDiceStep:55` |
-| 2 | Pick display | automatic | `mode == 1` | Mode 1 text animation | The game announces who rolls the dice. Mode 1, text 0x1883. |  | `io_FormatTextBuffer` | `d2_ShowWirtshausDiceStep:20` |
-| 3 | Pick display | automatic | `mode == 2` | Mode 2 dice animation | The dice roll on the table. Mode 2, text 0x1884. |  | `io_FormatTextBuffer` | `d2_ShowWirtshausDiceStep:38` |
+| 1 | Pick display | automatic | `fast \|\| mode == 3 \|\| mode == 4` | Still dice | Fast display, or mode 3 or 4: the result dice are drawn once. |  | `io_sprintf` `d2_SetForm` `d2_RenderPlayerDiceIcons` | `d2_ShowWirtshausDiceStep:55` |
+| 2 | Pick display | automatic | `mode == 1` | Mode 1 text animation | The game announces who rolls the dice. Mode 1, text 0x1883. |  | `io_sprintf` | `d2_ShowWirtshausDiceStep:20` |
+| 3 | Pick display | automatic | `mode == 2` | Mode 2 dice animation | The dice roll on the table. Mode 2, text 0x1884. |  | `io_sprintf` | `d2_ShowWirtshausDiceStep:38` |
 | 4 | Pick display | automatic |  | Not displaying | Any other mode shows nothing. |  |  | `d2_ShowWirtshausDiceStep:18` |
 | 5 | Mode 1 text animation | frame | `time_up \|\| player_gone` | Not displaying | The time is over or the player left the game. |  |  | `d2_ShowWirtshausDiceStep:23` |
-| 6 | Mode 1 text animation | frame |  | Mode 1 text animation | When the current interval has passed the text is redrawn and the interval grows by half. |  | `main_RunFrameLoop` `d2_SetForm` `d2_RenderDialogIconsAndText` | `d2_ShowWirtshausDiceStep:29` |
+| 6 | Mode 1 text animation | frame |  | Mode 1 text animation | When the current interval has passed the text is redrawn and the interval grows by half. |  | `MASTER` `d2_SetForm` `d2_RenderDialogIconsAndText` | `d2_ShowWirtshausDiceStep:29` |
 | 7 | Mode 2 dice animation | frame | `time_up \|\| player_gone` | Not displaying | The time is over or the player left the game. |  |  | `d2_ShowWirtshausDiceStep:41` |
-| 8 | Mode 2 dice animation | frame |  | Mode 2 dice animation | When the current interval has passed the dice are redrawn and the interval grows by half. |  | `main_RunFrameLoop` `d2_SetForm` `d2_RenderDiceRollIcons` | `d2_ShowWirtshausDiceStep:47` |
+| 8 | Mode 2 dice animation | frame |  | Mode 2 dice animation | When the current interval has passed the dice are redrawn and the interval grows by half. |  | `MASTER` `d2_SetForm` `d2_RenderDiceRollIcons` | `d2_ShowWirtshausDiceStep:47` |
 | 9 | Still dice | frame | `time_up \|\| player_gone` | Not displaying | The time is over or the player left the game. |  |  | `d2_ShowWirtshausDiceStep:61` |
-| 10 | Still dice | frame |  | Still dice | The result stays on screen while frames run. |  | `main_RunFrameLoop` | `d2_ShowWirtshausDiceStep:66` |
+| 10 | Still dice | frame |  | Still dice | The result stays on screen while frames run. |  | `MASTER` | `d2_ShowWirtshausDiceStep:66` |
 
 ## Events
 
@@ -89,5 +89,5 @@ stateDiagram-v2
 ## Notes
 
 - The redraw interval starts at 2 ticks and is multiplied by 1.5 after every redraw.
-- The wait loops call main_RunFrameLoop(0, 0x777c7) with no handler, so this is not a dialog of its own; it runs inside the dice game dialog.
+- The wait loops call MASTER(0, 0x777c7) with no handler, so this is not a dialog of its own; it runs inside the dice game dialog.
 - Modes 3 and 4 differ only in the text id. In Text_M08_Wirtshaus_Wuerfelspiel.res, 0x1885 (_WS_GAME_EVT_ENOUGH) is "%s raises the stake by %T and grins..." and 0x1886 (_WS_GAME_EVT_RETREAT) is "%s gives up with a shake of the head...", so mode 3 shows the named player raising the stake without throwing and mode 4 the named player giving up. Modes 1 and 2 use 0x1883 (_WS_GAME_EVT_FIRST, "%s throws...") and 0x1884 (_WS_GAME_EVT_PLAY_AND_PAY, raises the stake and throws).

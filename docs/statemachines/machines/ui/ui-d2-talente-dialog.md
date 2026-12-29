@@ -57,27 +57,27 @@ stateDiagram-v2
 | Open: talent at maximum |  | normal | Text 0x16b2, talent value >= 0xfc. |  |
 | Open: training affordable |  | normal | Text 0x16b1 without privilege, 0x16b0 with privilege. |  |
 | Open: not enough action points |  | normal | Text 0x16b4. |  |
-| Form destroyed |  | final | The Talente (talents) sheet is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The Talente (talents) sheet is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Entry check | call | `talent >= 5` | Returned: talent index >= 5 | An invalid talent index was passed. |  |  | `d2_RunTalenteDialog:28` |
-| 1 | Entry check | call |  | Cost computed | The talent sheet opens and the training price in action points is worked out from the current talent level. | `cost = (value < 0x2a ? 1 : value < 0x54 ? 2 : value < 0x7e ? 4 : value < 0xa8 ? 6 : value < 0xd2 ? 9 : 12) - (privilege ? 1 : 0)` | `gm_CheckPrivilege` `d2_LoadForm` `d2_DrawSegmentedBar` | `d2_RunTalenteDialog:43` |
-| 2 | Cost computed | automatic | `training` | Open: training in progress | The character is already training a talent, so the sheet only shows the progress. | `textId = 0x16b3` |  | `d2_RunTalenteDialog:90` |
-| 3 | Cost computed | automatic | `value >= 0xfc` | Open: talent at maximum | The talent is at its maximum and cannot be trained further. | `textId = 0x16b2` |  | `d2_RunTalenteDialog:93` |
-| 4 | Cost computed | automatic | `points >= cost` | Open: training affordable | The player has enough action points, so training is offered. | `textId = privilege ? 0x16b0 : 0x16b1` |  | `d2_RunTalenteDialog:102` |
-| 5 | Cost computed | automatic |  | Open: not enough action points | The player lacks the action points for this training. | `textId = 0x16b4` |  | `d2_RunTalenteDialog:155` |
-| 6 | Open: training affordable | btn2 |  | Form destroyed | Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c. | `started = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:171` |
-| 7 | Open: training in progress | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
-| 8 | Open: talent at maximum | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
-| 9 | Open: training affordable | btn1 |  | Form destroyed | The player closes the sheet without training. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
-| 10 | Open: not enough action points | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:196` |
-| 11 | Open: training in progress | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
-| 12 | Open: talent at maximum | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
-| 13 | Open: training affordable | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
-| 14 | Open: not enough action points | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog:168` |
+| 0 | Entry check | call | `talent >= 5` | Returned: talent index >= 5 | An invalid talent index was passed. |  |  | `ob_TalentTrainieren:28` |
+| 1 | Entry check | call |  | Cost computed | The talent sheet opens and the training price in action points is worked out from the current talent level. | `cost = (value < 0x2a ? 1 : value < 0x54 ? 2 : value < 0x7e ? 4 : value < 0xa8 ? 6 : value < 0xd2 ? 9 : 12) - (privilege ? 1 : 0)` | `prv_EvalPriv` `d2_LoadForm` `d2_DrawSegmentedBar` | `ob_TalentTrainieren:43` |
+| 2 | Cost computed | automatic | `training` | Open: training in progress | The character is already training a talent, so the sheet only shows the progress. | `textId = 0x16b3` |  | `ob_TalentTrainieren:90` |
+| 3 | Cost computed | automatic | `value >= 0xfc` | Open: talent at maximum | The talent is at its maximum and cannot be trained further. | `textId = 0x16b2` |  | `ob_TalentTrainieren:93` |
+| 4 | Cost computed | automatic | `points >= cost` | Open: training affordable | The player has enough action points, so training is offered. | `textId = privilege ? 0x16b0 : 0x16b1` |  | `ob_TalentTrainieren:102` |
+| 5 | Cost computed | automatic |  | Open: not enough action points | The player lacks the action points for this training. | `textId = 0x16b4` |  | `ob_TalentTrainieren:155` |
+| 6 | Open: training affordable | btn2 |  | Form destroyed | Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c. | `started = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:171` |
+| 7 | Open: training in progress | btn1 |  | Form destroyed | The player closes the sheet. |  | `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:196` |
+| 8 | Open: talent at maximum | btn1 |  | Form destroyed | The player closes the sheet. |  | `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:196` |
+| 9 | Open: training affordable | btn1 |  | Form destroyed | The player closes the sheet without training. |  | `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:196` |
+| 10 | Open: not enough action points | btn1 |  | Form destroyed | The player closes the sheet. |  | `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:196` |
+| 11 | Open: training in progress | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:168` |
+| 12 | Open: talent at maximum | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:168` |
+| 13 | Open: training affordable | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:168` |
+| 14 | Open: not enough action points | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `sv_ZoomOut` `d2_DestroyForm` | `ob_TalentTrainieren:168` |
 
 ## Events
 
@@ -94,8 +94,8 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `talent` | input | int | 0 | 0..7 | Third argument, talent index 0 to 4. |
 | `value` | input | int | 0 | 0..255 | Talent byte at player +0x80 + talent. |
-| `privilege` | input | bool | 0 |  | gm_CheckPrivilege(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19. |
-| `training` | input | bool | 0 |  | he_StartHandlungSearch(2, 2, local slot, 0, 0x60) found a running training action. |
+| `privilege` | input | bool | 0 |  | prv_EvalPriv(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19. |
+| `training` | input | bool | 0 |  | he_ff_Handlung(2, 2, local slot, 0, 0x60) found a running training action. |
 | `points` | input | int | 12 | 0..30 | Action points at player +0x194. |
 | `dragging` | input | bool | 0 |  | tp_d2_SelectedControl is nonzero: the player holds a control, so a right click does not close the sheet. |
 | `cost` | output | int | 0 |  | Action point cost shown and charged. |
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTalenteDialog` | C source | EXACT | GOLDTL `0x005bebe0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
+| `ob_TalentTrainieren` | C source | EXACT | GOLDTL `0x005bebe0` | [`inventory.c`](../../../../src/Develop/DieGildeAddOn/windows/inventory.c) |
 
 ## Notes
 

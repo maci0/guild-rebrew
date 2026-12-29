@@ -34,14 +34,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the root object (type a1, or fallback class 4 type 2)."
+      "doc": "gm_ff_Objekt found the root object (type a1, or fallback class 4 type 2)."
     },
     {
       "name": "diagramOk",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_OpenDependencyDiagram returned a form index >= 0."
+      "doc": "gm_OpenTechTree returned a form index >= 0."
     },
     {
       "name": "tutEvent",
@@ -87,7 +87,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock for the player or d2_CheckFundsAndNotify for the treasury."
+      "doc": "sv_CompareSpielerWaehrung for the player or sv_CompareInventarBarvermoegen for the treasury."
     },
     {
       "name": "yes",
@@ -183,11 +183,11 @@
     {
       "id": "open",
       "label": "Diagram techtree\\TechTree open",
-      "doc": "Loop flags 0x657c7. d2_UpdateDependencyDiagram runs at the end of every frame."
+      "doc": "Loop flags 0x657c7. gm_TechTreeSetStatus runs at the end of every frame."
     },
     {
       "id": "effects",
-      "label": "In d2_ShowTechTreeEffects",
+      "label": "In ob_GebaeudeAuswirkungen",
       "doc": "The player reads the list of what the upgrades do."
     },
     {
@@ -214,7 +214,7 @@
     {
       "id": "wait",
       "label": "Waiting for command status",
-      "doc": "Runs main_RunFrameLoop(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1."
+      "doc": "Runs MASTER(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1."
     },
     {
       "id": "object",
@@ -247,7 +247,7 @@
       "guard": "!haveRoot",
       "calls": [
         "d2_DispatchTutorialInput",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0059aa98",
       "doc": "The building has no upgrade root object."
@@ -258,8 +258,8 @@
       "event": "call",
       "guard": "!diagramOk",
       "calls": [
-        "d2_OpenDependencyDiagram",
-        "d2_ShowModalMessageBox"
+        "gm_OpenTechTree",
+        "sv_MessageBox"
       ],
       "src": "0x0059aace",
       "doc": "The diagram form could not be created."
@@ -277,7 +277,7 @@
       "event": "call",
       "calls": [
         "d2_DispatchTutorialInput",
-        "d2_OpenDependencyDiagram",
+        "gm_OpenTechTree",
         "gm_CollectGebaeudeUpgrades"
       ],
       "src": "0x0059ab14",
@@ -298,7 +298,7 @@
       "to": "effects",
       "event": "btn-effects",
       "calls": [
-        "d2_ShowTechTreeEffects"
+        "ob_GebaeudeAuswirkungen"
       ],
       "src": "0x0059ab52",
       "doc": "The player asks for the description of the upgrade effects."
@@ -317,7 +317,7 @@
       "guard": "tutEvent",
       "calls": [
         "d2_DispatchTutorialEvent",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0059abc9",
       "doc": "The player clicks an upgrade and the tutorial allows the click."
@@ -347,8 +347,8 @@
         "textId = 0x1b"
       ],
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "src": "0x0059aec3",
       "doc": "The upgrade is paid in action points."
@@ -362,9 +362,9 @@
       ],
       "calls": [
         "eval_ObjektPreis2Credits",
-        "gm_CheckEntityStock",
-        "d2_CheckFundsAndNotify",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerWaehrung",
+        "sv_CompareInventarBarvermoegen",
+        "sv_MessageBox"
       ],
       "src": "0x0059ade8",
       "doc": "The upgrade is paid in money and the payer has enough."
@@ -373,7 +373,7 @@
       "from": "node",
       "to": "open",
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "Funds check failed: the text is formatted but no box is shown.",
       "src": "0x0059adce"
@@ -429,7 +429,7 @@
         "textId = 0x74"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "0x0059af08",
       "doc": "The player agreed but lacks the action points."
@@ -464,7 +464,7 @@
       "event": "wait-frame",
       "guard": "!acked",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "0x0059af64",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
@@ -475,7 +475,7 @@
       "event": "wait-frame",
       "guard": "acked",
       "calls": [
-        "d2_UpdateDependencyDiagram"
+        "gm_TechTreeSetStatus"
       ],
       "src": "0x0059af4e",
       "doc": "The server confirmed the upgrade and the tree is redrawn."

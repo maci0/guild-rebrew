@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
-| Business bought |  | normal | The character now owns the business that was for sale. gm_BuyBuilding transferred the building to it. |  |
+| Business bought |  | normal | The character now owns the business that was for sale. gm_GebaeudeKaufen transferred the building to it. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
 | Business upgraded |  | normal | Upgrade action 0x1e sent, 30 percent of the type value paid by the character. |  |
 | Business built |  | normal | A new building was placed and bit 0x1000000 of f_1c8 set on the character. |  |
@@ -47,17 +47,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 8 && sale_open` | Business bought | The character takes over a business offered for sale. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `he_StartHandlungSearch` `gm_BuyBuilding` | `ai_RunBetriebBauen:6` |
-| 1 | any state | run | `o1_kind == 4 && o2_kind == 8` | Rejected | The sale was withdrawn or completed by someone else. | `ret = 0`<br>returns `0` | `he_StartHandlungSearch` | `ai_RunBetriebBauen:8` |
-| 2 | any state | run | `o2_kind == 4` | Business upgraded | The character extends an existing business. | `ret = 0x13`<br>`msg = 0x1e`<br>returns `0x13` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBetriebBauen:20` |
-| 3 | any state | run | `built` | Business built | The character builds a new business on the chosen site. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` | `ai_RunBetriebBauen:42` |
-| 4 | any state | run |  | Rejected | The character gets no new business, because the chosen site cannot be used. The routine returns 0. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunBetriebBauen:47` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 8 && sale_open` | Business bought | The character takes over a business offered for sale. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `he_ff_Handlung` `gm_GebaeudeKaufen` | `am_ExecBetriebBauen:6` |
+| 1 | any state | run | `o1_kind == 4 && o2_kind == 8` | Rejected | The sale was withdrawn or completed by someone else. | `ret = 0`<br>returns `0` | `he_ff_Handlung` | `am_ExecBetriebBauen:8` |
+| 2 | any state | run | `o2_kind == 4` | Business upgraded | The character extends an existing business. | `ret = 0x13`<br>`msg = 0x1e`<br>returns `0x13` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `am_ExecBetriebBauen:20` |
+| 3 | any state | run | `built` | Business built | The character builds a new business on the chosen site. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` | `am_ExecBetriebBauen:42` |
+| 4 | any state | run |  | Rejected | The character gets no new business, because the chosen site cannot be used. The routine returns 0. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `am_ExecBetriebBauen:47` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunBetriebBauen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecBetriebBauen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -68,15 +68,15 @@ stateDiagram-v2
 | `sale_open` | input | bool | 1 |  | The sale action still exists. |
 | `built` | input | bool | 1 |  | amt_ExecGebaeudeBauen placed the building. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBetriebBauen` | C source | EXACT | GOLDTL `0x00498c90` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecBetriebBauen` | C source | EXACT | GOLDTL `0x00498c90` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- f_1c8 bit 0x1000000 is also set by ai_RunChangeProfession; it appears to mark a character who has built this round. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
+- f_1c8 bit 0x1000000 is also set by am_ExecChangeProfession; it appears to mark a character who has built this round. main_RundenEnde clears it at every round change (see round-entity-flag-reset).

@@ -8,13 +8,13 @@
   "summary": "Two handlers look for a wealthy person. They go through all 768 people, keep a sorted list of the five largest fortunes and then draw one of the five at random.",
   "sources": [
     {
-      "function": "hst_HandleRndReich",
+      "function": "hchk_RndReich",
       "module": "GOLDTL",
       "va": "0x004af800",
       "basis": "source"
     },
     {
-      "function": "hst_HandleRndHandelsherr",
+      "function": "hchk_RndHandelsherr",
       "module": "GOLDTL",
       "va": "0x004afb60",
       "basis": "source"
@@ -124,7 +124,7 @@
       "guard": "mode == 2",
       "returns": "0",
       "doc": "A relative placeholder makes no sense for a person.",
-      "src": "hst_HandleRndReich:28"
+      "src": "hchk_RndReich:28"
     },
     {
       "from": "idle",
@@ -136,7 +136,7 @@
       ],
       "returns": "1",
       "doc": "The person remembered earlier is named again.",
-      "src": "hst_HandleRndReich:98"
+      "src": "hchk_RndReich:98"
     },
     {
       "from": "idle",
@@ -145,7 +145,7 @@
       "guard": "mode == 1",
       "returns": "0",
       "doc": "The remembered person no longer exists.",
-      "src": "hst_HandleRndReich:95"
+      "src": "hchk_RndReich:95"
     },
     {
       "from": "idle",
@@ -155,7 +155,7 @@
         "listed = 0"
       ],
       "doc": "The list starts empty, with fortunes of -10000000 as place holders.",
-      "src": "hst_HandleRndReich:100"
+      "src": "hchk_RndReich:100"
     },
     {
       "from": "collect",
@@ -170,14 +170,14 @@
         "hst_IsCandidateUnlisted"
       ],
       "doc": "The person enters the list, the poorest of the five drops out and the list is sorted again.",
-      "src": "hst_HandleRndReich:106"
+      "src": "hchk_RndReich:106"
     },
     {
       "from": "collect",
       "to": "collect",
       "event": "person",
       "doc": "The person is too poor, has the wrong profession or already plays a part in an entry.",
-      "src": "hst_HandleRndReich:103"
+      "src": "hchk_RndReich:103"
     },
     {
       "from": "collect",
@@ -186,7 +186,7 @@
       "guard": "listed == 0",
       "returns": "0",
       "doc": "Nobody in town qualifies.",
-      "src": "hst_HandleRndReich:122"
+      "src": "hchk_RndReich:122"
     },
     {
       "from": "collect",
@@ -197,15 +197,15 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "returns": "1",
       "doc": "One of the five places is drawn at random and that person named, so it is not always the richest.",
-      "src": "hst_HandleRndReich:125"
+      "src": "hchk_RndReich:125"
     }
   ],
   "notes": [
     "The draw always uses five places. With fewer than five candidates an empty place (index 0xffff) can be drawn, which addresses a record far outside the people table. The code has no check for it.",
-    "hst_HandleRndReich has the option digit 0 any, 1 computer characters, 2 players; a missing or out of range digit selects 1 (hst_HandleRndReich:80-82). hst_HandleRndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39."
+    "hchk_RndReich has the option digit 0 any, 1 computer characters, 2 players; a missing or out of range digit selects 1 (hchk_RndReich:80-82). hchk_RndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39."
   ]
 }

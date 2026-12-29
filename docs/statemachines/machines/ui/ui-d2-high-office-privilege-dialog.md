@@ -23,8 +23,8 @@ stateDiagram-v2
     state "Eligible?" as s1
     state "Which title?" as s2
     state "d2_OpenTargetPicker" as s3
-    state "d2_RunAmtChamberMenu (discord)" as s4
-    state "d2_RunAmtChamberMenu (feud)" as s5
+    state "ob_SelectKammer (discord)" as s4
+    state "ob_SelectKammer (feud)" as s5
     state "Returned" as s6
     [*] --> s0
     s0 --> s1: open
@@ -49,25 +49,25 @@ stateDiagram-v2
 | Eligible? |  | choice | The privilege has preconditions checked by the office code. |  |
 | Which title? |  | choice | Each master title has its own privilege. |  |
 | d2_OpenTargetPicker |  | normal | Person picker whose pick is handled by d2_RunOfficeDismissalDialog. |  |
-| d2_RunAmtChamberMenu (discord) |  | normal | Office chamber menu with d2_RunOfficeDiscordDialog as handler. |  |
-| d2_RunAmtChamberMenu (feud) |  | normal | Office chamber menu with d2_RunOfficeFeudDialog as handler. |  |
+| ob_SelectKammer (discord) |  | normal | Office chamber menu with d2_RunOfficeDiscordDialog as handler. |  |
+| ob_SelectKammer (feud) |  | normal | Office chamber menu with d2_RunOfficeFeudDialog as handler. |  |
 | Returned |  | final | Control goes back to the caller. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not called | open |  | Eligible? | The player uses the privilege action. |  | `amt_CheckHighOfficeEligibility` | `d2_RunHighOfficePrivilegeDialog:7` |
-| 1 | Eligible? | automatic | `eligibility == -1` | Returned | The standard 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_RunHighOfficePrivilegeDialog:12` |
-| 2 | Eligible? | automatic | `eligibility != 1` | Returned | With fewer than 8 player points at +0x194, d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing. |  | `d2_CheckActionBlocker` | `d2_RunHighOfficePrivilegeDialog:16` |
+| 0 | Not called | open |  | Eligible? | The player uses the privilege action. |  | `amt_PossblUseEhrenamtLevel3` | `d2_RunHighOfficePrivilegeDialog:7` |
+| 1 | Eligible? | automatic | `eligibility == -1` | Returned | The standard 'action failed' message is shown. |  | `sv_MessageBox` | `d2_RunHighOfficePrivilegeDialog:12` |
+| 2 | Eligible? | automatic | `eligibility != 1` | Returned | With fewer than 8 player points at +0x194, sv_CompareSpielerAps(player, 8) shows text 0x74 in a message box (result -2). For result 0 with 8 or more points the function returns and shows nothing. |  | `sv_CompareSpielerAps` | `d2_RunHighOfficePrivilegeDialog:16` |
 | 3 | Eligible? | automatic |  | Which title? | The player may use the privilege. The guild master title now decides which dialog opens. |  |  | `d2_RunHighOfficePrivilegeDialog:21` |
 | 4 | Which title? | automatic | `grade == 0x1e` | d2_OpenTargetPicker | This master may dismiss an office holder. |  | `d2_OpenTargetPicker` | `d2_RunHighOfficePrivilegeDialog:29` |
-| 5 | Which title? | automatic | `grade == 0x1f \|\| grade == 0x21` | d2_RunAmtChamberMenu (discord) | These masters may sow discord in an office chamber. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:35` |
-| 6 | Which title? | automatic | `grade == 0x20` | d2_RunAmtChamberMenu (feud) | This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog:38` |
-| 7 | Which title? | automatic |  | Returned | Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
-| 8 | d2_OpenTargetPicker | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
-| 9 | d2_RunAmtChamberMenu (discord) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
-| 10 | d2_RunAmtChamberMenu (feud) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 5 | Which title? | automatic | `grade == 0x1f \|\| grade == 0x21` | ob_SelectKammer (discord) | These masters may sow discord in an office chamber. |  | `ob_SelectKammer` | `d2_RunHighOfficePrivilegeDialog:35` |
+| 6 | Which title? | automatic | `grade == 0x20` | ob_SelectKammer (feud) | This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations. |  | `ob_SelectKammer` | `d2_RunHighOfficePrivilegeDialog:38` |
+| 7 | Which title? | automatic |  | Returned | Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21. |  | `sv_ZoomOut` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 8 | d2_OpenTargetPicker | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `sv_ZoomOut` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 9 | ob_SelectKammer (discord) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `sv_ZoomOut` | `d2_RunHighOfficePrivilegeDialog:40` |
+| 10 | ob_SelectKammer (feud) | sub-closed |  | Returned | The privilege dialog has returned; camera and UI mode end and control goes back to the caller. |  | `sv_ZoomOut` | `d2_RunHighOfficePrivilegeDialog:40` |
 
 ## Events
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `eligibility` | input | int | 1 | 0 = no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3, 1 = may use the privilege, -1 = privilege already used this round (mask 0x10000000 at entity +0x1c8), -2 = fewer than 8 points at entity +0x194 | amt_CheckHighOfficeEligibility for the local player (amt_CheckHighOfficeEligibility:1, RELOC). |
+| `eligibility` | input | int | 1 | 0 = no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3, 1 = may use the privilege, -1 = privilege already used this round (mask 0x10000000 at entity +0x1c8), -2 = fewer than 8 points at entity +0x194 | amt_PossblUseEhrenamtLevel3 for the local player (amt_PossblUseEhrenamtLevel3:1, RELOC). |
 | `grade` | input | int | 30 | 30 = 0x1e dismissal, 31 = 0x1f discord, 32 = 0x20 feud, 33 = 0x21 discord | role_flags[4] of the local player. |
 
 ## Sources

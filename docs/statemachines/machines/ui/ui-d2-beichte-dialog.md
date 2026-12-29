@@ -52,23 +52,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Check owner and crimes | The player clicks a church's confessional. Before drawing anything the game checks the church owner and the player's crime count. |  |  | `d2_OpenBeichteDialog:16` |
-| 1 | Check owner and crimes | automatic | `!has_owner` | Closed | The church has no owner, so nobody can hear the confession and no dialog appears. |  |  | `d2_OpenBeichteDialog:16` |
-| 2 | Check owner and crimes | automatic | `straftaten != 0` | Open with penance slider | The player has open crimes. The dialog appears with a penance slider plus confess and cancel buttons. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenBeichteDialog:29` |
-| 3 | Check owner and crimes | automatic |  | Open, nothing to confess | The player has no crimes. The dialog only says there is nothing to confess. |  |  | `d2_OpenBeichteDialog:37` |
-| 4 | Open with penance slider | confess | `blocker_ok` | Open with penance slider | The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified. | `confessed = 1`<br>`close_requested = 1` | `d2_GetControlValue` `d2_CheckActionBlocker` `gm_ModifyHealth` `he_NotifyConfession` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `d2_OpenBeichteDialog:45` |
-| 5 | Open with penance slider | confess |  | Open with penance slider | The player has fewer action points (+0x194) than the chosen penance. d2_CheckActionBlocker shows message 0x74 and the dialog stays open; nothing is spent or cleared. |  | `d2_GetControlValue` `d2_CheckActionBlocker` | `d2_OpenBeichteDialog:50` |
-| 6 | Open with penance slider | cancel |  | Open with penance slider | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:76` |
-| 7 | Open with penance slider | right-click |  | Open with penance slider | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:41` |
-| 8 | Open, nothing to confess | right-click |  | Open, nothing to confess | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog:41` |
-| 9 | Open with penance slider | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_OpenBeichteDialog:80` |
-| 10 | Open, nothing to confess | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_OpenBeichteDialog:80` |
+| 0 | Not running | enter |  | Check owner and crimes | The player clicks a church's confessional. Before drawing anything the game checks the church owner and the player's crime count. |  |  | `lc_KircheBeichte:16` |
+| 1 | Check owner and crimes | automatic | `!has_owner` | Closed | The church has no owner, so nobody can hear the confession and no dialog appears. |  |  | `lc_KircheBeichte:16` |
+| 2 | Check owner and crimes | automatic | `straftaten != 0` | Open with penance slider | The player has open crimes. The dialog appears with a penance slider plus confess and cancel buttons. |  | `d2_LoadForm` `d2_GetWindowListItem` | `lc_KircheBeichte:29` |
+| 3 | Check owner and crimes | automatic |  | Open, nothing to confess | The player has no crimes. The dialog only says there is nothing to confess. |  |  | `lc_KircheBeichte:37` |
+| 4 | Open with penance slider | confess | `blocker_ok` | Open with penance slider | The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified. | `confessed = 1`<br>`close_requested = 1` | `d2_GetControlValue` `sv_CompareSpielerAps` `gm_ModifyHealth` `msg_Beichte` `gs_ClearTargetStraftaten` `sv_MessageBox` | `lc_KircheBeichte:45` |
+| 5 | Open with penance slider | confess |  | Open with penance slider | The player has fewer action points (+0x194) than the chosen penance. sv_CompareSpielerAps shows message 0x74 and the dialog stays open; nothing is spent or cleared. |  | `d2_GetControlValue` `sv_CompareSpielerAps` | `lc_KircheBeichte:50` |
+| 6 | Open with penance slider | cancel |  | Open with penance slider | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `lc_KircheBeichte:76` |
+| 7 | Open with penance slider | right-click |  | Open with penance slider | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `lc_KircheBeichte:41` |
+| 8 | Open, nothing to confess | right-click |  | Open, nothing to confess | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `lc_KircheBeichte:41` |
+| 9 | Open with penance slider | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `sv_ZoomOut` `d2_DestroyForm` | `lc_KircheBeichte:80` |
+| 10 | Open, nothing to confess | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `sv_ZoomOut` `d2_DestroyForm` | `lc_KircheBeichte:80` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_OpenBeichteDialog(building) | Another part of the game calls this function, which starts the dialog or menu. |
+| `enter` | lc_KircheBeichte(building) | Another part of the game calls this function, which starts the dialog or menu. |
 | `right-click` | Right mouse button released | io_RightButtonReleased is nonzero. |
 | `confess` | Confess button pressed | d2_DialogButtonAction is not -1 and d2_CurrentElementId is btnA. |
 | `cancel` | Cancel button pressed | d2_CurrentElementId is btnC. |
@@ -79,12 +79,12 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `has_owner` | input | bool | 1 |  | The building owner slot at +0x27 is not 0xffff. |
 | `straftaten` | input | int | 1 | 0.. | gm_CountStraftatenForEntity for the local player. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, penance value) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, penance value) returned nonzero. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `confessed` | output | bool | 0 |  | Action points were spent and Straftaten were cleared. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenBeichteDialog` | C source | EXACT | GOLDTL `0x005abfd0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_KircheBeichte` | C source | EXACT | GOLDTL `0x005abfd0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |

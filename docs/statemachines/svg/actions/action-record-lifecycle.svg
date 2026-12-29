@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1335 1164" width="1335" height="1164" role="img" aria-labelledby="t d" data-machine="action-record-lifecycle" data-key="5f6368bf0281" data-body="0 74 1335 1090">
-<title id="t">Action record lifecycle (he_ActionSlots)</title><desc id="d">Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1335 1164" width="1335" height="1164" role="img" aria-labelledby="t d" data-machine="action-record-lifecycle" data-key="e263cbe65eee" data-body="0 74 1335 1090">
+<title id="t">Action record lifecycle (he_State.he_ActionSlots)</title><desc id="d">Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_State.he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="1335" height="1164" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 2 · actions · 6 states · 26 transitions</text>
-<text class="fa-title" x="24" y="53">Action record lifecycle (he_ActionSlots)</text>
+<text class="fa-title" x="24" y="53">Action record lifecycle (he_State.he_ActionSlots)</text>
 <line class="fa-rule" x1="24" y1="66" x2="651.5" y2="66"/><line class="fa-rule" x1="683.5" y1="66" x2="1311" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="667.5" cy="66.0" r="7"/><circle cx="667.5" cy="66.0" r="2.4"/><line x1="674.5" y1="66.0" x2="677.5" y2="66.0"/><line x1="672.4" y1="70.9" x2="674.6" y2="73.1"/><line x1="667.5" y1="73.0" x2="667.5" y2="76.0"/><line x1="662.6" y1="70.9" x2="660.4" y2="73.1"/><line x1="660.5" y1="66.0" x2="657.5" y2="66.0"/><line x1="662.6" y1="61.1" x2="660.4" y2="58.9"/><line x1="667.5" y1="59.0" x2="667.5" y2="56.0"/><line x1="672.4" y1="61.1" x2="674.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

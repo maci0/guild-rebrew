@@ -2,7 +2,7 @@
 
 Generated from [`data/game-core/gm-objekt-query-traversal.json`](../../data/game-core/gm-objekt-query-traversal.json). Do not edit.
 
-[Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md) / [gm_QueryEntities object query iterator](gm-objekt-query-iterator.md)
+[Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md) / [gm_ff_Objekt object query iterator](gm-objekt-query-iterator.md)
 
 In list mode with tag 6 the iterator walks a tree depth first, keeping a stack of child list heads in gm_ObjectQueryTraversalStack with the depth in gm_ObjectQueryTraversalDepth. It pushes when it reaches a record with children and pops when a sibling list ends.
 
@@ -42,14 +42,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Cursor on a record | first | `include_children && has_kids` | Cursor on a record | Only while gm_QueryActive is set: the start record's child list is pushed. | `depth++` |  | `gm_NextEntityQueryMatch:16` |
-| 1 | Cursor on a record | first |  | Cursor on a record | The start object has no contents to remember, or nested search is off. |  |  | `gm_NextEntityQueryMatch:15` |
-| 2 | Cursor on a record | advance | `has_sibling && include_children && has_kids` | Cursor on a record | Move to the sibling and push its child list head. | `depth++` |  | `gm_NextEntityQueryMatch:93` |
-| 3 | Cursor on a record | advance | `has_sibling` | Cursor on a record | The lookup moves to the next object in the same container. |  |  | `gm_NextEntityQueryMatch:88` |
-| 4 | Cursor on a record | advance | `include_children && depth > 0 && has_kids` | Cursor on a record | Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged. |  |  | `gm_NextEntityQueryMatch:100` |
-| 5 | Cursor on a record | advance | `include_children && depth > 0` | Cursor on a record | Pop one child list head as the new cursor. | `depth--` |  | `gm_NextEntityQueryMatch:100` |
-| 6 | Cursor on a record | advance |  | Cursor null | Cursor becomes 0 and the next call returns null. |  |  | `gm_NextEntityQueryMatch:89` |
-| 7 | Cursor null | first |  | Cursor on a record | A new gm_QueryEntities call resets the depth to 0 and sets a new cursor. | `depth = 0` |  | `SERVER.gm_QueryEntities:24` |
+| 0 | Cursor on a record | first | `include_children && has_kids` | Cursor on a record | Only while gm_QueryActive is set: the start record's child list is pushed. | `depth++` |  | `gm_fn_Objekt:16` |
+| 1 | Cursor on a record | first |  | Cursor on a record | The start object has no contents to remember, or nested search is off. |  |  | `gm_fn_Objekt:15` |
+| 2 | Cursor on a record | advance | `has_sibling && include_children && has_kids` | Cursor on a record | Move to the sibling and push its child list head. | `depth++` |  | `gm_fn_Objekt:93` |
+| 3 | Cursor on a record | advance | `has_sibling` | Cursor on a record | The lookup moves to the next object in the same container. |  |  | `gm_fn_Objekt:88` |
+| 4 | Cursor on a record | advance | `include_children && depth > 0 && has_kids` | Cursor on a record | Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged. |  |  | `gm_fn_Objekt:100` |
+| 5 | Cursor on a record | advance | `include_children && depth > 0` | Cursor on a record | Pop one child list head as the new cursor. | `depth--` |  | `gm_fn_Objekt:100` |
+| 6 | Cursor on a record | advance |  | Cursor null | Cursor becomes 0 and the next call returns null. |  |  | `gm_fn_Objekt:89` |
+| 7 | Cursor null | first |  | Cursor on a record | A new gm_ff_Objekt call resets the depth to 0 and sets a new cursor. | `depth = 0` |  | `SERVER.gm_ff_Objekt:24` |
 
 ## Events
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_NextEntityQueryMatch` | C source | EXACT | GOLDTL `0x00502850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_fn_Objekt` | C source | EXACT | GOLDTL `0x00502850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

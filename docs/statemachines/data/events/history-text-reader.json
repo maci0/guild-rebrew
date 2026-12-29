@@ -45,7 +45,7 @@
       "basis": "native"
     },
     {
-      "function": "main_RunGameLoop",
+      "function": "main_PlayGame",
       "module": "GOLDTL",
       "va": "0x005438c0",
       "basis": "native"
@@ -135,7 +135,7 @@
     {
       "id": "disable",
       "label": "hst_SetHistoryScrollModeFlag(0)",
-      "doc": "main_RunGameLoop switches the chronicle off when mask 4 of the client mode byte (0x7747b0) is set."
+      "doc": "main_PlayGame switches the chronicle off when mask 4 of the client mode byte (0x7747b0) is set."
     },
     {
       "id": "read",
@@ -180,7 +180,7 @@
         "entries_passed = 0"
       ],
       "calls": [
-        "txt_FindTextBank",
+        "io_GetTextFile",
         "txt_ReloadTextFile"
       ],
       "doc": "The town has no history file, so there is no chronicle in this game.",
@@ -194,7 +194,7 @@
         "entries_passed = 0"
       ],
       "calls": [
-        "txt_FindTextBank"
+        "io_GetTextFile"
       ],
       "doc": "The cursor is set to the first entry of the town's file and the four person groups are emptied.",
       "src": "hst_LoadHistoryText:26"

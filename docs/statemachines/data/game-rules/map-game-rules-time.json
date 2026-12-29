@@ -8,7 +8,7 @@
   "summary": "Rounds, time and weather: the 10 machines of this part and what activates them. A game minute, day or round passes, and the matching machine takes over.",
   "sources": [
     {
-      "function": "gm_UpdateAmbientAnimals",
+      "function": "anm_Update",
       "module": "GOLDTL",
       "va": "0x004bbd70",
       "basis": "source"
@@ -20,31 +20,31 @@
       "basis": "source"
     },
     {
-      "function": "gm_AdvanceGameClock",
+      "function": "main_TimerEvent",
       "module": "GOLDTL",
       "va": "0x00538060",
       "basis": "source"
     },
     {
-      "function": "gm_UpdateAmbientAudio",
+      "function": "snd_UpdateAmbientSfx",
       "module": "GOLDTL",
       "va": "0x004c16c0",
       "basis": "source"
     },
     {
-      "function": "gm_BeginPlayerTurn",
+      "function": "main_RundenBeginnSpieler",
       "module": "GOLDTL",
       "va": "0x00540020",
       "basis": "native"
     },
     {
-      "function": "gm_DispatchEntityMessage",
+      "function": "rndv_ExecEvent",
       "module": "GOLDTL",
       "va": "0x004bbbd0",
       "basis": "source"
     },
     {
-      "function": "gm_RunRoundUpdate",
+      "function": "main_RundenEnde",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
@@ -56,7 +56,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_TickStampedItems",
+      "function": "ob_UpdatePotions",
       "module": "GOLDTL",
       "va": "0x005c6310",
       "basis": "source"
@@ -130,7 +130,7 @@
     {
       "id": "ambient-animal-slot",
       "label": "Ambient animal slot",
-      "doc": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation.",
+      "doc": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). anm_Update spawns at most one animal every 350 ticks and updates one slot per call in rotation.",
       "machine": "ambient-animal-slot"
     },
     {
@@ -142,37 +142,37 @@
     {
       "id": "game-clock-advance",
       "label": "Game clock advance",
-      "doc": "gm_AdvanceGameClock is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.",
+      "doc": "main_TimerEvent is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.",
       "machine": "game-clock-advance"
     },
     {
       "id": "interior-ambient-track",
       "label": "Interior ambience track",
-      "doc": "While the player is inside a building gm_UpdateAmbientAudio keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings.",
+      "doc": "While the player is inside a building snd_UpdateAmbientSfx keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings.",
       "machine": "interior-ambient-track"
     },
     {
       "id": "ambient-audio",
       "label": "Outdoor ambient sound",
-      "doc": "gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and a cricket loop, quieter the higher the camera is.",
+      "doc": "snd_UpdateAmbientSfx runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and a cricket loop, quieter the higher the camera is.",
       "machine": "ambient-audio"
     },
     {
       "id": "player-turn-begin",
       "label": "Player turn begin sequence",
-      "doc": "gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data.",
+      "doc": "main_RundenBeginnSpieler runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data.",
       "machine": "player-turn-begin"
     },
     {
       "id": "entity-turn-event-dispatch",
       "label": "Random turn event dispatcher",
-      "doc": "Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. gm_SendRandomTurnEvents queues the events as action 0x42 packets and gm_DispatchEntityMessage runs the handler when the action fires.",
+      "doc": "Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. rndv_AllocRandomEvents queues the events as action 0x42 packets and rndv_ExecEvent runs the handler when the action fires.",
       "machine": "entity-turn-event-dispatch"
     },
     {
       "id": "round-update",
       "label": "Round change update",
-      "doc": "gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.",
+      "doc": "main_RundenEnde runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.",
       "machine": "round-update"
     },
     {
@@ -184,7 +184,7 @@
     {
       "id": "timed-object-expiry",
       "label": "Timed special object expiry",
-      "doc": "Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.",
+      "doc": "Special objects with a duration (potions, scents, protective items in use) carry a minute counter. ob_UpdatePotions visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.",
       "machine": "timed-object-expiry"
     }
   ],

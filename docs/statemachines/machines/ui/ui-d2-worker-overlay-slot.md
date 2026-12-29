@@ -40,18 +40,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | init | `elsewhere` | Overlay element exists | The book opens and this cart is somewhere other than the building: its label and the clickable overlay for that place are created. |  | `gm_CollectEntityCarts` `gm_FindHeadIconIndex` `d2_AddElementToWindow` `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_ShowTxt` `d2_SetElementFont` `d2_SetControlText` | `d2_InitWorkerOverlaySlots:61` |
-| 1 | any state | init |  | -1 No overlay | The book opens: the slot's ids are reset to -1. A cart in the building itself gets only its label; slots past the cart count stay empty. |  | `gm_CollectEntityCarts` `gm_FindHeadIconIndex` `d2_AddElementToWindow` `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_ShowTxt` `d2_SetElementFont` | `d2_InitWorkerOverlaySlots:12` |
-| 2 | -1 No overlay | refresh | `has_label && elsewhere` | Overlay element exists | The worker is somewhere else: create the clickable overlay for that place. |  | `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_SetLabelText` `d2_AddElementToWindow` `d2_SetElementFont` `d2_SetControlText` | `d2_UpdateWorkerOverlaySlots:28` |
-| 3 | Overlay element exists | refresh | `has_label` | Overlay element exists | Refresh the label and the overlay text. |  | `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_SetLabelText` `d2_SetControlText` | `d2_UpdateWorkerOverlaySlots:37` |
+| 0 | any state | init | `elsewhere` | Overlay element exists | The book opens and this cart is somewhere other than the building: its label and the clickable overlay for that place are created. |  | `gm_CollectEntityCarts` `gm_FindHeadIconIndex` `d2_AddElementToWindow` `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_sprintf` `d2_ShowTxt` `d2_SetElementFont` `d2_SetControlText` | `d2_InitWorkerOverlaySlots:61` |
+| 1 | any state | init |  | -1 No overlay | The book opens: the slot's ids are reset to -1. A cart in the building itself gets only its label; slots past the cart count stay empty. |  | `gm_CollectEntityCarts` `gm_FindHeadIconIndex` `d2_AddElementToWindow` `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_sprintf` `d2_ShowTxt` `d2_SetElementFont` | `d2_InitWorkerOverlaySlots:12` |
+| 2 | -1 No overlay | refresh | `has_label && elsewhere` | Overlay element exists | The worker is somewhere else: create the clickable overlay for that place. |  | `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_sprintf` `d2_SetLabelText` `d2_AddElementToWindow` `d2_SetElementFont` `d2_SetControlText` | `d2_UpdateWorkerOverlaySlots:28` |
+| 3 | Overlay element exists | refresh | `has_label` | Overlay element exists | Refresh the label and the overlay text. |  | `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_sprintf` `d2_SetLabelText` `d2_SetControlText` | `d2_UpdateWorkerOverlaySlots:37` |
 | 4 | Overlay element exists | click | `page2` | Overlay element exists | The player clicks the place name and goes to the building where the worker or cart is. d2_EnterBuildingObjekt is called with the overlay's associated object, -1 and an empty string. | `entered++` | `d2_EnterBuildingObjekt` | `d2_UpdateWorkerOverlaySlots:46` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | d2_InitWorkerOverlaySlots(window, building) | The Personalbuch opens (d2_RunPersonalbuchDialog, d2_ShowPersonalbuch): all overlay and label ids are set to -1, up to three of the building's carts are collected and each gets its row, label and, when elsewhere, its overlay. |
-| `refresh` | d2_UpdateWorkerOverlaySlots(book_window, current_building) | Called each frame by d2_RunPersonalbuchDialog and d2_ShowPersonalbuch. |
+| `init` | d2_InitWorkerOverlaySlots(window, building) | The Personalbuch opens (d2_RunPersonalbuchDialog, ob_Personalbuch): all overlay and label ids are set to -1, up to three of the building's carts are collected and each gets its row, label and, when elsewhere, its overlay. |
+| `refresh` | d2_UpdateWorkerOverlaySlots(book_window, current_building) | Called each frame by d2_RunPersonalbuchDialog and ob_Personalbuch. |
 | `click` | Click on the overlay | d2_DialogButtonAction == 5 and d2_CurrentElementId is the overlay element. |
 
 ## Variables

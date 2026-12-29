@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1371 4364" width="1371" height="4364" role="img" aria-labelledby="t d" data-machine="cm-command-dispatch-40-5f" data-key="f7ce81ae8640" data-body="0 74 1371 4290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1371 4364" width="1371" height="4364" role="img" aria-labelledby="t d" data-machine="cm-command-dispatch-40-5f" data-key="57c9c172fbcb" data-body="0 74 1371 4290">
 <title id="t">Command ids 0x40 to 0x5f</title><desc id="d">Handler routing for command ids 0x40 to 0x5f: market, office, election, cutscene and character commands. Each id has one client handler and one server handler.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -686,8 +686,8 @@
 <text x="1162" y="2742" text-anchor="middle">0x41 cm_ExUpdateCityEconomy</text>
 </g>
 <g class="fa-state" data-id="c42">
-<rect x="1032" y="3247" width="276" height="44" rx="22"/>
-<text x="1170" y="3274" text-anchor="middle">0x42 cm_ExUpdateBuildingSmoke</text>
+<rect x="1032" y="3247" width="213" height="44" rx="22"/>
+<text x="1138.5" y="3274" text-anchor="middle">0x42 cm_ExUpdateSmoke</text>
 </g>
 <g class="fa-state" data-id="c43">
 <rect x="1032" y="3114" width="283" height="44" rx="22"/>
@@ -722,16 +722,16 @@
 <text x="1158" y="4072" text-anchor="middle">0x4a cmdt_KILL_TRANSPORTER</text>
 </g>
 <g class="fa-state" data-id="c4b">
-<rect x="1032" y="188" width="283" height="44" rx="22"/>
-<text x="1173.5" y="215" text-anchor="middle">0x4b cm_ExBroadcastChatMessage</text>
+<rect x="1032" y="188" width="213" height="44" rx="22"/>
+<text x="1138.5" y="215" text-anchor="middle">0x4b cm_ExChatMessage</text>
 </g>
 <g class="fa-state" data-id="c4c">
 <rect x="1032" y="1784" width="205" height="44" rx="22"/>
 <text x="1134.5" y="1811" text-anchor="middle">0x4c cmdt_CREATE_GEB</text>
 </g>
 <g class="fa-state" data-id="c4d">
-<rect x="1032" y="321" width="252" height="44" rx="22"/>
-<text x="1158" y="348" text-anchor="middle">0x4d cm_ExStopEntityScript</text>
+<rect x="1032" y="321" width="229" height="44" rx="22"/>
+<text x="1146.5" y="348" text-anchor="middle">0x4d cm_ExChrKillScript</text>
 </g>
 <g class="fa-state" data-id="c4e">
 <rect x="1032" y="3779" width="315" height="44" rx="22"/>
@@ -774,8 +774,8 @@
 <text x="1181.5" y="1944" text-anchor="middle">0x57 cm_ExDestroyEntityCharacter</text>
 </g>
 <g class="fa-state" data-id="c58">
-<rect x="1032" y="454" width="283" height="44" rx="22"/>
-<text x="1173.5" y="481" text-anchor="middle">0x58 cut_RemoveCutsceneCommand</text>
+<rect x="1032" y="454" width="221" height="44" rx="22"/>
+<text x="1142.5" y="481" text-anchor="middle">0x58 cm_ExKillCutscene</text>
 </g>
 <g class="fa-state" data-id="c59">
 <rect x="1032" y="1651" width="236" height="44" rx="22"/>

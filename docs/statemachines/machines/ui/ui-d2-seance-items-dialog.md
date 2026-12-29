@@ -44,19 +44,19 @@ stateDiagram-v2
 | Formula playback |  | normal | The incantation is shown before the result. | [Seance formula playback](ui-d2-seance.md) |
 | Outcome roll |  | choice | The game decides whether the spirit appears and what it gives. |  |
 | Result shown |  | normal | The player reads what the spirit did and hears the matching voice line. Form Locations\Friedhof\Friedhof, frame mask 0x777c7. |  |
-| Closed |  | final | The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running. |  |
+| Closed |  | final | The result screen is removed (d2_DestroyForm), then evt_ExitScript stops the crypt scene script when it is running. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceItemsDialog:15` |
-| 1 | Formula playback | ritual-done |  | Outcome roll | The game checks which of the 15 special objects the player already owns and rolls for the spirit's appearance. |  | `gm_CheckEntityObjectSlots` `gm_RandomMod` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceItemsDialog:33` |
-| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:91` |
-| 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:62` |
-| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:80` |
+| 1 | Formula playback | ritual-done |  | Outcome roll | The game checks which of the 15 special objects the player already owns and rolls for the spirit's appearance. |  | `amt_GetPlayerInventoryInfo` `gm_RandomMod` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceItemsDialog:33` |
+| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_Text` `snd_Speech` | `d2_RunSeanceItemsDialog:91` |
+| 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_Text` `snd_Speech` | `d2_RunSeanceItemsDialog:62` |
+| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_Text` `snd_Speech` | `d2_RunSeanceItemsDialog:80` |
 | 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceItemsDialog:95` |
-| 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceItemsDialog:99` |
+| 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_ExitScript` | `d2_RunSeanceItemsDialog:99` |
 | 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so nothing needs stopping. |  | `d2_DestroyForm` | `d2_RunSeanceItemsDialog:99` |
 | 8 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceItemsDialog:98` |
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `enter` | d2_RunSeanceItemsDialog(building, result) | The seance flow runs ritual 2, the request for an object. |
 | `ritual-done` | d2_RunSeance returns | The incantation has finished. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 | `roll_fail` | input | bool | 0 |  | gm_RandomFloat01() + gv_CalcSeanceBonus(building) - 0.2 < 1.0. The spirit does not come. |
 | `script_running` | input | bool | 1 |  | d2_RunSeance returned a script handle. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
-| `no_item_possible` | input | bool | 0 |  | gm_CheckEntityObjectSlots fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked. |
+| `no_item_possible` | input | bool | 0 |  | amt_GetPlayerInventoryInfo fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked. |
 | `outcome` | output | int | -1 | 0 = object granted, text 0x40f2, 1 = money gift, text 0x40f3, 2 = spirit absent, text 0x40d3, -1 = pending | What the spirit did, shown to the player as text and voice. Held in local mode. |
 
 ## Sources

@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7 && o2_kind == 0x0e && entity_ok` | Study started | Action 0x5f (HE_UNI) is sent with the payer, the subject and the tuition from the orders. The student field is the entity found for id 0, not the ordered student (see notes). | `ret = 0x3b`<br>`msg = 0x5f`<br>returns `0x3b` | `cm_SendCopyEntityData` `cm_RequestChangeBits` | `ai_RunStudium:10` |
-| 1 | any state | run |  | Rejected | The orders do not describe a student and a subject. | `ret = 0`<br>returns `0` |  | `ai_RunStudium:26` |
+| 0 | any state | run | `o1_kind == 7 && o2_kind == 0x0e && entity_ok` | Study started | Action 0x5f (HE_UNI) is sent with the payer, the subject and the tuition from the orders. The student field is the entity found for id 0, not the ordered student (see notes). | `ret = 0x3b`<br>`msg = 0x5f`<br>returns `0x3b` | `cm_SendCopyEntityData` `cm_RequestChangeBits` | `am_ExecStudium:10` |
+| 1 | any state | run |  | Rejected | The orders do not describe a student and a subject. | `ret = 0`<br>returns `0` |  | `am_ExecStudium:26` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunStudium() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecStudium() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -57,13 +57,13 @@ stateDiagram-v2
 | `o2_kind` | input | int | 14 | 0..32 | Kind of the second order: must be 0x0e, the study choice. |
 | `entity_ok` | input | bool | 1 |  | gm_LookupEntityRecordById(0) returned a record. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunStudium` | C source | EXACT | GOLDTL `0x004a1080` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecStudium` | C source | EXACT | GOLDTL `0x004a1080` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

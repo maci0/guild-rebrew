@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-sabotage.json`](../../data/actions/action-sabotage.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x19. A hired saboteur character is created, walks to the target building and, unless a patrol catches him, a skill duel between the two houses decides whether the building is damaged. Each call first waits for the pending command at +0xc8 (character creation, movement, crime record), then runs the step for action_state. Kind 0x19 is HE_SABOTAGE (sabotage) in he_ActionNames.
 
@@ -96,13 +96,13 @@ stateDiagram-v2
 | 7 Caught, crime being recorded | `7` | normal | A patrol saw the saboteur. The action waits for the crime record so it can be linked to the patrol as evidence. |  |
 | 8 Held by patrol | `8` | normal | The patrol's action still holds the saboteur. He is let go when that action no longer names this sabotage. |  |
 | -1 / -2 Cleanup | `-1` | normal | The sabotage is over or was aborted. The next call removes the saboteur character and frees the record. |  |
-| Freed |  | final | The sabotage is over. he_FreeAction released the record. |  |
+| Freed |  | final | The sabotage is over. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | schedule |  | 0 Wait for saboteur character | A house orders a sabotage and a saboteur is hired for it. +0x52 is set one minute ahead. If no origin building is given (+0x10 == -1) a building of class 5 and type 0x16 is picked, or one of type 0xf when no type 0x16 building exists. The saboteur id is cleared (+0xc4 = -1) and cm_SendAllocCharacter(..., 0x174, "SABOTAGE") requests the character; the command id goes to +0xc8. | `cmd_done = 0` | `gm_AddTime` `gm_StartFilteredEntitySearch` `cm_SendAllocCharacter` | `he_ScheduleSabotage:14` |
+| 0 | Created | schedule |  | 0 Wait for saboteur character | A house orders a sabotage and a saboteur is hired for it. +0x52 is set one minute ahead. If no origin building is given (+0x10 == -1) a building of class 5 and type 0x16 is picked, or one of type 0xf when no type 0x16 building exists. The saboteur id is cleared (+0xc4 = -1) and cm_SendAllocCharacter(..., 0x174, "SABOTAGE") requests the character; the command id goes to +0xc8. | `cmd_done = 0` | `gm_AddTime` `gm_StartFilteredEntitySearch` `cm_SendAllocCharacter` | `he_AllocSabotage:14` |
 | 1 | 0 Wait for saboteur character | tick | `!cmd_done` | 0 Wait for saboteur character | The saboteur has not been created yet, so the action waits. The command id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. |  | `cm_GetCommandStatus` | `0x005613a9` |
 | 2 | 1 Send to target | tick | `!cmd_done` | 1 Send to target | The saboteur is not sent off while a command is still open: the id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. Not expected here, because state 0 clears +0xc8. |  | `cm_GetCommandStatus` | `0x005613a9` |
 | 3 | 2 Walking to target | tick | `!cmd_done` | 2 Walking to target | The saboteur's walk order has not been carried out yet, so the action waits: the movement command id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. |  | `cm_GetCommandStatus` | `0x005613a9` |
@@ -123,23 +123,23 @@ stateDiagram-v2
 | 18 | 3 At target, patrol check | tick | `!target_found \|\| !target_owned` | -1 / -2 Cleanup | The target building is gone or has no owner any more, so the action is aborted. |  |  | `0x005615a0` |
 | 19 | 3 At target, patrol check | tick | `patrol_near` | 7 Caught, crime being recorded | A patrol near the target catches the saboteur before he can act. he_DetectNearbyPatrolAction (radius 4000.0) found it. Crime 0x18 is recorded against the house (command id to +0xc8), the patrol's id stored in +0xcc, state 7 set and +0x52 stamped with the game time. |  | `he_DetectNearbyPatrolAction` `gm_TryRecordCrime` | `0x00561624` |
 | 20 | 3 At target, patrol check | tick |  | 4 Skill duel | Plays the pickup animation and sends the saboteur back to the origin building (+0x10). |  | `cm_RequestPlayAnimation` `ch_StartMovement` | `0x00561690` |
-| 21 | 4 Skill duel | tick | `!due` | 4 Skill duel | The moment of the sabotage has not come yet. gm_CompareGameTime(+0x52, now) >= 0. |  | `gm_CompareGameTime` | `0x0056182e` |
+| 21 | 4 Skill duel | tick | `!due` | 4 Skill duel | The moment of the sabotage has not come yet. gm_VergleicheDatum(+0x52, now) >= 0. |  | `gm_VergleicheDatum` | `0x0056182e` |
 | 22 | 4 Skill duel | tick | `!target_found \|\| !target_owned` | -1 / -2 Cleanup | The target building is gone or ownerless when the duel is due, so the sabotage is aborted without a result. | `fx_count = 0` |  | `0x00561852` |
-| 23 | 4 Skill duel | tick | `duel_won && !protected` | 5 Explosion | The sabotage succeeds and the explosion follows. gm_RandomFloat01() + gm_CalcSkillDuelScore(house, owner, 2) >= 1.0 and the owner has no active special object 0x2c0. The house gets text 0x1735. A human owner gets text 0x1736 (voice _NACHRICHTEN_HS_18), a computer owner cm_RequestCopyEntityData(house, owner, -0x19, 1). Crime 0x18 is recorded and every other human player gets text 0x1737. Next run in 10 minutes. | `fx_count = 0`<br>`result = 1` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `gm_HasActiveSpecialObject` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestCopyEntityData` `gm_TryRecordCrime` `gm_AddTime` | `0x00561a38` |
-| 24 | 4 Skill duel | tick | `protected` | 5 Explosion | The owner has special object 0x2c0 (also taken when the duel was won). The saboteur's house loses 1 action point; human parties get texts 0x1013 and 0x1011 (voice _NACHRICHTEN_HS_17). The state still advances to 5. | `fx_count = 0`<br>`result = 3` | `gm_HasActiveSpecialObject` `gm_ModifyHealth` `io_FormatTextBuffer` `he_PostEntityMessage` | `0x00561b52` |
-| 25 | 4 Skill duel | tick |  | -1 / -2 Cleanup | The sabotage fails and the building is not damaged, but the deed is recorded. The duel is lost and the owner has no protection: texts 0x1738 (house) and 0x1739 (owner), crime 0x18 recorded, state = -1. | `fx_count = 0`<br>`result = 2` | `io_FormatTextBuffer` `he_MessageBoxQuickjump` `gm_TryRecordCrime` | `0x00561c21` |
+| 23 | 4 Skill duel | tick | `duel_won && !protected` | 5 Explosion | The sabotage succeeds and the explosion follows. gm_RandomFloat01() + gm_CalcSkillDuelScore(house, owner, 2) >= 1.0 and the owner has no active special object 0x2c0. The house gets text 0x1735. A human owner gets text 0x1736 (voice _NACHRICHTEN_HS_18), a computer owner cm_RequestCopyEntityData(house, owner, -0x19, 1). Crime 0x18 is recorded and every other human player gets text 0x1737. Next run in 10 minutes. | `fx_count = 0`<br>`result = 1` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `ob_PotionActive` `io_sprintf` `he_MessageBoxQuickjump` `cm_RequestCopyEntityData` `gm_TryRecordCrime` `gm_AddTime` | `0x00561a38` |
+| 24 | 4 Skill duel | tick | `protected` | 5 Explosion | The owner has special object 0x2c0 (also taken when the duel was won). The saboteur's house loses 1 action point; human parties get texts 0x1013 and 0x1011 (voice _NACHRICHTEN_HS_17). The state still advances to 5. | `fx_count = 0`<br>`result = 3` | `ob_PotionActive` `gm_ModifyHealth` `io_sprintf` `he_PostEntityMessage` | `0x00561b52` |
+| 25 | 4 Skill duel | tick |  | -1 / -2 Cleanup | The sabotage fails and the building is not damaged, but the deed is recorded. The duel is lost and the owner has no protection: texts 0x1738 (house) and 0x1739 (owner), crime 0x18 recorded, state = -1. | `fx_count = 0`<br>`result = 2` | `io_sprintf` `he_MessageBoxQuickjump` `gm_TryRecordCrime` | `0x00561c21` |
 | 26 | 5 Explosion | tick | `fx_count >= 1` | 6 Walking home | The explosion has been shown, so only the saboteur's way home is left. The counter at +0xc2 is 1 or more. |  |  | `0x0056211d` |
 | 27 | 5 Explosion | tick | `!target_found` | -1 / -2 Cleanup | The target building vanished before the explosion could be shown, so the action is aborted. |  |  | `0x00561d51` |
-| 28 | 5 Explosion | tick |  | 5 Explosion | If the building has a scene object (+0x61): sends an event record of kind 0x4f for the building with value rand(16) + 20 - 3 * building prototype byte +0x247, and, when the caller's scene context is 0, plays the Explosion sound and spawns smoke, rock debris and an explosion emitter at it. Then stamps +0x52 with now + rand(2) minutes and increments the byte at +0xc2. | `damage_sent = scene_object`<br>`fx_count++` | `sb_PrepareVoice` `d3snd_PlayObjectSound` `d3_SelectSceneContext` `gm_RandomMod` `cm_SendCopyEntityData` `d3_TransformPoint` `d3_CreateSmokeEmitter` `d3_SpawnRockDebrisEffect` `d3_CreateExplosionEmitter` `gm_AddTime` | `0x00562096` |
+| 28 | 5 Explosion | tick |  | 5 Explosion | If the building has a scene object (+0x61): sends an event record of kind 0x4f for the building with value rand(16) + 20 - 3 * building prototype byte +0x247, and, when the caller's scene context is 0, plays the Explosion sound and spawns smoke, rock debris and an explosion emitter at it. Then stamps +0x52 with now + rand(2) minutes and increments the byte at +0xc2. | `damage_sent = scene_object`<br>`fx_count++` | `sb_GetHandle` `d3snd_PlayOnce` `d3_SelectUniverse` `gm_RandomMod` `cm_SendCopyEntityData` `d3r_World` `d3t_PartCreateExpSmoke` `d3t_PartCreateExpSpray` `d3t_PartCreateExp` `gm_AddTime` | `0x00562096` |
 | 29 | 6 Walking home | tick | `!saboteur_found` | -1 / -2 Cleanup | The saboteur character no longer exists on the way home, so the action goes straight to cleanup. |  |  | `0x005620c2` |
 | 30 | 6 Walking home | tick | `saboteur_moving` | 6 Walking home | Still walking home: check again in 4 minutes. |  | `gm_AddTime` | `0x0056211d` |
 | 31 | 6 Walking home | tick |  | -1 / -2 Cleanup | The saboteur is home again and his job is done. state = -1. |  |  | `0x005620de` |
-| 32 | 7 Caught, crime being recorded | tick | `!target_found \|\| !patrol_action_found \|\| !patrol_holds \|\| !crime_cmd_valid` | -1 / -2 Cleanup | Target gone, the patrol's action (+0xcc) gone, its +0xd4 no longer names this action's serial, or no crime command id. |  | `gm_StartFilteredEntitySearch` `he_StartHandlungSearch` | `0x005616e0` |
+| 32 | 7 Caught, crime being recorded | tick | `!target_found \|\| !patrol_action_found \|\| !patrol_holds \|\| !crime_cmd_valid` | -1 / -2 Cleanup | Target gone, the patrol's action (+0xcc) gone, its +0xd4 no longer names this action's serial, or no crime command id. |  | `gm_StartFilteredEntitySearch` `he_ff_Handlung` | `0x005616e0` |
 | 33 | 7 Caught, crime being recorded | tick |  | 8 Held by patrol | Links the recorded crime to the patrol as evidence (cm_RequestLinkEvidence) when both results exist. Next run in 10 minutes. |  | `gm_LookupEntityRecordById` `cm_GetCommandResult` `cm_RequestLinkEvidence` `gm_AddTime` | `0x0056173f` |
-| 34 | 8 Held by patrol | tick | `!patrol_action_found` | -1 / -2 Cleanup | The patrol's action no longer exists, so nobody holds the saboteur and the sabotage is ended. |  | `he_StartHandlungSearch` | `0x0056177a` |
+| 34 | 8 Held by patrol | tick | `!patrol_action_found` | -1 / -2 Cleanup | The patrol's action no longer exists, so nobody holds the saboteur and the sabotage is ended. |  | `he_ff_Handlung` | `0x0056177a` |
 | 35 | 8 Held by patrol | tick | `patrol_holds` | 8 Held by patrol | The patrol action still names this action in +0xd4: wait 6 more minutes. |  | `gm_AddTime` | `0x0056179f` |
 | 36 | 8 Held by patrol | tick |  | 6 Walking home | Released by the patrol: walks the saboteur home (+0x10), next check in 4 minutes. |  | `ch_StartMovement` `gm_AddTime` | `0x00561805` |
-| 37 | -1 / -2 Cleanup | tick |  | Freed | Removes the saboteur character (cm_RequestKillSpieler(id, 1)) if +0xc4 is not -1 and frees the record. |  | `cm_RequestKillSpieler` `he_FreeAction` | `0x00562145` |
+| 37 | -1 / -2 Cleanup | tick |  | Freed | Removes the saboteur character (cm_RequestKillSpieler(id, 1)) if +0xc4 is not -1 and frees the record. |  | `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `0x00562145` |
 | 38 | 0 Wait for saboteur character | cancel |  | -1 / -2 Cleanup | External write of -1 or -2 to action_state. |  |  | `0x00562158` |
 | 39 | 1 Send to target | cancel |  | -1 / -2 Cleanup | External write of -1 or -2 to action_state. |  |  | `0x00562158` |
 | 40 | 2 Walking to target | cancel |  | -1 / -2 Cleanup | External write of -1 or -2 to action_state. |  |  | `0x00562158` |
@@ -154,7 +154,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `schedule` | he_ScheduleSabotage(action) | Start handler registered for action kind 0x19. |
+| `schedule` | he_AllocSabotage(action) | Start handler registered for action kind 0x19. |
 | `tick` | he_RunSabotage(action) | One call from the action scheduler. |
 | `cancel` | action_state = -1 / -2 | Code outside this function ends the action. |
 
@@ -169,12 +169,12 @@ stateDiagram-v2
 | `saboteur_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xc4) found the saboteur. |
 | `saboteur_moving` | input | bool | 0 |  | The saboteur's character instance has +0x128 nonzero. |
 | `patrol_near` | input | bool | 0 |  | he_DetectNearbyPatrolAction found a patrol within 4000.0 of the target. |
-| `patrol_action_found` | input | bool | 1 |  | he_StartHandlungSearch(1, 1, +0xcc) found the patrol's action. |
+| `patrol_action_found` | input | bool | 1 |  | he_ff_Handlung(1, 1, +0xcc) found the patrol's action. |
 | `patrol_holds` | input | bool | 1 |  | The patrol action's +0xd4 equals this action's serial. |
 | `crime_cmd_valid` | input | bool | 1 |  | +0xc8 (result of gm_TryRecordCrime) is not -1. |
 | `due` | input | bool | 1 |  | The time at +0x52 has passed. Only state 4 tests it itself. |
 | `duel_won` | input | bool | 1 |  | gm_RandomFloat01() + gm_CalcSkillDuelScore(house, owner, 2) >= 1.0. |
-| `protected` | input | bool | 0 |  | gm_HasActiveSpecialObject(owner, 0x2c0) is nonzero. |
+| `protected` | input | bool | 0 |  | ob_PotionActive(owner, 0x2c0) is nonzero. |
 | `scene_object` | input | bool | 1 |  | The target building has a scene object pointer at +0x61. |
 | `fx_count` | internal | int | 0 | 0.. | Byte at +0xc2: effect passes played in state 5. Cleared by state 4. |
 | `cost_paid` | output | bool | 0 |  | The cost at +0xd0 was transferred from the house. |
@@ -186,7 +186,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunSabotage` | native disassembly | EXACT | GOLDTL `0x00561380` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_ScheduleSabotage` | C source | EXACT | GOLDTL `0x005612e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocSabotage` | C source | EXACT | GOLDTL `0x005612e0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Sub-machines
 
@@ -195,9 +195,9 @@ stateDiagram-v2
 ## Notes
 
 - Every transition of he_RunSabotage (GOLDDETL 0x00547550) was read from the GOLDTL disassembly (jump table at 0x00562158, index action_state + 2, range -2 to 8).
-- In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_RegisterActionHandlers:141: he_StartHausbrand, he_RunHausbrand; see action-hausbrand): the request (he_RunSabotage:282-291) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunHausbrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
+- In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_Open2:141: he_AllocEvtBrand, he_RunEvtBrand; see action-hausbrand): the request (he_RunSabotage:282-291) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunEvtBrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
 - State 5 has a second effect branch for +0xc2 != 0 (random dummy_TUER, dummy_FAHNE or dummy_RAUCH_0 anchor), unreachable because the state is left as soon as +0xc2 >= 1 (0x00561c33).
 - Only state 4 compares +0x52 with the game time. The other waits rely on the scheduler honoring +0x52, which is outside this function.
 - States 3 (to 4), 5 and 6 do not test the saboteur's arrival before acting; state 4 uses the time at +0x52 left by state 2.
 - The handler of the kind 0x4f event record (building damage) is outside this slice part.
-- he_ScheduleSabotage: GOLD 0x005590c0, GOLDDE 0x00558e70, GOLDTL 0x005612e0 and GOLDDETL 0x005474b0. he_RunSabotage: GOLD 0x00559160, GOLDDE 0x00558f10, GOLDTL 0x00561380 and GOLDDETL 0x00547550.
+- he_AllocSabotage: GOLD 0x005590c0, GOLDDE 0x00558e70, GOLDTL 0x005612e0 and GOLDDETL 0x005474b0. he_RunSabotage: GOLD 0x00559160, GOLDDE 0x00558f10, GOLDTL 0x00561380 and GOLDDETL 0x00547550.

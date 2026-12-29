@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 0x6e, InitBetrieb (give a Betrieb, a business building, its first master). he_StartInitBetrieb requests a worker or a new character and stores the command id at +0xac. State 0 waits for that command, then makes the new character the building's owner or manager, moves credits and frees the record. Kind 0x6e is HE_INIT_BETRIEB (set up a business) in he_ActionNames.",
+  "summary": "Runs action kind 0x6e, InitBetrieb (give a Betrieb, a business building, its first master). he_AllocInitBetrieb requests a worker or a new character and stores the command id at +0xac. State 0 waits for that command, then makes the new character the building's owner or manager, moves credits and frees the record. Kind 0x6e is HE_INIT_BETRIEB (set up a business) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartInitBetrieb",
+      "function": "he_AllocInitBetrieb",
       "module": "GOLDTL",
       "va": "0x0056de60",
       "basis": "source"
@@ -105,7 +105,7 @@
       "id": "s0",
       "label": "0 Waiting for character",
       "value": "0",
-      "doc": "The business waits until the game has created its new master. he_StartInitBetrieb sent cm_RequestAssignWorker (building prototype type not 2) or cm_RequestAllocSpieler (type 2) and stored the command id at +0xac."
+      "doc": "The business waits until the game has created its new master. he_AllocInitBetrieb sent cm_RequestAssignWorker (building prototype type not 2) or cm_RequestAllocSpieler (type 2) and stored the command id at +0xac."
     },
     {
       "id": "ending",
@@ -116,7 +116,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The business has its new master, or staffing it failed or was cancelled. he_FreeAction released the record.",
+      "doc": "The business has its new master, or staffing it failed or was cancelled. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -140,7 +140,7 @@
       "calls": [
         "cm_GetCommandResult",
         "gm_SearchTable67",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No character was created or the building is gone, so the business stays unstaffed and the record is freed.",
       "src": "he_RunInitBetrieb:18"
@@ -157,7 +157,7 @@
         "cm_SendSetGebBesitzer",
         "cm_RequestMoveCredits",
         "gm_ConvertUnitsToAmount",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The business gets its new master, who gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character.",
       "src": "he_RunInitBetrieb:38"
@@ -175,11 +175,11 @@
       "calls": [
         "cm_SendSetGebBesitzer",
         "cm_RequestMoveCredits",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_GetEntityReturnTarget",
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "As above, then credit +0xbc to the owner slot entity, set the new character as owner in both ids and send it to its return target (movement tag from str_InitBetrieb). Falls through into the free.",
       "src": "he_RunInitBetrieb:57"
@@ -189,7 +189,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled from outside; the record is freed without changing ownership.",
       "src": "he_RunInitBetrieb:57"
@@ -203,7 +203,7 @@
     }
   ],
   "notes": [
-    "he_StartInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.",
+    "he_AllocInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.",
     "The owner slot pointer at he_RunInitBetrieb:42 is computed from owner_slot_index even when it is 0xffff; the null test at he_RunInitBetrieb:43 cannot fail. The machine does not model that out-of-range read.",
     "he_RunInitBetrieb: GOLD 0x00565be0, GOLDDE 0x00565940, GOLDTL 0x0056df50 and GOLDDETL 0x00553f50."
   ]

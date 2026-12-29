@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action_record)->action_state",
   "sources": [
     {
-      "function": "he_StartEinbruch",
+      "function": "he_AllocEinbruch",
       "module": "GOLDTL",
       "va": "0x00569f70",
       "basis": "source"
@@ -75,7 +75,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_StartHandlungSearch(1, 1, +0xb8) still finds the patrol action."
+      "doc": "he_ff_Handlung(1, 1, +0xb8) still finds the patrol action."
     },
     {
       "name": "patrol_bound",
@@ -130,13 +130,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_StartEinbruch()",
-      "doc": "Create handler, called once from he_CreateEventFromRequest."
+      "label": "he_AllocEinbruch()",
+      "doc": "Create handler, called once from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
       "label": "he_RunEinbruch()",
-      "doc": "Dispatch call from he_RunDueActions once due_time has passed."
+      "doc": "Dispatch call from he_Update once due_time has passed."
     },
     {
       "id": "cancel",
@@ -217,11 +217,11 @@
       ],
       "doc": "Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second.",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime"
       ],
-      "src": "he_StartEinbruch:15"
+      "src": "he_AllocEinbruch:15"
     },
     {
       "from": "created",
@@ -230,11 +230,11 @@
       "guard": "!duplicate",
       "doc": "The burglary is on and the thieves leave in a moment. due_time = now + 1 second.",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime"
       ],
-      "src": "he_StartEinbruch:20"
+      "src": "he_AllocEinbruch:20"
     },
     {
       "from": "s0",
@@ -396,7 +396,7 @@
         "gm_LookupEntityRecordById",
         "gm_RandomMod",
         "gm_ConvertUnitsToAmount",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestTransferCurrencyNoKill",
         "cm_BeginPacketFieldDelta",
@@ -429,10 +429,10 @@
         "result = 1",
         "thieves_assigned = 0"
       ],
-      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Money = inventory value of the target * (1 + random(0..49) * 0.001) * (1 + tech * 0.0025) with tech = gm_GetBuildingTechEffect(burglars' home building, 1, 1), floored at 0, moved with cm_RequestTransferCurrencyNoKill; attribute 0x69 of the home building set. Each object in the linked container is taken, quantity max(1, amount * 0.1 * gm_GetMsgField), with a roll of random(0..99) > 50 unless its type is 0x1c1 to 0x1c7, 0x2af or 0x2b0 (cm_SendSellObjekt). Messages 0x19e6 (employer, with loot list) and 0x19e8 (victim). The type 0xca link object is removed, then he_FreeAction.",
+      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Money = inventory value of the target * (1 + random(0..49) * 0.001) * (1 + tech * 0.0025) with tech = gm_GetBuildingTechEffect(burglars' home building, 1, 1), floored at 0, moved with cm_RequestTransferCurrencyNoKill; attribute 0x69 of the home building set. Each object in the linked container is taken, quantity max(1, amount * 0.1 * gm_GetMsgField), with a roll of random(0..99) > 50 unless its type is 0x1c1 to 0x1c7, 0x2af or 0x2b0 (cm_SendSellObjekt). Messages 0x19e6 (employer, with loot list) and 0x19e8 (victim). The type 0xca link object is removed, then he_FreeHandlungsEinheit.",
       "calls": [
         "gm_SetupEntityQuery",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "gm_GetScaledEntitySkill",
@@ -450,7 +450,7 @@
         "gm_GetEntityTableEntry",
         "he_MessageBoxQuickjump",
         "cm_SendRemoveLinkedObject",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ad0b"
     },
@@ -463,12 +463,12 @@
         "result = 2",
         "thieves_assigned = 0"
       ],
-      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Messages 0x19e7 (employer, if a player) and 0x19e9 (victim, if a player). The type 0xca link object is removed, then he_FreeAction.",
+      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Messages 0x19e7 (employer, if a player) and 0x19e9 (victim, if a player). The type 0xca link object is removed, then he_FreeHandlungsEinheit.",
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
         "gm_SetupEntityQuery",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "gm_GetScaledEntitySkill",
@@ -477,10 +477,10 @@
         "gm_RandomFloat01",
         "he_HasNoActiveAction0x62",
         "gm_TryRecordCrime",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendRemoveLinkedObject",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ad1e"
     },
@@ -501,7 +501,7 @@
       "actions": [
         "thieves_assigned = 0"
       ],
-      "doc": "Each thief found: character actions cancelled, ch_StartMovement to the home building (or to -1 if it is gone) with tag \"Einbruch\", he_AssignActionSlot(0, 0, thief, 0). Then he_FreeAction.",
+      "doc": "Each thief found: character actions cancelled, ch_StartMovement to the home building (or to -1 if it is gone) with tag \"Einbruch\", he_AssignActionSlot(0, 0, thief, 0). Then he_FreeHandlungsEinheit.",
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_SetupEntityQuery",
@@ -509,7 +509,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ae76"
     },
@@ -524,7 +524,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056ae76",
       "doc": "Cleanup after a framework cancel: the thieves stop what they do, walk home and are detached from the burglary, then the record is freed."
@@ -539,6 +539,6 @@
     "he_HasNoActiveAction0x62 (RELOC in all three clients) returns 0 when a kind 0x62 Schutzgeld (protection money) record targets this building (+0xb0 = building id) with answer +0xb8 == 1, that is the owner has agreed to pay the collector; otherwise 1 (he_HasNoActiveAction0x62:4-9). So a burglary fails while a paid Schutzgeld demand on the target is still running. It does not test building bit 0x100, which marks the paid protection for 0x30 hours.",
     "GoldDETL and Gold differ only in the addresses of the amount format string and the empty loot text (macro EINBRUCH_EMPTY_LOOT_TEXT).",
     "Create handler registered for action kind 0x3f; the per-step handler is he_RunEinbruch, which owns the states after this decision.",
-    "he_StartEinbruch: GOLD 0x00561c40, GOLDDE 0x005619a0, GOLDTL 0x00569f70 and GOLDDETL 0x0054ffb0. he_RunEinbruch: GOLD 0x00561cc0, GOLDDE 0x00561a20, GOLDTL 0x00569ff0 and GOLDDETL 0x00550030."
+    "he_AllocEinbruch: GOLD 0x00561c40, GOLDDE 0x005619a0, GOLDTL 0x00569f70 and GOLDDETL 0x0054ffb0. he_RunEinbruch: GOLD 0x00561cc0, GOLDDE 0x00561a20, GOLDTL 0x00569ff0 and GOLDDETL 0x00550030."
   ]
 }

@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunEntfuehrungHostage",
+      "function": "he_RunSpielerEntfuehrt",
       "module": "GOLDTL",
       "va": "0x00569760",
       "basis": "native"
@@ -70,8 +70,8 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunEntfuehrungHostage(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "label": "he_RunSpielerEntfuehrt(action)",
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -96,7 +96,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The victim is no longer held through this action. he_FreeAction released the record.",
+      "doc": "The victim is no longer held through this action. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -123,14 +123,14 @@
       ],
       "doc": "The counter reached 0 and the victim is set free. Posts text 0x19da with kind 0x5fb to the victim, starts movement home with tag at 0x6a69c8 when the victim has a character object (+0x184) and he_GetEntityHomeTarget succeeds, sends -1 for building +0x65 and frees the record.",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "he_GetEntityHomeTarget",
         "ch_StartMovement",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00569805"
     },
@@ -139,9 +139,9 @@
       "to": "freed",
       "event": "tick",
       "guard": "lookups_ok && held_level == 0 && !flag2",
-      "doc": "Jumps straight to he_FreeAction at 0x569a1f.",
+      "doc": "Jumps straight to he_FreeHandlungsEinheit at 0x569a1f.",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x005697ff"
     },
@@ -164,7 +164,7 @@
       "doc": "The victim stays locked up, guarding costs the hideout owner 2 action points and the victim gets a message, but no ransom is demanded. he_RegisterApEvent(hideout owner index, [0x14b5280], -2, 0), where -2 is the change of action points, text 0x19c2 with kind 0x5f0 to the victim, then return.",
       "calls": [
         "he_RegisterApEvent",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "src": "0x0056991e"
@@ -190,10 +190,10 @@
       "from": "cancelled",
       "to": "freed",
       "event": "tick",
-      "doc": "The hostage case is dropped and the victim no longer counts as held. Clears victim byte +0x1b1 when the victim exists, then he_FreeAction.",
+      "doc": "The hostage case is dropped and the victim no longer counts as held. Clears victim byte +0x1b1 when the victim exists, then he_FreeHandlungsEinheit.",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00569a05"
     },
@@ -208,8 +208,8 @@
   "notes": [
     "GOLD (0x00561480), GOLDTL (0x00569760) and GOLDDETL (0x0054f7a0) all have 723 bytes. The machine was read from the GOLDTL disassembly; the C body agrees with it.",
     "The handler does not change +0x52 in state 0. he_InitAction0x3d copies gm_GameTime to +0x52 and +0xb4 (he_InitAction0x3d:3), so how often the holding branch repeats depends on the scheduler and on who changes victim byte +0x1b1; both are outside this function.",
-    "The writers of victim byte +0x1b1 (hostage counter) are not in this file. Kind 0x3e is handled by gm_HandleLoesegeld.",
+    "The writers of victim byte +0x1b1 (hostage counter) are not in this file. Kind 0x3e is handled by he_RunLoesegeld.",
     "If held_level were above 4 the share is 0.1 (unsigned compare jb at 0x569939). If it matched none of the cases the share local would be uninitialised; that cannot happen for a nonzero byte.",
-    "Before testing the counter, every state 0 call with both lookups ok writes the victim id into the local building field +0x65 when it holds -1 (0x005697e2, he_RunEntfuehrungHostage:28), also on the holding paths and on peers without flags & 2."
+    "Before testing the counter, every state 0 call with both lookups ok writes the victim id into the local building field +0x65 when it holds -1 (0x005697e2, he_RunSpielerEntfuehrt:28), also on the holding paths and on peers without flags & 2."
   ]
 }

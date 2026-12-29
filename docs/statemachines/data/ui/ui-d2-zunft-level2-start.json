@@ -5,7 +5,7 @@
   "parent": "map-ui-places",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
+  "summary": "Entry point of a Zunft (guild) action that needs a target building. amt_PossblUseEhrenamtLevel2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
   "sources": [
     {
       "function": "d2_StartZunftLevel2Action",
@@ -20,7 +20,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Result of amt_CanUpgradeBuildingTier2 for the local player: 1 allowed, -1 failed, other values blocked.",
+      "doc": "Result of amt_PossblUseEhrenamtLevel2 for the local player: 1 allowed, -1 failed, other values blocked.",
       "min": -1,
       "max": 1
     }
@@ -63,7 +63,7 @@
       "to": "check",
       "event": "start",
       "calls": [
-        "amt_CanUpgradeBuildingTier2"
+        "amt_PossblUseEhrenamtLevel2"
       ],
       "doc": "The action button was pressed.",
       "src": "d2_StartZunftLevel2Action:8"
@@ -84,7 +84,7 @@
       "to": "idle",
       "guard": "can == -1",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The check failed outright: the generic 'action failed' message is shown.",
       "src": "d2_StartZunftLevel2Action:13"
@@ -93,9 +93,9 @@
       "from": "check",
       "to": "idle",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
-      "doc": "Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message.",
+      "doc": "Another blocker applies. sv_CompareSpielerAps(player, 5) shows the matching message.",
       "src": "d2_StartZunftLevel2Action:16"
     },
     {

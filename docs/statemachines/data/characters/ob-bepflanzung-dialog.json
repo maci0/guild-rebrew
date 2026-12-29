@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the building's record."
+      "doc": "gm_ff_Objekt found the building's record."
     },
     {
       "name": "form_ok",
@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The cell has the PFLANZBAR texture and plt_CheckZoneAvailability accepts it."
+      "doc": "The cell has the PFLANZBAR texture and plt_PlantEntryValid accepts it."
     },
     {
       "name": "cmd_result",
@@ -86,7 +86,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_LoadObjectFile loaded the preview group."
+      "doc": "d3_LoadObjectGroup loaded the preview group."
     },
     {
       "name": "clicked",
@@ -102,7 +102,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_RunFrameLoop returned nonzero."
+      "doc": "MASTER returned nonzero."
     },
     {
       "name": "sel",
@@ -185,7 +185,7 @@
     },
     {
       "id": "frame-end",
-      "label": "main_RunFrameLoop()",
+      "label": "MASTER()",
       "doc": "The dialog finished one frame of the game loop."
     }
   ],
@@ -229,7 +229,7 @@
       "event": "open",
       "guard": "!building_found",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x005c53bb",
       "doc": "No building belongs to the plot, so the tool does not open."
@@ -257,14 +257,14 @@
         "fee = 0"
       ],
       "calls": [
-        "gm_NextEntityQueryMatch",
+        "gm_fn_Objekt",
         "d2_SetFormVisibility",
         "d2_SetForm",
         "d2_AddElementToWindow",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
-        "plt_FindPlantInfo",
-        "d3_LoadObjectFile"
+        "plt_GetInfo",
+        "d3_LoadObjectGroup"
       ],
       "doc": "Hides the info panel, builds one radio button per plant type and loads the first preview in the first loop pass.",
       "src": "0x005c543e"
@@ -276,9 +276,9 @@
       "guard": "hit && has_preview && !cell_ok",
       "calls": [
         "d3_PickFloorPoint",
-        "d3_SetNodePosition",
-        "plt_CheckZoneAvailability",
-        "d3_SetSubtreeColor"
+        "d3_SetObjectPosition",
+        "plt_PlantEntryValid",
+        "d3t_HighlightObjectTreeColored"
       ],
       "src": "0x005c5655",
       "doc": "The cursor moved to a spot where planting is not allowed and the preview turns red."
@@ -289,7 +289,7 @@
       "event": "pick",
       "calls": [
         "d3_PickFloorPoint",
-        "d3_SetSubtreeColor"
+        "d3t_HighlightObjectTreeColored"
       ],
       "src": "0x005c5506",
       "doc": "The cursor is still on a spot where planting is allowed, or it points at no ground."
@@ -301,9 +301,9 @@
       "guard": "hit && has_preview && cell_ok",
       "calls": [
         "d3_PickFloorPoint",
-        "d3_SetNodePosition",
-        "plt_CheckZoneAvailability",
-        "d3_SetSubtreeColor"
+        "d3_SetObjectPosition",
+        "plt_PlantEntryValid",
+        "d3t_HighlightObjectTreeColored"
       ],
       "src": "0x005c5629",
       "doc": "The cursor moved back to a spot where planting is allowed and the preview loses its red color."
@@ -314,7 +314,7 @@
       "event": "pick",
       "calls": [
         "d3_PickFloorPoint",
-        "d3_SetSubtreeColor"
+        "d3t_HighlightObjectTreeColored"
       ],
       "doc": "Without a hit the last verdict is kept.",
       "src": "0x005c5655"
@@ -359,8 +359,8 @@
         "eval_ObjektPreis2Credits",
         "cm_RequestMoveCredits",
         "init_SetPflanzenMap",
-        "d3_SetNodePosition",
-        "d3_AnimateObjectTransform"
+        "d3_SetObjectPosition",
+        "d3t_SetObject"
       ],
       "doc": "The new plant object starts 60 units below the spot and rises in 0x32 steps.",
       "src": "0x005c5743"
@@ -406,9 +406,9 @@
       ],
       "calls": [
         "d2_SelectRadioGroup",
-        "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "plt_GetInfo",
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c583e",
       "doc": "The next plant of the list is selected and its preview model replaces the old one."
@@ -424,9 +424,9 @@
       ],
       "calls": [
         "d2_SelectRadioGroup",
-        "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "plt_GetInfo",
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c583e",
       "doc": "The next plant of the list is selected and its preview model replaces the old one."
@@ -442,9 +442,9 @@
       ],
       "calls": [
         "d2_SelectRadioGroup",
-        "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "plt_GetInfo",
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c583e",
       "doc": "The previous plant of the list is selected and its preview model replaces the old one."
@@ -460,9 +460,9 @@
       ],
       "calls": [
         "d2_SelectRadioGroup",
-        "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "plt_GetInfo",
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c583e",
       "doc": "The previous plant of the list is selected and its preview model replaces the old one."
@@ -477,9 +477,9 @@
         "close_requested = close_requested || !preview_ok"
       ],
       "calls": [
-        "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "plt_GetInfo",
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c57ef",
       "doc": "The clicked plant is selected and its preview model replaces the old one."
@@ -494,9 +494,9 @@
         "close_requested = close_requested || !preview_ok"
       ],
       "calls": [
-        "plt_FindPlantInfo",
-        "d3_DestroyObject",
-        "d3_LoadObjectFile"
+        "plt_GetInfo",
+        "d3_KillObject",
+        "d3_LoadObjectGroup"
       ],
       "src": "0x005c57ef",
       "doc": "The clicked plant is selected and its preview model replaces the old one."
@@ -510,8 +510,8 @@
         "has_preview = 0"
       ],
       "calls": [
-        "main_RunFrameLoop",
-        "d3_DestroyObject",
+        "MASTER",
+        "d3_KillObject",
         "d2_ClearRadioGroup",
         "d2_SetFormVisibility",
         "d2_DestroyForm"
@@ -528,8 +528,8 @@
         "has_preview = 0"
       ],
       "calls": [
-        "main_RunFrameLoop",
-        "d3_DestroyObject",
+        "MASTER",
+        "d3_KillObject",
         "d2_ClearRadioGroup",
         "d2_SetFormVisibility",
         "d2_DestroyForm"
@@ -542,7 +542,7 @@
       "to": "valid",
       "event": "frame-end",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "0x005c5939",
       "doc": "The tool stays open for another frame."
@@ -552,7 +552,7 @@
       "to": "invalid",
       "event": "frame-end",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "0x005c5939",
       "doc": "The tool stays open for another frame."
@@ -560,11 +560,11 @@
   ],
   "notes": [
     "Native evidence: GOLDTL 0x005c5310, 1664 bytes, decompiler output and call list. The C body agrees on every branch.",
-    "The loop only ends when main_RunFrameLoop returns 0. main_RunFrameLoop (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (main_RunFrameLoop:87-94). It returns 0 at once only if the handler is already registered lower on the stack (main_RunFrameLoop:74-79). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (main_RunFrameLoop:34) or at a round end on the world HUD (main_RunFrameLoop:519). The frame-end guard !loop_alive || close_requested models this.",
+    "The loop only ends when MASTER returns 0. MASTER (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (MASTER:87-94). It returns 0 at once only if the handler is already registered lower on the stack (MASTER:74-79). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (MASTER:34) or at a round end on the world HUD (MASTER:523). The frame-end guard !loop_alive || close_requested models this.",
     "A failed preview load reports \"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup\" and requests the close (0x005c58e3).",
     "The preview path is <groups>vegetation/*pfl_<name>_04.ogr.",
     "Before the first preview is loaded at the end of the first pass, a left click over the ground sends the plant command with a null plant info pointer (0x005c5697 reads its type through [esp+0x24], still 0); the model does not cover this first-frame case.",
-    "The plant command wait runs main_RunFrameLoop(0, 0x677c7) until cm_GetCommandStatus is nonzero; there is no timeout.",
+    "The plant command wait runs MASTER(0, 0x677c7) until cm_GetCommandStatus is nonzero; there is no timeout.",
     "ob_HandleBepflanzung: GOLD 0x005b9880, GOLDDE 0x005b9730, GOLDTL 0x005c5310 and GOLDDETL 0x005a7590. GOLDDETL 0x005a7590 was disassembled and compared with GOLDTL 0x005c5310: both are 485 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (for example 0x0064d470 against 0x00605860)."
   ]
 }

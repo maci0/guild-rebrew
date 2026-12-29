@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_StartAllocGeliebte",
+      "function": "he_AllocGeliebte",
       "module": "GOLDTL",
       "va": "0x00556a20",
       "status": "RELOC",
@@ -43,14 +43,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs."
     }
   ],
   "events": [
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70)."
+      "doc": "he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70)."
     }
   ],
   "initial": "created",
@@ -58,7 +58,7 @@
     {
       "id": "created",
       "label": "Record filled, action_state 0",
-      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1."
     },
     {
       "id": "untouched",
@@ -91,7 +91,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "he_StartAllocGeliebte:9",
+      "src": "he_AllocGeliebte:9",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -107,7 +107,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte:16",
+      "src": "he_AllocGeliebte:16",
       "doc": "The chosen character no longer exists."
     },
     {
@@ -123,7 +123,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte:20",
+      "src": "he_AllocGeliebte:20",
       "doc": "The chosen character is already somebody's lover."
     },
     {
@@ -142,13 +142,13 @@
         "cm_SendTraceEnd",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte:24",
+      "src": "he_AllocGeliebte:24",
       "doc": "The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32."
     }
   ],
   "notes": [
-    "Create handler registered for action kind 0x6f; the per-step handler is he_RunAction0x6f, which owns the states after this decision.",
-    "The owner record (f_ac) is used at he_StartAllocGeliebte:26 without a null check.",
+    "Create handler registered for action kind 0x6f; the per-step handler is he_RunGeliebte, which owns the states after this decision.",
+    "The owner record (f_ac) is used at he_AllocGeliebte:26 without a null check.",
     "Addresses: GOLD 0x0054e9c0, GOLDDE 0x0054e770, GOLDTL 0x00556a20 and GOLDDETL 0x0053cdd0."
   ]
 }

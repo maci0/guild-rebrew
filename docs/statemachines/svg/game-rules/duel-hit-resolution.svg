@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1131 864" width="1131" height="864" role="img" aria-labelledby="t d" data-machine="duel-hit-resolution" data-key="f4af644e4f50" data-body="0 74 1131 790">
-<title id="t">Combat hit resolution</title><desc id="d">gm_ResolveDuelHit runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1131 864" width="1131" height="864" role="img" aria-labelledby="t d" data-machine="duel-hit-resolution" data-key="c32bf182ab9e" data-body="0 74 1131 790">
+<title id="t">Combat hit resolution</title><desc id="d">cmb_AttackCallback runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

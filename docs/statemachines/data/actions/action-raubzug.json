@@ -185,7 +185,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The raid is over. he_FreeAction released the record.",
+      "doc": "The raid is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -200,7 +200,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Target building missing: frees the record at once.",
       "src": "0x0056ef52"
@@ -290,7 +290,7 @@
       "event": "tick",
       "guard": "!cmd_pending && arrest_valid",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_GetCommandResult",
         "cm_RequestLinkEvidence",
         "gm_AddTime"
@@ -312,7 +312,7 @@
       "event": "tick",
       "guard": "patrol_holds == 2",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The patrol action that held the raiders no longer exists, so the raid is aborted.",
       "src": "0x0056f360"
@@ -345,7 +345,7 @@
         "gm_SetupEntityQuery",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "If the target exists and the raiding house resolves, the game requests a fine transfer and sends texts 0x19ea and 0x19eb. If building +0xbc resolves, it sends the fine as a delta to attribute 0x65; when the raiding house does not resolve, that delta comes from an uninitialized local. Every actor takes a health delta of -(100 + gm_RandomMod(100)). Actors walk home and the record is freed.",
       "src": "0x0056f5a2"
@@ -360,7 +360,7 @@
       ],
       "calls": [
         "gm_ApplyEntityHealthDelta",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The same conditional fine and health loss apply, but the missing home building leaves the actors without a walk home.",
       "src": "0x0056f54b"
@@ -393,7 +393,7 @@
         "gm_GetSeasonPrice",
         "gm_GetEntityTableEntry",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Actors walk home and are unbound, crime 0x17 is recorded. Loot: 35 percent of gm_EvalEntityInventoryValue(target) moved with cm_RequestMoveCredits and attribute 0x69 of the target changed by it; if the home has storage (object 0x116) each good in the target's store (object 0x2a) is taken with a gm_RandomMod(100) > 0x32 roll, quantity scaled by 0.1 per actor, minimum 1 (cm_SendSellObjekt); without storage the text \"Leider besitzt Ihr keinen Lagerraum...\" is used. The money plus the season price of every taken good is added to field +0x14 of the raiding house's table entry (gm_GetEntityTableEntry). Texts 0x1a85 (raider) and 0x1a86 (victim) go to player types 6 and 7.",
       "src": "0x0056fa7f"
@@ -410,7 +410,7 @@
       "calls": [
         "he_HasNoActiveAction0x62",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No loot. If the home building exists the actors still walk home and crime 0x17 is recorded. Texts 0x19e7 (raider) and 0x19e9 (victim) go to player types 6 and 7.",
       "src": "0x0056fb59"
@@ -426,7 +426,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Each existing actor has its actions cancelled, walks to the home building (or to -1 if it is missing) and is unbound from the slot.",
       "src": "0x0056fc30"
@@ -442,7 +442,7 @@
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Same cleanup as -1 (shared jump table target 0x56fb7e).",
       "src": "0x0056fc30"
@@ -498,10 +498,10 @@
     }
   ],
   "notes": [
-    "The machine was read from the native code of GOLDTL (3556 bytes): dispatch at 0x56ef21 (action_state + 2, jump table at 0x56fc44 with 8 entries for -2..5), every write to +0x70 (0x56efe7, 0x56f084, 0x56f184, 0x56f236, 0x56f313, 0x56f337, 0x56f360, 0x56fb6e) and every branch leading to he_FreeAction. The C body in he_RunRaubzug agrees. The arithmetic inside the state 5 loot loop (0x56f858 to 0x56f958) was checked only at call level.",
-    "No state tests the due time; the states only write +0x52. he_RunDueActions (he_RunDueActions:11) calls a handler only when gm_GameTime is past +0x52, so each write sets the delay until the next tick. That gate is not modelled here.",
+    "The machine was read from the native code of GOLDTL (3556 bytes): dispatch at 0x56ef21 (action_state + 2, jump table at 0x56fc44 with 8 entries for -2..5), every write to +0x70 (0x56efe7, 0x56f084, 0x56f184, 0x56f236, 0x56f313, 0x56f337, 0x56f360, 0x56fb6e) and every branch leading to he_FreeHandlungsEinheit. The C body in he_RunRaubzug agrees. The arithmetic inside the state 5 loot loop (0x56f858 to 0x56f958) was checked only at call level.",
+    "No state tests the due time; the states only write +0x52. he_Update (he_Update:11) calls a handler only when gm_GameTime is past +0x52, so each write sets the delay until the next tick. That gate is not modelled here.",
     "In state 2, when the target building is missing, the native code still runs the actor loop with a null building pointer (0x56f1bc).",
     "GOLD 0x00566ad0 is 12 bytes larger (3568). Disassembled: its 1160 instructions equal GOLDTL apart from addresses and the CRT helpers; the extra 12 bytes are nop padding at 0x005678b4 and the constants 0.35 and 0.1 are equal. GOLDDETL 0x00554e40 has the same size as GOLDTL.",
-    "he_InitRaubzug is the creation handler for kind 0x75 (he_RegisterActionHandlers:163)."
+    "he_InitRaubzug is the creation handler for kind 0x75 (he_Open2:163)."
   ]
 }

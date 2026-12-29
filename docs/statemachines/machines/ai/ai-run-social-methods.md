@@ -50,35 +50,35 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run-drohen | `exec_ok` | Deed done | The character threatens (Drohen) the chosen person. | `ret = 0x28`<br>returns `0x28` | `aip_ExecDrohen` | `ai_RunDrohen:3` |
-| 1 | any state | run-drohen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecDrohen` | `ai_RunDrohen:3` |
-| 2 | any state | run-pamphlete | `exec_ok` | Deed done | The character has pamphlets (Pamphlete) printed against the chosen person. It is then marked with bit 0x100 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x29`<br>`flags_1e8 \|= 0x100`<br>returns `0x29` | `aip_ExecPamphlet` `cm_RequestChangeBits` | `ai_RunPamphlete:3` |
-| 3 | any state | run-pamphlete |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecPamphlet` | `ai_RunPamphlete:3` |
-| 4 | any state | run-anschwaerzen | `exec_ok` | Deed done | The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x2a`<br>`flags_1e8 \|= 0x200`<br>returns `0x2a` | `aip_ExecAnschwaerzen` `cm_RequestChangeBits` | `ai_RunAnschwaerzen:3` |
-| 5 | any state | run-anschwaerzen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecAnschwaerzen` | `ai_RunAnschwaerzen:3` |
-| 6 | any state | run-beleidigen | `exec_ok` | Deed done | The character insults (Beleidigen) the chosen person in public, using privilege 8. | `ret = 0x2b`<br>returns `0x2b` | `ai_DispatchPrivilege` | `ai_RunBeleidigen:3` |
-| 7 | any state | run-beleidigen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_DispatchPrivilege` | `ai_RunBeleidigen:3` |
-| 8 | any state | run-erpressen | `exec_ok` | Deed done | The character blackmails (Erpressen) the chosen person, using privilege 4. | `ret = 0x2c`<br>returns `0x2c` | `ai_DispatchPrivilege` | `ai_RunErpressen:3` |
-| 9 | any state | run-erpressen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_DispatchPrivilege` | `ai_RunErpressen:3` |
-| 10 | any state | run-use-amt | `exec_ok` | Deed done | The office holder uses a power of its office (Amt). | `ret = 0x27`<br>returns `0x27` | `ai_ExecuteAmtAction` | `ai_RunUseAmt:3` |
-| 11 | any state | run-use-amt |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_ExecuteAmtAction` | `ai_RunUseAmt:3` |
+| 0 | any state | run-drohen | `exec_ok` | Deed done | The character threatens (Drohen) the chosen person. | `ret = 0x28`<br>returns `0x28` | `aip_ExecDrohen` | `am_ExecDrohen:3` |
+| 1 | any state | run-drohen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecDrohen` | `am_ExecDrohen:3` |
+| 2 | any state | run-pamphlete | `exec_ok` | Deed done | The character has pamphlets (Pamphlete) printed against the chosen person. It is then marked with bit 0x100 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x29`<br>`flags_1e8 \|= 0x100`<br>returns `0x29` | `aip_ExecPamphlet` `cm_RequestChangeBits` | `am_ExecPamphlet:3` |
+| 3 | any state | run-pamphlete |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecPamphlet` | `am_ExecPamphlet:3` |
+| 4 | any state | run-anschwaerzen | `exec_ok` | Deed done | The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x2a`<br>`flags_1e8 \|= 0x200`<br>returns `0x2a` | `aip_ExecAnschwaerzen` `cm_RequestChangeBits` | `am_ExecAnschwaerzen:3` |
+| 5 | any state | run-anschwaerzen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecAnschwaerzen` | `am_ExecAnschwaerzen:3` |
+| 6 | any state | run-beleidigen | `exec_ok` | Deed done | The character insults (Beleidigen) the chosen person in public, using privilege 8. | `ret = 0x2b`<br>returns `0x2b` | `aimp_ExecActivePrivs` | `am_ExecBeleidigen:3` |
+| 7 | any state | run-beleidigen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aimp_ExecActivePrivs` | `am_ExecBeleidigen:3` |
+| 8 | any state | run-erpressen | `exec_ok` | Deed done | The character blackmails (Erpressen) the chosen person, using privilege 4. | `ret = 0x2c`<br>returns `0x2c` | `aimp_ExecActivePrivs` | `am_ExecErpressung:3` |
+| 9 | any state | run-erpressen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aimp_ExecActivePrivs` | `am_ExecErpressung:3` |
+| 10 | any state | run-use-amt | `exec_ok` | Deed done | The office holder uses a power of its office (Amt). | `ret = 0x27`<br>returns `0x27` | `ai_ExecuteAmtAction` | `am_ExecUseAmt:3` |
+| 11 | any state | run-use-amt |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_ExecuteAmtAction` | `am_ExecUseAmt:3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run-drohen` | ai_RunDrohen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-pamphlete` | ai_RunPamphlete() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-anschwaerzen` | ai_RunAnschwaerzen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-beleidigen` | ai_RunBeleidigen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-erpressen` | ai_RunErpressen() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-use-amt` | ai_RunUseAmt() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-drohen` | am_ExecDrohen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-pamphlete` | am_ExecPamphlet() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-anschwaerzen` | am_ExecAnschwaerzen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-beleidigen` | am_ExecBeleidigen() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-erpressen` | am_ExecErpressung() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-use-amt` | am_ExecUseAmt() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `exec_ok` | input | bool | 1 |  | The executor (aip_Exec..., ai_DispatchPrivilege or ai_ExecuteAmtAction) returned nonzero. |
+| `exec_ok` | input | bool | 1 |  | The executor (aip_Exec..., aimp_ExecActivePrivs or ai_ExecuteAmtAction) returned nonzero. |
 | `flags_1e8` | output | int | 0 |  | Cooldown bits set on the character at +0x1e8 by these routines. |
 | `ret` | output | int | 0 |  | Executed method id or 0. |
 
@@ -86,12 +86,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunDrohen` | C source | EXACT | GOLDTL `0x0049ca60` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunPamphlete` | C source | EXACT | GOLDTL `0x0049ccb0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunAnschwaerzen` | C source | EXACT | GOLDTL `0x0049ce90` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunBeleidigen` | C source | EXACT | GOLDTL `0x0049d010` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunErpressen` | C source | EXACT | GOLDTL `0x0049d160` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunUseAmt` | C source | EXACT | GOLDTL `0x0049c7e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecDrohen` | C source | EXACT | GOLDTL `0x0049ca60` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecPamphlet` | C source | EXACT | GOLDTL `0x0049ccb0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecAnschwaerzen` | C source | EXACT | GOLDTL `0x0049ce90` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecBeleidigen` | C source | EXACT | GOLDTL `0x0049d010` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecErpressung` | C source | EXACT | GOLDTL `0x0049d160` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecUseAmt` | C source | EXACT | GOLDTL `0x0049c7e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Sub-machines
 

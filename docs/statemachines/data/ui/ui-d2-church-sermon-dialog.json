@@ -9,7 +9,7 @@
   "stateVar": "local state",
   "sources": [
     {
-      "function": "d2_RunChurchSermonDialog",
+      "function": "lc_KirchePredigtInit",
       "module": "GOLDTL",
       "va": "0x005ac2d0",
       "status": "RELOC",
@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, 1) is nonzero: the player has at least 1 action point (field +0x194). Otherwise it shows text 0x74 and the state stays 0."
+      "doc": "sv_CompareSpielerAps(player, 1) is nonzero: the player has at least 1 action point (field +0x194). Otherwise it shows text 0x74 and the state stays 0."
     },
     {
       "name": "target_picked",
@@ -70,7 +70,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_RunChurchSermonDialog(building)",
+      "label": "lc_KirchePredigtInit(building)",
       "doc": "The game calls this function."
     },
     {
@@ -158,7 +158,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "d2_DestroyForm and d3_EndCameraAndUiMode."
+      "doc": "d2_DestroyForm and sv_ZoomOut."
     }
   ],
   "transitions": [
@@ -167,34 +167,34 @@
       "to": "c-owner",
       "event": "open",
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunChurchSermonDialog:25"
+      "src": "lc_KirchePredigtInit:25"
     },
     {
       "from": "c-owner",
       "to": "not-opened",
       "guard": "!is_owner",
       "doc": "The church belongs to someone else.",
-      "src": "d2_RunChurchSermonDialog:25"
+      "src": "lc_KirchePredigtInit:25"
     },
     {
       "from": "c-owner",
       "to": "c-state",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_RequestAllocThemaPredigt",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendCopyEntityData",
         "d2_LoadForm"
       ],
       "doc": "A missing sermon object (entity kind 0x1b5 in the building inventory) is allocated first and a missing Handlung of type 0x2b is requested; both waits pump the command queue.",
-      "src": "d2_RunChurchSermonDialog:34"
+      "src": "lc_KirchePredigtInit:34"
     },
     {
       "from": "c-state",
       "to": "s0",
       "guard": "!prepared",
       "doc": "No Predigt (sermon) is prepared yet, so the dialog offers to prepare one.",
-      "src": "d2_RunChurchSermonDialog:64"
+      "src": "lc_KirchePredigtInit:64"
     },
     {
       "from": "c-state",
@@ -204,13 +204,13 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "A sermon against a person is already planned.",
-      "src": "d2_RunChurchSermonDialog:68"
+      "src": "lc_KirchePredigtInit:68"
     },
     {
       "from": "c-state",
       "to": "s1",
       "doc": "A sermon is prepared but has no target.",
-      "src": "d2_RunChurchSermonDialog:73"
+      "src": "lc_KirchePredigtInit:73"
     },
     {
       "from": "s0",
@@ -218,14 +218,14 @@
       "event": "click-prepare",
       "guard": "not_blocked",
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "gm_ModifyHealth",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute"
       ],
-      "doc": "Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with main_RunFrameLoop(0, 0x677c7).",
-      "src": "d2_RunChurchSermonDialog:181"
+      "doc": "Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with MASTER(0, 0x677c7).",
+      "src": "lc_KirchePredigtInit:175"
     },
     {
       "from": "s1",
@@ -238,7 +238,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d.",
-      "src": "d2_RunChurchSermonDialog:208"
+      "src": "lc_KirchePredigtInit:202"
     },
     {
       "from": "s2",
@@ -249,7 +249,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d.",
-      "src": "d2_RunChurchSermonDialog:240"
+      "src": "lc_KirchePredigtInit:234"
     },
     {
       "from": "s0",
@@ -257,7 +257,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog:88"
+      "src": "lc_KirchePredigtInit:88"
     },
     {
       "from": "s1",
@@ -265,7 +265,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog:88"
+      "src": "lc_KirchePredigtInit:88"
     },
     {
       "from": "s2",
@@ -273,7 +273,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog:88"
+      "src": "lc_KirchePredigtInit:88"
     },
     {
       "from": "s1",
@@ -281,7 +281,7 @@
       "event": "tick",
       "guard": "!prepared",
       "doc": "The sermon was held or reset elsewhere.",
-      "src": "d2_RunChurchSermonDialog:93"
+      "src": "lc_KirchePredigtInit:93"
     },
     {
       "from": "s2",
@@ -289,7 +289,7 @@
       "event": "tick",
       "guard": "!prepared",
       "doc": "The sermon was held or reset elsewhere.",
-      "src": "d2_RunChurchSermonDialog:93"
+      "src": "lc_KirchePredigtInit:93"
     },
     {
       "from": "s0",
@@ -297,7 +297,7 @@
       "event": "tick",
       "guard": "prepared && has_target",
       "doc": "The object now shows a prepared sermon with a target.",
-      "src": "d2_RunChurchSermonDialog:99"
+      "src": "lc_KirchePredigtInit:99"
     },
     {
       "from": "s1",
@@ -305,40 +305,40 @@
       "event": "tick",
       "guard": "has_target",
       "doc": "The object now shows a target.",
-      "src": "d2_RunChurchSermonDialog:99"
+      "src": "lc_KirchePredigtInit:99"
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "tick",
       "guard": "prepared",
-      "doc": "d2_RunChurchSermonDialog:102 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged.",
-      "src": "d2_RunChurchSermonDialog:102"
+      "doc": "lc_KirchePredigtInit:102 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged.",
+      "src": "lc_KirchePredigtInit:102"
     },
     {
       "from": "s3",
       "to": "closed",
       "doc": "The dialog closes itself because there is nothing left to plan.",
-      "src": "d2_RunChurchSermonDialog:176"
+      "src": "lc_KirchePredigtInit:170"
     },
     {
       "from": "*",
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunChurchSermonDialog:255"
+      "src": "lc_KirchePredigtInit:249"
     },
     {
       "from": "*",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunChurchSermonDialog:176"
+      "src": "lc_KirchePredigtInit:170"
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The refresh has no branch for a prepared object without a target (d2_RunChurchSermonDialog:93-104), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
+    "The refresh has no branch for a prepared object without a target (lc_KirchePredigtInit:93-104), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.",
     "A redraw flag rebuilds the two text windows after each state change or refresh.",
     "GOLD uses an absolute form address and other helper names. Loop flags 0x677c7."
   ]

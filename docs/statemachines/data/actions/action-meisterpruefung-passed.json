@@ -9,13 +9,13 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunMeisterpruefungPassed",
+      "function": "he_RunMeisterBestanden",
       "module": "GOLDTL",
       "va": "0x00565350",
       "basis": "source"
     },
     {
-      "function": "he_InitMeisterpruefungPassed",
+      "function": "he_AllocMeisterBestanden",
       "module": "GOLDTL",
       "va": "0x005652f0",
       "basis": "source"
@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+      "doc": "he_OpenForm left a popup slot at +0x74."
     },
     {
       "name": "slot_alive",
@@ -97,7 +97,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunMeisterpruefungPassed(action)",
+      "label": "he_RunMeisterBestanden(action)",
       "doc": "One call from the action scheduler."
     },
     {
@@ -112,7 +112,7 @@
       "id": "s0",
       "label": "0 Open diploma",
       "value": "0",
-      "doc": "A character has passed the master exam and the diploma is about to be shown. he_InitMeisterpruefungPassed sets +0x52 to now and cancels a pending training notice (action 0x25) of the house."
+      "doc": "A character has passed the master exam and the diploma is about to be shown. he_AllocMeisterBestanden sets +0x52 to now and cancels a pending training notice (action 0x25) of the house."
     },
     {
       "id": "s1",
@@ -135,7 +135,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The diploma was closed or could not be shown. he_FreeAction released the record.",
+      "doc": "The diploma was closed or could not be shown. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -145,7 +145,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "!local_ready",
-      "src": "he_RunMeisterpruefungPassed:18",
+      "src": "he_RunMeisterBestanden:18",
       "doc": "Only the owning player sees the diploma, and only in the world view after the scheduled time. Until then nothing happens."
     },
     {
@@ -153,7 +153,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "!local_ready",
-      "src": "he_RunMeisterpruefungPassed:18",
+      "src": "he_RunMeisterBestanden:18",
       "doc": "Only the owning player sees the diploma, and only in the world view. Until then nothing happens."
     },
     {
@@ -161,7 +161,7 @@
       "to": "s2",
       "event": "tick",
       "guard": "!local_ready",
-      "src": "he_RunMeisterpruefungPassed:18",
+      "src": "he_RunMeisterBestanden:18",
       "doc": "Only the owning player sees the diploma, and only in the world view. Until then nothing happens."
     },
     {
@@ -170,7 +170,7 @@
       "event": "tick",
       "guard": "!local_ready",
       "doc": "The gates run before the state switch.",
-      "src": "he_RunMeisterpruefungPassed:18"
+      "src": "he_RunMeisterBestanden:18"
     },
     {
       "from": "s0",
@@ -178,10 +178,10 @@
       "event": "tick",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_OpenForm",
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunMeisterpruefungPassed:38",
+      "src": "he_RunMeisterBestanden:38",
       "doc": "No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends."
     },
     {
@@ -193,26 +193,26 @@
         "level_set = 1"
       ],
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "cm_RequestSetEntityLevel",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared.",
-      "src": "he_RunMeisterpruefungPassed:75"
+      "src": "he_RunMeisterBestanden:75"
     },
     {
       "from": "s1",
       "to": "s2",
       "event": "tick",
       "calls": [
-        "sb_FindBankByName",
-        "d3snd_QueueSound"
+        "sb_GetSampleBankHandle",
+        "snd_SpeechQueued"
       ],
-      "src": "he_RunMeisterpruefungPassed:120",
+      "src": "he_RunMeisterBestanden:120",
       "doc": "The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature."
     },
     {
@@ -221,14 +221,14 @@
       "event": "tick",
       "guard": "!slot_alive",
       "doc": "Popup slot lost: state written to 0, the diploma opens again.",
-      "src": "he_RunMeisterpruefungPassed:134"
+      "src": "he_RunMeisterBestanden:134"
     },
     {
       "from": "s2",
       "to": "s2",
       "event": "tick",
       "guard": "!prompt_active && !(modal && hud_is_slot)",
-      "src": "he_RunMeisterpruefungPassed:137",
+      "src": "he_RunMeisterBestanden:137",
       "doc": "Another popup has the input and no menu forces this one shut, so the diploma stays open."
     },
     {
@@ -236,7 +236,7 @@
       "to": "s2",
       "event": "tick",
       "guard": "button == -1 && !(modal && hud_is_slot)",
-      "src": "he_RunMeisterpruefungPassed:145",
+      "src": "he_RunMeisterBestanden:145",
       "doc": "The player has not pressed anything yet, so the diploma stays open."
     },
     {
@@ -245,10 +245,10 @@
       "event": "tick",
       "guard": "button == 2",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunMeisterpruefungPassed:154",
+      "src": "he_RunMeisterBestanden:154",
       "doc": "The player confirms the diploma and it closes."
     },
     {
@@ -260,10 +260,10 @@
         "modal_cleared = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunMeisterpruefungPassed:159",
+      "src": "he_RunMeisterBestanden:159",
       "doc": "The player closes the diploma with the other button; a menu action waiting behind it is cleared too."
     },
     {
@@ -275,17 +275,17 @@
         "modal_cleared = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A modal UI action is active: the diploma is closed.",
-      "src": "he_RunMeisterpruefungPassed:171"
+      "src": "he_RunMeisterBestanden:171"
     },
     {
       "from": "s2",
       "to": "s2",
       "event": "tick",
-      "src": "he_RunMeisterpruefungPassed:166",
+      "src": "he_RunMeisterBestanden:166",
       "doc": "The pressed button is not one the diploma knows and no menu action is waiting, so it stays open."
     },
     {
@@ -293,31 +293,31 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunMeisterpruefungPassed:124",
+      "src": "he_RunMeisterBestanden:124",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungPassed:124",
+      "src": "he_RunMeisterBestanden:124",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungPassed:124",
+      "src": "he_RunMeisterBestanden:124",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungPassed:124",
+      "src": "he_RunMeisterBestanden:124",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

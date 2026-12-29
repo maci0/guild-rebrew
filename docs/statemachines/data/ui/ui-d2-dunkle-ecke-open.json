@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found an object of type 0x12c in the room."
+      "doc": "gm_ff_Objekt found an object of type 0x12c in the room."
     },
     {
       "name": "own_building",
@@ -80,7 +80,7 @@
       "to": "route",
       "event": "enter",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The game looks up the Dunkle Ecke (dark corner) object of this room.",
       "src": "d2_OpenDunkleEcke:5"
@@ -90,7 +90,7 @@
       "to": "closed",
       "guard": "!spot_found",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The room has no usable Dunkle Ecke (dark corner) right now. Only the camera mode is ended.",
       "src": "d2_OpenDunkleEcke:14"
@@ -119,7 +119,7 @@
       "to": "closed",
       "event": "dialog-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The owner dialog closed. The camera returns to the room.",
       "src": "d2_OpenDunkleEcke:14"
@@ -129,7 +129,7 @@
       "to": "closed",
       "event": "dialog-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The guest dialog closed. The camera returns to the room.",
       "src": "d2_OpenDunkleEcke:14"

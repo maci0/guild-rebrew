@@ -5,7 +5,7 @@
   "parent": "map-ui-places",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.",
+  "summary": "Frame loop that offers contact_ZUNFTLEVEL1 while amt_PossblUseEhrenamtLevel1 accepts the local player and opens the price manipulation dialog.",
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckZunftPreismanipulation(local player record) != 0."
+      "doc": "amt_PossblUseEhrenamtLevel1(local player record) != 0."
     },
     {
       "name": "opened",
@@ -34,7 +34,7 @@
   "events": [
     {
       "id": "exit",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends (the player leaves the room or a close was requested)."
     },
     {

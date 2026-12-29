@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x27: use the powers of an office (Amt). ai_SelectPrivilegeAction chooses one of the office privilege actions the actor may use and its target.",
   "sources": [
     {
-      "function": "ai_StartUseAmt",
+      "function": "am_PssblUseAmt",
       "module": "GOLDTL",
       "va": "0x0049c760",
       "status": "RELOC",
@@ -42,13 +42,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartUseAmt. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUseAmt. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartUseAmt()",
+      "label": "am_PssblUseAmt()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -92,7 +92,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt:1",
+      "src": "am_PssblUseAmt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -102,7 +102,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt:1",
+      "src": "am_PssblUseAmt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -112,7 +112,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt:1",
+      "src": "am_PssblUseAmt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -120,13 +120,13 @@
       "to": "rejected",
       "guard": "a != 0 || c != 0",
       "returns": "0",
-      "src": "ai_StartUseAmt:6-11",
+      "src": "am_PssblUseAmt:6-11",
       "doc": "The callback was reached as a nested request (nonzero parent method or request code), so the method is refused."
     },
     {
       "from": "c-top",
       "to": "c-action",
-      "src": "ai_StartUseAmt:12",
+      "src": "am_PssblUseAmt:12",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -138,7 +138,7 @@
       ],
       "returns": "0",
       "doc": "The actor holds no office action it can use now.",
-      "src": "ai_StartUseAmt:16"
+      "src": "am_PssblUseAmt:16"
     },
     {
       "from": "c-action",
@@ -151,7 +151,7 @@
       ],
       "returns": "0x27",
       "doc": "An office action and its target are stored for the run callback.",
-      "src": "ai_StartUseAmt:18"
+      "src": "am_PssblUseAmt:18"
     }
   ]
 }

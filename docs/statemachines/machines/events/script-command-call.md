@@ -4,7 +4,7 @@ Generated from [`data/events/script-command-call.json`](../../data/events/script
 
 [Atlas](../../README.md) / [events](README.md) / [All systems of the game](../app/game-systems.md) / [Event scripts overview](events-overview.md) / [Event script slot lifecycle](script-slot-lifecycle.md) / [Script statement interpreter](script-statement-dispatch.md)
 
-evt_ExecuteCommand calls a registered engine command from a script. It evaluates one expression per declared parameter, converts each by type, checks the closing parenthesis and calls the C function with pointers to the values. A command that wants to wait stores itself in the script's wait field; the script then repeats the call through evt_InvokeExternalCommand on later steps until the command stops asking.
+evt_ExecuteCommand calls a registered engine command from a script. It evaluates one expression per declared parameter, converts each by type, checks the closing parenthesis and calls the C function with pointers to the values. A command that wants to wait stores itself in the script's wait field; the script then repeats the call through evt_ReenterCommand on later steps until the command stops asking.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/script-command-call)
 
@@ -46,20 +46,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No command in progress | call | `argc > 0 && !paren_ok` | Bad argument list | Too many or too few arguments in the script. The log gets Expecting ')' with a hint about the parameter count. | returns `0` | `evt_EvaluateExpression` `evt_LogScriptError` `evt_RequestScriptExit` | `evt_ExecuteCommand:41` |
-| 1 | No command in progress | call |  | Command function runs | The arguments are ready: integers and floats as 32 bit values, a byte as the low byte of a union whose upper three bytes are not cleared (evt_ExecuteCommand:29), strings copied into 0x60 byte buffers. The function is called with one pointer per argument. |  | `evt_EvaluateExpression` | `evt_ExecuteCommand:49` |
+| 0 | No command in progress | call | `argc > 0 && !paren_ok` | Bad argument list | Too many or too few arguments in the script. The log gets Expecting ')' with a hint about the parameter count. | returns `0` | `evt_ParseExpression` `evt_ScriptError` `evt_ExitScript` | `evt_ExecuteCommand:41` |
+| 1 | No command in progress | call |  | Command function runs | The arguments are ready: integers and floats as 32 bit values, a byte as the low byte of a union whose upper three bytes are not cleared (evt_ExecuteCommand:29), strings copied into 0x60 byte buffers. The function is called with one pointer per argument. |  | `evt_ParseExpression` | `evt_ExecuteCommand:49` |
 | 2 | Command function runs | automatic | `wants_wait && (single_step \|\| is_sleep)` | Waiting on the command | The command waits. Its arguments are stored in the script, strings in freshly allocated copies, together with the command descriptor so the call can be repeated. | `args_saved = 1` |  | `evt_ExecuteCommand:92` |
-| 3 | Command function runs | automatic | `wants_wait` | Waiting on the command | A command set the wait field outside single step mode and is not Sleep. Neither the arguments nor the descriptor are saved, so +0xc5c keeps its old value (0 after a finished or freshly reset call) and evt_InvokeExternalCommand, called by evt_RunGfxScript while +0xc60 is set, reads the descriptor through it. Whether any command sets the wait field in this case was not traced. |  |  | `evt_ExecuteCommand:79` |
+| 3 | Command function runs | automatic | `wants_wait` | Waiting on the command | A command set the wait field outside single step mode and is not Sleep. Neither the arguments nor the descriptor are saved, so +0xc5c keeps its old value (0 after a finished or freshly reset call) and evt_ReenterCommand, called by evt_ExecuteScript while +0xc60 is set, reads the descriptor through it. Whether any command sets the wait field in this case was not traced. |  |  | `evt_ExecuteCommand:79` |
 | 4 | Command function runs | automatic |  | No command in progress | The command finished at once. A command declared with return type 7 (float) returns the bits left in evt_NativeMathResultBits. | returns `result` |  | `evt_ExecuteCommand:94` |
-| 5 | Waiting on the command | tick | `wants_wait` | Waiting on the command | The repeat call set the wait field again: still busy. The descriptor is kept for the next step. |  |  | `evt_InvokeExternalCommand:65` |
-| 6 | Waiting on the command | tick |  | No command in progress | The repeat call left the wait field clear: done. Saved string copies are freed, the argument slots zeroed and the script continues. | `args_saved = 0` |  | `evt_InvokeExternalCommand:59` |
+| 5 | Waiting on the command | tick | `wants_wait` | Waiting on the command | The repeat call set the wait field again: still busy. The descriptor is kept for the next step. |  |  | `evt_ReenterCommand:65` |
+| 6 | Waiting on the command | tick |  | No command in progress | The repeat call left the wait field clear: done. Saved string copies are freed, the argument slots zeroed and the script continues. | `args_saved = 0` |  | `evt_ReenterCommand:59` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `call` | evt_ExecuteCommand(cmd) | The interpreter meets a command name in a statement or expression. |
-| `tick` | evt_InvokeExternalCommand(script) | A later engine step finds the wait field set and calls the command again. |
+| `tick` | evt_ReenterCommand(script) | A later engine step finds the wait field set and calls the command again. |
 
 ## Variables
 
@@ -77,12 +77,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `evt_ExecuteCommand` | C source | EXACT | GOLDTL `0x00428ef0` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_InvokeExternalCommand` | C source | EXACT | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `ecmd_Sleep` | C source | EXACT | GOLDTL `0x0040c630` | [`cmd_base.c`](../../../../src/Develop/Units/cmd/cmd_base.c) |
+| `evt_ReenterCommand` | C source | EXACT | GOLDTL `0x00429490` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `ecmd_Sleep` | C source | EXACT | GOLDTL `0x0040c630` | [`command_sc.c`](../../../../src/Develop/Units/script/command_sc.c) |
 
 ## Notes
 
-- During a repeat call evt_WaitingScriptTask points at the command descriptor. Commands test it to tell the repeat call from the first call (see ecmd_Sleep and PlayAnimation).
+- During a repeat call evt_WaitingScriptTask points at the command descriptor. Commands test it to tell the repeat call from the first call (see ecmd_Sleep and PlayCharacterAni).
 - ecmd_Sleep: the first call records gm_GameTicks at +0xc88 and sets the wait field. Repeat calls keep waiting until the tick counter reaches the recorded value plus ticks / 14; a tick count of -1 waits forever.
 - The line counter of the script (+0x118) is advanced once on entry and once more for commands without parameters.
 - The descriptor layout used here: name 0x20 bytes, parameter count at +0x20, parameter types at +0x24, function at +0x44, return type after it.

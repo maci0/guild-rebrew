@@ -4,7 +4,7 @@ Generated from [`data/crafts/bauplatz-vegetation-visibility.json`](../../data/cr
 
 [Atlas](../../README.md) / [crafts](README.md) / [All systems of the game](../app/game-systems.md) / [Crafts overview](crafts-overview.md)
 
-lc_UpdateBuildingVegetation decides whether the decorative vegetation of a building site (Bauplatz) is shown. The plants are hidden as soon as a building stands on the site: the function compares the site's anchor object and every bk_ marker object with the positions of all buildings, using a tolerance of 100 units.
+lc_ValidateBauplatz decides whether the decorative vegetation of a building site (Bauplatz) is shown. The plants are hidden as soon as a building stands on the site: the function compares the site's anchor object and every bk_ marker object with the positions of all buildings, using a tolerance of 100 units.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/bauplatz-vegetation-visibility)
 
@@ -37,14 +37,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `anchor_built \|\| marker_built` | Vegetation hidden | A building was found on the site, so the vegetation is hidden. | `shown = 0` | `d3_TransformPoint` `gm_StartFilteredEntitySearch` `CompareVector3WithinTolerance` `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation:21` |
-| 1 | any state | update |  | Vegetation shown | No building is on the site. The vegetation is shown as far as the detail setting allows: detail 2 shows every object, detail 1 only the first, detail 0 none. | `shown = detail == 2 ? 2 : min(detail, 1)` | `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation:46` |
+| 0 | any state | update | `anchor_built \|\| marker_built` | Vegetation hidden | A building was found on the site, so the vegetation is hidden. | `shown = 0` | `d3r_World` `gm_StartFilteredEntitySearch` `vCmp` `lc_SetBauplatzVegetationVisible` | `lc_ValidateBauplatz:21` |
+| 1 | any state | update |  | Vegetation shown | No building is on the site. The vegetation is shown as far as the detail setting allows: detail 2 shows every object, detail 1 only the first, detail 0 none. | `shown = detail == 2 ? 2 : min(detail, 1)` | `lc_SetBauplatzVegetationVisible` | `lc_ValidateBauplatz:46` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | lc_UpdateBuildingVegetation(site) | d3_ReleaseUnusedSceneObjects refreshes a site. |
+| `update` | lc_ValidateBauplatz(site) | lc_ValidateBauplatzAll refreshes a site. |
 
 ## Variables
 
@@ -59,10 +59,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lc_UpdateBuildingVegetation` | C source | EXACT | GOLDTL `0x005983d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
-| `lc_SetVegetationVisible` | C source | EXACT | GOLDTL `0x00598330` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_ValidateBauplatz` | C source | EXACT | GOLDTL `0x005983d0` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
+| `lc_SetBauplatzVegetationVisible` | C source | EXACT | GOLDTL `0x00598330` | [`produktion.c`](../../../../src/Develop/DieGildeAddOn/windows/produktion.c) |
 
 ## Notes
 
 - The state is recomputed on every call; the persistent part is the visible flag of each vegetation object in the scene.
-- lc_SetVegetationVisible shows object i when i is less than the detail byte or the detail byte is 2.
+- lc_SetBauplatzVegetationVisible shows object i when i is less than the detail byte or the detail byte is 2.

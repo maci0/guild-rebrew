@@ -100,7 +100,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The radio group is cleared and d3_EndCameraAndUiMode runs.",
+      "doc": "The radio group is cleared and sv_ZoomOut runs.",
       "kind": "final"
     }
   ],
@@ -119,7 +119,7 @@
         "d2_CloseWindow",
         "d2_DestroyElement",
         "he_GetActiveKrediteByBorrower",
-        "io_AppendText",
+        "io_Text",
         "d2_CreateButtonRow",
         "d2_AddElementToWindow",
         "d2_CreateChildWindow",
@@ -143,7 +143,7 @@
         "d2_CloseWindow",
         "d2_DestroyElement",
         "he_GetActiveKrediteByBorrower",
-        "io_AppendText",
+        "io_Text",
         "d2_CreateButtonRow",
         "d2_AddElementToWindow",
         "d2_CreateChildWindow",
@@ -167,7 +167,7 @@
         "d2_CloseWindow",
         "d2_DestroyElement",
         "he_GetActiveKrediteByBorrower",
-        "io_AppendText",
+        "io_Text",
         "d2_CreateButtonRow"
       ],
       "src": "0x005a464c",
@@ -187,7 +187,7 @@
         "d2_CloseWindow",
         "d2_DestroyElement",
         "he_GetActiveKrediteByBorrower",
-        "io_AppendText",
+        "io_Text",
         "d2_CreateButtonRow",
         "d2_AddElementToWindow",
         "d2_CreateChildWindow",
@@ -254,7 +254,7 @@
       "calls": [
         "d2_DestroyForm",
         "d2_ClearRadioGroup",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "0x005a4845",
       "doc": "The player right clicks to leave the money lender's desk."

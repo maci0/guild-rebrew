@@ -50,37 +50,37 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Mission running | finish |  | Debriefing and outro | The mission ended. The frame mask for the following dialogs gets mask 9 cleared and mask 0x100 set. If no job of the local player is found in the job table (0x004b6326), nothing is removed, the debriefing gets a null mission spec and the level dialog is offered level -1 instead of the finished level plus one. | `quit = 0`<br>`new_job = 0` | `gm_LookupMissionSpec` `d2_ShowMissionSuccessCongrats` `main_PlayOutroMovie` | `0x004b633a` |
-| 1 | Debriefing and outro | next |  | Choose how to continue | After the movie the player is asked what to do next. The offered level is the finished level plus one. |  | `d2_RunChooseHistoryLevelDialog` | `0x004b636e` |
+| 0 | Mission running | finish |  | Debriefing and outro | The mission ended. The frame mask for the following dialogs gets mask 9 cleared and mask 0x100 set. If no job of the local player is found in the job table (0x004b6326), nothing is removed, the debriefing gets a null mission spec and the level dialog is offered level -1 instead of the finished level plus one. | `quit = 0`<br>`new_job = 0` | `gm_LookupMissionSpec` `mis_ShowMissionOutro` `main_ShowOutro` | `0x004b633a` |
+| 1 | Debriefing and outro | next |  | Choose how to continue | After the movie the player is asked what to do next. The offered level is the finished level plus one. |  | `mis_ChooseMissionContinueLevel` | `0x004b636e` |
 | 2 | Choose how to continue | next |  | Act on the choice | The player chose how to go on after the mission: next level, free play or quit. |  |  | `0x004b6378` |
 | 3 | Act on the choice | automatic | `choice == 0` | Game continues | Play on without a mission. System message 10 with flag 0 is sent and awaited. | `selected_mission = -1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `0x004b6395` |
 | 4 | Act on the choice | automatic | `choice == 0xff` | Game left | Quit. System message 10 with flag 1 is sent and awaited, then the game loop is left. | `selected_mission = -1`<br>`quit = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` `main_ExitToGameLoop` | `0x004b63e7` |
-| 5 | Act on the choice | automatic |  | Game continues | Take the chosen mission level. A new mission job is created and system message 10 with flag 0 is sent. | `new_job = 1` | `gm_AllocMissionJob` `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `0x004b6425` |
+| 5 | Act on the choice | automatic |  | Game continues | Take the chosen mission level. A new mission job is created and system message 10 with flag 0 is sent. | `new_job = 1` | `mis_CreateMission` `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `0x004b6425` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `finish` | d2_FinishHistoryMissionDialog(flags) | The game logic found that the local player's history mission is over, won or lost. |
+| `finish` | mis_MissionCompleteSingleplayer(flags) | The game logic found that the local player's history mission is over, won or lost. |
 | `next` | Blocking step returns | The dialog or movie that was on screen has ended. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `choice` | input | int | 1 | 0 = 0 play on, 1 = level 1, 2 = level 2, 3 = level 3, 255 = 0xff quit | Return value of d2_RunChooseHistoryLevelDialog. |
+| `choice` | input | int | 1 | 0 = 0 play on, 1 = level 1, 2 = level 2, 3 = level 3, 255 = 0xff quit | Return value of mis_ChooseMissionContinueLevel. |
 | `selected_mission` | output | int | 0 |  | gm_SelectedMissionIndex after the call (0 stands for unchanged). |
 | `quit` | output | bool | 0 |  | main_ExitToGameLoop was called. |
-| `new_job` | output | bool | 0 |  | gm_AllocMissionJob created the next mission job. |
+| `new_job` | output | bool | 0 |  | mis_CreateMission created the next mission job. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_FinishHistoryMissionDialog` | native disassembly | EXACT | GOLDTL `0x004b62e0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `mis_MissionCompleteSingleplayer` | native disassembly | EXACT | GOLDTL `0x004b62e0` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 
 - The body has 394 bytes in every client: GOLD 0x004b6110, GOLDDE 0x004b6110, GOLDTL 0x004b62e0 and GOLDDETL 0x004a4570. The three result branches and all calls were read from the GOLDTL listing and match the C body.
-- d2_RunMissionDialog (GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080) shows the three choices as buttons of form special\mission; see ui-d2-mission-dialog.
-- Receiver: case 10 of cm_ExSysMessage (GOLDTL native 0x004c975c) acts only if the sender id equals gm_ActiveMissionEntityId (otherwise status 2). It sets gm_ActiveMissionEntityId to -1, and a flag of 1 sets main_ExitGameLoopFlag, so every machine leaves the game loop. When gm_SelectedMissionIndex is 5 it also calls gm_SetFirstMissionJob for the local player with the message dword at +0x20.
+- mis_ShowMasterNoncooperative (GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080) shows the three choices as buttons of form special\mission; see ui-d2-mission-dialog.
+- Receiver: case 10 of cm_ExSysMessage (GOLDTL native 0x004c975c) acts only if the sender id equals gm_ActiveMissionEntityId (otherwise status 2). It sets gm_ActiveMissionEntityId to -1, and a flag of 1 sets main_ExitGameLoopFlag, so every machine leaves the game loop. When gm_SelectedMissionIndex is 5 it also calls mis_SetCooperativeMission for the local player with the message dword at +0x20.

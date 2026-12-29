@@ -53,7 +53,7 @@ stateDiagram-v2
 | 2 | 1 Open | claim |  | 1 Open | A trial starts but the accuser has no evidence for this crime. It stays open. | `ret = 0` |  | `cm_UpdateStraftatState:15` |
 | 3 | Claimed by a trial | release |  | 1 Open | The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1. | `ret = 1` |  | `cm_UpdateStraftatState:29` |
 | 4 | 1 Open | remove | `count > 1 && !force` | 1 Open | A round has ended and the crime is not yet old enough to expire. Its remaining lifetime drops by one and the record stays. | `count--`<br>`ret = 2` |  | `gs_RemoveStraftat:15` |
-| 5 | 1 Open | remove |  | 0 Free slot | The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` `he_NotifyStraftatExpired` | `gs_RemoveStraftat:44` |
+| 5 | 1 Open | remove |  | 0 Free slot | The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` `msg_BeweisKilled` | `gs_RemoveStraftat:44` |
 | 6 | Claimed by a trial | remove | `count > 1 && !force` | Claimed by a trial | A normal removal reaches a crime that a trial claimed. Its lifetime still drops by one, and while it is not used up the record stays. | `count--`<br>`ret = 2` |  | `gs_RemoveStraftat:15` |
 | 7 | Claimed by a trial | remove | `!force` | Claimed by a trial | The lifetime of a claimed crime is used up, but a crime being tried cannot be removed in the normal way. | `count = 0`<br>`ret = 1` |  | `gs_RemoveStraftat:19` |
 | 8 | Claimed by a trial | remove |  | 0 Free slot | The crime is removed by force although a trial claimed it, because the trial no longer exists. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` | `gs_RemoveStraftat:44` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | `cm_UpdateStraftatState` | C source | EXACT | GOLDTL `0x004f5d00` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_ExUpdateStraftatState` | C source | EXACT | GOLDTL `0x004cbda0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_RequestUpdateStraftatState` | C source | EXACT | GOLDTL `0x004c6040` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExRemoveStraftat` | C source | EXACT | GOLDTL `0x004c9c30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExKillStraftat` | C source | EXACT | GOLDTL `0x004c9c30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `gs_RemoveStraftat` | C source | EXACT | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_InitCrimeRecords` | C source | EXACT | GOLDTL `0x004f6740` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `cm_FindFreeCrimeSlot` | C source | EXACT | GOLDTL `0x004f57e0` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
@@ -98,11 +98,11 @@ stateDiagram-v2
 
 ## Notes
 
-- cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExRemoveStraftat:3-14).
+- cm_ExKillStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExKillStraftat:3-14).
 - cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState:5-7).
-- gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate:104 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.
+- gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. main_RundenEnde:104 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.
 - cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.
 - On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (cm_ExAddStraftat:14-18).
 - When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (cm_ExAddStraftat:20-21, cm_ExAddStraftat:97); the crime id counter has already advanced.
 - Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat:26-43).
-- Callers of the claim: he_StartCourtTrial passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices.
+- Callers of the claim: he_AllocProzess passes its action id. cut_ChkProzess and he_ClearEntityActions send the release. Those files belong to other slices.

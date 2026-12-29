@@ -26,7 +26,7 @@ stateDiagram-v2
     state "Host found?" as s4
     state "Send start commands" as s5
     state "Receive savegame from host" as s6
-    state "srv_RecvGame" as s7
+    state "ls_RecvGame" as s7
     state "Saved network game?" as s8
     state "Relay savegame to clients" as s9
     state "Free download buffer" as s10
@@ -78,10 +78,10 @@ stateDiagram-v2
 | Host found? |  | choice | The server checks whether a host seat exists. |  |
 | Send start commands |  | normal | Sleep(2000). Each connected slot gets command 4 with payload 9 (slot has flag 8) or 2, then command 0x20 sub 7 with a running index. |  |
 | Receive savegame from host |  | normal | Log "Receiving Data". Loops until no slot has flag 8. | [Savegame upload from the host](server-save-upload.md) |
-| srv_RecvGame |  | normal | Parses the uploaded savegame into the server world (machine ls-server-recv-game in the loadsave slice). The return value is ignored. Log "Initializing Client(s)". |  |
+| ls_RecvGame |  | normal | Parses the uploaded savegame into the server world (machine ls-server-recv-game in the loadsave slice). The return value is ignored. Log "Initializing Client(s)". |  |
 | Saved network game? |  | choice | The server checks whether the uploaded save is a saved network game that the clients already have. |  |
 | Relay savegame to clients |  | normal | Log "Sending data...". Loops until no slot has flag 4. The host slot also got flag 4 at mark-ingame, so it receives its own savegame back. | [Savegame relay to one client](server-save-relay.md) |
-| Free download buffer |  | normal | Every client has the world, so the server's copy of the savegame is thrown away. m_FreeTracked(srv_DownloadState.buffer), then buffer and total_size are set to 0. |  |
+| Free download buffer |  | normal | Every client has the world, so the server's copy of the savegame is thrown away. m_free_debug(srv_DownloadState.buffer), then buffer and total_size are set to 0. |  |
 | Wait for player allocation |  | normal | Log "Waiting for allocation of Player(s)". Every connected slot gets flag 0x10. Loops until no slot has 0x10. srv_LoadBuf clears it when the slot's next command is queued. |  |
 | Send go command |  | normal | Each connected slot gets command 4 with payload 4. Log "Let's go!". |  |
 | Game loop |  | normal | Clock advance, sync handling and network I/O every 30 ms. | [Server game loop pass (sync and clock)](server-game-loop-tick.md) |
@@ -96,29 +96,29 @@ stateDiagram-v2
 | 1 | srv_Init | advance |  | Lobby loop | The server is set up and opens the lobby. |  | `srv_Init` `srand` | `ServerMainThread:64` |
 | 2 | Lobby loop | advance |  | Mark slots in game | All expected players are in the lobby and ready, so the game starts. phase_complete is 1. |  |  | `ServerMainThread:89` |
 | 3 | Lobby loop | shutdown |  | Mark slots in game | The break leaves the loop. The thread continues with the next phase. |  |  | `ServerMainThread:74` |
-| 4 | Lobby loop | io-fail |  | cleanup_and_exit | Log "Datatransfer failed => terminating". | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:114` |
-| 5 | Lobby loop | host-leaves |  | cleanup_and_exit | Log "Terminating, serving host requested <<END OF SESSION>>". | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:137` |
-| 6 | Mark slots in game | advance |  | Host found? | All lobby players are marked as in game and the host is looked up. |  |  | `ServerMainThread:154` |
-| 7 | Host found? | automatic | `host_found` | Send start commands | The host slot gets flag 8 (uploader). |  |  | `ServerMainThread:222` |
-| 8 | Host found? | automatic |  | Send start commands | No slot has 0x400. srv_CleanupSockets runs and the code falls into send_start_commands. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:172` |
-| 9 | Send start commands | advance |  | Receive savegame from host | Every client was told whether to upload or to wait for the world data, and its player index. |  | `srv_PutConnSCommand` | `ServerMainThread:204` |
-| 10 | Send start commands | io-fail |  | cleanup_and_exit | A start command could not be queued to a client. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:186` |
-| 11 | Receive savegame from host | advance |  | srv_RecvGame | The host finished uploading the savegame. |  |  | `ServerMainThread:211` |
-| 12 | Receive savegame from host | shutdown |  | srv_RecvGame | The break leaves the loop. srv_RecvGame still runs. |  |  | `ServerMainThread:207` |
-| 13 | Receive savegame from host | io-fail |  | cleanup_and_exit | A connection failed during the upload. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:229` |
-| 14 | srv_RecvGame | advance |  | Saved network game? | The uploaded savegame was read into the server's world. |  | `srv_RecvGame` | `ServerMainThread:252` |
-| 15 | Saved network game? | automatic | `!save_flag4` | Relay savegame to clients | A new game: the clients need the world data from the server. |  |  | `ServerMainThread:257` |
-| 16 | Saved network game? | automatic |  | Free download buffer | Flag 4 is cleared on every slot without sending data. |  |  | `ServerMainThread:337` |
-| 17 | Relay savegame to clients | advance |  | Free download buffer | Every client received the full savegame. |  |  | `ServerMainThread:260` |
-| 18 | Relay savegame to clients | io-fail |  | cleanup_and_exit | A connection failed during the relay. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:313` |
-| 19 | Free download buffer | advance | `!save_flag4` | Wait for player allocation | A new game: the clients now create their player characters. |  | `m_FreeTracked` | `ServerMainThread:353` |
-| 20 | Free download buffer | advance |  | Send go command | A saved network game already holds the players, so allocation is skipped. |  | `m_FreeTracked` | `ServerMainThread:346` |
-| 21 | Wait for player allocation | advance |  | Send go command | Every client created its player character. |  |  | `ServerMainThread:370` |
-| 22 | Wait for player allocation | io-fail |  | cleanup_and_exit | A connection failed while waiting for player creation. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:382` |
-| 23 | Send go command | advance |  | Game loop | All clients were told to start and play begins. |  | `srv_PutConnSCommand` | `ServerMainThread:421` |
-| 24 | Send go command | io-fail |  | cleanup_and_exit | The go command could not be queued to a client. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:414` |
-| 25 | Game loop | shutdown |  | Thread returned | The host game asked the server to stop during play. | `flag_cleared = 1` |  | `ServerMainThread:424` |
-| 26 | Game loop | io-fail |  | cleanup_and_exit | A connection or a command buffer failed during play. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:561` |
+| 4 | Lobby loop | io-fail |  | cleanup_and_exit | Log "Datatransfer failed => terminating". | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:109` |
+| 5 | Lobby loop | host-leaves |  | cleanup_and_exit | Log "Terminating, serving host requested <<END OF SESSION>>". | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:122` |
+| 6 | Mark slots in game | advance |  | Host found? | All lobby players are marked as in game and the host is looked up. |  |  | `ServerMainThread:139` |
+| 7 | Host found? | automatic | `host_found` | Send start commands | The host slot gets flag 8 (uploader). |  |  | `ServerMainThread:207` |
+| 8 | Host found? | automatic |  | Send start commands | No slot has 0x400. srv_CleanupSockets runs and the code falls into send_start_commands. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:157` |
+| 9 | Send start commands | advance |  | Receive savegame from host | Every client was told whether to upload or to wait for the world data, and its player index. |  | `srv_PutConnSCommand` | `ServerMainThread:189` |
+| 10 | Send start commands | io-fail |  | cleanup_and_exit | A start command could not be queued to a client. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:171` |
+| 11 | Receive savegame from host | advance |  | ls_RecvGame | The host finished uploading the savegame. |  |  | `ServerMainThread:196` |
+| 12 | Receive savegame from host | shutdown |  | ls_RecvGame | The break leaves the loop. ls_RecvGame still runs. |  |  | `ServerMainThread:192` |
+| 13 | Receive savegame from host | io-fail |  | cleanup_and_exit | A connection failed during the upload. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:214` |
+| 14 | ls_RecvGame | advance |  | Saved network game? | The uploaded savegame was read into the server's world. |  | `ls_RecvGame` | `ServerMainThread:227` |
+| 15 | Saved network game? | automatic | `!save_flag4` | Relay savegame to clients | A new game: the clients need the world data from the server. |  |  | `ServerMainThread:232` |
+| 16 | Saved network game? | automatic |  | Free download buffer | Flag 4 is cleared on every slot without sending data. |  |  | `ServerMainThread:302` |
+| 17 | Relay savegame to clients | advance |  | Free download buffer | Every client received the full savegame. |  |  | `ServerMainThread:235` |
+| 18 | Relay savegame to clients | io-fail |  | cleanup_and_exit | A connection failed during the relay. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:288` |
+| 19 | Free download buffer | advance | `!save_flag4` | Wait for player allocation | A new game: the clients now create their player characters. |  | `m_free_debug` | `ServerMainThread:318` |
+| 20 | Free download buffer | advance |  | Send go command | A saved network game already holds the players, so allocation is skipped. |  | `m_free_debug` | `ServerMainThread:311` |
+| 21 | Wait for player allocation | advance |  | Send go command | Every client created its player character. |  |  | `ServerMainThread:330` |
+| 22 | Wait for player allocation | io-fail |  | cleanup_and_exit | A connection failed while waiting for player creation. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:342` |
+| 23 | Send go command | advance |  | Game loop | All clients were told to start and play begins. |  | `srv_PutConnSCommand` | `ServerMainThread:371` |
+| 24 | Send go command | io-fail |  | cleanup_and_exit | The go command could not be queued to a client. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:364` |
+| 25 | Game loop | shutdown |  | Thread returned | The host game asked the server to stop during play. | `flag_cleared = 1` |  | `ServerMainThread:374` |
+| 26 | Game loop | io-fail |  | cleanup_and_exit | A connection or a command buffer failed during play. | `sockets_cleaned = 1` | `srv_CleanupSockets` | `ServerMainThread:511` |
 
 ## Events
 
@@ -157,6 +157,6 @@ stateDiagram-v2
 ## Notes
 
 - A receive timeout or socket error on one client makes srv_LoadBuf or ProcessSendData return -1, which ends the whole thread through cleanup_and_exit in every phase.
-- In the no host path (ServerMainThread:172) srv_CleanupSockets runs and execution continues into send_start_commands. The code does not return there.
+- In the no host path (ServerMainThread:157) srv_CleanupSockets runs and execution continues into send_start_commands. The code does not return there.
 - srv_Init has no checked result. If the listen socket could not be opened, srv_AcceptConnections returns -1 on every lobby pass.
 - SERVERDE: every loop pass sleeps 15 ms instead of 30 ms, and the receive, send and allocation loops sleep only on every 16th pass (server-transfer-sleep-throttle). The thread function returns void.

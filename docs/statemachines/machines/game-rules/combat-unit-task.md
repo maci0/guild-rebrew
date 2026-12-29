@@ -4,7 +4,7 @@ Generated from [`data/game-rules/combat-unit-task.json`](../../data/game-rules/c
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Fights and movement](map-game-rules-combat.md)
 
-In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. gm_UpdateTaskProgress steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.
+In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. cmb_ExecuteCommandsMaster steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/combat-unit-task)
 
@@ -115,8 +115,8 @@ stateDiagram-v2
 | 14 | 2 Attack target | tick | `unit_lost` | 0 No task | The attacker died; the record is released. |  |  | `0x004d8da1` |
 | 15 | 2 Attack target | tick | `!cmd_done` | 2 Attack target | The last strike or walk is still running; wait. |  |  | `0x004d8f01` |
 | 16 | 2 Attack target | tick | `target_out` | 0 No task | The target is down or out of the fight, so the attack ends. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8fa9` |
-| 17 | 2 Attack target | tick | `no_ammo` | 0 No task | A ranged unit has run out of charges and gives up the attack. | `reports++` | `gm_FindEntityActiveItem` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8f77` |
-| 18 | 2 Attack target | tick |  | 2 Attack target | The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). Once a melee attacker is in range, hit or miss, a target whose own task record is free and whose active item still has charges gets a counter attack order (only when cut_ActivePlayerEntity +4 equals the value at 0x0068b79c, cut_CombatActive in the C). |  | `gm_CalcEntityFlatDistance` `gm_RandomMod` `cut_RandMod` `cm_RequestChTalkAction` `cm_SendCutCommand55` `cut_AssignTargetOrder` `gm_FindOrCreateEntitySlot` `gm_FindEntityActiveItem` `cm_RequestChangeBits` `gm_HasActiveSpecialObject` | `0x004d969f` |
+| 17 | 2 Attack target | tick | `no_ammo` | 0 No task | A ranged unit has run out of charges and gives up the attack. | `reports++` | `cmb_GetPlayerWeaponObject` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8f77` |
+| 18 | 2 Attack target | tick |  | 2 Attack target | The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). Once a melee attacker is in range, hit or miss, a target whose own task record is free and whose active item still has charges gets a counter attack order (only when cut_ActivePlayerEntity +4 equals the value at 0x0068b79c, cut_CombatActive in the C). |  | `gm_CalcEntityFlatDistance` `gm_RandomMod` `cut_rnd` `cm_RequestChTalkAction` `cm_SendCutCommand55` `cut_AssignTargetOrder` `gm_FindOrCreateEntitySlot` `cmb_GetPlayerWeaponObject` `cm_RequestChangeBits` `ob_PotionActive` | `0x004d969f` |
 | 19 | 3 Move and hide | tick | `unit_lost` | 0 No task | The unit died; the record is released. |  |  | `0x004d8da1` |
 | 20 | 3 Move and hide | tick | `!cmd_done` | 3 Move and hide | The last command is still running; wait. |  |  | `0x004d977a` |
 | 21 | 3 Move and hide | tick | `arrived` | 0 No task | The unit is at the hiding place: it is hidden and the task is done. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d986b` |
@@ -134,7 +134,7 @@ stateDiagram-v2
 | 33 | 5 Cancel | tick | `cmd_done` | 0 No task | The actor actions are cancelled and the task is reported as done. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8dee` |
 | 34 | 5 Cancel | tick |  | 5 Cancel | The last command is still running; wait. |  |  | `0x004d8dc4` |
 | 35 | 6 Carry loot | tick | `unit_lost` | 0 No task | The carrier died; the record is released. |  |  | `0x004d8da1` |
-| 36 | 6 Carry loot | tick | `cmd_done && loot_gone` | 0 No task | The loot item is no longer on the ground (someone else took it), so the task is reported as done. | `reports++` | `d3_FindSceneObject` `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d98d8` |
+| 36 | 6 Carry loot | tick | `cmd_done && loot_gone` | 0 No task | The loot item is no longer on the ground (someone else took it), so the task is reported as done. | `reports++` | `d3_FindObject` `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d98d8` |
 | 37 | 6 Carry loot | tick | `cmd_done && arrived && walking` | 0 No task | The last phase of the child machine finished: the loot is delivered. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d9b11` |
 | 38 | 6 Carry loot | tick |  | 6 Carry loot | One of the carry phases is in progress. |  |  | `0x004d98ec` |
 | 39 | 7 Move to tile, second kind | tick | `unit_lost` | 0 No task | The unit died; the record is released. |  |  | `0x004d8da1` |
@@ -152,7 +152,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `order` | Order written | The battle AI or the player gives the unit a task (state 1 to 8 with its parameters). |
-| `tick` | gm_UpdateTaskProgress(side) | Called for each side from the tactical combat loop. |
+| `tick` | cmb_ExecuteCommandsMaster(side) | Called for each side from the tactical combat loop. |
 
 ## Variables
 
@@ -175,23 +175,23 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateTaskProgress` | native disassembly | EXACT | GOLDTL `0x004d8d00` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `gm_StartGroundCollectAction` | C source | EXACT | GOLDTL `0x004d8660` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_ExecuteCommandsMaster` | native disassembly | EXACT | GOLDTL `0x004d8d00` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_ActRobTakeGood` | C source | EXACT | GOLDTL `0x004d8660` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `gm_StartGroundPickupAnimation` | C source | EXACT | GOLDTL `0x004d8700` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 
 ## Sub-machines
 
-- [Combat hit resolution](duel-hit-resolution.md): gm_ResolveDuelHit runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.
+- [Combat hit resolution](duel-hit-resolution.md): cmb_AttackCallback runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.
 - [Loot carry phases](loot-carry-phase.md): Sub phases of the carry loot task (state 6) in a tactical battle: walk to the goods item on the ground, pick it up, carry it to the WARENSAVE (goods store) marker of the own side and put it down.
 
 ## Notes
 
-- gm_UpdateTaskProgress: GoldTL 0x004d8d00, 4600 bytes. Verified against the GoldTL native code: the record loop, the dead unit release, the jump table at 0x004d9ef8 (case 1 0x4d8e10, 2 0x4d8ef8, 3 0x4d9771, 4 0x4d9b1e, 5 0x4d8dbb, 6 0x4d987c, 7 0x4d9d85, 8 0x4d9e7e), the command wait at the head of every case, and the bodies of all eight cases with their tolerances, hit roll, damage roll and the 1.25 bonus for special object 0x2b9.
+- cmb_ExecuteCommandsMaster: GoldTL 0x004d8d00, 4600 bytes. Verified against the GoldTL native code: the record loop, the dead unit release, the jump table at 0x004d9ef8 (case 1 0x4d8e10, 2 0x4d8ef8, 3 0x4d9771, 4 0x4d9b1e, 5 0x4d8dbb, 6 0x4d987c, 7 0x4d9d85, 8 0x4d9e7e), the command wait at the head of every case, and the bodies of all eight cases with their tolerances, hit roll, damage roll and the 1.25 bonus for special object 0x2b9.
 - Completion is not a local write: cm_SendUpdateCutsceneEntitySlot sends the unit id and state 0, and the record changes when that command is applied. The timer field keeps the command id so the next tick waits for it.
 - The record of state 5 holds an entity id and is resolved with gm_LookupEntityRecordById; all other states use the 32 slot battle table.
 - cm_SendCutCommand55 codes are named in cutscene_action_ids.h: 1 QUEUE_HIDE_CHARACTER, 2 START_COMBAT_ATTACK, 3 UPDATE_CONQUER_FLAG, 4 START_GROUND_COLLECT_ACTION, 5 START_GROUND_PICKUP_ANIMATION, 6 CANCEL_ENTITY_ACTION_QUEUE, 7 CANCEL_ACTOR_ACTIONS.
 - A flag object that is missing from the scene is not handled in state 4: native and C both go on to read it. The machine has no transition for that case.
-- Quirk in native and C: the first distance test of state 3 reads the goal vector before d3_GridPointToWorld has filled it (0x004d97b3).
+- Quirk in native and C: the first distance test of state 3 reads the goal vector before d3sm_SuperMap23D has filled it (0x004d97b3).
 - In state 6 a missing loot object makes the code send the finish command and still run the phase code of that frame.
 - If cut_CombatCancelledEntity is set the whole update returns before touching any record.
 - The order event is modelled from the idle and halt states. Orders can overwrite any state; the writers are outside this file set.

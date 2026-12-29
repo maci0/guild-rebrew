@@ -8,7 +8,7 @@
   "summary": "Every change of an office holder goes through one command. The sender builds a 11 byte request for a slot, the command layer validates it and applies it on all machines, and callers that need the result poll the command status while stepping the command queue.",
   "sources": [
     {
-      "function": "amt_SendOfficeCommand",
+      "function": "amt_RequestSetAmtInst",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8240",
@@ -22,21 +22,21 @@
       "status": "RELOC"
     },
     {
-      "function": "amt_AssignEntityOfficeDefault",
+      "function": "amt_RequestKickAmtstraeger",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e81c0",
       "status": "RELOC"
     },
     {
-      "function": "amt_AssignOfficeHolder",
+      "function": "amt_RequestSetNewAmtstraeger",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8210",
       "status": "RELOC"
     },
     {
-      "function": "amt_ValidateOfficeRequest",
+      "function": "amt_ChkSetAmtInst",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e82d0",
@@ -70,7 +70,7 @@
       "role": "input",
       "type": "int",
       "init": 255,
-      "doc": "Request byte 6. 0xff marks a system command that skips validation. amt_AssignEntityOfficeDefault sends 1."
+      "doc": "Request byte 6. 0xff marks a system command that skips validation. amt_RequestKickAmtstraeger sends 1."
     },
     {
       "name": "slot_status",
@@ -100,7 +100,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of amt_SendOfficeCommand: -1 or the command handle (shown as 1)."
+      "doc": "Return value of amt_RequestSetAmtInst: -1 or the command handle (shown as 1)."
     },
     {
       "name": "reply",
@@ -113,7 +113,7 @@
   "events": [
     {
       "id": "send",
-      "label": "amt_SendOfficeCommand(id, a, b, status, mode)",
+      "label": "amt_RequestSetAmtInst(id, a, b, status, mode)",
       "doc": "Game code asks for a change of an office: appoint, challenge, vacate or close."
     },
     {
@@ -161,7 +161,7 @@
       "id": "applying",
       "label": "Apply assignment",
       "machine": "amt-office-assignment-apply",
-      "doc": "The office change is being carried out by amt_ApplyOfficeAssignment."
+      "doc": "The office change is being carried out by amt_ExSetAmtInst."
     },
     {
       "id": "applied",
@@ -182,7 +182,7 @@
       "to": "lookup",
       "event": "send",
       "doc": "A caller starts an office change for one office id.",
-      "src": "amt_SendOfficeCommand:16"
+      "src": "amt_RequestSetAmtInst:16"
     },
     {
       "from": "lookup",
@@ -193,7 +193,7 @@
       ],
       "returns": "-1",
       "doc": "The office id is unknown, so no command is sent and the caller gets -1.",
-      "src": "amt_SendOfficeCommand:22"
+      "src": "amt_RequestSetAmtInst:22"
     },
     {
       "from": "lookup",
@@ -205,24 +205,24 @@
         "cm_SendExecuteOffice"
       ],
       "doc": "The 11 byte request is handed to the command layer and the caller gets a handle to poll.",
-      "src": "amt_SendOfficeCommand:29"
+      "src": "amt_RequestSetAmtInst:29"
     },
     {
       "from": "queued",
       "to": "checking",
       "event": "validate",
       "calls": [
-        "amt_ValidateOfficeRequest"
+        "amt_ChkSetAmtInst"
       ],
       "doc": "The command reaches its validation step.",
-      "src": "amt_ValidateOfficeRequest:1"
+      "src": "amt_ChkSetAmtInst:1"
     },
     {
       "from": "checking",
       "to": "applying",
       "guard": "mode == 0xff",
       "doc": "System commands are always valid.",
-      "src": "amt_ValidateOfficeRequest:5"
+      "src": "amt_ChkSetAmtInst:5"
     },
     {
       "from": "checking",
@@ -232,7 +232,7 @@
         "reply = 2"
       ],
       "doc": "A user command needs a held slot without a pending motion.",
-      "src": "amt_ValidateOfficeRequest:16"
+      "src": "amt_ChkSetAmtInst:16"
     },
     {
       "from": "checking",
@@ -242,13 +242,13 @@
         "reply = 2"
       ],
       "doc": "A character named in the request no longer exists, so the change is refused.",
-      "src": "amt_ValidateOfficeRequest:22"
+      "src": "amt_ChkSetAmtInst:22"
     },
     {
       "from": "checking",
       "to": "applying",
       "doc": "A player's dismissal motion against a held, unchallenged office is accepted for execution.",
-      "src": "amt_ValidateOfficeRequest:28"
+      "src": "amt_ChkSetAmtInst:28"
     },
     {
       "from": "applying",
@@ -259,9 +259,9 @@
         "reply = 2"
       ],
       "calls": [
-        "amt_ApplyOfficeAssignment"
+        "amt_ExSetAmtInst"
       ],
-      "doc": "The office or a person named in the command does not exist, so no office changes hands. amt_ApplyOfficeAssignment returned 0.",
+      "doc": "The office or a person named in the command does not exist, so no office changes hands. amt_ExSetAmtInst returned 0.",
       "src": "cm_ClientExExecuteOffice:4"
     },
     {
@@ -272,16 +272,16 @@
         "reply = 1"
       ],
       "calls": [
-        "amt_ApplyOfficeAssignment"
+        "amt_ExSetAmtInst"
       ],
       "doc": "The change was carried out and the sender is told that it succeeded.",
       "src": "cm_ClientExExecuteOffice:4"
     }
   ],
   "notes": [
-    "Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_AssignOfficeHolder(id, character, mode) sends status 1. amt_AssignEntityOfficeDefault(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.",
-    "Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and amt_InitOfficeHolders.",
-    "cm_ValidateGeneric (cm_ValidateGeneric:3) is the client validation entry that calls amt_ValidateOfficeRequest. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).",
+    "Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_RequestSetNewAmtstraeger(id, character, mode) sends status 1. amt_RequestKickAmtstraeger(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.",
+    "Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_CalcEhrenamt and init_Stadtaemter.",
+    "cm_ChkSetAmt (cm_ChkSetAmt:3) is the client validation entry that calls amt_ChkSetAmtInst. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).",
     "The validation tests the mode first, so a system command is accepted even for an unknown slot id. The apply step then fails on the slot lookup."
   ]
 }

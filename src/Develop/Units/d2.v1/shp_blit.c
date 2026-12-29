@@ -1,13 +1,13 @@
 /* clang-format off */
 
 #if defined(REBREW_GOLD)
-#define d2_BlitRleShapePal16 d2_BlitRleShapePal16_in_header
+#define shp_ShowShapeBit8OnBit16 d2_BlitRleShapePal16_in_header
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Units/d2.v1/d2_storage.h"
 
 #if defined(REBREW_GOLD)
-#undef d2_BlitRleShapePal16
+#undef shp_ShowShapeBit8OnBit16
 #endif
 /* clang-format on */
 
@@ -39,7 +39,7 @@
 #define JZ_NEXT_LONG jz $ + 6
 #endif
 extern unsigned short* shp_ColorRemapTable16;
-void d2_DarkenRect16(unsigned int*, unsigned int, int);
+void shp_ShadeBoxAsm(unsigned int*, unsigned int, int);
 #endif
 
 extern short d2_LastDrawnShapeWidth;
@@ -51,13 +51,13 @@ int d2_RleSpriteDataOffset = 50;
 #else
 #endif
 
-unsigned char shp_ActivePalette[1024];
+unsigned char shp_Palette[1024];
 
 #if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x0047ce50 */
 /* ADDRESS: GOLDDE 0x0047ce60 */
-void d2_BlitClippedRegion(int x, int y, int width, int height, char* surface)
+void shp_ShadeBox(int x, int y, int width, int height, char* surface)
 {
 	int saved_surface_width;
 
@@ -70,7 +70,7 @@ void d2_BlitClippedRegion(int x, int y, int width, int height, char* surface)
 	}
 	saved_surface_width = d2_RenderSurfaceWidth;
 	d2_RenderSurfaceWidth = *(int*) (surface + 0x10);
-	d2_DarkenRect16(
+	shp_ShadeBoxAsm(
 		(unsigned int*) (*(int*) (surface + 0x1c) + 2 * (*(int*) (surface + 0x10) * y + x)),
 		(unsigned int) width,
 		height
@@ -96,7 +96,7 @@ void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short hei
 /* ADDRESS: GOLD 0x0047cef0 */
 /* ADDRESS: GOLDDE 0x0047cf00 */
 /* ADDRESS: GOLDTL 0x0047a320 */
-void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
+void shp_ShowShapeBit16(int x, int y, int dst_bits, int sprite)
 {
 #ifdef REBREW_GOLD
 #ifdef NOASM
@@ -965,14 +965,14 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 }
 
 #if defined(REBREW_GOLD)
-/* Draws an RLE shape on a 16-bit surface like d2_BlitRleSprite, also
+/* Draws an RLE shape on a 16-bit surface like shp_ShowShapeBit16, also
  * clipped per pixel against d2_ClipLeft and d2_ClipRight with the
  * column counter d2_RleClipCurX. The original is one inline assembly
  * block inside a compiler frame (docs/handwritten-asm.md). NOASM builds
  * a C version. */
 /* ADDRESS: GOLD 0x0047d200 */
 /* ADDRESS: GOLDDE 0x0047d210 */
-void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
+void shp_ShowShapeBit16Clipped(int x, int y, int dstBase, void* shape)
 {
 #ifdef NOASM
 	int pitch;
@@ -1560,7 +1560,7 @@ mode5:
 
 /* ADDRESS: GOLD 0x0047d5f0 */
 /* ADDRESS: GOLDDE 0x0047d600 */
-void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
+void shp_ShowShapeBit8(int x, int y, int dstBase, void* shape)
 {
 #ifdef NOASM
 	int pitch;
@@ -1740,7 +1740,7 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
  * (docs/handwritten-asm.md). NOASM builds a C version. */
 /* ADDRESS: GOLD 0x0047d700 */
 /* ADDRESS: GOLDDE 0x0047d710 */
-void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
+void shp_ShowShapeBit8OnBit16(int x, int y, int dstBase, void* shape)
 {
 #ifdef NOASM
 	int pitch;
@@ -2120,7 +2120,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
  * width argument. */
 /* ADDRESS: GOLD 0x0047d950 */
 /* ADDRESS: GOLDDE 0x0047d960 */
-void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
+void shp_ShadeBoxAsm(unsigned int* dst, unsigned int width, int height)
 {
 #ifdef NOASM
 	unsigned int* esi;

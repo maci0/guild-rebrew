@@ -46,21 +46,21 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "msx_AllocateSampleHandle returns a handle on sb_WaveDriver."
+      "doc": "sfx_CreateSample returns a handle on sb_WaveDriver."
     },
     {
       "name": "load_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The file (with the language placeholder replaced) has a nonzero size, memory is available, the file reads in full and msx_SetSampleData accepts it as .wav or .mp3."
+      "doc": "The file (with the language placeholder replaced) has a nonzero size, memory is available, the file reads in full and sfx_SetNamedSample accepts it as .wav or .mp3."
     },
     {
       "name": "playing",
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "sbs_IsSamplePlaying: the handle exists and msx_GetSampleStatus reports 4 (playing)."
+      "doc": "sbs_IsSamplePlaying: the handle exists and sfx_GetSampleStatus reports 4 (playing)."
     },
     {
       "name": "ret",
@@ -134,15 +134,15 @@
         "ret = 0"
       ],
       "calls": [
-        "msx_AllocateSampleHandle",
-        "msx_InitSample",
+        "sfx_CreateSample",
+        "sfx_InitSample",
         "sbs_GetFileSize",
         "m_alloc",
         "fopen",
         "fread",
-        "sbs_GetAudioFormat",
-        "msx_SetSampleData",
-        "msx_StartSample"
+        "sbs_GetCompiledSampleType",
+        "sfx_SetNamedSample",
+        "sfx_StartSample"
       ],
       "src": "sbs_PlaySample:53",
       "doc": "The first preview allocates the handle, loads the file and starts it."
@@ -156,8 +156,8 @@
         "ret = -1"
       ],
       "calls": [
-        "msx_AllocateSampleHandle",
-        "msx_InitSample"
+        "sfx_CreateSample",
+        "sfx_InitSample"
       ],
       "src": "sbs_PlaySample:59",
       "doc": "The handle is kept but the file could not be loaded; the loaded bytes are freed."
@@ -171,14 +171,14 @@
         "ret = 0"
       ],
       "calls": [
-        "msx_InitSample",
-        "m_FreeTracked",
+        "sfx_InitSample",
+        "m_free_debug",
         "m_alloc",
         "fopen",
         "fread",
-        "sbs_GetAudioFormat",
-        "msx_SetSampleData",
-        "msx_StartSample"
+        "sbs_GetCompiledSampleType",
+        "sfx_SetNamedSample",
+        "sfx_StartSample"
       ],
       "src": "sbs_PlaySample:53",
       "doc": "The old bytes are freed and the new file is loaded and started on the same handle."
@@ -192,17 +192,17 @@
         "ret = 0"
       ],
       "calls": [
-        "msx_InitSample",
-        "m_FreeTracked",
+        "sfx_InitSample",
+        "m_free_debug",
         "m_alloc",
         "fopen",
         "fread",
-        "sbs_GetAudioFormat",
-        "msx_SetSampleData",
-        "msx_StartSample"
+        "sbs_GetCompiledSampleType",
+        "sfx_SetNamedSample",
+        "sfx_StartSample"
       ],
       "src": "sbs_PlaySample:19",
-      "doc": "A new preview cuts off the running one: msx_InitSample resets the handle before the new file starts."
+      "doc": "A new preview cuts off the running one: sfx_InitSample resets the handle before the new file starts."
     },
     {
       "from": "idle",
@@ -233,9 +233,9 @@
       "event": "play",
       "guard": "!is_file",
       "calls": [
-        "sbs_CountSetEntries",
+        "sbs_SamplesInVariationCount",
         "rand",
-        "sbs_FindSet",
+        "sbs_FindVariation",
         "sbs_PlaySample"
       ],
       "src": "sbs_PlaySample:78",
@@ -259,7 +259,7 @@
         "playing = 0"
       ],
       "calls": [
-        "msx_StopSample"
+        "sfx_StopSample"
       ],
       "src": "msx_StopActiveSample:4",
       "doc": "The preview is stopped; the handle and bytes stay."
@@ -269,10 +269,10 @@
       "to": "no-handle",
       "event": "shutdown",
       "calls": [
-        "sbs_DestroySB",
-        "msx_ReleaseSampleHandle",
-        "m_FreeTracked",
-        "d3snd_Shutdown"
+        "sbs_DestroySampleBank",
+        "sfx_DestroySample",
+        "m_free_debug",
+        "sb_Exit"
       ],
       "src": "sb_ShutdownAudio:5",
       "doc": "Audio shutdown releases the preview handle and frees the loaded bytes."
@@ -285,10 +285,10 @@
         "playing = 0"
       ],
       "calls": [
-        "sbs_DestroySB",
-        "msx_ReleaseSampleHandle",
-        "m_FreeTracked",
-        "d3snd_Shutdown"
+        "sbs_DestroySampleBank",
+        "sfx_DestroySample",
+        "m_free_debug",
+        "sb_Exit"
       ],
       "src": "sb_ShutdownAudio:5",
       "doc": "Audio shutdown releases the handle of a sample that is still playing."

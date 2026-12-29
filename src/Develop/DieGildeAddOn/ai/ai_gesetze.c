@@ -41,7 +41,7 @@ struct BUF_490c10 {
 int gm_RandomMod(int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 void* gm_GetGuildHall(int);
-void* gm_QueryEntities(int, int, int, int, int);
+void* gm_ff_Objekt(int, int, int, int, int);
 int gm_SumQueryEntryValues(int, char);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 
@@ -49,7 +49,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 /* ADDRESS: GOLDDETL 0x0047f270 */
 /* ADDRESS: GOLDDE 0x00490e00 */
 /* ADDRESS: GOLD 0x00490df0 */
-int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
+int aig_eval_RechtsprechungHaerte(char* obj, int unused, int* out)
 {
 	float skill;
 	float rechtschaffenheit_score;
@@ -64,7 +64,7 @@ int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 
 	kind = gm_MapEntityStatRange((unsigned char) obj[0x164]);
 	skill = gm_GetEntitySkill(obj, 4);
-	n = gm_GetCitySkillAverage(4) & 0xff;
+	n = sim_GetAverageTalent(4) & 0xff;
 	sum = (skill - ((float) n + 1.0f) * 0.003968254f) * 0.023809524f;
 	rechtschaffenheit_score = (*(float*) (obj + 0xf4) - 2.0) * *(float*) (obj + 0xfc);
 	gemeinheit_score = (*(float*) (obj + 0x100) - 2.0) * *(float*) (obj + 0x108);
@@ -103,7 +103,7 @@ int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490580 */
 /* ADDRESS: GOLDDETL 0x0047f430 */
 /* ADDRESS: GOLDDE 0x00490fc0 */
-int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
+int aig_eval_Folter(char* e, int unused, int* choice)
 {
 	float y;
 	int n;
@@ -116,7 +116,7 @@ int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 	float r;
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
-	m = (gm_GetEntitySkill(e, 4) - (gm_GetCitySkillAverage(4) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (gm_GetEntitySkill(e, 4) - (sim_GetAverageTalent(4) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
 	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
 	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
@@ -163,7 +163,7 @@ int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 /* ADDRESS: GOLDTL 0x004907c0 */
 /* ADDRESS: GOLDDETL 0x0047f670 */
 /* ADDRESS: GOLDDE 0x00491200 */
-int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
+int aig_eval_Stadtglauben(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 
@@ -196,7 +196,7 @@ int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 /* ADDRESS: GOLD 0x004912d0 */
 /* ADDRESS: GOLDDETL 0x0047f750 */
 /* ADDRESS: GOLDDE 0x004912e0 */
-int ai_EvaluateLaw0x03(char* entity, int unused, int* out)
+int aig_eval_Pamphlete(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -208,7 +208,7 @@ int ai_EvaluateLaw0x03(char* entity, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
 	t = gm_GetEntitySkill(entity, 4);
-	m = (t - (gm_GetCitySkillAverage(4) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (t - (sim_GetAverageTalent(4) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	w = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
 	z = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
@@ -237,7 +237,7 @@ int ai_EvaluateLaw0x03(char* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x004909f0 */
 /* ADDRESS: GOLDDETL 0x0047f8a0 */
 /* ADDRESS: GOLDDE 0x00491430 */
-int ai_EvaluateLaw0x04(char* entity, int unused, int* out)
+int aig_eval_Beleidigung(char* entity, int unused, int* out)
 {
 	float rechtschaffenheit_score;
 	float sicherheit_score;
@@ -248,7 +248,7 @@ int ai_EvaluateLaw0x04(char* entity, int unused, int* out)
 
 	(void) unused;
 	gm_MapEntityStatRange((unsigned char) entity[0x164]);
-	score = (gm_GetEntitySkill(entity, 3) - ((float) (gm_GetCitySkillAverage(3) & 0xff) + 1.0f) * 0.00396825420f) *
+	score = (gm_GetEntitySkill(entity, 3) - ((float) (sim_GetAverageTalent(3) & 0xff) + 1.0f) * 0.00396825420f) *
 			0.0238095243f;
 	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
@@ -275,7 +275,7 @@ int ai_EvaluateLaw0x04(char* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490b20 */
 /* ADDRESS: GOLDDETL 0x0047f9d0 */
 /* ADDRESS: GOLDDE 0x00491560 */
-int ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
+int aig_eval_Mietpreise(Ent* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int target;
@@ -305,7 +305,7 @@ int ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490bb0 */
 /* ADDRESS: GOLDDETL 0x0047fa60 */
 /* ADDRESS: GOLDDE 0x004915f0 */
-int ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
+int aig_eval_Baupreise(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	int n;
@@ -329,7 +329,7 @@ int ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
 /* ADDRESS: GOLDDETL 0x0047fac0 */
 /* ADDRESS: GOLDTL 0x00490c10 */
 /* ADDRESS: GOLDDE 0x00491650 */
-int ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
+int aig_eval_Pachtpreise(AI_LAW_ENTITY* entity, int unused, int* out)
 {
 	BUF_490c10 buf;
 	int v;
@@ -352,7 +352,7 @@ int ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00490c90 */
 /* ADDRESS: GOLDDETL 0x0047fb40 */
 /* ADDRESS: GOLDDE 0x004916d0 */
-int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
+int aig_eval_Umsatzsteuer(char* entity, int unused, int* outResult)
 {
 	GM_LAW_ENTRY law;
 	int mode;
@@ -366,7 +366,7 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 	mode = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
 	if (*(int*) &gm_ClockTimestampNow >= 4) {
 		gm_GetLawEntry(9, &law);
-		levelRatio = gm_GetBuildingLevelRatio();
+		levelRatio = sim_eval_StadtAusbau();
 		rangeSpan = law.maximum - law.minimum;
 		if (levelRatio < 0.33f) {
 			scaledVal = (float) rangeSpan * 0.22f + law.minimum;
@@ -382,9 +382,9 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 			targetVal--;
 		}
 		guildItem = (int) gm_GetGuildHall(1);
-		guildItem = (int) gm_QueryEntities(*(int*) ((char*) guildItem + 0x5d), 2, 6, 0, 0x115);
+		guildItem = (int) gm_ff_Objekt(*(int*) ((char*) guildItem + 0x5d), 2, 6, 0, 0x115);
 		treasuryStock = gm_SumQueryEntryValues(*(int*) ((char*) guildItem + 0x14), ((char) gm_ActiveTownIndex));
-		if (treasuryStock < 3 * (int) ((float) amt_CalcTotalOfficeSalaries() * 0.25f)) {
+		if (treasuryStock < 3 * (int) ((float) amt_GetAmtCost() * 0.25f)) {
 			targetVal = targetVal + 1 + (gm_RandomMod(3) & 0xffff);
 		}
 		if (law.value - 3 > targetVal) {
@@ -405,7 +405,7 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 /* ADDRESS: GOLDTL 0x00490e20 */
 /* ADDRESS: GOLDDETL 0x0047fcd0 */
 /* ADDRESS: GOLDDE 0x00491860 */
-int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
+int aig_eval_Gildensteuer(char* actor, int unused, int* outValue)
 {
 	GM_LAW_ENTRY lawInfo;
 	int mode;
@@ -434,7 +434,7 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 		}
 		if (cnt != 0) {
 			gm_GetLawEntry(10, &lawInfo);
-			f = gm_GetBuildingLevelRatio();
+			f = sim_eval_StadtAusbau();
 			d = lawInfo.maximum - lawInfo.minimum;
 			if (f < 0.33f) {
 				r = ((float) d * 0.22f + lawInfo.minimum);
@@ -449,9 +449,9 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 				r--;
 			}
 			owner = (int) gm_GetGuildHall(1);
-			p = gm_QueryEntities(((BUILDING_RECORD*) owner)->object_list_head.s32, 2, 6, 0, 0x115);
+			p = gm_ff_Objekt(((BUILDING_RECORD*) owner)->object_list_head.s32, 2, 6, 0, 0x115);
 			cur = gm_SumQueryEntryValues(p->children, ((char) gm_ActiveTownIndex));
-			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
+			if (cur < amt_GetAmtCost() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);
 			}
 			if (lawInfo.value - 3 > r) {
@@ -472,7 +472,7 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 /* ADDRESS: GOLDTL 0x00491000 */
 /* ADDRESS: GOLDDETL 0x0047feb0 */
 /* ADDRESS: GOLDDE 0x00491a40 */
-int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
+int aig_eval_Kirchenzehnt(Ent* e, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int r;
@@ -506,7 +506,7 @@ int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
 /* ADDRESS: GOLDTL 0x004910e0 */
 /* ADDRESS: GOLDDETL 0x0047ff90 */
 /* ADDRESS: GOLDDE 0x00491b20 */
-int ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
+int aig_eval_Zoll(Ent* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int range;
@@ -537,7 +537,7 @@ int ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x004911b0 */
 /* ADDRESS: GOLDDETL 0x00480060 */
 /* ADDRESS: GOLDDE 0x00491bf0 */
-int ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
+int aig_eval_Erbschaftsteuer(Ent* e, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	float v;
@@ -559,7 +559,7 @@ int ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00491270 */
 /* ADDRESS: GOLDDETL 0x00480120 */
 /* ADDRESS: GOLDDE 0x00491cb0 */
-int ai_EvaluateLaw0x0e(Ent* entity, int unused, int* out)
+int aig_eval_Wucherzinssatz(Ent* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	int r;
@@ -588,7 +588,7 @@ int ai_EvaluateLaw0x0e(Ent* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004801f0 */
 /* ADDRESS: GOLDDE 0x00491d80 */
-int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
+int aig_eval_Amtseinkommen(char* entity, char* unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	char* p;
@@ -600,11 +600,11 @@ int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 		return 0;
 	}
 	gm_GetLawEntry(0xf, &info);
-	gm_GetBuildingLevelRatio();
+	sim_eval_StadtAusbau();
 	p = gm_GetGuildHall(1);
-	p = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+	p = gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 	v = gm_SumQueryEntryValues(*(int*) (p + 0x14), ((char) gm_ActiveTownIndex));
-	t = amt_CalcTotalOfficeSalaries();
+	t = amt_GetAmtCost();
 	if (v < t * 3) {
 		lvl = 4;
 	}
@@ -632,7 +632,7 @@ int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004802f0 */
 /* ADDRESS: GOLDDE 0x00491e80 */
-int ai_EvaluateLaw0x10(char* e, int unused, int* out)
+int aig_eval_Bestechung(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	double a;
@@ -677,7 +677,7 @@ int ai_EvaluateLaw0x10(char* e, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00491570 */
 /* ADDRESS: GOLDDETL 0x00480420 */
 /* ADDRESS: GOLDDE 0x00491fb0 */
-int ai_EvaluateLaw0x11(char* entity, int unused, int* out)
+int aig_eval_Parfuems(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	float w;
@@ -714,7 +714,7 @@ int ai_EvaluateLaw0x11(char* entity, int unused, int* out)
 /* ADDRESS: GOLDTL 0x00491680 */
 /* ADDRESS: GOLDDETL 0x00480530 */
 /* ADDRESS: GOLDDE 0x004920c0 */
-int ai_EvaluateLaw0x12(char* entity, int unused, int* out)
+int aig_eval_Traenke(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;
 	float w;
@@ -749,7 +749,7 @@ int ai_EvaluateLaw0x12(char* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480640 */
 /* ADDRESS: GOLDDE 0x004921d0 */
-int ai_EvalStrafrechtLaw13(char* actor, int unused, int* out)
+int aig_eval_Drohung(char* actor, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float skill_val;
@@ -760,7 +760,7 @@ int ai_EvalStrafrechtLaw13(char* actor, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164));
 	skill_val = gm_GetEntitySkill(actor, 4);
-	skill_val = (skill_val - (gm_GetCitySkillAverage(4) + 1.0f) * 0.003968254f) * 0.023809524f;
+	skill_val = (skill_val - (sim_GetAverageTalent(4) + 1.0f) * 0.003968254f) * 0.023809524f;
 	axis_good = ((*(float*) (actor + 0xf4) - 2.0) * *(float*) (actor + 0xfc));
 	axis_evil = ((*(float*) (actor + 0x10c) - 2.0) * *(float*) (actor + 0x114));
 	weight = skill_val * 0.8f;
@@ -783,7 +783,7 @@ int ai_EvalStrafrechtLaw13(char* actor, int unused, int* out)
 /* ADDRESS: GOLDDETL 0x00480750 */
 /* ADDRESS: GOLDDE 0x004922e0 */
 /* ADDRESS: GOLD 0x004922d0 */
-int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
+int aig_eval_Duell(char* entity, int unused, int* out)
 {
 	float rechtschaffenheit_score;
 	float sicherheit_score;
@@ -795,7 +795,7 @@ int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 
 	(void) unused;
 	gm_MapEntityStatRange((unsigned char) entity[0x164]);
-	partial = (gm_GetEntitySkill(entity, 3) - ((float) gm_GetCitySkillAverage(3) + 1.0f) * 0.003968254197388887f) *
+	partial = (gm_GetEntitySkill(entity, 3) - ((float) sim_GetAverageTalent(3) + 1.0f) * 0.003968254197388887f) *
 			  0.02380952425301075f;
 	rechtschaffenheit_score = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	gemeinheit_score = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
@@ -821,7 +821,7 @@ int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480880 */
 /* ADDRESS: GOLDDE 0x00492410 */
-int ai_CheckLaw0x15(char* entity, int unused, int* out)
+int aig_eval_Verpruegeln(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -833,7 +833,7 @@ int ai_CheckLaw0x15(char* entity, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
 	m = gm_GetEntitySkill(entity, 3);
-	m = (m - (gm_GetCitySkillAverage(3) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (m - (sim_GetAverageTalent(3) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	w = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
 	z = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
@@ -855,7 +855,7 @@ int ai_CheckLaw0x15(char* entity, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x004809b0 */
 /* ADDRESS: GOLDDE 0x00492540 */
-int ai_EvaluateLaw0x16(char* e, int unused, int* out)
+int aig_eval_Erpressung(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -867,7 +867,7 @@ int ai_EvaluateLaw0x16(char* e, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
 	m = gm_GetEntitySkill(e, 4);
-	m = (m - (gm_GetCitySkillAverage(4) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (m - (sim_GetAverageTalent(4) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
 	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
 	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
@@ -894,7 +894,7 @@ int ai_EvaluateLaw0x16(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480af0 */
 /* ADDRESS: GOLDDE 0x00492680 */
-int ai_EvalStrafrechtLaw17(char* e, int unused, int* out)
+int aig_eval_Diebstahl(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -906,7 +906,7 @@ int ai_EvalStrafrechtLaw17(char* e, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
 	m = gm_GetEntitySkill(e, 2);
-	m = (m - (gm_GetCitySkillAverage(2) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
 	w = (*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108);
 	z = (*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114);
@@ -933,7 +933,7 @@ int ai_EvalStrafrechtLaw17(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480c30 */
 /* ADDRESS: GOLDDE 0x004927c0 */
-int ai_EvaluateLaw0x18(char* e, int unused, int* out)
+int aig_eval_Sabotage(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -945,7 +945,7 @@ int ai_EvaluateLaw0x18(char* e, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
 	m = gm_GetEntitySkill(e, 2);
-	x = (m - (gm_GetCitySkillAverage(2) + 1.0f) * 0.003968254f) * 0.023809524f;
+	x = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
 	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
 	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
@@ -969,7 +969,7 @@ int ai_EvaluateLaw0x18(char* e, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480d70 */
 /* ADDRESS: GOLDDE 0x00492900 */
-int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
+int aig_eval_Raeubertum(char* actor, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float skill_val;
@@ -981,7 +981,7 @@ int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164));
 	skill_val = gm_GetEntitySkill(actor, 3);
-	skill_val = (skill_val - (gm_GetCitySkillAverage(3) + 1.0f) * 0.003968254f) * 0.023809524f;
+	skill_val = (skill_val - (sim_GetAverageTalent(3) + 1.0f) * 0.003968254f) * 0.023809524f;
 	axis_good = ((*(float*) (actor + 0xf4) - 2.0) * *(float*) (actor + 0xfc));
 	axis_neutral = (*(float*) (actor + 0x100) - 2.0) * *(float*) (actor + 0x108);
 	axis_evil = (*(float*) (actor + 0x10c) - 2.0) * *(float*) (actor + 0x114);
@@ -1008,7 +1008,7 @@ int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
 
 /* ADDRESS: GOLDDETL 0x00480eb0 */
 /* ADDRESS: GOLDDE 0x00492a40 */
-int ai_CheckLaw0x1a(char* entity, int unused, int* out)
+int aig_eval_Entfuehrung(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;
 	float m;
@@ -1020,7 +1020,7 @@ int ai_CheckLaw0x1a(char* entity, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
 	m = gm_GetEntitySkill(entity, 2);
-	m = (m - (gm_GetCitySkillAverage(2) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	w = (*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108);
 	z = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
@@ -1062,7 +1062,7 @@ int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 	unsigned char* rec;
 
 	s = gm_GetEntitySkill(e, 2);
-	m = (s - (gm_GetCitySkillAverage(2) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (s - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
 	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
 	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
@@ -1133,7 +1133,7 @@ int ai_EvalStrafrechtLaw1b(char* e, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
 	m = gm_GetEntitySkill(e, 2);
-	m = (m - (gm_GetCitySkillAverage(2) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
 	w = (*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108);
 	z = (*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114);
@@ -1172,7 +1172,7 @@ int ai_EvaluateLaw0x1c(char* e, int unused, int* out)
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
 	m = gm_GetEntitySkill(e, 2);
-	m = (m - (gm_GetCitySkillAverage(2) + 1.0f) * 0.003968254f) * 0.023809524f;
+	m = (m - (sim_GetAverageTalent(2) + 1.0f) * 0.003968254f) * 0.023809524f;
 	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
 	w = (*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108);
 	z = (*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114);

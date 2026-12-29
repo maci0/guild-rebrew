@@ -5,10 +5,10 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
+  "summary": "init_RegisterObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
   "sources": [
     {
-      "function": "d3_BindEntitySceneObject",
+      "function": "init_RegisterObject",
       "module": "GOLDTL",
       "va": "0x00510820",
       "status": "RELOC",
@@ -59,7 +59,7 @@
   "events": [
     {
       "id": "bind",
-      "label": "d3_BindEntitySceneObject(obj, ent, kind)",
+      "label": "init_RegisterObject(obj, ent, kind)",
       "doc": "A freshly created scene object is tied to the game entity (building, character, cart) it shows."
     }
   ],
@@ -104,11 +104,11 @@
         "scene_kind = 3"
       ],
       "calls": [
-        "d3_SetSubtreeVisible",
-        "d3_ResolveSceneObjectProtoId"
+        "d3_SetObjectTreeVisible",
+        "init_SetObjectType"
       ],
       "doc": "A building model that was loaded hidden, and whose building flag bit 0 is clear, is made visible with its subtree and becomes a clickable building.",
-      "src": "d3_BindEntitySceneObject:15"
+      "src": "init_RegisterObject:15"
     },
     {
       "from": "*",
@@ -119,10 +119,10 @@
         "scene_kind = 3"
       ],
       "calls": [
-        "d3_ResolveSceneObjectProtoId"
+        "init_SetObjectType"
       ],
       "doc": "The model becomes a clickable building named after its building prototype. Its visibility is left as loaded.",
-      "src": "d3_BindEntitySceneObject:12"
+      "src": "init_RegisterObject:12"
     },
     {
       "from": "*",
@@ -133,10 +133,10 @@
         "scene_kind = 0"
       ],
       "calls": [
-        "d3_ResolveSceneObjectProtoId"
+        "init_SetObjectType"
       ],
       "doc": "Category 10 buildings are scenery: they are shown but can never be clicked, so the pick mask is cleared.",
-      "src": "d3_BindEntitySceneObject:18"
+      "src": "init_RegisterObject:18"
     },
     {
       "from": "*",
@@ -147,24 +147,24 @@
         "scene_kind = 4"
       ],
       "calls": [
-        "d3_ResolveSceneObjectProtoId"
+        "init_SetObjectType"
       ],
       "doc": "The model becomes a clickable item (Objekt) named after its item prototype.",
-      "src": "d3_BindEntitySceneObject:24"
+      "src": "init_RegisterObject:24"
     },
     {
       "from": "*",
       "to": "linked",
       "event": "bind",
       "calls": [
-        "d3_ResolveSceneObjectProtoId"
+        "init_SetObjectType"
       ],
       "doc": "Any other kind only records which game entity the model belongs to.",
-      "src": "d3_BindEntitySceneObject:27"
+      "src": "init_RegisterObject:27"
     }
   ],
   "notes": [
-    "Every path stores the entity pointer at object +0x204 and, when the +0x1ec block exists, installs d3_DetachEntitySceneSubtree as its first callback. d3_DisposeObject calls that slot.",
+    "Every path stores the entity pointer at object +0x204 and, when the +0x1ec block exists, installs init_ObjectDestroyCallback as its first callback. d3_DisposeObject calls that slot.",
     "No GOLD address is recorded for this function."
   ]
 }

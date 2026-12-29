@@ -140,7 +140,7 @@ stateDiagram-v2
 | NACHFRAGE | `18` | normal | Demand (Nachfrage) for weapons, books or finished goods changes, and market prices follow. | [Chronicle demand change](history-demand-command.md) |
 | SOELDNER_PLUENDERN | `19` | normal | Mercenaries loot the town: every living person gets the event HE_EVT_SOELDNER_PLUENDERN between 10:00 and 13:00. |  |
 | SOELDNER_MARODIEREN | `20` | normal | Mercenaries maraud: every living person gets the event HE_EVT_SOELDNER_MARODIEREN between 13:00 and 16:00. |  |
-| FERNHANDEL_RAUBRITTER | `21` | normal | Meant to let robber barons (Raubritter) threaten long distance trade in one compass direction (N, S, O, W) or all (A). The handler reads the count with atoi on the direction letter itself (hst_CmdFernhandelRaubritter, GOLDTL 0x004b1961 pushes s + 1), which gives 0, so the event 0x51 is never sent and the command has no effect. |  |
+| FERNHANDEL_RAUBRITTER | `21` | normal | Meant to let robber barons (Raubritter) threaten long distance trade in one compass direction (N, S, O, W) or all (A). The handler reads the count with atoi on the direction letter itself (hexc_FernhandelRaubritter, GOLDTL 0x004b1961 pushes s + 1), which gives 0, so the event 0x51 is never sent and the command has no effect. |  |
 | SPENDE_ANSEHEN | `22` | normal | Up to eight players are asked at 12:00 for a donation (Spende) that affects their reputation. |  |
 | BETEILIGUNG | `23` | normal | Up to eight players get a message at 10:00 that offers them a share (Beteiligung) in an undertaking. |  |
 | KOMMENTARE | `24` | normal | Commentary for the entry's date is looked up, and if there is some the event HE_EVT_KOMMENTARE is sent. |  |
@@ -156,33 +156,33 @@ stateDiagram-v2
 | 2 | No command line | parse |  | Reading words | The group is found (or none is needed) and the commands are read. |  |  | `hst_ParseCommandline_1st_Pass:132` |
 | 3 | Reading words | word |  | Find the command | A complete word is looked up in the command table. |  |  | `hst_ParseCommandline_1st_Pass:132` |
 | 4 | Reading words | end |  | No command line | All effects of the chronicle entry have been started. | returns `1` |  | `hst_ParseCommandline_1st_Pass:132` |
-| 5 | Find the command | automatic | `cmd == 0` | FEST | The word FEST calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleFest` | `hst_HandleFest:1` |
-| 6 | Find the command | automatic | `cmd == 1` | BELAGERUNG_START | The word BELAGERUNG_START calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleBelagerungStart` | `hst_HandleBelagerungStart:1` |
-| 7 | Find the command | automatic | `cmd == 2` | AUFSTAND | The word AUFSTAND calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAufstand` | `hst_HandleAufstand:1` |
-| 8 | Find the command | automatic | `cmd == 3` | BRAND | The word BRAND calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdBrand` | `hst_CmdBrand:1` |
-| 9 | Find the command | automatic | `cmd == 4` | WIRBELSTURM | The word WIRBELSTURM calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleWirbelsturm` | `hst_HandleWirbelsturm:1` |
-| 10 | Find the command | automatic | `cmd == 5` | STADTKASSE | The word STADTKASSE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdStadtkasse` | `hst_CmdStadtkasse:1` |
-| 11 | Find the command | automatic | `cmd == 6` | VERMOEGEN_STEUER | The word VERMOEGEN_STEUER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleVermoegenSteuer` | `hst_HandleVermoegenSteuer:1` |
-| 12 | Find the command | automatic | `cmd == 7` | VERMOEGEN | The word VERMOEGEN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleVermoegen` | `hst_HandleVermoegen:1` |
-| 13 | Find the command | automatic | `cmd == 8` | ANSEHEN_BEI_AMTSTRAEGERN | The word ANSEHEN_BEI_AMTSTRAEGERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAnsehenBeiAmtstraegern` | `hst_HandleAnsehenBeiAmtstraegern:1` |
-| 14 | Find the command | automatic | `cmd == 9` | KILL_PLAYER | The word KILL_PLAYER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleKillPlayer` | `hst_HandleKillPlayer:1` |
-| 15 | Find the command | automatic | `cmd == 10` | STRAFE_HINRICHTUNG | The word STRAFE_HINRICHTUNG calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleStrafeHinrichtung` | `hst_HandleStrafeHinrichtung:1` |
-| 16 | Find the command | automatic | `cmd == 11` | STRAFE_KERKER | The word STRAFE_KERKER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleStrafeKerker` | `hst_HandleStrafeKerker:1` |
-| 17 | Find the command | automatic | `cmd == 12` | AMTSTRAEGER_INVENTAR_PLUS | The word AMTSTRAEGER_INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdAmtstraegerInventarPlus` | `hst_CmdAmtstraegerInventarPlus:1` |
-| 18 | Find the command | automatic | `cmd == 13` | GESETZ | The word GESETZ calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGesetz` | `hst_HandleGesetz:1` |
-| 19 | Find the command | automatic | `cmd == 14` | GESETZ_REL | The word GESETZ_REL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGesetzRel` | `hst_HandleGesetzRel:1` |
-| 20 | Find the command | automatic | `cmd == 15` | GLAUBENSWECHSEL | The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleFaithChange` | `hst_HandleFaithChange:1` |
-| 21 | Find the command | automatic | `cmd == 16` | AUFRUHR | The word AUFRUHR calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAufruhr` | `hst_HandleAufruhr:1` |
-| 22 | Find the command | automatic | `cmd == 17` | GILDENSITZE_BRACH | The word GILDENSITZE_BRACH calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGildensitzeBrach` | `hst_HandleGildensitzeBrach:1` |
-| 23 | Find the command | automatic | `cmd == 18` | NACHFRAGE | The word NACHFRAGE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_AdjustMarketCategoryPrices` | `hst_AdjustMarketCategoryPrices:1` |
-| 24 | Find the command | automatic | `cmd == 19` | SOELDNER_PLUENDERN | The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleMercenaryPlunder` | `hst_HandleMercenaryPlunder:1` |
-| 25 | Find the command | automatic | `cmd == 20` | SOELDNER_MARODIEREN | The word SOELDNER_MARODIEREN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdSoeldnerMarodieren` | `hst_CmdSoeldnerMarodieren:1` |
-| 26 | Find the command | automatic | `cmd == 21` | FERNHANDEL_RAUBRITTER | The word FERNHANDEL_RAUBRITTER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdFernhandelRaubritter` | `hst_CmdFernhandelRaubritter:1` |
+| 5 | Find the command | automatic | `cmd == 0` | FEST | The word FEST calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Fest` | `hexc_Fest:1` |
+| 6 | Find the command | automatic | `cmd == 1` | BELAGERUNG_START | The word BELAGERUNG_START calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_BelagerungStart` | `hexc_BelagerungStart:1` |
+| 7 | Find the command | automatic | `cmd == 2` | AUFSTAND | The word AUFSTAND calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Aufstand` | `hexc_Aufstand:1` |
+| 8 | Find the command | automatic | `cmd == 3` | BRAND | The word BRAND calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Brand` | `hexc_Brand:1` |
+| 9 | Find the command | automatic | `cmd == 4` | WIRBELSTURM | The word WIRBELSTURM calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Wirbelsturm` | `hexc_Wirbelsturm:1` |
+| 10 | Find the command | automatic | `cmd == 5` | STADTKASSE | The word STADTKASSE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Stadtkasse` | `hexc_Stadtkasse:1` |
+| 11 | Find the command | automatic | `cmd == 6` | VERMOEGEN_STEUER | The word VERMOEGEN_STEUER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_VermoegenSteuer` | `hexc_VermoegenSteuer:1` |
+| 12 | Find the command | automatic | `cmd == 7` | VERMOEGEN | The word VERMOEGEN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Vermoegen` | `hexc_Vermoegen:1` |
+| 13 | Find the command | automatic | `cmd == 8` | ANSEHEN_BEI_AMTSTRAEGERN | The word ANSEHEN_BEI_AMTSTRAEGERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_AnsehenBeiAmtstraegern` | `hexc_AnsehenBeiAmtstraegern:1` |
+| 14 | Find the command | automatic | `cmd == 9` | KILL_PLAYER | The word KILL_PLAYER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_KillPlayer` | `hexc_KillPlayer:1` |
+| 15 | Find the command | automatic | `cmd == 10` | STRAFE_HINRICHTUNG | The word STRAFE_HINRICHTUNG calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_StrafeHinrichtung` | `hexc_StrafeHinrichtung:1` |
+| 16 | Find the command | automatic | `cmd == 11` | STRAFE_KERKER | The word STRAFE_KERKER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_StrafeKerker` | `hexc_StrafeKerker:1` |
+| 17 | Find the command | automatic | `cmd == 12` | AMTSTRAEGER_INVENTAR_PLUS | The word AMTSTRAEGER_INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_AmtstraegerInventarPlus` | `hexc_AmtstraegerInventarPlus:1` |
+| 18 | Find the command | automatic | `cmd == 13` | GESETZ | The word GESETZ calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Gesetz` | `hexc_Gesetz:1` |
+| 19 | Find the command | automatic | `cmd == 14` | GESETZ_REL | The word GESETZ_REL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_GesetzRel` | `hexc_GesetzRel:1` |
+| 20 | Find the command | automatic | `cmd == 15` | GLAUBENSWECHSEL | The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Glaubenwechsel` | `hexc_Glaubenwechsel:1` |
+| 21 | Find the command | automatic | `cmd == 16` | AUFRUHR | The word AUFRUHR calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Aufruhr` | `hexc_Aufruhr:1` |
+| 22 | Find the command | automatic | `cmd == 17` | GILDENSITZE_BRACH | The word GILDENSITZE_BRACH calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_GildensitzeBrach` | `hexc_GildensitzeBrach:1` |
+| 23 | Find the command | automatic | `cmd == 18` | NACHFRAGE | The word NACHFRAGE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Nachfrage` | `hexc_Nachfrage:1` |
+| 24 | Find the command | automatic | `cmd == 19` | SOELDNER_PLUENDERN | The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_SoeldnerPluendern` | `hexc_SoeldnerPluendern:1` |
+| 25 | Find the command | automatic | `cmd == 20` | SOELDNER_MARODIEREN | The word SOELDNER_MARODIEREN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_SoeldnerMarodieren` | `hexc_SoeldnerMarodieren:1` |
+| 26 | Find the command | automatic | `cmd == 21` | FERNHANDEL_RAUBRITTER | The word FERNHANDEL_RAUBRITTER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_FernhandelRaubritter` | `hexc_FernhandelRaubritter:1` |
 | 27 | Find the command | automatic | `cmd == 22` | SPENDE_ANSEHEN | The word SPENDE_ANSEHEN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_SendPlayerRoundNotice` | `hst_SendPlayerRoundNotice:1` |
 | 28 | Find the command | automatic | `cmd == 23` | BETEILIGUNG | The word BETEILIGUNG calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `gm_SendPlayerMorningEvents` | `gm_SendPlayerMorningEvents:1` |
 | 29 | Find the command | automatic | `cmd == 24` | KOMMENTARE | The word KOMMENTARE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_TriggerDueEvent` | `hst_TriggerDueEvent:1` |
-| 30 | Find the command | automatic | `cmd == 25` | PEST | The word PEST calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `gm_ParsePlagueCommand` | `gm_ParsePlagueCommand:1` |
-| 31 | Find the command | automatic | `cmd == 26` | INVENTAR_PLUS | The word INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdInventarPlus` | `hst_CmdInventarPlus:1` |
+| 30 | Find the command | automatic | `cmd == 25` | PEST | The word PEST calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_Pest` | `hexc_Pest:1` |
+| 31 | Find the command | automatic | `cmd == 26` | INVENTAR_PLUS | The word INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hexc_InventarPlus` | `hexc_InventarPlus:1` |
 | 32 | Find the command | automatic |  | Reading words | An unknown word is skipped without an error. |  |  | `hst_ParseCommandline_1st_Pass:132` |
 | 33 | FEST | automatic |  | Reading words | The handler for FEST has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass:132` |
 | 34 | BELAGERUNG_START | automatic |  | Reading words | The handler for BELAGERUNG_START has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass:132` |
@@ -236,33 +236,33 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `hst_ParseCommandline_2nd_Pass` | C source | EXACT | GOLDTL `0x004b2670` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `hst_ParseCommandline_1st_Pass` | C source | EXACT | GOLDTL `0x004b24c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleFest` | C source | EXACT | GOLDTL `0x004aff10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleBelagerungStart` | C source | EXACT | GOLDTL `0x004affc0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleAufstand` | C source | EXACT | GOLDTL `0x004b0070` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_CmdBrand` | C source | EXACT | GOLDTL `0x004b0100` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleWirbelsturm` | C source | EXACT | GOLDTL `0x004b0190` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_CmdStadtkasse` | C source | EXACT | GOLDTL `0x004b0220` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleVermoegenSteuer` | C source | EXACT | GOLDTL `0x004b03e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleVermoegen` | C source | EXACT | GOLDTL `0x004b04a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleAnsehenBeiAmtstraegern` | C source | EXACT | GOLDTL `0x004b05e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleKillPlayer` | C source | EXACT | GOLDTL `0x004b0720` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleStrafeHinrichtung` | C source | EXACT | GOLDTL `0x004b0780` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleStrafeKerker` | C source | EXACT | GOLDTL `0x004b0a20` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_CmdAmtstraegerInventarPlus` | C source | EXACT | GOLDTL `0x004b0a90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleGesetz` | C source | EXACT | GOLDTL `0x004b0b30` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleGesetzRel` | C source | EXACT | GOLDTL `0x004b0c90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleFaithChange` | C source | EXACT | GOLDTL `0x004b0e80` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleAufruhr` | C source | EXACT | GOLDTL `0x004b1110` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleGildensitzeBrach` | C source | EXACT | GOLDTL `0x004b11a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_AdjustMarketCategoryPrices` | C source | EXACT | GOLDTL `0x004b1320` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleMercenaryPlunder` | C source | EXACT | GOLDTL `0x004b1740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_CmdSoeldnerMarodieren` | C source | EXACT | GOLDTL `0x004b1820` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_CmdFernhandelRaubritter` | C source | EXACT | GOLDTL `0x004b1900` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Fest` | C source | EXACT | GOLDTL `0x004aff10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_BelagerungStart` | C source | EXACT | GOLDTL `0x004affc0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Aufstand` | C source | EXACT | GOLDTL `0x004b0070` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Brand` | C source | EXACT | GOLDTL `0x004b0100` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Wirbelsturm` | C source | EXACT | GOLDTL `0x004b0190` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Stadtkasse` | C source | EXACT | GOLDTL `0x004b0220` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_VermoegenSteuer` | C source | EXACT | GOLDTL `0x004b03e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Vermoegen` | C source | EXACT | GOLDTL `0x004b04a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_AnsehenBeiAmtstraegern` | C source | EXACT | GOLDTL `0x004b05e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_KillPlayer` | C source | EXACT | GOLDTL `0x004b0720` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_StrafeHinrichtung` | C source | EXACT | GOLDTL `0x004b0780` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_StrafeKerker` | C source | EXACT | GOLDTL `0x004b0a20` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_AmtstraegerInventarPlus` | C source | EXACT | GOLDTL `0x004b0a90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Gesetz` | C source | EXACT | GOLDTL `0x004b0b30` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_GesetzRel` | C source | EXACT | GOLDTL `0x004b0c90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Glaubenwechsel` | C source | EXACT | GOLDTL `0x004b0e80` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Aufruhr` | C source | EXACT | GOLDTL `0x004b1110` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_GildensitzeBrach` | C source | EXACT | GOLDTL `0x004b11a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Nachfrage` | C source | EXACT | GOLDTL `0x004b1320` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_SoeldnerPluendern` | C source | EXACT | GOLDTL `0x004b1740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_SoeldnerMarodieren` | C source | EXACT | GOLDTL `0x004b1820` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_FernhandelRaubritter` | C source | EXACT | GOLDTL `0x004b1900` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `hst_SendPlayerRoundNotice` | C source | EXACT | GOLDTL `0x004b19c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `gm_SendPlayerMorningEvents` | C source | EXACT | GOLDTL `0x004b1a90` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 | `hst_TriggerDueEvent` | C source | EXACT | GOLDTL `0x004b1b60` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `gm_ParsePlagueCommand` | native disassembly | EXACT | GOLDTL `0x004b1d10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_CmdInventarPlus` | C source | EXACT | GOLDTL `0x004b1dd0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_Pest` | native disassembly | EXACT | GOLDTL `0x004b1d10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hexc_InventarPlus` | C source | EXACT | GOLDTL `0x004b1dd0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Sub-machines
 
@@ -275,7 +275,7 @@ stateDiagram-v2
 
 - The handler table (GOLDTL 0x00680798, 27 pointers) was read from the binary and matched to function names.
 - Names are compared by prefix in table order. VERMOEGEN_STEUER stands before VERMOEGEN, so it is found. GESETZ stands before GESETZ_REL, so the word GESETZ_REL-... matches GESETZ first, whose handler rejects it because the next character is not a dash. STRAFE_KERKER and AMTSTRAEGER_INVENTAR_PLUS are not affected.
-- The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:256-281 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.
-- hst_HandleStadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).
+- The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_Open1:256-280 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_AllocHandlungsEinheit (0x00545fe0), which indexes these tables with byte +4.
+- hchk_Stadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).
 - This machine has 30 states because the table has 27 handlers.
 - A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass:132).

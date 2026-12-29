@@ -30,7 +30,7 @@ int ProcessSendData(void);
 int srv_SendPlayerData(unsigned int*);
 int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
 int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt);
-void srv_InitBuildingTypeTable(void);
+void amt_Open(void);
 
 char s_This_is_Gilde_talking__can_you_h[] = "This is Gilde talking, can you hear me?";
 
@@ -78,7 +78,7 @@ extern char srv_ConfigPathBuffer[0x104]; /* 0x101de9a0 */
  *   - Admin loop: one cached flag byte feeds both flag tests, and all three exits share one `xor
  *     eax,eax` epilogue. */
 
-void m_ShutdownAllocator();
+void m_done_debug();
 int srv_CreateListenSocket(int port);
 void m_init(int);
 
@@ -153,7 +153,7 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
 #if !defined(REBREW_SERVER)
 
 char* gm_LookupEntityRecordById(int);
-void srv_FormatStatFamily(char* x, char* out);
+void stt_DumpPlayerFamily(char* x, char* out);
 #else
 
 /* ADDRESS: SERVERDE 0x10008cb0 */
@@ -267,7 +267,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 
 	srv_Init();
 	sprintf(log_buffer, "Waiting for %li Connection(s)\n", *(int*) &srv_MaxPlayers);
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x131, log_buffer, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x131, log_buffer, 1);
 
 	srand(timeGetTime());
 #if !defined(REBREW_SERVERDE)
@@ -299,12 +299,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 					goto lobby_check_announce;
 				}
 			}
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOnServer\\server.c",
-				0x14e,
-				"SERVER>>>> ALL PLAYER ARE READY",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x14e, "SERVER>>>> ALL PLAYER ARE READY", 1);
 		}
 
 	lobby_check_announce:
@@ -316,22 +311,12 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 		}
 
 		if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOnServer\\server.c",
-				0x15f,
-				"Datatransfer failed => terminating",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x15f, "Datatransfer failed => terminating", 1);
 			goto cleanup_and_exit;
 		}
 
 		if ((unsigned int) ProcessSendData() == 0xffffffff) {
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOnServer\\server.c",
-				0x16a,
-				"Datatransfer failed => terminating",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x16a, "Datatransfer failed => terminating", 1);
 			goto cleanup_and_exit;
 		}
 
@@ -339,7 +324,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 		do {
 			if ((*player_slot & 0x1000) != 0) {
 				if ((*player_slot & 0x400) != 0) {
-					LogMessageInternal(
+					err_DoLog(
 						"D:\\Develop\\DieGildeAddOnServer\\server.c",
 						0x176,
 						"Terminating, serving host requested <<END OF SESSION>>",
@@ -405,7 +390,7 @@ send_start_commands:
 		player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 	} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ca, "Receiving Data\n", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ca, "Receiving Data\n", 1);
 	phase_complete = 0;
 	while (phase_complete == 0) {
 		if (*(int*) &srv_ShutdownRequested != 0) {
@@ -431,35 +416,25 @@ send_start_commands:
 
 	wait_start_io:
 		if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOnServer\\server.c",
-				0x1df,
-				"Datatransfer failed => terminating",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1df, "Datatransfer failed => terminating", 1);
 			goto cleanup_and_exit;
 		}
 
 		if ((unsigned int) ProcessSendData() == 0xffffffff) {
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOnServer\\server.c",
-				0x1df,
-				"Datatransfer failed => terminating",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1df, "Datatransfer failed => terminating", 1);
 			goto cleanup_and_exit;
 		}
 
 		SRV_TRANSFER_SLEEP(sleep_count);
 	}
 
-	srv_RecvGame();
+	ls_RecvGame();
 #if defined(REBREW_SERVERDE)
 	sleep_count = 0;
 #endif
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1f9, "Initializing Client(s)\n", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1f9, "Initializing Client(s)\n", 1);
 	if ((*(unsigned char*) &g_host_flags & 4) == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ff, "Sending data...", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ff, "Sending data...", 1);
 		phase_complete = 0;
 		while (phase_complete == 0) {
 			phase_complete = 1;
@@ -493,7 +468,7 @@ send_start_commands:
 							*transfer_progress = *transfer_progress + 0x80;
 						}
 						else {
-							LogMessageInternal(
+							err_DoLog(
 								"D:\\Develop\\DieGildeAddOnServer\\server.c",
 								0x228,
 								"Error is not critical!\n",
@@ -515,22 +490,12 @@ send_start_commands:
 			} while ((int) transfer_progress < (int) (srv_DownloadState.slots + 8));
 
 			if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
-				LogMessageInternal(
-					"D:\\Develop\\DieGildeAddOnServer\\server.c",
-					0x23a,
-					"Datatransfer failed => terminating",
-					1
-				);
+				err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x23a, "Datatransfer failed => terminating", 1);
 				goto cleanup_and_exit;
 			}
 
 			if ((unsigned int) ProcessSendData() == 0xffffffff) {
-				LogMessageInternal(
-					"D:\\Develop\\DieGildeAddOnServer\\server.c",
-					0x23a,
-					"Datatransfer failed => terminating",
-					1
-				);
+				err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x23a, "Datatransfer failed => terminating", 1);
 				goto cleanup_and_exit;
 			}
 
@@ -547,7 +512,7 @@ send_start_commands:
 		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 	}
 
-	m_FreeTracked(*(void**) &srv_DownloadState.buffer);
+	m_free_debug(*(void**) &srv_DownloadState.buffer);
 	host_flags = *(unsigned char*) &g_host_flags;
 
 	/* the reference stores 0x101deae8 before 0x101deac0 (0x10009931,
@@ -555,12 +520,7 @@ send_start_commands:
 	*(void**) &srv_DownloadState.buffer = (void*) 0;
 	*(unsigned int*) &srv_DownloadState.total_size = 0;
 	if ((host_flags & 4) == 0) {
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOnServer\\server.c",
-			0x262,
-			"Waiting for allocation of Player(s)\n",
-			1
-		);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x262, "Waiting for allocation of Player(s)\n", 1);
 		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if ((*player_slot & 1) != 0) {
@@ -584,22 +544,12 @@ send_start_commands:
 			}
 
 			if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
-				LogMessageInternal(
-					"D:\\Develop\\DieGildeAddOnServer\\server.c",
-					0x278,
-					"Datatransfer failed => terminating",
-					1
-				);
+				err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x278, "Datatransfer failed => terminating", 1);
 				goto cleanup_and_exit;
 			}
 
 			if ((unsigned int) ProcessSendData() == 0xffffffff) {
-				LogMessageInternal(
-					"D:\\Develop\\DieGildeAddOnServer\\server.c",
-					0x278,
-					"Datatransfer failed => terminating",
-					1
-				);
+				err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x278, "Datatransfer failed => terminating", 1);
 				goto cleanup_and_exit;
 			}
 
@@ -622,7 +572,7 @@ send_start_commands:
 		player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 	} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x2a8, "Let's go!\n", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x2a8, "Let's go!\n", 1);
 
 	for (;;) {
 		if (*(int*) &srv_ShutdownRequested != 0) {
@@ -661,7 +611,7 @@ send_start_commands:
 		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if ((*player_slot != 0) && ((*player_slot & 0x40) != 0)) {
-				LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x2ce, "Usefull Sync", 1);
+				err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x2ce, "Usefull Sync", 1);
 				*player_slot = *player_slot & 0xffffffbf;
 				if (srv_PutConnSCommand(player_slot, (unsigned char*) ((char*) player_slot + 0x264154)) == -1) {
 					goto cleanup_and_exit;
@@ -756,29 +706,19 @@ send_start_commands:
 
 			sent_bytes = *(unsigned int*) &gm_ClockTimestampNow + 1;
 			*(unsigned int*) &gm_ClockTimestampNow = sent_bytes;
-			sim_SetSyncParams((int) &gm_ClockTimestampNow, 6, 0, 0);
+			gm_SetTime((int) &gm_ClockTimestampNow, 6, 0, 0);
 		}
 
 		*(unsigned int*) &srv_NextSimulationTickTime += *(unsigned int*) &cm_SimulationTickIntervalMs;
 
 	game_loop_network_io:
 		if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOnServer\\server.c",
-				0x348,
-				"Datatransfer failed => terminating",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x348, "Datatransfer failed => terminating", 1);
 			goto cleanup_and_exit;
 		}
 
 		if ((unsigned int) ProcessSendData() == 0xffffffff) {
-			LogMessageInternal(
-				"D:\\Develop\\DieGildeAddOnServer\\server.c",
-				0x348,
-				"Datatransfer failed => terminating",
-				1
-			);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x348, "Datatransfer failed => terminating", 1);
 			goto cleanup_and_exit;
 		}
 
@@ -803,20 +743,20 @@ int srv_Init(void)
 
 	hThread = GetCurrentThread();
 	SetThreadPriority(hThread, 2);
-	((int (*)(void*, int, int, int)) InitializeLogAndErrorHandler)((void*) srv_CleanupSockets, 0, 0, 3);
+	((int (*)(void*, int, int, int)) err_Init)((void*) srv_CleanupSockets, 0, 0, 3);
 	m_init(0x7fa6);
 	strcpy(path, (char*) &srv_GameDataPath);
 	strcat(path, "data\\");
 	if (gm_Open(path) < 0) {
 		sprintf(msg, "Could not open gamefiles path:%s", path);
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x3cd, msg, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x3cd, msg, 1);
 		goto srv_done;
 	}
 	gm_KillAllSpieler();
-	srv_InitBuildingTypeTable();
+	amt_Open();
 	srv_ListenSocket = srv_CreateListenSocket(*(int*) &srv_ListenPort);
 	if (srv_ListenSocket == -1) {
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOnServer\\server.c",
 			0x3db,
 			"***ERROR: Initialization of Socket failed!\n",
@@ -874,7 +814,7 @@ int srv_CreateListenSocket(int port)
 	optval = 0x20000;
 	if (setsockopt(sock, 0xFFFF, 0x1002, (const char*) &optval, 4) == -1) {
 		/* original source logs the RCVBUF text on this path */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x424, s_Cant_set_SO_RCVBUF, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x424, s_Cant_set_SO_RCVBUF, 1);
 		goto close_sock;
 	}
 
@@ -882,7 +822,7 @@ int srv_CreateListenSocket(int port)
 	optval = 0x20000;
 	if (setsockopt(sock, 0xFFFF, 0x1001, (const char*) &optval, 4) == -1) {
 		/* original source logs the SNDBUF text on this path */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x42b, s_Cant_set_SO_SNDBUF, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x42b, s_Cant_set_SO_SNDBUF, 1);
 		goto close_sock;
 	}
 
@@ -935,11 +875,11 @@ void srv_CleanupSockets(void)
 	closesocket(srv_ListenSocket);
 	WSACleanup();
 	gm_KillAllSpieler();
-	gm_ResetAllEntities();
-	gm_CleanupObjectEntities();
-	gm_CleanupAllEntities();
-	m_ShutdownAllocator();
-	ShutdownLogAndErrorHandler();
+	gm_KillAllGebaeude();
+	gm_KillAllObjekte();
+	gm_Close();
+	m_done_debug();
+	err_Close();
 }
 
 /* Accepts new client connections using select() + accept().
@@ -1002,7 +942,7 @@ int srv_AcceptConnections(void)
 	}
 
 no_slots:
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x495, "No more Slots for new Connections!\n", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x495, "No more Slots for new Connections!\n", 1);
 	if (*(int*) &srv_OverflowConnectionFlags != 0) {
 		goto ret_neg1;
 	}
@@ -1074,7 +1014,7 @@ do_accept:
 		((unsigned char*) &peer_address)[6],
 		((unsigned char*) &peer_address)[7]
 	);
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x4e1, connection_message, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x4e1, connection_message, 1);
 	return accepted_socket;
 
 ret_neg1:
@@ -1094,7 +1034,7 @@ int cm_ClosePlayerConnection(unsigned int* player_slot)
 	player_slot[5] = 0xffffffff;
 	player_slot[1] = 0;
 	memset((char*) player_slot + 0x26420c, 0, 87);
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x500, "Connection dropped.\n", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x500, "Connection dropped.\n", 1);
 	return 0;
 }
 
@@ -1127,7 +1067,7 @@ int srv_ReceivePacketHeader(unsigned int* conn)
 			if (*(unsigned int*) ((char*) conn + 0x150) >= GetTickCount()) {
 				return 0;
 			}
-			LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x52a, "Connection timed out.\n", 1);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x52a, "Connection timed out.\n", 1);
 			cm_ClosePlayerConnection(conn);
 			return -1;
 		}
@@ -1160,7 +1100,7 @@ int srv_ReceivePacketHeader(unsigned int* conn)
 		if (*(unsigned int*) ((char*) conn + 0x150) >= GetTickCount()) {
 			return 0;
 		}
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x552, "Connection timed out.\n", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x552, "Connection timed out.\n", 1);
 		cm_ClosePlayerConnection(conn);
 		return -1;
 	}
@@ -1210,7 +1150,7 @@ int srv_SendPlayerData(unsigned int* conn)
 	if (result == 0) {
 		tick = GetTickCount();
 		if (conn[84] < tick) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x58f, "Connection timed out.\n", 1);
+			err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x58f, "Connection timed out.\n", 1);
 			cm_ClosePlayerConnection(conn);
 			return -1;
 		}
@@ -1311,17 +1251,17 @@ int srv_LoadBuf(void)
 					goto done_inner;
 				}
 				if (connection_flags & 0x200) {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5df, "LOBBY mode", 1);
+					err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5df, "LOBBY mode", 1);
 					if (*LB_SLOT(0x18) == 0x5f) {
 						if (lb_ExLobbyServerCommand(conn, (int) LB_SLOT(0x18)) == -1) {
 							return -1;
 						}
 						sprintf(logbuf_lo, "status after lb_ExLobbyServerCommand: %i", *conn);
-						LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5e5, logbuf_lo, 1);
+						err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5e5, logbuf_lo, 1);
 					}
 					*conn = *conn & 0xffffff7f;
 					sprintf(logbuf_lo, "leaving lobby branch: %i", *conn);
-					LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5e9, logbuf_lo, 1);
+					err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5e9, logbuf_lo, 1);
 					goto done_inner;
 				}
 				if (connection_flags & 8) {
@@ -1360,7 +1300,7 @@ int srv_LoadBuf(void)
 				}
 				if (connection_flags & 4) {
 					sprintf(logbuf_hi, "Unexpected Request from connection nr %i", i);
-					LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x609, logbuf_hi, 1);
+					err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x609, logbuf_hi, 1);
 					*conn = *conn & 0xffffff7f;
 					pktbuf[0] = 2;
 					if (srv_PutConnSCommand(conn, pktbuf) == -1) {
@@ -1485,7 +1425,7 @@ int srv_QueueCommandForProcessing(unsigned int* player_slot, unsigned char* cmd_
 
 	queued_command_node = *(char**) ((int) player_slot + 0x2641f8);
 	if (queued_command_node == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x671, "Commandbuffer full!\n", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x671, "Commandbuffer full!\n", 1);
 		return -1;
 	}
 	*(int*) ((int) player_slot + 0x2641f8) = *(int*) (queued_command_node + 0x95);
@@ -1516,7 +1456,7 @@ int srv_PutConnSCommand(unsigned int* player_slot, unsigned char* cmd_data)
 
 	outgoing_command_node = *(char**) ((int) player_slot + 0x2641fc);
 	if (outgoing_command_node == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x6b0, "Commandbuffer full!\n", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x6b0, "Commandbuffer full!\n", 1);
 		return -1;
 	}
 	*(int*) ((int) player_slot + 0x2641fc) = *(int*) (outgoing_command_node + 0x95);
@@ -1644,7 +1584,7 @@ int cm_ProcessCommandQueue(void)
 						(unsigned int*) srv_ConnectionSlots
 					)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x99099];
 					if ((*(unsigned char*) slot & 0x40) != 0) {
-						LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x72e, "Multisync!!!", 1);
+						err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x72e, "Multisync!!!", 1);
 					}
 				}
 				if (cm_CommandDispatchTable[*(unsigned char*) pkt](pkt, 0) == 0) {
@@ -1694,12 +1634,7 @@ int cm_ProcessCommandQueue(void)
 				}
 			}
 			else {
-				LogMessageInternal(
-					"D:\\Develop\\DieGildeAddOnServer\\server.c",
-					0x756,
-					"Command-Type out of Range!\n",
-					1
-				);
+				err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x756, "Command-Type out of Range!\n", 1);
 			}
 		advance:
 			pkt = next;
@@ -1716,56 +1651,56 @@ void srv_LogWinsockError(int err_code)
 
 	switch (err_code) {
 	case 0x276d:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x769, s_WSANOTINITIALISED, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x769, s_WSANOTINITIALISED, 1);
 		return;
 	case 0x2742:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x76b, s_WSAENETDOWN, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x76b, s_WSAENETDOWN, 1);
 		return;
 	case 0x271e:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x76d, s_WSAEFAULT, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x76d, s_WSAEFAULT, 1);
 		return;
 	case 0x2749:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x76f, s_WSAENOTCONN, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x76f, s_WSAENOTCONN, 1);
 		return;
 	case 0x2714:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x771, s_WSAEINTR, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x771, s_WSAEINTR, 1);
 		return;
 	case 0x2734:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x773, s_WSAEINPROGRESS, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x773, s_WSAEINPROGRESS, 1);
 		return;
 	case 0x2744:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x775, s_WSAENETRESET, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x775, s_WSAENETRESET, 1);
 		return;
 	case 0x2736:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x777, s_WSAENOTSOCK, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x777, s_WSAENOTSOCK, 1);
 		return;
 	case 0x273d:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x779, s_WSAEOPNOTSUPP, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x779, s_WSAEOPNOTSUPP, 1);
 		return;
 	case 0x274a:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x77b, s_WSAESHUTDOWN, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x77b, s_WSAESHUTDOWN, 1);
 		return;
 	case 0x2733:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x77d, s_WSAEWOULDBLOCK, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x77d, s_WSAEWOULDBLOCK, 1);
 		return;
 	case 0x2738:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x77f, s_WSAEMSGSIZE, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x77f, s_WSAEMSGSIZE, 1);
 		return;
 	case 0x2726:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x781, s_WSAEINVAL, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x781, s_WSAEINVAL, 1);
 		return;
 	case 0x2745:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x783, s_WSAECONNABORTED, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x783, s_WSAECONNABORTED, 1);
 		return;
 	case 0x274c:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x785, s_WSAETIMEDOUT, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x785, s_WSAETIMEDOUT, 1);
 		return;
 	case 0x2746:
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x787, s_WSAECONNRESET, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x787, s_WSAECONNRESET, 1);
 		return;
 	default:
 		sprintf(buf, s_Unknown_winsock_error_u, err_code);
-		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x789, buf, 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x789, buf, 1);
 		return;
 	}
 }
@@ -1780,12 +1715,12 @@ void srv_FormatStatDumpBegin(void)
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1749, "srv_FormatStatDumpBegin(): enter", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 1749, "srv_FormatStatDumpBegin(): enter", 1);
 #endif
 	sprintf(buf, "++++++++++ Begin statistic dump in round %i +++++++++", *(int*) &gm_ClockTimestampNow);
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1752, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 1752, buf, 1);
 #endif
 }
 
@@ -1795,7 +1730,7 @@ void srv_FormatStatAttributes(char* entity, char* out)
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1760, "srv_FormatStatAttributes(): enter", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 1760, "srv_FormatStatAttributes(): enter", 1);
 #endif
 	sprintf(
 		out,
@@ -1828,7 +1763,7 @@ void srv_FormatStatSkills(unsigned char* entity, char* out)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1773, "srv_FormatStatSkills(): enter", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 1773, "srv_FormatStatSkills(): enter", 1);
 #endif
 	sprintf(out, "%i\t%i\t%i\t%i\t%i\t", entity[0x80], entity[0x81], entity[0x82], entity[0x83], entity[0x84]);
 }
@@ -1860,11 +1795,11 @@ void srv_FormatStatDumpEnd(void)
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1782, "srv_FormatStatDumpEnd(): enter", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 1782, "srv_FormatStatDumpEnd(): enter", 1);
 #endif
 	sprintf(buf, "++++++++++ End statistic dump in round %i +++++++++", *(int*) &gm_ClockTimestampNow);
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1785, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOnServer\\server.c", 1785, buf, 1);
 #endif
 }

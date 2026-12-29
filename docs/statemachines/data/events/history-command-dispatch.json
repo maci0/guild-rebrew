@@ -20,133 +20,133 @@
       "basis": "source"
     },
     {
-      "function": "hst_HandleFest",
+      "function": "hexc_Fest",
       "module": "GOLDTL",
       "va": "0x004aff10",
       "basis": "source"
     },
     {
-      "function": "hst_HandleBelagerungStart",
+      "function": "hexc_BelagerungStart",
       "module": "GOLDTL",
       "va": "0x004affc0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleAufstand",
+      "function": "hexc_Aufstand",
       "module": "GOLDTL",
       "va": "0x004b0070",
       "basis": "source"
     },
     {
-      "function": "hst_CmdBrand",
+      "function": "hexc_Brand",
       "module": "GOLDTL",
       "va": "0x004b0100",
       "basis": "source"
     },
     {
-      "function": "hst_HandleWirbelsturm",
+      "function": "hexc_Wirbelsturm",
       "module": "GOLDTL",
       "va": "0x004b0190",
       "basis": "source"
     },
     {
-      "function": "hst_CmdStadtkasse",
+      "function": "hexc_Stadtkasse",
       "module": "GOLDTL",
       "va": "0x004b0220",
       "basis": "source"
     },
     {
-      "function": "hst_HandleVermoegenSteuer",
+      "function": "hexc_VermoegenSteuer",
       "module": "GOLDTL",
       "va": "0x004b03e0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleVermoegen",
+      "function": "hexc_Vermoegen",
       "module": "GOLDTL",
       "va": "0x004b04a0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleAnsehenBeiAmtstraegern",
+      "function": "hexc_AnsehenBeiAmtstraegern",
       "module": "GOLDTL",
       "va": "0x004b05e0",
       "basis": "source"
     },
     {
-      "function": "hst_HandleKillPlayer",
+      "function": "hexc_KillPlayer",
       "module": "GOLDTL",
       "va": "0x004b0720",
       "basis": "source"
     },
     {
-      "function": "hst_HandleStrafeHinrichtung",
+      "function": "hexc_StrafeHinrichtung",
       "module": "GOLDTL",
       "va": "0x004b0780",
       "basis": "source"
     },
     {
-      "function": "hst_HandleStrafeKerker",
+      "function": "hexc_StrafeKerker",
       "module": "GOLDTL",
       "va": "0x004b0a20",
       "basis": "source"
     },
     {
-      "function": "hst_CmdAmtstraegerInventarPlus",
+      "function": "hexc_AmtstraegerInventarPlus",
       "module": "GOLDTL",
       "va": "0x004b0a90",
       "basis": "source"
     },
     {
-      "function": "hst_HandleGesetz",
+      "function": "hexc_Gesetz",
       "module": "GOLDTL",
       "va": "0x004b0b30",
       "basis": "source"
     },
     {
-      "function": "hst_HandleGesetzRel",
+      "function": "hexc_GesetzRel",
       "module": "GOLDTL",
       "va": "0x004b0c90",
       "basis": "source"
     },
     {
-      "function": "hst_HandleFaithChange",
+      "function": "hexc_Glaubenwechsel",
       "module": "GOLDTL",
       "va": "0x004b0e80",
       "basis": "source"
     },
     {
-      "function": "hst_HandleAufruhr",
+      "function": "hexc_Aufruhr",
       "module": "GOLDTL",
       "va": "0x004b1110",
       "basis": "source"
     },
     {
-      "function": "hst_HandleGildensitzeBrach",
+      "function": "hexc_GildensitzeBrach",
       "module": "GOLDTL",
       "va": "0x004b11a0",
       "basis": "source"
     },
     {
-      "function": "hst_AdjustMarketCategoryPrices",
+      "function": "hexc_Nachfrage",
       "module": "GOLDTL",
       "va": "0x004b1320",
       "basis": "source"
     },
     {
-      "function": "hst_HandleMercenaryPlunder",
+      "function": "hexc_SoeldnerPluendern",
       "module": "GOLDTL",
       "va": "0x004b1740",
       "basis": "source"
     },
     {
-      "function": "hst_CmdSoeldnerMarodieren",
+      "function": "hexc_SoeldnerMarodieren",
       "module": "GOLDTL",
       "va": "0x004b1820",
       "basis": "source"
     },
     {
-      "function": "hst_CmdFernhandelRaubritter",
+      "function": "hexc_FernhandelRaubritter",
       "module": "GOLDTL",
       "va": "0x004b1900",
       "basis": "source"
@@ -170,13 +170,13 @@
       "basis": "source"
     },
     {
-      "function": "gm_ParsePlagueCommand",
+      "function": "hexc_Pest",
       "module": "GOLDTL",
       "va": "0x004b1d10",
       "basis": "native"
     },
     {
-      "function": "hst_CmdInventarPlus",
+      "function": "hexc_InventarPlus",
       "module": "GOLDTL",
       "va": "0x004b1dd0",
       "basis": "source"
@@ -423,7 +423,7 @@
       "id": "raubritter",
       "label": "FERNHANDEL_RAUBRITTER",
       "value": "21",
-      "doc": "Meant to let robber barons (Raubritter) threaten long distance trade in one compass direction (N, S, O, W) or all (A). The handler reads the count with atoi on the direction letter itself (hst_CmdFernhandelRaubritter, GOLDTL 0x004b1961 pushes s + 1), which gives 0, so the event 0x51 is never sent and the command has no effect."
+      "doc": "Meant to let robber barons (Raubritter) threaten long distance trade in one compass direction (N, S, O, W) or all (A). The handler reads the count with atoi on the direction letter itself (hexc_FernhandelRaubritter, GOLDTL 0x004b1961 pushes s + 1), which gives 0, so the event 0x51 is never sent and the command has no effect."
     },
     {
       "id": "spende",
@@ -505,10 +505,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleFest"
+        "hexc_Fest"
       ],
       "doc": "The word FEST calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleFest:1"
+      "src": "hexc_Fest:1"
     },
     {
       "from": "lookup",
@@ -518,10 +518,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleBelagerungStart"
+        "hexc_BelagerungStart"
       ],
       "doc": "The word BELAGERUNG_START calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleBelagerungStart:1"
+      "src": "hexc_BelagerungStart:1"
     },
     {
       "from": "lookup",
@@ -531,10 +531,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleAufstand"
+        "hexc_Aufstand"
       ],
       "doc": "The word AUFSTAND calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleAufstand:1"
+      "src": "hexc_Aufstand:1"
     },
     {
       "from": "lookup",
@@ -544,10 +544,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_CmdBrand"
+        "hexc_Brand"
       ],
       "doc": "The word BRAND calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_CmdBrand:1"
+      "src": "hexc_Brand:1"
     },
     {
       "from": "lookup",
@@ -557,10 +557,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleWirbelsturm"
+        "hexc_Wirbelsturm"
       ],
       "doc": "The word WIRBELSTURM calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleWirbelsturm:1"
+      "src": "hexc_Wirbelsturm:1"
     },
     {
       "from": "lookup",
@@ -570,10 +570,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_CmdStadtkasse"
+        "hexc_Stadtkasse"
       ],
       "doc": "The word STADTKASSE calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_CmdStadtkasse:1"
+      "src": "hexc_Stadtkasse:1"
     },
     {
       "from": "lookup",
@@ -583,10 +583,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleVermoegenSteuer"
+        "hexc_VermoegenSteuer"
       ],
       "doc": "The word VERMOEGEN_STEUER calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleVermoegenSteuer:1"
+      "src": "hexc_VermoegenSteuer:1"
     },
     {
       "from": "lookup",
@@ -596,10 +596,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleVermoegen"
+        "hexc_Vermoegen"
       ],
       "doc": "The word VERMOEGEN calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleVermoegen:1"
+      "src": "hexc_Vermoegen:1"
     },
     {
       "from": "lookup",
@@ -609,10 +609,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleAnsehenBeiAmtstraegern"
+        "hexc_AnsehenBeiAmtstraegern"
       ],
       "doc": "The word ANSEHEN_BEI_AMTSTRAEGERN calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleAnsehenBeiAmtstraegern:1"
+      "src": "hexc_AnsehenBeiAmtstraegern:1"
     },
     {
       "from": "lookup",
@@ -622,10 +622,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleKillPlayer"
+        "hexc_KillPlayer"
       ],
       "doc": "The word KILL_PLAYER calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleKillPlayer:1"
+      "src": "hexc_KillPlayer:1"
     },
     {
       "from": "lookup",
@@ -635,10 +635,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleStrafeHinrichtung"
+        "hexc_StrafeHinrichtung"
       ],
       "doc": "The word STRAFE_HINRICHTUNG calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleStrafeHinrichtung:1"
+      "src": "hexc_StrafeHinrichtung:1"
     },
     {
       "from": "lookup",
@@ -648,10 +648,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleStrafeKerker"
+        "hexc_StrafeKerker"
       ],
       "doc": "The word STRAFE_KERKER calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleStrafeKerker:1"
+      "src": "hexc_StrafeKerker:1"
     },
     {
       "from": "lookup",
@@ -661,10 +661,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_CmdAmtstraegerInventarPlus"
+        "hexc_AmtstraegerInventarPlus"
       ],
       "doc": "The word AMTSTRAEGER_INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_CmdAmtstraegerInventarPlus:1"
+      "src": "hexc_AmtstraegerInventarPlus:1"
     },
     {
       "from": "lookup",
@@ -674,10 +674,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleGesetz"
+        "hexc_Gesetz"
       ],
       "doc": "The word GESETZ calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleGesetz:1"
+      "src": "hexc_Gesetz:1"
     },
     {
       "from": "lookup",
@@ -687,10 +687,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleGesetzRel"
+        "hexc_GesetzRel"
       ],
       "doc": "The word GESETZ_REL calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleGesetzRel:1"
+      "src": "hexc_GesetzRel:1"
     },
     {
       "from": "lookup",
@@ -700,10 +700,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleFaithChange"
+        "hexc_Glaubenwechsel"
       ],
       "doc": "The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleFaithChange:1"
+      "src": "hexc_Glaubenwechsel:1"
     },
     {
       "from": "lookup",
@@ -713,10 +713,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleAufruhr"
+        "hexc_Aufruhr"
       ],
       "doc": "The word AUFRUHR calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleAufruhr:1"
+      "src": "hexc_Aufruhr:1"
     },
     {
       "from": "lookup",
@@ -726,10 +726,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleGildensitzeBrach"
+        "hexc_GildensitzeBrach"
       ],
       "doc": "The word GILDENSITZE_BRACH calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleGildensitzeBrach:1"
+      "src": "hexc_GildensitzeBrach:1"
     },
     {
       "from": "lookup",
@@ -739,10 +739,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_AdjustMarketCategoryPrices"
+        "hexc_Nachfrage"
       ],
       "doc": "The word NACHFRAGE calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_AdjustMarketCategoryPrices:1"
+      "src": "hexc_Nachfrage:1"
     },
     {
       "from": "lookup",
@@ -752,10 +752,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_HandleMercenaryPlunder"
+        "hexc_SoeldnerPluendern"
       ],
       "doc": "The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_HandleMercenaryPlunder:1"
+      "src": "hexc_SoeldnerPluendern:1"
     },
     {
       "from": "lookup",
@@ -765,10 +765,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_CmdSoeldnerMarodieren"
+        "hexc_SoeldnerMarodieren"
       ],
       "doc": "The word SOELDNER_MARODIEREN calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_CmdSoeldnerMarodieren:1"
+      "src": "hexc_SoeldnerMarodieren:1"
     },
     {
       "from": "lookup",
@@ -778,10 +778,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_CmdFernhandelRaubritter"
+        "hexc_FernhandelRaubritter"
       ],
       "doc": "The word FERNHANDEL_RAUBRITTER calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_CmdFernhandelRaubritter:1"
+      "src": "hexc_FernhandelRaubritter:1"
     },
     {
       "from": "lookup",
@@ -830,10 +830,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "gm_ParsePlagueCommand"
+        "hexc_Pest"
       ],
       "doc": "The word PEST calls its handler. The text after the name is passed on as its argument.",
-      "src": "gm_ParsePlagueCommand:1"
+      "src": "hexc_Pest:1"
     },
     {
       "from": "lookup",
@@ -843,10 +843,10 @@
         "executed = executed + 1"
       ],
       "calls": [
-        "hst_CmdInventarPlus"
+        "hexc_InventarPlus"
       ],
       "doc": "The word INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_CmdInventarPlus:1"
+      "src": "hexc_InventarPlus:1"
     },
     {
       "from": "lookup",
@@ -1020,8 +1020,8 @@
   "notes": [
     "The handler table (GOLDTL 0x00680798, 27 pointers) was read from the binary and matched to function names.",
     "Names are compared by prefix in table order. VERMOEGEN_STEUER stands before VERMOEGEN, so it is found. GESETZ stands before GESETZ_REL, so the word GESETZ_REL-... matches GESETZ first, whose handler rejects it because the next character is not a dash. STRAFE_KERKER and AMTSTRAEGER_INVENTAR_PLUS are not affected.",
-    "The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers:256-281 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.",
-    "hst_HandleStadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).",
+    "The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_Open1:256-280 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_AllocHandlungsEinheit (0x00545fe0), which indexes these tables with byte +4.",
+    "hchk_Stadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).",
     "This machine has 30 states because the table has 27 handlers.",
     "A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass:132)."
   ]

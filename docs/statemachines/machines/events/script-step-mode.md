@@ -35,8 +35,8 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Normal step | `0` | initial | One statement per step. Commands start an animation or a walk and the script goes on without waiting. |  |
-| Single step | `1` | normal | Scene commands such as PlayAnimation, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished. |  |
-| Multi step | `2` | normal | A whole stretch of script runs in one frame, so the steps in between are not seen. evt_RunGfxScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript:30-33). |  |
+| Single step | `1` | normal | Scene commands such as PlayCharacterAni, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished. |  |
+| Multi step | `2` | normal | A whole stretch of script runs in one frame, so the steps in between are not seen. evt_ExecuteScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_ExecuteScript:30-33). |  |
 
 ## Transitions
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | 1 | any state | singlestep |  | Single step | The script wants each action to finish before the next statement, the usual mode for acted scenes. | `mode = 1`<br>`commands_wait = 1`<br>`loops_in_step = 0` | `evt_SetScriptFlowState1` | `evt_SetScriptFlowState1:3` |
 | 2 | any state | normalstep |  | Normal step | The script returns to the default pace. | `mode = 0`<br>`commands_wait = 0`<br>`loops_in_step = 0` | `evt_ClearScriptFlowState` | `evt_ClearScriptFlowState:3` |
 | 3 | any state | multistep |  | Multi step | The script wants to run a batch of statements at once, for example set-up code. | `mode = 2`<br>`commands_wait = 0`<br>`loops_in_step = 1` | `evt_SetScriptFlowState2` | `evt_SetScriptFlowState2:3` |
-| 4 | any state | exit-request | `has_exit_def` | Multi step | The exit function always runs in multi step mode so the clean-up finishes quickly. | `mode = 2`<br>`commands_wait = 0`<br>`loops_in_step = 1` |  | `evt_RequestScriptExit:18` |
+| 4 | any state | exit-request | `has_exit_def` | Multi step | The exit function always runs in multi step mode so the clean-up finishes quickly. | `mode = 2`<br>`commands_wait = 0`<br>`loops_in_step = 1` |  | `evt_ExitScript:18` |
 
 ## Events
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | `singlestep` | #singlestep | The script executes the #singlestep directive. |
 | `normalstep` | #normalstep | The script executes the #normalstep directive. |
 | `multistep` | #multistep | The script executes the #multistep directive. |
-| `exit-request` | evt_RequestScriptExit | The script is asked to end and may still clean up. |
+| `exit-request` | evt_ExitScript | The script is asked to end and may still clean up. |
 
 ## Variables
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | `has_exit_def` | input | bool | 0 |  | The script defines an exit function that has not run yet. |
 | `mode` | output | int | 0 | 0 = normal, 1 = single step, 2 = multi step | Pace of the script, stored at script +0xc84. |
 | `commands_wait` | output | bool | 0 |  | Action commands park the script until the action is done. |
-| `loops_in_step` | output | bool | 0 |  | evt_RunGfxScript repeats the statement loop within one step, without testing the wait field between passes. |
+| `loops_in_step` | output | bool | 0 |  | evt_ExecuteScript repeats the statement loop within one step, without testing the wait field between passes. |
 
 ## Sources
 
@@ -74,14 +74,14 @@ stateDiagram-v2
 | `evt_SetScriptFlowState1` | C source | EXACT |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_SetScriptFlowState2` | C source | EXACT |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_ClearScriptFlowState` | C source | EXACT |  | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RunGfxScript` | C source | EXACT | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ExecuteScript` | C source | EXACT | GOLDTL `0x00429670` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 | `evt_RunScript` | C source | EXACT | GOLDTL `0x00428230` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_RequestScriptExit` | C source | EXACT | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `PlayAnimation` | C source | EXACT |  | [`cmd_ch.c`](../../../../src/Develop/Units/cmd/cmd_ch.c) |
+| `evt_ExitScript` | C source | EXACT | GOLDTL `0x00428720` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `PlayCharacterAni` | C source | EXACT |  | [`commands_ch.c`](../../../../src/Develop/Units/script/commands_ch.c) |
 
 ## Notes
 
 - Without an exit function an exit request frees the script and the mode no longer matters; that case has no transition here.
-- The single step test (+0xc84 == 1) appears in PlayAnimation, AttachAnim, AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ecmd_ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayAnimation and WaitForSample were read.
+- The single step test (+0xc84 == 1) appears in PlayCharacterAni, ecmd_AttachAnim, ecmd_AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayCharacterAni and WaitForSample were read.
 - evt_ExecuteCommand saves the command arguments for the later repeat call only when the mode is 1 and a wait was set, or when the waiting command is ecmd_Sleep.
-- evt_CallScriptFunction (start with arguments) does not reset the mode.
+- evt_RunScriptWithCommandline (start with arguments) does not reset the mode.

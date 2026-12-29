@@ -106,13 +106,13 @@
       "id": "t3",
       "label": "3 set game time",
       "value": "3",
-      "doc": "Pauses the gm_AdvanceGameClock callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback."
+      "doc": "Pauses the main_TimerEvent callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback."
     },
     {
       "id": "t4",
       "label": "4 refresh building view",
       "value": "4",
-      "doc": "Looks up the Gebaeude by id +0x11 and calls d3_UpdateBuildingView with the object found for +0x15, or 0xfd when none is found."
+      "doc": "Looks up the Gebaeude by id +0x11 and calls init_PrepareLocation with the object found for +0x15, or 0xfd when none is found."
     },
     {
       "id": "t5",
@@ -148,7 +148,7 @@
       "id": "t10",
       "label": "10 end mission entity",
       "value": "10",
-      "doc": "Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls gm_SetFirstMissionJob."
+      "doc": "Accepted only when the id equals gm_ActiveMissionEntityId. Resets it to -1. +0x21 == 1 sets main_ExitGameLoopFlag. Mode byte 5 calls mis_SetCooperativeMission."
     },
     {
       "id": "t11",
@@ -160,13 +160,13 @@
       "id": "t12",
       "label": "12 rebuild scene",
       "value": "12",
-      "doc": "Selects scene context 0, calls d3sm_Rebuild, restores the context and clears the pointer at 0x6b5c54."
+      "doc": "Selects scene context 0, calls d3sm_Update, restores the context and clears the pointer at 0x6b5c54."
     },
     {
       "id": "t13",
       "label": "13 refresh Wimpel textures",
       "value": "13",
-      "doc": "d3_UpdateBuildingWimpelTextures with +0x11. Wimpel is the building pennant."
+      "doc": "sv_ChangeWappen with +0x11. Wimpel is the building pennant."
     },
     {
       "id": "t14",
@@ -184,7 +184,7 @@
       "id": "t16",
       "label": "16 append id pair",
       "value": "16",
-      "doc": "A player reports during a network save that his client has its save header ready. The entity id (+0x11) and the header checksum (+0x15) go into the first free entry (first dword -1) of the 8 entry table at 0x7f3ac0; ls_SaveNetworkGame waits until all players are in it."
+      "doc": "A player reports during a network save that his client has its save header ready. The entity id (+0x11) and the header checksum (+0x15) go into the first free entry (first dword -1) of the 8 entry table at 0x7f3ac0; opt_MakeNetworkSave waits until all players are in it."
     },
     {
       "id": "t17",
@@ -295,8 +295,8 @@
         "status = 1"
       ],
       "calls": [
-        "tb_IsCallbackPaused",
-        "tb_SetCallbackPaused"
+        "tb_FunctionPaused",
+        "tb_PauseFunction"
       ],
       "src": "0x004c960a",
       "doc": "All clients set their game clock to the host's time."
@@ -318,8 +318,8 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
-        "d3_UpdateBuildingView"
+        "gm_ff_Objekt",
+        "init_PrepareLocation"
       ],
       "src": "0x004c9698",
       "doc": "A building's appearance has changed and its view is refreshed."
@@ -379,7 +379,7 @@
         "status = 1"
       ],
       "src": "0x004c9704",
-      "doc": "The server sends each connected player its index in the connection loop at game start (ServerMainThread:190). What the client uses the value for was not traced."
+      "doc": "The server sends each connected player its index in the connection loop at game start (ServerMainThread:175). What the client uses the value for was not traced."
     },
     {
       "from": "t7",
@@ -436,7 +436,7 @@
         "status = 1"
       ],
       "calls": [
-        "gm_SetFirstMissionJob"
+        "mis_SetCooperativeMission"
       ],
       "src": "0x004c975c",
       "doc": "The active mission ends. It can also end the running game."
@@ -475,8 +475,8 @@
         "status = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext",
-        "d3sm_Rebuild"
+        "d3_SelectUniverse",
+        "d3sm_Update"
       ],
       "src": "0x004c97c6",
       "doc": "The 3D scene is rebuilt, for example after a load."
@@ -497,7 +497,7 @@
         "status = 1"
       ],
       "calls": [
-        "d3_UpdateBuildingWimpelTextures"
+        "sv_ChangeWappen"
       ],
       "src": "0x004c9801",
       "doc": "The pennants on a player's buildings get new textures, for example after a change of coat of arms."
@@ -554,7 +554,7 @@
         "status = 1"
       ],
       "src": "0x004c9830",
-      "doc": "A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all are used, nothing is stored."
+      "doc": "A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that opt_MakeNetworkSave waits on. When all are used, nothing is stored."
     },
     {
       "from": "t16",
@@ -591,7 +591,7 @@
       ],
       "calls": [
         "d2_ShowStatusBanner",
-        "gm_ApplyGameSettings"
+        "opt_SetGameOptions"
       ],
       "src": "0x004c989a",
       "doc": "The game speed changes for everybody. The player sees a banner with the new speed."

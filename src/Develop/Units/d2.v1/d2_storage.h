@@ -12,6 +12,7 @@
 #include "Units/d2.v1/d2_gui.h"
 #endif
 
+#ifndef D2_STORAGE_SKIP_SHP_BLIT_DATA
 #if defined(REBREW_GOLDDETL)
 typedef struct SHP_BLIT_DATA {
 	int d2_RleSpriteRowSkip;
@@ -59,6 +60,7 @@ typedef char check_shp_blit_Data_d2_RleSpriteRows_off[offsetof(SHP_BLIT_DATA, d2
 typedef char check_shp_blit_Data_shp_HalfPixelMask16_off[offsetof(SHP_BLIT_DATA, shp_HalfPixelMask16) == 12 ? 1 : -1];
 #endif
 extern SHP_BLIT_DATA shp_blit_Data;
+#endif
 
 #if defined(REBREW_GOLDDETL)
 typedef struct SHP_STORAGE {

@@ -82,9 +82,9 @@
     },
     {
       "id": "c42",
-      "label": "0x42 cm_ExUpdateBuildingSmoke",
+      "label": "0x42 cm_ExUpdateSmoke",
       "value": "0x42",
-      "doc": "Updates the chimney smoke shown on a building. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExUpdateBuildingSmoke. Server handler: cm_ChainNoop."
+      "doc": "Updates the chimney smoke shown on a building. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExUpdateSmoke. Server handler: cm_ChainNoop."
     },
     {
       "id": "c43",
@@ -96,19 +96,19 @@
       "id": "c44",
       "label": "0x44 cmdt_ASSIGN_OFFICE",
       "value": "0x44",
-      "doc": "Puts a character into an Amt (public office). Client handler: cm_ExAssignOffice. Server handler: cm_ExAssignOffice. Group check: cm_ValidateOfficeCandidateCmd (client), cm_ChkOfficeCandidate (server)."
+      "doc": "Puts a character into an Amt (public office). Client handler: cm_ExAmtsbewerbung. Server handler: cm_ExAmtsbewerbung. Group check: cm_ValidateOfficeCandidateCmd (client), cm_ChkOfficeCandidate (server)."
     },
     {
       "id": "c45",
       "label": "0x45 cmdt_EXECUTE_OFFICE",
       "value": "0x45",
-      "doc": "Uses the power of an office the character holds. Client handler: cm_ClientExExecuteOffice. Server handler: cm_ExExecuteOffice. Group check: cm_ValidateGeneric (client), cm_ValidateGeneric (server)."
+      "doc": "Uses the power of an office the character holds. Client handler: cm_ClientExExecuteOffice. Server handler: cm_ExExecuteOffice. Group check: cm_ChkSetAmt (client), cm_ChkSetAmt (server)."
     },
     {
       "id": "c46",
       "label": "0x46 cmdt_SET_LAW",
       "value": "0x46",
-      "doc": "Changes one of the city's laws. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSetLaw. Server handler: cm_ChainNoop."
+      "doc": "Changes one of the city's laws. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSetGesetz. Server handler: cm_ChainNoop."
     },
     {
       "id": "c47",
@@ -136,9 +136,9 @@
     },
     {
       "id": "c4b",
-      "label": "0x4b cm_ExBroadcastChatMessage",
+      "label": "0x4b cm_ExChatMessage",
       "value": "0x4b",
-      "doc": "Delivers a quick chat message to up to eight addressed players: a client appends the text at +0x30 to its quick chat buffer only when it sent the command or its player id is one of the eight ids at +0x10. Client handler: cm_ExBroadcastChatMessage. Server handler: cm_ExCondWrite."
+      "doc": "Delivers a quick chat message to up to eight addressed players: a client appends the text at +0x30 to its quick chat buffer only when it sent the command or its player id is one of the eight ids at +0x10. Client handler: cm_ExChatMessage. Server handler: cm_ExCondWrite."
     },
     {
       "id": "c4c",
@@ -148,9 +148,9 @@
     },
     {
       "id": "c4d",
-      "label": "0x4d cm_ExStopEntityScript",
+      "label": "0x4d cm_ExChrKillScript",
       "value": "0x4d",
-      "doc": "Stops the script that drives a character. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExStopEntityScript. Server handler: cm_ExCondWrite."
+      "doc": "Stops the script that drives a character. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExChrKillScript. Server handler: cm_ExCondWrite."
     },
     {
       "id": "c4e",
@@ -192,7 +192,7 @@
       "id": "c54",
       "label": "0x54 cmdt_JOIN_LEAVE_ELECTION",
       "value": "0x54",
-      "doc": "Enters or withdraws a candidate in an office election. Client handler: cm_ClientExJoinLeaveElection. Server handler: cm_ExJoinLeaveElection. Group check: cm_ChkJoinLeaveElection (client), cm_ChkJoinLeaveElection (server)."
+      "doc": "Enters or withdraws a candidate in an office election. Client handler: cm_ClientExJoinLeaveElection. Server handler: cm_ExJoinLeaveElection. Group check: cm_ChkHandleStammtisch (client), cm_ChkHandleStammtisch (server)."
     },
     {
       "id": "c55",
@@ -204,7 +204,7 @@
       "id": "c56",
       "label": "0x56 cmdt_COND_WRITE2",
       "value": "0x56",
-      "doc": "Client: runs a disaster command (the catastrophes of the add-on). (Meaning taken from the handler name. The body was not read for this slice.) The server only acknowledges it. Client handler: cm_ExDisasterCommand. Server handler: cm_ExCondWrite2."
+      "doc": "Client: runs a disaster command (the catastrophes of the add-on). (Meaning taken from the handler name. The body was not read for this slice.) The server only acknowledges it. Client handler: cm_ExSimDesaster. Server handler: cm_ExCondWrite2."
     },
     {
       "id": "c57",
@@ -214,9 +214,9 @@
     },
     {
       "id": "c58",
-      "label": "0x58 cut_RemoveCutsceneCommand",
+      "label": "0x58 cm_ExKillCutscene",
       "value": "0x58",
-      "doc": "Removes a cutscene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cut_RemoveCutsceneCommand. Server handler: cm_ChainNoop."
+      "doc": "Removes a cutscene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExKillCutscene. Server handler: cm_ChainNoop."
     },
     {
       "id": "c59",
@@ -228,19 +228,19 @@
       "id": "c5a",
       "label": "0x5a cmdt_MODIFY_HEALTH",
       "value": "0x5a",
-      "doc": "Changes a character's action points (+0x194); the word Health in the name is wrong. Client handler: cm_ExModifyHealth. Server handler: cm_ExModifyHealth."
+      "doc": "Changes a character's action points (+0x194); the word Health in the name is wrong. Client handler: cm_ExChangePlayerAp. Server handler: cm_ExChangePlayerAp."
     },
     {
       "id": "c5b",
       "label": "0x5b cmdt_MODIFY_STAMINA",
       "value": "0x5b",
-      "doc": "Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled. Client handler: cm_ExBlockCharacter. Server handler: cm_ExModifyStamina."
+      "doc": "Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_GarbageInJail with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled. Client handler: cm_ExBlockCharacter. Server handler: cm_ExModifyStamina."
     },
     {
       "id": "c5c",
       "label": "0x5c cmdt_SIM_COMMAND",
       "value": "0x5c",
-      "doc": "Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1. Client handler: cm_ExSimCommand. Server handler: cm_ExSimCommand."
+      "doc": "Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1. Client handler: cm_ExSwapAemter. Server handler: cm_ExSwapAemter."
     },
     {
       "id": "c5d",
@@ -326,7 +326,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x42",
       "calls": [
-        "cm_ExUpdateBuildingSmoke"
+        "cm_ExUpdateSmoke"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Updates the chimney smoke shown on a building. (Meaning taken from the handler name. The body was not read for this slice.)",
       "src": "0x0068aae8"
@@ -384,7 +384,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x44",
       "calls": [
-        "cm_ExAssignOffice"
+        "cm_ExAmtsbewerbung"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Puts a character into an Amt (public office).",
       "src": "0x0068aaf0"
@@ -395,9 +395,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x44",
       "calls": [
-        "cm_ExAssignOffice"
+        "cm_ExAmtsbewerbung"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExAssignOffice), filling in ids or random seeds where clients must agree, and relays it only if that worked. Puts a character into an Amt (public office).",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExAmtsbewerbung), filling in ids or random seeds where clients must agree, and relays it only if that worked. Puts a character into an Amt (public office).",
       "src": "SERVER.cm_CommandDispatchTable:70"
     },
     {
@@ -442,7 +442,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x46",
       "calls": [
-        "cm_ExSetLaw"
+        "cm_ExSetGesetz"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes one of the city's laws. (Meaning taken from the handler name. The body was not read for this slice.)",
       "src": "0x0068aaf8"
@@ -587,7 +587,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x4b",
       "calls": [
-        "cm_ExBroadcastChatMessage"
+        "cm_ExChatMessage"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Appends the quick chat text to the chat buffer, but only on the sender's machine and on machines whose player is one of the eight addressees.",
       "src": "0x0068ab0c"
@@ -645,7 +645,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x4d",
       "calls": [
-        "cm_ExStopEntityScript"
+        "cm_ExChrKillScript"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Stops the script that drives a character. (Meaning taken from the handler name. The body was not read for this slice.)",
       "src": "0x0068ab14"
@@ -906,7 +906,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x56",
       "calls": [
-        "cm_ExDisasterCommand"
+        "cm_ExSimDesaster"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Client: runs a disaster command (the catastrophes of the add-on). (Meaning taken from the handler name. The body was not read for this slice.) The server only acknowledges it.",
       "src": "0x0068ab38"
@@ -964,7 +964,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x58",
       "calls": [
-        "cut_RemoveCutsceneCommand"
+        "cm_ExKillCutscene"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Removes a cutscene. (Meaning taken from the handler name. The body was not read for this slice.)",
       "src": "0x0068ab40"
@@ -1022,7 +1022,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x5a",
       "calls": [
-        "cm_ExModifyHealth"
+        "cm_ExChangePlayerAp"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes a character's action points (+0x194); the word Health in the name is wrong.",
       "src": "0x0068ab48"
@@ -1033,9 +1033,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x5a",
       "calls": [
-        "cm_ExModifyHealth"
+        "cm_ExChangePlayerAp"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyHealth), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes a character's action points (+0x194); the word Health in the name is wrong.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExChangePlayerAp), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes a character's action points (+0x194); the word Health in the name is wrong.",
       "src": "SERVER.cm_CommandDispatchTable:92"
     },
     {
@@ -1053,7 +1053,7 @@
       "calls": [
         "cm_ExBlockCharacter"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_GarbageInJail with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
       "src": "0x0068ab4c"
     },
     {
@@ -1064,7 +1064,7 @@
       "calls": [
         "cm_ExModifyStamina"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStamina), filling in ids or random seeds where clients must agree, and relays it only if that worked. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStamina), filling in ids or random seeds where clients must agree, and relays it only if that worked. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_GarbageInJail with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
       "src": "SERVER.cm_CommandDispatchTable:93"
     },
     {
@@ -1080,9 +1080,9 @@
       "event": "exec-client",
       "guard": "cmd == 0x5c",
       "calls": [
-        "cm_ExSimCommand"
+        "cm_ExSwapAemter"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
       "src": "0x0068ab50"
     },
     {
@@ -1091,9 +1091,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x5c",
       "calls": [
-        "cm_ExSimCommand"
+        "cm_ExSwapAemter"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExSimCommand), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExSwapAemter), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_ExSwapAemter with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
       "src": "SERVER.cm_CommandDispatchTable:94"
     },
     {

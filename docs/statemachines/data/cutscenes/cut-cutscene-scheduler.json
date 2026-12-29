@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Result of the check function registered for the event type, for example cut_NotifyProzess for a trial. 0 means the event has lost its point."
+      "doc": "Result of the check function registered for the event type, for example cut_ChkProzess for a trial. 0 means the event has lost its point."
     },
     {
       "name": "has_check",

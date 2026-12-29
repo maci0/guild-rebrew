@@ -9,13 +9,13 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->f_ac (next entity slot)",
   "sources": [
     {
-      "function": "he_InitSimulateWirtshaus",
+      "function": "he_AllocSimWirtshaus",
       "module": "GOLDTL",
       "va": "0x00555440",
       "basis": "source"
     },
     {
-      "function": "gm_SimulateWirtshaus",
+      "function": "he_RunSimWirtshaus",
       "module": "GOLDTL",
       "va": "0x00555510",
       "basis": "native"
@@ -53,12 +53,12 @@
   "events": [
     {
       "id": "init",
-      "label": "he_InitSimulateWirtshaus()",
+      "label": "he_AllocSimWirtshaus()",
       "doc": "The standing action is created at the start of a player turn (player-turn-begin) when none exists."
     },
     {
       "id": "step",
-      "label": "gm_SimulateWirtshaus()",
+      "label": "he_RunSimWirtshaus()",
       "doc": "The action queue runs the action because its due time has come."
     }
   ],
@@ -89,7 +89,7 @@
       "actions": [
         "cursor = 0"
       ],
-      "src": "he_InitSimulateWirtshaus:3",
+      "src": "he_AllocSimWirtshaus:3",
       "doc": "The action is stamped with the current game time, its due fields +0x56 and +0x58 are set to 0x16 and 0x1e, and the cursor and +0xb0 start at 0."
     },
     {
@@ -98,7 +98,7 @@
       "event": "step",
       "guard": "action_state == -2",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0055551f",
       "doc": "The action was cancelled by clearing the entity's actions; the record is released."
@@ -112,7 +112,7 @@
       "doc": "The action is in some other state; it only collects the taverns and returns without visits or rescheduling.",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ]
     },
     {
@@ -126,7 +126,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindMatchingSimEntry",
         "gm_GetSeasonPrice",
         "gm_AccumulateTyped2",
@@ -150,7 +150,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindMatchingSimEntry",
         "gm_GetSeasonPrice",
         "gm_AccumulateTyped2",
@@ -166,7 +166,7 @@
   ],
   "notes": [
     "Per person (native 0x0055562f..0x005559c7): prices are the season prices of 0x179 and 0x17a times 1.5, wealth w comes from gm_AccumulateTyped2, and a number q of 3 to 6 is rolled. If w is above 0.65 times the dearer price and the tavern stocks both goods, a coin flip picks food or drink. Otherwise food is bought if w is above the food price and food is stocked, else drink if w is above the drink price and drink is stocked, else, when w is above the drink price but drink is not stocked, only the counter +0x69 rises by q if w is also above the food price. A purchase sells one unit (cm_SendSellObjekt amount 1); the tavern's +0x65 rises by the unit price and +0x6b and +0x69 rise by q.",
-    "Each sale makes two cm_RequestTransferCurrencyNoKill(destination, source, town, amount) calls: the person pays 0.65 times the price to destination -1, and the tavern owner receives the full price from source -1, so the owner's income does not come out of the person's money. The counters +0x65, +0x6b and +0x69 are cleared daily by gm_RolloverBuilding0x16Stats.",
+    "Each sale makes two cm_RequestTransferCurrencyNoKill(destination, source, town, amount) calls: the person pays 0.65 times the price to destination -1, and the tavern owner receives the full price from source -1, so the owner's income does not come out of the person's money. The counters +0x65, +0x6b and +0x69 are cleared daily by he_SupervisorAusschank.",
     "The due fields are +0x52 date, +0x56 hour and +0x58 minute (confirmed by the maintainer), so the action is due at 22:30."
   ]
 }

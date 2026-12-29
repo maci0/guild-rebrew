@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(actor, 4) != 0."
+      "doc": "sv_CompareSpielerAps(actor, 4) != 0."
     },
     {
       "name": "acked",
@@ -155,7 +155,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The Unterschlagung (embezzlement) dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The Unterschlagung (embezzlement) dialog is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],
@@ -226,7 +226,7 @@
         "taken = 1"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "cm_RequestTransferCurrencyNoKill",
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits"
@@ -254,8 +254,8 @@
         "result = 0x90"
       ],
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
       "src": "0x005d6e25",
       "doc": "The server confirmed and the player sees the amount."

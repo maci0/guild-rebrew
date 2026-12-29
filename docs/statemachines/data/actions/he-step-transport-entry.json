@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindRecordById(+0xac) finds the transporter. Without it the stepper returns at once."
+      "doc": "gm_FindObjektById(+0xac) finds the transporter. Without it the stepper returns at once."
     },
     {
       "name": "near_door",
@@ -80,7 +80,7 @@
       "guard": "transport_found",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
@@ -96,19 +96,19 @@
       "guard": "transport_found && near_door",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "ch_IsEntityNearBuildingDoor",
         "cm_RequestMoveObjekt",
         "cm_RequestChrMoveToUniverse",
-        "init_AllocateGebaeudeSceneSlot",
-        "d3_SelectSceneContext",
+        "init_GetGebaeudeUniverse",
+        "d3_SelectUniverse",
         "he_PickRandomTransporterDummy",
         "d3sm_3D2SuperMap",
         "cm_RequestWalkOnPath",
         "cm_RequestChangeBits",
         "gm_IsWarehouse",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
       ],
@@ -127,7 +127,7 @@
         "ch_StartMovement"
       ],
       "doc": "The transporter stopped walking without reaching the door, so its walk is restarted and +0xd4 = 0.",
-      "src": "he_StepTransportEntry:165"
+      "src": "he_StepTransportEntry:156"
     },
     {
       "from": "d1",
@@ -136,7 +136,7 @@
       "guard": "!(transport_found && (near_door || stalled))",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "ch_IsEntityNearBuildingDoor"
       ],

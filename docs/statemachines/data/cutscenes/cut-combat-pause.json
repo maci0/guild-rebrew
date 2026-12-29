@@ -9,7 +9,7 @@
   "stateVar": "cut_TacticalCombatPaused",
   "sources": [
     {
-      "function": "cut_RunTacticalCombat",
+      "function": "cmb_CombatLoop",
       "module": "GOLDTL",
       "va": "0x004d9f20",
       "basis": "source"
@@ -66,10 +66,10 @@
       "event": "space",
       "guard": "network == 0",
       "calls": [
-        "ch_SetAnimationPaused",
+        "ch_PauseCharacter",
         "d2_ShowStatusBanner"
       ],
-      "src": "cut_RunTacticalCombat:26",
+      "src": "cmb_CombatLoop:26",
       "doc": "The player stops the fight."
     },
     {
@@ -78,10 +78,10 @@
       "event": "space",
       "guard": "network == 0",
       "calls": [
-        "ch_SetAnimationPaused",
+        "ch_PauseCharacter",
         "d2_ShowStatusBanner"
       ],
-      "src": "cut_RunTacticalCombat:26",
+      "src": "cmb_CombatLoop:26",
       "doc": "The player lets the fight go on."
     }
   ]

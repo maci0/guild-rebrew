@@ -67,8 +67,8 @@ stateDiagram-v2
 | 5 | Pick the judge | automatic |  | Holder of office 0x11 | In the alternative mode the church judge follows the accuser's byte at +0xc: 0 gives the catholic judge, otherwise the protestant one. The C body names the byte female. Its use here suggests confession. | `judge = 3` |  | `gs_StartCourtTrial:55` |
 | 6 | Holder of office 0x11 | automatic | `!party_holds_0x11 && office_0x11_held && evidence_count > 2` | Find two participants | With more than two charges the holder of office 0x11 gets the fourth seat of the trial. | `extra_seat = 1` |  | `gs_StartCourtTrial:63` |
 | 7 | Holder of office 0x11 | automatic |  | Find two participants | The holder of office 0x11, if any and not a party, is only excluded from the participant search and gets no seat. |  |  | `gs_StartCourtTrial:61` |
-| 8 | Find two participants | automatic | `!first_found \|\| !second_found` | Not enough participants | Too few characters are near the accuser to hold a trial. | `ret = 0x40`<br>returns `0x40` | `gm_FindFilteredEntity` | `gs_StartCourtTrial:72` |
-| 9 | Find two participants | automatic |  | Trial requested | Two participants were found and the trial request goes out. | `ret = 0x10`<br>returns `0x10` | `gm_FindFilteredEntity` `cm_SendCopyEntityData` | `gs_StartCourtTrial:85` |
+| 8 | Find two participants | automatic | `!first_found \|\| !second_found` | Not enough participants | Too few characters are near the accuser to hold a trial. | `ret = 0x40`<br>returns `0x40` | `amt_SelectPlayerFiltered` | `gs_StartCourtTrial:72` |
+| 9 | Find two participants | automatic |  | Trial requested | Two participants were found and the trial request goes out. | `ret = 0x10`<br>returns `0x10` | `amt_SelectPlayerFiltered` `cm_SendCopyEntityData` | `gs_StartCourtTrial:85` |
 
 ## Events
 
@@ -101,6 +101,6 @@ stateDiagram-v2
 ## Notes
 
 - Callers: d2_RunBeweiseSichtenDialog and d2_RunBeweiseDetailsTrialDialog with mode 0, d2_RunBeweiseSichtenAltDialog and d2_RunBeweiseDetailsAltTrialDialog with mode 1.
-- Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog:13-43), and gm_HandleKerkermeisterPrivilege requires office 0x11 (gm_HandleKerkermeisterPrivilege:8). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).
+- Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog:13-43), and prvc_FolterVortaeuschen requires office 0x11 (prvc_FolterVortaeuschen:8). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_MainProzess (cutscenes slice).
 - The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial:74-79).
-- The trial itself is cut_RunProzess in the cutscenes slice and he-start-court-trial in the actions slice.
+- The trial itself is cut_MainProzess in the cutscenes slice and he-start-court-trial in the actions slice.

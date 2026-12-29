@@ -49,22 +49,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | List empty | enter |  | Reading savegames | The screen opens. The directory is searched for .SAV files. |  | `memset` `vfs_ListFilesByExtension` | `d2_PopulateSaveSlotList:14` |
-| 1 | Reading savegames | next-file | `!file_opens` | Reading savegames | The file cannot be opened and is skipped. |  | `vfs_Tfopen` | `d2_PopulateSaveSlotList:21` |
-| 2 | Reading savegames | next-file | `!header_ok` | Reading savegames | The file is not a readable savegame or has mask 2 set in header byte 4 (hidden from the list, exact meaning unknown). It is skipped. |  | `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` | `d2_PopulateSaveSlotList:25` |
-| 3 | Reading savegames | next-file | `!slot_assigned` | Reading savegames | The slot number stored in the savegame is already taken or invalid. The file is skipped. |  | `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` `ls_AssignSavegameSlot` | `d2_PopulateSaveSlotList:30` |
-| 4 | Reading savegames | next-file |  | Reading savegames | A row is created for the savegame: clickable title, the 160x120 preview picture for newer saves, the date line and the dynasty line with money and difficulty. | `rows = rows + 1`<br>`used_rows = used_rows + 1` | `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` `ls_AssignSavegameSlot` `d2_SetForm` `d2_CreateChildWindow` `d2_ShowTxt` `d2_SetElementFont` `d2_AddWindowBitmapElement` `sprintf` `io_AppendText` | `d2_PopulateSaveSlotList:41` |
-| 5 | Reading savegames | files-done |  | Filling free slots | All files are placed. The preview buffer is blanked for the placeholder rows. |  | `memset` | `d2_PopulateSaveSlotList:91` |
-| 6 | Filling free slots | next-slot | `slot_filled` | Filling free slots | This slot already shows a savegame. |  |  | `d2_PopulateSaveSlotList:94` |
-| 7 | Filling free slots | next-slot | `!slot_assigned` | Filling free slots | No row index can be assigned for this slot. It is skipped. |  | `sprintf` `ls_AssignSavegameSlot` | `d2_PopulateSaveSlotList:100` |
-| 8 | Filling free slots | next-slot |  | Filling free slots | The free slot gets a row with a numbered 'empty slot' label (text 0x1cc8), a black preview with icon 0x4fb and the text 0x1cc7. | `rows = rows + 1` | `sprintf` `ls_AssignSavegameSlot` `d2_SetForm` `d2_CreateChildWindow` `d2_ShowTxt` `d2_SetElementFont` `d2_AddWindowBitmapElement` `d2_AddElementToWindow` `io_AppendText` | `d2_PopulateSaveSlotList:112` |
-| 9 | Filling free slots | slots-done |  | List complete | All 16 slots now show a savegame or an empty placeholder, so the list is complete. |  |  | `d2_PopulateSaveSlotList:134` |
+| 0 | List empty | enter |  | Reading savegames | The screen opens. The directory is searched for .SAV files. |  | `memset` `opt_GetFiles` | `opt_CreateSlotList:14` |
+| 1 | Reading savegames | next-file | `!file_opens` | Reading savegames | The file cannot be opened and is skipped. |  | `vfs_Tfopen` | `opt_CreateSlotList:21` |
+| 2 | Reading savegames | next-file | `!header_ok` | Reading savegames | The file is not a readable savegame or has mask 2 set in header byte 4 (hidden from the list, exact meaning unknown). It is skipped. |  | `vfs_Tfopen` `ls_LoadHeader` `vfs_fclose` | `opt_CreateSlotList:25` |
+| 3 | Reading savegames | next-file | `!slot_assigned` | Reading savegames | The slot number stored in the savegame is already taken or invalid. The file is skipped. |  | `vfs_Tfopen` `ls_LoadHeader` `vfs_fclose` `ls_AssignSavegameSlot` | `opt_CreateSlotList:30` |
+| 4 | Reading savegames | next-file |  | Reading savegames | A row is created for the savegame: clickable title, the 160x120 preview picture for newer saves, the date line and the dynasty line with money and difficulty. | `rows = rows + 1`<br>`used_rows = used_rows + 1` | `vfs_Tfopen` `ls_LoadHeader` `vfs_fclose` `ls_AssignSavegameSlot` `d2_SetForm` `d2_CreateChildWindow` `d2_ShowTxt` `d2_SetElementFont` `d2_AddWindowBitmapElement` `sprintf` `io_Text` | `opt_CreateSlotList:41` |
+| 5 | Reading savegames | files-done |  | Filling free slots | All files are placed. The preview buffer is blanked for the placeholder rows. |  | `memset` | `opt_CreateSlotList:91` |
+| 6 | Filling free slots | next-slot | `slot_filled` | Filling free slots | This slot already shows a savegame. |  |  | `opt_CreateSlotList:94` |
+| 7 | Filling free slots | next-slot | `!slot_assigned` | Filling free slots | No row index can be assigned for this slot. It is skipped. |  | `sprintf` `ls_AssignSavegameSlot` | `opt_CreateSlotList:100` |
+| 8 | Filling free slots | next-slot |  | Filling free slots | The free slot gets a row with a numbered 'empty slot' label (text 0x1cc8), a black preview with icon 0x4fb and the text 0x1cc7. | `rows = rows + 1` | `sprintf` `ls_AssignSavegameSlot` `d2_SetForm` `d2_CreateChildWindow` `d2_ShowTxt` `d2_SetElementFont` `d2_AddWindowBitmapElement` `d2_AddElementToWindow` `io_Text` | `opt_CreateSlotList:112` |
+| 9 | Filling free slots | slots-done |  | List complete | All 16 slots now show a savegame or an empty placeholder, so the list is complete. |  |  | `opt_CreateSlotList:134` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_PopulateSaveSlotList(form, window, items, records, path, mode) | The load or save screen opens. |
+| `enter` | opt_CreateSlotList(form, window, items, records, path, mode) | The load or save screen opens. |
 | `next-file` | Next .SAV file | The file loop advances. At most 16 files are looked at. |
 | `files-done` | All files handled | The file loop ran out of savegames. |
 | `next-slot` | Next slot index | The second loop walks the slots 0 to 15. |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `file_opens` | input | bool | 1 |  | vfs_Tfopen opened the savegame. |
-| `header_ok` | input | bool | 1 |  | ls_LoadSavegameHeader succeeded and header byte 4 has mask 2 clear. |
+| `header_ok` | input | bool | 1 |  | ls_LoadHeader succeeded and header byte 4 has mask 2 clear. |
 | `slot_assigned` | input | bool | 1 |  | ls_AssignSavegameSlot returned a row index other than -1. |
 | `slot_filled` | input | bool | 0 |  | The slot already has a row window from the file pass. |
 | `rows` | output | int | 0 | 0..16 | Rows created so far. |
@@ -85,10 +85,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_PopulateSaveSlotList` | C source | EXACT | GOLDTL `0x005e0140` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_CreateSlotList` | C source | EXACT | GOLDTL `0x005e0140` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 
-- Preview pictures are only drawn when ls_FileVersion is 0x10028 or newer (d2_PopulateSaveSlotList:48).
+- Preview pictures are only drawn when ls_FileVersion is 0x10028 or newer (opt_CreateSlotList:48).
 - GOLD (0x005d3c00) has the same control flow and constants; only the window and control table layouts differ.
 - The savegame dialog that uses this list is documented by another machine (ui-d2-save-game-dialog).

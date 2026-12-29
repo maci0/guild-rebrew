@@ -45,7 +45,7 @@ void ls_FreeProdNodes(HP_PROD_ENTRY* node)
 	if (next != 0) {
 		ls_FreeProdNodes(next);
 	}
-	m_FreeTracked(node);
+	m_free_debug(node);
 }
 
 /* ADDRESS: GOLD 0x005a8500 */
@@ -329,7 +329,7 @@ int hp_RemoveProdEntry(int id)
 	else {
 		hp_ProdEntryList = node->next;
 	}
-	m_FreeTracked(node);
+	m_free_debug(node);
 	return 0;
 }
 
@@ -536,7 +536,7 @@ int ls_LoadProdSettings(void* fh)
 	int settingIndex;
 
 	ls_FreeProdSettings();
-	if (ls_ReadVfsDataChecked(&listEntryCount, 4, 1, fh) == 0) {
+	if (ls_memread(&listEntryCount, 4, 1, fh) == 0) {
 		return 0;
 	}
 	for (allocatedEntryIndex = 0; allocatedEntryIndex < listEntryCount; allocatedEntryIndex++) {
@@ -590,20 +590,20 @@ int ls_LoadProdSettings(void* fh)
 		hp_ProdEntryList = (HP_PROD_ENTRY*) newEntry;
 	}
 	for (listEntry = (char*) hp_ProdEntryList; listEntry != 0; listEntry = *(char**) (listEntry + 0x48)) {
-		if (ls_ReadVfsDataChecked(listEntry, 4, 1, fh) == 0) {
+		if (ls_memread(listEntry, 4, 1, fh) == 0) {
 			goto fail;
 		}
-		if (ls_ReadVfsDataChecked(listEntry + 4, 4, 1, fh) == 0) {
+		if (ls_memread(listEntry + 4, 4, 1, fh) == 0) {
 			goto fail;
 		}
-		if (ls_ReadVfsDataChecked(listEntry + 0x44, 4, 1, fh) == 0) {
+		if (ls_memread(listEntry + 0x44, 4, 1, fh) == 0) {
 			goto fail;
 		}
 		for (settingIndex = 0; settingIndex < 7; settingIndex++) {
-			if (ls_ReadVfsDataChecked(listEntry + 0xc + settingIndex * 8, 4, 1, fh) == 0) {
+			if (ls_memread(listEntry + 0xc + settingIndex * 8, 4, 1, fh) == 0) {
 				goto fail;
 			}
-			if (ls_ReadVfsDataChecked(listEntry + 0x10 + settingIndex * 8, 1, 1, fh) == 0) {
+			if (ls_memread(listEntry + 0x10 + settingIndex * 8, 1, 1, fh) == 0) {
 				goto fail;
 			}
 		}

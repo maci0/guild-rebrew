@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "cut_RunCombatFlightOutro",
+      "function": "cmb_Outro",
       "module": "GOLDTL",
       "va": "0x004d2f10",
       "basis": "source"
@@ -206,7 +206,7 @@
       "doc": "A cart is gone or empty, the building is gone or the aggressor has no fighter left.",
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_CalcEntityInventoryStats",
         "gm_StartFilteredEntitySearch"
       ]
@@ -222,7 +222,7 @@
       "from": "validate",
       "to": "arena-setup",
       "calls": [
-        "cut_SetupBattleArena",
+        "cmb_Init",
         "cut_RefreshCombatContextCharacters"
       ],
       "src": "cut_RunCombatCutscene:50",
@@ -240,7 +240,7 @@
         "gm_CalcCombatStrength",
         "gm_RandomMod",
         "gm_ApplyEntityHealthDelta",
-        "gm_CheckCombatGearWear",
+        "cmb_CheckWeaponUse",
         "gm_StartFilteredEntitySearch",
         "gm_TransferAndSellAssets",
         "cut_PlunderBuildingCarts"
@@ -253,8 +253,8 @@
       "to": "intro",
       "event": "advance",
       "calls": [
-        "cut_PlaceCombatTeamAtDummies",
-        "cut_RunGfxCutscene"
+        "cmb_StartFormation",
+        "cmb_Intro"
       ],
       "src": "cut_RunCombatCutscene:54",
       "doc": "Both teams are placed on their start markers and the intro begins."
@@ -264,9 +264,9 @@
       "to": "start-dialog",
       "event": "advance",
       "calls": [
-        "d3_BlendSceneLightingPreset",
-        "d3_UpdateDaylightPhase",
-        "cut_RunCombatStartDialog"
+        "d3_SetLightSet",
+        "sv_SetLightByTime",
+        "cmb_Begin"
       ],
       "src": "cut_RunCombatCutscene:57",
       "doc": "Lighting is set (preset 2 when the night flag is set, else current daylight), the result flags are cleared and the start dialog opens."
@@ -276,7 +276,7 @@
       "to": "round1",
       "event": "advance",
       "calls": [
-        "cut_SetRandSeed",
+        "cut_randseed",
         "cut_RefreshCombatContextCharacters",
         "cut_RunTurnRound"
       ],
@@ -314,8 +314,8 @@
       "guard": "!resolved",
       "calls": [
         "d2_DestroyElement",
-        "d2_ShowCombatEndCutscene",
-        "cut_RunCombatFlightOutro"
+        "cmb_Finished",
+        "cmb_Outro"
       ],
       "src": "cut_RunCombatCutscene:74",
       "doc": "A battle was fought to the end."
@@ -326,8 +326,8 @@
       "guard": "plundered != 0 && raider_is_human",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
-        "io_FormatTextBuffer",
+        "gm_ff_Objekt",
+        "io_sprintf",
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatCutscene:88",
@@ -340,7 +340,7 @@
         "outcome = 4"
       ],
       "calls": [
-        "cut_CleanupCombatScene"
+        "cmb_Done"
       ],
       "src": "cut_RunCombatCutscene:108",
       "doc": "Ended in the dialog with nothing to report."
@@ -353,13 +353,13 @@
         "outcome = 3"
       ],
       "calls": [
-        "msx_StopAmbientTrack",
-        "evt_LoadGfxScript",
+        "msx_StopAmbient",
+        "evt_OpenScript",
         "evt_RunScript",
         "evt_WaitAndCancelScript",
-        "cut_CleanupCombatScene"
+        "cmb_Done"
       ],
-      "src": "cut_RunCombatFlightOutro:5",
+      "src": "cmb_Outro:5",
       "doc": "The ambient battle track is stopped, the outro script cutscenes\\kampf\\Kampf_outro_flug.esc is played and the scene is torn down."
     },
     {
@@ -370,7 +370,7 @@
         "outcome = 4"
       ],
       "calls": [
-        "cut_CleanupCombatScene"
+        "cmb_Done"
       ],
       "src": "cut_RunCombatCutscene:108",
       "doc": "The message box is closed."
@@ -380,7 +380,7 @@
     "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
     "GOLDTL is the documented edition. GOLD and GOLDDETL use other offsets for the arena timer, team dummy tables and the night flag (CUT_*_OFS macros) but the same sequence.",
     "In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene:147). The function is RELOC in GOLDTL, so this is the shipped behavior.",
-    "The outro script name cutscenes\\kampf\\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cut_RunCombatFlightOutro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cut_RunCombatStartDialog:288) leaves cut_CombatResolved clear, so no path to 0x1146 was found.",
+    "The outro script name cutscenes\\kampf\\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cmb_Outro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cmb_Begin:288) leaves cut_CombatResolved clear, so no path to 0x1146 was found.",
     "cut_NotifyCombatCutscene (the type 3 check callback that mails both parties) is not modelled here."
   ]
 }

@@ -5,16 +5,16 @@
   "parent": "d3-snow-effect",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "d3_SetSnowEffectOptions reads optionCount entries from its variable arguments. Each entry starts with an opcode: 0 sets the flake count at once, 1 starts a count transition over a duration, 2 starts a wind and size transition, 3 raises a limit value. Opcodes 0 and 1 first grow the flake list when the requested count reaches the capacity.",
+  "summary": "d3t_SetSnow reads optionCount entries from its variable arguments. Each entry starts with an opcode: 0 sets the flake count at once, 1 starts a count transition over a duration, 2 starts a wind and size transition, 3 raises a limit value. Opcodes 0 and 1 first grow the flake list when the requested count reaches the capacity.",
   "sources": [
     {
-      "function": "d3_SetSnowEffectOptions",
+      "function": "d3t_SetSnow",
       "module": "GOLDTL",
       "va": "0x00416300",
       "basis": "source"
     },
     {
-      "function": "d3_SetSnowEffectOptions",
+      "function": "d3t_SetSnow",
       "module": "GOLD",
       "va": "0x00414c60",
       "basis": "source"
@@ -131,14 +131,14 @@
       "from": "*",
       "to": "route",
       "event": "option",
-      "src": "d3_SetSnowEffectOptions:18",
+      "src": "d3t_SetSnow:18",
       "doc": "The next change to the snow is read from the option list."
     },
     {
       "from": "route",
       "to": "grow",
       "guard": "op == 0 || op == 1",
-      "src": "d3_SetSnowEffectOptions:18",
+      "src": "d3t_SetSnow:18",
       "doc": "The entry changes the number of flakes."
     },
     {
@@ -146,7 +146,7 @@
       "to": "idle",
       "guard": "op == 2",
       "doc": "The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c.",
-      "src": "d3_SetSnowEffectOptions:55"
+      "src": "d3t_SetSnow:55"
     },
     {
       "from": "route",
@@ -155,20 +155,20 @@
       "actions": [
         "limit = max(limit, value * 2500)"
       ],
-      "src": "d3_SetSnowEffectOptions:63",
+      "src": "d3t_SetSnow:63",
       "doc": "The entry raises a limit value. It never lowers it. What the limit bounds is unknown."
     },
     {
       "from": "route",
       "to": "idle",
       "doc": "Unknown opcodes are ignored. Any other opcode consumes no operand.",
-      "src": "d3_SetSnowEffectOptions:71"
+      "src": "d3t_SetSnow:71"
     },
     {
       "from": "grow",
       "to": "aborted",
       "guard": "value >= cap && !alloc_ok",
-      "src": "d3_SetSnowEffectOptions:25",
+      "src": "d3t_SetSnow:25",
       "doc": "More flakes are wanted than fit and no memory is available, so the whole call gives up."
     },
     {
@@ -180,16 +180,16 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked",
+        "m_free_debug",
         "rand"
       ],
       "doc": "More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes.",
-      "src": "d3_SetSnowEffectOptions:23"
+      "src": "d3t_SetSnow:23"
     },
     {
       "from": "grow",
       "to": "apply-count",
-      "src": "d3_SetSnowEffectOptions:47",
+      "src": "d3t_SetSnow:47",
       "doc": "The requested number fits into the existing list."
     },
     {
@@ -199,7 +199,7 @@
       "actions": [
         "count = value"
       ],
-      "src": "d3_SetSnowEffectOptions:48",
+      "src": "d3t_SetSnow:48",
       "doc": "The snowfall switches to the new number of flakes immediately."
     },
     {
@@ -210,7 +210,7 @@
         "count_to = value"
       ],
       "doc": "The snowfall thickens or thins gradually from the current number to the requested one. Start tick +0x60 = +0x5c, end tick +0x64 = +0x5c + the second operand.",
-      "src": "d3_SetSnowEffectOptions:49"
+      "src": "d3t_SetSnow:49"
     }
   ],
   "notes": [

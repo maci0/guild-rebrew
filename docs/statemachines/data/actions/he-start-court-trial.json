@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_StartCourtTrial",
+      "function": "he_AllocProzess",
       "module": "GOLDTL",
       "va": "0x0054aa70",
       "status": "RELOC",
@@ -50,14 +50,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs."
     }
   ],
   "events": [
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70)."
+      "doc": "he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70)."
     }
   ],
   "initial": "created",
@@ -65,7 +65,7 @@
     {
       "id": "created",
       "label": "Record filled, action_state 0",
-      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1."
     },
     {
       "id": "seeded-0",
@@ -99,7 +99,7 @@
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
-      "src": "he_StartCourtTrial:17",
+      "src": "he_AllocProzess:17",
       "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
     },
     {
@@ -113,13 +113,13 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_AddTime",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial:27",
+      "src": "he_AllocProzess:27",
       "doc": "The same accuser already has a case at this court; the game refuses a second one and informs the accuser."
     },
     {
@@ -134,13 +134,13 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_AddTime",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_RequestUpdateStraftatState",
         "cm_SendSetHE"
       ],
       "doc": "Other trials are already booked at this court, so this one is scheduled one day after the latest. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours.",
-      "src": "he_StartCourtTrial:37"
+      "src": "he_AllocProzess:37"
     },
     {
       "from": "created",
@@ -152,17 +152,17 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_AddTime",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_RequestUpdateStraftatState",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial:42",
+      "src": "he_AllocProzess:42",
       "doc": "The court is free: the trial keeps its default date of tomorrow at hour 10."
     }
   ],
   "notes": [
-    "Create handler registered for action kind 0x2c; the per-step handler is he_RunAction0x2c, which owns the states after this decision.",
+    "Create handler registered for action kind 0x2c; the per-step handler is he_RunProzess, which owns the states after this decision.",
     "The scan visits records in slot order and returns on the first same-accuser hit, so a stamp push from an earlier record can precede the rejection. The model checks the rejection first."
   ]
 }

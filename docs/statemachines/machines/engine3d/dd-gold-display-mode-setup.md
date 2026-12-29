@@ -73,23 +73,23 @@ stateDiagram-v2
 | 2 | Screen ready | setup | `!has_directdraw` | No screen | DirectDraw is gone when the engine asks again, so the call fails. | `ret = 0`<br>returns `0` |  | `0x0041d2f5` |
 | 3 | Screen ready | setup |  | Check the machine | The engine asks for another screen setup. The stored surface pointers are not released here. | `ret = 0`<br>`triple = 0`<br>`mem_picture = 0` |  | `0x0041d300` |
 | 4 | Check the machine | automatic | `!has_mmx` | No screen | The processor has no MMX, which the software renderer needs. The engine start fails. | returns `0` |  | `0x0041d3ca` |
-| 5 | Check the machine | automatic | `mode == 4` | Exclusive fullscreen | Fullscreen with a software picture: a system memory buffer for one full frame is allocated and zeroed first. | `mem_picture = 1` | `dd_BuildGlyphIndexTable` `m_alloc` | `0x0041d3f7` |
-| 6 | Check the machine | automatic | `mode == 2` | DirectDraw window | Window with a software picture: a system memory buffer for one full frame is allocated and zeroed first. | `mem_picture = 1` | `dd_BuildGlyphIndexTable` `m_alloc` | `0x0041d3f7` |
-| 7 | Check the machine | automatic | `mode == 3` | Exclusive fullscreen | The player uses fullscreen with hardware drawing. |  | `dd_BuildGlyphIndexTable` | `0x0041d44a` |
-| 8 | Check the machine | automatic | `mode == 1` | DirectDraw window | The player uses a window with hardware drawing. |  | `dd_BuildGlyphIndexTable` | `0x0041d44a` |
-| 9 | Check the machine | automatic | `mode == 0` | GDI window | The player uses the plain Windows path. |  | `dd_BuildGlyphIndexTable` | `0x0041d44a` |
-| 10 | Check the machine | automatic |  | Pixel layout | An unknown mode creates no surface and goes on to the pixel layout. |  | `dd_BuildGlyphIndexTable` | `0x0041d444` |
+| 5 | Check the machine | automatic | `mode == 4` | Exclusive fullscreen | Fullscreen with a software picture: a system memory buffer for one full frame is allocated and zeroed first. | `mem_picture = 1` | `dd_InitFont` `m_alloc` | `0x0041d3f7` |
+| 6 | Check the machine | automatic | `mode == 2` | DirectDraw window | Window with a software picture: a system memory buffer for one full frame is allocated and zeroed first. | `mem_picture = 1` | `dd_InitFont` `m_alloc` | `0x0041d3f7` |
+| 7 | Check the machine | automatic | `mode == 3` | Exclusive fullscreen | The player uses fullscreen with hardware drawing. |  | `dd_InitFont` | `0x0041d44a` |
+| 8 | Check the machine | automatic | `mode == 1` | DirectDraw window | The player uses a window with hardware drawing. |  | `dd_InitFont` | `0x0041d44a` |
+| 9 | Check the machine | automatic | `mode == 0` | GDI window | The player uses the plain Windows path. |  | `dd_InitFont` | `0x0041d44a` |
+| 10 | Check the machine | automatic |  | Pixel layout | An unknown mode creates no surface and goes on to the pixel layout. |  | `dd_InitFont` | `0x0041d444` |
 | 11 | GDI window | automatic | `!step_ok` | No screen | Windows could not create the DIB section. The function returns without releasing the window device context. | returns `0` | `GetDC` `CreateDIBSection` | `0x0041dc50` |
-| 12 | GDI window | automatic |  | Screen ready | The DIB is cleared. Fixed colour layouts are stored: 5 bits per colour for 16 bit, 8 bits for 24 and 32 bit. | `mem_picture = 1`<br>`ret = 1`<br>returns `1` | `GetDC` `CreateDIBSection` `ReleaseDC` `d3_ClearSoftwareViewport` `dd_SetSoftwareClipRect` | `0x0041dc5b` |
-| 13 | DirectDraw window | automatic | `!step_ok` | No screen | Window mode, the visible surface, the clipper or the hidden surface failed. Everything created so far is released. | returns `0` | `dd_ReleaseDisplayResources` | `0x0041d9ad` |
-| 14 | DirectDraw window | automatic |  | Pixel layout | The window has a visible surface with a clipper, so drawing stays inside it, and a hidden surface for the frame. |  | `dd_EnumVideoModesCallback` `dd_SetSurfaceStringTag` `dd_RestoreAllSurfacesIfActive` | `0x0041d939` |
-| 15 | Exclusive fullscreen | automatic | `!step_ok` | No screen | Windows refused exclusive use or the monitor refused the resolution. | returns `0` | `dd_ReleaseDisplayResources` | `0x0041d4c8` |
+| 12 | GDI window | automatic |  | Screen ready | The DIB is cleared. Fixed colour layouts are stored: 5 bits per colour for 16 bit, 8 bits for 24 and 32 bit. | `mem_picture = 1`<br>`ret = 1`<br>returns `1` | `GetDC` `CreateDIBSection` `ReleaseDC` `dd_EraseBack` `dd_SetClippingWindow` | `0x0041dc5b` |
+| 13 | DirectDraw window | automatic | `!step_ok` | No screen | Window mode, the visible surface, the clipper or the hidden surface failed. Everything created so far is released. | returns `0` | `dd_Close` | `0x0041d9ad` |
+| 14 | DirectDraw window | automatic |  | Pixel layout | The window has a visible surface with a clipper, so drawing stays inside it, and a hidden surface for the frame. |  | `dd_EnumVideoModesCallback` `dd_SetSurfaceUserData` `dd_Restore` | `0x0041d939` |
+| 15 | Exclusive fullscreen | automatic | `!step_ok` | No screen | Windows refused exclusive use or the monitor refused the resolution. | returns `0` | `dd_Close` | `0x0041d4c8` |
 | 16 | Exclusive fullscreen | automatic |  | Fullscreen surfaces | The game owns the screen and the resolution is active. |  | `dd_EnumVideoModesCallback` | `0x0041d4d6` |
-| 17 | Fullscreen surfaces | automatic | `!step_ok` | No screen | No surface chain could be created, the back surface is missing or the surfaces cannot be restored. | returns `0` | `dd_ReleaseDisplayResources` | `0x0041d5ee` |
-| 18 | Fullscreen surfaces | automatic | `want_triple && triple_ok` | Pixel layout | Two back surfaces fit into video memory. The game can prepare the next frame while the last one waits. | `triple = 1` | `dd_SetSurfaceStringTag` `dd_RestoreAllSurfacesIfActive` | `0x0041d5fc` |
-| 19 | Fullscreen surfaces | automatic |  | Pixel layout | One back surface is used, either by choice or because two did not fit. |  | `dd_SetSurfaceStringTag` `dd_RestoreAllSurfacesIfActive` | `0x0041d5a2` |
-| 20 | Pixel layout | automatic | `bpp > 8` | Screen ready | More than 8 bits per pixel: the colour masks come from the back surface and become shift counts and bit widths. | `ret = 1`<br>returns `1` | `d3_ClearSoftwareViewport` `dd_SetSoftwareClipRect` | `0x0041d709` |
-| 21 | Pixel layout | automatic |  | Screen ready | 8 bit mode: no mask is read. | `ret = 1`<br>returns `1` | `d3_ClearSoftwareViewport` `dd_SetSoftwareClipRect` | `0x0041d86a` |
+| 17 | Fullscreen surfaces | automatic | `!step_ok` | No screen | No surface chain could be created, the back surface is missing or the surfaces cannot be restored. | returns `0` | `dd_Close` | `0x0041d5ee` |
+| 18 | Fullscreen surfaces | automatic | `want_triple && triple_ok` | Pixel layout | Two back surfaces fit into video memory. The game can prepare the next frame while the last one waits. | `triple = 1` | `dd_SetSurfaceUserData` `dd_Restore` | `0x0041d5fc` |
+| 19 | Fullscreen surfaces | automatic |  | Pixel layout | One back surface is used, either by choice or because two did not fit. |  | `dd_SetSurfaceUserData` `dd_Restore` | `0x0041d5a2` |
+| 20 | Pixel layout | automatic | `bpp > 8` | Screen ready | More than 8 bits per pixel: the colour masks come from the back surface and become shift counts and bit widths. | `ret = 1`<br>returns `1` | `dd_EraseBack` `dd_SetClippingWindow` | `0x0041d709` |
+| 21 | Pixel layout | automatic |  | Screen ready | 8 bit mode: no mask is read. | `ret = 1`<br>returns `1` | `dd_EraseBack` `dd_SetClippingWindow` | `0x0041d86a` |
 
 ## Events
 
@@ -116,11 +116,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_InitDisplayMode` | C source | RELOC | GOLD `0x0041d2e0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_Init` | C source | RELOC | GOLD `0x0041d2e0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 
-- This function stores its fourth argument as the display mode at 0x0041d30c; together with the step down in dd_ReleaseDisplayResources it is the only writer of 0x014635ac (see dd-display-mode-release).
+- This function stores its fourth argument as the display mode at 0x0041d30c; together with the step down in dd_Close it is the only writer of 0x014635ac (see dd-display-mode-release).
 - The caller is GOLD 0x0043bc20 at 0x0043bd60. It forces software drawing for modes 0, 2 and 4 by clearing the word at 0x00fe73f0.
 - Failures of EnumDisplayModes, SetHWnd, SetClipper and GetPixelFormat are only logged. step_ok does not cover them.
 - The flag names come from the failing call texts stored in the program (Dd_vesa.c lines 0x503 to 0x5b7). Surface caps: 0x2218 fullscreen chain, 0x200 window screen, 0x2040 hidden surface.

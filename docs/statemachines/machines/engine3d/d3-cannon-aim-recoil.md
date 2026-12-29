@@ -43,10 +43,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Aiming | shot |  | Recoil kick | The player fires. d2_CheckKanoneFireInput sets the flag and the start tick when no recoil is playing and the charge +0x20 is at most 0.01; this function only reads the flag. | `recoil = 1` |  | `0x00587a50` |
-| 1 | Recoil kick | frame | `elapsed < 4` | Recoil kick | The kick ramps up over the first four ticks so the jolt is visible but not instant. The aim vectors are not rebuilt while the flag is set. |  | `d3_NormalizeVector` `d3_SetNodePosition` | `0x00587dd9` |
-| 2 | Recoil kick | frame |  | Recoil settling | Tick 4 is the peak of the push back; from here the cannon starts to return. |  | `d3_NormalizeVector` `d3_SetNodePosition` | `0x00587dfa` |
-| 3 | Recoil settling | frame | `elapsed >= 84` | Aiming | 84 ticks after the shot the recoil is over: the flag and the start tick are cleared, node +0x9c returns to its rest offset and the cannon to its base position, so the player can fire again. | `recoil = 0` | `d3_SetNodePosition` | `0x00587db4` |
-| 4 | Recoil settling | frame |  | Recoil settling | The cannon is still returning to its place. |  | `d3_NormalizeVector` `d3_SetNodePosition` | `0x00587dfa` |
+| 1 | Recoil kick | frame | `elapsed < 4` | Recoil kick | The kick ramps up over the first four ticks so the jolt is visible but not instant. The aim vectors are not rebuilt while the flag is set. |  | `vNormalize` `d3_SetObjectPosition` | `0x00587dd9` |
+| 2 | Recoil kick | frame |  | Recoil settling | Tick 4 is the peak of the push back; from here the cannon starts to return. |  | `vNormalize` `d3_SetObjectPosition` | `0x00587dfa` |
+| 3 | Recoil settling | frame | `elapsed >= 84` | Aiming | 84 ticks after the shot the recoil is over: the flag and the start tick are cleared, node +0x9c returns to its rest offset and the cannon to its base position, so the player can fire again. | `recoil = 0` | `d3_SetObjectPosition` | `0x00587db4` |
+| 4 | Recoil settling | frame |  | Recoil settling | The cannon is still returning to its place. |  | `vNormalize` `d3_SetObjectPosition` | `0x00587dfa` |
 | 5 | Aiming | frame |  | Aiming | No recoil: the aim view and the aim vectors (d3_UpdateCannonAimMatrices, called twice, 0x00587b37 and 0x00587d8c) are rebuilt from the current barrel angles and the cannon sits at its base position. |  | `d3_UpdateCannonAimMatrices` | `0x00587a50` |
 
 ## Events

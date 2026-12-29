@@ -8,21 +8,21 @@
   "summary": "Scene objects: the 16 machines of this part and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d3_ReleaseAnim",
+      "function": "d3a_Delete",
       "module": "GOLDTL",
       "va": "0x00434760",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "PreloadAnim",
+      "function": "ecmd_PreloadAnim",
       "module": "GOLDTL",
       "va": "0x0040eed0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateConquerFlag",
+      "function": "cmb_ActConquerField",
       "module": "GOLDTL",
       "va": "0x004d87f0",
       "basis": "native"
@@ -35,7 +35,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_UpdateBuildStageMeshes",
+      "function": "he_UpdateBuildingSide",
       "module": "GOLDTL",
       "va": "0x00573e10",
       "basis": "source"
@@ -74,7 +74,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_BindEntitySceneObject",
+      "function": "init_RegisterObject",
       "module": "GOLDTL",
       "va": "0x00510820",
       "status": "RELOC",
@@ -106,7 +106,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UnlinkObject",
+      "function": "d3_EntangleObject",
       "module": "GOLDTL",
       "va": "0x0043a0a0",
       "basis": "source"
@@ -222,7 +222,7 @@
     {
       "id": "d3-conquer-flag",
       "label": "Battle flag point marker",
-      "doc": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
+      "doc": "In battles a flag point is a scene object named in an order record. cmb_ActConquerField keeps its flag model in step with the unit holding the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the holder's home building colours; a point without holder loses its flag.",
       "machine": "d3-conquer-flag"
     },
     {
@@ -234,7 +234,7 @@
     {
       "id": "d3-build-stage-meshes",
       "label": "Construction site stage meshes",
-      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
+      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. he_UpdateBuildingSide shows the children of the construction action's current build stage, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
       "machine": "d3-build-stage-meshes"
     },
     {
@@ -258,7 +258,7 @@
     {
       "id": "anm-queued-animal-models",
       "label": "Queued animal models",
-      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_ReleaseModelIfUsed, which calls d3_ReleaseAGFMesh. The queue count only grows.",
+      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_UnPreloadStockObject, which calls d3_ReleaseAGFMesh. The queue count only grows.",
       "machine": "anm-queued-animal-models"
     },
     {
@@ -270,7 +270,7 @@
     {
       "id": "d3-bind-entity-scene-object",
       "label": "Scene object binding to a game entity",
-      "doc": "d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
+      "doc": "init_RegisterObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
       "machine": "d3-bind-entity-scene-object"
     },
     {
@@ -294,13 +294,13 @@
     {
       "id": "d3-object-supermap-flags",
       "label": "Scene object supermap flags",
-      "doc": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit.",
+      "doc": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). SuperMapDrawPolysHelper leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; SuperMapFindExtentsHelper likewise counts only objects with layer 0 or the blocked bit.",
       "machine": "d3-object-supermap-flags"
     },
     {
       "id": "d3-object-teardown",
       "label": "Scene object unlink and teardown",
-      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
+      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks a linked object. d3_EntangleObject takes it out of its parent's child list, d3_KillObject unlinks and then disposes it.",
       "machine": "d3-object-teardown"
     }
   ],

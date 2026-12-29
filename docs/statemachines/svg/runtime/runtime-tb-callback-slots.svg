@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 534" width="844" height="534" role="img" aria-labelledby="t d" data-machine="runtime-tb-callback-slots" data-key="6dd0009149ec" data-body="0 74 844 460">
-<title id="t">Time base callback slot</title><desc id="d">One of the 32 entries of tb_TimerCallbacks (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_SetCallbackPaused toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 534" width="844" height="534" role="img" aria-labelledby="t d" data-machine="runtime-tb-callback-slots" data-key="96fa661a6938" data-body="0 74 844 460">
+<title id="t">Time base callback slot</title><desc id="d">One of the 32 entries of tb_Function (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_PauseFunction toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

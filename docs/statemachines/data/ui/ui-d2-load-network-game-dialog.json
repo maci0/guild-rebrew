@@ -8,7 +8,7 @@
   "summary": "Modal list of network save games from gamedata/network. A left click on a used slot selects it. Inside a running game a confirmation box must be accepted first. The chosen file name is copied to ls_NetworkSavePath and the function returns 1.",
   "sources": [
     {
-      "function": "d2_RunLoadNetworkGameDialog",
+      "function": "opt_LoadGameNetwork",
       "module": "GOLDTL",
       "va": "0x005e0930",
       "status": "RELOC",
@@ -28,14 +28,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_ConfirmTextIdMessageBox(txt_TextEntries[0x1cc9], 0x101) returned nonzero."
+      "doc": "opt_MessageBox(txt_TextEntries[0x1cc9], 0x101) returned nonzero."
     },
     {
       "name": "close_requested",
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 after it is set."
     },
     {
       "name": "result",
@@ -48,7 +48,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunLoadNetworkGameDialog()",
+      "label": "opt_LoadGameNetwork()",
       "doc": "The game calls this function to open the screen."
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
     }
   ],
@@ -77,7 +77,7 @@
     {
       "id": "open",
       "label": "Slot list",
-      "doc": "The player can click a saved network game in the list. Form menu\\loadgame_new, filled by d2_PopulateSaveSlotList. The frame mask is the saved main_LoopFlags."
+      "doc": "The player can click a saved network game in the list. Form menu\\loadgame_new, filled by opt_CreateSlotList. The frame mask is the saved main_LoopFlags."
     },
     {
       "id": "confirm",
@@ -101,12 +101,12 @@
         "result = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunLoadNetworkGameDialog:13",
+      "src": "opt_LoadGameNetwork:13",
       "calls": [
         "d2_LoadForm",
         "d2_PositionFormWindows",
         "d2_CenterForm",
-        "d2_PopulateSaveSlotList"
+        "opt_CreateSlotList"
       ],
       "doc": "The player opens the load menu for network games."
     },
@@ -117,14 +117,14 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunLoadNetworkGameDialog:36",
+      "src": "opt_LoadGameNetwork:36",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
       "from": "open",
       "to": "confirm",
       "event": "click-slot",
-      "src": "d2_RunLoadNetworkGameDialog:39",
+      "src": "opt_LoadGameNetwork:39",
       "doc": "The player clicks a save game entry."
     },
     {
@@ -135,9 +135,9 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunLoadNetworkGameDialog:64",
+      "src": "opt_LoadGameNetwork:64",
       "calls": [
-        "d2_ConfirmTextIdMessageBox",
+        "opt_MessageBox",
         "strcpy"
       ],
       "doc": "The choice stands: the file name is stored for the loader and the dialog will close with result 1."
@@ -145,7 +145,7 @@
     {
       "from": "confirm",
       "to": "open",
-      "src": "d2_RunLoadNetworkGameDialog:64",
+      "src": "opt_LoadGameNetwork:64",
       "doc": "The player declined to abandon the running game. Confirmation declined. The list stays open."
     },
     {
@@ -153,7 +153,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunLoadNetworkGameDialog:71",
+      "src": "opt_LoadGameNetwork:71",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -163,7 +163,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunLoadNetworkGameDialog:35",
+      "src": "opt_LoadGameNetwork:35",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

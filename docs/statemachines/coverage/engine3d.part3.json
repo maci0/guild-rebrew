@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["d3_UpdateScene"],
+    "functions": ["d3_Advance"],
     "verdict": "machine",
     "machine": "d3-scene-update-cycle"
   },
@@ -15,7 +15,7 @@
     "machine": "d3-object-lod-bounds-refresh"
   },
   {
-    "functions": ["d3_UpdateSceneOverlayObjects"],
+    "functions": ["d3l_AdvanceRandom"],
     "verdict": "stateless",
     "reason": "Gold 0x00452e00 only runs two fixed scene walks with callbacks. No state variable, no branch."
   },
@@ -30,23 +30,23 @@
     "machine": "d3-selection-box-character-flag"
   },
   {
-    "functions": ["d3_UpdateSoundSourcePan"],
+    "functions": ["d3snd_CalcPanning"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice"
   },
   {
-    "functions": ["d3_UpdateSoundSourceVolume"],
+    "functions": ["d3snd_CalcVolume"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice"
   },
   {
-    "functions": ["d3_UpdateSunRays"],
+    "functions": ["d3t_UpdateSun"],
     "verdict": "machine",
     "machine": "d3-sun-rays-fade",
     "reason": "Primary source of d3-sun-rays-fade."
   },
   {
-    "functions": ["d3_UpdateTerrainSeasonTextures"],
+    "functions": ["init_SelectFloorTextures"],
     "verdict": "machine",
     "machine": "d3-terrain-season-textures"
   },
@@ -62,17 +62,17 @@
   },
   {
     "functions": [
-      "d3_AttachAnimationToContext",
-      "d3_BuildAnimSplineTangents",
-      "d3_CreateObjectAnimation",
-      "d3_FreeObjectAnimation",
+      "d3a_Attach",
+      "PrepareObjectAnim",
+      "d3a_CreateObject",
+      "d3a_DeleteObject",
       "d3_SetAnimFrame",
-      "d3_StepAnimFrame",
-      "d3_UpdateSceneObjectAnimCallback"
+      "d3a_GetNextBaseFrame",
+      "d3a_AdvanceObject"
     ],
     "verdict": "machine",
     "machine": "d3-anim-slot-playback",
-    "reason": "d3_UpdateSceneObjectAnimCallback of all four clients; d3-anim-slot-node-follow and d3-path-anim-playback model its other halves. Part of d3-path-anim-playback: d3_CreateObjectAnimation replaces an object's path animation at +0x1d0 with one built from keyframes, setting the start record, step and clock forward or, for reverse play, from the last key. GOLD and GOLDDE also accept object kind 4 at +0x21c. d3_FreeObjectAnimation frees the keyframe path at object+0x1d0 and clears the pointer. d3_BuildAnimSplineTangents is stateless: it wraps key rotations and computes or clears key tangents."
+    "reason": "d3a_AdvanceObject of all four clients; d3-anim-slot-node-follow and d3-path-anim-playback model its other halves. Part of d3-path-anim-playback: d3a_CreateObject replaces an object's path animation at +0x1d0 with one built from keyframes, setting the start record, step and clock forward or, for reverse play, from the last key. GOLD and GOLDDE also accept object kind 4 at +0x21c. d3a_DeleteObject frees the keyframe path at object+0x1d0 and clears the pointer. PrepareObjectAnim is stateless: it wraps key rotations and computes or clears key tangents."
   },
   {
     "functions": ["d3_HandleDebugObjectInput", "d3_SelectDebugLightAxis"],
@@ -81,83 +81,73 @@
   },
   {
     "functions": [
-      "d3_CleanupObjectAuxSlots",
-      "d3_CleanupObjectDrawData",
-      "d3_ClipVertexList",
-      "d3_DestroyObject",
-      "d3_ReleaseObjectResources",
-      "d3_RemoveObjectFromList",
-      "d3_UnlinkObject"
+      "d3s_DeleteAllTextures",
+      "FreeObjectMemory",
+      "ClipPoly2ArbPlanes",
+      "d3_KillObject",
+      "FreeOneLOD",
+      "d3_UnregisterObject",
+      "d3_EntangleObject"
     ],
     "verdict": "machine",
     "machine": "d3-object-teardown",
     "reason": "Primary source of d3-object-teardown. Also a source of d3-object-dispose."
   },
   {
-    "functions": ["d3_UpdateDirectedEmitter", "d3_UpdateDriftEmitter"],
+    "functions": ["d3ps_UpdEmitterSphere", "d3ps_UpdEmitterCylinder"],
     "verdict": "machine",
     "machine": "d3-emitter-particle-life"
   },
   {
-    "functions": ["d3_CheckObjectHasActiveSlot", "d3_HasAnySceneObjectSlot"],
+    "functions": ["ValidLightSetHelper", "d3_HasAnySceneObjectSlot"],
     "verdict": "machine",
     "machine": "d3-scene-slot-scan"
   },
   {
     "functions": [
-      "d3_AcquireCachedShadowTexture",
-      "d3_BindShadowMapTexture",
-      "d3_BuildShadowGridMesh",
-      "d3_BuildShadowLodMesh",
-      "d3_InitShadowSystem",
-      "d3_ShutdownShadowSystem",
-      "d3_SubmitShadowDecal"
+      "d3s_CacheGet",
+      "d3s_CacheReturn",
+      "GenerateSupermapShadow",
+      "GenerateFloorShadow",
+      "d3s_Init",
+      "d3s_Done",
+      "GenerateShadowPolys"
     ],
     "verdict": "machine",
     "machine": "d3-shadow-texture-cache-slot"
   },
   {
-    "functions": ["d3sm_DrawMeshTriangles"],
+    "functions": ["SuperMapDrawPolysHelper"],
     "verdict": "machine",
     "machine": "d3sm-mesh-draw-gate"
   },
   {
-    "functions": ["d3snd_AcquireAmbientVoice", "d3snd_UpdateAmbientSources"],
+    "functions": ["d3sndw_GetHandleForWaterSound", "d3sndw_WaterUpdate"],
     "verdict": "machine",
     "machine": "d3snd-ambient-water-sources"
   },
   {
-    "functions": ["d3snd_UpdateRainSoundTier"],
+    "functions": ["snd_UpdateWeatherSfx"],
     "verdict": "machine",
     "machine": "d3snd-rain-sound-tier"
   },
   {
-    "functions": ["d3snd_UpdateSoundSources"],
+    "functions": ["d3snd_MotionUpdate"],
     "verdict": "machine",
     "machine": "d3snd-positional-source-voice"
   },
   {
-    "functions": ["d3snd_UpdateVoiceQueue"],
+    "functions": ["snd_QueueManager"],
     "verdict": "machine",
     "machine": "d3snd-voice-queue"
   },
   {
-    "functions": ["wr_object"],
-    "verdict": "part-of",
-    "machine": "d3-scene-node-tree-writer"
-  },
-  {
-    "functions": ["d3_CreateParticleEmitter"],
+    "functions": ["d3ps_CreateEmitter"],
     "verdict": "machine",
     "machine": "d3-particle-emitter-lifecycle"
   },
   {
-    "functions": ["d3_UpdateParticleTimeAndAlpha"],
-    "verdict": "part-of",
-    "machine": "d3-emitter-particle-life"
-  },
-  {
-    "functions": ["d3_WriteSceneNodeTree"],
+    "functions": ["wr_object"],
     "verdict": "machine",
     "machine": "d3-scene-node-tree-writer"
   },

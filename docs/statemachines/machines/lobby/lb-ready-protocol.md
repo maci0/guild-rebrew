@@ -53,7 +53,7 @@ stateDiagram-v2
 | 2 | Request sent | server-recv | `!valid` | Server refused | The server rejects the request (wrong state, foreign id or bad value) and tells only the sender. |  |  | `lb_ExPlayerReadyStatus:9` |
 | 3 | Server refused | client-recv |  | Lobby shows current marks | The refusal arrives as packet type 2. The reject handler leaves the request failed. |  |  | `cm_RejectCommand:3` |
 | 4 | Server stored and broadcast | client-recv |  | Lobby shows current marks | Each client writes the new mark into the player's row and redraws the lobby. | `shown_ready = !shown_ready` |  | `lb_ExLobbyClientCommand:18` |
-| 5 | Lobby shows current marks | loop | `all_ready` | Game starts | Every seat is taken and every player is ready, so the server starts the game. |  |  | `ServerMainThread:157` |
+| 5 | Lobby shows current marks | loop | `all_ready` | Game starts | Every seat is taken and every player is ready, so the server starts the game. |  |  | `ServerMainThread:142` |
 | 6 | Lobby shows current marks | loop | `!all_ready` | Lobby shows current marks | Somebody is missing or not ready. The lobby stays open and the server keeps announcing itself. |  |  | `ServerMainThread:93` |
 
 ## Events

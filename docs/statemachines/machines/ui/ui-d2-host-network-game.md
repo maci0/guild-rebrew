@@ -47,32 +47,32 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Main menu | host |  | Choose player count | The player chose to host a network game. |  | `d2_ChoosePlayerCount` | `d2_StartLocalSessionSetup:3` |
-| 1 | Choose player count | closed | `count_ok` | Choose city and character | The player count was confirmed. |  | `d2_ClearBackdropResource` `d2_RunChooseCityDialog` | `d2_StartLocalSessionSetup:5` |
-| 2 | Choose player count | closed |  | Back to the menu | The player count dialog was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:36` |
-| 3 | Choose city and character | closed | `city_ok` | Session prepared | City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored. | `ret = 1` | `d3_SetViewport` | `d2_StartLocalSessionSetup:6` |
-| 4 | Choose city and character | closed |  | Back to the menu | The city choice was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:36` |
+| 0 | Main menu | host |  | Choose player count | The player chose to host a network game. |  | `main_ChoosePlayerCount` | `main_NewNetworkGame:3` |
+| 1 | Choose player count | closed | `count_ok` | Choose city and character | The player count was confirmed. |  | `d2_ClearBackdropResource` `main_ChooseCity` | `main_NewNetworkGame:5` |
+| 2 | Choose player count | closed |  | Back to the menu | The player count dialog was cancelled. | `ret = 0` | `gfx_Clear` `d2_SetBackdropResource` | `main_NewNetworkGame:36` |
+| 3 | Choose city and character | closed | `city_ok` | Session prepared | City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored. | `ret = 1` | `d3_SetViewVolume` | `main_NewNetworkGame:6` |
+| 4 | Choose city and character | closed |  | Back to the menu | The city choice was cancelled. | `ret = 0` | `gfx_Clear` `d2_SetBackdropResource` | `main_NewNetworkGame:36` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `host` | d2_StartLocalSessionSetup() | The player picked the host entry in the GOLD network menu. |
+| `host` | main_NewNetworkGame() | The player picked the host entry in the GOLD network menu. |
 | `closed` | Dialog returns | The dialog that was on screen has ended with accept or cancel. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `count_ok` | input | bool | 1 |  | d2_ChoosePlayerCount returned nonzero. |
-| `city_ok` | input | bool | 1 |  | d2_RunChooseCityDialog(1, 1) returned nonzero. |
+| `count_ok` | input | bool | 1 |  | main_ChoosePlayerCount returned nonzero. |
+| `city_ok` | input | bool | 1 |  | main_ChooseCity(1, 1) returned nonzero. |
 | `ret` | output | int | 0 | 0 = 0 cancelled, 1 = 1 session prepared | Return value. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StartLocalSessionSetup` | C source | EXACT | GOLD `0x00532960` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_NewNetworkGame` | C source | EXACT | GOLD `0x00532960` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 
@@ -80,5 +80,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_StartLocalSessionSetup holds one body for all four clients: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90. In GOLD and GOLDDE the call of d2_ClearBackdropResource reaches the empty function d2_NoOp.
+- main_NewNetworkGame holds one body for all four clients: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90. In GOLD and GOLDDE the call of d2_ClearBackdropResource reaches the empty function d2_NoOp.
 - Reading client mode flag 0x10 as hosting is inferred from this function only.

@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-trigger-ahm-lab-event.json`](../../data/actions/he-trigger-ahm-lab-event.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Called from he_RunAhmAction0x98 for a building of category 0x1e (alchemist domicile). Marks which of four outcomes are possible, picks one starting at a random index, runs it and stores the chosen number in the calling action's +0xac field.
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | trigger | `!is_lab` | Idle | Not an alchemist building: return. |  |  | `he_TriggerAhmLabEvent:16` |
-| 1 | Idle | trigger |  | Pick outcome | The building is an alchemist laboratory, so one random laboratory incident is rolled. |  | `gm_QueryEntities` `gm_RandomMod` | `he_TriggerAhmLabEvent:44` |
+| 1 | Idle | trigger |  | Pick outcome | The building is an alchemist laboratory, so one random laboratory incident is rolled. |  | `gm_ff_Objekt` `gm_RandomMod` | `he_TriggerAhmLabEvent:44` |
 | 2 | Pick outcome | automatic | `roll == 4 && elig4` | 4 Recipe slot value loss | The roll landed on the recipe mishap and the alchemist has a recipe slot that can lose quality. | `selected = 4` | `gm_RandomMod` `gm_RandomFloat01` `ahm_RequestSetMatchingSlotValue` `he_NotifyDomizilSkillGain` | `he_TriggerAhmLabEvent:107` |
 | 3 | Pick outcome | automatic | `(roll == 1 \|\| roll == 4) && elig1` | 1 Discovery | The roll (or the fallback after an impossible outcome) gives a discovery: a special laboratory object is unlocked and the owner is told. | `selected = 1` | `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_NotifyAlchemistDiscovery` | `he_TriggerAhmLabEvent:53` |
 | 4 | Pick outcome | automatic | `roll != 3 && elig2` | 2 Accident | The laboratory is in good enough condition to be damaged, so an accident damages the building. | `selected = 2` | `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `he_NotifyDomizilAccident` | `he_TriggerAhmLabEvent:78` |

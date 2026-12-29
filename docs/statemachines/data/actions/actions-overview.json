@@ -8,13 +8,13 @@
   "summary": "An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two countdown tables next to it. Each kind of action is a child of the action record lifecycle.",
   "sources": [
     {
-      "function": "he_CreateEventFromRequest",
+      "function": "he_AllocHandlungsEinheit",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00545fe0"
     },
     {
-      "function": "he_HandleMedicusRequest",
+      "function": "prvc_Medicus",
       "module": "GOLDTL",
       "va": "0x004f7460",
       "basis": "source"
@@ -26,7 +26,7 @@
       "basis": "source"
     },
     {
-      "function": "he_TickApEvents",
+      "function": "he_DeleteApEvents",
       "module": "GOLDTL",
       "va": "0x00546f80",
       "basis": "source"
@@ -37,7 +37,7 @@
     {
       "id": "to-action-record-lifecycle",
       "label": "Action record lifecycle",
-      "doc": "An order or a world event creates, runs or ends an action record: Action record lifecycle (he_ActionSlots)."
+      "doc": "An order or a world event creates, runs or ends an action record: Action record lifecycle (he_State.he_ActionSlots)."
     },
     {
       "id": "to-action-request-mode-dispatch",
@@ -52,7 +52,7 @@
     {
       "id": "to-he-tick-ap-events",
       "label": "Event slot countdown for action points",
-      "doc": "A round ends and gm_RunRoundUpdate counts the action point events down: Event slot countdown for action points and money (he_ApEvents)."
+      "doc": "A round ends and main_RundenEnde counts the action point events down: Event slot countdown for action points and money (he_ApEvents)."
     },
     {
       "id": "done",
@@ -70,7 +70,7 @@
     {
       "id": "action-record-lifecycle",
       "label": "Action record lifecycle",
-      "doc": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots.",
+      "doc": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_State.he_ActionSlots.",
       "machine": "action-record-lifecycle"
     },
     {
@@ -133,7 +133,7 @@
       "from": "idle",
       "to": "he-tick-ap-events",
       "event": "to-he-tick-ap-events",
-      "doc": "A round ends and gm_RunRoundUpdate counts the action point events down."
+      "doc": "A round ends and main_RundenEnde counts the action point events down."
     },
     {
       "from": "he-tick-ap-events",

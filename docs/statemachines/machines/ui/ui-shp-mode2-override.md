@@ -32,22 +32,22 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Shape has its own mode |  | initial | The shape's mode byte holds its own value. |  |
-| 2 Mode forced | `2` | choice | d2_BlitShape runs with mode byte 2. |  |
+| 2 Mode forced | `2` | choice | shp_ShowShape runs with mode byte 2. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Shape has its own mode | show | `!hasBank` | Shape has its own mode | There is no shape bank, so nothing is drawn. Returns 0. | `ret = 0`<br>`mode = origMode` |  | `shp_ShowShapeFromBankMode2:7` |
-| 1 | Shape has its own mode | show | `!indexValid` | Shape has its own mode | An error text with the bank name is formatted and dropped. | `ret = 0`<br>`mode = origMode` | `sprintf` | `shp_ShowShapeFromBankMode2:11` |
-| 2 | Shape has its own mode | show |  | 2 Mode forced | The shape is found through the offset table at bank +0x45 + idx * 4. | `saved = origMode`<br>`mode = 2` | `d2_BlitShape` | `shp_ShowShapeFromBankMode2:28` |
-| 3 | 2 Mode forced | automatic |  | Shape has its own mode | The shape is drawn and its saved mode byte written back, so later draws look normal. The call returns 1. | `mode = saved`<br>`ret = 1` |  | `shp_ShowShapeFromBankMode2:37` |
+| 0 | Shape has its own mode | show | `!hasBank` | Shape has its own mode | There is no shape bank, so nothing is drawn. Returns 0. | `ret = 0`<br>`mode = origMode` |  | `shp_ShowShadowFromBank:7` |
+| 1 | Shape has its own mode | show | `!indexValid` | Shape has its own mode | An error text with the bank name is formatted and dropped. | `ret = 0`<br>`mode = origMode` | `sprintf` | `shp_ShowShadowFromBank:11` |
+| 2 | Shape has its own mode | show |  | 2 Mode forced | The shape is found through the offset table at bank +0x45 + idx * 4. | `saved = origMode`<br>`mode = 2` | `shp_ShowShape` | `shp_ShowShadowFromBank:28` |
+| 3 | 2 Mode forced | automatic |  | Shape has its own mode | The shape is drawn and its saved mode byte written back, so later draws look normal. The call returns 1. | `mode = saved`<br>`ret = 1` |  | `shp_ShowShadowFromBank:37` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `show` | shp_ShowShapeFromBankMode2(x, y, surface, bank, idx) | The game draws a sprite that must use draw mode 2 this one time. |
+| `show` | shp_ShowShadowFromBank(x, y, surface, bank, idx) | The game draws a sprite that must use draw mode 2 this one time. |
 
 ## Variables
 
@@ -64,9 +64,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `shp_ShowShapeFromBankMode2` | C source | EXACT | GOLDTL `0x00479d70` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
+| `shp_ShowShadowFromBank` | C source | EXACT | GOLDTL `0x00479d70` | [`shp.c`](../../../../src/Develop/Units/d2.v1/shp.c) |
 
 ## Notes
 
-- The override does not persist between calls. It writes shape byte +0xd (0x00479dc7), but d2_BlitShape (0x00478fc0, RELOC) switches on byte +0xc (0x00479011, cases 0, 1 and 2), and of its callees only d2_BlitRleSprite (0x0047a320, EXACT) reads +0xd: it loads it into al at 0x0047a407 and overwrites eax before any use. In GOLDTL the forced value therefore has no visible effect on the blit.
+- The override does not persist between calls. It writes shape byte +0xd (0x00479dc7), but shp_ShowShape (0x00478fc0, RELOC) switches on byte +0xc (0x00479011, cases 0, 1 and 2), and of its callees only shp_ShowShapeBit16 (0x0047a320, EXACT) reads +0xd: it loads it into al at 0x0047a407 and overwrites eax before any use. In GOLDTL the forced value therefore has no visible effect on the blit.
 - GOLD (0x0047c960) truncates the index to one byte for both the range check and the table lookup.

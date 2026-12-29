@@ -8,7 +8,7 @@
   "summary": "Executes method 0x3b: a person is sent to study. Message kind 0x5f carries the payer, the stat to raise, the goal stat and the tuition. Bit 0x10000 of f_1c8 is set on the looked up entity.",
   "sources": [
     {
-      "function": "ai_RunStudium",
+      "function": "am_ExecStudium",
       "module": "GOLDTL",
       "va": "0x004a1080",
       "basis": "source"
@@ -52,14 +52,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+      "doc": "Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done."
     }
   ],
   "events": [
     {
       "id": "run",
-      "label": "ai_RunStudium()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecStudium()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -96,7 +96,7 @@
       ],
       "returns": "0x3b",
       "doc": "Action 0x5f (HE_UNI) is sent with the payer, the subject and the tuition from the orders. The student field is the entity found for id 0, not the ordered student (see notes).",
-      "src": "ai_RunStudium:10"
+      "src": "am_ExecStudium:10"
     },
     {
       "from": "*",
@@ -107,7 +107,7 @@
       ],
       "returns": "0",
       "doc": "The orders do not describe a student and a subject.",
-      "src": "ai_RunStudium:26"
+      "src": "am_ExecStudium:26"
     }
   ],
   "notes": [

@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunHandleGrave() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | ai_RunHandleGrave() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `target_ok` | input | bool | 1 |  | The graveyard object named in field c resolves. |
 | `op` | input | int | 4 | 4 = 4 rent grave, 5 = 5 move to other slot | Field +0x10 of the first order. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
@@ -71,4 +71,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (gv_RentGravePlot:42) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_PackGameTime:3) plus that term in plot field +0xa. gv_UpdateGraveyardPlots:117 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave:58 passes the same 10.
+- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (gv_RentGravePlot:42) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_time_Real2Pseudo:3) plus that term in plot field +0xa. gv_UpdateGraveyardPlots:117 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave:58 passes the same 10.

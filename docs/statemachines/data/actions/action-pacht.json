@@ -105,7 +105,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The bidding was started or the lease was dropped. he_FreeAction released the record.",
+      "doc": "The bidding was started or the lease was dropped. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -160,7 +160,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
@@ -188,7 +188,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00554ba9",
       "doc": "The ended action is cleaned up and its record is released."

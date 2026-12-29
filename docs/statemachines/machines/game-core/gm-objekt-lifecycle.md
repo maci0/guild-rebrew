@@ -56,20 +56,20 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free | alloc | `!parent_found` | Free | Also when the parent id is -1 or lpObjektePROT is null. Servers log the reason. | `ret = 0` |  | `gm_AllocObjekt:57` |
 | 1 | Free | alloc | `!slot_free` | Free | Servers log 'Kein Platz mehr'. | `ret = 0` |  | `gm_AllocObjekt:83` |
-| 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_ResolveEntityById` `gm_AllocateObjectSlot` | `gm_AllocObjekt:114` |
+| 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_FindById` `gm_AllocateObjectSlot` | `gm_AllocObjekt:104` |
 | 3 | Free | add | `parent_found && slot_free` | Linked | No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `SERVER.gm_AddObjekt:32` |
-| 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `gm_SubObjectNoKill:33` |
-| 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `gm_AllocObjekt:322` |
+| 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `gm_SubObjectNoKill:28` |
+| 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `gm_AllocObjekt:312` |
 | 6 | Linked | add |  | Linked | The stock of an existing entry grows by the given amount. | `amount += req`<br>`ret = 1` |  | `SERVER.gm_AddObjekt:34` |
 | 7 | Linked | sub | `amount < req` | Linked | Not enough stock: nothing is taken and the caller is told so. | `ret = 0` |  | `SERVER.gm_SubObjekt:28` |
 | 8 | Linked | sub | `amount - req > 0` | Linked | The stock shrinks and some is left. | `amount -= req`<br>`ret = 1` |  | `SERVER.gm_SubObjekt:31` |
 | 9 | Linked | sub |  | Free | The last units are taken and the entry disappears from the store. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `SERVER.gm_SubObjekt:33` |
-| 10 | Linked | sub-no-kill | `amount - req == 0` | Free | The stock reaches exactly zero and the entry disappears. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `gm_SubObjectNoKill:38` |
-| 11 | Linked | sub-no-kill |  | Linked | No lower bound test. The entry survives with a negative amount. | `amount -= req`<br>`ret = 1` |  | `gm_SubObjectNoKill:36` |
+| 10 | Linked | sub-no-kill | `amount - req == 0` | Free | The stock reaches exactly zero and the entry disappears. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `gm_SubObjectNoKill:33` |
+| 11 | Linked | sub-no-kill |  | Linked | No lower bound test. The entry survives with a negative amount. | `amount -= req`<br>`ret = 1` |  | `gm_SubObjectNoKill:31` |
 | 12 | Linked | remove |  | Free | Children are unlinked first. Returns -1 for an empty list and -2 when the type or id is not in the list. | `amount = 0`<br>`count--` | `gm_FreeObjectListRecursive` `gm_ClearObjektResources` | `gm_RemoveObjectByType:35` |
 | 13 | Linked | free-list |  | Unlinked, type kept | The parent's whole inventory is dropped. The record is unlinked but not yet marked free. |  | `gm_ClearObjektResources` | `gm_FreeObjectListRecursive:12` |
-| 14 | Linked | wipe |  | Free | The world reset deletes the object. | `amount = 0`<br>`count--` |  | `gm_CleanupObjectEntities:30` |
-| 15 | Unlinked, type kept | wipe |  | Free | A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case. | `amount = 0`<br>`count--` |  | `gm_CleanupObjectEntities:36` |
+| 14 | Linked | wipe |  | Free | The world reset deletes the object. | `amount = 0`<br>`count--` |  | `gm_KillAllObjekte:30` |
+| 15 | Unlinked, type kept | wipe |  | Free | A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case. | `amount = 0`<br>`count--` |  | `gm_KillAllObjekte:36` |
 
 ## Events
 
@@ -81,13 +81,13 @@ stateDiagram-v2
 | `sub-no-kill` | gm_SubObjectNoKill(parent, type, amount) | Goods are taken without checking the stock first, the client side variant. |
 | `remove` | gm_RemoveObjectByType / gm_RemoveLinkedNodeById | One object is deleted from its parent. |
 | `free-list` | gm_FreeObjectListRecursive(parent list) | A whole list of objects is dropped, for example when its building or character goes away. |
-| `wipe` | gm_CleanupObjectEntities() | All objects are removed, for example before a new game is loaded. |
+| `wipe` | gm_KillAllObjekte() | All objects are removed, for example before a new game is loaded. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `parent_found` | input | bool | 1 |  | gm_ResolveEntityById finds the parent id as building, object or character slot. |
+| `parent_found` | input | bool | 1 |  | gm_FindById finds the parent id as building, object or character slot. |
 | `slot_free` | input | bool | 1 |  | gm_AllocateObjectSlot finds a record with type 0. |
 | `req` | input | int | 1 |  | Amount argument of the call. |
 | `amount` | internal | int | 0 |  | Record field +0xe. |
@@ -107,12 +107,12 @@ stateDiagram-v2
 | `gm_RemoveObjectByType` | C source | EXACT | GOLDTL `0x00502e30` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_RemoveLinkedNodeById` | C source | EXACT | GOLDTL `0x00502f00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_FreeObjectListRecursive` | C source | EXACT | GOLDTL `0x00502f80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_CleanupObjectEntities` | C source | EXACT | GOLDTL `0x005012f0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_KillAllObjekte` | C source | EXACT | GOLDTL `0x005012f0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines
 
 - [gm_AllocObjekt type specific init](gm-alloc-objekt-type-init.md): After the common fields are written and the 0x1f data bytes at +0x1c are zeroed, gm_AllocObjekt switches on the object type id to preset the type data. A final test on the prototype kind zeroes the first data dword for kinds 0x17, 0x20 and 0x25.
-- [gm_QueryEntities object query iterator](gm-objekt-query-iterator.md): One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_NextEntityQueryMatch each further one. A new start overwrites a running query, so queries cannot nest.
+- [gm_ff_Objekt object query iterator](gm-objekt-query-iterator.md): One global iterator over object records. gm_ff_Objekt resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match, gm_fn_Objekt each further one. A new start overwrites a running query, so queries cannot nest.
 
 ## Notes
 

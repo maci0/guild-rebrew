@@ -15,7 +15,7 @@
     "machine": "ch-finish-animation"
   },
   {
-    "functions": ["ch_BuildWalkPath"],
+    "functions": ["ch_WalkOnPathInit"],
     "verdict": "part-of",
     "machine": "ch-walk-on-path"
   },
@@ -25,27 +25,27 @@
     "machine": "ch-ani-morph"
   },
   {
-    "functions": ["ch_ClearSitting"],
+    "functions": ["ch_StandUp"],
     "verdict": "part-of",
     "machine": "ch-stand-up-animation"
   },
   {
-    "functions": ["ch_CreateCharacterAtSceneObject"],
+    "functions": ["main_CreateCharacter"],
     "verdict": "machine",
     "machine": "ch-create-at-scene-object"
   },
   {
-    "functions": ["ch_DeclareAction"],
+    "functions": ["ch_DeclareFunction"],
     "verdict": "part-of",
     "machine": "ch-action-queue"
   },
   {
-    "functions": ["ch_FinishAnimation"],
+    "functions": ["ch_UpdateAni"],
     "verdict": "machine",
     "machine": "ch-finish-animation"
   },
   {
-    "functions": ["ch_InitActionQueue"],
+    "functions": ["ch_Open"],
     "verdict": "machine",
     "machine": "ch-action-queue"
   },
@@ -55,7 +55,7 @@
     "machine": "ch-lowpoly-switch"
   },
   {
-    "functions": ["ch_PlayFootstepSound"],
+    "functions": ["ch_WalkOnPathSound"],
     "verdict": "machine",
     "machine": "ch-footstep-sound"
   },
@@ -65,42 +65,42 @@
     "reason": "Randomly selects one entry of a fixed gesture list and queues it; keeps no state between calls."
   },
   {
-    "functions": ["ch_QueueStandUpAnimation"],
+    "functions": ["ch_GetUp"],
     "verdict": "part-of",
     "machine": "ch-stand-up-animation"
   },
   {
     "functions": [
-      "ch_CollectCharacterOccupiedCells",
+      "ch_CreateCollisionPoints",
       "ch_ConvertGridPointToCharacterGrid",
-      "ch_ReplanBlockedPath",
-      "ch_WorldToGridCoordinates"
+      "ch_GetNewPath",
+      "ch_3DToMap"
     ],
     "verdict": "machine",
     "machine": "ch-replan-blocked-path"
   },
   {
-    "functions": ["ch_RunAnimationEvent"],
+    "functions": ["ch_SittingDown"],
     "verdict": "machine",
     "machine": "ch-animation-event"
   },
   {
-    "functions": ["ch_RunDeathFallAction"],
+    "functions": ["cmb_PlayerDeadCallback"],
     "verdict": "stateless",
     "reason": "One-shot queue callback: plays the sound of the falling body and creates the blood pool. It keeps no state."
   },
   {
-    "functions": ["ch_RunQueuedAniScript"],
+    "functions": ["ecmd_runscript_int"],
     "verdict": "stateless",
     "reason": "One-shot queue callback: loads one gfx script, calls it and hands it one value. It keeps no state."
   },
   {
-    "functions": ["ch_RunStandUpAnimation"],
+    "functions": ["ch_GettingUp"],
     "verdict": "machine",
     "machine": "ch-stand-up-animation"
   },
   {
-    "functions": ["ch_RunWalkToRandomDummy"],
+    "functions": ["ch_WalkToRandomDummy"],
     "verdict": "machine",
     "machine": "ch-walk-to-random-dummy"
   },
@@ -125,7 +125,7 @@
     "machine": "ch-turn90-start"
   },
   {
-    "functions": ["ch_StartWalkAnimation"],
+    "functions": ["ch_WalkOnPathAttachAni"],
     "verdict": "part-of",
     "machine": "ch-walk-on-path"
   },
@@ -140,32 +140,32 @@
     "machine": "ch-update-frame"
   },
   {
-    "functions": ["ch_UpdateCharacterObjectPositions"],
+    "functions": ["ch_SetNewPosition"],
     "verdict": "part-of",
     "machine": "ch-pending-position"
   },
   {
-    "functions": ["ch_UpdateFade"],
+    "functions": ["ch_Fade"],
     "verdict": "machine",
     "machine": "ch-fade-action"
   },
   {
-    "functions": ["ch_UpdateFades"],
+    "functions": ["ch_HandleFades"],
     "verdict": "machine",
     "machine": "ch-fade-slots"
   },
   {
-    "functions": ["ch_UpdateHeldObjectAttachment"],
+    "functions": ["cmb_SetPlayerEquipment"],
     "verdict": "machine",
     "machine": "ch-held-object-attachment"
   },
   {
-    "functions": ["ch_UpdateWait"],
+    "functions": ["ch_Pause"],
     "verdict": "machine",
     "machine": "ch-wait-action"
   },
   {
-    "functions": ["ch_UpdateWalkOnPath"],
+    "functions": ["ch_WalkOnPathHandlePath"],
     "verdict": "machine",
     "machine": "ch-walk-waypoint-advance"
   },
@@ -175,7 +175,7 @@
     "machine": "ch-walk-on-path"
   },
   {
-    "functions": ["ch_WalkOnPath58"],
+    "functions": ["ch_WalkOnPathRC"],
     "verdict": "machine",
     "machine": "ch-walk-on-path-58"
   },
@@ -185,29 +185,29 @@
     "machine": "ch-walk-rotation"
   },
   {
-    "functions": ["ch_GetCameraView", "ch_SetAnimationPaused"],
+    "functions": ["ch_GetCameraPos", "ch_PauseCharacter"],
     "verdict": "machine",
     "machine": "ch-animation-pause"
   },
   {
-    "functions": ["ch_FinishAni", "ch_PreloadCharacterMotions", "ch_PreloadModelMotions"],
+    "functions": ["ch_CreateMorph", "ch_AniPreload", "ch_PreloadModelMotions"],
     "verdict": "part-of",
     "machine": "ch-ani-morph"
   },
   {
-    "functions": ["ch_AdjustHeightToGround", "ch_DownsamplePath"],
+    "functions": ["ch_SetCharacterHeight", "ch_GetWaypoints"],
     "verdict": "part-of",
     "machine": "ch-walk-on-path"
   },
   {
     "functions": [
-      "ch_CancelActionQueue",
-      "ch_ClearActionQueue",
-      "ch_ExecuteAction",
+      "ch_Abort",
+      "ch_DeleteActionQueue",
+      "ch_UpdateAction",
       "ch_GetFreeQueueEntry",
       "ch_InsertAction",
-      "ch_PlaceOnGround",
-      "ch_RemoveQueueEntry"
+      "ch_UpdateCharacterHeight",
+      "ch_DeleteAction"
     ],
     "verdict": "machine",
     "machine": "ch-action-entry-lifecycle"
@@ -218,12 +218,12 @@
     "machine": "ch-character-flags"
   },
   {
-    "functions": ["ch_UpdateAttachedModelPosition"],
+    "functions": ["ch_UpdateTransport"],
     "verdict": "machine",
     "machine": "ch-attached-model-follow"
   },
   {
-    "functions": ["ch_UpdatePendingPositions"],
+    "functions": ["ch_RestorePosition"],
     "verdict": "machine",
     "machine": "ch-pending-position"
   },
@@ -238,7 +238,7 @@
     "machine": "ob-bepflanzung-dialog"
   },
   {
-    "functions": ["rd_ConnectBuildingToSupermap"],
+    "functions": ["rd_SetRoad"],
     "verdict": "machine",
     "machine": "rd-connect-building-to-supermap"
   },

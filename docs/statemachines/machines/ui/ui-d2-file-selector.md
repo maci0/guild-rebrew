@@ -48,21 +48,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter | `pick_mode` | Open, pick mode | The caller asked for pick mode. The files with the requested extension are listed without a name field. |  | `d2_LoadForm` `vfs_ListFilesByExtension` | `d2_OpenFileSelector:29` |
-| 1 | Not running | enter |  | Open, name field and OK | The caller asked for name entry. The file list is shown together with an edit field and an OK button. |  | `d2_LoadForm` `vfs_ListFilesByExtension` `d2_GetWindowListItem` | `d2_OpenFileSelector:30` |
-| 2 | Open, pick mode | click-file |  | Open, pick mode | The player clicks a file in pick mode. That file's path is returned to the caller and the dialog closes. | `result = 1`<br>`close_requested = 1` | `sprintf` | `d2_OpenFileSelector:55` |
-| 3 | Open, name field and OK | click-file |  | Open, name field and OK | The player clicks a file in name mode. Its name is copied into the edit field so it can be reused or edited. | `field_set = 1` | `d2_SetElementValue` | `d2_OpenFileSelector:61` |
-| 4 | Open, name field and OK | ok |  | Open, name field and OK | The player presses OK. The text in the name field becomes the returned path and the dialog closes. | `result = 1`<br>`close_requested = 1` | `d2_GetControlValue` `sprintf` | `d2_OpenFileSelector:67` |
-| 5 | Open, pick mode | right-click |  | Open, pick mode | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector:49` |
-| 6 | Open, name field and OK | right-click |  | Open, name field and OK | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector:49` |
-| 7 | Open, pick mode | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenFileSelector:48` |
-| 8 | Open, name field and OK | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenFileSelector:48` |
+| 0 | Not running | enter | `pick_mode` | Open, pick mode | The caller asked for pick mode. The files with the requested extension are listed without a name field. |  | `d2_LoadForm` `opt_GetFiles` | `opt_OpenFileSelector:29` |
+| 1 | Not running | enter |  | Open, name field and OK | The caller asked for name entry. The file list is shown together with an edit field and an OK button. |  | `d2_LoadForm` `opt_GetFiles` `d2_GetWindowListItem` | `opt_OpenFileSelector:30` |
+| 2 | Open, pick mode | click-file |  | Open, pick mode | The player clicks a file in pick mode. That file's path is returned to the caller and the dialog closes. | `result = 1`<br>`close_requested = 1` | `sprintf` | `opt_OpenFileSelector:55` |
+| 3 | Open, name field and OK | click-file |  | Open, name field and OK | The player clicks a file in name mode. Its name is copied into the edit field so it can be reused or edited. | `field_set = 1` | `d2_SetElementValue` | `opt_OpenFileSelector:61` |
+| 4 | Open, name field and OK | ok |  | Open, name field and OK | The player presses OK. The text in the name field becomes the returned path and the dialog closes. | `result = 1`<br>`close_requested = 1` | `d2_GetControlValue` `sprintf` | `opt_OpenFileSelector:67` |
+| 5 | Open, pick mode | right-click |  | Open, pick mode | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `opt_OpenFileSelector:49` |
+| 6 | Open, name field and OK | right-click |  | Open, name field and OK | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `opt_OpenFileSelector:49` |
+| 7 | Open, pick mode | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `opt_OpenFileSelector:48` |
+| 8 | Open, name field and OK | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed and control returns to the caller. |  | `d2_DestroyForm` | `opt_OpenFileSelector:48` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_OpenFileSelector(wait, mode, title, dir, ext, out) | Another part of the game calls this function, which starts the dialog or menu. |
+| `enter` | opt_OpenFileSelector(wait, mode, title, dir, ext, out) | Another part of the game calls this function, which starts the dialog or menu. |
 | `right-click` | Right mouse button released | io_RightButtonReleased is nonzero. |
 | `click-file` | Left press on a file row | io_LeftButtonPressed and d2_CurrentElementId is a row text id. |
 | `ok` | OK button pressed | Only exists when mode bit 0 is clear. |
@@ -72,7 +72,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `pick_mode` | input | bool | 0 |  | Mode bit 0 of the caller: 1 means a click on a file picks it at once, 0 means the player may type a name and press OK. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `field_set` | output | bool | 0 |  | The name field was filled from a clicked row. |
 | `result` | output | bool | 0 |  | Return value. 1 when a path was written to out. |
 
@@ -80,9 +80,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenFileSelector` | C source | EXACT | GOLDTL `0x005dfb40` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_OpenFileSelector` | C source | EXACT | GOLDTL `0x005dfb40` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 
-- The loop tests main_RunFrameLoop before the body, so inputs are read one frame after they occur.
-- GOLD (0x005d3600, GOLD.d2_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm.
+- The loop tests MASTER before the body, so inputs are read one frame after they occur.
+- GOLD (0x005d3600, GOLD.opt_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm.

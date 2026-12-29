@@ -68,16 +68,16 @@ stateDiagram-v2
 | 2 | Selected (returns 0x44) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBlutrache:1` |
 | 3 | Preconditions | automatic | `flag_8 \|\| x194 < 5 \|\| (action != 0x44 && action != 0) \|\| busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartBlutrache:32` |
 | 4 | Preconditions | automatic |  | Building with object 0x27c? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBlutrache:32` |
-| 5 | Building with object 0x27c? | automatic | `extensions == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `gm_CountBuildingExtensions` | `ai_StartBlutrache:54` |
-| 6 | Building with object 0x27c? | automatic |  | Rival found? | This test is passed and the evaluation moves on to the next question. |  | `gm_QueryEntities` `gm_CountBuildingExtensions` | `ai_StartBlutrache:54` |
-| 7 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No entity passes the filter and the score limit, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBlutrache:58` |
-| 8 | Rival found? | automatic |  | Target cost + 2 within action points? | This test is passed and the evaluation moves on to the next question. |  | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBlutrache:58` |
-| 9 | Target cost + 2 within action points? | automatic | `target_cost + 2 > x194` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache:70` |
-| 10 | Target cost + 2 within action points? | automatic |  | Eligible allies? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetRoleLevel` | `ai_StartBlutrache:70` |
+| 5 | Building with object 0x27c? | automatic | `extensions == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_CountBuildingExtensions` | `ai_StartBlutrache:54` |
+| 6 | Building with object 0x27c? | automatic |  | Rival found? | This test is passed and the evaluation moves on to the next question. |  | `gm_ff_Objekt` `gm_CountBuildingExtensions` | `ai_StartBlutrache:54` |
+| 7 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No entity passes the filter and the score limit, so the plan is dropped. | returns `0` | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_StartBlutrache:58` |
+| 8 | Rival found? | automatic |  | Target cost + 2 within action points? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_StartBlutrache:58` |
+| 9 | Target cost + 2 within action points? | automatic | `target_cost + 2 > x194` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetLevelOfAmt` | `ai_StartBlutrache:70` |
+| 10 | Target cost + 2 within action points? | automatic |  | Eligible allies? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetLevelOfAmt` | `ai_StartBlutrache:70` |
 | 11 | Eligible allies? | automatic | `eligible == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_CollectEligibleEntities` | `ai_StartBlutrache:82` |
 | 12 | Eligible allies? | automatic |  | Any ally selected? | This test is passed and the evaluation moves on to the next question. |  | `ai_CollectEligibleEntities` | `ai_StartBlutrache:82` |
-| 13 | Any ally selected? | automatic | `joined == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache:99` |
-| 14 | Any ally selected? | automatic |  | Selected (returns 0x44) | The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4. | `participants = joined`<br>`ret = 0x44` | `amt_GetRoleLevel` | `ai_StartBlutrache:102` |
+| 13 | Any ally selected? | automatic | `joined == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetLevelOfAmt` | `ai_StartBlutrache:99` |
+| 14 | Any ally selected? | automatic |  | Selected (returns 0x44) | The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4. | `participants = joined`<br>`ret = 0x44` | `amt_GetLevelOfAmt` | `ai_StartBlutrache:102` |
 
 ## Events
 
@@ -96,8 +96,8 @@ stateDiagram-v2
 | `stat_level` | input | int | 1 |  | gm_CheckStatLevel(entity, 0xe). |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
 | `extensions` | input | int | 2 | 0.. | Largest gm_CountBuildingExtensions over own category 0x1f buildings that hold object 0x27c. 0 when none. Passed to ai_CollectEligibleEntities as the largest allowed office level difference between actor and ally. |
-| `rival_found` | input | bool | 1 |  | ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target. |
-| `target_cost` | input | int | 3 |  | amt_GetRoleLevel(target office byte +0x166) / 3 + 2. |
+| `rival_found` | input | bool | 1 |  | amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target. |
+| `target_cost` | input | int | 3 |  | amt_GetLevelOfAmt(target office byte +0x166) / 3 + 2. |
 | `eligible` | input | int | 2 | 0..4 | Result count of ai_CollectEligibleEntities(4, filter, favor 25..75, extensions): up to 4 entities with gm_CalcEntityFavor(candidate, actor) in 25..75 and an office level at most extensions away from the actor's. The current feud target comes first when it passes the filter. |
 | `joined` | input | int | 1 | 0..4 | Number of eligible entities whose cost plus the running total is >= the action points at +0x194. |
 | `participants` | output | int | 0 |  | Number of ally ids written to the two request records. |

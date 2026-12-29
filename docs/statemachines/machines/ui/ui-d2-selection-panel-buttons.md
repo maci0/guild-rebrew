@@ -23,7 +23,7 @@ stateDiagram-v2
     state "In d2_RunTechTreeDialog" as s1
     state "In d2_RunGebaeudeOptionenDialog" as s2
     state "In d2_ShowGebaeudeOptions" as s3
-    state "In d2_RunTradeInventoryPanel" as s4
+    state "In ob_Transport" as s4
     state "In d2_OpenTargetPicker" as s5
     [*] --> s0
     s0 --> s0: frame
@@ -49,25 +49,25 @@ stateDiagram-v2
 | In d2_RunTechTreeDialog |  | normal | Upgrade tree of the visited or interior building. |  |
 | In d2_RunGebaeudeOptionenDialog |  | normal | Gebaeude (building) options dialog. |  |
 | In d2_ShowGebaeudeOptions |  | normal | Nested call of d2_ShowGebaeudeOptions for a selected building of category 3 or 5. |  |
-| In d2_RunTradeInventoryPanel |  | normal | Wrapped in d2_DispatchTutorialInput(0x12, building, 0 and 1, 0). Afterwards d2_SelectedBuilding is restored and d2_ResetUiInputAndBounds runs. |  |
+| In ob_Transport |  | normal | Wrapped in d2_DispatchTutorialInput(0x12, building, 0 and 1, 0). Afterwards d2_SelectedBuilding is restored and d2_ResetUiInputAndBounds runs. |  |
 | In d2_OpenTargetPicker |  | normal | Query with field 5 set to 4, wrapped in d2_DispatchTutorialInput(0xf, 0, 0 and 1, 0). |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a click | frame |  | Waiting for a click | Enable the inventory button unless a building is selected that lacks both queried entries. | `inv_enabled = !selected \|\| q_2a \|\| q_116` | `gm_QueryEntities` `d2_SetElementEnabled` | `0x0052f829` |
+| 0 | Waiting for a click | frame |  | Waiting for a click | Enable the inventory button unless a building is selected that lacks both queried entries. | `inv_enabled = !selected \|\| q_2a \|\| q_116` | `gm_ff_Objekt` `d2_SetElementEnabled` | `0x0052f829` |
 | 1 | Waiting for a click | click-top | `visited && flag10` | In d2_RunTechTreeDialog | Visited building with UI flag 0x10: open its tech tree. |  | `gm_GetEntityUiFlags` `d2_RunTechTreeDialog` | `0x0052f90b` |
 | 2 | Waiting for a click | click-top | `interior && !sv_building` | In d2_RunGebaeudeOptionenDialog | Inside a building with no record picked: open the building options dialog. |  | `d2_RunGebaeudeOptionenDialog` | `0x0052f92d` |
 | 3 | Waiting for a click | click-top | `interior && flag10` | In d2_RunTechTreeDialog | Second argument is the type word of the sv_SelectedBuilding record. |  | `d2_RunTechTreeDialog` | `0x0052f945` |
 | 4 | Waiting for a click | click-top | `selected && (cat == 3 \|\| cat == 5) && flag10` | In d2_ShowGebaeudeOptions | Selected building of category 3 or 5 with UI flag 0x10: show its options. |  | `gm_GetBuildingTypeCategory` `gm_GetEntityUiFlags` `d2_ShowGebaeudeOptions` | `0x0052f99f` |
 | 5 | Waiting for a click | click-top | `selected` | In d2_RunGebaeudeOptionenDialog | Any other selected building: open the building options dialog. |  | `d2_RunGebaeudeOptionenDialog` | `0x0052f9b3` |
-| 6 | Waiting for a click | click-inventory | `selected && !is_town && (cat == 1 \|\| cat == 2 \|\| cat == 4 \|\| cat == 7 \|\| cat == 8 \|\| proto_special) && tut_400` | In d2_RunTradeInventoryPanel | Selected building with a trade inventory and the tutorial allows it: open the inventory panel. |  | `d2_TutorialAllowsFlag` `gm_GetEntityUiFlags` `d2_DispatchTutorialInput` `d2_RunTradeInventoryPanel` `d2_ResetUiInputAndBounds` | `0x0052fa8a` |
+| 6 | Waiting for a click | click-inventory | `selected && !is_town && (cat == 1 \|\| cat == 2 \|\| cat == 4 \|\| cat == 7 \|\| cat == 8 \|\| proto_special) && tut_400` | In ob_Transport | Selected building with a trade inventory and the tutorial allows it: open the inventory panel. |  | `d2_TutorialAllowsFlag` `gm_GetEntityUiFlags` `d2_DispatchTutorialInput` `ob_Transport` `d2_ResetUiInputAndBounds` | `0x0052fa8a` |
 | 7 | Waiting for a click | click-picker | `tut_80` | In d2_OpenTargetPicker | The tutorial allows it: open the target picker. |  | `d2_TutorialAllowsFlag` `d2_DispatchTutorialInput` `d2_OpenTargetPicker` | `0x0052fb05` |
 | 8 | In d2_RunTechTreeDialog | returned |  | Waiting for a click | The handler returned. The frame continues with the content refresh. |  |  | `0x0052fb18` |
 | 9 | In d2_RunGebaeudeOptionenDialog | returned |  | Waiting for a click | The handler returned. The frame continues with the content refresh. |  |  | `0x0052fb18` |
 | 10 | In d2_ShowGebaeudeOptions | returned |  | Waiting for a click | The handler returned. The frame continues with the content refresh. |  |  | `0x0052fb18` |
-| 11 | In d2_RunTradeInventoryPanel | returned |  | Waiting for a click | The handler returned. The frame continues with the content refresh. |  |  | `0x0052fb18` |
+| 11 | In ob_Transport | returned |  | Waiting for a click | The handler returned. The frame continues with the content refresh. |  |  | `0x0052fb18` |
 | 12 | In d2_OpenTargetPicker | returned |  | Waiting for a click | The handler returned. The frame continues with the content refresh. |  |  | `0x0052fb18` |
 
 ## Events
@@ -94,15 +94,15 @@ stateDiagram-v2
 | `proto_special` | input | bool | 0 |  | First byte of the selected building's Gebaeude prototype is 0x10 or 0x1e. |
 | `tut_400` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x400) == 1. |
 | `tut_80` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x80) == 1. |
-| `q_2a` | input | bool | 0 |  | gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x2a) found an entry: the selected building holds a goods store object of type 0x2a. |
-| `q_116` | input | bool | 0 |  | gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x116) found an entry: the selected building holds a storage room (Lagerraum) object of type 0x116. |
+| `q_2a` | input | bool | 0 |  | gm_ff_Objekt(selected+0x5d, 2, 6, 0, 0x2a) found an entry: the selected building holds a goods store object of type 0x2a. |
+| `q_116` | input | bool | 0 |  | gm_ff_Objekt(selected+0x5d, 2, 6, 0, 0x116) found an entry: the selected building holds a storage room (Lagerraum) object of type 0x116. |
 | `inv_enabled` | output | bool | 1 |  | Enabled state of d2_InfoPanelInventoryBtnId. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSelectionPanels` | native disassembly | EXACT | GOLDTL `0x0052f7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_HandleInfoForm` | native disassembly | EXACT | GOLDTL `0x0052f7b0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
@@ -111,4 +111,4 @@ stateDiagram-v2
 - With no visited, interior or selected building the top button does nothing (0x0052f8d5).
 - The inventory handler stores gm_GetEntityUiFlags of the selected building in d2_SelectedEntityUiFlags (0x7746d8) before opening the panel.
 - The query options are 6 (search child containers too) and 0 with an object type id (spiel.c). 0x2a and 0x116 are the two kinds of goods store object in a building: gm_CollectBuildingStock (0x0050cce0, RELOC) reads the stock from the 0x2a object, else from the 0x116 object, and for 0x116 lists every good. he_RunRaubzug:259,345 show the text "Leider besitzt Ihr keinen Lagerraum" (no storage room) when the raider's home has no 0x116 object. So the inventory button is enabled only for a building with a goods store.
-- After any handler the function continues with d2_UpdateSelectionPanel and the snapshot compare of ui-d2-selection-info-panel.
+- After any handler the function continues with sv_UpdateInfoForm and the snapshot compare of ui-d2-selection-info-panel.

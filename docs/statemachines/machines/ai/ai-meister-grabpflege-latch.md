@@ -48,7 +48,7 @@ stateDiagram-v2
 | 1 | Latched (bit 0x800 set) | tick | `hour != 7 && hour != 0xc && hour != 0x12` | Armed (bit 0x800 clear) | The trigger hour is over, so the latch is cleared for the next one. | `sent = 0` |  | `0x004831f0` |
 | 2 | Latched (bit 0x800 set) | tick |  | Latched (bit 0x800 set) | Still the same trigger hour: the Meister does not try again. | `sent = 0` |  | `0x004831f0` |
 | 3 | Armed (bit 0x800 clear) | tick |  | Try to start grave care | A trigger hour has come. The latch is set first, so the attempt happens once whatever its result. | `sent = 0` |  | `0x004831f0` |
-| 4 | Try to start grave care | automatic | `care_active` | Latched (bit 0x800 set) | Grave care is already under way on this graveyard. |  | `he_StartHandlungSearch` | `0x004831f0` |
+| 4 | Try to start grave care | automatic | `care_active` | Latched (bit 0x800 set) | Grave care is already under way on this graveyard. |  | `he_ff_Handlung` | `0x004831f0` |
 | 5 | Try to start grave care | automatic | `!slot_found` | Latched (bit 0x800 set) | No grave on the graveyard needs care. |  | `gv_FindLowestCostSlot` `gm_RandomMod` | `0x004831f0` |
 | 6 | Try to start grave care | automatic | `!worker_found` | Latched (bit 0x800 set) | No employee of the graveyard is free to do the work. |  |  | `0x004831f0` |
 | 7 | Try to start grave care | automatic |  | Latched (bit 0x800 set) | Action 0x8d is sent for the building owner with the grave slot and the chosen employee. | `sent = 1` | `gm_GetEntitySlotIndex` `cm_SendCopyEntityData` | `0x004831f0` |

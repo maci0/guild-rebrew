@@ -4,7 +4,7 @@ Generated from [`data/app/app-io-registry-key.json`](../../data/app/app-io-regis
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md)
 
-io_OpenRegistryKey(sub, mode) opens Software\Ahead Entertainment\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.
+cfg_OpenConfig(sub, mode) opens Software\Ahead Entertainment\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); cfg_CloseConfig closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-registry-key)
 
@@ -41,18 +41,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No key open | open | `mode == 1 && api_ok` | Open for reading | The settings key exists and is opened with KEY_READ. | `ret = 1` | `RegOpenKeyExA` | `io_OpenRegistryKey:11` |
-| 1 | No key open | open | `mode == 2 && api_ok` | Open for writing | The settings key is opened or created with KEY_WRITE. | `ret = 1` | `RegCreateKeyExA` | `io_OpenRegistryKey:14` |
-| 2 | No key open | open |  | No key open | The key is missing on a first start, the call failed, or the mode is neither 1 nor 2. The caller gets -1 and falls back to defaults. | `ret = -1` |  | `io_OpenRegistryKey:23` |
-| 3 | Open for reading | close |  | No key open | The display settings have been read and the registry key is closed. |  | `RegCloseKey` | `io_CloseRegistryKey:3` |
-| 4 | Open for writing | close |  | No key open | The display settings have been stored and the registry key is closed. |  | `RegCloseKey` | `io_CloseRegistryKey:3` |
+| 0 | No key open | open | `mode == 1 && api_ok` | Open for reading | The settings key exists and is opened with KEY_READ. | `ret = 1` | `RegOpenKeyExA` | `cfg_OpenConfig:11` |
+| 1 | No key open | open | `mode == 2 && api_ok` | Open for writing | The settings key is opened or created with KEY_WRITE. | `ret = 1` | `RegCreateKeyExA` | `cfg_OpenConfig:14` |
+| 2 | No key open | open |  | No key open | The key is missing on a first start, the call failed, or the mode is neither 1 nor 2. The caller gets -1 and falls back to defaults. | `ret = -1` |  | `cfg_OpenConfig:23` |
+| 3 | Open for reading | close |  | No key open | The display settings have been read and the registry key is closed. |  | `RegCloseKey` | `cfg_CloseConfig:3` |
+| 4 | Open for writing | close |  | No key open | The display settings have been stored and the registry key is closed. |  | `RegCloseKey` | `cfg_CloseConfig:3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | io_OpenRegistryKey() | Display configuration code asks for the settings key of the game in the Windows registry. |
-| `close` | io_CloseRegistryKey() | The caller has finished reading or writing settings and returns the handle. |
+| `open` | cfg_OpenConfig() | Display configuration code asks for the settings key of the game in the Windows registry. |
+| `close` | cfg_CloseConfig() | The caller has finished reading or writing settings and returns the handle. |
 
 ## Variables
 
@@ -66,11 +66,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_OpenRegistryKey` | C source | EXACT | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
-| `io_CloseRegistryKey` | C source | EXACT | GOLDTL `0x00411340` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
+| `cfg_OpenConfig` | C source | EXACT | GOLDTL `0x004112b0` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
+| `cfg_CloseConfig` | C source | EXACT | GOLDTL `0x00411340` | [`config.c`](../../../../src/Develop/Units/config/config.c) |
 
 ## Notes
 
-- io_CloseRegistryKey forwards its argument to the import table slot (0x662010 in GoldTL, 0x615010 in GoldDETL, 0x5eb008 in Gold). The import tables of all three programs name each slot ADVAPI32.dll RegCloseKey.
-- io_OpenRegistryKey: GOLD 0x004103a0, GOLDDE 0x004103a0, GOLDTL 0x004112b0 and GOLDDETL 0x004100b0.
-- Callers are the d3 and dd display configuration functions (d3_ReadRegistryConfig, d3_WriteRegistrySettings, dd_ShowDeviceSelectionDialog and others), outside this slice.
+- cfg_CloseConfig forwards its argument to the import table slot (0x662010 in GoldTL, 0x615010 in GoldDETL, 0x5eb008 in Gold). The import tables of all three programs name each slot ADVAPI32.dll RegCloseKey.
+- cfg_OpenConfig: GOLD 0x004103a0, GOLDDE 0x004103a0, GOLDTL 0x004112b0 and GOLDDETL 0x004100b0.
+- Callers are the d3 and dd display configuration functions (d3_ReadRegistryConfig, d3_WriteRegistrySettings, dd_SelectDeviceDlg and others), outside this slice.

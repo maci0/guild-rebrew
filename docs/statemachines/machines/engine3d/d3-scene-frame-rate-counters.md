@@ -2,9 +2,9 @@
 
 Generated from [`data/engine3d/d3-scene-frame-rate-counters.json`](../../data/engine3d/d3-scene-frame-rate-counters.json). Do not edit.
 
-[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_UpdateScene)](d3-scene-update-cycle.md)
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_Advance)](d3-scene-update-cycle.md)
 
-Two frame counters kept by d3_UpdateScene. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_TimerDelay) and restarts.
+Two frame counters kept by d3_Advance. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_Period) and restarts.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-scene-frame-rate-counters)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | forced d3_UpdateScene pass | One scene update that had the force argument set. |
+| `frame` | forced d3_Advance pass | One scene update that had the force argument set. |
 
 ## Variables
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `elapsed_long` | input | int | 0 | 0.. | gm_GameTicks minus the tick stored at 0x6b806c. |
 | `elapsed_short` | input | int | 0 | 0.. | gm_GameTicks minus the tick stored at 0x6b8074. |
-| `scale` | input | int | 1 | 1.. | tb_TimerDelay (0x1052c50). |
+| `scale` | input | int | 1 | 1.. | tb_Period (0x1052c50). |
 | `frames_long` | internal | int | 0 |  | Counter at 0x6b8070. |
 | `frames_short` | internal | int | 0 |  | Counter at 0x6b8078. |
 | `rate_long` | output | int | 0 |  | Published rate at 0x6b8048. |
@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateScene` | C source | EXACT | GOLDTL `0x0043b170` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_Advance` | C source | EXACT | GOLDTL `0x0043b170` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Notes
 

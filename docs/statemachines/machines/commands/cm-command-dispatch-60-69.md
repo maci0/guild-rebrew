@@ -77,7 +77,7 @@ stateDiagram-v2
 | 0x66 cm_ExDispatchSlotNCt | `0x66` | normal | Reserves or frees one of the eight cannon tower slots (gm_CannonTowers) for an id. Code 0x6154436e calls d3_AcquireSlot170, code 0x6454436e calls d3_ReleaseSlot170; any other code fails with -1. Client handler: cm_ExDispatchSlotNCt. Server handler: cm_ChainNoop. |  |
 | 0x67 cm_ExAdjustResourceSlots | `0x67` | normal | Fires a cannon tower shot: gm_ExecCannonFire finds the tower entry, takes the first of its three free shot slots, subtracts the given amount from one of its float counters (not below 0) and stores the shot data. Returns -1 when the tower or a free shot slot is missing. Client handler: cm_ExAdjustResourceSlots. Server handler: cm_ChainNoop. |  |
 | 0x68 cm_ExSetEntityRoute | `0x68` | normal | Replaces the route of an object record, for example a cart. The old route points are freed and the new ones are copied from the attached data (cm_IncomingPacketData). Client handler: cm_ExSetEntityRoute. Server handler: cm_ChainNoop. |  |
-| 0x69 cm_ExClearObjektResources | `0x69` | normal | Frees the route of an object record (gm_FindRecordById) and sets its route pointer to 0. Returns -1 when the record is missing. Client handler: cm_ExClearObjektResources. Server handler: cm_ChainNoop. |  |
+| 0x69 cm_ExClearObjektResources | `0x69` | normal | Frees the route of an object record (gm_FindObjektById) and sets its route pointer to 0. Returns -1 when the record is missing. Client handler: cm_ExClearObjektResources. Server handler: cm_ChainNoop. |  |
 
 ## Transitions
 

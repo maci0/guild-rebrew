@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x1c: use an object that raises reputation (Ansehen). Twelve objects are candidates. An owned one is used, with a person of the fitting gender as target for slots 9 and 10; otherwise one matching the actor's office level is bought.",
   "sources": [
     {
-      "function": "ai_StartUseObjectAnsehen",
+      "function": "am_PssblUseObjAnsehen",
       "module": "GOLDTL",
       "va": "0x0049a0c0",
       "status": "RELOC",
@@ -60,7 +60,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "amt_GetRoleTemplate finds the actor's role template."
+      "doc": "amt_GetAmtProtByAmtType finds the actor's role template."
     },
     {
       "name": "role_level",
@@ -84,7 +84,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Slots 9 and 10: ai_SelectRankedCandidates(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender."
+      "doc": "Slots 9 and 10: amt_SelectPlayerCsh(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender."
     },
     {
       "name": "sub_ret",
@@ -111,13 +111,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartUseObjectAnsehen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUseObjAnsehen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartUseObjectAnsehen()",
+      "label": "am_PssblUseObjAnsehen()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -183,7 +183,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectAnsehen:1",
+      "src": "am_PssblUseObjAnsehen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -193,7 +193,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectAnsehen:1",
+      "src": "am_PssblUseObjAnsehen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -203,7 +203,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectAnsehen:1",
+      "src": "am_PssblUseObjAnsehen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -211,13 +211,13 @@
       "to": "rejected",
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectAnsehen:18",
+      "src": "am_PssblUseObjAnsehen:18",
       "doc": "The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused."
     },
     {
       "from": "c-top",
       "to": "c-slots",
-      "src": "ai_StartUseObjectAnsehen:18",
+      "src": "am_PssblUseObjAnsehen:18",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -225,19 +225,19 @@
       "to": "rejected",
       "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 12",
       "calls": [
-        "gm_CheckEntityObjectSlots"
+        "amt_GetPlayerInventoryInfo"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAnsehen:37",
+      "src": "am_PssblUseObjAnsehen:37",
       "doc": "The inventory is full without one of the twelve objects, or every one of them is blocked, so the method is refused."
     },
     {
       "from": "c-slots",
       "to": "c-own",
       "calls": [
-        "gm_CheckEntityObjectSlots"
+        "amt_GetPlayerInventoryInfo"
       ],
-      "src": "ai_StartUseObjectAnsehen:43",
+      "src": "am_PssblUseObjAnsehen:43",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -248,7 +248,7 @@
         "gm_RandomMod"
       ],
       "doc": "The actor owns at least one and picks one at random.",
-      "src": "ai_StartUseObjectAnsehen:87"
+      "src": "am_PssblUseObjAnsehen:87"
     },
     {
       "from": "c-own",
@@ -256,16 +256,16 @@
       "guard": "cnt_total >= 6",
       "returns": "0",
       "doc": "No free slot for a purchase.",
-      "src": "ai_StartUseObjectAnsehen:52"
+      "src": "am_PssblUseObjAnsehen:52"
     },
     {
       "from": "c-own",
       "to": "c-buy",
       "calls": [
-        "amt_GetRoleTemplate"
+        "amt_GetAmtProtByAmtType"
       ],
       "doc": "The actor owns none and decides which one to buy.",
-      "src": "ai_StartUseObjectAnsehen:55"
+      "src": "am_PssblUseObjAnsehen:55"
     },
     {
       "from": "c-buy",
@@ -275,7 +275,7 @@
         "buy_from = 7"
       ],
       "doc": "No office: start at object 0x16b.",
-      "src": "ai_StartUseObjectAnsehen:56"
+      "src": "am_PssblUseObjAnsehen:56"
     },
     {
       "from": "c-buy",
@@ -285,7 +285,7 @@
         "buy_from = 0"
       ],
       "doc": "Low office: start at object 0x155.",
-      "src": "ai_StartUseObjectAnsehen:60"
+      "src": "am_PssblUseObjAnsehen:60"
     },
     {
       "from": "c-buy",
@@ -295,7 +295,7 @@
         "buy_from = 2"
       ],
       "doc": "Middle office: start at object 0x157.",
-      "src": "ai_StartUseObjectAnsehen:63"
+      "src": "am_PssblUseObjAnsehen:63"
     },
     {
       "from": "c-buy",
@@ -304,7 +304,7 @@
         "buy_from = 4"
       ],
       "doc": "High office: start at object 0x159.",
-      "src": "ai_StartUseObjectAnsehen:66"
+      "src": "am_PssblUseObjAnsehen:66"
     },
     {
       "from": "c-buy-sub",
@@ -317,7 +317,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A purchase method takes the request and is returned in place of 0x1c.",
-      "src": "ai_StartUseObjectAnsehen:79"
+      "src": "am_PssblUseObjAnsehen:79"
     },
     {
       "from": "c-buy-sub",
@@ -327,19 +327,19 @@
       ],
       "returns": "0",
       "doc": "No method can buy the object now.",
-      "src": "ai_StartUseObjectAnsehen:84"
+      "src": "am_PssblUseObjAnsehen:84"
     },
     {
       "from": "c-use",
       "to": "rejected",
       "guard": "(idx == 9 || idx == 10) && !person_found",
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0",
       "doc": "Nobody of the wanted gender is liked enough.",
-      "src": "ai_StartUseObjectAnsehen:110"
+      "src": "am_PssblUseObjAnsehen:110"
     },
     {
       "from": "c-use",
@@ -349,12 +349,12 @@
         "ret = 0x1c"
       ],
       "calls": [
-        "ai_SelectRankedCandidates",
+        "amt_SelectPlayerCsh",
         "gm_RandomMod"
       ],
       "returns": "0x1c",
-      "doc": "The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (ai_StartUseObjectAnsehen:101,119).",
-      "src": "ai_StartUseObjectAnsehen:112"
+      "doc": "The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (am_PssblUseObjAnsehen:101,119).",
+      "src": "am_PssblUseObjAnsehen:112"
     },
     {
       "from": "c-use",
@@ -367,7 +367,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Object 0x170 is offered to the method table with request code 3 and a method takes it.",
-      "src": "ai_StartUseObjectAnsehen:135"
+      "src": "am_PssblUseObjAnsehen:135"
     },
     {
       "from": "c-use",
@@ -378,7 +378,7 @@
       ],
       "returns": "0",
       "doc": "No method takes the use request for object 0x170.",
-      "src": "ai_StartUseObjectAnsehen:140"
+      "src": "am_PssblUseObjAnsehen:140"
     },
     {
       "from": "c-use",
@@ -388,11 +388,11 @@
       ],
       "returns": "0x1c",
       "doc": "The object is used on the actor itself.",
-      "src": "ai_StartUseObjectAnsehen:142"
+      "src": "am_PssblUseObjAnsehen:142"
     }
   ],
   "notes": [
-    "ai_StartUseObjectAnsehen: GOLD 0x0049a680, GOLDDE 0x0049a690, GOLDTL 0x0049a0c0 and GOLDDETL 0x00488b00.",
+    "am_PssblUseObjAnsehen: GOLD 0x0049a680, GOLDDE 0x0049a690, GOLDTL 0x0049a0c0 and GOLDDETL 0x00488b00.",
     "Slot order: 0x155, 0x15d, 0x157, 0x15f, 0x159, 0x165, 0x166, 0x16b, 0x170, 0x167, 0x229, 0x2b6."
   ]
 }

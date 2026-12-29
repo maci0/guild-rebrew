@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x12: upgrade the residence (Wohnsitz). It looks for a missing upgrade of the home building and delegates the purchase to a sub-method under parent id 0x15. The registered run callback is a stub that returns 0.",
   "sources": [
     {
-      "function": "ai_StartWohnsitzUpgraden",
+      "function": "am_PssblUpgradeWohnsitzCredits",
       "module": "GOLDTL",
       "va": "0x00498570",
       "status": "RELOC",
@@ -56,14 +56,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindMissingBuildingUpgrade returns nonzero and fills the item id and container id."
+      "doc": "amt_GetUpgrade returns nonzero and fills the item id and container id."
     },
     {
       "name": "container",
       "role": "input",
       "type": "int",
       "init": -1,
-      "doc": "Container id returned by ai_FindMissingBuildingUpgrade. -1 means none."
+      "doc": "Container id returned by amt_GetUpgrade. -1 means none."
     },
     {
       "name": "sub_ret",
@@ -84,13 +84,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartWohnsitzUpgraden. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUpgradeWohnsitzCredits. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartWohnsitzUpgraden()",
+      "label": "am_PssblUpgradeWohnsitzCredits()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -144,7 +144,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden:1",
+      "src": "am_PssblUpgradeWohnsitzCredits:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -154,7 +154,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden:1",
+      "src": "am_PssblUpgradeWohnsitzCredits:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -164,7 +164,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden:1",
+      "src": "am_PssblUpgradeWohnsitzCredits:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -172,13 +172,13 @@
       "to": "rejected",
       "guard": "kind3 || !has_home || out1_type != 0",
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden:8",
+      "src": "am_PssblUpgradeWohnsitzCredits:8",
       "doc": "The actor is of kind 3, has no residence, or the caller preset a request, so the method is refused."
     },
     {
       "from": "c-pre",
       "to": "c-upgrade",
-      "src": "ai_StartWohnsitzUpgraden:8",
+      "src": "am_PssblUpgradeWohnsitzCredits:8",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -186,19 +186,19 @@
       "to": "rejected",
       "guard": "!upgrade_found",
       "calls": [
-        "ai_FindMissingBuildingUpgrade"
+        "amt_GetUpgrade"
       ],
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden:10",
+      "src": "am_PssblUpgradeWohnsitzCredits:9",
       "doc": "The residence lacks nothing the search looks for, so nothing is bought."
     },
     {
       "from": "c-upgrade",
       "to": "c-target",
       "calls": [
-        "ai_FindMissingBuildingUpgrade"
+        "amt_GetUpgrade"
       ],
-      "src": "ai_StartWohnsitzUpgraden:11",
+      "src": "am_PssblUpgradeWohnsitzCredits:10",
       "doc": "Something is missing. A purchase request for it is built."
     },
     {
@@ -208,7 +208,7 @@
       "actions": [
         "target_type = 1"
       ],
-      "src": "ai_StartWohnsitzUpgraden:15",
+      "src": "am_PssblUpgradeWohnsitzCredits:14",
       "doc": "The item belongs into a known container (room) of the residence, so the request names that container."
     },
     {
@@ -217,7 +217,7 @@
       "actions": [
         "target_type = 4"
       ],
-      "src": "ai_StartWohnsitzUpgraden:19",
+      "src": "am_PssblUpgradeWohnsitzCredits:18",
       "doc": "The missing item has no container (-1), so the request names the home building itself (record type 4)."
     },
     {
@@ -231,7 +231,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a.",
-      "src": "ai_StartWohnsitzUpgraden:24"
+      "src": "am_PssblUpgradeWohnsitzCredits:23"
     },
     {
       "from": "c-sub",
@@ -240,13 +240,13 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden:31",
+      "src": "am_PssblUpgradeWohnsitzCredits:30",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     }
   ],
   "notes": [
     "ai_RunWohnsitzUpgraden (GOLDTL 0x00498660, 3 bytes) returns 0, so method 0x12 itself never executes. Only the sub-method id returned by ai_SelectBestMethod is stored and run.",
-    "The condition (y || out1->type == 0) at ai_StartWohnsitzUpgraden:8 is implied by the later out1->type == 0 test.",
-    "ai_StartWohnsitzUpgraden also binds GOLD."
+    "The condition (y || out1->type == 0) at am_PssblUpgradeWohnsitzCredits:8 is implied by the later out1->type == 0 test.",
+    "am_PssblUpgradeWohnsitzCredits also binds GOLD."
   ]
 }

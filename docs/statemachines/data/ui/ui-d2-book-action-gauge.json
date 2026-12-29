@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The first action that he_StartHandlungSearch(2, 0, type, 3, building id) returns has field +0xb0 + index * 4 nonzero. Later actions of the same type are not examined (no he_fn_Handlung loop)."
+      "doc": "The first action that he_ff_Handlung(2, 0, type, 3, building id) returns has field +0xb0 + index * 4 nonzero. Later actions of the same type are not examined (no he_fn_Handlung loop)."
     },
     {
       "name": "has_person",
@@ -67,7 +67,7 @@
       "event": "refresh",
       "guard": "action_running",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
@@ -79,7 +79,7 @@
       "event": "refresh",
       "guard": "has_person",
       "calls": [
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
@@ -102,7 +102,7 @@
       "event": "refresh",
       "guard": "action_running",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
@@ -114,7 +114,7 @@
       "event": "refresh",
       "guard": "has_person",
       "calls": [
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
@@ -137,7 +137,7 @@
       "event": "refresh",
       "guard": "action_running",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
@@ -149,7 +149,7 @@
       "event": "refresh",
       "guard": "has_person",
       "calls": [
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",

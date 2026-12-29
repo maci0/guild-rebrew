@@ -8,7 +8,7 @@
   "summary": "Confirms the start of a courtship with the target. Accept sends command 0x41 and steps the command queue until the command has a status, then returns 1.",
   "sources": [
     {
-      "function": "d2_RunWerbungDialog",
+      "function": "ob_WerbungChoosePartnerAction",
       "module": "GOLDTL",
       "va": "0x005d2d30",
       "basis": "source"
@@ -57,7 +57,7 @@
     {
       "id": "open",
       "label": "Form open (text 0x1ce5)",
-      "doc": "Shows the target and the step count from gm_CalcWerbungSteps. Loop flags 0x657c7."
+      "doc": "Shows the target and the step count from ob_calc_WerbungsDauer. Loop flags 0x657c7."
     },
     {
       "id": "wait",
@@ -67,7 +67,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The question whether to start the Werbung (courtship) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The question whether to start the Werbung (courtship) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],
@@ -80,7 +80,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog:20",
+      "src": "ob_WerbungChoosePartnerAction:20",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -90,7 +90,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunWerbungDialog:24",
+      "src": "ob_WerbungChoosePartnerAction:24",
       "doc": "The player agrees to start courting the target and the order is sent."
     },
     {
@@ -102,7 +102,7 @@
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
-      "src": "d2_RunWerbungDialog:35",
+      "src": "ob_WerbungChoosePartnerAction:35",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
     },
     {
@@ -118,7 +118,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog:38",
+      "src": "ob_WerbungChoosePartnerAction:38",
       "doc": "The server confirmed; the courtship has started and the caller is told so."
     },
     {
@@ -129,7 +129,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog:41",
+      "src": "ob_WerbungChoosePartnerAction:41",
       "doc": "The player declines. The dialog closes without doing anything."
     }
   ],

@@ -4,7 +4,7 @@ Generated from [`data/game-rules/meisterpruefung-trigger.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [People and dynasties](map-game-rules-people.md)
 
-In the hourly character update gm_UpdateEntityAgingAndTraining lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.
+In the hourly character update main_CheckMeister lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/meisterpruefung-trigger)
 
@@ -41,17 +41,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | hour |  | Ready for the exam? | The hourly update reaches the character. For most kinds field +0x174 is set to 1 first; its meaning is not established. |  | `cm_RequestChangeAttribute` | `gm_UpdateEntityAgingAndTraining:1` |
-| 1 | Exam started | hour |  | Ready for the exam? | An hour has passed, and it is checked again whether the craftsman can take an exam. |  |  | `gm_UpdateEntityAgingAndTraining:1` |
-| 2 | Ready for the exam? | automatic | `kind == 6 \|\| kind == 7 \|\| kind >= 10` | Idle | Dynasty characters (kind 6 and 7) are not promoted here and only get field +0x174 set; kinds 10 and above are skipped. |  | `cm_RequestChangeAttribute` | `gm_UpdateEntityAgingAndTraining:60` |
-| 3 | Ready for the exam? | automatic | `!has_trade \|\| exam_running \|\| grade == 0 \|\| grade >= 6 \|\| !trained \|\| ap < 0` | Idle | No trade, an exam already under way, the top grade reached, training not finished or no action points. |  | `he_StartHandlungSearch` `gm_CalcActionCompletionTime` | `gm_UpdateEntityAgingAndTraining:35` |
-| 4 | Ready for the exam? | automatic |  | Exam started | The exam action for the next grade is started. | `ap -= 4`<br>`exams++` | `cm_SendCopyEntityData` `gm_ModifyHealth` | `gm_UpdateEntityAgingAndTraining:40` |
+| 0 | Idle | hour |  | Ready for the exam? | The hourly update reaches the character. For most kinds field +0x174 is set to 1 first; its meaning is not established. |  | `cm_RequestChangeAttribute` | `main_CheckMeister:1` |
+| 1 | Exam started | hour |  | Ready for the exam? | An hour has passed, and it is checked again whether the craftsman can take an exam. |  |  | `main_CheckMeister:1` |
+| 2 | Ready for the exam? | automatic | `kind == 6 \|\| kind == 7 \|\| kind >= 10` | Idle | Dynasty characters (kind 6 and 7) are not promoted here and only get field +0x174 set; kinds 10 and above are skipped. |  | `cm_RequestChangeAttribute` | `main_CheckMeister:60` |
+| 3 | Ready for the exam? | automatic | `!has_trade \|\| exam_running \|\| grade == 0 \|\| grade >= 6 \|\| !trained \|\| ap < 0` | Idle | No trade, an exam already under way, the top grade reached, training not finished or no action points. |  | `he_ff_Handlung` `gm_CalcActionCompletionTime` | `main_CheckMeister:35` |
+| 4 | Ready for the exam? | automatic |  | Exam started | The exam action for the next grade is started. | `ap -= 4`<br>`exams++` | `cm_SendCopyEntityData` `gm_ModifyHealth` | `main_CheckMeister:40` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `hour` | gm_UpdateEntityAgingAndTraining(index) | Called per character from gm_ApplyHourlyEntityUpdates. |
+| `hour` | main_CheckMeister(index) | Called per character from main_CheckPlayer. |
 
 ## Variables
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 | `kind` | input | int | 5 | 0..20 | Character kind byte. |
 | `has_trade` | input | bool | 1 |  | stat_category is not 0: the character has a trade. |
 | `grade` | input | int | 1 | 0..6 | gm_GetOppositeStatIndex of the trade level; must be 1 to 5 for a further exam. |
-| `exam_running` | input | bool | 0 |  | he_StartHandlungSearch finds an action of kind 0x24 for this character. |
+| `exam_running` | input | bool | 0 |  | he_ff_Handlung finds an action of kind 0x24 for this character. |
 | `trained` | input | bool | 0 |  | gm_CalcActionCompletionTime returned at least 1.0: the training for the next grade is complete. |
 | `ap` | internal | int | 4 | -8..16 | Action points of the character (+0x194); must not be negative. |
 | `exams` | output | int | 0 |  | Exams started. |
@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateEntityAgingAndTraining` | C source | EXACT | GOLDTL `0x00541ff0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_CheckMeister` | C source | EXACT | GOLDTL `0x00541ff0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

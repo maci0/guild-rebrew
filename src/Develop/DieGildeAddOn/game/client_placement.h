@@ -14,13 +14,13 @@ typedef struct LC_OBJECT_LIST {
 	int count;
 } LC_OBJECT_LIST;
 
-int lc_GetBauplatzPrefix(int key, char* out);
+int lc_GetGebaeudeBauklasse(int key, char* out);
 int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj);
-char lc_MatchGebaeudeBauplatzNode(char* object, void* context);
-char lc_CollectVegetationObjects(char* object, void* context);
-char lc_CollectVegetationObjects(char* object, void* context);
-void lc_SetVegetationVisible(char* node, int flag);
+char lc_GetGebaeudeBauplatzHelper(char* object, void* context);
+char lc_GetBauplatzVegetationHelper(char* object, void* context);
+char lc_GetBauplatzVegetationHelper(char* object, void* context);
+void lc_SetBauplatzVegetationVisible(char* node, int flag);
 int gm_CheckSecondaryAmountThreshold(int id, char* thr);
-void lc_UpdateBuildingVegetation(char* e);
+void lc_ValidateBauplatz(char* e);
 
 #endif

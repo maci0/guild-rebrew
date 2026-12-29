@@ -8,7 +8,7 @@
   "summary": "Modal click menu in the Kirche (church). The entries depend on d2_SelectedEntityUiFlags bit 0x200 and on whether the church belongs to another player. Clicks open the sermon, baptism, confession or donation dialog.",
   "sources": [
     {
-      "function": "d2_RunKircheMenu",
+      "function": "lc_KircheInnenraum",
       "module": "GOLDTL",
       "va": "0x005acc80",
       "status": "RELOC",
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0xf2) is nonzero, so ob_KIRCHE_BEICHTSTUHLRAUM is registered."
+      "doc": "gm_ff_Objekt(e+0x5d, 2, 6, 0, 0xf2) is nonzero, so ob_KIRCHE_BEICHTSTUHLRAUM is registered."
     },
     {
       "name": "cheat",
@@ -58,10 +58,10 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_RunChurchSermonDialog",
-        "2": "d2_RunTaufeDialog",
-        "3": "d2_OpenBeichteDialog",
-        "4": "d2_RunKircheSpendenDialog"
+        "1": "lc_KirchePredigtInit",
+        "2": "lc_KircheTaufe",
+        "3": "lc_KircheBeichte",
+        "4": "lc_KircheSpenden"
       },
       "doc": "Last sub dialog started."
     }
@@ -69,7 +69,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunKircheMenu(e, msg)",
+      "label": "lc_KircheInnenraum(e, msg)",
       "doc": "The game calls this function to open the screen."
     },
     {
@@ -99,7 +99,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop reports that this room menu is over, for example because the player left the room."
     }
   ],
@@ -131,7 +131,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKircheMenu:12",
+      "src": "lc_KircheInnenraum:12",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -145,9 +145,9 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKircheMenu:32",
+      "src": "lc_KircheInnenraum:32",
       "calls": [
-        "d2_RunChurchSermonDialog"
+        "lc_KirchePredigtInit"
       ],
       "doc": "The player clicks the pulpit hotspot and the Predigt (sermon) dialog opens. Bit 0x200 is read as: the player controls this building."
     },
@@ -159,11 +159,11 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKircheMenu:35",
+      "src": "lc_KircheInnenraum:35",
       "calls": [
-        "d2_RunTaufeDialog"
+        "lc_KircheTaufe"
       ],
-      "doc": "The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true it is called from d2_RunKircheMenu:35 and again from d2_RunKircheMenu:46."
+      "doc": "The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true it is called from lc_KircheInnenraum:35 and again from lc_KircheInnenraum:46."
     },
     {
       "from": "menu",
@@ -173,9 +173,9 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKircheMenu:40",
+      "src": "lc_KircheInnenraum:40",
       "calls": [
-        "d2_OpenBeichteDialog"
+        "lc_KircheBeichte"
       ],
       "doc": "A visitor clicks the confessional. It is only offered when the church has a confessional object (type 0xf2)."
     },
@@ -187,9 +187,9 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunKircheMenu:43",
+      "src": "lc_KircheInnenraum:43",
       "calls": [
-        "d2_RunKircheSpendenDialog"
+        "lc_KircheSpenden"
       ],
       "doc": "A visitor clicks the donation box and the Spenden (donation) dialog opens."
     },
@@ -201,9 +201,9 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKircheMenu:51",
+      "src": "lc_KircheInnenraum:51",
       "calls": [
-        "d2_OpenBeichteDialog"
+        "lc_KircheBeichte"
       ],
       "doc": "With the all entities controllable cheat active, key 0x30 opens the confession dialog directly."
     },
@@ -211,12 +211,12 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKircheMenu:13",
+      "src": "lc_KircheInnenraum:13",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ],
   "notes": [
-    "The click dispatch at d2_RunKircheMenu:38 only tests e+0x27 against gm_LocalPlayerSlot, while registration at d2_RunKircheMenu:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.",
+    "The click dispatch at lc_KircheInnenraum:38 only tests e+0x27 against gm_LocalPlayerSlot, while registration at lc_KircheInnenraum:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.",
     "Addresses: GOLD 0x005a3960, GOLDDE 0x005a3810, GOLDTL 0x005acc80 and GOLDDETL 0x00591790."
   ]
 }

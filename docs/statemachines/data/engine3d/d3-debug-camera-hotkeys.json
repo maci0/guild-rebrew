@@ -5,11 +5,11 @@
   "parent": "map-engine3d-camera",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.",
+  "summary": "HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.",
   "stateVar": "d3_DebugHotkeyLastScancode",
   "sources": [
     {
-      "function": "d3_HandleDebugCameraHotkeys",
+      "function": "HandleKeys",
       "module": "GOLDTL",
       "va": "0x00448b10",
       "status": "RELOC",
@@ -71,7 +71,7 @@
   "events": [
     {
       "id": "frame",
-      "label": "d3_HandleDebugCameraHotkeys()",
+      "label": "HandleKeys()",
       "doc": "The debug key check runs with the last keyboard scancode."
     }
   ],
@@ -134,8 +134,8 @@
         "last = scancode"
       ],
       "calls": [
-        "d3_TraverseSceneObjects",
-        "d3_InvalidateSceneRenderCache",
+        "d3_EnumObjectsUniverseNoUserData",
+        "d3_InvalidateAll",
         "d3_ResetRenderStates"
       ],
       "doc": "S steps the shadow switch one position (see the child machine), then every scene object is visited with mask 0x1ff, the render cache is invalidated and render states are reset.",
@@ -163,7 +163,7 @@
         "quality_bit2 = !quality_bit2"
       ],
       "calls": [
-        "d3_InvalidateSceneRenderCache",
+        "d3_InvalidateAll",
         "d3_ResetRenderStates"
       ],
       "doc": "B toggles anisotropic texture filtering: mask 0x02 is flipped in a copy of the render quality flags, which d3_ResetRenderStates applies to texture stage 0 and stores back (d3_ResetRenderStates:21-34,70).",

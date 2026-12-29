@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-kerker-zelle-menu.json`](../../data/ui/ui-d2-kerk
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal click menu inside a Kerker (dungeon) cell. On entry it spawns or moves the prisoner character, then each frame registers the clickable status texts and routes a click to the kidnap, ransom or escape dialog. It ends when main_RunFrameLoop returns 0 and then destroys the character it spawned.
+Modal click menu inside a Kerker (dungeon) cell. On entry it spawns or moves the prisoner character, then each frame registers the clickable status texts and routes a click to the kidnap, ransom or escape dialog. It ends when MASTER returns 0 and then destroys the character it spawned.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-kerker-zelle-menu)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The player is not in this room view. The menu function has not been called. |  |
 | Prisoner setup |  | choice | The game makes the prisoner visible in the cell before the menu starts. Looks up the prisoner and spawns its character at dummy_EINGANG_ZELLE when needed. |  |
-| Menu loop |  | normal | In the Kerker (dungeon) cell the player can click the hotspots for kidnapping, ransom and breakout. main_RunFrameLoop(d2_RunKerkerZelleMenu, 0x67fff). Status texts are registered again every frame. | [Loesegeld dialog](ui-d2-loesegeld-dialog.md) |
+| Menu loop |  | normal | In the Kerker (dungeon) cell the player can click the hotspots for kidnapping, ransom and breakout. MASTER(d2_RunKerkerZelleMenu, 0x67fff). Status texts are registered again every frame. | [Loesegeld dialog](ui-d2-loesegeld-dialog.md) |
 | Closed |  | final | The player has left the cell. A prisoner figure spawned only for this view is removed again. |  |
 
 ## Transitions
@@ -53,7 +53,7 @@ stateDiagram-v2
 | 3 | Menu loop | click-kidnap | `ui_flag_200` | Menu loop | The player clicks the kidnap hotspot (text 6583) and the Entfuehrung (kidnapping) dialog opens. | `opened = 1` | `d2_StartEntfuehrungDialog` | `d2_RunKerkerZelleMenu:49` |
 | 4 | Menu loop | click-ransom | `ui_flag_200` | Menu loop | The player clicks the ransom hotspot (text 6595) and the Loesegeld (ransom) dialog opens. | `opened = 2` | `d2_RunLoesegeldDialog` | `d2_RunKerkerZelleMenu:53` |
 | 5 | Menu loop | click-escape | `has_prisoner && own_prisoner` | Menu loop | The player is the prisoner in this cell and clicks the breakout hotspot (text 16367). The game tries to free the prisoner. | `opened = 3` | `d2_AttemptThiefRescue` | `d2_RunKerkerZelleMenu:56` |
-| 6 | Menu loop | loop-end |  | Closed | The player leaves the cell. A figure spawned on entry is destroyed so the prisoner is not left standing there. | `destroyed = spawned && has_prisoner` | `ch_DestroyCharacter` | `d2_RunKerkerZelleMenu:62` |
+| 6 | Menu loop | loop-end |  | Closed | The player leaves the cell. A figure spawned on entry is destroyed so the prisoner is not left standing there. | `destroyed = spawned && has_prisoner` | `ch_Kill` | `d2_RunKerkerZelleMenu:62` |
 
 ## Events
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 | `click-kidnap` | Click contact_ENTFUEHREN | sv_ClickedObjekt equals the handle of text 6583. |
 | `click-ransom` | Click contact_LOESEGELD | sv_ClickedObjekt equals the handle of text 6595. |
 | `click-escape` | Click contact_AUSBRECHEN | sv_ClickedObjekt equals the handle of text 16367. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
 
 ## Variables
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 | `own_prisoner` | input | bool | 0 |  | The prisoner is the local player's entity and its field +0x1b1 is above 0. Enables AUSBRECHEN. |
 | `spawned` | internal | bool | 0 |  | A character was spawned on entry and must be destroyed on exit. |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_StartEntfuehrungDialog, 2 = d2_RunLoesegeldDialog, 3 = d2_AttemptThiefRescue | Last sub dialog started. |
-| `destroyed` | output | bool | 0 |  | ch_DestroyCharacter ran on exit. |
+| `destroyed` | output | bool | 0 |  | ch_Kill ran on exit. |
 
 ## Sources
 

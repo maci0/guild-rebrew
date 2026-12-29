@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Question shown | The player clicked something in the room while the cabinet was busy. | `cleared = 0` | `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunDomizilKabinettDialog:12` |
-| 1 | Question shown | click-ok | `can_pay` | Closed | The player pays the cost and the pending cabinet entry is removed. The dialog waits for the server before closing. | `cleared = 1` | `d2_CheckActionBlocker` `gm_ModifyHealth` `cm_RequestChangeAttribute` | `d2_RunDomizilKabinettDialog:30` |
+| 1 | Question shown | click-ok | `can_pay` | Closed | The player pays the cost and the pending cabinet entry is removed. The dialog waits for the server before closing. | `cleared = 1` | `sv_CompareSpielerAps` `gm_ModifyHealth` `cm_RequestChangeAttribute` | `d2_RunDomizilKabinettDialog:30` |
 | 2 | Question shown | click-ok |  | Question shown | The player cannot pay the cost, so the question stays. |  |  | `d2_RunDomizilKabinettDialog:30` |
 | 3 | Question shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunDomizilKabinettDialog:52` |
 | 4 | Question shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilKabinettDialog:25` |
@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_pay` | input | bool | 1 |  | d2_CheckActionBlocker(local player, cost) == 1. |
+| `can_pay` | input | bool | 1 |  | sv_CompareSpielerAps(local player, cost) == 1. |
 | `cleared` | output | bool | 0 |  | Fields +0x1c and +0x20 were reset to 0. |
 
 ## Sources
@@ -72,6 +72,6 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - What the pending entry is (a running poison or spy action, by the contacts of the menu) is not visible in this file. The cost is in action points: gm_ModifyHealth changes field +0x194.
-- The wait loop calls main_RunFrameLoop(0, 0x20007). Loop flags 0x677c7.
+- The wait loop calls MASTER(0, 0x20007). Loop flags 0x677c7.

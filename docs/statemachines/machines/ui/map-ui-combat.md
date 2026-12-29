@@ -106,7 +106,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_ShowCombatCommandForm` | C source | EXACT | GOLDTL `0x004cffe0` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
-| `d2_ShowCombatEndCutscene` | native disassembly | EXACT | GOLDTL `0x004d6170` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
+| `cmb_Finished` | native disassembly | EXACT | GOLDTL `0x004d6170` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `d2_ShowCombatSlotStatus` | C source | EXACT | GOLDTL `0x004cfe60` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `d2_UpdateCombatFrame` | C source | EXACT | GOLDTL `0x004d7d70` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |
 | `d2_UpdateCombatUnitHud` | C source | EXACT | GOLDTL `0x004d0a20` | [`cut_combat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_combat.c) |

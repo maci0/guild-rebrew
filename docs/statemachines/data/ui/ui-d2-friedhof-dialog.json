@@ -28,7 +28,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_CheckEntityStock(local player, 16000, town)."
+   "doc": "sv_CompareSpielerWaehrung(local player, 16000, town)."
   },
   {
    "name": "server_ok",
@@ -113,7 +113,7 @@
    "event": "click-ok",
    "guard": "!is_owner && !can_pay",
    "calls": [
-    "gm_CheckEntityStock"
+    "sv_CompareSpielerWaehrung"
    ],
    "doc": "The player cannot pay the 16000, so nothing happens.",
    "src": "d2_RunFriedhofDialog:38"
@@ -129,7 +129,7 @@
    "calls": [
     "gv_SendMoveSlotEntry",
     "cm_GetCommandStatus",
-    "main_RunFrameLoop"
+    "MASTER"
    ],
    "doc": "The server accepted the move.",
    "src": "d2_RunFriedhofDialog:64"
@@ -140,8 +140,8 @@
    "event": "click-ok",
    "calls": [
     "gv_SendMoveSlotEntry",
-    "io_FormatTextBuffer",
-    "d2_ShowModalMessageBox"
+    "io_sprintf",
+    "sv_MessageBox"
    ],
    "doc": "The server rejected the move (status 2); text 0x411b tells the player and the question stays.",
    "src": "d2_RunFriedhofDialog:60"
@@ -162,7 +162,7 @@
   }
  ],
  "notes": [
-  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "While waiting for the server the dialog pumps main_RunFrameLoop with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (d2_RunFriedhofDialog:55-58)."
+  "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
+  "While waiting for the server the dialog pumps MASTER with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (d2_RunFriedhofDialog:55-58)."
  ]
 }

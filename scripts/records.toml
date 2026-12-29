@@ -119,7 +119,7 @@ default_records = [
 
 [records.entity_slot]
 access_views = true
-seed_locals = ["gm_AllocClientSpieler:slot", "gm_CreateCharacterEntity:slot", "amt_InitOfficeHolders:p", "d2_RunBlutracheDialog:target", "d2_RunCharacterDebugDialog:p", "d2_RunEhrerbietungDialog:target", "d2_RunGeliebteDetailDialog:v10", "d2_RunSchleichendeLaehmungDialog:sel", "d2_RunSpyCabinetDialog:targetEntity", "d2_RunZigeunerBlutracheDialog:p", "d2_ShowAnschwaerzenDialog:accused", "d2_ShowAnschwaerzenDialog:judge", "d2_ShowGeliebteDialog:sel", "d2_ShowHauntingDialog:v", "gm_ObjApplyAction0x5b:r", "gm_ObjBefriendOppositeGender:obj", "gm_ObjCreateMutualRivalry:a", "gm_ObjCreateMutualRivalry:b", "gm_ObjDrainRandomSkill:r", "gm_ObjGrantAffinity25:e", "gm_ObjLowerMutualAffinity:firstTarget", "gm_ObjLowerMutualAffinity:secondTarget", "gm_ObjSabotageBuildingHealth:e", "gm_ObjSendTargetMsg0xa3:r", "gm_ObjSetEntityFlag0x100000:r", "gm_ObjSetEntityFlag0x200000:p", "gm_ObjSetEntityFlag0x400000:r", "gm_ObjTriggerMultiCrimes:obj", "gm_ObjTriggerRandomCrime:obj", "gm_UseSkillModifier82Stats3And2:e", "gm_UseSkillModifier82Stats3And5:r"]
+seed_locals = ["gm_AllocClientSpieler:slot", "gm_CreateCharacterEntity:slot", "init_Stadtaemter:p", "d2_RunBlutracheDialog:target", "d2_RunCharacterDebugDialog:p", "d2_RunEhrerbietungDialog:target", "d2_RunGeliebteDetailDialog:v10", "d2_RunSchleichendeLaehmungDialog:sel", "d2_RunSpyCabinetDialog:targetEntity", "d2_RunZigeunerBlutracheDialog:p", "d2_ShowAnschwaerzenDialog:accused", "d2_ShowAnschwaerzenDialog:judge", "d2_ShowGeliebteDialog:sel", "d2_ShowHauntingDialog:v", "gm_ObjApplyAction0x5b:r", "gm_ObjBefriendOppositeGender:obj", "gm_ObjCreateMutualRivalry:a", "gm_ObjCreateMutualRivalry:b", "gm_ObjDrainRandomSkill:r", "gm_ObjGrantAffinity25:e", "gm_ObjLowerMutualAffinity:firstTarget", "gm_ObjLowerMutualAffinity:secondTarget", "gm_ObjSabotageBuildingHealth:e", "gm_ObjSendTargetMsg0xa3:r", "gm_ObjSetEntityFlag0x100000:r", "gm_ObjSetEntityFlag0x200000:p", "gm_ObjSetEntityFlag0x400000:r", "gm_ObjTriggerMultiCrimes:obj", "gm_ObjTriggerRandomCrime:obj", "gm_UseSkillModifier82Stats3And2:e", "gm_UseSkillModifier82Stats3And5:r"]
 struct_name = "ENTITY_SLOT"
 header = "src/Develop/DieGildeAddOn/game/entity_slot.h"
 include = "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -163,7 +163,7 @@ seed_params = [
     "ahm_RequestApplyColorComponent:0",
     "ahm_RequestSetMatchingSlotValue:0",
     "ai_ArmMeisterWorkers:0",
-    "ai_BuildActionCandidates:0",
+    "amt_GenTargets4Plr:0",
     "ai_BuyStallGoods:0",
     "ai_CalcAngriff:0",
     "ai_CalcMeisterBank:0",
@@ -255,15 +255,15 @@ seed_params = [
     "d2_ShowGiftDialog:1",
     "d2_ShowPersonTooltip:0",
     "d2_ShowSpielerInfoDialog:0",
-    "d3_FindNearestConquerNode:0",
-    "d3_FindNearestEnemyWare:0",
-    "d3_FindNearestEscapeNode:0",
+    "cmb_GetBestConquerField:0",
+    "cmb_GetBestGood:0",
+    "cmb_GetNearestEscape:0",
     "gm_ApplyAssassinDamage:0",
     "gm_ApplyAssassinDamage:1",
-    "gm_ApplyBardPoemEffect:0",
+    "lr_Exec:0",
     "gm_ApplyPromotionRoleChange:0",
     "gm_ApplyRandomEntityDefect:0",
-    "gm_CalcBardPoemCost:0",
+    "lr_CalcCost:0",
     "gm_CalcCrimeReportChance:0",
     "gm_CalcPersonBirthDate:0",
     "gm_CalcScaledWealthValue:0",
@@ -272,9 +272,9 @@ seed_params = [
     "gm_CalcTrialTortureFee:0",
     "gm_CalcTrialTortureFee:1",
     "gm_CanEvaluateMaster:0",
-    "gm_CheckCityStatThresholds:0",
+    "mis_ChkAnarchie:0",
     "gm_CheckCombinedAmountThreshold:0",
-    "gm_CheckEconomyCandidateLimit:0",
+    "mis_ChkExitus:0",
     "gm_CheckPrimaryAmountThreshold:0",
     "gm_CheckStatRankThreshold:0",
     "gm_ClearRandomSicknessBit:0",
@@ -289,22 +289,22 @@ seed_params = [
     "gm_GetBuildingUiFlags:0",
     "gm_GetEntityDate:0",
     "gm_HandleErpressung:1",
-    "gm_HasAllCategoryBuildings:0",
-    "gm_HasBuildingGroupMonopoly:0",
-    "gm_HasMatureCategory2Building:0",
+    "mis_ChkMonopolUmland:0",
+    "mis_ChkMonopol_Handwerk:0",
+    "mis_ChkBauherr:0",
     "gm_HasMinDynastyWealth:0",
     "gm_HasMinEntityGold:0",
     "gm_HasMinOwnedEntityPercent:0",
     "gm_HasMissionOfficeWithinLimit:0",
-    "gm_HasSkillThreshold:0",
-    "gm_HasThreeFullyEquippedBuildings:0",
-    "gm_HasThreeType7Entities:0",
+    "mis_ChkTalente:0",
+    "mis_ChkExpansion:0",
+    "mis_ChkGraf:0",
     "gm_InitCardGame:0",
     "gm_IsActionAllowedForEntity:0",
     "gm_LiquidateEntityAssets:0",
     "gm_RecordAssassinEvidence:0",
     "gm_RecordAssassinEvidence:1",
-    "gm_ResetMissionEntry:0",
+    "mis_Invalidate:0",
     "gm_ResolveWirtshausOffer:0",
     "gm_TryAutoUpgradeBuildingSlots:1",
     "gm_UpdateWorkerArrival:0",
@@ -544,12 +544,12 @@ table_struct_types = [
     "LinkedNode",
 ]
 producer_functions = [
-    "gm_FindEntityActiveItem",
+    "cmb_GetPlayerWeaponObject",
     "gm_FindPublicTreasury",
     "gm_FindCityItemHolder",
     "gm_FindBuildingPrimarySlot",
-    "gm_QueryEntities",
-    "gm_NextEntityQueryMatch",
+    "gm_ff_Objekt",
+    "gm_fn_Objekt",
     "gm_FindRecordById",
     "gm_AllocateObjectSlot",
     "gm_AllocObjekt",
@@ -579,7 +579,7 @@ seed_params = [
     "d2_ShowDunkleEcke:1",
     "d2_UpdateDependencyDiagram:1",
     "d2_UpdateProduktionPanels:3",
-    "evt_StartShopIntroScript:1",
+    "init_StartPurchaseScript:1",
     "gm_GetFreeStorageSlotCapacity:0",
     "gm_GetWareIconId:0",
     "gm_HandleAllianceCommand:2",
@@ -691,12 +691,13 @@ include = "Develop/DieGildeAddOn/game/weapon_spec.h"
 stride = 0x5c
 tables = [
     "gm_WeaponSpecs",
+    "cmb_WeaponDesc",
 ]
 table_addrs = []
 table_struct_types = []
 producer_functions = [
-    "gm_LookupWeaponSpec",
-    "gm_GetEquippedCombatGear",
+    "cmb_GetWeaponDesc",
+    "cmb_GetPlayerWeapon",
 ]
 
 [records.weapon_spec.field_records]
@@ -929,7 +930,7 @@ seed_params = [
     "d3_TransformPoint:0",
     "d3_TransformToObjectSpace:0",
     "d3_TransformWorldPointToRef:1",
-    "d3_UpdateBuildingSlotVisibility:0",
+    "init_SetObjectVisible:0",
     "d3_UpdateObjectLighting:0",
     "d3_UpdateObjectLodAndLighting:0",
     "d3_UpdateObjectLodMesh:0",
@@ -1405,7 +1406,7 @@ seed_params = [
 [records.d3_universe_gold.field_records]
 
 [records.d2_shape_bank]
-seed_locals = ["d2_ConvertShapeBankTo16:n"]
+seed_locals = ["shp_ConvertShapeBank:n"]
 struct_name = "D2_SHAPE_BANK"
 header = "src/Develop/Units/d2.v1/d2_shape_bank.h"
 include = "Develop/Units/d2.v1/d2_shape_bank.h"
@@ -1416,7 +1417,7 @@ table_struct_types = []
 producer_functions = []
 seed_params = [
     "d2_BuildShapeBank:0",
-    "d2_ConvertShapeBankTo16:0",
+    "shp_ConvertShapeBank:0",
     "d2_GetShapeListEntry:0",
 ]
 skip_files = [
@@ -1853,7 +1854,7 @@ struct_name = "BARD_EVENT"
 header = "src/Develop/DieGildeAddOn/game/bard_event.h"
 include = "Develop/DieGildeAddOn/game/bard_event.h"
 stride = 0x30
-producer_functions = ["gm_GetBardEventEntry"]
+producer_functions = ["lr_GetEntry"]
 tables = []
 seed_locals = []
 
@@ -1977,8 +1978,8 @@ struct_name = "SHP_SHAPE_HEADER"
 header = "src/Develop/Units/d2.v1/shp_shape_header.h"
 include = "Develop/Units/d2.v1/shp_shape_header.h"
 stride = 0x32
-producer_functions = ["shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS", "shp_Convert24To16", "shp_Convert8To16", "shp_EncodeSpriteBlock", "d2_GrabBit8", "d2_GetResourceBankEntry"]
-seed_locals = ["shp_EncodeSpriteBlock:b", "shp_GrabBit16:shapeBuf", "shp_GrabBit24:buf", "shp_GrabBit24NoRS:v6", "d2_GrabBit8:v7", "shp_Convert24To16:res", "shp_Convert8To16:res", "shp_Convert8To16:src"]
+producer_functions = ["shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS", "shp_Convert24To16", "shp_Convert8To16", "shp_EncodeSpriteBlock", "shp_GrabBit8", "d2_GetResourceBankEntry"]
+seed_locals = ["shp_EncodeSpriteBlock:b", "shp_GrabBit16:shapeBuf", "shp_GrabBit24:buf", "shp_GrabBit24NoRS:v6", "shp_GrabBit8:v7", "shp_Convert24To16:res", "shp_Convert8To16:res", "shp_Convert8To16:src"]
 
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.d3_particle_system]
@@ -1995,7 +1996,7 @@ struct_name = "D2_BOOK_RECORD"
 header = "src/Develop/Units/d2.v1/d2_book_record.h"
 include = "Develop/Units/d2.v1/d2_book_record.h"
 stride = 0x274
-producer_functions = ["d2_OpenBook", "d2_OpenJournalBook"]
+producer_functions = ["d2_OpenBook", "sv_OpenBook"]
 seed_locals = ["d2_OpenBook:book"]
 
 # Allocation extent/header evidenced at the listed constructor sites.
@@ -2148,8 +2149,8 @@ header = "src/Develop/Units/d3/d3_quadtree_record.h"
 include = "Develop/Units/d3/d3_quadtree_record.h"
 stride = 0x48
 access_views = true
-producer_functions = ["d3_BuildSceneQuadtree", "d3_CollectObjectsInBounds"]
-seed_locals = ["d3_BuildSceneQuadtree:ctx", "d3_CollectObjectsInBounds:ctx"]
+producer_functions = ["d3q_Create", "d3q_AddAllInside"]
+seed_locals = ["d3q_Create:ctx", "d3q_AddAllInside:ctx"]
 [records.d3_quadtree_record.field_names]
 "0x30" = "object_count"
 "0x34" = "split_limit"
@@ -2157,16 +2158,16 @@ seed_locals = ["d3_BuildSceneQuadtree:ctx", "d3_CollectObjectsInBounds:ctx"]
 "0x44" = "scene_object_mask"
 
 [[records.d3_quadtree_record.consumer_params]]
-function = "d3_SplitQuadtreeNode"
+function = "d3q_SplitNode"
 param_index = 0
 [[records.d3_quadtree_record.consumer_params]]
-function = "d3_FreeQuadtreeNode"
+function = "d3q_Delete"
 param_index = 0
 [[records.d3_quadtree_record.consumer_params]]
-function = "d3_PopulateQuadtreeNode"
+function = "d3q_AddObjectTree"
 param_index = 1
 [[records.d3_quadtree_record.consumer_params]]
-function = "d3_CollectActiveMeshObjects"
+function = "d3q_AddObject2Node"
 param_index = 1
 
 [records.d2_control_gold]

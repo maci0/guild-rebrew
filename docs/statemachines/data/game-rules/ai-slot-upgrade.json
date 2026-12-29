@@ -5,10 +5,10 @@
   "parent": "map-game-rules-economy",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "gm_TryAutoUpgradeBuildingSlots lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.",
+  "summary": "ai_MeisterLagerBauen lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.",
   "sources": [
     {
-      "function": "gm_TryAutoUpgradeBuildingSlots",
+      "function": "ai_MeisterLagerBauen",
       "module": "GOLDTL",
       "va": "0x00487970",
       "basis": "source"
@@ -87,7 +87,7 @@
   "events": [
     {
       "id": "try",
-      "label": "gm_TryAutoUpgradeBuildingSlots(building, owner, chance)",
+      "label": "ai_MeisterLagerBauen(building, owner, chance)",
       "doc": "The AI considers an extension for one of its buildings."
     }
   ],
@@ -116,21 +116,21 @@
       "to": "gate",
       "event": "try",
       "doc": "A computer dynasty wants more room in its home; the conditions are checked.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:1"
+      "src": "ai_MeisterLagerBauen:1"
     },
     {
       "from": "ordered",
       "to": "gate",
       "event": "try",
       "doc": "The AI asks again, for the same or another building.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:1"
+      "src": "ai_MeisterLagerBauen:1"
     },
     {
       "from": "gate",
       "to": "idle",
       "guard": "!has_building || used || roll < chance",
       "doc": "No building, already upgraded this round, or the roll failed.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:20",
+      "src": "ai_MeisterLagerBauen:20",
       "calls": [
         "gm_RandomMod"
       ]
@@ -140,9 +140,9 @@
       "to": "idle",
       "guard": "(room_x <= 0 && room_y <= 0) || budget < 24000",
       "doc": "The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:37",
+      "src": "ai_MeisterLagerBauen:36",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ]
     },
@@ -159,12 +159,12 @@
         "cm_SendCopyEntityData",
         "cm_RequestMoveCredits",
         "main_GetLanguage",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendTraceEnd"
       ],
       "doc": "The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set.",
-      "src": "gm_TryAutoUpgradeBuildingSlots:97"
+      "src": "ai_MeisterLagerBauen:96"
     }
   ],
   "notes": [

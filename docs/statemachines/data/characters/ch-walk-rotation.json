@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "ch_UpdateWalkOnPath",
+      "function": "ch_WalkOnPathHandlePath",
       "module": "GOLDTL",
       "va": "0x00409c90",
       "basis": "source"
@@ -26,7 +26,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Yaw to the waypoint from d3_ComputeYawToTarget, in thousandths of a radian."
+      "doc": "Yaw to the waypoint from d3_GetYRotationAngle, in thousandths of a radian."
     },
     {
       "name": "clamped",
@@ -68,7 +68,7 @@
     {
       "id": "new-waypoint",
       "label": "waypoint loaded",
-      "doc": "ch_UpdateWalkOnPath stored a new yaw."
+      "doc": "ch_WalkOnPathHandlePath stored a new yaw."
     },
     {
       "id": "rotate",
@@ -103,22 +103,22 @@
       "to": "turn-neg",
       "event": "new-waypoint",
       "guard": "yaw_mrad < 0",
-      "doc": "Also the exact end retarget, which stores -1.0 (ch_UpdateWalkOnPath:149).",
-      "src": "ch_UpdateWalkOnPath:188"
+      "doc": "Also the exact end retarget, which stores -1.0 (ch_WalkOnPathHandlePath:145).",
+      "src": "ch_WalkOnPathHandlePath:184"
     },
     {
       "from": "*",
       "to": "turn-pos",
       "event": "new-waypoint",
       "guard": "yaw_mrad > 0",
-      "src": "ch_UpdateWalkOnPath:188",
+      "src": "ch_WalkOnPathHandlePath:184",
       "doc": "The new waypoint lies on the positive side of the character's heading."
     },
     {
       "from": "*",
       "to": "straight",
       "event": "new-waypoint",
-      "src": "ch_UpdateWalkOnPath:188",
+      "src": "ch_WalkOnPathHandlePath:184",
       "doc": "The new waypoint lies straight ahead."
     },
     {
@@ -127,7 +127,7 @@
       "event": "rotate",
       "guard": "abs(yaw_mrad) <= 40",
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:22",
       "doc": "The remaining angle is small enough to snap the character onto the waypoint heading."
@@ -141,7 +141,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:55",
       "doc": "The turn step of this frame covers the rest of the angle, so the turn ends."
@@ -155,7 +155,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "doc": "The fresh yaw overwrites +0x108, sign included.",
       "src": "ch_WalkOnPathRotation:19"
@@ -168,7 +168,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:48",
       "doc": "The character turns one more step and still does not face the waypoint."
@@ -179,7 +179,7 @@
       "event": "rotate",
       "guard": "abs(yaw_mrad) <= 40",
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:68",
       "doc": "The remaining angle is small enough to snap the character onto the waypoint heading."
@@ -193,7 +193,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:101",
       "doc": "The turn step of this frame covers the rest of the angle, so the turn ends."
@@ -207,7 +207,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:65",
       "doc": "The turn step went past the waypoint heading, so the character now has to turn back the other way."
@@ -220,7 +220,7 @@
         "slow_ramp = abs(yaw_mrad) > 2094"
       ],
       "calls": [
-        "d3_SetObjectEulerRotation"
+        "d3_SetObjectAngleDirect"
       ],
       "src": "ch_WalkOnPathRotation:94",
       "doc": "The character turns one more step and still does not face the waypoint."

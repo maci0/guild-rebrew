@@ -1,7 +1,7 @@
 #ifndef D2_CONTROL_KIND_H
 #define D2_CONTROL_KIND_H
 
-/* Inferred names; evidence: kind assignments in d2_CreateTextButton, d2_CreateWindow, d2_ShowTxt, d2_AppendWindowText and d2_CreateBitmapElement; inferred names. */
+/* Inferred names; evidence: kind assignments in d2_CreateButton, d2_CreateWindow, d2_ShowTxt, d2_AppendWindowText and d2_CreateBitmapElement; inferred names. */
 typedef enum D2_CONTROL_KIND {
 	d2_CONTROL_TEXT_BUTTON = 0x9,
 	d2_CONTROL_WINDOW = 0x40,

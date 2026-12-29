@@ -60,9 +60,9 @@ stateDiagram-v2
 | 2 | Type list out of date | frame |  | Menu open | The right window is filled with the buildings of the chosen category. gm_CanBuildBuildingType 1 adds a clickable type with price unless its prototype category is 0x0f or 6; result 2 adds a locked placeholder (image 0x4fb). | `shownCategory = category`<br>`treasuryMode = category == 3` | `d2_ClearWindowChildren` `gm_FindPublicTreasury` `gm_GetBuildingTypeCategory` `gm_CanBuildBuildingType` `gm_CalcBuildingCost` `d2_FormatCurrencyString` | `0x00599603` |
 | 3 | Menu open | cat-btn | `clickedCategory != category` | Type list out of date | The player picks another building category; its list of building types has to be drawn. | `category = clickedCategory` |  | `0x00599603` |
 | 4 | Menu open | cat-btn |  | Menu open | The player clicked the category already shown; nothing changes. |  |  | `0x00599603` |
-| 5 | Menu open | type-btn | `fundsOk` | In lc_GebaeudeAusrichten (form hidden) | The player chose a building type and can afford it. The menu hides so the building outline can be placed in the town. |  | `gm_CalcBuildingCost` `d2_CheckFundsAndNotify` `gm_CheckEntityStock` `d2_SetFormVisibility` `lc_GebaeudeAusrichten` | `0x00599983` |
-| 6 | Menu open | type-btn |  | Menu open | Not enough money: only the highlight moves to the clicked element. |  | `gm_CalcBuildingCost` `d2_CheckFundsAndNotify` `gm_CheckEntityStock` | `0x00599963` |
-| 7 | In lc_GebaeudeAusrichten (form hidden) | returned | `placed` | Form destroyed | Command 0x0d carries type, cost, position, yaw and the placement path name. The context entity is the city for category 3, else the player. | `built = 1`<br>`treasuryMode = 0` | `d3_TransformPoint` `d3_ComputeObjectYawToTarget` `cm_SendCopyEntityData` `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x00599a78` |
+| 5 | Menu open | type-btn | `fundsOk` | In lc_GebaeudeAusrichten (form hidden) | The player chose a building type and can afford it. The menu hides so the building outline can be placed in the town. |  | `gm_CalcBuildingCost` `sv_CompareInventarBarvermoegen` `sv_CompareSpielerWaehrung` `d2_SetFormVisibility` `lc_GebaeudeAusrichten` | `0x00599983` |
+| 6 | Menu open | type-btn |  | Menu open | Not enough money: only the highlight moves to the clicked element. |  | `gm_CalcBuildingCost` `sv_CompareInventarBarvermoegen` `sv_CompareSpielerWaehrung` | `0x00599963` |
+| 7 | In lc_GebaeudeAusrichten (form hidden) | returned | `placed` | Form destroyed | Command 0x0d carries type, cost, position, yaw and the placement path name. The context entity is the city for category 3, else the player. | `built = 1`<br>`treasuryMode = 0` | `d3r_World` `d3_ComputeObjectYawToTarget` `cm_SendCopyEntityData` `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x00599a78` |
 | 8 | In lc_GebaeudeAusrichten (form hidden) | returned | `!placed` | Menu open | The player aborted the placement, so the menu comes back. |  | `d2_SetFormVisibility` | `0x00599a8f` |
 | 9 | Menu open | rmb |  | Form destroyed | The player right clicks to leave the build menu without building. | `treasuryMode = 0` | `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x00599aa7` |
 | 10 | Type list out of date | rmb |  | Form destroyed | The player right clicks to leave the build menu without building. | `treasuryMode = 0` | `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x00599aa7` |
@@ -86,7 +86,7 @@ stateDiagram-v2
 | `category` | internal | int | 1 | 1..9 | d2_BuildMenuSelectedCategory, a global that survives between openings. |
 | `shownCategory` | internal | int | -1 |  | Category whose type list is currently built (local). |
 | `clickedCategory` | input | int | 4 | 1..9 | Category of the clicked button, action code minus 0x6d4. |
-| `fundsOk` | input | bool | 1 |  | Category 3 (public buildings): d2_CheckFundsAndNotify on the public treasury. Other categories: gm_CheckEntityStock on the player. |
+| `fundsOk` | input | bool | 1 |  | Category 3 (public buildings): sv_CompareInventarBarvermoegen on the public treasury. Other categories: sv_CompareSpielerWaehrung on the player. |
 | `placed` | input | bool | 1 |  | lc_GebaeudeAusrichten returned a placement object. |
 | `treasuryMode` | output | bool | 0 |  | d2_HudTreasuryCitySlot: the HUD shows the city treasury. |
 | `built` | output | bool | 0 |  | Command 0x0d was sent. |

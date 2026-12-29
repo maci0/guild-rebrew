@@ -68,7 +68,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -100,7 +100,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running."
+      "doc": "The result screen is removed (d2_DestroyForm), then evt_ExitScript stops the crypt scene script when it is running."
     }
   ],
   "transitions": [
@@ -140,8 +140,8 @@
       "src": "d2_RunSeanceTreasureDialog:16",
       "calls": [
         "d2_LoadForm",
-        "d3snd_QueueSound",
-        "io_AppendText"
+        "snd_SpeechQueued",
+        "io_Text"
       ],
       "doc": "The spirit does not come. The player gets nothing."
     },
@@ -158,8 +158,8 @@
         "cm_SendCopyEntityData",
         "gm_IncreaseEntityStat",
         "d2_LoadForm",
-        "d3snd_QueueSound",
-        "io_AppendText"
+        "snd_SpeechQueued",
+        "io_Text"
       ],
       "doc": "The spirit reveals a treasure worth a quarter of the player's wealth within fixed limits. The purpose of the 0x8e event message is not established here. gm_IncreaseEntityStat(local slot, 3). The money and the message are sent before the form is loaded."
     },
@@ -181,7 +181,7 @@
       "src": "d2_RunSeanceTreasureDialog:78",
       "calls": [
         "d2_DestroyForm",
-        "evt_RequestScriptExit"
+        "evt_ExitScript"
       ],
       "doc": "The close request takes effect: the form is removed and the caller continues."
     },

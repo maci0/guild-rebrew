@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7 && victim_ok` | Beating ordered | The character sends thugs after the victim. | `ret = 0x18`<br>`msg = 0x1a`<br>returns `0x18` | `gm_LookupEntityRecordById` `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBeatUp:14` |
-| 1 | any state | run |  | Rejected | No victim named, or the victim is gone. | `ret = 0`<br>returns `0` |  | `ai_RunBeatUp:7` |
+| 0 | any state | run | `o1_kind == 7 && victim_ok` | Beating ordered | The character sends thugs after the victim. | `ret = 0x18`<br>`msg = 0x1a`<br>returns `0x18` | `gm_LookupEntityRecordById` `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `am_ExecVerpruegeln:14` |
+| 1 | any state | run |  | Rejected | No victim named, or the victim is gone. | `ret = 0`<br>returns `0` |  | `am_ExecVerpruegeln:7` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunBeatUp() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecVerpruegeln() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -56,13 +56,13 @@ stateDiagram-v2
 | `o1_kind` | input | int | 7 | 0..32 | Kind of the order: must be 7, the victim person. |
 | `victim_ok` | input | bool | 1 |  | The victim still exists. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBeatUp` | C source | EXACT | GOLDTL `0x00499950` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecVerpruegeln` | C source | EXACT | GOLDTL `0x00499950` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

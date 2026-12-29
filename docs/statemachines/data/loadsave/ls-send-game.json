@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "vfs_ReadData did not return -1."
+      "doc": "vfs_fread did not return -1."
     },
     {
       "name": "size",
@@ -104,7 +104,7 @@
     {
       "id": "call",
       "label": "ls_SendGame(path)",
-      "doc": "Called by ls_StartNetworkGame and ls_LoadNetworkGame on the host."
+      "doc": "Called by init_NetworkGame and init_LoadNetworkGame on the host."
     },
     {
       "id": "pass",
@@ -174,7 +174,7 @@
       ],
       "calls": [
         "vfs_fseek",
-        "vfs_TellStream"
+        "vfs_ftell"
       ],
       "doc": "The file size is measured and rounded up so that it divides into whole chunks. An exact multiple of 128 still gets one extra chunk.",
       "src": "ls_SendGame:18"
@@ -188,9 +188,9 @@
       ],
       "calls": [
         "m_alloc",
-        "vfs_ReadData",
-        "m_FreeTracked",
-        "CloseVfsStream"
+        "vfs_fread",
+        "m_free_debug",
+        "vfs_fclose"
       ],
       "doc": "Memory is insufficient or the file cannot be read. After a failed read the buffer is freed too.",
       "src": "ls_SendGame:21"
@@ -287,8 +287,8 @@
         "ret = 1"
       ],
       "calls": [
-        "m_FreeTracked",
-        "CloseVfsStream"
+        "m_free_debug",
+        "vfs_fclose"
       ],
       "doc": "The whole savegame has left the host's computer.",
       "src": "ls_SendGame:48"

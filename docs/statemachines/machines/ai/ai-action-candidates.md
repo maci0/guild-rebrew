@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-action-candidates.json`](../../data/ai/ai-action-can
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-ai_BuildActionCandidates clears the 32 entry table ai_ActionCandidates and fills it with the people the character has a political reason to deal with. Each entry gets role flags and the relation score gm_CalcEntityFavor. Who is collected depends on whether the character holds an office (Amt, byte +0x166), which office group and level it is, and whether it applies for an office (byte +0x168). Finally the iteration ring used by the target pickers is seeded.
+amt_GenTargets4Plr clears the 32 entry table ai_ActionCandidates and fills it with the people the character has a political reason to deal with. Each entry gets role flags and the relation score gm_CalcEntityFavor. Who is collected depends on whether the character holds an office (Amt, byte +0x166), which office group and level it is, and whether it applies for an office (byte +0x168). Finally the iteration ring used by the target pickers is seeded.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-action-candidates)
 
@@ -73,11 +73,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | build |  | Table cleared | A new turn discards the previous candidate list. | `count = 0`<br>`phase_flags = 0` |  | `0x004a354a` |
-| 1 | Table cleared | step | `office == 0` | No office: low officials | The character holds no office. | `phase_flags = 0x40`<br>`count = min(32, found)` | `amt_CollectOfficeSlotsByGroup` `amt_GetRoleLevel` `gm_CalcEntityFavor` | `0x004a355f` |
-| 2 | Table cleared | step |  | Office holder: own group | The character holds an office; its group and level decide whom it deals with. | `phase_flags = 0x10` | `amt_GetRoleLevel` `amt_GetRoleTemplate` `amt_CollectOfficeSlotsByGroup` | `0x004a3764` |
-| 3 | Office holder: own group | step |  | Office holder: partner groups | After the colleagues come the related groups. | `phase_flags = 1` | `amt_CollectOfficeSlotsByGroup` | `0x004a38c9` |
-| 4 | Office holder: partner groups | step | `cls == 3 \|\| cls == 6` | Level 3 or 6: adjacent offices | Level 3 and 6 offices also watch the next office level up. | `phase_flags = 0x40` | `amt_CollectOfficeSlotsByGroup` `amt_GetRoleLevel` | `0x004a39f5` |
-| 5 | Office holder: partner groups | step | `cls == 4 \|\| cls == 7` | Level 4 or 7: adjacent offices | Level 4 and 7 offices watch the next level down in up to three groups. | `phase_flags = 0x80` | `amt_CollectOfficeSlotsByGroup` `amt_GetRoleLevel` | `0x004a3b9b` |
+| 1 | Table cleared | step | `office == 0` | No office: low officials | The character holds no office. | `phase_flags = 0x40`<br>`count = min(32, found)` | `amt_GetUsedAmtGroupByClass` `amt_GetLevelOfAmt` `gm_CalcEntityFavor` | `0x004a355f` |
+| 2 | Table cleared | step |  | Office holder: own group | The character holds an office; its group and level decide whom it deals with. | `phase_flags = 0x10` | `amt_GetLevelOfAmt` `amt_GetAmtProtByAmtType` `amt_GetUsedAmtGroupByClass` | `0x004a3764` |
+| 3 | Office holder: own group | step |  | Office holder: partner groups | After the colleagues come the related groups. | `phase_flags = 1` | `amt_GetUsedAmtGroupByClass` | `0x004a38c9` |
+| 4 | Office holder: partner groups | step | `cls == 3 \|\| cls == 6` | Level 3 or 6: adjacent offices | Level 3 and 6 offices also watch the next office level up. | `phase_flags = 0x40` | `amt_GetUsedAmtGroupByClass` `amt_GetLevelOfAmt` | `0x004a39f5` |
+| 5 | Office holder: partner groups | step | `cls == 4 \|\| cls == 7` | Level 4 or 7: adjacent offices | Level 4 and 7 offices watch the next level down in up to three groups. | `phase_flags = 0x80` | `amt_GetUsedAmtGroupByClass` `amt_GetLevelOfAmt` | `0x004a3b9b` |
 | 6 | Office holder: partner groups | step | `applying != 0` | Voters | Other levels add no neighbouring offices. | `phase_flags = 2` |  | `0x004a3e01` |
 | 7 | Office holder: partner groups | step | `kind == 5` | Scan all entities | No application is pending but a dynasty character still scans everyone. Because +0x168 is 0, the office test then gives flag 4 to every person without an office. | `phase_flags = 1` |  | `0x004a3ed9` |
 | 8 | Office holder: partner groups | step |  | Difficulty bonus | The character neither applies for an office nor belongs to a dynasty, so its colleagues and the related groups are all the people it deals with. The scores are adjusted next. | `count = min(32, found)` |  | `0x004a3fdb` |
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `build` | ai_BuildActionCandidates(entity) | Called once per AI turn of a living character. |
+| `build` | amt_GenTargets4Plr(entity) | Called once per AI turn of a living character. |
 | `step` | next block | The function proceeds to its next collection block. |
 
 ## Variables
@@ -106,8 +106,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `office` | input | int | 0 | 0..40 | Office id of the character (entity +0x166), 0 for none. |
-| `group` | input | int | 0 | 0..8 | Office group of that office from amt_GetRoleTemplate (1..3 one branch of government, 4..5 another, else other). |
-| `cls` | input | int | 0 | 0..8 | Role level of the office from amt_GetRoleLevel. |
+| `group` | input | int | 0 | 0..8 | Office group of that office from amt_GetAmtProtByAmtType (1..3 one branch of government, 4..5 another, else other). |
+| `cls` | input | int | 0 | 0..8 | Role level of the office from amt_GetLevelOfAmt. |
 | `applying` | input | int | 0 | 0..40 | Office the character applies for (entity +0x168), 0 for none. |
 | `kind` | input | int | 5 | 0..10 | Entity kind byte (+2). 5 is a computer dynasty character. |
 | `found` | input | int | 4 | 0..40 | Total number of persons the collectors find. |
@@ -118,7 +118,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_BuildActionCandidates` | native disassembly | EXACT | GOLDTL `0x004a3530` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `amt_GenTargets4Plr` | native disassembly | EXACT | GOLDTL `0x004a3530` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Sub-machines
 
@@ -127,7 +127,7 @@ stateDiagram-v2
 ## Notes
 
 - GOLD 0x004a3af0, GOLDTL 0x004a3530, GOLDDETL 0x00491f60. The block order, the flag constants (0x40, 0x10, 1, 0x80, 2), the level tests (3, 6, 4, 7) and the callee order were confirmed in the GOLDTL disassembly; src refs are native addresses.
-- The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match ai_BuildActionCandidates:81-113.
-- In the voter block the score of a new voter entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the voter's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the voter pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates:254) does the same, so this is original behaviour.
-- Flag meanings (maintainer's reading of the native code, consistent with the blocks above): 0x10 holder in the own office group; 0x01 holder in the neighbouring groups, or any dynasty member (kinds 5 to 7) when the searcher is kind 5; 0x40 next level up, also used for a searcher without office; 0x80 next level down; 0x02 voter for the office applied for; 0x04 person whose held office equals the one applied for. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.
+- The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match amt_GenTargets4Plr:81-113.
+- In the voter block the score of a new voter entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the voter's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the voter pointer is only stored as the entry's entity at 0x004a3eb4. The C (amt_GenTargets4Plr:254) does the same, so this is original behaviour.
+- Flag meanings (maintainer's reading of the native code, consistent with the blocks above): 0x10 holder in the own office group; 0x01 holder in the neighbouring groups, or any dynasty member (kinds 5 to 7) when the searcher is kind 5; 0x40 next level up, also used for a searcher without office; 0x80 next level down; 0x02 voter for the office applied for; 0x04 person whose held office equals the one applied for. Their consumers (amt_SelectPlayerCsh and the privilege target pickers) belong to part 2.
 - In the no office branch the native loops have no test against 32 entries; three groups of at most 6 holders cannot overflow the table.

@@ -86,5 +86,5 @@ stateDiagram-v2
 ## Notes
 
 - The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock:41. A truncated file inside an unknown block therefore crashes instead of ending the parse.
-- d3_FinalizeMeshSection (0x0044d550) has the same body as d3_FinalizeBinMeshSection. It is the *DONE* handler (entry 1) of the 7 entry text mesh table at 0x0067b370 (*INIT* with no handler, *DONE*, TIME_INDEX, NUM_VERTICES and the others), which the MESH keyword entry at 0x0067b3f4 names as its sub table. The parser calls it when the MESH block's closing brace is read.
+- d3_FinalizeMeshSection (0x0044d550) has the same body as BFDoneMesh. It is the *DONE* handler (entry 1) of the 7 entry text mesh table at 0x0067b370 (*INIT* with no handler, *DONE*, TIME_INDEX, NUM_VERTICES and the others), which the MESH keyword entry at 0x0067b3f4 names as its sub table. The parser calls it when the MESH block's closing brace is read.
 - d3_ParseTextBlock has only a GOLDTL address.

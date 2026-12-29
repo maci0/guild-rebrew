@@ -8,7 +8,7 @@
   "summary": "Church dialog that sells an indulgence. The price follows the sum of crime severity and the player's wealth, clamped to 3200..320000 and halved by special object 0x2c6. Buying clears all Straftaten (crimes), pays the church owner and continues with the church top five screen.",
   "sources": [
     {
-      "function": "d2_RunAblassDialog",
+      "function": "lc_KircheAblass",
       "module": "GOLDTL",
       "va": "0x005ab3e0",
       "status": "RELOC",
@@ -30,7 +30,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, cost, town) returned nonzero."
+      "doc": "sv_CompareSpielerWaehrung(player, cost, town) returned nonzero."
     },
     {
       "name": "foreign_owner",
@@ -44,7 +44,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "bought",
@@ -57,7 +57,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunAblassDialog(church, message)",
+      "label": "lc_KircheAblass(church, message)",
       "doc": "Another part of the game calls this function, which starts the dialog or menu."
     },
     {
@@ -91,7 +91,7 @@
     {
       "id": "top5",
       "label": "Kirche top five screen",
-      "doc": "d2_ShowKircheTop5() runs after a purchase.",
+      "doc": "lc_KircheTop5() runs after a purchase.",
       "kind": "final"
     },
     {
@@ -112,7 +112,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player asks for an Ablass (indulgence) and has crimes on record. The church shows the price and a buy button.",
-      "src": "d2_RunAblassDialog:45"
+      "src": "lc_KircheAblass:45"
     },
     {
       "from": "idle",
@@ -122,7 +122,7 @@
         "d2_LoadForm"
       ],
       "doc": "The player has no crimes on record. The church dialog only shows a text, there is nothing to buy.",
-      "src": "d2_RunAblassDialog:50"
+      "src": "lc_KircheAblass:50"
     },
     {
       "from": "open-offer",
@@ -134,21 +134,21 @@
         "close_requested = 1"
       ],
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "gs_ClearTargetStraftaten",
         "cm_RequestMoveCredits",
-        "he_NotifyAblassPurchase",
+        "msg_AblassKauf",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "gm_GetKircheRank",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player buys the indulgence and can pay. The price is added to the player's field +0x1ac, the counted crimes are wiped, the price is paid, and a message box (text 0x1964 with the new +0x1ac value and the church rank) confirms it. In a foreign church the owner receives cost / log10(cost) of the price.",
-      "src": "d2_RunAblassDialog:59"
+      "src": "lc_KircheAblass:59"
     },
     {
       "from": "open-offer",
@@ -156,13 +156,13 @@
       "event": "buy",
       "guard": "!stock_ok",
       "calls": [
-        "gm_CheckEntityStock",
+        "sv_CompareSpielerWaehrung",
         "gm_QueryEntitySum",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ],
-      "doc": "The player cannot pay: gm_CheckEntityStock shows message 0x75 in a message box and the dialog stays open.",
-      "src": "d2_RunAblassDialog:61"
+      "doc": "The player cannot pay: sv_CompareSpielerWaehrung shows message 0x75 in a message box and the dialog stays open.",
+      "src": "lc_KircheAblass:61"
     },
     {
       "from": "open-offer",
@@ -172,7 +172,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAblassDialog:56"
+      "src": "lc_KircheAblass:56"
     },
     {
       "from": "open-none",
@@ -182,7 +182,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAblassDialog:56"
+      "src": "lc_KircheAblass:56"
     },
     {
       "from": "open-offer",
@@ -190,10 +190,10 @@
       "guard": "close_requested && bought",
       "calls": [
         "d2_DestroyForm",
-        "d2_ShowKircheTop5"
+        "lc_KircheTop5"
       ],
       "doc": "The indulgence was bought. The dialog is replaced by the church's top five donor screen.",
-      "src": "d2_RunAblassDialog:105"
+      "src": "lc_KircheAblass:105"
     },
     {
       "from": "open-offer",
@@ -201,10 +201,10 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player left without buying. The dialog disappears and the camera returns to the church interior.",
-      "src": "d2_RunAblassDialog:109"
+      "src": "lc_KircheAblass:109"
     },
     {
       "from": "open-none",
@@ -212,14 +212,14 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player dismissed the text. The dialog disappears and the camera returns to the church interior.",
-      "src": "d2_RunAblassDialog:109"
+      "src": "lc_KircheAblass:109"
     }
   ],
   "notes": [
     "foreign_owner only changes which credit moves are sent. It is listed for the reader and has no guard.",
-    "Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (d2_RunAblassDialog:20-37)."
+    "Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (lc_KircheAblass:20-37)."
   ]
 }

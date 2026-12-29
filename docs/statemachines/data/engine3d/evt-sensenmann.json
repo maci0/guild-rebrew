@@ -9,7 +9,7 @@
   "stateVar": "HE_ACTION_RECORD.action_state",
   "sources": [
     {
-      "function": "EvtSensenmann",
+      "function": "he_RunSensenmann",
       "module": "GOLDTL",
       "va": "0x00558e80",
       "status": "RELOC",
@@ -55,7 +55,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_PlaceSensenmannCamera succeeded: the reaper and the target building both have a loaded model, and the reaper was set turning toward the target (d3_AnimateObjectTransform on the reaper object). Despite the name it moves no camera."
+      "doc": "he_PlaceSensenmannCamera succeeded: the reaper and the target building both have a loaded model, and the reaper was set turning toward the target (d3t_SetObject on the reaper object). Despite the name it moves no camera."
     },
     {
       "name": "aim_ok",
@@ -84,7 +84,7 @@
   "events": [
     {
       "id": "run",
-      "label": "EvtSensenmann(e)",
+      "label": "he_RunSensenmann(e)",
       "doc": "The event scheduler runs the reaper's action record when its next run time is reached."
     }
   ],
@@ -121,12 +121,12 @@
       "to": "freed",
       "event": "run",
       "calls": [
-        "d3_DestroyObject",
+        "d3_KillObject",
         "msx_RestoreMusicIfAllowed",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Cleanup run: the reaper disappears and the plague music stops.",
-      "src": "EvtSensenmann:12"
+      "src": "he_RunSensenmann:12"
     },
     {
       "from": "*",
@@ -135,11 +135,11 @@
       "guard": "!has_obj && !spawn_ok",
       "calls": [
         "he_SpawnSensenmann",
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "msx_RestoreMusicIfAllowed"
       ],
       "doc": "The figure does not exist yet and cannot be created, so the event is dropped.",
-      "src": "EvtSensenmann:23"
+      "src": "he_RunSensenmann:23"
     },
     {
       "from": "walking",
@@ -153,7 +153,7 @@
         "he_StepSensenmannMove"
       ],
       "doc": "He has not arrived yet; check again in 2 game minutes.",
-      "src": "EvtSensenmann:42"
+      "src": "he_RunSensenmann:42"
     },
     {
       "from": "walking",
@@ -168,7 +168,7 @@
         "he_PlaceSensenmannCamera"
       ],
       "doc": "All visits are done: the stored start place (+0xac) becomes the last target, so he walks back out.",
-      "src": "EvtSensenmann:53"
+      "src": "he_RunSensenmann:53"
     },
     {
       "from": "walking",
@@ -183,7 +183,7 @@
         "he_PlaceSensenmannCamera"
       ],
       "doc": "A next building was found by scanning up to 256 building slots in steps of +0xbc for one that is placed and whose category is in the mask 0x807c4110 or is 32. Which building kinds those categories are was not looked up.",
-      "src": "EvtSensenmann:94"
+      "src": "he_RunSensenmann:94"
     },
     {
       "from": "walking",
@@ -195,7 +195,7 @@
         "delay = 2"
       ],
       "doc": "A target was chosen but the reaper or the target building has no loaded model, so he cannot be turned toward it; the event ends.",
-      "src": "EvtSensenmann:98"
+      "src": "he_RunSensenmann:98"
     },
     {
       "from": "walking",
@@ -206,7 +206,7 @@
         "delay = 2"
       ],
       "doc": "On the way out the reaper or his start place has no loaded model, so he cannot be turned toward it; the event ends.",
-      "src": "EvtSensenmann:58"
+      "src": "he_RunSensenmann:58"
     },
     {
       "from": "walking",
@@ -214,7 +214,7 @@
       "event": "run",
       "guard": "move == 2",
       "doc": "After the walk out (visit count below 0), or with no suitable building left, the event ends.",
-      "src": "EvtSensenmann:61"
+      "src": "he_RunSensenmann:61"
     },
     {
       "from": "walking",
@@ -224,7 +224,7 @@
         "delay = 2"
       ],
       "doc": "The walk failed, so the event ends.",
-      "src": "EvtSensenmann:102"
+      "src": "he_RunSensenmann:102"
     },
     {
       "from": "striking",
@@ -238,7 +238,7 @@
         "he_AimSensenmann"
       ],
       "doc": "He is turned toward the new target and starts walking.",
-      "src": "EvtSensenmann:107"
+      "src": "he_RunSensenmann:107"
     },
     {
       "from": "striking",
@@ -248,16 +248,16 @@
         "delay = 2"
       ],
       "calls": [
-        "he_BroadcastReaperEvent"
+        "msg_PestEnd"
       ],
       "doc": "He cannot be aimed at the target (a model is missing): a plague catastrophe message (text 0x20cd or 0x20ce, sound KATASTROPHE_PEST_HS_18 or _19, chosen by gm_RandomMod(2)) is posted to every entity of type 6, and the event ends.",
-      "src": "EvtSensenmann:110"
+      "src": "he_RunSensenmann:110"
     }
   ],
   "notes": [
     "Every run first makes sure the music 'cd2\\DerSeuchenzug.mp3' plays (he_SensenmannMusicActive) and stamps the record's next run time (+0x52) with the current game time before adding the delay.",
     "The initial visit count and the code that sets action_state to -2 are outside this file; the simulator starts with 3 visits.",
-    "EvtSensenmann:61,86 both end the event without a delay; they are one transition here.",
+    "he_RunSensenmann:61,86 both end the event without a delay; they are one transition here.",
     "Same code in GOLD (0x00550db0), GOLDTL (0x00558e80) and GOLDDETL (0x0053f1e0), all RELOC."
   ]
 }

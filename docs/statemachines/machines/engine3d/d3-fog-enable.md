@@ -40,38 +40,38 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fog off | set-fog | `gold_hw && start_lt_end` | Fog on | Fog is switched on. The current far plane is saved as the cutoff and moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end. | `fog = 1` | `d3_SetFogRange` `d3_SetViewport` `d3_InvalidateSceneRenderCache` | `d3_SetFog:5` |
-| 1 | Fog on | set-fog | `gold_hw && start_lt_end` | Fog on | A new fog range while fog is on: when it changed, the far plane is compared with the saved cutoff (not the current far plane) and moved to the new fog end when that is nearer. |  | `d3_SetFogRange` `d3_SetViewport` `d3_InvalidateSceneRenderCache` | `d3_SetFogRange:12` |
-| 2 | Fog on | set-fog | `gold_hw && !start_lt_end` | Fog off | Fog is switched off and the far plane is restored to the saved cutoff. | `fog = 0` | `d3_SetViewport` | `d3_SetFog:17` |
-| 3 | Fog off | set-fog | `gold_hw && !start_lt_end` | Fog off | An empty range while fog is off only records the scene fog values and colour. |  |  | `d3_SetFog:30` |
-| 4 | any state | set-fog | `!gold_hw` | same state | Gold without hardware rendering or fog caps ignores the request. |  |  | `GOLD.d3_SetFog:5` |
+| 0 | Fog off | set-fog | `gold_hw && start_lt_end` | Fog on | Fog is switched on. The current far plane is saved as the cutoff and moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end. | `fog = 1` | `d3_CalculateFogValues` `d3_SetViewVolume` `d3_InvalidateAll` | `d3_SetFogMode:5` |
+| 1 | Fog on | set-fog | `gold_hw && start_lt_end` | Fog on | A new fog range while fog is on: when it changed, the far plane is compared with the saved cutoff (not the current far plane) and moved to the new fog end when that is nearer. |  | `d3_CalculateFogValues` `d3_SetViewVolume` `d3_InvalidateAll` | `d3_CalculateFogValues:12` |
+| 2 | Fog on | set-fog | `gold_hw && !start_lt_end` | Fog off | Fog is switched off and the far plane is restored to the saved cutoff. | `fog = 0` | `d3_SetViewVolume` | `d3_SetFogMode:17` |
+| 3 | Fog off | set-fog | `gold_hw && !start_lt_end` | Fog off | An empty range while fog is off only records the scene fog values and colour. |  |  | `d3_SetFogMode:30` |
+| 4 | any state | set-fog | `!gold_hw` | same state | Gold without hardware rendering or fog caps ignores the request. |  |  | `GOLD.d3_SetFogMode:5` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `set-fog` | d3_SetFog(start, end, colour) | Scene setup or a script sets the fog range and colour (Gold: d3_SetFog). |
+| `set-fog` | d3_SetFogMode(start, end, colour) | Scene setup or a script sets the fog range and colour (Gold: d3_SetFogMode). |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `start_lt_end` | input | bool | 0 |  | The requested fog start is below the fog end, so the range is not empty. |
-| `range_changed` | input | bool | 1 |  | The requested start or end differs from d3_FogStart or d3_FogEnd. d3_SetFogRange returns at once when both are equal. |
+| `range_changed` | input | bool | 1 |  | The requested start or end differs from d3_FogStart or d3_FogEnd. d3_CalculateFogValues returns at once when both are equal. |
 | `end_before_cutoff` | input | bool | 0 |  | The fog end is nearer than the far plane limit (d3_FogCutoffZ while fog is on, the current far plane while it is off). |
-| `gold_hw` | input | bool | 1 |  | Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFog does nothing otherwise. Always 1 in TL. |
+| `gold_hw` | input | bool | 1 |  | Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFogMode does nothing otherwise. Always 1 in TL. |
 | `fog` | output | bool | 0 |  | d3_FogEnabled. Read by the scene frame renderer to fog the floor and objects. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetFog` | C source | EXACT | GOLDTL `0x00438920` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_SetFogRange` | C source | EXACT | GOLDTL `0x00438840` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_SetFog` | C source | EXACT | GOLD `0x0043a6f0` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `d3_SetFogMode` | C source | EXACT | GOLDTL `0x00438920` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_CalculateFogValues` | C source | EXACT | GOLDTL `0x00438840` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_SetFogMode` | C source | EXACT | GOLD `0x0043a6f0` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Notes
 
-- The far plane change in d3_SetFogRange (d3_SetFogRange:19) and the scene cache invalidation (d3_SetFogRange:32) are skipped when the range equals the stored one (d3_SetFogRange:5).
-- The Gold d3_SetFog does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_SetFog:10-29).
+- The far plane change in d3_CalculateFogValues (d3_CalculateFogValues:19) and the scene cache invalidation (d3_CalculateFogValues:32) are skipped when the range equals the stored one (d3_CalculateFogValues:5).
+- The Gold d3_SetFogMode does not set render states 0x24 and 0x25; the TL d3_SetFogMode does (d3_SetFogMode:10-29).
 - d3_SceneFogStart and d3_SceneFogEnd are stored in both branches; d3_FogColor is stored on every accepted call.

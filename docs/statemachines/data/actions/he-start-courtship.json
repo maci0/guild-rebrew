@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_StartCourtship",
+      "function": "he_AllocWerbung",
       "module": "GOLDTL",
       "va": "0x0054c800",
       "status": "RELOC",
@@ -43,14 +43,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs."
     }
   ],
   "events": [
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70)."
+      "doc": "he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70)."
     }
   ],
   "initial": "created",
@@ -58,7 +58,7 @@
     {
       "id": "created",
       "label": "Record filled, action_state 0",
-      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1."
     },
     {
       "id": "seeded-0",
@@ -78,7 +78,7 @@
       "id": "armed",
       "label": "0 Requested: courtship running",
       "kind": "final",
-      "doc": "The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1.",
+      "doc": "The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = ob_calc_WerbungsDauer(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1.",
       "value": "0"
     }
   ],
@@ -88,7 +88,7 @@
       "to": "seeded-0",
       "event": "create",
       "guard": "!host",
-      "src": "he_StartCourtship:8",
+      "src": "he_AllocWerbung:8",
       "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
     },
     {
@@ -104,7 +104,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtship:13",
+      "src": "he_AllocWerbung:13",
       "doc": "A partner is missing or both have the same gender, so no courtship is possible."
     },
     {
@@ -120,13 +120,13 @@
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at he_StartCourtship:19-32.",
-      "src": "he_StartCourtship:35"
+      "doc": "The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at he_AllocWerbung:19-32.",
+      "src": "he_AllocWerbung:35"
     },
     {
       "from": "created",
@@ -140,20 +140,20 @@
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
-        "gm_CalcWerbungSteps",
+        "ob_calc_WerbungsDauer",
         "he_RollTripletEventScores",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtship:42",
+      "src": "he_AllocWerbung:42",
       "doc": "The pair is valid: old spouse links are cleared and the courtship begins."
     }
   ],
   "notes": [
-    "Create handler registered for action kind 0x41; the per-step handler is he_RunCourtship, which owns the states after this decision.",
-    "he_StartCourtship:19-32 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.",
+    "Create handler registered for action kind 0x41; the per-step handler is he_RunWerbung, which owns the states after this decision.",
+    "he_AllocWerbung:19-32 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.",
     "The duplicate scan includes the new record itself; it matches only when its f_b0 equals the suitor's own id."
   ]
 }

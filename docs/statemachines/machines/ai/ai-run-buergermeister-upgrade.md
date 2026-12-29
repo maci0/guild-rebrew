@@ -44,17 +44,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run-kerker | `!treasury \|\| office != 0x0f \|\| (o2_kind != 4 && level_arg != 0)` | Rejected | Only the mayor may spend the treasury on the dungeon. | `ret = 0`<br>`msg = 0`<br>returns `0` | `gm_FindPublicTreasury` | `ai_RunBuergermeisterKerker:7` |
-| 1 | any state | run-kerker |  | Kerker upgrade ordered | The mayor orders the dungeon upgrade (log tag upgr_kerker). | `ret = 0x3c`<br>`msg = 0x1e`<br>returns `0x3c` | `gm_FindPublicTreasury` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBuergermeisterKerker:16` |
-| 2 | any state | run-rathaus | `!treasury \|\| office != 0x0f \|\| (o2_kind != 4 && level_arg != 0)` | Rejected | Only the mayor may spend the treasury on the town hall. | `ret = 0`<br>`msg = 0`<br>returns `0` | `gm_FindPublicTreasury` | `ai_RunBuergermeisterRathaus:7` |
-| 3 | any state | run-rathaus |  | Rathaus upgrade ordered | The mayor orders the town hall upgrade (log tag upgr_rathaus). | `ret = 0x31`<br>`msg = 0x1e`<br>returns `0x31` | `gm_FindPublicTreasury` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBuergermeisterRathaus:16` |
+| 0 | any state | run-kerker | `!treasury \|\| office != 0x0f \|\| (o2_kind != 4 && level_arg != 0)` | Rejected | Only the mayor may spend the treasury on the dungeon. | `ret = 0`<br>`msg = 0`<br>returns `0` | `gm_FindPublicTreasury` | `am_ExecBuergermeisterKerker:7` |
+| 1 | any state | run-kerker |  | Kerker upgrade ordered | The mayor orders the dungeon upgrade (log tag upgr_kerker). | `ret = 0x3c`<br>`msg = 0x1e`<br>returns `0x3c` | `gm_FindPublicTreasury` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `am_ExecBuergermeisterKerker:16` |
+| 2 | any state | run-rathaus | `!treasury \|\| office != 0x0f \|\| (o2_kind != 4 && level_arg != 0)` | Rejected | Only the mayor may spend the treasury on the town hall. | `ret = 0`<br>`msg = 0`<br>returns `0` | `gm_FindPublicTreasury` | `am_ExecBuergermeisterRathaus:7` |
+| 3 | any state | run-rathaus |  | Rathaus upgrade ordered | The mayor orders the town hall upgrade (log tag upgr_rathaus). | `ret = 0x31`<br>`msg = 0x1e`<br>returns `0x31` | `gm_FindPublicTreasury` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `am_ExecBuergermeisterRathaus:16` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run-kerker` | ai_RunBuergermeisterKerker() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
-| `run-rathaus` | ai_RunBuergermeisterRathaus() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-kerker` | am_ExecBuergermeisterKerker() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run-rathaus` | am_ExecBuergermeisterRathaus() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -71,11 +71,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBuergermeisterKerker` | C source | EXACT | GOLDTL `0x0049e0c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
-| `ai_RunBuergermeisterRathaus` | C source | EXACT | GOLDTL `0x0049dc70` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecBuergermeisterKerker` | C source | EXACT | GOLDTL `0x0049e0c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecBuergermeisterRathaus` | C source | EXACT | GOLDTL `0x0049dc70` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- The comment block above ai_RunBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.
+- The comment block above am_ExecBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.
 - Kerker: GOLD 0x0049e680, GOLDDE 0x0049e680, GOLDTL 0x0049e0c0 and GOLDDETL 0x0048caf0. Rathaus: GOLD 0x0049e230, GOLDDE 0x0049e230, GOLDTL 0x0049dc70 and GOLDDETL 0x0048c6a0.

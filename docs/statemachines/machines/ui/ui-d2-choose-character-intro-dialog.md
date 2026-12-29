@@ -49,18 +49,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Options shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` | `d2_RunChooseCharacterIntroDialog:12` |
-| 1 | Options shown | click-accept |  | Returned 1 | The player confirms with the accept button. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog:29` |
-| 2 | Options shown | key-enter |  | Returned 1 | The player confirms with Enter. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog:29` |
-| 3 | Options shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseCharacterIntroDialog:33` |
-| 4 | Options shown | key-esc |  | Returned -1 | The player presses Esc to leave the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog:24` |
-| 5 | Options shown | right-click |  | Returned -1 | The player right clicks, which dismisses the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog:24` |
+| 0 | Not open | open |  | Options shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` | `main_ChooseStammbaum:12` |
+| 1 | Options shown | click-accept |  | Returned 1 | The player confirms with the accept button. | `ret = 1` |  | `main_ChooseStammbaum:29` |
+| 2 | Options shown | key-enter |  | Returned 1 | The player confirms with Enter. | `ret = 1` |  | `main_ChooseStammbaum:29` |
+| 3 | Options shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `main_ChooseStammbaum:33` |
+| 4 | Options shown | key-esc |  | Returned -1 | The player presses Esc to leave the dialog. | `ret = -1` |  | `main_ChooseStammbaum:24` |
+| 5 | Options shown | right-click |  | Returned -1 | The player right clicks, which dismisses the dialog. | `ret = -1` |  | `main_ChooseStammbaum:24` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunChooseCharacterIntroDialog() | The game calls this function. |
+| `open` | main_ChooseStammbaum() | The game calls this function. |
 | `click-accept` | Accept (action 2) | d2_DialogButtonAction is -1 when idle, 2 for the accept button (0 in the GOLD build) and 1 for the cancel button. |
 | `key-enter` | Enter (scancode 0x1c) | The player presses Enter. |
 | `click-cancel` | Cancel (action 1) | The player presses the cancel button. d2_DialogButtonAction is 1. |
@@ -77,13 +77,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseCharacterIntroDialog` | C source | EXACT | GOLDTL `0x0053e8a0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_ChooseStammbaum` | C source | EXACT | GOLDTL `0x0053e8a0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- GOLD tests the accept action against 0 (d2_RunChooseCharacterIntroDialog:29).
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
+- GOLD tests the accept action against 0 (main_ChooseStammbaum:29).
 - Loop flags 0xc6.
-- d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (d2_RunChooseCharacterIntroDialog:21-39).
+- d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (main_ChooseStammbaum:21-39).
 - Accept or Enter is tested after Esc and right click in the same frame, so it overrides their -1 with 1.
 - The caller, choose-history-dialog, maps 1 to the parent profession selection, 0 to the profession dialog and -1 to going back.

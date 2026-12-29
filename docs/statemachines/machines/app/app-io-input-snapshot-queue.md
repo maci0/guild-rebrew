@@ -4,7 +4,7 @@ Generated from [`data/app/app-io-input-snapshot-queue.json`](../../data/app/app-
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Per-frame input polling order](app-io-input-frame-poll.md)
 
-A table of 32 mouse state records (0x4c bytes each, base 0x14ce980, pending flag at +0x48). io_UpdateMouseClickState appends a copy of the device-side state whenever a button, click, drag or wheel field differs from the last published copy. io_PopQueuedInputState hands the oldest record to the game once per frame. New records go behind the highest pending slot and slot 0 is never written, so at most 31 records wait.
+A table of 32 mouse state records (0x4c bytes each, base 0x14ce980, pending flag at +0x48). ctr_MouseButtonEvent appends a copy of the device-side state whenever a button, click, drag or wheel field differs from the last published copy. ctr_Update hands the oldest record to the game once per frame. New records go behind the highest pending slot and slot 0 is never written, so at most 31 records wait.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-input-snapshot-queue)
 
@@ -58,19 +58,19 @@ stateDiagram-v2
 | 4 | Snapshots waiting | publish |  | Snapshots waiting | The change is stored behind the newest waiting record. | `hi++` |  | `0x00411f42` |
 | 5 | Slot 31 pending | publish | `changed` | Slot 31 pending | The queue is full; this mouse state is lost to the game. | `dropped++` |  | `0x00411f25` |
 | 6 | Slot 31 pending | publish |  | Slot 31 pending | Nothing changed, so nothing is queued. |  |  | `0x00411f16` |
-| 7 | Empty | pop |  | Empty | No snapshot: the frame only gets its click, press and release edges cleared. |  | `io_PollKeyboardInput` | `io_PopQueuedInputState:63` |
-| 8 | Snapshots waiting | pop |  | After pop | The oldest record is copied into the published mouse state and its pending flag is cleared. | `delivered++`<br>`lo++` | `io_PollKeyboardInput` | `io_PopQueuedInputState:21` |
-| 9 | Slot 31 pending | pop |  | After pop | The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records. | `delivered++`<br>`lo++` | `io_PollKeyboardInput` | `io_PopQueuedInputState:21` |
-| 10 | After pop | automatic | `lo > hi` | Empty | The game has seen every waiting mouse state; that was the last record. | `lo = 0`<br>`hi = 0` |  | `io_PopQueuedInputState:38` |
-| 11 | After pop | automatic | `hi == 31` | Slot 31 pending | Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet. |  |  | `io_PopQueuedInputState:38` |
-| 12 | After pop | automatic |  | Snapshots waiting | More records wait for later frames. |  |  | `io_PopQueuedInputState:38` |
+| 7 | Empty | pop |  | Empty | No snapshot: the frame only gets its click, press and release edges cleared. |  | `ctr_GetKeys` | `ctr_Update:63` |
+| 8 | Snapshots waiting | pop |  | After pop | The oldest record is copied into the published mouse state and its pending flag is cleared. | `delivered++`<br>`lo++` | `ctr_GetKeys` | `ctr_Update:21` |
+| 9 | Slot 31 pending | pop |  | After pop | The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records. | `delivered++`<br>`lo++` | `ctr_GetKeys` | `ctr_Update:21` |
+| 10 | After pop | automatic | `lo > hi` | Empty | The game has seen every waiting mouse state; that was the last record. | `lo = 0`<br>`hi = 0` |  | `ctr_Update:38` |
+| 11 | After pop | automatic | `hi == 31` | Slot 31 pending | Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet. |  |  | `ctr_Update:38` |
+| 12 | After pop | automatic |  | Snapshots waiting | More records wait for later frames. |  |  | `ctr_Update:38` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `publish` | io_UpdateMouseClickState ends | The click detector finished an update and offers the resulting mouse state to the queue. |
-| `pop` | io_PopQueuedInputState | The frame loop takes the oldest queued mouse state and makes it the one the game reads. |
+| `publish` | ctr_MouseButtonEvent ends | The click detector finished an update and offers the resulting mouse state to the queue. |
+| `pop` | ctr_Update | The frame loop takes the oldest queued mouse state and makes it the one the game reads. |
 
 ## Variables
 
@@ -86,14 +86,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_UpdateMouseClickState` | C source | EXACT | GOLDTL `0x00411b80` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
-| `io_PopQueuedInputState` | C source | EXACT | GOLDTL `0x00412630` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
-| `io_PopQueuedInputState` | C source | EXACT | GOLD `0x00411440` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `ctr_MouseButtonEvent` | C source | EXACT | GOLDTL `0x00411b80` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
+| `ctr_Update` | C source | EXACT | GOLDTL `0x00412630` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
+| `ctr_Update` | C source | EXACT | GOLD `0x00411440` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 
 ## Notes
 
-- The append logic was read from the GoldTL bytes of io_UpdateMouseClickState, 0x411e7e to 0x411f80. It scans pending flags from slot 31 down, stores into the slot after the first pending one found, and into slot 1 when none is pending.
+- The append logic was read from the GoldTL bytes of ctr_MouseButtonEvent, 0x411e7e to 0x411f80. It scans pending flags from slot 31 down, stores into the slot after the first pending one found, and into slot 1 when none is pending.
 - The compared fields are state indices 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16 and 17 (left released, held, drag, double click; right released, held, drag; middle released, held, drag; wheel up and down). Cursor movement alone queues nothing.
-- io_PopQueuedInputState copies indices 3 to 17 and the three shorts at +6, +8 and +10 (movement deltas). The cursor position is taken from the polled state only when CursorOsBypass is set.
+- ctr_Update copies indices 3 to 17 and the three shorts at +6, +8 and +10 (movement deltas). The cursor position is taken from the polled state only when CursorOsBypass is set.
 - GOLD and GOLDDE have the same pop at 0x00411440 (table at 0x1467440).
-- If io_InputSuspended (0x6b5c90) is nonzero io_UpdateMouseClickState returns at once and nothing is queued or published.
+- If io_InputSuspended (0x6b5c90) is nonzero ctr_MouseButtonEvent returns at once and nothing is queued or published.

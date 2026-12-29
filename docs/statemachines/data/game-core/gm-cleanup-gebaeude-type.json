@@ -57,7 +57,7 @@
       "id": "c-1e",
       "label": "0x1e free PlantMap",
       "value": "0x1e",
-      "doc": "The planting plots disappear with the building. m_FreeTracked(+0x71) when non-null, then +0x71 = 0."
+      "doc": "The planting plots disappear with the building. m_free_debug(+0x71) when non-null, then +0x71 = 0."
     },
     {
       "id": "c-48",
@@ -69,7 +69,7 @@
       "id": "c-4b",
       "label": "0x4b..0x4d free AHM_INFO",
       "value": "0x4b",
-      "doc": "The laboratory record disappears with the alchemist's building. Calls m_FreeTracked(+0x65)."
+      "doc": "The laboratory record disappears with the alchemist's building. Calls m_free_debug(+0x65)."
     },
     {
       "id": "clear-f65",
@@ -123,7 +123,7 @@
       "event": "dispatch",
       "guard": "type == 0x1e",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A prototype 0x1e building gives back its plant map.",
       "src": "SERVER.gm_FreeGebaeude:12"
@@ -145,7 +145,7 @@
       "event": "dispatch",
       "guard": "type >= 0x4b && type <= 0x4d",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A prototype 0x4b to 0x4d building gives back its alchemist data block.",
       "src": "SERVER.gm_FreeGebaeude:24"

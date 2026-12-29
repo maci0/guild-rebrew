@@ -8,19 +8,19 @@
   "summary": "Run routines that do not inspect their orders: they send their request and return their method id, or are empty stubs that return 0. Collected in one machine, one event per routine.",
   "sources": [
     {
-      "function": "ai_RunBildung",
+      "function": "am_ExecBildung",
       "module": "GOLDTL",
       "va": "0x00495f80",
       "basis": "source"
     },
     {
-      "function": "ai_RunBildungBeruf",
+      "function": "am_ExecBildungBeruf",
       "module": "GOLDTL",
       "va": "0x00496480",
       "basis": "source"
     },
     {
-      "function": "ai_RunRepairBuilding",
+      "function": "am_ExecGebaeudeRenovieren",
       "module": "GOLDTL",
       "va": "0x004978d0",
       "basis": "source"
@@ -75,43 +75,43 @@
   "events": [
     {
       "id": "run-bildung",
-      "label": "ai_RunBildung()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecBildung()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-bildung-beruf",
-      "label": "ai_RunBildungBeruf()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecBildungBeruf()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-repair",
-      "label": "ai_RunRepairBuilding()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecGebaeudeRenovieren()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-theater",
       "label": "ai_RunTheater()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-vergnuegen",
       "label": "ai_RunDummyVergnuegen()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-ehrerbietung",
       "label": "ai_RunEhrerbietung()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-upgrade",
       "label": "ai_RunBetriebUpgraden()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-upgrade-ap",
       "label": "ai_RunBetriebUpgradenAP()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -146,7 +146,7 @@
       ],
       "returns": "4",
       "doc": "The character educates itself: it loses the action points named in the order and an education action (message 0x60) with the chosen subject is sent.",
-      "src": "ai_RunBildung:5"
+      "src": "am_ExecBildung:5"
     },
     {
       "from": "*",
@@ -161,7 +161,7 @@
       ],
       "returns": "5",
       "doc": "The character trains its trade skill: action point cost from the order, then message 0x60 addressed to itself.",
-      "src": "ai_RunBildungBeruf:5"
+      "src": "am_ExecBildungBeruf:5"
     },
     {
       "from": "*",
@@ -179,7 +179,7 @@
       ],
       "returns": "0x0f",
       "doc": "The owner has a building renovated (log tag renovieren): message 0x1c is sent, the cost in the order is taken from the paying entity and added to field +0x44 of the owner's table entry.",
-      "src": "ai_RunRepairBuilding:6"
+      "src": "am_ExecGebaeudeRenovieren:6"
     },
     {
       "from": "*",
@@ -264,7 +264,7 @@
   ],
   "notes": [
     "ai_RunBetriebUpgraden and ai_RunBetriebUpgradenAP are EXACT matches of a 3 byte 'return 0' in GOLDTL (0x00498f40, 0x00498e10). ai_RunDummyVergnuegen is an EXACT 6 byte 'return 3'.",
-    "ai_RunBildung and ai_RunBildungBeruf do not clear the message buffer before sending.",
+    "am_ExecBildung and am_ExecBildungBeruf do not clear the message buffer before sending.",
     "ai_RunVerfluchen and its GOLD variant are documented in ai-method-verfluchen (part 2)."
   ]
 }

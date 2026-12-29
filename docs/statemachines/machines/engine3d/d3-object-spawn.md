@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No object |  | initial | Before the call: no scene node exists for the requested name. |  |
 | Requested kind? |  | choice | The fresh node gets its kind. Callers ask for a generic kind 5, which the first letter of the object name refines. |  |
-| Kind as requested | `0..4` | normal | No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_CreateSceneModelObject requests kind 4 for models. | [GOLD model object creation](d3-spawn-model-object.md) |
+| Kind as requested | `0..4` | normal | No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_CreateObject requests kind 4 for models. | [GOLD model object creation](d3-spawn-model-object.md) |
 | Kind 5 | `5` | normal | Default for requested kinds 5 and above. Also used for r objects while the editor is on. | [Node kind 5 and 6 switch](d3-object-highlight-mode.md) |
 | Kind 6 (name r...) | `6` | normal | The int at +0x194 of the extension block is cleared. | [Node kind 5 and 6 switch](d3-object-highlight-mode.md) |
 | Kind 7 (name p...) | `7` | normal | Node kind 7, chosen for names starting with p. The editor status line shows angles and intensity for it; what it draws is not established in this part. |  |
@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | spawn |  | Requested kind? | A node is allocated and initialised. Kinds 5 and above also get the extension block that holds their extra parameters. | `has_ext = kind >= 5` | `m_alloc` `d3_InitSceneObject` | `d3_SpawnObject:5` |
+| 0 | any state | spawn |  | Requested kind? | A node is allocated and initialised. Kinds 5 and above also get the extension block that holds their extra parameters. | `has_ext = kind >= 5` | `m_alloc` `ResetObject` | `d3_SpawnObject:5` |
 | 1 | Requested kind? | automatic | `kind < 5` | Kind as requested | Plain nodes, cameras and models keep the kind the caller asked for. | `node_kind = kind` |  | `d3_SpawnObject:31` |
 | 2 | Requested kind? | automatic | `letter == 1` | Kind 7 (name p...) | The name starts with p: the node becomes kind 7. | `node_kind = 7` |  | `d3_SpawnObject:14` |
 | 3 | Requested kind? | automatic | `letter == 2 && !editor` | Kind 6 (name r...) | The name starts with r and the game is not in editor mode: the node becomes kind 6, the variant that d3_SetHighlightMode can switch. | `node_kind = 6` |  | `d3_SpawnObject:17` |
@@ -81,17 +81,17 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SpawnObject` | C source | EXACT | GOLDTL `0x00439750` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
-| `d3_CreateSceneModelObject` | C source | EXACT | GOLD `0x00446e10` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_SpawnObject` | C source | EXACT | GOLDTL `0x00439750` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
+| `d3_CreateObject` | C source | EXACT | GOLD `0x00446e10` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Sub-machines
 
 - [Animation weight blend start](d3-anim-weight-blend-start.md): d3_StartAnimWeightBlend stores a weight ramp (from, to, start tick, end tick) on an animation record and sets the current weight for the present tick: the start weight before the ramp, a linear mix inside it, the end weight after it.
-- [Attach point binding and child pose](d3-child-anim-pose.md): A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_AttachChildToParentPoint binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.
-- [GOLD model object creation](d3-spawn-model-object.md): GOLD d3_CreateSceneModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.
+- [Attach point binding and child pose](d3-child-anim-pose.md): A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_LinkSubObject2Dummy binds the name, and d3a_UpdateDummies places every bound child from the blended animation tracks or from the rest pose.
+- [GOLD model object creation](d3-spawn-model-object.md): GOLD d3_CreateObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.
 - [Node kind 5 and 6 switch](d3-object-highlight-mode.md): d3_SetHighlightMode visits every scene node with mask 6 and switches r named nodes between kind 5 and kind 6, then relights the scene. The graphics options call it with 0 or 1.
-- [Object LOD page selection](d3-object-lod-select.md): d3_SelectObjectLod picks one LOD page of a model: a forced index from two flag bits, otherwise the camera distance scaled to the LOD count. When the pick differs from the page stored on the object it raises a changed flag, and the mesh update stores the new page.
-- [Object world and camera matrix cache](d3-object-view-matrix-cache.md): Two flag masks of +0x216 mark an object's world matrix (0x20) and camera relative matrix (0x40) as up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.
+- [Object LOD page selection](d3-object-lod-select.md): d3_GetActiveLOD picks one LOD page of a model: a forced index from two flag bits, otherwise the camera distance scaled to the LOD count. When the pick differs from the page stored on the object it raises a changed flag, and the mesh update stores the new page.
+- [Object world and camera matrix cache](d3-object-view-matrix-cache.md): Two flag masks of +0x216 mark an object's world matrix (0x20) and camera relative matrix (0x40) as up to date. d3_UpdateObjectMatrices rebuilds only what is missing unless forced or asked for a different camera.
 
 ## Notes
 

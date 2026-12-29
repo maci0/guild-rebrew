@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Form open with three offers |  | initial | The player sees three offers, each with the name of town entry 1 to 3, two text lines and an amount, and a closing line. Loop flags come from main_LoopFlags. A right click and an offer click in the same frame both take effect: the offer is still sent. |  |
-| Form destroyed |  | final | The university offers for the child are gone from the screen and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The university offers for the child are gone from the screen and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

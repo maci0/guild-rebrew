@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-start-courtship.json`](../../data/actions/he-start-courtship.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Werbung (courtship) action 0x41](action-courtship.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Werbung (courtship) action 0x41](action-courtship.md)
 
 Create handler of the courtship (Werbung) action, kind 0x41, HE_WERBUNG (courtship) in he_ActionNames. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Create step of action-courtship.
 
@@ -36,25 +36,25 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
+| Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_AllocHandlungsEinheit has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so the handler sets only action_state 0, no timing, and the record waits for the deciding side. |  |
 | -1 Cancel requested | `-1` | final | The Werbung (courtship) cannot start; the action cancels itself two minutes later. Due time now + 2 minutes. |  |
-| 0 Requested: courtship running | `0` | final | The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1. |  |
+| 0 Requested: courtship running | `0` | final | The courtship is running: step count and random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = ob_calc_WerbungsDauer(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartCourtship:8` |
-| 1 | Record filled, action_state 0 | create | `!valid_pair` | -1 Cancel requested | A partner is missing or both have the same gender, so no courtship is possible. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship:13` |
-| 2 | Record filled, action_state 0 | create | `suitor_is_courted` | -1 Cancel requested | The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at he_StartCourtship:19-32. | `requested_state = -1` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship:35` |
-| 3 | Record filled, action_state 0 | create |  | 0 Requested: courtship running | The pair is valid: old spouse links are cleared and the courtship begins. | `requested_state = 0` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_StartCourtship:42` |
+| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_AllocWerbung:8` |
+| 1 | Record filled, action_state 0 | create | `!valid_pair` | -1 Cancel requested | A partner is missing or both have the same gender, so no courtship is possible. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_AllocWerbung:13` |
+| 2 | Record filled, action_state 0 | create | `suitor_is_courted` | -1 Cancel requested | The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at he_AllocWerbung:19-32. | `requested_state = -1` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_ff_Handlung` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_AllocWerbung:35` |
+| 3 | Record filled, action_state 0 | create |  | 0 Requested: courtship running | The pair is valid: old spouse links are cleared and the courtship begins. | `requested_state = 0` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_ff_Handlung` `he_fn_Handlung` `gm_AddTime` `ob_calc_WerbungsDauer` `he_RollTripletEventScores` `cm_SendSetHE` | `he_AllocWerbung:42` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70). |
+| `create` | create handler call | he_AllocHandlungsEinheit calls the kind's create handler once, right after it fills the new record (he_AllocHandlungsEinheit:70). |
 
 ## Variables
 
@@ -63,16 +63,16 @@ stateDiagram-v2
 | `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. Only records with this bit run the decision part of the handler. |
 | `valid_pair` | input | bool | 1 |  | Both records found and their gender bytes differ. |
 | `suitor_is_courted` | input | bool | 0 |  | A kind 0x41 record whose f_b0 equals the suitor's entity id exists. |
-| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |
+| `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_AllocHandlungsEinheit stores before the create handler runs. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartCourtship` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocWerbung` | C source | EXACT | GOLDTL `0x0054c800` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
 
-- Create handler registered for action kind 0x41; the per-step handler is he_RunCourtship, which owns the states after this decision.
-- he_StartCourtship:19-32 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.
+- Create handler registered for action kind 0x41; the per-step handler is he_RunWerbung, which owns the states after this decision.
+- he_AllocWerbung:19-32 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.
 - The duplicate scan includes the new record itself; it matches only when its f_b0 equals the suitor's own id.

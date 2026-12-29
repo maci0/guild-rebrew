@@ -40,9 +40,9 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
-| Owner check |  | choice | The building's owner may be blocked from acting (d2_CheckOwnerBlocked). In that case the search dialog is not offered. |  |
+| Owner check |  | choice | The building's owner may be blocked from acting (sv_MeisterAktiv). In that case the search dialog is not offered. |  |
 | Dialog open |  | normal | Per frame: sync the production slot grid, recount searches, relabel buttons (d2_RunRohstoffsuchenDialog:97-144). |  |
-| Wait for the command |  | normal | Runs main_RunFrameLoop(0, 0x20007) until the command status is nonzero. |  |
+| Wait for the command |  | normal | Runs MASTER(0, 0x20007) until the command status is nonzero. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions
@@ -51,12 +51,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Owner check | The player opens the raw material search in a trade building. A building of level 2 or higher offers three goods, lower levels two. | `good_count = level >= 2 ? 3 : 2` |  | `d2_RunRohstoffsuchenDialog:20` |
 | 1 | Owner check | automatic | `owner_blocked` | Closed | The owner is blocked from giving orders in this building, so no dialog appears. |  |  | `d2_RunRohstoffsuchenDialog:40` |
-| 2 | Owner check | automatic |  | Dialog open | The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected. |  | `d2_LoadForm` `d2_InitPlayerBar` `d2_ResetBuildingUiSlots` `d2_AddElementToWindow` | `d2_RunRohstoffsuchenDialog:62` |
+| 2 | Owner check | automatic |  | Dialog open | The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected. |  | `d2_LoadForm` `d2_InitPlayerBar` `lc_InitSlotInfo` `d2_AddElementToWindow` | `d2_RunRohstoffsuchenDialog:62` |
 | 3 | Dialog open | pick-good | `workers_selected != 0` | Wait for the command | The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it. | `sent = 1` | `cm_SendCopyEntityData` | `d2_RunRohstoffsuchenDialog:180` |
-| 4 | Dialog open | pick-good |  | Dialog open | The player picks a good without any worker selected. A message box says so and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:193` |
+| 4 | Dialog open | pick-good |  | Dialog open | The player picks a good without any worker selected. A message box says so and the dialog stays open. | `msgbox = 1` | `sv_MessageBox` `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:193` |
 | 5 | Wait for the command | command-done |  | Dialog open | The server processed the search order. The worker selection is cleared and the dialog takes input again. |  | `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog:184` |
 | 6 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunRohstoffsuchenDialog:199` |
-| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunRohstoffsuchenDialog:96` |
+| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `sv_ZoomOut` | `d2_RunRohstoffsuchenDialog:96` |
 
 ## Events
 
@@ -71,10 +71,10 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv(building) returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `level` | input | int | 1 | 0..3 | Upgrade level of the building. From level 2 on a third raw good can be searched. |
 | `workers_selected` | input | int | 1 | 0..4 | Entity slots with byte +0x184 set, capped at 4. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `good_count` | output | int | 2 |  | Number of good buttons, 3 from level 2 on. |
 | `sent` | output | bool | 0 |  | The search order (packet 0x8c) was sent to the server. |
 | `msgbox` | output | bool | 0 |  | txt_NoWorkerSelectedMsg was shown. |

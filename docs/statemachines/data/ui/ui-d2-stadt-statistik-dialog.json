@@ -75,7 +75,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
     }
   ],
@@ -145,13 +145,13 @@
         "d2_SetOverlayAnimation",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "gm_GetCityStatsSummary",
         "d2_DrawCityHistoryCharts",
         "d2_AddElementToWindow",
         "d2_ShowTxt",
         "d2_SetElementValue",
-        "d2_DrawLine"
+        "d2_Line"
       ],
       "doc": "The panel opens with the town summary, the history charts and five check boxes."
     },

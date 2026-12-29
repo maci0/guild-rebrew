@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunNightWatchmanAnnouncements",
+      "function": "he_RunNachtwaechter",
       "module": "GOLDTL",
       "va": "0x0056e980",
       "basis": "source"
@@ -77,7 +77,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "he_RunNightWatchmanAnnouncements(action)",
+      "label": "he_RunNachtwaechter(action)",
       "doc": "One call from the action scheduler."
     },
     {
@@ -115,7 +115,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The night watchman has made his last call or the day has changed. he_FreeAction released the record.",
+      "doc": "The night watchman has made his last call or the day has changed. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -126,10 +126,10 @@
       "event": "tick",
       "guard": "!same_day",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The day changed: the record is freed in any state.",
-      "src": "he_RunNightWatchmanAnnouncements:7"
+      "src": "he_RunNachtwaechter:7"
     },
     {
       "from": "s0",
@@ -140,12 +140,12 @@
         "announced += hud"
       ],
       "calls": [
-        "gm_GetSeason",
-        "d3snd_QueueSound",
+        "gm_time_GetRealSeason",
+        "snd_SpeechQueued",
         "gm_RandomMod"
       ],
       "doc": "Signal sound, and with voice_roll the spoken morning lines chosen by the opening hour (7, 8 with a season 2 variant, 9) plus a 2 in 10 extra line. Due time = now with hour = closing hour, minute 0.",
-      "src": "he_RunNightWatchmanAnnouncements:65"
+      "src": "he_RunNachtwaechter:65"
     },
     {
       "from": "s0",
@@ -155,7 +155,7 @@
         "gm_AddTime"
       ],
       "doc": "Not the opening hour: due time = now, then gm_AddTime(gm_GameTime, 0, 0, 1).",
-      "src": "he_RunNightWatchmanAnnouncements:18"
+      "src": "he_RunNachtwaechter:18"
     },
     {
       "from": "s1",
@@ -166,12 +166,12 @@
         "announced += hud"
       ],
       "calls": [
-        "gm_GetSeason",
-        "d3snd_QueueSound",
+        "gm_time_GetRealSeason",
+        "snd_SpeechQueued",
         "gm_RandomMod"
       ],
       "doc": "Evening lines chosen by the closing hour (19, 20 with a season 2 variant, 21). Due time = today 0x16:0x1e.",
-      "src": "he_RunNightWatchmanAnnouncements:120"
+      "src": "he_RunNachtwaechter:120"
     },
     {
       "from": "s1",
@@ -180,7 +180,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunNightWatchmanAnnouncements:73",
+      "src": "he_RunNachtwaechter:73",
       "doc": "It is not closing time yet. The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
@@ -192,12 +192,12 @@
         "announced += hud"
       ],
       "calls": [
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "gm_RandomMod",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE.",
-      "src": "he_RunNightWatchmanAnnouncements:135"
+      "src": "he_RunNachtwaechter:135"
     },
     {
       "from": "s2",
@@ -206,7 +206,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunNightWatchmanAnnouncements:127",
+      "src": "he_RunNachtwaechter:127",
       "doc": "Outside the night window (hour 22 or later, minutes 30 to 49) the watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
@@ -214,30 +214,30 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunNightWatchmanAnnouncements:139",
+      "src": "he_RunNachtwaechter:139",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements:137",
+      "src": "he_RunNachtwaechter:137",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements:137",
+      "src": "he_RunNachtwaechter:137",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements:137",
+      "src": "he_RunNachtwaechter:137",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],
@@ -245,6 +245,6 @@
     "The sync_time path calls gm_AddTime on gm_GameTime itself (first argument is &gm_GameTime), not on the action's due time, as written in the C body (status RELOC).",
     "Sound names are addressed as offsets from str_NACHTWAECHTER_NACHTS_ENDE (GOLDTL 0x6a6bcc); the disassembly resolves them: +0x184 _NACHTWAECHTER_GLOCKEN_SFX_SHORT (the signal), +0x164 _NACHTWAECHTER_ANKUENDIGUNGEN, +0x144/+0x100/+0xe0 _NACHTWAECHTER_MORGENS_ZEIT_7/_8/_9, +0x120 _NACHTWAECHTER_MORGENS_ZEIT_HERBST (the season 2 variant for hour 8), +0xc0 _NACHTWAECHTER_MORGENS_SPRUECHE, +0xa0/+0x5c/+0x3c _NACHTWAECHTER_ABENDS_ZEIT_7/_8/_9, +0x7c _NACHTWAECHTER_ABENDS_ZEIT_8_HERBST, +0x1c _NACHTWAECHTER_ABENDS_SPRUECHE, +0 _NACHTWAECHTER_NACHTS_ENDE.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
-    "he_RunNightWatchmanAnnouncements: GOLD 0x00566610, GOLDDE 0x00566370, GOLDTL 0x0056e980 and GOLDDETL 0x00554980, 1208 bytes each. he_StartNightWatchmanAnnouncements: GOLD 0x00566570, GOLDDE 0x005662d0, GOLDTL 0x0056e8e0 and GOLDDETL 0x005548e0."
+    "he_RunNachtwaechter: GOLD 0x00566610, GOLDDE 0x00566370, GOLDTL 0x0056e980 and GOLDDETL 0x00554980, 1208 bytes each. he_StartNightWatchmanAnnouncements: GOLD 0x00566570, GOLDDE 0x005662d0, GOLDTL 0x0056e8e0 and GOLDDETL 0x005548e0."
   ]
 }

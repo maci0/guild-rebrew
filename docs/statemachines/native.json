@@ -5,7 +5,7 @@
   "size": 439,
   "verdict": "twin",
   "twin": "GOLDTL 0x00401ed0",
-  "function": "SaveBMP24",
+  "function": "bmp_Save24Bit",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -14,7 +14,7 @@
   "size": 159,
   "verdict": "twin",
   "twin": "GOLDTL 0x00407760",
-  "function": "ch_DownsamplePath",
+  "function": "ch_GetWaypoints",
   "reason": "Same calls and constants."
  },
  {
@@ -23,7 +23,7 @@
   "size": 651,
   "verdict": "twin",
   "twin": "GOLDTL 0x00414d20",
-  "function": "d3_StartCameraFlight",
+  "function": "d3t_CameraFly",
   "reason": "Same calls and constants."
  },
  {
@@ -32,7 +32,7 @@
   "size": 854,
   "verdict": "twin",
   "twin": "GOLDTL 0x00415d70",
-  "function": "d3_RenderRainLines",
+  "function": "d3t_DrawRain",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 128 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -41,7 +41,7 @@
   "size": 607,
   "verdict": "twin",
   "twin": "GOLDTL 0x00416060",
-  "function": "d3_CreateSnowEffect",
+  "function": "d3t_CreateSnow",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -50,7 +50,7 @@
   "size": 793,
   "verdict": "twin",
   "twin": "GOLDTL 0x00416a20",
-  "function": "d3_UpdateAndRenderSnow",
+  "function": "d3t_DrawSnow",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 192 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -59,7 +59,7 @@
   "size": 222,
   "verdict": "twin",
   "twin": "GOLDTL 0x00417180",
-  "function": "d3_CreateObjectParticleEffect",
+  "function": "d3t_PartCreateSphereFlow",
   "reason": "Same calls and constants."
  },
  {
@@ -68,7 +68,7 @@
   "size": 723,
   "verdict": "twin",
   "twin": "GOLDTL 0x00417870",
-  "function": "d3_UpdateBloodSprayParticles",
+  "function": "d3t_PartUpdBlut",
   "reason": "Same instructions. GOLD reads the particle count at +0xd0 of the effect, GOLDTL at +0xd8; the effect record is laid out differently."
  },
  {
@@ -93,7 +93,7 @@
   "size": 783,
   "verdict": "twin",
   "twin": "GOLDTL 0x00427830",
-  "function": "evt_ParseVarDecl",
+  "function": "evt_AllocGlobalVars",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -125,7 +125,7 @@
   "va": "0x0043eab0",
   "size": 704,
   "verdict": "stateless",
-  "reason": "Blends one row of a floor tile from four textures by weight. It keeps nothing between calls. Processors with MMX use d3_BlitWeightedFloorRows16 instead."
+  "reason": "Blends one row of a floor tile from four textures by weight. It keeps nothing between calls. Processors with MMX use fltx_MMXCreateTile instead."
  },
  {
   "module": "GOLD",
@@ -133,7 +133,7 @@
   "size": 288,
   "verdict": "twin",
   "twin": "GOLDTL 0x004488e0",
-  "function": "d3_LoadObjectFile",
+  "function": "d3_LoadObjectGroup",
   "reason": "Same calls and constants."
  },
  {
@@ -142,7 +142,7 @@
   "size": 949,
   "verdict": "twin",
   "twin": "GOLDTL 0x00449ba0",
-  "function": "d3_AttachModelPart",
+  "function": "d3_AttachStockHelper",
   "reason": "Read in full: same attach steps. GOLD also builds the vertex and face tables of the part inside this function."
  },
  {
@@ -151,7 +151,7 @@
   "size": 3054,
   "verdict": "twin",
   "twin": "GOLDTL 0x0044b480",
-  "function": "d3_LoadAGF",
+  "function": "d3_LoadObjCollect",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -160,7 +160,7 @@
   "size": 29,
   "verdict": "twin",
   "twin": "GOLDTL 0x0044c0c0",
-  "function": "d3_GetModelRadius",
+  "function": "d3io_GetRadius",
   "reason": "Same instructions. GOLD reads the radius pointer at +0x10 of the model, GOLDTL at +0x318."
  },
  {
@@ -178,7 +178,7 @@
   "size": 3117,
   "verdict": "twin",
   "twin": "GOLDTL 0x0044fc70",
-  "function": "d3_AddFLChunk",
+  "function": "d3_AddFastLoadChunk2BGF",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -194,7 +194,7 @@
   "size": 739,
   "verdict": "part-of",
   "machine": "d3-object-lighting-update",
-  "reason": "Lights one animated object with the same steps. d3_UpdateSceneObjectAnimCallback calls it when the animation frame changes."
+  "reason": "Lights one animated object with the same steps. d3a_AdvanceObject calls it when the animation frame changes."
  },
  {
   "module": "GOLD",
@@ -210,7 +210,7 @@
   "size": 721,
   "verdict": "part-of",
   "machine": "d3-gold-material-clip-plane",
-  "reason": "Builds the clip planes of the mirror. d3_PrepareObjectMaterialClipPlane calls it."
+  "reason": "Builds the clip planes of the mirror. d3_PrepareMirrorData calls it."
  },
  {
   "module": "GOLD",
@@ -218,7 +218,7 @@
   "size": 358,
   "verdict": "part-of",
   "machine": "d3-gold-material-clip-plane",
-  "reason": "Mirrors the 8 box corners of an object and rejects the object when it lies outside one clip plane. d3_RenderMirroredObject calls it."
+  "reason": "Mirrors the 8 box corners of an object and rejects the object when it lies outside one clip plane. HandleMirror calls it."
  },
  {
   "module": "GOLD",
@@ -226,7 +226,7 @@
   "size": 2054,
   "verdict": "twin",
   "twin": "GOLDTL 0x00452c60",
-  "function": "d3_UpdateDirectedEmitter",
+  "function": "d3ps_UpdEmitterSphere",
   "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.90."
  },
  {
@@ -235,7 +235,7 @@
   "size": 2302,
   "verdict": "twin",
   "twin": "GOLDTL 0x00453470",
-  "function": "d3_UpdateDriftEmitter",
+  "function": "d3ps_UpdEmitterCylinder",
   "reason": "Update function of emitter kind 1 in both editions, set by the matching creators (GOLD 0x00457b20, GOLDTL 0x00454460)."
  },
  {
@@ -244,8 +244,8 @@
   "size": 1739,
   "verdict": "twin",
   "twin": "GOLDTL 0x00453d80",
-  "function": "d3_StepParticleEmitter",
-  "reason": "Same 476 instructions and calls; only field offsets of the emitter record (8 bytes lower in GOLD) and addresses of globals differ. GOLD d3_CreateParticleEmitter pushes it at 0x00457b86 in the slot where GOLDTL d3_CreateParticleEmitter pushes d3_StepParticleEmitter."
+  "function": "d3ps_UpdEmitterBox",
+  "reason": "Same 476 instructions and calls; only field offsets of the emitter record (8 bytes lower in GOLD) and addresses of globals differ. GOLD d3ps_CreateEmitter pushes it at 0x00457b86 in the slot where GOLDTL d3ps_CreateEmitter pushes d3ps_UpdEmitterBox."
  },
  {
   "module": "GOLD",
@@ -253,7 +253,7 @@
   "size": 161,
   "verdict": "twin",
   "twin": "GOLDTL 0x00455000",
-  "function": "d3_RemoveObjectFromCellTree",
+  "function": "d3q_RemoveObject",
   "reason": "Same calls and constants."
  },
  {
@@ -293,8 +293,8 @@
   "va": "0x0045c9b0",
   "size": 48,
   "verdict": "stateless",
-  "function": "d3_CollectFlaggedObjectCallback",
-  "reason": "Callback of d3_CollectFlaggedObjects: appends an object with flag 4 at +0x211 to a list of at most 4 entries."
+  "function": "d3s_FillSLightHelper",
+  "reason": "Callback of d3s_FillSLights: appends an object with flag 4 at +0x211 to a list of at most 4 entries."
  },
  {
   "module": "GOLD",
@@ -355,7 +355,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00471d80",
   "function": "d2_CenterForm",
-  "reason": "Called at the same place by cut_RunCombatStartDialog in both editions."
+  "reason": "Called at the same place by cmb_Begin in both editions."
  },
  {
   "module": "GOLD",
@@ -363,7 +363,7 @@
   "size": 122,
   "verdict": "twin",
   "twin": "GOLDTL 0x00475c10",
-  "function": "d2_LoadBmp24Surface",
+  "function": "gfx_LoadBMP24",
   "reason": "Read in full: same bitmap load into a surface."
  },
  {
@@ -372,7 +372,7 @@
   "size": 51,
   "verdict": "twin",
   "twin": "GOLDTL 0x00476620",
-  "function": "d2_BlitSurfaceToSurface",
+  "function": "gfx_CopySurface",
   "reason": "Same calls and constants."
  },
  {
@@ -381,7 +381,7 @@
   "size": 224,
   "verdict": "twin",
   "twin": "GOLDTL 0x004798c0",
-  "function": "d2_AppendShapeToBank",
+  "function": "shp_AddShapeToBank",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -390,7 +390,7 @@
   "size": 86,
   "verdict": "twin",
   "twin": "GOLDTL 0x0047d240",
-  "function": "ai_IsEntityTurnActive",
+  "function": "ai_IsNPC",
   "reason": "Same calls and constants."
  },
  {
@@ -408,7 +408,7 @@
   "size": 1270,
   "verdict": "twin",
   "twin": "GOLDTL 0x00495a80",
-  "function": "ai_StartBildung",
+  "function": "am_PssblBildung",
   "reason": "Same calls and constants."
  },
  {
@@ -417,7 +417,7 @@
   "size": 96,
   "verdict": "twin",
   "twin": "GOLDTL 0x00495f80",
-  "function": "ai_RunBildung",
+  "function": "am_ExecBildung",
   "reason": "Same calls and constants."
  },
  {
@@ -426,7 +426,7 @@
   "size": 869,
   "verdict": "twin",
   "twin": "GOLDTL 0x00497030",
-  "function": "ai_StartBuyObjekt",
+  "function": "am_PssblObjektKaufen",
   "reason": "Same calls and constants."
  },
  {
@@ -435,7 +435,7 @@
   "size": 1446,
   "verdict": "twin",
   "twin": "GOLDTL 0x00497ec0",
-  "function": "ai_StartWohnsitzBauen",
+  "function": "am_PssblWohnsitzBauen",
   "reason": "Same calls and constants."
  },
  {
@@ -444,7 +444,7 @@
   "size": 1568,
   "verdict": "twin",
   "twin": "GOLDTL 0x00498670",
-  "function": "ai_StartBetriebBauen",
+  "function": "am_PssblBetriebBauen",
   "reason": "Same calls and constants."
  },
  {
@@ -453,7 +453,7 @@
   "size": 782,
   "verdict": "twin",
   "twin": "GOLDTL 0x00499640",
-  "function": "ai_StartBeatUp",
+  "function": "am_PssblVerpruegeln",
   "reason": "Same calls and constants."
  },
  {
@@ -462,7 +462,7 @@
   "size": 250,
   "verdict": "twin",
   "twin": "GOLDTL 0x00499950",
-  "function": "ai_RunBeatUp",
+  "function": "am_ExecVerpruegeln",
   "reason": "Same instructions; only the addresses of globals differ."
  },
  {
@@ -471,7 +471,7 @@
   "size": 542,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049a590",
-  "function": "ai_StartUseObjectAps",
+  "function": "am_PssblUseObjAPS",
   "reason": "Same calls and constants."
  },
  {
@@ -480,7 +480,7 @@
   "size": 399,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049be10",
-  "function": "ai_RunUseTrank",
+  "function": "am_ExecUseTrank",
   "reason": "Same calls and constants."
  },
  {
@@ -489,7 +489,7 @@
   "size": 462,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049c590",
-  "function": "ai_RunAblassKaufen",
+  "function": "am_ExecAblassKaufen",
   "reason": "Same calls and constants."
  },
  {
@@ -498,7 +498,7 @@
   "size": 820,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049d300",
-  "function": "ai_StartBuergermeister",
+  "function": "am_PssblBuergermeister",
   "reason": "Same calls and constants."
  },
  {
@@ -507,7 +507,7 @@
   "size": 831,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049d930",
-  "function": "ai_StartBuergermeisterRathaus",
+  "function": "am_PssblBuergermeisterRathaus",
   "reason": "Same calls and constants."
  },
  {
@@ -516,7 +516,7 @@
   "size": 813,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049dd90",
-  "function": "ai_StartBuergermeisterKerker",
+  "function": "am_PssblBuergermeisterKerker",
   "reason": "Same calls and constants."
  },
  {
@@ -525,7 +525,7 @@
   "size": 746,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049e1e0",
-  "function": "ai_StartBaumeister",
+  "function": "am_PssblBaumeister",
   "reason": "Same calls and constants."
  },
  {
@@ -534,7 +534,7 @@
   "size": 1191,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049e900",
-  "function": "ai_StartKreditNehmen",
+  "function": "am_PssblKreditNehmen",
   "reason": "Same calls and constants."
  },
  {
@@ -543,7 +543,7 @@
   "size": 944,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049f6d0",
-  "function": "ai_StartZunftPreismanipulation",
+  "function": "am_PssblZunftPreismanipulation",
   "reason": "Same calls and constants."
  },
  {
@@ -561,7 +561,7 @@
   "size": 533,
   "verdict": "twin",
   "twin": "GOLDTL 0x004a4fb0",
-  "function": "ai_FindMissingBuildingUpgrade",
+  "function": "amt_GetUpgrade",
   "reason": "Same calls and constants."
  },
  {
@@ -570,7 +570,7 @@
   "size": 471,
   "verdict": "twin",
   "twin": "GOLDTL 0x004a55c0",
-  "function": "gm_FindEntityCandidatesInRange",
+  "function": "amt_SelectPlayer",
   "reason": "Same calls and constants."
  },
  {
@@ -579,7 +579,7 @@
   "size": 375,
   "verdict": "twin",
   "twin": "GOLDTL 0x004a5e60",
-  "function": "ai_FindEntityInFavorRange",
+  "function": "amt_SelectBuilding",
   "reason": "Same calls and constants."
  },
  {
@@ -588,7 +588,7 @@
   "size": 328,
   "verdict": "twin",
   "twin": "GOLDTL 0x004aa550",
-  "function": "ai_DispatchPrivilege",
+  "function": "aimp_ExecActivePrivs",
   "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x004aa554."
  },
  {
@@ -606,7 +606,7 @@
   "size": 1280,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b1320",
-  "function": "hst_AdjustMarketCategoryPrices",
+  "function": "hexc_Nachfrage",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -633,7 +633,7 @@
   "size": 165,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b3e10",
-  "function": "gm_AllocMissionJob",
+  "function": "mis_CreateMission",
   "reason": "Same calls and constants."
  },
  {
@@ -642,7 +642,7 @@
   "size": 602,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b43f0",
-  "function": "d2_RunChooseHistoryLevelDialog",
+  "function": "mis_ChooseMissionContinueLevel",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -660,7 +660,7 @@
   "size": 448,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b7f70",
-  "function": "gm_HandleEntityMsg18",
+  "function": "rndm_ExWaisenhaus",
   "reason": "Same calls and constants."
  },
  {
@@ -669,7 +669,7 @@
   "size": 751,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b9030",
-  "function": "gm_SabotageHandlungShipment",
+  "function": "rndm_ExFernBrichtZusammen",
   "reason": "Same calls and constants."
  },
  {
@@ -678,7 +678,7 @@
   "size": 352,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bb0b0",
-  "function": "gm_HandleEntityMsg38",
+  "function": "rndm_TaschendiebGelungen",
   "reason": "Same calls and constants."
  },
  {
@@ -687,7 +687,7 @@
   "size": 259,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bb210",
-  "function": "gm_HandleMsg39DebitWealth",
+  "function": "rndm_TaschendiebMisslungen",
   "reason": "Same instructions; only the addresses of globals differ."
  },
  {
@@ -696,7 +696,7 @@
   "size": 104,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bceb0",
-  "function": "plt_UpdatePlantStages",
+  "function": "plt_HandleGrowing",
   "reason": "Same calls and constants."
  },
  {
@@ -714,7 +714,7 @@
   "size": 1824,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bd4e0",
-  "function": "rd_ConnectBuildingToSupermap",
+  "function": "rd_SetRoad",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -741,7 +741,7 @@
   "size": 2621,
   "verdict": "twin",
   "twin": "GOLDTL 0x004c16c0",
-  "function": "gm_UpdateAmbientAudio",
+  "function": "snd_UpdateAmbientSfx",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -750,7 +750,7 @@
   "size": 526,
   "verdict": "twin",
   "twin": "GOLDTL 0x004c35f0",
-  "function": "d3snd_PlayWorkerOrderVoice",
+  "function": "snd_WorkerComment",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -759,7 +759,7 @@
   "size": 417,
   "verdict": "twin",
   "twin": "GOLDTL 0x004c3800",
-  "function": "d3snd_PlayShopFavorGreeting",
+  "function": "snd_IntroductionCallback",
   "reason": "Same instructions. GOLD reads +0x200 of the shop record where GOLDTL reads +0x204; otherwise only the addresses of globals differ."
  },
  {
@@ -804,7 +804,7 @@
   "size": 139,
   "verdict": "twin",
   "twin": "GOLDTL 0x004d4700",
-  "function": "ch_RunDeathFallAction",
+  "function": "cmb_PlayerDeadCallback",
   "reason": "Same instruction sequence: plays Koerperfaellt and spawns ub_Blutlache with a random yaw."
  },
  {
@@ -813,7 +813,7 @@
   "size": 920,
   "verdict": "twin",
   "twin": "GOLDTL 0x004e1b00",
-  "function": "cut_PlayHinrichtung",
+  "function": "cut_MainHinrichtung",
   "reason": "Same 267 instructions; the GoldTL extent is 21 bytes longer only because it runs into the following fill."
  },
  {
@@ -841,7 +841,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004e6eb0",
   "function": "d2_ShowMessageBox",
-  "reason": "The code also fits d2_ShowModalMessageBox. The order of the functions in both programs separates the two."
+  "reason": "The code also fits sv_MessageBox. The order of the functions in both programs separates the two."
  },
  {
   "module": "GOLD",
@@ -912,7 +912,7 @@
   "size": 224,
   "verdict": "twin",
   "twin": "GOLDTL 0x00510820",
-  "function": "d3_BindEntitySceneObject",
+  "function": "init_RegisterObject",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -921,7 +921,7 @@
   "size": 336,
   "verdict": "twin",
   "twin": "GOLDTL 0x005109f0",
-  "function": "gm_BindBuildingSceneObjects",
+  "function": "init_AllocGebaeude",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -939,7 +939,7 @@
   "size": 1450,
   "verdict": "twin",
   "twin": "GOLDTL 0x005156a0",
-  "function": "d3_UpdateBuildingSlotVisibility",
+  "function": "init_SetObjectVisible",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -947,7 +947,7 @@
   "va": "0x0051bde0",
   "size": 16,
   "verdict": "stateless",
-  "reason": "A jump to ls_SaveAvatarStates (0x004ed1e0). ls_SaveGame calls it."
+  "reason": "A jump to av_fio_SaveAvatar (0x004ed1e0). ls_SaveGame calls it."
  },
  {
   "module": "GOLD",
@@ -955,7 +955,7 @@
   "size": 697,
   "verdict": "twin",
   "twin": "GOLDTL 0x00526120",
-  "function": "d2_ShowModalMessageBox",
+  "function": "sv_MessageBox",
   "reason": "The code also fits d2_ShowMessageBox. The order of the functions in both programs separates the two."
  },
  {
@@ -964,7 +964,7 @@
   "size": 644,
   "verdict": "twin",
   "twin": "GOLDTL 0x005263d0",
-  "function": "d2_ShowGreenMessageBox",
+  "function": "sv_MessageBoxGreen",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -973,7 +973,7 @@
   "size": 607,
   "verdict": "twin",
   "twin": "GOLDTL 0x00526660",
-  "function": "d2_RunMessageBox",
+  "function": "sv_MessageBoxMaster",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1009,7 +1009,7 @@
   "size": 47,
   "verdict": "twin",
   "twin": "GOLDTL 0x00538220",
-  "function": "main_ShutdownEngine",
+  "function": "main_CloseProg",
   "reason": "Same calls and constants."
  },
  {
@@ -1018,7 +1018,7 @@
   "size": 2014,
   "verdict": "twin",
   "twin": "GOLDTL 0x0053c560",
-  "function": "d2_RunParentProfessionSelection",
+  "function": "main_ChooseCharacter",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1027,7 +1027,7 @@
   "size": 3727,
   "verdict": "twin",
   "twin": "GOLDTL 0x005438c0",
-  "function": "main_RunGameLoop",
+  "function": "main_PlayGame",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1045,7 +1045,7 @@
   "size": 270,
   "verdict": "twin",
   "twin": "GOLDTL 0x00545670",
-  "function": "d2_CreateActionPopupSlot",
+  "function": "he_OpenForm",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1054,7 +1054,7 @@
   "size": 303,
   "verdict": "twin",
   "twin": "GOLDTL 0x00545780",
-  "function": "d2_CloseActionPopup",
+  "function": "he_CloseForm",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1072,7 +1072,7 @@
   "size": 965,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054a6a0",
-  "function": "he_RunPredigt",
+  "function": "he_RunGottesdienst",
   "reason": "Same calls and constants."
  },
  {
@@ -1090,8 +1090,8 @@
   "size": 16,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054b820",
-  "function": "he_StartFest",
-  "reason": "The row starts with a 5 byte jump to he_FreeAction. The function itself starts at 0x005438f0."
+  "function": "he_AllocFest",
+  "reason": "The row starts with a 5 byte jump to he_FreeHandlungsEinheit. The function itself starts at 0x005438f0."
  },
  {
   "module": "GOLD",
@@ -1099,7 +1099,7 @@
   "size": 1455,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054bc90",
-  "function": "he_RunInvitation",
+  "function": "he_RunFestMsg",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1108,7 +1108,7 @@
   "size": 691,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054c240",
-  "function": "he_StartPamphlet",
+  "function": "he_AllocPamphlet",
   "reason": "Same instructions; only the addresses of globals differ. GOLD names the crime call gm_TryRecordCrime, GOLDTL gm_TryRecordCrime (same size, 424 bytes)."
  },
  {
@@ -1153,7 +1153,7 @@
   "size": 575,
   "verdict": "twin",
   "twin": "GOLDTL 0x00551d50",
-  "function": "he_RunTalentBoost",
+  "function": "he_RunTalentSpieler",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1162,7 +1162,7 @@
   "size": 1740,
   "verdict": "twin",
   "twin": "GOLDTL 0x005522d0",
-  "function": "he_RunPlagueEvent",
+  "function": "he_RunEvtPest",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1189,7 +1189,7 @@
   "size": 773,
   "verdict": "twin",
   "twin": "GOLDTL 0x00553110",
-  "function": "he_RunSchutzgeldDialog",
+  "function": "he_RunSchutzgeldMsg",
   "reason": "Same calls and constants, with one difference: GOLD pays when d2_DialogButtonAction is 0, GOLDTL when it is 2."
  },
  {
@@ -1216,7 +1216,7 @@
   "size": 2512,
   "verdict": "twin",
   "twin": "GOLDTL 0x00556170",
-  "function": "he_RunCityPopulationEvent",
+  "function": "he_RunSimEinwanderung",
   "reason": "Same calls and constants. The jump table of its switch follows at 0x0054e9a0."
  },
  {
@@ -1234,7 +1234,7 @@
   "size": 332,
   "verdict": "twin",
   "twin": "GOLDTL 0x00558220",
-  "function": "he_RunUnkendunk",
+  "function": "he_RunPotionUnkendunk",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1243,7 +1243,7 @@
   "size": 357,
   "verdict": "twin",
   "twin": "GOLDTL 0x00558d10",
-  "function": "he_PickNextSensenmannTarget",
+  "function": "he_AllocSensenmann",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1378,7 +1378,7 @@
   "size": 2335,
   "verdict": "twin",
   "twin": "GOLDTL 0x005944d0",
-  "function": "d2_RunProduktionDialog",
+  "function": "lc_HandleProduktion",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1396,7 +1396,7 @@
   "size": 2827,
   "verdict": "twin",
   "twin": "GOLDTL 0x00595330",
-  "function": "d2_RenderProduktionStockRows",
+  "function": "lc_DrawProdSlotInfo",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1567,7 +1567,7 @@
   "size": 620,
   "verdict": "twin",
   "twin": "GOLDTL 0x005abd60",
-  "function": "d2_ShowKircheTop5",
+  "function": "lc_KircheTop5",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1612,7 +1612,7 @@
   "size": 2685,
   "verdict": "twin",
   "twin": "GOLDTL 0x005be140",
-  "function": "d2_ShowLagerOptions",
+  "function": "ob_Lager",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1621,7 +1621,7 @@
   "size": 1271,
   "verdict": "twin",
   "twin": "GOLDTL 0x005bebe0",
-  "function": "d2_RunTalenteDialog",
+  "function": "ob_TalentTrainieren",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1675,7 +1675,7 @@
   "size": 900,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c1110",
-  "function": "d2_RunSchwarzesBrettDialog",
+  "function": "ob_PamphletBrett",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1693,7 +1693,7 @@
   "size": 1701,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c2a40",
-  "function": "d2_RunRoomUpgradeDialog",
+  "function": "ob_GebaeudeRaumErweitern",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1711,7 +1711,7 @@
   "size": 1219,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c3820",
-  "function": "d2_ShowTechTreeEffects",
+  "function": "ob_GebaeudeAuswirkungen",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1720,7 +1720,7 @@
   "size": 590,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c3cc0",
-  "function": "d2_RunFireExtinguishDialog",
+  "function": "ob_GebaeudeBrandLoeschen",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1738,7 +1738,7 @@
   "size": 656,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c5b10",
-  "function": "d2_RunGelageDialog",
+  "function": "ob_Gelage",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1747,7 +1747,7 @@
   "size": 872,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c5e70",
-  "function": "d2_UpdateActiveItemSlots",
+  "function": "ob_UpdateInventory",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1765,7 +1765,7 @@
   "size": 1527,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c72f0",
-  "function": "d2_RunEquipmentDialog",
+  "function": "ob_EquipPlayer",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1774,7 +1774,7 @@
   "size": 1776,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c79a0",
-  "function": "d2_RunWorkerTrainingDialog",
+  "function": "ob_HandleTraining",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1784,7 +1784,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c80d0",
   "function": "d2_ClearPreviewTexture",
-  "reason": "Called at the same place by gm_InitGameSession in both editions."
+  "reason": "Called at the same place by main_InitGame in both editions."
  },
  {
   "module": "GOLD",
@@ -1792,7 +1792,7 @@
   "size": 686,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c8400",
-  "function": "d2_RunGeldInfoDialog",
+  "function": "ob_PlayerStatsGeldOpen",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1846,7 +1846,7 @@
   "size": 604,
   "verdict": "twin",
   "twin": "GOLDTL 0x005d2ec0",
-  "function": "d2_RunWerbungSelectDialog",
+  "function": "ob_WerbungChoosePartner",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1882,8 +1882,8 @@
   "size": 448,
   "verdict": "twin",
   "twin": "GOLDTL 0x005e3d20",
-  "function": "ls_CaptureSavePreview",
-  "reason": "Called at the same place by ls_QuickSave and d2_RunPauseOptionsMenu in both editions."
+  "function": "opt_CreateScreenshot",
+  "reason": "Called at the same place by opt_MakeQuicksave and opt_InGameOptions in both editions."
  },
  {
   "module": "GOLD",
@@ -1891,7 +1891,7 @@
   "size": 1061,
   "verdict": "twin",
   "twin": "GOLDTL 0x005e43f0",
-  "function": "d2_RunPauseOptionsMenu",
+  "function": "opt_InGameOptions",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1999,7 +1999,7 @@
   "size": 8798,
   "verdict": "twin",
   "twin": "GOLDTL 0x004dcf50",
-  "function": "cut_RunProzess",
+  "function": "cut_MainProzess",
   "reason": "Same calls, same constants and the same texts."
  },
  {
@@ -2559,7 +2559,7 @@
   "size": 854,
   "verdict": "twin",
   "twin": "GOLD 0x00414590",
-  "function": "d3_RenderRainLines",
+  "function": "d3t_DrawRain",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2568,7 +2568,7 @@
   "size": 607,
   "verdict": "twin",
   "twin": "GOLD 0x004148f0",
-  "function": "d3_CreateSnowEffect",
+  "function": "d3t_CreateSnow",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2577,7 +2577,7 @@
   "size": 793,
   "verdict": "twin",
   "twin": "GOLD 0x00415380",
-  "function": "d3_UpdateAndRenderSnow",
+  "function": "d3t_DrawSnow",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2586,7 +2586,7 @@
   "size": 222,
   "verdict": "twin",
   "twin": "GOLD 0x00415ad0",
-  "function": "d3_CreateObjectParticleEffect",
+  "function": "d3t_PartCreateSphereFlow",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2595,7 +2595,7 @@
   "size": 723,
   "verdict": "twin",
   "twin": "GOLD 0x00415bb0",
-  "function": "d3_UpdateBloodSprayParticles",
+  "function": "d3t_PartUpdBlut",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -2654,7 +2654,7 @@
   "size": 949,
   "verdict": "twin",
   "twin": "GOLD 0x0044c610",
-  "function": "d3_AttachModelPart",
+  "function": "d3_AttachStockHelper",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2663,7 +2663,7 @@
   "size": 3054,
   "verdict": "twin",
   "twin": "GOLD 0x0044d330",
-  "function": "d3_LoadAGF",
+  "function": "d3_LoadObjCollect",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2672,7 +2672,7 @@
   "size": 29,
   "verdict": "twin",
   "twin": "GOLD 0x0044df20",
-  "function": "d3_GetModelRadius",
+  "function": "d3io_GetRadius",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -2738,7 +2738,7 @@
   "size": 2302,
   "verdict": "twin",
   "twin": "GOLD 0x00456b50",
-  "function": "d3_UpdateDriftEmitter",
+  "function": "d3ps_UpdEmitterCylinder",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2747,7 +2747,7 @@
   "size": 1739,
   "verdict": "twin",
   "twin": "GOLD 0x00457450",
-  "function": "d3_StepParticleEmitter",
+  "function": "d3ps_UpdEmitterBox",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -2756,7 +2756,7 @@
   "size": 161,
   "verdict": "twin",
   "twin": "GOLD 0x004586c0",
-  "function": "d3_RemoveObjectFromCellTree",
+  "function": "d3q_RemoveObject",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2842,7 +2842,7 @@
   "size": 122,
   "verdict": "twin",
   "twin": "GOLD 0x00478b40",
-  "function": "d2_LoadBmp24Surface",
+  "function": "gfx_LoadBMP24",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2851,7 +2851,7 @@
   "size": 86,
   "verdict": "twin",
   "twin": "GOLD 0x0047dd80",
-  "function": "ai_IsEntityTurnActive",
+  "function": "ai_IsNPC",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2869,7 +2869,7 @@
   "size": 1446,
   "verdict": "twin",
   "twin": "GOLD 0x004984c0",
-  "function": "ai_StartWohnsitzBauen",
+  "function": "am_PssblWohnsitzBauen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2878,7 +2878,7 @@
   "size": 1568,
   "verdict": "twin",
   "twin": "GOLD 0x00498c60",
-  "function": "ai_StartBetriebBauen",
+  "function": "am_PssblBetriebBauen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2887,7 +2887,7 @@
   "size": 782,
   "verdict": "twin",
   "twin": "GOLD 0x00499c00",
-  "function": "ai_StartBeatUp",
+  "function": "am_PssblVerpruegeln",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2896,7 +2896,7 @@
   "size": 250,
   "verdict": "twin",
   "twin": "GOLD 0x00499f10",
-  "function": "ai_RunBeatUp",
+  "function": "am_ExecVerpruegeln",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -2905,7 +2905,7 @@
   "size": 813,
   "verdict": "twin",
   "twin": "GOLD 0x0049e350",
-  "function": "ai_StartBuergermeisterKerker",
+  "function": "am_PssblBuergermeisterKerker",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2914,7 +2914,7 @@
   "size": 746,
   "verdict": "twin",
   "twin": "GOLD 0x0049e7a0",
-  "function": "ai_StartBaumeister",
+  "function": "am_PssblBaumeister",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2932,7 +2932,7 @@
   "size": 352,
   "verdict": "twin",
   "twin": "GOLD 0x004bacc0",
-  "function": "gm_HandleEntityMsg38",
+  "function": "rndm_TaschendiebGelungen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2968,7 +2968,7 @@
   "size": 526,
   "verdict": "twin",
   "twin": "GOLD 0x004c2d20",
-  "function": "d3snd_PlayWorkerOrderVoice",
+  "function": "snd_WorkerComment",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2977,7 +2977,7 @@
   "size": 417,
   "verdict": "twin",
   "twin": "GOLD 0x004c2f30",
-  "function": "d3snd_PlayShopFavorGreeting",
+  "function": "snd_IntroductionCallback",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -3013,7 +3013,7 @@
   "size": 139,
   "verdict": "twin",
   "twin": "GOLD 0x004d3300",
-  "function": "ch_RunDeathFallAction",
+  "function": "cmb_PlayerDeadCallback",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3076,7 +3076,7 @@
   "size": 1450,
   "verdict": "twin",
   "twin": "GOLD 0x00511f50",
-  "function": "d3_UpdateBuildingSlotVisibility",
+  "function": "init_SetObjectVisible",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3093,7 +3093,7 @@
   "size": 697,
   "verdict": "twin",
   "twin": "GOLD 0x00521180",
-  "function": "d2_ShowModalMessageBox",
+  "function": "sv_MessageBox",
   "reason": "Same size and same code; only absolute addresses and external call targets differ. Two Gold functions share this code; the address offset of the neighbouring twins (-0x30) picks this one."
  },
  {
@@ -3102,7 +3102,7 @@
   "size": 644,
   "verdict": "twin",
   "twin": "GOLD 0x00521440",
-  "function": "d2_ShowGreenMessageBox",
+  "function": "sv_MessageBoxGreen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3129,7 +3129,7 @@
   "size": 270,
   "verdict": "twin",
   "twin": "GOLD 0x0053d950",
-  "function": "d2_CreateActionPopupSlot",
+  "function": "he_OpenForm",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3138,7 +3138,7 @@
   "size": 303,
   "verdict": "twin",
   "twin": "GOLD 0x0053da60",
-  "function": "d2_CloseActionPopup",
+  "function": "he_CloseForm",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3147,7 +3147,7 @@
   "size": 1455,
   "verdict": "twin",
   "twin": "GOLD 0x00543d10",
-  "function": "he_RunInvitation",
+  "function": "he_RunFestMsg",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3156,7 +3156,7 @@
   "size": 691,
   "verdict": "twin",
   "twin": "GOLD 0x005442c0",
-  "function": "he_StartPamphlet",
+  "function": "he_AllocPamphlet",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -3200,7 +3200,7 @@
   "size": 773,
   "verdict": "twin",
   "twin": "GOLD 0x0054b0b0",
-  "function": "he_RunSchutzgeldDialog",
+  "function": "he_RunSchutzgeldMsg",
   "reason": "Same code at the address offset of the neighbouring twins (-0x250); all 244 instructions agree once absolute addresses and external call targets are masked."
  },
  {
@@ -3263,7 +3263,7 @@
   "size": 2335,
   "verdict": "twin",
   "twin": "GOLD 0x0058be40",
-  "function": "d2_RunProduktionDialog",
+  "function": "lc_HandleProduktion",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3281,7 +3281,7 @@
   "size": 2827,
   "verdict": "twin",
   "twin": "GOLD 0x0058ccf0",
-  "function": "d2_RenderProduktionStockRows",
+  "function": "lc_DrawProdSlotInfo",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3434,7 +3434,7 @@
   "size": 1271,
   "verdict": "twin",
   "twin": "GOLD 0x005b3280",
-  "function": "d2_RunTalenteDialog",
+  "function": "ob_TalentTrainieren",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3488,7 +3488,7 @@
   "size": 900,
   "verdict": "twin",
   "twin": "GOLD 0x005b57e0",
-  "function": "d2_RunSchwarzesBrettDialog",
+  "function": "ob_PamphletBrett",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3497,7 +3497,7 @@
   "size": 1701,
   "verdict": "twin",
   "twin": "GOLD 0x005b7130",
-  "function": "d2_RunRoomUpgradeDialog",
+  "function": "ob_GebaeudeRaumErweitern",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3515,7 +3515,7 @@
   "size": 1219,
   "verdict": "twin",
   "twin": "GOLD 0x005b7f20",
-  "function": "d2_ShowTechTreeEffects",
+  "function": "ob_GebaeudeAuswirkungen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3533,7 +3533,7 @@
   "size": 1527,
   "verdict": "twin",
   "twin": "GOLD 0x005bb4a0",
-  "function": "d2_RunEquipmentDialog",
+  "function": "ob_EquipPlayer",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3551,7 +3551,7 @@
   "size": 686,
   "verdict": "twin",
   "twin": "GOLD 0x005bc570",
-  "function": "d2_RunGeldInfoDialog",
+  "function": "ob_PlayerStatsGeldOpen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3623,7 +3623,7 @@
   "size": 448,
   "verdict": "twin",
   "twin": "GOLD 0x005d72b0",
-  "function": "ls_CaptureSavePreview",
+  "function": "opt_CreateScreenshot",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {

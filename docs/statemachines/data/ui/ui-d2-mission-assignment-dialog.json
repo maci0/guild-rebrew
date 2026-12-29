@@ -8,7 +8,7 @@
   "summary": "Shows one mission order (Auftrag, form special\\mission) with its text and plays the matching voice sample _AUFTRAEGE_VERGABE_HS_nn. The first button accepts, the second button or a right click declines.",
   "sources": [
     {
-      "function": "d2_ShowMissionBriefingDialog",
+      "function": "mis_PreviewMission",
       "module": "GOLD",
       "va": "0x004b3d50",
       "basis": "source"
@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_CheckVoicePlaying(sound) after the loop."
+      "doc": "sb_IsSamplePlaying(sound) after the loop."
     },
     {
       "name": "close_requested",
@@ -41,13 +41,13 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "sb_StopVoice(sound, 0x19) was called."
+      "doc": "sb_Stop(sound, 0x19) was called."
     }
   ],
   "events": [
     {
       "id": "enter",
-      "label": "d2_ShowMissionBriefingDialog(key, context)",
+      "label": "mis_PreviewMission(key, context)",
       "doc": "A mission is offered to the player and must be accepted or refused."
     },
     {
@@ -62,7 +62,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
     }
   ],
@@ -100,11 +100,11 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
-        "d3snd_PlaySoundEffect"
+        "io_Text",
+        "snd_Speech"
       ],
       "doc": "Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e.",
-      "src": "d2_ShowMissionBriefingDialog:10"
+      "src": "mis_PreviewMission:10"
     },
     {
       "from": "open",
@@ -115,7 +115,7 @@
         "close_requested = 1"
       ],
       "doc": "The player accepts the mission order.",
-      "src": "d2_ShowMissionBriefingDialog:26"
+      "src": "mis_PreviewMission:26"
     },
     {
       "from": "open",
@@ -125,7 +125,7 @@
         "close_requested = 1"
       ],
       "doc": "The player refuses the mission order.",
-      "src": "d2_ShowMissionBriefingDialog:22"
+      "src": "mis_PreviewMission:22"
     },
     {
       "from": "open",
@@ -137,11 +137,11 @@
       ],
       "calls": [
         "d2_DestroyForm",
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice"
+        "sb_IsSamplePlaying",
+        "sb_Stop"
       ],
       "doc": "The sheet is removed. If the spoken briefing is still playing it is faded out.",
-      "src": "d2_ShowMissionBriefingDialog:31"
+      "src": "mis_PreviewMission:31"
     }
   ],
   "notes": [

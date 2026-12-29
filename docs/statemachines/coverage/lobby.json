@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["gm_HandleIncitingHatredPrivilege"],
+    "functions": ["prvc_HassErzeugen"],
     "verdict": "machine",
     "machine": "lb-client-hatred-reply-check",
     "reason": "Handler of privilege 37 in slot 0x25 of the privilege table."

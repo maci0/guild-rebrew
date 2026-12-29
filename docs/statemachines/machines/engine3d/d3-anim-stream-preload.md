@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-anim-stream-preload.json`](../../data/engine3d
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. PreloadAnim and d3_PreloadLowPolyAnims attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.
+Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and ch_AniPreloadLowPoly attach and immediately remove it again, which leaves the stream cached for later use; ecmd_AttachAnimLoopedToAllHelper leaves it playing.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-anim-stream-preload)
 
@@ -45,13 +45,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No request | preload | `!valid` | No request | Without a path or without a mesh on the object there is nothing to attach to, so the request is dropped. |  |  | `PreloadAnim:14` |
-| 1 | No request | preload | `cached` | Stream in cache | The stream was loaded earlier and is reused. |  |  | `PreloadAnim:15` |
-| 2 | No request | preload | `load_ok` | Stream in cache | First use: the .baf file is read into the animation cache. | `cached = 1` | `d3_LoadAnimStream` | `PreloadAnim:16` |
-| 3 | No request | preload |  | No request | The low poly preload skips a name whose file cannot be loaded and goes on with the next name. |  |  | `d3_PreloadLowPolyAnims:31` |
-| 4 | Stream in cache | step |  | Attached to the model | The animation is put on the model with queue = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06). |  | `d3_AttachAnimationToContext` | `PreloadAnim:25` |
-| 5 | Attached to the model | step |  | No request | Preloading only wanted the side effects of attaching, so the animation is removed at once. The player never sees it play. |  | `d3_RemoveObjectAnimation` | `PreloadAnim:26` |
-| 6 | Attached to the model | keep |  | Left playing | The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one. |  |  | `d3_AttachMatchingAnimation:44` |
+| 0 | No request | preload | `!valid` | No request | Without a path or without a mesh on the object there is nothing to attach to, so the request is dropped. |  |  | `ecmd_PreloadAnim:14` |
+| 1 | No request | preload | `cached` | Stream in cache | The stream was loaded earlier and is reused. |  |  | `ecmd_PreloadAnim:15` |
+| 2 | No request | preload | `load_ok` | Stream in cache | First use: the .baf file is read into the animation cache. | `cached = 1` | `d3_LoadAnimStream` | `ecmd_PreloadAnim:16` |
+| 3 | No request | preload |  | No request | The low poly preload skips a name whose file cannot be loaded and goes on with the next name. |  |  | `ch_AniPreloadLowPoly:31` |
+| 4 | Stream in cache | step |  | Attached to the model | The animation is put on the model with queue = 1, which also leaves it in memory for later. ecmd_PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06). |  | `d3a_Attach` | `ecmd_PreloadAnim:25` |
+| 5 | Attached to the model | step |  | No request | Preloading only wanted the side effects of attaching, so the animation is removed at once. The player never sees it play. |  | `d3a_Detach` | `ecmd_PreloadAnim:26` |
+| 6 | Attached to the model | keep |  | Left playing | The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one. |  |  | `ecmd_AttachAnimLoopedToAllHelper:44` |
 
 ## Events
 
@@ -59,28 +59,28 @@ stateDiagram-v2
 | --- | --- | --- |
 | `preload` | preload or attach call | A model is prepared for an animation it will need, or a matching idle animation is attached to scenery. |
 | `step` | next phase | The same call continues with its next block; no outside stimulus is involved. |
-| `keep` | d3_AttachMatchingAnimation returns | The attach helper for scenery returns and leaves the animation on the model. |
+| `keep` | ecmd_AttachAnimLoopedToAllHelper returns | The attach helper for scenery returns and leaves the animation on the model. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `valid` | input | bool | 1 |  | Path is not empty and the object has a mesh context at +0x1cc. |
-| `cached` | internal | bool | 0 |  | d3_FindAnimByName finds the stream. |
+| `cached` | internal | bool | 0 |  | d3a_Find finds the stream. |
 | `load_ok` | input | bool | 1 |  | d3_LoadAnimStream returns a stream. |
-| `random_start` | input | bool | 0 |  | Motion record field +0xc4 is nonzero (d3_AttachMatchingAnimation only). |
+| `random_start` | input | bool | 0 |  | Motion record field +0xc4 is nonzero (ecmd_AttachAnimLoopedToAllHelper only). |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `PreloadAnim` | C source | EXACT | GOLDTL `0x0040eed0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_AttachMatchingAnimation` | C source | EXACT | GOLDTL `0x0040f1c0` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
-| `d3_PreloadLowPolyAnims` | C source | EXACT | GOLDTL `0x00404b60` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ecmd_PreloadAnim` | C source | EXACT | GOLDTL `0x0040eed0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
+| `ecmd_AttachAnimLoopedToAllHelper` | C source | EXACT | GOLDTL `0x0040f1c0` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
+| `ch_AniPreloadLowPoly` | C source | EXACT | GOLDTL `0x00404b60` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
-- PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
-- d3_PreloadLowPolyAnims (GOLDTL 0x00404b60 is now RELOC; matches d3_PreloadLowPolyAnims): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.
-- d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (d3_AttachMatchingAnimation:17).
-- d3_PreloadLowPolyAnims loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0.
+- ecmd_PreloadAnim and ecmd_AttachAnimLoopedToAllHelper do not check the result of d3_LoadAnimStream; only ch_AniPreloadLowPoly does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
+- ch_AniPreloadLowPoly (GOLDTL 0x00404b60 is now RELOC; matches ch_AniPreloadLowPoly): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.
+- ecmd_AttachAnimLoopedToAllHelper only acts when the motion record's name is a substring of the object name (ecmd_AttachAnimLoopedToAllHelper:17).
+- ch_AniPreloadLowPoly loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0.

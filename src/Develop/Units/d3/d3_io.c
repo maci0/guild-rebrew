@@ -1,5 +1,5 @@
 /* clang-format off */
-#define d3_AttachCachedModelParts d3_AttachCachedModelParts_in_header
+#define d3_AttachStockObject d3_AttachCachedModelParts_in_header
 #define d3_LoadAnimStream d3_LoadAnimStream_in_header
 #include "Develop/Units/d3/d3_object_animation.h"
 #include "Units/d3/d3_storage.h"
@@ -19,7 +19,7 @@
 #include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/Error/error_message.h"
-#undef d3_AttachCachedModelParts
+#undef d3_AttachStockObject
 #undef d3_LoadAnimStream
 /* clang-format on */
 
@@ -29,10 +29,10 @@
 #define MODEL_PART_SIZE 0x198
 #define FINALIZE_MESH d3_RecalculateAndSmoothMesh
 #define NODE_MODEL 0x10
-#define RELEASE_MODEL d3_ReleaseStockModel
+#define RELEASE_MODEL d3_DeleteStockObject
 /* Live references held on a cached model record. */
 #define MODEL_USE_COUNT 0x1dc
-#define READ_DWORD vfs_ReadDword
+#define READ_DWORD bio_rd_int
 #else
 /* Offset of the link to the next model */
 #define MODEL_NEXT 0x1f8
@@ -419,7 +419,7 @@ typedef struct BGF_TEIL {
 	int wert[6];
 } BGF_TEIL;
 
-/* Chunk description filled by d3_LoadFlInfoChunks, SIZE 0x198. */
+/* Chunk description filled by LoadBF, SIZE 0x198. */
 typedef struct BGF_HEADER {
 	unsigned char typ;
 	unsigned char flags;
@@ -544,20 +544,20 @@ typedef struct {
 	float viewdistance;    /* 0x54 */
 } D3dRegCfg_44c940;
 
-struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
-int vfs_ResolvePath(char*, int, int, char*);
+struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
+int vfs_TFindFileName(char*, int, int, char*);
 
 #if defined(REBREW_GOLD)
-void d3_AddRefTexture(void* texture, char all);
-void d3_AllocObjectGeometry(int part);
+void ts_IncRefCount(void* texture, char all);
+void AllocateObjectMemory(int part);
 #endif
-void* d3_SelectObjectLod(Ent*);
+void* d3_GetActiveLOD(Ent*);
 
 #if !defined(REBREW_GOLD)
-void d3_AddRefTexture(int, int);
+void ts_IncRefCount(int, int);
 #endif
-void d3_AddObjectDrawData(char* o);
-void d3_AttachModelPart();
+void AddObjectDrawData(char* o);
+void d3_AttachStockHelper();
 
 #if !defined(REBREW_GOLD)
 StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
@@ -567,49 +567,49 @@ long __stdcall D3DXWeldVertices(void* mesh, void* eps, int* adj_in, int* adj_out
 extern void* d3_Direct3DDevice8;
 #endif
 
-void vfs_WriteInt(void* s, int v);
-void vfs_WriteCString(void* s, TXS_TILE_NAME* t);
+void bio_wr_int(void* s, int v);
+void bio_wr_string(void* s, TXS_TILE_NAME* t);
 
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void*, void*);
 #endif
-void d3_LoadFlInfoChunks(void*, void*);
+void LoadBF(void*, void*);
 BGF_OBJ* d3_LoadFastChunk(char* name, char* objectName, char* nametab, int namestep, int namecount);
 
 #if !defined(REBREW_GOLD)
-void* d3_LoadOrReuseTexture(char* name, BGF_TEXTURE_STYLE style, unsigned char flags, unsigned char control);
+void* ts_LoadBMP(char* name, BGF_TEXTURE_STYLE style, unsigned char flags, unsigned char control);
 #endif
-char* d3_LoadAGF();
-void d3_ComputeNodeBoundsBox(void);
+char* d3_LoadObjCollect();
+void d3r_BoundingBox(void);
 
-void d3_FreeObjectAnimation(void*);
-int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
+void d3a_DeleteObject(void*);
+int d3a_GetNextBaseFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 
 #if !defined(REBREW_GOLD)
-void io_WriteRegistryDword(int, char*, int);
-void io_WriteRegistryFloat(int, char*, int);
+void cfg_SetInt(int, char*, int);
+void cfg_SetFloat(int, char*, int);
 #endif
-int io_ReadRegistryString(int h, const char* name, char* out);
-int io_TryReadRegistryFloat(int h, const char* name, float* out);
+int cfg_GetString(int h, const char* name, char* out);
+int cfg_GetFloatSafe(int h, const char* name, float* out);
 
 #if !defined(REBREW_GOLD)
-void d3_RecalculateObjectBounds(void* mArg);
+void CalculateObjectSize(void* mArg);
 void d3_GenerateVertexExpandedMesh(void* meshArg);
 int d3_BuildStockObjectMesh(D3_MESH* o);
-void d3_ReleaseModelIfUsed(char* p);
+void d3_UnPreloadStockObject(char* p);
 char* d3_LoadAnimStream(char* name, char* a, int b);
 #endif
 
 unsigned int d3_ModelDetailMode = 2;
-char d3_AnimationBaseDir[256] = "animations/";
+char d3_AnimDir[256] = "animations/";
 char d3_ResolvedAssetPath[256] = {0};
 int d3_ObjectBasePathDir;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLDDE 0x0044c510 */
-void d3_SetAnimDir(int a)
+void d3_InitObjectDir(int a)
 {
-	*(void**) &d3_ObjectBasePathDir = vfs_FindPathNode((char*) a, vfs_RootDir);
+	*(void**) &d3_ObjectBasePathDir = vfs_TFindDir((char*) a, vfs_RootDir);
 }
 
 #endif
@@ -618,27 +618,27 @@ void d3_SetAnimDir(int a)
 /* ADDRESS: GOLDDETL 0x00440180 */
 void d3_SetObjectBasePath(int path)
 {
-	d3_ObjectBasePathDir = (int) vfs_FindPathNode((char*) path, vfs_RootDir);
+	d3_ObjectBasePathDir = (int) vfs_TFindDir((char*) path, vfs_RootDir);
 }
 
 #endif
 /* ADDRESS: GOLDDETL 0x004401a0 */
 /* ADDRESS: GOLDDE 0x0044c530 */
-void d3_AppendVfsAssetPath(char* a, char* b)
+void d3_FindObjectOnDisk(char* a, char* b)
 {
 	char buf[0x100];
 
 	strcpy(buf, "*");
 	strcat(buf, a);
 	strcat(buf, b);
-	vfs_ResolvePath(buf, d3_ObjectBasePathDir, (int) ((VFS_DIR*) vfs_RootDir), d3_ResolvedAssetPath);
+	vfs_TFindFileName(buf, d3_ObjectBasePathDir, (int) ((VFS_DIR*) vfs_RootDir), d3_ResolvedAssetPath);
 }
 
 /* ADDRESS: GOLDTL 0x00449b60 */
 /* ADDRESS: GOLDDETL 0x00440240 */
 /* ADDRESS: GOLD 0x0044c5d0 */
 /* ADDRESS: GOLDDE 0x0044c5d0 */
-char* d3_FindCachedModel(const char* name)
+char* d3_GetStock(const char* name)
 {
 	char* p;
 
@@ -708,7 +708,7 @@ __inline static void copy0(void* dst, void* src, int size)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044c610 */
 /* ADDRESS: GOLDDE 0x0044c610 */
-void d3_AttachModelPart(Ent* e, Obj* o, int id)
+void d3_AttachStockHelper(Ent* e, Obj* o, int id)
 {
 	char buf[0x100];
 	Mesh* m;
@@ -719,7 +719,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	int j;
 	int k;
 
-	m = (Mesh*) d3_FindCachedModel((char*) id);
+	m = (Mesh*) d3_GetStock((char*) id);
 	if (m == 0) {
 		return;
 	}
@@ -727,7 +727,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	o->face_count = m->face_count;
 	o->mesh = m;
 	o->b194 = 0;
-	d3_AllocObjectGeometry((int) o);
+	AllocateObjectMemory((int) o);
 	*(int*) color = -1;
 	if (o->vertex_count > 0) {
 		for (i = 0; i < o->vertex_count + 8; i++) {
@@ -784,7 +784,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 			if (o->faces[k].source != 0 && o->faces[k].source->texture_slot == i) {
 				if (o->faces[k].texture != 0) {
 					o->cur[i] = o->faces[k].texture;
-					d3_AddRefTexture(o->cur[i], 1);
+					ts_IncRefCount(o->cur[i], 1);
 				}
 				else {
 					sprintf(buf, "stock object %s, texture %s not found", m->name, m->texture_names[i]);
@@ -805,7 +805,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 		e->set->count++;
 		e->x214 = 4;
 		if (e->cur == 0) {
-			e->cur = d3_SelectObjectLod(e);
+			e->cur = d3_GetActiveLOD(e);
 			if (e->cur == 0) {
 				for (i = 0; e->cur == 0 && i < 3; i++) {
 					if (e->set->subs[i].face_count > 0 && e->set->subs[i].vertex_count > 0 &&
@@ -824,13 +824,13 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00449ba0 */
 /* ADDRESS: GOLDDETL 0x00440280 */
-void d3_AttachModelPart(Ent* e, Obj* o, int id)
+void d3_AttachStockHelper(Ent* e, Obj* o, int id)
 {
 	char buf[0x100];
 	Mesh* m;
 	int i;
 
-	m = (Mesh*) d3_FindCachedModel((const char*) id);
+	m = (Mesh*) d3_GetStock((const char*) id);
 	if (m == 0) {
 		return;
 	}
@@ -843,7 +843,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	for (i = 0; i < m->count; i++) {
 		o->cur[i] = m->tex[i];
 		if (o->cur[i] != 0) {
-			d3_AddRefTexture(o->cur[i], 1);
+			ts_IncRefCount(o->cur[i], 1);
 		}
 	}
 	copy0(o->cur + m->count, o->cur, m->count * 4);
@@ -858,7 +858,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	if (o != &e->set->obj) {
 		e->set->count++;
 		if (e->cur == 0) {
-			e->cur = d3_SelectObjectLod(e);
+			e->cur = d3_GetActiveLOD(e);
 			if (e->cur == 0) {
 				for (i = 0; e->cur == 0 && i < 3; i++) {
 					if (e->set->subs[i].x408 > 0 && e->set->subs[i].x404 > 0 && e->set->subs[i].x40c != 0) {
@@ -875,7 +875,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 /* ADDRESS: GOLDTL 0x00449db0 */
 /* ADDRESS: GOLDDETL 0x00440490 */
 /* ADDRESS: GOLDDE 0x0044c9d0 */
-char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val)
+char d3_GetObjLODName(char* baseName, int altName, int mode, char* key, char* val)
 {
 	int i;
 
@@ -907,7 +907,7 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 						strcpy(val, (char*) altName);
 					}
 				}
-				if (((int (*)(char*, char*)) d3_AppendVfsAssetPath)(key, ".bgf")) {
+				if (((int (*)(char*, char*)) d3_FindObjectOnDisk)(key, ".bgf")) {
 					return 1;
 				}
 			} while (--i >= 0);
@@ -937,32 +937,32 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 /* ADDRESS: GOLDDETL 0x00440670 */
 /* ADDRESS: GOLD 0x0044cbb0 */
 /* ADDRESS: GOLDDE 0x0044cbb0 */
-void d3_AttachCachedModelParts(char* o, void* part, char* name)
+void d3_AttachStockObject(char* o, void* part, char* name)
 {
 	int i;
 	int n;
 	char buf[0x100];
 
 	if (part != 0) {
-		if (d3_FindCachedModel(name) == 0) {
+		if (d3_GetStock(name) == 0) {
 			return;
 		}
 		if (*(D3_MODEL_MESH**) (o + 0x1ec) == 0) {
-			d3_AddObjectDrawData(o);
+			AddObjectDrawData(o);
 		}
-		d3_AttachModelPart((Ent*) o, (Obj*) part, (int) name);
+		d3_AttachStockHelper((Ent*) o, (Obj*) part, (int) name);
 		return;
 	}
-	d3_FormatModelVariantName(name, 0, 0, buf, 0);
-	if (d3_FindCachedModel(buf) == 0) {
+	d3_GetObjLODName(name, 0, 0, buf, 0);
+	if (d3_GetStock(buf) == 0) {
 		return;
 	}
 	if (*(D3_MODEL_MESH**) (o + 0x1ec) == 0) {
-		d3_AddObjectDrawData(o);
+		AddObjectDrawData(o);
 	}
-	d3_AttachModelPart((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[0], (int) buf);
-	if (d3_FormatModelVariantName(name, 0, -1, buf, 0) && d3_FindCachedModel(buf) != 0) {
-		d3_AttachModelPart((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->extra, (int) buf);
+	d3_AttachStockHelper((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[0], (int) buf);
+	if (d3_GetObjLODName(name, 0, -1, buf, 0) && d3_GetStock(buf) != 0) {
+		d3_AttachStockHelper((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->extra, (int) buf);
 	}
 	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		n = 1;
@@ -970,8 +970,8 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 			if (n >= 3) {
 				break;
 			}
-			if (d3_FormatModelVariantName(name, 0, i, buf, 0) && d3_FindCachedModel(buf) != 0) {
-				d3_AttachModelPart((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[n], (int) buf);
+			if (d3_GetObjLODName(name, 0, i, buf, 0) && d3_GetStock(buf) != 0) {
+				d3_AttachStockHelper((Ent*) o, (Obj*) &(*(D3_MODEL_MESH**) (o + 0x1ec))->parts[n], (int) buf);
 				n++;
 			}
 		}
@@ -982,7 +982,7 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 /* Inferred name; native reference count owns the stock geometry and textures. */
 /* ADDRESS: GOLD 0x0044cd40 */
 /* ADDRESS: GOLDDE 0x0044cd40 */
-void d3_ReleaseStockModel(char* model)
+void d3_DeleteStockObject(char* model)
 {
 	unsigned char* released;
 	int maximum;
@@ -1005,19 +1005,19 @@ void d3_ReleaseStockModel(char* model)
 	for (i = 0; i < *(int*) (model + 0x4c); i++) {
 		index = *(int*) (*(char**) (model + 0x48) + i * 0x38 + 0x24);
 		if (index != -1 && released[index] == 0) {
-			d3_ReleaseTexture(&d3_TextureBank[index]);
+			ts_Delete(&d3_TextureBank[index]);
 			index = *(int*) (*(char**) (model + 0x48) + i * 0x38 + 0x24);
 			released[index] = 1;
 		}
 	}
-	m_FreeTracked(released);
-	m_FreeTracked(*(void**) (model + 0x40));
+	m_free_debug(released);
+	m_free_debug(*(void**) (model + 0x40));
 	*(void**) (model + 0x40) = 0;
-	m_FreeTracked(*(void**) (model + 0x48));
+	m_free_debug(*(void**) (model + 0x48));
 	*(void**) (model + 0x48) = 0;
-	m_FreeTracked(*(void**) (model + 0x204));
+	m_free_debug(*(void**) (model + 0x204));
 	*(void**) (model + 0x204) = 0;
-	m_FreeTracked(model);
+	m_free_debug(model);
 }
 
 #endif
@@ -1040,14 +1040,14 @@ void d3_ReleaseAGFMesh(char* e)
 		do {
 			p = ((char**) ((D3_MESH*) e)->textures)[i];
 			if (p != 0) {
-				d3_ReleaseTexture((int) p);
+				ts_Delete((int) p);
 			}
 			i++;
 		} while (i < *(int*) (e + 0x1e4));
 	}
-	m_FreeTracked(*(void**) (e + 0x200));
+	m_free_debug(*(void**) (e + 0x200));
 	*(int*) (e + 0x200) = 0;
-	m_FreeTracked(((D3_MESH*) e)->textures);
+	m_free_debug(((D3_MESH*) e)->textures);
 	((D3_MESH*) e)->textures = 0;
 	p = ((D3_MESH*) e)->originalMesh;
 	if (p != 0) {
@@ -1055,13 +1055,13 @@ void d3_ReleaseAGFMesh(char* e)
 			(*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
 		((D3_MESH*) e)->originalMesh = 0;
 	}
-	m_FreeTracked(*(void**) (e + 0x27c));
+	m_free_debug(*(void**) (e + 0x27c));
 	*(int*) (e + 0x27c) = 0;
-	m_FreeTracked(*(void**) (e + 0x280));
+	m_free_debug(*(void**) (e + 0x280));
 	*(int*) (e + 0x280) = 0;
-	m_FreeTracked(((D3_MESH*) e)->faceTextureIndices);
+	m_free_debug(((D3_MESH*) e)->faceTextureIndices);
 	((D3_MESH*) e)->faceTextureIndices = 0;
-	m_FreeTracked(((D3_MESH*) e)->faceCornerUVs);
+	m_free_debug(((D3_MESH*) e)->faceCornerUVs);
 	((D3_MESH*) e)->faceCornerUVs = 0;
 	if ((*(unsigned char*) (e + 0x2a1) & 2) != 0) {
 		p = ((D3_MESH*) e)->blendedMesh;
@@ -1070,20 +1070,20 @@ void d3_ReleaseAGFMesh(char* e)
 				(*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
 			((D3_MESH*) e)->blendedMesh = 0;
 		}
-		m_FreeTracked(((D3_MESH*) e)->vertexIdPairs);
+		m_free_debug(((D3_MESH*) e)->vertexIdPairs);
 		((D3_MESH*) e)->vertexIdPairs = 0;
-		m_FreeTracked(((D3_MESH*) e)->meshVertexData);
+		m_free_debug(((D3_MESH*) e)->meshVertexData);
 		((D3_MESH*) e)->meshVertexData = 0;
-		m_FreeTracked(((D3_MESH*) e)->cellVertexCounts);
+		m_free_debug(((D3_MESH*) e)->cellVertexCounts);
 		((D3_MESH*) e)->cellVertexCounts = 0;
 	}
-	m_FreeTracked(e);
+	m_free_debug(e);
 }
 
 #endif
 
 #if !defined(REBREW_GOLD)
-void d3_RecalculateMeshNormals(char* m)
+void CalculatePointNormals(char* m)
 {
 	float n[4];
 	Face* f;
@@ -1093,7 +1093,7 @@ void d3_RecalculateMeshNormals(char* m)
 
 	f = *(Face**) (m + 0x48);
 	for (i = 0; i < *(int*) (m + 0x4c); i++) {
-		d3_CalculateTriangleNormal(
+		vNormal(
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[0]],
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[1]],
 			(float*) &(*(Vert**) (m + 0x40))[f[i].idx[2]],
@@ -1113,7 +1113,7 @@ void d3_RecalculateMeshNormals(char* m)
 				n[2] += f[i].n.z;
 			}
 		}
-		d3_NormalizeVector(n);
+		vNormalize(n);
 		v[j].n.x = n[0];
 		v[j].n.y = n[1];
 		v[j].n.z = n[2];
@@ -1125,7 +1125,7 @@ void d3_RecalculateMeshNormals(char* m)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044ce40 */
 /* ADDRESS: GOLDDE 0x0044ce40 */
-void d3_RecalculateObjectBounds(void* mArg)
+void CalculateObjectSize(void* mArg)
 {
 	MeshBox* m = (MeshBox*) mArg;
 	Vert_d3_RecalculateObjectBounds* v;
@@ -1232,7 +1232,7 @@ void d3_RecalculateObjectBounds(void* mArg)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0044a390 */
 /* ADDRESS: GOLDDETL 0x00440970 */
-void d3_RecalculateObjectBounds(void* mArg)
+void CalculateObjectSize(void* mArg)
 {
 	MeshBox* m = (MeshBox*) mArg;
 	Vert_d3_RecalculateObjectBounds* v;
@@ -1357,9 +1357,9 @@ void d3_RecalculateObjectBounds(void* mArg)
 /* ADDRESS: GOLDDE 0x0044d1c0 */
 void d3_RecalculateAndSmoothMesh(int a, char b)
 {
-	d3_RecalculateObjectBounds((void*) a);
+	CalculateObjectSize((void*) a);
 	if (b != 0) {
-		d3_CalculateMeshNormals((char*) a);
+		FSCalculatePointNormals((char*) a);
 	}
 }
 
@@ -1375,12 +1375,12 @@ void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 	int j;
 	int k;
 
-	d3_RecalculateObjectBounds(mesh);
+	CalculateObjectSize(mesh);
 	if (recalculateNormals) {
 #if defined(REBREW_GOLDDETL)
-		((void (*)(StockObjectData*)) d3_CalculateMeshNormals)(mesh);
+		((void (*)(StockObjectData*)) FSCalculatePointNormals)(mesh);
 #else
-		((void (*)(StockObjectData*)) d3_RecalculateMeshNormals)(mesh);
+		((void (*)(StockObjectData*)) CalculatePointNormals)(mesh);
 #endif
 	}
 	for (i = 0; i < 8; i++) {
@@ -1424,9 +1424,9 @@ void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 			mesh->uvs[i].uv[k] = mesh->faces[i].uv.uv[k];
 		}
 	}
-	m_FreeTracked(mesh->verts);
+	m_free_debug(mesh->verts);
 	mesh->verts = 0;
-	m_FreeTracked(mesh->faces);
+	m_free_debug(mesh->faces);
 	mesh->faces = 0;
 }
 
@@ -1469,7 +1469,7 @@ void d3_GenerateVertexExpandedMesh(void* meshArg)
 		maxRefsPerVertex = maxRefsPerVertex > repeat[faceIndex] ? maxRefsPerVertex : repeat[faceIndex];
 	}
 	maxRefsPerVertex++;
-	m_FreeTracked(repeat);
+	m_free_debug(repeat);
 	repeat = m_alloc(mesh->nverts * maxRefsPerVertex * 4, "d3io:GenerateVertexExpandedMesh(PointRef)");
 	cornerReference = 0;
 	for (faceIndex = 0; faceIndex < mesh->nfaces; faceIndex++) {
@@ -1551,7 +1551,7 @@ void d3_GenerateVertexExpandedMesh(void* meshArg)
 		}
 	}
 	mesh->total = total;
-	m_FreeTracked(repeat);
+	m_free_debug(repeat);
 }
 
 /* ADDRESS: GOLDTL 0x0044aec0 */
@@ -1661,7 +1661,7 @@ int d3_BuildStockObjectMesh(D3_MESH* o)
 #endif
 	D3DXWeldVertices(mesh, eps, 0, buf, 0, 0);
 	((long(__stdcall*)(void*, int, int*, int*, int*, void**))(*mesh)[0x64 / 4])(mesh, 0x6000000, buf, 0, 0, 0);
-	m_FreeTracked(buf);
+	m_free_debug(buf);
 	buf = 0;
 	((long(__stdcall*)(void*, int, int, int, int*))(*mesh)[0x28 / 4])(mesh, 0x660, 0x112, (int) d3_Direct3DDevice8, &r);
 	d8_vesa_Storage.d3_LastReleaseRefCount = ((UnlockFn) (*mesh)[8 / 4])(mesh);
@@ -1683,7 +1683,7 @@ void d3_WriteTxsFile(char* o)
 	if (o == 0 || *(TXS_TILE_NAME**) (o + 0x200) == 0 || *(int*) (o + 0x1e4) <= 0 || *(int*) (o + 0x1e8) <= 0) {
 		return;
 	}
-	p = ((char* (*)(char*, char*) ) d3_AppendVfsAssetPath)(o, ".BGF");
+	p = ((char* (*)(char*, char*) ) d3_FindObjectOnDisk)(o, ".BGF");
 	if (p == 0) {
 		return;
 	}
@@ -1697,15 +1697,15 @@ void d3_WriteTxsFile(char* o)
 	if (f == 0) {
 		return;
 	}
-	vfs_WriteInt(f, 0x23f209ae);
-	vfs_WriteInt(f, *(int*) (o + 0x1e8));
-	vfs_WriteInt(f, *(int*) (o + 0x1e4));
+	bio_wr_int(f, 0x23f209ae);
+	bio_wr_int(f, *(int*) (o + 0x1e8));
+	bio_wr_int(f, *(int*) (o + 0x1e4));
 	for (y = 0; y < *(int*) (o + 0x1e8); y++) {
 		for (x = 0; x < *(int*) (o + 0x1e4); x++) {
-			vfs_WriteCString(f, &(*(TXS_TILE_NAME**) (o + 0x200))[*(int*) (o + 0x1e4) * y + x]);
+			bio_wr_string(f, &(*(TXS_TILE_NAME**) (o + 0x200))[*(int*) (o + 0x1e4) * y + x]);
 		}
 	}
-	CloseVfsStream(f);
+	vfs_fclose(f);
 }
 /* ADDRESS: GOLDTL 0x0044b340 */
 /* ADDRESS: GOLDDETL 0x004417e0 */
@@ -1717,7 +1717,7 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 	int h;
 
 	if (name != 0) {
-		f = ((char* (*)(char*, char*) ) d3_AppendVfsAssetPath)(name, ".TXS");
+		f = ((char* (*)(char*, char*) ) d3_FindObjectOnDisk)(name, ".TXS");
 		if (f != 0) {
 			f = vfs_Tfopen((char*) f, "rb", (struct VFS_DIR*) vfs_RootDir);
 			if (f != 0) {
@@ -1727,7 +1727,7 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 					READ_DWORD(f, &h);
 					if (w > 0 && h > 0) {
 						if (*tex != 0) {
-							m_FreeTracked(*tex);
+							m_free_debug(*tex);
 							*tex = 0;
 						}
 						*tex = m_alloc(w * h * 0x40, "d3_io:LoadtextureSet");
@@ -1735,12 +1735,12 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 						*height = h;
 						for (w = 0; w < *width; w++) {
 							for (h = 0; h < *height; h++) {
-								vfs_ReadCString(f, *tex + (w * *height + h) * 0x40);
+								bio_rd_string(f, *tex + (w * *height + h) * 0x40);
 							}
 						}
 					}
 				}
-				CloseVfsStream(f);
+				vfs_fclose(f);
 			}
 		}
 	}
@@ -1751,7 +1751,7 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 /* ADDRESS: GOLD 0x0044d330 */
 /* ADDRESS: GOLDDE 0x0044d330 */
 /* ADDRESS: GOLDDETL 0x00441920 */
-char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int namecount)
+char* d3_LoadObjCollect(char* name, char* objectName, char* nametab, int namestep, int namecount)
 {
 	BGF_HEADER hdr;
 	char buf[0x100];
@@ -1788,21 +1788,21 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
-	d3_AddFLChunk(buf, d3_CheckVfsHeaderFlag(buf));
+	d3_AddFastLoadChunk2BGF(buf, d3_ShouldRemovePoints(buf));
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
 #else
-	ok = d3_CheckVfsHeaderFlag(buf);
+	ok = d3_ShouldRemovePoints(buf);
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		obj->recalculated = ok == 0;
 		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 0);
 		return (char*) obj;
 	}
-	d3_AddFLChunk(buf, ok);
+	d3_AddFastLoadChunk2BGF(buf, ok);
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		obj->recalculated = ok == 0;
@@ -1854,8 +1854,8 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	if (stream == 0) {
 		goto done;
 	}
-	d3_LoadFlInfoChunks(stream, &hdr);
-	CloseVfsStream(stream);
+	LoadBF(stream, &hdr);
+	vfs_fclose(stream);
 	if (hdr.anzahl_pol > 0 && hdr.anzahl_poi > 0) {
 		obj = m_alloc(sizeof(BGF_OBJ), "d3_io:LoadAGI(obj)");
 		strncpy(obj->name, objectName, 0x3f);
@@ -1868,7 +1868,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		if (hdr.flags == 0) {
 			for (i = 0; i < hdr.anzahl_poi; i++) {
 				for (j = 0; j < hdr.anzahl_poi;) {
-					if (i != j && CompareVector3WithinTolerance(hdr.poi[i].pos, hdr.poi[j].pos, 0.001f)) {
+					if (i != j && vCmp(hdr.poi[i].pos, hdr.poi[j].pos, 0.001f)) {
 						for (k = 0; k < hdr.anzahl_pol; k++) {
 							for (n = 0; n < 3; n++) {
 								if (hdr.pol[k].ecken[n] == j) {
@@ -1934,7 +1934,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 					}
 				}
 			}
-			m_FreeTracked(seen);
+			m_free_debug(seen);
 
 			/* Drop materials no polygon refers to. */
 			seen = m_alloc(hdr.anzahl_tex, "d3_io:RemoveUnusedMaterials");
@@ -1962,7 +1962,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 				}
 			}
 			hdr.anzahl_tex = k;
-			m_FreeTracked(seen);
+			m_free_debug(seen);
 		}
 
 		obj->anzahl_polys = hdr.anzahl_pol;
@@ -2108,8 +2108,8 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			}
 			next++;
 		}
-		m_FreeTracked(snapshot);
-		m_FreeTracked(seen);
+		m_free_debug(snapshot);
+		m_free_debug(seen);
 
 		/* Scale, rotate and move the texture coordinates. */
 		for (i = 0; i < obj->anzahl_polys; i++) {
@@ -2183,8 +2183,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			style.color = hdr.tex[i].color_byte;
 			style.force_full_resolution = hdr.tex[i].full_resolution_flags;
 			if (hdr.tex[i].preferred_name[0] == 0) {
-				loaded_texture = ((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) )
-									  d3_LoadOrReuseTexture)(
+				loaded_texture = ((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) ) ts_LoadBMP)(
 					obj->texnamen[i],
 					style,
 					(unsigned char) (((hdr.tex[i].load_flag_bit_6_source << 4 | hdr.tex[i].load_flag_bits_2_to_5_source)
@@ -2195,18 +2194,17 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 				);
 			}
 			else {
-				loaded_texture =
-					((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) ) d3_LoadOrReuseTexture)(
-						obj->texnamen[i],
-						style,
-						(unsigned char) ((((hdr.tex[i].load_flag_bit_6_source << 4 |
-											hdr.tex[i].load_flag_bits_2_to_5_source)
-											   << 1 |
-										   hdr.tex[i].load_flag_bit_1_source)
-										  << 1) |
-										 1),
-						(unsigned char) (hdr.tex[i].control_high_source << 4 | hdr.tex[i].control_low_source)
-					);
+				loaded_texture = ((void* (*)(char*, BGF_TEXTURE_STYLE, unsigned char, unsigned char) ) ts_LoadBMP)(
+					obj->texnamen[i],
+					style,
+					(unsigned char) ((((hdr.tex[i].load_flag_bit_6_source << 4 |
+										hdr.tex[i].load_flag_bits_2_to_5_source)
+										   << 1 |
+									   hdr.tex[i].load_flag_bit_1_source)
+									  << 1) |
+									 1),
+					(unsigned char) (hdr.tex[i].control_high_source << 4 | hdr.tex[i].control_low_source)
+				);
 			}
 			if (loaded_texture != 0) {
 				idx = (BGF_BANK_ENTRY*) loaded_texture - (BGF_BANK_ENTRY*) ((char*) d3_TextureBank);
@@ -2221,7 +2219,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 				}
 			}
 		}
-		m_FreeTracked(seen);
+		m_free_debug(seen);
 
 		for (i = 0; i < hdr.anzahl_teil; i++) {
 			strncpy(obj->teile[i].name, hdr.teil[i].name, 0x3f);
@@ -2236,15 +2234,15 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		((void (*)(BGF_OBJ*, char)) FINALIZE_MESH)(obj, 1);
 	}
 	if (hdr.anzahl_tex > 0 && hdr.tex != 0) {
-		m_FreeTracked(hdr.tex);
+		m_free_debug(hdr.tex);
 		hdr.tex = 0;
 	}
 	if (hdr.anzahl_pol > 0 && hdr.pol != 0) {
-		m_FreeTracked(hdr.pol);
+		m_free_debug(hdr.pol);
 		hdr.pol = 0;
 	}
 	if (hdr.anzahl_poi > 0 && hdr.poi != 0) {
-		m_FreeTracked(hdr.poi);
+		m_free_debug(hdr.poi);
 		hdr.poi = 0;
 	}
 done:
@@ -2256,7 +2254,7 @@ done:
 /* ADDRESS: GOLD 0x0044df20 */
 /* ADDRESS: GOLDDE 0x0044df20 */
 /* ADDRESS: GOLDDETL 0x00442560 */
-float d3_GetModelRadius(int unused, char* node)
+float d3io_GetRadius(int unused, char* node)
 {
 	if (node != 0) {
 		if (*(int*) (node + NODE_MODEL) != 0) {
@@ -2267,14 +2265,14 @@ float d3_GetModelRadius(int unused, char* node)
 }
 
 #if defined(REBREW_GOLD)
-void d3_TransformMeshNormalsToView(char* object, char* mesh);
+void d3r_PNormals(char* object, char* mesh);
 #endif
 
 /* ADDRESS: GOLD 0x0044df40 */
 /* ADDRESS: GOLDTL 0x0044c0e0 */
 /* ADDRESS: GOLDDETL 0x00442580 */
 /* ADDRESS: GOLDDE 0x0044df40 */
-char* d3_LoadCachedModel(char* path, char* name)
+char* d3_LoadObjHelper(char* path, char* name)
 {
 	CACHED_MODEL* model;
 	char* file;
@@ -2285,7 +2283,7 @@ char* d3_LoadCachedModel(char* path, char* name)
 	char buffer[0x100];
 
 	model = 0;
-	file = ((char* (*)(char*, char*) ) d3_AppendVfsAssetPath)(path, ".bgf");
+	file = ((char* (*)(char*, char*) ) d3_FindObjectOnDisk)(path, ".bgf");
 	if (file != 0) {
 		width = 0;
 		height = 0;
@@ -2296,21 +2294,21 @@ char* d3_LoadCachedModel(char* path, char* name)
 			d3_LoadTextureSet(path, (char**) &texture_set, &width, &height);
 		}
 		loaded_set = texture_set;
-		model = (CACHED_MODEL*) d3_LoadAGF(buffer, name, (char*) loaded_set, width, height);
+		model = (CACHED_MODEL*) d3_LoadObjCollect(buffer, name, (char*) loaded_set, width, height);
 		if (model != 0) {
 			if (loaded_set != 0 && model->texture_set != loaded_set) {
-				m_FreeTracked((void*) loaded_set);
+				m_free_debug((void*) loaded_set);
 			}
 			model->release = (void*) RELEASE_MODEL;
 #ifdef REBREW_GOLD
-			model->transform_normals = (void*) d3_TransformMeshNormalsToView;
-			model->blend_vertices = (void*) d3_BlendObjectMorphVertices;
+			model->transform_normals = (void*) d3r_PNormals;
+			model->blend_vertices = (void*) d3r_Object;
 #endif
-			model->compute_bounds = (void*) d3_ComputeNodeBoundsBox;
-			model->get_radius = (void*) d3_GetModelRadius;
+			model->compute_bounds = (void*) d3r_BoundingBox;
+			model->get_radius = (void*) d3io_GetRadius;
 		}
 		else if (loaded_set != 0) {
-			m_FreeTracked((void*) loaded_set);
+			m_free_debug((void*) loaded_set);
 		}
 		if (model != 0) {
 			model->next = ((CACHED_MODEL*) D3_MODEL_LIST_SENTINEL)->next;
@@ -2326,30 +2324,30 @@ char* d3_LoadCachedModel(char* path, char* name)
 /* ADDRESS: GOLDTL 0x0044c200 */
 /* ADDRESS: GOLDDETL 0x004426a0 */
 /* ADDRESS: GOLDDE 0x0044e080 */
-int d3_LoadModel(int baseName, int altName)
+int d3_LoadObj2Stock(int baseName, int altName)
 {
 	int i;
 	int r;
 	char val[0x100];
 	char key[0x100];
 
-	d3_FormatModelVariantName((char*) baseName, altName, 0, key, val);
-	r = (int) d3_FindCachedModel(val);
+	d3_GetObjLODName((char*) baseName, altName, 0, key, val);
+	r = (int) d3_GetStock(val);
 	if (r != 0) {
 		return r;
 	}
-	r = (int) d3_FindCachedModel(key);
+	r = (int) d3_GetStock(key);
 	if (r != 0) {
 		return r;
 	}
-	r = (int) d3_LoadCachedModel(key, val);
-	if (d3_FormatModelVariantName((char*) baseName, altName, -1, key, val)) {
-		d3_LoadCachedModel(key, val);
+	r = (int) d3_LoadObjHelper(key, val);
+	if (d3_GetObjLODName((char*) baseName, altName, -1, key, val)) {
+		d3_LoadObjHelper(key, val);
 	}
 	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		for (i = 1; i < 3; i++) {
-			if (d3_FormatModelVariantName((char*) baseName, altName, i, key, val)) {
-				d3_LoadCachedModel(key, val);
+			if (d3_GetObjLODName((char*) baseName, altName, i, key, val)) {
+				d3_LoadObjHelper(key, val);
 			}
 		}
 		return r;
@@ -2361,7 +2359,7 @@ int d3_LoadModel(int baseName, int altName)
 /* ADDRESS: GOLDTL 0x0044c310 */
 /* ADDRESS: GOLDDETL 0x004427b0 */
 /* ADDRESS: GOLDDE 0x0044e190 */
-char* d3_AcquireModel(char* name, char* path)
+char* d3_PreloadStockObject(char* name, char* path)
 {
 	int i;
 	char* model;
@@ -2369,29 +2367,29 @@ char* d3_AcquireModel(char* name, char* path)
 	char first[0x100];
 	char second[0x100];
 
-	d3_FormatModelVariantName(name, (int) path, 0, second, first);
-	model = d3_FindCachedModel(first);
+	d3_GetObjLODName(name, (int) path, 0, second, first);
+	model = d3_GetStock(first);
 	if (model != 0) {
 		return model;
 	}
-	model = d3_FindCachedModel(second);
+	model = d3_GetStock(second);
 	if (model != 0) {
 		return model;
 	}
-	model = d3_LoadCachedModel(second, first);
+	model = d3_LoadObjHelper(second, first);
 	if (model != 0) {
 		(*(int*) (model + MODEL_USE_COUNT))++;
 	}
-	if (d3_FormatModelVariantName(name, (int) path, -1, second, first)) {
-		variant = d3_LoadCachedModel(second, first);
+	if (d3_GetObjLODName(name, (int) path, -1, second, first)) {
+		variant = d3_LoadObjHelper(second, first);
 		if (variant != 0) {
 			(*(int*) (variant + MODEL_USE_COUNT))++;
 		}
 	}
 	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		for (i = 1; i < 3; i++) {
-			if (d3_FormatModelVariantName(name, (int) path, i, second, first)) {
-				variant = d3_LoadCachedModel(second, first);
+			if (d3_GetObjLODName(name, (int) path, i, second, first)) {
+				variant = d3_LoadObjHelper(second, first);
 				if (variant != 0) {
 					(*(int*) (variant + MODEL_USE_COUNT))++;
 				}
@@ -2405,10 +2403,10 @@ char* d3_AcquireModel(char* name, char* path)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044e2c0 */
 /* ADDRESS: GOLDDE 0x0044e2c0 */
-void d3_ReleaseModelIfUsed(int a)
+void d3_UnPreloadStockObject(int a)
 {
 	if (a != 0 && *(int*) (a + 0x1dc) > 0) {
-		((void (*)(int)) d3_ReleaseStockModel)(a);
+		((void (*)(int)) d3_DeleteStockObject)(a);
 	}
 }
 
@@ -2416,7 +2414,7 @@ void d3_ReleaseModelIfUsed(int a)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x004428e0 */
-void d3_ReleaseModelIfUsed(char* p)
+void d3_UnPreloadStockObject(char* p)
 {
 	if (p == 0) {
 		return;
@@ -2443,9 +2441,9 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 
 	r = 0;
 	if (*(char**) (object + 0x1d0)) {
-		d3_FreeObjectAnimation(object);
+		d3a_DeleteObject(object);
 	}
-	p = ((char* (*)(char*, char*) ) d3_AppendVfsAssetPath)(path, ".oam");
+	p = ((char* (*)(char*, char*) ) d3_FindObjectOnDisk)(path, ".oam");
 	if ((p && *(int*) (object + 0x218) == 4) || *(int*) (object + 0x218) == 3) {
 		h = vfs_Tfopen(p, "rb", vfs_RootDir);
 		READ_DWORD(h, &hdr);
@@ -2458,7 +2456,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2) ^ ((unsigned char*) r)[0x34];
 			n = bio_rd_array_quick(h, 0x58, (void**) (r + 0x40));
 			if (n != ((D3_OBJECT_ANIMATION*) r)->f_0) {
-				ReportMessage("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
+				err_Inform("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
 			}
 			*(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + (((D3_OBJECT_ANIMATION*) r)->f_0 - 1) * 0x58) =
 				*(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + (((D3_OBJECT_ANIMATION*) r)->f_0 - 2) * 0x58);
@@ -2476,7 +2474,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 				i = n - 1;
 				((D3_OBJECT_ANIMATION*) r)->f_4 = i;
 				((D3_OBJECT_ANIMATION*) r)->f_c = *(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + i * 0x58) - 1;
-				((D3_OBJECT_ANIMATION*) r)->f_8 = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
+				((D3_OBJECT_ANIMATION*) r)->f_8 = d3a_GetNextBaseFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
 			}
 			else {
 				((D3_OBJECT_ANIMATION*) r)->f_8 = 1;
@@ -2484,7 +2482,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 				((D3_OBJECT_ANIMATION*) r)->f_c = 0;
 			}
 		}
-		CloseVfsStream(h);
+		vfs_fclose(h);
 	}
 	*(char**) (object + 0x1d0) = r;
 	*(int*) (object + 0x40) = gm_GameTicks;
@@ -2499,9 +2497,9 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	char buf[0x100];
 	char* o;
 
-	strcpy(buf, d3_AnimationBaseDir);
+	strcpy(buf, d3_AnimDir);
 	strcat(buf, name);
-	o = d3_FindAnimByName(a);
+	o = d3a_Find(a);
 	if (o != 0) {
 		sprintf(buf, "d3_LoadAnimStream(): animation already in stock: %s", name);
 		return o;
@@ -2542,9 +2540,9 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	char buf[0x100];
 	char* o;
 
-	strcpy(buf, d3_AnimationBaseDir);
+	strcpy(buf, d3_AnimDir);
 	strcat(buf, name);
-	o = d3_FindAnimByName(a);
+	o = d3a_Find(a);
 	if (o != 0) {
 		sprintf(buf, "d3_LoadAnimStream(): animation already in stock: %s", name);
 		return o;
@@ -2593,21 +2591,21 @@ void d3_WriteRegistrySettings(
 	char buf[0x100];
 	int sectionId;
 
-	sectionId = io_OpenRegistryKey((const char*) registry_subkey, 2);
+	sectionId = cfg_OpenConfig((const char*) registry_subkey, 2);
 	if (sectionId == -1) {
 		return;
 	}
-	io_WriteRegistryDword(sectionId, "d3_screen_res_x", screen_width);
-	io_WriteRegistryDword(sectionId, "d3_screen_res_y", screen_height);
-	io_WriteRegistryDword(sectionId, "d3_screen_res_depth", color_depth);
-	io_WriteRegistryDword(sectionId, "d3d_use_triple", use_triple_buffering);
-	io_WriteRegistryDword(sectionId, "d3_max_polys", max_polygons);
-	io_WriteRegistryDword(sectionId, "d3_max_textures", max_textures);
-	io_WriteRegistryDword(sectionId, "d3_max_mipmaps", max_mipmaps);
-	io_WriteRegistryDword(sectionId, "d3d_floortex_divider", floor_texture_divider);
-	io_WriteRegistryDword(sectionId, "d3d_z_buffer_depth", z_buffer_depth);
-	io_WriteRegistryDword(sectionId, "d3d_static_texture_fourcc", static_texture_fourcc);
-	io_WriteRegistryDword(sectionId, "d3d_windowed", windowed);
+	cfg_SetInt(sectionId, "d3_screen_res_x", screen_width);
+	cfg_SetInt(sectionId, "d3_screen_res_y", screen_height);
+	cfg_SetInt(sectionId, "d3_screen_res_depth", color_depth);
+	cfg_SetInt(sectionId, "d3d_use_triple", use_triple_buffering);
+	cfg_SetInt(sectionId, "d3_max_polys", max_polygons);
+	cfg_SetInt(sectionId, "d3_max_textures", max_textures);
+	cfg_SetInt(sectionId, "d3_max_mipmaps", max_mipmaps);
+	cfg_SetInt(sectionId, "d3d_floortex_divider", floor_texture_divider);
+	cfg_SetInt(sectionId, "d3d_z_buffer_depth", z_buffer_depth);
+	cfg_SetInt(sectionId, "d3d_static_texture_fourcc", static_texture_fourcc);
+	cfg_SetInt(sectionId, "d3d_windowed", windowed);
 	lodText = buf;
 	switch (d3_ModelDetailMode) {
 	case 1:
@@ -2623,16 +2621,16 @@ void d3_WriteRegistrySettings(
 		lodText[0] = ""[0];
 		break;
 	}
-	io_WriteRegistryString(sectionId, (int) "d3io_LODMode", lodText);
-	io_WriteRegistryFloat(sectionId, "d3_window_width", window_width_bits);
-	io_WriteRegistryFloat(sectionId, "d3_window_height", window_height_bits);
-	io_WriteRegistryFloat(sectionId, "d3_window_x_offset", window_x_offset_bits);
-	io_WriteRegistryFloat(sectionId, "d3_window_y_offset", window_y_offset_bits);
-	io_WriteRegistryFloat(sectionId, "d3_window_near_z", near_z_bits);
-	io_WriteRegistryFloat(sectionId, "d3_window_far_z", far_z_bits);
-	io_WriteRegistryFloat(sectionId, "d3_window_viewdistance", view_distance_bits);
-	io_WriteRegistryDword(sectionId, "d3_registry_version", 3);
-	io_CloseRegistryKey(sectionId);
+	cfg_SetString(sectionId, (int) "d3io_LODMode", lodText);
+	cfg_SetFloat(sectionId, "d3_window_width", window_width_bits);
+	cfg_SetFloat(sectionId, "d3_window_height", window_height_bits);
+	cfg_SetFloat(sectionId, "d3_window_x_offset", window_x_offset_bits);
+	cfg_SetFloat(sectionId, "d3_window_y_offset", window_y_offset_bits);
+	cfg_SetFloat(sectionId, "d3_window_near_z", near_z_bits);
+	cfg_SetFloat(sectionId, "d3_window_far_z", far_z_bits);
+	cfg_SetFloat(sectionId, "d3_window_viewdistance", view_distance_bits);
+	cfg_SetInt(sectionId, "d3_registry_version", 3);
+	cfg_CloseConfig(sectionId);
 }
 
 #endif
@@ -2690,29 +2688,29 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 		/* clang-format on */
 #endif
 	}
-	h = io_OpenRegistryKey(key, 1);
+	h = cfg_OpenConfig(key, 1);
 	if (h != -1) {
-		v = io_ReadRegistryDword(h, (int) "d3_registry_version");
+		v = cfg_GetInt(h, (int) "d3_registry_version");
 		if (v != 3) {
-			io_CloseRegistryKey(h);
+			cfg_CloseConfig(h);
 		}
 		else {
-			io_TryReadRegistryDword(h, (int) "d3_screen_res_x", &cfg->res_x);
-			io_TryReadRegistryDword(h, (int) "d3_screen_res_y", &cfg->res_y);
-			io_TryReadRegistryDword(h, (int) "d3_screen_res_depth", &cfg->res_depth);
-			if (io_TryReadRegistryDword(h, (int) "d3d_windowed", &v) != 0) {
+			cfg_GetIntSafe(h, (int) "d3_screen_res_x", &cfg->res_x);
+			cfg_GetIntSafe(h, (int) "d3_screen_res_y", &cfg->res_y);
+			cfg_GetIntSafe(h, (int) "d3_screen_res_depth", &cfg->res_depth);
+			if (cfg_GetIntSafe(h, (int) "d3d_windowed", &v) != 0) {
 				cfg->windowed = v;
 			}
-			if (io_TryReadRegistryDword(h, (int) "d3d_use_triple", &v) != 0) {
+			if (cfg_GetIntSafe(h, (int) "d3d_use_triple", &v) != 0) {
 				cfg->use_triple = v;
 			}
-			io_TryReadRegistryDword(h, (int) "d3_max_polys", &cfg->max_polys);
-			io_TryReadRegistryDword(h, (int) "d3_max_textures", &cfg->max_textures);
-			io_TryReadRegistryDword(h, (int) "d3d_max_mipmaps", &cfg->max_mipmaps);
-			io_TryReadRegistryDword(h, (int) "d3d_floortex_divider", &cfg->floortex_divider);
-			io_TryReadRegistryDword(h, (int) "d3d_z_buffer_depth", &cfg->z_buffer_depth);
-			io_TryReadRegistryDword(h, (int) "d3d_static_texture_fourcc", &cfg->static_tex_fourcc);
-			if (io_ReadRegistryString(h, "d3io_LODMode", mode) != 0) {
+			cfg_GetIntSafe(h, (int) "d3_max_polys", &cfg->max_polys);
+			cfg_GetIntSafe(h, (int) "d3_max_textures", &cfg->max_textures);
+			cfg_GetIntSafe(h, (int) "d3d_max_mipmaps", &cfg->max_mipmaps);
+			cfg_GetIntSafe(h, (int) "d3d_floortex_divider", &cfg->floortex_divider);
+			cfg_GetIntSafe(h, (int) "d3d_z_buffer_depth", &cfg->z_buffer_depth);
+			cfg_GetIntSafe(h, (int) "d3d_static_texture_fourcc", &cfg->static_tex_fourcc);
+			if (cfg_GetString(h, "d3io_LODMode", mode) != 0) {
 				if (strcmpi(mode, "d3io_LOD_SWITCH") == 0) {
 					d3_ModelDetailMode = 1;
 				}
@@ -2723,15 +2721,15 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 					d3_ModelDetailMode = 4;
 				}
 			}
-			io_TryReadRegistryFloat(h, "d3_window_width", &cfg->window_width);
-			io_TryReadRegistryFloat(h, "d3_window_height", &cfg->window_height);
-			io_TryReadRegistryFloat(h, "d3_window_x_offset", &cfg->window_x_offset);
-			io_TryReadRegistryFloat(h, "d3_window_y_offset", &cfg->window_y_offset);
-			io_TryReadRegistryFloat(h, "d3_window_near_z", &cfg->window_near_z);
-			io_TryReadRegistryFloat(h, "d3_window_far_z", &cfg->window_far_z);
-			io_TryReadRegistryFloat(h, "d3_window_viewdistance", &cfg->viewdistance);
+			cfg_GetFloatSafe(h, "d3_window_width", &cfg->window_width);
+			cfg_GetFloatSafe(h, "d3_window_height", &cfg->window_height);
+			cfg_GetFloatSafe(h, "d3_window_x_offset", &cfg->window_x_offset);
+			cfg_GetFloatSafe(h, "d3_window_y_offset", &cfg->window_y_offset);
+			cfg_GetFloatSafe(h, "d3_window_near_z", &cfg->window_near_z);
+			cfg_GetFloatSafe(h, "d3_window_far_z", &cfg->window_far_z);
+			cfg_GetFloatSafe(h, "d3_window_viewdistance", &cfg->viewdistance);
 			cfg->viewdistance = 0.0015625f * ((float) (unsigned int) cfg->res_x * 512.0f);
-			io_CloseRegistryKey(h);
+			cfg_CloseConfig(h);
 			return 1;
 		}
 	}

@@ -47,13 +47,13 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Sound running |  | initial | Music and sound play without a change of state. |  |
-| Background music scheduler |  | normal | Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. | [Background music scheduler](music-scheduler.md) |
-| Miles Sound System startup flag |  | normal | msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. | [Miles Sound System startup flag](msx-ail-lifecycle.md) |
-| Music drivers and update thread |  | normal | msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers. | [Music drivers and update thread](music-driver-lifecycle.md) |
-| Music master volume fade |  | normal | Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVolume arms a linear ramp toward a target scale and msx_UpdateTracks advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs. | [Music master volume fade](music-master-fade.md) |
-| Music track channel |  | normal | One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track still playing, fades in or out, and is closed when its stream ends or its fade out finishes. | [Music track channel (msx_Tracks slot)](music-track-channel.md) |
+| Background music scheduler |  | normal | Chooses the background music while the world HUD is shown. MASTER calls snd_UpdateMsx every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. | [Background music scheduler](music-scheduler.md) |
+| Miles Sound System startup flag |  | normal | msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). sfx_Init sets it to -1 after AIL_startup and sfx_Exit clears it after closing all streams, samples and wave drivers. | [Miles Sound System startup flag](msx-ail-lifecycle.md) |
+| Music drivers and update thread |  | normal | msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers. | [Music drivers and update thread](music-driver-lifecycle.md) |
+| Music master volume fade |  | normal | Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). msx_Fade arms a linear ramp toward a target scale and msx_PositionTracker advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs. | [Music master volume fade](music-master-fade.md) |
+| Music track channel |  | normal | One of the 10 music track slots in msx_trackCache. A slot is started by name, may wait behind the track still playing, fades in or out, and is closed when its stream ends or its fade out finishes. | [Music track channel (msx_trackCache slot)](music-track-channel.md) |
 | Sample voice playback |  | normal | One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices). | [Sample voice playback](voice-playback.md) |
-| Sound effect sample bank |  | normal | One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one. | [Sound effect sample bank](sb-sample-bank.md) |
+| Sound effect sample bank |  | normal | One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_UnloadSampleBank drops one reference and frees the bank with the last one. | [Sound effect sample bank](sb-sample-bank.md) |
 
 ## Transitions
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 | `to-msx-ail-lifecycle` | Miles Sound System startup flag | The program starts or ends the sound library: Miles Sound System startup flag. |
 | `to-music-driver-lifecycle` | Music drivers and update thread | The sound options or the program start open the music drivers: Music drivers and update thread. |
 | `to-music-master-fade` | Music master volume fade | The whole music has to fade in or out: Music master volume fade. |
-| `to-music-track-channel` | Music track channel | A music track is started, queued, faded or stopped: Music track channel (msx_Tracks slot). |
+| `to-music-track-channel` | Music track channel | A music track is started, queued, faded or stopped: Music track channel (msx_trackCache slot). |
 | `to-voice-playback` | Sample voice playback | A sound effect or a spoken line is played: Sample voice playback. |
 | `to-sb-sample-bank` | Sound effect sample bank | A voice or sound bank is loaded, used or released: Sound effect sample bank. |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
@@ -91,23 +91,23 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StopOutdoorTrackOnSeason` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
-| `msx_InitAIL` | C source | EXACT | GOLDTL `0x0042a080` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
-| `msx_InitDrivers` | C source | EXACT | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `FadeMasterVolume` | C source | EXACT | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_StartTrack` | C source | EXACT | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `sb_AllocVoice` | C source | EXACT | GOLDTL `0x004229b0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
-| `sb_LoadSampleBank` | C source | EXACT | GOLDTL `0x00422dc0` | [`sb.c`](../../../../src/Develop/Units/sb/sb.c) |
+| `snd_UpdateMsx` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `sfx_Init` | C source | EXACT | GOLDTL `0x0042a080` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
+| `msx_Init` | C source | EXACT | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_Fade` | C source | EXACT | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_PlayTrackByName` | C source | EXACT | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `sb_GetFreePlaybackHandle` | C source | EXACT | GOLDTL `0x004229b0` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
+| `sb_LoadSampleBank` | C source | EXACT | GOLDTL `0x00422dc0` | [`sb.c`](../../../../src/Develop/Units/sfx/sb.c) |
 
 ## Sub-machines
 
-- [Background music scheduler](music-scheduler.md): Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.
-- [Miles Sound System startup flag](msx-ail-lifecycle.md): msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. The stream, sample and driver wrappers (for example msx_StartStream) return -1 while it is 0; msx_SetMasterVolume does not test it and checks only that the driver is in msx_WaveDrivers.
-- [Music drivers and update thread](music-driver-lifecycle.md): msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers.
-- [Music master volume fade](music-master-fade.md): Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVolume arms a linear ramp toward a target scale and msx_UpdateTracks advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.
-- [Music track channel (msx_Tracks slot)](music-track-channel.md): One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_UpdateTracks.
-- [Sample voice playback](voice-playback.md): One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices). A voice is taken from the pool, started with or without a fade in, and ends by itself, by a fade out or by an immediate stop. sb_UpdateVoices drives the fades, the timed repeat and the end callback.
-- [Sound effect sample bank](sb-sample-bank.md): One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads its header and sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one. sb_LoadEntry reads each sample's sound data on demand, and sb_EnsureSampleMemory evicts it oldest first when sb_MaxSampleMemory would be exceeded.
+- [Background music scheduler](music-scheduler.md): Chooses the background music while the world HUD is shown. MASTER calls snd_UpdateMsx every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.
+- [Miles Sound System startup flag](msx-ail-lifecycle.md): msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). sfx_Init sets it to -1 after AIL_startup and sfx_Exit clears it after closing all streams, samples and wave drivers. The stream, sample and driver wrappers (for example sfx_StartStream) return -1 while it is 0; sfx_SetMasterVolume does not test it and checks only that the driver is in sfx_pOutputDevs.
+- [Music drivers and update thread](music-driver-lifecycle.md): msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers.
+- [Music master volume fade](music-master-fade.md): Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). msx_Fade arms a linear ramp toward a target scale and msx_PositionTracker advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.
+- [Music track channel (msx_trackCache slot)](music-track-channel.md): One of the 10 music track slots in msx_trackCache. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_PositionTracker.
+- [Sample voice playback](voice-playback.md): One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices). A voice is taken from the pool, started with or without a fade in, and ends by itself, by a fade out or by an immediate stop. sb_SampleWatcher drives the fades, the timed repeat and the end callback.
+- [Sound effect sample bank](sb-sample-bank.md): One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads its header and sample slots once and counts further loads of the same path as references; sb_UnloadSampleBank drops one reference and frees the bank with the last one. sb_LoadEntry reads each sample's sound data on demand, and sb_FreeMem evicts it oldest first when sb_Mem would be exceeded.
 
 ## Notes
 

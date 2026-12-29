@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-heilen.json`](../../data/actions/action-heilen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x6c, Heilen (heal a character in a building; HE_HEILEN, heal, in he_ActionNames). State 0 heals the patient in steps proportional to elapsed time until the budget at +0xb0 is used up or health would reach 100 percent. State 1 releases the patient, posts the result message and frees the record.
 
@@ -38,21 +38,21 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Healing | `0` | initial | The patient is being treated and recovers step by step. he_StartHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4. |  |
+| 0 Healing | `0` | initial | The patient is being treated and recovers step by step. he_AllocHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4. |  |
 | 1 Finish | `1` | normal | Healing is over. The next call releases the patient and tells the house. |  |
 | -1 / -2 Cancelled | `-1` | normal | The treatment was broken off, and the next call lets the patient go without a message. Set from outside this function. |  |
-| Freed |  | final | The treatment has ended and the patient is free to go. he_FreeAction released the record. |  |
+| Freed |  | final | The treatment has ended and the patient is free to go. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Healing | tick | `!patient_found` | Freed | The patient no longer exists, so the treatment is dropped without a message. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_RunHeilen:13` |
-| 1 | 0 Healing | tick | `patient_found && budget > 0 && step + health < 100` | 0 Healing | Heal, reduce the budget, schedule the next call 10 minutes later and store now in +0x60. | `health += step`<br>`budget -= step` | `gm_GetElapsedMinutes` `gm_GetEntityHealthRatio` `gm_ApplyEntityHealthDelta` `gm_AddTime` | `he_RunHeilen:19` |
+| 0 | 0 Healing | tick | `!patient_found` | Freed | The patient no longer exists, so the treatment is dropped without a message. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `he_RunHeilen:13` |
+| 1 | 0 Healing | tick | `patient_found && budget > 0 && step + health < 100` | 0 Healing | Heal, reduce the budget, schedule the next call 10 minutes later and store now in +0x60. | `health += step`<br>`budget -= step` | `gm_time_DeltaTime` `sim_GetPlayerHealthRatio` `gm_ApplyEntityHealthDelta` `gm_AddTime` | `he_RunHeilen:19` |
 | 2 | 0 Healing | tick | `patient_found && (budget <= 0 \|\| step + health >= 100)` | 1 Finish | Budget used up or patient would be fully healed: action_state++. No heal is applied in this call. |  |  | `he_RunHeilen:25` |
-| 3 | 1 Finish | tick | `!patient_found \|\| !building_found` | Freed | The patient or the building is gone, so the record is freed without the result message. |  | `gm_LookupEntityRecordById` `gm_SearchTable67` `he_FreeAction` | `he_RunHeilen:33` |
-| 4 | 1 Finish | tick | `patient_found && building_found` | Freed | The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free. | `message_shown = 1` | `he_AssignActionSlot` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunHeilen:49` |
-| 5 | -1 / -2 Cancelled | tick |  | Freed | If the patient exists, he_AssignActionSlot(0, 0, patient, 0) clears its action slot; then free. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeAction` | `he_RunHeilen:61` |
+| 3 | 1 Finish | tick | `!patient_found \|\| !building_found` | Freed | The patient or the building is gone, so the record is freed without the result message. |  | `gm_LookupEntityRecordById` `gm_SearchTable67` `he_FreeHandlungsEinheit` | `he_RunHeilen:33` |
+| 4 | 1 Finish | tick | `patient_found && building_found` | Freed | The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free. | `message_shown = 1` | `he_AssignActionSlot` `io_sprintf` `he_MessageBoxQuickjump` `he_FreeHandlungsEinheit` | `he_RunHeilen:49` |
+| 5 | -1 / -2 Cancelled | tick |  | Freed | If the patient exists, he_AssignActionSlot(0, 0, patient, 0) clears its action slot; then free. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunHeilen:61` |
 | 6 | 0 Healing | cancel |  | -1 / -2 Cancelled | The treatment is broken off; the health gained so far stays. Other code writes -1 or -2. |  |  | `he_RunHeilen:51` |
 | 7 | 1 Finish | cancel |  | -1 / -2 Cancelled | The finished treatment is cancelled before the house is told. Other code writes -1 or -2. |  |  | `he_RunHeilen:51` |
 
@@ -70,8 +70,8 @@ stateDiagram-v2
 | `patient_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) finds the patient. |
 | `building_found` | input | bool | 1 |  | gm_SearchTable67(+0x10) finds the building. Read in state 1 only. |
 | `step` | input | int | 5 | 0..100 | Heal amount for this call: elapsed minutes since +0x60 * 0.1 * 5.0 (a float in the code). |
-| `health` | internal | int | 50 | 0..100 | gm_GetEntityHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default. |
-| `budget` | internal | int | 200 |  | +0xb0 read as unsigned. he_StartHeilen sets it to 200. |
+| `health` | internal | int | 50 | 0..100 | sim_GetPlayerHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default. |
+| `budget` | internal | int | 200 |  | +0xb0 read as unsigned. he_AllocHeilen sets it to 200. |
 | `message_shown` | output | bool | 0 |  | Message 0x5f2 with text 0x1a18 (sound _NACHRICHTEN_HS_80) was shown to the house entity. |
 
 ## Sources
@@ -79,11 +79,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunHeilen` | C source | EXACT | GOLDTL `0x0056dc30` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_StartHeilen` | C source | EXACT | GOLDTL `0x0056db10` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_AllocHeilen` | C source | EXACT | GOLDTL `0x0056db10` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 
 ## Notes
 
-- The time now + 400 that he_StartHeilen stores at +0xb4 is not read by he_RunHeilen.
+- The time now + 400 that he_AllocHeilen stores at +0xb4 is not read by he_RunHeilen.
 - The budget is compared as unsigned and reduced by a float step, so it can wrap below zero in the native code; the simulator uses signed arithmetic and treats budget <= 0 as used up.
 - Other action_state values return without effect (he_RunHeilen:58).
 - he_RunHeilen: GOLD 0x005658c0, GOLDDE 0x00565620, GOLDTL 0x0056dc30 and GOLDDETL 0x00553c30.

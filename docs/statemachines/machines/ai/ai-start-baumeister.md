@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-baumeister.json`](../../data/ai/ai-start-baume
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (ai_RunBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).
+Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (am_ExecBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-baumeister)
 
@@ -62,28 +62,28 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Baumeister at top level, time >= 4? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBaumeister:1` |
-| 1 | Rejected (returns 0) | start |  | Baumeister at top level, time >= 4? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBaumeister:1` |
-| 2 | Selected (returns 0x2f or sub-method id) | start |  | Baumeister at top level, time >= 4? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBaumeister:1` |
-| 3 | Baumeister at top level, time >= 4? | automatic | `game_time < 4 \|\| busy != 0 \|\| office != 0xa \|\| a1 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBaumeister:15` |
-| 4 | Baumeister at top level, time >= 4? | automatic |  | Hall found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBaumeister:15` |
-| 5 | Hall found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetGuildHall` | `ai_StartBaumeister:19` |
-| 6 | Hall found? | automatic |  | Funds >= (rnd + 1000) * 32? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetGuildHall` | `ai_StartBaumeister:19` |
-| 7 | Funds >= (rnd + 1000) * 32? | automatic | `funds < (rnd3000 + 1000) * 32` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_RandomMod` | `ai_StartBaumeister:25` |
-| 8 | Funds >= (rnd + 1000) * 32? | automatic |  | Scan 0x100 buildings | The funds are sufficient. The town buildings are inspected. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_RandomMod` | `ai_StartBaumeister:29` |
-| 9 | Scan 0x100 buildings | automatic | `damaged && sub_ret != 0` | Selected (returns 0x2f or sub-method id) | First building whose repair sub-method is accepted ends the scan. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBaumeister:50` |
-| 10 | Scan 0x100 buildings | automatic |  | 1 in 8 roll | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `ai_SelectBestMethod` | `ai_StartBaumeister:74` |
-| 11 | 1 in 8 roll | automatic | `rnd8 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBaumeister:75` |
-| 12 | 1 in 8 roll | automatic | `free_other` | Selected (returns 0x2f or sub-method id) | The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found. | `upgrade_to = 9`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister:78` |
-| 13 | 1 in 8 roll | automatic | `free_type9` | Selected (returns 0x2f or sub-method id) | No other building is free but a type 9 building is: it is upgraded to type 10. | `upgrade_to = 10`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister:87` |
-| 14 | 1 in 8 roll | automatic | `site_ok` | Selected (returns 0x2f or sub-method id) | Nothing can be upgraded, but a site for a new type 8 building was found. | `upgrade_to = 8`<br>`ret = 0x2f`<br>returns `0x2f` | `ai_PrepareBuildSite` | `ai_StartBaumeister:104` |
-| 15 | 1 in 8 roll | automatic |  | Rejected (returns 0) | Nothing to upgrade and no site for a new building. | returns `0` |  | `ai_StartBaumeister:110` |
+| 0 | Not evaluated | start |  | Baumeister at top level, time >= 4? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblBaumeister:1` |
+| 1 | Rejected (returns 0) | start |  | Baumeister at top level, time >= 4? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblBaumeister:1` |
+| 2 | Selected (returns 0x2f or sub-method id) | start |  | Baumeister at top level, time >= 4? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblBaumeister:1` |
+| 3 | Baumeister at top level, time >= 4? | automatic | `game_time < 4 \|\| busy != 0 \|\| office != 0xa \|\| a1 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblBaumeister:15` |
+| 4 | Baumeister at top level, time >= 4? | automatic |  | Hall found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblBaumeister:15` |
+| 5 | Hall found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetGuildHall` | `am_PssblBaumeister:19` |
+| 6 | Hall found? | automatic |  | Funds >= (rnd + 1000) * 32? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetGuildHall` | `am_PssblBaumeister:19` |
+| 7 | Funds >= (rnd + 1000) * 32? | automatic | `funds < (rnd3000 + 1000) * 32` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_SumQueryEntryValues` `gm_RandomMod` | `am_PssblBaumeister:25` |
+| 8 | Funds >= (rnd + 1000) * 32? | automatic |  | Scan 0x100 buildings | The funds are sufficient. The town buildings are inspected. |  | `gm_ff_Objekt` `gm_SumQueryEntryValues` `gm_RandomMod` | `am_PssblBaumeister:29` |
+| 9 | Scan 0x100 buildings | automatic | `damaged && sub_ret != 0` | Selected (returns 0x2f or sub-method id) | First building whose repair sub-method is accepted ends the scan. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblBaumeister:50` |
+| 10 | Scan 0x100 buildings | automatic |  | 1 in 8 roll | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `ai_SelectBestMethod` | `am_PssblBaumeister:74` |
+| 11 | 1 in 8 roll | automatic | `rnd8 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblBaumeister:75` |
+| 12 | 1 in 8 roll | automatic | `free_other` | Selected (returns 0x2f or sub-method id) | The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found. | `upgrade_to = 9`<br>`ret = 0x2f`<br>returns `0x2f` |  | `am_PssblBaumeister:78` |
+| 13 | 1 in 8 roll | automatic | `free_type9` | Selected (returns 0x2f or sub-method id) | No other building is free but a type 9 building is: it is upgraded to type 10. | `upgrade_to = 10`<br>`ret = 0x2f`<br>returns `0x2f` |  | `am_PssblBaumeister:87` |
+| 14 | 1 in 8 roll | automatic | `site_ok` | Selected (returns 0x2f or sub-method id) | Nothing can be upgraded, but a site for a new type 8 building was found. | `upgrade_to = 8`<br>`ret = 0x2f`<br>returns `0x2f` | `amt_PssblGebaeudeBauen` | `am_PssblBaumeister:104` |
+| 15 | 1 in 8 roll | automatic |  | Rejected (returns 0) | Nothing to upgrade and no site for a new building. | returns `0` |  | `am_PssblBaumeister:110` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartBaumeister() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblBaumeister() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -101,18 +101,18 @@ stateDiagram-v2
 | `rnd8` | input | int | 0 | 0..7 | gm_RandomMod(8). |
 | `free_other` | input | bool | 0 |  | A category 3 building of a type other than 9 and 10 exists with flag bits 0x41 clear. |
 | `free_type9` | input | bool | 0 |  | A type 9 building exists with flag bits 0x41 clear. |
-| `site_ok` | input | bool | 1 |  | ai_PrepareBuildSite(0, entity, 1, {a 8, b 1}, ..., 1) returns nonzero. |
+| `site_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen(0, entity, 1, {a 8, b 1}, ..., 1) returns nonzero. |
 | `upgrade_to` | output | int | 0 | 8 = 8 new site, 9 = 9, 10 = 10 | Value written to out1.a on the 0x2f paths. |
-| `ret` | output | int | 0 |  | Return value of ai_StartBaumeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblBaumeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBaumeister` | C source | EXACT | GOLDTL `0x0049e1e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblBaumeister` | C source | EXACT | GOLDTL `0x0049e1e0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- ai_StartBaumeister: GOLD 0x0049e7a0, GOLDDE 0x0049e7a0, GOLDTL 0x0049e1e0 and GOLDDETL 0x0048cc10.
-- The build site request leaves b1.kind unwritten in the code (comment above ai_StartBaumeister).
+- am_PssblBaumeister: GOLD 0x0049e7a0, GOLDDE 0x0049e7a0, GOLDTL 0x0049e1e0 and GOLDDETL 0x0048cc10.
+- The build site request leaves b1.kind unwritten in the code (comment above am_PssblBaumeister).
 - The building type meanings (9, 10, 8) are not named in the code.

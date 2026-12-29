@@ -41,7 +41,7 @@ stateDiagram-v2
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
 | Query check |  | choice | The game checks that the dungeon has the object (type 0xba) that carries the roster. |  |
 | Dialog loop |  | normal | The player reads the Kerkerplan, a list of characters, and can only close it. Form locations\kerker\kerkerplan, frame mask 0x677c7. Text 0x19ad is the header, text 0x19ae one line per listed slot. |  |
-| Closed |  | final | The roster is closed and the camera returns to normal play. d3_EndCameraAndUiMode then d2_DestroyForm. |  |
+| Closed |  | final | The roster is closed and the camera returns to normal play. sv_ZoomOut then d2_DestroyForm. |  |
 | Rejected |  | final | The dungeon has no roster object, so nothing was shown. |  |
 
 ## Transitions
@@ -50,9 +50,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Query check | The player asks to see the dungeon roster. | `empty_text = 0`<br>`close_requested = 0` |  | `0x005aceb0` |
 | 1 | Query check | automatic | `!query_hit` | Rejected | No roster object of type 0xba exists in this building. The function returns without a dialog. |  |  | `0x005aceb0` |
-| 2 | Query check | automatic |  | Dialog loop | The roster opens. It lists every held person (byte +0x1b1 nonzero) who is not a hostage in a thieves guild building, numbered from 1 with the person's name index, or a placeholder line (text 0x19af) when there is none. The list is not limited to this building. | `empty_text = listed == 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_IsActiveWithoutThievesGuild` | `0x005aceb0` |
+| 2 | Query check | automatic |  | Dialog loop | The roster opens. It lists every held person (byte +0x1b1 nonzero) who is not a hostage in a thieves guild building, numbered from 1 with the person's name index, or a placeholder line (text 0x19af) when there is none. The list is not limited to this building. | `empty_text = listed == 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `gm_IsActiveWithoutThievesGuild` | `0x005aceb0` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `0x005aceb0` |
-| 4 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `0x005aceb0` |
+| 4 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `sv_ZoomOut` `d2_DestroyForm` | `0x005aceb0` |
 | 5 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `0x005aceb0` |
 
 ## Events
@@ -61,13 +61,13 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunKerkerplanDialog(obj) | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `query_hit` | input | bool | 1 |  | gm_QueryEntities(building+0x5d, 1, 0, 0xba) is nonzero. |
+| `query_hit` | input | bool | 1 |  | gm_ff_Objekt(building+0x5d, 1, 0, 0xba) is nonzero. |
 | `listed` | input | int | 0 | 0..767 | Number of entity slots that pass gm_IsActiveWithoutThievesGuild: byte +0x1b1 (rounds still held) is nonzero and no building of category 4 (thieves guild) has the person's id in its hostage field +0x65. The walk covers the whole entity table (0x7f4ca0..0x85a0a0, 767 slots of 0x21c). |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `empty_text` | output | bool | 0 |  | Text 0x19af was appended because no slot was listed. |
@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - The GOLDTL decompile of 0x005aceb0 shows the same control flow as the C body: slot walk from 0x7f4ca0 to 0x85a0a0 in steps of 0x21c.
-- GOLD 0x005a3b90 has the same flow: gm_QueryEntities(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then d3_EndCameraAndUiMode and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).
+- GOLD 0x005a3b90 has the same flow: gm_ff_Objekt(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then sv_ZoomOut and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).

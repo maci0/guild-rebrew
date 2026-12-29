@@ -5,11 +5,11 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.",
+  "summary": "LoadBFHelper reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.",
   "stateVar": "d3_BinaryChunkDepth",
   "sources": [
     {
-      "function": "d3_DispatchBinaryChunks",
+      "function": "LoadBFHelper",
       "module": "GOLDTL",
       "va": "0x0044d7e0",
       "status": "RELOC",
@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_FinalizeBinMeshSection",
+      "function": "BFDoneMesh",
       "module": "GOLDTL",
       "va": "0x0044df20",
       "status": "EXACT",
@@ -42,14 +42,14 @@
         "43": "0x2b stop",
         "47": "0x2f stop"
       },
-      "doc": "Token returned by vfs_ReadStreamToken."
+      "doc": "Token returned by GetTag."
     },
     {
       "name": "known",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "FindTableEntryIndex found the token (it returns 0x27 when it did not)."
+      "doc": "GetBFTagID found the token (it returns 0x27 when it did not)."
     },
     {
       "name": "leaf",
@@ -71,7 +71,7 @@
   "events": [
     {
       "id": "token-read",
-      "label": "vfs_ReadStreamToken returns",
+      "label": "GetTag returns",
       "doc": "The next token byte of the binary model file was read."
     }
   ],
@@ -99,7 +99,7 @@
         "depth -= 1"
       ],
       "doc": "Token 0x27 ends the block normally.",
-      "src": "d3_DispatchBinaryChunks:45"
+      "src": "LoadBFHelper:45"
     },
     {
       "from": "reading",
@@ -110,7 +110,7 @@
         "depth -= 1"
       ],
       "doc": "Tokens 0x2f and 0x2b stop the block without any handler. Their meaning in the file format was not established.",
-      "src": "d3_DispatchBinaryChunks:10"
+      "src": "LoadBFHelper:10"
     },
     {
       "from": "reading",
@@ -120,8 +120,8 @@
       "actions": [
         "depth -= 1"
       ],
-      "doc": "Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (d3_FinalizeBinMeshSection).",
-      "src": "d3_DispatchBinaryChunks:20"
+      "doc": "Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (BFDoneMesh).",
+      "src": "LoadBFHelper:20"
     },
     {
       "from": "reading",
@@ -129,7 +129,7 @@
       "event": "token-read",
       "guard": "known && leaf",
       "doc": "A data token: its handler reads the payload from the stream.",
-      "src": "d3_DispatchBinaryChunks:29"
+      "src": "LoadBFHelper:29"
     },
     {
       "from": "reading",
@@ -137,22 +137,22 @@
       "event": "token-read",
       "guard": "known",
       "calls": [
-        "d3_DispatchBinaryChunks"
+        "LoadBFHelper"
       ],
       "doc": "A block token: the depth counter goes up and a nested call reads the block, with the entry's own sub table if it has one, otherwise the current table. On return the nested call lowers the counter again.",
-      "src": "d3_DispatchBinaryChunks:37"
+      "src": "LoadBFHelper:37"
     },
     {
       "from": "reading",
       "to": "reading",
       "event": "token-read",
       "doc": "A token the table does not know is skipped without consuming a payload.",
-      "src": "d3_DispatchBinaryChunks:26"
+      "src": "LoadBFHelper:26"
     }
   ],
   "notes": [
-    "The handler roles for token 0x28 come from the native tables of the English T&L client, which pair 0x28 (at 0x0067b720 and 0x0067b7c8) with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (d3_FinalizeBinMeshSection).",
-    "The value 0x27 doubles as the end token and as the not-found result of FindTableEntryIndex.",
+    "The handler roles for token 0x28 come from the native tables of the English T&L client, which pair 0x28 (at 0x0067b720 and 0x0067b7c8) with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (BFDoneMesh).",
+    "The value 0x27 doubles as the end token and as the not-found result of GetBFTagID.",
     "The caller must raise d3_BinaryChunkDepth before the outermost call; that code is not covered by this machine."
   ]
 }

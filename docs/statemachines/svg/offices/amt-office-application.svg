@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1113 932" width="1113" height="932" role="img" aria-labelledby="t d" data-machine="amt-office-application" data-key="361ae33768a7" data-body="0 74 1113 858">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1113 932" width="1113" height="932" role="img" aria-labelledby="t d" data-machine="amt-office-application" data-key="6dcc5c374d0b" data-body="0 74 1113 858">
 <title id="t">Office application (Amtsbewerbung)</title><desc id="d">A character applies for a city office. The client picks the role's open seat or seats and sends an assign office command. The command check counts the applicant on the seat and stores the applied role in the character. An appointment, a release or the daily synchronisation ends the application.</desc>
 <style>
 .fa-bg{fill:#0a1130}

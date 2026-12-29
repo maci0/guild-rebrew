@@ -117,7 +117,7 @@
     },
     {
       "id": "load-save",
-      "label": "srv_RecvGame",
+      "label": "ls_RecvGame",
       "doc": "Parses the uploaded savegame into the server world (machine ls-server-recv-game in the loadsave slice). The return value is ignored. Log \"Initializing Client(s)\"."
     },
     {
@@ -135,7 +135,7 @@
     {
       "id": "free-download",
       "label": "Free download buffer",
-      "doc": "Every client has the world, so the server's copy of the savegame is thrown away. m_FreeTracked(srv_DownloadState.buffer), then buffer and total_size are set to 0."
+      "doc": "Every client has the world, so the server's copy of the savegame is thrown away. m_free_debug(srv_DownloadState.buffer), then buffer and total_size are set to 0."
     },
     {
       "id": "wait-alloc",
@@ -210,7 +210,7 @@
         "srv_CleanupSockets"
       ],
       "doc": "Log \"Datatransfer failed => terminating\".",
-      "src": "ServerMainThread:114"
+      "src": "ServerMainThread:109"
     },
     {
       "from": "lobby",
@@ -223,13 +223,13 @@
         "srv_CleanupSockets"
       ],
       "doc": "Log \"Terminating, serving host requested <<END OF SESSION>>\".",
-      "src": "ServerMainThread:137"
+      "src": "ServerMainThread:122"
     },
     {
       "from": "mark-ingame",
       "to": "host-select",
       "event": "advance",
-      "src": "ServerMainThread:154",
+      "src": "ServerMainThread:139",
       "doc": "All lobby players are marked as in game and the host is looked up."
     },
     {
@@ -237,7 +237,7 @@
       "to": "start-commands",
       "guard": "host_found",
       "doc": "The host slot gets flag 8 (uploader).",
-      "src": "ServerMainThread:222"
+      "src": "ServerMainThread:207"
     },
     {
       "from": "host-select",
@@ -249,7 +249,7 @@
         "srv_CleanupSockets"
       ],
       "doc": "No slot has 0x400. srv_CleanupSockets runs and the code falls into send_start_commands.",
-      "src": "ServerMainThread:172"
+      "src": "ServerMainThread:157"
     },
     {
       "from": "start-commands",
@@ -258,7 +258,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "ServerMainThread:204",
+      "src": "ServerMainThread:189",
       "doc": "Every client was told whether to upload or to wait for the world data, and its player index."
     },
     {
@@ -271,22 +271,22 @@
       "calls": [
         "srv_CleanupSockets"
       ],
-      "src": "ServerMainThread:186",
+      "src": "ServerMainThread:171",
       "doc": "A start command could not be queued to a client."
     },
     {
       "from": "receive-save",
       "to": "load-save",
       "event": "advance",
-      "src": "ServerMainThread:211",
+      "src": "ServerMainThread:196",
       "doc": "The host finished uploading the savegame."
     },
     {
       "from": "receive-save",
       "to": "load-save",
       "event": "shutdown",
-      "doc": "The break leaves the loop. srv_RecvGame still runs.",
-      "src": "ServerMainThread:207"
+      "doc": "The break leaves the loop. ls_RecvGame still runs.",
+      "src": "ServerMainThread:192"
     },
     {
       "from": "receive-save",
@@ -298,7 +298,7 @@
       "calls": [
         "srv_CleanupSockets"
       ],
-      "src": "ServerMainThread:229",
+      "src": "ServerMainThread:214",
       "doc": "A connection failed during the upload."
     },
     {
@@ -306,29 +306,29 @@
       "to": "relay-decision",
       "event": "advance",
       "calls": [
-        "srv_RecvGame"
+        "ls_RecvGame"
       ],
-      "src": "ServerMainThread:252",
+      "src": "ServerMainThread:227",
       "doc": "The uploaded savegame was read into the server's world."
     },
     {
       "from": "relay-decision",
       "to": "send-save",
       "guard": "!save_flag4",
-      "src": "ServerMainThread:257",
+      "src": "ServerMainThread:232",
       "doc": "A new game: the clients need the world data from the server."
     },
     {
       "from": "relay-decision",
       "to": "free-download",
       "doc": "Flag 4 is cleared on every slot without sending data.",
-      "src": "ServerMainThread:337"
+      "src": "ServerMainThread:302"
     },
     {
       "from": "send-save",
       "to": "free-download",
       "event": "advance",
-      "src": "ServerMainThread:260",
+      "src": "ServerMainThread:235",
       "doc": "Every client received the full savegame."
     },
     {
@@ -341,7 +341,7 @@
       "calls": [
         "srv_CleanupSockets"
       ],
-      "src": "ServerMainThread:313",
+      "src": "ServerMainThread:288",
       "doc": "A connection failed during the relay."
     },
     {
@@ -350,9 +350,9 @@
       "event": "advance",
       "guard": "!save_flag4",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
-      "src": "ServerMainThread:353",
+      "src": "ServerMainThread:318",
       "doc": "A new game: the clients now create their player characters."
     },
     {
@@ -360,16 +360,16 @@
       "to": "send-go",
       "event": "advance",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
-      "src": "ServerMainThread:346",
+      "src": "ServerMainThread:311",
       "doc": "A saved network game already holds the players, so allocation is skipped."
     },
     {
       "from": "wait-alloc",
       "to": "send-go",
       "event": "advance",
-      "src": "ServerMainThread:370",
+      "src": "ServerMainThread:330",
       "doc": "Every client created its player character."
     },
     {
@@ -382,7 +382,7 @@
       "calls": [
         "srv_CleanupSockets"
       ],
-      "src": "ServerMainThread:382",
+      "src": "ServerMainThread:342",
       "doc": "A connection failed while waiting for player creation."
     },
     {
@@ -392,7 +392,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "ServerMainThread:421",
+      "src": "ServerMainThread:371",
       "doc": "All clients were told to start and play begins."
     },
     {
@@ -405,7 +405,7 @@
       "calls": [
         "srv_CleanupSockets"
       ],
-      "src": "ServerMainThread:414",
+      "src": "ServerMainThread:364",
       "doc": "The go command could not be queued to a client."
     },
     {
@@ -415,7 +415,7 @@
       "actions": [
         "flag_cleared = 1"
       ],
-      "src": "ServerMainThread:424",
+      "src": "ServerMainThread:374",
       "doc": "The host game asked the server to stop during play."
     },
     {
@@ -428,13 +428,13 @@
       "calls": [
         "srv_CleanupSockets"
       ],
-      "src": "ServerMainThread:561",
+      "src": "ServerMainThread:511",
       "doc": "A connection or a command buffer failed during play."
     }
   ],
   "notes": [
     "A receive timeout or socket error on one client makes srv_LoadBuf or ProcessSendData return -1, which ends the whole thread through cleanup_and_exit in every phase.",
-    "In the no host path (ServerMainThread:172) srv_CleanupSockets runs and execution continues into send_start_commands. The code does not return there.",
+    "In the no host path (ServerMainThread:157) srv_CleanupSockets runs and execution continues into send_start_commands. The code does not return there.",
     "srv_Init has no checked result. If the listen socket could not be opened, srv_AcceptConnections returns -1 on every lobby pass.",
     "SERVERDE: every loop pass sleeps 15 ms instead of 30 ms, and the receive, send and allocation loops sleep only on every 16th pass (server-transfer-sleep-throttle). The thread function returns void."
   ]

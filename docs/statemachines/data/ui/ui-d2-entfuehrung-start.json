@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+      "doc": "sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "kidnap_running",
@@ -87,7 +87,7 @@
       "from": "check",
       "to": "idle",
       "guard": "blocked",
-      "doc": "The building's owner is blocked now, so no kidnapping can be started. d2_CheckOwnerBlocked shows a message saying so.",
+      "doc": "The building's owner is blocked now, so no kidnapping can be started. sv_MeisterAktiv shows a message saying so.",
       "src": "d2_StartEntfuehrungDialog:8"
     },
     {
@@ -95,8 +95,8 @@
       "to": "refused",
       "guard": "kidnap_running",
       "calls": [
-        "he_StartHandlungSearch",
-        "d2_ShowModalMessageBox"
+        "he_ff_Handlung",
+        "sv_MessageBox"
       ],
       "doc": "This building is already carrying out a kidnapping.",
       "src": "d2_StartEntfuehrungDialog:12"
@@ -106,10 +106,10 @@
       "to": "refused",
       "guard": "holds_prisoner",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_LookupEntityRecordById",
         "cm_SendSetHE",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "This building still holds a captive. Holding actions of this building met earlier in the search whose victim is gone or no longer captive have already been cancelled with cm_SendSetHE; the cancellation is not undone.",
       "src": "d2_StartEntfuehrungDialog:20"
@@ -124,10 +124,10 @@
       "from": "check",
       "to": "picking",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_LookupEntityRecordById",
         "cm_SendSetHE",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_InitPlayerBar",
         "d2_OpenTargetPicker",
         "d2_RunEntfuehrungDialog"
@@ -141,7 +141,7 @@
       "event": "picker-closed",
       "calls": [
         "d2_RestoreHudAfterDialog",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The HUD is restored and camera and UI mode end.",
       "src": "d2_StartEntfuehrungDialog:37"

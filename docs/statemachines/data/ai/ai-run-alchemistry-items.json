@@ -61,7 +61,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_UseSpecialObject returned 1."
+      "doc": "ob_UseObject returned 1."
     },
     {
       "name": "direction",
@@ -84,14 +84,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+      "doc": "Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done."
     }
   ],
   "events": [
     {
       "id": "run",
       "label": "ai_RunAlchemistryItems()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -149,7 +149,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendSellObjekt"
       ],
       "returns": "0x48",
@@ -178,12 +178,12 @@
         "effect_sign = direction == 1 ? 2 : (direction == -1 ? -1 : 0)"
       ],
       "calls": [
-        "gm_LookupSpecialObject",
-        "gm_UseSpecialObject"
+        "ob_ObjectIsPotion",
+        "ob_UseObject"
       ],
       "returns": "0x1c",
       "doc": "The character uses the item. The routine reports method 0x1c (use object for Ansehen), not 0x48.",
-      "src": "ai_RunAlchemistryItems:47"
+      "src": "ai_RunAlchemistryItems:46"
     },
     {
       "from": "*",
@@ -194,12 +194,12 @@
       ],
       "returns": "0",
       "doc": "Wrong order kind, item not owned, or the use failed.",
-      "src": "ai_RunAlchemistryItems:60"
+      "src": "ai_RunAlchemistryItems:59"
     }
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
-    "On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:55).",
-    "A direct purchase (mode 1) sets bit 0x40000000 of flags_1cc here. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset). Its reader is the pick callback ai_StartAlchemistryItems (RELOC, GOLDTL 0x0048eba0, ai_StartAlchemistryItems:43), which offers no further direct purchase while it is set, so the character buys at most one alchemy item directly per round."
+    "On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:54).",
+    "A direct purchase (mode 1) sets bit 0x40000000 of flags_1cc here. main_RundenEnde clears it at every round change (see round-entity-flag-reset). Its reader is the pick callback ai_StartAlchemistryItems (RELOC, GOLDTL 0x0048eba0, ai_StartAlchemistryItems:43), which offers no further direct purchase while it is set, so the character buys at most one alchemy item directly per round."
   ]
 }

@@ -68,7 +68,7 @@ stateDiagram-v2
 | Roll final strength |  | choice | The final curse strength is rolled between 0 and the affordable tier. |  |
 | Selected (returns 0x45) | `0x45` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Execute curse |  | choice | The curse is cast: the actor is flagged, pays the price and the curse action is sent to the game. |  |
-| Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
+| Executed |  | normal | The run callback reported success, so am_ExecMethod applies the desire effects of the method. |  |
 
 ## Transitions
 
@@ -85,10 +85,10 @@ stateDiagram-v2
 | 8 | action is 0 or 0x45? | automatic |  | Top-level, has stat 0xe, not kind 3? | The character thinks of cursing someone on its own account, not for another method, so its own abilities are checked next. |  |  | `ai_StartVerfluchen:22` |
 | 9 | Top-level, has stat 0xe, not kind 3? | automatic | `busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | The actor lacks the skill, is the wrong kind of entity or was asked on behalf of another method. | returns `0` | `gm_CheckStatLevel` | `ai_StartVerfluchen:25` |
 | 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x28a? | The actor is able to curse. It now needs a place to do it. |  | `gm_CheckStatLevel` | `ai_StartVerfluchen:25` |
-| 11 | Building with object 0x28a? | automatic | `capacity == 0` | Rejected (returns 0) | The actor owns no building with the curse object 0x28a, so it cannot curse. | returns `0` | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
-| 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
-| 13 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartVerfluchen:50` |
-| 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` | `ai_SelectRankedCandidates` `gm_RandomMod` `gm_SumQueryEntryValues` `gm_CalcPersonWealth` | `ai_StartVerfluchen:56` |
+| 11 | Building with object 0x28a? | automatic | `capacity == 0` | Rejected (returns 0) | The actor owns no building with the curse object 0x28a, so it cannot curse. | returns `0` | `gm_ff_Objekt` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
+| 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  | `gm_ff_Objekt` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen:46` |
+| 13 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_StartVerfluchen:50` |
+| 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` | `amt_SelectPlayerCsh` `gm_RandomMod` `gm_SumQueryEntryValues` `gm_CalcPersonWealth` | `ai_StartVerfluchen:56` |
 | 15 | Lower tier until affordable | automatic | `n <= 0` | Rejected (returns 0) | Even the weakest curse is too expensive, so the plan is dropped. | returns `0` |  | `ai_StartVerfluchen:62` |
 | 16 | Lower tier until affordable | automatic | `money > max(n, 1) * 32000` | Roll final strength | A quarter of the actor's stock value covers this strength (32000 per tier). |  |  | `ai_StartVerfluchen:57` |
 | 17 | Lower tier until affordable | automatic |  | Lower tier until affordable | Too expensive at this strength, so the actor tries one tier lower. | `n--` |  | `ai_StartVerfluchen:56` |
@@ -100,7 +100,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `start` | ai_StartVerfluchen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
-| `run` | ai_RunVerfluchen() | ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
+| `run` | ai_RunVerfluchen() | am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c). |
 
 ## Variables
 
@@ -112,13 +112,13 @@ stateDiagram-v2
 | `stat_level` | input | int | 1 |  | gm_CheckStatLevel(entity, 0xe). |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
 | `capacity` | input | int | 3 | 0..40 | Largest gm_GetBuildingSlotCapacity over the entity's category 0x1f buildings that contain object 0x28a. 0 when there is no such building. |
-| `rival_found` | input | bool | 1 |  | ai_SelectRankedCandidates(mask 0xf00500, threshold gm_RandomMod(0x20)+25) finds a target. |
+| `rival_found` | input | bool | 1 |  | amt_SelectPlayerCsh(mask 0xf00500, threshold gm_RandomMod(0x20)+25) finds a target. |
 | `money` | input | int | 100000 |  | 0.25 * gm_SumQueryEntryValues(entity+0x178, active town). |
 | `rnd` | input | int | 1 | 0.. | gm_RandomMod(n + 1) for the final strength. |
 | `n` | internal | int | 0 |  | Curse strength tier. |
 | `cost` | output | int | 0 |  | Value written to out+0x10: max(n,1) * 32. |
 | `ret` | output | int | 0 |  | Return value of ai_StartVerfluchen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
-| `run_ret` | output | int | 0 |  | Return value of ai_RunVerfluchen. Nonzero makes ai_RunSelectedMethod apply the desire effects. |
+| `run_ret` | output | int | 0 |  | Return value of ai_RunVerfluchen. Nonzero makes am_ExecMethod apply the desire effects. |
 
 ## Sources
 
@@ -131,4 +131,4 @@ stateDiagram-v2
 
 - The run callback has no failure path: it always returns 0x45.
 - ai_RunVerfluchen: GOLD 0x004ab9f0, GOLDDE 0x004ab9f0, GOLDTL 0x004abb10 and GOLDDETL 0x00499e50.
-- The bit (0x10 of +0x1cc) is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. Every round change clears it: gm_RunRoundUpdate (RELOC, gm_RunRoundUpdate:23) masks +0x1cc with 0x3d31ffc7 (see game-rules/round-entity-flag-reset). ai_StartVerfluchen tests it at ai_StartVerfluchen:19, so a character curses at most once per round.
+- The bit (0x10 of +0x1cc) is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. Every round change clears it: main_RundenEnde (RELOC, main_RundenEnde:23) masks +0x1cc with 0x3d31ffc7 (see game-rules/round-entity-flag-reset). ai_StartVerfluchen tests it at ai_StartVerfluchen:19, so a character curses at most once per round.

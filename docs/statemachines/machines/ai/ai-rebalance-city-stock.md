@@ -74,7 +74,7 @@ stateDiagram-v2
 | 3 | Cart loop | automatic | `cart_index >= cart_count` | Idle | Every cart of the warehouse is on its way, in repair or left at home, so the master is done. |  |  | `0x0048d5e8` |
 | 4 | Cart loop | cart |  | Check cart | The next cart is looked at with an empty message. | `msg_type = 0`<br>`msg_skip = 0` |  | `0x0048ce18` |
 | 5 | Check cart | automatic | `cart_byte12 < 0x21` | Send kind 0x10 message | The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading. |  |  | `0x0048ce34` |
-| 6 | Check cart | automatic |  | Sell the cart's load | The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows. | `msg_skip = active_trades > max_trades` | `he_CountActiveTradeActions` `ai_GetMaxActiveTradeActions` `gm_CalcEntityInventoryStats` `gm_QueryEntities` | `0x0048cefd` |
+| 6 | Check cart | automatic |  | Sell the cart's load | The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows. | `msg_skip = active_trades > max_trades` | `ai_eval_CurrentTransporterCount` `ai_GetMaxActiveTradeActions` `gm_CalcEntityInventoryStats` `gm_ff_Objekt` | `0x0048cefd` |
 | 7 | Send kind 0x10 message | automatic |  | Cart loop | The repair is ordered; the next cart follows. | `cart_index++` | `gm_AddTime` `cm_SendCopyEntityData` | `0x0048cede` |
 | 8 | Sell the cart's load | automatic |  | Load the first goods plan | The cart is empty and the proceeds are booked; it can be loaded again. |  | `gm_GetSeasonPrice` `cm_SendSellObjekt` | `0x0048d105` |
 | 9 | Load the first goods plan | automatic |  | Load further goods plans | The best sale good is on board and fixes the trade partner. |  | `gm_GetStorageSlotCapacity` `cm_SendSellObjekt` | `0x0048d185` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_MeisterTradeFernEinkaufByRecipe(o, req) | Called from ai_CalcMeisterLager. |
+| `call` | ai_MeisterTradeFernEinkaufByRecipe(o, req) | Called from ai_CalcMeisterFern. |
 | `cart` | process next cart | One pass of the cart loop. In the game all passes run inside the same call. |
 
 ## Variables
@@ -100,14 +100,14 @@ stateDiagram-v2
 | `first_plan_quantity` | input | int | 10 | 0..999 | Field +0x4c of ai_ProductionGoodsPlans[0] (0x100d10c). |
 | `cart_count` | input | int | 2 | 0..16 | ai_TradeCartCount (0x100e74c). |
 | `cart_byte12` | input | int | 100 | 0..100 | Unsigned byte +0x12 of the current cart. |
-| `active_trades` | input | int | 0 | 0..64 | Result of he_CountActiveTradeActions. |
+| `active_trades` | input | int | 0 | 0..64 | Result of ai_eval_CurrentTransporterCount. |
 | `max_trades` | input | int | 5 | 5..16 | Result of ai_GetMaxActiveTradeActions. |
 | `abort_flag` | input | bool | 0 |  | ai_MeisterTradeAbortFlag (0x100b0a4). |
 | `cart_index` | internal | int | 0 |  | Loop index into ai_TradeCartList (0x100dbc0). |
 | `msg_type` | output | int | 0 | 0 = none, 11 = 0x0b trade, 16 = 0x10 cart message | Byte +4 of the last message sent. |
 | `msg_skip` | output | bool | 0 |  | Byte +0x9d of the trade message. |
 | `dispatched` | output | int | 0 |  | ai_DispatchedTradeCount (0x772620). |
-| `ran` | output | bool | 0 |  | The entry test passed. Native returns 1 after the cart loop (0x48d5ee) and 0 when the entry test fails (0x48d5fc); ai_CalcMeisterLager ignores the value. |
+| `ran` | output | bool | 0 |  | The entry test passed. Native returns 1 after the cart loop (0x48d5ee) and 0 when the entry test fails (0x48d5fc); ai_CalcMeisterFern ignores the value. |
 
 ## Sources
 

@@ -59,25 +59,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartStudium:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartStudium:1` |
-| 2 | Selected (returns 0x3b) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartStudium:1` |
-| 3 | Top-level call? | automatic | `selection_mode != 0 \|\| parent_method != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartStudium:18` |
-| 4 | Top-level call? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartStudium:18` |
-| 5 | Partner record allows it? | automatic | `partner_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartStudium:27` |
-| 6 | Partner record allows it? | automatic |  | Student found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartStudium:27` |
-| 7 | Student found? | automatic | `!student_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` | `ai_StartStudium:44` |
-| 8 | Student found? | automatic |  | Rate the three offers | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcStudiumOffers` `gm_GetStatRecord` `gm_RandomMod` | `ai_StartStudium:47` |
-| 9 | Rate the three offers | automatic | `rnd2 != 0` | Treasury >= 10 * tuition? | The coin flip selects the course that builds on the student's strongest stats. | `pick_rule = 1` |  | `ai_StartStudium:58` |
-| 10 | Rate the three offers | automatic |  | Treasury >= 10 * tuition? | This test is passed and the evaluation moves on to the next question. | `pick_rule = 2` |  | `ai_StartStudium:64` |
-| 11 | Treasury >= 10 * tuition? | automatic | `treasury < tuition * 10` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` | `ai_StartStudium:71` |
-| 12 | Treasury >= 10 * tuition? | automatic |  | Selected (returns 0x3b) | The family will send the child to university. request = {type 7, student id, tuition}, details = {type 0xe, stat id, goal stat id}. | `ret = 0x3b`<br>returns `0x3b` |  | `ai_StartStudium:75` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblStudium:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblStudium:1` |
+| 2 | Selected (returns 0x3b) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblStudium:1` |
+| 3 | Top-level call? | automatic | `selection_mode != 0 \|\| parent_method != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblStudium:18` |
+| 4 | Top-level call? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblStudium:18` |
+| 5 | Partner record allows it? | automatic | `partner_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `ai_IsSimulated` | `am_PssblStudium:27` |
+| 6 | Partner record allows it? | automatic |  | Student found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblStudium:27` |
+| 7 | Student found? | automatic | `!student_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` | `am_PssblStudium:44` |
+| 8 | Student found? | automatic |  | Rate the three offers | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcStudiumOffers` `gm_GetStatRecord` `gm_RandomMod` | `am_PssblStudium:47` |
+| 9 | Rate the three offers | automatic | `rnd2 != 0` | Treasury >= 10 * tuition? | The coin flip selects the course that builds on the student's strongest stats. | `pick_rule = 1` |  | `am_PssblStudium:58` |
+| 10 | Rate the three offers | automatic |  | Treasury >= 10 * tuition? | This test is passed and the evaluation moves on to the next question. | `pick_rule = 2` |  | `am_PssblStudium:64` |
+| 11 | Treasury >= 10 * tuition? | automatic | `treasury < tuition * 10` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` | `am_PssblStudium:71` |
+| 12 | Treasury >= 10 * tuition? | automatic |  | Selected (returns 0x3b) | The family will send the child to university. request = {type 7, student id, tuition}, details = {type 0xe, stat id, goal stat id}. | `ret = 0x3b`<br>returns `0x3b` |  | `am_PssblStudium:75` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartStudium() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblStudium() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -85,19 +85,19 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `selection_mode` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `parent_method` | input | int | 0 |  | First argument. Must be 0. |
-| `partner_blocks` | input | bool | 0 |  | Actor is not kind 5 and the record at +0x5c is in state 5, 6 or 7, or has gender byte 0 and gm_IsNpcEntityState != 0. |
+| `partner_blocks` | input | bool | 0 |  | Actor is not kind 5 and the record at +0x5c is in state 5, 6 or 7, or has gender byte 0 and ai_IsSimulated != 0. |
 | `student_found` | input | bool | 1 |  | A child at +0x68 is alive, has an occupation code and lacks flag 0x10000 at +0x1c8. |
 | `rnd2` | input | int | 0 | 0..1 | gm_RandomMod(2): nonzero picks the offer with the highest ratio, zero the lowest. |
 | `tuition` | input | int | 500 |  | Tuition cost of the chosen offer. |
 | `treasury` | input | int | 10000 |  | gm_GetSeasonTreasury(actor, active town). |
 | `pick_rule` | output | int | 0 |  | 1 = highest stat ratio, 2 = lowest stat ratio. |
-| `ret` | output | int | 0 |  | Return value of ai_StartStudium. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblStudium. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartStudium` | C source | EXACT | GOLDTL `0x004a0e20` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblStudium` | C source | EXACT | GOLDTL `0x004a0e20` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

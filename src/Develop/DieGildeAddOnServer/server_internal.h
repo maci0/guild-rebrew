@@ -16,7 +16,7 @@ extern SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParamet
 
 /* Global Initialization */
 /* The prototype changes MSVC 6 register allocation in spiel.c. */
-void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d);
+void err_Init(int a, int b, unsigned int c, unsigned int d);
 extern int Init(void* param);
 extern void Exit(void);
 

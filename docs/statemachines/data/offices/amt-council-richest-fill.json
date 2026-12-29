@@ -157,9 +157,9 @@
         "office = best_low_class ? 0x1c : 0x1d"
       ],
       "calls": [
-        "amt_NotifyOfficeLost",
-        "amt_NotifyOfficeAppointed",
-        "amt_SendOfficeCommand"
+        "amt_NotifyLostEhrenamt",
+        "amt_NotifyGotEhrenamt",
+        "amt_RequestSetAmtInst"
       ],
       "doc": "Same class: the candidate gets the office of his class. The messages name the old holder's office byte.",
       "src": "amt_FillOffice0x1c0x1dFromRichest:135"
@@ -173,9 +173,9 @@
         "other_emptied = 1"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
-        "amt_NotifyOfficeLost",
-        "amt_NotifyOfficeAppointed"
+        "amt_RequestSetAmtInst",
+        "amt_NotifyLostEhrenamt",
+        "amt_NotifyGotEhrenamt"
       ],
       "doc": "Other class: the candidate gets the office of his class and the other office is emptied.",
       "src": "amt_FillOffice0x1c0x1dFromRichest:147"
@@ -187,8 +187,8 @@
         "office = best_low_class ? 0x1c : 0x1d"
       ],
       "calls": [
-        "amt_SendOfficeCommand",
-        "amt_NotifyOfficeAppointed"
+        "amt_RequestSetAmtInst",
+        "amt_NotifyGotEhrenamt"
       ],
       "doc": "Both seats were empty. The richest candidate takes the seat of his class and players are told.",
       "src": "amt_FillOffice0x1c0x1dFromRichest:162"

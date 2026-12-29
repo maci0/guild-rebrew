@@ -89,7 +89,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindFilteredEntity(owner slot +8, 0x700408, 4, +0xc8, 0, 100.0) found a person: a random walk over all 0x300 entity slots for one that matches filter 0x700408 relative to the owner (or the current ai_FeudTargetEntity if it matches), skipping the first four ids already in the list at +0xc8. Position plays no part; the favor range 0 to 100 sets no limit."
+      "doc": "amt_SelectPlayerFiltered(owner slot +8, 0x700408, 4, +0xc8, 0, 100.0) found a person: a random walk over all 0x300 entity slots for one that matches filter 0x700408 relative to the owner (or the current ai_FeudTargetEntity if it matches), skipping the first four ids already in the list at +0xc8. Position plays no part; the favor range 0 to 100 sets no limit."
     },
     {
       "name": "victim_can_pay",
@@ -154,12 +154,12 @@
     {
       "id": "create",
       "label": "he_StartDeathPact()",
-      "doc": "Create handler called once from he_CreateEventFromRequest."
+      "doc": "Create handler called once from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
       "label": "he_RunDeathPact()",
-      "doc": "One dispatch from he_RunDueActions."
+      "doc": "One dispatch from he_Update."
     },
     {
       "id": "cancel",
@@ -172,7 +172,7 @@
     {
       "id": "requested",
       "label": "Record allocated",
-      "doc": "The round for the pact with death has been ordered, but no buildings have been chosen yet. he_CreateEventFromRequest has filled the record, action_state is 0, the create handler has not run yet."
+      "doc": "The round for the pact with death has been ordered, but no buildings have been chosen yet. he_AllocHandlungsEinheit has filled the record, action_state is 0, the create handler has not run yet."
     },
     {
       "id": "s0",
@@ -190,7 +190,7 @@
       "id": "s2",
       "label": "2 Arrive and demand payment",
       "value": "2",
-      "doc": "The actor walks to the building. On arrival one person matching the pact filter is chosen from anywhere in the game (gm_FindFilteredEntity does not look at positions) and the pact payment is demanded."
+      "doc": "The actor walks to the building. On arrival one person matching the pact filter is chosen from anywhere in the game (amt_SelectPlayerFiltered does not look at positions) and the pact payment is demanded."
     },
     {
       "id": "next-target",
@@ -245,7 +245,7 @@
       "guard": "buildings_found == 0",
       "calls": [
         "ai_CollectMatchingBuildings",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578e58",
       "doc": "No suitable building was found for the pact, so the action is dropped at once."
@@ -271,7 +271,7 @@
       "event": "tick",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "If the actor still exists its assigned action is cleared with he_AssignActionSlot(0, 0, index, 0).",
       "src": "0x005792e2"
@@ -282,7 +282,7 @@
       "event": "tick",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x005792e2",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
@@ -328,7 +328,7 @@
       "event": "tick",
       "guard": "!actor_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f07",
       "doc": "The actor no longer exists; the action is dropped."
@@ -340,7 +340,7 @@
       "guard": "!actor_alive",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f12",
       "doc": "The actor died; it is released and the action is dropped."
@@ -361,7 +361,7 @@
       "event": "tick",
       "guard": "!actor_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f07",
       "doc": "The actor no longer exists; the action is dropped."
@@ -373,7 +373,7 @@
       "guard": "!actor_alive",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f12",
       "doc": "The actor died; it is released and the action is dropped."
@@ -403,7 +403,7 @@
       "event": "tick",
       "guard": "!actor_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f07",
       "doc": "The actor no longer exists; the action is dropped."
@@ -415,7 +415,7 @@
       "guard": "!actor_alive",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f12",
       "doc": "The actor died; it is released and the action is dropped."
@@ -437,7 +437,7 @@
       "event": "tick",
       "guard": "!victim_found",
       "calls": [
-        "gm_FindFilteredEntity"
+        "amt_SelectPlayerFiltered"
       ],
       "src": "0x00579054",
       "doc": "No further person matching the pact filter was found, so the round is ended early."
@@ -518,7 +518,7 @@
       "event": "tick",
       "guard": "!actor_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f07",
       "doc": "The actor no longer exists; the action is dropped."
@@ -530,7 +530,7 @@
       "guard": "!actor_alive",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f12",
       "doc": "The actor died; it is released and the action is dropped."
@@ -559,7 +559,7 @@
       "event": "tick",
       "guard": "!actor_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f07",
       "doc": "The actor no longer exists; the action is dropped."
@@ -571,7 +571,7 @@
       "guard": "!actor_alive",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00578f12",
       "doc": "The actor died; it is released and the action is dropped."

@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindRecordById(+0xac) finds the transporter. Without it the stepper returns at once."
+      "doc": "gm_FindObjektById(+0xac) finds the transporter. Without it the stepper returns at once."
     },
     {
       "name": "origin_warehouse",
@@ -83,7 +83,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "cm_SendCancelCharacterActions",
         "gm_IsWarehouse",
@@ -101,12 +101,12 @@
       "guard": "transport_found && near_door",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "ch_IsEntityNearBuildingDoor",
         "cm_RequestMoveObjekt",
         "gm_IsWarehouse",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
       ],
@@ -120,7 +120,7 @@
       "guard": "!(transport_found && near_door)",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "he_ApplyTransportSpeedModifiers",
         "ch_IsEntityNearBuildingDoor"
       ],

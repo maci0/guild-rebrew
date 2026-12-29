@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["he_RunElectionCampaign"],
+    "functions": ["he_RunStammtisch"],
     "verdict": "machine",
     "machine": "action-election-campaign",
     "reason": "Primary he_Run handler."
@@ -12,7 +12,7 @@
     "reason": "Primary he_Run handler."
   },
   {
-    "functions": ["he_RunEntfuehrungHostage"],
+    "functions": ["he_RunSpielerEntfuehrt"],
     "verdict": "machine",
     "machine": "action-entfuehrung-hostage",
     "reason": "Primary he_Run handler."
@@ -48,7 +48,7 @@
     "reason": "Primary he_Run handler."
   },
   {
-    "functions": ["he_RunFireEvent"],
+    "functions": ["he_RunEvtGrossBrand"],
     "verdict": "machine",
     "machine": "action-fire-event",
     "reason": "Primary he_Run handler."
@@ -56,7 +56,7 @@
   {
     "functions": ["he_RunFreeAction"],
     "verdict": "stateless",
-    "reason": "5-byte body that only tail-calls he_FreeAction(u). It reads no state; the action is freed on its first call."
+    "reason": "Tail-calls he_FreeHandlungsEinheit on its first invocation. German DirectDraw places the thunk at 0x0056f040 between the 0x9a and 0x9b handlers."
   },
   {
     "functions": ["he_RunFreieArbeit"],
@@ -93,12 +93,12 @@
     "reason": "Primary he_Run handler."
   },
   {
-    "functions": ["he_RunGebaeudeReparieren"],
+    "functions": ["he_RunGebRenovieren"],
     "verdict": "machine",
     "machine": "action-gebaeude-reparieren"
   },
   {
-    "functions": ["he_RunGetier"],
+    "functions": ["he_RunGetierFangen"],
     "verdict": "machine",
     "machine": "action-getier"
   },
@@ -108,7 +108,7 @@
     "machine": "action-grabpflege"
   },
   {
-    "functions": ["he_RunHandelsrouteTrade"],
+    "functions": ["he_RunAiWatchTransport"],
     "verdict": "machine",
     "machine": "action-handelsroute-trade"
   },
@@ -118,7 +118,7 @@
     "machine": "action-hauch-des-verfalls"
   },
   {
-    "functions": ["he_RunHausbrand"],
+    "functions": ["he_RunEvtBrand"],
     "verdict": "machine",
     "machine": "action-hausbrand"
   },
@@ -133,17 +133,17 @@
     "machine": "action-heimsuchung"
   },
   {
-    "functions": ["he_RunHireJourneymanAction"],
+    "functions": ["he_RunRandomGeselle"],
     "verdict": "machine",
     "machine": "action-hire-journeyman"
   },
   {
-    "functions": ["he_RunHireMasterJob"],
+    "functions": ["he_RunMeisterEinstellen"],
     "verdict": "machine",
     "machine": "action-hire-master-job"
   },
   {
-    "functions": ["he_RunHireWorkerJob"],
+    "functions": ["he_RunArbeiterEinstellen"],
     "verdict": "machine",
     "machine": "action-hire-worker-job"
   },
@@ -153,12 +153,12 @@
     "machine": "action-init-betrieb"
   },
   {
-    "functions": ["he_RunInvitation"],
+    "functions": ["he_RunFestMsg"],
     "verdict": "machine",
     "machine": "action-invitation"
   },
   {
-    "functions": ["he_RunKraeuter"],
+    "functions": ["he_RunKraeuterSammeln"],
     "verdict": "machine",
     "machine": "action-kraeuter"
   },
@@ -173,7 +173,7 @@
     "machine": "action-lager-erweitern"
   },
   {
-    "functions": ["he_RunLevelTraining"],
+    "functions": ["he_RunBerufsausbildung"],
     "verdict": "machine",
     "machine": "action-level-training"
   },
@@ -193,7 +193,7 @@
     "machine": "action-meisterpruefung-exam"
   },
   {
-    "functions": ["he_RunMeisterpruefungNotice"],
+    "functions": ["he_RunMeisterPruefungMsg"],
     "verdict": "machine",
     "machine": "action-meisterpruefung-notice"
   },
@@ -204,7 +204,7 @@
     "reason": "Primary source of action-meisterpruefung-notice-prompt (kind 0x7e). Its write of +0xb0 on the linked kind 0x7f record also feeds action-0x7f-offer."
   },
   {
-    "functions": ["he_RunMeisterpruefungPassed"],
+    "functions": ["he_RunMeisterBestanden"],
     "verdict": "machine",
     "machine": "action-meisterpruefung-passed"
   },
@@ -224,7 +224,7 @@
     "machine": "action-neue-vorkommen-suchen"
   },
   {
-    "functions": ["he_RunNightWatchmanAnnouncements", "he_StartNightWatchmanAnnouncements"],
+    "functions": ["he_RunNachtwaechter", "he_StartNightWatchmanAnnouncements"],
     "verdict": "machine",
     "machine": "action-night-watchman-announcements"
   },
@@ -234,7 +234,7 @@
     "reason": "Handler for action kind 0. Only formats the text str_he_RunNone_invalid with the kind byte and the house name into a local buffer. Reads no state field and neither writes nor frees the record."
   },
   {
-    "functions": ["he_RunObjektReparatur"],
+    "functions": ["he_RunReparatur"],
     "verdict": "machine",
     "machine": "action-objekt-reparatur"
   },
@@ -259,7 +259,7 @@
     "machine": "action-periodic-stipend"
   },
   {
-    "functions": ["he_RunPlagueEvent"],
+    "functions": ["he_RunEvtPest"],
     "verdict": "machine",
     "machine": "action-plague-event"
   },
@@ -269,12 +269,12 @@
     "machine": "action-plague-event"
   },
   {
-    "functions": ["he_RunPoliticians"],
+    "functions": ["he_RunSimPoliticians"],
     "verdict": "machine",
     "machine": "action-politicians"
   },
   {
-    "functions": ["he_RunPredigt"],
+    "functions": ["he_RunGottesdienst"],
     "verdict": "machine",
     "machine": "action-predigt"
   },
@@ -291,7 +291,7 @@
     "reason": "Run handler of action kind 0x1a, switch over action_state."
   },
   {
-    "functions": ["he_RunQueuedActions"],
+    "functions": ["he_UpdateRealTime"],
     "verdict": "machine",
     "machine": "action-queued-dispatch",
     "reason": "Per-frame loop that dispatches each active action record to the handler table by kind. Also a source of action-death-pact-prompt and action-record-lifecycle."
@@ -351,7 +351,7 @@
     "reason": "Start handler: sets the fields this machine reads."
   },
   {
-    "functions": ["he_OpenProfessionHelpEvents"],
+    "functions": ["he_AllocHelpSupervisor"],
     "verdict": "part-of",
     "machine": "action-event-0x83-text-queue",
     "reason": "Create handler of kind 0x83: sets the fields this machine reads."
@@ -381,7 +381,7 @@
     "reason": "Duplicate check over active kind 0x8d records."
   },
   {
-    "functions": ["he_CountActiveTradeActions"],
+    "functions": ["ai_eval_CurrentTransporterCount"],
     "verdict": "part-of",
     "machine": "action-handelsroute-trade",
     "reason": "Reader that counts kind 0xb records with +0xf1 == 0."
@@ -433,7 +433,7 @@
     "reason": "Create handler of kind 0xa registered for he_RunNeueVorkommenSuchen; its body is empty, so it sets none of the machine's fields."
   },
   {
-    "functions": ["he_StartReparatur"],
+    "functions": ["he_AllocReparatur"],
     "verdict": "part-of",
     "machine": "action-objekt-reparatur"
   },
@@ -449,7 +449,7 @@
     "reason": "Creation handler of kind 4: sets the initial progress, command id, stall flag and due time."
   },
   {
-    "functions": ["he_AllocPruegelAction"],
+    "functions": ["he_AllocPruegel"],
     "verdict": "part-of",
     "machine": "action-pruegel",
     "reason": "Creation handler of kind 0x1a: queues the thug allocation and picks the destination building."
@@ -461,7 +461,7 @@
     "reason": "Creation handler of kind 0x75: sets the first due time."
   },
   {
-    "functions": ["he_ScheduleSabotage"],
+    "functions": ["he_AllocSabotage"],
     "verdict": "part-of",
     "machine": "action-sabotage",
     "reason": "Start handler: requests the saboteur character."

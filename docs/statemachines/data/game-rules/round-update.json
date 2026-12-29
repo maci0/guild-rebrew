@@ -5,22 +5,22 @@
   "parent": "map-game-rules-time",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.",
+  "summary": "main_RundenEnde runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.",
   "sources": [
     {
-      "function": "gm_RunRoundUpdate",
+      "function": "main_RundenEnde",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
     },
     {
-      "function": "gm_UpdateOwnerBuildings",
+      "function": "main_CheckBetriebe",
       "module": "GOLDTL",
       "va": "0x005422c0",
       "basis": "native"
     },
     {
-      "function": "gm_UpdateActiveEntities",
+      "function": "sim_UpdateHealth",
       "module": "GOLDTL",
       "va": "0x004ff0f0",
       "basis": "native"
@@ -38,7 +38,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateBuildingGridStats",
+      "function": "sim_UpdateTileStats",
       "module": "GOLDTL",
       "va": "0x004fa750",
       "basis": "source"
@@ -120,7 +120,7 @@
   "events": [
     {
       "id": "round-end",
-      "label": "gm_RunRoundUpdate()",
+      "label": "main_RundenEnde()",
       "doc": "The round timer ran out and the game loop starts the round change."
     },
     {
@@ -239,29 +239,29 @@
       "to": "reset",
       "event": "round-end",
       "calls": [
-        "gm_UpdateBuildingGridStats",
-        "srv_FormatStatEntity",
-        "he_DispatchFlaggedEvents"
+        "sim_UpdateTileStats",
+        "stt_DumpPlayer",
+        "he_UpdateAtRoundsEnd"
       ],
       "doc": "The round is over; the reset loop walks all 768 character slots.",
-      "src": "gm_RunRoundUpdate:17"
+      "src": "main_RundenEnde:17"
     },
     {
       "from": "reset",
       "to": "disc-check",
       "doc": "Flagged events are dispatched and the disc check decides how to go on.",
-      "src": "gm_RunRoundUpdate:30"
+      "src": "main_RundenEnde:30"
     },
     {
       "from": "disc-check",
       "to": "disc-prompt",
       "guard": "!multiplayer && disc_roll > 6 && !disc_ok",
       "doc": "The disc is missing, so the player is asked to insert it.",
-      "src": "gm_RunRoundUpdate:32",
+      "src": "main_RundenEnde:32",
       "calls": [
         "CheckGameDisc",
-        "io_FormatTextBuffer",
-        "d2_ShowModalMessageBox"
+        "io_sprintf",
+        "sv_MessageBox"
       ]
     },
     {
@@ -271,17 +271,17 @@
         "sv_WaitForNetworkSync",
         "cut_ResetEventSlots",
         "cut_RunPendingCutscenes",
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource",
         "he_TickEventDeals",
-        "he_TickApEvents",
+        "he_DeleteApEvents",
         "d2_LoadForm",
-        "io_AppendText",
-        "gm_PackGameTime",
+        "io_Text",
+        "gm_time_Real2Pseudo",
         "d2_DestroyForm"
       ],
       "doc": "No check this round, or the disc is present. In a network game the machines wait for each other first (sync 0x24087). The round start form is shown only when the round forms may be shown.",
-      "src": "gm_RunRoundUpdate:51"
+      "src": "main_RundenEnde:51"
     },
     {
       "from": "disc-prompt",
@@ -295,7 +295,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "The player cancelled the prompt and the game quits to the menu.",
-      "src": "gm_RunRoundUpdate:38"
+      "src": "main_RundenEnde:38"
     },
     {
       "from": "disc-prompt",
@@ -303,14 +303,14 @@
       "event": "box-closed",
       "guard": "disc_ok",
       "doc": "The disc was found on the retry.",
-      "src": "gm_RunRoundUpdate:44"
+      "src": "main_RundenEnde:44"
     },
     {
       "from": "disc-prompt",
       "to": "disc-prompt",
       "event": "box-closed",
       "doc": "Still no disc: wait one second and ask again.",
-      "src": "gm_RunRoundUpdate:43"
+      "src": "main_RundenEnde:43"
     },
     {
       "from": "season-prices",
@@ -319,42 +319,42 @@
         "gm_PushCityHistorySample"
       ],
       "doc": "A sample of the city figures is stored for the history charts.",
-      "src": "gm_RunRoundUpdate:102"
+      "src": "main_RundenEnde:102"
     },
     {
       "from": "cutscenes",
       "to": "season-prices",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "init_AllocateGebaeudeSceneSlot",
-        "d3_SelectSceneContext",
-        "d3_InitUniverse",
-        "plt_UpdatePlantStages",
-        "d3_DeinitUniverse",
+        "init_GetGebaeudeUniverse",
+        "d3_SelectUniverse",
+        "d3_InflateUniverse",
+        "plt_HandleGrowing",
+        "d3_DeflateUniverse",
         "gm_FindNextFilteredEntity",
         "gm_UpdateAllTownSeasonPrices"
       ],
       "doc": "The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season.",
-      "src": "gm_RunRoundUpdate:75"
+      "src": "main_RundenEnde:75"
     },
     {
       "from": "owner-pass",
       "to": "people-pass",
       "calls": [
-        "gm_UpdateActiveEntities",
+        "sim_UpdateHealth",
         "gm_RefreshEntityChainStats"
       ],
       "doc": "All owners are settled; now the characters themselves are updated.",
-      "src": "gm_RunRoundUpdate:117"
+      "src": "main_RundenEnde:117"
     },
     {
       "from": "people-pass",
       "to": "counters",
       "calls": [
-        "gm_AdvanceRoundCounters"
+        "sim_BillTaxes"
       ],
       "doc": "The yearly statistics are closed after ageing is done.",
-      "src": "gm_RunRoundUpdate:123"
+      "src": "main_RundenEnde:123"
     },
     {
       "from": "counters",
@@ -362,14 +362,14 @@
       "calls": [
         "gm_UpdateBuildingSubsidies",
         "gm_CollectAllTaxes",
-        "amt_UpdateAllOffices",
+        "amt_CalcEhrenamt",
         "he_RunDailyActionMaintenance",
         "gm_UpdateAllTitles",
         "ai_RollNpcActionFlags",
         "gm_UpdateEconomyStats"
       ],
       "doc": "With the counters advanced, money, offices and titles are settled.",
-      "src": "gm_RunRoundUpdate:124"
+      "src": "main_RundenEnde:124"
     },
     {
       "from": "host-check",
@@ -377,72 +377,72 @@
       "guard": "is_host",
       "calls": [
         "cm_PruneCompletedStraftaten",
-        "gm_UpdateOwnerBuildings"
+        "main_CheckBetriebe"
       ],
       "doc": "The host starts the yearly passes. Settled Straftaten (crimes) are pruned first.",
-      "src": "gm_RunRoundUpdate:104"
+      "src": "main_RundenEnde:104"
     },
     {
       "from": "host-check",
       "to": "client-counters",
       "calls": [
-        "gm_AdvanceRoundCounters"
+        "sim_BillTaxes"
       ],
       "doc": "A client only advances its round counters (mode 2) and waits for the data of the host.",
-      "src": "gm_RunRoundUpdate:161"
+      "src": "main_RundenEnde:161"
     },
     {
       "from": "client-counters",
       "to": "wrapup",
       "doc": "The client has nothing more to compute.",
-      "src": "gm_RunRoundUpdate:161"
+      "src": "main_RundenEnde:161"
     },
     {
       "from": "host-passes",
       "to": "disaster",
       "calls": [
-        "gm_GetDisasterState"
+        "sim_GetDesasterInfo"
       ],
       "doc": "After the economy pass the disaster scheduler gets its turn.",
-      "src": "gm_RunRoundUpdate:142"
+      "src": "main_RundenEnde:142"
     },
     {
       "from": "disaster",
       "to": "sync",
       "calls": [
-        "ai_SpawnRoundImmigrants",
+        "he_SupervisorEvolution",
         "cm_RequestCopyEntityData",
         "gm_ReplenishOfficeCandidates"
       ],
       "doc": "Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker).",
-      "src": "gm_RunRoundUpdate:149"
+      "src": "main_RundenEnde:149"
     },
     {
       "from": "sync",
       "to": "wrapup",
       "doc": "The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up.",
-      "src": "gm_RunRoundUpdate:158"
+      "src": "main_RundenEnde:158"
     },
     {
       "from": "wrapup",
       "to": "final-scroll",
       "guard": "show_ui && game_won && !multiplayer",
       "calls": [
-        "d2_CreateScrollPerga",
-        "d3snd_QueueSound"
+        "sv_OpenScrollPerga",
+        "snd_SpeechQueued"
       ],
       "doc": "The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang.",
-      "src": "gm_RunRoundUpdate:175"
+      "src": "main_RundenEnde:175"
     },
     {
       "from": "wrapup",
       "to": "playing",
       "calls": [
         "hst_ShowDueHistoryScroll",
-        "gm_ApplyHourlyEntityUpdates"
+        "main_CheckPlayer"
       ],
       "doc": "When the round forms may be shown, any history scroll due this year is shown (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts.",
-      "src": "gm_RunRoundUpdate:193"
+      "src": "main_RundenEnde:193"
     },
     {
       "from": "final-scroll",
@@ -453,21 +453,21 @@
       ],
       "calls": [
         "d2_DestroyForm",
-        "main_PlayOutroMovie",
-        "gm_ApplyHourlyEntityUpdates"
+        "main_ShowOutro",
+        "main_CheckPlayer"
       ],
       "doc": "The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before returning.",
-      "src": "gm_RunRoundUpdate:190"
+      "src": "main_RundenEnde:190"
     }
   ],
   "notes": [
     "Sleep(100) and cm_StepCommandQueue run between the host passes so queued commands reach the clients in order.",
-    "gm_UpdateOwnerBuildings runs for every character slot with a valid id and a nonzero alive byte. Its body was checked against native code; see owner-building-round-pass.",
-    "gm_UpdateActiveEntities (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.",
+    "main_CheckBetriebe runs for every character slot with a valid id and a nonzero alive byte. Its body was checked against native code; see owner-building-round-pass.",
+    "sim_UpdateHealth (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.",
     "gm_UpdateEconomyStats (GoldTL 0x004fb390) was checked against native code; see city-population.",
     "gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.",
     "The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.",
     "gm_RunRoundPostActionsNoop is an empty function called after he_RunDailyActionMaintenance.",
-    "srv_FormatStatIdentity (GOLD 0x004e58e0, GOLDDE 0x004e58e0, GOLDTL 0x004e73f0, GOLDDETL 0x004d3ab0; srv_FormatStatIdentity:1) names the entity state from srv_EntityKindNames, which has 10 entries of 24 bytes. For states of 10 and above it takes the address behind the table (GOLDTL 0x0068d870), where the next text of the file lies. This happens in play: cm_ExAllocCharacter stores state 0xd (cm_ExAllocCharacter:52, GOLDTL 0x004cc6ad), and gm_RunRoundUpdate formats every used slot at the start of a round (gm_RunRoundUpdate:20). Nothing is visible, because srv_FormatStatEntity builds the line in a local buffer and drops it. Fault of the original, kept."
+    "stt_DumpPlayerBaseInfoTab (GOLD 0x004e58e0, GOLDDE 0x004e58e0, GOLDTL 0x004e73f0, GOLDDETL 0x004d3ab0; stt_DumpPlayerBaseInfoTab:1) names the entity state from srv_EntityKindNames, which has 10 entries of 24 bytes. For states of 10 and above it takes the address behind the table (GOLDTL 0x0068d870), where the next text of the file lies. This happens in play: cm_ExAllocCharacter stores state 0xd (cm_ExAllocCharacter:52, GOLDTL 0x004cc6ad), and main_RundenEnde formats every used slot at the start of a round (main_RundenEnde:20). Nothing is visible, because stt_DumpPlayer builds the line in a local buffer and drops it. Fault of the original, kept."
   ]
 }

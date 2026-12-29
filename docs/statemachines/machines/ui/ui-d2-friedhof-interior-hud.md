@@ -42,7 +42,7 @@ stateDiagram-v2
 | Menu loop |  | normal | Each frame registers the contact texts, then tests sv_ClickedObjekt. |  |
 | d2_RunFriedhofUpgradeWorkerDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_OpenFriedhofFogDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
-| Loop ended |  | final | The player has left the room of the Friedhof (graveyard) where helpers are improved and the fog of horror is called. main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player has left the room of the Friedhof (graveyard) where helpers are improved and the fog of horror is called. MASTER returned 0. |  |
 
 ## Transitions
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 | `click-gehilfen-verbessern` | Click contact_GEHILFEN_VERBESSERN | The player clicks the room object registered under this contact name. |
 | `click-nebel` | Click contact_NEBEL_DES_GRAUENS | The player clicks the room object registered under this contact name. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Variables
 

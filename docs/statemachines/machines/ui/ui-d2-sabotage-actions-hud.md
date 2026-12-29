@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The covert action menu is not shown. |  |
-| Menu loop |  | normal | The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first main_RunFrameLoop call happens before any text is registered. |  |
+| Menu loop |  | normal | The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first MASTER call happens before any text is registered. |  |
 | Closed |  | final | The action menu is gone, because the player left it or the frame loop was told to end. |  |
 
 ## Transitions
@@ -45,9 +45,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | Old status texts are cleared so the four action texts can be registered. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunSabotageActionsHud:8` |
-| 1 | Menu loop | click-sabotage |  | Menu loop | The player picks a building to sabotage on the city map and continues in the sabotage order dialog. Building request: a = 1, size = -1, kind = 6, c = 0xe07c43b4, d = 3, id = 0x727, prompt text 0x16ff. | `opened = 1` | `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` | `d2_RunSabotageActionsHud:16` |
-| 2 | Menu loop | click-verpruegeln |  | Menu loop | The player picks a person to have beaten up and continues in the beat up dialog. Person request: size = 0x400, kind = 6, mask from gm_TargetPersonTypeMask and gm_TargetPersonFilter, id = 0x727, prompt text 0x1707. | `opened = 2` | `io_FormatTextBuffer` `d2_OpenTargetPicker` `d3_EndCameraAndUiMode` | `d2_RunSabotageActionsHud:68` |
-| 3 | Menu loop | click-nacht-und-nebel |  | Menu loop | The talents dialog opens on page 2, which this menu uses for the night actions. | `opened = 3` | `d2_RunTalenteDialog` | `d2_RunSabotageActionsHud:82` |
+| 1 | Menu loop | click-sabotage |  | Menu loop | The player picks a building to sabotage on the city map and continues in the sabotage order dialog. Building request: a = 1, size = -1, kind = 6, c = 0xe07c43b4, d = 3, id = 0x727, prompt text 0x16ff. | `opened = 1` | `io_sprintf` `d2_RunCityScrollMapDialog` | `d2_RunSabotageActionsHud:16` |
+| 2 | Menu loop | click-verpruegeln |  | Menu loop | The player picks a person to have beaten up and continues in the beat up dialog. Person request: size = 0x400, kind = 6, mask from gm_TargetPersonTypeMask and gm_TargetPersonFilter, id = 0x727, prompt text 0x1707. | `opened = 2` | `io_sprintf` `d2_OpenTargetPicker` `sv_ZoomOut` | `d2_RunSabotageActionsHud:68` |
+| 3 | Menu loop | click-nacht-und-nebel |  | Menu loop | The talents dialog opens on page 2, which this menu uses for the night actions. | `opened = 3` | `ob_TalentTrainieren` | `d2_RunSabotageActionsHud:82` |
 | 4 | Menu loop | click-bestechung |  | Menu loop | The player is asked to pick who should receive a bribe. | `opened = 4` | `d2_OpenPaymentTargetPicker` | `d2_RunSabotageActionsHud:85` |
 | 5 | Menu loop | loop-end |  | Closed | The menu ends and the caller continues. |  |  | `d2_RunSabotageActionsHud:89` |
 
@@ -60,13 +60,13 @@ stateDiagram-v2
 | `click-verpruegeln` | Click contact_VERPRUEGELN | The player clicks the Verpruegeln (beat up) entry. |
 | `click-nacht-und-nebel` | Click contact_BEI_NACHT_UND_NEBEL | The player clicks the Bei Nacht und Nebel entry. |
 | `click-bestechung` | Click contact_BESTECHUNG | The player clicks the Bestechung (bribery) entry. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that the menu should end, for example after a right click or a scene change. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that the menu should end, for example after a right click or a scene change. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_RunCityScrollMapDialog with callback d2_RunSabotageDialog, 2 = d2_OpenTargetPicker with callback d2_RunBeatupDialog, 3 = d2_RunTalenteDialog(entity, mode, 2), 4 = d2_OpenPaymentTargetPicker | Last picker or dialog started. |
+| `opened` | output | int | 0 | 0 = none, 1 = d2_RunCityScrollMapDialog with callback d2_RunSabotageDialog, 2 = d2_OpenTargetPicker with callback d2_RunBeatupDialog, 3 = ob_TalentTrainieren(entity, mode, 2), 4 = d2_OpenPaymentTargetPicker | Last picker or dialog started. |
 
 ## Sources
 

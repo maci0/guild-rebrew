@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Entity is not kind 5 and the record at +0x5c is kind 5, or has byte +9 == 0 and gm_IsNpcEntityState != 0."
+      "doc": "Entity is not kind 5 and the record at +0x5c is kind 5, or has byte +9 == 0 and ai_IsSimulated != 0."
     },
     {
       "name": "graveyards",
@@ -280,7 +280,7 @@
       "guard": "partner_blocks",
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_IsNpcEntityState"
+        "ai_IsSimulated"
       ],
       "returns": "0",
       "src": "ai_StartHandleGrave:31",

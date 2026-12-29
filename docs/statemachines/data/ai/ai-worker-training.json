@@ -27,7 +27,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_RunRoundUpdate",
+      "function": "main_RundenEnde",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
@@ -127,7 +127,7 @@
     },
     {
       "id": "round-change",
-      "label": "gm_RunRoundUpdate()",
+      "label": "main_RundenEnde()",
       "doc": "A new round (game year turn) begins."
     }
   ],
@@ -153,7 +153,7 @@
         "checked = 0"
       ],
       "doc": "The new round clears the latch; the master judges its workers again.",
-      "src": "gm_RunRoundUpdate:21"
+      "src": "main_RundenEnde:21"
     },
     {
       "from": "decided",
@@ -243,7 +243,7 @@
         "training = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendCopyEntityData"
       ],
       "doc": "Chosen workers who stand idle at the workshop start training the weaker of their two talents, until two are training. The place is object 0x60 in a thieves' den (category 4) or 0x145 in a guard house (category 0x13).",
@@ -292,7 +292,7 @@
         "training = 2"
       ],
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "cm_SendCopyEntityData"
       ],
       "doc": "Chosen workers who stand idle at the workshop start training the weaker of their two talents, until two are training. The place is object 0x60 in a thieves' den (category 4) or 0x145 in a guard house (category 0x13).",
@@ -321,11 +321,11 @@
     }
   ],
   "notes": [
-    "That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. Talent i is byte +0x80+i with name text 0x16b7+i (gm_ObjBoostOneSkill:15-24, ShowPersonTooltip:80; Text_M00_Talente.res _TALENTE): 0 Negotiation, 1 Handicraft, 2 Stealth, 3 Combat, 4 Rhetoric. ai_PickWorkersForTraining therefore tests Stealth and Combat, ai_FlagWorkerTrainingNeeded Handicraft, Stealth and Rhetoric.",
+    "That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. Talent i is byte +0x80+i with name text 0x16b7+i (ob_act_UeberTalente1:15-24, ShowPersonTooltip:80; Text_M00_Talente.res _TALENTE): 0 Negotiation, 1 Handicraft, 2 Stealth, 3 Combat, 4 Rhetoric. ai_PickWorkersForTraining therefore tests Stealth and Combat, ai_FlagWorkerTrainingNeeded Handicraft, Stealth and Rhetoric.",
     "When no weak worker was found the code tests the talent bytes of table index 768, one past the last slot (ai_PickWorkersForTraining:27, ai_FlagWorkerTrainingNeeded:29), and may return 0 after a random test. Both functions are RELOC matched, so the out of range read is original. The model leaves this branch out.",
     "ai_PickWorkersForTraining tests +0x82 and +0x83; ai_FlagWorkerTrainingNeeded tests +0x81, +0x82 and +0x84. Workers chosen by the second routine are sent by ai_SendAction0x8f with action 0x8f, not by ai_PostWorkerTraining.",
     "The mark is removed when the worker is next seen with a running action 0x16. The model removes it when the request is sent, and treats one marked worker as if two had been sent.",
     "ai_PostWorkerTraining also sets bit 4 of f_1c8 on each worker it sends (ai_PostWorkerTraining:77), which prevents choosing the worker again in the same round.",
-    "The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:54)."
+    "The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:53)."
   ]
 }

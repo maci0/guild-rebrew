@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0xb: buy an object for a room, a building or a person. It only answers a nested purchase request (request code 1), checks that the object fits the target and that its prerequisites are in place, and accepts when the payer's budget covers the season price.",
   "sources": [
     {
-      "function": "ai_StartBuyObjekt",
+      "function": "am_PssblObjektKaufen",
       "module": "GOLDTL",
       "va": "0x00497030",
       "status": "RELOC",
@@ -124,13 +124,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBuyObjekt. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblObjektKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBuyObjekt()",
+      "label": "am_PssblObjektKaufen()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -255,7 +255,7 @@
       "to": "rejected",
       "guard": "!target_found",
       "calls": [
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_SearchTable67",
         "gm_LookupEntityRecordById"
       ],
@@ -278,7 +278,7 @@
       "to": "c-pay",
       "guard": "target_type == 1 && container_kind != 2 && container_kind != 6",
       "calls": [
-        "gm_FindRecordById"
+        "gm_FindObjektById"
       ],
       "doc": "The container is neither a room nor kind 6, so no component rules apply.",
       "src": "0x004970c7"
@@ -287,7 +287,7 @@
       "from": "c-target",
       "to": "c-fit",
       "calls": [
-        "gm_FindRecordById",
+        "gm_FindObjektById",
         "gm_SearchTable67"
       ],
       "doc": "A room or building is the target, so the building type's component list decides.",
@@ -298,7 +298,7 @@
       "to": "rejected",
       "guard": "already_there",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SearchTable67"
       ],
       "returns": "0",
@@ -318,7 +318,7 @@
       "to": "rejected",
       "guard": "!prereq_ok",
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "returns": "0",
       "doc": "An object this one builds on is still missing.",
@@ -328,7 +328,7 @@
       "from": "c-fit",
       "to": "c-pay",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_SearchTable67"
       ],
       "doc": "The object fits and its prerequisites are present.",
@@ -375,6 +375,6 @@
     }
   ],
   "notes": [
-    "The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-154."
+    "The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of am_PssblObjektKaufen:12-146."
   ]
 }

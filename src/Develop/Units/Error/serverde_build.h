@@ -13,6 +13,6 @@ __inline static void srv_LogCompiledOut(char* file, unsigned int line, char* msg
 {
 }
 
-#define LogMessageInternal srv_LogCompiledOut
+#define err_DoLog srv_LogCompiledOut
 
 #endif

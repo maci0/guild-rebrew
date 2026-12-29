@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="ch-fade-slots" data-key="306eddd17b52" data-body="0 74 420 272">
-<title id="t">Global fade slots</title><desc id="d">ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_UpdateFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="ch-fade-slots" data-key="d29e55fe96ad" data-body="0 74 420 272">
+<title id="t">Global fade slots</title><desc id="d">ch_FadeInfo holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_HandleFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -1,0 +1,62 @@
+#!/bin/sh
+# Builds build/launcher/Guild Launcher.exe with the compiler, resource compiler and linker of the game.
+# The compiler starts in a container, so each start compiles several files.
+set -eu
+cd "$(dirname "$0")/.."
+out=build/launcher
+tools=/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp
+mkdir -p "$out"
+
+# For the clang-tidy hook. The SSE2 headers of VC6 declare types that only VC6 knows, so those of Clang replace them.
+if command -v clang >/dev/null; then
+    sse2=$(clang -print-resource-dir)/include
+    flags="$tools /DWIN32 /DWINVER=0x0400 /D_WIN32_WINNT=0x0400"
+    flags="$flags /D_MMINTRIN_H_INCLUDED /D_INCLUDED_MM2 /D_INCLUDED_EMM"
+    flags="$flags /FI$sse2/mmintrin.h /FI$sse2/xmmintrin.h /FI$sse2/emmintrin.h"
+    separator='['
+    for source in launcher/src/*.c launcher/tools/*.c launcher/tests/*.c; do
+        printf '%s{"directory": "%s", "file": "%s", "command": "cl %s"}\n' "$separator" "$PWD" "$source" "$flags"
+        separator=,
+    done >"$out/compile_commands.json"
+    echo ']' >>"$out/compile_commands.json"
+fi
+
+run() {
+    tool=$1
+    log=$out/$2.txt
+    shift 2
+    uv run --frozen rebrew build driver "$tool" -- "$tools" "$@" >"$log" 2>&1 ||
+        { grep -v '^wine:' "$log" >&2; return 1; }
+}
+
+compile() {
+    name=$1
+    level=$2
+    shift 2
+    run cl "$name" /nologo /c "$level" /WX /O2 /Ob2 /G6 /GF /Gy /MT /TC \
+        /DWIN32 /DWINVER=0x0400 /D_WIN32_WINNT=0x0400 "/Fo$out/" "$@"
+}
+
+s=launcher/src
+jobs=
+# /W4 rejects the nameless unions in the headers of Windows.
+compile windows /W3 $s/launcher.c $s/games.c $s/config.c $s/patch.c $s/speaker.c & jobs="$jobs $!"
+compile pages /W4 $s/ui.c $s/strings.c $s/fix_table.c $s/charter.c $s/seal.c $s/arms.c & jobs="$jobs $!"
+compile town /W4 $s/scene.c $s/town.c $s/town_map.c $s/life.c $s/effects.c $s/heavens.c & jobs="$jobs $!"
+compile base /W4 $s/gfx.c $s/text.c $s/art.c $s/jpeg.c $s/sky.c $s/sound.c $s/ftol.c & jobs="$jobs $!"
+# RC.EXE aborts under wibo, the other runner.
+REBREW_RUNNER=wine run rc resources /i launcher/res /fo "$out/launcher.res" $s/launcher.rc & jobs="$jobs $!"
+failed=0
+for job in $jobs; do
+    wait "$job" || failed=1
+done
+[ "$failed" = 0 ] || exit 1
+
+set -- "$out/launcher.res"
+for source in "$s"/*.c; do
+    set -- "$@" "$out/$(basename "$source" .c).obj"
+done
+run link linked /nologo /MACHINE:IX86 /SUBSYSTEM:WINDOWS,4.0 /OPT:REF /OPT:ICF /RELEASE "/OUT:$out/launcher.exe" "$@" \
+    kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib comctl32.lib ole32.lib winmm.lib
+mv "$out/launcher.exe" "$out/Guild Launcher.exe"
+ls -l "$out/Guild Launcher.exe"

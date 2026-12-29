@@ -58,10 +58,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting for an order | order | `fit` | Understanding the task | The fighter is able to act. |  |  | `cut_AssignCombatUnitOrder:9` |
 | 1 | Waiting for an order | order |  | No new order | The fighter is dead or lies on the ground. |  |  | `cut_AssignCombatUnitOrder:9` |
-| 2 | Understanding the task | automatic | `task == 0` | Looking for a target | Task: attack. |  | `gm_GetEquippedCombatGear` | `cut_AssignCombatUnitOrder:11` |
-| 3 | Understanding the task | automatic | `task == 5 && found` | Order sent | Task: run for the nearest exit. | `order = 3` | `d3_FindNearestEscapeNode` `gm_IssueEscapeOrder` | `cut_AssignCombatUnitOrder:46` |
-| 4 | Understanding the task | automatic | `task == 1 && found` | Order sent | Task: carry off the nearest goods of the enemy. | `order = 6` | `d3_FindNearestEnemyWare` `he_QueueTradeWareCommand` | `cut_AssignCombatUnitOrder:53` |
-| 5 | Understanding the task | automatic | `task == 2 && found` | Order sent | Task: take the nearest conquest point. | `order = 4` | `d3_FindNearestConquerNode` `cut_AssignConquerTarget` | `cut_AssignCombatUnitOrder:60` |
+| 2 | Understanding the task | automatic | `task == 0` | Looking for a target | Task: attack. |  | `cmb_GetPlayerWeapon` | `cut_AssignCombatUnitOrder:11` |
+| 3 | Understanding the task | automatic | `task == 5 && found` | Order sent | Task: run for the nearest exit. | `order = 3` | `cmb_GetNearestEscape` `gm_IssueEscapeOrder` | `cut_AssignCombatUnitOrder:46` |
+| 4 | Understanding the task | automatic | `task == 1 && found` | Order sent | Task: carry off the nearest goods of the enemy. | `order = 6` | `cmb_GetBestGood` `he_QueueTradeWareCommand` | `cut_AssignCombatUnitOrder:53` |
+| 5 | Understanding the task | automatic | `task == 2 && found` | Order sent | Task: take the nearest conquest point. | `order = 4` | `cmb_GetBestConquerField` `cut_AssignConquerTarget` | `cut_AssignCombatUnitOrder:60` |
 | 6 | Understanding the task | automatic | `task == 4 && found` | Order sent | Task: guard. The fighter steps back (order 7) to a good place near the current position. | `order = 7` | `cut_AssignGuardOrder` | `cut_AssignCombatUnitOrder:65` |
 | 7 | Understanding the task | automatic | `task == 3` | Order sent | Task: cheer. The fighter gets order 8 and cheers. | `order = 8` | `cut_SendExitSlotCommand` | `cut_AssignCombatUnitOrder:68` |
 | 8 | Understanding the task | automatic |  | No new order | There is no exit, no goods, no conquest point or no tile to guard within reach. A guard order is not sent when gm_FindBestBalancedTile finds no tile (cut_AssignGuardOrder returns -1). |  |  | `cut_AssignCombatUnitOrder:49` |

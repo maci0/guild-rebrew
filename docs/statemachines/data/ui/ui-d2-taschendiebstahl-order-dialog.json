@@ -147,7 +147,7 @@
         "msgbox = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog stays open.",
       "src": "d2_OpenTaschendiebstahlDialog:69"
@@ -163,7 +163,7 @@
       ],
       "calls": [
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice"
+        "snd_WorkerComment"
       ],
       "doc": "The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges.",
       "src": "d2_OpenTaschendiebstahlDialog:73"

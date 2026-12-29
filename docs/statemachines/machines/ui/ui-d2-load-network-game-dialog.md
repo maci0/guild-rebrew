@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
-| Slot list |  | normal | The player can click a saved network game in the list. Form menu\loadgame_new, filled by d2_PopulateSaveSlotList. The frame mask is the saved main_LoopFlags. |  |
+| Slot list |  | normal | The player can click a saved network game in the list. Form menu\loadgame_new, filled by opt_CreateSlotList. The frame mask is the saved main_LoopFlags. |  |
 | Confirm replace |  | choice | A save was clicked. During a running game the player is asked whether to abandon it. Only asked while gm_InWorldHud is set. |  |
 | Closed |  | final | The list is gone. The caller learns whether a save was chosen. d2_DestroyForm, returns result. |  |
 
@@ -46,37 +46,37 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Slot list | The player opens the load menu for network games. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_PositionFormWindows` `d2_CenterForm` `d2_PopulateSaveSlotList` | `d2_RunLoadNetworkGameDialog:13` |
-| 1 | Slot list | right-click |  | Slot list | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunLoadNetworkGameDialog:36` |
-| 2 | Slot list | click-slot |  | Confirm replace | The player clicks a save game entry. |  |  | `d2_RunLoadNetworkGameDialog:39` |
-| 3 | Confirm replace | automatic | `!in_world \|\| confirm_yes` | Slot list | The choice stands: the file name is stored for the loader and the dialog will close with result 1. | `result = 1`<br>`close_requested = 1` | `d2_ConfirmTextIdMessageBox` `strcpy` | `d2_RunLoadNetworkGameDialog:64` |
-| 4 | Confirm replace | automatic |  | Slot list | The player declined to abandon the running game. Confirmation declined. The list stays open. |  |  | `d2_RunLoadNetworkGameDialog:64` |
-| 5 | Slot list | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` | `d2_RunLoadNetworkGameDialog:71` |
-| 6 | Slot list | frame |  | Slot list | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunLoadNetworkGameDialog:35` |
+| 0 | Not running | enter |  | Slot list | The player opens the load menu for network games. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_PositionFormWindows` `d2_CenterForm` `opt_CreateSlotList` | `opt_LoadGameNetwork:13` |
+| 1 | Slot list | right-click |  | Slot list | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `opt_LoadGameNetwork:36` |
+| 2 | Slot list | click-slot |  | Confirm replace | The player clicks a save game entry. |  |  | `opt_LoadGameNetwork:39` |
+| 3 | Confirm replace | automatic | `!in_world \|\| confirm_yes` | Slot list | The choice stands: the file name is stored for the loader and the dialog will close with result 1. | `result = 1`<br>`close_requested = 1` | `opt_MessageBox` `strcpy` | `opt_LoadGameNetwork:64` |
+| 4 | Confirm replace | automatic |  | Slot list | The player declined to abandon the running game. Confirmation declined. The list stays open. |  |  | `opt_LoadGameNetwork:64` |
+| 5 | Slot list | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` | `opt_LoadGameNetwork:71` |
+| 6 | Slot list | frame |  | Slot list | A frame passes with no close request. The dialog stays on screen. |  |  | `opt_LoadGameNetwork:35` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunLoadNetworkGameDialog() | The game calls this function to open the screen. |
+| `enter` | opt_LoadGameNetwork() | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `click-slot` | Left press on a used save slot | io_LeftButtonPressed and the current element, the hovered window or its parent belongs to one of the 16 items. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `in_world` | input | bool | 0 |  | gm_InWorldHud is nonzero, so loading replaces a running game. |
-| `confirm_yes` | input | bool | 1 |  | d2_ConfirmTextIdMessageBox(txt_TextEntries[0x1cc9], 0x101) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `confirm_yes` | input | bool | 1 |  | opt_MessageBox(txt_TextEntries[0x1cc9], 0x101) returned nonzero. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `result` | output | int | 0 |  | Return value. 1 when a save was chosen. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunLoadNetworkGameDialog` | C source | EXACT | GOLDTL `0x005e0930` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_LoadGameNetwork` | C source | EXACT | GOLDTL `0x005e0930` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 

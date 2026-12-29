@@ -5,11 +5,11 @@
   "parent": "ai-master-production",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "ai_RunResourceMaster is the pass for a Meister in a building of type category 2 (raw material producers). It chooses the most profitable good that can be made, handles crops (object kind 0x17) through the store and through planting in category 0xb buildings, dispatches actions 8, 3, 4 and 0x28 and ends with the trade pass.",
+  "summary": "ai_CalcMeisterMine is the pass for a Meister in a building of type category 2 (raw material producers). It chooses the most profitable good that can be made, handles crops (object kind 0x17) through the store and through planting in category 0xb buildings, dispatches actions 8, 3, 4 and 0x28 and ends with the trade pass.",
   "stateVar": "ai_ProductionGoodsPlans[i].flags",
   "sources": [
     {
-      "function": "ai_RunResourceMaster",
+      "function": "ai_CalcMeisterMine",
       "module": "GOLDTL",
       "va": "0x0047f6b0",
       "status": "RELOC",
@@ -234,8 +234,8 @@
   "events": [
     {
       "id": "call",
-      "label": "ai_RunResourceMaster(meister)",
-      "doc": "ai_EvaluateMeister evaluates a raw material Meister."
+      "label": "ai_CalcMeisterMine(meister)",
+      "doc": "ai_CalcMeister evaluates a raw material Meister."
     },
     {
       "id": "step",
@@ -345,7 +345,7 @@
         "trade_ran = 0"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0047f6b0",
       "doc": "The pass starts for one raw material Meister."
@@ -363,9 +363,9 @@
       "calls": [
         "ai_CollectBuildingGoodsPlan",
         "ai_ManageMeisterWorkers",
-        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_MeisterLagerBauen",
         "ai_RequestAusbauUpgrade",
-        "ai_UpgradeMasterBuilding"
+        "ai_MeisterUpgrades"
       ],
       "src": "0x0047f73e",
       "doc": "The plan table is built. Every plan row that an ingredient request points back to gets flag 4, as do all requests for the same good. Then workers are managed, upgrades requested (slot threshold 0xa, extension 0x19) and the stall restocked."
@@ -392,8 +392,8 @@
         "wish_allowed = 1"
       ],
       "calls": [
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch",
+        "gm_ff_Objekt",
+        "gm_fn_Objekt",
         "cm_SendCopyEntityData"
       ],
       "src": "0x0047f938",
@@ -408,8 +408,8 @@
         "wish_allowed = 0"
       ],
       "calls": [
-        "gm_QueryEntities",
-        "gm_NextEntityQueryMatch"
+        "gm_ff_Objekt",
+        "gm_fn_Objekt"
       ],
       "src": "0x0047f890",
       "doc": "The setup finds no matching entry. The latch is set without a message, and the owner wish is ignored in this pass."
@@ -419,7 +419,7 @@
       "to": "owner-check",
       "event": "step",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_AssignActionSlot"
       ],
       "src": "0x0047f96e",
@@ -461,7 +461,7 @@
       "calls": [
         "gm_FindCityItemHolder",
         "gm_eval_SlotVoll",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "ai_CanProduceGood",
         "ai_PlanGoodIngredients"
       ],
@@ -495,7 +495,7 @@
       "calls": [
         "gm_FindCityItemHolder",
         "gm_eval_SlotVoll",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "ai_CanProduceGood",
         "ai_PlanGoodIngredients"
       ],
@@ -544,7 +544,7 @@
         "flag8 = flag8 && (crop ? (category_b || crop_in_store) : ingredients_in_store)"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "src": "0x0047fd6f",
       "doc": "Rows with flag 8 are checked. A crop in a category 0xb building also gets flag 0x10. A crop elsewhere without a batch in the store swaps flag 8 for 0x10. Another good loses flag 8 when an ingredient request holds less than the recipe amount."
@@ -605,7 +605,7 @@
       "to": "idle",
       "guard": "!scene_ok",
       "calls": [
-        "init_AllocateGebaeudeSceneSlot"
+        "init_GetGebaeudeUniverse"
       ],
       "src": "0x00480024",
       "doc": "The building has no scene record. The function returns at once, without dispatching and without trading."
@@ -618,10 +618,10 @@
         "fields_planted = 1"
       ],
       "calls": [
-        "init_AllocateGebaeudeSceneSlot",
+        "init_GetGebaeudeUniverse",
         "gm_RandomMod",
-        "plt_FindPlantInfo",
-        "plt_CheckZoneAvailability",
+        "plt_GetInfo",
+        "plt_PlantEntryValid",
         "cm_SendChainRecordLookup"
       ],
       "src": "0x0048017b",

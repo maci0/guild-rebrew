@@ -29,18 +29,18 @@ typedef struct {
 	int n;
 } pickctx;
 
-int gm_GetSeason(char*);
-void d3_SelectSceneContext(int, int);
+int gm_time_GetRealSeason(char*);
+void d3_SelectUniverse(int, int);
 unsigned short gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);
-AMBIENT_ANIMAL_SLOT* gm_AllocAmbientAnimalSlot(void);
+AMBIENT_ANIMAL_SLOT* anm_CreateAnimal(void);
 void gm_DestroyAmbientAnimal(AMBIENT_ANIMAL_SLOT*);
-void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT*);
-void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT*);
-void ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT*);
-void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT*);
-void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT*);
-void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT*, int);
+void anm_UpdateBird(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateCat(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateDog(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateSheep(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateCow(AMBIENT_ANIMAL_SLOT*);
+void anm_CreateOutskirt(AMBIENT_ANIMAL_SLOT*, int);
 void anm_UpdateCat(AMBIENT_ANIMAL_SLOT*);
 void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT*);
 unsigned char* gm_StartFilteredEntitySearch(int, int);
@@ -48,15 +48,15 @@ unsigned char* gm_AddObjekt(void);
 unsigned char* gm_FindNextFilteredEntity(void);
 int gm_CheckEntityType(unsigned char*);
 int gm_IsWarehouse(unsigned char*);
-void d3_TransformPoint(int, int, void*);
-void ch_CreateAction(char*, int, int);
-int ch_QueuePlayAnimation(char*, char*, int);
-void d3_GridPointToWorld(char*, int, int, float*);
+void d3r_World(int, int, void*);
+void ch_Action(char*, int, int);
+int ch_PlayAnimation(char*, char*, int);
+void d3sm_SuperMap23D(char*, int, int, float*);
 /* SIZE 0xa4 */
-int d3_CollectSceneObjectsByName(char*, pickctx*);
+int anm_GetStartDummies(char*, pickctx*);
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(char*, pickctx*), pickctx* context);
+void d3_EnumObjectsUniverse(int scene, int node, int flags, int (*callback)(char*, pickctx*), pickctx* context);
 #endif
 
 char ch_AmbientLivestockNames[8][32] = {"DOG", "CAT", "BIRD", "COW", "SHEEP", "CHICK", "PIG", "HORSE"};
@@ -69,8 +69,8 @@ unsigned int gm_AmbientAnimalSpawnTick = 0;
 int gm_QueuedAnimalModelCount = 0;
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-char* d3_AcquireModel(char* key, char* val);
-void d3_ReleaseModelIfUsed(char*);
+char* d3_PreloadStockObject(char* key, char* val);
+void d3_UnPreloadStockObject(char*);
 void anm_SpawnQueuedAnimals(void);
 char* anm_QueueAnimalModel(char*);
 char* gm_QueuedAnimalModels[32];
@@ -79,7 +79,7 @@ char* gm_QueuedAnimalModels[32];
 /* ADDRESS: GOLDTL 0x004bbd20 */
 /* ADDRESS: GOLDDETL 0x004a9c70 */
 /* ADDRESS: GOLDDE 0x004bb810 */
-void gm_AllocAmbientAnimals(void)
+void anm_Init(void)
 {
 	void* p;
 
@@ -93,10 +93,10 @@ void gm_AllocAmbientAnimals(void)
 /* ADDRESS: GOLDDETL 0x004a9ca0 */
 /* ADDRESS: GOLD 0x004bb840 */
 /* ADDRESS: GOLDDE 0x004bb840 */
-void gm_FreeAmbientAnimalSlots(void)
+void anm_Done(void)
 {
 	if (gm_AmbientAnimals != 0) {
-		m_FreeTracked(gm_AmbientAnimals);
+		m_free_debug(gm_AmbientAnimals);
 		gm_AmbientAnimals = 0;
 	}
 }
@@ -106,7 +106,7 @@ void gm_FreeAmbientAnimalSlots(void)
 /* ADDRESS: GOLDTL 0x004bbd70 */
 /* ADDRESS: GOLDDETL 0x004a9cc0 */
 /* ADDRESS: GOLDDE 0x004bb860 */
-void gm_UpdateAmbientAnimals(void)
+void anm_Update(void)
 {
 	int saved;
 	int season;
@@ -114,8 +114,8 @@ void gm_UpdateAmbientAnimals(void)
 	AMBIENT_ANIMAL_SLOT* animal_slot;
 
 	saved = d3_CurrentContextIndex;
-	season = gm_GetSeason(((char*) (&gm_ClockTimestampNow)));
-	d3_SelectSceneContext(0, 1);
+	season = gm_time_GetRealSeason(((char*) (&gm_ClockTimestampNow)));
+	d3_SelectUniverse(0, 1);
 	if (io_GameOptions.d3_GfxDetails == 0) {
 		lim = 0;
 	}
@@ -124,26 +124,26 @@ void gm_UpdateAmbientAnimals(void)
 	}
 	if (((unsigned int) gm_GameTicks) > gm_AmbientAnimalSpawnTick + 0x15e) {
 		if ((int) gm_RandomMod(lim * 2) - lim > gm_ActiveAmbientAnimalCount && season != 3) {
-			animal_slot = gm_AllocAmbientAnimalSlot();
+			animal_slot = anm_CreateAnimal();
 			if (animal_slot != 0) {
 				switch (gm_RandomMod(100) > 30 ? gm_RandomMod(5) + 3 : gm_RandomMod(2)) {
 				case 1:
-					gm_SpawnAmbientCat(animal_slot);
+					anm_CreateCat(animal_slot);
 					break;
 				case 0:
-					ch_SpawnAmbientDog(animal_slot);
+					anm_CreateDog(animal_slot);
 					break;
 				case 4:
-					gm_SpawnAmbientSheep(animal_slot);
+					anm_CreateSheep(animal_slot);
 					break;
 				case 3:
-					ch_SpawnAmbientCow(animal_slot);
+					anm_CreateCow(animal_slot);
 					break;
 				case 6:
-					ch_SpawnAmbientLivestock(animal_slot, 6);
+					anm_CreateOutskirt(animal_slot, 6);
 					break;
 				case 7:
-					ch_SpawnAmbientLivestock(animal_slot, 7);
+					anm_CreateOutskirt(animal_slot, 7);
 					break;
 				}
 			}
@@ -165,7 +165,7 @@ void gm_UpdateAmbientAnimals(void)
 			anm_UpdateSheep(animal_slot);
 			break;
 		case 2:
-			gm_InitAmbientBirds(animal_slot);
+			anm_UpdateBird(animal_slot);
 			break;
 		}
 		if (season == 3) {
@@ -190,7 +190,7 @@ void gm_UpdateAmbientAnimals(void)
 			gm_DestroyAmbientAnimal(animal_slot);
 		}
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectUniverse(saved, 1);
 	gm_AmbientAnimalRetireCursor = (gm_AmbientAnimalRetireCursor + 1) % 32;
 }
 
@@ -198,7 +198,7 @@ void gm_UpdateAmbientAnimals(void)
 /* ADDRESS: GOLDTL 0x004bc010 */
 /* ADDRESS: GOLDDETL 0x004a9f60 */
 /* ADDRESS: GOLDDE 0x004bbb00 */
-AMBIENT_ANIMAL_SLOT* gm_AllocAmbientAnimalSlot(void)
+AMBIENT_ANIMAL_SLOT* anm_CreateAnimal(void)
 {
 	int i;
 
@@ -221,7 +221,7 @@ AMBIENT_ANIMAL_SLOT* gm_AllocAmbientAnimalSlot(void)
 /* ADDRESS: GOLDDE 0x004bbb50 */
 void gm_DestroyAmbientAnimal(AMBIENT_ANIMAL_SLOT* s)
 {
-	ch_DestroyCharacter(s->objekt);
+	ch_Kill(s->objekt);
 	memset(s, 0, sizeof(*s));
 	gm_ActiveAmbientAnimalCount--;
 }
@@ -230,7 +230,7 @@ void gm_DestroyAmbientAnimal(AMBIENT_ANIMAL_SLOT* s)
 /* ADDRESS: GOLDTL 0x004bc090 */
 /* ADDRESS: GOLDDETL 0x004a9fe0 */
 /* ADDRESS: GOLDDE 0x004bbb80 */
-void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
+void anm_UpdateBird(AMBIENT_ANIMAL_SLOT* result)
 {
 	unsigned char* chosen;
 	struct D3_AMBIENT_POINT pb;
@@ -253,15 +253,15 @@ void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
 		}
 	}
 	chosen = ents[gm_RandomMod(n)];
-	d3_TransformPoint(*(int*) (chosen + 0x61), *(int*) (chosen + 0x61) + 0x4c, &pa);
+	d3r_World(*(int*) (chosen + 0x61), *(int*) (chosen + 0x61) + 0x4c, &pa);
 	cnt = 0;
 	for (i = 0; i < n; i++) {
 		if (cnt >= 0x10) {
 			break;
 		}
 		b = ents[i];
-		d3_TransformPoint(*(int*) (b + 0x61), *(int*) (b + 0x61) + 0x4c, &pb);
-		if (b != chosen && CompareVector3WithinTolerance((float*) &pa, (float*) &pb, 6000.0f) != 0) {
+		d3r_World(*(int*) (b + 0x61), *(int*) (b + 0x61) + 0x4c, &pb);
+		if (b != chosen && vCmp((float*) &pa, (float*) &pb, 6000.0f) != 0) {
 			pts[cnt++].x = pb.x;
 			pts[cnt++].y = pb.y;
 			pts[cnt++].z = pb.z;
@@ -272,14 +272,14 @@ void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
 
 /* ADDRESS: GOLDDETL 0x004aa130 */
 /* ADDRESS: GOLDDE 0x004bbcd0 */
-void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT* s)
+void anm_CreateCat(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 
-	if (gm_PickRandomBuildingPoint(v) == 0) {
+	if (anm_GetStartPosition(v) == 0) {
 		return;
 	}
-	s->objekt = ch_CreateAtPosition("katze_KATZE", v);
+	s->objekt = ch_Load("katze_KATZE", v);
 	if (s->objekt == 0) {
 		return;
 	}
@@ -290,19 +290,19 @@ void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT* s)
 	s->kind = 1;
 	*(int*) (s->objekt + 4) = 2;
 	(*(D3_OBJECT**) (s->objekt + 0x34))->pick_mask = 0;
-	ch_CreateAction(s->objekt, 0x38, 1);
+	ch_Action(s->objekt, 0x38, 1);
 }
 
 /* ADDRESS: GOLDDETL 0x004aa1c0 */
 /* ADDRESS: GOLDDE 0x004bbd60 */
-void ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT* s)
+void anm_CreateDog(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 
-	if (gm_PickRandomBuildingPoint(v) == 0) {
+	if (anm_GetStartPosition(v) == 0) {
 		return;
 	}
-	s->objekt = ch_CreateAtPosition("hund_HUND", v);
+	s->objekt = ch_Load("hund_HUND", v);
 	if (s->objekt == 0) {
 		return;
 	}
@@ -313,22 +313,22 @@ void ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT* s)
 	s->kind = 0;
 	*(int*) (s->objekt + 4) = 2;
 	(*(D3_OBJECT**) (s->objekt + 0x34))->pick_mask = 0;
-	ch_CreateAction(s->objekt, 0x38, 1);
+	ch_Action(s->objekt, 0x38, 1);
 }
 
 /* ADDRESS: GOLDDETL 0x004aa240 */
 /* ADDRESS: GOLDDE 0x004bbde0 */
-void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
+void anm_CreateSheep(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 	char* o;
 
-	o = d3_PickRandomSceneObjectByName("dummy_SHEEP");
+	o = anm_GetRandomStartDummy("dummy_SHEEP");
 	if (o == 0) {
 		return;
 	}
-	d3_TransformPoint((int) o, (int) (o + 0x4c), v);
-	s->objekt = ch_CreateAtPosition("schaf_SCHAF", v);
+	d3r_World((int) o, (int) (o + 0x4c), v);
+	s->objekt = ch_Load("schaf_SCHAF", v);
 	if (s->objekt == 0) {
 		return;
 	}
@@ -339,22 +339,22 @@ void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
 	s->kind = 4;
 	*(int*) (s->objekt + 4) = 2;
 	(*(D3_OBJECT**) (s->objekt + 0x34))->pick_mask = 0;
-	ch_CreateAction(s->objekt, 0x38, 1);
+	ch_Action(s->objekt, 0x38, 1);
 }
 
 /* ADDRESS: GOLDDETL 0x004aa2d0 */
 /* ADDRESS: GOLDDE 0x004bbe70 */
-void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
+void anm_CreateCow(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 	char* o;
 
-	o = d3_PickRandomSceneObjectByName("dummy_COW");
+	o = anm_GetRandomStartDummy("dummy_COW");
 	if (o == 0) {
 		return;
 	}
-	d3_TransformPoint((int) o, (int) (o + 0x4c), v);
-	s->objekt = ch_CreateAtPosition("kuh_KUH", v);
+	d3r_World((int) o, (int) (o + 0x4c), v);
+	s->objekt = ch_Load("kuh_KUH", v);
 	if (s->objekt == 0) {
 		return;
 	}
@@ -365,14 +365,14 @@ void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
 	s->kind = 3;
 	*(int*) (s->objekt + 4) = 2;
 	(*(D3_OBJECT**) (s->objekt + 0x34))->pick_mask = 0;
-	ch_CreateAction(s->objekt, 0x38, 1);
+	ch_Action(s->objekt, 0x38, 1);
 }
 
 /* ADDRESS: GOLD 0x004bbf00 */
 /* ADDRESS: GOLDTL 0x004bc410 */
 /* ADDRESS: GOLDDETL 0x004aa360 */
 /* ADDRESS: GOLDDE 0x004bbf00 */
-void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
+void anm_CreateOutskirt(AMBIENT_ANIMAL_SLOT* entry, int kind)
 {
 	float pos[4];
 	char buf[0x80];
@@ -380,11 +380,11 @@ void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 	char* obj;
 
 	sprintf(buf, "dummy_%s", ch_AmbientLivestockNames[kind]);
-	ent = d3_PickRandomSceneObjectByName(buf);
+	ent = anm_GetRandomStartDummy(buf);
 	if (ent == 0) {
 		return;
 	}
-	d3_TransformPoint((int) ent, (int) (ent + 0x4c), pos);
+	d3r_World((int) ent, (int) (ent + 0x4c), pos);
 	if (kind == 3) {
 		strcpy(buf, "kuh_KUH");
 	}
@@ -394,7 +394,7 @@ void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 	else if (kind == 6) {
 		strcpy(buf, "schwein_SCHWEIN");
 	}
-	obj = ch_CreateAtPosition(buf, pos);
+	obj = ch_Load(buf, pos);
 	entry->objekt = obj;
 	if (obj != 0) {
 		((CH_CHARACTER_RECORD*) obj)->f_1a0 = 1.0f;
@@ -404,7 +404,7 @@ void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 		entry->kind = kind;
 		*(int*) (entry->objekt + 4) = 2;
 		(*(D3_OBJECT**) (entry->objekt + 0x34))->pick_mask = 0;
-		ch_CreateAction(entry->objekt, 0x38, 1);
+		ch_Action(entry->objekt, 0x38, 1);
 	}
 }
 
@@ -429,26 +429,26 @@ void anm_UpdateCat(AMBIENT_ANIMAL_SLOT* state)
 	if (gm_RandomMod(0x64) > 0x1e) {
 		if (state->kind == 0) {
 			if (gm_RandomMod(0x64) > 0x32) {
-				ch_QueuePlayAnimation(state->objekt, "bewegung/stehen", gm_RandomMod(3) + 1);
+				ch_PlayAnimation(state->objekt, "bewegung/stehen", gm_RandomMod(3) + 1);
 			}
 			else {
-				ch_QueuePlayAnimation(state->objekt, "bewegung/bellen", gm_RandomMod(3) + 1);
+				ch_PlayAnimation(state->objekt, "bewegung/bellen", gm_RandomMod(3) + 1);
 			}
 		}
 		else {
-			ch_QueuePlayAnimation(state->objekt, "bewegung/stehen", gm_RandomMod(3) + 1);
+			ch_PlayAnimation(state->objekt, "bewegung/stehen", gm_RandomMod(3) + 1);
 		}
 		return;
 	}
 	g = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	n = gm_RandomMod(3) + 1;
-	n = ch_GenerateNearbyWalkablePoints((float*) state->pos, n, pts[0]);
+	n = anm_GetNextPositions((float*) state->pos, n, pts[0]);
 	if (n <= 0) {
 		return;
 	}
 	for (pt = pts[0]; n != 0; n--, pt += 4) {
 		if (d3sm_3D2SuperMap((float*) g, pt, &x, &y, (float*) &z) != 0) {
-			o = ((char* (*)(char*, int, int, int, int) ) ch_CreateAction)(state->objekt, 0x2d, x, y, 0);
+			o = ((char* (*)(char*, int, int, int, int) ) ch_Action)(state->objekt, 0x2d, x, y, 0);
 			strcpy(o + 0x70, "anm_UpdateCat");
 		}
 	}
@@ -474,22 +474,22 @@ void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT* state)
 	}
 	if (gm_RandomMod(0x64) > 0x14) {
 		if (gm_RandomMod(0x64) > 0x32) {
-			ch_QueuePlayAnimation(state->objekt, "bewegung/stehen", gm_RandomMod(3) + 1);
+			ch_PlayAnimation(state->objekt, "bewegung/stehen", gm_RandomMod(3) + 1);
 		}
 		else {
-			ch_QueuePlayAnimation(state->objekt, "bewegung/fressen", gm_RandomMod(3) + 1);
+			ch_PlayAnimation(state->objekt, "bewegung/fressen", gm_RandomMod(3) + 1);
 		}
 		return;
 	}
 	g = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	n = gm_RandomMod(3) + 1;
-	n = ch_GenerateNearbyWalkablePoints((float*) state->pos, n, pts[0]);
+	n = anm_GetNextPositions((float*) state->pos, n, pts[0]);
 	if (n <= 0) {
 		return;
 	}
 	for (pt = pts[0]; n != 0; n--, pt += 4) {
 		if (d3sm_3D2SuperMap((float*) g, pt, &x, &y, (float*) &z) != 0) {
-			o = ((char* (*)(char*, int, int, int, int) ) ch_CreateAction)(state->objekt, 0x2d, x, y, 0);
+			o = ((char* (*)(char*, int, int, int, int) ) ch_Action)(state->objekt, 0x2d, x, y, 0);
 			strcpy(o + 0x70, "anm_UpdateSheep");
 		}
 	}
@@ -497,7 +497,7 @@ void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT* state)
 
 /* ADDRESS: GOLDDETL 0x004aa740 */
 /* ADDRESS: GOLDDE 0x004bc2e0 */
-int gm_PickRandomBuildingPoint(float* out)
+int anm_GetStartPosition(float* out)
 {
 	char* list[0x100];
 	unsigned short n;
@@ -511,13 +511,13 @@ int gm_PickRandomBuildingPoint(float* out)
 		}
 	}
 	e = list[gm_RandomMod(n)];
-	r = d3_FindSceneObject((char*) *(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
+	r = d3_FindObject((char*) *(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
 	if (r != 0) {
-		d3_TransformPoint((int) r, (int) (r + 0x4c), out);
+		d3r_World((int) r, (int) (r + 0x4c), out);
 	}
 	else {
 		e = *(char**) (e + 0x61);
-		d3_TransformPoint((int) e, (int) (e + 0x4c), out);
+		d3r_World((int) e, (int) (e + 0x4c), out);
 	}
 	return 1;
 }
@@ -525,7 +525,7 @@ int gm_PickRandomBuildingPoint(float* out)
 /* ADDRESS: GOLDTL 0x004bc8a0 */
 /* ADDRESS: GOLDDETL 0x004aa7f0 */
 /* ADDRESS: GOLDDE 0x004bc390 */
-int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
+int anm_GetNextPositions(float* position, int count, float* out)
 {
 	int ny;
 	int y;
@@ -552,11 +552,11 @@ int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
 		if (ny < 2) {
 			ny = 2;
 		}
-		if (ch_FindWalkableCell(grid, position, position, nx, ny, &nx, &ny, 0x258, 0) != 0) {
-			d3_GridPointToWorld(grid, nx, ny, out + idx * 4);
+		if (ch_FindUnblocked(grid, position, position, nx, ny, &nx, &ny, 0x258, 0) != 0) {
+			d3sm_SuperMap23D(grid, nx, ny, out + idx * 4);
 		}
 		else {
-			d3_GridPointToWorld(grid, x, y, out + idx * 4);
+			d3sm_SuperMap23D(grid, x, y, out + idx * 4);
 		}
 	}
 	return count;
@@ -565,7 +565,7 @@ int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
 /* SIZE 0xa4 */
 /* ADDRESS: GOLDDETL 0x004aa910 */
 /* ADDRESS: GOLDDE 0x004bc4b0 */
-int d3_CollectSceneObjectsByName(char* name, pickctx* c)
+int anm_GetStartDummies(char* name, pickctx* c)
 {
 	if (strcmp(name, c->name) == 0) {
 		c->list[c->n] = name;
@@ -576,13 +576,13 @@ int d3_CollectSceneObjectsByName(char* name, pickctx* c)
 
 /* ADDRESS: GOLDDETL 0x004aa980 */
 /* ADDRESS: GOLDDE 0x004bc520 */
-char* d3_PickRandomSceneObjectByName(char* name)
+char* anm_GetRandomStartDummy(char* name)
 {
 	pickctx c;
 
 	c.n = 0;
 	strcpy(c.name, name);
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x380, d3_CollectSceneObjectsByName, &c);
+	d3_EnumObjectsUniverse(d3_ActiveScene, 0, 0x380, anm_GetStartDummies, &c);
 	if (c.n == 0) {
 		return 0;
 	}
@@ -593,7 +593,7 @@ char* d3_PickRandomSceneObjectByName(char* name)
 /* ADDRESS: GOLDTL 0x004bcab0 */
 char* anm_QueueAnimalModel(char* name)
 {
-	gm_QueuedAnimalModels[gm_QueuedAnimalModelCount++] = d3_AcquireModel(name, name);
+	gm_QueuedAnimalModels[gm_QueuedAnimalModelCount++] = d3_PreloadStockObject(name, name);
 	return gm_QueuedAnimalModels[gm_QueuedAnimalModelCount - 1];
 }
 
@@ -604,7 +604,7 @@ void anm_SpawnQueuedAnimals(void)
 
 	for (i = 0; i < gm_QueuedAnimalModelCount; i++) {
 		if (gm_QueuedAnimalModels[i] != 0) {
-			d3_ReleaseModelIfUsed(gm_QueuedAnimalModels[i]);
+			d3_UnPreloadStockObject(gm_QueuedAnimalModels[i]);
 		}
 		gm_QueuedAnimalModels[i] = 0;
 	}

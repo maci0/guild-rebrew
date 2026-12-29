@@ -21,7 +21,7 @@ stateDiagram-v2
     direction LR
     state "Frame loop∶ hotspots registered" as s0
     state "In d2_OpenMeisterbriefDialog" as s1
-    state "In d2_ShowPersonalbuch" as s2
+    state "In ob_Personalbuch" as s2
     state "HUD loop ended" as s3
     [*] --> s0
     s0 --> s1: click-meister
@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Frame loop: hotspots registered |  | initial | The player can click the room's labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
 | In d2_OpenMeisterbriefDialog |  | normal | The player is inside the screen opened by d2_OpenMeisterbriefDialog. The room HUD is suspended until that screen ends. |  |
-| In d2_ShowPersonalbuch |  | normal | The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends. |  |
+| In ob_Personalbuch |  | normal | The player is inside the screen opened by ob_Personalbuch. The room HUD is suspended until that screen ends. |  |
 | HUD loop ended |  | final | The player has left this room view; the hotspots no longer exist. |  |
 
 ## Transitions
@@ -47,15 +47,15 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Frame loop: hotspots registered | click-meister |  | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 1` | `d2_OpenMeisterbriefDialog` | `d2_RunWorkshopBookHud:12` |
 | 1 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWorkshopBookHud:12` |
-| 2 | Frame loop: hotspots registered | click-personal |  | In d2_ShowPersonalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 2` | `d2_ShowPersonalbuch` | `d2_RunWorkshopBookHud:15` |
-| 3 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWorkshopBookHud:15` |
+| 2 | Frame loop: hotspots registered | click-personal |  | In ob_Personalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens ob_Personalbuch on top of the room view. | `opened = 2` | `ob_Personalbuch` | `d2_RunWorkshopBookHud:15` |
+| 3 | In ob_Personalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWorkshopBookHud:15` |
 | 4 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWorkshopBookHud:7` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-meister` | Click ob_MEISTERBRIEF (master certificate) | The player clicks the room object or contact point ob_MEISTERBRIEF (master certificate). |
 | `click-personal` | Click ob_PERSONALBUCH (staff book) | The player clicks the room object or contact point ob_PERSONALBUCH (staff book). |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |

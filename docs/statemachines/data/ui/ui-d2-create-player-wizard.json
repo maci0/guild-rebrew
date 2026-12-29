@@ -32,12 +32,12 @@
     },
     {
       "id": "player-closed",
-      "label": "d2_RunChoosePlayerDialog returns",
+      "label": "main_ChoosePlayerSlow returns",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "profession-closed",
-      "label": "d2_ShowChooseProfessionDialog returns",
+      "label": "main_ChooseProfession returns",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     }
   ],
@@ -72,7 +72,7 @@
       "to": "player",
       "event": "open",
       "calls": [
-        "d2_RunChoosePlayerDialog"
+        "main_ChoosePlayerSlow"
       ],
       "doc": "Copies the record's names into the name globals and sets the city name to \"Eurer Stadt\". The wizard reloads both names from the [Network] section of the game ini at its start (0x0053d4a0), so the record's names are not what it shows.",
       "src": "d2_RunCreatePlayerWizard:3"
@@ -82,7 +82,7 @@
       "to": "profession",
       "event": "player-closed",
       "calls": [
-        "d2_ShowChooseProfessionDialog"
+        "main_ChooseProfession"
       ],
       "doc": "The player data is entered and the profession choice follows. The result of the wizard is ignored.",
       "src": "d2_RunCreatePlayerWizard:7"

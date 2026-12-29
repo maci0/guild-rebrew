@@ -5,17 +5,17 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_UpdateErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.",
+  "summary": "Action kind 0x28, HE_ERNTEN (harvest) in he_ActionNames: a worker harvests one plant of a building's plant map. he_AllocErnten claims the plant and binds the worker; he_RunErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_UpdateErnten",
+      "function": "he_RunErnten",
       "module": "GOLDTL",
       "va": "0x00565ab0",
       "basis": "native"
     },
     {
-      "function": "he_StartErnten",
+      "function": "he_AllocErnten",
       "module": "GOLDTL",
       "va": "0x00565980",
       "basis": "source"
@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_StartErnten: building, plant and worker found, plant unclaimed, worker task_state not 0x28."
+      "doc": "he_AllocErnten: building, plant and worker found, plant unclaimed, worker task_state not 0x28."
     },
     {
       "name": "building_ok",
@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "plt_FindRecordById finds the plant record (+0xb8)."
+      "doc": "plt_FindPlantById finds the plant record (+0xb8)."
     },
     {
       "name": "worker_ok",
@@ -149,7 +149,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The harvest job is over. he_FreeAction released the record.",
+      "doc": "The harvest job is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -162,14 +162,14 @@
       "calls": [
         "gm_AddTime",
         "gm_StartFilteredEntitySearch",
-        "plt_FindRecordById",
+        "plt_FindPlantById",
         "gm_LookupEntityRecordById",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_AssignActionSlot",
         "cm_SendChainRecordLookup"
       ],
       "doc": "Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second.",
-      "src": "he_StartErnten:23"
+      "src": "he_AllocErnten:23"
     },
     {
       "from": "created",
@@ -181,13 +181,13 @@
       "calls": [
         "gm_AddTime",
         "gm_StartFilteredEntitySearch",
-        "plt_FindRecordById",
+        "plt_FindPlantById",
         "gm_LookupEntityRecordById",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The worker cannot harvest this plant, so the job is dropped. The building, plant or worker is missing, the plant is already claimed (+0x10 != -1) or the worker's task_state is already 0x28. When the building exists but the plant is missing or claimed, a found worker is first released with he_AssignActionSlot(building, 0, worker, 0); a worker already busy with task 0x28 is left bound.",
-      "src": "he_StartErnten:41"
+      "src": "he_AllocErnten:41"
     },
     {
       "from": "s0",
@@ -199,7 +199,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist.",
       "src": "0x00566085"
@@ -214,7 +214,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist.",
       "src": "0x00566085"
@@ -229,7 +229,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist.",
       "src": "0x00566085"
@@ -244,7 +244,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist.",
       "src": "0x00566085"
@@ -259,7 +259,7 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist.",
       "src": "0x00566085"
@@ -281,7 +281,7 @@
       ],
       "calls": [
         "evt_LoadScript",
-        "evt_CallScriptFunction",
+        "evt_RunScriptWithCommandline",
         "gm_AddTime"
       ],
       "doc": "If the building scene is the current 3D context, loads Ernten_start_<plant>_<building>.esc and stores its id in +0xb4. Otherwise sets +0xc0 to -1. Next call after 1 second.",
@@ -305,9 +305,9 @@
         "script_running = in_scene"
       ],
       "calls": [
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "evt_LoadScript",
-        "evt_CallScriptFunction",
+        "evt_RunScriptWithCommandline",
         "gm_AddTime"
       ],
       "doc": "Stops the start script if +0xb4 is not -1, loads Ernten_end_<plant>_<building>.esc when in scene. Next call after 10 minutes.",
@@ -325,7 +325,7 @@
         "cm_SendSellObjekt",
         "cm_SendCopyEntityData",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Releases the plant (lookup with type 0 and serial -1), adds 1 << (stage - 1) units of the crop to the storage object 0x2a, queues a new kind 0x28 action for one neighbouring plant of the same type with at least the same stage, releases the worker slot.",
       "src": "0x0056603d"
@@ -339,7 +339,7 @@
       ],
       "calls": [
         "cm_SendChainRecordLookup",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Resends the plant lookup with mode 0 and this action's serial, then frees. Unlike the other exits it does not release the worker slot.",
       "src": "0x00566072"
@@ -353,9 +353,9 @@
     }
   ],
   "notes": [
-    "he_UpdateErnten was NEAR_MATCHING at the time in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_UpdateErnten shows the same control flow.",
+    "he_RunErnten was NEAR_MATCHING at the time in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_RunErnten shows the same control flow.",
     "States 0 and 2 share the tail at 0x00565e37 that copies gm_GameTime to +0x52, calls gm_AddTime and increments action_state.",
     "script_running is a simplification: the script id is only stored when the script file exists and loads.",
-    "Registered in he_RegisterActionHandlers:84 as kind 0x28."
+    "Registered in he_Open2:84 as kind 0x28."
   ]
 }

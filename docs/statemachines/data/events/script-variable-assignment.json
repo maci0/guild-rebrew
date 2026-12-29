@@ -5,10 +5,10 @@
   "parent": "script-statement-dispatch",
   "subsystem": "events",
   "kind": "dispatcher",
-  "summary": "evt_ParseVariableAssignment handles a statement that starts with a variable name. An optional index in square brackets selects an array element, then the delimiter decides: = assigns an expression, ++ adds one, -- subtracts one.",
+  "summary": "evt_ProcessSymbol handles a statement that starts with a variable name. An optional index in square brackets selects an array element, then the delimiter decides: = assigns an expression, ++ adds one, -- subtracts one.",
   "sources": [
     {
-      "function": "evt_ParseVariableAssignment",
+      "function": "evt_ProcessSymbol",
       "module": "GOLDTL",
       "va": "0x00428d50",
       "basis": "source"
@@ -63,7 +63,7 @@
       "id": "assign",
       "label": "Assign",
       "value": "2",
-      "doc": "The expression after = is evaluated and stored in the element. Integers and bytes store the value, floats store the integer converted to float, strings copy the text from evt_StringResult when the expression value is not 0.",
+      "doc": "The expression after = is evaluated and stored in the element. Integers and bytes store the value, floats store the integer converted to float, strings copy the text from evt_StringBuffer when the expression value is not 0.",
       "kind": "final"
     },
     {
@@ -93,43 +93,43 @@
       "to": "nothing",
       "guard": "!is_delim",
       "doc": "No delimiter follows the variable name, so there is nothing to do here.",
-      "src": "evt_ParseVariableAssignment:9"
+      "src": "evt_ProcessSymbol:9"
     },
     {
       "from": "start",
       "to": "assign",
       "guard": "delim == 2",
       "calls": [
-        "evt_EvaluateExpression"
+        "evt_ParseExpression"
       ],
       "doc": "An assignment: the right side is evaluated and written by variable type.",
-      "src": "evt_ParseVariableAssignment:16"
+      "src": "evt_ProcessSymbol:16"
     },
     {
       "from": "start",
       "to": "increment",
       "guard": "delim == 3 && (vtype == 1 || vtype == 2)",
       "doc": "The ++ operator on a counting variable.",
-      "src": "evt_ParseVariableAssignment:32"
+      "src": "evt_ProcessSymbol:32"
     },
     {
       "from": "start",
       "to": "decrement",
       "guard": "delim == 5 && (vtype == 1 || vtype == 2)",
       "doc": "The -- operator on a counting variable.",
-      "src": "evt_ParseVariableAssignment:40"
+      "src": "evt_ProcessSymbol:40"
     },
     {
       "from": "start",
       "to": "nothing",
       "doc": "Another delimiter, or ++ and -- on a string or float variable, is ignored without an error.",
-      "src": "evt_ParseVariableAssignment:15"
+      "src": "evt_ProcessSymbol:15"
     }
   ],
   "notes": [
     "String elements are 0x60 bytes apart; the index is not range checked in this function.",
     "The function always returns 0.",
-    "An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ParseVariableAssignment:16-30).",
-    "The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ParseVariableAssignment:13-15)."
+    "An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ProcessSymbol:16-30).",
+    "The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ProcessSymbol:13-15)."
   ]
 }

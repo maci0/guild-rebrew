@@ -56,7 +56,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Collect candidates | A caller, for example a law or accusation screen, asks the player to pick a person connected to a building. | `callbacks = 0`<br>`result_set = 0`<br>`close_requested = 0`<br>`scroll_buttons = 0` |  | `0x005cff36` |
 | 1 | Collect candidates | automatic | `!rec_valid` | Null record, returns 0 | The caller passed no building record. The function gives up. |  |  | `0x005cff4c` |
-| 2 | Collect candidates | automatic |  | Rows shown | The picker opens and shows the candidates. Scroll buttons appear when more than two people are listed. flag starts at 1, so the first loop pass builds the rows before the first frame. | `scroll_buttons = candidates > 2` | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `io_AppendText` `d2_AddWindowScrollButtons` `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `d2_CreateRadioGroup` | `0x005d0109` |
+| 2 | Collect candidates | automatic |  | Rows shown | The picker opens and shows the candidates. Scroll buttons appear when more than two people are listed. flag starts at 1, so the first loop pass builds the rows before the first frame. | `scroll_buttons = candidates > 2` | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `io_Text` `d2_AddWindowScrollButtons` `gm_MatchesTargetFilter` `gm_CalcEntityFavor` `d2_CreateRadioGroup` | `0x005d0109` |
 | 3 | Rows shown | right-click |  | Rows shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `0x005d0394` |
 | 4 | Rows shown | pick-row | `candidates > 0 && has_callback` | Rows dirty | The player picks a person and the caller's callback acts on that person at once. The picker stays open for further picks. Indirect call cb(slot pointer, rec), then flag = 1 and the radio group handle is reset to -1. | `callbacks++`<br>`result_set = 1` | `d2_ClearRadioGroup` | `0x005d03f3` |
 | 5 | Rows shown | pick-row | `candidates > 0` | Rows shown | The player picks a person. The picker closes and returns that person. | `result_set = 1`<br>`close_requested = 1` |  | `0x005d0413` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 | `enter` | d2_RunLawTargetSelectDialog(rec, filter, titleText, cb) | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `pick-row` | Row button pressed | d2_DialogButtonAction is not -1 and d2_CurrentElementId equals a row button. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | `rec_valid` | input | bool | 1 |  | First argument is not null. |
 | `has_callback` | input | bool | 0 |  | Fourth argument cb is not null. |
 | `candidates` | input | int | 2 | 0..16 | Slots collected into the row array. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `scroll_buttons` | output | bool | 0 |  | d2_AddWindowScrollButtons was called because more than 2 candidates exist. |
 | `callbacks` | output | int | 0 |  | Number of cb(slot, rec) calls. |
 | `result_set` | output | bool | 0 |  | The return value holds a slot pointer instead of 0. |

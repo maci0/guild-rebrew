@@ -14,13 +14,13 @@
       "basis": "source"
     },
     {
-      "function": "gm_HandleLoesegeld",
+      "function": "he_RunLoesegeld",
       "module": "GOLDTL",
       "va": "0x00569a90",
       "basis": "source"
     },
     {
-      "function": "gm_CheckPrivilege",
+      "function": "prv_EvalPriv",
       "module": "GOLDTL",
       "va": "0x004fa5b0",
       "basis": "source"
@@ -71,7 +71,7 @@
     {
       "id": "privilege-dispatch",
       "label": "Privileg handler dispatch",
-      "doc": "Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.",
+      "doc": "Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. prv_EvalPriv validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.",
       "machine": "privilege-dispatch"
     }
   ],

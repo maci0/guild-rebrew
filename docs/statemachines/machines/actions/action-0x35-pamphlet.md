@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-0x35-pamphlet.json`](../../data/actions/action-0x35-pamphlet.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs kind 0x35 (decimal 53), HE_PAMPHLET: a pamphlet against the target at +0xbc. For 24 hours it walks the entity table (768 slots, at most 16 per dispatch, one dispatch per hour after the first) and lowers each living person's favor toward the target by an amount that grows with the owner's advantage in skill 4. When the 24 hours are over it ends.
 
@@ -49,32 +49,32 @@ stateDiagram-v2
 | 0 Spreading | `0` | normal | The pamphlet is going around town and reaches a group of people every hour. +0xc4 = current slot (random start), +0xc8 = step from ai_SlotSearchStepTable, +0xd0 = owner's skill 4. |  |
 | -1 Finished or cancelled | `-1` | normal | The campaign has run its course or was refused. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The author of the pamphlet is gone or dead. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | The campaign is over; the favor already lost is not given back. he_FreeAction cleared the record. |  |
+| Freed |  | final | The campaign is over; the favor already lost is not given back. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `replica` | Being created | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_StartPamphlet:7` |
-| 1 | Being created | create | `!target_found` | -1 Finished or cancelled | The person the pamphlet should attack no longer exists, so the campaign is cancelled at once. |  | `cm_SendSetHE` | `he_StartPamphlet:15` |
-| 2 | Being created | create | `too_many` | -1 Finished or cancelled | Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told. |  | `cm_SendSetHE` `he_NotifyObjektMessage` | `he_StartPamphlet:26` |
-| 3 | Being created | create | `target_protected` | -1 Finished or cancelled | The owner still pays 1 action point and crime 3 is recorded. | `blocked_msg = 1` | `gm_ModifyHealth` `gm_TryRecordCrime` `cm_SendSetHE` `he_NotifyAction0x35Blocked` | `he_StartPamphlet:76` |
-| 4 | Being created | create |  | 0 Spreading | The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started. | `remaining = 768` | `gm_ModifyHealth` `gm_TryRecordCrime` `he_NotifyAction0x35Success` `cm_SendSetHE` | `he_StartPamphlet:85` |
-| 5 | 0 Spreading | tick | `replica \|\| !cmd_done` | 0 Spreading | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunAction53:18` |
-| 6 | 0 Spreading | tick | `!target_found` | -1 Finished or cancelled | The victim died or left during the campaign. The campaign ends. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction53:28` |
-| 7 | 0 Spreading | tick | `expired` | -1 Finished or cancelled | The 24 hours are over. A last group of townspeople is reached and the campaign ends. | `remaining = max(remaining - 16, 0)` | `cm_RequestCopyEntityData` `gm_AddTime` `cm_SendSetHE` | `he_RunAction53:69` |
-| 8 | 0 Spreading | tick | `remaining > 0` | 0 Spreading | The pamphlet reaches up to 16 more townspeople, who now like the victim less. For each person the favor delta = (int)(-gm_BlendWeights(owner skill, person skill 4) * 10 + 1) * mult, with mult = 2 when the owner holds special object 0x2c5. The loop stops after 16 slots; due_time = now + 1 hour is written, see notes. | `remaining = max(remaining - 16, 0)`<br>`batches++` | `gm_BlendWeights` `gm_GetEntitySkill` `cm_RequestCopyEntityData` `gm_AddTime` | `he_RunAction53:65` |
-| 9 | 0 Spreading | tick |  | 0 Spreading | Everybody in town has been reached, but the 24 hours are not over. The campaign sleeps for 1 hour and checks again. |  | `gm_AddTime` | `he_RunAction53:65` |
+| 0 | Being created | create | `replica` | Being created | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_AllocPamphlet:7` |
+| 1 | Being created | create | `!target_found` | -1 Finished or cancelled | The person the pamphlet should attack no longer exists, so the campaign is cancelled at once. |  | `cm_SendSetHE` | `he_AllocPamphlet:15` |
+| 2 | Being created | create | `too_many` | -1 Finished or cancelled | Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told. |  | `cm_SendSetHE` `msg_PamphletFault` | `he_AllocPamphlet:26` |
+| 3 | Being created | create | `target_protected` | -1 Finished or cancelled | The owner still pays 1 action point and crime 3 is recorded. | `blocked_msg = 1` | `gm_ModifyHealth` `gm_TryRecordCrime` `cm_SendSetHE` `msg_PamphletSchutzkreutz` | `he_AllocPamphlet:76` |
+| 4 | Being created | create |  | 0 Spreading | The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started. | `remaining = 768` | `gm_ModifyHealth` `gm_TryRecordCrime` `msg_PamphletTarget` `cm_SendSetHE` | `he_AllocPamphlet:85` |
+| 5 | 0 Spreading | tick | `replica \|\| !cmd_done` | 0 Spreading | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunPamphlet:18` |
+| 6 | 0 Spreading | tick | `!target_found` | -1 Finished or cancelled | The victim died or left during the campaign. The campaign ends. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunPamphlet:28` |
+| 7 | 0 Spreading | tick | `expired` | -1 Finished or cancelled | The 24 hours are over. A last group of townspeople is reached and the campaign ends. | `remaining = max(remaining - 16, 0)` | `cm_RequestCopyEntityData` `gm_AddTime` `cm_SendSetHE` | `he_RunPamphlet:69` |
+| 8 | 0 Spreading | tick | `remaining > 0` | 0 Spreading | The pamphlet reaches up to 16 more townspeople, who now like the victim less. For each person the favor delta = (int)(-gm_BlendWeights(owner skill, person skill 4) * 10 + 1) * mult, with mult = 2 when the owner holds special object 0x2c5. The loop stops after 16 slots; due_time = now + 1 hour is written, see notes. | `remaining = max(remaining - 16, 0)`<br>`batches++` | `gm_BlendWeights` `gm_GetEntitySkill` `cm_RequestCopyEntityData` `gm_AddTime` | `he_RunPamphlet:65` |
+| 9 | 0 Spreading | tick |  | 0 Spreading | Everybody in town has been reached, but the 24 hours are not over. The campaign sleeps for 1 hour and checks again. |  | `gm_AddTime` | `he_RunPamphlet:65` |
 | 10 | any state | cancel |  | -2 Owner invalid | The author of the pamphlet is gone or dead, so the campaign stops. Kind 0x35 is in the list of kinds also cancelled when the owner's health is <= 0. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 11 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction53:15` |
-| 12 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction53:15` |
+| 11 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunPamphlet:15` |
+| 12 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeHandlungsEinheit` | `he_RunPamphlet:15` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartPamphlet | Create handler, run once by he_CreateEventFromRequest. |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `create` | he_AllocPamphlet | Create handler, run once by he_AllocHandlungsEinheit. |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches or is dead: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables
@@ -85,18 +85,18 @@ stateDiagram-v2
 | `cmd_done` | input | bool | 1 |  | cm_GetCommandStatus(pending_command_id) != 0, or no command pending. |
 | `target_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xbc) != 0. |
 | `too_many` | input | bool | 0 |  | More than 4 kind 0x35 records, the new one included, exist at creation. |
-| `target_protected` | input | bool | 0 |  | gm_HasActiveSpecialObject(target, 0x15c) != 0 at creation. |
-| `expired` | input | bool | 0 |  | gm_CompareGameTime(+0xac, gm_GameTime) != 1: the end time (creation + 24 hours) has passed. |
+| `target_protected` | input | bool | 0 |  | ob_PotionActive(target, 0x15c) != 0 at creation. |
+| `expired` | input | bool | 0 |  | gm_VergleicheDatum(+0xac, gm_GameTime) != 1: the end time (creation + 24 hours) has passed. |
 | `remaining` | internal | int | 768 | 0..768 | f_cc (+0xcc): entity slots still to visit, 0x300 at start. |
 | `batches` | output | int | 0 |  | Dispatches that visited slots. |
-| `blocked_msg` | output | bool | 0 |  | 1 after he_NotifyAction0x35Blocked. |
+| `blocked_msg` | output | bool | 0 |  | 1 after msg_PamphletSchutzkreutz. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunAction53` | C source | EXACT | GOLDTL `0x0054c500` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartPamphlet` | C source | EXACT | GOLDTL `0x0054c240` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_RunPamphlet` | C source | EXACT | GOLDTL `0x0054c500` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocPamphlet` | C source | EXACT | GOLDTL `0x0054c240` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines
@@ -105,5 +105,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The first dispatch comes 1 minute after creation. After each batch he_RunAction53:63-66 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.
-- On a replica the create handler initialises nothing; the state stays 0 from he_CreateEventFromRequest and the handler returns at he_RunAction53:18 until cm_ExSetHE delivers -1.
+- The first dispatch comes 1 minute after creation. After each batch he_RunPamphlet:63-66 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.
+- On a replica the create handler initialises nothing; the state stays 0 from he_AllocHandlungsEinheit and the handler returns at he_RunPamphlet:18 until cm_ExSetHE delivers -1.

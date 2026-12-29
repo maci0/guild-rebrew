@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x2c: blackmail someone (Erpressen). It presets privilege id 4 in the request and lets ai_SelectPrivTarget validate it and choose the target.",
   "sources": [
     {
-      "function": "ai_StartErpressen",
+      "function": "am_PssblErpressung",
       "module": "GOLDTL",
       "va": "0x0049d0d0",
       "status": "RELOC",
@@ -35,13 +35,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartErpressen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblErpressung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartErpressen()",
+      "label": "am_PssblErpressung()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -84,7 +84,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartErpressen:1",
+      "src": "am_PssblErpressung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -94,7 +94,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartErpressen:1",
+      "src": "am_PssblErpressung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -104,7 +104,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartErpressen:1",
+      "src": "am_PssblErpressung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -112,13 +112,13 @@
       "to": "rejected",
       "guard": "k != 0",
       "returns": "0",
-      "src": "ai_StartErpressen:18",
+      "src": "am_PssblErpressung:18",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-k",
       "to": "c-target",
-      "src": "ai_StartErpressen:9",
+      "src": "am_PssblErpressung:9",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -132,18 +132,18 @@
         "ai_SelectPrivTarget"
       ],
       "returns": "0x2c",
-      "src": "ai_StartErpressen:15",
+      "src": "am_PssblErpressung:15",
       "doc": "The actor holds the privilege and a victim was found."
     },
     {
       "from": "c-target",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartErpressen:18",
+      "src": "am_PssblErpressung:18",
       "doc": "The actor lacks the privilege or no victim fits."
     }
   ],
   "notes": [
-    "ai_StartErpressen: GOLD 0x0049d690, GOLDDE 0x0049d6a0, GOLDTL 0x0049d0d0 and GOLDDETL 0x0048bb10."
+    "am_PssblErpressung: GOLD 0x0049d690, GOLDDE 0x0049d6a0, GOLDTL 0x0049d0d0 and GOLDDETL 0x0048bb10."
   ]
 }

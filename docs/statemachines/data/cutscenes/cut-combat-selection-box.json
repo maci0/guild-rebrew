@@ -154,8 +154,8 @@
       "calls": [
         "gm_GetEntityControlMask",
         "cut_DispatchTacticalOrder",
-        "d3snd_PlaySoundEffect",
-        "d3_SetObjectGreyTint"
+        "snd_Speech",
+        "d3t_HighlightObject"
       ],
       "src": "cut_UpdateCombatSelectionBox:37",
       "doc": "All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear."
@@ -177,11 +177,12 @@
       "calls": [
         "cut_ClearStatusOverlaySlots"
       ],
-      "src": "cut_UpdateCombatSelectionBox:92",
+      "src": "cut_UpdateCombatSelectionBox:82",
       "doc": "The player drops the selection."
     }
   ],
   "notes": [
+    "Gold T&L clears the flags through 32 combat status overlays at a 0x21c stride. The first overlay's object pointer is at offset 0x184 in gm_SmallEntityTable.",
     "Which fighters the frame catches is decided in the frame drawing code, not here; the count is an input of the model.",
     "The recovered name io_LeftButtonDoubleClicked is misleading: the code uses the flag as the held button."
   ]

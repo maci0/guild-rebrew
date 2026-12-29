@@ -4,7 +4,7 @@ Generated from [`data/events/script-expression-eval.json`](../../data/events/scr
 
 [Atlas](../../README.md) / [events](README.md) / [All systems of the game](../app/game-systems.md) / [Event scripts overview](events-overview.md) / [Event script slot lifecycle](script-slot-lifecycle.md) / [Script statement interpreter](script-statement-dispatch.md)
 
-evt_EvaluateExpression computes the value of one script expression: a command argument, an if or while condition, an array index or the right side of an assignment. It reads operands and operators left to right with no operator precedence, keeps a running integer value and a pending operator, and recurses for parentheses and for the right side of a comparison.
+evt_ParseExpression computes the value of one script expression: a command argument, an if or while condition, an array index or the right side of an assignment. It reads operands and operators left to right with no operator precedence, keeps a running integer value and a pending operator, and recurses for parentheses and for the right side of a comparison.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/script-expression-eval)
 
@@ -67,35 +67,35 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Reading | token | `tok == 0` | Script error | A word that is neither variable, command nor literal. The log gets Unknown symbol with the word. | returns `0` | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_EvaluateExpression:129` |
-| 1 | Reading | token | `tok == 2 && !index_ok` | Script error | A variable was indexed outside its size. The log gets Array index out of bounce (spelling as in the game) with the variable name. | returns `0` | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_EvaluateExpression:68` |
-| 2 | Reading | token | `tok == 1 && (delim == 13 \|\| delim == 28)` | Closed by bracket | The closing parenthesis of a command call or sub expression, or the closing bracket of an index. | returns `value` |  | `evt_EvaluateExpression:150` |
-| 3 | Reading | token | `tok == 1 && delim == 17` | Comparison result | The operator < compares the value so far with the rest of the expression and yields 1 or 0. | returns `value < rhs` | `evt_EvaluateExpression` | `evt_EvaluateExpression:152` |
-| 4 | Reading | token | `tok == 1 && delim == 19` | Comparison result | The operator > compares the value so far with the rest of the expression and yields 1 or 0. | returns `value > rhs` | `evt_EvaluateExpression` | `evt_EvaluateExpression:154` |
-| 5 | Reading | token | `tok == 1 && delim == 1` | Comparison result | The operator == compares the value so far with the rest of the expression and yields 1 or 0. | returns `value == rhs` | `evt_EvaluateExpression` | `evt_EvaluateExpression:156` |
-| 6 | Reading | token | `tok == 1 && delim == 7` | Comparison result | The operator != compares the value so far with the rest of the expression and yields 1 or 0. | returns `value != rhs` | `evt_EvaluateExpression` | `evt_EvaluateExpression:158` |
-| 7 | Reading | token | `tok == 1 && delim == 16` | Comparison result | The operator <= compares the value so far with the rest of the expression and yields 1 or 0. | returns `value <= rhs` | `evt_EvaluateExpression` | `evt_EvaluateExpression:160` |
-| 8 | Reading | token | `tok == 1 && delim == 18` | Comparison result | The operator >= compares the value so far with the rest of the expression and yields 1 or 0. | returns `value >= rhs` | `evt_EvaluateExpression` | `evt_EvaluateExpression:162` |
-| 9 | Reading | token | `tok == 1 && delim == 23` | Comparison result | The operator && combines the value so far with the rest of the expression bit by bit, so it only acts as a logic operator on 0 and 1 values. | returns `rhs & value` | `evt_EvaluateExpression` | `evt_EvaluateExpression:164` |
-| 10 | Reading | token | `tok == 1 && delim == 22` | Comparison result | The operator \|\| combines the value so far with the rest of the expression bit by bit, so it only acts as a logic operator on 0 and 1 values. | returns `rhs \| value` | `evt_EvaluateExpression` | `evt_EvaluateExpression:166` |
-| 11 | Reading | token | `tok == 1 && (delim == 10 \|\| delim == 11)` | Expression end | A comma ends one argument, a semicolon ends the statement. After a semicolon the evaluator also pops a brace-less while entry and jumps back to the loop head, like the statement loop does. | returns `value` |  | `evt_EvaluateExpression:24` |
-| 12 | Reading | token | `tok == 12` | Expression end | The script text ended in the middle of an expression. | returns `value` |  | `evt_EvaluateExpression:193` |
-| 13 | Reading | token | `tok == 1 && delim != 12` | Reading | An arithmetic operator or another delimiter is remembered as the pending operator. It also clears the child script prefix. | `op = delim` |  | `evt_EvaluateExpression:192` |
-| 14 | Reading | token | `tok == 11` | Reading | A child script name sets the scope for the next variable and skips the dot. It also drops the pending operator: the running value is overwritten with the previous operand and the next operand replaces it, so a + child.x yields only child.x. | `op = 2` |  | `evt_EvaluateExpression:139` |
-| 15 | Reading | token | `op == 2` | Reading | Plain value: the operand becomes the running value. This is the state at the start and after an assignment sign. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = n`<br>`op = 0` |  | `evt_EvaluateExpression:170` |
-| 16 | Reading | token | `op == 4` | Reading | Addition. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value + n`<br>`op = 0` |  | `evt_EvaluateExpression:173` |
-| 17 | Reading | token | `op == 6` | Reading | Subtraction. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value - n`<br>`op = 0` |  | `evt_EvaluateExpression:176` |
-| 18 | Reading | token | `op == 21` | Reading | Multiplication. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value * n`<br>`op = 0` |  | `evt_EvaluateExpression:182` |
-| 19 | Reading | token | `op == 24` | Reading | Bitwise or with a single bar. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value \| n`<br>`op = 0` |  | `evt_EvaluateExpression:185` |
-| 20 | Reading | token | `op == 25` | Reading | Bitwise and with a single ampersand. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value & n`<br>`op = 0` |  | `evt_EvaluateExpression:188` |
-| 21 | Reading | token | `op == 20 && n != 0` | Reading | Integer division of the running value by the operand. | `value = value / n`<br>`op = 0` |  | `evt_EvaluateExpression:180` |
-| 22 | Reading | token |  | Reading | An operand with no usable pending operator leaves the value unchanged. | `op = 0` |  | `evt_EvaluateExpression:169` |
+| 0 | Reading | token | `tok == 0` | Script error | A word that is neither variable, command nor literal. The log gets Unknown symbol with the word. | returns `0` | `evt_ScriptError` `evt_ExitScript` | `evt_ParseExpression:129` |
+| 1 | Reading | token | `tok == 2 && !index_ok` | Script error | A variable was indexed outside its size. The log gets Array index out of bounce (spelling as in the game) with the variable name. | returns `0` | `evt_ScriptError` `evt_ExitScript` | `evt_ParseExpression:68` |
+| 2 | Reading | token | `tok == 1 && (delim == 13 \|\| delim == 28)` | Closed by bracket | The closing parenthesis of a command call or sub expression, or the closing bracket of an index. | returns `value` |  | `evt_ParseExpression:150` |
+| 3 | Reading | token | `tok == 1 && delim == 17` | Comparison result | The operator < compares the value so far with the rest of the expression and yields 1 or 0. | returns `value < rhs` | `evt_ParseExpression` | `evt_ParseExpression:152` |
+| 4 | Reading | token | `tok == 1 && delim == 19` | Comparison result | The operator > compares the value so far with the rest of the expression and yields 1 or 0. | returns `value > rhs` | `evt_ParseExpression` | `evt_ParseExpression:154` |
+| 5 | Reading | token | `tok == 1 && delim == 1` | Comparison result | The operator == compares the value so far with the rest of the expression and yields 1 or 0. | returns `value == rhs` | `evt_ParseExpression` | `evt_ParseExpression:156` |
+| 6 | Reading | token | `tok == 1 && delim == 7` | Comparison result | The operator != compares the value so far with the rest of the expression and yields 1 or 0. | returns `value != rhs` | `evt_ParseExpression` | `evt_ParseExpression:158` |
+| 7 | Reading | token | `tok == 1 && delim == 16` | Comparison result | The operator <= compares the value so far with the rest of the expression and yields 1 or 0. | returns `value <= rhs` | `evt_ParseExpression` | `evt_ParseExpression:160` |
+| 8 | Reading | token | `tok == 1 && delim == 18` | Comparison result | The operator >= compares the value so far with the rest of the expression and yields 1 or 0. | returns `value >= rhs` | `evt_ParseExpression` | `evt_ParseExpression:162` |
+| 9 | Reading | token | `tok == 1 && delim == 23` | Comparison result | The operator && combines the value so far with the rest of the expression bit by bit, so it only acts as a logic operator on 0 and 1 values. | returns `rhs & value` | `evt_ParseExpression` | `evt_ParseExpression:164` |
+| 10 | Reading | token | `tok == 1 && delim == 22` | Comparison result | The operator \|\| combines the value so far with the rest of the expression bit by bit, so it only acts as a logic operator on 0 and 1 values. | returns `rhs \| value` | `evt_ParseExpression` | `evt_ParseExpression:166` |
+| 11 | Reading | token | `tok == 1 && (delim == 10 \|\| delim == 11)` | Expression end | A comma ends one argument, a semicolon ends the statement. After a semicolon the evaluator also pops a brace-less while entry and jumps back to the loop head, like the statement loop does. | returns `value` |  | `evt_ParseExpression:24` |
+| 12 | Reading | token | `tok == 12` | Expression end | The script text ended in the middle of an expression. | returns `value` |  | `evt_ParseExpression:193` |
+| 13 | Reading | token | `tok == 1 && delim != 12` | Reading | An arithmetic operator or another delimiter is remembered as the pending operator. It also clears the child script prefix. | `op = delim` |  | `evt_ParseExpression:192` |
+| 14 | Reading | token | `tok == 11` | Reading | A child script name sets the scope for the next variable and skips the dot. It also drops the pending operator: the running value is overwritten with the previous operand and the next operand replaces it, so a + child.x yields only child.x. | `op = 2` |  | `evt_ParseExpression:139` |
+| 15 | Reading | token | `op == 2` | Reading | Plain value: the operand becomes the running value. This is the state at the start and after an assignment sign. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = n`<br>`op = 0` |  | `evt_ParseExpression:170` |
+| 16 | Reading | token | `op == 4` | Reading | Addition. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value + n`<br>`op = 0` |  | `evt_ParseExpression:173` |
+| 17 | Reading | token | `op == 6` | Reading | Subtraction. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value - n`<br>`op = 0` |  | `evt_ParseExpression:176` |
+| 18 | Reading | token | `op == 21` | Reading | Multiplication. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value * n`<br>`op = 0` |  | `evt_ParseExpression:182` |
+| 19 | Reading | token | `op == 24` | Reading | Bitwise or with a single bar. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value \| n`<br>`op = 0` |  | `evt_ParseExpression:185` |
+| 20 | Reading | token | `op == 25` | Reading | Bitwise and with a single ampersand. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value & n`<br>`op = 0` |  | `evt_ParseExpression:188` |
+| 21 | Reading | token | `op == 20 && n != 0` | Reading | Integer division of the running value by the operand. | `value = value / n`<br>`op = 0` |  | `evt_ParseExpression:180` |
+| 22 | Reading | token |  | Reading | An operand with no usable pending operator leaves the value unchanged. | `op = 0` |  | `evt_ParseExpression:169` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `token` | evt_ReadToken | The next token of the expression is read. |
+| `token` | evt_GetToken | The next token of the expression is read. |
 
 ## Variables
 
@@ -113,18 +113,18 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_EvaluateExpression` | C source | EXACT | GOLDTL `0x00428800` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_EvaluateExpression` | C source | EXACT | GOLD `0x00429f30` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
-| `evt_InitScriptEngine` | native disassembly | EXACT | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ParseExpression` | C source | EXACT | GOLDTL `0x00428800` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_ParseExpression` | C source | EXACT | GOLD `0x00429f30` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
+| `evt_Open` | native disassembly | EXACT | GOLDTL `0x00429920` | [`script.c`](../../../../src/Develop/Units/script/script.c) |
 
 ## Notes
 
 - Evaluation is strictly left to right: 2 + 3 * 4 gives 20.
-- The loop also ends, returning the running value, when the script's running flag (mask evt_SCRIPT_RUNNING of +0x124) is cleared, for example by an error inside a command called from the expression (evt_EvaluateExpression:18).
+- The loop also ends, returning the running value, when the script's running flag (mask evt_SCRIPT_RUNNING of +0x124) is cleared, for example by an error inside a command called from the expression (evt_ParseExpression:18).
 - The division branch has no zero check in the code; n == 0 with a pending slash divides by zero natively. The model leaves that case to the last transition instead.
 - Float literals (token kind 6) are read but not evaluated, and float, void and unknown typed variables keep the previous operand value.
-- Before each token the evaluator searches ahead (evt_FindLogicalOp) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.
-- String operands are copied to the shared buffer evt_StringResult; the integer value is the buffer or element address.
+- Before each token the evaluator searches ahead (evt_SearchOperator) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.
+- String operands are copied to the shared buffer evt_StringBuffer; the integer value is the buffer or element address.
 - An opening parenthesis (delimiter 12) is treated as an operand: the recursive result is combined by the pending operator at once (case 0xc of the first switch).
-- Delimiter ids are the positions in the 5 byte delimiter table filled by evt_InitScriptEngine (order taken from the slot constants in the C file).
-- GOLD compiles the same routine as evt_EvaluateExpression (0x00429f30). Its native code is instruction for instruction equal to GOLDTL evt_EvaluateExpression (0x00428800, RELOC) once addresses are masked: the same 22 calls in the same order (the self calls, and the formatter 0x005de7a2 in place of 0x0064d41a); only the 8 trailing padding bytes differ.
+- Delimiter ids are the positions in the 5 byte delimiter table filled by evt_Open (order taken from the slot constants in the C file).
+- GOLD compiles the same routine as evt_ParseExpression (0x00429f30). Its native code is instruction for instruction equal to GOLDTL evt_ParseExpression (0x00428800, RELOC) once addresses are masked: the same 22 calls in the same order (the self calls, and the formatter 0x005de7a2 in place of 0x0064d41a); only the 8 trailing padding bytes differ.

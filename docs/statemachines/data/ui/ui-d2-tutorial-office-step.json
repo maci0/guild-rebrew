@@ -36,7 +36,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "amt_ApplyForOffice was called."
+      "doc": "amt_RequestBewerbung was called."
     }
   ],
   "events": [
@@ -80,7 +80,7 @@
       "to": "triggered",
       "event": "action0",
       "calls": [
-        "amt_TriggerOfficeActionByType"
+        "amt_HackAmt"
       ],
       "src": "d2_RunTutorialOfficeStep:8",
       "doc": "The tutorial script wants the office event to start now."
@@ -95,7 +95,7 @@
       ],
       "calls": [
         "amt_SelectOfficeCandidates",
-        "amt_ApplyForOffice"
+        "amt_RequestBewerbung"
       ],
       "src": "d2_RunTutorialOfficeStep:20",
       "doc": "The tutorial script asks for an application: the first character slot in state 5 (a computer-controlled dynasty member) applies for the first office amt_SelectOfficeCandidates offers it."

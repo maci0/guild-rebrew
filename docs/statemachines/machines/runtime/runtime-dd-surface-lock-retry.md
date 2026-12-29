@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-dd-surface-lock-retry.json`](../../data/ru
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-GOLD edition only. dd_LockPrimarySurface locks a DirectDraw surface for direct pixel access. When DirectDraw reports the surface memory as lost (0x887601c2, which happens after the player switches away from the full screen game), the surface is restored and the lock retried.
+GOLD edition only. dd_LockSurface locks a DirectDraw surface for direct pixel access. When DirectDraw reports the surface memory as lost (0x887601c2, which happens after the player switches away from the full screen game), the surface is restored and the lock retried.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-dd-surface-lock-retry)
 
@@ -45,17 +45,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not locked | lock |  | Lock requested | The surface description size is set to 124 bytes and Lock is called. | `retries = 0`<br>`ret = 0` |  | `dd_LockPrimarySurface:11` |
-| 1 | Lock requested | lock-ok |  | Surface locked | The lock succeeded. Pixel depth in bits and bytes, the pitch in bytes and the pitch divided by a global unit are stored for the pixel routines. | `ret = 1` |  | `dd_LockPrimarySurface:20` |
-| 2 | Lock requested | lock-lost | `restore_ok` | Lock requested | The surface memory was lost and could be restored, so the lock is asked for again. | `retries++` |  | `dd_LockPrimarySurface:17` |
-| 3 | Lock requested | lock-lost |  | Lock failed | The surface was lost and cannot be restored yet, for example because the game is still in the background. |  |  | `dd_LockPrimarySurface:18` |
-| 4 | Lock requested | lock-error |  | Lock failed | Any other error ends the attempt at once. |  |  | `dd_LockPrimarySurface:18` |
+| 0 | Not locked | lock |  | Lock requested | The surface description size is set to 124 bytes and Lock is called. | `retries = 0`<br>`ret = 0` |  | `dd_LockSurface:11` |
+| 1 | Lock requested | lock-ok |  | Surface locked | The lock succeeded. Pixel depth in bits and bytes, the pitch in bytes and the pitch divided by a global unit are stored for the pixel routines. | `ret = 1` |  | `dd_LockSurface:20` |
+| 2 | Lock requested | lock-lost | `restore_ok` | Lock requested | The surface memory was lost and could be restored, so the lock is asked for again. | `retries++` |  | `dd_LockSurface:17` |
+| 3 | Lock requested | lock-lost |  | Lock failed | The surface was lost and cannot be restored yet, for example because the game is still in the background. |  |  | `dd_LockSurface:18` |
+| 4 | Lock requested | lock-error |  | Lock failed | Any other error ends the attempt at once. |  |  | `dd_LockSurface:18` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `lock` | dd_LockPrimarySurface(surface) | Drawing code wants to write pixels into the surface. |
+| `lock` | dd_LockSurface(surface) | Drawing code wants to write pixels into the surface. |
 | `lock-ok` | Lock returns 0 | DirectDraw granted the lock. |
 | `lock-lost` | Lock returns 0x887601c2 | DirectDraw reports that the surface was lost. |
 | `lock-error` | Lock returns another error | Any other failure of the lock call. |
@@ -72,10 +72,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_LockPrimarySurface` | C source | RELOC | GOLD `0x0041ddb0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_LockSurface` | C source | RELOC | GOLD `0x0041ddb0` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 
 - The loop has no retry limit. It ends when Lock succeeds, Restore fails or Lock fails for another reason.
-- Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_LockPrimarySurface:13, dd_LockPrimarySurface:17).
-- Only GOLD and GOLDDE have a row for the function. The software viewport clear and the surface lock call it (dd_PresentDrawingBuffer:24, dd_LockDrawingBuffer:27).
+- Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_LockSurface:13, dd_LockSurface:17).
+- Only GOLD and GOLDDE have a row for the function. The software viewport clear and the surface lock call it (dd_Flip:24, dd_StartDrawing:27).

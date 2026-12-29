@@ -3,7 +3,9 @@
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #include <stdlib.h>
 #endif
+#define PLANT_DECLARE_CLIENT_SETTER
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
+#undef PLANT_DECLARE_CLIENT_SETTER
 #include "Units/d3/d3_storage.h"
 #include "DieGildeAddOn/windows/windows_storage.h"
 #include "DieGildeAddOn/ai/ai_storage.h"
@@ -144,15 +146,15 @@ typedef struct {
 	AI_WALK_CELL* cells;
 } AI_WALK_MAP;
 
-int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_SetNodePosition(void*, float*);
-void d3_SetSubtreeVisible(void*, int);
-char* d3sm_CreateMap(int* floor, int n, int mode);
-int lc_GetBauplatzPrefix(int key, char* out);
-int d3_TransformPoint(char* object, char* pos, float* result);
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
-int d3_CollectUnusedSceneObjects(int, int*);
-void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab);
+int d3_LoadObjectGroup(char* path, void* stream, char* parent);
+void d3_SetObjectPosition(void*, float*);
+void d3_SetObjectTreeVisible(void*, int);
+char* d3sm_Create(int* floor, int n, int mode);
+int lc_GetGebaeudeBauklasse(int key, char* out);
+int d3r_World(char* object, char* pos, float* result);
+char d3_EnumObjectsUniverse(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
+int lc_GetBauplatzObjects(int, int*);
+void plt_InitPlantMap(D3_PFLANZEN_MAP_ENTRY* tab);
 #endif
 
 PLANT_INFO plt_PlantInfo[4] = {
@@ -184,7 +186,7 @@ RD_SUPERMAP_STATE rd_SupermapState;
 /* ADDRESS: GOLDDETL 0x004aaa00 */
 /* ADDRESS: SERVERDE 0x100139a0 */
 /* ADDRESS: GOLDDE 0x004bc5a0 */
-char* plt_FindPlantInfo(int key)
+char* plt_GetInfo(int key)
 {
 	unsigned int idx;
 
@@ -204,7 +206,7 @@ char* plt_FindPlantInfo(int key)
 /* ADDRESS: GOLDDETL 0x004aaa50 */
 /* ADDRESS: SERVERDE 0x100139f0 */
 /* ADDRESS: GOLDDE 0x004bc5f0 */
-char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
+char* plt_FindPlantEntry(char* base, unsigned int type1, unsigned int type2)
 {
 	int i;
 	char* record_cursor;
@@ -230,7 +232,7 @@ char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
 /* ADDRESS: GOLDTL 0x004bcc20 */
 /* ADDRESS: GOLDDETL 0x004aaaa0 */
 /* ADDRESS: GOLDDE 0x004bc640 */
-char* plt_FindRecordByOwner(char* base, int owner)
+char* plt_FindPlantByObject(char* base, int owner)
 {
 	char* p;
 	int i;
@@ -247,7 +249,7 @@ char* plt_FindRecordByOwner(char* base, int owner)
 /* ADDRESS: GOLDTL 0x004bcc50 */
 /* ADDRESS: GOLDDETL 0x004aaad0 */
 /* ADDRESS: GOLDDE 0x004bc670 */
-char* plt_FindRecordById(char* base, int id)
+char* plt_FindPlantById(char* base, int id)
 {
 	char* p;
 	int i;
@@ -266,7 +268,7 @@ char* plt_FindRecordById(char* base, int id)
 /* ADDRESS: GOLDDETL 0x004aab00 */
 /* ADDRESS: SERVERDE 0x10013a40 */
 /* ADDRESS: GOLDDE 0x004bc6a0 */
-int plt_FindCoveringPlant(char* base, int map_x, int map_y)
+int plt_FindPlantEntryWithSize(char* base, int map_x, int map_y)
 {
 	int i;
 	char* rec;
@@ -304,7 +306,7 @@ int plt_FindCoveringPlant(char* base, int map_x, int map_y)
 /* ADDRESS: GOLDDETL 0x004aab70 */
 /* ADDRESS: SERVERDE 0x10013ab0 */
 /* ADDRESS: GOLDDE 0x004bc710 */
-int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int map_y, int footprint_width)
+int plt_PlantEntryValid(int zone_table, unsigned int map_x, unsigned int map_y, int footprint_width)
 {
 	int i;
 	int j;
@@ -329,7 +331,7 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int m
 	}
 	for (j = 0; j < footprint_width; j++) {
 		for (i = 0; i < footprint_width; i++) {
-			if (plt_FindCoveringPlant(
+			if (plt_FindPlantEntryWithSize(
 					(char*) zone_table,
 					map_x + i - footprint_width / 2,
 					map_y + j - footprint_width / 2
@@ -355,9 +357,9 @@ int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int 
 	int i;
 	unsigned char marker;
 
-	map = (char*) plt_FindPlantInfo(plant_id);
+	map = (char*) plt_GetInfo(plant_id);
 	if (zone_table == 0) {
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
 			0x83,
 			"plt_SetPlantMap(): Map is not alloced or PlantInfo not found...",
@@ -400,7 +402,7 @@ int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int 
 		record_cursor += 0x18;
 	}
 #endif
-	LogMessageInternal(
+	err_DoLog(
 		"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
 		0x9b,
 		"plt_SetPlantMap(): Could not find map-entry!",
@@ -449,7 +451,7 @@ char rd_AddBKBox(char* name)
 	int i;
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 290, "rd_AddBKBox(): enter", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 290, "rd_AddBKBox(): enter", 1);
 	if (strnicmp(name, "bk_", 3) != 0 && strnicmp(name, "!bk_", 4) != 0) {
 		return 1;
 	}
@@ -515,7 +517,7 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 	}
 	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 358, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 358, buf, 1);
 	return 0;
 }
 #endif
@@ -525,7 +527,7 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 /* ADDRESS: GOLDTL 0x004bcda0 */
 /* ADDRESS: GOLDDETL 0x004aac20 */
 /* ADDRESS: GOLDDE 0x004bc7c0 */
-char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode)
+char* plt_SetPlantMap(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode)
 {
 	PLANT_SLOT* table;
 	PLANT_SLOT* slot;
@@ -533,7 +535,7 @@ char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int
 	char* cursor;
 	int i;
 
-	info = plt_FindPlantInfo(id);
+	info = plt_GetInfo(id);
 	table = tab;
 	i = 0;
 	if (table != 0) {
@@ -576,14 +578,14 @@ char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int
 			else {
 				slot->state = 0xff;
 				if (slot->object != 0) {
-					d3_DestroyObject(slot->object);
+					d3_KillObject(slot->object);
 					slot->object = 0;
 				}
 			}
 		}
 		else {
 			if (slot->object != 0) {
-				d3_DestroyObject(slot->object);
+				d3_KillObject(slot->object);
 				slot->object = 0;
 			}
 			init_SetPflanzenMap((char*) slot, mode);
@@ -604,7 +606,7 @@ char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int
 /* ADDRESS: GOLD 0x004bc8d0 */
 /* ADDRESS: GOLDDETL 0x004aad30 */
 /* ADDRESS: GOLDDE 0x004bc8d0 */
-void plt_UpdatePlantStages(void* entries)
+void plt_HandleGrowing(void* entries)
 {
 	plt_UpdatePlantStages_Entry* tab = entries;
 	unsigned char* plant_info;
@@ -615,13 +617,13 @@ void plt_UpdatePlantStages(void* entries)
 	for (i = 0; i < 64; i++) {
 		if (tab[i].state != -1) {
 			if (tab[i].obj != 0) {
-				d3_DestroyObject((tab[i].obj));
+				d3_KillObject((tab[i].obj));
 				tab[i].obj = 0;
 			}
 			id = tab[i].id;
-			plant_info = (unsigned char*) plt_FindPlantInfo(id);
+			plant_info = (unsigned char*) plt_GetInfo(id);
 			if (plant_info == 0) {
-				plant_info = (unsigned char*) plt_FindPlantInfo(id);
+				plant_info = (unsigned char*) plt_GetInfo(id);
 			}
 			growth = tab[i].state;
 			if (growth < plant_info[0x44]) {
@@ -629,7 +631,7 @@ void plt_UpdatePlantStages(void* entries)
 			}
 		}
 	}
-	d3_ShowPflanzenMapEntries((D3_PFLANZEN_MAP_ENTRY*) tab);
+	plt_InitPlantMap((D3_PFLANZEN_MAP_ENTRY*) tab);
 }
 
 /* ADDRESS: GOLDTL 0x004bcf20 */
@@ -647,7 +649,7 @@ void init_SetPflanzenMap(char* slot, int mode)
 	int axis_value;
 	int growth_stage;
 
-	info = plt_FindPlantInfo(*(unsigned short*) (slot + 0xa));
+	info = plt_GetInfo(*(unsigned short*) (slot + 0xa));
 	if (mode == 0) {
 		growth_stage = *(signed char*) (slot + 0xd) / (unsigned char) info[0x43];
 		if (growth_stage < 1) {
@@ -662,10 +664,10 @@ void init_SetPflanzenMap(char* slot, int mode)
 		}
 		sprintf(model_path, "%svegetation/*pfl_%s_0%i_FALL.ogr", d3_GroupsPath, info + 2, growth_stage);
 	}
-	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(model_path, 0, 0);
+	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectGroup)(model_path, 0, 0);
 	if (obj == NULL) {
 		sprintf(text_buffer, "init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...", model_path);
-		ReportMessage(text_buffer);
+		err_Inform(text_buffer);
 		return;
 	}
 	*(char**) (slot + 0x14) = obj;
@@ -694,10 +696,10 @@ void init_SetPflanzenMap(char* slot, int mode)
 		axis_value =
 			*(unsigned char*) (*(int*) mat * (unsigned char) slot[9] + *(int*) (mat + 0x10) + (unsigned char) slot[8]);
 		pos[2] += (axis_value * *(float*) (mat + FLOOR_GRID + 0x38));
-		d3_SetNodePosition(obj, pos);
+		d3_SetObjectPosition(obj, pos);
 	}
 #ifdef REBREW_GOLD
-	d3_UpdateObjectHierarchyLighting(obj);
+	d3l_CalcObjectTree(obj);
 #endif
 }
 
@@ -705,7 +707,7 @@ void init_SetPflanzenMap(char* slot, int mode)
 /* ADDRESS: GOLDDE 0x004bcb90 */
 /* ADDRESS: GOLDTL 0x004bd150 */
 /* ADDRESS: GOLDDETL 0x004aafd0 */
-void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
+void plt_InitPlantMap(D3_PFLANZEN_MAP_ENTRY* tab)
 {
 	int i;
 
@@ -718,7 +720,7 @@ void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
 						continue;
 					}
 				}
-				d3_SetSubtreeVisible(tab[i].obj, 1);
+				d3_SetObjectTreeVisible(tab[i].obj, 1);
 			}
 		}
 	}
@@ -727,14 +729,14 @@ void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
 /* ADDRESS: GOLDTL 0x004bd1a0 */
 /* ADDRESS: GOLDDETL 0x004ab020 */
 /* ADDRESS: GOLDDE 0x004bcbe0 */
-void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
+void plt_ClearPlantMap(SUBTREE_SLOT_ENTRY* slots)
 {
 	int i;
 
 	if (slots != 0) {
 		for (i = 0; i < 64; i++) {
 			if (slots[i].state != 0xff && slots[i].obj != 0) {
-				d3_SetSubtreeVisible(slots[i].obj, 0);
+				d3_SetObjectTreeVisible(slots[i].obj, 0);
 			}
 		}
 	}
@@ -804,7 +806,7 @@ char d3_CollectBkBoundingBox(char* name)
 /* ADDRESS: GOLDDETL 0x004ab060 */
 /* ADDRESS: GOLDDE 0x004bcc20 */
 /* ADDRESS: GOLD 0x004bcc20 */
-int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
+int rd_SetRoad(int sceneObjectArg, int typeIdArg)
 {
 	char name[0x40];
 	char ctx[0x54];
@@ -836,7 +838,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	if ((*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)) == 0) {
 		return 0;
 	}
-	SUPERMAP->map = d3sm_CreateMap(
+	SUPERMAP->map = d3sm_Create(
 		(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
 		*(*(int**) ((char*) d3_SceneCtxData.d3_Universes + 0xac)),
 		2
@@ -862,17 +864,17 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	if (SUPERMAP->nodeKindB == -1) {
 		SUPERMAP->nodeKindB = 2;
 	}
-	rd_AddUnusedBauplatzToSupermap((int) &rd_SupermapState.rd_SupermapScenePtr);
-	if (lc_GetBauplatzPrefix(typeIdArg, ctx) == 0) {
+	rd_AllBauplatzToSupermap((int) &rd_SupermapState.rd_SupermapScenePtr);
+	if (lc_GetGebaeudeBauklasse(typeIdArg, ctx) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	pos[0] = 0.0f;
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
-	d3_TransformToWorldSpace((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
+	d3r_WorldMember((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
 	*(int*) (ctx + 0x50) = 0;
-	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
+	d3_EnumObjectsUniverse((char*) d3_ActiveScene, 0, 0x180, rd_FindBK, ctx);
 	if (*(int*) (ctx + 0x50) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
@@ -888,21 +890,21 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[1] = t;
 	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_Z) + *(float*) (box + 0x48);
 	pos[2] = t;
-	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapState.rd_SupermapScenePtr);
+	rd_CalcBK2Map(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapState.rd_SupermapScenePtr);
 	t = *(float*) (box + 0x50) - *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_X);
 	pos[0] = t;
 	t = *(float*) (box + 0x44);
 	pos[1] = t;
 	t = *(float*) (SUPERMAP->scene + SUPERMAP_OFFSET_Z) + *(float*) (box + 0x48);
 	pos[2] = t;
-	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapState.rd_SupermapScenePtr);
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
+	rd_CalcBK2Map(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapState.rd_SupermapScenePtr);
+	if (rd_FindPath((int) &rd_SupermapState.rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	memcpy(SUPERMAP->path, SUPERMAP->subpath, 0x800);
 	SUPERMAP->pathLength = SUPERMAP->subpathLength;
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, oy2, ox2, -1, -1) == 0) {
+	if (rd_FindPath((int) &rd_SupermapState.rd_SupermapScenePtr, oy2, ox2, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
@@ -950,16 +952,16 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 			pz += step;
 		}
 	}
-	dst = d3_FindSceneObject((char*) sceneObjectArg, 0x100, 0, "dummy_TUER");
+	dst = d3_FindObject((char*) sceneObjectArg, 0x100, 0, "dummy_TUER");
 	if (dst == 0) {
 		dst = (char*) sceneObjectArg;
 	}
-	d3_TransformPoint(dst, dst + 0x4c, pos);
+	d3r_World(dst, dst + 0x4c, pos);
 	if (d3sm_3D2SuperMap((float*) SUPERMAP->map, pos, &i, &j, 0) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
-	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapState.rd_SupermapScenePtr, i, j, -1, -1) == 0) {
+	if (rd_FindPath((int) &rd_SupermapState.rd_SupermapScenePtr, i, j, -1, -1) == 0) {
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
@@ -1009,7 +1011,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		}
 #if defined(REBREW_GOLD)
 		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
-			d3_BuildFloorGeometry((int*) SUPERMAP->scene);
+			d3fl_CalcDivision((int*) SUPERMAP->scene);
 		}
 #else
 		if ((d3_SceneCtxData.d3_Universes[0x3d8] & 2) == 0) {
@@ -1024,7 +1026,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 /* ADDRESS: GOLDTL 0x004bdbe0 */
 /* ADDRESS: GOLDDETL 0x004ab760 */
 /* ADDRESS: GOLDDE 0x004bd340 */
-int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
+int rd_FindPath(int obj, int x, int y, int i, int j)
 {
 	AI_WALK_MAP* map;
 	int row;
@@ -1057,7 +1059,7 @@ int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 		*(int*) (obj + 0x1014) = 0;
 		*(int*) (obj + 0x1018) = 0x400;
 		*(int*) (obj + 0x101c) = obj + 0x10;
-		return FindPath((void*) (obj + 0x1014), *(char**) (obj + 4), x, y, i, j, 3) != 0xffff;
+		return pf_FindPath((void*) (obj + 0x1014), *(char**) (obj + 4), x, y, i, j, 3) != 0xffff;
 	}
 	return 0;
 }
@@ -1065,18 +1067,18 @@ int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 /* ADDRESS: GOLDTL 0x004bdd40 */
 /* ADDRESS: GOLDDETL 0x004ab8c0 */
 /* ADDRESS: GOLDDE 0x004bd4a0 */
-void rd_AddUnusedBauplatzToSupermap(int ctx)
+void rd_AllBauplatzToSupermap(int ctx)
 {
 	int list[256];
 	int n;
 	int i;
 
 	memset(list, 0, sizeof(list));
-	n = d3_CollectUnusedSceneObjects(0, list);
+	n = lc_GetBauplatzObjects(0, list);
 	if (n != 0) {
 		for (i = 0; i < n; i++) {
 			if (list[i] != 0) {
-				rd_AllBauplatzToSupermap((char**) ctx, (char*) list[i]);
+				rd_BauplatzToSupermap((char**) ctx, (char*) list[i]);
 			}
 		}
 	}
@@ -1085,7 +1087,7 @@ void rd_AddUnusedBauplatzToSupermap(int ctx)
 /* ADDRESS: GOLDTL 0x004bdda0 */
 /* ADDRESS: GOLDDETL 0x004ab920 */
 /* ADDRESS: GOLDDE 0x004bd500 */
-void rd_AllBauplatzToSupermap(char** context, char* object)
+void rd_BauplatzToSupermap(char** context, char* object)
 {
 	char msg[0x40];
 	float corner[4];
@@ -1104,40 +1106,40 @@ void rd_AllBauplatzToSupermap(char** context, char* object)
 	corner[1] = t;
 	t = box[0x12];
 	corner[2] = t;
-	rd_ProjectWorldToSupermap(&points[0], &points[1], corner, object, context);
+	rd_CalcBK2Map(&points[0], &points[1], corner, object, context);
 	t = box[0x14];
 	corner[0] = t;
 	t = box[0x11];
 	corner[1] = t;
 	t = box[0x12];
 	corner[2] = t;
-	rd_ProjectWorldToSupermap(&points[2], &points[3], corner, object, context);
+	rd_CalcBK2Map(&points[2], &points[3], corner, object, context);
 	t = box[0x14];
 	corner[0] = t;
 	t = box[0x11];
 	corner[1] = t;
 	t = box[0x16];
 	corner[2] = t;
-	rd_ProjectWorldToSupermap(&points[4], &points[5], corner, object, context);
+	rd_CalcBK2Map(&points[4], &points[5], corner, object, context);
 	t = box[0x10];
 	corner[0] = t;
 	t = box[0x11];
 	corner[1] = t;
 	t = box[0x16];
 	corner[2] = t;
-	rd_ProjectWorldToSupermap(&points[6], &points[7], corner, object, context);
-	rd_FillSupermapQuad(context, points, 0xff, 0);
+	rd_CalcBK2Map(&points[6], &points[7], corner, object, context);
+	rd_DrawSupermapRect(context, points, 0xff, 0);
 }
 
 /* ADDRESS: GOLDDETL 0x004aba30 */
 /* ADDRESS: GOLDDE 0x004bd610 */
-char d3_MatchObjectByNameAndPos(char* e, char* obj)
+char rd_FindBK(char* e, char* obj)
 {
 	float v[4];
 
 	if (strnicmp(e, obj, strlen(obj)) == 0 || strnicmp(e + 1, obj, strlen(obj)) == 0) {
-		d3_TransformPoint(e, e + 0x4c, v);
-		if (CompareVector3WithinTolerance((float*) (obj + 0x40), v, 100.0f) != 0) {
+		d3r_World(e, e + 0x4c, v);
+		if (vCmp((float*) (obj + 0x40), v, 100.0f) != 0) {
 			*(char**) (obj + 0x50) = e;
 			return 0;
 		}
@@ -1165,11 +1167,11 @@ char* rd_GetBKSize(char* name)
 /* ADDRESS: GOLDTL 0x004bdfb0 */
 /* ADDRESS: GOLDDETL 0x004abb30 */
 /* ADDRESS: GOLDDE 0x004bd710 */
-void rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* object, char** ctx)
+void rd_CalcBK2Map(float* ox, float* oy, float* position, char* object, char** ctx)
 {
 	float v[4];
 
-	d3_TransformToWorldSpace(object, position, v);
+	d3r_WorldMember(object, position, v);
 #ifdef REBREW_GOLD
 	*ox = (v[0] - *(float*) (*ctx + 0x90)) / *(float*) (*ctx + 0xa0);
 	*oy = (v[2] - *(float*) (*ctx + 0x98)) / *(float*) (*ctx + 0xb8);
@@ -1182,7 +1184,7 @@ void rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* obje
 /* ADDRESS: GOLDTL 0x004be000 */
 /* ADDRESS: GOLDDETL 0x004abb80 */
 /* ADDRESS: GOLDDE 0x004bd760 */
-void rd_FillSupermapQuad(char** context, float* points, unsigned char byte_value, int record_value)
+void rd_DrawSupermapRect(char** context, float* points, unsigned char byte_value, int record_value)
 {
 	float x0;
 	float y0;

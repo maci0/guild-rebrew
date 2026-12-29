@@ -51,7 +51,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Tutorial gate | The panel is requested; if no chart line is remembered the first one is switched on. | `mask = mask == 0 ? 1 : mask`<br>`close_requested = 0` |  | `0x005d42e6` |
 | 1 | Tutorial gate | automatic | `!tutorial_allows` | Blocked by tutorial | The tutorial blocks the statistics panel. |  | `d2_TutorialAllowsFlag` | `0x005d434e` |
-| 2 | Tutorial gate | automatic |  | Dialog loop | The panel opens with the town summary, the history charts and five check boxes. | `charts_drawn = mask` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_GetCityStatsSummary` `d2_DrawCityHistoryCharts` `d2_AddElementToWindow` `d2_ShowTxt` `d2_SetElementValue` `d2_DrawLine` | `0x005d44d5` |
+| 2 | Tutorial gate | automatic |  | Dialog loop | The panel opens with the town summary, the history charts and five check boxes. | `charts_drawn = mask` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `gm_GetCityStatsSummary` `d2_DrawCityHistoryCharts` `d2_AddElementToWindow` `d2_ShowTxt` `d2_SetElementValue` `d2_Line` | `0x005d44d5` |
 | 3 | Dialog loop | toggle-series |  | Dialog loop | The player toggles one chart line. The low word is cleared and rebuilt as the OR of 1 << i for every checked box i in 0..4 (0x005d4618), then the charts are redrawn (0x005d466c). | `mask = mask ^ (1 << row)`<br>`charts_drawn = mask` | `d2_GetControlValue` `d2_SetForm` `d2_DrawCityHistoryCharts` | `0x005d4600` |
 | 4 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent to the game. | `close_requested = 1` |  | `0x005d467b` |
 | 5 | Dialog loop | frame | `close_requested` | Closed | The panel closes and the tutorial is told so. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `0x005d46a6` |
@@ -64,7 +64,7 @@ stateDiagram-v2
 | `enter` | d2_RunStadtStatistikDialog() | The player presses the city statistics button of the HUD. |
 | `toggle-series` | Check box of series row clicked | d2_DialogButtonAction is not -1. The code reads all five boxes with d2_GetControlValue. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
+| `frame` | MASTER returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
 
 ## Variables
 

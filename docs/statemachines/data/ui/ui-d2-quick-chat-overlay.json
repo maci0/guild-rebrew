@@ -61,7 +61,7 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "A fresh chat line exists: the box is loaded and filled.",
       "src": "d2_UpdateQuickChatOverlay:8"
@@ -73,7 +73,7 @@
       "guard": "recent && !console_open",
       "calls": [
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The box is refilled with the current buffer.",
       "src": "d2_UpdateQuickChatOverlay:14"
@@ -99,6 +99,6 @@
   "notes": [
     "The window slot is freed with d2_DestroyForm in every client.",
     "d2_QuickChatLastTick starts at -1 (never).",
-    "Writers of d2_QuickChatLastTick: cm_ExBroadcastChatMessage:29 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole:19 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame."
+    "Writers of d2_QuickChatLastTick: cm_ExChatMessage:29 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole:19 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame."
   ]
 }

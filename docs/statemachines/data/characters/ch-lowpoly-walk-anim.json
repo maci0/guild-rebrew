@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_AttachAnimationToContext returned a clip for gehen_<model>_LOW.baf."
+      "doc": "d3a_Attach returned a clip for gehen_<model>_LOW.baf."
     }
   ],
   "events": [
@@ -72,12 +72,12 @@
       "event": "update",
       "guard": "cur_walk && attach_ok",
       "calls": [
-        "d3_FindAnimByName",
+        "d3a_Find",
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "doc": "The clip starts at the current frame of the high poly clip.",
-      "src": "ch_Updatelowpoly:100"
+      "src": "ch_Updatelowpoly:93"
     },
     {
       "from": "detached",
@@ -85,18 +85,18 @@
       "event": "update",
       "guard": "cur_walk",
       "calls": [
-        "d3_FindAnimByName",
+        "d3a_Find",
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
-      "src": "ch_Updatelowpoly:100",
+      "src": "ch_Updatelowpoly:93",
       "doc": "The character walks but the walk clip of the simple model could not be attached."
     },
     {
       "from": "detached",
       "to": "detached",
       "event": "update",
-      "src": "ch_Updatelowpoly:83",
+      "src": "ch_Updatelowpoly:76",
       "doc": "The character does not walk, so the simple model needs no clip."
     },
     {
@@ -105,9 +105,9 @@
       "event": "update",
       "guard": "!cur_anim",
       "calls": [
-        "d3_RemoveObjectAnim"
+        "d3t_KillAllAnimations"
       ],
-      "src": "ch_Updatelowpoly:115",
+      "src": "ch_Updatelowpoly:108",
       "doc": "The character stopped, so the simple model's walk clip is removed."
     },
     {
@@ -115,7 +115,7 @@
       "to": "attached",
       "event": "update",
       "doc": "Playback speed (+0x60 of the clip) is copied.",
-      "src": "ch_Updatelowpoly:115"
+      "src": "ch_Updatelowpoly:108"
     }
   ],
   "notes": [

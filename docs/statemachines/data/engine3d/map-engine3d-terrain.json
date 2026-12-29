@@ -8,25 +8,25 @@
   "summary": "Terrain, sky and light: the 11 machines of this part of the game and what activates them. Time, season or the camera position changes, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d3_UpdateDaylightPhase",
+      "function": "sv_SetLightByTime",
       "module": "GOLDTL",
       "va": "0x0052a960",
       "basis": "source"
     },
     {
-      "function": "d3_ApplyLightFlicker",
+      "function": "AdvanceRandomLight",
       "module": "GOLD",
       "va": "0x00451f00",
       "basis": "native"
     },
     {
-      "function": "d3_SelectFloorChunkLod",
+      "function": "rd2s",
       "module": "GOLDTL",
       "va": "0x0043bc30",
       "basis": "source"
     },
     {
-      "function": "d3_BuildFloorTileTextures",
+      "function": "d3fl_Precache",
       "module": "GOLD",
       "va": "0x00446180",
       "status": "RELOC",
@@ -39,19 +39,19 @@
       "basis": "source"
     },
     {
-      "function": "d3sm_GetSceneSuperMap",
+      "function": "ch_GetSupermapForUniverse",
       "module": "GOLDTL",
       "va": "0x004026f0",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateAndRenderSky",
+      "function": "d3sky_Draw",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateSunRays",
+      "function": "d3t_UpdateSun",
       "module": "GOLDTL",
       "va": "0x00418860",
       "status": "RELOC",
@@ -64,14 +64,14 @@
       "basis": "source"
     },
     {
-      "function": "d3sm_GetCellMaterial",
+      "function": "FloorEntry2Type",
       "module": "GOLDTL",
       "va": "0x0045a2e0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_UpdateTerrainSeasonTextures",
+      "function": "init_SelectFloorTextures",
       "module": "GOLDTL",
       "va": "0x00516040",
       "basis": "source"
@@ -150,7 +150,7 @@
     {
       "id": "d3-daylight-phase",
       "label": "Daylight phase and scene lighting",
-      "doc": "d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one.",
+      "doc": "sv_SetLightByTime turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one.",
       "machine": "d3-daylight-phase"
     },
     {
@@ -162,13 +162,13 @@
     {
       "id": "d3-floor-chunk-lod",
       "label": "Floor chunk LOD step with hysteresis",
-      "doc": "Each of the 64 floor chunks draws at LOD step 1, 2 or 4. d3_SelectFloorChunkLod derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls.",
+      "doc": "Each of the 64 floor chunks draws at LOD step 1, 2 or 4. rd2s derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls.",
       "machine": "d3-floor-chunk-lod"
     },
     {
       "id": "d3-gold-floor-tile-texture-build",
       "label": "Floor tile texture build",
-      "doc": "GOLD d3_BuildFloorTileTextures prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).",
+      "doc": "GOLD d3fl_Precache prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).",
       "machine": "d3-gold-floor-tile-texture-build"
     },
     {
@@ -180,7 +180,7 @@
     {
       "id": "d3sm-scene-supermap",
       "label": "Scene path supermap on demand",
-      "doc": "Each scene context keeps its path supermap pointer at scene+0xb0. d3sm_GetSceneSuperMap (or d3sm_GetObjectSuperMap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4.",
+      "doc": "Each scene context keeps its path supermap pointer at scene+0xb0. ch_GetSupermapForUniverse (or ch_GetSupermap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4.",
       "machine": "d3sm-scene-supermap"
     },
     {
@@ -204,7 +204,7 @@
     {
       "id": "d3-terrain-surface-type-cache",
       "label": "Terrain surface type cache",
-      "doc": "The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrain, GOLD d3_ResampleTerrainSupermap) stores per supermap cell, comes from the texture layer of the cell.",
+      "doc": "The surface type of a floor cell, which DrawFloor2SuperMap stores per supermap cell, comes from the texture layer of the cell.",
       "machine": "d3-terrain-surface-type-cache"
     },
     {

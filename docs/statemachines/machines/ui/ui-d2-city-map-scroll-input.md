@@ -71,5 +71,5 @@ stateDiagram-v2
 
 ## Notes
 
-- io_MiddleButtonHeld is misnamed: io_UpdateMouseClickState sets this flag (input state index 10) when the right button (index 9) stays down for more than 0xf ticks or moves more than 3 pixels.
+- io_MiddleButtonHeld is misnamed: ctr_MouseButtonEvent sets this flag (input state index 10) when the right button (index 9) stays down for more than 0xf ticks or moves more than 3 pixels.
 - GOLD opens ShowPersonTooltip instead of d2_RunPersonDialog and scrolls with d2_ScrollMinimapViewport.

@@ -28,7 +28,7 @@
       "role": "input",
       "type": "int",
       "init": 400,
-      "doc": "Cursor X. The start is read from io_ActiveCursorX (g_14ce8c0), later frames read io_PolledCursorState (g_14cf900)."
+      "doc": "Cursor X. The start is read from io_ActiveCursorX (g_14ce8c0), later frames read ctr_MouseIntern (g_14cf900)."
     },
     {
       "name": "cursorY",
@@ -207,7 +207,7 @@
         "ret = 0"
       ],
       "calls": [
-        "io_SetMouseCursorPos"
+        "ctr_SetMouse"
       ],
       "doc": "The player lets go. The map stays where it is and the cursor returns to a stored position.",
       "src": "d2_UpdateWindowDrag:27"
@@ -230,6 +230,6 @@
     "On the release call the model restores the bounds to fixed numbers. The game restores whatever was saved on the press.",
     "GOLD (0x005a7b30): same logic with window offsets +0x258 (X) and +0x248 (Y) and GOLD globals (d2_GoldWindowDragActive and others).",
     "g_100f1e8 is the x position of the mouse cursor in pixels, read by the cursor drawing; g_100f1ec is taken to be its y (inference). The release call writes the saved cursor back to them.",
-    "The code name io_MiddleButtonHeld is misleading: io_UpdateMouseClickState sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels."
+    "The code name io_MiddleButtonHeld is misleading: ctr_MouseButtonEvent sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels."
   ]
 }

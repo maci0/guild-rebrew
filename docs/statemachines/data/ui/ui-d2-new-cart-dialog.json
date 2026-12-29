@@ -8,7 +8,7 @@
  "summary": "Offers three cart types (object types 0x134 to 0x136) as radio options. The confirm button shows name and price of the current choice; confirming checks the money, asks a yes/no question and then pays and requests the cart.",
  "sources": [
   {
-   "function": "d2_ShowNewCartDialog",
+   "function": "ob_HandelTransportKarrenBauen",
    "module": "GOLDTL",
    "va": "0x005b9980",
    "basis": "source"
@@ -38,14 +38,14 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_CheckEntityStock(player, price, town) != 0."
+   "doc": "sv_CompareSpielerWaehrung(player, price, town) != 0."
   },
   {
    "name": "yes",
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "d2_ShowModalMessageBox(text 0xd9, 0x101) != 0."
+   "doc": "sv_MessageBox(text 0xd9, 0x101) != 0."
   },
   {
    "name": "bought",
@@ -140,16 +140,16 @@
    "guard": "carts >= 3",
    "calls": [
     "gm_CollectEntityCarts",
-    "d2_ShowModalMessageBox"
+    "sv_MessageBox"
    ],
-   "src": "d2_ShowNewCartDialog:16",
+   "src": "ob_HandelTransportKarrenBauen:16",
    "doc": "The business already owns three carts, so the purchase is refused with a message."
   },
   {
    "from": "msg-max",
    "to": "rejected",
    "event": "ok",
-   "src": "d2_ShowNewCartDialog:19",
+   "src": "ob_HandelTransportKarrenBauen:19",
    "doc": "The player closes the message."
   },
   {
@@ -162,13 +162,13 @@
    "calls": [
     "d2_LoadForm",
     "d2_CenterDialogWindows",
-    "io_AppendText",
+    "io_Text",
     "d2_GetWindowListItem",
     "d2_DrawPanelFrame",
     "d2_CreateRadioGroup",
     "d2_SelectRadioGroup"
    ],
-   "src": "d2_ShowNewCartDialog:21",
+   "src": "ob_HandelTransportKarrenBauen:21",
    "doc": "Fewer than three carts exist, so the three cart types are offered."
   },
   {
@@ -178,7 +178,7 @@
    "actions": [
     "choice = 0"
    ],
-   "src": "d2_ShowNewCartDialog:39",
+   "src": "ob_HandelTransportKarrenBauen:39",
    "doc": "The player selects the first cart type."
   },
   {
@@ -188,7 +188,7 @@
    "actions": [
     "choice = 1"
    ],
-   "src": "d2_ShowNewCartDialog:39",
+   "src": "ob_HandelTransportKarrenBauen:39",
    "doc": "The player selects the second cart type."
   },
   {
@@ -198,7 +198,7 @@
    "actions": [
     "choice = 2"
    ],
-   "src": "d2_ShowNewCartDialog:39",
+   "src": "ob_HandelTransportKarrenBauen:39",
    "doc": "The player selects the third cart type."
   },
   {
@@ -208,12 +208,12 @@
    "guard": "fundsOk",
    "calls": [
     "eval_ObjektPreis2Credits",
-    "gm_CheckEntityStock",
+    "sv_CompareSpielerWaehrung",
     "main_GetLanguage",
-    "io_FormatTextBuffer",
-    "d2_ShowModalMessageBox"
+    "io_sprintf",
+    "sv_MessageBox"
    ],
-   "src": "d2_ShowNewCartDialog:52",
+   "src": "ob_HandelTransportKarrenBauen:52",
    "doc": "The player can pay for the chosen cart and is asked to confirm."
   },
   {
@@ -222,10 +222,10 @@
    "event": "btn-buy",
    "calls": [
     "eval_ObjektPreis2Credits",
-    "gm_CheckEntityStock"
+    "sv_CompareSpielerWaehrung"
    ],
    "doc": "Not enough money: this function shows nothing.",
-   "src": "d2_ShowNewCartDialog:53"
+   "src": "ob_HandelTransportKarrenBauen:53"
   },
   {
    "from": "confirm",
@@ -243,14 +243,14 @@
     "d2_ClearRadioGroup"
    ],
    "doc": "The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes.",
-   "src": "d2_ShowNewCartDialog:67"
+   "src": "ob_HandelTransportKarrenBauen:67"
   },
   {
    "from": "confirm",
    "to": "open",
    "event": "answer",
    "guard": "!yes",
-   "src": "d2_ShowNewCartDialog:66",
+   "src": "ob_HandelTransportKarrenBauen:66",
    "doc": "The player answers no and returns to the cart selection."
   },
   {
@@ -261,7 +261,7 @@
     "d2_DestroyForm",
     "d2_ClearRadioGroup"
    ],
-   "src": "d2_ShowNewCartDialog:95",
+   "src": "ob_HandelTransportKarrenBauen:95",
    "doc": "The player right clicks to leave without buying."
   }
  ],

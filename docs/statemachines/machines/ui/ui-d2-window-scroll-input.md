@@ -45,14 +45,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for scroll input | hold-up |  | Arrow held | The player holds the first scroll arrow. | `queued = 1` |  | `d2_UpdateMouseHoverAndScroll:59` |
-| 1 | Waiting for scroll input | hold-down |  | Arrow held | The player holds the second scroll arrow. | `queued = -1` |  | `d2_UpdateMouseHoverAndScroll:68` |
-| 2 | Waiting for scroll input | wheel-up |  | Wheel turned | The player turns the wheel one way. | `queued = 1` |  | `d2_UpdateMouseHoverAndScroll:87` |
-| 3 | Waiting for scroll input | wheel-down |  | Wheel turned | The player turns the wheel the other way. | `queued = -1` |  | `d2_UpdateMouseHoverAndScroll:84` |
-| 4 | Arrow held | automatic | `!field_active && settled` | Waiting for scroll input | The list moves by one step. Holding the button repeats this, which scrolls at a steady pace. |  | `d2_ScrollWindow` | `d2_UpdateMouseHoverAndScroll:63` |
-| 5 | Arrow held | automatic |  | Waiting for scroll input | The last step is still moving or an input field has the mouse, so nothing is added. | `queued = 0` |  | `d2_UpdateMouseHoverAndScroll:63` |
-| 6 | Wheel turned | automatic | `!field_active && wheel_window` | Waiting for scroll input | The list under the cursor moves by one step. |  | `d2_ScrollWindow` | `d2_UpdateMouseHoverAndScroll:78` |
-| 7 | Wheel turned | automatic |  | Waiting for scroll input | No scrollable window is under the cursor or an input field has the mouse. | `queued = 0` |  | `d2_UpdateMouseHoverAndScroll:78` |
+| 0 | Waiting for scroll input | hold-up |  | Arrow held | The player holds the first scroll arrow. | `queued = 1` |  | `io_WindowHandler:59` |
+| 1 | Waiting for scroll input | hold-down |  | Arrow held | The player holds the second scroll arrow. | `queued = -1` |  | `io_WindowHandler:68` |
+| 2 | Waiting for scroll input | wheel-up |  | Wheel turned | The player turns the wheel one way. | `queued = 1` |  | `io_WindowHandler:87` |
+| 3 | Waiting for scroll input | wheel-down |  | Wheel turned | The player turns the wheel the other way. | `queued = -1` |  | `io_WindowHandler:84` |
+| 4 | Arrow held | automatic | `!field_active && settled` | Waiting for scroll input | The list moves by one step. Holding the button repeats this, which scrolls at a steady pace. |  | `d2_ScrollWindow` | `io_WindowHandler:63` |
+| 5 | Arrow held | automatic |  | Waiting for scroll input | The last step is still moving or an input field has the mouse, so nothing is added. | `queued = 0` |  | `io_WindowHandler:63` |
+| 6 | Wheel turned | automatic | `!field_active && wheel_window` | Waiting for scroll input | The list under the cursor moves by one step. |  | `d2_ScrollWindow` | `io_WindowHandler:78` |
+| 7 | Wheel turned | automatic |  | Waiting for scroll input | No scrollable window is under the cursor or an input field has the mouse. | `queued = 0` |  | `io_WindowHandler:78` |
 
 ## Events
 
@@ -76,8 +76,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateMouseHoverAndScroll` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
+| `io_WindowHandler` | C source | EXACT | GOLDTL `0x00473b10` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
 
 ## Notes
 
-- How the step is animated is in ui-window-scroll. Directions: d2_ScrollWindow moves base + scroll toward limit - height for a plus step (later content comes into view) and toward 0 for a minus step. d2_CreateWindowScrollbar (GOLD 0x0052e890, RELOC) stores the arrow at y as child[0] (down_btn, minus) and the arrow at y + 0x2a as child[1] (up_btn, plus), so the upper arrow scrolls back toward the start and the lower one toward the end; for the player bar d2_InitPlayerBar (GOLDTL 0x0052a0c0) loads Misc\PlayerBar_1 (or Misc\PlayerBar) and stores window 2 list item 0 as down_btn (0x0052a177) and list item 1 as up_btn (0x0052a1c6). In the installed Misc\PlayerBar_1.form, record 2 holds exactly these two controls: item 0 with image _AUSWAHL+1 at x 63, y 4 and item 1 with image _AUSWAHL+2 at x 45, y 6, so the minus arrow sits right of the plus arrow. Which way the two images point was not read from the GFX archive. For the wheel, io_PollMouseInput (d2 axis event 8) sets the flag the code calls down for a positive DirectInput z delta (wheel turned away from the player) and up for a negative one; io_PopQueuedInputState copies them to io_MouseWheelDown and io_MouseWheelUp. So turning the wheel away from the player scrolls toward the start, assuming the mouse scale factor is positive.
+- How the step is animated is in ui-window-scroll. Directions: d2_ScrollWindow moves base + scroll toward limit - height for a plus step (later content comes into view) and toward 0 for a minus step. d2_CreateWindowScrollbar (GOLD 0x0052e890, RELOC) stores the arrow at y as child[0] (down_btn, minus) and the arrow at y + 0x2a as child[1] (up_btn, plus), so the upper arrow scrolls back toward the start and the lower one toward the end; for the player bar d2_InitPlayerBar (GOLDTL 0x0052a0c0) loads Misc\PlayerBar_1 (or Misc\PlayerBar) and stores window 2 list item 0 as down_btn (0x0052a177) and list item 1 as up_btn (0x0052a1c6). In the installed Misc\PlayerBar_1.form, record 2 holds exactly these two controls: item 0 with image _AUSWAHL+1 at x 63, y 4 and item 1 with image _AUSWAHL+2 at x 45, y 6, so the minus arrow sits right of the plus arrow. Which way the two images point was not read from the GFX archive. For the wheel, ctr_GetMouse (d2 axis event 8) sets the flag the code calls down for a positive DirectInput z delta (wheel turned away from the player) and up for a negative one; ctr_Update copies them to io_MouseWheelDown and io_MouseWheelUp. So turning the wheel away from the player scrolls toward the start, assuming the mouse scale factor is positive.

@@ -11,7 +11,7 @@
 
 /* ADDRESS: GOLDDETL 0x004100b0 */
 /* ADDRESS: GOLDDE 0x004103a0 */
-int io_OpenRegistryKey(const char* sub, int mode)
+int cfg_OpenConfig(const char* sub, int mode)
 {
 	HKEY key;
 	DWORD disp;
@@ -40,12 +40,12 @@ int io_OpenRegistryKey(const char* sub, int mode)
 /* ADDRESS: GOLDDE 0x00410430 */
 /* ADDRESS: GOLDTL 0x00411340 */
 /* ADDRESS: GOLDDETL 0x00410140 */
-void io_CloseRegistryKey(int value)
+void cfg_CloseConfig(int value)
 {
 	RegCloseKey((HKEY) value);
 }
 
-int io_ReadRegistryDword(int key, int value_name)
+int cfg_GetInt(int key, int value_name)
 {
 	int size_bytes;
 
@@ -55,7 +55,7 @@ int io_ReadRegistryDword(int key, int value_name)
 			   : 0;
 }
 
-int io_TryReadRegistryDword(int key, int value_name, int* out)
+int cfg_GetIntSafe(int key, int value_name, int* out)
 {
 	int size_bytes;
 
@@ -68,7 +68,7 @@ int io_TryReadRegistryDword(int key, int value_name, int* out)
 }
 /* ADDRESS: GOLDDETL 0x00410150 */
 /* ADDRESS: GOLDDE 0x00410440 */
-int io_ReadRegistryString(HKEY key, const char* name, char* out)
+int cfg_GetString(HKEY key, const char* name, char* out)
 {
 	DWORD size;
 	char buf[0x80];
@@ -85,18 +85,18 @@ float io_ReadRegistryFloat(int key, int name)
 {
 	char buf[0x80];
 
-	if (io_ReadRegistryString((HKEY) key, (const char*) name, buf) != 0) {
+	if (cfg_GetString((HKEY) key, (const char*) name, buf) != 0) {
 		return atof(buf);
 	}
 	return 0.0f;
 }
 
-int io_TryReadRegistryFloat(void* key, const char* name, float* out)
+int cfg_GetFloatSafe(void* key, const char* name, float* out)
 {
 	float f;
 	char buf[0x80];
 
-	if (io_ReadRegistryString(key, name, buf)) {
+	if (cfg_GetString(key, name, buf)) {
 		f = atof(buf);
 		if (f != 0.0f || errno == 0) {
 			*out = f;
@@ -106,7 +106,7 @@ int io_TryReadRegistryFloat(void* key, const char* name, float* out)
 	return 0;
 }
 
-int io_WriteRegistryDword(int key, int value_name, int data)
+int cfg_SetInt(int key, int value_name, int data)
 {
 	return RegSetValueExA((HKEY) key, (LPCSTR) value_name, 0, 4, (const BYTE*) &data, 4);
 }
@@ -114,18 +114,18 @@ int io_WriteRegistryDword(int key, int value_name, int data)
 /* ADDRESS: GOLDTL 0x00411520 */
 /* ADDRESS: GOLDDETL 0x004101c0 */
 /* ADDRESS: GOLDDE 0x004104b0 */
-void io_WriteRegistryString(int key, int name, char* text)
+void cfg_SetString(int key, int name, char* text)
 {
 	RegSetValueExA((HKEY) key, (LPCSTR) name, 0, 1, (const BYTE*) text, strlen(text) + 1);
 }
 
 #if !defined(REBREW_GOLD)
-void io_WriteRegistryFloat(int key, int name, float value)
+void cfg_SetFloat(int key, int name, float value)
 {
 	char buf[0x80];
 
 	sprintf(buf, "%f", value);
-	io_WriteRegistryString(key, name, buf);
+	cfg_SetString(key, name, buf);
 }
 
 #endif

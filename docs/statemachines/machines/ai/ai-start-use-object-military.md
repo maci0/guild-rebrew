@@ -61,27 +61,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectMilitary:1` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectMilitary:1` |
-| 2 | Selected (returns 0x1b or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectMilitary:1` |
-| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `ai_StartUseObjectMilitary:19` |
-| 4 | Top-level call? | automatic |  | Own building found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectMilitary:19` |
-| 5 | Own building found? | automatic | `!building_found` | Rejected (returns 0) | No own building (owner filter kind 4, category mask 0x90010) was found, or its id does not resolve. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartUseObjectMilitary:23` |
-| 6 | Own building found? | automatic |  | Need high enough? | This test is passed and the evaluation moves on to the next question. |  | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartUseObjectMilitary:23` |
-| 7 | Need high enough? | automatic | `rnd4 + avg_x59 < 6` | Rejected (returns 0) | The attached entities average too low a byte +0x59 even with the random bonus of 0..3, so the object is not used. | returns `0` | `gm_RandomMod` | `ai_StartUseObjectMilitary:37` |
-| 8 | Need high enough? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` | `ai_StartUseObjectMilitary:37` |
-| 9 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | The inventory is full without object 0x161, or the object is blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectMilitary:41` |
-| 10 | Inventory usable? | automatic |  | Owns object 0x161? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectMilitary:42` |
-| 11 | Owns object 0x161? | automatic | `cnt_total < 6 && cnt_free == 0 && sub_ret != 0` | Selected (returns 0x1b or sub-method id) | A purchase method takes the request for object 0x161 (request code 2). | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectMilitary:52` |
-| 12 | Owns object 0x161? | automatic | `cnt_total < 6 && cnt_free == 0` | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectMilitary:57` |
-| 13 | Owns object 0x161? | automatic | `cnt_free != 0` | Selected (returns 0x1b or sub-method id) | The character will use its military object on the chosen building of its own. out1 = {type 1, object id}, out2 = {type 4, building id, d 0x1b}. | `ret = 0x1b`<br>returns `0x1b` |  | `ai_StartUseObjectMilitary:69` |
-| 14 | Owns object 0x161? | automatic |  | Rejected (returns 0) | Neither the object nor a free slot. | returns `0` |  | `ai_StartUseObjectMilitary:78` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjMilitary:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjMilitary:1` |
+| 2 | Selected (returns 0x1b or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblUseObjMilitary:1` |
+| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `am_PssblUseObjMilitary:19` |
+| 4 | Top-level call? | automatic |  | Own building found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblUseObjMilitary:19` |
+| 5 | Own building found? | automatic | `!building_found` | Rejected (returns 0) | No own building (owner filter kind 4, category mask 0x90010) was found, or its id does not resolve. | returns `0` | `amt_SelectBuilding` `gm_FindById` | `am_PssblUseObjMilitary:23` |
+| 6 | Own building found? | automatic |  | Need high enough? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectBuilding` `gm_FindById` | `am_PssblUseObjMilitary:23` |
+| 7 | Need high enough? | automatic | `rnd4 + avg_x59 < 6` | Rejected (returns 0) | The attached entities average too low a byte +0x59 even with the random bonus of 0..3, so the object is not used. | returns `0` | `gm_RandomMod` | `am_PssblUseObjMilitary:37` |
+| 8 | Need high enough? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` | `am_PssblUseObjMilitary:37` |
+| 9 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | The inventory is full without object 0x161, or the object is blocked, so the method is refused. | returns `0` | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjMilitary:41` |
+| 10 | Inventory usable? | automatic |  | Owns object 0x161? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetPlayerInventoryInfo` | `am_PssblUseObjMilitary:42` |
+| 11 | Owns object 0x161? | automatic | `cnt_total < 6 && cnt_free == 0 && sub_ret != 0` | Selected (returns 0x1b or sub-method id) | A purchase method takes the request for object 0x161 (request code 2). | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblUseObjMilitary:52` |
+| 12 | Owns object 0x161? | automatic | `cnt_total < 6 && cnt_free == 0` | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `am_PssblUseObjMilitary:57` |
+| 13 | Owns object 0x161? | automatic | `cnt_free != 0` | Selected (returns 0x1b or sub-method id) | The character will use its military object on the chosen building of its own. out1 = {type 1, object id}, out2 = {type 4, building id, d 0x1b}. | `ret = 0x1b`<br>returns `0x1b` |  | `am_PssblUseObjMilitary:69` |
+| 14 | Owns object 0x161? | automatic |  | Rejected (returns 0) | Neither the object nor a free slot. | returns `0` |  | `am_PssblUseObjMilitary:78` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartUseObjectMilitary() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblUseObjMilitary() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -89,23 +89,23 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `building_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 4, filter 0x90010/0, 0..100) finds a building that resolves. |
+| `building_found` | input | bool | 1 |  | amt_SelectBuilding(kind 4, filter 0x90010/0, 0..100) finds a building that resolves. |
 | `avg_x59` | input | int | 6 |  | Mean of byte +0x59 over the entities whose first pointer field equals the building. |
 | `rnd4` | input | int | 0 | 0..3 | gm_RandomMod(4). |
 | `cnt_total` | input | int | 0 | 0..6 | Counts.total. |
 | `cnt_blocked` | input | int | 0 | 0..1 | Counts.blocked for object 0x161. |
 | `cnt_free` | input | int | 1 |  | Counts.free: the object is owned. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod(kind, entity, 2, ...). |
-| `ret` | output | int | 0 |  | Return value of ai_StartUseObjectMilitary. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblUseObjMilitary. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartUseObjectMilitary` | C source | EXACT | GOLDTL `0x00499dc0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblUseObjMilitary` | C source | EXACT | GOLDTL `0x00499dc0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- A top-level call replaces kind 0 by 0x1c (ai_StartUseObjectMilitary:17), the id of UseObject (Ansehen), not 0x1b. The buy request therefore runs under parent id 0x1c. This is the matched code.
+- A top-level call replaces kind 0 by 0x1c (am_PssblUseObjMilitary:17), the id of UseObject (Ansehen), not 0x1b. The buy request therefore runs under parent id 0x1c. This is the matched code.
 - With no entity attached to the building the mean divides by zero in float; the comparison then decides the branch as the FPU reports it.
 - Addresses: GOLD 0x0049a380, GOLDDE 0x0049a390, GOLDTL 0x00499dc0 and GOLDDETL 0x00488800.

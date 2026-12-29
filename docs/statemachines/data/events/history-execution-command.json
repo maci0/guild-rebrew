@@ -8,7 +8,7 @@
   "summary": "The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The handler chooses the method, gathers the two judges, an official and all players as participants, and queues the execution for 10:00 on the next day.",
   "sources": [
     {
-      "function": "hst_HandleStrafeHinrichtung",
+      "function": "hexc_StrafeHinrichtung",
       "module": "GOLDTL",
       "va": "0x004b0780",
       "basis": "source"
@@ -117,7 +117,7 @@
       ],
       "returns": "0",
       "doc": "The sentence cannot be carried out.",
-      "src": "hst_HandleStrafeHinrichtung:22"
+      "src": "hexc_StrafeHinrichtung:22"
     },
     {
       "from": "check",
@@ -126,7 +126,7 @@
         "code = method == 0 ? 3 : (method == 1 ? 0 : (method == 2 ? 2 : 4))"
       ],
       "doc": "The method word is turned into the number the execution scene understands.",
-      "src": "hst_HandleStrafeHinrichtung:42"
+      "src": "hexc_StrafeHinrichtung:42"
     },
     {
       "from": "cast",
@@ -141,7 +141,7 @@
       ],
       "returns": "1",
       "doc": "The last office holder found in the list attends as the official and the execution is queued.",
-      "src": "hst_HandleStrafeHinrichtung:70"
+      "src": "hexc_StrafeHinrichtung:70"
     },
     {
       "from": "cast",
@@ -155,11 +155,11 @@
       ],
       "returns": "1",
       "doc": "No computer character holds an office, so the last entry of the list takes the official's place: the last player found, or the Protestant judge when no player was added, who then appears only once.",
-      "src": "hst_HandleStrafeHinrichtung:61"
+      "src": "hexc_StrafeHinrichtung:61"
     }
   ],
   "notes": [
     "SHAUFEN is the spelling in the program (short for Scheiterhaufen).",
-    "The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hst_HandleStrafeHinrichtung:73-74, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day."
+    "The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hexc_StrafeHinrichtung:73-74, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day."
   ]
 }

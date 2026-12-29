@@ -35,9 +35,9 @@
       "values": {
         "0": "keep open",
         "1": "close this dialog",
-        "2": "close this dialog and d2_RunAmtChamberMenu below it"
+        "2": "close this dialog and ob_SelectKammer below it"
       },
-      "doc": "d2_DialogCloseRequested: number of frame-loop levels still to close. main_RunFrameLoop pops one level per call and decrements it, so 2 also ends the chamber menu that opened this dialog."
+      "doc": "d2_DialogCloseRequested: number of frame-loop levels still to close. MASTER pops one level per call and decrements it, so 2 also ends the chamber menu that opened this dialog."
     },
     {
       "name": "sent",
@@ -70,7 +70,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
     }
   ],
@@ -90,7 +90,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The confirmation is gone (d2_DestroyForm). After an accept d2_DialogCloseRequested is still 1, so the chamber menu (d2_RunAmtChamberMenu) below it closes on its next frame; after a cancel the player is back there."
+      "doc": "The confirmation is gone (d2_DestroyForm). After an accept d2_DialogCloseRequested is still 1, so the chamber menu (ob_SelectKammer) below it closes on its next frame; after a cancel the player is back there."
     }
   ],
   "transitions": [
@@ -109,7 +109,7 @@
         "d2_SetOverlayAnimation",
         "d2_SetForm",
         "d2_InitWindowBounds",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The confirmation dialog opens and addresses the local player by title."
     },
@@ -133,9 +133,9 @@
       ],
       "src": "d2_RunOfficeDiscordDialog:26",
       "calls": [
-        "amt_HandleOfficeAction"
+        "amt_ExecUseEhrenamtLevel3"
       ],
-      "doc": "The player confirms and tries to set the holders of the chosen office group against each other. Office action 4 goes to amt_HandleOfficeAction (request x0 = 4 on the local player's entity slot), which rolls for success (random value above 0.3); if it works, the holders like each other less. The player loses 8 health either way. Close code 2 also closes the chamber menu."
+      "doc": "The player confirms and tries to set the holders of the chosen office group against each other. Office action 4 goes to amt_ExecUseEhrenamtLevel3 (request x0 = 4 on the local player's entity slot), which rolls for success (random value above 0.3); if it works, the holders like each other less. The player loses 8 health either way. Close code 2 also closes the chamber menu."
     },
     {
       "from": "open",
@@ -157,7 +157,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one."
+      "doc": "An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. MASTER decrements d2_DialogCloseRequested by one."
     },
     {
       "from": "open",

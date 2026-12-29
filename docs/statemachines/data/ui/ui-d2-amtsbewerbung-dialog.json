@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_FindOfficeSlotByType(id, info) returned nonzero."
+      "doc": "amt_GetAmtInstByType(id, info) returned nonzero."
     },
     {
       "name": "applicants",
@@ -67,7 +67,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "apply_enabled",
@@ -169,7 +169,7 @@
         "d2_CenterDialogWindows",
         "d2_SetOverlayAnimation",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CreateButtonRow",
         "d2_ClearWindowChildren",
         "d2_BuildPersonStatusDesc",
@@ -188,7 +188,7 @@
         "res = cmd_status == 1 ? 1 : res"
       ],
       "calls": [
-        "amt_ApplyForOffice",
+        "amt_RequestBewerbung",
         "cm_StepCommandQueue",
         "d2_DispatchTutorialInput"
       ],
@@ -201,7 +201,7 @@
       "event": "list",
       "guard": "form_loaded",
       "calls": [
-        "amt_GetOfficeGroup",
+        "amt_GetAmtClassByType",
         "d2_RunOfficeListDialog"
       ],
       "doc": "The player presses the list button. The list of office holders of that office group opens on top.",
@@ -213,7 +213,7 @@
       "event": "info",
       "guard": "form_loaded",
       "calls": [
-        "d2_ShowAmtInfo"
+        "ob_AmtInfo"
       ],
       "doc": "The player presses the info button. The description of the office opens on top.",
       "src": "d2_RunAmtsbewerbungDialog:107"

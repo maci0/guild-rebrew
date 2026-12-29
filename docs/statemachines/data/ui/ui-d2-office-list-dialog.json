@@ -26,9 +26,9 @@
       "max": 9,
       "values": {
         "0": "slots with kind byte 5, 6 or 7",
-        "1": "amt_FindOfficeSlotsByKind(kind, 6)",
-        "7": "amt_CollectOfficeGroup7(0, 6)",
-        "8": "amt_FindOfficeSlotsByKind(8, 5)",
+        "1": "amt_GetAmtGroupByClass(kind, 6)",
+        "7": "amt_GetEhrenaemter(0, 6)",
+        "8": "amt_GetAmtGroupByClass(8, 5)",
         "9": "invalid"
       },
       "doc": "First argument. Selects the row source."
@@ -124,7 +124,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
     }
   ],
@@ -164,7 +164,7 @@
       "id": "rejected",
       "label": "Rejected",
       "kind": "final",
-      "doc": "There was nobody to list, so the picker closes at once. Sets d2_DialogCloseRequested, runs main_RunFrameLoop once, destroys the form and returns null."
+      "doc": "There was nobody to list, so the picker closes at once. Sets d2_DialogCloseRequested, runs MASTER once, destroys the form and returns null."
     }
   ],
   "transitions": [
@@ -193,7 +193,7 @@
       ],
       "src": "0x005cafa5",
       "calls": [
-        "main_RunFrameLoop",
+        "MASTER",
         "d2_DestroyForm"
       ],
       "doc": "The office kind is outside the known kinds 0 to 8, so there is no list to show. The shared fail exit requests a close, runs one frame and destroys the form."
@@ -207,7 +207,7 @@
       ],
       "src": "0x005caff1",
       "calls": [
-        "main_RunFrameLoop",
+        "MASTER",
         "d2_DestroyForm"
       ],
       "doc": "Nobody was found for this office kind, so there is nothing to pick."
@@ -218,7 +218,7 @@
       "guard": "sel",
       "src": "0x005cae1f",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_DrawOfficeCandidateGrid",
         "d2_DrawPersonCardGrid"
       ],
@@ -229,7 +229,7 @@
       "to": "list",
       "src": "0x005cae1f",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_DrawOfficeCandidateGrid",
         "d2_DrawPersonCardGrid"
       ],
@@ -405,7 +405,7 @@
     "GOLDTL 0x005cadc0, GOLDDETL 0x005ac850. All transitions were read from the GOLDTL listing. The C body shows the same branches.",
     "In list mode a click is only handled while flag 0x14ce8e8 is clear, in detail mode only while it is held, because a clear flag leaves detail mode first (0x005cb302).",
     "A click whose element matches no row handle still sets the redraw flag (0x005cb3cb). This is modeled only through the click-row transitions.",
-    "0x14ce8e8 (C name io_MiddleButtonHeld) is a right button hold flag, not the middle button. io_PopQueuedInputState (0x00412709) copies it from dword 10 of the queued copy of the raw mouse state at 0x14ce920; that dword (0x14ce948) is written only by io_ClearInputState and io_UpdateMouseClickState, which sets it while the right button (raw dword 9, DirectInput button 1) is down and either more than 0x0f timer ticks have passed since the press (0x00411d2a) or the cursor moved more than 3 pixels from the press point (0x00411d6b). A right release after that is swallowed and the flag cleared (0x00411d8b, 0x00411d91). The middle button (DirectInput button 2) uses raw dwords 12, 13 and 15.",
-    "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set."
+    "0x14ce8e8 (C name io_MiddleButtonHeld) is a right button hold flag, not the middle button. ctr_Update (0x00412709) copies it from dword 10 of the queued copy of the raw mouse state at 0x14ce920; that dword (0x14ce948) is written only by ctr_ClearMouseButtons and ctr_MouseButtonEvent, which sets it while the right button (raw dword 9, DirectInput button 1) is down and either more than 0x0f timer ticks have passed since the press (0x00411d2a) or the cursor moved more than 3 pixels from the press point (0x00411d6b). A right release after that is swallowed and the flag cleared (0x00411d8b, 0x00411d91). The middle button (DirectInput button 2) uses raw dwords 12, 13 and 15.",
+    "The exit condition of MASTER is modeled as d2_DialogCloseRequested being set."
   ]
 }

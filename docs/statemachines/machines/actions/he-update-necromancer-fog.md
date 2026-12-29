@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-update-necromancer-fog.json`](../../data/actions/he-update-necromancer-fog.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Action kind 0x91. Keeps the fog gfx script of a Nekromantenturm (necromancer tower) alive while the parent action exists: loads the script when none is running, restarts it when it disappears and stops it when the parent action or the building is gone.
 
@@ -41,19 +41,19 @@ stateDiagram-v2
 | Created |  | initial | The action record exists but its start handler has not run yet. |  |
 | No fog script |  | normal | There is no fog over the tower: +0xb0 holds no live script id. |  |
 | Fog script running |  | normal | Fog drifts over the tower. +0xb0 holds the id of the loaded script. |  |
-| Freed |  | final | The tower no longer needs its fog. he_FreeAction released the record. |  |
+| Freed |  | final | The tower no longer needs its fog. he_FreeHandlungsEinheit released the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start |  | No fog script | A necromancer tower gets its fog keeper, but no fog is visible yet. action_state = 0. Nothing else is set up. |  |  | `he_StartNecromancerFog:3` |
-| 1 | No fog script | step | `!valid` | Freed | The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `he_FreeAction` | `he_UpdateNecromancerFog:19` |
-| 2 | No fog script | step | `load_ok` | Fog script running | Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_LoadGfxScript` `d3_SelectSceneContext` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog:52` |
+| 1 | No fog script | step | `!valid` | Freed | The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends. |  | `he_ff_Handlung` `gm_StartFilteredEntitySearch` `evt_FindById` `he_FreeHandlungsEinheit` | `he_UpdateNecromancerFog:19` |
+| 2 | No fog script | step | `load_ok` | Fog script running | Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0. |  | `he_ff_Handlung` `gm_StartFilteredEntitySearch` `evt_FindById` `evt_OpenScript` `d3_SelectUniverse` `d3r_World` `evt_RunScriptWithCommandline` | `he_UpdateNecromancerFog:52` |
 | 3 | No fog script | step |  | No fog script | The fog script could not be loaded this time. The keeper tries again on its next call. |  |  | `he_UpdateNecromancerFog:41` |
-| 4 | Fog script running | step | `!valid` | Freed | The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `d3_SelectSceneContext` `evt_RequestScriptExit` `he_FreeAction` | `he_UpdateNecromancerFog:19` |
+| 4 | Fog script running | step | `!valid` | Freed | The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends. |  | `he_ff_Handlung` `gm_StartFilteredEntitySearch` `evt_FindById` `d3_SelectUniverse` `evt_ExitScript` `he_FreeHandlungsEinheit` | `he_UpdateNecromancerFog:19` |
 | 5 | Fog script running | step | `script_alive` | Fog script running | The fog is still drifting over the tower. Nothing to do. |  |  | `he_UpdateNecromancerFog:26` |
-| 6 | Fog script running | step | `load_ok` | Fog script running | Script lost: a new one is loaded in the same call. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_LoadGfxScript` `d3_SelectSceneContext` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog:52` |
+| 6 | Fog script running | step | `load_ok` | Fog script running | Script lost: a new one is loaded in the same call. |  | `he_ff_Handlung` `gm_StartFilteredEntitySearch` `evt_FindById` `evt_OpenScript` `d3_SelectUniverse` `d3r_World` `evt_RunScriptWithCommandline` | `he_UpdateNecromancerFog:52` |
 | 7 | Fog script running | step |  | No fog script | The fog script vanished and could not be reloaded. The keeper tries again on its next call. |  |  | `he_UpdateNecromancerFog:41` |
 
 ## Events
@@ -68,8 +68,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `valid` | input | bool | 1 |  | Building (+0x10) exists with a scene object and the parent action (+0xac) exists with action_state not -1 or -2. |
-| `script_alive` | input | bool | 1 |  | evt_FindScriptById(+0xb0) returns a script tagged 'sPgf' whose owner field equals +0x10. |
-| `load_ok` | input | bool | 1 |  | evt_LoadGfxScript returns a script. |
+| `script_alive` | input | bool | 1 |  | evt_FindById(+0xb0) returns a script tagged 'sPgf' whose owner field equals +0x10. |
+| `load_ok` | input | bool | 1 |  | evt_OpenScript returns a script. |
 | `size` | input | int | 0 | 0 = NEBEL_DES_GRAUENS_KLEIN, 1 = NEBEL_DES_GRAUENS_MITTEL, 2 = NEBEL_DES_GRAUENS_GROSS | +0xb4: selects the script file. |
 
 ## Sources
@@ -84,4 +84,4 @@ stateDiagram-v2
 - action_state is written once (0) and never read by this handler; the working state is the script id in +0xb0.
 - When the stored id resolves to a script with a different tag or owner, +0xb0 is reset to -1 before reloading. When the id does not resolve at all, +0xb0 keeps the stale id until a load succeeds.
 - Addresses: GOLD 0x005729b0, GOLDDE 0x005726b0, GOLDTL 0x0057ae50 and GOLDDETL 0x00560cb0.
-- Registered in he_RegisterFriedhofHandlers:29.
+- Registered in he_RegisterFriedhofHandlers:25.

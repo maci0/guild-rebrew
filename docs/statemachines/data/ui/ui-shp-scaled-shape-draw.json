@@ -9,7 +9,7 @@
   "stateVar": "entry->type (shape +0x0c), shp_SuppressDraw",
   "sources": [
     {
-      "function": "shp_ShowScaledShapeFromBank",
+      "function": "shp_ShowShapeScaled",
       "module": "GOLDTL",
       "va": "0x00479c30",
       "basis": "source"
@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "shp_SuppressDraw, set by shp_InitRenderState."
+      "doc": "shp_SuppressDraw, set by shp_Init."
     },
     {
       "name": "shapeType",
@@ -69,7 +69,7 @@
       "init": 0,
       "values": {
         "0": "nothing",
-        "1": "d2_DrawScaledRleSprite",
+        "1": "shp_ShowShapeDownScaled16Bit",
         "2": "d2_DrawAlternateScaledSpriteNoop"
       },
       "doc": "Blitter called."
@@ -99,7 +99,7 @@
   "events": [
     {
       "id": "show",
-      "label": "shp_ShowScaledShapeFromBank(x, y, surface, bank, index, scale, alt)",
+      "label": "shp_ShowShapeScaled(x, y, surface, bank, index, scale, alt)",
       "doc": "The game draws a sprite at a reduced size."
     }
   ],
@@ -134,7 +134,7 @@
         "drawn = 0",
         "sizeRecorded = 0"
       ],
-      "src": "shp_ShowScaledShapeFromBank:10",
+      "src": "shp_ShowShapeScaled:10",
       "doc": "There is no shape bank, so nothing is drawn. Returns 0."
     },
     {
@@ -151,7 +151,7 @@
         "sprintf"
       ],
       "doc": "Index above the bank count: an error text with the bank name (+0x0a) is formatted into a local buffer and dropped.",
-      "src": "shp_ShowScaledShapeFromBank:13"
+      "src": "shp_ShowShapeScaled:13"
     },
     {
       "from": "idle",
@@ -163,7 +163,7 @@
         "ret = 1"
       ],
       "doc": "Drawing suppressed: only the size is recorded.",
-      "src": "shp_ShowScaledShapeFromBank:18"
+      "src": "shp_ShowShapeScaled:18"
     },
     {
       "from": "idle",
@@ -175,7 +175,7 @@
         "widthSwapped = 1"
       ],
       "doc": "d2_RenderSurfaceWidth is saved and replaced by the surface width (+0x10).",
-      "src": "shp_ShowScaledShapeFromBank:19"
+      "src": "shp_ShowShapeScaled:19"
     },
     {
       "from": "by-type",
@@ -186,7 +186,7 @@
         "sizeRecorded = 0"
       ],
       "doc": "A shape of type 0 is not drawn. Returns 0.",
-      "src": "shp_ShowScaledShapeFromBank:23"
+      "src": "shp_ShowShapeScaled:23"
     },
     {
       "from": "by-type",
@@ -200,7 +200,7 @@
         "d2_DrawAlternateScaledSpriteNoop"
       ],
       "doc": "The return value is the blitter's result.",
-      "src": "shp_ShowScaledShapeFromBank:27"
+      "src": "shp_ShowShapeScaled:27"
     },
     {
       "from": "by-type",
@@ -211,10 +211,10 @@
         "sizeRecorded = 0"
       ],
       "calls": [
-        "d2_DrawScaledRleSprite"
+        "shp_ShowShapeDownScaled16Bit"
       ],
       "doc": "Type 1 RLE shape drawn at 1/abs(scale). The return value is the blitter's result.",
-      "src": "shp_ShowScaledShapeFromBank:30"
+      "src": "shp_ShowShapeScaled:30"
     },
     {
       "from": "by-type",
@@ -224,7 +224,7 @@
         "sizeRecorded = 0"
       ],
       "doc": "A type 1 shape can only be drawn with a negative scale, so with scale >= 0 nothing appears. Returns 1.",
-      "src": "shp_ShowScaledShapeFromBank:33"
+      "src": "shp_ShowShapeScaled:33"
     },
     {
       "from": "by-type",
@@ -234,7 +234,7 @@
         "sizeRecorded = 0"
       ],
       "doc": "Type 2: nothing is drawn, return 1.",
-      "src": "shp_ShowScaledShapeFromBank:35"
+      "src": "shp_ShowShapeScaled:35"
     },
     {
       "from": "by-type",
@@ -243,7 +243,7 @@
         "widthSwapped = 0"
       ],
       "doc": "Any other type: d2_RenderSurfaceWidth is restored.",
-      "src": "shp_ShowScaledShapeFromBank:37"
+      "src": "shp_ShowShapeScaled:37"
     },
     {
       "from": "record-size",
@@ -252,7 +252,7 @@
         "sizeRecorded = 1"
       ],
       "doc": "Width and height divided by abs(scale). A scale of 0 would divide by zero here.",
-      "src": "shp_ShowScaledShapeFromBank:39"
+      "src": "shp_ShowShapeScaled:39"
     }
   ],
   "notes": [

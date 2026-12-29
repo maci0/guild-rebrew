@@ -156,13 +156,13 @@ struct slot_tail {
 };
 #pragma pack(pop)
 
-unsigned short* gm_QueryEntities(int, int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
 int gm_AddObjekt(int, int, int);
 int gm_SubObjectNoKill(int, int, int);
 int gm_RandomMod(unsigned short range);
 float gm_RandomFloat01(void);
 int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
-int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+int ls_memread(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 void* gv_FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type);
 void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 int gv_eval_SlotFrei(void* unused, int* entry);
@@ -198,13 +198,13 @@ int cm_SendAllocGraveyardWorker(GV_WORKER_ALLOC_MSG* m);
 int cm_RequestCopyEntityData(unsigned int targetId, unsigned int sourceId, int value, int mode);
 int cm_SendCopyEntityData(void* msg);
 void he_NotifyFriedhofEvent08(char*, void*, void*, int, int, int);
-char* gm_FindOrAllocHeadSet(int gender, int age);
+char* sim_GetCharacterInfoDirect(int gender, int age);
 int gm_GetSeasonTreasury(char* entity, char season);
 int gm_IsSlotEntryValid();
 int gm_AmountToUnits(int a, unsigned char k);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
 int gm_SameEntityId(int* wanted, int* entry);
-char* init_SpawnBuildingCharacter(int, int, int, int, int);
+char* sim_CreateCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(struct Figure*);
 #if defined(REBREW_GOLD)
 #endif
@@ -687,7 +687,7 @@ int gm_SameEntityId(int* wanted, int* entry)
  * Named for that. `_eval_` is this tree's predicate idiom (`gm_eval_SlotVoll`,
  * `gm_eval_ObjektBesitzer`); German `frei` parallels that name's `Voll`, and the +4 field is the
  * owner id: gv_ReplaceProductionWorker tests the same dword with `!= -1` before resolving it
- * through gm_ResolveEntityById and storing it into `slot + 4`. */
+ * through gm_FindById and storing it into `slot + 4`. */
 /* ADDRESS: SERVERDE 0x1000f510 */
 /* ADDRESS: GOLD 0x004ef760 */
 /* ADDRESS: GOLDTL 0x004f1840 */
@@ -1006,7 +1006,7 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 		*(int*) (hit->f_10 + 0x40) = (*(int*) (&gm_ClockTimestampNow)) - (gm_RandomMod(4) & 0xffff) - 1;
 		*(int*) (hit->f_10 + 0x38) = gm_RandomMod(2) & 0xffff;
 		strncpy(hit->f_10 + 0x14, txt_TextTable.txt_TextEntries[1006 + (gm_RandomMod(0x95) & 0xffff)], 0xf);
-		tbl = gm_FindOrAllocHeadSet(*(int*) (hit->f_10 + 0x38), *(int*) (hit->f_10 + 0x34));
+		tbl = sim_GetCharacterInfoDirect(*(int*) (hit->f_10 + 0x38), *(int*) (hit->f_10 + 0x34));
 		*(int*) (hit->f_10 + 0x3c) = 0xff;
 		idx = gm_RandomMod(4) & 0xffff;
 		j = 4;
@@ -1133,14 +1133,14 @@ int gv_AllocGraveyardField(unsigned char* field)
 	if (*(void**) ((char*) slot + 0x20) == 0) {
 	cleanup:
 		if (*(void**) ((char*) slot + 0x1c)) {
-			m_FreeTracked(*(void**) ((char*) slot + 0x1c));
+			m_free_debug(*(void**) ((char*) slot + 0x1c));
 			*(void**) ((char*) slot + 0x1c) = 0;
 		}
 		if (*(void**) ((char*) slot + 0x20)) {
-			m_FreeTracked(*(void**) ((char*) slot + 0x20));
+			m_free_debug(*(void**) ((char*) slot + 0x20));
 			*(void**) ((char*) slot + 0x20) = 0;
 		}
-		m_FreeTracked(slot);
+		m_free_debug(slot);
 		return 0;
 	}
 	memset(*(void**) ((char*) slot + 0x20), 0, gv_FieldEntryCapacity[entry[0x247]] * 68);
@@ -1596,14 +1596,14 @@ void gv_FreeFieldAllocs(int* slot)
 		return;
 	}
 	if (slot[7] != 0) {
-		m_FreeTracked((void*) slot[7]);
+		m_free_debug((void*) slot[7]);
 		slot[7] = 0;
 	}
 	if (slot[8] != 0) {
-		m_FreeTracked((void*) slot[8]);
+		m_free_debug((void*) slot[8]);
 		slot[8] = 0;
 	}
-	m_FreeTracked(slot);
+	m_free_debug(slot);
 }
 
 /* ADDRESS: GOLDTL 0x004f22e0 */
@@ -1646,7 +1646,7 @@ int gv_BuryInGrave(char* e)
 	int kind;
 	int slot_index;
 
-	gm_ResolveEntityById((void**) &p, 0, 0, *(int*) (e + 8));
+	gm_FindById((void**) &p, 0, 0, *(int*) (e + 8));
 	if (p == 0 || p->slot_index.u16 == 0xffff ||
 		((unsigned short*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[p->slot_index.u16]) ==
 			gm_CityEntity) {
@@ -1663,7 +1663,7 @@ int gv_BuryInGrave(char* e)
 	if (gv_CheckSlotActive(ent, *(int*) (e + 0xc)) == 0) {
 		return -4;
 	}
-	gm_ResolveEntityById(0, 0, (void**) &q, *(int*) (e + 4));
+	gm_FindById(0, 0, (void**) &q, *(int*) (e + 4));
 	if (q == 0) {
 		return -6;
 	}
@@ -1740,7 +1740,7 @@ int gv_RentGravePlot(char* req)
 	int j;
 	int off;
 
-	gm_ResolveEntityById((void**) (&entity1), 0, 0, *(int*) (req + 8));
+	gm_FindById((void**) (&entity1), 0, 0, *(int*) (req + 8));
 	if (entity1 == 0 || entity1->slot_index.u16 == 0xffff ||
 		(char*) &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[entity1->slot_index.u16] ==
 			gm_CityEntity) {
@@ -1757,7 +1757,7 @@ int gv_RentGravePlot(char* req)
 	if (!gv_CheckSlotActive(workers, *(int*) (req + 0xc))) {
 		return -4;
 	}
-	gm_ResolveEntityById(0, 0, (void**) (&entity2), *(int*) (req + 4));
+	gm_FindById(0, 0, (void**) (&entity2), *(int*) (req + 4));
 	if (entity2 == 0) {
 		return -6;
 	}
@@ -1838,14 +1838,14 @@ void d3sm_Destroy(int* slot)
 		return;
 	}
 	if (slot[7] != 0) {
-		m_FreeTracked((void*) slot[7]);
+		m_free_debug((void*) slot[7]);
 		slot[7] = 0;
 	}
 	if (slot[8] != 0) {
-		m_FreeTracked((void*) slot[8]);
+		m_free_debug((void*) slot[8]);
 		slot[8] = 0;
 	}
-	m_FreeTracked((void*) slot);
+	m_free_debug((void*) slot);
 }
 
 /* ADDRESS: SERVERDE 0x1000fda0 */
@@ -1861,7 +1861,7 @@ int AssignProductionSlot(void* req)
 	int count;
 	int i;
 
-	gm_ResolveEntityById(&building, 0, 0, *(int*) ((char*) req + 8));
+	gm_FindById(&building, 0, 0, *(int*) ((char*) req + 8));
 	if (!building || *(unsigned short*) ((char*) building + 0x27) == 0xffff ||
 		(char*) spiel_ActorSlots.gm_EntitySlotTable + *(unsigned short*) ((char*) building + 0x27) * 0x21c ==
 			(char*) gm_CityEntity) {
@@ -1879,7 +1879,7 @@ int AssignProductionSlot(void* req)
 	if (!gv_CheckSlotActive(workers, *(int*) ((char*) req + 0xc))) {
 		return -4;
 	}
-	gm_ResolveEntityById(0, 0, &owner, *(int*) ((char*) req + 4));
+	gm_FindById(0, 0, &owner, *(int*) ((char*) req + 4));
 	if (!owner) {
 		return -6;
 	}
@@ -1932,7 +1932,7 @@ int gv_HireProductionWorker(void* req)
 	int ftol_val;
 	int j;
 
-	gm_ResolveEntityById(&entity1, 0, 0, *(int*) ((char*) req + 8));
+	gm_FindById(&entity1, 0, 0, *(int*) ((char*) req + 8));
 	if (!entity1 || *(unsigned short*) ((char*) entity1 + 0x27) == 0xffff ||
 		(char*) spiel_ActorSlots.gm_EntitySlotTable + *(unsigned short*) ((char*) entity1 + 0x27) * 0x21c ==
 			(char*) gm_CityEntity) {
@@ -1949,7 +1949,7 @@ int gv_HireProductionWorker(void* req)
 	if (!gv_CheckSlotActive(workers, *(int*) ((char*) req + 0xc))) {
 		return -4;
 	}
-	gm_ResolveEntityById(0, 0, &entity2, *(int*) ((char*) req + 4));
+	gm_FindById(0, 0, &entity2, *(int*) ((char*) req + 4));
 	if (!entity2) {
 		return -6;
 	}
@@ -2003,7 +2003,7 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 	int obj4;
 	int ftol_val;
 
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) building + 8));
+	gm_FindById(&entity, 0, 0, *(int*) ((char*) building + 8));
 	if (entity) {
 		grave_id = *(unsigned short*) ((char*) entity + 0x27);
 		if (grave_id != 0xffff) {
@@ -2019,7 +2019,7 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 				if (!gv_CheckSlotActive(workers, *(int*) ((char*) building + 0xc))) {
 					return -4;
 				}
-				gm_ResolveEntityById(0, 0, &object, *(int*) ((char*) building + 4));
+				gm_FindById(0, 0, &object, *(int*) ((char*) building + 4));
 				if (!object) {
 					return -6;
 				}
@@ -2087,7 +2087,7 @@ int gv_SetGraveHolder(void* a)
 	owner_id = -1;
 	limit = 0xffff;
 	slot_off = limit;
-	gm_ResolveEntityById(&rec, 0, 0, *(int*) ((char*) a + 8));
+	gm_FindById(&rec, 0, 0, *(int*) ((char*) a + 8));
 	if (rec == 0 || *(unsigned short*) ((char*) rec + 0x27) == limit ||
 		(unsigned int) spiel_ActorSlots.gm_EntitySlotTable +
 				(unsigned int) (*(unsigned short*) ((char*) rec + 0x27) & limit) * 540 ==
@@ -2106,7 +2106,7 @@ int gv_SetGraveHolder(void* a)
 		return -4;
 	}
 	if (*(int*) ((char*) a + 4) != -1) {
-		gm_ResolveEntityById(0, 0, &rec2, *(int*) ((char*) a + 4));
+		gm_FindById(0, 0, &rec2, *(int*) ((char*) a + 4));
 		if (rec2 == 0) {
 			return -6;
 		}
@@ -2169,7 +2169,7 @@ int gv_SetGraveHolder(void* a)
 	owner_id = -1;
 	limit = 0xffff;
 	slot_off = limit;
-	gm_ResolveEntityById(&rec, 0, 0, *(int*) ((char*) a + 8));
+	gm_FindById(&rec, 0, 0, *(int*) ((char*) a + 8));
 	if (rec == 0 || *(unsigned short*) ((char*) rec + 0x27) == limit ||
 		((char*) spiel_ActorSlots.gm_EntitySlotTable) +
 				(unsigned int) (*(unsigned short*) ((char*) rec + 0x27) & limit) * 540 ==
@@ -2189,7 +2189,7 @@ int gv_SetGraveHolder(void* a)
 		return -4;
 	}
 	if (*(int*) ((char*) a + 4) != -1) {
-		gm_ResolveEntityById(0, 0, &rec2, *(int*) ((char*) a + 4));
+		gm_FindById(0, 0, &rec2, *(int*) ((char*) a + 4));
 		if (rec2 == 0) {
 			return -6;
 		}
@@ -2255,7 +2255,7 @@ int gv_ActivateSection(void* cmd)
 	unsigned char field_id;
 	int field_type;
 
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) cmd + 8));
+	gm_FindById(&entity, 0, 0, *(int*) ((char*) cmd + 8));
 	if (entity) {
 		grave_id = *(unsigned short*) ((char*) entity + 0x27);
 		if (grave_id != 0xffff) {
@@ -2276,7 +2276,7 @@ int gv_ActivateSection(void* cmd)
 				if (!workers) {
 					return -3;
 				}
-				gm_ResolveEntityById(0, 0, &resolved, *(int*) ((char*) cmd + 4));
+				gm_FindById(0, 0, &resolved, *(int*) ((char*) cmd + 4));
 				if (!resolved) {
 					return -6;
 				}
@@ -2350,7 +2350,7 @@ int gv_UpdateGraveCondition(void* building)
 	int sum;
 	int neg;
 
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) building + 8));
+	gm_FindById(&entity, 0, 0, *(int*) ((char*) building + 8));
 	if (entity) {
 		grave_id = *(unsigned short*) ((char*) entity + 0x27);
 		if (grave_id != 0xffff) {
@@ -2426,7 +2426,7 @@ int gv_ValidateEntityAction(void* cmd)
 	int v;
 #endif
 
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) cmd + 8));
+	gm_FindById(&entity, 0, 0, *(int*) ((char*) cmd + 8));
 	if (entity) {
 		grave_id = *(unsigned short*) ((char*) entity + 0x27);
 		if (grave_id != 0xffff) {
@@ -2503,11 +2503,11 @@ int gv_MoveSlotEntry(void* a)
 	int i;
 
 	cmd = a;
-	gm_ResolveEntityById(0, 0, &a, *(int*) a);
+	gm_FindById(0, 0, &a, *(int*) a);
 	if (a == 0) {
 		return -6;
 	}
-	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) cmd + 4));
+	gm_FindById(&rec2, 0, 0, *(int*) ((char*) cmd + 4));
 	/* The three -1 exits share one epilogue in the target (0x10011bd8),
 	 * reached by a far jump from each guard. */
 	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
@@ -2636,11 +2636,11 @@ fail1:
 	int count;
 	int i;
 
-	gm_ResolveEntityById(0, 0, &entity, *(int*) a);
+	gm_FindById(0, 0, &entity, *(int*) a);
 	if (entity == 0) {
 		return -6;
 	}
-	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) a + 4));
+	gm_FindById(&rec2, 0, 0, *(int*) ((char*) a + 4));
 	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
 		(unsigned int) spiel_ActorSlots.gm_EntitySlotTable +
 				(*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 ==
@@ -2752,11 +2752,11 @@ fail1:
 	int count;
 
 	cmd = a;
-	gm_ResolveEntityById(0, 0, &entity, *(int*) a);
+	gm_FindById(0, 0, &entity, *(int*) a);
 	if (entity == 0) {
 		return -6;
 	}
-	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) cmd + 4));
+	gm_FindById(&rec2, 0, 0, *(int*) ((char*) cmd + 4));
 	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
 		(char*) spiel_ActorSlots.gm_EntitySlotTable + (*(unsigned short*) ((char*) rec2 + 0x27)) * 540 ==
 			(char*) gm_CityEntity) {
@@ -2900,7 +2900,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 	if (*(int*) ((char*) req + 0x15) != 0x1b && *(int*) ((char*) req + 0x15) != 0x1c) {
 		return -6;
 	}
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) req + 8));
+	gm_FindById(&entity, 0, 0, *(int*) ((char*) req + 8));
 	if (!entity || *(unsigned short*) ((char*) entity + 0x27) == 0xffff ||
 		(char*) spiel_ActorSlots.gm_EntitySlotTable + *(unsigned short*) ((char*) entity + 0x27) * 0x21c ==
 			(char*) gm_CityEntity) {
@@ -2968,7 +2968,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		}
 		if (chosen == 0x300) {
 #if !GV_ADDON_CLIENT
-			LogMessageInternal(
+			err_DoLog(
 				"D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c",
 				0x6ef,
 				"gv_ExAllocGraveyardWorker: array overflow...",
@@ -3128,7 +3128,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		}
 	}
 #if GV_ADDON_CLIENT
-	init_SpawnBuildingCharacter(*(int*) (grave + 4), *(int*) ((char*) entity + 1), -1, 0, 0);
+	sim_CreateCharacter(*(int*) (grave + 4), *(int*) ((char*) entity + 1), -1, 0, 0);
 	ch_AssignHeadIcon((struct Figure*) grave);
 #endif
 	if (*(int*) entry == *(int*) ((char*) slot + 4)) {
@@ -3248,29 +3248,29 @@ int gm_DecayServantHealth(char* entity)
 /* ADDRESS: GOLDDE 0x004f16f0 */
 float gv_CalcDecayReduction(char* graveyard)
 {
-	unsigned short* gm_QueryEntities(int container, int arg_count, int first_arg, ...);
+	unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
 	int sum;
 
 	sum = 0;
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x1ff) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x1ff) != 0) {
 		sum = 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x202) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x202) != 0) {
 		sum += 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x208) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x208) != 0) {
 		sum += 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x20d) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x20d) != 0) {
 		sum += 15;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x214) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x214) != 0) {
 		sum += 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x216) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x216) != 0) {
 		sum += 10;
 	}
-	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x219) != 0) {
+	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x219) != 0) {
 		sum += 15;
 	}
 	return sum * 0.0125f;
@@ -3396,56 +3396,56 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 	if (slot == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(slot, 4, 1, stream_ctx)) {
+	if (!ls_memread(slot, 4, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->type, 4, 1, stream_ctx)) {
+	if (!ls_memread(&slot->type, 4, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->work_type_0_active, 1, 1, stream_ctx)) {
+	if (!ls_memread(&slot->work_type_0_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->work_type_1_active, 1, 1, stream_ctx)) {
+	if (!ls_memread(&slot->work_type_1_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->work_type_2_active, 1, 1, stream_ctx)) {
+	if (!ls_memread(&slot->work_type_2_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->work_type_3_active, 1, 1, stream_ctx)) {
+	if (!ls_memread(&slot->work_type_3_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
 	entry = (char*) slot->entry_table;
 	n = gv_FieldEntryCapacity[slot->type];
 	counter = 0;
 	while (counter < n) {
-		if (!ls_ReadVfsDataChecked(entry, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 4, 0x10, 1, stream_ctx)) {
+		if (!ls_memread(entry + 4, 0x10, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x14, 0x10, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x14, 0x10, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x24, 5, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x24, 5, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x2c, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x2c, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x30, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x30, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x34, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x34, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x38, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x38, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x3c, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x3c, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry + 0x40, 4, 1, stream_ctx)) {
+		if (!ls_memread(entry + 0x40, 4, 1, stream_ctx)) {
 			return 0;
 		}
 		n = gv_FieldEntryCapacity[slot->type];
@@ -3459,22 +3459,22 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 	while (i < gv_FieldWorkerCapacity[slot->type]) {
 		int sid;
 
-		if (!ls_ReadVfsDataChecked(worker, 4, 1, stream_ctx)) {
+		if (!ls_memread(worker, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(worker + 4, 4, 1, stream_ctx)) {
+		if (!ls_memread(worker + 4, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(worker + 8, 2, 1, stream_ctx)) {
+		if (!ls_memread(worker + 8, 2, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(worker + 0xa, 2, 1, stream_ctx)) {
+		if (!ls_memread(worker + 0xa, 2, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(worker + 0xc, 1, 1, stream_ctx)) {
+		if (!ls_memread(worker + 0xc, 1, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&sid, 4, 1, stream_ctx)) {
+		if (!ls_memread(&sid, 4, 1, stream_ctx)) {
 			return 0;
 		}
 		*(void**) (worker + 0x10) = (void*) &((int*) slot->entry_table)[sid * 0x11];
@@ -3725,7 +3725,7 @@ unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char li
 	if (building->slot_index.u16 == 0xffff || building->slot_index.u16 == *((unsigned short*) gm_CityEntity)) {
 		return 0;
 	}
-	if (!gm_QueryEntities(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
+	if (!gm_ff_Objekt(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
 		return 0;
 	}
 	entry = gv_FindSlotEntryFiltered(0, (char*) building, best, (void*) gm_IsSlotEntryValid, 0xff);
@@ -3863,16 +3863,16 @@ float gv_CalcSeanceBonus(char* p)
 	float v;
 
 	v = 0.0f;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x20f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x20f)) {
 		v = 30.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x21f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x21f)) {
 		v = v + 10.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x222)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x222)) {
 		v = v + 15.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
 		v = v + 25.0f;
 	}
 	v *= 0.0125f;
@@ -3897,7 +3897,7 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 	if (proto->category != 0x1d) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 		/* Existing English diagnostic inferred from the server log calls. */
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c",
 			22,
 			"gv_HasGravediggerRoom(): building is no graveyard",
@@ -3908,7 +3908,7 @@ int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 	}
 	if (*(int*) (building + 0x65) == 0) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		LogMessageInternal(
+		err_DoLog(
 			"D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c",
 			33,
 			"gv_HasGravediggerRoom(): no graveyard data",
@@ -3993,23 +3993,23 @@ int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* o
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short* gm_QueryEntities(int container, int count, int first, ...);
+unsigned short* gm_ff_Objekt(int container, int count, int first, ...);
 
 float gv_CalcSeanceBonus(char* p)
 {
 	float v;
 
 	v = 0.0f;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x20f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x20f)) {
 		v = 30.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x21f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x21f)) {
 		v = v + 10.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x222)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x222)) {
 		v = v + 15.0f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
 		v = v + 25.0f;
 	}
 	v *= 0.0125f;
@@ -4070,7 +4070,7 @@ int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
 }
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-unsigned short* gm_QueryEntities(int container, int arg_count, int first_arg, ...);
+unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
 
 unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char lim)
 {
@@ -4081,7 +4081,7 @@ unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char li
 	if (building->slot_index.u16 == 0xffff || building->slot_index.u16 == *((unsigned short*) gm_CityEntity)) {
 		return 0;
 	}
-	if (!gm_QueryEntities(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
+	if (!gm_ff_Objekt(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
 		return 0;
 	}
 	entry = gv_FindSlotEntryFiltered(0, (char*) building, best, (void*) gm_IsSlotEntryValid, 0xff);

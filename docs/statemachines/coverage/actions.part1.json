@@ -1,6 +1,6 @@
 [
   {
-    "functions": ["gm_CanCourtEntity"],
+    "functions": ["ob_WerbungPossibleById"],
     "verdict": "part-of",
     "machine": "action-courtship",
     "reason": "Supplies the eligibility codes that select the state 0 exits; not in the part 1 candidate list."
@@ -33,7 +33,7 @@
     "machine": "action-0x7f-offer"
   },
   {
-    "functions": ["he_AllocApTraitAction"],
+    "functions": ["he_AllocUni"],
     "verdict": "part-of",
     "machine": "action-ap-trait",
     "reason": "Create handler of kind 0x5f: duplicate check, clears the round counter."
@@ -74,7 +74,7 @@
     "reason": "Create handler of kind 0x72: target and duplicate checks, field reset."
   },
   {
-    "functions": ["he_AllocLevelTraining"],
+    "functions": ["he_AllocBerufsausbildung"],
     "verdict": "part-of",
     "machine": "action-level-training",
     "reason": "Create handler of kind 0x5e."
@@ -86,13 +86,13 @@
     "reason": "Create handler of kind 0x65: initial fields, due time and SetHE(0)."
   },
   {
-    "functions": ["he_AllocPlagueEvent"],
+    "functions": ["he_AllocEvtPest"],
     "verdict": "part-of",
     "machine": "action-plague-event",
     "reason": "Create handler of kind 0x59."
   },
   {
-    "functions": ["he_AllocPredigt"],
+    "functions": ["he_AllocGottesdienst"],
     "verdict": "part-of",
     "machine": "action-predigt",
     "reason": "Create handler of kind 0x2b."
@@ -104,7 +104,7 @@
     "reason": "Create handler of kind 0x76: sets the end time at +0xb4 or frees the record."
   },
   {
-    "functions": ["he_AllocTalentBoost"],
+    "functions": ["he_AllocTalentSpieler"],
     "verdict": "part-of",
     "machine": "he-run-talent-boost",
     "reason": "Create handler of kind 0x60: rejects a maxed talent or a second boost, sets the first due time."
@@ -122,7 +122,7 @@
     "reason": "Read from native code. Also feeds two cancel transitions of action-record-lifecycle."
   },
   {
-    "functions": ["he_BroadcastLeaderboard"],
+    "functions": ["he_RunBroadcast"],
     "verdict": "machine",
     "machine": "action-0x79-leaderboard",
     "reason": "Run handler of kind 0x79."
@@ -134,13 +134,13 @@
     "reason": "Owner check run before every dispatch: writes action_state -2 for records whose owner is invalid. Also a source of action-queued-dispatch and of the cancel event in action-pruegel, action-raubzug, action-razzia and action-produktion."
   },
   {
-    "functions": ["he_CreateEventFromRequest"],
+    "functions": ["he_AllocHandlungsEinheit"],
     "verdict": "machine",
     "machine": "action-record-lifecycle",
     "reason": "Claims a free record and runs the create handler."
   },
   {
-    "functions": ["he_CreateEventGfxInfo"],
+    "functions": ["he_CheckForNewGfxInfo"],
     "verdict": "machine",
     "machine": "action-event-gfx-marker",
     "reason": "Creates the per-record info icon by kind."
@@ -168,7 +168,7 @@
     "reason": "One-shot click handler: if the hovered character has bit 0 (value 1) of +0x1b4 set and the left button was clicked, clears that bit through he_SetEntityScriptFlag (which also exits the entity's script), sends copy command -5 and attaches the friedhof schlag script with +0xc8c = 1. he_RunAction0x93 and ai_ClearWorkerAiFlag write the bit and many action handlers read it; no machine models it yet."
   },
   {
-    "functions": ["he_DispatchFlaggedEvents"],
+    "functions": ["he_UpdateAtRoundsEnd"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Round update dispatch pass for records with flag 0x10."
@@ -183,10 +183,10 @@
     "functions": ["he_FinishCourtAction"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "Run handler of kind 45; only calls he_FreeAction, the handler-frees step of the lifecycle."
+    "reason": "Run handler of kind 45; only calls he_FreeHandlungsEinheit, the handler-frees step of the lifecycle."
   },
   {
-    "functions": ["he_FreeAction"],
+    "functions": ["he_FreeHandlungsEinheit"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Releases a record."
@@ -198,7 +198,7 @@
     "reason": "Re-runs the owner check on an estate transfer."
   },
   {
-    "functions": ["he_GetEntityReturnTarget", "he_RunDailyRoutine", "he_StartSimPersonal"],
+    "functions": ["he_GetEntityReturnTarget", "he_RunSimPersonal", "he_StartSimPersonal"],
     "verdict": "machine",
     "machine": "action-daily-routine"
   },
@@ -223,7 +223,7 @@
     "machine": "action-0x82-skill-modifier"
   },
   {
-    "functions": ["he_HandleBeweiseSichtenRequest"],
+    "functions": ["prvc_AnklageErheben"],
     "verdict": "machine",
     "machine": "action-request-mode-dispatch"
   },
@@ -233,17 +233,17 @@
     "machine": "action-death-pact-prompt"
   },
   {
-    "functions": ["he_HandleDivorceRequest"],
+    "functions": ["prvc_Scheidung"],
     "verdict": "machine",
     "machine": "action-request-mode-dispatch"
   },
   {
-    "functions": ["he_HandleEntlassen"],
+    "functions": ["he_RunEntlassen"],
     "verdict": "machine",
     "machine": "action-entlassen"
   },
   {
-    "functions": ["he_HandleErpressungRequest"],
+    "functions": ["prvc_Erpressung"],
     "verdict": "machine",
     "machine": "action-request-mode-dispatch"
   },
@@ -253,7 +253,7 @@
     "machine": "action-request-mode-dispatch"
   },
   {
-    "functions": ["he_HandleMedicusRequest"],
+    "functions": ["prvc_Medicus"],
     "verdict": "machine",
     "machine": "action-request-mode-dispatch"
   },
@@ -304,7 +304,7 @@
     "reason": "Create handler of kind 0x46: sets the 2 hour deadline."
   },
   {
-    "functions": ["he_InitDunkleEcke"],
+    "functions": ["he_AllocDunkleEcke"],
     "verdict": "part-of",
     "machine": "action-dunkle-ecke",
     "reason": "Create handler of action 0x74; seeds the counters, spawns the informant, sends mode 0 or -1."
@@ -328,7 +328,7 @@
     "reason": "Create handler of kind 0xa1."
   },
   {
-    "functions": ["he_InitMeisterpruefungPassed"],
+    "functions": ["he_AllocMeisterBestanden"],
     "verdict": "part-of",
     "machine": "action-meisterpruefung-passed",
     "reason": "Create handler of kind 0x26; also writes -1 into the kind 0x25 record of the same house, so it is a source of action-meisterpruefung-notice too."
@@ -340,13 +340,13 @@
     "reason": "Create handler of kind 0x7a."
   },
   {
-    "functions": ["he_InitSpionage"],
+    "functions": ["he_AllocSpionage"],
     "verdict": "part-of",
     "machine": "he-run-spionage",
     "reason": "Create handler of kind 0x18: chooses start state 0 (spy sent) or 4 (waiting), or cancels with -1."
   },
   {
-    "functions": ["he_InitStreife"],
+    "functions": ["he_AllocStreife"],
     "verdict": "part-of",
     "machine": "he-update-robbery-action",
     "reason": "Create handler of kind 0x43."
@@ -391,7 +391,7 @@
     "functions": ["he_OpenHelpEvents"],
     "verdict": "part-of",
     "machine": "action-event-0x83-text-queue",
-    "reason": "Loads the help event table (tutorial ini file) that the kind 0x83 queue reads; called by he_OpenProfessionHelpEvents."
+    "reason": "Loads the help event table (tutorial ini file) that the kind 0x83 queue reads; called by he_AllocHelpSupervisor."
   },
   {
     "functions": ["he_ProcessTradeCartRoute", "he_RunRouteSupervisor"],
@@ -405,7 +405,7 @@
     "machine": "action-streife-redirect-scan"
   },
   {
-    "functions": ["he_RegisterHandler"],
+    "functions": ["he_Register"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Stores the create and run handler per kind."
@@ -421,7 +421,7 @@
     "machine": "action-abbau"
   },
   {
-    "functions": ["he_RunAction0x0c"],
+    "functions": ["he_RunObjektBauen"],
     "verdict": "machine",
     "machine": "action-0x0c-objekt-bauen"
   },
@@ -436,7 +436,7 @@
     "machine": "action-0x27-geldbote"
   },
   {
-    "functions": ["he_RunAction0x2c"],
+    "functions": ["he_RunProzess"],
     "verdict": "machine",
     "machine": "action-0x2c-prozess"
   },
@@ -456,7 +456,7 @@
     "machine": "action-0x5a-eskorte-verhindern"
   },
   {
-    "functions": ["he_RunAction0x6f"],
+    "functions": ["he_RunGeliebte"],
     "verdict": "machine",
     "machine": "action-0x6f-geliebte"
   },
@@ -491,7 +491,7 @@
     "machine": "action-0x9f-zigeuner-cooldown"
   },
   {
-    "functions": ["he_RunAction53"],
+    "functions": ["he_RunPamphlet"],
     "verdict": "machine",
     "machine": "action-0x35-pamphlet"
   },
@@ -522,7 +522,7 @@
     "reason": "Dispatch handler of kind 0x49; read from native GoldTL 0x0056bfd0."
   },
   {
-    "functions": ["he_RunApTraitAction"],
+    "functions": ["he_RunUni"],
     "verdict": "machine",
     "machine": "action-ap-trait"
   },
@@ -532,7 +532,7 @@
     "machine": "action-assassin"
   },
   {
-    "functions": ["he_RunBardeEvent"],
+    "functions": ["he_RunBarde"],
     "verdict": "machine",
     "machine": "action-barde-event"
   },
@@ -552,7 +552,7 @@
     "machine": "action-building-damage-event"
   },
   {
-    "functions": ["he_RunBuildingExpansion"],
+    "functions": ["he_RunLagerslotsBauen"],
     "verdict": "machine",
     "machine": "action-building-expansion"
   },
@@ -567,18 +567,18 @@
     "machine": "action-captive-release-offer"
   },
   {
-    "functions": ["he_RunCharacterDeath"],
+    "functions": ["he_RunKillPlayer"],
     "verdict": "machine",
     "machine": "action-character-death"
   },
   {
-    "functions": ["he_RunChildBirth"],
+    "functions": ["he_RunNachwuchs"],
     "verdict": "machine",
     "machine": "action-child-birth",
     "reason": "Dispatch handler of kind 0x5d; read from native GoldTL 0x005513d0."
   },
   {
-    "functions": ["filler_556170", "he_RunCityPopulationEvent"],
+    "functions": ["filler_556170", "he_RunSimEinwanderung"],
     "verdict": "machine",
     "machine": "action-city-population-event",
     "reason": "Dispatch handler of action 0x6d; switch on action_state, verified against GOLDTL native 0x00556170."
@@ -589,7 +589,7 @@
     "machine": "action-countdown"
   },
   {
-    "functions": ["he_RunCourtship"],
+    "functions": ["he_RunWerbung"],
     "verdict": "machine",
     "machine": "action-courtship",
     "reason": "Dispatch handler of action 0x41; switch on action_state, verified against GOLDTL native 0x0054ca10. Step counter detailed in action-courtship-steps."
@@ -606,7 +606,7 @@
     "reason": "Dispatch handler of action 0x86; switch on action_state. Candidate slots detailed in action-daily-council-candidate-slot."
   },
   {
-    "functions": ["he_RunDeathAnimation"],
+    "functions": ["he_RunDiePlayer"],
     "verdict": "machine",
     "machine": "action-death-animation"
   },
@@ -621,15 +621,15 @@
     "machine": "action-death-pact-collection"
   },
   {
-    "functions": ["he_RunMeisterpruefungFinish"],
+    "functions": ["he_RunMeisterPruefung"],
     "verdict": "machine",
     "machine": "action-delayed-entity-demotion"
   },
   {
-    "functions": ["he_RunDueActions"],
+    "functions": ["he_Update"],
     "verdict": "machine",
     "machine": "action-record-lifecycle",
-    "reason": "Timed dispatch pass over he_ActionSlots."
+    "reason": "Timed dispatch pass over he_State.he_ActionSlots."
   },
   {
     "functions": ["he_RunDuellChallenge"],
@@ -658,7 +658,7 @@
     "reason": "Dispatch handler of action 0x74; switch on action_state, verified against GOLDTL native 0x00557460. Counters detailed in action-dunkle-ecke-evidence."
   },
   {
-    "functions": ["he_RunEinbruch", "he_StartEinbruch"],
+    "functions": ["he_RunEinbruch", "he_AllocEinbruch"],
     "verdict": "machine",
     "machine": "action-einbruch"
   },
@@ -687,6 +687,6 @@
   {
     "functions": ["he_RunAction0x4dNoop"],
     "verdict": "stateless",
-    "reason": "Empty function at GOLDTL 0x00575700. he_RegisterCoreActionHandlers registers it as the run handler of action 0x4d; it reads and writes nothing."
+    "reason": "Empty function at GOLDTL 0x00575700. he_Open3 registers it as the run handler of action 0x4d; it reads and writes nothing."
   }
 ]

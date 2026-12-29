@@ -73,7 +73,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The performance is over. he_FreeAction released the record.",
+      "doc": "The performance is over. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -92,14 +92,14 @@
       "event": "step",
       "calls": [
         "gm_SearchTable67",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_AddTime",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
-        "init_EnsureObjektSceneContext",
-        "d3_SelectSceneContext",
-        "evt_LoadGfxScript",
-        "evt_CallScriptFunction"
+        "init_GetObjectUniverse",
+        "d3_SelectUniverse",
+        "evt_OpenScript",
+        "evt_RunScriptWithCommandline"
       ],
       "doc": "The theatre performance starts, the owner is told, and the show runs for two hours. gm_AddTime(+0x52, 2, 0, 0). The message 0x4205 and the script locations/zirkuszelt/theaterauffuehrung.esc are only used when stage_found.",
       "src": "he_UpdateEvent0a0:54"
@@ -136,7 +136,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a0:17",
       "doc": "The performance is over and its record is removed."

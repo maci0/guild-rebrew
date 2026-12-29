@@ -8,13 +8,13 @@
   "summary": "The script engine that plays scripted scenes such as shop greetings, and the scripts the game starts through it.",
   "sources": [
     {
-      "function": "evt_InitScriptEngine",
+      "function": "evt_Open",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"
     },
     {
-      "function": "evt_StartShopIntroScript",
+      "function": "init_StartPurchaseScript",
       "module": "GOLDTL",
       "va": "0x00515c60",
       "basis": "source"
@@ -65,7 +65,7 @@
     {
       "id": "shop-intro-script-start",
       "label": "Shop greeting script start",
-      "doc": "evt_StartShopIntroScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer.",
+      "doc": "init_StartPurchaseScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer.",
       "machine": "shop-intro-script-start"
     },
     {

@@ -30,14 +30,14 @@
       "status": "RELOC"
     },
     {
-      "function": "cm_ExLinkEvidence",
+      "function": "cm_ExAddBeweis",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004c9c70",
       "status": "RELOC"
     },
     {
-      "function": "cm_ExClearEvidenceLink",
+      "function": "cm_ExKillBeweis",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004c9cb0",
@@ -99,11 +99,11 @@
     {
       "id": "add",
       "label": "gs_AddBeweis(crime id, owner)",
-      "doc": "A witness of a new crime gets evidence: gs_AddBeweis directly, or the link evidence command (cm_ExLinkEvidence, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel) with the same slot search."
+      "doc": "A witness of a new crime gets evidence: gs_AddBeweis directly, or the link evidence command (cm_ExAddBeweis, sent by cm_RequestLinkEvidence from aip_ExecDunkleEcke and he_RunPruegel) with the same slot search."
     },
     {
       "id": "evidence-spent",
-      "label": "cm_ExClearEvidenceLink(key, owner)",
+      "label": "cm_ExKillBeweis(key, owner)",
       "doc": "One piece of evidence is used up. he_StartDuellChallenge sends it for up to 3 random pieces the challenger holds against the challenged character."
     },
     {
@@ -176,7 +176,7 @@
       "to": "free",
       "event": "crime-removed",
       "calls": [
-        "he_NotifyStraftatExpired"
+        "msg_BeweisKilled"
       ],
       "doc": "The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced.",
       "src": "gs_RemoveStraftat:40"
@@ -186,7 +186,7 @@
       "to": "free",
       "event": "evidence-spent",
       "doc": "The first pair with this owner and crime id is released. The crime record itself stays.",
-      "src": "cm_ExClearEvidenceLink:8"
+      "src": "cm_ExKillBeweis:8"
     },
     {
       "from": "linked",

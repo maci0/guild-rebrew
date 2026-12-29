@@ -1,4 +1,4 @@
-# Main window message dispatch (main_WindowProc)
+# Main window message dispatch (WindowProc)
 
 Generated from [`data/app/app-window-messages.json`](../../data/app/app-window-messages.json). Do not edit.
 
@@ -14,7 +14,7 @@ The game window's procedure. It handles close, paint, background erase, applicat
 
 Reviewed: a second reader compared every transition with the code.
 
-![Main window message dispatch (main_WindowProc)](../../svg/app/app-window-messages.svg)
+![Main window message dispatch (WindowProc)](../../svg/app/app-window-messages.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -65,22 +65,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a message | message | `msg == 2 \|\| msg == 0x10` | Close or destroy | The window is being closed, so the program is asked to end. | `ret = 0` | `PostQuitMessage` | `main_WindowProc:9` |
-| 1 | Waiting for a message | message | `msg == 0x0f` | Paint | A repaint request is acknowledged without drawing. | `ret = 0` | `ValidateRect` | `main_WindowProc:12` |
-| 2 | Waiting for a message | message | `msg == 0x14` | Message 0x14 | The background is not erased by Windows; the game clears its own surface if it exists. | `ret = 1` | `ValidateRect` `d2_ClearSurface` | `main_WindowProc:15` |
-| 3 | Waiting for a message | message | `msg == 0x1c` | Application activated or deactivated | Focus changed; devices, audio and the game timer follow the new focus state. | `ret = 0` |  | `main_WindowProc:20` |
-| 4 | Waiting for a message | message | `msg == 0x20a` | Message 0x20a | The wheel message is consumed so Windows does not process it. | `ret = 1` | `ValidateRect` | `main_WindowProc:82` |
-| 5 | Waiting for a message | message | `msg == 0x218 && wparam == 0` | Power request | A suspend query is refused. 0x424D5144 is BROADCAST_QUERY_DENY. | `ret = 0x424d5144` |  | `main_WindowProc:85` |
-| 6 | Waiting for a message | message | `msg == 0x7e7` | Private message 0x7e7 | One audio driver is taken back after another program released it. | `ret = 0` | `msx_ReacquireWaveDriver` | `main_WindowProc:91` |
-| 7 | Waiting for a message | message |  | DefWindowProcA | Unhandled messages, and power messages other than the suspend query, go to Windows. |  | `DefWindowProcA` | `main_WindowProc:89` |
-| 8 | Close or destroy | handled |  | Waiting for a message | The program is on its way to end, and Windows is told the message was handled (0). |  |  | `main_WindowProc:10` |
-| 9 | Paint | handled |  | Waiting for a message | Nothing had to be redrawn, and Windows is told the message was handled (0). |  |  | `main_WindowProc:13` |
-| 10 | Message 0x14 | handled |  | Waiting for a message | Windows is told that the background is already erased (1), so it does not paint over the game picture. |  |  | `main_WindowProc:19` |
-| 11 | Application activated or deactivated | handled |  | Waiting for a message | The game has adapted to gaining or losing the focus, and Windows is told the message was handled (0). |  |  | `main_WindowProc:64` |
-| 12 | Message 0x20a | handled |  | Waiting for a message | The wheel message is used up and Windows is told so (1). |  |  | `main_WindowProc:83` |
-| 13 | Power request | handled |  | Waiting for a message | The PC is kept from suspending while the game runs: Windows gets the deny value. |  |  | `main_WindowProc:86` |
-| 14 | Private message 0x7e7 | handled |  | Waiting for a message | The sound driver has been dealt with, and Windows is told the message was handled (0). |  |  | `main_WindowProc:92` |
-| 15 | DefWindowProcA | handled |  | Waiting for a message | Windows has handled the message itself; the result of DefWindowProcA is passed on. |  |  | `main_WindowProc:89` |
+| 0 | Waiting for a message | message | `msg == 2 \|\| msg == 0x10` | Close or destroy | The window is being closed, so the program is asked to end. | `ret = 0` | `PostQuitMessage` | `WindowProc:9` |
+| 1 | Waiting for a message | message | `msg == 0x0f` | Paint | A repaint request is acknowledged without drawing. | `ret = 0` | `ValidateRect` | `WindowProc:12` |
+| 2 | Waiting for a message | message | `msg == 0x14` | Message 0x14 | The background is not erased by Windows; the game clears its own surface if it exists. | `ret = 1` | `ValidateRect` `gfx_Clear` | `WindowProc:15` |
+| 3 | Waiting for a message | message | `msg == 0x1c` | Application activated or deactivated | Focus changed; devices, audio and the game timer follow the new focus state. | `ret = 0` |  | `WindowProc:20` |
+| 4 | Waiting for a message | message | `msg == 0x20a` | Message 0x20a | The wheel message is consumed so Windows does not process it. | `ret = 1` | `ValidateRect` | `WindowProc:82` |
+| 5 | Waiting for a message | message | `msg == 0x218 && wparam == 0` | Power request | A suspend query is refused. 0x424D5144 is BROADCAST_QUERY_DENY. | `ret = 0x424d5144` |  | `WindowProc:85` |
+| 6 | Waiting for a message | message | `msg == 0x7e7` | Private message 0x7e7 | One audio driver is taken back after another program released it. | `ret = 0` | `sfx_ReacquireDigOutput` | `WindowProc:91` |
+| 7 | Waiting for a message | message |  | DefWindowProcA | Unhandled messages, and power messages other than the suspend query, go to Windows. |  | `DefWindowProcA` | `WindowProc:89` |
+| 8 | Close or destroy | handled |  | Waiting for a message | The program is on its way to end, and Windows is told the message was handled (0). |  |  | `WindowProc:10` |
+| 9 | Paint | handled |  | Waiting for a message | Nothing had to be redrawn, and Windows is told the message was handled (0). |  |  | `WindowProc:13` |
+| 10 | Message 0x14 | handled |  | Waiting for a message | Windows is told that the background is already erased (1), so it does not paint over the game picture. |  |  | `WindowProc:19` |
+| 11 | Application activated or deactivated | handled |  | Waiting for a message | The game has adapted to gaining or losing the focus, and Windows is told the message was handled (0). |  |  | `WindowProc:64` |
+| 12 | Message 0x20a | handled |  | Waiting for a message | The wheel message is used up and Windows is told so (1). |  |  | `WindowProc:83` |
+| 13 | Power request | handled |  | Waiting for a message | The PC is kept from suspending while the game runs: Windows gets the deny value. |  |  | `WindowProc:86` |
+| 14 | Private message 0x7e7 | handled |  | Waiting for a message | The sound driver has been dealt with, and Windows is told the message was handled (0). |  |  | `WindowProc:92` |
+| 15 | DefWindowProcA | handled |  | Waiting for a message | Windows has handled the message itself; the result of DefWindowProcA is passed on. |  |  | `WindowProc:89` |
 
 ## Events
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_WindowProc` | C source | EXACT | GOLDTL `0x00538250` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `WindowProc` | C source | EXACT | GOLDTL `0x00538250` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 
@@ -109,5 +109,5 @@ stateDiagram-v2
 
 ## Notes
 
-- main_WindowProc: GOLD 0x005317b0, GOLDDE 0x00531780, GOLDTL 0x00538250 and GOLDDETL 0x0051fb20. GOLD has the same message switch. Its WM_ERASEBKGND (0x14) copies the back surface to the screen when both surfaces exist instead of clearing a surface, and its WM_ACTIVATEAPP restores DirectDraw surfaces instead of resetting the Direct3D device (see app-window-activation).
+- WindowProc: GOLD 0x005317b0, GOLDDE 0x00531780, GOLDTL 0x00538250 and GOLDDETL 0x0051fb20. GOLD has the same message switch. Its WM_ERASEBKGND (0x14) copies the back surface to the screen when both surfaces exist instead of clearing a surface, and its WM_ACTIVATEAPP restores DirectDraw surfaces instead of resetting the Direct3D device (see app-window-activation).
 - Message names for 0x14 and 0x20a follow the standard Windows headers; the source macros use other names and the binary compares the numbers only.

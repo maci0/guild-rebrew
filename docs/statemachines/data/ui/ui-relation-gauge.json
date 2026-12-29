@@ -115,7 +115,7 @@
     {
       "id": "clear",
       "label": "d2_ClearGauge(gauge)",
-      "doc": "The screen removes the person from the place, for example when a building has no foreign owner any more (d2_RunPersonalbuchDialog) or a row of d2_ShowPersonalbuch is emptied."
+      "doc": "The screen removes the person from the place, for example when a building has no foreign owner any more (d2_RunPersonalbuchDialog) or a row of ob_Personalbuch is emptied."
     }
   ],
   "initial": "unbuilt",
@@ -166,7 +166,7 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText",
         "d2_AddWindowValueGauge"
       ],
@@ -184,7 +184,7 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "d2_SetLabelText",
         "d2_AddWindowValueGauge"
       ],
@@ -201,7 +201,7 @@
         "barValue = (relation + 128) * 100 / 255"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetLabelText",
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
@@ -219,7 +219,7 @@
         "barValue = (relation + 128) * 100 / 255"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetLabelText",
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
@@ -237,7 +237,7 @@
         "barValue = (relation + 128) * 100 / 255"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetLabelText",
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
@@ -255,7 +255,7 @@
         "barValue = (relation + 128) * 100 / 255"
       ],
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetLabelText",
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"

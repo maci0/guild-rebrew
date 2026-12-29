@@ -141,7 +141,7 @@
         "snow_count = snow ? slot_cur : snow_count"
       ],
       "calls": [
-        "d3_SetSnowEffectOptions"
+        "d3t_SetSnow"
       ],
       "doc": "The current game hour's weather value is looked up and the snowfall steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot.",
       "src": "d3_UpdateWeatherAndSkyBlend:10"
@@ -161,7 +161,7 @@
         "rain_count = slot_cur / 5"
       ],
       "calls": [
-        "d3_SetRainEffectOptions"
+        "d3t_SetRain"
       ],
       "src": "d3_UpdateWeatherAndSkyBlend:32",
       "doc": "Snow season with an odd weather value: a light rain of one fifth of the value falls with the snow (sleet)."
@@ -174,7 +174,7 @@
         "rain_count = 0"
       ],
       "calls": [
-        "d3_SetRainEffectOptions"
+        "d3t_SetRain"
       ],
       "src": "d3_UpdateWeatherAndSkyBlend:45",
       "doc": "Snow season with an even weather value: it only snows, rain is faded to nothing."
@@ -186,7 +186,7 @@
         "rain_count = slot_cur"
       ],
       "calls": [
-        "d3_SetRainEffectOptions"
+        "d3t_SetRain"
       ],
       "src": "d3_UpdateWeatherAndSkyBlend:55",
       "doc": "No snow effect: the weather value of the hour becomes the rain strength."
@@ -196,8 +196,8 @@
       "to": "idle",
       "guard": "!sky",
       "calls": [
-        "d3_SetSnowEffectOptions",
-        "d3_SetRainEffectOptions"
+        "d3t_SetSnow",
+        "d3t_SetRain"
       ],
       "doc": "Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls.",
       "src": "d3_UpdateWeatherAndSkyBlend:123"
@@ -206,8 +206,8 @@
       "from": "sky-check",
       "to": "crossfade",
       "calls": [
-        "d3_SetSnowEffectOptions",
-        "d3_SetRainEffectOptions"
+        "d3t_SetSnow",
+        "d3t_SetRain"
       ],
       "src": "d3_UpdateWeatherAndSkyBlend:126",
       "doc": "A sky exists, so clouds are updated."
@@ -221,8 +221,8 @@
         "cloud_time = 2500"
       ],
       "calls": [
-        "d3_SetSkyLayerScrollSpeed",
-        "d3_SetSkyLayerTransition"
+        "d3sky_LayerSetMove",
+        "d3sky_LayerSetFade"
       ],
       "src": "d3_UpdateWeatherAndSkyBlend:211",
       "doc": "Clear weather: the dark cloud layer is faded away slowly."
@@ -235,8 +235,8 @@
         "cloud_time = 1000"
       ],
       "calls": [
-        "d3_SetSkyLayerScrollSpeed",
-        "d3_SetSkyLayerTransition"
+        "d3sky_LayerSetMove",
+        "d3sky_LayerSetFade"
       ],
       "src": "d3_UpdateWeatherAndSkyBlend:222",
       "doc": "Bad weather: the dark cloud layer becomes more opaque the stronger the weather is."

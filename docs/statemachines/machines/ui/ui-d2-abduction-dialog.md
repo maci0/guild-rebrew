@@ -55,7 +55,7 @@ stateDiagram-v2
 | 4 | Menu loop | outside-close |  | Menu loop | The loop has no exit of its own. A sub dialog or the frame loop asks it to close. | `close_requested = 1` |  | `d2_RunKerkerZelleMenu:36` |
 | 5 | Menu loop | frame | `close_requested` | Cleanup | The close request ends the menu loop. |  |  | `d2_RunKerkerZelleMenu:36` |
 | 6 | Menu loop | frame |  | Menu loop | A frame without a relevant click. The hover texts on the cell objects are registered again so they stay clickable. |  | `RegisterStatusText` | `d2_RunKerkerZelleMenu:37` |
-| 7 | Cleanup | automatic | `created && has_entity` | Closed | The captive had no visible character, so a temporary one was created for the scene. It is destroyed again. | `created = 0` | `ch_DestroyCharacter` | `d2_RunKerkerZelleMenu:61` |
+| 7 | Cleanup | automatic | `created && has_entity` | Closed | The captive had no visible character, so a temporary one was created for the scene. It is destroyed again. | `created = 0` | `ch_Kill` | `d2_RunKerkerZelleMenu:61` |
 | 8 | Cleanup | automatic |  | Closed | No temporary character was created, nothing to remove. |  |  | `d2_RunKerkerZelleMenu:65` |
 
 ## Events
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `click-ransom` | Clicked object is the ransom text | The player clicks the text that demands a ransom for the captive. |
 | `click-rescue` | Clicked object is the rescue text | The player clicks the text that tries to free the captive. |
 | `outside-close` | A callee or the frame loop requests the close | Something other than this dialog asked for the close, for example a called sub dialog or a jump to an outer screen. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
+| `frame` | MASTER returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
 
 ## Variables
 

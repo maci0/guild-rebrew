@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-side-change.json`](../../data/actions/he-run-side-change.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of type 0 to 4 from side f_b4 to 1 - f_b4, starting at a random slot. A full pass schedules the next one 0x18 hours later, a short pass ends the action.
 
@@ -38,15 +38,15 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Pass due | `0` | initial | City entities are waiting to be moved to the other side. he_StartSideChange copies the start time to the due time and sends state 0 unless the hold flag is set. |  |
 | -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state. The next call frees the record on any negative value. |  |
-| Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
+| Freed |  | final | The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `0x0055a947` |
-| 1 | -1/-2 Cancel requested | step |  | Freed | The side change is over or was cancelled; the record is released. |  | `he_FreeAction` | `0x0055ab2a` |
-| 2 | 0 Pass due | step | `passes <= 0 \|\| remaining <= 0` | Freed | No passes or no entities are left to convert, so the side change is complete. |  | `he_FreeAction` | `0x0055a955` |
+| 1 | -1/-2 Cancel requested | step |  | Freed | The side change is over or was cancelled; the record is released. |  | `he_FreeHandlungsEinheit` | `0x0055ab2a` |
+| 2 | 0 Pass due | step | `passes <= 0 \|\| remaining <= 0` | Freed | No passes or no entities are left to convert, so the side change is complete. |  | `he_FreeHandlungsEinheit` | `0x0055a955` |
 | 3 | 0 Pass due | step | `hold` | 0 Pass due | The side change is on hold, so nobody changes sides in this call. What sets the hold flag was not traced. |  |  | `0x0055a971` |
 | 4 | 0 Pass due | step | `candidates < remaining` | -1/-2 Cancel requested | Fewer candidates than the target: every candidate is changed, then cm_SendSetHE(-1) with a due time five minutes ahead ends the action. | `changed = candidates` | `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `gm_AddTime` `cm_SendSetHE` | `0x0055aaa9` |
 | 5 | 0 Pass due | step |  | 0 Pass due | Target reached: f_b0 decrements, f_ac drops by the target, cm_SendSetHE(0) with a due time 0x18 hours ahead. | `changed = remaining`<br>`passes--`<br>`remaining = 0` | `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `gm_AddTime` `cm_SendSetHE` | `0x0055ab13` |

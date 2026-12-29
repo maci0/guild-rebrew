@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "evt_RequestScriptExit",
+      "function": "evt_ExitScript",
       "module": "GOLDTL",
       "va": "0x00428720",
       "basis": "source"
@@ -46,7 +46,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The script has an \"exit\" definition and its exit was not requested before (flags mask 2 clear). Otherwise evt_RequestScriptExit frees the script at once. The exit section starts running in the same call (evt_RunGfxScript)."
+      "doc": "The script has an \"exit\" definition and its exit was not requested before (flags mask 2 clear). Otherwise evt_ExitScript frees the script at once. The exit section starts running in the same call (evt_ExecuteScript)."
     }
   ],
   "events": [
@@ -87,7 +87,7 @@
       "event": "cleanup",
       "guard": "active && state == -2 && has_exit",
       "calls": [
-        "evt_RequestScriptExit"
+        "evt_ExitScript"
       ],
       "src": "cut_ExitPendingEvtScripts:8",
       "doc": "The scene is over and the script may leave the stage in an orderly way."
@@ -98,9 +98,9 @@
       "event": "cleanup",
       "guard": "active && state == -2",
       "calls": [
-        "evt_RequestScriptExit"
+        "evt_ExitScript"
       ],
-      "src": "evt_RequestScriptExit:30",
+      "src": "evt_ExitScript:30",
       "doc": "The script has no closing part and is removed at once."
     },
     {
@@ -114,8 +114,8 @@
       "from": "exiting",
       "to": "freed",
       "event": "exit-done",
-      "src": "evt_RequestScriptExit:30",
-      "doc": "A later evt_RequestScriptExit call for the script (from itself through StopScript, or from another stop command) finds mask 2 set and frees it."
+      "src": "evt_ExitScript:30",
+      "doc": "A later evt_ExitScript call for the script (from itself through StopScript, or from another stop command) finds mask 2 set and frees it."
     }
   ]
 }

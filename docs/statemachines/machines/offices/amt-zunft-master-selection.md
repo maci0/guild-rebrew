@@ -68,10 +68,10 @@ stateDiagram-v2
 | 6 | Guild house | automatic | `guild_house == 0` | Order guild house | No guild house stands yet, so one is ordered before a master can be named. |  |  | `amt_calc_zuenfte:99` |
 | 7 | Guild house | automatic | `guild_house == 2` | Done | The guild house exists but is still under construction, so no master is named. |  |  | `amt_calc_zuenfte:153` |
 | 8 | Guild house | automatic |  | Compare wealth | The guild house stands. The master is chosen by wealth. |  | `gm_CalcPersonWealth` | `amt_calc_zuenfte:155` |
-| 9 | Order guild house | automatic | `plot_found` | Done | A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw. | `outcome = 1` | `lc_GetBauplatzPrefix` `d3_CollectUnusedSceneObjects` `cm_SendCopyEntityData` | `amt_calc_zuenfte:146` |
-| 10 | Order guild house | automatic |  | Done | Text: amt_calc_zuenfte(): could not find a free place... | `outcome = 2` | `ReportMessage` | `amt_calc_zuenfte:149` |
-| 11 | Compare wealth | automatic | `richer_candidate && has_master` | Done | A richer member replaces the current guild master. Players are told who lost and who got the office. | `outcome = 3` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `amt_calc_zuenfte:185` |
-| 12 | Compare wealth | automatic | `richer_candidate` | Done | The seat was empty and the richest member becomes guild master. Players are told. | `outcome = 3` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `amt_calc_zuenfte:190` |
+| 9 | Order guild house | automatic | `plot_found` | Done | A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw. | `outcome = 1` | `lc_GetGebaeudeBauklasse` `lc_GetBauplatzObjects` `cm_SendCopyEntityData` | `amt_calc_zuenfte:146` |
+| 10 | Order guild house | automatic |  | Done | Text: amt_calc_zuenfte(): could not find a free place... | `outcome = 2` | `err_Inform` | `amt_calc_zuenfte:149` |
+| 11 | Compare wealth | automatic | `richer_candidate && has_master` | Done | A richer member replaces the current guild master. Players are told who lost and who got the office. | `outcome = 3` | `amt_RequestSetAmtInst` `amt_NotifyLostEhrenamt` `amt_NotifyGotEhrenamt` | `amt_calc_zuenfte:185` |
+| 12 | Compare wealth | automatic | `richer_candidate` | Done | The seat was empty and the richest member becomes guild master. Players are told. | `outcome = 3` | `amt_RequestSetAmtInst` `amt_NotifyGotEhrenamt` | `amt_calc_zuenfte:190` |
 | 13 | Compare wealth | automatic |  | Done | The current guild master is still the richest member, so nothing changes. |  |  | `amt_calc_zuenfte:183` |
 
 ## Events
@@ -108,4 +108,4 @@ stateDiagram-v2
 - The candidate list holds at most 16 owners. The building scan stops once 16 candidates are collected, so total can undercount in large towns.
 - The appointment is a status 1 system command for the council slot of the role. The function does not wait for it.
 - The slot of the role is found by scanning slots 36 down to 0.
-- Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:484, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection.
+- Bit 1 (value 1) of building word +0x5a marks a building under construction. gm_HandleHausbau clears it when the construction finishes (gm_HandleHausbau:481, cm_RequestChangeBits(id, 0x5a, 2, 0, 1)); the building is created with the flag word taken from the allocation packet (cm_ExAllocRaum:38). Buildings still under construction are ignored as members, and a guild house still under construction blocks the selection.

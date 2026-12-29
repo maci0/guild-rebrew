@@ -5,10 +5,10 @@
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "lifecycle",
-  "summary": "ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
+  "summary": "main_CreateCharacter spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
   "sources": [
     {
-      "function": "ch_CreateCharacterAtSceneObject",
+      "function": "main_CreateCharacter",
       "module": "GOLDTL",
       "va": "0x0053b090",
       "basis": "source"
@@ -20,21 +20,21 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_FindSceneObject found the named object (flags 0x100)."
+      "doc": "d3_FindObject found the named object (flags 0x100)."
     },
     {
       "name": "create_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ch_CreateAtPosition returned a character."
+      "doc": "ch_Load returned a character."
     },
     {
       "name": "walker_class",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Byte +0x240, passed to FindPath by the walk code."
+      "doc": "Byte +0x240, passed to pf_FindPath by the walk code."
     },
     {
       "name": "active",
@@ -47,7 +47,7 @@
   "events": [
     {
       "id": "create",
-      "label": "ch_CreateCharacterAtSceneObject()",
+      "label": "main_CreateCharacter()",
       "doc": "Game code spawns a character at a named marker of the scene, for example at a door."
     }
   ],
@@ -70,7 +70,7 @@
       "to": "none",
       "event": "create",
       "guard": "!object_found",
-      "src": "ch_CreateCharacterAtSceneObject:9",
+      "src": "main_CreateCharacter:9",
       "doc": "The scene has no marker of that name, so no character is created."
     },
     {
@@ -79,10 +79,10 @@
       "event": "create",
       "guard": "!create_ok",
       "calls": [
-        "d3_TransformPoint",
-        "ch_CreateAtPosition"
+        "d3r_World",
+        "ch_Load"
       ],
-      "src": "ch_CreateCharacterAtSceneObject:13",
+      "src": "main_CreateCharacter:13",
       "doc": "The marker exists but the character could not be created."
     },
     {
@@ -94,19 +94,19 @@
         "active = 1"
       ],
       "calls": [
-        "d3_FindSceneObject",
-        "d3_TransformPoint",
-        "ch_CreateAtPosition",
-        "d3_TransformDirection",
-        "d3_SignedPlanarAngle",
-        "d3_SetObjectRotation",
-        "ch_PlaceOnGround",
-        "d3_InvalidateSubTreeFlags",
-        "ch_PreloadCharacterMotions",
+        "d3_FindObject",
+        "d3r_World",
+        "ch_Load",
+        "d3r_WorldNormal",
+        "vGetYAngleBetweenOneWay",
+        "d3_SetObjectAngle",
+        "ch_UpdateCharacterHeight",
+        "d3_InvalidateObject",
+        "ch_AniPreload",
         "RegisterStatusText"
       ],
       "doc": "The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1.",
-      "src": "ch_CreateCharacterAtSceneObject:22"
+      "src": "main_CreateCharacter:22"
     },
     {
       "from": "created",
@@ -118,11 +118,11 @@
         "active = 1"
       ],
       "doc": "Each successful call creates another character.",
-      "src": "ch_CreateCharacterAtSceneObject:12"
+      "src": "main_CreateCharacter:12"
     }
   ],
   "notes": [
     "GOLD stores the owner pointer at model +0x200, GOLDTL and GOLDDETL at +0x204.",
-    "ch_PreloadCharacterMotions loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_PreloadCharacterMotions:18)."
+    "ch_AniPreload loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_AniPreload:18)."
   ]
 }

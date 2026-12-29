@@ -11,7 +11,7 @@
  * literal, or the bytes are emitted twice. */
 
 /* The shared network reporter calls the external logger in all three clients. */
-#undef LogMessageInternal
+#undef err_DoLog
 #include "../Error/error.h"
 #include "DieGildeAddOn/game/game_storage.h"
 
@@ -166,69 +166,69 @@ void nt_LogWinsockError(int err_code)
 
 	switch (err_code) {
 	case WSANOTINITIALISED:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x31, s_WSANOTINITIALISED, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x31, s_WSANOTINITIALISED, 1);
 		return;
 	case WSAENETDOWN:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x33, s_WSAENETDOWN, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x33, s_WSAENETDOWN, 1);
 		return;
 	case WSAEFAULT:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x35, s_WSAEFAULT, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x35, s_WSAEFAULT, 1);
 		return;
 	case WSAENOTCONN:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x37, s_WSAENOTCONN, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x37, s_WSAENOTCONN, 1);
 		return;
 	case WSAEINTR:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x39, s_WSAEINTR, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x39, s_WSAEINTR, 1);
 		return;
 	case WSAEINPROGRESS:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x3b, s_WSAEINPROGRESS, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x3b, s_WSAEINPROGRESS, 1);
 		return;
 	case WSAENETRESET:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x3d, s_WSAENETRESET, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x3d, s_WSAENETRESET, 1);
 		return;
 	case WSAENOTSOCK:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x3f, s_WSAENOTSOCK, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x3f, s_WSAENOTSOCK, 1);
 		return;
 	case WSAEOPNOTSUPP:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x41, s_WSAEOPNOTSUPP, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x41, s_WSAEOPNOTSUPP, 1);
 		return;
 	case WSAESHUTDOWN:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x43, s_WSAESHUTDOWN, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x43, s_WSAESHUTDOWN, 1);
 		return;
 	case WSAEWOULDBLOCK:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x45, s_WSAEWOULDBLOCK, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x45, s_WSAEWOULDBLOCK, 1);
 		return;
 	case WSAEMSGSIZE:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x47, s_WSAEMSGSIZE, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x47, s_WSAEMSGSIZE, 1);
 		return;
 	case WSAEINVAL:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x49, s_WSAEINVAL, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x49, s_WSAEINVAL, 1);
 		return;
 	case WSAECONNABORTED:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x4b, s_WSAECONNABORTED, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x4b, s_WSAECONNABORTED, 1);
 		return;
 	case WSAETIMEDOUT:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x4d, s_WSAETIMEDOUT, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x4d, s_WSAETIMEDOUT, 1);
 		return;
 	case WSAECONNRESET:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x4f, s_WSAECONNRESET, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x4f, s_WSAECONNRESET, 1);
 		return;
 	default:
 		sprintf(buf, s_Unknown_winsock_error_u, err_code);
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x51, buf, 1);
+		err_DoLog("D:\\develop\\units\\net\\net.c", 0x51, buf, 1);
 		return;
 	}
 }
 
 #if defined(REBREW_SERVER)
 #if defined(REBREW_LEGACY_SERVER_LAYOUT)
-#define NT_LAYOUT_LOG LogMessageInternal
+#define NT_LAYOUT_LOG err_DoLog
 #else
 #define NT_LAYOUT_LOG(file, line, msg, level) ((void) 0)
 #endif
 
 /* TL 0x420b70 */
-void nt_ResetStats(void)
+void nt_ClearTraffic(void)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_ResetStats(): enter", 1);
@@ -240,7 +240,7 @@ void nt_ResetStats(void)
 }
 
 /* TL 0x420ba0 */
-void nt_CountCmd(unsigned char* cmd, unsigned int len, char received)
+void nt_CountTraffic(unsigned char* cmd, unsigned int len, char received)
 {
 	int col;
 
@@ -254,7 +254,7 @@ void nt_CountCmd(unsigned char* cmd, unsigned int len, char received)
 }
 
 /* TL 0x420bf0: formats the totals and each command type's share; the text is not printed. */
-void nt_FormatStats(void)
+void nt_LogTraffic(void)
 {
 	char line[256];
 	char total[128];
@@ -317,7 +317,7 @@ char* nt_GetLocalIp(void)
 
 /* TL 0x420db0: opens a non-blocking TCP connection to host:port, waiting up to 16 half-second select
  * rounds; returns the socket or -1. */
-int nt_Connect(char* host, int port)
+int nt_InitTCP(char* host, int port)
 {
 	WSADATA wsa;
 	fd_set fds;
@@ -332,7 +332,7 @@ int nt_Connect(char* host, int port)
 	int r;
 	int res;
 
-	nt_ResetStats();
+	nt_ClearTraffic();
 	res = -1;
 	nt_Socket = res;
 	nt_RecvCmd = 0;
@@ -446,7 +446,7 @@ done:
 }
 
 /* TL 0x421050 */
-void nt_Disconnect(void)
+void nt_Exit(void)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Disconnect(): enter", 1);
@@ -480,7 +480,7 @@ int nt_Recv(void)
 	if (nt_RecvDone < NT_CMD_HEADER) {
 		n = recv(nt_Socket, (char*) nt_RecvCmd + nt_RecvDone, NT_CMD_HEADER - nt_RecvDone, 0);
 		if (n == 0) {
-			nt_Disconnect();
+			nt_Exit();
 			return 1;
 		}
 		if (n == SOCKET_ERROR) {
@@ -494,7 +494,7 @@ int nt_Recv(void)
 	}
 	n = recv(nt_Socket, (char*) nt_RecvCmd + nt_RecvDone, NT_CMD_LEN(nt_RecvCmd) - nt_RecvDone, 0);
 	if (n == 0) {
-		nt_Disconnect();
+		nt_Exit();
 		return 1;
 	}
 	if (n == SOCKET_ERROR) {
@@ -504,7 +504,7 @@ int nt_Recv(void)
 			return 0;
 		}
 		nt_LogWinsockError(err);
-		nt_Disconnect();
+		nt_Exit();
 		return 1;
 	}
 	nt_RecvBytes += n;
@@ -556,7 +556,7 @@ int nt_Recv(void)
 				nt_LastRequCount = *(int*) (cmd + 8);
 			}
 		}
-		nt_CountCmd(nt_RecvCmd, nt_RecvDone, 1);
+		nt_CountTraffic(nt_RecvCmd, nt_RecvDone, 1);
 		nt_RecvCmd = 0;
 		nt_RecvDone = 0;
 	}
@@ -583,13 +583,13 @@ int nt_Send(void)
 			return 0;
 		}
 		nt_LogWinsockError(err);
-		nt_Disconnect();
+		nt_Exit();
 		return 1;
 	}
 	nt_SendDone += n;
 	nt_SendBytes += n;
 	if (nt_SendDone == NT_CMD_LEN(nt_SendCmd)) {
-		nt_CountCmd(nt_SendCmd, nt_SendDone, 0);
+		nt_CountTraffic(nt_SendCmd, nt_SendDone, 0);
 		nt_SendCmd = 0;
 		nt_SendDone = 0;
 	}
@@ -608,15 +608,15 @@ unsigned int nt_SentBytes = 0;
 unsigned int nt_SentPacketCount = 0;
 
 int nt_LastRecvSequence;
-NT_CONNECTION nt_Connection;
+NT_CONNECTION nt_Conn;
 /* Per packet type: received packets, received bytes, sent packets, sent bytes. */
-unsigned int nt_PacketCounts[0x6a][4];
+unsigned int nt_CommandTraffic[0x6a][4];
 
 /* ADDRESS: GOLDDETL 0x0041dad0 */
 /* ADDRESS: GOLDDE 0x004247e0 */
-void nt_ResetPacketStats(void)
+void nt_ClearTraffic(void)
 {
-	memset(nt_PacketCounts, 0, sizeof(nt_PacketCounts));
+	memset(nt_CommandTraffic, 0, sizeof(nt_CommandTraffic));
 	nt_ReceivedPacketCount = 0;
 	nt_ReceivedBytes = 0;
 	nt_SentPacketCount = 0;
@@ -625,14 +625,14 @@ void nt_ResetPacketStats(void)
 
 /* ADDRESS: GOLDDETL 0x0041db00 */
 /* ADDRESS: GOLDDE 0x00424810 */
-void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived)
+void nt_CountTraffic(unsigned char* packetData, unsigned int packetLength, char wasReceived)
 {
 	int packet_count_column;
 
 	if (packetData != 0 && packetLength > *packetData && *packetData < 0x6a) {
 		packet_count_column = wasReceived ? 0 : 2;
-		nt_PacketCounts[*packetData][packet_count_column]++;
-		nt_PacketCounts[*packetData][packet_count_column + 1] += packetLength;
+		nt_CommandTraffic[*packetData][packet_count_column]++;
+		nt_CommandTraffic[*packetData][packet_count_column + 1] += packetLength;
 	}
 }
 
@@ -640,7 +640,7 @@ void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, 
 /* ADDRESS: GOLDTL 0x00420bf0 */
 /* ADDRESS: GOLDDETL 0x0041db50 */
 /* ADDRESS: GOLDDE 0x00424860 */
-void nt_FormatPacketStats(void)
+void nt_LogTraffic(void)
 {
 	unsigned int packetType;
 	char statsLine[256];
@@ -658,14 +658,14 @@ void nt_FormatPacketStats(void)
 			statsLine,
 			"%u. Recv: %u Packets (%02f%%) w/ %u bytes (%02f%%), Send: %u Packets (%02f%%) w/ %u bytes (%02f%%)",
 			packetType,
-			nt_PacketCounts[packetType][0],
-			((double) nt_PacketCounts[packetType][0] * 100.0) / nt_ReceivedPacketCount,
-			nt_PacketCounts[packetType][1],
-			((double) nt_PacketCounts[packetType][1] * 100.0) / nt_ReceivedBytes,
-			nt_PacketCounts[packetType][2],
-			((double) nt_PacketCounts[packetType][2] * 100.0) / nt_SentPacketCount,
-			nt_PacketCounts[packetType][3],
-			((double) nt_PacketCounts[packetType][3] * 100.0) / nt_SentBytes
+			nt_CommandTraffic[packetType][0],
+			((double) nt_CommandTraffic[packetType][0] * 100.0) / nt_ReceivedPacketCount,
+			nt_CommandTraffic[packetType][1],
+			((double) nt_CommandTraffic[packetType][1] * 100.0) / nt_ReceivedBytes,
+			nt_CommandTraffic[packetType][2],
+			((double) nt_CommandTraffic[packetType][2] * 100.0) / nt_SentPacketCount,
+			nt_CommandTraffic[packetType][3],
+			((double) nt_CommandTraffic[packetType][3] * 100.0) / nt_SentBytes
 		);
 	}
 }
@@ -700,7 +700,7 @@ char* nt_GetLocalIp(void)
 /* ADDRESS: GOLDDETL 0x0041dc80 */
 /* ADDRESS: GOLD 0x00424990 */
 /* ADDRESS: GOLDDE 0x00424990 */
-int nt_ConnectTcp(char* host, int port)
+int nt_InitTCP(char* host, int port)
 {
 	WSADATA startup_data;
 	fd_set writable_set;
@@ -715,7 +715,7 @@ int nt_ConnectTcp(char* host, int port)
 	int select_result;
 	int(__stdcall * get_last_error)(void);
 
-	nt_ResetPacketStats();
+	nt_ClearTraffic();
 	socket_handle = INVALID_SOCKET;
 	nt_ClientSocket = socket_handle;
 	nt_RecvBuffer = 0;
@@ -811,7 +811,7 @@ cleanup:
 /* ADDRESS: GOLDTL 0x00421050 */
 /* ADDRESS: GOLDDETL 0x0041df20 */
 /* ADDRESS: GOLDDE 0x00424c30 */
-void nt_CloseClientConnection(void)
+void nt_Exit(void)
 {
 	if (nt_ClientSocket != -1) {
 		shutdown(nt_ClientSocket, 2);
@@ -860,7 +860,7 @@ int nt_Recv(void)
 	receivedCount =
 		receiveBytes(nt_ClientSocket, nt_RecvBuffer + nt_RecvOffset, NT_CMD_LEN(nt_RecvBuffer) - nt_RecvOffset, 0);
 	if (receivedCount == 0) {
-		nt_CloseClientConnection();
+		nt_Exit();
 		return 1;
 	}
 	if (receivedCount == SOCKET_ERROR) {
@@ -871,7 +871,7 @@ int nt_Recv(void)
 		}
 		nt_LogWinsockError(err);
 	fail:
-		nt_CloseClientConnection();
+		nt_Exit();
 	ret_one:
 		return 1;
 	}
@@ -923,7 +923,7 @@ int nt_Recv(void)
 		}
 	}
 purge:
-	nt_RecordPacketStats((unsigned char*) nt_RecvBuffer, nt_RecvOffset, 1);
+	nt_CountTraffic((unsigned char*) nt_RecvBuffer, nt_RecvOffset, 1);
 	nt_RecvBuffer = 0;
 	nt_RecvOffset = 0;
 	return 0;
@@ -932,7 +932,7 @@ purge:
 /* Sends the rest of nt_SendBuffer. Returns 1 when the connection is gone, else 0. */
 /* ADDRESS: GOLDDETL 0x0041e160 */
 /* ADDRESS: GOLDDE 0x00424e70 */
-int nt_FlushSend(void)
+int nt_Send(void)
 {
 	int bytes_sent;
 	int socket_error;
@@ -951,13 +951,13 @@ int nt_FlushSend(void)
 			return 0;
 		}
 		nt_LogWinsockError(socket_error);
-		nt_CloseClientConnection();
+		nt_Exit();
 		return 1;
 	}
 	nt_SendOffset += bytes_sent;
 	nt_SentBytes += bytes_sent;
 	if (nt_SendOffset == NT_CMD_LEN(nt_SendBuffer)) {
-		nt_RecordPacketStats(nt_SendBuffer, nt_SendOffset, 0);
+		nt_CountTraffic(nt_SendBuffer, nt_SendOffset, 0);
 		nt_SendBuffer = 0;
 		nt_SendOffset = 0;
 	}

@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "lc_UpdateBuildingVegetation",
+      "function": "lc_ValidateBauplatz",
       "module": "GOLDTL",
       "va": "0x005983d0",
       "basis": "source"
@@ -98,7 +98,7 @@
     {
       "id": "bauplatz-vegetation-visibility",
       "label": "Building site vegetation visibility",
-      "doc": "lc_UpdateBuildingVegetation decides whether the decorative vegetation of a building site (Bauplatz) is shown.",
+      "doc": "lc_ValidateBauplatz decides whether the decorative vegetation of a building site (Bauplatz) is shown.",
       "machine": "bauplatz-vegetation-visibility"
     },
     {
@@ -116,7 +116,7 @@
     {
       "id": "graveyard-round-update",
       "label": "Graveyard plot upkeep pass",
-      "doc": "gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings.",
+      "doc": "gv_UpdateGraveyardPlots runs for a graveyard building from main_CheckBetriebe.",
       "machine": "graveyard-round-update"
     },
     {

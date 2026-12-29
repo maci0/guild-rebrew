@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-gold-resolution-fallback.json`](../../data
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Game window and display device setup](runtime-display-setup.md)
 
-GOLD edition only. main_CreateGameWindowAndDevice asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one if the display has it. Otherwise it falls back to another in a fixed order.
+GOLD edition only. main_OpenGfxEngine asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one if the display has it. Otherwise it falls back to another in a fixed order.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-gold-resolution-fallback)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not chosen | init |  | Ask DirectDraw for modes | Before the window is sized the game checks what the display can do. | `chosen = -1`<br>`ret = 0` | `io_LoadIniSettings` `dd_EnumerateDisplayModes` | `0x00531cb0` |
+| 0 | Not chosen | init |  | Ask DirectDraw for modes | Before the window is sized the game checks what the display can do. | `chosen = -1`<br>`ret = 0` | `io_LoadIniSettings` `dd_CheckModes` | `0x00531cb0` |
 | 1 | Ask DirectDraw for modes | automatic | `!enum_ok` | No usable mode | DirectDraw could not be created, so no mode list exists. |  |  | `0x00531d7d` |
 | 2 | Ask DirectDraw for modes | automatic | `!has800 && !has1024 && !has1152` | No usable mode | None of the three supported sizes is available. |  |  | `0x00531d9d` |
 | 3 | Ask DirectDraw for modes | automatic |  | Pick a resolution | At least one supported size exists. |  |  | `0x00531d9d` |
@@ -74,13 +74,13 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | main_CreateGameWindowAndDevice(mode) | GOLD client start reaches the display setup. |
+| `init` | main_OpenGfxEngine(mode) | GOLD client start reaches the display setup. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `enum_ok` | input | bool | 1 |  | dd_EnumerateDisplayModes could reach DirectDraw. |
+| `enum_ok` | input | bool | 1 |  | dd_CheckModes could reach DirectDraw. |
 | `configured` | input | int | 1 | 0 = 800x600, 1 = 1024x768, 2 = 1152x864 | Resolution index stored at 0x006f2f94, from the player's settings. |
 | `has800` | input | bool | 1 |  | dd_HasMode800x600. |
 | `has1024` | input | bool | 1 |  | dd_HasMode1024x768. |
@@ -92,13 +92,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_CreateGameWindowAndDevice` | native disassembly | EXACT | GOLD `0x00531cb0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_OpenGfxEngine` | native disassembly | EXACT | GOLD `0x00531cb0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 
-- [GOLD DirectDraw display mode probe](runtime-dd-display-mode-enum.md): GOLD edition only. dd_EnumerateDisplayModes clears three flags, makes sure a DirectDraw object exists, and lets DirectDraw call dd_EnumVideoModesCallback once per display mode. The callback sets a flag for each of the sizes 800x600, 1024x768 and 1152x864 that exists as an RGB mode with the requested colour depth.
+- [GOLD DirectDraw display mode probe](runtime-dd-display-mode-enum.md): GOLD edition only. dd_CheckModes clears three flags, makes sure a DirectDraw object exists, and lets DirectDraw call dd_EnumVideoModesCallback once per display mode. The callback sets a flag for each of the sizes 800x600, 1024x768 and 1152x864 that exists as an RGB mode with the requested colour depth.
 
 ## Notes
 
 - The branch layout above was read from the native GOLD code. The chosen index is stored back at 0x00531de6.
-- The rest of main_CreateGameWindowAndDevice (window sizing, driver start, d2_Open) was only compared with the C at the level of the call order and is not modeled here. Its GOLDTL counterpart is runtime-display-setup.
+- The rest of main_OpenGfxEngine (window sizing, driver start, d2_Open) was only compared with the C at the level of the call order and is not modeled here. Its GOLDTL counterpart is runtime-display-setup.

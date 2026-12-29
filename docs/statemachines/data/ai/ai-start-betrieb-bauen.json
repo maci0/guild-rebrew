@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x13: build, enlarge or buy a business (Betrieb). In order it tries: improve the home first when it lags behind the workshops, enlarge an owned workshop the actor is skilled enough for, build a new workshop for the actor's profession, and as a last resort buy a workshop that is for sale. Each plan is priced against 66% of the treasury, with the loan method as fallback when less than a quarter is missing.",
   "sources": [
     {
-      "function": "ai_StartBetriebBauen",
+      "function": "am_PssblBetriebBauen",
       "module": "GOLDTL",
       "va": "0x00498670",
       "status": "RELOC",
@@ -74,7 +74,7 @@
       "role": "input",
       "type": "int",
       "init": 17,
-      "doc": "Return value of ai_StartWohnsitzBauen(0x13, actor, 0, ...)."
+      "doc": "Return value of am_PssblWohnsitzBauen(0x13, actor, 0, ...)."
     },
     {
       "name": "upgrade_found",
@@ -143,7 +143,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite(0, actor, phase, ...) finds a site for the new workshop."
+      "doc": "amt_PssblGebaeudeBauen(0, actor, phase, ...) finds a site for the new workshop."
     },
     {
       "name": "price",
@@ -185,7 +185,7 @@
       "role": "input",
       "type": "int",
       "init": 51,
-      "doc": "Return value of ai_StartKreditNehmen."
+      "doc": "Return value of am_PssblKreditNehmen."
     },
     {
       "name": "shortfall",
@@ -213,13 +213,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBetriebBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBetriebBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBetriebBauen()",
+      "label": "am_PssblBetriebBauen()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -348,7 +348,7 @@
         "ret = home_ret"
       ],
       "calls": [
-        "ai_StartWohnsitzBauen"
+        "am_PssblWohnsitzBauen"
       ],
       "doc": "The residence method takes over under parent id 0x13 and its answer (0x11 or a loan) is returned.",
       "src": "0x00498840"
@@ -476,7 +476,7 @@
         "ret = 0x13"
       ],
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "returns": "0x13",
@@ -492,7 +492,7 @@
         "shortfall = price - funds"
       ],
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "doc": "Less than a quarter is missing. The loan request here is made with parent id 0, not 0x13.",
@@ -503,7 +503,7 @@
       "to": "rejected",
       "guard": "site_ok",
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "returns": "0",
@@ -517,8 +517,8 @@
         "gm_MapEntityStatRange",
         "gm_MapZunftToBuildingCategory",
         "gm_StartFilteredEntitySearch",
-        "he_StartHandlungSearch",
-        "ai_PrepareBuildSite",
+        "he_ff_Handlung",
+        "amt_PssblGebaeudeBauen",
         "gm_GetOppositeStatIndex",
         "he_fn_Handlung",
         "gm_FindNextFilteredEntity"
@@ -578,7 +578,7 @@
         "ret = loan_ret"
       ],
       "calls": [
-        "ai_StartKreditNehmen"
+        "am_PssblKreditNehmen"
       ],
       "doc": "A lender offers enough. The actor takes the loan (method 0x33) this turn and builds later.",
       "src": "0x00498988"
@@ -592,8 +592,8 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL disassembly at 0x00498670; ai_StartBetriebBauen agrees with it.",
-    "The home-first branch passes two cleared records to ai_StartWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).",
+    "Transitions were read from the GOLDTL disassembly at 0x00498670; am_PssblBetriebBauen agrees with it.",
+    "The home-first branch passes two cleared records to am_PssblWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).",
     "The guild slot comes from gm_MapBuildingCatToGuildSlot(prototype category) (spiel.c, GOLDTL 0x00507910), the skill value from gm_CheckStatLevel and gm_GetOppositeStatIndex. Guild slot 7 is building category 7, which in A_Geb.dat holds only the church buildings: types 20 Kirche \"Church\", 21 Dom \"Abbey\" and 22 Kathedrale \"Cathedral\" (Text_D_Gebaeude.res 0x5a6, 0x5b4, 0x5c2). A church is not enlarged in place: its next type is built as a new building.",
     "The run callback of method 0x13 is outside this slice part.",
     "Only the first building with a matching sale action decides the purchase: when it is too expensive the callback asks for a loan or rejects without looking further."

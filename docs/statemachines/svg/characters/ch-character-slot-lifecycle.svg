@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1367 738" width="1367" height="738" role="img" aria-labelledby="t d" data-machine="ch-character-slot-lifecycle" data-key="5fb689c41a8f" data-body="0 74 1367 664">
-<title id="t">Character slot table (ch_CharacterSlots)</title><desc id="d">ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_AllocateCharacterSlot. ch_DestroyCharacter empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1367 738" width="1367" height="738" role="img" aria-labelledby="t d" data-machine="ch-character-slot-lifecycle" data-key="a0328463fa47" data-body="0 74 1367 664">
+<title id="t">Character slot table (ch_CharacterStock)</title><desc id="d">ch_CharacterStock holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_CreateByHandle. ch_Kill empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="1367" height="738" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · characters · 3 states · 19 transitions</text>
-<text class="fa-title" x="24" y="53">Character slot table (ch_CharacterSlots)</text>
+<text class="fa-title" x="24" y="53">Character slot table (ch_CharacterStock)</text>
 <line class="fa-rule" x1="24" y1="66" x2="667.5" y2="66"/><line class="fa-rule" x1="699.5" y1="66" x2="1343" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="683.5" cy="66.0" r="7"/><circle cx="683.5" cy="66.0" r="2.4"/><line x1="690.5" y1="66.0" x2="693.5" y2="66.0"/><line x1="688.4" y1="70.9" x2="690.6" y2="73.1"/><line x1="683.5" y1="73.0" x2="683.5" y2="76.0"/><line x1="678.6" y1="70.9" x2="676.4" y2="73.1"/><line x1="676.5" y1="66.0" x2="673.5" y2="66.0"/><line x1="678.6" y1="61.1" x2="676.4" y2="58.9"/><line x1="683.5" y1="59.0" x2="683.5" y2="56.0"/><line x1="688.4" y1="61.1" x2="690.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

@@ -9,7 +9,7 @@
   "stateVar": "action->state (+0x70)",
   "sources": [
     {
-      "function": "d2_HandleTalentLevelDialog",
+      "function": "he_RunTalentStufe",
       "module": "GOLDTL",
       "va": "0x00555a80",
       "basis": "source"
@@ -77,7 +77,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "he_FreeAction was called."
+      "doc": "he_FreeHandlungsEinheit was called."
     }
   ],
   "events": [
@@ -115,7 +115,7 @@
       "event": "tick",
       "guard": "!(is_local && in_world && due)",
       "doc": "Only the local player in the world view gets the popup, and only once the action is due.",
-      "src": "d2_HandleTalentLevelDialog:9"
+      "src": "he_RunTalentStufe:9"
     },
     {
       "from": "s1",
@@ -123,7 +123,7 @@
       "event": "tick",
       "guard": "!(is_local && in_world && due)",
       "doc": "Not the right moment to handle the popup.",
-      "src": "d2_HandleTalentLevelDialog:9"
+      "src": "he_RunTalentStufe:9"
     },
     {
       "from": "s0",
@@ -134,10 +134,10 @@
         "freed = 1"
       ],
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled or its character is gone before the popup appeared.",
-      "src": "d2_HandleTalentLevelDialog:83"
+      "src": "he_RunTalentStufe:94"
     },
     {
       "from": "s1",
@@ -148,11 +148,11 @@
         "freed = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The action was cancelled or its character is gone. The popup is removed.",
-      "src": "d2_HandleTalentLevelDialog:84"
+      "src": "he_RunTalentStufe:95"
     },
     {
       "from": "s0",
@@ -163,25 +163,25 @@
         "freed = 1"
       ],
       "calls": [
-        "d2_CreateActionPopupSlot",
-        "he_FreeAction"
+        "he_OpenForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No popup slot could be created (all 16 in use), so the notice is dropped.",
-      "src": "d2_HandleTalentLevelDialog:59"
+      "src": "he_RunTalentStufe:70"
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "tick",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
-        "io_AppendText",
-        "d3snd_QueueSound"
+        "io_Text",
+        "snd_SpeechQueued"
       ],
       "doc": "The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level).",
-      "src": "d2_HandleTalentLevelDialog:56"
+      "src": "he_RunTalentStufe:67"
     },
     {
       "from": "s1",
@@ -189,7 +189,7 @@
       "event": "tick",
       "guard": "!popup_ok",
       "doc": "The popup slot was lost. The notice starts over.",
-      "src": "d2_HandleTalentLevelDialog:32"
+      "src": "he_RunTalentStufe:32"
     },
     {
       "from": "s1",
@@ -197,7 +197,7 @@
       "event": "tick",
       "guard": "!touched",
       "doc": "The player has not interacted with the popup.",
-      "src": "d2_HandleTalentLevelDialog:36"
+      "src": "he_RunTalentStufe:46"
     },
     {
       "from": "s1",
@@ -208,11 +208,11 @@
         "freed = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The player pressed the accept button of the popup.",
-      "src": "d2_HandleTalentLevelDialog:40"
+      "src": "he_RunTalentStufe:51"
     },
     {
       "from": "s1",
@@ -223,23 +223,23 @@
         "freed = 1"
       ],
       "calls": [
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared.",
-      "src": "d2_HandleTalentLevelDialog:51"
+      "src": "he_RunTalentStufe:62"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "doc": "Some other button or popup was involved. This one keeps waiting.",
-      "src": "d2_HandleTalentLevelDialog:45"
+      "src": "he_RunTalentStufe:56"
     }
   ],
   "notes": [
     "RELOC in GOLD (0x0054da20), GOLDDETL (0x0053be30) and GOLDTL.",
     "Text ids: 0x16c8 headline, 0x16c9 + base + kind * 6 talent name, 0x16e6 + level for levels below 6, 0x16ec + kind at the top level, 0x16f1 button line.",
-    "State -2 is a cancel marker: he_CancelInvalidBuildingAction (0x00546be0, RELOC, called from he_RunQueuedActions and he_DispatchFlaggedEvents) writes -2 and stamps +0x52 with the game time when the action's entity (+8) no longer has the owner id (+0xc), has entity type 0xf, or, for kind 0x6a among others, has health 0 or less. The generic -1 writers read here do not cover kind 0x6a (he_AssignActionSlot only kinds 21 and 140, gm_ResetDynastySlot only its own kind lists); other -1 writers were not searched by kind. The handler frees the action on either value."
+    "State -2 is a cancel marker: he_CancelInvalidBuildingAction (0x00546be0, RELOC, called from he_UpdateRealTime and he_UpdateAtRoundsEnd) writes -2 and stamps +0x52 with the game time when the action's entity (+8) no longer has the owner id (+0xc), has entity type 0xf, or, for kind 0x6a among others, has health 0 or less. The generic -1 writers read here do not cover kind 0x6a (he_AssignActionSlot only kinds 21 and 140, main_HotseatCleanUp only its own kind lists); other -1 writers were not searched by kind. The handler frees the action on either value."
   ]
 }

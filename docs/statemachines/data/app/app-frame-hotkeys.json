@@ -5,24 +5,24 @@
   "parent": "app-frame-loop",
   "subsystem": "app",
   "kind": "dispatcher",
-  "summary": "Routes io_LastKeyScancode (a DirectInput scan code) to its handler at the end of a frame. The keys are spread over main_RunFrameLoop, main_HandleHotkeyAction and main_ProcessGameHotkeys; several handlers can match in one frame, the machine shows them one at a time.",
+  "summary": "Routes io_LastKeyScancode (a DirectInput scan code) to its handler at the end of a frame. The keys are spread over MASTER, htk_HandleSpecial and htk_Handle; several handlers can match in one frame, the machine shows them one at a time.",
   "sources": [
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "main_HandleHotkeyAction",
+      "function": "htk_HandleSpecial",
       "module": "GOLDTL",
       "va": "0x005924d0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "main_ProcessGameHotkeys",
+      "function": "htk_Handle",
       "module": "GOLDTL",
       "va": "0x00592470",
       "basis": "source",
@@ -128,7 +128,7 @@
       "id": "pause-menu",
       "label": "Pause and options menu",
       "value": "0x01",
-      "doc": "Music and effects volume drop to one third while d2_RunPauseOptionsMenu runs."
+      "doc": "Music and effects volume drop to one third while opt_InGameOptions runs."
     },
     {
       "id": "chat",
@@ -177,7 +177,7 @@
     {
       "id": "bookmark",
       "label": "Camera bookmark",
-      "doc": "d2_FocusBookmarkSlot runs for every other key. With Shift held, a key that matches one of the 11 entries of main_CameraBookmarks stores the camera with d2_SaveBookmarkSlot."
+      "doc": "htk_CheckForQJ runs for every other key. With Shift held, a key that matches one of the 11 entries of main_CameraBookmarks stores the camera with htk_SetGebKey."
     }
   ],
   "transitions": [
@@ -187,12 +187,12 @@
       "event": "key-pressed",
       "guard": "key == 1 && (flags & 0x2000)",
       "calls": [
-        "SetMasterVolume",
+        "msx_SetMasterVolume",
         "sb_SetMasterVolume",
-        "d2_RunPauseOptionsMenu"
+        "opt_InGameOptions"
       ],
       "doc": "Esc opens the pause and options menu; the sound is turned down while it is open.",
-      "src": "main_RunFrameLoop:387"
+      "src": "MASTER:387"
     },
     {
       "from": "idle",
@@ -203,7 +203,7 @@
         "d2_RunChatConsole"
       ],
       "doc": "Enter opens the chat console, only in a network game and when no text field has the focus.",
-      "src": "main_RunFrameLoop:406"
+      "src": "MASTER:410"
     },
     {
       "from": "idle",
@@ -215,7 +215,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games, and ignored while the fast-forward dialog is already open (main_AdvanceDialogActive).",
-      "src": "main_RunFrameLoop:410"
+      "src": "MASTER:414"
     },
     {
       "from": "idle",
@@ -226,7 +226,7 @@
         "d2_PauseGameLoop"
       ],
       "doc": "Space pauses a single player game, unless the pause menu is already open.",
-      "src": "main_RunFrameLoop:424"
+      "src": "MASTER:428"
     },
     {
       "from": "idle",
@@ -234,10 +234,10 @@
       "event": "key-pressed",
       "guard": "key == 0x1f && in_world_hud && !(flags & 0x300000) && !inside_building",
       "calls": [
-        "d2_SaveScreenshot"
+        "htk_GrabScreen"
       ],
       "doc": "S takes a screenshot while in the world view.",
-      "src": "main_HandleHotkeyAction:9"
+      "src": "htk_HandleSpecial:9"
     },
     {
       "from": "idle",
@@ -245,10 +245,10 @@
       "event": "key-pressed",
       "guard": "key == 0x10 && in_world_hud && !(flags & 0x310000) && !inside_building && chat_field_free",
       "calls": [
-        "ls_QuickSave"
+        "opt_MakeQuicksave"
       ],
       "doc": "Q quick saves, unless a text field has the focus or saving is suppressed by the loop flags.",
-      "src": "main_HandleHotkeyAction:12"
+      "src": "htk_HandleSpecial:12"
     },
     {
       "from": "idle",
@@ -260,7 +260,7 @@
         "cm_SendDecreaseGameSpeed"
       ],
       "doc": "Numpad plus or minus changes the game speed.",
-      "src": "main_HandleHotkeyAction:15"
+      "src": "htk_HandleSpecial:15"
     },
     {
       "from": "idle",
@@ -268,11 +268,11 @@
       "event": "key-pressed",
       "guard": "key == 0x58 && in_world_hud && at_base_depth && (flags & 0x2000) && !(flags & 0x100000) && !inside_building",
       "calls": [
-        "d2_RunGebHotkeysDialog",
-        "d2_FocusBookmarkSlot"
+        "htk_Show",
+        "htk_CheckForQJ"
       ],
       "doc": "F12 shows the list of building shortcuts.",
-      "src": "main_ProcessGameHotkeys:9"
+      "src": "htk_Handle:9"
     },
     {
       "from": "idle",
@@ -280,79 +280,80 @@
       "event": "key-pressed",
       "guard": "key != 0 && in_world_hud && at_base_depth && (flags & 0x2000) && !(flags & 0x100000) && !inside_building",
       "calls": [
-        "d2_FocusBookmarkSlot",
-        "d2_SaveBookmarkSlot"
+        "htk_CheckForQJ",
+        "htk_SetGebKey"
       ],
       "doc": "Any other key is tried as a camera bookmark: it jumps to the stored view, or stores the view when Shift is held.",
-      "src": "main_ProcessGameHotkeys:12"
+      "src": "htk_Handle:12"
     },
     {
       "from": "pause-menu",
       "to": "idle",
       "event": "done",
       "doc": "The pause menu closed; the previous volume is restored.",
-      "src": "main_RunFrameLoop:398"
+      "src": "MASTER:400"
     },
     {
       "from": "chat",
       "to": "idle",
       "event": "done",
       "doc": "The chat line has closed and keys work as shortcuts again.",
-      "src": "main_RunFrameLoop:407"
+      "src": "MASTER:411"
     },
     {
       "from": "end-round",
       "to": "idle",
       "event": "done",
       "doc": "The round end was requested or the fast-forward dialog closed.",
-      "src": "main_RunFrameLoop:421"
+      "src": "MASTER:425"
     },
     {
       "from": "pause",
       "to": "idle",
       "event": "done",
       "doc": "The player resumed the game.",
-      "src": "main_RunFrameLoop:426"
+      "src": "MASTER:430"
     },
     {
       "from": "screenshot",
       "to": "idle",
       "event": "done",
       "doc": "The picture file is written and play goes on.",
-      "src": "main_HandleHotkeyAction:10"
+      "src": "htk_HandleSpecial:10"
     },
     {
       "from": "quicksave",
       "to": "idle",
       "event": "done",
       "doc": "The game is saved to the quick save slot and play goes on.",
-      "src": "main_HandleHotkeyAction:13"
+      "src": "htk_HandleSpecial:13"
     },
     {
       "from": "speed",
       "to": "idle",
       "event": "done",
       "doc": "The speed change was applied or sent.",
-      "src": "main_HandleHotkeyAction:42"
+      "src": "htk_HandleSpecial:42"
     },
     {
       "from": "hotkey-help",
       "to": "idle",
       "event": "done",
       "doc": "The shortcut list was closed.",
-      "src": "main_ProcessGameHotkeys:10"
+      "src": "htk_Handle:10"
     },
     {
       "from": "bookmark",
       "to": "idle",
       "event": "done",
       "doc": "The bookmark was applied or stored.",
-      "src": "main_ProcessGameHotkeys:19"
+      "src": "htk_Handle:19"
     }
   ],
   "notes": [
+    "Both T&L clients clear all eleven 12-byte camera bookmark slots in htk_Init before assigning the scan codes.",
     "Key names follow the DirectInput keyboard scan code table (DIK_ESCAPE 0x01, DIK_Q 0x10, DIK_RETURN 0x1c, DIK_S 0x1f, DIK_SPACE 0x39, DIK_SUBTRACT 0x4a, DIK_ADD 0x4e, DIK_F12 0x58, DIK_END 0xcf). The code compares raw numbers only.",
     "In the code a bookmark scan also runs after key 0x58 and for the keys handled elsewhere; the dispatcher shows only the first match.",
-    "main_ProcessGameHotkeys: GOLD 0x00589f60, GOLDDE 0x00589c90, GOLDTL 0x00592470 and GOLDDETL 0x00578120. main_HandleHotkeyAction: GOLD 0x00589fc0, GOLDDE 0x00589cf0, GOLDTL 0x005924d0 and GOLDDETL 0x00578180."
+    "htk_Handle: GOLD 0x00589f60, GOLDDE 0x00589c90, GOLDTL 0x00592470 and GOLDDETL 0x00578120. htk_HandleSpecial: GOLD 0x00589fc0, GOLDDE 0x00589cf0, GOLDTL 0x005924d0 and GOLDDETL 0x00578180."
   ]
 }

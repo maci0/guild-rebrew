@@ -8,7 +8,7 @@
   "summary": "Executes method 0x39. Either the character donates money to the guild fund, or, as a guild leader with an inventory record in hand, has the guild house upgraded for 30 percent of its type value from that fund.",
   "sources": [
     {
-      "function": "ai_RunUpgradeZunft",
+      "function": "am_ExecUpgradeZunft",
       "module": "GOLDTL",
       "va": "0x004a08a0",
       "basis": "source"
@@ -38,7 +38,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft:7), so a negative amount also passes."
+      "doc": "The amount in the second order is nonzero. The compare is unsigned (am_ExecUpgradeZunft:7), so a negative amount also passes."
     },
     {
       "name": "resolved",
@@ -59,14 +59,14 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+      "doc": "Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done."
     }
   ],
   "events": [
     {
       "id": "run",
-      "label": "ai_RunUpgradeZunft()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecUpgradeZunft()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -107,7 +107,7 @@
       ],
       "returns": "0x39",
       "doc": "The character pays into the guild fund.",
-      "src": "ai_RunUpgradeZunft:7"
+      "src": "am_ExecUpgradeZunft:7"
     },
     {
       "from": "*",
@@ -119,7 +119,7 @@
       ],
       "returns": "0",
       "doc": "The character keeps its donation, because the guild fund named in the order no longer exists.",
-      "src": "ai_RunUpgradeZunft:10"
+      "src": "am_ExecUpgradeZunft:10"
     },
     {
       "from": "*",
@@ -139,7 +139,7 @@
       ],
       "returns": "0x39",
       "doc": "The guild house is extended.",
-      "src": "ai_RunUpgradeZunft:20"
+      "src": "am_ExecUpgradeZunft:20"
     },
     {
       "from": "*",
@@ -150,7 +150,7 @@
       ],
       "returns": "0",
       "doc": "The orders fit neither case or an object is gone.",
-      "src": "ai_RunUpgradeZunft:50"
+      "src": "am_ExecUpgradeZunft:50"
     }
   ],
   "notes": [

@@ -52,10 +52,10 @@ stateDiagram-v2
 | 0 | Idle | resolve |  | Collect applicants | The election for one vacant seat begins. |  |  | `0x004e9c6e` |
 | 1 | Collect applicants | automatic | `pcount == 0` | Skipped | The seat has no applicants and is left vacant. |  |  | `0x004e9ca7` |
 | 2 | Collect applicants | automatic | `found == 0` | Skipped | The count was nonzero but no character carries the role in +0x168. |  |  | `0x004e9ce7` |
-| 3 | Collect applicants | automatic | `found == 1` | Applicant appointed | A single applicant gets the office without a vote. | `how = 1` | `amt_SendOfficeCommand` | `0x004e9cef` |
+| 3 | Collect applicants | automatic | `found == 1` | Applicant appointed | A single applicant gets the office without a vote. | `how = 1` | `amt_RequestSetAmtInst` | `0x004e9cef` |
 | 4 | Collect applicants | automatic |  | Vote | Several applicants compete, so the superior office holders vote. |  | `amt_IsNextOfficeStep` `ai_SelectOfficeCandidate` | `0x004e9d62` |
-| 5 | Vote | automatic | `!tie` | Applicant appointed | One applicant has more votes than any other and gets the office. | `how = 2` | `amt_SendOfficeCommand` | `0x004e9e1b` |
-| 6 | Vote | automatic |  | Applicant appointed | Start index gm_RandomMod(found), then the first applicant in cyclic order whose votes equal the maximum. | `how = 3` | `gm_RandomMod` `amt_SendOfficeCommand` | `0x004e9e56` |
+| 5 | Vote | automatic | `!tie` | Applicant appointed | One applicant has more votes than any other and gets the office. | `how = 2` | `amt_RequestSetAmtInst` | `0x004e9e1b` |
+| 6 | Vote | automatic |  | Applicant appointed | Start index gm_RandomMod(found), then the first applicant in cyclic order whose votes equal the maximum. | `how = 3` | `gm_RandomMod` `amt_RequestSetAmtInst` | `0x004e9e56` |
 
 ## Events
 

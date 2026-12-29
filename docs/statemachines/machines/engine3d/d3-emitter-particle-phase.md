@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | spawn |  | Advancing | A new particle starts each of its waves at a random point, so particles do not pulse in step. | `phase = rnd` |  | `d3_UpdateDirectedEmitter:49` |
-| 1 | any state | update | `phase + elapsed * rate >= 6283 \|\| phase + elapsed * rate <= -6283` | Wrapped | The wave completed a cycle and continues from the start of the next one. | `phase = (phase + elapsed * rate) % 6283` |  | `d3_UpdateDirectedEmitter:124` |
-| 2 | any state | update |  | Advancing | Time passed, so the wave moves on. | `phase = phase + elapsed * rate` |  | `d3_UpdateDirectedEmitter:120` |
+| 0 | any state | spawn |  | Advancing | A new particle starts each of its waves at a random point, so particles do not pulse in step. | `phase = rnd` |  | `d3ps_UpdEmitterSphere:49` |
+| 1 | any state | update | `phase + elapsed * rate >= 6283 \|\| phase + elapsed * rate <= -6283` | Wrapped | The wave completed a cycle and continues from the start of the next one. | `phase = (phase + elapsed * rate) % 6283` |  | `d3ps_UpdEmitterSphere:124` |
+| 2 | any state | update |  | Advancing | Time passed, so the wave moves on. | `phase = phase + elapsed * rate` |  | `d3ps_UpdEmitterSphere:120` |
 
 ## Events
 
@@ -62,10 +62,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateDirectedEmitter` | C source | EXACT | GOLDTL `0x00452c60` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_UpdateDriftEmitter` | C source | EXACT | GOLDTL `0x00453470` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3ps_UpdEmitterSphere` | C source | EXACT | GOLDTL `0x00452c60` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3ps_UpdEmitterCylinder` | C source | EXACT | GOLDTL `0x00453470` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
 
 ## Notes
 
 - fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.
-- The same statements appear for the drift emitter at d3_UpdateDriftEmitter:180-187.
+- The same statements appear for the drift emitter at d3ps_UpdEmitterCylinder:180-187.

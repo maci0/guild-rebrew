@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-entlassen.json`](../../data/actions/action-entlassen.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x31, Entlassen (dismissal of an employee), HE_ENTLASSEN in he_ActionNames. The create handler schedules the record one second ahead. The single dispatch detaches the worker at +0xac from the workplace, lowers the relation to the employer to -30, cancels the worker's current event, sends the worker to a public building and frees the record.
 
@@ -51,18 +51,18 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not created | create |  | 0 Pending dismissal | The dismissal is queued to happen almost at once (one smallest time step later). |  | `gm_AddTime` | `he_InitEntlassen:3` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0x31 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 2 | 0 Pending dismissal | tick | `!worker_ok` | -1 Worker invalid | The worker no longer exists or is dead, so there is nobody to dismiss. The action marks itself ended and is removed on the next dispatch. |  |  | `he_HandleEntlassen:15` |
-| 3 | 0 Pending dismissal | tick | `has_workplace` | Freed | The worker loses the job. Clears the worker's home_building (+0x16c) by attribute command. If the relation to the employer is above -30 it requests the difference down to -30. Then clears the assigned action, cancels the entity event and starts the walk tagged 'Entlassen'. | `dismissed = 1`<br>`sent_away = fallback_found` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `gm_GetEntityRelation` `cm_RequestCopyEntityData` `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `he_FreeAction` | `he_HandleEntlassen:19` |
-| 4 | 0 Pending dismissal | tick |  | Freed | The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building. | `dismissed = 1`<br>`sent_away = fallback_found` | `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `he_FreeAction` | `he_HandleEntlassen:44` |
-| 5 | -1 Worker invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleEntlassen:58` |
-| 6 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleEntlassen:58` |
+| 2 | 0 Pending dismissal | tick | `!worker_ok` | -1 Worker invalid | The worker no longer exists or is dead, so there is nobody to dismiss. The action marks itself ended and is removed on the next dispatch. |  |  | `he_RunEntlassen:15` |
+| 3 | 0 Pending dismissal | tick | `has_workplace` | Freed | The worker loses the job. Clears the worker's home_building (+0x16c) by attribute command. If the relation to the employer is above -30 it requests the difference down to -30. Then clears the assigned action, cancels the entity event and starts the walk tagged 'Entlassen'. | `dismissed = 1`<br>`sent_away = fallback_found` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `gm_GetEntityRelation` `cm_RequestCopyEntityData` `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `he_FreeHandlungsEinheit` | `he_RunEntlassen:19` |
+| 4 | 0 Pending dismissal | tick |  | Freed | The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building. | `dismissed = 1`<br>`sent_away = fallback_found` | `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `he_FreeHandlungsEinheit` | `he_RunEntlassen:44` |
+| 5 | -1 Worker invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_RunEntlassen:58` |
+| 6 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeHandlungsEinheit` | `he_RunEntlassen:58` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_CreateEventFromRequest() | The create handler runs once with action_state = 0. |
-| `tick` | dispatch from he_RunDueActions() | One call of the dispatch handler after due_time (+0x52) has passed. |
+| `create` | he_AllocHandlungsEinheit() | The create handler runs once with action_state = 0. |
+| `tick` | dispatch from he_Update() | One call of the dispatch handler after due_time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction() | The framework finds the owner entity gone and writes action_state = -2 with due_time = now. |
 
 ## Variables
@@ -80,12 +80,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_InitEntlassen` | C source | EXACT | GOLDTL `0x005660d0` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `he_HandleEntlassen` | C source | EXACT | GOLDTL `0x00566110` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
+| `he_RunEntlassen` | C source | EXACT | GOLDTL `0x00566110` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes
 
-- he_InitEntlassen has a row in GOLDTL only (0x005660d0); he_HandleEntlassen is in all four clients (GOLD 0x0055de60, GOLDDE 0x0055dbe0, GOLDTL 0x00566110 and GOLDDETL 0x0054c220).
+- he_InitEntlassen has a row in GOLDTL only (0x005660d0); he_RunEntlassen is in all four clients (GOLD 0x0055de60, GOLDDE 0x0055dbe0, GOLDTL 0x00566110 and GOLDDETL 0x0054c220).
 - The handler has no replica (flags & 4) check and no pending-command gate.
 - States other than 0, -1 and -2 are ignored by the switch.
 - ch_StartMovement gets mode 0 with the object id when gm_FindFallbackPublicBuilding returns an object, otherwise mode 1 with object -1.

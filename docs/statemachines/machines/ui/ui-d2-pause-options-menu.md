@@ -48,33 +48,33 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The game is running normally and the pause menu is not on screen. |  |
 | Menu loop |  | normal | The pause menu waits for a button. In single player the game clock is stopped and ambient sound is muted. The form is hidden while a sub screen runs. Frame mask 0x24087. |  |
-| Left the game loop |  | final | The player loaded another game or quit. main_ExitToFrameHandler(main_RunGameLoop) only sets d2_DialogCloseRequested to the number of loops above the game loop, so the next frame call returns 0 and the usual cleanup runs (HUD restored, clock resumed in single player, ambient sound back), except that tutorial updates stay paused because main_ExitGameLoopFlag is set. The loops below the menu then close down to main_RunGameLoop. |  |
+| Left the game loop |  | final | The player loaded another game or quit. main_ExitToFrameHandler(main_PlayGame) only sets d2_DialogCloseRequested to the number of loops above the game loop, so the next frame call returns 0 and the usual cleanup runs (HUD restored, clock resumed in single player, ambient sound back), except that tutorial updates stay paused because main_ExitGameLoopFlag is set. The loops below the menu then close down to main_PlayGame. |  |
 | Closed |  | final | The player is back in the game: HUD restored, clock resumed in single player, ambient sound back on, tutorial updates resumed if the tutorial is running. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The menu opens. A screenshot for the save preview is captured first, the seven buttons are built, load and save are greyed out where the game mode forbids them, the clock stops in single player and the market ambience goes silent. | `close_requested = 0`<br>`opened = 0`<br>`pause_menu_open = 1`<br>`load_enabled = !net_game && !tutorial`<br>`save_enabled = (!net_game \|\| net_host) && !tutorial`<br>`timer_paused = !net_game` | `ls_CaptureSavePreview` `d2_EnterMenuScreen` `d2_LoadForm` `d2_AddMenuOptionButton` `d2_SetElementEnabled` `d2_PauseTutorialUpdates` `d2_CreateRadioGroup` `msx_SetAmbientVolume` `snd_StopMarketAmbient` | `d2_RunPauseOptionsMenu:8` |
-| 1 | Menu loop | right-click-or-esc |  | Menu loop | The player dismisses the menu with the right mouse button or Escape and returns to the game. | `close_requested = 1` |  | `d2_RunPauseOptionsMenu:61` |
-| 2 | Menu loop | click-load | `load_ok` | Left the game loop | The player picked a save in the load screen. The current game is abandoned and control returns to the game loop entry to start it. | `opened = 1`<br>`quit_app = 1`<br>`exit_game_loop = 1` | `d2_SetFormVisibility` `d2_ShowLoadGameMenu` `main_ExitToFrameHandler` | `d2_RunPauseOptionsMenu:69` |
-| 3 | Menu loop | click-load |  | Menu loop | The player opened the load screen and cancelled it. The pause menu is shown again. | `opened = 1` | `d2_SetFormVisibility` `d2_ShowLoadGameMenu` | `d2_RunPauseOptionsMenu:75` |
-| 4 | Menu loop | click-save | `!net_game` | Menu loop | Single player save: the save game dialog runs with the preview picture captured on entry, then the pause menu returns. | `opened = 2` | `d2_SetFormVisibility` `d2_RunSaveGameDialog` | `d2_RunPauseOptionsMenu:81` |
-| 5 | Menu loop | click-save |  | Menu loop | Network game save: the network save screen (d2_ShowNetworkLoadGame) runs instead of the normal save dialog, then the pause menu returns. | `opened = 3` | `d2_SetFormVisibility` `d2_ShowNetworkLoadGame` | `d2_RunPauseOptionsMenu:84` |
-| 6 | Menu loop | click-quit | `quit_confirmed` | Left the game loop | The player confirmed quitting. The quit command is sent and the client waits until it is processed (skipped when no command id was returned), then leaves the game. | `opened = 7`<br>`exit_game_loop = 1` | `io_FormatTextBuffer` `d2_ConfirmTextIdMessageBox` `cm_SendQuitGameCommand` `cm_GetCommandStatus` `cm_StepCommandQueue` `main_ExitToFrameHandler` | `d2_RunPauseOptionsMenu:91` |
-| 7 | Menu loop | click-quit |  | Menu loop | The player answered no to the quit question. The pause menu is shown again. | `opened = 7` | `d2_ConfirmTextIdMessageBox` `d2_SetFormVisibility` | `d2_RunPauseOptionsMenu:103` |
-| 8 | Menu loop | click-game-options |  | Menu loop | The game options screen runs on top of the hidden pause menu and returns to it. | `opened = 4` | `d2_ShowGameOptions` | `d2_RunPauseOptionsMenu:108` |
-| 9 | Menu loop | click-graphics-options |  | Menu loop | The graphics options screen runs on top of the hidden pause menu and returns to it. | `opened = 5` | `d2_ShowGraphicsOptions` | `d2_RunPauseOptionsMenu:113` |
-| 10 | Menu loop | click-sound-options |  | Menu loop | The sound options screen runs on top of the hidden pause menu and returns to it. | `opened = 6` | `d2_ShowSoundOptions` | `d2_RunPauseOptionsMenu:118` |
-| 11 | Menu loop | click-resume |  | Menu loop | The player chose to continue playing; the menu closes on the next frame. | `close_requested = 1` |  | `d2_RunPauseOptionsMenu:122` |
-| 12 | Menu loop | frame | `close_requested` | Closed | The menu is torn down and the game continues: HUD back, clock running again in single player, ambient volume and market ambience restored. | `pause_menu_open = 0`<br>`timer_paused = net_game ? timer_paused : 0` | `d2_RestoreHudAfterPause` `d2_ClearRadioGroup` `d2_DestroyForm` `msx_SetAmbientVolume` `snd_PlayMarketAmbient` `d2_ResumeTutorialUpdates` | `d2_RunPauseOptionsMenu:127` |
-| 13 | Menu loop | frame |  | Menu loop | An idle frame: the menu stays up and the button highlight follows the mouse. |  | `d2_UpdateRadioGroup` | `d2_RunPauseOptionsMenu:60` |
+| 0 | Not running | enter |  | Menu loop | The menu opens. A screenshot for the save preview is captured first, the seven buttons are built, load and save are greyed out where the game mode forbids them, the clock stops in single player and the market ambience goes silent. | `close_requested = 0`<br>`opened = 0`<br>`pause_menu_open = 1`<br>`load_enabled = !net_game && !tutorial`<br>`save_enabled = (!net_game \|\| net_host) && !tutorial`<br>`timer_paused = !net_game` | `opt_CreateScreenshot` `opt_CreateOptionBackground` `d2_LoadForm` `d2_AddMenuOptionButton` `d2_SetElementEnabled` `d2_PauseTutorialUpdates` `d2_CreateRadioGroup` `msx_SetAmbientMasterVolume` `snd_DestroyMarket` | `opt_InGameOptions:8` |
+| 1 | Menu loop | right-click-or-esc |  | Menu loop | The player dismisses the menu with the right mouse button or Escape and returns to the game. | `close_requested = 1` |  | `opt_InGameOptions:61` |
+| 2 | Menu loop | click-load | `load_ok` | Left the game loop | The player picked a save in the load screen. The current game is abandoned and control returns to the game loop entry to start it. | `opened = 1`<br>`quit_app = 1`<br>`exit_game_loop = 1` | `d2_SetFormVisibility` `opt_LoadGame` `main_ExitToFrameHandler` | `opt_InGameOptions:69` |
+| 3 | Menu loop | click-load |  | Menu loop | The player opened the load screen and cancelled it. The pause menu is shown again. | `opened = 1` | `d2_SetFormVisibility` `opt_LoadGame` | `opt_InGameOptions:75` |
+| 4 | Menu loop | click-save | `!net_game` | Menu loop | Single player save: the save game dialog runs with the preview picture captured on entry, then the pause menu returns. | `opened = 2` | `d2_SetFormVisibility` `opt_SaveGame` | `opt_InGameOptions:81` |
+| 5 | Menu loop | click-save |  | Menu loop | Network game save: the network save screen (opt_SaveGameNetwork) runs instead of the normal save dialog, then the pause menu returns. | `opened = 3` | `d2_SetFormVisibility` `opt_SaveGameNetwork` | `opt_InGameOptions:84` |
+| 6 | Menu loop | click-quit | `quit_confirmed` | Left the game loop | The player confirmed quitting. The quit command is sent and the client waits until it is processed (skipped when no command id was returned), then leaves the game. | `opened = 7`<br>`exit_game_loop = 1` | `io_sprintf` `opt_MessageBox` `cm_SendQuitGameCommand` `cm_GetCommandStatus` `cm_StepCommandQueue` `main_ExitToFrameHandler` | `opt_InGameOptions:91` |
+| 7 | Menu loop | click-quit |  | Menu loop | The player answered no to the quit question. The pause menu is shown again. | `opened = 7` | `opt_MessageBox` `d2_SetFormVisibility` | `opt_InGameOptions:103` |
+| 8 | Menu loop | click-game-options |  | Menu loop | The game options screen runs on top of the hidden pause menu and returns to it. | `opened = 4` | `opt_GameOptions` | `opt_InGameOptions:108` |
+| 9 | Menu loop | click-graphics-options |  | Menu loop | The graphics options screen runs on top of the hidden pause menu and returns to it. | `opened = 5` | `opt_GfxOptions` | `opt_InGameOptions:113` |
+| 10 | Menu loop | click-sound-options |  | Menu loop | The sound options screen runs on top of the hidden pause menu and returns to it. | `opened = 6` | `opt_SfxOptions` | `opt_InGameOptions:118` |
+| 11 | Menu loop | click-resume |  | Menu loop | The player chose to continue playing; the menu closes on the next frame. | `close_requested = 1` |  | `opt_InGameOptions:122` |
+| 12 | Menu loop | frame | `close_requested` | Closed | The menu is torn down and the game continues: HUD back, clock running again in single player, ambient volume and market ambience restored. | `pause_menu_open = 0`<br>`timer_paused = net_game ? timer_paused : 0` | `opt_ReleaseOptionBackground` `d2_ClearRadioGroup` `d2_DestroyForm` `msx_SetAmbientMasterVolume` `snd_InitMarket` `d2_ResumeTutorialUpdates` | `opt_InGameOptions:127` |
+| 13 | Menu loop | frame |  | Menu loop | An idle frame: the menu stays up and the button highlight follows the mouse. |  | `d2_UpdateRadioGroup` | `opt_InGameOptions:60` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunPauseOptionsMenu() | The player opens the pause menu during a game. |
+| `enter` | opt_InGameOptions() | The player opens the pause menu during a game. |
 | `right-click-or-esc` | Right button released or scancode 1 | The player backs out of the menu with the right mouse button or Escape. |
 | `click-load` | Left click on button 0 (load) | The player clicks Load game. The code does not test the enabled state itself; a disabled button is assumed not to become the current element. |
 | `click-save` | Left click on button 1 (save) | The player clicks Save game. |
@@ -83,7 +83,7 @@ stateDiagram-v2
 | `click-sound-options` | Left click on button 4 | The player clicks Sound options. |
 | `click-quit` | Left click on button 5 (quit) | The player clicks Quit game. |
 | `click-resume` | Left click on button 7 (resume) | The player clicks the button that returns to the game. |
-| `frame` | main_RunFrameLoop returns | One rendered frame of the menu has passed. The call returns 0 once a close was requested. |
+| `frame` | MASTER returns | One rendered frame of the menu has passed. The call returns 0 once a close was requested. |
 
 ## Variables
 
@@ -92,7 +92,7 @@ stateDiagram-v2
 | `net_game` | input | bool | 0 |  | The session is a network game (gm_ClientModeFlags & 4). Loading is disabled, the game clock keeps running and the save button opens the network save screen. |
 | `net_host` | input | bool | 0 |  | gm_ClientModeFlags & 0x10, presumably the network host. In a network game only this player may save. |
 | `tutorial` | input | bool | 0 |  | The tutorial is running (gm_ClientModeFlags & 0x80). Load and save are disabled and tutorial updates are paused while the menu is open. |
-| `load_ok` | input | bool | 0 |  | The player loaded a save in the load screen (d2_ShowLoadGameMenu returned nonzero). |
+| `load_ok` | input | bool | 0 |  | The player loaded a save in the load screen (opt_LoadGame returned nonzero). |
 | `quit_confirmed` | input | bool | 0 |  | The player answered yes to the quit question (text 0x1ca4). |
 | `close_requested` | internal | bool | 0 |  | The menu was asked to close (d2_DialogCloseRequested); the frame loop ends on its next call. |
 | `timer_paused` | output | bool | 0 |  | The game clock is stopped (tb_TimerPaused). Only done in single player. |
@@ -101,17 +101,17 @@ stateDiagram-v2
 | `save_enabled` | output | bool | 1 |  | The save button can be clicked. |
 | `exit_game_loop` | output | bool | 0 |  | main_ExitGameLoopFlag, the running game is being left. |
 | `quit_app` | output | bool | 0 |  | main_QuitAppFlag, set after a successful load. It makes WinMain start another session, the loaded game, once the current game loop has ended. |
-| `opened` | output | int | 0 | 0 = none, 1 = d2_ShowLoadGameMenu, 2 = d2_RunSaveGameDialog, 3 = d2_ShowNetworkLoadGame, 4 = d2_ShowGameOptions, 5 = d2_ShowGraphicsOptions, 6 = d2_ShowSoundOptions, 7 = quit confirmation | Which sub screen the player opened last. |
+| `opened` | output | int | 0 | 0 = none, 1 = opt_LoadGame, 2 = opt_SaveGame, 3 = opt_SaveGameNetwork, 4 = opt_GameOptions, 5 = opt_GfxOptions, 6 = opt_SfxOptions, 7 = quit confirmation | Which sub screen the player opened last. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPauseOptionsMenu` | C source | EXACT | GOLDTL `0x005e43f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
+| `opt_InGameOptions` | C source | EXACT | GOLDTL `0x005e43f0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
 
 ## Notes
 
-- main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (d2_RunPauseOptionsMenu:129-146) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.
+- main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_PlayGame on the handler stack. The next MASTER call of this menu then returns 0, so the cleanup (opt_InGameOptions:129-146) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.
 - GOLDTL and GOLDDETL share one body. The file holds a second body for GOLD and GOLDDE with the same control flow, buttons, flag tests and exits. Addresses: GOLD 0x005d78c0, GOLDDE 0x005d7770, GOLDTL 0x005e43f0 and GOLDDETL 0x005c5800.
 - Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.
-- Bit 0x10 of gm_ClientModeFlags marks the hosting side. Only d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and ls_LoadNetworkSaveHeader (0x50), when a network save is loaded for hosting, set it. With bit 4 (network game) set, the save button stays enabled only for the host.
+- Bit 0x10 of gm_ClientModeFlags marks the hosting side. Only main_NewNetworkGame, which sets the host name to 127.0.0.1 and publishes the local session, and main_LoadNetworkGame (0x50), when a network save is loaded for hosting, set it. With bit 4 (network game) set, the save button stays enabled only for the host.

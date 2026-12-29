@@ -63,8 +63,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Resolve target | An attribute command arrives. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` | `cm_ApplyFieldDeltaPacket:15` |
-| 1 | Resolve target | automatic | `!found` | Unknown id, returns 1 | The person, building or object does not exist, so nothing is changed. The server logs "Invalid Id"; the client returns silently. | `ret = 1` | `LogMessageInternal` | `cm_ApplyFieldDeltaPacket:25` |
+| 0 | Idle | exec |  | Resolve target | An attribute command arrives. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_FindById` | `cm_ApplyFieldDeltaPacket:15` |
+| 1 | Resolve target | automatic | `!found` | Unknown id, returns 1 | The person, building or object does not exist, so nothing is changed. The server logs "Invalid Id"; the client returns silently. | `ret = 1` | `err_DoLog` | `cm_ApplyFieldDeltaPacket:25` |
 | 2 | Resolve target | automatic |  | Next descriptor | The target exists. Start with the first field. |  |  | `cm_ApplyFieldDeltaPacket:38` |
 | 3 | Next descriptor | automatic | `i >= count` | Done, status 1 | Every listed field has its new value. | `ret = 0` |  | `cm_ApplyFieldDeltaPacket:69` |
 | 4 | Next descriptor | automatic | `width == 1` | Width 1: bytes | The entry describes byte values. |  |  | `cm_ApplyFieldDeltaPacket:46` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `found` | input | bool | 1 |  | gm_ResolveEntityById succeeded. |
+| `found` | input | bool | 1 |  | gm_FindById succeeded. |
 | `count` | input | int | 2 | 0..255 | Descriptor count, the unsigned byte at +0x14. |
 | `width` | input | int | 1 | -128..127 | Width byte of the current descriptor. |
 | `i` | internal | int | 0 |  | Descriptor index. |
@@ -108,5 +108,5 @@ stateDiagram-v2
 
 - Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at cm_ExSetAttribute:1, server cm_ExChangeAttribute at cm_ExChangeAttribute:1 and server cm_ExSetAttribute at SERVER.cm_ExSetAttribute:1.
 - cm_ResolveSpecialEntityId first maps the id, so -2, -3 and -4 refer to the record created earlier in the same batch.
-- The value count of a descriptor is a signed byte compared as unsigned: a count of 0x80 or more becomes a loop of about four billion steps (cm_ApplyFieldDeltaPacket:41,47; cm_ExChangeAttribute:44,50).
+- The value count of a descriptor is a signed byte compared as unsigned: a count of 0x80 or more becomes a loop of about four billion steps (cm_ApplyFieldDeltaPacket:41,47; cm_ExChangeAttribute:39,45).
 - The handler return value matters only on the server: 0 relays the packet to all players, 1 sends it back to the sender as type 0x02. The client ignores it; *done = 1 marks the request's status slot.

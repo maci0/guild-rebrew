@@ -5,7 +5,7 @@
   "parent": "runtime-overview",
   "subsystem": "runtime",
   "kind": "sequence",
-  "summary": "txt_OpenText reads the text definition file of the selected language and follows its #include lines to the text source files. For each included file in turn it parses every text entry and its label, packs that file's strings into its own text bank and writes the bank as <file>.res; after the last file it writes, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine:12). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.",
+  "summary": "txt_OpenText reads the text definition file of the selected language and follows its #include lines to the text source files. For each included file in turn it parses every text entry and its label, packs that file's strings into its own text bank and writes the bank as <file>.res; after the last file it writes, on request, a C header with the text ids. The engine start calls it once (main_OpenGameEngine:12). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.",
   "sources": [
     {
       "function": "txt_OpenText",
@@ -200,7 +200,7 @@
       ],
       "calls": [
         "MessageBoxA",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The definition file is missing, for example after a broken install.",
       "src": "0x0042c19c"
@@ -234,7 +234,7 @@
       "calls": [
         "sprintf",
         "MessageBoxA",
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "An included text file cannot be opened.",
       "src": "0x0042d115"
@@ -291,7 +291,7 @@
       "calls": [
         "m_alloc"
       ],
-      "doc": "The strings are copied into the bank. A consistency check can report \"txt_OpenText():Zugriffsverletzung!\" (access violation) through ReportMessage at 0x0042cddc.",
+      "doc": "The strings are copied into the bank. A consistency check can report \"txt_OpenText():Zugriffsverletzung!\" (access violation) through err_Inform at 0x0042cddc.",
       "src": "0x0042cd0a"
     },
     {

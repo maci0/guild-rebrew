@@ -1,4 +1,4 @@
-# Client command send (nt_FlushSend)
+# Client command send (nt_Send)
 
 Generated from [`data/network/net-client-send.json`](../../data/network/net-client-send.json). Do not edit.
 
@@ -14,7 +14,7 @@ Sends the command nt_SendBuffer points to. A partial send keeps the buffer and t
 
 Reviewed: a second reader compared every transition with the code.
 
-![Client command send (nt_FlushSend)](../../svg/network/net-client-send.svg)
+![Client command send (nt_Send)](../../svg/network/net-client-send.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -37,25 +37,25 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Nothing to send | `0` | initial | No command is on its way to the server. |  |
 | Sending |  | normal | A command is being written to the socket and may need several calls. |  |
-| Connection gone |  | final | The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (nt_FlushSend:6). |  |
+| Connection gone |  | final | The player has lost the connection to the server and no command goes out any more. nt_Exit ran. Later calls return 1 because nt_ClientSocket is -1 (nt_Send:6). |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing to send | call |  | Nothing to send | Nothing is queued for the server. | `ret = 0` |  | `nt_FlushSend:9` |
+| 0 | Nothing to send | call |  | Nothing to send | Nothing is queued for the server. | `ret = 0` |  | `nt_Send:9` |
 | 1 | Nothing to send | arm |  | Sending | The next request of the player's client is handed to the network unit. | `tx = 0` |  | `cm_FlushCommandQueue:26` |
-| 2 | Sending | call | `n == -1 && would_block` | Sending | The socket is full right now. The same bytes are tried again later. | `ret = 0` |  | `nt_FlushSend:16` |
-| 3 | Sending | call | `n == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `nt_FlushSend:19` |
-| 4 | Sending | call | `tx + n == len` | Nothing to send | The whole command went out and is counted in the statistics. | `tx = 0`<br>`sent++`<br>`ret = 0` | `nt_RecordPacketStats` | `nt_FlushSend:25` |
-| 5 | Sending | call |  | Sending | Only part of the command went out. | `tx += n`<br>`ret = 0` |  | `nt_FlushSend:23` |
+| 2 | Sending | call | `n == -1 && would_block` | Sending | The socket is full right now. The same bytes are tried again later. | `ret = 0` |  | `nt_Send:16` |
+| 3 | Sending | call | `n == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_Exit` | `nt_Send:19` |
+| 4 | Sending | call | `tx + n == len` | Nothing to send | The whole command went out and is counted in the statistics. | `tx = 0`<br>`sent++`<br>`ret = 0` | `nt_CountTraffic` | `nt_Send:25` |
+| 5 | Sending | call |  | Sending | Only part of the command went out. | `tx += n`<br>`ret = 0` |  | `nt_Send:23` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `arm` | Command provided | cm_FlushCommandQueue points nt_SendBuffer at the head of its client packet queue (cm_FlushCommandQueue:26). |
-| `call` | nt_FlushSend() | Called from cm_FlushCommandQueue. |
+| `call` | nt_Send() | Called from cm_FlushCommandQueue. |
 
 ## Variables
 
@@ -72,11 +72,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_FlushSend` | C source | EXACT | GOLDTL `0x00421290` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_Send` | C source | EXACT | GOLDTL `0x00421290` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 | `cm_FlushCommandQueue` | C source | EXACT | GOLDTL `0x004c3ff0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
 - cm_FlushCommandQueue (cm_FlushCommandQueue:1) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.
-- nt_SentBytes grows by every send result (nt_FlushSend:24).
+- nt_SentBytes grows by every send result (nt_Send:24).
 - The server build's nt_Send (nt_Send:1) has the same flow and is discarded at link time.

@@ -1,0 +1,1145 @@
+#include "gfx.h"
+
+#include <emmintrin.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* ---- Memory and images ---- */
+
+/* The launcher cannot draw without memory, so running out ends it. */
+void* gfx_alloc(unsigned int bytes)
+{
+	void* p = calloc(bytes ? bytes : 1, 1);
+
+	if (p == 0) {
+		exit(3);
+	}
+	return p;
+}
+
+int image_new(Image* im, int w, int h)
+{
+	image_free(im);
+	im->w = w < 1 ? 1 : w;
+	im->h = h < 1 ? 1 : h;
+	im->px = (u32*) gfx_alloc((unsigned int) im->w * (unsigned int) im->h * 4u);
+	return 1;
+}
+
+void image_free(Image* im)
+{
+	free(im->px);
+	im->px = 0;
+	im->w = 0;
+	im->h = 0;
+}
+
+void image_clear(Image* im, u32 color)
+{
+	int i;
+	int n = im->w * im->h;
+
+	for (i = 0; i < n; i++) {
+		im->px[i] = color;
+	}
+}
+
+void image_copy(Image* to, const Image* from, const Box* area)
+{
+	Box b = box_make(0, 0, to->w < from->w ? to->w : from->w, to->h < from->h ? to->h : from->h);
+	int y;
+
+	if (area) {
+		b = box_cut(*area, b);
+	}
+	if (box_empty(&b)) {
+		return;
+	}
+	for (y = b.y0; y < b.y1; y++) {
+		memcpy(to->px + y * to->w + b.x0, from->px + y * from->w + b.x0, (size_t) (b.x1 - b.x0) * 4);
+	}
+}
+
+/* Source over destination, both premultiplied. `a` is 0..256. */
+static u32 over(u32 d, u32 s, u32 a)
+{
+	u32 rb;
+	u32 ag;
+	u32 inv;
+
+	if (a != 256) {
+		rb = ((s & 0x00ff00ffu) * a >> 8) & 0x00ff00ffu;
+		ag = ((s >> 8) & 0x00ff00ffu) * a & 0xff00ff00u;
+		s = rb | ag;
+	}
+	inv = 256 - (s >> 24) - (s >> 31);
+	rb = ((d & 0x00ff00ffu) * inv >> 8) & 0x00ff00ffu;
+	ag = ((d >> 8) & 0x00ff00ffu) * inv & 0xff00ff00u;
+	return s + (rb | ag);
+}
+
+/* over() for a row, four pixels at a time. */
+static void blend_row(u32* d, const u32* s, int n, u32 a)
+{
+	const __m128i zero = _mm_setzero_si128();
+	const __m128i whole = _mm_set1_epi16(256);
+	const __m128i share = _mm_set1_epi16((short) a);
+	int i;
+
+	for (i = 0; i + 4 <= n; i += 4) {
+		__m128i c = _mm_loadu_si128((const __m128i*) (s + i));
+		__m128i to;
+		__m128i low;
+		__m128i high;
+		__m128i keep_low;
+		__m128i keep_high;
+
+		if (!(s[i] | s[i + 1] | s[i + 2] | s[i + 3])) {
+			continue;
+		}
+		if (a == 256 && (s[i] & s[i + 1] & s[i + 2] & s[i + 3]) >= 0xff000000u) {
+			_mm_storeu_si128((__m128i*) (d + i), c);
+			continue;
+		}
+		if (a != 256) {
+			low = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpacklo_epi8(c, zero), share), 8);
+			high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(c, zero), share), 8);
+			c = _mm_packus_epi16(low, high);
+		}
+		/* 256 less the alpha, which counts from 0 to 256. */
+		low = _mm_unpacklo_epi8(c, zero);
+		high = _mm_unpackhi_epi8(c, zero);
+		keep_low = _mm_shufflehi_epi16(_mm_shufflelo_epi16(low, 0xff), 0xff);
+		keep_high = _mm_shufflehi_epi16(_mm_shufflelo_epi16(high, 0xff), 0xff);
+		keep_low = _mm_sub_epi16(whole, _mm_add_epi16(keep_low, _mm_srli_epi16(keep_low, 7)));
+		keep_high = _mm_sub_epi16(whole, _mm_add_epi16(keep_high, _mm_srli_epi16(keep_high, 7)));
+		to = _mm_loadu_si128((const __m128i*) (d + i));
+		low = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpacklo_epi8(to, zero), keep_low), 8);
+		high = _mm_srli_epi16(_mm_mullo_epi16(_mm_unpackhi_epi8(to, zero), keep_high), 8);
+		_mm_storeu_si128((__m128i*) (d + i), _mm_add_epi32(c, _mm_packus_epi16(low, high)));
+	}
+	for (; i < n; i++) {
+		if (s[i]) {
+			d[i] = over(d[i], s[i], a);
+		}
+	}
+}
+
+void image_blend(Image* to, const Image* from, int x, int y, const Box* clip, float alpha)
+{
+	Box b = box_cut(box_make(x, y, x + from->w, y + from->h), box_make(0, 0, to->w, to->h));
+	u32 a = (u32) (clampf(alpha, 0, 1) * 256 + 0.5f);
+	int j;
+
+	if (clip) {
+		b = box_cut(b, *clip);
+	}
+	if (box_empty(&b) || a == 0) {
+		return;
+	}
+	for (j = b.y0; j < b.y1; j++) {
+		blend_row(to->px + j * to->w + b.x0, from->px + (j - y) * from->w - x + b.x0, b.x1 - b.x0, a);
+	}
+}
+
+/* ---- Colors ---- */
+
+float clampf(float v, float low, float high)
+{
+	return v < low ? low : v > high ? high : v;
+}
+
+float smooth(float t)
+{
+	t = clampf(t, 0, 1);
+	return t * t * (3 - 2 * t);
+}
+
+void (*gfx_pool)(Job job, void* data, int count);
+
+void gfx_each(Job job, void* data, int count)
+{
+	int i;
+
+	if (gfx_pool) {
+		gfx_pool(job, data, count);
+		return;
+	}
+	for (i = 0; i < count; i++) {
+		job(data, i);
+	}
+}
+
+static u32 blend4(const u32* a, const u32* b, u32 fx, u32 fy)
+{
+	u32 rb0 = ((a[0] & 0x00ff00ffu) * (256 - fx) + (a[1] & 0x00ff00ffu) * fx) >> 8 & 0x00ff00ffu;
+	u32 ag0 = ((a[0] >> 8 & 0x00ff00ffu) * (256 - fx) + (a[1] >> 8 & 0x00ff00ffu) * fx) >> 8 & 0x00ff00ffu;
+	u32 rb1 = ((b[0] & 0x00ff00ffu) * (256 - fx) + (b[1] & 0x00ff00ffu) * fx) >> 8 & 0x00ff00ffu;
+	u32 ag1 = ((b[0] >> 8 & 0x00ff00ffu) * (256 - fx) + (b[1] >> 8 & 0x00ff00ffu) * fx) >> 8 & 0x00ff00ffu;
+
+	return ((rb0 * (256 - fy) + rb1 * fy) >> 8 & 0x00ff00ffu) | ((ag0 * (256 - fy) + ag1 * fy) & 0xff00ff00u);
+}
+
+void gfx_picture(Gfx* g, const Image* from, float x, float y)
+{
+	Matrix m = g->m;
+	float zoom = g->zoom; /* of the picture, whatever the transform does */
+	float det;
+	float low_x = 1e9f;
+	float low_y = 1e9f;
+	float high_x = -1e9f;
+	float high_y = -1e9f;
+	float ox;
+	float oy;
+	int step_x;
+	int step_y;
+	u32 fade;
+	Box b;
+	int i;
+	int px;
+	int py;
+
+	m.a /= zoom;
+	m.b /= zoom;
+	m.c /= zoom;
+	m.d /= zoom;
+	m.e = g->m.a * x + g->m.c * y + g->m.e;
+	m.f = g->m.b * x + g->m.d * y + g->m.f;
+	det = m.a * m.d - m.b * m.c;
+	if (!from->px || (det < 1e-6f && det > -1e-6f)) {
+		return;
+	}
+	for (i = 0; i < 4; i++) {
+		float u = i & 1 ? (float) from->w : 0;
+		float v = i & 2 ? (float) from->h : 0;
+		float qx = m.a * u + m.c * v + m.e;
+		float qy = m.b * u + m.d * v + m.f;
+
+		low_x = qx < low_x ? qx : low_x;
+		high_x = qx > high_x ? qx : high_x;
+		low_y = qy < low_y ? qy : low_y;
+		high_y = qy > high_y ? qy : high_y;
+	}
+	b = box_cut(box_make(below(low_x), below(low_y), above(high_x) + 1, above(high_y) + 1), g->clip);
+	fade = (u32) (256 * clampf(g->alpha, 0, 1));
+	step_x = (int) (m.d / det * 65536);
+	step_y = (int) (-m.b / det * 65536);
+	for (py = b.y0; py < b.y1; py++) {
+		float dx = (float) b.x0 + 0.5f - m.e;
+		float dy = (float) py + 0.5f - m.f;
+		u32* o = g->im->px + py * g->im->w + b.x0;
+		int u;
+		int v;
+
+		ox = (m.d * dx - m.c * dy) / det - 0.5f;
+		oy = (m.a * dy - m.b * dx) / det - 0.5f;
+		u = (int) (ox * 65536);
+		v = (int) (oy * 65536);
+		for (px = b.x0; px < b.x1; px++, o++, u += step_x, v += step_y) {
+			int ix = u >> 16;
+			int iy = v >> 16;
+			u32 c;
+			u32 a;
+
+			if (ix < 0 || iy < 0 || ix >= from->w - 1 || iy >= from->h - 1) {
+				continue;
+			}
+			c = from->px[iy * from->w + ix];
+			if (!(c | from->px[(iy + 1) * from->w + ix + 1] | from->px[iy * from->w + ix + 1] |
+				  from->px[(iy + 1) * from->w + ix])) {
+				continue;
+			}
+			c = blend4(
+				from->px + iy * from->w + ix,
+				from->px + (iy + 1) * from->w + ix,
+				(u32) (u >> 8 & 255),
+				(u32) (v >> 8 & 255)
+			);
+			if (fade < 256) {
+				c = ((c & 0x00ff00ffu) * fade >> 8 & 0x00ff00ffu) | ((c >> 8 & 0x00ff00ffu) * fade & 0xff00ff00u);
+			}
+			a = c >> 24;
+			if (a >= 254) {
+				*o = c | 0xff000000u;
+			}
+			else if (a) {
+				u32 keep = 256 - a;
+
+				*o = c +
+					 (((*o & 0x00ff00ffu) * keep >> 8 & 0x00ff00ffu) | ((*o >> 8 & 0x00ff00ffu) * keep & 0xff00ff00u));
+			}
+		}
+	}
+}
+
+u32 color_mix(u32 a, u32 b, float t)
+{
+	int k = (int) (clampf(t, 0, 1) * 256 + 0.5f);
+	int i;
+	u32 out = 0;
+
+	for (i = 0; i < 32; i += 8) {
+		int p = (int) (a >> i & 255);
+		int q = (int) (b >> i & 255);
+
+		out |= (u32) (p + ((q - p) * k + 128) / 256) << i;
+	}
+	return out;
+}
+
+u32 color_mul(u32 a, u32 b)
+{
+	int i;
+	u32 out = a & 0xff000000u;
+
+	for (i = 0; i < 24; i += 8) {
+		out |= ((a >> i & 255) * (b >> i & 255) + 127) / 255 << i;
+	}
+	return out;
+}
+
+u32 color_alpha(u32 color, float alpha)
+{
+	return (color & 0xffffffu) | (u32) (clampf(alpha, 0, 1) * (float) (color >> 24) + 0.5f) << 24;
+}
+
+/* ---- Boxes ---- */
+
+Box box_make(int x0, int y0, int x1, int y1)
+{
+	Box b;
+
+	b.x0 = x0;
+	b.y0 = y0;
+	b.x1 = x1;
+	b.y1 = y1;
+	return b;
+}
+
+Box box_cut(Box a, Box b)
+{
+	if (b.x0 > a.x0) {
+		a.x0 = b.x0;
+	}
+	if (b.y0 > a.y0) {
+		a.y0 = b.y0;
+	}
+	if (b.x1 < a.x1) {
+		a.x1 = b.x1;
+	}
+	if (b.y1 < a.y1) {
+		a.y1 = b.y1;
+	}
+	return a;
+}
+
+int box_empty(const Box* b)
+{
+	return b->x1 <= b->x0 || b->y1 <= b->y0;
+}
+
+Box box_join(Box a, Box b)
+{
+	if (box_empty(&a)) {
+		return b;
+	}
+	if (box_empty(&b)) {
+		return a;
+	}
+	if (b.x0 < a.x0) {
+		a.x0 = b.x0;
+	}
+	if (b.y0 < a.y0) {
+		a.y0 = b.y0;
+	}
+	if (b.x1 > a.x1) {
+		a.x1 = b.x1;
+	}
+	if (b.y1 > a.y1) {
+		a.y1 = b.y1;
+	}
+	return a;
+}
+
+/* ---- State ---- */
+
+void gfx_begin(Gfx* g, Image* im, float zoom)
+{
+	memset(g, 0, sizeof(*g));
+	g->im = im;
+	g->clip = box_make(0, 0, im->w, im->h);
+	g->m.a = zoom;
+	g->m.d = zoom;
+	g->zoom = zoom;
+	g->alpha = 1;
+}
+
+void gfx_end(Gfx* g)
+{
+	free(g->pt);
+	free(g->first);
+	free(g->cells);
+	memset(g, 0, sizeof(*g));
+}
+
+float gfx_zoom(const Gfx* g)
+{
+	return (float) sqrt(fabs((double) (g->m.a * g->m.d - g->m.b * g->m.c)));
+}
+
+void gfx_clip(Gfx* g, float x, float y, float w, float h)
+{
+	Box b;
+
+	b.x0 = below(x * g->m.a + g->m.e + 0.5);
+	b.y0 = below(y * g->m.d + g->m.f + 0.5);
+	b.x1 = below((x + w) * g->m.a + g->m.e + 0.5);
+	b.y1 = below((y + h) * g->m.d + g->m.f + 0.5);
+	g->clip = box_cut(g->clip, b);
+}
+
+void gfx_translate(Gfx* g, float x, float y)
+{
+	g->m.e += x * g->m.a + y * g->m.c;
+	g->m.f += x * g->m.b + y * g->m.d;
+}
+
+void gfx_scale(Gfx* g, float x, float y)
+{
+	g->m.a *= x;
+	g->m.b *= x;
+	g->m.c *= y;
+	g->m.d *= y;
+}
+
+void gfx_rotate(Gfx* g, float radians)
+{
+	float s = (float) sin(radians);
+	float c = (float) cos(radians);
+	Matrix m = g->m;
+
+	g->m.a = m.a * c + m.c * s;
+	g->m.b = m.b * c + m.d * s;
+	g->m.c = m.c * c - m.a * s;
+	g->m.d = m.d * c - m.b * s;
+}
+
+/* ---- Paths ---- */
+
+static void add_point(Gfx* g, float x, float y)
+{
+	Point p;
+
+	p.x = x * g->m.a + y * g->m.c + g->m.e;
+	p.y = x * g->m.b + y * g->m.d + g->m.f;
+	if (g->points == g->point_cap) {
+		int cap = g->point_cap ? g->point_cap * 2 : 256;
+		Point* grown = (Point*) realloc(g->pt, (size_t) cap * sizeof(Point));
+
+		if (grown == 0) {
+			exit(3);
+		}
+		g->pt = grown;
+		g->point_cap = cap;
+	}
+	g->pt[g->points++] = p;
+}
+
+void gfx_move(Gfx* g, float x, float y)
+{
+	if (g->contours == g->contour_cap) {
+		int cap = g->contour_cap ? g->contour_cap * 2 : 64;
+		int* grown = (int*) realloc(g->first, (size_t) cap * sizeof(int));
+
+		if (grown == 0) {
+			exit(3);
+		}
+		g->first = grown;
+		g->contour_cap = cap;
+	}
+	g->first[g->contours++] = g->points;
+	add_point(g, x, y);
+	g->at.x = x;
+	g->at.y = y;
+}
+
+void gfx_line(Gfx* g, float x, float y)
+{
+	add_point(g, x, y);
+	g->at.x = x;
+	g->at.y = y;
+}
+
+/* Enough straight pieces that the error stays below a tenth of a pixel. */
+static int pieces(const Gfx* g, float deviation)
+{
+	int n = (int) (sqrt((double) (deviation * gfx_zoom(g))) * 1.6) + 1;
+
+	return n > 64 ? 64 : n;
+}
+
+void gfx_quad(Gfx* g, float cx, float cy, float x, float y)
+{
+	Point p = g->at;
+	int n = pieces(g, (float) (fabs(p.x - 2 * cx + x) + fabs(p.y - 2 * cy + y)));
+	int i;
+
+	for (i = 1; i <= n; i++) {
+		float t = (float) i / (float) n;
+		float s = 1 - t;
+
+		add_point(g, s * s * p.x + 2 * s * t * cx + t * t * x, s * s * p.y + 2 * s * t * cy + t * t * y);
+	}
+	g->at.x = x;
+	g->at.y = y;
+}
+
+void gfx_cubic(Gfx* g, float ax, float ay, float bx, float by, float x, float y)
+{
+	Point p = g->at;
+	int n = pieces(
+		g,
+		(float) (fabs(p.x - 2 * ax + bx) + fabs(p.y - 2 * ay + by) + fabs(ax - 2 * bx + x) + fabs(ay - 2 * by + y))
+	);
+	int i;
+
+	n += 1;
+	for (i = 1; i <= n; i++) {
+		float t = (float) i / (float) n;
+		float s = 1 - t;
+		float k0 = s * s * s;
+		float k1 = 3 * s * s * t;
+		float k2 = 3 * s * t * t;
+		float k3 = t * t * t;
+
+		add_point(g, k0 * p.x + k1 * ax + k2 * bx + k3 * x, k0 * p.y + k1 * ay + k2 * by + k3 * y);
+	}
+	g->at.x = x;
+	g->at.y = y;
+}
+
+void gfx_rect(Gfx* g, float x, float y, float w, float h)
+{
+	gfx_move(g, x, y);
+	gfx_line(g, x + w, y);
+	gfx_line(g, x + w, y + h);
+	gfx_line(g, x, y + h);
+}
+
+void gfx_arc(Gfx* g, float cx, float cy, float r, float from, float to)
+{
+	int n = pieces(g, r * 2) * 2 + 2;
+	int i;
+
+	for (i = 0; i <= n; i++) {
+		float t = from + (to - from) * (float) i / (float) n;
+		float x = cx + r * (float) cos(t);
+		float y = cy + r * (float) sin(t);
+
+		gfx_line(g, x, y);
+	}
+}
+
+#define PI 3.14159265f
+
+void gfx_round(Gfx* g, float x, float y, float w, float h, float r)
+{
+	if (r > w / 2) {
+		r = w / 2;
+	}
+	if (r > h / 2) {
+		r = h / 2;
+	}
+	gfx_move(g, x + r, y);
+	gfx_arc(g, x + w - r, y + r, r, -PI / 2, 0);
+	gfx_arc(g, x + w - r, y + h - r, r, 0, PI / 2);
+	gfx_arc(g, x + r, y + h - r, r, PI / 2, PI);
+	gfx_arc(g, x + r, y + r, r, PI, PI * 3 / 2);
+}
+
+static void ellipse(Gfx* g, float cx, float cy, float rx, float ry, float turn)
+{
+	int n = pieces(g, rx > ry ? rx * 2 : ry * 2) * 4 + 4;
+	int i;
+
+	gfx_move(g, cx + rx, cy);
+	for (i = 1; i < n; i++) {
+		float t = turn * (float) i / (float) n;
+
+		gfx_line(g, cx + rx * (float) cos(t), cy + ry * (float) sin(t));
+	}
+}
+
+void gfx_ellipse(Gfx* g, float cx, float cy, float rx, float ry)
+{
+	ellipse(g, cx, cy, rx, ry, 2 * PI);
+}
+
+/* Runs the other way round, so it cuts a hole into the shape it lies in. */
+void gfx_hole(Gfx* g, float cx, float cy, float rx, float ry)
+{
+	ellipse(g, cx, cy, rx, ry, -2 * PI);
+}
+
+void gfx_poly(Gfx* g, const float* xy, int count)
+{
+	int i;
+
+	gfx_move(g, xy[0], xy[1]);
+	for (i = 1; i < count; i++) {
+		gfx_line(g, xy[i * 2], xy[i * 2 + 1]);
+	}
+}
+
+/* ---- Coverage ----
+ * Every edge adds its signed area to the cells it crosses. The running sum of a row is the coverage: exact areas, no
+ * samples. Shapes of the same direction unite, shapes of the other direction cut holes. */
+
+static void cell_add(float* row, int w, int x, float v)
+{
+	if (x < w) {
+		row[x < 0 ? 0 : x] += v;
+	}
+}
+
+static void edge(float* acc, int w, int h, float px, float py, float qx, float qy)
+{
+	float dir = 1;
+	float slope;
+	float x;
+	int y;
+	int last;
+
+	if (py == qy) {
+		return;
+	}
+	if (py > qy) {
+		float t = px;
+
+		px = qx;
+		qx = t;
+		t = py;
+		py = qy;
+		qy = t;
+		dir = -1;
+	}
+	if (qy <= 0 || py >= (float) h) {
+		return;
+	}
+	slope = (qx - px) / (qy - py);
+	x = px;
+	if (py < 0) {
+		x -= py * slope;
+		py = 0;
+	}
+	last = qy >= (float) h ? h - 1 : (int) qy;
+	for (y = (int) py; y <= last; y++) {
+		float* row = acc + y * w;
+		float top = (float) y > py ? (float) y : py;
+		float bottom = (float) (y + 1) < qy ? (float) (y + 1) : qy;
+		float dy = bottom - top;
+		float next = x + slope * dy;
+		float d = dy * dir;
+		float a = x < next ? x : next;
+		float b = x < next ? next : x;
+
+		if (dy > 0) {
+			if (a >= (float) w) {
+				/* Right of the clip: no effect inside. */
+			}
+			else if (b <= 0) {
+				row[0] += d;
+			}
+			else {
+				int i0 = below(a);
+				int i1 = above(b);
+
+				if (i1 <= i0 + 1) {
+					float mid = 0.5f * (a + b) - (float) i0;
+
+					cell_add(row, w, i0, d - d * mid);
+					cell_add(row, w, i0 + 1, d * mid);
+				}
+				else {
+					float s = 1 / (b - a);
+					float f0 = a - (float) i0;
+					float a0 = 0.5f * s * (1 - f0) * (1 - f0);
+					float f1 = b - (float) i1 + 1;
+					float am = 0.5f * s * f1 * f1;
+
+					cell_add(row, w, i0, d * a0);
+					if (i1 == i0 + 2) {
+						cell_add(row, w, i0 + 1, d * (1 - a0 - am));
+					}
+					else {
+						float a1 = s * (1.5f - f0);
+						float a2 = a1 + (float) (i1 - i0 - 3) * s;
+						int i;
+
+						cell_add(row, w, i0 + 1, d * (a1 - a0));
+						for (i = i0 + 2; i < i1 - 1 && i < w; i++) {
+							cell_add(row, w, i, d * s);
+						}
+						cell_add(row, w, i1 - 1, d * (1 - a2 - am));
+					}
+					cell_add(row, w, i1, d * am);
+				}
+			}
+		}
+		x = next;
+	}
+}
+
+/* Fills `cells` for the part of the path inside `b`, which is reduced to the path's own extent. */
+static int cover(Gfx* g, Box* b)
+{
+	float x0 = 1e9f;
+	float y0 = 1e9f;
+	float x1 = -1e9f;
+	float y1 = -1e9f;
+	int i;
+	int c;
+	int w;
+	int h;
+
+	for (i = 0; i < g->points; i++) {
+		if (g->pt[i].x < x0) {
+			x0 = g->pt[i].x;
+		}
+		if (g->pt[i].x > x1) {
+			x1 = g->pt[i].x;
+		}
+		if (g->pt[i].y < y0) {
+			y0 = g->pt[i].y;
+		}
+		if (g->pt[i].y > y1) {
+			y1 = g->pt[i].y;
+		}
+	}
+	if (g->points < 3 || x1 < (float) b->x0 || y1 < (float) b->y0 || x0 > (float) b->x1 || y0 > (float) b->y1) {
+		return 0;
+	}
+	x0 = clampf(x0, -1e6f, 1e6f);
+	y0 = clampf(y0, -1e6f, 1e6f);
+	x1 = clampf(x1, -1e6f, 1e6f);
+	y1 = clampf(y1, -1e6f, 1e6f);
+	*b = box_cut(*b, box_make(below(x0), below(y0), below(x1) + 1, below(y1) + 1));
+	if (box_empty(b)) {
+		return 0;
+	}
+	w = b->x1 - b->x0;
+	h = b->y1 - b->y0;
+	if (w * h > g->cell_cap) {
+		free(g->cells);
+		g->cell_cap = w * h + 4096;
+		g->cells = (float*) gfx_alloc((unsigned int) g->cell_cap * sizeof(float));
+	}
+	memset(g->cells, 0, (size_t) (w * h) * sizeof(float));
+	for (c = 0; c < g->contours; c++) {
+		int from = g->first[c];
+		int to = c + 1 < g->contours ? g->first[c + 1] : g->points;
+
+		for (i = from; i < to; i++) {
+			const Point* p = g->pt + i;
+			const Point* q = g->pt + (i + 1 < to ? i + 1 : from);
+
+			edge(
+				g->cells,
+				w,
+				h,
+				p->x - (float) b->x0,
+				p->y - (float) b->y0,
+				q->x - (float) b->x0,
+				q->y - (float) b->y0
+			);
+		}
+	}
+	return 1;
+}
+
+static void path_drop(Gfx* g)
+{
+	g->points = 0;
+	g->contours = 0;
+}
+
+static u32 premultiply(u32 color)
+{
+	u32 a = color >> 24;
+	u32 rb = (color & 0x00ff00ffu) * (a + (a >> 7)) >> 8 & 0x00ff00ffu;
+	u32 gg = (color >> 8 & 0xffu) * (a + (a >> 7)) & 0x0000ff00u;
+
+	return a << 24 | rb | gg;
+}
+
+void gfx_fill(Gfx* g, u32 color)
+{
+	Box b = g->clip;
+	u32 s = premultiply(color_alpha(color, g->alpha));
+	int solid = (s >> 24) == 255;
+	int x;
+	int y;
+
+	if (cover(g, &b)) {
+		int w = b.x1 - b.x0;
+
+		for (y = b.y0; y < b.y1; y++) {
+			const float* row = g->cells + (y - b.y0) * w;
+			u32* d = g->im->px + y * g->im->w + b.x0;
+			float sum = 0;
+
+			for (x = 0; x < w; x++) {
+				float v;
+				int a;
+
+				sum += row[x];
+				v = sum < 0 ? -sum : sum;
+				if (v > 0.002f) {
+					a = v >= 0.998f ? 256 : (int) (v * 256 + 0.5f);
+					d[x] = a == 256 && solid ? s : over(d[x], s, (u32) a);
+				}
+			}
+		}
+	}
+	path_drop(g);
+}
+
+/* Breaks up the steps of slow gradients. */
+static const u8 bayer[8][8] = {
+	{0, 32, 8, 40, 2, 34, 10, 42},
+	{48, 16, 56, 24, 50, 18, 58, 26},
+	{12, 44, 4, 36, 14, 46, 6, 38},
+	{60, 28, 52, 20, 62, 30, 54, 22},
+	{3, 35, 11, 43, 1, 33, 9, 41},
+	{51, 19, 59, 27, 49, 17, 57, 25},
+	{15, 47, 7, 39, 13, 45, 5, 37},
+	{63, 31, 55, 23, 61, 29, 53, 21}
+};
+
+static u32 mix_dither(u32 a, u32 b, float t, int x, int y)
+{
+	int k = (int) (t * 4096);
+	int noise = bayer[y & 7][x & 7] * 64;
+	int i;
+	u32 out = 0;
+
+	for (i = 0; i < 32; i += 8) {
+		int p = (int) (a >> i & 255);
+		int q = (int) (b >> i & 255);
+
+		out |= (u32) ((p * 4096 + (q - p) * k + noise) >> 12) << i;
+	}
+	return out;
+}
+
+/* t of a pixel is linear in x and y, or the distance from the center. */
+static void fill_gradient(Gfx* g, int radial, float ox, float oy, float ux, float uy, u32 c0, u32 c1)
+{
+	Box b = g->clip;
+	int x;
+	int y;
+
+	if (cover(g, &b)) {
+		int w = b.x1 - b.x0;
+
+		for (y = b.y0; y < b.y1; y++) {
+			const float* row = g->cells + (y - b.y0) * w;
+			u32* d = g->im->px + y * g->im->w + b.x0;
+			float sum = 0;
+			float dy = (float) y + 0.5f - oy;
+
+			for (x = 0; x < w; x++) {
+				float v;
+
+				sum += row[x];
+				v = sum < 0 ? -sum : sum;
+				if (v > 0.002f) {
+					float dx = (float) (b.x0 + x) + 0.5f - ox;
+					float t = radial ? (float) sqrt(dx * dx + dy * dy) * ux : dx * ux + dy * uy;
+					u32 s = mix_dither(c0, c1, clampf(t, 0, 1), b.x0 + x, y);
+
+					if (g->alpha < 1) {
+						s = color_alpha(s, g->alpha);
+					}
+					d[x] = over(d[x], premultiply(s), v >= 0.998f ? 256 : (u32) (v * 256 + 0.5f));
+				}
+			}
+		}
+	}
+	path_drop(g);
+}
+
+void gfx_fill_linear(Gfx* g, float x0, float y0, u32 c0, float x1, float y1, u32 c1)
+{
+	const Matrix* m = &g->m;
+	float px = x0 * m->a + y0 * m->c + m->e;
+	float py = x0 * m->b + y0 * m->d + m->f;
+	float dx = x1 * m->a + y1 * m->c + m->e - px;
+	float dy = x1 * m->b + y1 * m->d + m->f - py;
+	float n = dx * dx + dy * dy;
+
+	if (n < 1e-6f) {
+		n = 1;
+	}
+	fill_gradient(g, 0, px, py, dx / n, dy / n, c0, c1);
+}
+
+void gfx_fill_radial(Gfx* g, float cx, float cy, float r, u32 inner, u32 outer)
+{
+	const Matrix* m = &g->m;
+
+	fill_gradient(
+		g,
+		1,
+		cx * m->a + cy * m->c + m->e,
+		cx * m->b + cy * m->d + m->f,
+		1 / (r * gfx_zoom(g)),
+		0,
+		inner,
+		outer
+	);
+}
+
+void gfx_mask(Gfx* g, u8* mask, int w, int h)
+{
+	Box b = box_make(0, 0, w, h);
+	int x;
+	int y;
+
+	if (cover(g, &b)) {
+		int cw = b.x1 - b.x0;
+
+		for (y = b.y0; y < b.y1; y++) {
+			const float* row = g->cells + (y - b.y0) * cw;
+			u8* d = mask + y * w + b.x0;
+			float sum = 0;
+
+			for (x = 0; x < cw; x++) {
+				float v;
+				int a;
+
+				sum += row[x];
+				v = sum < 0 ? -sum : sum;
+				a = v >= 1 ? 255 : (int) (v * 255 + 0.5f);
+				if (a > d[x]) {
+					d[x] = (u8) a;
+				}
+			}
+		}
+	}
+	path_drop(g);
+}
+
+/* ---- Strokes ----
+ * A stroke is a row of quads and round joints that all turn the same way, so they unite. */
+
+static void outline(Gfx* g, float w0, float w1, float w2)
+{
+	Point* pt = g->pt;
+	int* first = g->first;
+	int points = g->points;
+	int contours = g->contours;
+	Matrix keep = g->m;
+	float zoom = gfx_zoom(g);
+	int c;
+	int i;
+
+	g->pt = 0;
+	g->points = 0;
+	g->point_cap = 0;
+	g->first = 0;
+	g->contours = 0;
+	g->contour_cap = 0;
+	memset(&g->m, 0, sizeof(g->m));
+	g->m.a = 1;
+	g->m.d = 1;
+	w0 *= zoom / 2;
+	w1 *= zoom / 2;
+	w2 *= zoom / 2;
+	for (c = 0; c < contours; c++) {
+		int from = first[c];
+		int to = c + 1 < contours ? first[c + 1] : points;
+		float total = 0;
+		float done = 0;
+
+		for (i = from; i + 1 < to; i++) {
+			total += (float) sqrt(
+				(pt[i + 1].x - pt[i].x) * (pt[i + 1].x - pt[i].x) + (pt[i + 1].y - pt[i].y) * (pt[i + 1].y - pt[i].y)
+			);
+		}
+		if (total <= 0) {
+			total = 1;
+		}
+		for (i = from; i < to; i++) {
+			float t = done / total;
+			float r = t < 0.5f ? w0 + (w1 - w0) * t * 2 : w1 + (w2 - w1) * (t * 2 - 1);
+
+			if (r > 0.35f) {
+				gfx_ellipse(g, pt[i].x, pt[i].y, r, r);
+			}
+			if (i + 1 < to) {
+				float dx = pt[i + 1].x - pt[i].x;
+				float dy = pt[i + 1].y - pt[i].y;
+				float len = (float) sqrt(dx * dx + dy * dy);
+				float s;
+				float u = (done + len) / total;
+
+				if (len > 0) {
+					s = u < 0.5f ? w0 + (w1 - w0) * u * 2 : w1 + (w2 - w1) * (u * 2 - 1);
+					dx /= len;
+					dy /= len;
+					gfx_move(g, pt[i].x + dy * r, pt[i].y - dx * r);
+					gfx_line(g, pt[i + 1].x + dy * s, pt[i + 1].y - dx * s);
+					gfx_line(g, pt[i + 1].x - dy * s, pt[i + 1].y + dx * s);
+					gfx_line(g, pt[i].x - dy * r, pt[i].y + dx * r);
+				}
+				done += len;
+			}
+		}
+	}
+	free(pt);
+	free(first);
+	g->m = keep;
+}
+
+void gfx_stroke(Gfx* g, float width, u32 color)
+{
+	outline(g, width, width, width);
+	gfx_fill(g, color);
+}
+
+void gfx_pen(Gfx* g, float width0, float width1, float width2, u32 color)
+{
+	outline(g, width0, width1, width2);
+	gfx_fill(g, color);
+}
+
+void gfx_stroke_mask(Gfx* g, float width, u8* mask, int w, int h)
+{
+	outline(g, width, width, width);
+	gfx_mask(g, mask, w, h);
+}
+
+/* ---- Areas ---- */
+
+void gfx_sky(Gfx* g, const float* y, const u32* color, int count, const Box* area)
+{
+	Box b = box_cut(*area, g->clip);
+	int i;
+	int j;
+
+	for (j = b.y0; j < b.y1; j++) {
+		float at = ((float) j + 0.5f - g->m.f) / g->m.d;
+		int k = 0;
+		u32* d = g->im->px + j * g->im->w;
+
+		while (k + 2 < count && at > y[k + 1]) {
+			k++;
+		}
+		at = clampf((at - y[k]) / (y[k + 1] - y[k]), 0, 1);
+		for (i = b.x0; i < b.x1; i++) {
+			d[i] = mix_dither(color[k], color[k + 1], at, i, j);
+		}
+	}
+}
+
+static void blur_line(const u8* from, u8* to, int n, int step, int radius)
+{
+	int sum = 0;
+	int span = radius * 2 + 1;
+	int i;
+
+	for (i = -radius; i <= radius; i++) {
+		sum += from[(i < 0 ? 0 : i >= n ? n - 1 : i) * step];
+	}
+	for (i = 0; i < n; i++) {
+		int out = i - radius;
+		int in = i + radius + 1;
+
+		to[i * step] = (u8) (sum / span);
+		sum += from[(in >= n ? n - 1 : in) * step] - from[(out < 0 ? 0 : out) * step];
+	}
+}
+
+void mask_blur(u8* mask, int w, int h, int radius)
+{
+	u8* other;
+	int pass;
+	int i;
+
+	if (radius < 1) {
+		return;
+	}
+	other = (u8*) gfx_alloc((unsigned int) (w * h));
+	for (pass = 0; pass < 3; pass++) {
+		for (i = 0; i < h; i++) {
+			blur_line(mask + i * w, other + i * w, w, 1, radius);
+		}
+		for (i = 0; i < w; i++) {
+			blur_line(other + i, mask + i, h, w, radius);
+		}
+	}
+	free(other);
+}
+
+/* ---- Randomness: the same on every machine ---- */
+
+u32 rnd(u32* state)
+{
+	u32 x = *state ? *state : 0x9e3779b9u;
+
+	x ^= x << 13;
+	x ^= x >> 17;
+	x ^= x << 5;
+	*state = x;
+	return x;
+}
+
+float rnd_float(u32* state, float low, float high)
+{
+	return low + (high - low) * (float) (rnd(state) >> 8 & 0xffff) / 65535.0f;
+}
+
+static float lattice(int x, int y, int seed)
+{
+	u32 h = (u32) x * 374761393u + (u32) y * 668265263u + (u32) seed * 2147483647u;
+
+	h = (h ^ h >> 13) * 1274126177u;
+	return (float) ((h ^ h >> 16) & 0xffff) / 65535.0f;
+}
+
+float noise2(float x, float y, int seed)
+{
+	int ix = below(x);
+	int iy = below(y);
+	float fx = smooth(x - (float) ix);
+	float fy = smooth(y - (float) iy);
+	float a = lattice(ix, iy, seed);
+	float b = lattice(ix + 1, iy, seed);
+	float c = lattice(ix, iy + 1, seed);
+	float d = lattice(ix + 1, iy + 1, seed);
+
+	a += (b - a) * fx;
+	c += (d - c) * fx;
+	return a + (c - a) * fy;
+}
+
+float noise1(float x, int seed)
+{
+	return noise2(x, 0.5f, seed);
+}
+
+int below(double v)
+{
+	int i = (int) v;
+
+	return i - (i > v);
+}
+
+int above(double v)
+{
+	int i = (int) v;
+
+	return i + (i < v);
+}

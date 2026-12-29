@@ -44,7 +44,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No book record |  | initial | No book record exists for this call. |  |
-| Find scene object |  | choice | Result test of d3_FindSceneObjectByName. |  |
+| Find scene object |  | choice | Result test of d3t_FindObject. |  |
 | Page loop test |  | choice | Loop test: more page forms to create. |  |
 | Create page form |  | choice | Result test of d2_CreateRenderableForm for the current page. |  |
 | Fog and sound |  | choice | Tail after the page loop: fog switch and opening sound. |  |
@@ -54,31 +54,31 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No book record | open | `!allocOk` | No book record | Allocation failed: return null. | `ret = 0` |  | `d2_OpenJournalBook:13` |
-| 1 | No book record | open |  | Find scene object | Allocate the 0x274 byte record and look up the scene object by name. | `page = 0`<br>`hiddenPages = 0`<br>`fogDisabled = 0`<br>`ret = 0` | `m_alloc` `d3_FindSceneObjectByName` | `d2_OpenJournalBook:16` |
-| 2 | Book record ready | open | `allocOk` | Find scene object | Each call builds an independent record. Nothing here checks for an existing book. | `page = 0`<br>`hiddenPages = 0`<br>`fogDisabled = 0`<br>`ret = 0` | `m_alloc` `d3_FindSceneObjectByName` | `d2_OpenJournalBook:16` |
-| 3 | Find scene object | automatic | `!objectFound` | No book record | Object missing: free the record and return null. |  | `m_FreeTracked` | `d2_OpenJournalBook:18` |
-| 4 | Find scene object | automatic | `createInstance` | Page loop test | Hide the scene object, keep it in +0x04, and create a model object from its model (+0x1fc), position (+0x4c) and rotation (+0x84). Bit 0x08 of the object's byte +0x215 is cleared. |  | `d3_SetObjectVisible` `d3_CreateSceneModelObject` | `d2_OpenJournalBook:22` |
-| 5 | Find scene object | automatic |  | Page loop test | The pages use the book already standing in the scene, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared. |  |  | `d2_OpenJournalBook:34` |
-| 6 | Page loop test | automatic | `page < pageCount` | Create page form | Create the renderable form for the next page name and store its handle at +0x228 + page * 4. |  | `d2_CreateRenderableForm` | `d2_OpenJournalBook:47` |
-| 7 | Page loop test | automatic |  | Fog and sound | All pages of the book are ready, so the opening is finished with fog and sound. |  |  | `d2_OpenJournalBook:97` |
-| 8 | Create page form | automatic | `!formOk` | No book record | Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene. |  | `m_FreeTracked` | `d2_OpenJournalBook:50` |
-| 9 | Create page form | automatic |  | Page loop test | Texture names use page number index + 1. Each material of the book model whose name equals the top or bottom name has its texture (+0x50) saved into the form record (+0x110 or +0x114, stride 700) and replaced by the form's render texture. The form is rendered. Forms with loop index above 2 are hidden. | `hiddenPages += page > 2`<br>`page++` | `sprintf` `d2_CaptureFormPageTextures` `strcmpi` `d2_RenderFormToTextures` `d2_SetFormControlsEnabled` | `d2_OpenJournalBook:54` |
-| 10 | Fog and sound | automatic | `wBuffer` | Book record ready | W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound. | `fogDisabled = 1`<br>`ret = 1` | `d3_SetZEnableMode` `sb_PlayVoice` | `d2_OpenJournalBook:98` |
-| 11 | Fog and sound | automatic |  | Book record ready | Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f. | `ret = 1` | `sb_PlayVoice` | `d2_OpenJournalBook:102` |
+| 0 | No book record | open | `!allocOk` | No book record | Allocation failed: return null. | `ret = 0` |  | `sv_OpenBook:13` |
+| 1 | No book record | open |  | Find scene object | Allocate the 0x274 byte record and look up the scene object by name. | `page = 0`<br>`hiddenPages = 0`<br>`fogDisabled = 0`<br>`ret = 0` | `m_alloc` `d3t_FindObject` | `sv_OpenBook:16` |
+| 2 | Book record ready | open | `allocOk` | Find scene object | Each call builds an independent record. Nothing here checks for an existing book. | `page = 0`<br>`hiddenPages = 0`<br>`fogDisabled = 0`<br>`ret = 0` | `m_alloc` `d3t_FindObject` | `sv_OpenBook:16` |
+| 3 | Find scene object | automatic | `!objectFound` | No book record | Object missing: free the record and return null. |  | `m_free_debug` | `sv_OpenBook:18` |
+| 4 | Find scene object | automatic | `createInstance` | Page loop test | Hide the scene object, keep it in +0x04, and create a model object from its model (+0x1fc), position (+0x4c) and rotation (+0x84). Bit 0x08 of the object's byte +0x215 is cleared. |  | `d3_SetObjectVisible` `d3_CreateObject` | `sv_OpenBook:22` |
+| 5 | Find scene object | automatic |  | Page loop test | The pages use the book already standing in the scene, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared. |  |  | `sv_OpenBook:34` |
+| 6 | Page loop test | automatic | `page < pageCount` | Create page form | Create the renderable form for the next page name and store its handle at +0x228 + page * 4. |  | `d2_CreateRenderableForm` | `sv_OpenBook:47` |
+| 7 | Page loop test | automatic |  | Fog and sound | All pages of the book are ready, so the opening is finished with fog and sound. |  |  | `sv_OpenBook:97` |
+| 8 | Create page form | automatic | `!formOk` | No book record | Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene. |  | `m_free_debug` | `sv_OpenBook:50` |
+| 9 | Create page form | automatic |  | Page loop test | Texture names use page number index + 1. Each material of the book model whose name equals the top or bottom name has its texture (+0x50) saved into the form record (+0x110 or +0x114, stride 700) and replaced by the form's render texture. The form is rendered. Forms with loop index above 2 are hidden. | `hiddenPages += page > 2`<br>`page++` | `sprintf` `d2_CaptureFormPageTextures` `strcmpi` `d2_RenderFormToTextures` `d2_SetFormControlsEnabled` | `sv_OpenBook:54` |
+| 10 | Fog and sound | automatic | `wBuffer` | Book record ready | W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound. | `fogDisabled = 1`<br>`ret = 1` | `d3_SetZEnableMode` `sb_PlayByName` | `sv_OpenBook:98` |
+| 11 | Fog and sound | automatic |  | Book record ready | Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f. | `ret = 1` | `sb_PlayByName` | `sv_OpenBook:102` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_OpenJournalBook(objectName, createInstance, pageCount, forms...) | A screen opens a 3D book, such as a journal, and passes one form per page. |
+| `open` | sv_OpenBook(objectName, createInstance, pageCount, forms...) | A screen opens a 3D book, such as a journal, and passes one form per page. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `allocOk` | input | bool | 1 |  | m_alloc(0x274, str_f3_sv_OpenBook_b) returned a block. |
-| `objectFound` | input | bool | 1 |  | d3_FindSceneObjectByName(name, 1) returned an object. |
+| `objectFound` | input | bool | 1 |  | d3t_FindObject(name, 1) returned an object. |
 | `createInstance` | input | bool | 0 |  | Second argument is nonzero: hide the scene object and create a model object from it. |
 | `pageCount` | input | int | 4 | 0..16 | Third argument, a char. One form name follows per page as a variadic argument. |
 | `formOk` | input | bool | 1 |  | d2_CreateRenderableForm returned a nonzero handle for the current page. |
@@ -92,9 +92,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenJournalBook` | C source | EXACT | GOLDTL `0x00534c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_OpenBook` | C source | EXACT | GOLDTL `0x00534c40` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Notes
 
-- The page turn state is initialized here and used by RELOC functions: byte +0x270 is the first shown page and +0x271 the page count. d2_TurnBookPages (0x00535270) moves +0x270 by 2 forward or back, refuses to pass the last pair or go below 0 and refuses while a turn animation runs, and swaps the page textures. +0x268 and +0x26c are element ids of the forward and back hotspots that d2_UpdatePagedPanel (0x005350d0) tests against d2_CurrentElementId on a left click; this function sets both to -1 and no other writer was found in the sources. Button actions 0x767 and 0x768 turn pages through d2_HandleBookPageButton (0x00534c20). d3_CloseBookPagerDialog (0x00534f30) closes the book: it removes the animation, restores the original scene object and resets the page forms.
+- The page turn state is initialized here and used by RELOC functions: byte +0x270 is the first shown page and +0x271 the page count. sv_ChangeBookPage (0x00535270) moves +0x270 by 2 forward or back, refuses to pass the last pair or go below 0 and refuses while a turn animation runs, and swaps the page textures. +0x268 and +0x26c are element ids of the forward and back hotspots that d2_UpdatePagedPanel (0x005350d0) tests against d2_CurrentElementId on a left click; this function sets both to -1 and no other writer was found in the sources. Button actions 0x767 and 0x768 turn pages through d2_HandleBookPageButton (0x00534c20). sv_CloseBook (0x00534f30) closes the book: it removes the animation, restores the original scene object and resets the page forms.
 - The form table base is 0x10382e4 in GOLDTL and 0xfdd744 in GOLDDETL (0x0051d530). GOLD and GOLDDE compile another body of this function (0x0052f390 and 0x0052f360), modelled in ui-d2-book-lifecycle.

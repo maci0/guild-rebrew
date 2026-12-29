@@ -103,10 +103,10 @@
       "calls": [
         "cm_RequestCopyEntityData",
         "gm_LookupEntityRecordById",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_GetEntitySkill",
         "ahm_CalcRecipeProductivityBonus",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "he_HasZigeunerAction0x9f",
         "gm_CountBuildingWorkers",
         "gm_CalcAvgEntityFavor",
@@ -127,10 +127,10 @@
       "calls": [
         "cm_RequestCopyEntityData",
         "gm_LookupEntityRecordById",
-        "gm_GetEntityHealthRatio",
+        "sim_GetPlayerHealthRatio",
         "gm_GetEntitySkill",
         "ahm_CalcRecipeProductivityBonus",
-        "gm_HasActiveSpecialObject",
+        "ob_PotionActive",
         "he_HasZigeunerAction0x9f",
         "gm_CountBuildingWorkers",
         "gm_CalcAvgEntityFavor"

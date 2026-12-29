@@ -17,7 +17,7 @@ short* gm_GetEntityTableEntry(char* entity);
 #endif
 
 /* Shared entity lookup and type classification. */
-int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
+int gm_FindById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 int gm_GetBuildingTypeCategory(int type);
 
 /* Reconstructed entity byte-access contracts; original spellings are unproved. */
@@ -28,46 +28,46 @@ float gm_CalcSkillDuelScore(char* first, char* second, int index);
 #endif
 /* Client-only callers; declared in the server's spiel.c these move gm_ObjectsAvailble's code. */
 #ifndef REBREW_SERVER
-int ai_RunAnschwaerzen(char* a, int b, int c);
+int am_ExecAnschwaerzen(char* a, int b, int c);
 int ai_ExecuteAmtAction(char* entity, char* cmd, char* params);
 int ai_PlanDeathPact(int unused, char* actor, char* req, char* out);
 void ai_RollNpcActionFlags(void);
-int ai_RunBerufsausbildung(char* actor, char* x, char* y);
-int ai_RunBildungBeruf(int* a, unsigned char* b);
-int ai_RunBuergerrecht(char* entity);
-int ai_RunEducationObject(char* entity, int* action);
-int ai_RunSabotieren(char* actor, char* cmd);
+int am_ExecBerufsausbildung(char* actor, char* x, char* y);
+int am_ExecBildungBeruf(int* a, unsigned char* b);
+int am_ExecBuergerrecht(char* entity);
+int am_ExecUseObjBildung(char* entity, int* action);
+int am_ExecSabotieren(char* actor, char* cmd);
 int ai_RunSecretRoomMode1(char* entity, char* request, char* params);
-int ai_RunSelectedMethod(int entity_idx);
+int am_ExecMethod(int entity_idx);
 int ai_RunTheater(char* actor, char* x);
-int ai_RunUseObjectAnsehen(char* e, int* p, int* q);
-int ai_RunUseObjectUnversehrtheit(char* entity, int* args);
+int am_ExecUseObjAnsehen(char* e, int* p, int* q);
+int am_ExecUseObjUnversehrtheit(char* entity, int* args);
 int ai_RunVerfluchen(char* actor, char* action);
-int ai_RunZunftLevel3(int a, char* e);
+int am_ExecZunftLevel3(int a, char* e);
 
 void RunSimUnfall(char* s);
 
 int ahm_UnlockSlotRecipe(char* p, int id);
-int FindScript(int* a);
+int ecmd_FindScript(int* a);
 void LoadSampleBank(int* p);
-int ai_RunBeatUp(int actor, char* request);
+int am_ExecVerpruegeln(int actor, char* request);
 int StopScript(int* p);
 int ai_RunAlchemistryItems(char* e, char* p, char* q);
-int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg);
-int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target);
+int am_ExecBetriebBauen(char* actor, char* building_spec, char* target_arg);
+int am_ExecBuergermeisterKerker(char* actor, char* a2, char* target);
 int ai_RunCannonTower(int a1, char* firstEntry, char* secondEntry);
-int ai_RunDrohen(int actor, int a2, int a3);
-int ai_RunErpressen(int a1, int a2, int a3);
-int ai_RunMedicusAufsuchen(char* name);
-int ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryReq);
+int am_ExecDrohen(int actor, int a2, int a3);
+int am_ExecErpressung(int a1, int a2, int a3);
+int am_ExecMedicusAufsuchen(char* name);
+int am_ExecGebaeudeRenovieren(char* entity, char* repairReq, char* treasuryReq);
 int ai_RunSecretRoom(int a1, char* p, int a3);
 int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params);
-int ai_RunStammtisch(char* a1, char* a2);
-int ai_RunUseAmt(int a1, int a2, int a3);
-int ai_RunUseObjectGemeinheit(char* e, int* p, int* q);
-int ai_RunUsePrivs(int a, int b, int c);
-int ai_RunWohnsitzKaufen(int a1, char* a2);
-int ai_ScoreAmtsbewerbung(
+int am_ExecStammtisch(char* a1, char* a2);
+int am_ExecUseAmt(int a1, int a2, int a3);
+int am_ExecUseObjGemeinheit(char* e, int* p, int* q);
+int am_ExecUsePrivs(int a, int b, int c);
+int am_ExecWohnsitzKaufen(int a1, char* a2);
+int am_EvalDesireAmtsbewerbung(
 	float* o1,
 	float* o2,
 	int actionIdx,
@@ -76,7 +76,7 @@ int ai_ScoreAmtsbewerbung(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreBuergermeister(
+int am_EvalDesireBuergermeister(
 	float* scoreFirst,
 	float* scoreSecond,
 	int a2,
@@ -85,7 +85,7 @@ int ai_ScoreBuergermeister(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreErpressen(
+int am_EvalDesireErpressung(
 	float* firstOut,
 	float* secondOut,
 	int a3,
@@ -94,17 +94,17 @@ int ai_ScoreErpressen(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
+int am_EvalDesireUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
 int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req);
-unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
-int ai_StartDummyFortpflanzung(int action, int entity, int phase);
+unsigned int am_PssblChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
+int am_PssblDummyFortpflanzung(int action, int entity, int phase);
 int ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result);
-int ai_StartMedicusAufsuchen(int busy, char* name);
-int ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, char* out2);
-int ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2);
-int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
+int am_PssblMedicusAufsuchen(int busy, char* name);
+int am_PssblGebaeudeRenovieren(int unused, char* e, int unused2, char* out, char* out2);
+int am_PssblSpionage(int code, short* target, int zero, char* out1, char* out2);
+int am_PssblWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
 void d2_EnterObjektInterior(void* objMessage);
-void d2_OpenLagerTradeMode2(void* p);
+void ob_TransportImport(void* p);
 void d2_OpenSpionageTargetPicker(void);
 int d2_RunEntfuehrungDialog(void* a0);
 void d2_RunFriedhofInteriorHud(int a);
@@ -112,7 +112,7 @@ void d2_RunTheaterInteriorHud(int a);
 void d2_RunUpgradeTechTreeHud(int a);
 void d2_ShowBuildingTurnSummary(unsigned char* a);
 void d2_ShowGebaeudeSaleDialog(char* e);
-int ecmd_ZoomOnObject(int* duration, int* object_name);
+int ZoomOnObject(int* duration, int* object_name);
 unsigned int gm_ApplyRandomAffliction(unsigned short* objectContext);
 int gm_ExecCannonFire(int* a, int flag);
 int gm_FindStraftatId(unsigned int key, int start, int* out);
@@ -147,7 +147,7 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params);
 
 #ifndef REBREW_SERVER
 struct AI_TURN_ENTITY;
-void ai_UpdateEntityTurn(struct AI_TURN_ENTITY* entity);
+void ai_CalcNPC(struct AI_TURN_ENTITY* entity);
 #endif
 
 #ifndef REBREW_SERVER
@@ -163,7 +163,7 @@ int ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p);
 #endif
 
 #ifndef REBREW_SERVER
-void he_RunHireJourneymanAction(char* action);
+void he_RunRandomGeselle(char* action);
 #endif
 
 #ifndef REBREW_SERVER
@@ -190,8 +190,8 @@ int ai_ShouldAcquitTrial(unsigned short* assessor, char* trial);
 int ai_RunEhrerbietung(char* entity, char* action);
 int ai_RunDeathPact(char* actor, char* home, int req, char* out);
 int ai_RunHandleGrave(int a1, char* p, char* q);
-int ai_RunPamphlete(char* a, int b, int c);
-int ai_ScoreBerufsausbildung(
+int am_ExecPamphlet(char* a, int b, int c);
+int am_EvalDesireBerufsausbildung(
 	float* s1,
 	float* s2,
 	int idx,
@@ -200,7 +200,7 @@ int ai_ScoreBerufsausbildung(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreDrohen(
+int am_EvalDesireDrohen(
 	float* firstScore,
 	float* secondScore,
 	int methodIndex,
@@ -209,7 +209,7 @@ int ai_ScoreDrohen(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreSabotieren(
+int am_EvalDesireSabotage(
 	float* firstScore,
 	float* secondScore,
 	int idx,
@@ -218,7 +218,7 @@ int ai_ScoreSabotieren(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreUpgradeZunft(
+int amt_EvalDesireUpgradeZunft(
 	float* o1,
 	float* o2,
 	int a3,
@@ -227,7 +227,7 @@ int ai_ScoreUpgradeZunft(
 	int* firstResult,
 	int* secondResult
 );
-int ai_ScoreVerpruegeln(
+int am_EvalDesireVerpruegeln(
 	float* outFirst,
 	float* outSecond,
 	int methodIndex,
@@ -237,11 +237,11 @@ int ai_ScoreVerpruegeln(
 	int* secondResult
 );
 void ai_SendAction0x8f(char* e);
-int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
+int am_PssblDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
 void ai_StartGrabpflege(char* obj);
-int ai_StartUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut);
-int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out);
-void ai_UpdateEntityDrives(char* e);
+int am_PssblUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut);
+int am_PssblZunftAufruhr(int a1, char* e, int a3, char* out);
+void ai_CalcBeduerfnisByTime(char* e);
 int aip_ExecPamphlet(char* actor, int unused, char* x);
 #endif
 
@@ -254,7 +254,7 @@ void d2_RunTutorialOfficeStep(int action);
 #endif
 
 #ifndef REBREW_SERVER
-void d2_OpenShopTradePanel(void* p);
+void ob_TransportExport(void* p);
 #endif
 
 #ifndef REBREW_SERVER
@@ -278,13 +278,13 @@ int d2_RunDivorceAction(char* p);
 int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2);
 int d2_ShowExpelWorkersDialog(char* e);
 int d2_RunZunftLevel2Dialog(int unused, char* target);
-char d3_RemoveAnimationIfNameContains(int a, int b);
+char ecmd_DetachAnimFromAllHelper(int a, int b);
 void d2_SelectWealthOverviewTarget(void);
 #endif
 
 #ifndef REBREW_SERVER
-void d2_SetBookmarkSlotEntity(int idx, char* e);
-void d3snd_PlayShopFavorGreeting(void* arg);
+void htk_CreateGebKey(int idx, char* e);
+void snd_IntroductionCallback(void* arg);
 #endif
 
 #ifndef REBREW_SERVER
@@ -294,10 +294,10 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action);
 #ifndef REBREW_SERVER
 int d2_ShowMedicusDialog(unsigned char* e);
 float gm_AgeAndUpdateEntity(char* entity);
-int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags);
+int sim_BillKirchenzehnt(unsigned short id, unsigned char* s, unsigned char flags);
 void gm_CollectAllTaxes(void);
 void gm_DispatchDebugActionKeys(void);
-int gm_FindEntityCandidate(
+int amt_SelectPlayerFilteredCsh(
 	unsigned short* actor,
 	int queryFlags,
 	unsigned int excludedCount,
@@ -306,19 +306,19 @@ int gm_FindEntityCandidate(
 	float maxScore,
 	unsigned short* outId
 );
-void gm_HandleLoesegeld(char* action);
-int gm_HasEntityTypes13AndOptionalOwnership(int key);
-int gm_HasNoType5Owner(void);
+void he_RunLoesegeld(char* action);
+int mis_ChkMilitaerHerr(int key);
+int mis_ChkNPCGebs(void);
 int gm_HasZeroWeightedLawFactor(const void*, const void*);
 unsigned int gm_NextRandMod(unsigned int n);
 void gm_PushCityHistorySample(void);
-int gm_SendRandomTurnEvents(int maxExtra, int entityId);
-void gm_UpdateActiveEntities(void);
+int rndv_AllocRandomEvents(int maxExtra, int entityId);
+void sim_UpdateHealth(void);
 int gv_RequestActivateSection(char* owner, char* entity, int fieldType);
-void he_InitDunkleEcke(char* u);
-void he_RunApTraitAction(char* t);
+void he_AllocDunkleEcke(char* u);
+void he_RunUni(char* t);
 void he_RunTimedEffectAction(char* action);
-void UsingGate(char* ev);
+void ch_UsingGate(char* ev);
 unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude);
 int gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out);
 int gm_GetJobTrainingAttributes(int skill, int* first, int* second);
@@ -330,7 +330,7 @@ void d3_TriggerFriedhofChatScript(void);
 void d3_UpdateSeasonTextures(void);
 int gm_HasMinBuildingOwnershipShare(int unused, char* spec);
 int gm_CalcTrialTortureRounds(char* trial);
-unsigned int gm_FindFilteredEntity(
+unsigned int amt_SelectPlayerFiltered(
 	unsigned short* entity,
 	int filterFlags,
 	int excludeCount,
@@ -339,8 +339,8 @@ unsigned int gm_FindFilteredEntity(
 	float maxFavor,
 	unsigned short* out
 );
-int gm_CheckMissionOwnsAllCrafts(int ownerRef);
-unsigned int gm_FindSimilarEntities(
+int mis_ChkMonopol(int ownerRef);
+unsigned int amt_SelectPlayerWerbung(
 	unsigned short* e,
 	unsigned int max,
 	int a2,
@@ -360,7 +360,7 @@ void gm_ComputeCannonShotStats(int value, int* out);
 
 #ifndef REBREW_SERVER
 int gm_HandleBecircen(char* e, char* o);
-void he_AllocPredigt(char* u);
+void he_AllocGottesdienst(char* u);
 #endif
 
 #ifndef REBREW_SERVER
@@ -369,7 +369,7 @@ void he_AllocSmokeEffect(char* o);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2);
+int aimp_ExecActivePrivs(unsigned short* a0, char* request, char* a2);
 #endif
 
 #ifndef REBREW_SERVER
@@ -378,13 +378,13 @@ void he_RunBuildingDamageEvent(char* u);
 void gm_UpdateAllTownSeasonPrices(void);
 void he_RunMeisterpruefungExam(char* u);
 void he_RunMeisterpruefungPrompt(char* u);
-int gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi);
+int lc_BetriebOffen(unsigned char* p, int* lo, int* hi);
 #endif
 
 #ifndef REBREW_SERVER
-int gm_IncreaseEntitySkill(unsigned char* e, int idx);
+int _ob_TalentObjekt(unsigned char* e, int idx);
 int ahm_CalcWorkshopOutputScore(char* a0);
-int gm_FindRichestEntity(short* out, int* value);
+int sim_eval_ReichsterEinwohner(short* out, int* value);
 int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* out);
 #endif
 
@@ -398,12 +398,12 @@ void* ahm_PickRandomUnknownRecipe(int player);
 #endif
 
 #ifndef REBREW_SERVER
-int gm_CheckMissionHoldDuration(void* p, int flag, int limit);
+int mis_UpdateTime(void* p, int flag, int limit);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_SelectZunftPrivilegeGroup(void* entity);
-int gm_FindObjektPrototypeByName(char* name);
+int am_CalcZunftLevel3ForSchmiedTischler(void* entity);
+int gm_GetObjektByName(char* name);
 void main_ExitToGameLoop(void* fn);
 #endif
 
@@ -419,7 +419,7 @@ struct Ent* ai_PickIdleGraveyardWorker(int owner);
 
 #ifndef REBREW_SERVER
 struct Cmd;
-int gm_CheckMissionCondition(struct Cmd* c);
+int mis_CheckSuccess(struct Cmd* c);
 #endif
 
 #ifndef REBREW_SERVER
@@ -430,8 +430,8 @@ int gm_FindCardHighStraight(struct Hand* in, struct Hand* out, int disabled);
 #ifndef REBREW_SERVER
 struct Cmd;
 struct Ent;
-int gm_UseSpecialObject(struct Ent* ent, struct Cmd* cmd);
-char* gm_FindMissionByEntityId(int* query);
+int ob_UseObject(struct Ent* ent, struct Cmd* cmd);
+char* mis_FindActiveMission(int* query);
 int gm_HandleGegenspionage(unsigned char* e);
 #endif
 

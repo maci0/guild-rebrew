@@ -1,6 +1,6 @@
 {
   "id": "app-window-messages",
-  "title": "Main window message dispatch (main_WindowProc)",
+  "title": "Main window message dispatch (WindowProc)",
   "level": 2,
   "parent": "app-overview",
   "subsystem": "app",
@@ -8,7 +8,7 @@
   "summary": "The game window's procedure. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA. Mouse and keyboard input do not come through here but are read from DirectInput.",
   "sources": [
     {
-      "function": "main_WindowProc",
+      "function": "WindowProc",
       "module": "GOLDTL",
       "va": "0x00538250",
       "basis": "source",
@@ -129,7 +129,7 @@
         "PostQuitMessage"
       ],
       "doc": "The window is being closed, so the program is asked to end.",
-      "src": "main_WindowProc:9"
+      "src": "WindowProc:9"
     },
     {
       "from": "idle",
@@ -143,7 +143,7 @@
         "ValidateRect"
       ],
       "doc": "A repaint request is acknowledged without drawing.",
-      "src": "main_WindowProc:12"
+      "src": "WindowProc:12"
     },
     {
       "from": "idle",
@@ -155,10 +155,10 @@
       ],
       "calls": [
         "ValidateRect",
-        "d2_ClearSurface"
+        "gfx_Clear"
       ],
       "doc": "The background is not erased by Windows; the game clears its own surface if it exists.",
-      "src": "main_WindowProc:15"
+      "src": "WindowProc:15"
     },
     {
       "from": "idle",
@@ -169,7 +169,7 @@
         "ret = 0"
       ],
       "doc": "Focus changed; devices, audio and the game timer follow the new focus state.",
-      "src": "main_WindowProc:20"
+      "src": "WindowProc:20"
     },
     {
       "from": "idle",
@@ -183,7 +183,7 @@
         "ValidateRect"
       ],
       "doc": "The wheel message is consumed so Windows does not process it.",
-      "src": "main_WindowProc:82"
+      "src": "WindowProc:82"
     },
     {
       "from": "idle",
@@ -194,7 +194,7 @@
         "ret = 0x424d5144"
       ],
       "doc": "A suspend query is refused. 0x424D5144 is BROADCAST_QUERY_DENY.",
-      "src": "main_WindowProc:85"
+      "src": "WindowProc:85"
     },
     {
       "from": "idle",
@@ -205,10 +205,10 @@
         "ret = 0"
       ],
       "calls": [
-        "msx_ReacquireWaveDriver"
+        "sfx_ReacquireDigOutput"
       ],
       "doc": "One audio driver is taken back after another program released it.",
-      "src": "main_WindowProc:91"
+      "src": "WindowProc:91"
     },
     {
       "from": "idle",
@@ -218,67 +218,67 @@
         "DefWindowProcA"
       ],
       "doc": "Unhandled messages, and power messages other than the suspend query, go to Windows.",
-      "src": "main_WindowProc:89"
+      "src": "WindowProc:89"
     },
     {
       "from": "quit",
       "to": "idle",
       "event": "handled",
       "doc": "The program is on its way to end, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc:10"
+      "src": "WindowProc:10"
     },
     {
       "from": "paint",
       "to": "idle",
       "event": "handled",
       "doc": "Nothing had to be redrawn, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc:13"
+      "src": "WindowProc:13"
     },
     {
       "from": "erase",
       "to": "idle",
       "event": "handled",
       "doc": "Windows is told that the background is already erased (1), so it does not paint over the game picture.",
-      "src": "main_WindowProc:19"
+      "src": "WindowProc:19"
     },
     {
       "from": "activate",
       "to": "idle",
       "event": "handled",
       "doc": "The game has adapted to gaining or losing the focus, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc:64"
+      "src": "WindowProc:64"
     },
     {
       "from": "wheel",
       "to": "idle",
       "event": "handled",
       "doc": "The wheel message is used up and Windows is told so (1).",
-      "src": "main_WindowProc:83"
+      "src": "WindowProc:83"
     },
     {
       "from": "power",
       "to": "idle",
       "event": "handled",
       "doc": "The PC is kept from suspending while the game runs: Windows gets the deny value.",
-      "src": "main_WindowProc:86"
+      "src": "WindowProc:86"
     },
     {
       "from": "wave",
       "to": "idle",
       "event": "handled",
       "doc": "The sound driver has been dealt with, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc:92"
+      "src": "WindowProc:92"
     },
     {
       "from": "default",
       "to": "idle",
       "event": "handled",
       "doc": "Windows has handled the message itself; the result of DefWindowProcA is passed on.",
-      "src": "main_WindowProc:89"
+      "src": "WindowProc:89"
     }
   ],
   "notes": [
-    "main_WindowProc: GOLD 0x005317b0, GOLDDE 0x00531780, GOLDTL 0x00538250 and GOLDDETL 0x0051fb20. GOLD has the same message switch. Its WM_ERASEBKGND (0x14) copies the back surface to the screen when both surfaces exist instead of clearing a surface, and its WM_ACTIVATEAPP restores DirectDraw surfaces instead of resetting the Direct3D device (see app-window-activation).",
+    "WindowProc: GOLD 0x005317b0, GOLDDE 0x00531780, GOLDTL 0x00538250 and GOLDDETL 0x0051fb20. GOLD has the same message switch. Its WM_ERASEBKGND (0x14) copies the back surface to the screen when both surfaces exist instead of clearing a surface, and its WM_ACTIVATEAPP restores DirectDraw surfaces instead of resetting the Direct3D device (see app-window-activation).",
     "Message names for 0x14 and 0x20a follow the standard Windows headers; the source macros use other names and the binary compares the numbers only."
   ]
 }

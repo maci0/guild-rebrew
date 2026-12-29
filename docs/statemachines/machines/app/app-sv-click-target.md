@@ -2,7 +2,7 @@
 
 Generated from [`data/app/app-sv-click-target.json`](../../data/app/app-sv-click-target.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (MASTER)](app-frame-loop.md)
 
 Runs once per frame when the loop allows clicks (flag 0x10). A left click inside the 3D view on the hovered object is turned into one of several reactions: fly the camera to a spot, select a character, focus a building or an item, or drop the selection. The same path is taken without a click when the player has just entered a building and its entrance object must be activated.
 
@@ -64,10 +64,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No click this frame | frame | `!clicked && !enter_pending` | No click this frame | No usable click: nothing happens this frame. |  |  | `0x00530797` |
-| 1 | No click this frame | frame | `target == 0 && !guard_flag` | Selection reset | A click on nothing deselects everything. | `selected_persons = 0` | `sv_ResetSelectionState` | `0x005309ed` |
+| 1 | No click this frame | frame | `target == 0 && !guard_flag` | Selection reset | A click on nothing deselects everything. | `selected_persons = 0` | `sv_DeselectAllObjects` | `0x005309ed` |
 | 2 | No click this frame | frame | `target == 0` | No click this frame | A click on nothing while the selection guard is set is ignored. |  |  | `0x005309e1` |
-| 3 | No click this frame | frame | `target == 1` | Camera flies to the spot | The player clicked a place the camera can travel to. |  | `d3_AnimateCameraToNode` | `0x00530840` |
-| 4 | No click this frame | frame | `target == 2 && controllable` | Character selected | The old selection is cleared and this person alone is selected. | `selected_persons = 1` | `gm_GetEntityUiFlags` `sv_ClearObjectSelection` `d3snd_PlayObjectClickSound` | `0x005308ee` |
+| 3 | No click this frame | frame | `target == 1` | Camera flies to the spot | The player clicked a place the camera can travel to. |  | `d3t_ZoomOnObject` | `0x00530840` |
+| 4 | No click this frame | frame | `target == 2 && controllable` | Character selected | The old selection is cleared and this person alone is selected. | `selected_persons = 1` | `gm_GetEntityUiFlags` `sv_ClearObjectSelection` `snd_WorkerClick` | `0x005308ee` |
 | 5 | No click this frame | frame | `target == 2` | Character clicked, not selected | A person the player cannot command was clicked; the old selection is cleared. Both character branches run only when byte +8 of the character slot is nonzero; a character with byte +8 equal to 0 leaves the selection unchanged (0x005308a6). | `selected_persons = 0` | `gm_GetEntityUiFlags` `sv_ClearObjectSelection` | `0x005308ca` |
 | 6 | No click this frame | frame | `target == 3` | Gebaeude focused | The player clicked a building, which becomes the selected building. |  |  | `0x00530992` |
 | 7 | No click this frame | frame | `target == 4` | Objekt focused | The player clicked an item, which becomes the selected item. |  | `sv_ClearObjectSelection` | `0x005309a7` |
@@ -93,7 +93,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `clicked` | input | bool | 1 |  | io_LeftButtonClicked, no camera animation running, cursor inside the viewport, no window or scene dialog under it. |
 | `enter_pending` | input | bool | 0 |  | d2_InsideBuildingActive (0x7e2700) is set and the entered building's entrance object was found in the scene. |
-| `target` | input | int | 2 | 0 = nothing, 1 = camera spot, 2 = character, 3 = Gebaeude, 4 = Objekt, 5 = door or gate | What sv_UpdateSceneHover found. |
+| `target` | input | int | 2 | 0 = nothing, 1 = camera spot, 2 = character, 3 = Gebaeude, 4 = Objekt, 5 = door or gate | What sv_HandleCursorAnis found. |
 | `controllable` | input | bool | 1 |  | gm_GetEntityUiFlags bit 0x800 for the character, and it is not a role 0x1c assistant with bit 0 of +0x1b4 set (idling) (see character-script-flag). |
 | `guard_flag` | input | bool | 0 |  | sv_SelectionGuardFlag (0x7746f4). |
 | `selected_persons` | output | int | 0 |  | sv_SelectedPersonCount (0x7746f0). |
@@ -113,4 +113,4 @@ stateDiagram-v2
 - The purpose of sv_SelectionGuardFlag is not visible in this function.
 - Every handled click on a scene object stores the hovered Gebaeude and Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.
 - With addresses masked, GoldDETL 0x518f50 is instruction for instruction equal to GoldTL. Gold 0x52aea0 is equal except for the flag test of the camera flight: Gold tests bit 1 of +0x211 (0x0052b0fb) where GoldTL tests bit 0x40 of +0x214 (0x0053082b).
-- The building-entry path (d2_InsideBuildingActive with d2_EnteredBuilding.entity, d2_EnteredBuilding.objekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag.
+- The building-entry path (d2_InsideBuildingActive with d2_EnteredBuilding.entity, d2_EnteredBuilding.objekt and its name) looks up the entrance object by name with d3_FindObject(0, 0x60, 0, name) and clears the flag.

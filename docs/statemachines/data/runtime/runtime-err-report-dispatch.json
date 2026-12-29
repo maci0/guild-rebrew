@@ -9,7 +9,7 @@
   "stateVar": "err_LogOutputFlags",
   "sources": [
     {
-      "function": "ReportFatalError",
+      "function": "err_DoMessage",
       "module": "GOLDTL",
       "va": "0x0041d8b0",
       "basis": "source"
@@ -21,13 +21,13 @@
       "basis": "source"
     },
     {
-      "function": "ReportMessage",
+      "function": "err_Inform",
       "module": "GOLDTL",
       "va": "0x0041d9e0",
       "basis": "source"
     },
     {
-      "function": "LogMessageInternal",
+      "function": "err_DoLog",
       "module": "GOLDTL",
       "va": "0x0041da60",
       "basis": "source"
@@ -81,7 +81,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "DispatchLogOutput was called."
+      "doc": "err_DoOut was called."
     },
     {
       "name": "box",
@@ -108,7 +108,7 @@
   "events": [
     {
       "id": "report-fatal",
-      "label": "ReportFatalError(module, line, msg)",
+      "label": "err_DoMessage(module, line, msg)",
       "doc": "Game code hit a condition it cannot continue from and names the source module and line."
     },
     {
@@ -118,12 +118,12 @@
     },
     {
       "id": "report-message",
-      "label": "ReportMessage(msg)",
-      "doc": "Server name: ReportMessage."
+      "label": "err_Inform(msg)",
+      "doc": "Server name: err_Inform."
     },
     {
       "id": "log-internal",
-      "label": "LogMessageInternal(module, line, msg, severity)",
+      "label": "err_DoLog(module, line, msg, severity)",
       "doc": "Game code writes a line to one of the topic logs (AI, simulation, script, cutscene, sound and so on) selected by severity."
     },
     {
@@ -159,7 +159,7 @@
         "formatted = 0",
         "box = 1"
       ],
-      "src": "ReportFatalError:6",
+      "src": "err_DoMessage:6",
       "doc": "The error handler was never started, so the game can only show the warning box \"ERROR-Handler has not been started...\" and drop the report."
     },
     {
@@ -172,7 +172,7 @@
         "logged = 0",
         "formatted = 0"
       ],
-      "src": "ReportFatalError:11",
+      "src": "err_DoMessage:11",
       "doc": "All output channels are switched off, so the report is dropped without a trace."
     },
     {
@@ -187,13 +187,13 @@
         "exited = 1"
       ],
       "calls": [
-        "DispatchLogOutput",
+        "err_DoOut",
         "MessageBoxA",
         "err_PanicCallback",
         "exit"
       ],
       "doc": "Text \"FATAL ERROR (%s:%lu):\\n%s\\n\" at level 1, then the Yes/No box with style 0x124. Yes runs the panic callback and exits with code 0xf.",
-      "src": "ReportFatalError:34"
+      "src": "err_DoMessage:34"
     },
     {
       "from": "idle",
@@ -206,11 +206,11 @@
         "box = 2"
       ],
       "calls": [
-        "DispatchLogOutput",
+        "err_DoOut",
         "MessageBoxA"
       ],
       "doc": "Any answer other than Yes returns to the caller.",
-      "src": "ReportFatalError:31"
+      "src": "err_DoMessage:31"
     },
     {
       "from": "idle",
@@ -222,9 +222,9 @@
         "box = 0"
       ],
       "calls": [
-        "DispatchLogOutput"
+        "err_DoOut"
       ],
-      "src": "ReportFatalError:22",
+      "src": "err_DoMessage:22",
       "doc": "Fatal error with message boxes switched off: the text goes to the enabled log channels and the game keeps running, because only the box can end the process."
     },
     {
@@ -264,7 +264,7 @@
         "box = (flags & 2) ? 3 : 0"
       ],
       "calls": [
-        "DispatchLogOutput",
+        "err_DoOut",
         "MessageBoxA"
       ],
       "doc": "Text \"ERROR (%s:%lu):\\n%s\\n\" at level 1. The box uses style 0x10030.",
@@ -281,7 +281,7 @@
         "formatted = 0",
         "box = 1"
       ],
-      "src": "ReportMessage:3",
+      "src": "err_Inform:3",
       "doc": "The error handler was never started, so the game can only show the warning box \"ERROR-Handler has not been started...\" and drop the report."
     },
     {
@@ -294,7 +294,7 @@
         "logged = 0",
         "formatted = 0"
       ],
-      "src": "ReportMessage:7",
+      "src": "err_Inform:7",
       "doc": "All output channels are switched off, so the report is dropped without a trace."
     },
     {
@@ -307,11 +307,11 @@
         "box = (flags & 2) ? 4 : 0"
       ],
       "calls": [
-        "DispatchLogOutput",
+        "err_DoOut",
         "MessageBoxA"
       ],
       "doc": "Text \"MESSAGE: %s\\n\" at level 1. The box shows the raw message with style 0x1030.",
-      "src": "ReportMessage:10"
+      "src": "err_Inform:10"
     },
     {
       "from": "idle",
@@ -324,7 +324,7 @@
         "formatted = 0",
         "box = 1"
       ],
-      "src": "LogMessageInternal:5",
+      "src": "err_DoLog:5",
       "doc": "The error handler was never started, so the game can only show the warning box \"ERROR-Handler has not been started...\" and drop the report."
     },
     {
@@ -339,10 +339,10 @@
       ],
       "calls": [
         "timeGetTime",
-        "DispatchLogOutput"
+        "err_DoOut"
       ],
       "doc": "Formats \"Time:%8lu\\tModule '%s':\\tLine:%lu:\\t%s\" when flag 0x20 is set, otherwise \"tModule '%s':\\tLine:%lu:\\t%s\", and dispatches it at the caller's severity.",
-      "src": "LogMessageInternal:10"
+      "src": "err_DoLog:10"
     },
     {
       "from": "idle",
@@ -353,7 +353,7 @@
         "logged = 0",
         "formatted = 0"
       ],
-      "src": "LogMessageInternal:10",
+      "src": "err_DoLog:10",
       "doc": "Log files are switched off, so the log line is discarded."
     },
     {
@@ -381,7 +381,7 @@
         "logged = 1"
       ],
       "calls": [
-        "DispatchLogOutput"
+        "err_DoOut"
       ],
       "doc": "The text is passed through unformatted at level 1.",
       "src": "LogClientMessage:7"
@@ -400,10 +400,10 @@
     }
   ],
   "notes": [
-    "The not-started box uses style 0x30 in ReportFatalError and 0x10030 in the other four functions.",
-    "LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.",
-    "The format string without timestamp starts with a literal 't' (\"tModule\"), as stored in the binary (LogMessageInternal:22).",
-    "SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc:17, m_alloc:82, m_alloc:176, m_FreeTracked:42 inside the server-only m_FreeTracked body, m_pool_free:9), so no client function in src/Develop calls ReportFatalError.",
-    "Only GOLDTL has rows for ReportError and LogClientMessage; ReportFatalError has rows in GOLDTL and SERVER. GOLD and GOLDDE compile no LogClientMessage."
+    "The not-started box uses style 0x30 in err_DoMessage and 0x10030 in the other four functions.",
+    "err_DoLog and LogClientMessage do not test flags == 0 separately and never show a report box.",
+    "The format string without timestamp starts with a literal 't' (\"tModule\"), as stored in the binary (err_DoLog:22).",
+    "SERVER builds call err_DoMessage from the allocator and the pool code. The client build compiles those calls out (m_alloc:17, m_alloc:82, m_alloc:176, m_free_debug:42 inside the server-only m_free_debug body, m_pool_free:9), so no client function in src/Develop calls err_DoMessage.",
+    "Only GOLDTL has rows for ReportError and LogClientMessage; err_DoMessage has rows in GOLDTL and SERVER. GOLD and GOLDDE compile no LogClientMessage."
   ]
 }

@@ -141,7 +141,7 @@ typedef struct {
 	int flags;
 } RULER_ENTITY;
 
-/* gm_PickRandomGedicht: repeat gm_RandomMod(0x33) until its low 16 bits differ from prev_id. */
+/* lr_GetRandom: repeat gm_RandomMod(0x33) until its low 16 bits differ from prev_id. */
 int gm_RandomMod(int);
 int gm_AccumulateTyped2(unsigned short* e);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
@@ -151,10 +151,10 @@ void cm_RequestChangeAttribute(void);
 void cm_RequestCopyEntityData(int, int, int, int);
 extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
-unsigned int vfs_ReadData(char* buf, int size, int count, char* stream);
-int amt_FindOfficeSlotByType(int, void*);
+unsigned int vfs_fread(char* buf, int size, int count, char* stream);
+int amt_GetAmtInstByType(int, void*);
 unsigned short* gm_LookupEntityRecordById(int);
-void io_FormatTextBuffer(void*, int, ...);
+void io_sprintf(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 char* gm_LookupHistoricalEntry(int, int*);
 void cm_RequestAllocSpieler(int, int, int, char*, int, int, int, int);
@@ -169,7 +169,7 @@ float gm_RandomFloat01(void);
 char* cm_GetCommandResult(int);
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void gm_AddObjekt(int parent_entity_id, int object_type, int amount);
-int gm_GetBardEventEntry(int a);
+int lr_GetEntry(int a);
 int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h);
 int ai_LoadHistoricalDfn(Table* t);
 
@@ -246,14 +246,14 @@ int amt_SelectedSpecialOfficeIdx = 0;
 /* ADDRESS: GOLDDETL 0x0049a5a0 */
 /* ADDRESS: GOLD 0x004ac140 */
 /* ADDRESS: GOLDDE 0x004ac140 */
-short gm_GetGedichtCount(void)
+short lr_GetCount(void)
 {
 	return 0x33;
 }
 
 /* ADDRESS: GOLDDETL 0x0049a5b0 */
 /* ADDRESS: GOLDDE 0x004ac150 */
-void gm_PickRandomGedicht(unsigned short prev_id)
+void lr_GetRandom(unsigned short prev_id)
 {
 	int r;
 	do {
@@ -265,13 +265,13 @@ void gm_PickRandomGedicht(unsigned short prev_id)
 /* ADDRESS: GOLDTL 0x004ac290 */
 /* ADDRESS: GOLDDETL 0x0049a5d0 */
 /* ADDRESS: GOLDDE 0x004ac170 */
-unsigned short gm_PickRandomGedichtVariant(int id)
+unsigned short lr_GetRandomLabel(int id)
 {
 	unsigned short variantId;
 	BARD_EVENT* p;
 
 	variantId = 0x1e2b;
-	p = (BARD_EVENT*) gm_GetBardEventEntry(id);
+	p = (BARD_EVENT*) lr_GetEntry(id);
 	if (p != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (p->f_8 == 0) {
@@ -287,12 +287,12 @@ unsigned short gm_PickRandomGedichtVariant(int id)
 /* ADDRESS: GOLDTL 0x004ac2c0 */
 /* ADDRESS: GOLDDETL 0x0049a600 */
 /* ADDRESS: GOLDDE 0x004ac1a0 */
-unsigned short d2_GetBardPoemTextId(unsigned short bardEventId, unsigned short poemVariant)
+unsigned short lr_ResolveRandomLabel(unsigned short bardEventId, unsigned short poemVariant)
 {
 	unsigned short poemVariantIndex;
 	BARD_EVENT* bardEvent;
 	poemVariantIndex = poemVariant >= 9 ? 9 : poemVariant;
-	bardEvent = ((BARD_EVENT * (*)(unsigned short) ) gm_GetBardEventEntry)(bardEventId);
+	bardEvent = ((BARD_EVENT * (*)(unsigned short) ) lr_GetEntry)(bardEventId);
 	if (bardEvent != 0) {
 		if (bardEvent->f_8 == 0) {
 			return poemVariantIndex + 0x1e2b;
@@ -307,7 +307,7 @@ unsigned short d2_GetBardPoemTextId(unsigned short bardEventId, unsigned short p
 /* ADDRESS: GOLDTL 0x004ac300 */
 /* ADDRESS: GOLDDETL 0x0049a640 */
 /* ADDRESS: GOLDDE 0x004ac1e0 */
-int gm_GetBardEventEntry(int a)
+int lr_GetEntry(int a)
 {
 	unsigned short i;
 	i = a;
@@ -321,14 +321,14 @@ int gm_GetBardEventEntry(int a)
 /* ADDRESS: GOLDTL 0x004ac320 */
 /* ADDRESS: GOLDDETL 0x0049a660 */
 /* ADDRESS: GOLDDE 0x004ac200 */
-int gm_CalcBardPoemCost(unsigned short* e)
+int lr_CalcCost(unsigned short* e)
 {
 	short s;
 	int n;
 	int r;
 	int x;
 
-	gm_FindRichestEntity(&s, &n);
+	sim_eval_ReichsterEinwohner(&s, &n);
 	r = gm_AccumulateTyped2(e);
 	x = (int) ((16000.0f <
 				((gm_CalcPersonWealth(*e) * 500.0f / n) < 1600.0f ? 1600.0f : (gm_CalcPersonWealth(*e) * 500.0f / n)))
@@ -342,7 +342,7 @@ int gm_CalcBardPoemCost(unsigned short* e)
 /* ADDRESS: GOLDTL 0x004ac410 */
 /* ADDRESS: GOLDDETL 0x0049a750 */
 /* ADDRESS: GOLDDE 0x004ac2f0 */
-void gm_ApplyBardPoemEffect(unsigned char* entity, int cost, int event_id)
+void lr_Exec(unsigned char* entity, int cost, int event_id)
 {
 	BARD_EVENT* p;
 	char c;
@@ -351,7 +351,7 @@ void gm_ApplyBardPoemEffect(unsigned char* entity, int cost, int event_id)
 
 	cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.s32, gm_ActiveTownIndex, cost);
 	cm_RequestChangeBits(((ENTITY_SLOT*) entity)->entity_id.s32, 0x1c8, 4, 0x20000, 0);
-	p = (BARD_EVENT*) gm_GetBardEventEntry(event_id);
+	p = (BARD_EVENT*) lr_GetEntry(event_id);
 	if (p == 0) {
 		return;
 	}
@@ -450,17 +450,17 @@ unsigned int hmt_CreateBinaryFile(void)
 	if (hmt_WriteHistoricalDfn((struct hist_4ac9c0*) &hist) != 0) {
 		goto err;
 	}
-	m_FreeTracked(hist.r1);
+	m_free_debug(hist.r1);
 	hist.r1 = 0;
-	m_FreeTracked(hist.r0);
+	m_free_debug(hist.r0);
 	return 0;
 err:
 	if (hist.r1 != 0) {
-		m_FreeTracked(hist.r1);
+		m_free_debug(hist.r1);
 		hist.r1 = 0;
 	}
 	if (hist.r0 != 0) {
-		m_FreeTracked(hist.r0);
+		m_free_debug(hist.r0);
 	}
 	return 0xffffffff;
 }
@@ -524,10 +524,10 @@ int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h)
 			goto fail;
 		}
 	}
-	CloseVfsStream(f);
+	vfs_fclose(f);
 	return 0;
 fail:
-	CloseVfsStream(f);
+	vfs_fclose(f);
 out:
 	return -1;
 }
@@ -568,24 +568,24 @@ int ai_LoadHistoricalDfn(Table* t)
 	if (f == 0) {
 		goto fail;
 	}
-	if (vfs_ReadData((char*) &magic, 4, 1, f) <= 0 || magic != 0x68466153) {
+	if (vfs_fread((char*) &magic, 4, 1, f) <= 0 || magic != 0x68466153) {
 		goto fail_close;
 	}
-	if (vfs_ReadData((char*) &t->n_first, 4, 1, f) <= 0) {
+	if (vfs_fread((char*) &t->n_first, 4, 1, f) <= 0) {
 		goto fail_close;
 	}
-	if (vfs_ReadData((char*) &t->n_second, 4, 1, f) <= 0) {
+	if (vfs_fread((char*) &t->n_second, 4, 1, f) <= 0) {
 		goto fail_close;
 	}
 	if (t->n_first <= 0 || t->n_second <= 0) {
 		goto fail_close;
 	}
 	if (t->second != 0) {
-		m_FreeTracked(t->second);
+		m_free_debug(t->second);
 		t->second = 0;
 	}
 	if (t->first != 0) {
-		m_FreeTracked(t->first);
+		m_free_debug(t->first);
 		t->first = 0;
 	}
 	t->second = m_alloc(t->n_second * sizeof(Rec), "hmt_CreateBinaryFile");
@@ -599,32 +599,30 @@ int ai_LoadHistoricalDfn(Table* t)
 	memset(t->second, 0, t->n_second * sizeof(Rec));
 	memset(t->first, 0, t->n_first * sizeof(Rec));
 	for (i = 0; i < t->n_first; i++) {
-		if (vfs_ReadData((char*) &t->first[i].id, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->first[i].begin, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->first[i].end, 4, 1, f) <= 0 || vfs_ReadData(t->first[i].nname, 0x10, 1, f) <= 0 ||
-			vfs_ReadData(t->first[i].vname, 0x10, 1, f) <= 0) {
+		if (vfs_fread((char*) &t->first[i].id, 4, 1, f) <= 0 || vfs_fread((char*) &t->first[i].begin, 4, 1, f) <= 0 ||
+			vfs_fread((char*) &t->first[i].end, 4, 1, f) <= 0 || vfs_fread(t->first[i].nname, 0x10, 1, f) <= 0 ||
+			vfs_fread(t->first[i].vname, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}
 	for (i = 0; i < t->n_second; i++) {
-		if (vfs_ReadData((char*) &t->second[i].id, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->second[i].begin, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->second[i].end, 4, 1, f) <= 0 ||
-			vfs_ReadData(t->second[i].nname, 0x10, 1, f) <= 0 || vfs_ReadData(t->second[i].vname, 0x10, 1, f) <= 0) {
+		if (vfs_fread((char*) &t->second[i].id, 4, 1, f) <= 0 || vfs_fread((char*) &t->second[i].begin, 4, 1, f) <= 0 ||
+			vfs_fread((char*) &t->second[i].end, 4, 1, f) <= 0 || vfs_fread(t->second[i].nname, 0x10, 1, f) <= 0 ||
+			vfs_fread(t->second[i].vname, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}
-	CloseVfsStream(f);
+	vfs_fclose(f);
 	return 0;
 fail_close:
-	CloseVfsStream(f);
+	vfs_fclose(f);
 fail:
 	if (t->second != 0) {
-		m_FreeTracked(t->second);
+		m_free_debug(t->second);
 		t->second = 0;
 	}
 	if (t->first != 0) {
-		m_FreeTracked(t->first);
+		m_free_debug(t->first);
 		t->first = 0;
 	}
 	t->n_first = 0;
@@ -649,11 +647,11 @@ void gm_ResetHistoricalCursors(void)
 int gm_FreeHistoricalTable(void)
 {
 	if (hst_HistoricalRulerEntries != 0) {
-		m_FreeTracked(hst_HistoricalRulerEntries);
+		m_free_debug(hst_HistoricalRulerEntries);
 		hst_HistoricalRulerEntries = 0;
 	}
 	if (hst_HistoricalOfficeEntries != 0) {
-		m_FreeTracked(hst_HistoricalOfficeEntries);
+		m_free_debug(hst_HistoricalOfficeEntries);
 		hst_HistoricalOfficeEntries = 0;
 	}
 	hst_HistoricalEntryCount = 0;
@@ -684,10 +682,10 @@ void amt_RetireExpiredRulers(void)
 	int i;
 
 	lim = (*(int*) &gm_ClockTimestampNow) + 0x578;
-	if (amt_FindOfficeSlotByType(0x26, &a) == 0) {
+	if (amt_GetAmtInstByType(0x26, &a) == 0) {
 		return;
 	}
-	if (amt_FindOfficeSlotByType(0x27, &b) == 0) {
+	if (amt_GetAmtInstByType(0x27, &b) == 0) {
 		return;
 	}
 	e1 = gm_LookupEntityRecordById(a.id);
@@ -695,10 +693,10 @@ void amt_RetireExpiredRulers(void)
 	if (a.id != -1 && gm_CurrentHistoricalRulerId != -1) {
 		r = (int*) gm_LookupHistoricalEntry(gm_CurrentHistoricalRulerId, &out);
 		if (r != 0 && r[2] <= lim) {
-			amt_SendOfficeCommand(a.kind, 0, 0, 1, 0xff);
+			amt_RequestSetAmtInst(a.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(a.id, 1);
 			if (e1 != 0) {
-				io_FormatTextBuffer(buf, 0x42b2, *e1);
+				io_sprintf(buf, 0x42b2, *e1);
 				for (i = 0; i < 768; i++) {
 					if (((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 6 ||
 						((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 7) {
@@ -718,10 +716,10 @@ void amt_RetireExpiredRulers(void)
 	if (b.id != -1 && gm_CurrentHistoricalOfficeId != -1) {
 		r = (int*) gm_LookupHistoricalEntry(gm_CurrentHistoricalOfficeId, &out);
 		if (r != 0 && r[2] <= lim) {
-			amt_SendOfficeCommand(b.kind, 0, 0, 1, 0xff);
+			amt_RequestSetAmtInst(b.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(b.id, 1);
 			if (e2 != 0) {
-				io_FormatTextBuffer(buf, 0x42b4, *e2);
+				io_sprintf(buf, 0x42b4, *e2);
 				for (i = 0; i < 768; i++) {
 					if (((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 6 ||
 						((char*) spiel_ActorSlots.gm_EntitySlotTable)[i * 540 + 2] == 7) {
@@ -778,10 +776,10 @@ void amt_SpawnHistoricalOfficeHolders(void)
 	char* p;
 
 	limit = (*(int*) &gm_ClockTimestampNow) + 0x578;
-	if (amt_FindOfficeSlotByType(0x26, a) == 0) {
+	if (amt_GetAmtInstByType(0x26, a) == 0) {
 		return;
 	}
-	if (amt_FindOfficeSlotByType(0x27, b) == 0) {
+	if (amt_GetAmtInstByType(0x27, b) == 0) {
 		return;
 	}
 	if (a[1] == -1 && gm_NextHistoricalRulerId != -1) {
@@ -892,7 +890,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 		}
 		cm_RequestChangeBits(hits[i].p->entity_id, 0x1cc, 4, nomination_flag_mask, 0);
 		if ((char) hits[i].p->entity_state == 6 || (char) hits[i].p->entity_state == 7) {
-			io_FormatTextBuffer(text, 0x42b1, (hits[i].p->gender != 0 ? 0x27b : 0x253) + office_id);
+			io_sprintf(text, 0x42b1, (hits[i].p->gender != 0 ? 0x27b : 0x253) + office_id);
 			he_PostEntityMessage(hits[i].p->entity_id, -1, text, 0, 0x5fd, "_NACHRICHTEN_NEU_14");
 		}
 	}
@@ -931,15 +929,15 @@ float amt_ScoreOfficeCandidate(
 	}
 	w = (subjectEntity[0xd] + 1) * 0.1f;
 	w = w + w;
-	r1 = (float) amt_GetRoleLevel(subjectEntity[0x166]) / amt_GetRoleLevel(0x1b);
-	r2 = (float) amt_GetRoleLevel(subjectEntity[0x167]) / amt_GetRoleLevel(0x1b);
+	r1 = (float) amt_GetLevelOfAmt(subjectEntity[0x166]) / amt_GetLevelOfAmt(0x1b);
+	r2 = (float) amt_GetLevelOfAmt(subjectEntity[0x167]) / amt_GetLevelOfAmt(0x1b);
 	s1 = 0.0f;
 	if (subjectEntity[0x166] != 0) {
-		s1 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetOfficeGroup(subjectEntity[0x166]));
+		s1 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetAmtClassByType(subjectEntity[0x166]));
 	}
 	s2 = 0.0f;
 	if (subjectEntity[0x167] != 0) {
-		s2 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetOfficeGroup(subjectEntity[0x167]));
+		s2 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetAmtClassByType(subjectEntity[0x167]));
 	}
 	return s1 * r1 + s2 * r2 + w + d;
 }
@@ -956,9 +954,9 @@ void amt_VacateSpecialOffice(void)
 		n = n % 4;
 		if (n != 0) {
 			n = gm_SpecialOfficeIds[n - 1];
-			if (amt_FindOfficeSlotByType(n, info) != 0) {
+			if (amt_GetAmtInstByType(n, info) != 0) {
 				if (gm_LookupEntityRecordById(info[1]) != 0) {
-					amt_SendOfficeCommand(info[0], 0, 0, 1, 0xff);
+					amt_RequestSetAmtInst(info[0], 0, 0, 1, 0xff);
 				}
 			}
 		}
@@ -989,7 +987,7 @@ void amt_AssignSpecialOffices(void)
 	}
 	id = gm_SpecialOfficeIds[amt_SelectedSpecialOfficeIdx];
 	mask = amt_SpecialOfficeFlagMasks[amt_SelectedSpecialOfficeIdx];
-	if (amt_FindOfficeSlotByType(id, info) == 0) {
+	if (amt_GetAmtInstByType(id, info) == 0) {
 		return;
 	}
 	memset(hits, 0, sizeof(hits));
@@ -1028,7 +1026,7 @@ void amt_AssignSpecialOffices(void)
 		}
 	}
 	if (best != 0) {
-		amt_SendOfficeCommand(info[0], best, 0, 1, 0xff);
+		amt_RequestSetAmtInst(info[0], best, 0, 1, 0xff);
 		if (best[2] == 6 || best[2] == 7 || best[2] == 5) {
 			struct {
 				int year, hour, owner;
@@ -1168,27 +1166,27 @@ void gm_ReplenishOfficeCandidates(void)
 int ls_LoadHighOfficeTargets(void* saveStream, int version)
 {
 	(void) version;
-	if (!ls_ReadVfsDataChecked(&gm_CurrentHistoricalOfficeId, 4, 1, saveStream)) {
+	if (!ls_memread(&gm_CurrentHistoricalOfficeId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_NextHistoricalOfficeId, 4, 1, saveStream)) {
+	if (!ls_memread(&gm_NextHistoricalOfficeId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_CurrentHistoricalRulerId, 4, 1, saveStream)) {
+	if (!ls_memread(&gm_CurrentHistoricalRulerId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&gm_NextHistoricalRulerId, 4, 1, saveStream)) {
+	if (!ls_memread(&gm_NextHistoricalRulerId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&amt_SelectedSpecialOfficeIdx, 4, 1, saveStream)) {
+	if (!ls_memread(&amt_SelectedSpecialOfficeIdx, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;
 		return 0;
@@ -1294,7 +1292,7 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	strcpy(g->title, p + 0x1c);
 	if (mode == 0x15) {
 		if ((*(int*) &gm_ClockTimestampNow) > 0 && k != 0xffff) {
-			io_FormatTextBuffer(buf, 0x42b3, g->id);
+			io_sprintf(buf, 0x42b3, g->id);
 			he_PostEntityMessage(
 				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k].entity_id,
 				-1,
@@ -1309,7 +1307,7 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	}
 	else {
 		if ((*(int*) &gm_ClockTimestampNow) > 0 && k != 0xffff) {
-			io_FormatTextBuffer(buf, 0x42b5, g->id);
+			io_sprintf(buf, 0x42b5, g->id);
 			he_PostEntityMessage(
 				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[k].entity_id,
 				-1,

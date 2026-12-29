@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(entity, 4) is nonzero: the player has the 4 action points."
+      "doc": "sv_CompareSpielerAps(entity, 4) is nonzero: the player has the 4 action points."
     },
     {
       "name": "spy_found",
@@ -128,7 +128,7 @@
       ],
       "calls": [
         "cm_RequestModifyHealth",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendSetHE",
         "cm_SendCopyEntityData"
@@ -141,7 +141,7 @@
       "to": "dialog",
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The human player is asked to confirm the counter espionage.",
@@ -157,14 +157,14 @@
         "ret = 2"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
-        "io_FormatTextBuffer",
+        "sv_CompareSpielerAps",
+        "io_sprintf",
         "cm_RequestModifyHealth",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendSetHE",
         "cm_SendCopyEntityData",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba).",
       "src": "gm_HandleGegenspionage:49"
@@ -175,8 +175,8 @@
       "event": "ok",
       "guard": "!blocker_ok",
       "calls": [
-        "d2_CheckActionBlocker",
-        "d2_ShowModalMessageBox"
+        "sv_CompareSpielerAps",
+        "sv_MessageBox"
       ],
       "doc": "The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open.",
       "src": "gm_HandleGegenspionage:50"

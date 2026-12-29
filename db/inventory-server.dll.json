@@ -149,7 +149,7 @@
   {
     "va": 268445248,
     "size": 290,
-    "name": "fcn.10002640"
+    "name": "err_DoOut"
   },
   {
     "va": 268445538,
@@ -159,7 +159,7 @@
   {
     "va": 268445552,
     "size": 2115,
-    "name": "fcn.10002770",
+    "name": "err_CrashHandler",
     "extent_history": [
       {
         "old_size": 2128,
@@ -221,12 +221,12 @@
   {
     "va": 268448544,
     "size": 404,
-    "name": "fcn.10003320"
+    "name": "err_Init"
   },
   {
     "va": 268448960,
     "size": 83,
-    "name": "fcn.100034c0"
+    "name": "err_Close"
   },
   {
     "va": 268449043,
@@ -236,7 +236,7 @@
   {
     "va": 268449056,
     "size": 155,
-    "name": "fcn.10003520",
+    "name": "err_DoMessage",
     "extent_history": [
       {
         "old_size": 30,
@@ -250,7 +250,7 @@
   {
     "va": 268449216,
     "size": 119,
-    "name": "fcn.100035c0",
+    "name": "err_Inform",
     "extent_history": [
       {
         "old_size": 35,
@@ -269,7 +269,7 @@
   {
     "va": 268449344,
     "size": 132,
-    "name": "fcn.10003640",
+    "name": "err_DoLog",
     "extent_history": [
       {
         "old_size": 144,
@@ -454,7 +454,7 @@
   {
     "va": 268462112,
     "size": 188,
-    "name": "fcn.10006820"
+    "name": "m_free_debug"
   },
   {
     "va": 268462304,
@@ -469,7 +469,7 @@
   {
     "va": 268462480,
     "size": 612,
-    "name": "fcn.10006990"
+    "name": "m_print_statistics"
   },
   {
     "va": 268463092,
@@ -479,12 +479,12 @@
   {
     "va": 268463104,
     "size": 283,
-    "name": "fcn.10006c00"
+    "name": "m_done_debug"
   },
   {
     "va": 268463392,
     "size": 270,
-    "name": "fcn.10006d20",
+    "name": "m_pool_alloc",
     "extent_history": [
       {
         "old_size": 272,
@@ -647,12 +647,12 @@
   {
     "va": 268471568,
     "size": 301,
-    "name": "fcn.10008d10"
+    "name": "vfs_fclose"
   },
   {
     "va": 268471872,
     "size": 472,
-    "name": "fcn.10008e40"
+    "name": "vfs_fread"
   },
   {
     "va": 268472344,
@@ -662,7 +662,7 @@
   {
     "va": 268472352,
     "size": 701,
-    "name": "fcn.10009020",
+    "name": "vfs_mopen",
     "extent_history": [
       {
         "old_size": 704,
@@ -860,12 +860,12 @@
   {
     "va": 268480576,
     "size": 372,
-    "name": "fcn.1000b040"
+    "name": "amt_Open"
   },
   {
     "va": 268480960,
     "size": 205,
-    "name": "fcn.1000b1c0"
+    "name": "amt_ChkAmtsbewerbung"
   },
   {
     "va": 268481168,
@@ -889,7 +889,7 @@
   {
     "va": 268481744,
     "size": 836,
-    "name": "fcn.1000b4d0",
+    "name": "amt_ExSetAmtInst",
     "extent_history": [
       {
         "old_size": 848,
@@ -936,12 +936,12 @@
   {
     "va": 268482960,
     "size": 157,
-    "name": "fcn.1000b990"
+    "name": "amt_GarbageAmt"
   },
   {
     "va": 268483120,
     "size": 179,
-    "name": "fcn.1000ba30"
+    "name": "amt_GarbageInJail"
   },
   {
     "va": 268483299,
@@ -956,7 +956,7 @@
   {
     "va": 268483920,
     "size": 66,
-    "name": "fcn.1000bd50"
+    "name": "ai_InitMeister"
   },
   {
     "va": 268484000,
@@ -1075,12 +1075,12 @@
   {
     "va": 268486256,
     "size": 45,
-    "name": "fcn.1000c670"
+    "name": "cmb_GetWeaponDesc"
   },
   {
     "va": 268486304,
     "size": 102,
-    "name": "fcn.1000c6a0"
+    "name": "cmb_GetPlayerWeapon"
   },
   {
     "va": 268486406,
@@ -1177,7 +1177,7 @@
   {
     "va": 268488768,
     "size": 22,
-    "name": "fcn.1000d040"
+    "name": "cm_ChkSetAmt"
   },
   {
     "va": 268488790,
@@ -1192,7 +1192,7 @@
   {
     "va": 268488976,
     "size": 333,
-    "name": "fcn.1000d110"
+    "name": "cm_ChkHandleStammtisch"
   },
   {
     "va": 268489312,
@@ -1207,7 +1207,7 @@
   {
     "va": 268489440,
     "size": 77,
-    "name": "fcn.1000d2e0",
+    "name": "cm_ExNone",
     "extent_history": [
       {
         "old_size": 80,
@@ -1435,12 +1435,12 @@
   {
     "va": 268497056,
     "size": 37,
-    "name": "fcn.1000f0a0"
+    "name": "cm_ExStartCutscene"
   },
   {
     "va": 268497104,
     "size": 197,
-    "name": "fcn.1000f0d0",
+    "name": "cm_ExKillObjekt",
     "extent_history": [
       {
         "old_size": 208,
@@ -1525,7 +1525,7 @@
   {
     "va": 268498560,
     "size": 171,
-    "name": "fcn.1000f680"
+    "name": "cm_ExGebDestroy"
   },
   {
     "va": 268498736,
@@ -1544,7 +1544,7 @@
   {
     "va": 268499264,
     "size": 22,
-    "name": "fcn.1000f940"
+    "name": "cm_ExAmtsbewerbung"
   },
   {
     "va": 268499286,
@@ -1664,7 +1664,7 @@
   {
     "va": 268500928,
     "size": 70,
-    "name": "fcn.1000ffc0"
+    "name": "cm_ExChangePlayerAp"
   },
   {
     "va": 268500998,
@@ -1679,7 +1679,7 @@
   {
     "va": 268501120,
     "size": 22,
-    "name": "fcn.10010080",
+    "name": "cm_ExSwapAemter",
     "extent_history": [
       {
         "old_size": null,
@@ -1962,12 +1962,12 @@
   {
     "va": 268510272,
     "size": 37,
-    "name": "fcn.10012440"
+    "name": "ls_memread"
   },
   {
     "va": 268510320,
     "size": 857,
-    "name": "fcn.10012470",
+    "name": "ls_LoadHeader",
     "extent_history": [
       {
         "old_size": 864,
@@ -1981,7 +1981,7 @@
   {
     "va": 268511184,
     "size": 282,
-    "name": "fcn.100127d0"
+    "name": "ls_LoadObjects"
   },
   {
     "va": 268511472,
@@ -2039,7 +2039,7 @@
   {
     "va": 268517984,
     "size": 892,
-    "name": "fcn.10014260"
+    "name": "ls_RecvGame"
   },
   {
     "va": 268518880,
@@ -2125,7 +2125,7 @@
   {
     "va": 268521184,
     "size": 69,
-    "name": "fcn.10014ee0",
+    "name": "plt_GetInfo",
     "extent_history": [
       {
         "old_size": 80,
@@ -2139,7 +2139,7 @@
   {
     "va": 268521264,
     "size": 74,
-    "name": "fcn.10014f30",
+    "name": "plt_FindPlantEntry",
     "extent_history": [
       {
         "old_size": 80,
@@ -2153,7 +2153,7 @@
   {
     "va": 268521344,
     "size": 103,
-    "name": "fcn.10014f80",
+    "name": "plt_FindPlantEntryWithSize",
     "extent_history": [
       {
         "old_size": 112,
@@ -2167,7 +2167,7 @@
   {
     "va": 268521456,
     "size": 175,
-    "name": "fcn.10014ff0",
+    "name": "plt_PlantEntryValid",
     "extent_history": [
       {
         "old_size": 176,
@@ -2195,7 +2195,7 @@
   {
     "va": 268521904,
     "size": 41,
-    "name": "fcn.100151b0"
+    "name": "sim_GetGBSpec"
   },
   {
     "va": 268521952,
@@ -2210,7 +2210,7 @@
   {
     "va": 268522496,
     "size": 83,
-    "name": "fcn.10015400"
+    "name": "sim_SetResidence"
   },
   {
     "va": 268522592,
@@ -2253,7 +2253,7 @@
   {
     "va": 268523152,
     "size": 41,
-    "name": "fcn.10015690"
+    "name": "gm_SetTime"
   },
   {
     "va": 268523200,
@@ -2282,17 +2282,17 @@
   {
     "va": 268524720,
     "size": 57,
-    "name": "fcn.10015cb0"
+    "name": "gm_KillAllGebaeude"
   },
   {
     "va": 268524784,
     "size": 194,
-    "name": "fcn.10015cf0"
+    "name": "gm_KillAllObjekte"
   },
   {
     "va": 268524992,
     "size": 55,
-    "name": "fcn.10015dc0",
+    "name": "gm_FindObjektById",
     "extent_history": [
       {
         "old_size": 64,
@@ -2306,7 +2306,7 @@
   {
     "va": 268525056,
     "size": 135,
-    "name": "fcn.10015e00"
+    "name": "gm_Close"
   },
   {
     "va": 268525191,
@@ -2316,7 +2316,7 @@
   {
     "va": 268525200,
     "size": 211,
-    "name": "fcn.10015e90"
+    "name": "gm_FindById"
   },
   {
     "va": 268525411,
@@ -2350,12 +2350,12 @@
   {
     "va": 268526224,
     "size": 464,
-    "name": "fcn.10016290"
+    "name": "gm_fn_Objekt"
   },
   {
     "va": 268526688,
     "size": 316,
-    "name": "fcn.10016460",
+    "name": "gm_ff_Objekt",
     "extent_history": [
       {
         "old_size": 257,

@@ -52,17 +52,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | First run (zustand 0) | take | `!has_motion` | Entry removed | Without a motion the object (name +0x130) is attached to slot +0x38 at once and the entry removed. | `done = 1` | `ch_SetBodyAttachment` `ch_RemoveQueueEntry` | `ch_TakingObject:12` |
-| 1 | First run (zustand 0) | take | `has_motion` | Motion playing, slot unchanged | The take motion is loaded into +0x170; the same run already goes on to the trigger frame test. |  | `ch_LoadCharacterMotion` | `ch_TakingObject:9` |
-| 2 | First run (zustand 0) | drop | `!carrying` | Entry removed | The character holds nothing, so the drop action is removed without effect. |  | `ch_RemoveQueueEntry` | `ch_DroppingObject:9` |
-| 3 | First run (zustand 0) | drop | `carrying && !next_pending` | Entry removed | No next animation is pending after the optional motion load (no motion, or the load queued nothing), so the slot is emptied at once and the entry removed. | `done = 1` | `ch_LoadCharacterMotion` `ch_SetBodyAttachment` `ch_RemoveQueueEntry` | `ch_DroppingObject:16` |
-| 4 | First run (zustand 0) | drop | `carrying && next_pending` | Motion playing, slot unchanged | The drop motion is loaded into +0x174 and queued, or another next animation is already pending; the action waits for it to start. |  | `ch_LoadCharacterMotion` | `ch_DroppingObject:13` |
-| 5 | Motion playing, slot unchanged | take | `!next_pending && frame_reached` | Slot changed | The take motion reached the trigger frame, so the object is attached to the hand slot. | `done = 1` | `ch_SetBodyAttachment` | `ch_TakingObject:22` |
-| 6 | Motion playing, slot unchanged | drop | `!next_pending && frame_reached` | Slot changed | The drop motion reached the trigger frame, so the hand slot is emptied. | `done = 1` | `ch_SetBodyAttachment` | `ch_DroppingObject:23` |
-| 7 | Motion playing, slot unchanged | take | `!next_pending && finished` | Entry removed | The motion ended before the trigger frame, so the object is attached late and the entry removed. The function formats a warning text that is never shown. | `done = 1` | `ch_SetBodyAttachment` `ch_CheckAniMorph` `ch_RemoveQueueEntry` | `ch_TakingObject:29` |
-| 8 | Motion playing, slot unchanged | drop | `!next_pending && finished` | Entry removed | The motion ended before the trigger frame, so the slot is emptied late and the entry removed. The function formats a warning text that is never shown. | `done = 1` | `ch_SetBodyAttachment` `ch_CheckAniMorph` `ch_RemoveQueueEntry` | `ch_DroppingObject:28` |
-| 9 | Slot changed | take | `!next_pending && finished` | Entry removed | The motion has ended after the slot change, so the entry is removed. |  | `ch_CheckAniMorph` `ch_RemoveQueueEntry` | `ch_TakingObject:35` |
-| 10 | Slot changed | drop | `!next_pending && finished` | Entry removed | The motion has ended after the slot change, so the entry is removed. |  | `ch_CheckAniMorph` `ch_RemoveQueueEntry` | `ch_DroppingObject:36` |
+| 0 | First run (zustand 0) | take | `!has_motion` | Entry removed | Without a motion the object (name +0x130) is attached to slot +0x38 at once and the entry removed. | `done = 1` | `ch_AttachObject` `ch_DeleteAction` | `ch_TakingObject:12` |
+| 1 | First run (zustand 0) | take | `has_motion` | Motion playing, slot unchanged | The take motion is loaded into +0x170; the same run already goes on to the trigger frame test. |  | `ch_AttachNextAni` | `ch_TakingObject:9` |
+| 2 | First run (zustand 0) | drop | `!carrying` | Entry removed | The character holds nothing, so the drop action is removed without effect. |  | `ch_DeleteAction` | `ch_DroppingObject:9` |
+| 3 | First run (zustand 0) | drop | `carrying && !next_pending` | Entry removed | No next animation is pending after the optional motion load (no motion, or the load queued nothing), so the slot is emptied at once and the entry removed. | `done = 1` | `ch_AttachNextAni` `ch_AttachObject` `ch_DeleteAction` | `ch_DroppingObject:16` |
+| 4 | First run (zustand 0) | drop | `carrying && next_pending` | Motion playing, slot unchanged | The drop motion is loaded into +0x174 and queued, or another next animation is already pending; the action waits for it to start. |  | `ch_AttachNextAni` | `ch_DroppingObject:13` |
+| 5 | Motion playing, slot unchanged | take | `!next_pending && frame_reached` | Slot changed | The take motion reached the trigger frame, so the object is attached to the hand slot. | `done = 1` | `ch_AttachObject` | `ch_TakingObject:22` |
+| 6 | Motion playing, slot unchanged | drop | `!next_pending && frame_reached` | Slot changed | The drop motion reached the trigger frame, so the hand slot is emptied. | `done = 1` | `ch_AttachObject` | `ch_DroppingObject:23` |
+| 7 | Motion playing, slot unchanged | take | `!next_pending && finished` | Entry removed | The motion ended before the trigger frame, so the object is attached late and the entry removed. The function formats a warning text that is never shown. | `done = 1` | `ch_AttachObject` `ch_CheckAniMorph` `ch_DeleteAction` | `ch_TakingObject:29` |
+| 8 | Motion playing, slot unchanged | drop | `!next_pending && finished` | Entry removed | The motion ended before the trigger frame, so the slot is emptied late and the entry removed. The function formats a warning text that is never shown. | `done = 1` | `ch_AttachObject` `ch_CheckAniMorph` `ch_DeleteAction` | `ch_DroppingObject:28` |
+| 9 | Slot changed | take | `!next_pending && finished` | Entry removed | The motion has ended after the slot change, so the entry is removed. |  | `ch_CheckAniMorph` `ch_DeleteAction` | `ch_TakingObject:35` |
+| 10 | Slot changed | drop | `!next_pending && finished` | Entry removed | The motion has ended after the slot change, so the entry is removed. |  | `ch_CheckAniMorph` `ch_DeleteAction` | `ch_DroppingObject:36` |
 | 11 | Motion playing, slot unchanged | take | `next_pending` | Motion playing, slot unchanged | The motion is still queued as next animation, so the action waits. |  |  | `ch_TakingObject:18` |
 | 12 | Motion playing, slot unchanged | drop | `next_pending` | Motion playing, slot unchanged | The motion is still queued as next animation, so the action waits. |  |  | `ch_DroppingObject:21` |
 
@@ -81,19 +81,19 @@ stateDiagram-v2
 | `carrying` | input | bool | 1 |  | The character holds an object (+0x64); checked by the drop action on its first run. |
 | `next_pending` | input | bool | 1 |  | The character still has a queued next animation (+0x80), so the motion has not started playing. |
 | `frame_reached` | input | bool | 0 |  | A clip is playing (+0x70) and its current frame is at or past the trigger frame (+0x30). |
-| `finished` | input | bool | 0 |  | ch_IsAnimationFinished reports that the character's motion has ended. |
+| `finished` | input | bool | 0 |  | ch_CheckAniEnd reports that the character's motion has ended. |
 | `done` | internal | bool | 0 |  | Trigger frame field +0x30 holds 99999999: the slot change has been made. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_TakingObject` | C source | EXACT | GOLDTL `0x004068e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_DroppingObject` | C source | EXACT | GOLDTL `0x00406b50` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_TakingObject` | C source | EXACT | GOLDTL `0x004068e0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_DroppingObject` | C source | EXACT | GOLDTL `0x00406b50` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
-- Take and drop share the entry layout: motion name +0xf0, trigger frame +0x30, slot +0x38. Take also uses the object name at +0x130 and stores the motion handle at +0x170; drop stores it at +0x174 and passes a null name to ch_SetBodyAttachment.
+- Take and drop share the entry layout: motion name +0xf0, trigger frame +0x30, slot +0x38. Take also uses the object name at +0x130 and stores the motion handle at +0x170; drop stores it at +0x174 and passes a null name to ch_AttachObject.
 - The take action skips the trigger test once +0x30 holds 99999999. The drop action has no such check, but the frame comparison against 99999999 then fails, so the slot is not changed twice.
 - Both handlers build a diagnostic string with sprintf into a local buffer and never print it.
 - The trigger test compares the first int of the clip structure at +0x70 with the trigger frame; this document reads it as the clip's current frame.

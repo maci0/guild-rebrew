@@ -8,7 +8,7 @@
   "summary": "Modal click menu at the Kirche (church) altar. Each frame it registers contact_TOP5 and contact_ABLASS and routes a click to the top 5 list or the Ablass (indulgence) dialog.",
   "sources": [
     {
-      "function": "d2_RunKircheAltarMenu",
+      "function": "lc_KircheAltarRaum",
       "module": "GOLDTL",
       "va": "0x005ace20",
       "status": "RELOC",
@@ -23,8 +23,8 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "d2_ShowKircheTop5",
-        "2": "d2_RunAblassDialog"
+        "1": "lc_KircheTop5",
+        "2": "lc_KircheAblass"
       },
       "doc": "Last sub dialog started."
     }
@@ -32,7 +32,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunKircheAltarMenu(building, msg)",
+      "label": "lc_KircheAltarRaum(building, msg)",
       "doc": "The game calls this function to open the screen."
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop reports that this room menu is over, for example because the player left the room."
     }
   ],
@@ -78,7 +78,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKircheAltarMenu:6",
+      "src": "lc_KircheAltarRaum:6",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -91,9 +91,9 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKircheAltarMenu:12",
+      "src": "lc_KircheAltarRaum:12",
       "calls": [
-        "d2_ShowKircheTop5"
+        "lc_KircheTop5"
       ],
       "doc": "The player clicks the top 5 hotspot and the church ranking list is shown."
     },
@@ -104,9 +104,9 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKircheAltarMenu:15",
+      "src": "lc_KircheAltarRaum:15",
       "calls": [
-        "d2_RunAblassDialog"
+        "lc_KircheAblass"
       ],
       "doc": "The player clicks the Ablass hotspot and the indulgence dialog opens."
     },
@@ -114,7 +114,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKircheAltarMenu:7",
+      "src": "lc_KircheAltarRaum:7",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ]

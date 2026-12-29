@@ -51,13 +51,13 @@
       "basis": "native"
     },
     {
-      "function": "d2_UpdateFloatingStatTexts",
+      "function": "cmb_UpdateHitInfos",
       "module": "GOLDTL",
       "va": "0x004cfca0",
       "basis": "source"
     },
     {
-      "function": "d2_AllocHudRectSlot",
+      "function": "io_OpenMouseWatch",
       "module": "GOLDTL",
       "va": "0x00475290",
       "basis": "source"
@@ -69,20 +69,20 @@
       "basis": "source"
     },
     {
-      "function": "d2_OpenBuildingInfoPanel",
+      "function": "sv_InfopanelStandard",
       "module": "GOLDTL",
       "va": "0x0052e5a0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d2_UpdateActiveItemSlots",
+      "function": "ob_UpdateInventory",
       "module": "GOLDTL",
       "va": "0x005c5e70",
       "basis": "source"
     },
     {
-      "function": "d2_UpdateProgressOverlay",
+      "function": "sv_HandleLoadingProgress",
       "module": "GOLDTL",
       "va": "0x00526bf0",
       "basis": "source"
@@ -100,7 +100,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_EnterMenuScreen",
+      "function": "opt_CreateOptionBackground",
       "module": "GOLD",
       "va": "0x005d70f0",
       "basis": "source"
@@ -125,19 +125,19 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateBuildingCameraAndUi",
+      "function": "sv_GameInterface",
       "module": "GOLDTL",
       "va": "0x00533090",
       "basis": "native"
     },
     {
-      "function": "d2_UpdateSceneTooltip",
+      "function": "hlp_Check",
       "module": "GOLDTL",
       "va": "0x00590670",
       "basis": "native"
     },
     {
-      "function": "d2_UpdateSelectionPanels",
+      "function": "sv_HandleInfoForm",
       "module": "GOLDTL",
       "va": "0x0052f7b0",
       "basis": "native"
@@ -149,7 +149,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateHoverTooltip",
+      "function": "sv_HandleCitizenComments",
       "module": "GOLDTL",
       "va": "0x00531d20",
       "basis": "source"
@@ -394,7 +394,7 @@
     {
       "id": "ui-d2-town-view-fade",
       "label": "Options menu fade transition",
-      "doc": "Screen transition between the 3D world HUD and the in-game options menu (the only callers are d2_RunPauseOptionsMenu and d2_ShowGameOptions).",
+      "doc": "Screen transition between the 3D world HUD and the in-game options menu (the only callers are opt_InGameOptions and opt_GameOptions).",
       "machine": "ui-d2-town-view-fade"
     },
     {
@@ -424,7 +424,7 @@
     {
       "id": "ui-d2-scene-tooltip",
       "label": "Scene and element tooltip",
-      "doc": "The single hover tooltip form. Called once per frame from main_RunFrameLoop. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person.",
+      "doc": "The single hover tooltip form. Called once per frame from MASTER. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person.",
       "machine": "ui-d2-scene-tooltip"
     },
     {

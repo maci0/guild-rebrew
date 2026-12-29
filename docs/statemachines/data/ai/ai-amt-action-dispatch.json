@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Turns an office action order (kind 0x10, action numbers 0x12 to 0x37) into a gm_CheckPrivilege call. The switch decides which fields of the two orders are copied into the query: no argument, one target, two targets, a target and a value, or two values. Used by ai_RunUseAmt (method 0x27).",
+  "summary": "Turns an office action order (kind 0x10, action numbers 0x12 to 0x37) into a prv_EvalPriv call. The switch decides which fields of the two orders are copied into the query: no argument, one target, two targets, a target and a value, or two values. Used by am_ExecUseAmt (method 0x27).",
   "sources": [
     {
       "function": "ai_ExecuteAmtAction",
@@ -33,21 +33,21 @@
       "min": 0,
       "max": 64,
       "values": {
-        "18": "0x12 gm_HandleAbsetzenPrivilege, text 0x1d98 \"Demand a removal\"",
-        "19": "0x13 gm_HandlePrimaryLawPrivilege, text 0x1d9d \"%s\" (first law name)",
-        "20": "0x14 gm_HandleSecondaryLawPrivilege, text 0x1d9e \"%s\" (second law name)",
-        "28": "0x1c gm_HandleBecircenPrivilege, text 0x1dad \"Bewitch\"",
-        "29": "0x1d gm_HandleGegenspionagePrivilege, text 0x1db6 \"Counter-espionage\"",
-        "33": "0x21 gm_HandleUnterschlagungPrivilege, text 0x1dc1 \"Embezzle money\"",
-        "36": "0x24 gm_HandleSeniorGegenspionagePrivilege, text 0x1dc8 \"Change seats\"",
-        "37": "0x25 gm_HandleIncitingHatredPrivilege, text 0x1dce \"Generate hatred between 2 people\"",
-        "39": "0x27 gm_HandleDrainTargetApPrivilege, text 0x1dd6 \"Interrogate someone\"",
-        "40": "0x28 gm_ObjExpelWorker, text 0x1ddb \"Expel a worker\"",
-        "41": "0x29 gm_DispatchBekehrenAction, text 0x1de0 \"Convert the people\"",
-        "42": "0x2a gm_HandleFriedenStiftenPrivilege, text 0x1de3 \"Make peace between 2 people\"",
-        "43": "0x2b gm_HandleAbbittePrivilege, text 0x1de9 \"Beg forgiveness\"",
-        "44": "0x2c gm_DispatchCourtTrialAction, text 0x1dec \"Summon the inquisition\"",
-        "45": "0x2d gm_HandleWunderPrivilege, text 0x1df5 \"Perform miracles\"",
+        "18": "0x12 prvc_AbsetzungBeantragen, text 0x1d98 \"Demand a removal\"",
+        "19": "0x13 prvc_Gesetz1, text 0x1d9d \"%s\" (first law name)",
+        "20": "0x14 prvc_Gesetz2, text 0x1d9e \"%s\" (second law name)",
+        "28": "0x1c prvc_Becircen, text 0x1dad \"Bewitch\"",
+        "29": "0x1d prvc_Gegenspionage, text 0x1db6 \"Counter-espionage\"",
+        "33": "0x21 prva_UniqueUnterschlagung, text 0x1dc1 \"Embezzle money\"",
+        "36": "0x24 prvc_SesselVertauschen, text 0x1dc8 \"Change seats\"",
+        "37": "0x25 prvc_HassErzeugen, text 0x1dce \"Generate hatred between 2 people\"",
+        "39": "0x27 prvc_Verhoeren, text 0x1dd6 \"Interrogate someone\"",
+        "40": "0x28 prvc_ArbeiterAusweisen, text 0x1ddb \"Expel a worker\"",
+        "41": "0x29 prvc_Bekehren, text 0x1de0 \"Convert the people\"",
+        "42": "0x2a prvc_FriedenStiften, text 0x1de3 \"Make peace between 2 people\"",
+        "43": "0x2b prvc_AbbitteLeisten, text 0x1de9 \"Beg forgiveness\"",
+        "44": "0x2c prvc_InquisitorBestellen, text 0x1dec \"Summon the inquisition\"",
+        "45": "0x2d prvc_WunderWirken, text 0x1df5 \"Perform miracles\"",
         "49": "0x31 gm_HandleOfficeSupportPrivilege, text 0x1e07 \"Curry favour\"",
         "50": "0x32 gm_DispatchVerhoerAction, text 0x1e0d \"Supreme office management\"",
         "53": "0x35 gm_HandleVerhoerPrivilege, text 0x1e15 \"Instruct town council\"",
@@ -59,7 +59,7 @@
       "role": "input",
       "type": "int",
       "init": 3,
-      "doc": "Field +8 of the first order, the request mode of gm_CheckPrivilege.",
+      "doc": "Field +8 of the first order, the request mode of prv_EvalPriv.",
       "min": 0,
       "max": 8,
       "values": {
@@ -88,7 +88,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckPrivilege result & 0x60 is nonzero."
+      "doc": "prv_EvalPriv result & 0x60 is nonzero."
     },
     {
       "name": "shape",
@@ -118,7 +118,7 @@
     {
       "id": "execute",
       "label": "ai_ExecuteAmtAction(entity, cmd, params)",
-      "doc": "ai_RunUseAmt forwards its two orders."
+      "doc": "am_ExecUseAmt forwards its two orders."
     }
   ],
   "initial": "idle",
@@ -163,7 +163,7 @@
         "shape = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "returns": "0",
@@ -180,7 +180,7 @@
         "shape = 1"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "Office actions 0x13 and 0x14 take two values from the second order. The game accepts the action.",
@@ -196,7 +196,7 @@
         "shape = 1"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "doc": "Office actions 0x13 and 0x14 take two values from the second order. The game blocks it (result bits 0x60).",
@@ -212,7 +212,7 @@
         "shape = 2"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "Office action 0x1c takes a target and a value. The game accepts the action.",
@@ -228,7 +228,7 @@
         "shape = 2"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "doc": "Office action 0x1c takes a target and a value. The game blocks it (result bits 0x60).",
@@ -244,7 +244,7 @@
         "shape = 3"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "These office actions take one target from the second order. The game accepts the action.",
@@ -260,7 +260,7 @@
         "shape = 3"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "doc": "These office actions take one target from the second order. The game blocks it (result bits 0x60).",
@@ -276,7 +276,7 @@
         "shape = 4"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "These office actions take two targets. The game accepts the action.",
@@ -292,7 +292,7 @@
         "shape = 4"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "doc": "These office actions take two targets. The game blocks it (result bits 0x60).",
@@ -308,7 +308,7 @@
         "shape = 5"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "Office action 0x2b takes its value from the first order itself. The game accepts the action.",
@@ -324,7 +324,7 @@
         "shape = 5"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "doc": "Office action 0x2b takes its value from the first order itself. The game blocks it (result bits 0x60).",
@@ -340,7 +340,7 @@
         "shape = 6"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "1",
       "doc": "These office actions need no argument. The game accepts the action.",
@@ -356,7 +356,7 @@
         "shape = 6"
       ],
       "calls": [
-        "gm_CheckPrivilege"
+        "prv_EvalPriv"
       ],
       "returns": "0",
       "doc": "These office actions need no argument. The game blocks it (result bits 0x60).",
@@ -376,7 +376,7 @@
     }
   ],
   "notes": [
-    "The action number indexes gm_PrivilegeHandlers (GOLDTL 0x00690478, 58 dwords). The values of k list the handler for each number the switch accepts and the text id the handler pushes for the query name (io_FormatTextBuffer \"%s\"); d2_ShowPrivilegien shows that name in the Privilegien panel. Text ids were read from each handler's native code (GOLDTL 0x004f8020..0x004fa3b0) and the English strings from Text_P_Privilegien.res in textbin_english.bin (keys _PA_*_LISTE). Several handler names do not match the text: 0x24 is Change seats, 0x27 Interrogate someone, 0x32 Supreme office management, 0x35 and 0x37 instruct the town council and church authority.",
+    "The action number indexes gm_PrivilegeHandlers (GOLDTL 0x00690478, 58 dwords). The values of k list the handler for each number the switch accepts and the text id the handler pushes for the query name (io_sprintf \"%s\"); d2_ShowPrivilegien shows that name in the Privilegien panel. Text ids were read from each handler's native code (GOLDTL 0x004f8020..0x004fa3b0) and the English strings from Text_P_Privilegien.res in textbin_english.bin (keys _PA_*_LISTE). Several handler names do not match the text: 0x24 is Change seats, 0x27 Interrogate someone, 0x32 Supreme office management, 0x35 and 0x37 instruct the town council and church authority.",
     "Addresses: GOLD 0x004a9fa0, GOLDDE 0x004a9fa0, GOLDTL 0x004aa0c0 and GOLDDETL 0x00498400."
   ]
 }

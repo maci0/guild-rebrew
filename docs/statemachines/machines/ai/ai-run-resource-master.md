@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-resource-master.json`](../../data/ai/ai-run-reso
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md)
 
-ai_RunResourceMaster is the pass for a Meister in a building of type category 2 (raw material producers). It chooses the most profitable good that can be made, handles crops (object kind 0x17) through the store and through planting in category 0xb buildings, dispatches actions 8, 3, 4 and 0x28 and ends with the trade pass.
+ai_CalcMeisterMine is the pass for a Meister in a building of type category 2 (raw material producers). It chooses the most profitable good that can be made, handles crops (object kind 0x17) through the store and through planting in category 0xb buildings, dispatches actions 8, 3, 4 and 0x28 and ends with the trade pass.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-resource-master)
 
@@ -87,33 +87,33 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | call |  | Find stores | The pass starts for one raw material Meister. | `flag8 = 0`<br>`flag10 = 0`<br>`want = 0`<br>`setup_message = 0`<br>`fields_planted = 0`<br>`action_8 = 0`<br>`action_3 = 0`<br>`action_28 = 0`<br>`action_4 = 0`<br>`trade_ran = 0` | `gm_QueryEntities` | `0x0047f6b0` |
+| 0 | Not running | call |  | Find stores | The pass starts for one raw material Meister. | `flag8 = 0`<br>`flag10 = 0`<br>`want = 0`<br>`setup_message = 0`<br>`fields_planted = 0`<br>`action_8 = 0`<br>`action_3 = 0`<br>`action_28 = 0`<br>`action_4 = 0`<br>`trade_ran = 0` | `gm_ff_Objekt` | `0x0047f6b0` |
 | 1 | Find stores | automatic | `!stores_found` | Not running | One of the three store records is missing. The function returns without doing anything. |  |  | `0x0047f6e6` |
-| 2 | Find stores | automatic |  | Plan built, intermediates marked | The plan table is built. Every plan row that an ingredient request points back to gets flag 4, as do all requests for the same good. Then workers are managed, upgrades requested (slot threshold 0xa, extension 0x19) and the stall restocked. |  | `ai_CollectBuildingGoodsPlan` `ai_ManageMeisterWorkers` `gm_TryAutoUpgradeBuildingSlots` `ai_RequestAusbauUpgrade` `ai_UpgradeMasterBuilding` | `0x0047f73e` |
+| 2 | Find stores | automatic |  | Plan built, intermediates marked | The plan table is built. Every plan row that an ingredient request points back to gets flag 4, as do all requests for the same good. Then workers are managed, upgrades requested (slot threshold 0xa, extension 0x19) and the stall restocked. |  | `ai_CollectBuildingGoodsPlan` `ai_ManageMeisterWorkers` `ai_MeisterLagerBauen` `ai_RequestAusbauUpgrade` `ai_MeisterUpgrades` | `0x0047f73e` |
 | 3 | Plan built, intermediates marked | step | `latch_10 \|\| category_b` | One time setup checked | The setup already ran, or the building is category 0xb where it never runs. | `wish_allowed = 1` |  | `0x0047f950` |
-| 4 | Plan built, intermediates marked | step | `setup_item == 2` | One time setup checked | The setup finds the entry it looks for and sends a kind 9 message naming the building, the production list and the third store. The latch is set. | `latch_10 = 1`<br>`setup_message = 1`<br>`wish_allowed = 1` | `gm_QueryEntities` `gm_NextEntityQueryMatch` `cm_SendCopyEntityData` | `0x0047f938` |
-| 5 | Plan built, intermediates marked | step |  | One time setup checked | The setup finds no matching entry. The latch is set without a message, and the owner wish is ignored in this pass. | `latch_10 = 1`<br>`wish_allowed = 0` | `gm_QueryEntities` `gm_NextEntityQueryMatch` | `0x0047f890` |
-| 6 | One time setup checked | step |  | Human owner | If the building already has a kind 9 action, the Meister is assigned to it unless he holds it already, and he will not be counted as a free worker. |  | `he_StartHandlungSearch` `he_AssignActionSlot` | `0x0047f96e` |
+| 4 | Plan built, intermediates marked | step | `setup_item == 2` | One time setup checked | The setup finds the entry it looks for and sends a kind 9 message naming the building, the production list and the third store. The latch is set. | `latch_10 = 1`<br>`setup_message = 1`<br>`wish_allowed = 1` | `gm_ff_Objekt` `gm_fn_Objekt` `cm_SendCopyEntityData` | `0x0047f938` |
+| 5 | Plan built, intermediates marked | step |  | One time setup checked | The setup finds no matching entry. The latch is set without a message, and the owner wish is ignored in this pass. | `latch_10 = 1`<br>`wish_allowed = 0` | `gm_ff_Objekt` `gm_fn_Objekt` | `0x0047f890` |
+| 6 | One time setup checked | step |  | Human owner | If the building already has a kind 9 action, the Meister is assigned to it unless he holds it already, and he will not be counted as a free worker. |  | `he_ff_Handlung` `he_AssignActionSlot` | `0x0047f96e` |
 | 7 | Human owner | automatic | `human_owner && wish_allowed` | Check the owner's wish | The owner slot has kind 6, so the wished good is looked up in all 0x20 table rows. |  | `hp_PickWeightedProdItem` | `0x0047f9c3` |
 | 8 | Human owner | automatic | `human_owner` | Ranked scan | The owner slot has kind 6 and hp_PickWeightedProdItem is called, but the setup left native register esi at 0, so the wish is ignored and the Meister decides alone. |  | `hp_PickWeightedProdItem` | `0x0047f9cd` |
 | 9 | Human owner | automatic |  | Ranked scan | No human owner, so the Meister decides alone. |  |  | `0x0047f9c0` |
-| 10 | Check the owner's wish | automatic | `human_pick == 1` | Product decided | The wished good can be produced now: a crop with a batch in the store, or a good with all ingredients. It gets flag 8, its ingredients are planned and the fallback scan is skipped. | `flag8 = 1` | `gm_FindCityItemHolder` `gm_eval_SlotVoll` `gm_QueryEntities` `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x0047fbdf` |
+| 10 | Check the owner's wish | automatic | `human_pick == 1` | Product decided | The wished good can be produced now: a crop with a batch in the store, or a good with all ingredients. It gets flag 8, its ingredients are planned and the fallback scan is skipped. | `flag8 = 1` | `gm_FindCityItemHolder` `gm_eval_SlotVoll` `gm_ff_Objekt` `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x0047fbdf` |
 | 11 | Check the owner's wish | automatic | `human_pick == 2` | Product decided | The wished good lacks ingredients but can be supplied. Its ingredients are planned without flag 8 and the fallback scan is skipped. |  | `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x0047fc0a` |
 | 12 | Check the owner's wish | automatic |  | Ranked scan | The wished good is not in the table or fails a check, so the Meister decides alone. |  |  | `0x0047f9ea` |
-| 13 | Ranked scan | automatic | `scan_result == 1` | Fallback scan | The best ranked good that passes every check gets flag 8 and its ingredients are planned. A crop passes when the third store holds a batch, other goods when ai_CanProduceGood finds all ingredients. | `flag8 = 1` | `gm_FindCityItemHolder` `gm_eval_SlotVoll` `gm_QueryEntities` `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x0047fc4e` |
+| 13 | Ranked scan | automatic | `scan_result == 1` | Fallback scan | The best ranked good that passes every check gets flag 8 and its ingredients are planned. A crop passes when the third store holds a batch, other goods when ai_CanProduceGood finds all ingredients. | `flag8 = 1` | `gm_FindCityItemHolder` `gm_eval_SlotVoll` `gm_ff_Objekt` `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x0047fc4e` |
 | 14 | Ranked scan | automatic |  | Fallback scan | No good can be produced from the current stock. |  |  | `0x0047fc37` |
 | 15 | Fallback scan | automatic | `fallback_result == 1` | Product decided | A better ranked crop is not in the store. It gets flag 0x10 so a worker fetches it. | `flag10 = 1` |  | `0x0047fd3a` |
 | 16 | Fallback scan | automatic | `fallback_result == 2` | Product decided | A better ranked good only lacks ingredients. They are planned for purchase, without flag 8. |  | `ai_CanProduceGood` `ai_PlanGoodIngredients` | `0x0047fd53` |
 | 17 | Fallback scan | automatic |  | Product decided | The scan reached a row with flag 8 or the end of the table without finding anything to prepare. |  |  | `0x0047fd32` |
-| 18 | Product decided | step |  | Marks checked against stock | Rows with flag 8 are checked. A crop in a category 0xb building also gets flag 0x10. A crop elsewhere without a batch in the store swaps flag 8 for 0x10. Another good loses flag 8 when an ingredient request holds less than the recipe amount. | `flag10 = flag10 \|\| (flag8 && crop && (category_b \|\| !crop_in_store))`<br>`flag8 = flag8 && (crop ? (category_b \|\| crop_in_store) : ingredients_in_store)` | `gm_QueryEntities` | `0x0047fd6f` |
+| 18 | Product decided | step |  | Marks checked against stock | Rows with flag 8 are checked. A crop in a category 0xb building also gets flag 0x10. A crop elsewhere without a batch in the store swaps flag 8 for 0x10. Another good loses flag 8 when an ingredient request holds less than the recipe amount. | `flag10 = flag10 \|\| (flag8 && crop && (category_b \|\| !crop_in_store))`<br>`flag8 = flag8 && (crop ? (category_b \|\| crop_in_store) : ingredients_in_store)` | `gm_ff_Objekt` | `0x0047fd6f` |
 | 19 | Marks checked against stock | step |  | Workers and tasks | Blocked actions of kinds 4, 8 and 3 are cancelled. Workers of the building not on a kind 0x28 action are released with he_AssignActionSlot and counted. Tasks are one per flag 8 row plus, outside category 0xb, one per flag 0x10 row, clamped to the worker count. | `want = min(flag8 + (category_b ? 0 : flag10), free_workers)` | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047fe45` |
 | 20 | Workers and tasks | automatic | `free_workers == 0 \|\| want == 0` | Trade pass | No free worker or no task: only the trade pass runs. |  |  | `0x0047ff70` |
 | 21 | Workers and tasks | automatic |  | Planting check | The action context is filled in: Meister, craft store, third store, task count, worker count, counters at 0. |  |  | `0x0047ff7e` |
 | 22 | Planting check | automatic | `!category_b` | Dispatch actions | Buildings of other categories have no fields to plant. |  |  | `0x0047ffbf` |
 | 23 | Planting check | automatic | `hour % 2 == 0` | Dispatch actions | Even hour: the planting latch is cleared so the next odd hour plants again. | `latch_20 = 0` |  | `0x0047ffed` |
 | 24 | Planting check | automatic | `latch_20` | Dispatch actions | Odd hour, fields already planted in this hour. |  |  | `0x0047fffc` |
-| 25 | Planting check | automatic | `!scene_ok` | Not running | The building has no scene record. The function returns at once, without dispatching and without trading. |  | `init_AllocateGebaeudeSceneSlot` | `0x00480024` |
-| 26 | Planting check | automatic |  | Dispatch actions | Odd hour, not yet planted: a random crop from the plan table is planted on up to 4 free cells of the zone named PFLANZBAR (plantable), and the latch is set. If no crop is drawn only the latch is set. | `latch_20 = 1`<br>`fields_planted = 1` | `init_AllocateGebaeudeSceneSlot` `gm_RandomMod` `plt_FindPlantInfo` `plt_CheckZoneAvailability` `cm_SendChainRecordLookup` | `0x0048017b` |
+| 25 | Planting check | automatic | `!scene_ok` | Not running | The building has no scene record. The function returns at once, without dispatching and without trading. |  | `init_GetGebaeudeUniverse` | `0x00480024` |
+| 26 | Planting check | automatic |  | Dispatch actions | Odd hour, not yet planted: a random crop from the plan table is planted on up to 4 free cells of the zone named PFLANZBAR (plantable), and the latch is set. If no crop is drawn only the latch is set. | `latch_20 = 1`<br>`fields_planted = 1` | `init_GetGebaeudeUniverse` `gm_RandomMod` `plt_GetInfo` `plt_PlantEntryValid` `cm_SendChainRecordLookup` | `0x0048017b` |
 | 27 | Dispatch actions | step |  | Trade pass | Per row: flag 0x10 outside category 0xb dispatches kind 8. Flag 8 dispatches kind 0x28 for a crop in category 0xb, kind 3 for a crop elsewhere and kind 4 for any other good. Then empty storage slots are cleared. | `action_8 = flag10 && !category_b`<br>`action_28 = flag8 && crop && category_b`<br>`action_3 = flag8 && crop && !category_b`<br>`action_4 = flag8 && !crop` | `ai_DispatchMeisterAction` `ai_ClearUnusedPlannedStorage` | `0x0048019f` |
 | 28 | Trade pass | step |  | Not running | The trade pass ends the function. | `trade_ran = 1` | `ai_MeisterCollectTrans` `ai_MeisterTrade` | `0x004802f0` |
 
@@ -121,7 +121,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_RunResourceMaster(meister) | ai_EvaluateMeister evaluates a raw material Meister. |
+| `call` | ai_CalcMeisterMine(meister) | ai_CalcMeister evaluates a raw material Meister. |
 | `step` | next phase | The function moves on to its next phase. |
 
 ## Variables
@@ -159,7 +159,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunResourceMaster` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterMine` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Sub-machines
 

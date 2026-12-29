@@ -55,11 +55,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | start |  | Prepare ages and seat order | The age table is built and the existing non player characters are collected for reuse. | `slot = 0`<br>`extra = 0` | `gm_RandomizeIntArray` `gm_RandomMod` `gm_IsNpcEntityState` | `0x00511c60` |
+| 0 | Idle | start |  | Prepare ages and seat order | The age table is built and the existing non player characters are collected for reuse. | `slot = 0`<br>`extra = 0` | `gm_RandomizeIntArray` `gm_RandomMod` `ai_IsSimulated` | `0x00511c60` |
 | 1 | Prepare ages and seat order | step |  | Spawn missing holders | amt_CalcOfficeHolderAges picks the profession (occupation code, byte +0x164) for each character still to be spawned: it walks a table of 15 trade values cyclically from a random start and subtracts half the role level of the seat the character will get. Despite its name it computes no ages. | `slot = reused` | `amt_CalcOfficeHolderAges` | `0x00511e76` |
 | 2 | Spawn missing holders | step | `slot < 30` | Spawn missing holders | One holder is spawned at age 16 (0x10). Normally a character of type 3 with the profession picked above and a random gender. Up to three times, for seat index above 12 and with a 1 in 4 chance, a character of type 0x10 with occupation 0 and gender 0 is spawned instead. | `slot++` | `cm_BeginCommandSync` `cm_RequestAllocSpieler` `cm_EndCommandSync` `cm_AreQueuedCommandsDone` `cm_GetCommandResult` | `0x00511eb3` |
 | 3 | Spawn missing holders | step |  | Equip and appoint holders | All 30 holders exist. The table of rank and starting money per office level is set up: money 1000, 10000, 10000, 20000, 20000, 40000, 50000, 60000, 80000, 100000 for levels 0 to 9. | `slot = 0` |  | `0x00511f1f` |
-| 4 | Equip and appoint holders | step | `slot < 30` | Equip and appoint holders | The holder gets his starting money and rank, his age, and is appointed to the shuffled seat by a status 1 system command that is waited for. Roles 0x18, 0x1a, 0x1b get flag mask 0x80 and roles 0x16, 0x17, 0x19 get mask 0x40. The holder of role 0x1b also gets title 0x25, role 0x1a title 0x24 and role 0x19 title 0x23. | `slot++` | `amt_FindOfficeSlotByKey` `amt_GetRoleTemplate` `cm_RequestMoveCredits` `cm_RequestChangeAttribute` `gm_SetEntityAge` `amt_AssignOfficeHolder` `cm_RequestChangeBits` `amt_FindOfficeSlotByType` | `0x005121a2` |
+| 4 | Equip and appoint holders | step | `slot < 30` | Equip and appoint holders | The holder gets his starting money and rank, his age, and is appointed to the shuffled seat by a status 1 system command that is waited for. Roles 0x18, 0x1a, 0x1b get flag mask 0x80 and roles 0x16, 0x17, 0x19 get mask 0x40. The holder of role 0x1b also gets title 0x25, role 0x1a title 0x24 and role 0x19 title 0x23. | `slot++` | `amt_GetAmtInstById` `amt_GetAmtProtByAmtType` `cm_RequestMoveCredits` `cm_RequestChangeAttribute` `sim_SetPlayersAge` `amt_RequestSetNewAmtstraeger` `cm_RequestChangeBits` `amt_GetAmtInstByType` | `0x005121a2` |
 | 5 | Equip and appoint holders | step |  | Marry holders | All seats are held. The marriage loop starts. |  |  | `0x005122aa` |
 | 6 | Marry holders | step | `pair_available` | Marry holders | The first unmarried man and the first unmarried woman aged 23 or more become spouses. If the woman's age minus 18 is above 5 they get a child of that age (character type 8). Their mutual relation is set to 0x60 to 0x7f. |  | `cm_RequestChangeAttribute` `cm_RequestAllocSpieler` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` | `0x00512323` |
 | 7 | Marry holders | step |  | Add extra citizens | No further couple can be formed. |  |  | `0x00512498` |
@@ -70,14 +70,14 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | amt_InitOfficeHolders() | Called once from gm_InitStartingEntitiesAndRelations. |
+| `start` | init_Stadtaemter() | Called once from init_Besitz. |
 | `step` | Next step | The current step, including its waits for commands, has finished. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `reused` | input | int | 4 | 0..12 | Existing characters for which gm_IsNpcEntityState is true and whose type is not 5. At most 12 are taken. |
+| `reused` | input | int | 4 | 0..12 | Existing characters for which ai_IsSimulated is true and whose type is not 5. At most 12 are taken. |
 | `slot` | internal | int | 0 | 0..30 | Loop counter over the 30 city office slots. |
 | `pair_available` | input | bool | 1 |  | An unmarried man and an unmarried woman aged 23 or more are left among the holders. |
 | `extra` | internal | int | 0 | 0..8 | Loop counter of the eight extra citizen pairs. |
@@ -87,12 +87,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_InitOfficeHolders` | native disassembly | EXACT | GOLDTL `0x00511c60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
+| `init_Stadtaemter` | native disassembly | EXACT | GOLDTL `0x00511c60` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 
 ## Notes
 
 - GoldTL 0x00511c60 has 2577 bytes. The phase order, loop bounds, call sequence, the role tests at 0x005121cb to 0x00512283, the age test at 0x005122cb and the money table at 0x00511f80 to 0x00511fdd were read from the native code and agree with the C body.
-- The holder setup at 0x00512028 to 0x00512180 was read instruction by instruction and agrees with amt_InitOfficeHolders:131-160: byte 0x84 gets gm_RandomMod(42) + (level / 3 + 1) * 21.0 (21.0 at 0x0066536c), the money is gm_ConvertUnitsToAmount(m - (int)(rand01 * m * -0.5)) for the level amount m (-0.5 at 0x00664158), and for type 3 holders with a 1 in 2 chance dword 0x1ac gets (gm_RandomMod(8) + 1) * (rand01 + 1.0) * money * 0.01 (0.01 at 0x00662910). All five cm_RequestAllocSpieler calls (0x00511eb3, 0x00511ed3, 0x005123b4, 0x005124fe, 0x005125cb) push the arguments in the order of the C body; in the extra citizen pairs the first is created with gender 0 and the second with gender 1.
+- The holder setup at 0x00512028 to 0x00512180 was read instruction by instruction and agrees with init_Stadtaemter:131-160: byte 0x84 gets gm_RandomMod(42) + (level / 3 + 1) * 21.0 (21.0 at 0x0066536c), the money is gm_ConvertUnitsToAmount(m - (int)(rand01 * m * -0.5)) for the level amount m (-0.5 at 0x00664158), and for type 3 holders with a 1 in 2 chance dword 0x1ac gets (gm_RandomMod(8) + 1) * (rand01 + 1.0) * money * 0.01 (0.01 at 0x00662910). All five cm_RequestAllocSpieler calls (0x00511eb3, 0x00511ed3, 0x005123b4, 0x005124fe, 0x005125cb) push the arguments in the order of the C body; in the extra citizen pairs the first is created with gender 0 and the second with gender 1.
 - The reuse scan stops at 12 characters, so at least 18 holders are always spawned.
 - The title appointments for roles 0x19, 0x1a, 0x1b are not waited for.
-- The flag bits set here (0x80 for 0x18, 0x1a, 0x1b and 0x40 for 0x16, 0x17, 0x19) do not follow the mapping used by amt_ApplyOfficeAssignment (0xf, 0x15, 0x1b). The title nomination later requires 0x40, 0x80 or 0x100.
+- The flag bits set here (0x80 for 0x18, 0x1a, 0x1b and 0x40 for 0x16, 0x17, 0x19) do not follow the mapping used by amt_ExSetAmtInst (0xf, 0x15, 0x1b). The title nomination later requires 0x40, 0x80 or 0x100.

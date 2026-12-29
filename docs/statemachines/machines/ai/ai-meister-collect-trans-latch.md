@@ -47,7 +47,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | collect call | One call of ai_MeisterCollectTrans for this Meister, from ai_RunResourceMaster, ai_CalcMeisterRaeuber or ai_CalcMeisterLager. |
+| `call` | collect call | One call of ai_MeisterCollectTrans for this Meister, from ai_CalcMeisterMine, ai_CalcMeisterRaeuber or ai_CalcMeisterFern. |
 
 ## Variables
 

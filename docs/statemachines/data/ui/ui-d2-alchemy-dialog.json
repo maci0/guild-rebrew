@@ -46,7 +46,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "ok_enabled",
@@ -124,7 +124,7 @@
       "to": "check",
       "event": "enter",
       "calls": [
-        "gm_FindOrAllocHeadSet",
+        "sim_GetCharacterInfoDirect",
         "ahm_GetDrawSlot",
         "ahm_CalcRecipeScore"
       ],
@@ -136,9 +136,9 @@
       "to": "closed",
       "guard": "active_recipes == 0",
       "calls": [
-        "io_FormatTextBuffer",
-        "d2_ShowGreenMessageBox",
-        "d3_EndCameraAndUiMode"
+        "io_sprintf",
+        "sv_MessageBoxGreen",
+        "sv_ZoomOut"
       ],
       "doc": "No recipe is active. A green message box says so and the camera returns to the room.",
       "src": "0x0058490b"
@@ -212,7 +212,7 @@
       "calls": [
         "d2_ClearRadioGroup",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is removed, its radio group is released and the camera returns to the room.",
       "src": "0x00584ec9"

@@ -21,7 +21,7 @@ stateDiagram-v2
     state "Debug key mode" as s1
     state "Mission condition check" as s2
     state "Mission deed counter" as s3
-    state "Script command AttachAnim wait" as s4
+    state "Script command ecmd_AttachAnim wait" as s4
     [*] --> s0
     s0 --> s1: to-debug-key-mode
     s1 --> s0: done
@@ -39,9 +39,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Rules waiting |  | initial | No rule is being applied. The world waits for a tick, a round end or an order. |  |
 | Debug key mode |  | normal | gm_DispatchDebugMode (GoldTL) routes a pressed key to one of three sets of developer hotkeys. Numpad 0, 1 and 2 select the set, and the choice is kept in gm_CachedDebugMode for later keys. | [Debug key mode](debug-key-mode.md) |
-| Mission condition check |  | normal | gm_CheckMissionCondition decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town. | [Mission condition check](mission-condition-check.md) |
-| Mission deed counter |  | normal | Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call. | [Mission deed counter](mission-action-counter.md) |
-| Script command AttachAnim wait |  | normal | The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy. | [Script command AttachAnim wait](script-attach-anim-wait.md) |
+| Mission condition check |  | normal | mis_CheckSuccess decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town. | [Mission condition check](mission-condition-check.md) |
+| Mission deed counter |  | normal | Campaign missions of five kinds count the player's deeds: mis_Notify adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call. | [Mission deed counter](mission-action-counter.md) |
+| Script command ecmd_AttachAnim wait |  | normal | The scene script commands ecmd_AttachAnim and ecmd_AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy. | [Script command ecmd_AttachAnim wait](script-attach-anim-wait.md) |
 
 ## Transitions
 
@@ -53,8 +53,8 @@ stateDiagram-v2
 | 3 | Mission condition check | done |  | Rules waiting | Mission condition check has finished its step and control returns to the caller. |  |  |  |
 | 4 | Rules waiting | to-mission-action-counter |  | Mission deed counter | A mission, a script command or a debug key is checked. |  |  |  |
 | 5 | Mission deed counter | done |  | Rules waiting | Mission deed counter has finished its step and control returns to the caller. |  |  |  |
-| 6 | Rules waiting | to-script-attach-anim-wait |  | Script command AttachAnim wait | A mission, a script command or a debug key is checked. |  |  |  |
-| 7 | Script command AttachAnim wait | done |  | Rules waiting | Script command AttachAnim wait has finished its step and control returns to the caller. |  |  |  |
+| 6 | Rules waiting | to-script-attach-anim-wait |  | Script command ecmd_AttachAnim wait | A mission, a script command or a debug key is checked. |  |  |  |
+| 7 | Script command ecmd_AttachAnim wait | done |  | Rules waiting | Script command ecmd_AttachAnim wait has finished its step and control returns to the caller. |  |  |  |
 
 ## Events
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 | `to-debug-key-mode` | Debug key mode | A mission, a script command or a debug key is checked: Debug key mode. |
 | `to-mission-condition-check` | Mission condition check | A mission, a script command or a debug key is checked: Mission condition check. |
 | `to-mission-action-counter` | Mission deed counter | A mission, a script command or a debug key is checked: Mission deed counter. |
-| `to-script-attach-anim-wait` | Script command AttachAnim wait | A mission, a script command or a debug key is checked: Script command AttachAnim wait. |
+| `to-script-attach-anim-wait` | Script command ecmd_AttachAnim wait | A mission, a script command or a debug key is checked: Script command ecmd_AttachAnim wait. |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
 
 ## Sources
@@ -71,16 +71,16 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_DispatchDebugMode` | C source | EXACT | GOLDTL `0x005365d0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `gm_CheckMissionCondition` | C source | EXACT | GOLDTL `0x004b5070` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
-| `gm_IncrementMissionActionCount` | C source | EXACT | GOLDTL `0x004b4650` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
-| `AttachAnim` | C source | EXACT | GOLDTL `0x0040ed40` | [`cmd_d3.c`](../../../../src/Develop/Units/cmd/cmd_d3.c) |
+| `mis_CheckSuccess` | C source | EXACT | GOLDTL `0x004b5070` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `mis_Notify` | C source | EXACT | GOLDTL `0x004b4650` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `ecmd_AttachAnim` | C source | EXACT | GOLDTL `0x0040ed40` | [`commands_d3.c`](../../../../src/Develop/Units/script/commands_d3.c) |
 
 ## Sub-machines
 
 - [Debug key mode](debug-key-mode.md): gm_DispatchDebugMode (GoldTL) routes a pressed key to one of three sets of developer hotkeys. Numpad 0, 1 and 2 select the set, and the choice is kept in gm_CachedDebugMode for later keys.
-- [Mission condition check](mission-condition-check.md): gm_CheckMissionCondition decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town.
-- [Mission deed counter](mission-action-counter.md): Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.
-- [Script command AttachAnim wait](script-attach-anim-wait.md): The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.
+- [Mission condition check](mission-condition-check.md): mis_CheckSuccess decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town.
+- [Mission deed counter](mission-action-counter.md): Campaign missions of five kinds count the player's deeds: mis_Notify adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.
+- [Script command ecmd_AttachAnim wait](script-attach-anim-wait.md): The scene script commands ecmd_AttachAnim and ecmd_AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.
 
 ## Notes
 

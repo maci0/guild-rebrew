@@ -1,7 +1,7 @@
 #ifndef GM_MISSION_ID_H
 #define GM_MISSION_ID_H
 
-/* Inferred names; evidence: gm_CheckMissionCondition unique case predicate calls; ambiguous shared-predicate variants left numeric. */
+/* Inferred names; evidence: mis_CheckSuccess unique case predicate calls; ambiguous shared-predicate variants left numeric. */
 typedef enum GM_MISSION_ID {
 	gm_MISSION_HAS_MATURE_CATEGORY2_BUILDING = 0x8,
 	gm_MISSION_HAS_THREE_FULLY_EQUIPPED_BUILDINGS = 0xc,

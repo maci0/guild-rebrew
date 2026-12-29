@@ -5,24 +5,24 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. PreloadAnim and d3_PreloadLowPolyAnims attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.",
+  "summary": "Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. ecmd_PreloadAnim and ch_AniPreloadLowPoly attach and immediately remove it again, which leaves the stream cached for later use; ecmd_AttachAnimLoopedToAllHelper leaves it playing.",
   "sources": [
     {
-      "function": "PreloadAnim",
+      "function": "ecmd_PreloadAnim",
       "module": "GOLDTL",
       "va": "0x0040eed0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_AttachMatchingAnimation",
+      "function": "ecmd_AttachAnimLoopedToAllHelper",
       "module": "GOLDTL",
       "va": "0x0040f1c0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "d3_PreloadLowPolyAnims",
+      "function": "ch_AniPreloadLowPoly",
       "module": "GOLDTL",
       "va": "0x00404b60",
       "status": "RELOC",
@@ -42,7 +42,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d3_FindAnimByName finds the stream."
+      "doc": "d3a_Find finds the stream."
     },
     {
       "name": "load_ok",
@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Motion record field +0xc4 is nonzero (d3_AttachMatchingAnimation only)."
+      "doc": "Motion record field +0xc4 is nonzero (ecmd_AttachAnimLoopedToAllHelper only)."
     }
   ],
   "events": [
@@ -72,7 +72,7 @@
     },
     {
       "id": "keep",
-      "label": "d3_AttachMatchingAnimation returns",
+      "label": "ecmd_AttachAnimLoopedToAllHelper returns",
       "doc": "The attach helper for scenery returns and leaves the animation on the model."
     }
   ],
@@ -106,7 +106,7 @@
       "event": "preload",
       "guard": "!valid",
       "doc": "Without a path or without a mesh on the object there is nothing to attach to, so the request is dropped.",
-      "src": "PreloadAnim:14"
+      "src": "ecmd_PreloadAnim:14"
     },
     {
       "from": "idle",
@@ -114,7 +114,7 @@
       "event": "preload",
       "guard": "cached",
       "doc": "The stream was loaded earlier and is reused.",
-      "src": "PreloadAnim:15"
+      "src": "ecmd_PreloadAnim:15"
     },
     {
       "from": "idle",
@@ -128,47 +128,47 @@
         "d3_LoadAnimStream"
       ],
       "doc": "First use: the .baf file is read into the animation cache.",
-      "src": "PreloadAnim:16"
+      "src": "ecmd_PreloadAnim:16"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "preload",
       "doc": "The low poly preload skips a name whose file cannot be loaded and goes on with the next name.",
-      "src": "d3_PreloadLowPolyAnims:31"
+      "src": "ch_AniPreloadLowPoly:31"
     },
     {
       "from": "ready",
       "to": "attached",
       "event": "step",
       "calls": [
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
-      "doc": "The animation is put on the model with queue = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06).",
-      "src": "PreloadAnim:25"
+      "doc": "The animation is put on the model with queue = 1, which also leaves it in memory for later. ecmd_PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06).",
+      "src": "ecmd_PreloadAnim:25"
     },
     {
       "from": "attached",
       "to": "idle",
       "event": "step",
       "calls": [
-        "d3_RemoveObjectAnimation"
+        "d3a_Detach"
       ],
       "doc": "Preloading only wanted the side effects of attaching, so the animation is removed at once. The player never sees it play.",
-      "src": "PreloadAnim:26"
+      "src": "ecmd_PreloadAnim:26"
     },
     {
       "from": "attached",
       "to": "playing",
       "event": "keep",
       "doc": "The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one.",
-      "src": "d3_AttachMatchingAnimation:44"
+      "src": "ecmd_AttachAnimLoopedToAllHelper:44"
     }
   ],
   "notes": [
-    "PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.",
-    "d3_PreloadLowPolyAnims (GOLDTL 0x00404b60 is now RELOC; matches d3_PreloadLowPolyAnims): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.",
-    "d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (d3_AttachMatchingAnimation:17).",
-    "d3_PreloadLowPolyAnims loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0."
+    "ecmd_PreloadAnim and ecmd_AttachAnimLoopedToAllHelper do not check the result of d3_LoadAnimStream; only ch_AniPreloadLowPoly does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.",
+    "ch_AniPreloadLowPoly (GOLDTL 0x00404b60 is now RELOC; matches ch_AniPreloadLowPoly): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.",
+    "ecmd_AttachAnimLoopedToAllHelper only acts when the motion record's name is a substring of the object name (ecmd_AttachAnimLoopedToAllHelper:17).",
+    "ch_AniPreloadLowPoly loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0."
   ]
 }

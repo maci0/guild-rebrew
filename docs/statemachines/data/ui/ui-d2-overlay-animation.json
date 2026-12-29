@@ -77,7 +77,7 @@
       "event": "set",
       "calls": [
         "d2_GetResourceData",
-        "d2_AllocAnimationSlot"
+        "shp_OpenAnimation"
       ],
       "src": "d2_SetOverlayAnimation:9",
       "doc": "Game code attaches an animation to the mouse pointer."
@@ -87,8 +87,8 @@
       "to": "active",
       "event": "set",
       "calls": [
-        "d2_ClearAnimationSlot",
-        "d2_AllocAnimationSlot"
+        "shp_CloseAnimation",
+        "shp_OpenAnimation"
       ],
       "doc": "The old slot is cleared first.",
       "src": "d2_SetOverlayAnimation:4"
@@ -101,7 +101,7 @@
         "cursor = 0"
       ],
       "calls": [
-        "d2_ClearAnimationSlot"
+        "shp_CloseAnimation"
       ],
       "src": "d2_SetOverlayAnimation:12",
       "doc": "The pointer animation is removed and the pointer returns to the normal cursor."
@@ -139,6 +139,6 @@
   ],
   "notes": [
     "Most dialogs in this slice call d2_SetOverlayAnimation(0, 0) when they open, which drops any drag overlay and resets the cursor.",
-    "d2_AllocAnimationSlot can itself return -1; that case would leave the machine in the no overlay state and is not modelled."
+    "shp_OpenAnimation can itself return -1; that case would leave the machine in the no overlay state and is not modelled."
   ]
 }

@@ -52,14 +52,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Owner blocked? | The player opens the trade search in the building. |  | `gm_QueryEntities` `d2_CheckOwnerBlocked` | `0x0059ecfc` |
-| 1 | Owner blocked? | automatic | `owner_blocked` | Closed | The building owner has mask 1 set in field +0x1b4, so d2_CheckOwnerBlocked shows text 0x78 in a message box and the function returns before any form is loaded. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x0059ed06` |
-| 2 | Owner blocked? | automatic |  | Three goods shown | The form opens with title text 0x1806 and the three good buttons. | `sent = 0` | `he_StartHandlungSearch` `d2_LoadForm` `d2_AddElementToWindow` `d2_SyncWareProduktionSlotGrid` `d2_RefreshWorkshopInventoryGrids` | `0x0059ed6d` |
+| 0 | Not open | open |  | Owner blocked? | The player opens the trade search in the building. |  | `gm_ff_Objekt` `sv_MeisterAktiv` | `0x0059ecfc` |
+| 1 | Owner blocked? | automatic | `owner_blocked` | Closed | The building owner has mask 1 set in field +0x1b4, so sv_MeisterAktiv shows text 0x78 in a message box and the function returns before any form is loaded. |  | `io_sprintf` `sv_MessageBox` | `0x0059ed06` |
+| 2 | Owner blocked? | automatic |  | Three goods shown | The form opens with title text 0x1806 and the three good buttons. | `sent = 0` | `he_ff_Handlung` `d2_LoadForm` `d2_AddElementToWindow` `d2_SyncWareProduktionSlotGrid` `d2_RefreshWorkshopInventoryGrids` | `0x0059ed6d` |
 | 3 | Three goods shown | click-good |  | Anyone to send? | A request of kind 0x15 for the clicked good is filled in. |  |  | `0x0059f013` |
-| 4 | Anyone to send? | automatic | `marked > 0` | Waiting for command | The marked people acknowledge with a voice line and the order is sent. | `sent++` | `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` `cm_SendCopyEntityData` | `0x0059f0e7` |
-| 5 | Anyone to send? | automatic |  | Three goods shown | Nobody is marked; a message box (text pointer 0x14ab324) says so. |  | `d2_ShowModalMessageBox` | `0x0059f127` |
+| 4 | Anyone to send? | automatic | `marked > 0` | Waiting for command | The marked people acknowledge with a voice line and the order is sent. | `sent++` | `snd_WorkerComment` `sv_ClearObjectSelection` `cm_SendCopyEntityData` | `0x0059f0e7` |
+| 5 | Anyone to send? | automatic |  | Three goods shown | Nobody is marked; a message box (text pointer 0x14ab324) says so. |  | `sv_MessageBox` | `0x0059f127` |
 | 6 | Waiting for command | command-done |  | Three goods shown | The order is registered and the dialog continues. |  | `cm_GetCommandResult` | `0x0059f115` |
-| 7 | Three goods shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x0059f13a` |
+| 7 | Three goods shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `sv_ZoomOut` | `0x0059f13a` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `owner_blocked` | input | bool | 0 |  | sv_MeisterAktiv returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `marked` | input | int | 1 | 0..6 | Selected entities (selection mark at entity byte +0x188), counted up to 6. |
 | `sent` | output | int | 0 |  | Search orders sent. |
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - GOLD has its own body. The native control flow of GoldTL 0x0059ecc0..0x0059f187 agrees with the C body in call order, constants and branches.
 - The byte at offset 0x184 from 0x7f4ca4 is entity byte +0x188 (slot table base 0x7f4ca0), the selection mark: sv_ClearObjectSelection (GOLDTL 0x005305a0, EXACT) clears the same bytes 0x7f4e28..0x85a228, and this dialog calls it right after collecting the ids (0x0059f0dd). So the order goes to the selected units, at most 6 (scan 0x0059f091..0x0059f0b6). With none selected it shows txt_TextEntries[0x1801] (global 0x14ab324, 0x0059f11f), 'You must select a worker first...' in the game's text data (key _MN_KRAEUTER_KEIN_ARBEITER).
 - The running searches are counted per good from Handlung field 0xae (good id) and byte 0xac (count).

@@ -53,8 +53,8 @@ stateDiagram-v2
 | 0 | Idle | resolve |  | Look up holder and setter | The vote on one challenged office begins. |  | `gm_LookupEntityRecordById` | `0x004e9a48` |
 | 1 | Look up holder and setter | automatic | `!holder_ok \|\| !setter_ok` | Skipped | Holder or challenger no longer exists, so no vote is held. |  |  | `0x004e9a63` |
 | 2 | Look up holder and setter | automatic |  | Tally | Each qualified office holder of the group casts a vote for or against the dismissal. |  | `ai_CompareOfficeCandidates` | `0x004e9ab1` |
-| 3 | Tally | automatic | `votes_0 > votes_1` | Holder dismissed | Relation change of each other voter toward the holder: score 0 gives -10 and then a further -4, score 1 gives +10, score 2 gives -4. Then a status 3 system command vacates the seat. | `cmd_status = 3` | `cm_RequestCopyEntityData` `amt_SendOfficeCommand` | `0x004e9adc` |
-| 4 | Tally | automatic |  | Holder confirmed | Relation change: score 0 gives -20, score 1 gives +20, score 2 gives +4. Then a status 1 system command with the holder clears the motion. | `cmd_status = 1` | `cm_RequestCopyEntityData` `amt_SendOfficeCommand` | `0x004e9b83` |
+| 3 | Tally | automatic | `votes_0 > votes_1` | Holder dismissed | Relation change of each other voter toward the holder: score 0 gives -10 and then a further -4, score 1 gives +10, score 2 gives -4. Then a status 3 system command vacates the seat. | `cmd_status = 3` | `cm_RequestCopyEntityData` `amt_RequestSetAmtInst` | `0x004e9adc` |
+| 4 | Tally | automatic |  | Holder confirmed | Relation change: score 0 gives -20, score 1 gives +20, score 2 gives +4. Then a status 1 system command with the holder clears the motion. | `cmd_status = 1` | `cm_RequestCopyEntityData` `amt_RequestSetAmtInst` | `0x004e9b83` |
 
 ## Events
 

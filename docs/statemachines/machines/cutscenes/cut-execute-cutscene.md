@@ -61,13 +61,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting | start |  | Watch or compute | The entry is marked as running and the turn counter starts at zero. |  | `d3_ResetActionTimers` | `0x004e5a84` |
 | 1 | Watch or compute | automatic | `must_run && human_here == 0` | Opening the text window | No local player is involved, but the result matters. The scene is only computed: its text window is loaded but hidden. cut_ResetEventSlots runs here only when no other cutscene is running (0x772f40 is 0, 0x004e5e0b). | `skip = 1` | `cut_ResetEventSlots` | `0x004e5e01` |
-| 2 | Watch or compute | automatic |  | Fading to black | The scene will be shown. |  | `d2_StartScreenFade` | `0x004e5c1f` |
+| 2 | Watch or compute | automatic |  | Fading to black | The scene will be shown. |  | `d2_CreateFade` | `0x004e5c1f` |
 | 3 | Fading to black | faded |  | Preparing the stage | The screen is dark, so the stage can be changed unseen. | `world_paused = single` | `cut_PauseWorldAndCharacters` `tb_OpenFunction` | `0x004e5c7e` |
-| 4 | Preparing the stage | automatic |  | Opening the text window | The stage is ready. In widescreen events the view is narrowed first. |  | `d3_SetViewport` `d2_UpdateHudVisibility` | `0x004e5d2b` |
-| 5 | Opening the text window | automatic |  | Scene running | The handler of the event type takes over. |  | `d2_LoadForm` `cut_SetRandSeed` | `0x004e5eb2` |
+| 4 | Preparing the stage | automatic |  | Opening the text window | The stage is ready. In widescreen events the view is narrowed first. |  | `d3_SetViewVolume` `d2_UpdateHudVisibility` | `0x004e5d2b` |
+| 5 | Opening the text window | automatic |  | Scene running | The handler of the event type takes over. |  | `d2_LoadForm` `cut_randseed` | `0x004e5eb2` |
 | 6 | Scene running | handler-done |  | Returning to the town | The story is told and its text window closes. |  | `d2_DestroyForm` | `0x004e5ebd` |
 | 7 | Returning to the town | automatic | `skip` | Releasing the participants | Nothing was shown, so there is nothing to restore. |  |  | `0x004e5ed5` |
-| 8 | Returning to the town | automatic |  | Releasing the participants | The town comes back as it was before the scene. | `world_paused = 0` | `cut_DestroyAllActiveCharacters` `gm_ResumeGame` `tb_CloseFunction` `d2_StartScreenFade` | `0x004e5edb` |
+| 8 | Returning to the town | automatic |  | Releasing the participants | The town comes back as it was before the scene. | `world_paused = 0` | `cut_DestroyAllActiveCharacters` `gm_ResumeGame` `tb_CloseFunction` `d2_CreateFade` | `0x004e5edb` |
 | 9 | Releasing the participants | automatic |  | Finished | The host clears the cutscene id of every participant, so they can be invited again. |  | `cut_ResetEventSlots` `cm_SendSetAttribute` | `0x004e60ef` |
 
 ## Events
@@ -98,14 +98,14 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Birth event and cutscene (Geburt)](cut-birth-cutscene.md): gm_NotifyGeburt checks a birth event: without a living spouse the child is killed again, otherwise players of kind 6 or 7 get message 0x11c1. cut_PlayBirthCutscene sets the child's kind byte to 8, plays the Geburt scene with a parent and child dependent birth sound and two to five cries, then shows a naming form until the player confirms a non-empty name, and writes the name into the child record. cut_CheckDeathCutscene reports whether the entity of a death event has no health left.
+- [Birth event and cutscene (Geburt)](cut-birth-cutscene.md): cut_ChkGeburt checks a birth event: without a living spouse the child is killed again, otherwise players of kind 6 or 7 get message 0x11c1. cut_MainGeburt sets the child's kind byte to 8, plays the Geburt scene with a parent and child dependent birth sound and two to five cries, then shows a naming form until the player confirms a non-empty name, and writes the name into the child record. cut_ChkTod reports whether the entity of a death event has no health left.
 - [Cutscene random seed](cut-random-seed.md): Cutscenes draw their random numbers from a private linear congruential generator, cut_RandomSeed, so that every machine in a network game computes the same fight, duel or trial. cut_ExecuteCutscene seeds it from the cutscene record, each draw advances it once, and the turn round and the fight save and restore it around player decisions.
 - [Ending waiting gfx scripts](cut-evt-script-exit.md): When a cutscene is cleaned up, all gfx scripts (scripted camera moves and actor animations) that are still waiting are told to finish. The view shows one of the 128 script slots.
 - [Turn round of a cutscene](cut-combat-turn-round.md): Asks every participant of a cutscene for a decision, once each. It serves trials, duels, auctions, office sessions and combat. Human players get the dialog of the event type, computer characters get its AI function. In network games the answers are exchanged and everybody waits until all are in.
-- [Wedding cutscene (KIRCHE_HOCHZEIT)](cut-hochzeit-cutscene.md): cut_PlayHochzeitCutscene plays the church wedding of two entities: it loads the HOCHZEIT_NEU sample bank, the KIRCHE_HOCHZEIT scene, the wedding music and a subtitle form, then runs the scripts hochzeit-create, intro and reden1 to reden4 with five spoken parts, each shown as a subtitle. Every wait ends the cutscene early on a right mouse click; the normal end and the abort both go through cut_ReleaseSceneContexts, which plays hochzeit-exit.esc and cleans up.
+- [Wedding cutscene (KIRCHE_HOCHZEIT)](cut-hochzeit-cutscene.md): cut_MainHochzeit plays the church wedding of two entities: it loads the HOCHZEIT_NEU sample bank, the KIRCHE_HOCHZEIT scene, the wedding music and a subtitle form, then runs the scripts hochzeit-create, intro and reden1 to reden4 with five spoken parts, each shown as a subtitle. Every wait ends the cutscene early on a right mouse click; the normal end and the abort both go through cut_ReleaseSceneContexts, which plays hochzeit-exit.esc and cleans up.
 
 ## Notes
 
-- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:126) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
-- The handler table is filled in cut_InitCutsceneRegistry:9-49.
+- The shipped code at 0x004e5b86 (cut_ExecuteCutscene:130) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
+- The handler table is filled in cut_Open:9-27.
 - cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision.

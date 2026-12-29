@@ -49,10 +49,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | start |  | NPC or player | An office holder starts Gegenspionage (counter espionage) to uncover spies. |  |  | `gm_HandleGegenspionage:1` |
 | 1 | NPC or player | automatic | `!is_player && ap < 4` | Returned | The AI person has fewer than the 4 action points needed and cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleGegenspionage:16` |
-| 2 | NPC or player | automatic | `!is_player` | Returned | The AI person spends 4 points and every spying action against it is ended early. The result tells the AI whether a spy was found (0x12) or not (2). | `ap -= 4`<br>`ret = spy_found ? 0x12 : 2` | `cm_RequestModifyHealth` `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `cm_SendCopyEntityData` | `gm_HandleGegenspionage:25` |
-| 3 | NPC or player | automatic |  | Modal dialog open | The human player is asked to confirm the counter espionage. |  | `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` | `gm_HandleGegenspionage:39` |
-| 4 | Modal dialog open | ok | `blocker_ok` | Returned | The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba). | `ap -= 4`<br>`ret = 2` | `d2_CheckActionBlocker` `io_FormatTextBuffer` `cm_RequestModifyHealth` `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `cm_SendCopyEntityData` `d2_ShowModalMessageBox` | `gm_HandleGegenspionage:49` |
-| 5 | Modal dialog open | ok | `!blocker_ok` | Modal dialog open | The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleGegenspionage:50` |
+| 2 | NPC or player | automatic | `!is_player` | Returned | The AI person spends 4 points and every spying action against it is ended early. The result tells the AI whether a spy was found (0x12) or not (2). | `ap -= 4`<br>`ret = spy_found ? 0x12 : 2` | `cm_RequestModifyHealth` `he_ff_Handlung` `he_fn_Handlung` `cm_SendSetHE` `cm_SendCopyEntityData` | `gm_HandleGegenspionage:25` |
+| 3 | NPC or player | automatic |  | Modal dialog open | The human player is asked to confirm the counter espionage. |  | `d2_LoadForm` `io_Text` `d2_GetWindowListItem` | `gm_HandleGegenspionage:39` |
+| 4 | Modal dialog open | ok | `blocker_ok` | Returned | The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba). | `ap -= 4`<br>`ret = 2` | `sv_CompareSpielerAps` `io_sprintf` `cm_RequestModifyHealth` `he_ff_Handlung` `he_fn_Handlung` `cm_SendSetHE` `cm_SendCopyEntityData` `sv_MessageBox` | `gm_HandleGegenspionage:49` |
+| 5 | Modal dialog open | ok | `!blocker_ok` | Modal dialog open | The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open. |  | `sv_CompareSpielerAps` `sv_MessageBox` | `gm_HandleGegenspionage:50` |
 | 6 | Modal dialog open | cancel |  | Returned | The player cancels. Nothing is spent. | `ret = 2` |  | `gm_HandleGegenspionage:80` |
 | 7 | Modal dialog open | right-click |  | Returned | A right click closes the form like cancel. | `ret = 2` |  | `gm_HandleGegenspionage:84` |
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `is_player` | input | bool | 1 |  | Entity kind byte +2 is 6 or 7 (human player). |
 | `ap` | input | int | 9 | 0..20 | Entity field +0x194, action points. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, 4) is nonzero: the player has the 4 action points. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(entity, 4) is nonzero: the player has the 4 action points. |
 | `spy_found` | input | bool | 0 |  | Someone is spying on the actor: an action of type 0x18 has field +0xc4 equal to the actor's id. |
 | `ret` | output | int | 0 |  | Return value. |
 

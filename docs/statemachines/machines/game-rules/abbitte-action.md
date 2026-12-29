@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | The action has not been started. |  |
 | NPC or player |  | choice | AI persons act at once from the request data. The human player is asked through the interface. |  |
-| Modal dialog open |  | normal | The player sees the confirmation form. main_RunFrameLoop runs until d2_DialogCloseRequested is set. |  |
+| Modal dialog open |  | normal | The player sees the confirmation form. MASTER runs until d2_DialogCloseRequested is set. |  |
 | Dialog closing |  | choice | The player closed the form. The result is passed on. |  |
 | Returned |  | final | The action function has returned to the privilege handler. |  |
 
@@ -50,13 +50,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | start |  | NPC or player | An office holder starts an Abbitte (apology). | `result = 0` |  | `gm_HandleAbbitte:1` |
-| 1 | NPC or player | automatic | `!is_local && (amount < 1 \|\| amount > 9 \|\| amount > ap)` | Returned | The AI asked for fewer than 1, more than 9, or more action points than the person has. Nothing is spent and 0x60 is returned, but the only caller, gm_HandleAbbittePrivilege, discards the value and still reports the privilege as used (2 or 10). | `ret = 0x60` |  | `gm_HandleAbbitte:15` |
+| 1 | NPC or player | automatic | `!is_local && (amount < 1 \|\| amount > 9 \|\| amount > ap)` | Returned | The AI asked for fewer than 1, more than 9, or more action points than the person has. Nothing is spent and 0x60 is returned, but the only caller, prvc_AbbitteLeisten, discards the value and still reports the privilege as used (2 or 10). | `ret = 0x60` |  | `gm_HandleAbbitte:15` |
 | 2 | NPC or player | automatic | `!is_local` | Returned | The AI person apologises: one active crime record (state 1) naming the person as target is removed per point spent, oldest slot first, and witnesses linked to a removed record are told it expired. | `ap -= amount`<br>`ret = 0` | `gs_ClearTargetStraftaten` `cm_RequestModifyHealth` | `gm_HandleAbbitte:18` |
 | 3 | NPC or player | automatic |  | Modal dialog open | The player sees the Abbitte form (privillegien\abbitte) with a slider from 1 to 9 action points. |  | `d2_LoadForm` `d2_SetElementValue` | `gm_HandleAbbitte:23` |
-| 4 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: the chosen points are spent, up to that many active crime records against the player are removed, and a message box (text 0x1deb) shows how many were removed. | `ap -= amount`<br>`result = 1` | `cm_RequestModifyHealth` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `gm_HandleAbbitte:35` |
+| 4 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: the chosen points are spent, up to that many active crime records against the player are removed, and a message box (text 0x1deb) shows how many were removed. | `ap -= amount`<br>`result = 1` | `cm_RequestModifyHealth` `gs_ClearTargetStraftaten` `sv_MessageBox` | `gm_HandleAbbitte:35` |
 | 5 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleAbbitte:45` |
 | 6 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleAbbitte:49` |
-| 7 | Dialog closing | automatic |  | Returned | The form is removed and 1 (carried out) or 0 (cancelled) returned. gm_HandleAbbittePrivilege ignores it and returns 2 or 10 either way. | `ret = result` | `d2_DestroyForm` | `gm_HandleAbbitte:53` |
+| 7 | Dialog closing | automatic |  | Returned | The form is removed and 1 (carried out) or 0 (cancelled) returned. prvc_AbbitteLeisten ignores it and returns 2 or 10 either way. | `ret = result` | `d2_DestroyForm` | `gm_HandleAbbitte:53` |
 
 ## Events
 
@@ -73,9 +73,9 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `is_local` | input | bool | 1 |  | Entity kind byte +2 equals 6 (local player). |
 | `ap` | input | int | 9 | 0..20 | Entity field +0x194, the action points the action spends. cm_RequestModifyHealth takes them off. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action. |
+| `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(entity, cost) is nonzero: the player has enough action points and nothing blocks the action. |
 | `result` | internal | int | 0 |  | Local result variable. |
-| `ret` | output | int | 0 |  | Return value of gm_HandleAbbitte: 1 when the player carried out the apology, 0 otherwise, 0x60 for a rejected AI request. The caller gm_HandleAbbittePrivilege:17,29 discards it. |
+| `ret` | output | int | 0 |  | Return value of gm_HandleAbbitte: 1 when the player carried out the apology, 0 otherwise, 0x60 for a rejected AI request. The caller prvc_AbbitteLeisten:17,29 discards it. |
 | `amount` | input | int | 1 | 0..12 | Action points to spend: request field +4 for NPCs, slider value for the player. |
 
 ## Sources
@@ -86,5 +86,5 @@ stateDiagram-v2
 
 ## Notes
 
-- OK with a failing d2_CheckActionBlocker leaves the dialog open (gm_HandleAbbitte:37).
-- gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get he_NotifyStraftatExpired (gs_ClearTargetStraftaten:16-44). It returns the count, which the player's message shows.
+- OK with a failing sv_CompareSpielerAps leaves the dialog open (gm_HandleAbbitte:37).
+- gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get msg_BeweisKilled (gs_ClearTargetStraftaten:16-44). It returns the count, which the player's message shows.

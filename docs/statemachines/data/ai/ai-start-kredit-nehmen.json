@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x33: take a loan (Kredit nehmen). At top level it looks for an own workshop whose AI budget is below a threshold that shrinks during the day. As a sub-method of 0x13, 0x10 or 0x11 it covers a stated shortfall. Both paths pick a lender building of category 5 and the best scored offer.",
   "sources": [
     {
-      "function": "ai_StartKreditNehmen",
+      "function": "am_PssblKreditNehmen",
       "module": "GOLDTL",
       "va": "0x0049e900",
       "status": "RELOC",
@@ -104,13 +104,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartKreditNehmen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblKreditNehmen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartKreditNehmen()",
+      "label": "am_PssblKreditNehmen()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -183,7 +183,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartKreditNehmen:1",
+      "src": "am_PssblKreditNehmen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -193,7 +193,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartKreditNehmen:1",
+      "src": "am_PssblKreditNehmen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -203,7 +203,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartKreditNehmen:1",
+      "src": "am_PssblKreditNehmen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -214,13 +214,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen:20",
+      "src": "am_PssblKreditNehmen:20",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-kind",
       "to": "c-code",
-      "src": "ai_StartKreditNehmen:20",
+      "src": "am_PssblKreditNehmen:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -228,13 +228,13 @@
       "to": "rejected",
       "guard": "code != 0x33 && code != 0x13 && code != 0x10 && code != 0x11",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:23",
+      "src": "am_PssblKreditNehmen:23",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-code",
       "to": "c-loans",
-      "src": "ai_StartKreditNehmen:23",
+      "src": "am_PssblKreditNehmen:23",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -242,25 +242,25 @@
       "to": "rejected",
       "guard": "rnd10 < active_loans + 1",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen:32",
+      "src": "am_PssblKreditNehmen:32",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-loans",
       "to": "c-path",
-      "src": "ai_StartKreditNehmen:35",
+      "src": "am_PssblKreditNehmen:35",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
       "from": "c-path",
       "to": "c-needy",
       "guard": "code == 0x33",
-      "src": "ai_StartKreditNehmen:36",
+      "src": "am_PssblKreditNehmen:36",
       "doc": "The actor decides on its own and looks for a workshop that needs money."
     },
     {
@@ -268,13 +268,13 @@
       "to": "rejected",
       "guard": "out1_kind != 0x12",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:106",
+      "src": "am_PssblKreditNehmen:106",
       "doc": "The caller did not pass a money shortfall record (type 0x12)."
     },
     {
       "from": "c-path",
       "to": "c-lender2",
-      "src": "ai_StartKreditNehmen:108",
+      "src": "am_PssblKreditNehmen:108",
       "doc": "The caller named a shortfall to be covered by a loan."
     },
     {
@@ -282,13 +282,13 @@
       "to": "rejected",
       "guard": "!needy_building",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:56",
+      "src": "am_PssblKreditNehmen:56",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-needy",
       "to": "c-lender1",
-      "src": "ai_StartKreditNehmen:59",
+      "src": "am_PssblKreditNehmen:59",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -296,7 +296,7 @@
       "to": "rejected",
       "guard": "!lender_found",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:70",
+      "src": "am_PssblKreditNehmen:70",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -307,7 +307,7 @@
         "gm_GenerateLoanOffers"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen:75",
+      "src": "am_PssblKreditNehmen:75",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -321,15 +321,15 @@
         "gm_GetLawEntry"
       ],
       "returns": "0x33",
-      "doc": "Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at ai_StartKreditNehmen:91-95 never rejects.",
-      "src": "ai_StartKreditNehmen:96"
+      "doc": "Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at am_PssblKreditNehmen:91-95 never rejects.",
+      "src": "am_PssblKreditNehmen:96"
     },
     {
       "from": "c-lender2",
       "to": "rejected",
       "guard": "!lender_found",
       "returns": "0",
-      "src": "ai_StartKreditNehmen:119",
+      "src": "am_PssblKreditNehmen:119",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -340,7 +340,7 @@
         "gm_GenerateLoanOffers"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen:124",
+      "src": "am_PssblKreditNehmen:124",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -352,7 +352,7 @@
       ],
       "returns": "0",
       "doc": "Offers whose principal does not exceed the shortfall score -1.",
-      "src": "ai_StartKreditNehmen:143"
+      "src": "am_PssblKreditNehmen:143"
     },
     {
       "from": "c-lender2",
@@ -362,12 +362,12 @@
         "ret = 0x33"
       ],
       "returns": "0x33",
-      "src": "ai_StartKreditNehmen:145",
+      "src": "am_PssblKreditNehmen:145",
       "doc": "An offer covers the shortfall. The loan is requested without a target building."
     }
   ],
   "notes": [
-    "ai_StartKreditNehmen: GOLD 0x0049eec0, GOLDDE 0x0049eec0, GOLDTL 0x0049e900 and GOLDDETL 0x0048d330.",
-    "On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (ai_StartKreditNehmen:91-102)."
+    "am_PssblKreditNehmen: GOLD 0x0049eec0, GOLDDE 0x0049eec0, GOLDTL 0x0049e900 and GOLDDETL 0x0048d330.",
+    "On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (am_PssblKreditNehmen:91-102)."
   ]
 }

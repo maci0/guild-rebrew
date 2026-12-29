@@ -61,27 +61,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartPamphlete:1` |
-| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartPamphlete:1` |
-| 2 | Selected (returns 0x29 or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartPamphlete:1` |
-| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartPamphlete:9` |
-| 4 | busy == 0? | automatic |  | Flag 0x100 roll passed? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartPamphlete:9` |
-| 5 | Flag 0x100 roll passed? | automatic | `flag_100 && rnd4 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `ai_StartPamphlete:13` |
-| 6 | Flag 0x100 roll passed? | automatic |  | Residence and object 0x15? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartPamphlete:17` |
-| 7 | Residence and object 0x15? | automatic | `!has_home && !kind3` | Delegate to sub-method | Request {type 5, a 4, b 1} under parent id 0x28, request code 1. |  |  | `ai_StartPamphlete:24` |
-| 8 | Residence and object 0x15? | automatic | `kind3 && !flag_4` | Rejected (returns 0) | A kind 3 entity without mask 4 at +0x1e8 cannot spread pamphlets. | returns `0` |  | `ai_StartPamphlete:33` |
-| 9 | Residence and object 0x15? | automatic | `!kind3 && !has_0x15` | Delegate to sub-method | Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1} under parent id 0x29, request code 1. |  | `gm_QueryEntities` | `ai_StartPamphlete:47` |
-| 10 | Residence and object 0x15? | automatic |  | Target chosen? | The actor is equipped and chooses a victim. |  |  | `ai_StartPamphlete:54` |
-| 11 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x29 or sub-method id) | The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at ai_StartPamphlete:26,49. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartPamphlete:25` |
-| 12 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartPamphlete:29` |
-| 13 | Target chosen? | automatic | `target_ok` | Selected (returns 0x29 or sub-method id) | A victim was found and the pamphlet campaign is selected. | `ret = 0x29`<br>returns `0x29` | `ai_SelectPamphletTarget` | `ai_StartPamphlete:57` |
-| 14 | Target chosen? | automatic |  | Rejected (returns 0) | ai_SelectPamphletTarget refuses: the actor has no action point left (+0x194 < 1), no ranked candidate is found, he_CountEntityActions or he_HasNoActiveAction0x88 rejects the candidate, more than 3 actions already concern the candidate, or a random roll below count * 0.25 fails. | returns `0` |  | `ai_StartPamphlete:61` |
+| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblPamphlet:1` |
+| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblPamphlet:1` |
+| 2 | Selected (returns 0x29 or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblPamphlet:1` |
+| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `am_PssblPamphlet:9` |
+| 4 | busy == 0? | automatic |  | Flag 0x100 roll passed? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblPamphlet:9` |
+| 5 | Flag 0x100 roll passed? | automatic | `flag_100 && rnd4 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `am_PssblPamphlet:13` |
+| 6 | Flag 0x100 roll passed? | automatic |  | Residence and object 0x15? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblPamphlet:17` |
+| 7 | Residence and object 0x15? | automatic | `!has_home && !kind3` | Delegate to sub-method | Request {type 5, a 4, b 1} under parent id 0x28, request code 1. |  |  | `am_PssblPamphlet:24` |
+| 8 | Residence and object 0x15? | automatic | `kind3 && !flag_4` | Rejected (returns 0) | A kind 3 entity without mask 4 at +0x1e8 cannot spread pamphlets. | returns `0` |  | `am_PssblPamphlet:33` |
+| 9 | Residence and object 0x15? | automatic | `!kind3 && !has_0x15` | Delegate to sub-method | Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1} under parent id 0x29, request code 1. |  | `gm_ff_Objekt` | `am_PssblPamphlet:46` |
+| 10 | Residence and object 0x15? | automatic |  | Target chosen? | The actor is equipped and chooses a victim. |  |  | `am_PssblPamphlet:53` |
+| 11 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x29 or sub-method id) | The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at am_PssblPamphlet:26,48. | `ret = sub_ret` | `ai_SelectBestMethod` | `am_PssblPamphlet:25` |
+| 12 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `am_PssblPamphlet:29` |
+| 13 | Target chosen? | automatic | `target_ok` | Selected (returns 0x29 or sub-method id) | A victim was found and the pamphlet campaign is selected. | `ret = 0x29`<br>returns `0x29` | `ai_SelectPamphletTarget` | `am_PssblPamphlet:56` |
+| 14 | Target chosen? | automatic |  | Rejected (returns 0) | ai_SelectPamphletTarget refuses: the actor has no action point left (+0x194 < 1), no ranked candidate is found, he_CountEntityActions or he_HasNoActiveAction0x88 rejects the candidate, more than 3 actions already concern the candidate, or a random roll below count * 0.25 fails. | returns `0` |  | `am_PssblPamphlet:60` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartPamphlete() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblPamphlet() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -96,15 +96,15 @@ stateDiagram-v2
 | `has_0x15` | input | bool | 1 |  | The residence contains object 0x15. |
 | `sub_ret` | input | int | 16 |  | Return value of ai_SelectBestMethod. |
 | `target_ok` | input | bool | 1 |  | ai_SelectPamphletTarget returns nonzero. |
-| `ret` | output | int | 0 |  | Return value of ai_StartPamphlete. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblPamphlet. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartPamphlete` | C source | EXACT | GOLDTL `0x0049cb20` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblPamphlet` | C source | EXACT | GOLDTL `0x0049cb20` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- The residence request uses parent id 0x28 (Drohen), not 0x29 (ai_StartPamphlete:24).
+- The residence request uses parent id 0x28 (Drohen), not 0x29 (am_PssblPamphlet:24).
 - Addresses: GOLD 0x0049d0e0, GOLDDE 0x0049d0f0, GOLDTL 0x0049cb20 and GOLDDETL 0x0048b560.

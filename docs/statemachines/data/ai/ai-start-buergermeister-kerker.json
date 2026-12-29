@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x3c: the mayor (Buergermeister, office code 0xf) maintains the dungeon (Kerker). In order it tries a repair, a missing upgrade, and an extension to the next building type when the city statistic and the public treasury allow it.",
   "sources": [
     {
-      "function": "ai_StartBuergermeisterKerker",
+      "function": "am_PssblBuergermeisterKerker",
       "module": "GOLDTL",
       "va": "0x0049dd90",
       "status": "RELOC",
@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindEntityInFavorRange(kind 2, filter 0x40/0, 0..100) finds the building and it resolves."
+      "doc": "amt_SelectBuilding(kind 2, filter 0x40/0, 0..100) finds the building and it resolves."
     },
     {
       "name": "treasury_found",
@@ -84,7 +84,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ai_FindMissingBuildingUpgrade returns nonzero."
+      "doc": "amt_GetUpgrade returns nonzero."
     },
     {
       "name": "upgrade_ret",
@@ -141,13 +141,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBuergermeisterKerker. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBuergermeisterKerker. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBuergermeisterKerker()",
+      "label": "am_PssblBuergermeisterKerker()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -179,7 +179,7 @@
       "id": "c-target",
       "label": "Target building found?",
       "kind": "choice",
-      "doc": "A random building of category 6 (mask 0x40) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by ai_FindEntityInFavorRange; the method name says this is the dungeon (Kerker)."
+      "doc": "A random building of category 6 (mask 0x40) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by amt_SelectBuilding; the method name says this is the dungeon (Kerker)."
     },
     {
       "id": "c-treasury",
@@ -219,7 +219,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterKerker:1",
+      "src": "am_PssblBuergermeisterKerker:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -229,7 +229,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterKerker:1",
+      "src": "am_PssblBuergermeisterKerker:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -239,7 +239,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterKerker:1",
+      "src": "am_PssblBuergermeisterKerker:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -250,7 +250,7 @@
         "gm_FindPublicTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterKerker:25",
+      "src": "am_PssblBuergermeisterKerker:25",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -259,7 +259,7 @@
       "calls": [
         "gm_FindPublicTreasury"
       ],
-      "src": "ai_StartBuergermeisterKerker:25",
+      "src": "am_PssblBuergermeisterKerker:25",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -267,13 +267,13 @@
       "to": "rejected",
       "guard": "a0 != 0 && drive != 7 && drive != 6",
       "returns": "0",
-      "src": "ai_StartBuergermeisterKerker:28",
+      "src": "am_PssblBuergermeisterKerker:28",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-drive",
       "to": "c-target",
-      "src": "ai_StartBuergermeisterKerker:28",
+      "src": "am_PssblBuergermeisterKerker:28",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -281,21 +281,21 @@
       "to": "rejected",
       "guard": "!target_found",
       "calls": [
-        "ai_FindEntityInFavorRange",
-        "gm_ResolveEntityById"
+        "amt_SelectBuilding",
+        "gm_FindById"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterKerker:33",
+      "src": "am_PssblBuergermeisterKerker:33",
       "doc": "No owned category 6 building (filter kind 2, mask 0x40) was found, or its id does not resolve, so the plan is dropped."
     },
     {
       "from": "c-target",
       "to": "c-treasury",
       "calls": [
-        "ai_FindEntityInFavorRange",
-        "gm_ResolveEntityById"
+        "amt_SelectBuilding",
+        "gm_FindById"
       ],
-      "src": "ai_StartBuergermeisterKerker:33",
+      "src": "am_PssblBuergermeisterKerker:33",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -307,7 +307,7 @@
         "gm_SumQueryEntryValues"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterKerker:41",
+      "src": "am_PssblBuergermeisterKerker:41",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -317,7 +317,7 @@
         "gm_FindPublicTreasury",
         "gm_SumQueryEntryValues"
       ],
-      "src": "ai_StartBuergermeisterKerker:45",
+      "src": "am_PssblBuergermeisterKerker:45",
       "doc": "The treasury exists and its value is read."
     },
     {
@@ -332,17 +332,17 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Sub-method under parent id 0xf, request code 0.",
-      "src": "ai_StartBuergermeisterKerker:60"
+      "src": "am_PssblBuergermeisterKerker:60"
     },
     {
       "from": "c-repair",
       "to": "c-upgrade",
       "calls": [
-        "ai_FindMissingBuildingUpgrade",
+        "amt_GetUpgrade",
         "gm_RandomMod",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterKerker:68",
+      "src": "am_PssblBuergermeisterKerker:68",
       "doc": "No repair is due, or the repair method refused it. The building is checked for a missing upgrade next."
     },
     {
@@ -356,7 +356,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Sub-method under parent id 0x15, request code 1.",
-      "src": "ai_StartBuergermeisterKerker:83"
+      "src": "am_PssblBuergermeisterKerker:83"
     },
     {
       "from": "c-upgrade",
@@ -364,7 +364,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterKerker:90",
+      "src": "am_PssblBuergermeisterKerker:90",
       "doc": "No upgrade is missing, or the purchase method refused it. Enlarging the building is considered next."
     },
     {
@@ -372,7 +372,7 @@
       "to": "rejected",
       "guard": "flags_41",
       "returns": "0",
-      "src": "ai_StartBuergermeisterKerker:119",
+      "src": "am_PssblBuergermeisterKerker:119",
       "doc": "The building has flags 0x41 at +0x5a set (meaning not established) and is not enlarged."
     },
     {
@@ -380,7 +380,7 @@
       "to": "rejected",
       "guard": "btype != 0x11 && btype != 0x12",
       "returns": "0",
-      "src": "ai_StartBuergermeisterKerker:105",
+      "src": "am_PssblBuergermeisterKerker:105",
       "doc": "The building is already at its largest size."
     },
     {
@@ -392,7 +392,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterKerker:95",
+      "src": "am_PssblBuergermeisterKerker:95",
       "doc": "The town statistic plus a random bonus is below the size threshold."
     },
     {
@@ -403,7 +403,7 @@
         "gm_GetTypeProductValue"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterKerker:119",
+      "src": "am_PssblBuergermeisterKerker:119",
       "doc": "The public treasury cannot cover 40% of the price."
     },
     {
@@ -420,10 +420,10 @@
       ],
       "returns": "0x3c",
       "doc": "The mayor will have the dungeon enlarged to its next size. out1 = {type 4, next type, 1, d 0}, out2 = {type 4, building id, 1, d 0}.",
-      "src": "ai_StartBuergermeisterKerker:108"
+      "src": "am_PssblBuergermeisterKerker:108"
     }
   ],
   "notes": [
-    "ai_StartBuergermeisterKerker: GOLD 0x0049e350, GOLDDE 0x0049e350, GOLDTL 0x0049dd90 and GOLDDETL 0x0048c7c0."
+    "am_PssblBuergermeisterKerker: GOLD 0x0049e350, GOLDDE 0x0049e350, GOLDTL 0x0049dd90 and GOLDDETL 0x0048c7c0."
   ]
 }

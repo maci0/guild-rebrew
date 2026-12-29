@@ -92,7 +92,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 after it is set."
     },
     {
       "name": "result",
@@ -110,7 +110,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns nonzero",
+      "label": "MASTER returns nonzero",
       "doc": "One pass of the loop body. Set action, overBox, selIndex and elapsed first."
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop of the box has handled the close request."
     }
   ],
@@ -152,7 +152,7 @@
     {
       "id": "closing",
       "label": "Close requested",
-      "doc": "d2_DialogCloseRequested is 1. The loop body can still run until main_RunFrameLoop returns 0."
+      "doc": "d2_DialogCloseRequested is 1. The loop body can still run until MASTER returns 0."
     }
   ],
   "transitions": [
@@ -198,7 +198,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -219,7 +219,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -240,7 +240,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -262,7 +262,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",
@@ -282,7 +282,7 @@
       ],
       "calls": [
         "d2_LoadForm",
-        "io_AppendText",
+        "io_Text",
         "d2_CenterDialogWindows",
         "d2_CreateRadioGroup",
         "d2_AddToRadioGroup",

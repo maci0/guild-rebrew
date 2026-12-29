@@ -10,7 +10,7 @@
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-#define stream_write vfs_WriteInt
+#define stream_write bio_wr_int
 #else
 #define stream_write vfs_WriteInt32
 #endif
@@ -33,25 +33,25 @@ typedef struct {
 	unsigned int biClrImportant;
 } BmpInfoHeader;
 
-VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
 char* vfs_fgets(char* buf, int size, void* f);
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fread(char* buf, int size, int count, char* stream);
 void vfs_WriteInt32(int, int);
-void vfs_WriteInt(int, int);
-void vfs_WriteByte(int, int);
+void bio_wr_int(int, int);
+void bio_wr_byte(int, int);
 void vfs_fseek(void* f, int off, int whence);
 
 #if defined(REBREW_GOLDDETL)
 void* m_alloc(int size, const char* tag);
 #endif
-void m_FreeTracked(void* p);
-int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
+void m_free_debug(void* p);
+int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
 /* ADDRESS: GOLDDETL 0x00401410 */
 /* ADDRESS: GOLD 0x00401410 */
 /* ADDRESS: GOLDTL 0x00401590 */
 /* ADDRESS: GOLDDE 0x00401410 */
-char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
+char bmp_GetSize(const char* name, int* width, int* height, int* bpp)
 {
 	BITMAPINFOHEADER bih;
 	char result;
@@ -61,8 +61,8 @@ char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f != 0) {
 		vfs_fseek(f, 0xe, 0);
-		vfs_ReadData((char*) &bih, 1, 0x28, f);
-		CloseVfsStream(f);
+		vfs_fread((char*) &bih, 1, 0x28, f);
+		vfs_fclose(f);
 		if (bih.biPlanes == 1 && (bih.biBitCount == 8 || bih.biBitCount == 0x18) &&
 			(bih.biCompression == 1 || bih.biCompression == 0)) {
 			if (width != 0) {
@@ -155,7 +155,7 @@ __inline static void vfs_FillBytes(char* dst, int value, int n)
 /* ADDRESS: GOLDTL 0x00401650 */
 /* ADDRESS: GOLDDETL 0x004014d0 */
 /* ADDRESS: GOLDDE 0x004014d0 */
-char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
+char bmp_GetData(const char* name, char* buf, char* palbuf, int flags)
 {
 	BmpInfoHeader bih;
 	char pal[0x300];
@@ -179,7 +179,7 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 		goto fail;
 	}
 	vfs_fseek(f, 0xe, 0);
-	vfs_ReadData((char*) &bih, 1, 0x28, f);
+	vfs_fread((char*) &bih, 1, 0x28, f);
 	if (buf == 0) {
 		flags &= ~1;
 	}
@@ -204,7 +204,7 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 			}
 			if (bih.biCompression != 1 && bih.biCompression != 0) {
 			bad_format:
-				CloseVfsStream(f);
+				vfs_fclose(f);
 			fail:
 				return 0;
 			}
@@ -242,13 +242,13 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 		pal2 = (to24 || palbuf == 0) ? (char*) m_alloc(0x300, "!bmp:tLoadBMPPal") : palbuf;
 		tmp = m_alloc(0x400, "!bmp:tLoadBMP4bPal");
 		vfs_fseek(f, 0x36, 0);
-		vfs_ReadData(tmp, 4, bih.biClrUsed, f);
+		vfs_fread(tmp, 4, bih.biClrUsed, f);
 		for (i = 0; i < (int) bih.biClrUsed; i++) {
 			pal2[i * 3 + 0] = tmp[i * 4 + 2];
 			pal2[i * 3 + 1] = tmp[i * 4 + 1];
 			pal2[i * 3 + 2] = tmp[i * 4 + 0];
 		}
-		m_FreeTracked(tmp);
+		m_free_debug(tmp);
 	}
 	if (want_pixels) {
 		if (!is24) {
@@ -260,7 +260,7 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 				row = 0;
 				col = 0;
 				while (row < abs(bih.biHeight)) {
-					vfs_ReadData((char*) pair, 1, 2, f);
+					vfs_fread((char*) pair, 1, 2, f);
 					if (pair[0] == 0) {
 						switch (pair[1]) {
 						case 0:
@@ -272,12 +272,12 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 							row = abs(bih.biHeight);
 							break;
 						case 2:
-							vfs_ReadData((char*) pair, 1, 2, f);
+							vfs_fread((char*) pair, 1, 2, f);
 							col += pair[0];
 							row += pair[1];
 							break;
 						default:
-							vfs_ReadData(pixels + row * bih.biWidth + col, pair[1] + (pair[1] & 1), 1, f);
+							vfs_fread(pixels + row * bih.biWidth + col, pair[1] + (pair[1] & 1), 1, f);
 							col += pair[1];
 							break;
 						}
@@ -289,12 +289,12 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 				}
 			}
 			else {
-				vfs_ReadData(pixels, bpr, abs(bih.biHeight), f);
+				vfs_fread(pixels, bpr, abs(bih.biHeight), f);
 			}
 		}
 		else {
 			vfs_fseek(f, 0x36, 0);
-			vfs_ReadData(pixels, bpr, abs(bih.biHeight), f);
+			vfs_fread(pixels, bpr, abs(bih.biHeight), f);
 			for (i = 0; i < abs(bih.biHeight) * bih.biWidth; i++) {
 				pair[0] = pixels[i * 3];
 				pixels[i * 3] = pixels[i * 3 + 2];
@@ -309,10 +309,10 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 				vfs_CopyBytes(pixels + i * bpr, pixels + (n - 1 - i) * bpr, bpr);
 				vfs_CopyBytes(pixels + (n - 1 - i) * bpr, tmp, bpr);
 			}
-			m_FreeTracked(tmp);
+			m_free_debug(tmp);
 		}
 	}
-	CloseVfsStream(f);
+	vfs_fclose(f);
 	if (is24 != to24 && (flags & 1)) {
 		if (to24) {
 			n = abs(bih.biHeight) * bpr;
@@ -326,7 +326,7 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 			if (pal2 == 0) {
 				pal2 = palbuf;
 			}
-			d3_QuantizeImageOctree(pixels, buf, bih.biWidth, abs(bih.biHeight), 0x100, 1, pal);
+			dl1quant(pixels, buf, bih.biWidth, abs(bih.biHeight), 0x100, 1, pal);
 			if (pal2 != 0) {
 				for (i = 0; i < 0x100; i++) {
 					pal2[i * 3 + 0] = pal[i];
@@ -337,10 +337,10 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 		}
 	}
 	if (pixels != buf) {
-		m_FreeTracked(pixels);
+		m_free_debug(pixels);
 	}
 	if (pal2 != 0 && (to24 || palbuf == 0)) {
-		m_FreeTracked(pal2);
+		m_free_debug(pal2);
 	}
 	if ((flags & 0x10) == 0x10 && buf != 0) {
 		unsigned int count;
@@ -393,7 +393,7 @@ __inline static void fill0(char* dst, int size)
 
 	n = size;
 	d = dst;
-#ifdef NOASM
+#if defined(NOASM) || defined(REBREW_GOLDDETL)
 	{
 		char* fill_dst_ = (char*) (d);
 		int fill_len_ = (int) (n);
@@ -471,7 +471,7 @@ char SaveBMP8(char* path, int width, int height, unsigned char* pixels, unsigned
 		for (i = height - 1; i >= 0; i--) {
 			vfs_fwrite(pixels + i * width, width, 1, stream);
 		}
-		CloseVfsStream(stream);
+		vfs_fclose(stream);
 		return 1;
 	}
 	return 0;
@@ -480,7 +480,7 @@ char SaveBMP8(char* path, int width, int height, unsigned char* pixels, unsigned
 /* ADDRESS: GOLD 0x00401b90 */
 /* ADDRESS: GOLDTL 0x00401ed0 */
 /* ADDRESS: GOLDDE 0x00401b90 */
-char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
+char bmp_Save24Bit(char* path, int width, int height, unsigned char* pixels)
 {
 	BITMAPFILEHEADER header;
 	BITMAPINFO info;
@@ -523,8 +523,8 @@ char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 			}
 			vfs_fwrite(row, width * 3, 1, stream);
 		}
-		CloseVfsStream(stream);
-		m_FreeTracked(row);
+		vfs_fclose(stream);
+		m_free_debug(row);
 		return 1;
 	}
 	return 0;
@@ -551,7 +551,7 @@ char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 		int w;
 		int h;
 
-		if (!vfs_ReadBmpInfo(name, &w, &h, 0)) {
+		if (!bmp_GetSize(name, &w, &h, 0)) {
 			return 0;
 		}
 		n = w * h;
@@ -560,7 +560,7 @@ char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 		return 0;
 	}
 	pix = m_alloc(n, "!bmp:GetColor(data)");
-	if (vfs_LoadBmpBuffer(name, pix, pal, 7)) {
+	if (bmp_GetData(name, pix, pal, 7)) {
 		{
 			int len;
 			unsigned int* d;
@@ -620,6 +620,6 @@ char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 		out[0] = sum[2];
 		r = 1;
 	}
-	m_FreeTracked(pix);
+	m_free_debug(pix);
 	return r;
 }

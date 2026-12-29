@@ -5,10 +5,10 @@
   "parent": "app-game-session",
   "subsystem": "app",
   "kind": "sequence",
-  "summary": "The loop at the heart of main_RunGameLoop. Each pass begins a round, finds the local player dynasty, synchronises the command queue, autosaves, runs the world HUD until the round end is requested, shows the round summary, and then runs the round end (clock to midnight, office elections, gm_RunRoundUpdate). It leaves when main_ExitGameLoopFlag is set, the frame loop refuses the handler, or 0x320 rounds have been counted.",
+  "summary": "The loop at the heart of main_PlayGame. Each pass begins a round, finds the local player dynasty, synchronises the command queue, autosaves, runs the world HUD until the round end is requested, shows the round summary, and then runs the round end (clock to midnight, office elections, main_RundenEnde). It leaves when main_ExitGameLoopFlag is set, the frame loop refuses the handler, or 0x320 rounds have been counted.",
   "sources": [
     {
-      "function": "main_RunGameLoop",
+      "function": "main_PlayGame",
       "module": "GOLDTL",
       "va": "0x005438c0",
       "basis": "native",
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_RunFrameLoop(main_RunGameLoop, 0x20007) returned nonzero."
+      "doc": "MASTER(main_PlayGame, 0x20007) returned nonzero."
     },
     {
       "name": "player_found",
@@ -116,7 +116,7 @@
     },
     {
       "id": "summary-returns",
-      "label": "d2_RunRoundSummaryDialog returns",
+      "label": "main_RundenEndeSpieler returns",
       "doc": "The player closed the round summary dialog."
     }
   ],
@@ -142,12 +142,12 @@
     {
       "id": "time-sync",
       "label": "Time sync message",
-      "doc": "Without mode bits 0x46: sim_SetSyncParams(time, 6, 0, 0), cm_RequestSysMessage(3) and wait for the command."
+      "doc": "Without mode bits 0x46: gm_SetTime(time, 6, 0, 0), cm_RequestSysMessage(3) and wait for the command."
     },
     {
       "id": "begin-turn",
       "label": "Begin player turn",
-      "doc": "The new day is set up for the player. A fresh local round calls gm_BeginPlayerTurn. A loaded or network-loaded game instead resets the world scene and HUD and, in a network game, sends system message 1 and waits for sync 0x67fff."
+      "doc": "The new day is set up for the player. A fresh local round calls main_RundenBeginnSpieler. A loaded or network-loaded game instead resets the world scene and HUD and, in a network game, sends system message 1 and waits for sync 0x67fff."
     },
     {
       "id": "command-sync",
@@ -167,7 +167,7 @@
     {
       "id": "advance-clock",
       "label": "Advance clock to 23:00",
-      "doc": "The rest of the day until 23:00 passes before the round is evaluated. gm_AdvanceGameClock is paused. Without mode bit 0x08 the game time is advanced in 30-minute steps (gm_AddTime(t, 0, 0x1e, 0)) until the hour field reaches 0x17, one cm_RequestUpdateGameTime per step."
+      "doc": "The rest of the day until 23:00 passes before the round is evaluated. main_TimerEvent is paused. Without mode bit 0x08 the game time is advanced in 30-minute steps (gm_AddTime(t, 0, 0x1e, 0)) until the hour field reaches 0x17, one cm_RequestUpdateGameTime per step."
     },
     {
       "id": "summary",
@@ -177,7 +177,7 @@
     {
       "id": "round-end",
       "label": "Round end",
-      "doc": "Offline: clock paused, time advanced to hour 0x17 in 30-minute steps, gm_AddTime(t, 0x18, 0, 0) adds 24 hours (the next day), sync parameters 6 and a final time update, clock resumed. Offline or with network sync flag 8: office elections. A nonzero election result sends staged packet 0x61 listing the dynasty ids (kinds 6 and 7); otherwise amt_SyncAllOfficeSlots. Network games wait for sync 0x24087. Then gm_RunRoundUpdate."
+      "doc": "Offline: clock paused, time advanced to hour 0x17 in 30-minute steps, gm_AddTime(t, 0x18, 0, 0) adds 24 hours (the next day), sync parameters 6 and a final time update, clock resumed. Offline or with network sync flag 8: office elections. A nonzero election result sends staged packet 0x61 listing the dynasty ids (kinds 6 and 7); otherwise amt_SyncAllOfficeSlots. Network games wait for sync 0x24087. Then main_RundenEnde."
     },
     {
       "id": "count",
@@ -208,7 +208,7 @@
       "to": "left",
       "guard": "!frame_ok",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The frame loop refused to register the game loop, which happens while loops are being unwound.",
       "src": "0x00544064"
@@ -224,7 +224,7 @@
       "from": "gate",
       "to": "round-begin",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "A new round starts.",
       "src": "0x0054407a"
@@ -275,7 +275,7 @@
       "to": "begin-turn",
       "event": "step",
       "calls": [
-        "sim_SetSyncParams",
+        "gm_SetTime",
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
@@ -288,8 +288,8 @@
       "to": "command-sync",
       "event": "step",
       "calls": [
-        "gm_BeginPlayerTurn",
-        "d3_ResetWorldSceneState",
+        "main_RundenBeginnSpieler",
+        "init_PrepareCity",
         "d2_RestoreHudPanels",
         "cm_RequestSysMessage",
         "sv_WaitForNetworkSync"
@@ -304,8 +304,8 @@
       "guard": "!(mode & 0x42) && autosave_on && !exit_loop && !(mode & 0x80)",
       "calls": [
         "cm_BeginCommandSync",
-        "he_PostSimPersonal",
-        "he_RestartMarktSupervisor",
+        "he_PersonalSupervisor",
+        "he_MarktSupervisor",
         "he_RestartAction0xa6",
         "he_ClearActivePlayerActions",
         "cm_EndCommandSync",
@@ -334,7 +334,7 @@
       "to": "world-hud",
       "event": "step",
       "calls": [
-        "ls_LoadSavePreview",
+        "opt_LoadScreenshot",
         "ls_SaveGame",
         "cm_RequestSysMessage",
         "d2_ToggleActionPopupBar",
@@ -359,7 +359,7 @@
       "to": "advance-clock",
       "event": "hud-returns",
       "calls": [
-        "tb_SetCallbackPaused"
+        "tb_PauseFunction"
       ],
       "doc": "The playable part of the round ended normally; the clock is stopped for the evening.",
       "src": "0x0054441c"
@@ -372,7 +372,7 @@
         "gm_AddTime",
         "cm_RequestUpdateGameTime",
         "cm_StepCommandQueue",
-        "d2_RunRoundSummaryDialog"
+        "main_RundenEndeSpieler"
       ],
       "doc": "The clock is run forward to 23:00 and the round summary opens.",
       "src": "0x005444a7"
@@ -415,15 +415,15 @@
       "to": "count",
       "event": "step",
       "calls": [
-        "tb_SetCallbackPaused",
+        "tb_PauseFunction",
         "gm_AddTime",
-        "sim_SetSyncParams",
+        "gm_SetTime",
         "cm_RequestUpdateGameTime",
         "amt_ProcessOfficeElections",
         "cm_EnqueueStagedPacket",
         "amt_SyncAllOfficeSlots",
         "sv_WaitForNetworkSync",
-        "gm_RunRoundUpdate"
+        "main_RundenEnde"
       ],
       "doc": "Night processing is done: the clock was moved to the end of the day, office elections were processed and the round update ran.",
       "src": "0x005444f1"
@@ -443,7 +443,7 @@
     }
   ],
   "notes": [
-    "Read from the GoldTL bytes of main_RunGameLoop between 0x544048 and 0x5446e9.",
+    "Read from the GoldTL bytes of main_PlayGame between 0x544048 and 0x5446e9.",
     "The loop that advances the clock to hour 0x17 has no bound in the code other than the hour field of the local time copy.",
     "gm_AddTime takes (time, hours, minutes, seconds): 0x1e is 30 minutes per step and 0x18 is 24 hours.",
     "main_RundenBeginn skips entities that are not locally simulated in a network game, and kind 7 slots in any network game."

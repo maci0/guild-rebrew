@@ -32,7 +32,7 @@
         "0": "none",
         "1": "d2_OpenStraftatAccusePicker",
         "2": "d2_OpenDuelTargetPicker",
-        "3": "d2_RunTalenteDialog(entity, mode, 4)"
+        "3": "ob_TalentTrainieren(entity, mode, 4)"
       },
       "doc": "Last sub dialog started."
     }
@@ -70,7 +70,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop reports that the menu should end, for example after a right click or a scene change."
     }
   ],
@@ -117,7 +117,7 @@
       "src": "d2_RunRhetoricActionsHud:21",
       "calls": [
         "d2_OpenStraftatAccusePicker",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "To send a threat letter the player is taken to the picker the code names accuse picker. The camera and UI mode are ended afterwards."
     },
@@ -143,7 +143,7 @@
       ],
       "src": "d2_RunRhetoricActionsHud:28",
       "calls": [
-        "d2_RunTalenteDialog"
+        "ob_TalentTrainieren"
       ],
       "doc": "The talents dialog opens on page 4, which this menu uses for rhetoric."
     },

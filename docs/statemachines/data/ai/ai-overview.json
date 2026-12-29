@@ -21,45 +21,45 @@
       "basis": "source"
     },
     {
-      "function": "ai_UpdateEntityTurn",
+      "function": "ai_CalcNPC",
       "module": "GOLDTL",
       "va": "0x0047d810",
       "basis": "source"
     },
     {
-      "function": "ai_RollWirtshausDice",
+      "function": "ain_WSEvalWurf",
       "module": "GOLDTL",
       "va": "0x004929e0",
       "basis": "source"
     },
     {
-      "function": "ai_UpdateEntityDrives",
+      "function": "ai_CalcBeduerfnisByTime",
       "module": "GOLDTL",
       "va": "0x0047cf60",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "ai_StepEntityTurns",
+      "function": "ai_UpdateNPCS",
       "module": "GOLDTL",
       "va": "0x0047da10",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "ai_EvalBlackjackAction",
+      "function": "ain_WS_AIEvalCommand",
       "module": "GOLDTL",
       "va": "0x00492e50",
       "basis": "source"
     },
     {
-      "function": "ai_EvaluateLaw0x09",
+      "function": "aig_eval_Umsatzsteuer",
       "module": "GOLDTL",
       "va": "0x00490c90",
       "basis": "source"
     },
     {
-      "function": "ai_EvaluateMeister",
+      "function": "ai_CalcMeister",
       "module": "GOLDTL",
       "va": "0x0047de50",
       "status": "RELOC",
@@ -107,7 +107,7 @@
     {
       "id": "to-ai-blackjack-action",
       "label": "AI move in the Wirtshaus dice game",
-      "doc": "A computer opponent has to draw or stop in the tavern game to 17: AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)."
+      "doc": "A computer opponent has to draw or stop in the tavern game to 17: AI move in the Wirtshaus dice game (ain_WS_AIEvalCommand)."
     },
     {
       "id": "to-ai-law-rate-proposal",
@@ -158,7 +158,7 @@
     {
       "id": "ai-wirtshaus-dice",
       "label": "AI dice roll in the Wirtshaus dice game",
-      "doc": "ai_RollWirtshausDice produces the dice of a computer player in the tavern dice game. The opening call rolls three dice from a table chosen by the player's skill 2 (five tiers) and may improve them by a bonus of 1 to 3 points.",
+      "doc": "ain_WSEvalWurf produces the dice of a computer player in the tavern dice game. The opening call rolls three dice from a table chosen by the player's skill 2 (five tiers) and may improve them by a bonus of 1 to 3 points.",
       "machine": "ai-wirtshaus-dice"
     },
     {
@@ -182,19 +182,19 @@
     {
       "id": "ai-law-rate-proposal",
       "label": "AI proposal for the tax rate laws 9 and 10",
-      "doc": "ai_EvaluateLaw0x09 and ai_EvaluateLaw0x0a let an AI office holder decide whether a tax rate should be changed.",
+      "doc": "aig_eval_Umsatzsteuer and aig_eval_Gildensteuer let an AI office holder decide whether a tax rate should be changed.",
       "machine": "ai-law-rate-proposal"
     },
     {
       "id": "ai-master-production",
       "label": "Meister production planning pass",
-      "doc": "One production planning pass of an AI Meister (workshop master), run from ai_EvaluateMeister.",
+      "doc": "One production planning pass of an AI Meister (workshop master), run from ai_CalcMeister.",
       "machine": "ai-master-production"
     },
     {
       "id": "ai-meister-upkeep",
       "label": "Upkeep pass of a service master",
-      "doc": "The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the duty specific to the trade.",
+      "doc": "The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_CalcMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the duty specific to the trade.",
       "machine": "ai-meister-upkeep"
     }
   ],

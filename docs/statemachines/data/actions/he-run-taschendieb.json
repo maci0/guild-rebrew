@@ -119,7 +119,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -130,7 +130,7 @@
       "event": "create",
       "guard": "thieves == 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartTaschendieb:14",
       "doc": "No thief is assigned to the order, so there is nothing to run."
@@ -230,9 +230,9 @@
         "cm_RequestTransferCurrencyNoKill",
         "gm_GetEntityTableEntry",
         "gm_FindBuildingOwner",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Each thief rolls 3 to 6 takes, walks home and is released. The sum, raised by building tech effect 1, goes to the owner and is added to the building field +0x4d. For a human owner (state 6) it is also added to field +0x18 of his entity table entry, and he gets text 0x19f4 unless gm_FindBuildingOwner returns a record with bit 0x01 at +0x1b4 set.",
       "src": "he_RunTaschendieb:262"
@@ -241,7 +241,7 @@
       "from": "s1",
       "to": "freed",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunTaschendieb:262",
       "doc": "Building or owner is gone: the record is released without paying anything out."

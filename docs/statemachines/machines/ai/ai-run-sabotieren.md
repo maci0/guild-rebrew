@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && target_ok` | Sabotage ordered | The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent. | `ret = 0x17`<br>`msg = 0x19`<br>returns `0x17` | `gm_SearchTable67` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunSabotieren:14` |
-| 1 | any state | run |  | Rejected | No sabotage takes place, because the order names no building or the building no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunSabotieren:7` |
+| 0 | any state | run | `o1_kind == 4 && target_ok` | Sabotage ordered | The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent. | `ret = 0x17`<br>`msg = 0x19`<br>returns `0x17` | `gm_SearchTable67` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `am_ExecSabotieren:14` |
+| 1 | any state | run |  | Rejected | No sabotage takes place, because the order names no building or the building no longer exists. | `ret = 0`<br>returns `0` |  | `am_ExecSabotieren:7` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunSabotieren() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecSabotieren() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -56,13 +56,13 @@ stateDiagram-v2
 | `o1_kind` | input | int | 4 | 0..32 | Kind of the order: must be 4, the target building. |
 | `target_ok` | input | bool | 1 |  | The target building exists. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunSabotieren` | C source | EXACT | GOLDTL `0x004994c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecSabotieren` | C source | EXACT | GOLDTL `0x004994c0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

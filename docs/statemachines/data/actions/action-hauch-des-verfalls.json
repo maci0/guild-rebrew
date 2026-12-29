@@ -168,7 +168,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The curse is over and the agent is free again. he_FreeAction released the record.",
+      "doc": "The curse is over and the agent is free again. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -179,11 +179,11 @@
       "event": "start",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
-        "io_FormatTextBuffer",
+        "he_ff_Handlung",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free.",
       "src": "he_StartHauchDesVerfalls:29"
@@ -194,7 +194,7 @@
       "event": "start",
       "guard": "!duplicate && !agent_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The agent does not exist, so the curse is never started.",
       "src": "he_StartHauchDesVerfalls:34"
@@ -221,7 +221,7 @@
       "event": "tick",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Release the agent if it exists (he_AssignActionSlot(0, 0, agent, 0)), free.",
       "src": "0x00578dc8"
@@ -232,7 +232,7 @@
       "event": "tick",
       "guard": "!agent_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The agent no longer exists, so the curse is dropped.",
       "src": "0x00578a40"
@@ -243,7 +243,7 @@
       "event": "tick",
       "guard": "!agent_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The agent no longer exists, so the curse is dropped.",
       "src": "0x00578a40"
@@ -254,7 +254,7 @@
       "event": "tick",
       "guard": "!agent_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The agent no longer exists, so the curse is dropped.",
       "src": "0x00578a40"
@@ -265,7 +265,7 @@
       "event": "tick",
       "guard": "!agent_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The agent no longer exists, so the curse is dropped.",
       "src": "0x00578a40"
@@ -276,7 +276,7 @@
       "event": "tick",
       "guard": "!agent_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The agent no longer exists, so the curse is dropped.",
       "src": "0x00578a40"

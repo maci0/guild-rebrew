@@ -71,7 +71,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
     }
   ],
@@ -91,7 +91,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "Frame mask 0x677c7. The body runs once before the first main_RunFrameLoop call."
+      "doc": "Frame mask 0x677c7. The body runs once before the first MASTER call."
     },
     {
       "id": "closed",
@@ -130,7 +130,7 @@
       "to": "open",
       "guard": "mode == 0x20",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player does not yet meet the listed level: the text explains this and offers to request anyway or to leave.",
@@ -141,7 +141,7 @@
       "to": "open",
       "guard": "mode == 0x10",
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player meets the level: two text lines and a single confirm entry are shown.",
@@ -176,15 +176,15 @@
         "close_requested = 1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_CheckEntityType",
         "cm_SendCopyEntityData",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_ResetSelectionAndInput",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown.",
-      "src": "d2_ConfirmMeisterbrief:45"
+      "src": "d2_ConfirmMeisterbrief:44"
     },
     {
       "from": "open",
@@ -195,10 +195,10 @@
         "close_requested = 1"
       ],
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "A request for this building is already pending, so the dialog closes without a second packet and without the notice.",
-      "src": "d2_ConfirmMeisterbrief:71"
+      "src": "d2_ConfirmMeisterbrief:70"
     },
     {
       "from": "open",
@@ -209,7 +209,7 @@
         "close_requested = 1"
       ],
       "doc": "The player chooses the decline entry, which exists only in the two entry layout.",
-      "src": "d2_ConfirmMeisterbrief:73"
+      "src": "d2_ConfirmMeisterbrief:72"
     },
     {
       "from": "open",
@@ -220,7 +220,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The request window is removed.",
-      "src": "d2_ConfirmMeisterbrief:78"
+      "src": "d2_ConfirmMeisterbrief:77"
     }
   ],
   "notes": [

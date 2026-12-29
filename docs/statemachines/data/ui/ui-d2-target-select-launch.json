@@ -58,7 +58,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+      "doc": "sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "has_building",
@@ -133,7 +133,7 @@
       "guard": "action == 0",
       "calls": [
         "d2_InitPlayerBar",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_RunCityScrollMapDialog",
         "d2_ConfirmEinbruch"
       ],
@@ -146,7 +146,7 @@
       "guard": "action == 1",
       "calls": [
         "d2_InitPlayerBar",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_RunCityScrollMapDialog",
         "d2_OpenRaubzugDialog"
       ],
@@ -159,7 +159,7 @@
       "guard": "action == 2 && is_town_watch",
       "calls": [
         "d2_InitPlayerBar",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_RunCityScrollMapDialog",
         "d2_ShowThievesGuildSpyDialog"
       ],
@@ -172,7 +172,7 @@
       "guard": "action == 2",
       "calls": [
         "d2_InitPlayerBar",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_RunCityScrollMapDialog",
         "d2_ShowThievesGuildSpyDialog"
       ],
@@ -224,7 +224,7 @@
       "to": "idle",
       "event": "picker-closed",
       "calls": [
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "Camera and UI mode are ended.",
       "src": "d2_StartGrabpflege:11"

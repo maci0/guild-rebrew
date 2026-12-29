@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-shadow-system-lifecycle.json`](../../data/engi
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-Gold only: d3_InitShadowSystem allocates the shadow working buffers and the texture cache, d3_ShutdownShadowSystem frees them. The texture size range is clamped to what the device supports.
+Gold only: d3s_Init allocates the shadow working buffers and the texture cache, d3s_Done frees them. The texture size range is clamped to what the device supports.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-shadow-system-lifecycle)
 
@@ -37,14 +37,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not initialised | init |  | Ready | The maximum shadow texture size is capped by the device limit at 0xfe7998 and the minimum by the maximum. A buffer of 48 bytes per grid cell and one of 600 bytes per 16 cells are allocated, colour factors reset to 1 and the texture cache created. | `cells = grid * grid` | `m_alloc` `d3s_CreateCache` | `0x0045ad70` |
-| 1 | Ready | shutdown |  | Not initialised | Both buffers and the texture cache are freed, the limits zeroed, and the software shadow mesh destroyed if one exists. | `cells = 0`<br>`has_mesh = 0` | `m_FreeTracked` `d3s_FreeCache` `d3sm_Destroy` | `d3_ShutdownShadowSystem:14` |
+| 1 | Ready | shutdown |  | Not initialised | Both buffers and the texture cache are freed, the limits zeroed, and the software shadow mesh destroyed if one exists. | `cells = 0`<br>`has_mesh = 0` | `m_free_debug` `d3s_FreeCache` `d3sm_Destroy` | `d3s_Done:14` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | d3_InitShadowSystem() | Engine start. The only call (Gold 0x0043bfc0, inside the function inventoried as d2_RunCharacterDebugDialog, right after d3_InitFloorTileRenderer) passes minSize from 0x00fe7420 and constants for the rest: maxSize 0x80, cache count 0x40, cache age 0x20, gridSize 0x40, gridParam 0x20; flag comes from register ebx. |
-| `shutdown` | d3_ShutdownShadowSystem() | Engine shutdown (called from d3_Shutdown). |
+| `init` | d3s_Init() | Engine start. The only call (Gold 0x0043bfc0, in GOLD.d3_Init, right after d3fl_Init) passes minSize from 0x00fe7420 and constants for the rest: maxSize 0x80, cache count 0x40, cache age 0x20, gridSize 0x40, gridParam 0x20; flag comes from register ebx. |
+| `shutdown` | d3s_Done() | Engine shutdown (called from d3_Close). |
 
 ## Variables
 
@@ -58,12 +58,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_InitShadowSystem` | native disassembly | RELOC | GOLD `0x0045ad70` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
-| `d3_ShutdownShadowSystem` | C source | RELOC | GOLD `0x0045aed0` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
+| `d3s_Init` | native disassembly | RELOC | GOLD `0x0045ad70` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
+| `d3s_Done` | C source | RELOC | GOLD `0x0045aed0` | [`d3_shadow.c`](../../../../src/Develop/Units/d3/d3_shadow.c) |
 
 ## Notes
 
-- Both functions were read from Europa1400Gold.exe and agree with the C text of d3_InitShadowSystem and d3_ShutdownShadowSystem.
-- The Gold functions d3_BuildShadowLodMesh (0x0045af40), d3_BuildShadowGridMesh (0x0045b500) and d3_SubmitShadowDecal (0x0045b8c0, which calls the other two) were read natively for global writes. The only globals they store are the fill counters of the two working buffers allocated by d3_InitShadowSystem: 0x00fb9220 for the position buffer at 0x00fb9258 (0x0045b214, 0x0045b632, 0x0045bca5) and 0x00fb925c for the UV buffer at 0x00fb9218 (0x0045b3ee, 0x0045b79a). Init, shutdown and d3_InvalidateSceneRenderCache reset both to 0, so they do not change the lifecycle state and are not modeled.
-- The supermap at 0x633df8 is created with d3sm_CreateMap(0, -(0x633dcc), 1) by d3_LoadScene (GOLD 0x0044be60, RELOC, d3_LoadScene:170) and by d3_SelectSceneContext (GOLD call at 0x00447d75) when the scene has no floor; when a floor is present both destroy it with d3sm_Destroy and clear the pointer, otherwise an existing one is rebuilt with d3sm_Rebuild.
+- Both functions were read from Europa1400Gold.exe and agree with the C text of d3s_Init and d3s_Done.
+- The Gold functions GenerateFloorShadow (0x0045af40), GenerateSupermapShadow (0x0045b500) and GenerateShadowPolys (0x0045b8c0, which calls the other two) were read natively for global writes. The only globals they store are the fill counters of the two working buffers allocated by d3s_Init: 0x00fb9220 for the position buffer at 0x00fb9258 (0x0045b214, 0x0045b632, 0x0045bca5) and 0x00fb925c for the UV buffer at 0x00fb9218 (0x0045b3ee, 0x0045b79a). Init, shutdown and d3_InvalidateAll reset both to 0, so they do not change the lifecycle state and are not modeled.
+- The supermap at 0x633df8 is created with d3sm_Create(0, -(0x633dcc), 1) by d3_LoadScene (GOLD 0x0044be60, RELOC, d3_LoadScene:170) and by d3_SelectUniverse (GOLD call at 0x00447d75) when the scene has no floor; when a floor is present both destroy it with d3sm_Destroy and clear the pointer, otherwise an existing one is rebuilt with d3sm_Update.
 - The TL builds have no functions with these names in this file.

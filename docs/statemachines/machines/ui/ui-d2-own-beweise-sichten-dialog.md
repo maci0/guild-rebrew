@@ -41,19 +41,19 @@ stateDiagram-v2
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
 | Build list |  | choice | The game groups the evidence (Beweise) the player holds by accused person. gm_CollectEntityCrimesByGroup fills ids and two counters per group. Each found record gets a card at y = 10 + i * 0x69 and a right aligned text "%i (%i) %s". |  |
 | Dialog loop |  | normal | The player sees one card per accused person with the amount of evidence, and can open the details of any of them. Form privillegien\Beweise_Sichten with scroll buttons, frame mask 0x657c7. |  |
-| Closed |  | final | The evidence list is gone and the camera and interface return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode. |  |
+| Closed |  | final | The evidence list is gone and the camera and interface return to normal play. d2_DestroyForm and sv_ZoomOut. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Build list | The player opens the list of evidence they have collected against others. | `close_requested = 0`<br>`empty_text = 0`<br>`details_for = -1` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_AddWindowScrollButtons` `gm_CollectEntityCrimesByGroup` `gm_LookupEntityRecordById` `d2_BuildPersonStatusDesc` | `d2_RunOwnBeweiseSichtenDialog:20` |
+| 0 | Not running | enter |  | Build list | The player opens the list of evidence they have collected against others. | `close_requested = 0`<br>`empty_text = 0`<br>`details_for = -1` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d2_AddWindowScrollButtons` `gm_CollectEntityCrimesByGroup` `gm_LookupEntityRecordById` `d2_BuildPersonStatusDesc` | `d2_RunOwnBeweiseSichtenDialog:20` |
 | 1 | Build list | automatic | `count != 0` | Dialog loop | At least one accused person exists. Each gets a card with two counters and a singular or plural word (text 0x1748 or 0x1749). |  | `d2_DrawPersonCard` `d2_CreateRightAlignedText` `d2_SetOverlayAnimation` | `d2_RunOwnBeweiseSichtenDialog:43` |
-| 2 | Build list | automatic |  | Dialog loop | The player holds no evidence, so the dialog only shows a text saying so. | `empty_text = 1` | `io_AppendText` `d2_SetOverlayAnimation` | `d2_RunOwnBeweiseSichtenDialog:73` |
+| 2 | Build list | automatic |  | Dialog loop | The player holds no evidence, so the dialog only shows a text saying so. | `empty_text = 1` | `io_Text` `d2_SetOverlayAnimation` | `d2_RunOwnBeweiseSichtenDialog:73` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player closes the list with the right mouse button. | `close_requested = 1` |  | `d2_RunOwnBeweiseSichtenDialog:78` |
 | 4 | Dialog loop | press | `card > -1 && card < count` | Dialog loop | The player presses a person card and the detailed evidence against that person opens. | `details_for = card` | `d2_ShowBeweiseDetails` | `d2_RunOwnBeweiseSichtenDialog:90` |
 | 5 | Dialog loop | press |  | Dialog loop | The player pressed something other than a person card, for example a scroll button; no details open. The pressed element is not a card. |  |  | `d2_RunOwnBeweiseSichtenDialog:83` |
-| 6 | Dialog loop | frame | `close_requested` | Closed | The player asked to close, so the list window is removed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunOwnBeweiseSichtenDialog:97` |
+| 6 | Dialog loop | frame | `close_requested` | Closed | The player asked to close, so the list window is removed. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunOwnBeweiseSichtenDialog:97` |
 | 7 | Dialog loop | frame |  | Dialog loop | Nothing closed the list this frame; it stays on screen. |  |  | `d2_RunOwnBeweiseSichtenDialog:97` |
 
 ## Events
@@ -63,7 +63,7 @@ stateDiagram-v2
 | `enter` | d2_RunOwnBeweiseSichtenDialog(unused) | The game calls the function and the screen or dialog opens. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 | `press` | Element pressed | The player presses a control in the list. d2_DialogButtonAction is not -1 and no right click happened in this frame. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
+| `frame` | MASTER returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
 
 ## Variables
 
@@ -83,4 +83,4 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_DialogButtonAction is not reset inside the loop by this function. Whether main_RunFrameLoop resets it each frame is not shown in this file.
+- d2_DialogButtonAction is not reset inside the loop by this function. Whether MASTER resets it each frame is not shown in this file.

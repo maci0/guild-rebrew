@@ -91,7 +91,7 @@ stateDiagram-v2
 | 14 | 8 Fifth card | frame |  | 9 Final bet | The fifth card is laid out on the table and the final bet follows. | `cards_shown = 5` | `d2_LayoutCardGameRow` `gm_StepCardGameRound` | `0x005e7915` |
 | 15 | 9 Final bet | click-bet |  | 10 Settle | The player places the last bet. | `bet_from_slider = !ai_opens` | `gm_StepCardGameRound` `d2_LayoutCardGameRow` | `0x005e7955` |
 | 16 | 9 Final bet | click-quit |  | Close requested | The player gives up during the last bet. |  |  | `0x005e798e` |
-| 17 | 10 Settle | frame |  | 11 Round over | The round is settled and the winner announced. | `cards_shown = 5` | `gm_StepCardGameRound` `d2_LayoutCardGameRow` `io_FormatTextBuffer` | `0x005e7998` |
+| 17 | 10 Settle | frame |  | 11 Round over | The round is settled and the winner announced. | `cards_shown = 5` | `gm_StepCardGameRound` `d2_LayoutCardGameRow` `io_sprintf` | `0x005e7998` |
 | 18 | 11 Round over | click-continue |  | Close requested | The player acknowledges the result and leaves the table. |  |  | `0x005e7a66` |
 
 ## Events

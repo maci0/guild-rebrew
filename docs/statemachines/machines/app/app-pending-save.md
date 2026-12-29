@@ -2,9 +2,9 @@
 
 Generated from [`data/app/app-pending-save.json`](../../data/app/app-pending-save.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (MASTER)](app-frame-loop.md)
 
-Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in cm_SaveRequestTitle with cm_SaveRequestSlot triggers ls_SaveNetworkGame; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.
+Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in cm_SaveRequestTitle with cm_SaveRequestSlot triggers opt_MakeNetworkSave; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-pending-save)
 
@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing pending | request-save |  | Save title pending | A command asked for a named save; it will be written at the end of a frame. |  |  | `main_RunFrameLoop:529` |
-| 1 | Countdown running | request-save |  | Save title pending | A named save is requested while a countdown already runs. |  |  | `main_RunFrameLoop:529` |
+| 0 | Nothing pending | request-save |  | Save title pending | A command asked for a named save; it will be written at the end of a frame. |  |  | `MASTER:533` |
+| 1 | Countdown running | request-save |  | Save title pending | A named save is requested while a countdown already runs. |  |  | `MASTER:533` |
 | 2 | Nothing pending | request-wait |  | Countdown running | Another player asked for a save-and-wait; it runs at the next frame end that allows saving. | `countdown++` |  | `cm_ExSysMessage:149` |
 | 3 | Countdown running | request-wait |  | Countdown running | A further request while the countdown runs adds one more save-and-wait frame. | `countdown++` |  | `cm_ExSysMessage:149` |
 | 4 | Save title pending | request-wait |  | Save title pending | A save-and-wait request arrives while a named save is still waiting. | `countdown++` |  | `cm_ExSysMessage:149` |
-| 5 | Save title pending | frame | `!hold && countdown > 1` | Countdown running | Saving is allowed: the named save is written and the countdown continues. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`countdown--`<br>`waits++` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop:530` |
-| 6 | Save title pending | frame | `!hold` | Nothing pending | The title is copied and cm_SaveRequestTitle[0] is zeroed before the save. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`waits += countdown > 0 ? 1 : 0`<br>`countdown = 0` | `ls_SaveNetworkGame` `cm_SaveGameAndWait` | `main_RunFrameLoop:530` |
-| 7 | Countdown running | frame | `!hold && countdown > 1` | Countdown running | One more save-and-wait frame; more remain. | `countdown--`<br>`waits++` | `cm_SaveGameAndWait` | `main_RunFrameLoop:547` |
-| 8 | Countdown running | frame | `!hold` | Nothing pending | The last save-and-wait frame ran. | `countdown = 0`<br>`waits++` | `cm_SaveGameAndWait` | `main_RunFrameLoop:547` |
+| 5 | Save title pending | frame | `!hold && countdown > 1` | Countdown running | Saving is allowed: the named save is written and the countdown continues. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`countdown--`<br>`waits++` | `opt_MakeNetworkSave` `cm_SaveGameAndWait` | `MASTER:534` |
+| 6 | Save title pending | frame | `!hold` | Nothing pending | The title is copied and cm_SaveRequestTitle[0] is zeroed before the save. | `name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)`<br>`waits += countdown > 0 ? 1 : 0`<br>`countdown = 0` | `opt_MakeNetworkSave` `cm_SaveGameAndWait` | `MASTER:534` |
+| 7 | Countdown running | frame | `!hold && countdown > 1` | Countdown running | One more save-and-wait frame; more remain. | `countdown--`<br>`waits++` | `cm_SaveGameAndWait` | `MASTER:551` |
+| 8 | Countdown running | frame | `!hold` | Nothing pending | The last save-and-wait frame ran. | `countdown = 0`<br>`waits++` | `cm_SaveGameAndWait` | `MASTER:551` |
 
 ## Events
 
@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `MASTER` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `cm_ExSysMessage` | C source | EXACT | GOLDTL `0x004c9550` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

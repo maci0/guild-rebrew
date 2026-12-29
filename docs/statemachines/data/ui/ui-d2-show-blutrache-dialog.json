@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, cost) == 1."
+      "doc": "sv_CompareSpielerAps(player, cost) == 1."
     },
     {
       "name": "idx",
@@ -122,7 +122,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "d2_DestroyForm and d3_EndCameraAndUiMode.",
+      "doc": "d2_DestroyForm and sv_ZoomOut.",
       "kind": "final"
     }
   ],
@@ -137,7 +137,7 @@
       ],
       "calls": [
         "he_HasActiveAction0xa0",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "d2_SetElementValue"
       ],
       "src": "d2_ShowBlutracheDialog:95",
@@ -153,7 +153,7 @@
       ],
       "calls": [
         "he_HasActiveAction0xa0",
-        "gm_GetElapsedMinutes",
+        "gm_time_DeltaTime",
         "d2_SetElementValue"
       ],
       "src": "d2_ShowBlutracheDialog:92",
@@ -170,7 +170,7 @@
       ],
       "calls": [
         "d2_GetControlValue",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "d2_ShowBlutracheDialog:99",
       "doc": "On opening, nothing is booked, so the player can pick an option with the slider."
@@ -213,7 +213,7 @@
       ],
       "calls": [
         "d2_GetControlValue",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "d2_ShowBlutracheDialog:99",
       "doc": "The player moved the slider; the text shows the newly selected option and its action point cost."
@@ -264,11 +264,11 @@
         "sent = 1"
       ],
       "calls": [
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerAps",
         "gm_ModifyHealth",
         "cm_SendCopyEntityData",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index.",
       "src": "d2_ShowBlutracheDialog:120"
@@ -279,7 +279,7 @@
       "event": "btn-cancel",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_ShowBlutracheDialog:135",
       "doc": "The player cancels with the second button."
@@ -290,7 +290,7 @@
       "event": "rmb",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_ShowBlutracheDialog:114",
       "doc": "The player right clicks to leave the dialog."

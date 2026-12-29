@@ -48,7 +48,7 @@ stateDiagram-v2
 | Receiving chunks |  | normal | The server collects the savegame chunks from the host. |  |
 | Upload complete |  | final | Flag 8 cleared. The receive loop ends on its next pass. |  |
 | Datatransfer failed |  | final | A connection failure ended the server thread. |  |
-| Loop left by shutdown |  | final | The server was told to stop during the upload. srv_RecvGame still runs on whatever was received. |  |
+| Loop left by shutdown |  | final | The server was told to stop during the upload. ls_RecvGame still runs on whatever was received. |  |
 
 ## Transitions
 
@@ -61,10 +61,10 @@ stateDiagram-v2
 | 4 | Receiving chunks | packet | `cmd == 9` | Receiving chunks | One more chunk of the savegame arrived. | `received += 0x80` |  | `srv_LoadBuf:109` |
 | 5 | Receiving chunks | packet | `cmd == 8` | Receiving chunks | A second command 8 restarts the download with a new buffer. The old buffer is not freed here. | `total = size`<br>`received = 0` | `m_alloc` | `srv_LoadBuf:85` |
 | 6 | Receiving chunks | packet |  | Receiving chunks | Other types are ignored while received is below total_size. |  |  | `srv_LoadBuf:112` |
-| 7 | Waiting for command 8 | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:229` |
-| 8 | Receiving chunks | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:229` |
-| 9 | Waiting for command 8 | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:207` |
-| 10 | Receiving chunks | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:207` |
+| 7 | Waiting for command 8 | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:214` |
+| 8 | Receiving chunks | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:214` |
+| 9 | Waiting for command 8 | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:192` |
+| 10 | Receiving chunks | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:192` |
 
 ## Events
 

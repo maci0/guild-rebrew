@@ -63,7 +63,7 @@
     {
       "id": "prepare",
       "label": "PrepareFloorWater(floor)",
-      "doc": "The terrain code rebuilds a tile, called from the function in d3_BuildFloorGeometry:51."
+      "doc": "The terrain code rebuilds a tile, called from the function in d3fl_CalcDivision:51."
     }
   ],
   "initial": "idle",
@@ -155,7 +155,7 @@
         "water = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "The water texture covers no sample of the tile. The slot index is set to 0xff, marking it as dry, and the mask is freed.",
       "src": "0x0043dc53"
@@ -165,7 +165,7 @@
       "to": "heights",
       "calls": [
         "m_alloc",
-        "d3_InterpolateByteSpan"
+        "DrawHeightStrip"
       ],
       "doc": "Water exists. The height map is allocated if missing and filled by interpolating along rows and columns.",
       "src": "0x0043de61"
@@ -175,7 +175,7 @@
       "to": "regions",
       "calls": [
         "m_alloc",
-        "d3_FillWaterRegion"
+        "DoFloodFill"
       ],
       "doc": "A label buffer is allocated and every unlabeled water sample starts a fill that numbers its whole region.",
       "src": "0x0043e0da"
@@ -186,10 +186,10 @@
       "guard": "regions_changed",
       "calls": [
         "m_alloc",
-        "m_FreeTracked",
-        "d3_FindTextureByName",
-        "d3_LoadOrReuseTexture",
-        "d3_AddRefTexture"
+        "m_free_debug",
+        "ts_Find",
+        "ts_LoadBMP",
+        "ts_IncRefCount"
       ],
       "doc": "The region count changed. A new table is allocated, old records are carried over and new ones get the texture EF_WASS_06A_2T_W_AN0.",
       "src": "0x0043e217"
@@ -214,7 +214,7 @@
       ],
       "calls": [
         "m_alloc",
-        "m_FreeTracked",
+        "m_free_debug",
         "d3_MapWaterRangeIndex"
       ],
       "doc": "All 64 cells were processed. Regions that end up without geometry are dropped with the text \"PrepareFloorWater: removed region ...\".",
@@ -225,7 +225,7 @@
       "to": "release",
       "guard": "!water",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Work buffers are freed and the tile turns out dry.",
       "src": "0x0043ec78"
@@ -234,7 +234,7 @@
       "from": "cleanup",
       "to": "idle",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "Work buffers are freed and the tile is flagged for redraw (mask 1 of +0x8036).",
       "src": "0x0043ecf1"
@@ -246,15 +246,15 @@
         "released = 1"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
-      "doc": "The region table and the height map are freed and the tile is flagged for redraw (mask 1 of +0x8036). The d3_ReleaseTexture loop at 0x0043ec89 runs over the region count at +0x8035, which the function cleared at 0x0043db89 and no dry path refills, so it releases nothing and the region textures keep their references.",
+      "doc": "The region table and the height map are freed and the tile is flagged for redraw (mask 1 of +0x8036). The ts_Delete loop at 0x0043ec89 runs over the region count at +0x8035, which the function cleared at 0x0043db89 and no dry path refills, so it releases nothing and the region textures keep their references.",
       "src": "0x0043ecf1"
     }
   ],
   "notes": [
     "PrepareFloorWater has 4.5 KB of native code. Verified there: the order of the phases and their entry addresses, every allocation and free, the dry tile paths (0x0043dc23, 0x0043dc53) and the final flag write at 0x0043ecf1.",
-    "Unverified remainder: the per sample arithmetic of the mask build (0x0043dc53 to 0x0043de00), the diagonal case switch at 0x0043e07b, the fill routine d3_FillWaterRegion, and the per cell strip and triangle loops from 0x0043e42e to 0x0043ebce. They were read in the C source only, and the C source is not byte exact.",
+    "Unverified remainder: the per sample arithmetic of the mask build (0x0043dc53 to 0x0043de00), the diagonal case switch at 0x0043e07b, the fill routine DoFloodFill, and the per cell strip and triangle loops from 0x0043e42e to 0x0043ebce. They were read in the C source only, and the C source is not byte exact.",
     "The cleanup state includes the label and mask frees at 0x0043ebd8 and 0x0043ebed and the cell cleanup at 0x0043ec0b to 0x0043ec76.",
     "GOLD has its own version at 0x00440360 (GOLD.PrepareFloorWater:1) whose tiles own raw point and polygon arrays instead of strip tables. GOLDDETL: 0x00436740. Neither was compared with the GOLDTL code."
   ]

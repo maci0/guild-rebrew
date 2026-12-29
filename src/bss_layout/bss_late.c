@@ -73,12 +73,12 @@ int cm_NextActionChainId = 0;
 int srv_AllPlayersSynced = 0;
 void* srv_ThreadHandle = 0;
 char g_gap_11764098[8] = {0};
-struct ALLOC_GROUP_NODE m_AllocRoot = {0};
+struct ALLOC_GROUP_NODE m_groups = {0};
 char g_gap_117640c8[24] = {0};
 ERROR_STORAGE Error_Storage = {0};
 char g_gap_117660e4[28] = {0};
 char err_LogPath[260] = {0};
-void* err_OutputHandle = 0;
+void* err_conout = 0;
 #if defined(REBREW_SERVERDE)
 unsigned char _dpad_1009aca4[88];
 unsigned char _dpad_100a8cfc[2832];

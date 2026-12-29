@@ -91,7 +91,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -108,7 +108,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0055ab2a",
       "doc": "The side change is over or was cancelled; the record is released."
@@ -119,7 +119,7 @@
       "event": "step",
       "guard": "passes <= 0 || remaining <= 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0055a955",
       "doc": "No passes or no entities are left to convert, so the side change is complete."

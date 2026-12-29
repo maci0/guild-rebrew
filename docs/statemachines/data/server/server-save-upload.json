@@ -110,7 +110,7 @@
     {
       "id": "aborted",
       "label": "Loop left by shutdown",
-      "doc": "The server was told to stop during the upload. srv_RecvGame still runs on whatever was received.",
+      "doc": "The server was told to stop during the upload. ls_RecvGame still runs on whatever was received.",
       "kind": "final"
     }
   ],
@@ -206,28 +206,28 @@
       "from": "await-size",
       "to": "failed",
       "event": "io-fail",
-      "src": "ServerMainThread:229",
+      "src": "ServerMainThread:214",
       "doc": "A connection failed during the upload."
     },
     {
       "from": "receiving",
       "to": "failed",
       "event": "io-fail",
-      "src": "ServerMainThread:229",
+      "src": "ServerMainThread:214",
       "doc": "A connection failed during the upload."
     },
     {
       "from": "await-size",
       "to": "aborted",
       "event": "shutdown",
-      "src": "ServerMainThread:207",
+      "src": "ServerMainThread:192",
       "doc": "The host game asked the server to stop during the upload."
     },
     {
       "from": "receiving",
       "to": "aborted",
       "event": "shutdown",
-      "src": "ServerMainThread:207",
+      "src": "ServerMainThread:192",
       "doc": "The host game asked the server to stop during the upload."
     }
   ],

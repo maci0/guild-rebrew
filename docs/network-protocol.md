@@ -289,14 +289,14 @@ schema.
 
 | Opcode | Length | GoldTL client dispatch | English server game dispatch |
 | --- | --- | --- | --- |
-| `00` | `0x91` default | `cm_ChkCommandType` | `cm_ChkCommandType` |
+| `00` | `0x91` default | `cm_ExNone` | `cm_ExNone` |
 | `01` | `0x91` default | `cm_MarkAndReturn` | `cm_MarkAndReturn` |
 | `02` | `0x91` default | `cm_RejectCommand` | `cm_RejectCommand` |
-| `03` | `0x1c` | `cm_ChkCommandType` | `cm_ChkCommandType` |
+| `03` | `0x1c` | `cm_ExNone` | `cm_ExNone` |
 | `04` | `0x11` | `cm_OrCommandFlags` | `cm_MarkAndReturn` |
-| `05` | `0x91` default | `cm_ChkCommandType` | `cm_ChkCommandType` |
-| `06` | `0x91` default | `cm_ChkCommandType` | `cm_ChkCommandType` |
-| `07` | `0x91` default | `cm_ChkCommandType` | `cm_ChkCommandType` |
+| `05` | `0x91` default | `cm_ExNone` | `cm_ExNone` |
+| `06` | `0x91` default | `cm_ExNone` | `cm_ExNone` |
+| `07` | `0x91` default | `cm_ExNone` | `cm_ExNone` |
 | `08` | `0x14` | `cm_AllocateLoadBuffer` | `cm_MarkAndReturn` |
 | `09` | `0x91` default | `cm_AppendLoadChunk` | `cm_MarkAndReturn` |
 | `0a` | `0x50` | `cm_CreateGebaeude` | `cm_ExAllocRaum` |
@@ -324,49 +324,49 @@ schema.
 | `20` | variable | `cm_ExSysMessage` | `cm_ExSysMessage` |
 | `21` | `0x18` | `cm_ExRemoveSpieler` | `cm_ExKillSpieler` |
 | `22` | `0x3d` | `cm_ExAddStraftat` | `cm_ExAddStraftat` |
-| `23` | `0x18` | `cm_ExRemoveStraftat` | `cm_ChainNoop` |
-| `24` | `0x18` | `cm_ExLinkEvidence` | `cm_ChainNoop` |
-| `25` | `0x1c` | `cm_ExClearEvidenceLink` | `cm_ChainNoop` |
+| `23` | `0x18` | `cm_ExKillStraftat` | `cm_ChainNoop` |
+| `24` | `0x18` | `cm_ExAddBeweis` | `cm_ChainNoop` |
+| `25` | `0x1c` | `cm_ExKillBeweis` | `cm_ChainNoop` |
 | `26` | `0x18` | `cm_ExSendCutInfo` | `cm_ChainNoop` |
-| `27` | `0x18` | `cm_ExAllocCutscene` | `cm_ExAllocCutscene` |
-| `28` | `0x14` | `cm_ExCreateCutsceneEntry` | `cm_ChainNoop` |
-| `29` | `0x18` | `cm_ExAddCutsceneParticipant` | `cm_ChainNoop` |
-| `2a` | `0x18` | `cm_ExRemoveCutsceneParticipant` | `cm_ChainNoop` |
-| `2b` | `0x1c` | `cm_ExRemoveLinkedObject` | `cm_ExRemoveLinkedObject` |
+| `27` | `0x18` | `cm_ExStartCutscene` | `cm_ExStartCutscene` |
+| `28` | `0x14` | `cm_ExAllocCutscene` | `cm_ChainNoop` |
+| `29` | `0x18` | `cm_ExAddPlayerToCutscene` | `cm_ChainNoop` |
+| `2a` | `0x18` | `cm_ExDelPlayerInCutscene` | `cm_ChainNoop` |
+| `2b` | `0x1c` | `cm_ExKillObjekt` | `cm_ExKillObjekt` |
 | `2c` | `0x21` | `plt_ExecutePlantSlotCommand` | `cm_ChainRecordLookup` |
 | `2d` | `0x1f` | `cm_ExAllocThemaPredigt` | `cm_ExAllocThemaPredigt` |
 | `2e` | `0x20` | `cm_ExWalkToDummyAction` | `cm_ChainNoop` |
 | `2f` | `0x3c` | `cm_ExChrWalkToDummy` | `cm_ChainNoop` |
 | `30` | `0x3c` | `cm_ExChrGotoSceneObject` | `cm_ChainNoop` |
-| `31` | `0x14` | `cm_ExCancelCharacterActions` | `cm_ChainNoop` |
-| `32` | `0x30` | `cm_SetCharacterPosition` | `cm_ChainNoop` |
+| `31` | `0x14` | `cm_ExChrAbort` | `cm_ChainNoop` |
+| `32` | `0x30` | `cm_ExChrSetPos` | `cm_ChainNoop` |
 | `33` | `0x18` | `cm_ExCreateAction0x38` | `cm_ChainNoop` |
 | `34` | `0x1c` | `cm_ExSpawnBuildingCharacter` | `cm_ChainNoop` |
 | `35` | `0x5d` | `cm_ExChrGotoBuilding` | `cm_ChainNoop` |
-| `36` | `0x1c` | `cm_ExUseGate` | `cm_ChainNoop` |
-| `37` | `0x45` | `cm_ExPlayCharacterAnimation` | `cm_ChainNoop` |
+| `36` | `0x1c` | `cm_ExChrUseGate` | `cm_ChainNoop` |
+| `37` | `0x45` | `cm_ExChrPlayAni` | `cm_ChainNoop` |
 | `38` | `0x1c` | `cm_ExSetGebBesitzer` | `cm_ExSetGebBesitzer` |
 | `39` | `0x18` | `cm_ExAssignResidence` | `cm_ExSetWohnsitz` |
 | `3a` | `0x18` | `cm_ExGebUpgrade` | `cm_ExSetGebUpgrade` |
-| `3b` | `0x14` | `cm_ExDestroyBuilding` | `cm_ExDestroyBuilding` |
+| `3b` | `0x14` | `cm_ExGebDestroy` | `cm_ExGebDestroy` |
 | `3c` | `0x20` | `cm_ExUpdateStraftatState` | `cm_ChainNoop` |
 | `3d` | `0x27` | `cm_ClientExEmployWorker` | `cm_ExEmployWorker` |
 | `3e` | `0x34` | `cm_ExSwapEntityModel` | `cm_ChainNoop` |
 | `3f` | `0x91` default | `cm_ExSetMarktSlot` | `cm_ChainNoop` |
 | `40` | `0x2f` | `cm_ExMarktSlotDelta` | `cm_ChainNoop` |
 | `41` | `0x4a` | `cm_ExUpdateCityEconomy` | `cm_ChainNoop` |
-| `42` | `0x14` | `cm_ExUpdateBuildingSmoke` | `cm_ChainNoop` |
+| `42` | `0x14` | `cm_ExUpdateSmoke` | `cm_ChainNoop` |
 | `43` | `0x14` | `cm_ExUpdateResidenceDecor` | `cm_ChainNoop` |
-| `44` | `0x17` | `cm_ExAssignOffice` | `cm_ExAssignOffice` |
+| `44` | `0x17` | `cm_ExAmtsbewerbung` | `cm_ExAmtsbewerbung` |
 | `45` | `0x1f` | `cm_ClientExExecuteOffice` | `cm_ExExecuteOffice` |
-| `46` | `0x19` | `cm_ExSetLaw` | `cm_ChainNoop` |
+| `46` | `0x19` | `cm_ExSetGesetz` | `cm_ChainNoop` |
 | `47` | `0x1c` | `cm_ExChangePlayerHe` | `cm_ChainNoop` |
 | `48` | `0x15` | `cm_ExSetEntityLevel` | `cm_ChainNoop` |
 | `49` | `0x36` | `cm_ExAllocCharacter` | `cm_ExAllocCharacter` |
 | `4a` | `0x14` | `cm_ExKillTransporter` | `cm_ExKillTransporter` |
-| `4b` | `0x90` | `cm_ExBroadcastChatMessage` | `cm_ExCondWrite` |
+| `4b` | `0x90` | `cm_ExChatMessage` | `cm_ExCondWrite` |
 | `4c` | `0x35` | `cm_ExCreateGeb` | `cm_ExCreateGeb` |
-| `4d` | `0x14` | `cm_ExStopEntityScript` | `cm_ExCondWrite` |
+| `4d` | `0x14` | `cm_ExChrKillScript` | `cm_ExCondWrite` |
 | `4e` | `0x40` | `cm_ExCreateCutsceneCharAction` | `cm_ExCondWrite` |
 | `4f` | `0x34` | `cm_ExUpdateCharacterSubRecord` | `cm_ExCondWrite` |
 | `50` | `0x44` | `cm_ExUpdateCutsceneEntitySlot` | `cm_InitDefaultResponse` |
@@ -375,13 +375,13 @@ schema.
 | `53` | `0x24` | `cm_ClientExElectionOrTrade` | `cm_ExElectionOrTrade` |
 | `54` | `0x1c` | `cm_ClientExJoinLeaveElection` | `cm_ExJoinLeaveElection` |
 | `55` | `0x61` | `cm_ExDispatchCutsceneAction` | `cm_InitDefaultResponse` |
-| `56` | `0x38` | `cm_ExDisasterCommand` | `cm_ExCondWrite2` |
+| `56` | `0x38` | `cm_ExSimDesaster` | `cm_ExCondWrite2` |
 | `57` | `0x14` | `cm_ExDestroyEntityCharacter` | `cm_ChkEntityLookup` |
-| `58` | `0x14` | `cut_RemoveCutsceneCommand` | `cm_ChainNoop` |
+| `58` | `0x14` | `cm_ExKillCutscene` | `cm_ChainNoop` |
 | `59` | `0x91` default | `cm_ExCutsceneReady` | `cm_ExCutsceneReady` |
-| `5a` | `0x18` | `cm_ExModifyHealth` | `cm_ExModifyHealth` |
+| `5a` | `0x18` | `cm_ExChangePlayerAp` | `cm_ExChangePlayerAp` |
 | `5b` | `0x1c` | `cm_ExBlockCharacter` | `cm_ExModifyStamina` |
-| `5c` | `0x1a` | `cm_ExSimCommand` | `cm_ExSimCommand` |
+| `5c` | `0x1a` | `cm_ExSwapAemter` | `cm_ExSwapAemter` |
 | `5d` | `0x1c` | `cm_ExModifyEntityLevel` | `cm_ExModifyStat` |
 | `5e` | `0x34` | `cm_ExUpdateWarEvent` | `cm_ExAllocWarEvent` |
 | `5f` | `0x80` | `lb_DispatchLobbyCommand` | `cm_ChainNoop` |

@@ -4,7 +4,7 @@ Generated from [`data/game-rules/owner-building-round-pass.json`](../../data/gam
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md) / [Round change update](round-update.md)
 
-Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
+Once per round the host runs main_CheckBetriebe for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/owner-building-round-pass)
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 | 0 | Waiting for an owner | owner |  | Going through the buildings | The yearly pass for this character starts. |  |  | `0x005422c0` |
 | 1 | Owner settled | owner |  | Going through the buildings | The yearly pass for the next character starts. |  |  | `0x005422c0` |
 | 2 | Going through the buildings | building |  | Yearly upkeep by category | The round counters of the building are cleared and the category decides what comes next. | `condition_loss = 0` | `cm_RequestChangeBits` | `0x0054233b` |
-| 3 | Yearly upkeep by category | automatic | `category == 4 \|\| category == 0x10 \|\| category == 0x13` | Who owns it now? | Each stored object 0xca loses twice the protection level of its linked building from byte +0x37. At 5 or less it is removed; without a linked building it is freed. |  | `gm_QueryEntities` `cm_SendRemoveLinkedObject` `gm_SearchTable67` `gm_GetBuildingProtLevel` `cm_RequestFreeEntity` | `0x00542515` |
+| 3 | Yearly upkeep by category | automatic | `category == 4 \|\| category == 0x10 \|\| category == 0x13` | Who owns it now? | Each stored object 0xca loses twice the protection level of its linked building from byte +0x37. At 5 or less it is removed; without a linked building it is freed. |  | `gm_ff_Objekt` `cm_SendRemoveLinkedObject` `gm_SearchTable67` `gm_GetBuildingProtLevel` `cm_RequestFreeEntity` | `0x00542515` |
 | 4 | Yearly upkeep by category | automatic | `category == 5 && npc_poor` | Who owns it now? | Three counters of the house are cleared and a poor computer owner receives prototype byte +0x247 times 16000 from the bank, so his house can go on. |  | `cm_SendSetAttribute` `cm_RequestMoveCredits` | `0x0054241b` |
 | 5 | Yearly upkeep by category | automatic | `category == 5` | Who owns it now? | Three counters of the house are cleared; players and wealthy owners get no money. |  | `cm_SendSetAttribute` | `0x005423a3` |
 | 6 | Yearly upkeep by category | automatic | `(category == 0xb \|\| category == 0xc \|\| category == 0xd) && city_owned && keeper == 0` | Who owns it now? | A city service building without a manager gets one assigned. |  | `gm_FindBuildingOwner` `cm_RequestAssignWorker` | `0x00542491` |
@@ -101,13 +101,13 @@ stateDiagram-v2
 | 11 | Who owns it now? | automatic | `owner_gone` | Does it decay? | A service building of a vanished owner goes to the city without a sale. |  | `cm_SendSetGebBesitzer` | `0x005426b3` |
 | 12 | Who owns it now? | automatic | `city_slot` | Does it decay? | A building that belongs to the city is offered for sale at its value. | `sent_action = 0x1b` | `gm_CalculateGebaeudeValue` `cm_SendCopyEntityData` | `0x00542668` |
 | 13 | Who owns it now? | automatic |  | Does it decay? | The building stays with its owner. |  |  | `0x005427b5` |
-| 14 | Does it decay? | automatic | `wear_roll > 30 && can_wear` | Going through the buildings | The building loses 2 to 4 points of condition (the machine uses 2). | `condition_loss = 2` | `gm_AdjustGebaeudeCondition` | `0x005427f8` |
+| 14 | Does it decay? | automatic | `wear_roll > 30 && can_wear` | Going through the buildings | The building loses 2 to 4 points of condition (the machine uses 2). | `condition_loss = 2` | `gm_ChangeGebaeudeZustand` | `0x005427f8` |
 | 15 | Does it decay? | automatic |  | Going through the buildings | The building came through the year undamaged. |  |  | `0x00542801` |
 | 16 | Going through the buildings | scan-end |  | Going through the businesses | All buildings are maintained; next come the wages. |  | `gm_StartFilteredEntitySearch` | `0x00542862` |
 | 17 | Going through the businesses | business |  | Residence or own staff? | The next business is settled. |  |  | `0x005428b6` |
 | 18 | Residence or own staff? | automatic | `category == 0x1e` | Going through the businesses | The residence pays the person ahm_GetWorkshopOwner returns an amount from ahm_CalcWorkshopOutputScore. ui-d2-alchemy-order hires an alchemist for the same building class. |  | `ahm_GetWorkshopOwner` `ahm_CalcWorkshopOutputScore` `cm_RequestTransferCurrencyNoKill` | `0x005428e9` |
 | 19 | Residence or own staff? | automatic |  | Paying the workers | The worker slots of the business are collected for the pay round. |  | `gm_CollectBuildingObjectSlots` | `0x00542905` |
-| 20 | Paying the workers | worker |  | Is the worker fed up? | The worker gets his base wage times the wage setting. Pay below 100 percent lowers his opinion of the owner by a third of the gap, pay above raises it; an easy work pace adds one point and a hard pace costs one. | `mood = wage < 100 && relation > -120 ? -max((100 - wage) / 3, 1) : (wage > 100 && relation < 100 ? max((wage - 100) / 3, 1) : 0)`<br>`mood += intensity < 100 && relation > -120 ? 1 : (intensity > 100 && relation < 100 ? -1 : 0)` | `gm_GetTypeWageBase` `init_SpawnBuildingCharacter` `cm_RequestTransferCurrencyNoKill` `gm_GetEntityRelation` `cm_RequestCopyEntityData` `cm_RequestChangeAttribute` | `0x00542a3e` |
+| 20 | Paying the workers | worker |  | Is the worker fed up? | The worker gets his base wage times the wage setting. Pay below 100 percent lowers his opinion of the owner by a third of the gap, pay above raises it; an easy work pace adds one point and a hard pace costs one. | `mood = wage < 100 && relation > -120 ? -max((100 - wage) / 3, 1) : (wage > 100 && relation < 100 ? max((wage - 100) / 3, 1) : 0)`<br>`mood += intensity < 100 && relation > -120 ? 1 : (intensity > 100 && relation < 100 ? -1 : 0)` | `gm_GetTypeWageBase` `sim_CreateCharacter` `cm_RequestTransferCurrencyNoKill` `gm_GetEntityRelation` `cm_RequestCopyEntityData` `cm_RequestChangeAttribute` | `0x00542a3e` |
 | 21 | Is the worker fed up? | automatic | `relation + mood < -26 && -leave_roll < relation + mood && quit_roll > 50` | Does the skill suffer? | The worker has had enough and will quit in 4 to 9 hours. | `sent_action = 0x33` | `gm_AddTime` `cm_SendCopyEntityData` | `0x00542c88` |
 | 22 | Is the worker fed up? | automatic | `relation + mood < -26 && -leave_roll < relation + mood` | Does the skill suffer? | The worker will steal from the business in 4 to 9 hours. | `sent_action = 0x34` | `gm_AddTime` `cm_SendCopyEntityData` | `0x00542d28` |
 | 23 | Is the worker fed up? | automatic | `relation + mood < -26` | Does the skill suffer? | The worker is angry but does nothing this round. |  |  | `0x00542bd5` |
@@ -125,7 +125,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `owner` | gm_UpdateOwnerBuildings(slot) | The round update reaches a living character. |
+| `owner` | main_CheckBetriebe(slot) | The round update reaches a living character. |
 | `building` | Next building of the owner | The scan over the 256 building records finds one that belongs to him. |
 | `business` | Next business of the owner | The scan for buildings with workers (search type 6) finds one that belongs to him. |
 | `worker` | Next worker slot filled | One of the two groups of 12 worker slots holds a person. |
@@ -161,7 +161,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateOwnerBuildings` | native disassembly | EXACT | GOLDTL `0x005422c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_CheckBetriebe` | native disassembly | EXACT | GOLDTL `0x005422c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

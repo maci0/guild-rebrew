@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 5: education for the profession (Beruf). It trains one of the two talents the actor's profession weighs highest. Without a profession, or when neither talent can be trained, it passes a request to the method table. An actor without a home first asks for one.",
   "sources": [
     {
-      "function": "ai_StartBildungBeruf",
+      "function": "am_PssblBildungBeruf",
       "module": "GOLDTL",
       "va": "0x00495fe0",
       "status": "RELOC",
@@ -65,7 +65,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities finds the training item for the chosen talent in the home inventory (home+0x5d)."
+      "doc": "gm_ff_Objekt finds the training item for the chosen talent in the home inventory (home+0x5d)."
     },
     {
       "name": "sub_ret",
@@ -133,13 +133,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartBildungBeruf. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblBildungBeruf. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartBildungBeruf()",
+      "label": "am_PssblBildungBeruf()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -264,7 +264,7 @@
       "to": "rejected",
       "guard": "training",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetStatRecord"
       ],
       "returns": "0",
@@ -276,10 +276,10 @@
       "to": "c-key",
       "calls": [
         "gm_RandomMod",
-        "gm_GetCitySkillAverage",
-        "gm_CheckPrivilege",
+        "sim_GetAverageTalent",
+        "prv_EvalPriv",
         "gm_GetStatRecord",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The two talents with the highest weight in the profession record are found and all talents are priced.",
       "src": "0x0049612f"
@@ -342,7 +342,7 @@
         "request_code = 1"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "doc": "The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}.",
       "src": "0x004963d6"
@@ -354,7 +354,7 @@
         "ret = 5"
       ],
       "calls": [
-        "gm_QueryEntities"
+        "gm_ff_Objekt"
       ],
       "returns": "5",
       "doc": "The character will train the talent its profession needs. out1 = {type 0xe, talent index, cost in points at +0x10}.",
@@ -385,7 +385,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL disassembly at 0x00495fe0; ai_StartBildungBeruf agrees with it.",
+    "Transitions were read from the GOLDTL disassembly at 0x00495fe0; am_PssblBildungBeruf agrees with it.",
     "The missing-item request of this callback uses parent id 5; the missing-home request uses parent id 4.",
     "The point pool is the actor's action points at +0x194.",
     "The initial best and second indices are random (gm_RandomMod(5) twice), which matters only when the profession record has fewer than two nonzero weights."

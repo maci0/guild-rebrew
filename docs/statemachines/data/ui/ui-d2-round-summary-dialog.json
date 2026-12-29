@@ -8,10 +8,10 @@
   "summary": "End of round balance sheet for the local player. With pending cutscenes ready it fades to black, builds the scroll with income, costs, loans, office income and taxes, and waits for the accept button or the Enter key. It always folds the round counters into the totals afterwards and starts the debt cutscene when gm_CheckAndCollectEntityDebt reports one.",
   "sources": [
     {
-      "function": "d2_RunRoundSummaryDialog",
+      "function": "main_RundenEndeSpieler",
       "module": "GOLDTL",
       "va": "0x00541620",
-      "status": "RELOC",
+      "status": "EXACT",
       "basis": "native"
     }
   ],
@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the first byte of the fade sprite returned by d2_StartScreenFade."
+      "doc": "Bit 4 of the first byte of the fade sprite returned by d2_CreateFade."
     },
     {
       "name": "debt_due",
@@ -70,13 +70,13 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "gm_ResetDynastySlot(local slot) ran."
+      "doc": "main_HotseatCleanUp(local slot) ran."
     }
   ],
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunRoundSummaryDialog()",
+      "label": "main_RundenEndeSpieler()",
       "doc": "The round change calls the summary for the local player."
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask main_LoopFlags during the fade, 0x24087 in the scroll loop."
     }
   ],
@@ -106,7 +106,7 @@
     {
       "id": "fade-out",
       "label": "Fade to black",
-      "doc": "The screen fades to black before the summary scroll appears. d2_StartScreenFade(0, 0, width, height, BLACK, 0x1e, 1), then frames until the sprite reports bit 4."
+      "doc": "The screen fades to black before the summary scroll appears. d2_CreateFade(0, 0, width, height, BLACK, 0x1e, 1), then frames until the sprite reports bit 4."
     },
     {
       "id": "camera",
@@ -117,7 +117,7 @@
     {
       "id": "scroll",
       "label": "Scroll open",
-      "doc": "The player reads the balance scroll of the past round: income, costs, loan interest, office income, taxes and the resulting money. A narrator voice plays. Scroll perga form with scroll buttons, backdrop 0x79d, voice RollenKurz_s_01. d2_UpdateScrollPerga runs every frame."
+      "doc": "The player reads the balance scroll of the past round: income, costs, loan interest, office income, taxes and the resulting money. A narrator voice plays. Scroll perga form with scroll buttons, backdrop 0x79d, voice RollenKurz_s_01. sv_UpdateScrollPerga runs every frame."
     },
     {
       "id": "fold",
@@ -158,7 +158,7 @@
       "guard": "cutscenes_ready",
       "src": "0x0054164c",
       "calls": [
-        "d2_StartScreenFade"
+        "d2_CreateFade"
       ],
       "doc": "The end of round presentation is active, so the screen starts fading to black."
     },
@@ -182,7 +182,7 @@
       "event": "frame",
       "src": "0x00541681",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The screen is still getting darker, so the summary waits."
     },
@@ -193,8 +193,8 @@
       "src": "0x00541714",
       "calls": [
         "gm_GetEntityTableEntry",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "Without the presentation the scroll is skipped. Only the bookkeeping happens."
     },
@@ -207,32 +207,32 @@
       "src": "0x00541e57",
       "calls": [
         "gm_GetEntityTableEntry",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle",
         "d2_SetOverlayAnimation",
         "d2_DestroyHudOverlay",
         "d2_UpdateViewportCenter",
-        "d2_CreateScrollPerga",
+        "sv_OpenScrollPerga",
         "d2_CenterDialogWindows",
-        "d2_ReleaseOverlaySprite",
-        "d2_StartScreenFade",
+        "d2_DestroyFade",
+        "d2_CreateFade",
         "d2_SetForm",
-        "io_AppendText",
-        "gm_PackGameTime",
+        "io_Text",
+        "gm_time_Real2Pseudo",
         "gm_StartFilteredEntitySearch",
         "gm_GetBuildingTypeCategory",
         "gm_CalcBuildingRoundBalance",
         "gm_FindNextFilteredEntity",
         "he_GetActiveKrediteByLender",
         "amt_ProcessPrivilegeIncome",
-        "gm_CalcEntityTaxSlots",
+        "sim_BillPlayerTaxes",
         "he_GetActiveKrediteByBorrower",
         "gm_AccumulateTyped2",
         "d2_ToggleActionPopupBar",
-        "d2_ClearSurface",
+        "gfx_Clear",
         "d2_SetBackdropResource",
         "d2_AddWindowScrollButtons",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "The balance scroll is filled line by line and shown to the player. Releases the first fade sprite, starts the fade with mode 10 and builds all report lines before the loop."
     },
@@ -253,7 +253,7 @@
       "guard": "close_requested",
       "src": "0x00541e95",
       "calls": [
-        "d2_DestroyScrollPerga"
+        "sv_CloseScrollPerga"
       ],
       "doc": "The scroll is rolled up and destroyed."
     },
@@ -263,7 +263,7 @@
       "event": "frame",
       "src": "0x00541e95",
       "calls": [
-        "d2_UpdateScrollPerga"
+        "sv_UpdateScrollPerga"
       ],
       "doc": "The player is still reading. The scroll animation is advanced."
     },
@@ -277,7 +277,7 @@
       "src": "0x00541f3f",
       "calls": [
         "gm_CheckAndCollectEntityDebt",
-        "d2_ReleaseOverlaySprite",
+        "d2_DestroyFade",
         "cut_ExecuteCutscene"
       ],
       "doc": "The costs of the round could not be covered, so the debt cutscene is started."
@@ -300,7 +300,7 @@
       ],
       "src": "0x00541fc4",
       "calls": [
-        "gm_ResetDynastySlot"
+        "main_HotseatCleanUp"
       ],
       "doc": "The cutscene flagged the player's dynasty slot for a reset, so it is reset. The code does not say more about the flag's meaning. d2_RoundSummaryPendingFlag is cleared afterwards."
     },
@@ -315,7 +315,8 @@
     "Control flow was read from the GOLDTL listing of 0x00541620: entry and fade loop (0x00541620 to 0x00541720), scroll loop and everything after it (0x00541e48 to 0x00541fee).",
     "Unverified remainder: the report building block 0x005417a4 to 0x00541db4 (line items, loan and tax sums) was compared with the C body by call order only, not instruction by instruction. It contains no loop exit and no input handling, but the sums passed to gm_CheckAndCollectEntityDebt come from it.",
     "The fade loop tests the sprite once before the first frame (0x00541677). The model needs one frame event for a fade that is already done.",
-    "If the first main_RunFrameLoop call of the scroll loop returns 0 the scroll is destroyed without an input check.",
+    "If the first MASTER call of the scroll loop returns 0 the scroll is destroyed without an input check.",
+    "GOLD 0x00539ad0 and GOLDDE 0x00539870 add the same two office-income entries to each round total. Both compiled bodies match native after masking relocations.",
     "Editions: GOLDDETL 0x00527eb0 has the same instruction sequence as GOLDTL apart from absolute addresses. GOLD 0x00539ad0 has the same calls and branches in the same order. It ends the scroll loop when d2_DialogButtonAction (0xf8a668) is 0 (0x0053a324 to 0x0053a335) where GOLDTL tests for 2 (0x00541e6a), uses window stride 0x3c4 (0x0053a2d4 to 0x0053a2f7) against 0x3cc, and formats the tax line with the string at 0x6253b8 (0x0053a109)."
   ]
 }

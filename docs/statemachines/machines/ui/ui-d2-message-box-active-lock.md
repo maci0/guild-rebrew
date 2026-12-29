@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-message-box-active-lock.json`](../../data/ui/ui-d
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Modal message box](ui-d2-message-box.md)
 
-The global d2_RunMsgBoxActiveLock. d2_RunMessageBox sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.
+The global d2_RunMsgBoxActiveLock. sv_MessageBoxMaster sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-message-box-active-lock)
 
@@ -37,15 +37,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 free | call |  | 1 held | A message box opens and takes the lock. |  |  | `d2_RunMessageBox:36` |
-| 1 | 1 held | call |  | 1 held | A second message box is requested while one is open. It is refused and counted. | `refused++` |  | `d2_RunMessageBox:15` |
-| 2 | 1 held | loop-end |  | 0 free | The open message box closes and releases the lock. |  |  | `d2_RunMessageBox:85` |
+| 0 | 0 free | call |  | 1 held | A message box opens and takes the lock. |  |  | `sv_MessageBoxMaster:36` |
+| 1 | 1 held | call |  | 1 held | A second message box is requested while one is open. It is refused and counted. | `refused++` |  | `sv_MessageBoxMaster:15` |
+| 2 | 1 held | loop-end |  | 0 free | The open message box closes and releases the lock. |  |  | `sv_MessageBoxMaster:85` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | d2_RunMessageBox called | Any game code asks for a message box. |
+| `call` | sv_MessageBoxMaster called | Any game code asks for a message box. |
 | `loop-end` | Box loop ends | The frame loop of the open box ends. |
 
 ## Variables
@@ -58,4 +58,4 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMessageBox` | C source | EXACT | GOLDTL `0x00526660` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_MessageBoxMaster` | C source | EXACT | GOLDTL `0x00526660` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |

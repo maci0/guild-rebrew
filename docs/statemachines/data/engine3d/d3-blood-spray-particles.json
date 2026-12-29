@@ -5,10 +5,10 @@
   "parent": "d3-particle-effect-lifecycle",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "Callback of the blood spray effect (\"Blut\", 200 particle slots) that d3_SpawnBlutEffect creates when a character is shot, killed or collapses in a cutscene. d3_SpawnBlutEffect sets the emitter field f_20 to burst size * 2 | 1: mask 1 is the burst request and the remaining bits are the burst size (callers pass 0x40). Drops fall under gravity and die below y -10; the requested burst seeds the free slots among the first burst-size slots; the effect ends when no burst is pending and every drop is dead.",
+  "summary": "Callback of the blood spray effect (\"Blut\", 200 particle slots) that d3t_PartCreateBlut creates when a character is shot, killed or collapses in a cutscene. d3t_PartCreateBlut sets the emitter field f_20 to burst size * 2 | 1: mask 1 is the burst request and the remaining bits are the burst size (callers pass 0x40). Drops fall under gravity and die below y -10; the requested burst seeds the free slots among the first burst-size slots; the effect ends when no burst is pending and every drop is dead.",
   "sources": [
     {
-      "function": "d3_UpdateBloodSprayParticles",
+      "function": "d3t_PartUpdBlut",
       "module": "GOLDTL",
       "va": "0x00417870",
       "basis": "source"
@@ -20,7 +20,7 @@
       "role": "internal",
       "type": "bool",
       "init": 1,
-      "doc": "Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_SpawnBlutEffect:26) and the burst clears it."
+      "doc": "Mask 1 of f_20: a burst of drops is wanted. d3t_PartCreateBlut sets it when it creates the effect (d3t_PartCreateBlut:26) and the burst clears it."
     },
     {
       "name": "all_dead",
@@ -54,8 +54,8 @@
   "events": [
     {
       "id": "update",
-      "label": "d3_UpdateBloodSprayParticles(emitter)",
-      "doc": "Per frame callback from d3_UpdateAndRenderEffect."
+      "label": "d3t_PartUpdBlut(emitter)",
+      "doc": "Per frame callback from d3ps_Add2DrawingQueue."
     }
   ],
   "initial": "spraying",
@@ -83,7 +83,7 @@
       ],
       "returns": "0",
       "doc": "The last drop fell out of view and nobody asked for more: the spray is over.",
-      "src": "d3_UpdateBloodSprayParticles:51"
+      "src": "d3t_PartUpdBlut:51"
     },
     {
       "from": "spraying",
@@ -97,7 +97,7 @@
       ],
       "returns": "1",
       "doc": "Enough slots are free, so every free slot among the first burst-size slots is launched as a new drop with a random direction, and the request is cleared.",
-      "src": "d3_UpdateBloodSprayParticles:55"
+      "src": "d3t_PartUpdBlut:55"
     },
     {
       "from": "spraying",
@@ -108,12 +108,12 @@
       ],
       "returns": "1",
       "doc": "Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending.",
-      "src": "d3_UpdateBloodSprayParticles:87"
+      "src": "d3t_PartUpdBlut:87"
     }
   ],
   "notes": [
-    "GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3_SpawnBlutEffect has one (GOLD 0x00415e90).",
-    "A drop is killed when its next y is below -10.0 (d3_UpdateBloodSprayParticles:33).",
-    "No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:53, cut_TriggerUnitCollapse:7, cut_HandleUnitDefeat:9)."
+    "GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3t_PartCreateBlut has one (GOLD 0x00415e90).",
+    "A drop is killed when its next y is below -10.0 (d3t_PartUpdBlut:33).",
+    "No writer of the request bit other than d3t_PartCreateBlut was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:53, cut_TriggerUnitCollapse:7, cmb_PlayerDead:9)."
   ]
 }

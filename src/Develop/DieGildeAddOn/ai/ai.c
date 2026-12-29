@@ -156,7 +156,7 @@ AI_TURN_STATE ai_NextTurnEntityIndex;
 #endif
 
 #if !defined(REBREW_SERVER)
-char* he_StartHandlungSearch(int, int, int);
+char* he_ff_Handlung(int, int, int);
 char* he_fn_Handlung(void);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int);
@@ -165,12 +165,12 @@ void cm_AppendPacketFieldValue(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 void cm_RequestCopyEntityData(int, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int he_NotifyFeudWarning(void*, void*);
-void* he_NotifyFeudDeclared(void*, void*);
-void he_NotifyFeudEnded(void*, void*);
+int msg_RevengeWarning(void*, void*);
+void* msg_RevengeWar(void*, void*);
+void msg_RevengePeace(void*, void*);
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
-void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg);
-int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
+void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg);
+int gm_time_DeltaTime(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
 void ai_RepairMeisterObjects(char* e);
 #endif
 
@@ -180,11 +180,11 @@ int gm_LookupEntityRecordById(int);
 #endif
 void gm_AddObjekt(int p1, int p2, int p3);
 void gm_KillSpieler(int index, int param);
-void* gm_NextEntityQueryMatch(void);
-int* gm_LookupWeaponSpec(int);
+void* gm_fn_Objekt(void);
+int* cmb_GetWeaponDesc(int);
 
 #if !defined(REBREW_SERVER)
-unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
+unsigned int vfs_fread(char* buf, unsigned int size, unsigned int count, void* f);
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);
 char* ahm_GetWorkshopOwner(char* building);
@@ -192,8 +192,8 @@ int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
 int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
 #endif
 int ahm_CountActiveSlots(char* entity);
-unsigned short* gm_QueryEntities(int, int, ...);
-void init_SpawnBuildingCharacter(int, int, int, int, int);
+unsigned short* gm_ff_Objekt(int, int, ...);
+void sim_CreateCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
 
 #if !defined(REBREW_SERVER)
@@ -210,13 +210,13 @@ AI_WEAPONENTRIES ai_WeaponEntries;
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047d9d0 */
 /* ADDRESS: GOLDDE 0x0047d9e0 */
-int ai_InitGoodsAndContext(void)
+int ai_Open(void)
 {
 	ai_NextTurnEntityIndex.entity_index = 0;
 	ai_NextTurnEntityIndex.last_timestamp.unit_0 = 0;
-	sim_SetSyncParams(((int) &ai_NextTurnEntityIndex.last_timestamp), 6, 0, 0);
+	gm_SetTime(((int) &ai_NextTurnEntityIndex.last_timestamp), 6, 0, 0);
 	ai_NextTurnEntityIndex.carry_accumulator = 0;
-	if (am_InitMethods() == 0) {
+	if (am_Open() == 0) {
 		return 0;
 	}
 
@@ -237,13 +237,13 @@ int ai_InitGoodsAndContext(void)
 #elif !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x0047ce90 */
 /* ADDRESS: GOLDDETL 0x0046be50 */
-int ai_InitContextAndGoodsLists(void)
+int ai_Open(void)
 {
 	ai_NextTurnEntityIndex.entity_index = 0;
 	ai_NextTurnEntityIndex.last_timestamp.unit_0 = 0;
-	((void (*)(void*, int, int, int)) sim_SetSyncParams)(&ai_NextTurnEntityIndex.last_timestamp, 6, 0, 0);
+	((void (*)(void*, int, int, int)) gm_SetTime)(&ai_NextTurnEntityIndex.last_timestamp, 6, 0, 0);
 	ai_NextTurnEntityIndex.carry_accumulator = 0;
-	if (!am_InitMethods()) {
+	if (!am_Open()) {
 		return 0;
 	}
 	ai_WeaponEntries.ai_WeaponGoodsEnd = 0;
@@ -264,27 +264,27 @@ int ai_InitContextAndGoodsLists(void)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047da70 */
 /* ADDRESS: GOLDDE 0x0047da80 */
-void ai_UpdateAllEntityDrives(void)
+void ai_BeduerfnisUpdate(void)
 {
 	int p;
 	for (p = (int) spiel_ActorSlots.gm_EntitySlotTable; p < ((int) spiel_ActorSlots.gm_EntitySlotTable + 0x65400);
 		 p += 0x21c) {
 		if (*(unsigned short*) p != 0xffff) {
-			ai_UpdateEntityDrives((char*) p);
+			ai_CalcBeduerfnisByTime((char*) p);
 		}
 	}
 }
 #elif !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x0047cf30 */
 /* ADDRESS: GOLDDETL 0x0046bef0 */
-void ai_UpdateAllEntityDrives(void)
+void ai_BeduerfnisUpdate(void)
 {
 	int p;
 	for (p = (int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable));
 		 p < ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) + 0x65400);
 		 p += 0x21c) {
 		if (*(unsigned short*) p != 0xffff) {
-			ai_UpdateEntityDrives((char*) p);
+			ai_CalcBeduerfnisByTime((char*) p);
 		}
 	}
 }
@@ -295,7 +295,7 @@ void ai_UpdateAllEntityDrives(void)
 /* ADDRESS: GOLDTL 0x0047cf60 */
 /* ADDRESS: GOLDDETL 0x0046bf20 */
 /* ADDRESS: GOLDDE 0x0047dab0 */
-void ai_UpdateEntityDrives(char* entity_bytes)
+void ai_CalcBeduerfnisByTime(char* entity_bytes)
 {
 	double weighted_score;
 	float best_score;
@@ -396,13 +396,13 @@ int ai_GetMaxActiveTradeActions(void)
 /* ADDRESS: GOLDTL 0x0047d1e0 */
 /* ADDRESS: GOLDDETL 0x0046c1a0 */
 /* ADDRESS: GOLDDE 0x0047dd30 */
-int he_CountActiveTradeActions(void)
+int ai_eval_CurrentTransporterCount(void)
 {
 	int n;
 	char* p;
 
 	n = 0;
-	for (p = he_StartHandlungSearch(1, 0, 0xb); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 0, 0xb); p != 0; p = he_fn_Handlung()) {
 		if (p[0xf1] == 0) {
 			n++;
 		}
@@ -410,12 +410,12 @@ int he_CountActiveTradeActions(void)
 	return gm_PlayerCount * ai_DispatchedTradeCount + n;
 }
 
-/* gm_IsNpcEntityState -- a[2] in {2,5,4,3}. */
+/* ai_IsSimulated -- a[2] in {2,5,4,3}. */
 /* ADDRESS: GOLD 0x0047dd60 */
 /* ADDRESS: GOLDTL 0x0047d220 */
 /* ADDRESS: GOLDDETL 0x0046c1e0 */
 /* ADDRESS: GOLDDE 0x0047dd70 */
-int gm_IsNpcEntityState(char* a)
+int ai_IsSimulated(char* a)
 {
 	return a[2] == 2 || a[2] == 5 || a[2] == 4 || a[2] == 3;
 }
@@ -425,11 +425,11 @@ int gm_IsNpcEntityState(char* a)
 /* ADDRESS: GOLD 0x0047dd80 */
 /* ADDRESS: GOLDDETL 0x0046c200 */
 /* ADDRESS: GOLDDE 0x0047dd90 */
-int ai_IsEntityTurnActive(char* entity)
+int ai_IsNPC(char* entity)
 {
 	int client_socket;
 
-	if (gm_IsNpcEntityState(entity) == 0) {
+	if (ai_IsSimulated(entity) == 0) {
 		return 0;
 	}
 	if (gm_PlayerCount == 0) {
@@ -453,7 +453,7 @@ int ai_IsEntityTurnActive(char* entity)
 /* ADDRESS: GOLDTL 0x0047d2a0 */
 /* ADDRESS: GOLDDETL 0x0046c260 */
 /* ADDRESS: GOLDDE 0x0047ddf0 */
-AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
+AI_TURN_ENTITY* ai_CalcMainTarget(AI_TURN_ENTITY* entityArg)
 {
 	ENTITY_SLOT* entity;
 	ENTITY_SLOT* other;
@@ -476,7 +476,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 			self = entity->entity_index.u16;
 			if ((i != self && ((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_state.c == 6) ||
 				((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_state.c == 7 ||
-				(gm_IsNpcEntityState((char*) &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]) != 0 &&
+				(ai_IsSimulated((char*) &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]) != 0 &&
 				 (((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].f_166.c != 0 ||
 				  ((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].grade.c != 0))) {
 				d = abs(amt_GetEffectiveRoleLevel(i, 0) - amt_GetEffectiveRoleLevel(self, 0));
@@ -524,7 +524,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 				0,
 				2
 			);
-			he_NotifyFeudWarning(entity, &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[best]);
+			msg_RevengeWarning(entity, &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[best]);
 		}
 		return 0;
 	}
@@ -569,7 +569,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		cm_RequestChangeAttribute();
 		if (other != 0) {
 			cm_RequestCopyEntityData(entity->patrol_target, entity->entity_id.s32, 0x3c, 2);
-			he_NotifyFeudEnded(entity, other);
+			msg_RevengePeace(entity, other);
 		}
 		goto zero;
 	}
@@ -609,7 +609,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		}
 		cm_RequestChangeAttribute();
 		if (entity->f_215.u8 + b > 3) {
-			he_NotifyFeudDeclared(entity, other);
+			msg_RevengeWar(entity, other);
 		}
 		else {
 			other = 0;
@@ -627,7 +627,7 @@ done:
 /* ADDRESS: GOLDTL 0x0047d810 */
 /* ADDRESS: GOLDDETL 0x0046c7d0 */
 /* ADDRESS: GOLDDE 0x0047e360 */
-void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
+void ai_CalcNPC(AI_TURN_ENTITY* entity)
 {
 	int remaining;
 	char buf[1024];
@@ -641,7 +641,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	int x223;
 	int x230;
 
-	if (!ai_IsEntityTurnActive((char*) entity)) {
+	if (!ai_IsNPC((char*) entity)) {
 		return;
 	}
 	if (*(unsigned int*) ((char*) entity + 0x1cc) & 0x3000) {
@@ -700,13 +700,13 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	if (*(unsigned char*) ((char*) entity + 8) <= 0) {
 		return;
 	}
-	ai_FeudTargetEntity = (char*) ai_UpdateEntityFeud(entity);
-	ai_BuildActionCandidates(entity);
+	ai_FeudTargetEntity = (char*) ai_CalcMainTarget(entity);
+	amt_GenTargets4Plr(entity);
 	state = *(unsigned char*) ((char*) entity + 0x132);
 	if (!*(unsigned char*) ((char*) entity + 0x1b1) && ai_SelectEntityMethod(*(unsigned short*) ((char*) entity))) {
 		if (*(unsigned char*) ((char*) entity + 0x132) != state ||
 			(ai_method_Tables.am_Methods[*(unsigned char*) ((char*) entity + 0x132)].flags & 0x200)) {
-			ai_RunSelectedMethod(*(unsigned short*) ((char*) entity));
+			am_ExecMethod(*(unsigned short*) ((char*) entity));
 		}
 	}
 	ai_FeudTargetEntity = 0;
@@ -716,7 +716,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 /* ADDRESS: GOLDTL 0x0047da10 */
 /* ADDRESS: GOLDDETL 0x0046c9d0 */
 /* ADDRESS: GOLDDE 0x0047e560 */
-void ai_StepEntityTurns(void)
+void ai_UpdateNPCS(void)
 {
 	float f;
 	int n;
@@ -728,7 +728,7 @@ void ai_StepEntityTurns(void)
 	int idx;
 
 	now = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow);
-	d = gm_GetElapsedMinutes(&ai_NextTurnEntityIndex.last_timestamp, &now);
+	d = gm_time_DeltaTime(&ai_NextTurnEntityIndex.last_timestamp, &now);
 	f = d * 12.8f;
 	n = f;
 	ai_DifficultyFactor = gm_DifficultyLevel;
@@ -769,9 +769,9 @@ void ai_StepEntityTurns(void)
 			if ((*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).hour > 6 &&
 				(*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).hour < 0x16 && (gm_ClientModeFlags & 0x80) == 0 &&
 				(e->kind == 5 || ((e->id ^ (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).hour) & 1) == 0)) {
-				ai_UpdateEntityTurn((AI_TURN_ENTITY*) e);
+				ai_CalcNPC((AI_TURN_ENTITY*) e);
 			}
-			if ((gm_IsLocalSimEntity((char*) e) != 0 && e->gold != 0) || (e->flags & 0x3000)) {
+			if ((ai_IsNPCActive((char*) e) != 0 && e->gold != 0) || (e->flags & 0x3000)) {
 				int v;
 
 				v = -e->gold - (int) (e->gold * -0.89f);
@@ -796,7 +796,7 @@ void ai_StepEntityTurns(void)
 /* ADDRESS: GOLDTL 0x0047dca0 */
 /* ADDRESS: GOLDDETL 0x0046cc60 */
 /* ADDRESS: GOLDDE 0x0047e7f0 */
-int gm_IsLocalSimEntity(char* entity)
+int ai_IsNPCActive(char* entity)
 {
 	if ((nt_ClientSocket == -1 || entity[2] == 6 ||
 		 *(unsigned int*) (entity + 4) % gm_PlayerCount == nt_LocalShardIndex) &&
@@ -809,7 +809,7 @@ int gm_IsLocalSimEntity(char* entity)
 /* ADDRESS: GOLDTL 0x0047dcf0 */
 /* ADDRESS: GOLDDETL 0x0046ccb0 */
 /* ADDRESS: GOLDDE 0x0047e840 */
-int gm_IsPersonKind01InLocalTown(unsigned short* e_arg)
+int ai_IsDummyNPCActive(unsigned short* e_arg)
 {
 	char* e = (char*) e_arg;
 	char* o;
@@ -832,7 +832,7 @@ int gm_IsPersonKind01InLocalTown(unsigned short* e_arg)
 /* ADDRESS: GOLDTL 0x0047dd60 */
 /* ADDRESS: GOLDDETL 0x0046cd20 */
 /* ADDRESS: GOLDDE 0x0047e8b0 */
-int gm_CanEvaluateMaster(ENTITY_SLOT* e)
+int ai_IsMeister(ENTITY_SLOT* e)
 {
 	char* p;
 	unsigned short idx;
@@ -885,7 +885,7 @@ int gm_CanEvaluateMaster(ENTITY_SLOT* e)
 /* ADDRESS: GOLDDETL 0x0046cdb0 */
 /* ADDRESS: SERVERDE 0x1000b030 */
 /* ADDRESS: GOLDDE 0x0047e940 */
-void ahm_ResetEntityState(void* a)
+void ai_InitMeister(void* a)
 {
 	if (*(unsigned char*) ((char*) a + 2) == 1 || *(unsigned char*) ((char*) a + 2) == 2) {
 		if (*(unsigned char*) ((char*) a + 0x164) != 0) {

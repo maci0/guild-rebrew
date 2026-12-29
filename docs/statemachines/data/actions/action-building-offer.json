@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 0x1b, a building offered for sale (he_StartGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.",
+  "summary": "Runs action kind 0x1b, a building offered for sale (he_AllocGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartGebVerkaufen",
+      "function": "he_AllocGebVerkaufen",
       "module": "GOLDTL",
       "va": "0x005633e0",
       "basis": "source"
@@ -103,13 +103,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -161,9 +161,9 @@
       "event": "create",
       "guard": "!building_found || !sellable",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_StartGebVerkaufen:53",
+      "src": "he_AllocGebVerkaufen:53",
       "doc": "The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened."
     },
     {
@@ -183,7 +183,7 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner.",
-      "src": "he_StartGebVerkaufen:49"
+      "src": "he_AllocGebVerkaufen:49"
     },
     {
       "from": "*",
@@ -233,7 +233,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The building is no longer for sale. Clears bit 2 at building+0x5a when the building still exists, then frees the record.",
       "src": "he_RunBuildingOfferAction:73"
@@ -248,7 +248,7 @@
       "calls": [
         "gm_StartFilteredEntitySearch",
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunBuildingOfferAction:73",
       "doc": "The cancelled action is removed and its record slot released."
@@ -259,7 +259,7 @@
       "event": "tick",
       "guard": "tries >= 2 && !building_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunBuildingOfferAction:21",
       "doc": "The building no longer exists, so the offer is withdrawn."
@@ -270,7 +270,7 @@
       "event": "tick",
       "guard": "tries >= 2 && !sellable",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunBuildingOfferAction:26",
       "doc": "The building is of a kind that cannot be sold, so the offer is withdrawn."
@@ -313,7 +313,7 @@
   ],
   "notes": [
     "The first two dispatches (tries 0 and 1) never roll.",
-    "he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice) handle the request of kind 0x6e. What that action does with the building is not covered here.",
-    "The create handler lives in he_StartGebVerkaufen under the name he_StartGebVerkaufen."
+    "he_AllocInitBetrieb and he_RunInitBetrieb (another part of this slice) handle the request of kind 0x6e. What that action does with the building is not covered here.",
+    "The create handler lives in he_AllocGebVerkaufen under the name he_AllocGebVerkaufen."
   ]
 }

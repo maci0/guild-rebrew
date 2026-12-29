@@ -9,7 +9,7 @@
   "stateVar": "worker table 0x7e30d0, selected field +0x10",
   "sources": [
     {
-      "function": "d2_RunProduktionDialog",
+      "function": "lc_HandleProduktion",
       "module": "GOLDTL",
       "va": "0x005944d0",
       "status": "RELOC",
@@ -22,14 +22,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+      "doc": "sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "rooms_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Both gm_QueryEntities lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff) and (2, 6, 0, 0x2a)."
+      "doc": "Both gm_ff_Objekt lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff) and (2, 6, 0, 0x2a)."
     },
     {
       "name": "workers_on_ware",
@@ -102,7 +102,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunProduktionDialog(building)",
+      "label": "lc_HandleProduktion(building)",
       "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
     },
     {
@@ -133,11 +133,11 @@
     {
       "id": "new-ware",
       "label": "Query finds a ware not yet listed",
-      "doc": "gm_QueryEntities(room+0x14, 1, 5) returns an item with quantity above 1 whose type is not in the row list."
+      "doc": "gm_ff_Objekt(room+0x14, 1, 5) returns an item with quantity above 1 whose type is not in the row list."
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set."
     }
   ],
@@ -209,7 +209,7 @@
       ],
       "src": "0x005944ea",
       "calls": [
-        "d2_CheckOwnerBlocked"
+        "sv_MeisterAktiv"
       ],
       "doc": "The player opens the production dialog of a workshop to tell workers what to make."
     },
@@ -230,8 +230,8 @@
         "d2_CenterDialogWindows",
         "d2_InitPlayerBar",
         "d2_SetForm",
-        "io_AppendText",
-        "d2_ResetBuildingUiSlots",
+        "io_Text",
+        "lc_InitSlotInfo",
         "d2_DrawPanelFrame",
         "d2_CreateWindowScrollbar",
         "d2_SetOverlayAnimation"
@@ -303,7 +303,7 @@
       "event": "order-refused",
       "src": "0x005947de",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The order was refused (store full or ingredients missing). The workers stay picked so the player can choose another ware."
     },
@@ -325,7 +325,7 @@
       "src": "0x00594aa3",
       "calls": [
         "d2_CanCloseWindowDuringTutorial",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "With nobody picked, the right click closes the dialog and ends the camera and UI mode."
     },
@@ -388,7 +388,7 @@
         "first_frame = 0"
       ],
       "src": "0x00594d37",
-      "doc": "On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first main_RunFrameLoop call."
+      "doc": "On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first MASTER call."
     },
     {
       "from": "none-selected",

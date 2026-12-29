@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-render-vertex-buffer-cursor.json`](../../data/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
 
-Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3_UpdateAndRenderEffect fills with particle point sprites. Each texture group of an effect is locked from the cursor and drawn as a point list; when the remaining particles do not fit, the cursor wraps to 0 and the lock discards the old contents, otherwise it appends without overwriting data the GPU may still read.
+Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3ps_Add2DrawingQueue fills with particle point sprites. Each texture group of an effect is locked from the cursor and drawn as a point list; when the remaining particles do not fit, the cursor wraps to 0 and the lock discards the old contents, otherwise it appends without overwriting data the GPU may still read.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-render-vertex-buffer-cursor)
 
@@ -39,17 +39,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | create |  | At start | A new buffer is created with capacity times stride bytes (usage 0x248) and the cursor is reset; d3_InitRenderVertexBuffer:23 does the same. | `cursor = 0` |  | `d3_AllocRenderVertexBuffer:11` |
-| 1 | At start | group |  | Appending | The group is written from vertex 0 with a discarding lock, drawn as a point list, and the cursor advances (d3_UpdateAndRenderEffect:147). | `lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect:65` |
-| 2 | Appending | group | `rem > capacity - cursor` | Appending | The remaining particles do not fit behind the cursor, so writing wraps to vertex 0 and the lock discards the buffer (0x004528bd). | `cursor = 0`<br>`lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect:52` |
-| 3 | Appending | group |  | Appending | The group is appended at the cursor with a no-overwrite lock and drawn from there. | `lockFlags = 0x1000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect:65` |
+| 0 | any state | create |  | At start | A new buffer is created with capacity times stride bytes (usage 0x248) and the cursor is reset; d3_InitRenderVertexBuffer:22 does the same. | `cursor = 0` |  | `d3_AllocRenderVertexBuffer:11` |
+| 1 | At start | group |  | Appending | The group is written from vertex 0 with a discarding lock, drawn as a point list, and the cursor advances (d3ps_Add2DrawingQueue:146). | `lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3ps_Add2DrawingQueue:64` |
+| 2 | Appending | group | `rem > capacity - cursor` | Appending | The remaining particles do not fit behind the cursor, so writing wraps to vertex 0 and the lock discards the buffer (0x004528bd). | `cursor = 0`<br>`lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3ps_Add2DrawingQueue:51` |
+| 3 | Appending | group |  | Appending | The group is appended at the cursor with a no-overwrite lock and drawn from there. | `lockFlags = 0x1000`<br>`cursor += cnt` |  | `d3ps_Add2DrawingQueue:64` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `create` | Buffer (re)created | d3_InitRenderVertexBuffer at engine init or scene reset, or d3_AllocRenderVertexBuffer after a device reset, creates the buffer. |
-| `group` | Draw texture group | d3_UpdateAndRenderEffect reaches the next texture group of a particle effect. |
+| `group` | Draw texture group | d3ps_Add2DrawingQueue reaches the next texture group of a particle effect. |
 
 ## Variables
 
@@ -67,10 +67,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_InitRenderVertexBuffer` | C source | EXACT | GOLDDETL `0x00447b30` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
 | `d3_AllocRenderVertexBuffer` | C source | EXACT | GOLDTL `0x00452360` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
-| `d3_UpdateAndRenderEffect` | native disassembly | EXACT | GOLDTL `0x00452740` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
+| `d3ps_Add2DrawingQueue` | native disassembly | EXACT | GOLDTL `0x00452740` | [`d3_particle.c`](../../../../src/Develop/Units/d3/d3_particle.c) |
 
 ## Notes
 
-- The cursor advances by cnt, the particle count of the whole effect, after every texture group (d3_UpdateAndRenderEffect:147, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
+- The cursor advances by cnt, the particle count of the whole effect, after every texture group (d3ps_Add2DrawingQueue:146, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
 - Native GOLDTL 0x00452740 was read for the cursor logic only (compare at 0x004528bd, reset at 0x004528c3, lock flag at 0x004528eb-0x004528f7, draw at 0x00452b45, advance at 0x00452b52); it matches the C body. The rest of the function body was not compared.
-- GOLD d3_UpdateAndRenderEffect (0x00455a80) draws without this vertex buffer and has no cursor; its body is separate.
+- GOLD d3ps_Add2DrawingQueue (0x00455a80) draws without this vertex buffer and has no cursor; its body is separate.

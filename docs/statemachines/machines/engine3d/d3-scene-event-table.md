@@ -45,23 +45,23 @@ stateDiagram-v2
 | 1 | Table allocated | set | `idx != 0 && id != 0 && !slot_set` | Table allocated | An empty slot of the existing table gets a handler and name. | `used = used + 1` |  | `d3e_RegisterSceneEvent:16` |
 | 2 | Table allocated | set | `idx != 0 && id != 0` | Table allocated | A set slot is overwritten with the new handler and name. |  |  | `d3e_RegisterSceneEvent:16` |
 | 3 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used > 1` | Table allocated | Clearing a slot while other slots stay set only zeroes the handler; the name is kept. | `used = used - 1` |  | `d3e_RegisterSceneEvent:22` |
-| 4 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used == 1` | No table (pointer 0) | Clearing the last set slot frees the table. | `used = 0` | `m_FreeTracked` | `d3e_RegisterSceneEvent:29` |
+| 4 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used == 1` | No table (pointer 0) | Clearing the last set slot frees the table. | `used = 0` | `m_free_debug` | `d3e_RegisterSceneEvent:29` |
 | 5 | No table (pointer 0) | set | `idx == 0 \|\| id == 0` | No table (pointer 0) | Slot 0 and clears without a table are ignored; the function returns 1 (0 only for a null owner). |  |  | `d3e_RegisterSceneEvent:9` |
-| 6 | Table allocated | free |  | No table (pointer 0) | Scene teardown frees the table whatever slots are set. | `used = 0` | `m_FreeTracked` | `d3_ClearSceneState:27` |
+| 6 | Table allocated | free |  | No table (pointer 0) | Scene teardown frees the table whatever slots are set. | `used = 0` | `m_free_debug` | `d3_KickScene:27` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `set` | d3e_RegisterSceneEvent / d3_SetObjectEvent | A slot is set or cleared, by the scene file loaders or by script commands. |
-| `free` | scene or object teardown | d3_ClearSceneState, d3_ResetScene and d3_Shutdown free the scene table; d3_DisposeObject frees the object table. |
+| `free` | scene or object teardown | d3_KickScene, d3_ResetScene and d3_Close free the scene table; d3_DisposeObject frees the object table. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `idx` | input | int | 0 | 0..6 | Event slot index, resolved from the event name by d3_FindSceneEventId. Index 0 is ignored by the setters. |
-| `id` | input | int | 0 |  | Handler for the slot, returned by d3e_EventHandlerResolver (evt_GetLoadAndRunGfxScriptFunc) for the script name; 0 clears the slot. |
+| `id` | input | int | 0 |  | Handler for the slot, returned by d3e_EventHandlerResolver (evt_DefaultGetHandlerFunc) for the script name; 0 clears the slot. |
 | `slot_set` | input | bool | 0 |  | The addressed slot already holds a nonzero handler. |
 | `used` | internal | int | 0 | 0..6 | Number of slots with a nonzero handler. |
 
@@ -74,12 +74,12 @@ stateDiagram-v2
 | `d3e_ReadSceneEvents` | C source | EXACT | GOLDTL `0x0043b850` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
 | `d3_ReadObjectEvents` | C source | EXACT | GOLDTL `0x0043b7b0` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
 | `d3_WriteEventTable` | C source | EXACT | GOLDDETL `0x004344f0` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
-| `d3_ClearSceneState` | C source | EXACT | GOLDTL `0x00442e30` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_KickScene` | C source | EXACT | GOLDTL `0x00442e30` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 
 ## Notes
 
 - d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.
 - The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.
-- Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:269) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts:39.
-- d3e_EventHandlerResolver is set to evt_GetLoadAndRunGfxScriptFunc in main_OpenEngine.
+- Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:266) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in sv_HandleScripts:39.
+- d3e_EventHandlerResolver is set to evt_DefaultGetHandlerFunc in main_OpenGameEngine.
 - The object table is freed in d3_DisposeObject, see d3-object-dispose.

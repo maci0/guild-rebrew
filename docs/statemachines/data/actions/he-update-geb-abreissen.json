@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_UpdateGebAbreissen",
+      "function": "he_RunGebAbreissen",
       "module": "GOLDTL",
       "va": "0x00564210",
       "basis": "source"
@@ -89,7 +89,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The demolition is done or was called off. he_FreeAction released the record.",
+      "doc": "The demolition is done or was called off. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -110,7 +110,7 @@
       "to": "s0",
       "event": "step",
       "guard": "!bld_found",
-      "src": "he_UpdateGebAbreissen:13",
+      "src": "he_RunGebAbreissen:13",
       "doc": "The building cannot be found right now, so the eviction waits."
     },
     {
@@ -125,7 +125,7 @@
         "gm_AddTime"
       ],
       "doc": "For each of the 768 entity slots whose +0x16c points at the building: cancels its running event when it has one, and when gm_FindFallbackPublicBuilding returns a place starts a movement named GebAbreissen to it (an occupant without a fallback stays where it is). Next call after 5 minutes.",
-      "src": "he_UpdateGebAbreissen:52"
+      "src": "he_RunGebAbreissen:52"
     },
     {
       "from": "s1",
@@ -136,35 +136,35 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage",
         "cm_RequestDestroyBuilding",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf.",
-      "src": "he_UpdateGebAbreissen:74"
+      "src": "he_RunGebAbreissen:74"
     },
     {
       "from": "end",
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_UpdateGebAbreissen:78",
+      "src": "he_RunGebAbreissen:78",
       "doc": "The demolition was called off; the record is removed and the building stays."
     },
     {
       "from": "*",
       "to": "end",
       "event": "cancel",
-      "src": "he_UpdateGebAbreissen:76",
+      "src": "he_RunGebAbreissen:76",
       "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The next call sees -1 or -2."
     }
   ],
   "notes": [
     "The cancel path does not clear bit 0x400 that the start handler set.",
     "Addresses: GOLD 0x0055bfd0, GOLDDE 0x0055bd80, GOLDTL 0x00564210 and GOLDDETL 0x0054a3c0.",
-    "Registered in he_RegisterActionHandlers:60."
+    "Registered in he_Open2:60."
   ]
 }

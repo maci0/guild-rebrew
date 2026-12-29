@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunBuildingExpansion",
+      "function": "he_RunLagerslotsBauen",
       "module": "GOLDTL",
       "va": "0x0055fd10",
       "basis": "source"
@@ -39,14 +39,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0."
+      "doc": "gm_VergleicheDatum(action+0x52, gm_GameTime) < 0."
     },
     {
       "name": "object_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById found the object named by +0xac."
+      "doc": "gm_FindById found the object named by +0xac."
     },
     {
       "name": "building_found",
@@ -84,13 +84,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -171,9 +171,9 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunBuildingExpansion:107",
+      "src": "he_RunLagerslotsBauen:107",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -181,16 +181,16 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunBuildingExpansion:107",
+      "src": "he_RunLagerslotsBauen:107",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunBuildingExpansion:17",
+      "src": "he_RunLagerslotsBauen:17",
       "doc": "The first dispatch, two hours after the order, starts the work phase."
     },
     {
@@ -198,7 +198,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "!due",
-      "src": "he_RunBuildingExpansion:21",
+      "src": "he_RunLagerslotsBauen:21",
       "doc": "The next building step is not due yet."
     },
     {
@@ -207,9 +207,9 @@
       "event": "tick",
       "guard": "!object_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunBuildingExpansion:25",
+      "src": "he_RunLagerslotsBauen:25",
       "doc": "The object that was being extended no longer exists, so the work is dropped."
     },
     {
@@ -218,9 +218,9 @@
       "event": "tick",
       "guard": "!building_found",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunBuildingExpansion:30",
+      "src": "he_RunLagerslotsBauen:30",
       "doc": "The building no longer exists, so the work is dropped."
     },
     {
@@ -238,7 +238,7 @@
         "gm_AddTime"
       ],
       "doc": "The builders finish one more storage slot (kind 0x12 is HE_LAGERSLOTS_BAUEN, build storage slots, in he_ActionNames). Adds 1 to object+0x1c when it is below the prototype limit (dimension_240, or dimension_242 for object type 0x116). Due time = now + 15 minutes.",
-      "src": "he_RunBuildingExpansion:60"
+      "src": "he_RunLagerslotsBauen:60"
     },
     {
       "from": "s1",
@@ -256,10 +256,10 @@
         "gm_FindBuildingOwner",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Last step of the first counter with nothing left in the second: the last unit is added to object+0x1c (when below the limit), then the owner gets text 0x1bba as in the final transition below and the record is freed.",
-      "src": "he_RunBuildingExpansion:102"
+      "src": "he_RunLagerslotsBauen:102"
     },
     {
       "from": "s1",
@@ -276,7 +276,7 @@
         "gm_AddTime"
       ],
       "doc": "The slots of the first kind are finished and the builders enlarge the storage in its second size. What separates the two sizes in the game is unknown. Adds 1 to object+0x1d when it is below dimension_241 (or dimension_242 for object type 0x116).",
-      "src": "he_RunBuildingExpansion:60"
+      "src": "he_RunLagerslotsBauen:60"
     },
     {
       "from": "s1",
@@ -293,15 +293,15 @@
         "gm_FindBuildingOwner",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "doc": "Both counters are 0: text 0x1bba to the owner, message type 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set (master runs the business, see character-script-flag). Then he_FreeAction.",
-      "src": "he_RunBuildingExpansion:102"
+      "doc": "Both counters are 0: text 0x1bba to the owner, message type 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set (master runs the business, see character-script-flag). Then he_FreeHandlungsEinheit.",
+      "src": "he_RunLagerslotsBauen:102"
     }
   ],
   "notes": [
     "The initial counter values come from the request payload; the simulator defaults (2 and 1) are examples.",
-    "The handler compares the due time itself in state 1 (he_RunBuildingExpansion:20) in addition to the framework check.",
+    "The handler compares the due time itself in state 1 (he_RunLagerslotsBauen:20) in addition to the framework check.",
     "No cm_SendSetHE and no replica check: every peer steps the record on its own."
   ]
 }

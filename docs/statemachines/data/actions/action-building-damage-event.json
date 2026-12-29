@@ -55,19 +55,19 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "gm_AdjustGebaeudeCondition(building, -0x32) ran."
+      "doc": "gm_ChangeGebaeudeZustand(building, -0x32) ran."
     }
   ],
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -120,7 +120,7 @@
       "guard": "roll_drop",
       "calls": [
         "gm_RandomMod",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_AllocBuildingDamageEvent:5",
       "doc": "A coin flip at creation: half of these events are discarded before anything happens."
@@ -151,7 +151,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunBuildingDamageEvent:43",
       "doc": "The cancelled action is removed and its record slot released."
@@ -175,9 +175,9 @@
         "gm_StartFilteredEntitySearch",
         "gm_GetBuildingTypeCategory",
         "gm_RandomMod",
-        "gm_AdjustGebaeudeCondition",
+        "gm_ChangeGebaeudeZustand",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6.",
       "src": "he_RunBuildingDamageEvent:22"
@@ -187,7 +187,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No category 6 building: nothing happens.",
       "src": "he_RunBuildingDamageEvent:43"

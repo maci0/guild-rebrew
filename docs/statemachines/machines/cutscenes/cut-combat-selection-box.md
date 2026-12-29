@@ -47,9 +47,9 @@ stateDiagram-v2
 | 1 | Fighters selected | press | `free` | Pulling a frame | A new frame replaces the old selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox:14` |
 | 2 | Pulling a frame | release | `caught > 0` | Fighters selected | The fighters inside the frame are selected. | `selected = caught` | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox:8` |
 | 3 | Pulling a frame | release |  | Nobody selected | The frame was empty. |  | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox:8` |
-| 4 | Fighters selected | click | `accepted` | Nobody selected | All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear. | `selected = 0` | `gm_GetEntityControlMask` `cut_DispatchTacticalOrder` `d3snd_PlaySoundEffect` `d3_SetObjectGreyTint` | `cut_UpdateCombatSelectionBox:37` |
+| 4 | Fighters selected | click | `accepted` | Nobody selected | All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear. | `selected = 0` | `gm_GetEntityControlMask` `cut_DispatchTacticalOrder` `snd_Speech` `d3t_HighlightObject` | `cut_UpdateCombatSelectionBox:37` |
 | 5 | Fighters selected | click |  | Fighters selected | The target makes no sense, so the selection stays. |  |  | `cut_UpdateCombatSelectionBox:38` |
-| 6 | Fighters selected | right-click |  | Nobody selected | The player drops the selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` | `cut_UpdateCombatSelectionBox:92` |
+| 6 | Fighters selected | right-click |  | Nobody selected | The player drops the selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` | `cut_UpdateCombatSelectionBox:82` |
 
 ## Events
 
@@ -77,5 +77,6 @@ stateDiagram-v2
 
 ## Notes
 
+- Gold T&L clears the flags through 32 combat status overlays at a 0x21c stride. The first overlay's object pointer is at offset 0x184 in gm_SmallEntityTable.
 - Which fighters the frame catches is decided in the frame drawing code, not here; the count is an input of the model.
 - The recovered name io_LeftButtonDoubleClicked is misleading: the code uses the flag as the held button.

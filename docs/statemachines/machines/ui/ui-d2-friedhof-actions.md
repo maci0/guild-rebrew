@@ -28,7 +28,7 @@ stateDiagram-v2
     state "d2_OpenFriedhofGehilfenDialog" as s6
     state "d2_RunDeathPactDialog" as s7
     state "d2_RunLiegeplanDialog" as s8
-    state "d2_OpenTransportPanel" as s9
+    state "ob_TransportNormal" as s9
     state "d2_RunGraveyardDialog" as s10
     state "d2_OpenFriedhofFogDialog" as s11
     state "Loop ended" as s12
@@ -77,10 +77,10 @@ stateDiagram-v2
 | d2_OpenFriedhofGehilfenDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunDeathPactDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunLiegeplanDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
-| d2_OpenTransportPanel |  | normal | Nested call. The menu loop resumes when it returns. |  |
+| ob_TransportNormal |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunGraveyardDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_OpenFriedhofFogDialog |  | normal | The fog of horror dialog is open; from this menu only the debug key reaches it. |  |
-| Loop ended |  | final | The player has left the Friedhof (graveyard) and its menu. main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player has left the Friedhof (graveyard) and its menu. MASTER returned 0. |  |
 
 ## Transitions
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 | 5 | Menu loop | click-gehilfen | `ui_flags & 0x200` | d2_OpenFriedhofGehilfenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenFriedhofGehilfenDialog` | `d2_RunFriedhofActions:60` |
 | 6 | Menu loop | click-versicherung | `ui_flags & 0x200` | d2_RunDeathPactDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunDeathPactDialog` | `d2_RunFriedhofActions:63` |
 | 7 | Menu loop | click-liegeplan | `ui_flags & 0x200` | d2_RunLiegeplanDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunLiegeplanDialog` | `d2_RunFriedhofActions:66` |
-| 8 | Menu loop | click-transport | `ui_flags & 0x200` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunFriedhofActions:69` |
+| 8 | Menu loop | click-transport | `ui_flags & 0x200` | ob_TransportNormal | The player clicks this contact in the room and its dialog opens. |  | `ob_TransportNormal` | `d2_RunFriedhofActions:69` |
 | 9 | Menu loop | click-grab-mieten | `ui_flags & 0x80` | d2_RunGraveyardDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunGraveyardDialog` | `d2_RunFriedhofActions:73` |
 | 10 | Menu loop | key-a | `cheat` | d2_RunAlternLassenDialog | In debug control mode this key opens the dialog without a click. |  | `d2_RunAlternLassenDialog` | `d2_RunFriedhofActions:78` |
 | 11 | Menu loop | key-v | `cheat` | d2_RunDeathPactDialog | In debug control mode this key opens the dialog without a click. |  | `d2_RunDeathPactDialog` | `d2_RunFriedhofActions:81` |
@@ -110,7 +110,7 @@ stateDiagram-v2
 | 21 | d2_OpenFriedhofGehilfenDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
 | 22 | d2_RunDeathPactDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
 | 23 | d2_RunLiegeplanDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
-| 24 | d2_OpenTransportPanel | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
+| 24 | ob_TransportNormal | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
 | 25 | d2_RunGraveyardDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
 | 26 | d2_OpenFriedhofFogDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofActions:22` |
 | 27 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunFriedhofActions:22` |
@@ -137,7 +137,7 @@ stateDiagram-v2
 | `key-u` | Key scancode 0x16 | Debug shortcut, read only in a frame without a clicked object. |
 | `key-w` | Key scancode 0x11 | Debug shortcut, read only in a frame without a clicked object. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Variables
 

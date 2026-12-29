@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartHeilen",
+      "function": "he_AllocHeilen",
       "module": "GOLDTL",
       "va": "0x0056db10",
       "basis": "source"
@@ -50,7 +50,7 @@
       "role": "internal",
       "type": "int",
       "init": 50,
-      "doc": "gm_GetEntityHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default.",
+      "doc": "sim_GetPlayerHealthRatio(patient) * 100. Raised by gm_ApplyEntityHealthDelta; 50 is a simulator default.",
       "min": 0,
       "max": 100
     },
@@ -59,7 +59,7 @@
       "role": "internal",
       "type": "int",
       "init": 200,
-      "doc": "+0xb0 read as unsigned. he_StartHeilen sets it to 200."
+      "doc": "+0xb0 read as unsigned. he_AllocHeilen sets it to 200."
     },
     {
       "name": "message_shown",
@@ -87,7 +87,7 @@
       "id": "s0",
       "label": "0 Healing",
       "value": "0",
-      "doc": "The patient is being treated and recovers step by step. he_StartHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4."
+      "doc": "The patient is being treated and recovers step by step. he_AllocHeilen assigned the patient to the action slot, set +0xb0 = 200 and stored now in +0x44, +0x52, +0x60 and now + 400 minutes in +0xb4."
     },
     {
       "id": "s1",
@@ -104,7 +104,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The treatment has ended and the patient is free to go. he_FreeAction released the record.",
+      "doc": "The treatment has ended and the patient is free to go. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -116,7 +116,7 @@
       "guard": "!patient_found",
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The patient no longer exists, so the treatment is dropped without a message.",
       "src": "he_RunHeilen:13"
@@ -131,8 +131,8 @@
         "budget -= step"
       ],
       "calls": [
-        "gm_GetElapsedMinutes",
-        "gm_GetEntityHealthRatio",
+        "gm_time_DeltaTime",
+        "sim_GetPlayerHealthRatio",
         "gm_ApplyEntityHealthDelta",
         "gm_AddTime"
       ],
@@ -155,7 +155,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_SearchTable67",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The patient or the building is gone, so the record is freed without the result message.",
       "src": "he_RunHeilen:33"
@@ -170,9 +170,9 @@
       ],
       "calls": [
         "he_AssignActionSlot",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free.",
       "src": "he_RunHeilen:49"
@@ -184,7 +184,7 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "If the patient exists, he_AssignActionSlot(0, 0, patient, 0) clears its action slot; then free.",
       "src": "he_RunHeilen:61"
@@ -205,7 +205,7 @@
     }
   ],
   "notes": [
-    "The time now + 400 that he_StartHeilen stores at +0xb4 is not read by he_RunHeilen.",
+    "The time now + 400 that he_AllocHeilen stores at +0xb4 is not read by he_RunHeilen.",
     "The budget is compared as unsigned and reduced by a float step, so it can wrap below zero in the native code; the simulator uses signed arithmetic and treats budget <= 0 as used up.",
     "Other action_state values return without effect (he_RunHeilen:58).",
     "he_RunHeilen: GOLD 0x005658c0, GOLDDE 0x00565620, GOLDTL 0x0056dc30 and GOLDDETL 0x00553c30."

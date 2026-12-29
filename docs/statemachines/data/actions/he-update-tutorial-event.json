@@ -91,7 +91,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The tutorial is over or could not be started. he_FreeAction released the record.",
+      "doc": "The tutorial is over or could not be started. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -103,7 +103,7 @@
       "guard": "bind_failed",
       "calls": [
         "d2_BindTutorialAction",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_StartTutorialEvent:4",
       "doc": "Tutorial mode is not active, so the tutorial UI cannot take the record and it is discarded."
@@ -191,10 +191,10 @@
       "calls": [
         "d2_CleanupTutorialAction",
         "d2_ResetTutorialStep",
-        "he_FreeAction",
+        "he_FreeHandlungsEinheit",
         "main_ExitToFrameHandler"
       ],
-      "doc": "The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_RunGameLoop.",
+      "doc": "The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_PlayGame.",
       "src": "he_UpdateTutorialEvent:8"
     }
   ],
@@ -202,6 +202,6 @@
     "The handler has no case for -1 or -2; a cancelled tutorial record is not freed here.",
     "d2_StepTutorialStateMachine is a UI state machine outside this slice.",
     "Addresses: GOLD 0x00552e10, GOLDDE 0x00552bc0, GOLDTL 0x0055af40 and GOLDDETL 0x005411f0.",
-    "Registered in he_RegisterEventHandlers:289."
+    "Registered in he_Open1:287."
   ]
 }

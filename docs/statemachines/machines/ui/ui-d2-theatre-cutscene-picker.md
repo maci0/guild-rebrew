@@ -41,23 +41,23 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Form open with ten entries |  | initial | The tester sees the ten test entries and can pick one or right click to close. Loop flags 0x657c7. |  |
-| Form destroyed |  | final | The test menu for cutscenes and city events is gone. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The test menu for cutscenes and city events is gone. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form open with ten entries | rmb |  | Form destroyed | The tester right clicks to close the list. |  | `d2_DestroyForm` | `d2_RunTheatreCutscenePicker:28` |
-| 1 | Form open with ten entries | pick-hochzeit |  | Form open with ten entries | Plays the wedding cutscene with the player. | `lastType = 6`<br>`fired++` | `cut_ExecuteCutscene` | `d2_RunTheatreCutscenePicker:82` |
-| 2 | Form open with ten entries | pick-tod |  | Form open with ten entries | Plays the death cutscene of the player character. | `lastType = 8`<br>`fired++` | `cut_ExecuteCutscene` | `d2_RunTheatreCutscenePicker:109` |
-| 3 | Form open with ten entries | pick-pleite |  | Form open with ten entries | Plays the bankruptcy cutscene. | `lastType = 9`<br>`fired++` | `cut_ExecuteCutscene` | `d2_RunTheatreCutscenePicker:98` |
-| 4 | Form open with ten entries | pick-hinrichtung |  | Form open with ten entries | Schedules a public execution scene half an hour ahead. | `lastType = 5`<br>`fired++` | `cm_EnqueueStagedPacket` | `d2_RunTheatreCutscenePicker:34` |
-| 5 | Form open with ten entries | pick-pacht |  | Form open with ten entries | Schedules a lease auction for a random free business half an hour ahead. | `lastType = 10`<br>`fired++` | `cm_EnqueueStagedPacket` | `d2_RunTheatreCutscenePicker:137` |
-| 6 | Form open with ten entries | pick-geburt |  | Form open with ten entries | Plays the birth cutscene. | `lastType = 7`<br>`fired++` | `cut_ExecuteCutscene` | `d2_RunTheatreCutscenePicker:121` |
-| 7 | Form open with ten entries | pick-pest |  | Form open with ten entries | Orders a plague outbreak in the town. | `lastType = 89`<br>`fired++` | `cm_SendCopyEntityData` | `d2_RunTheatreCutscenePicker:166` |
-| 8 | Form open with ten entries | pick-brand |  | Form open with ten entries | Orders a fire in the town. | `lastType = 78`<br>`fired++` | `cm_SendCopyEntityData` | `d2_RunTheatreCutscenePicker:183` |
-| 9 | Form open with ten entries | pick-sturm |  | Form open with ten entries | Orders a storm over the town. | `lastType = 80`<br>`fired++` | `cm_SendCopyEntityData` | `d2_RunTheatreCutscenePicker:200` |
-| 10 | Form open with ten entries | pick-duell |  | Form destroyed | Schedules a duel between the player and another character and closes the list. | `lastType = 4`<br>`fired++` | `cm_EnqueueStagedPacket` `d2_DestroyForm` | `d2_RunTheatreCutscenePicker:216` |
+| 0 | Form open with ten entries | rmb |  | Form destroyed | The tester right clicks to close the list. |  | `d2_DestroyForm` | `misc_Theatre:28` |
+| 1 | Form open with ten entries | pick-hochzeit |  | Form open with ten entries | Plays the wedding cutscene with the player. | `lastType = 6`<br>`fired++` | `cut_ExecuteCutscene` | `misc_Theatre:82` |
+| 2 | Form open with ten entries | pick-tod |  | Form open with ten entries | Plays the death cutscene of the player character. | `lastType = 8`<br>`fired++` | `cut_ExecuteCutscene` | `misc_Theatre:109` |
+| 3 | Form open with ten entries | pick-pleite |  | Form open with ten entries | Plays the bankruptcy cutscene. | `lastType = 9`<br>`fired++` | `cut_ExecuteCutscene` | `misc_Theatre:98` |
+| 4 | Form open with ten entries | pick-hinrichtung |  | Form open with ten entries | Schedules a public execution scene half an hour ahead. | `lastType = 5`<br>`fired++` | `cm_EnqueueStagedPacket` | `misc_Theatre:34` |
+| 5 | Form open with ten entries | pick-pacht |  | Form open with ten entries | Schedules a lease auction for a random free business half an hour ahead. | `lastType = 10`<br>`fired++` | `cm_EnqueueStagedPacket` | `misc_Theatre:137` |
+| 6 | Form open with ten entries | pick-geburt |  | Form open with ten entries | Plays the birth cutscene. | `lastType = 7`<br>`fired++` | `cut_ExecuteCutscene` | `misc_Theatre:121` |
+| 7 | Form open with ten entries | pick-pest |  | Form open with ten entries | Orders a plague outbreak in the town. | `lastType = 89`<br>`fired++` | `cm_SendCopyEntityData` | `misc_Theatre:166` |
+| 8 | Form open with ten entries | pick-brand |  | Form open with ten entries | Orders a fire in the town. | `lastType = 78`<br>`fired++` | `cm_SendCopyEntityData` | `misc_Theatre:183` |
+| 9 | Form open with ten entries | pick-sturm |  | Form open with ten entries | Orders a storm over the town. | `lastType = 80`<br>`fired++` | `cm_SendCopyEntityData` | `misc_Theatre:200` |
+| 10 | Form open with ten entries | pick-duell |  | Form destroyed | Schedules a duel between the player and another character and closes the list. | `lastType = 4`<br>`fired++` | `cm_EnqueueStagedPacket` `d2_DestroyForm` | `misc_Theatre:216` |
 
 ## Events
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTheatreCutscenePicker` | C source | EXACT | GOLDTL `0x005b3b60` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
+| `misc_Theatre` | C source | EXACT | GOLDTL `0x005b3b60` | [`debug.c`](../../../../src/Develop/DieGildeAddOn/windows/debug.c) |
 
 ## Notes
 

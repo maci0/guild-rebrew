@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | check |  | Resolve target | An attribute change inside a group is tested in advance. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` | `cm_ValidateAttributeDelta:15` |
+| 0 | Idle | check |  | Resolve target | An attribute change inside a group is tested in advance. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_FindById` | `cm_ValidateAttributeDelta:15` |
 | 1 | Resolve target | automatic | `!found` | Rejected: unknown id | The person, building or object to change does not exist, so the group is refused. | `ret = 1` |  | `cm_ValidateAttributeDelta:17` |
 | 2 | Resolve target | automatic |  | Next descriptor | The target exists. Inspect the listed fields. |  |  | `cm_ValidateAttributeDelta:28` |
 | 3 | Next descriptor | automatic | `i >= count` | Accepted, returns 0 | No listed field is forbidden. | `ret = 0` |  | `cm_ValidateAttributeDelta:68` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `found` | input | bool | 1 |  | gm_ResolveEntityById succeeded. |
+| `found` | input | bool | 1 |  | gm_FindById succeeded. |
 | `is_spieler` | input | bool | 1 |  | The id resolved to a Spieler record. |
 | `count` | input | int | 1 | 0..29 | Descriptor count. |
 | `field` | input | int | 0 | 0 = any other field, 1 = record + 4 (entity id), 2 = record + 0x5c (spouse id) | Which field the current descriptor targets. |
@@ -107,5 +107,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twin cm_ChkChangeAttribute: cm_ChkChangeAttribute:1-100, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.
+- Server twin cm_ChkChangeAttribute: cm_ChkChangeAttribute:1-95, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.
 - The check only runs for members of a 5..6 group. A lone command 0x16 goes straight to the handler.

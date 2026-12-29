@@ -80,13 +80,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ApplyLightFlicker` | native disassembly | RELOC | GOLD `0x00451f00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
-| `d3_UpdateSceneOverlayObjects` | C source | RELOC | GOLD `0x00452e00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `AdvanceRandomLight` | native disassembly | RELOC | GOLD `0x00451f00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
+| `d3l_AdvanceRandom` | C source | EXACT | GOLD `0x00452e00` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `d3_UpdateLightFlicker` | C source | EXACT | GOLDTL `0x004508a0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 | `d3_UpdateSceneLightFlickers` | C source | EXACT | GOLDTL `0x004509c0` | [`d3_light.c`](../../../../src/Develop/Units/d3/d3_light.c) |
 
 ## Notes
 
-- GOLDTL only stores the brightness in the light data (+0x1a4). GOLD has no such field write: it changes the corner colours of the lit objects at once, after d3_RestoreItemStates put the plain colours back.
+- GOLDTL only stores the brightness in the light data (+0x1a4). GOLD has no such field write: it changes the corner colours of the lit objects at once, after ResetRandomLight put the plain colours back.
 - The roll is 2 * rand * swing - swing, added to 1.0.
 - The program works with floating point values. The percentages here are rounded.

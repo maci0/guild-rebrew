@@ -5,10 +5,10 @@
   "parent": "app-io-input-frame-poll",
   "subsystem": "app",
   "kind": "lifecycle",
-  "summary": "io_InitDirectInput creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.",
+  "summary": "ctr_Init creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.",
   "sources": [
     {
-      "function": "io_InitDirectInput",
+      "function": "ctr_Init",
       "module": "GOLDTL",
       "va": "0x00411820",
       "basis": "source",
@@ -22,14 +22,14 @@
       "status": "RELOC"
     },
     {
-      "function": "io_AcquireMouse",
+      "function": "ctr_AcquireMouse",
       "module": "GOLDTL",
       "va": "0x004117f0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "main_WindowProc",
+      "function": "WindowProc",
       "module": "GOLDTL",
       "va": "0x00538250",
       "basis": "source",
@@ -49,21 +49,21 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Third argument, stored as io_MouseAcquireFlags. Mask 2 selects the mouse cooperative level 0xa instead of 5, mask 1 the keyboard level 0x15 instead of 0xa; mask 4 is read later by io_PollMouseInput (follow the Windows cursor)."
+      "doc": "Third argument, stored as io_MouseAcquireFlags. Mask 2 selects the mouse cooperative level 0xa instead of 5, mask 1 the keyboard level 0x15 instead of 0xa; mask 4 is read later by ctr_GetMouse (follow the Windows cursor)."
     },
     {
       "name": "activated",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_WindowActivated, set to 1 once by main_OpenEngine. Before that, focus changes do not touch the devices."
+      "doc": "main_WindowActivated, set to 1 once by main_OpenGameEngine. Before that, focus changes do not touch the devices."
     },
     {
       "name": "result",
       "role": "output",
       "type": "int",
       "init": -1,
-      "doc": "Return value of io_InitDirectInput."
+      "doc": "Return value of ctr_Init."
     }
   ],
   "events": [
@@ -139,7 +139,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The DirectInput interface is available.",
-      "src": "io_InitDirectInput:12"
+      "src": "ctr_Init:12"
     },
     {
       "from": "none",
@@ -149,10 +149,10 @@
         "result = 0"
       ],
       "calls": [
-        "io_FormatInputError"
+        "Complain"
       ],
       "doc": "DirectInput could not be created. The message tells apart a beta version, an invalid parameter, a too old version and out of memory.",
-      "src": "io_InitDirectInput:14"
+      "src": "ctr_Init:14"
     },
     {
       "from": "dinput",
@@ -160,7 +160,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The mouse device was created and its data format set.",
-      "src": "io_InitDirectInput:32"
+      "src": "ctr_Init:32"
     },
     {
       "from": "dinput",
@@ -170,10 +170,10 @@
         "result = 0"
       ],
       "calls": [
-        "io_FormatInputError"
+        "Complain"
       ],
       "doc": "No mouse device or data format.",
-      "src": "io_InitDirectInput:33"
+      "src": "ctr_Init:33"
     },
     {
       "from": "mouse-device",
@@ -181,7 +181,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The mouse is configured. A failing cooperative level is only reported; setup continues.",
-      "src": "io_InitDirectInput:59"
+      "src": "ctr_Init:59"
     },
     {
       "from": "mouse-device",
@@ -191,10 +191,10 @@
         "result = 0"
       ],
       "calls": [
-        "io_FormatInputError"
+        "Complain"
       ],
       "doc": "Event notification or buffer size could not be set.",
-      "src": "io_InitDirectInput:60"
+      "src": "ctr_Init:60"
     },
     {
       "from": "mouse-config",
@@ -205,7 +205,7 @@
         "io_AcquireKeyboard"
       ],
       "doc": "The keyboard device was created.",
-      "src": "io_InitDirectInput:79"
+      "src": "ctr_Init:79"
     },
     {
       "from": "mouse-config",
@@ -216,10 +216,10 @@
       ],
       "calls": [
         "io_AcquireKeyboard",
-        "io_FormatInputError"
+        "Complain"
       ],
       "doc": "The keyboard could not be opened, so the setup fails. io_AcquireKeyboard(1) and the 200, 200 start cursor were already done before the attempt.",
-      "src": "io_InitDirectInput:80"
+      "src": "ctr_Init:80"
     },
     {
       "from": "keyboard-device",
@@ -227,7 +227,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The keyboard is set up for the game: data format, cooperative level and event buffer were accepted.",
-      "src": "io_InitDirectInput:84"
+      "src": "ctr_Init:84"
     },
     {
       "from": "keyboard-device",
@@ -237,10 +237,10 @@
         "result = 0"
       ],
       "calls": [
-        "io_FormatInputError"
+        "Complain"
       ],
       "doc": "Data format, cooperative level or buffer size failed. The last two fail without a message.",
-      "src": "io_InitDirectInput:95"
+      "src": "ctr_Init:95"
     },
     {
       "from": "keyboard-config",
@@ -250,11 +250,11 @@
         "result = 1"
       ],
       "calls": [
-        "io_AcquireMouse",
-        "io_BuildKeyTranslateTable"
+        "ctr_AcquireMouse",
+        "ctr_InitKeyMap"
       ],
       "doc": "Mouse and keyboard now belong to the game and the player's input is read.",
-      "src": "io_InitDirectInput:107"
+      "src": "ctr_Init:107"
     },
     {
       "from": "acquired",
@@ -263,22 +263,22 @@
       "guard": "activated",
       "calls": [
         "io_AcquireKeyboard",
-        "io_AcquireMouse",
-        "msx_ReleaseAllDrivers",
+        "ctr_AcquireMouse",
+        "sfx_TempReleaseAllDigOutputs",
         "SetWindowPos"
       ],
       "doc": "The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom.",
-      "src": "main_WindowProc:72"
+      "src": "WindowProc:72"
     },
     {
       "from": "acquired",
       "to": "acquired",
       "event": "focus-lost",
-      "doc": "Before main_OpenEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired.",
+      "doc": "Before main_OpenGameEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired.",
       "calls": [
         "SetWindowPos"
       ],
-      "src": "main_WindowProc:70"
+      "src": "WindowProc:70"
     },
     {
       "from": "released",
@@ -286,31 +286,31 @@
       "event": "focus-gained",
       "calls": [
         "d3_TestCooperativeLevel",
-        "msx_ReacquireAllWaveDrivers",
+        "sfx_ReacquireAllDigOutputs",
         "io_AcquireKeyboard",
-        "io_AcquireMouse"
+        "ctr_AcquireMouse"
       ],
       "doc": "The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again.",
-      "src": "main_WindowProc:60"
+      "src": "WindowProc:60"
     },
     {
       "from": "acquired",
       "to": "acquired",
       "event": "focus-gained",
       "doc": "Activation while the devices are already held changes nothing.",
-      "src": "main_WindowProc:25"
+      "src": "WindowProc:25"
     },
     {
       "from": "released",
       "to": "released",
       "event": "focus-lost",
       "doc": "A repeated deactivation changes nothing.",
-      "src": "main_WindowProc:66"
+      "src": "WindowProc:66"
     }
   ],
   "notes": [
-    "io_InitDirectInput: GOLD 0x00410770, GOLDDE 0x00410770, GOLDTL 0x00411820 and GOLDDETL 0x00410480, 733 bytes in GOLD and GOLDDE, 738 bytes in GOLDTL and GOLDDETL.",
-    "In the reconstructed helpers the names are crossed: io_AcquireKeyboard acquires or unacquires the object stored in io_MouseDevice and io_AcquireMouse the one in io_KeyboardDevice. Both are always called as a pair, so the effect is the same.",
+    "ctr_Init: GOLD 0x00410770, GOLDDE 0x00410770, GOLDTL 0x00411820 and GOLDDETL 0x00410480, 733 bytes in GOLD and GOLDDE, 738 bytes in GOLDTL and GOLDDETL.",
+    "In the reconstructed helpers the names are crossed: io_AcquireKeyboard acquires or unacquires the object stored in io_MouseDevice and ctr_AcquireMouse the one in io_KeyboardDevice. Both are always called as a pair, so the effect is the same.",
     "No release of the DirectInput objects is part of these files; shutdown is outside this slice.",
     "The cooperative level constants are passed as numbers. In the DirectInput headers 5 is exclusive foreground, 0xa is non-exclusive background and 0x15 adds the no-Windows-key bit to exclusive foreground."
   ]

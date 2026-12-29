@@ -5,17 +5,17 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachModelPart attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.",
+  "summary": "A model loaded by d3_LoadObjHelper is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_PreloadStockObject loads it and each time d3_AttachStockHelper attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.",
   "stateVar": "model +0x1e0 (reference count)",
   "sources": [
     {
-      "function": "d3_AcquireModel",
+      "function": "d3_PreloadStockObject",
       "module": "GOLDTL",
       "va": "0x0044c310",
       "basis": "source"
     },
     {
-      "function": "d3_LoadCachedModel",
+      "function": "d3_LoadObjHelper",
       "module": "GOLDTL",
       "va": "0x0044c0e0",
       "basis": "source"
@@ -27,7 +27,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_AttachModelPart",
+      "function": "d3_AttachStockHelper",
       "module": "GOLDTL",
       "va": "0x00449ba0",
       "basis": "source"
@@ -46,31 +46,31 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d3_FindCachedModel found the model by its variant name or base name."
+      "doc": "d3_GetStock found the model by its variant name or base name."
     },
     {
       "name": "load_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_LoadAGF returned a model for the asset path."
+      "doc": "d3_LoadObjCollect returned a model for the asset path."
     }
   ],
   "events": [
     {
       "id": "acquire",
-      "label": "d3_AcquireModel(base, alt)",
-      "doc": "A caller (for example gm_InitGameSession, cut_SetupBattleArena, the animal model queue) asks for a model by name."
+      "label": "d3_PreloadStockObject(base, alt)",
+      "doc": "A caller (for example main_InitGame, cmb_Init, the animal model queue) asks for a model by name."
     },
     {
       "id": "release",
       "label": "model->release (+0x1ec)",
-      "doc": "d3_ReleaseAGFMesh is called through the callback, by d3_ReleaseObjectResources for an object's model or by the list drain in d3_ResetScene and d3_Shutdown, and directly by d3_ReleaseModelIfUsed (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied."
+      "doc": "d3_ReleaseAGFMesh is called through the callback, by FreeOneLOD for an object's model or by the list drain in d3_ResetScene and d3_Close, and directly by d3_UnPreloadStockObject (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied."
     },
     {
       "id": "attach",
-      "label": "d3_AttachModelPart(entity, part, id)",
-      "doc": "A scene object (read by rd_object through d3_AttachCachedModelParts) takes an already cached model as its main part, extra part or LOD part."
+      "label": "d3_AttachStockHelper(entity, part, id)",
+      "doc": "A scene object (read by rd_object through d3_AttachStockObject) takes an already cached model as its main part, extra part or LOD part."
     }
   ],
   "initial": "absent",
@@ -96,11 +96,11 @@
         "refs = refs + 1"
       ],
       "calls": [
-        "d3_LoadCachedModel",
-        "d3_LoadAGF"
+        "d3_LoadObjHelper",
+        "d3_LoadObjCollect"
       ],
       "doc": "The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_ModelDetailMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way.",
-      "src": "d3_AcquireModel:20"
+      "src": "d3_PreloadStockObject:20"
     },
     {
       "from": "absent",
@@ -108,10 +108,10 @@
       "event": "acquire",
       "guard": "!cached && !load_ok",
       "calls": [
-        "d3_LoadCachedModel"
+        "d3_LoadObjHelper"
       ],
-      "doc": "The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_AcquireModel:22-36).",
-      "src": "d3_AcquireModel:18"
+      "doc": "The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_PreloadStockObject:22-36).",
+      "src": "d3_PreloadStockObject:18"
     },
     {
       "from": "cached",
@@ -119,7 +119,7 @@
       "event": "acquire",
       "guard": "cached",
       "doc": "A cache hit returns the model without raising the count.",
-      "src": "d3_AcquireModel:11"
+      "src": "d3_PreloadStockObject:11"
     },
     {
       "from": "cached",
@@ -129,18 +129,18 @@
         "refs++"
       ],
       "calls": [
-        "d3_FindCachedModel",
-        "d3_AddRefTexture"
+        "d3_GetStock",
+        "ts_IncRefCount"
       ],
       "doc": "An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference.",
-      "src": "d3_AttachModelPart:45"
+      "src": "d3_AttachStockHelper:45"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "attach",
       "doc": "The model is not in the cache, so nothing is attached and no count changes.",
-      "src": "d3_AttachModelPart:8"
+      "src": "d3_AttachStockHelper:8"
     },
     {
       "from": "cached",
@@ -162,15 +162,15 @@
         "refs = refs - 1"
       ],
       "calls": [
-        "d3_ReleaseTexture",
-        "m_FreeTracked"
+        "ts_Delete",
+        "m_free_debug"
       ],
       "doc": "The last reference is gone: the model is unlinked from d3_ModelListSentinel, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed.",
       "src": "d3_ReleaseAGFMesh:9"
     }
   ],
   "notes": [
-    "d3_ResetScene:56 and d3_Shutdown:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.",
-    "Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachModelPart (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record)."
+    "d3_ResetScene:56 and d3_Close:57 call the release callback of d3_ModelListHead until the list is empty, so a model is released once per remaining reference.",
+    "Because a cache hit in d3_PreloadStockObject does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachStockHelper (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachStockObject for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record)."
   ]
 }

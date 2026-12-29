@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_RunTalentBoost",
+      "function": "he_RunTalentSpieler",
       "module": "GOLDTL",
       "va": "0x00551d50",
       "basis": "source"
@@ -46,7 +46,7 @@
   "events": [
     {
       "id": "step",
-      "label": "he_RunTalentBoost()",
+      "label": "he_RunTalentSpieler()",
       "doc": "One call of the run handler for this action record."
     },
     {
@@ -83,7 +83,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -92,28 +92,28 @@
       "from": "s0",
       "to": "ab",
       "event": "abort",
-      "src": "he_RunTalentBoost:16",
+      "src": "he_RunTalentSpieler:16",
       "doc": "The game aborts the boost, for example when the house is removed."
     },
     {
       "from": "s0",
       "to": "ignored",
       "event": "cancel",
-      "src": "he_RunTalentBoost:17",
+      "src": "he_RunTalentSpieler:17",
       "doc": "A plain cancel (-1) arrives. The handler has no branch for it."
     },
     {
       "from": "ignored",
       "to": "ab",
       "event": "abort",
-      "src": "he_RunTalentBoost:16",
+      "src": "he_RunTalentSpieler:16",
       "doc": "An abort still works on a record stuck after a cancel."
     },
     {
       "from": "ignored",
       "to": "ignored",
       "event": "step",
-      "src": "he_RunTalentBoost:18",
+      "src": "he_RunTalentSpieler:18",
       "doc": "Nothing happens: the handler returns for every state except 0 and -2, so the record stays allocated."
     },
     {
@@ -121,9 +121,9 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunTalentBoost:97",
+      "src": "he_RunTalentSpieler:97",
       "doc": "Aborted: the record is released, the talent is unchanged."
     },
     {
@@ -139,10 +139,10 @@
         "cm_RequestModifyEntityLevel",
         "cm_SendCopyEntityData",
         "cm_RequestUpdateResidenceDecor",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Packet kind 0x6a, sub kind 9, with the talent index and the new level.",
-      "src": "he_RunTalentBoost:82"
+      "src": "he_RunTalentSpieler:82"
     },
     {
       "from": "s0",
@@ -157,10 +157,10 @@
         "cm_RequestModifyEntityLevel",
         "he_PostEntityMessage",
         "cm_RequestUpdateResidenceDecor",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Text 0x16f2 with the talent name 0x16f3 + index, icon 0x5fd.",
-      "src": "he_RunTalentBoost:90"
+      "src": "he_RunTalentSpieler:90"
     },
     {
       "from": "s0",
@@ -170,14 +170,14 @@
         "gm_RandomMod",
         "cm_RequestModifyEntityLevel",
         "cm_RequestUpdateResidenceDecor",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunTalentBoost:94",
+      "src": "he_RunTalentSpieler:94",
       "doc": "A computer house gets the talent gain without any message."
     }
   ],
   "notes": [
     "f_ac bytes: 0 = base gain, 1 = random range subtracted, 2 = talent index (byte at slot +0x80 + index).",
-    "The create handler he_AllocTalentBoost is not covered by this machine."
+    "The create handler he_AllocTalentSpieler is not covered by this machine."
   ]
 }

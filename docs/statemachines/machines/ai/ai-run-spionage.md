@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7` | Spy sent | The character has the person watched by a spy. Action 0x18 (HE_SPIONAGE) is sent. | `ret = 0x25`<br>`msg = 0x18`<br>returns `0x25` | `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunSpionage:8` |
-| 1 | any state | run |  | Rejected | No spy is sent, because the order does not name a person. | `ret = 0`<br>returns `0` |  | `ai_RunSpionage:5` |
+| 0 | any state | run | `o1_kind == 7` | Spy sent | The character has the person watched by a spy. Action 0x18 (HE_SPIONAGE) is sent. | `ret = 0x25`<br>`msg = 0x18`<br>returns `0x25` | `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `am_ExecSpionage:8` |
+| 1 | any state | run |  | Rejected | No spy is sent, because the order does not name a person. | `ret = 0`<br>returns `0` |  | `am_ExecSpionage:5` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunSpionage() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecSpionage() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -55,15 +55,15 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `o1_kind` | input | int | 7 | 0..32 | Kind of the order: must be 7, the person to spy on. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunSpionage` | C source | EXACT | GOLDTL `0x0049c130` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecSpionage` | C source | EXACT | GOLDTL `0x0049c130` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- The message buffer is not cleared before use in this routine (ai_RunSpionage:3).
+- The message buffer is not cleared before use in this routine (am_ExecSpionage:3).

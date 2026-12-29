@@ -45,7 +45,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Empty | frame | `has_record` | 1 Occupied | A worker now fills the vacant place: portrait, name and relation bar appear. | `has_portrait = 1`<br>`relation_value = 50` | `d2_AddElementToWindow` `gm_FormatEntityTitleAndName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b95dc` |
+| 0 | 0 Empty | frame | `has_record` | 1 Occupied | A worker now fills the vacant place: portrait, name and relation bar appear. | `has_portrait = 1`<br>`relation_value = 50` | `d2_AddElementToWindow` `io_SpielerName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b95dc` |
 | 1 | 0 Empty | frame | `hire_action` | 2 Hire pending | A hire for this vacant place has started; the row shows the pending text. |  | `d2_SetLabelText` | `0x005b967c` |
 | 2 | 0 Empty | frame |  | 0 Empty | The place stays vacant and keeps the no name text. |  | `d2_SetLabelText` | `0x005b9720` |
 | 3 | 2 Hire pending | frame | `has_record` | 1 Occupied | The hired worker has arrived and takes the place. | `has_portrait = 1` |  | `0x005b95dc` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `has_record` | input | bool | 0 |  | A worker is assigned to this place after the per frame scan: a slot from gm_CollectBuildingObjectSlots (index 0xd..0x18, not 0xffff) whose occupation code byte (0x7f4e04 + slot * 0x21c) is 0. |
 | `record_changed` | input | bool | 0 |  | A different worker (or none) occupies this place than in the previous frame. |
-| `hire_action` | input | bool | 0 |  | A hire for this place is in progress: he_StartHandlungSearch(2, 0, 6, 3, building id) returned a record with byte +0xac == 0x13 and a nonzero dword at +0xb0 + 4 * row. |
+| `hire_action` | input | bool | 0 |  | A hire for this place is in progress: he_ff_Handlung(2, 0, 6, 3, building id) returned a record with byte +0xac == 0x13 and a nonzero dword at +0xb0 + 4 * row. |
 | `has_portrait` | internal | bool | 0 |  | The worker's portrait is on the page (portrait_element is not -1). |
 | `relation_value` | output | int | 0 |  | How the worker stands toward the player, shown as a bar in percent: (relation + 128) * 100 / 255, written each frame while occupied. |
 

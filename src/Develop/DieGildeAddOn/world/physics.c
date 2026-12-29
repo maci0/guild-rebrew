@@ -676,9 +676,9 @@ int gm_SolveBallisticTrajectory(
 	horizontal[1] = 0.0f;
 	horizontal[2] = vector[2];
 	distance = sqrt(vector[2] * vector[2] + vector[0] * vector[0]);
-	d3_NormalizeVector(vector);
-	d3_NormalizeVector(horizontal);
-	*bearing = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) vector);
+	vNormalize(vector);
+	vNormalize(horizontal);
+	*bearing = vGetYAngleBetween((int) d3_UnitAxisVectors, (int) vector);
 	height = (float) fabs(target[1] - origin[1]) * flt_0_0254;
 	distance *= flt_0_0254;
 	if (origin[1] > target[1]) {

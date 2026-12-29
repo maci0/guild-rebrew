@@ -8,7 +8,7 @@
   "summary": "The book in which the player hires and fires a building's workers, sets wages and can hire Soeldner (mercenaries). It is a modal loop over a 3D book whose pages turn with the arrow keys or the page buttons. On exit the wage gauges are sent to the server and the book closes.",
   "sources": [
     {
-      "function": "d2_ShowPersonalbuch",
+      "function": "ob_Personalbuch",
       "module": "GOLD",
       "va": "0x005aacd0",
       "status": "RELOC",
@@ -65,7 +65,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 6, 3, building id) finds a kind 6 action (worker search) of the building."
+      "doc": "he_ff_Handlung(2, 0, 6, 3, building id) finds a kind 6 action (worker search) of the building."
     },
     {
       "name": "away",
@@ -109,7 +109,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_ShowPersonalbuch(building)",
+      "label": "ob_Personalbuch(building)",
       "doc": "The player clicks the roster book in a building."
     },
     {
@@ -204,10 +204,10 @@
       "to": "open",
       "event": "enter",
       "calls": [
-        "d2_OpenJournalBook",
+        "sv_OpenBook",
         "d2_UpdatePagedPanel",
         "d2_DispatchTutorialInput",
-        "gm_FormatEntityTitleAndName",
+        "io_SpielerName",
         "gm_FindBuildingOwner",
         "d2_SetElementValue",
         "d2_SetValueGaugeStepLabels",
@@ -246,7 +246,7 @@
       "to": "open",
       "event": "key-right",
       "calls": [
-        "d2_TurnBookPagesForward"
+        "sv_NextBookPage"
       ],
       "doc": "The player turns to the next pages.",
       "src": "0x005ab218"
@@ -256,7 +256,7 @@
       "to": "open",
       "event": "key-left",
       "calls": [
-        "d2_TurnBookPagesBack"
+        "sv_PrevBookPage"
       ],
       "doc": "The player turns back to the previous pages.",
       "src": "0x005ab218"
@@ -289,7 +289,7 @@
       "calls": [
         "cm_RequestMoveCredits"
       ],
-      "doc": "The prompt closed. For a nonzero amount that gm_CheckEntityStock finds in the player's purse (0x005ab549), every listed worker gets amount / workers through cm_RequestMoveCredits and cm_RequestCopyEntityData with a third of that share (log action pay_worker), the master the same (pay_meister), and the player's own cm_RequestMoveCredits pays the whole amount (0x005ab68b). Amount 0 or too little money sends nothing.",
+      "doc": "The prompt closed. For a nonzero amount that sv_CompareSpielerWaehrung finds in the player's purse (0x005ab549), every listed worker gets amount / workers through cm_RequestMoveCredits and cm_RequestCopyEntityData with a third of that share (log action pay_worker), the master the same (pay_meister), and the player's own cm_RequestMoveCredits pays the whole amount (0x005ab68b). Amount 0 or too little money sends nothing.",
       "src": "0x005ab4f7"
     },
     {
@@ -298,7 +298,7 @@
       "event": "master-click",
       "calls": [
         "gm_GetHireWage",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player clicks the master place on page 1. The option texts of pages 2 to 4 are cleared. Without a master, and unless the gauge state byte is 2 (search already ordered), the option 0x1a22 offers a master search with the hire wage and the profession 0x130 plus building type +0x223 (button [esp+0x48]); with a master in state 1 the option 0x1a21 offers to dismiss him (button [esp+0x34]).",
@@ -328,8 +328,8 @@
         "cm_BeginPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "d2_DispatchTutorialInput",
-        "d3_CloseBookPagerDialog",
-        "d3_EndCameraAndUiMode"
+        "sv_CloseBook",
+        "sv_ZoomOut"
       ],
       "doc": "The loop ends. The radio group is released, the two gauge values are sent as an attribute change, the tutorial is told, the book closes and the camera returns to the room.",
       "src": "0x005ac1ba"
@@ -344,7 +344,7 @@
       ],
       "calls": [
         "gm_GetHireWage",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player clicks an empty place. The option texts of pages 2 to 4 are cleared and the option \"Spend %T to look for %u %3s\" (0x1a22) appears with the hire wage from gm_GetHireWage and the profession text 0x20d plus building type +0x230. selected_slot holds the clicked place (0 stands for any index).",
@@ -359,7 +359,7 @@
         "selected_slot = 0"
       ],
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player clicks a worker of the lower profession. The options \"Dismiss %1N4!\" (0x1a21) and \"Promote %1N4!\" (0x1a25) appear.",
@@ -374,7 +374,7 @@
         "selected_slot = 0"
       ],
       "calls": [
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem"
       ],
       "doc": "The player clicks another worker. Only \"Dismiss %1N4!\" (0x1a21) appears.",
@@ -400,7 +400,7 @@
         "selected_slot = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_DispatchTutorialInput"
       ],
       "doc": "A worker search already runs for the building. The clicked place is added to that action (dword +0xb0 + slot * 4 set to 1), the options are cleared and the tutorial gets event 0x22.",
@@ -415,7 +415,7 @@
         "selected_slot = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_CheckEntityType",
         "cm_SendCopyEntityData",
         "d2_DispatchTutorialInput"
@@ -451,7 +451,7 @@
       "event": "promote-click",
       "guard": "selected_slot != -1 && away",
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person is not in the building. The message 0x42c4 (\"%1N3 must be in the building to be promoted!\") is shown and nothing is sent.",
       "src": "0x005abfb7"
@@ -462,7 +462,7 @@
       "event": "promote-click",
       "guard": "selected_slot != -1 && !away && !years_check_off && years < 4",
       "calls": [
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The person has fewer than 4 years (+0x174). The message 0x1a27 (\"The promotion requires %i years of apprenticeship!\", with 4) is shown.",
       "src": "0x005abff4"
@@ -477,7 +477,7 @@
       ],
       "calls": [
         "gm_GetTypeWageBase",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "cm_SendCopyEntityData"
       ],
       "doc": "The popup 0x1a28 (male, byte +9 is 0) or 0x1a29 (female) names the higher profession (building type +0x22f) and the old and new wage, both gm_GetTypeWageBase times building +0x3d times the factor at 0x5ece60. On yes a kind 0x32 action (promotion) is sent for the person with byte +0x36 set to 2, and the options are cleared.",
@@ -490,19 +490,19 @@
       "guard": "selected_slot != -1 && !away && (years_check_off || years >= 4) && !confirmed",
       "calls": [
         "gm_GetTypeWageBase",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The player answers no to the promotion popup. Nothing is sent.",
       "src": "0x005ac0dc"
     }
   ],
   "notes": [
-    "Read from the GOLD code of d2_ShowPersonalbuch; the instruction addresses are those of GOLD. One body serves all four clients: GOLD 0x005aacd0, GOLDDE 0x005aab80, GOLDTL 0x005b6300 and GOLDDETL 0x00598b00.",
-    "Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls d2_UpdateWorkerOverlaySlots, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d3_CloseBookPagerDialog at 0x005ac247.",
+    "Read from the GOLD code of ob_Personalbuch; the instruction addresses are those of GOLD. One body serves all four clients: GOLD 0x005aacd0, GOLDDE 0x005aab80, GOLDTL 0x005b6300 and GOLDDETL 0x00598b00.",
+    "Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls d2_UpdateWorkerOverlaySlots, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into sv_ZoomOut after sv_CloseBook at 0x005ac247.",
     "Verified natively since: the handlers 0x005ab275 to 0x005ab97e (field +0x3d update, pay button with stock check and per worker share, kind 7 request, master dismissal with kind 0x31) and the person slot rebuild 0x005ab97e to 0x005abb33. Despite the prompt function's name, the amount is a bonus paid to the listed workers and the master (log actions pay_worker and pay_meister), not a mercenary hire. The set up code 0x005aacd0 to 0x005ab218 and the slot handlers 0x005abba3 to 0x005ac16d were read since and are modelled by the enter, slot-click, search-click, dismiss-click and promote-click transitions.",
     "While byte +0x270 of the book record is nonzero (a page turn is running), the frame skips every button handler from 0x005ab275 to 0x005ab97e, including the master and pay buttons; the person slot handlers after 0x005ab97e still run.",
     "On exit the five step setting (field +0x41) and the wage gauge (field +0x3d) are read with d2_GetControlValue and appended with cm_AppendPacketFieldDelta before cm_RequestChangeAttribute (0x005ac1d0 to 0x005ac230).",
     "The exact instruction addresses of the key tests inside the loop were not recorded. Those transitions cite the loop start 0x005ab218.",
-    "d2_ShowModalMessageBox (GOLD 0x00521180) shows a text popup; its second argument is 1 or 0 for a yes/no popup whose result is tested, and 4 for a plain message. The texts come from Text_M40_Personalbuch: 0x1a20 bonus, 0x1a21 dismiss, 0x1a22 search, 0x1a25 promote, 0x1a27 years, 0x1a28 and 0x1a29 promotion question."
+    "sv_MessageBox (GOLD 0x00521180) shows a text popup; its second argument is 1 or 0 for a yes/no popup whose result is tested, and 4 for a plain message. The texts come from Text_M40_Personalbuch: 0x1a20 bonus, 0x1a21 dismiss, 0x1a22 search, 0x1a25 promote, 0x1a27 years, 0x1a28 and 0x1a29 promotion question."
   ]
 }

@@ -8,7 +8,7 @@
   "summary": "d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, the first at phase 3 or later a random negative one. The random spread keeps the lamps of a town from all changing in the same frame.",
   "sources": [
     {
-      "function": "d3_UpdateDaylightPhase",
+      "function": "sv_SetLightByTime",
       "module": "GOLDTL",
       "va": "0x0052a960",
       "basis": "source"
@@ -48,7 +48,7 @@
     {
       "id": "phase-change",
       "label": "Phase index changed",
-      "doc": "d3_UpdateDaylightPhase found a phase index different from d3_LastDaylightPhaseIndex. The test runs only on full updates (no lightning freeze, no small change, no camera flight), and the last index is updated only in a daylit context, so an unlit context leaves the change pending."
+      "doc": "sv_SetLightByTime found a phase index different from d3_LastDaylightPhaseIndex. The test runs only on full updates (no lightning freeze, no small change, no camera flight), and the last index is updated only in a daylit context, so an unlit context leaves the change pending."
     },
     {
       "id": "reset",
@@ -84,11 +84,11 @@
       "event": "phase-change",
       "guard": "lit_context",
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "d3_ToggleSceneObjFlag"
       ],
       "doc": "First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code.",
-      "src": "d3_UpdateDaylightPhase:85"
+      "src": "sv_SetLightByTime:85"
     },
     {
       "from": "stage1",
@@ -96,39 +96,39 @@
       "event": "phase-change",
       "guard": "lit_context && phase >= 3",
       "calls": [
-        "d3_VisitSceneObjects",
+        "d3_EnumObjectsUniverse",
         "d3_ToggleSceneObjFlag"
       ],
       "doc": "The day has passed its midpoint: the same nodes get a negative random rate, opposite to the morning change.",
-      "src": "d3_UpdateDaylightPhase:89"
+      "src": "sv_SetLightByTime:89"
     },
     {
       "from": "stage1",
       "to": "stage1",
       "event": "phase-change",
       "doc": "An early phase of the day, or an unlit context: the second change is not due yet.",
-      "src": "d3_UpdateDaylightPhase:87"
+      "src": "sv_SetLightByTime:87"
     },
     {
       "from": "stage0",
       "to": "stage0",
       "event": "phase-change",
       "doc": "Interiors without daylight do not touch the lamps.",
-      "src": "d3_UpdateDaylightPhase:79"
+      "src": "sv_SetLightByTime:79"
     },
     {
       "from": "stage2",
       "to": "stage2",
       "event": "phase-change",
       "doc": "Both changes of this cycle are done.",
-      "src": "d3_UpdateDaylightPhase:91"
+      "src": "sv_SetLightByTime:91"
     },
     {
       "from": "*",
       "to": "stage0",
       "event": "reset",
       "doc": "The weather setup starts a new cycle, so both lamp changes can happen again.",
-      "src": "gm_UpdateWeatherAndSky:218"
+      "src": "gm_UpdateWeatherAndSky:216"
     }
   ],
   "notes": [

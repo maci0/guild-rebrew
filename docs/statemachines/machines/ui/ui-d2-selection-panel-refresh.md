@@ -80,37 +80,37 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No panel, nothing done | refresh | `!form` | No panel, nothing done | No panel form: the function returns at once. |  |  | `0x0052ea4d` |
-| 1 | No panel, nothing done | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `0x0052ea79` |
+| 1 | No panel, nothing done | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_Text` `d2_SetElementValue` | `0x0052ea79` |
 | 2 | No panel, nothing done | refresh | `person && own_single` | Own single person branch | Own single person: rebuild the gear icons and update the action progress. |  | `d2_DestroyElement` `d2_GetEntityGearIcons` `d2_AddWindowImage` `d2_AddElementToWindow` | `0x0052ef4f` |
 | 3 | No panel, nothing done | refresh | `person` | Other person or group branch | Foreign person or a group: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f47c` |
 | 4 | No panel, nothing done | refresh | `transporter_win && item == 1` | Transporter branch | Transporter selected and its window exists: rebuild the cargo list. |  | `d2_RunTradeRouteEditor` `d2_ClearWindowChildren` `d2_AddWindowImage` `d2_ShowTxt` | `0x0052f50d` |
 | 5 | No panel, nothing done | refresh |  | Nothing to show | Nothing matches: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f6dd` |
 | 6 | Building branch | refresh | `!form` | No panel, nothing done | No panel form: the function returns at once. |  |  | `0x0052ea4d` |
-| 7 | Building branch | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `0x0052ea79` |
+| 7 | Building branch | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_Text` `d2_SetElementValue` | `0x0052ea79` |
 | 8 | Building branch | refresh | `person && own_single` | Own single person branch | Own single person: rebuild the gear icons and update the action progress. |  | `d2_DestroyElement` `d2_GetEntityGearIcons` `d2_AddWindowImage` `d2_AddElementToWindow` | `0x0052ef4f` |
 | 9 | Building branch | refresh | `person` | Other person or group branch | Foreign person or a group: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f47c` |
 | 10 | Building branch | refresh | `transporter_win && item == 1` | Transporter branch | Transporter selected and its window exists: rebuild the cargo list. |  | `d2_RunTradeRouteEditor` `d2_ClearWindowChildren` `d2_AddWindowImage` `d2_ShowTxt` | `0x0052f50d` |
 | 11 | Building branch | refresh |  | Nothing to show | Nothing matches: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f6dd` |
 | 12 | Own single person branch | refresh | `!form` | No panel, nothing done | No panel form: the function returns at once. |  |  | `0x0052ea4d` |
-| 13 | Own single person branch | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `0x0052ea79` |
+| 13 | Own single person branch | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_Text` `d2_SetElementValue` | `0x0052ea79` |
 | 14 | Own single person branch | refresh | `person && own_single` | Own single person branch | Own single person: rebuild the gear icons and update the action progress. |  | `d2_DestroyElement` `d2_GetEntityGearIcons` `d2_AddWindowImage` `d2_AddElementToWindow` | `0x0052ef4f` |
 | 15 | Own single person branch | refresh | `person` | Other person or group branch | Foreign person or a group: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f47c` |
 | 16 | Own single person branch | refresh | `transporter_win && item == 1` | Transporter branch | Transporter selected and its window exists: rebuild the cargo list. |  | `d2_RunTradeRouteEditor` `d2_ClearWindowChildren` `d2_AddWindowImage` `d2_ShowTxt` | `0x0052f50d` |
 | 17 | Own single person branch | refresh |  | Nothing to show | Nothing matches: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f6dd` |
 | 18 | Other person or group branch | refresh | `!form` | No panel, nothing done | No panel form: the function returns at once. |  |  | `0x0052ea4d` |
-| 19 | Other person or group branch | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `0x0052ea79` |
+| 19 | Other person or group branch | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_Text` `d2_SetElementValue` | `0x0052ea79` |
 | 20 | Other person or group branch | refresh | `person && own_single` | Own single person branch | Own single person: rebuild the gear icons and update the action progress. |  | `d2_DestroyElement` `d2_GetEntityGearIcons` `d2_AddWindowImage` `d2_AddElementToWindow` | `0x0052ef4f` |
 | 21 | Other person or group branch | refresh | `person` | Other person or group branch | Foreign person or a group: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f47c` |
 | 22 | Other person or group branch | refresh | `transporter_win && item == 1` | Transporter branch | Transporter selected and its window exists: rebuild the cargo list. |  | `d2_RunTradeRouteEditor` `d2_ClearWindowChildren` `d2_AddWindowImage` `d2_ShowTxt` | `0x0052f50d` |
 | 23 | Other person or group branch | refresh |  | Nothing to show | Nothing matches: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f6dd` |
 | 24 | Transporter branch | refresh | `!form` | No panel, nothing done | No panel form: the function returns at once. |  |  | `0x0052ea4d` |
-| 25 | Transporter branch | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `0x0052ea79` |
+| 25 | Transporter branch | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_Text` `d2_SetElementValue` | `0x0052ea79` |
 | 26 | Transporter branch | refresh | `person && own_single` | Own single person branch | Own single person: rebuild the gear icons and update the action progress. |  | `d2_DestroyElement` `d2_GetEntityGearIcons` `d2_AddWindowImage` `d2_AddElementToWindow` | `0x0052ef4f` |
 | 27 | Transporter branch | refresh | `person` | Other person or group branch | Foreign person or a group: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f47c` |
 | 28 | Transporter branch | refresh | `transporter_win && item == 1` | Transporter branch | Transporter selected and its window exists: rebuild the cargo list. |  | `d2_RunTradeRouteEditor` `d2_ClearWindowChildren` `d2_AddWindowImage` `d2_ShowTxt` | `0x0052f50d` |
 | 29 | Transporter branch | refresh |  | Nothing to show | Nothing matches: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f6dd` |
 | 30 | Nothing to show | refresh | `!form` | No panel, nothing done | No panel form: the function returns at once. |  |  | `0x0052ea4d` |
-| 31 | Nothing to show | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_AppendText` `d2_SetElementValue` | `0x0052ea79` |
+| 31 | Nothing to show | refresh | `building_ready` | Building branch | A building is selected and its gauge and icon exist: refresh the building panel. |  | `gm_GetEntityMood` `d2_SetForm` `io_Text` `d2_SetElementValue` | `0x0052ea79` |
 | 32 | Nothing to show | refresh | `person && own_single` | Own single person branch | Own single person: rebuild the gear icons and update the action progress. |  | `d2_DestroyElement` `d2_GetEntityGearIcons` `d2_AddWindowImage` `d2_AddElementToWindow` | `0x0052ef4f` |
 | 33 | Nothing to show | refresh | `person` | Other person or group branch | Foreign person or a group: destroy the slot icons. |  | `d2_DestroyElement` | `0x0052f47c` |
 | 34 | Nothing to show | refresh | `transporter_win && item == 1` | Transporter branch | Transporter selected and its window exists: rebuild the cargo list. |  | `d2_RunTradeRouteEditor` `d2_ClearWindowChildren` `d2_AddWindowImage` `d2_ShowTxt` | `0x0052f50d` |
@@ -120,7 +120,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `refresh` | d2_UpdateSelectionPanel() | Called by d2_UpdateSelectionPanels each frame and after each opener. |
+| `refresh` | sv_UpdateInfoForm() | Called by sv_HandleInfoForm each frame and after each opener. |
 
 ## Variables
 
@@ -137,7 +137,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateSelectionPanel` | native disassembly | EXACT | GOLDTL `0x0052ea30` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_UpdateInfoForm` | native disassembly | EXACT | GOLDTL `0x0052ea30` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 
 ## Sub-machines
 

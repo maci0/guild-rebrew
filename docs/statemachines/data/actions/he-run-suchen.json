@@ -5,17 +5,17 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_StartSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.",
+  "summary": "Runs action kind 8 (0x08, HE_VORKOMMEN_SUCHEN, search for deposits, in he_ActionNames). Workers of a building search for a good. he_AllocVorkommenSuchen sets the due time four hours plus up to 59 minutes after the start. When due, the found amount is credited through cm_SendSellObjekt, the owner is told and the workers are released.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_RunSuchen",
+      "function": "he_RunVorkommenSuchen",
       "module": "GOLDTL",
       "va": "0x005727f0",
       "basis": "source"
     },
     {
-      "function": "he_StartSuchen",
+      "function": "he_AllocVorkommenSuchen",
       "module": "GOLDTL",
       "va": "0x00572780",
       "basis": "source"
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_ResolveEntityById(f_b0) finds the building."
+      "doc": "gm_FindById(f_b0) finds the building."
     },
     {
       "name": "credited",
@@ -55,7 +55,7 @@
   "events": [
     {
       "id": "step",
-      "label": "he_RunSuchen()",
+      "label": "he_RunVorkommenSuchen()",
       "doc": "One call of the run handler for this action record."
     },
     {
@@ -87,7 +87,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "doc": "The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused.",
       "kind": "final"
     }
   ],
@@ -96,7 +96,7 @@
       "from": "*",
       "to": "cx",
       "event": "cancel",
-      "src": "he_RunSuchen:61",
+      "src": "he_RunVorkommenSuchen:61",
       "doc": "Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
@@ -105,16 +105,16 @@
       "event": "step",
       "calls": [
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunSuchen:78",
+      "src": "he_RunVorkommenSuchen:78",
       "doc": "Search cancelled: the workers go back to being free and nothing is credited."
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "step",
-      "src": "he_RunSuchen:11",
+      "src": "he_RunVorkommenSuchen:11",
       "doc": "First call after creation: the search begins."
     },
     {
@@ -123,17 +123,17 @@
       "event": "step",
       "guard": "workers == 0",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "No workers: freed without releasing slots.",
-      "src": "he_RunSuchen:14"
+      "src": "he_RunVorkommenSuchen:14"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "step",
       "guard": "!due",
-      "src": "he_RunSuchen:17",
+      "src": "he_RunVorkommenSuchen:17",
       "doc": "The workers are still searching; the due time has not come."
     },
     {
@@ -142,10 +142,10 @@
       "event": "step",
       "guard": "!building_ok",
       "calls": [
-        "gm_ResolveEntityById"
+        "gm_FindById"
       ],
       "doc": "The workers' building no longer exists, so the search ends without goods. action_state = -1, handled on the next call.",
-      "src": "he_RunSuchen:22"
+      "src": "he_RunVorkommenSuchen:22"
     },
     {
       "from": "s1",
@@ -155,16 +155,16 @@
         "credited = 1"
       ],
       "calls": [
-        "gm_ResolveEntityById",
+        "gm_FindById",
         "gm_RandomMod",
         "cm_SendSellObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "he_AssignActionSlot",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The workers come back with goods and the owner is told. Amount = (random below v + v) * workers with v = 40 * prototype field +0x36 of object f_ac. Message 0x1bb8, icon 0x5f1, sound _NACHRICHTEN_HS_08. The workers are reassigned to the building.",
-      "src": "he_RunSuchen:59"
+      "src": "he_RunVorkommenSuchen:59"
     }
   ],
   "notes": [

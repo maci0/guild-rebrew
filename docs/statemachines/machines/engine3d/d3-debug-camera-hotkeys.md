@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-debug-camera-hotkeys.json`](../../data/engine3
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md)
 
-d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.
+HandleKeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-debug-camera-hotkeys)
 
@@ -46,16 +46,16 @@ stateDiagram-v2
 | 0 | any state | frame | `scancode == last` | Scancode remembered | Same scancode as last frame: the key is still held, so no toggle repeats. |  |  | `0x00448b10` |
 | 1 | any state | frame | `scancode == 0x14` | Scancode remembered | T switches texturing off or on, which shows the scene with plain shaded polygons. | `last = scancode`<br>`no_textures = !no_textures` |  | `0x00448c4f` |
 | 2 | any state | frame | `scancode == 0x15` | Scancode remembered | The key with scancode 0x15 turns distance fog off or on. | `last = scancode`<br>`fog = !fog` | `d3_SetZEnableMode` | `0x00448c66` |
-| 3 | any state | frame | `scancode == 0x1f` | Scancode remembered | S steps the shadow switch one position (see the child machine), then every scene object is visited with mask 0x1ff, the render cache is invalidated and render states are reset. | `last = scancode` | `d3_TraverseSceneObjects` `d3_InvalidateSceneRenderCache` `d3_ResetRenderStates` | `0x00448c04` |
+| 3 | any state | frame | `scancode == 0x1f` | Scancode remembered | S steps the shadow switch one position (see the child machine), then every scene object is visited with mask 0x1ff, the render cache is invalidated and render states are reset. | `last = scancode` | `d3_EnumObjectsUniverseNoUserData` `d3_InvalidateAll` `d3_ResetRenderStates` | `0x00448c04` |
 | 4 | any state | frame | `scancode == 0x2e` | Scancode remembered | C switches the debug node selection between the active camera and the scene's first node of kind 4 (a model). If the camera is selected and no kind 4 node exists, it stays selected (0x00448bdc). | `last = scancode`<br>`node_selected = !node_selected` |  | `0x00448bb6` |
-| 5 | any state | frame | `scancode == 0x30` | Scancode remembered | B toggles anisotropic texture filtering: mask 0x02 is flipped in a copy of the render quality flags, which d3_ResetRenderStates applies to texture stage 0 and stores back (d3_ResetRenderStates:21-34,70). | `last = scancode`<br>`quality_bit2 = !quality_bit2` | `d3_InvalidateSceneRenderCache` `d3_ResetRenderStates` | `0x00448b87` |
+| 5 | any state | frame | `scancode == 0x30` | Scancode remembered | B toggles anisotropic texture filtering: mask 0x02 is flipped in a copy of the render quality flags, which d3_ResetRenderStates applies to texture stage 0 and stores back (d3_ResetRenderStates:21-34,70). | `last = scancode`<br>`quality_bit2 = !quality_bit2` | `d3_InvalidateAll` `d3_ResetRenderStates` | `0x00448b87` |
 | 6 | any state | frame |  | Scancode remembered | Any other scancode, including key release, is only remembered. | `last = scancode` |  | `0x00448b10` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | d3_HandleDebugCameraHotkeys() | The debug key check runs with the last keyboard scancode. |
+| `frame` | HandleKeys() | The debug key check runs with the last keyboard scancode. |
 
 ## Variables
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_HandleDebugCameraHotkeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
+| `HandleKeys` | native disassembly | EXACT | GOLDTL `0x00448b10` | [`d3_scene_read.c`](../../../../src/Develop/Units/d3/d3_scene_read.c) |
 
 ## Sub-machines
 

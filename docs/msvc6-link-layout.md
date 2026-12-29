@@ -199,7 +199,7 @@ excluded:
 | GOLDDETL | 2 | 2 |
 
 Two GOLDTL functions can therefore share one address elsewhere, for example
-`d3_RecalculateMeshNormals` and `d3_CalculateMeshNormals`. Two names at one address
+`CalculatePointNormals` and `FSCalculatePointNormals`. Two names at one address
 in GOLD, GOLDDE or GOLDDETL are not evidence of a duplicate name: check whether
 GOLDTL has both before merging them. `cmake/clients.cmake` now matches the original
 linker flags on all four clients: `/DEBUG` on `GOLDTL` (implying `/OPT:NOREF`), and
@@ -229,7 +229,7 @@ constants leads to it from the entry point or from a dword in a data section. An
 unused vtable still makes its methods reachable, so the counts are lower bounds.
 
 None of the 593 game functions has a German twin (see [`docs/de/README.md`](de/README.md)). Many are debug and tool code, for example
-`d2_DispatchDebugHotkey`, `d2_RunCharacterDebugDialog`, `d2_RunSceneChecker` and
+`d2_DispatchDebugHotkey`, `misc_PlayerOptions`, `misc_SceneChecker` and
 `shp_GrabBit24`. A GOLDTL function without a German twin may therefore be unused code
 that the German link removed.
 

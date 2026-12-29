@@ -63,7 +63,7 @@ stateDiagram-v2
 | `click-verfassung` | Click ob_GESETZBUCH_VERFASSUNG | The player clicks the law book on the constitution (Gesetzbuch Verfassung). |
 | `click-buergerrecht` | Click contact_BUERGERRECHT | The player clicks Buergerrecht (citizenship). |
 | `click-bewerben` | Click contact_BEWERBEN | The player clicks Bewerben (apply). |
-| `loop-end` | main_RunFrameLoop returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
+| `loop-end` | MASTER returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
 
 ## Variables
 

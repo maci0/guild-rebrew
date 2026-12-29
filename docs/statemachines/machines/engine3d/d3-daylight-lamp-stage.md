@@ -43,18 +43,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing done yet | phase-change | `lit_context` | First rate set | First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:85` |
-| 1 | First rate set | phase-change | `lit_context && phase >= 3` | Second rate set | The day has passed its midpoint: the same nodes get a negative random rate, opposite to the morning change. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase:89` |
-| 2 | First rate set | phase-change |  | First rate set | An early phase of the day, or an unlit context: the second change is not due yet. |  |  | `d3_UpdateDaylightPhase:87` |
-| 3 | Nothing done yet | phase-change |  | Nothing done yet | Interiors without daylight do not touch the lamps. |  |  | `d3_UpdateDaylightPhase:79` |
-| 4 | Second rate set | phase-change |  | Second rate set | Both changes of this cycle are done. |  |  | `d3_UpdateDaylightPhase:91` |
-| 5 | any state | reset |  | Nothing done yet | The weather setup starts a new cycle, so both lamp changes can happen again. |  |  | `gm_UpdateWeatherAndSky:218` |
+| 0 | Nothing done yet | phase-change | `lit_context` | First rate set | First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code. |  | `d3_EnumObjectsUniverse` `d3_ToggleSceneObjFlag` | `sv_SetLightByTime:85` |
+| 1 | First rate set | phase-change | `lit_context && phase >= 3` | Second rate set | The day has passed its midpoint: the same nodes get a negative random rate, opposite to the morning change. |  | `d3_EnumObjectsUniverse` `d3_ToggleSceneObjFlag` | `sv_SetLightByTime:89` |
+| 2 | First rate set | phase-change |  | First rate set | An early phase of the day, or an unlit context: the second change is not due yet. |  |  | `sv_SetLightByTime:87` |
+| 3 | Nothing done yet | phase-change |  | Nothing done yet | Interiors without daylight do not touch the lamps. |  |  | `sv_SetLightByTime:79` |
+| 4 | Second rate set | phase-change |  | Second rate set | Both changes of this cycle are done. |  |  | `sv_SetLightByTime:91` |
+| 5 | any state | reset |  | Nothing done yet | The weather setup starts a new cycle, so both lamp changes can happen again. |  |  | `gm_UpdateWeatherAndSky:216` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `phase-change` | Phase index changed | d3_UpdateDaylightPhase found a phase index different from d3_LastDaylightPhaseIndex. The test runs only on full updates (no lightning freeze, no small change, no camera flight), and the last index is updated only in a daylit context, so an unlit context leaves the change pending. |
+| `phase-change` | Phase index changed | sv_SetLightByTime found a phase index different from d3_LastDaylightPhaseIndex. The test runs only on full updates (no lightning freeze, no small change, no camera flight), and the last index is updated only in a daylit context, so an unlit context leaves the change pending. |
 | `reset` | gm_UpdateWeatherAndSky() | The weather cycle is set up again. |
 
 ## Variables
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateDaylightPhase` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `sv_SetLightByTime` | C source | EXACT | GOLDTL `0x0052a960` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d3_ToggleSceneObjFlag` | C source | EXACT | GOLDDETL `0x00513b20` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `gm_UpdateWeatherAndSky` | C source | EXACT | GOLDTL `0x0052a3a0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 

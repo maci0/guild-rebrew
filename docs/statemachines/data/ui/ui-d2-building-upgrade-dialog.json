@@ -65,7 +65,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock (kinds other than 3 and 5) or d2_CheckFundsAndNotify (kinds 3 and 5)."
+      "doc": "sv_CompareSpielerWaehrung (kinds other than 3 and 5) or sv_CompareInventarBarvermoegen (kinds 3 and 5)."
     },
     {
       "name": "slot_ok",
@@ -79,7 +79,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Kind 5 only: gm_FindBuildingTreasury found an entity."
+      "doc": "Kind 5 only: gm_GetORGAKasseByGebaeude found an entity."
     },
     {
       "name": "sent",
@@ -186,7 +186,7 @@
       "to": "max-level",
       "guard": "at_max_level",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The building is already at its highest level.",
       "src": "0x005c3114"
@@ -216,7 +216,7 @@
       "guard": "!can_build",
       "calls": [
         "gm_CanBuildBuildingType",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player may not build the next level yet.",
       "src": "0x005c3182"
@@ -233,8 +233,8 @@
       "guard": "!site_ok",
       "calls": [
         "lc_GetGebaeudeBauplatz",
-        "lc_GetBauplatzPrefix",
-        "d2_ShowModalMessageBox"
+        "lc_GetGebaeudeBauklasse",
+        "sv_MessageBox"
       ],
       "doc": "The building site does not suit the next building type.",
       "src": "0x005c3212"
@@ -244,7 +244,7 @@
       "to": "c-kind",
       "calls": [
         "gm_GetTypeProductValue",
-        "io_FormatTextBuffer"
+        "io_sprintf"
       ],
       "doc": "The plot fits, so the price is worked out and shown.",
       "src": "0x005c3302"
@@ -270,8 +270,8 @@
         "sent = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox",
-        "gm_CheckEntityStock",
+        "sv_MessageBox",
+        "sv_CompareSpielerWaehrung",
         "gm_SearchTable67",
         "cm_SendLogAction",
         "cm_RequestMoveCredits",
@@ -284,7 +284,7 @@
     {
       "from": "c-own",
       "to": "aborted",
-      "doc": "The player declined, cannot pay (gm_CheckEntityStock shows text 0x75), gm_SearchTable67 found nothing for the building, or its state flags have mask 0x400. The meaning of the last two tests was not traced.",
+      "doc": "The player declined, cannot pay (sv_CompareSpielerWaehrung shows text 0x75), gm_SearchTable67 found nothing for the building, or its state flags have mask 0x400. The meaning of the last two tests was not traced.",
       "src": "0x005c336e"
     },
     {
@@ -296,10 +296,10 @@
       ],
       "calls": [
         "gm_GetGuildHall",
-        "gm_QueryEntities",
-        "gm_FindBuildingTreasury",
-        "d2_ShowModalMessageBox",
-        "d2_CheckFundsAndNotify",
+        "gm_ff_Objekt",
+        "gm_GetORGAKasseByGebaeude",
+        "sv_MessageBox",
+        "sv_CompareInventarBarvermoegen",
         "cm_SendLogAction",
         "cm_RequestMoveCredits",
         "cm_SendCopyEntityData",
@@ -317,7 +317,7 @@
   ],
   "notes": [
     "The transitions were read from GoldTL 0x005c30e0 and agree with the C body.",
-    "This function has no frame loop of its own. Every dialog in it is a d2_ShowModalMessageBox call.",
-    "For kind 3 the native code does not test the queried guild hall entity for null before d2_CheckFundsAndNotify (0x005c34e0)."
+    "This function has no frame loop of its own. Every dialog in it is a sv_MessageBox call.",
+    "For kind 3 the native code does not test the queried guild hall entity for null before sv_CompareInventarBarvermoegen (0x005c34e0)."
   ]
 }

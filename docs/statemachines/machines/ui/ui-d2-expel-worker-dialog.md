@@ -70,7 +70,7 @@ stateDiagram-v2
 | Form privillegien arbeiter_ausweisen open |  | normal | Text 0x1ddd with cost 5. Loop flags 0x657c7. |  |
 | Waiting for command status |  | normal | The request went to the server and the game blocks here until the server reports a status for it. |  |
 | Message 0x1dde |  | normal | The player is told that the expulsion order was issued. |  |
-| Form destroyed |  | final | The worker expulsion dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The worker expulsion dialog is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
@@ -80,14 +80,14 @@ stateDiagram-v2
 | 1 | Entry checks | call | `!human && ((kind == 3 && used) ? 1 : (kind != 3 && (kind != 4 \|\| !haveOther \|\| used))) \|\| (!human && !aiTargetsOk)` | Returned 0x60: bad request | With kind 3 and the bit already set the code falls through to the kind 4 test, which fails. | `result = 0x60` |  | `d2_ShowExpelWorkerDialog:22` |
 | 2 | Entry checks | call | `!human` | Returned 0x10: AI expelled the worker | A building owner of type 6 or 7 gets message 0x1ddf. | `result = 0x10`<br>`expelled = 1` | `cm_RequestModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `gm_TransferEntityBuildings` `cm_RequestKillSpieler` | `d2_ShowExpelWorkerDialog:45` |
 | 3 | Entry checks | call | `kind != 3 && (kind != 4 \|\| !haveOther)` | Returned 0x60: bad request | The privilege request names neither the actor's own office nor a valid other office holder, so it is refused. | `result = 0x60` |  | `d2_ShowExpelWorkerDialog:70` |
-| 4 | Entry checks | call | `used` | Message 0x1ce0: privilege already used | The office holder already used this privilege (bit 0x80), so the player only gets a notice. |  | `d2_ShowModalMessageBox` | `d2_ShowExpelWorkerDialog:75` |
+| 4 | Entry checks | call | `used` | Message 0x1ce0: privilege already used | The office holder already used this privilege (bit 0x80), so the player only gets a notice. |  | `sv_MessageBox` | `d2_ShowExpelWorkerDialog:75` |
 | 5 | Message 0x1ce0: privilege already used | ok |  | Returned 0x81 | The notice is closed and the privilege call ends. | `result = 0x81` |  | `d2_ShowExpelWorkerDialog:78` |
 | 6 | Entry checks | call |  | In d2_RunCityScrollMapDialog | The player may use the privilege and is first asked to pick the workshop on the town map. |  | `d2_RunCityScrollMapDialog` | `d2_ShowExpelWorkerDialog:91` |
 | 7 | In d2_RunCityScrollMapDialog | map-done | `!picked` | Returned 0: nothing picked | The player left the map without a valid building. | `result = 0` |  | `d2_ShowExpelWorkerDialog:92` |
 | 8 | In d2_RunCityScrollMapDialog | map-done | `picked` | Form privillegien arbeiter_ausweisen open | A workshop was picked; the confirmation scroll names its owner and the cost of 5 action points. |  | `d2_LoadForm` | `d2_ShowExpelWorkerDialog:101` |
-| 9 | Form privillegien arbeiter_ausweisen open | pick-yes | `blockerOk` | Waiting for command status | The player confirms. Five action points are charged and the privilege is marked as used. |  | `d2_CheckActionBlocker` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `d2_ShowExpelWorkerDialog:112` |
+| 9 | Form privillegien arbeiter_ausweisen open | pick-yes | `blockerOk` | Waiting for command status | The player confirms. Five action points are charged and the privilege is marked as used. |  | `sv_CompareSpielerAps` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `d2_ShowExpelWorkerDialog:112` |
 | 10 | Waiting for command status | step | `!acked` | Waiting for command status | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `cm_StepCommandQueue` | `d2_ShowExpelWorkerDialog:115` |
-| 11 | Waiting for command status | step | `acked` | Message 0x1dde | The server accepted the order and the player gets the confirmation text. |  | `d2_ShowModalMessageBox` | `d2_ShowExpelWorkerDialog:118` |
+| 11 | Waiting for command status | step | `acked` | Message 0x1dde | The server accepted the order and the player gets the confirmation text. |  | `sv_MessageBox` | `d2_ShowExpelWorkerDialog:118` |
 | 12 | Message 0x1dde | ok | `workerFound` | Form destroyed | A random worker of the chosen workshop is removed from town and the workshop owner, if a player family, receives a letter about it. | `expelled = 1`<br>`result = 0x81` | `gm_RandomMod` `he_PostEntityMessage` `gm_TransferEntityBuildings` `cm_RequestKillSpieler` `d2_DestroyForm` | `d2_ShowExpelWorkerDialog:149` |
 | 13 | Message 0x1dde | ok |  | Form destroyed | No worker found: the action points and the privilege are spent anyway. | `result = 0x81` | `gm_RandomMod` `d2_DestroyForm` | `d2_ShowExpelWorkerDialog:152` |
 | 14 | Form privillegien arbeiter_ausweisen open | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_ShowExpelWorkerDialog:156` |
@@ -116,7 +116,7 @@ stateDiagram-v2
 | `used` | input | bool | 0 |  | Office holder field +0x1c8 already has bit 0x80. |
 | `aiTargetsOk` | input | bool | 1 |  | AI path: the worker entity and the building of the request both exist. |
 | `picked` | input | bool | 1 |  | d2_RunCityScrollMapDialog returned a building with a valid owner slot. |
-| `blockerOk` | input | bool | 1 |  | d2_CheckActionBlocker(actor, 5) != 0. |
+| `blockerOk` | input | bool | 1 |  | sv_CompareSpielerAps(actor, 5) != 0. |
 | `acked` | input | bool | 1 |  | cm_GetCommandStatus(handle) != 0. |
 | `workerFound` | input | bool | 1 |  | A type 0 entity whose pointer +0x16c is the picked building was found, scanning 0x300 slots from a random start. |
 | `expelled` | output | bool | 0 |  | cm_RequestKillSpieler was sent for a worker. |

@@ -9,7 +9,7 @@
   "stateVar": "d2_InfoPanelFormId",
   "sources": [
     {
-      "function": "d2_UpdateSelectionPanels",
+      "function": "sv_HandleInfoForm",
       "module": "GOLDTL",
       "va": "0x0052f7b0",
       "basis": "native"
@@ -183,8 +183,8 @@
   "events": [
     {
       "id": "frame",
-      "label": "d2_UpdateSelectionPanels()",
-      "doc": "One HUD frame (d2_UpdateBuildingCameraAndUi) or the call from d2_RestoreHudAfterDialog."
+      "label": "sv_HandleInfoForm()",
+      "doc": "One HUD frame (sv_GameInterface) or the call from d2_RestoreHudAfterDialog."
     }
   ],
   "initial": "none",
@@ -210,7 +210,7 @@
     {
       "id": "item",
       "label": "Item panel",
-      "doc": "Form panel_infopanel_gebaeude filled by d2_ShowGebaeudeItemInfoPanel for the selected item or the sv_SelectedBuilding record."
+      "doc": "Form panel_infopanel_gebaeude filled by sv_InfopanelObjekte for the selected item or the sv_SelectedBuilding record."
     },
     {
       "id": "person",
@@ -220,7 +220,7 @@
     {
       "id": "group",
       "label": "Person group panel",
-      "doc": "d2_OpenPersonInfoPanel(0) for more than one selected person."
+      "doc": "sv_InfopanelPersonen(0) for more than one selected person."
     },
     {
       "id": "transporter",
@@ -230,7 +230,7 @@
     {
       "id": "rebuild",
       "label": "Destroy and pick opener",
-      "doc": "d2_DestroySelectionPanel has run.",
+      "doc": "sv_CloseInfoForm has run.",
       "kind": "choice",
       "entry": [
         "form = 0"
@@ -267,8 +267,8 @@
       "event": "frame",
       "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
       "calls": [
-        "d2_UpdateSelectionPanel",
-        "d2_DestroySelectionPanel"
+        "sv_UpdateInfoForm",
+        "sv_CloseInfoForm"
       ],
       "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
       "src": "0x0052fbad"
@@ -279,8 +279,8 @@
       "event": "frame",
       "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
       "calls": [
-        "d2_UpdateSelectionPanel",
-        "d2_DestroySelectionPanel"
+        "sv_UpdateInfoForm",
+        "sv_CloseInfoForm"
       ],
       "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
       "src": "0x0052fbad"
@@ -291,8 +291,8 @@
       "event": "frame",
       "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
       "calls": [
-        "d2_UpdateSelectionPanel",
-        "d2_DestroySelectionPanel"
+        "sv_UpdateInfoForm",
+        "sv_CloseInfoForm"
       ],
       "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
       "src": "0x0052fbad"
@@ -303,8 +303,8 @@
       "event": "frame",
       "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
       "calls": [
-        "d2_UpdateSelectionPanel",
-        "d2_DestroySelectionPanel"
+        "sv_UpdateInfoForm",
+        "sv_CloseInfoForm"
       ],
       "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
       "src": "0x0052fbad"
@@ -315,8 +315,8 @@
       "event": "frame",
       "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
       "calls": [
-        "d2_UpdateSelectionPanel",
-        "d2_DestroySelectionPanel"
+        "sv_UpdateInfoForm",
+        "sv_CloseInfoForm"
       ],
       "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
       "src": "0x0052fbad"
@@ -327,8 +327,8 @@
       "event": "frame",
       "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
       "calls": [
-        "d2_UpdateSelectionPanel",
-        "d2_DestroySelectionPanel"
+        "sv_UpdateInfoForm",
+        "sv_CloseInfoForm"
       ],
       "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
       "src": "0x0052fbad"
@@ -339,8 +339,8 @@
       "event": "frame",
       "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
       "calls": [
-        "d2_UpdateSelectionPanel",
-        "d2_DestroySelectionPanel"
+        "sv_UpdateInfoForm",
+        "sv_CloseInfoForm"
       ],
       "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
       "src": "0x0052fbad"
@@ -353,7 +353,7 @@
         "form = 6"
       ],
       "calls": [
-        "d2_OpenTransporterInfoPanel"
+        "sv_InfopanelTransporter"
       ],
       "doc": "A Transporter item alone is selected: open the cart panel.",
       "src": "0x0052fbe9"
@@ -366,9 +366,9 @@
         "form = interior == 0 ? (visited ? 0 : 1) : (interior == 1 ? 2 : 0)"
       ],
       "calls": [
-        "d2_OpenBuildingInfoPanel"
+        "sv_InfopanelStandard"
       ],
-      "doc": "d2_OpenBuildingInfoPanel opens the standard panel outside, the Gebaeude panel inside an own building and nothing inside a foreign or visited building.",
+      "doc": "sv_InfopanelStandard opens the standard panel outside, the Gebaeude panel inside an own building and nothing inside a foreign or visited building.",
       "src": "0x0052fc15"
     },
     {
@@ -400,7 +400,7 @@
         "form = 5"
       ],
       "calls": [
-        "d2_OpenPersonInfoPanel"
+        "sv_InfopanelPersonen"
       ],
       "doc": "Several persons selected: open the group panel.",
       "src": "0x0052fc36"
@@ -412,8 +412,8 @@
         "form = 4"
       ],
       "calls": [
-        "d2_OpenPersonInfoPanel",
-        "d2_UpdateSelectionPanel"
+        "sv_InfopanelPersonen",
+        "sv_UpdateInfoForm"
       ],
       "doc": "One person selected: open its panel, store the person snapshot and refresh once.",
       "src": "0x0052fc41"
@@ -433,8 +433,8 @@
         "form = 3"
       ],
       "calls": [
-        "d2_ShowGebaeudeItemInfoPanel",
-        "d2_UpdateSelectionPanel"
+        "sv_InfopanelObjekte",
+        "sv_UpdateInfoForm"
       ],
       "doc": "The item is used when set, otherwise the sv_SelectedBuilding record (0x0052fd64).",
       "src": "0x0052fd41"
@@ -454,8 +454,8 @@
         "form = 2"
       ],
       "calls": [
-        "d2_ShowBuildingInfoPanel",
-        "d2_UpdateSelectionPanel"
+        "sv_InfopanelGebaeude",
+        "sv_UpdateInfoForm"
       ],
       "doc": "Argument is d2_SelectedBuilding when set, otherwise d2_InteriorBuilding.",
       "src": "0x0052fdc2"
@@ -464,8 +464,8 @@
       "from": "phase2",
       "to": "settle",
       "calls": [
-        "d2_ShowBuildingInfoPanel",
-        "d2_UpdateSelectionPanel"
+        "sv_InfopanelGebaeude",
+        "sv_UpdateInfoForm"
       ],
       "doc": "A form already exists; the opener keeps it.",
       "src": "0x0052fdc2"
@@ -521,11 +521,11 @@
   ],
   "notes": [
     "The compare chain (0x0052fb1d to 0x0052fba1), the opener choice (0x0052fbb2 to 0x0052fc53) and the snapshot stores (0x0052fc6a to 0x0052fdd1) in the GOLDTL bytes agree with the C.",
-    "Every opener returns at once when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The first phase's form values follow d2_OpenBuildingInfoPanel:6-28.",
-    "Openers can decline for reasons not modelled here: d2_OpenTransporterInfoPanel needs gm_ResolveParentEntity to succeed, d2_ShowGebaeudeItemInfoPanel skips item types 0x92 to 0x97 and 0x2db. The panel then stays closed, or the second phase opens another one.",
+    "Every opener returns at once when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The first phase's form values follow sv_InfopanelStandard:6-28.",
+    "Openers can decline for reasons not modelled here: sv_InfopanelTransporter needs gm_ResolveParentEntity to succeed, sv_InfopanelObjekte skips item types 0x92 to 0x97 and 0x2db. The panel then stays closed, or the second phase opens another one.",
     "When the rebuild is caused by the dirty flag alone and a person is still selected, the person branch at 0x0052fc2e opens nothing because person and count equal their snapshots. d2_DestroyAllHudPanels (0x00527420) sets the dirty flag 0x6a2524 but does not reset the snapshots; the GOLDTL image references the person snapshot 0x77478c and the count snapshot 0x774794 only inside this function.",
     "All snapshot stores write the current values. The path at 0x0052fca4 writes 0 to the interior and visited snapshots, which equals their current values on that path. d2_LastFocusedEntityObject (0x774648) is stored but never compared in this function.",
-    "Only this function calls the five openers. A selected building reaches d2_ShowBuildingInfoPanel only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.",
+    "Only this function calls the five openers. A selected building reaches sv_InfopanelGebaeude only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.",
     "The model applies the second phase test at 0x0052fd0d with the first phase result; natively it reads d2_InfoPanelFormId == -1."
   ]
 }

@@ -45,7 +45,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `round` | he_TickEventDeals() | One call from gm_RunRoundUpdate (also called once from gm_InitGameSession). |
+| `round` | he_TickEventDeals() | One call from main_RundenEnde (also called once from main_InitGame). |
 
 ## Variables
 

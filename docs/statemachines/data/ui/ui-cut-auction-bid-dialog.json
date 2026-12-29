@@ -8,7 +8,7 @@
   "summary": "Timed bid prompt of the lease auction cutscene (form cutscenes\\pacht). The bidder must be listed in the auction record and able to pay the minimum bid. A number control starts at the minimum bid, a gauge counts down, and the accept button stores the chosen amount in the bidder record.",
   "sources": [
     {
-      "function": "cut_RunAuctionBidDialog",
+      "function": "cut_RoundPacht",
       "module": "GOLDTL",
       "va": "0x004e3de0",
       "basis": "source"
@@ -85,7 +85,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "cut_RunAuctionBidDialog(bidder, auction)",
+      "label": "cut_RoundPacht(bidder, auction)",
       "doc": "The lease auction cutscene reaches a bidder and asks for a bid."
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
     }
   ],
@@ -151,21 +151,21 @@
         "close_requested = 0"
       ],
       "doc": "The lease auction (Pacht) asks one bidder for an offer. The bid placed flag starts cleared.",
-      "src": "cut_RunAuctionBidDialog:16"
+      "src": "cut_RoundPacht:16"
     },
     {
       "from": "precheck",
       "to": "skipped",
       "guard": "!bidder_listed",
       "doc": "The bidder is not on the auction's list of participants.",
-      "src": "cut_RunAuctionBidDialog:22"
+      "src": "cut_RoundPacht:22"
     },
     {
       "from": "precheck",
       "to": "skipped",
       "guard": "!slot_valid",
       "doc": "The bidder's slot in the auction record is marked unused (-1).",
-      "src": "cut_RunAuctionBidDialog:25"
+      "src": "cut_RoundPacht:25"
     },
     {
       "from": "precheck",
@@ -175,7 +175,7 @@
         "bid = min_bid"
       ],
       "doc": "The bidder's entity record no longer exists. The minimum bid is noted but nobody is asked.",
-      "src": "cut_RunAuctionBidDialog:32"
+      "src": "cut_RoundPacht:32"
     },
     {
       "from": "precheck",
@@ -190,7 +190,7 @@
         "gm_AmountToUnits"
       ],
       "doc": "The bidder cannot pay the minimum bid, so no prompt is shown.",
-      "src": "cut_RunAuctionBidDialog:39"
+      "src": "cut_RoundPacht:39"
     },
     {
       "from": "precheck",
@@ -202,14 +202,14 @@
         "d2_LoadForm",
         "d2_CenterForm",
         "d2_SetForm",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "d2_SetElementValue",
         "d2_AddWindowValueGauge",
         "d2_UpdateProgressBar"
       ],
       "doc": "The prompt opens with a number control from the minimum bid up to what the bidder can pay, under a countdown gauge.",
-      "src": "cut_RunAuctionBidDialog:42"
+      "src": "cut_RoundPacht:42"
     },
     {
       "from": "bidding",
@@ -219,7 +219,7 @@
         "close_requested = 1"
       ],
       "doc": "The countdown ran out. The prompt closes without a bid.",
-      "src": "cut_RunAuctionBidDialog:54"
+      "src": "cut_RoundPacht:54"
     },
     {
       "from": "bidding",
@@ -235,7 +235,7 @@
         "gm_ConvertUnitsToAmount"
       ],
       "doc": "The player confirms. The entered amount becomes the bidder's offer.",
-      "src": "cut_RunAuctionBidDialog:61"
+      "src": "cut_RoundPacht:61"
     },
     {
       "from": "bidding",
@@ -245,7 +245,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses cancel or another button. The prompt closes without a bid.",
-      "src": "cut_RunAuctionBidDialog:60"
+      "src": "cut_RoundPacht:60"
     },
     {
       "from": "bidding",
@@ -256,7 +256,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The prompt window is removed and the auction cutscene continues.",
-      "src": "cut_RunAuctionBidDialog:68"
+      "src": "cut_RoundPacht:68"
     }
   ],
   "notes": [

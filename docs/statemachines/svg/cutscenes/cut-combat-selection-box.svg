@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525 572" width="525" height="572" role="img" aria-labelledby="t d" data-machine="cut-combat-selection-box" data-key="c94e9fce5420" data-body="0 74 525 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525 572" width="525" height="572" role="img" aria-labelledby="t d" data-machine="cut-combat-selection-box" data-key="05625bedbe45" data-body="0 74 525 498">
 <title id="t">Selecting fighters with the mouse</title><desc id="d">Lets the player pull a frame around his fighters, order with a left click and drop the selection with a right click. Selected fighters are tinted.</desc>
 <style>
 .fa-bg{fill:#0a1130}

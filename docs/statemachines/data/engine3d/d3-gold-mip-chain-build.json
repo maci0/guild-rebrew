@@ -5,10 +5,10 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.",
+  "summary": "GOLD d3d_SetMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.",
   "sources": [
     {
-      "function": "d3_BuildTextureMipMaps",
+      "function": "d3d_SetMipMaps",
       "module": "GOLD",
       "va": "0x004371d0",
       "status": "RELOC",
@@ -41,7 +41,7 @@
   "events": [
     {
       "id": "build",
-      "label": "d3_BuildTextureMipMaps(surface, desc)",
+      "label": "d3d_SetMipMaps(surface, desc)",
       "doc": "A texture was filled and its smaller mip levels are requested."
     },
     {
@@ -70,7 +70,7 @@
     {
       "id": "scaled",
       "label": "Level scaled down",
-      "doc": "d3_ScaleSurface wrote the half size picture."
+      "doc": "dd_StretchCopySurf wrote the half size picture."
     },
     {
       "id": "deeper",
@@ -114,7 +114,7 @@
       "to": "scaled",
       "event": "step",
       "calls": [
-        "d3_ScaleSurface"
+        "dd_StretchCopySurf"
       ],
       "doc": "The base picture is scaled into the smaller level.",
       "src": "0x00437304"
@@ -124,7 +124,7 @@
       "to": "deeper",
       "event": "step",
       "calls": [
-        "d3_BuildTextureMipMaps"
+        "d3d_SetMipMaps"
       ],
       "doc": "The function calls itself with the smaller level as the new base and its description.",
       "src": "0x00437314"
@@ -149,7 +149,7 @@
   ],
   "notes": [
     "Read from Europa1400Gold.exe 0x004371d0. Lock and Unlock failures are only written to the log; the sequence continues.",
-    "Three neighbours, d3d_LoadTextureResources (0x00437390, 3554 bytes), d3d_SetTexturePaletteAndColorKey (0x00438180) and d3d_CreateSquareTexture (0x004383d0), were scanned natively for absolute stores and calls. They run fixed sequences of DirectDraw calls (CreateSurface, Lock, d3_ScaleSurface or d3_ConvertSurfaceFormat, Unlock, CreatePalette, SetPalette, SetColorKey, Blt, GetAttachedSurface), each followed by d3d_LogResultError, and the only globals they write are the last HRESULT (0x014661a4) and the last Release count (0x0146356c). No value persists between calls that steers them, so they are not modelled; their arithmetic was not compared with the C.",
+    "Three neighbours, d3d_LoadTexture (0x00437390, 3554 bytes), d3d_PrepSurface (0x00438180) and d3d_CreateTexture (0x004383d0), were scanned natively for absolute stores and calls. They run fixed sequences of DirectDraw calls (CreateSurface, Lock, dd_StretchCopySurf or dd_ConvertSurf, Unlock, CreatePalette, SetPalette, SetColorKey, Blt, GetAttachedSurface), each followed by dd_HandleDDCError, and the only globals they write are the last HRESULT (0x014661a4) and the last Release count (0x0146356c). No value persists between calls that steers them, so they are not modelled; their arithmetic was not compared with the C.",
     "In the DirectDraw headers caps 0x401000 are DDSCAPS_TEXTURE with DDSCAPS_MIPMAP."
   ]
 }

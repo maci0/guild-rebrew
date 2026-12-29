@@ -157,7 +157,7 @@
       "calls": [
         "srv_CleanupSockets"
       ],
-      "src": "ServerMainThread:586",
+      "src": "ServerMainThread:526",
       "doc": "The server stopped by itself after an error or because the host left the lobby."
     },
     {
@@ -171,15 +171,15 @@
         "TerminateThread",
         "CloseHandle"
       ],
-      "doc": "The thread clears the flag and returns (ServerMainThread:425). Exit leaves its wait loop (Exit:9) and terminates the thread handle (Exit:11).",
-      "src": "ServerMainThread:424"
+      "doc": "The thread clears the flag and returns (ServerMainThread:375). Exit leaves its wait loop (Exit:9) and terminates the thread handle (Exit:11).",
+      "src": "ServerMainThread:374"
     },
     {
       "from": "stopping",
       "to": "exit-blocked",
       "event": "thread-aborts",
       "doc": "The server thread ends because of an error while the host waits for it to stop. cleanup_and_exit does not clear the flag, so the wait never ends.",
-      "src": "ServerMainThread:586"
+      "src": "ServerMainThread:526"
     },
     {
       "from": "thread-ended",
@@ -193,8 +193,8 @@
     }
   ],
   "notes": [
-    "The flag is cleared only at ServerMainThread:425, inside the game loop. When it is set the lobby and receive loops end (ServerMainThread:74, ServerMainThread:207) and the next phase follows, so it is cleared only once the thread reaches the game loop.",
-    "The send loop (ServerMainThread:260) and the player allocation loop (ServerMainThread:369) do not test the flag.",
+    "The flag is cleared only at ServerMainThread:375, inside the game loop. When it is set the lobby and receive loops end (ServerMainThread:74, ServerMainThread:192) and the next phase follows, so it is cleared only once the thread reaches the game loop.",
+    "The send loop (ServerMainThread:235) and the player allocation loop (ServerMainThread:329) do not test the flag.",
     "exit-blocked follows from the code paths above. It was not observed at run time.",
     "SERVERDE: Init uses _beginthread and treats -1 as failure. Exit does not call TerminateThread or CloseHandle (Exit:10)."
   ]

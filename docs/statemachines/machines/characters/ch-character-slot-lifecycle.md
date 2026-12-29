@@ -1,20 +1,20 @@
-# Character slot table (ch_CharacterSlots)
+# Character slot table (ch_CharacterStock)
 
 Generated from [`data/characters/ch-character-slot-lifecycle.json`](../../data/characters/ch-character-slot-lifecycle.json). Do not edit.
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_AllocateCharacterSlot. ch_DestroyCharacter empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.
+ch_CharacterStock holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_CreateByHandle. ch_Kill empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-character-slot-lifecycle)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 3 | 19 | `ch_CharacterSlots[i] (0 = free)` |
+| lifecycle | 3 (Component) | 3 | 19 | `ch_CharacterStock[i] (0 = free)` |
 
 Reviewed: a second reader compared every transition with the code.
 
-![Character slot table (ch_CharacterSlots)](../../svg/characters/ch-character-slot-lifecycle.svg)
+![Character slot table (ch_CharacterStock)](../../svg/characters/ch-character-slot-lifecycle.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -59,38 +59,38 @@ stateDiagram-v2
 | 0 | No characters | create |  | Some slots used | The zeroed record goes into the first free slot and its first field gets the slot index. | `used = used + 1` | `m_alloc` | `ch_Create:13` |
 | 1 | Some slots used | create | `used < 767` | Some slots used | The zeroed record goes into the first free slot and its first field gets the slot index. | `used = used + 1` | `m_alloc` | `ch_Create:13` |
 | 2 | Some slots used | create | `used == 767` | All 768 slots used | The last free slot is taken. | `used = 768` | `m_alloc` | `ch_Create:13` |
-| 3 | All 768 slots used | create |  | All 768 slots used | No slot is free: the new record is freed again, a too many characters message is reported and 0 is returned. |  | `m_FreeTracked` `ReportMessage` | `ch_Create:17` |
-| 4 | Some slots used | create-at | `mesh_ok && used < 767` | Some slots used | A record is created and its model loads, so the character stays in its slot. | `used = used + 1` | `ch_Create` `ch_CreateMesh` | `ch_CreateAtPosition:5` |
-| 5 | Some slots used | create-at | `!mesh_ok` | Some slots used | The model fails to load, so the new character is destroyed again and 0 is returned; the slot count is unchanged. |  | `ch_Create` `ch_CreateMesh` `ch_DestroyCharacter` | `ch_CreateAtPosition:7` |
-| 6 | No characters | create-at | `mesh_ok` | Some slots used | The first character is created with its model. | `used = used + 1` | `ch_Create` `ch_CreateMesh` | `ch_CreateAtPosition:5` |
-| 7 | Some slots used | create-at | `mesh_ok && used == 767` | All 768 slots used | The character created with its model takes the last free slot. | `used = 768` | `ch_Create` `ch_CreateMesh` | `ch_CreateAtPosition:5` |
-| 8 | No characters | create-at | `!mesh_ok` | No characters | The model fails to load, so the new character is destroyed again and 0 is returned. |  | `ch_Create` `ch_CreateMesh` `ch_DestroyCharacter` | `ch_CreateAtPosition:7` |
-| 9 | All 768 slots used | create-at |  | All 768 slots used | ch_Create finds no free slot and reports too many characters; ch_CreateMesh and ch_DestroyCharacter return at once for the null record and 0 is returned. |  | `ch_Create` `ch_CreateMesh` `ch_DestroyCharacter` | `ch_CreateAtPosition:7` |
-| 10 | No characters | load-slot | `slot_free` | Some slots used | The saved character gets back its old slot index. | `used = used + 1` |  | `ch_AllocateCharacterSlot:10` |
-| 11 | Some slots used | load-slot | `slot_free && used < 767` | Some slots used | The saved character gets back its old slot index. | `used = used + 1` |  | `ch_AllocateCharacterSlot:10` |
-| 12 | Some slots used | load-slot | `slot_free && used == 767` | All 768 slots used | The saved character gets back its old slot index, which was the last free one. | `used = 768` |  | `ch_AllocateCharacterSlot:10` |
-| 13 | Some slots used | load-slot | `!slot_free` | Some slots used | The requested slot is taken, so 0 is returned; the record allocated before the test is not freed. |  |  | `ch_AllocateCharacterSlot:8` |
-| 14 | All 768 slots used | load-slot |  | All 768 slots used | Every slot is taken, so 0 is returned; the record allocated before the test is not freed. |  |  | `ch_AllocateCharacterSlot:8` |
-| 15 | Some slots used | destroy | `used == 1` | No characters | The last character is removed: its slot is cleared, its index set to -1, its queued actions dropped, its model and extra objects destroyed in the scene context they belong to, and the record freed. | `used = 0` | `ch_ClearActionQueue` `ch_ReleaseMorphAnimation` `d3_DestroyObject` `ch_FreeAuxData` `m_FreeTracked` | `ch_DestroyCharacter:11` |
-| 16 | Some slots used | destroy | `used > 1` | Some slots used | A character is removed and its slot becomes free. | `used = used - 1` | `ch_ClearActionQueue` `ch_ReleaseMorphAnimation` `d3_DestroyObject` `ch_FreeAuxData` `m_FreeTracked` | `ch_DestroyCharacter:11` |
-| 17 | All 768 slots used | destroy |  | Some slots used | A character is removed from the full table, freeing one slot. | `used = 767` | `ch_ClearActionQueue` `ch_ReleaseMorphAnimation` `d3_DestroyObject` `ch_FreeAuxData` `m_FreeTracked` | `ch_DestroyCharacter:11` |
-| 18 | any state | clear |  | No characters | Every occupied slot is destroyed. ch_ShutdownCharacters (ch_ShutdownCharacters:22) does the same after freeing the path grid map and the walk path buffers, and then frees the action pool. | `used = 0` | `ch_DestroyCharacter` | `ch_ClearCharacters:9` |
+| 3 | All 768 slots used | create |  | All 768 slots used | No slot is free: the new record is freed again, a too many characters message is reported and 0 is returned. |  | `m_free_debug` `err_Inform` | `ch_Create:17` |
+| 4 | Some slots used | create-at | `mesh_ok && used < 767` | Some slots used | A record is created and its model loads, so the character stays in its slot. | `used = used + 1` | `ch_Create` `ch_CreateMesh` | `ch_Load:5` |
+| 5 | Some slots used | create-at | `!mesh_ok` | Some slots used | The model fails to load, so the new character is destroyed again and 0 is returned; the slot count is unchanged. |  | `ch_Create` `ch_CreateMesh` `ch_Kill` | `ch_Load:7` |
+| 6 | No characters | create-at | `mesh_ok` | Some slots used | The first character is created with its model. | `used = used + 1` | `ch_Create` `ch_CreateMesh` | `ch_Load:5` |
+| 7 | Some slots used | create-at | `mesh_ok && used == 767` | All 768 slots used | The character created with its model takes the last free slot. | `used = 768` | `ch_Create` `ch_CreateMesh` | `ch_Load:5` |
+| 8 | No characters | create-at | `!mesh_ok` | No characters | The model fails to load, so the new character is destroyed again and 0 is returned. |  | `ch_Create` `ch_CreateMesh` `ch_Kill` | `ch_Load:7` |
+| 9 | All 768 slots used | create-at |  | All 768 slots used | ch_Create finds no free slot and reports too many characters; ch_CreateMesh and ch_Kill return at once for the null record and 0 is returned. |  | `ch_Create` `ch_CreateMesh` `ch_Kill` | `ch_Load:7` |
+| 10 | No characters | load-slot | `slot_free` | Some slots used | The saved character gets back its old slot index. | `used = used + 1` |  | `ch_CreateByHandle:10` |
+| 11 | Some slots used | load-slot | `slot_free && used < 767` | Some slots used | The saved character gets back its old slot index. | `used = used + 1` |  | `ch_CreateByHandle:10` |
+| 12 | Some slots used | load-slot | `slot_free && used == 767` | All 768 slots used | The saved character gets back its old slot index, which was the last free one. | `used = 768` |  | `ch_CreateByHandle:10` |
+| 13 | Some slots used | load-slot | `!slot_free` | Some slots used | The requested slot is taken, so 0 is returned; the record allocated before the test is not freed. |  |  | `ch_CreateByHandle:8` |
+| 14 | All 768 slots used | load-slot |  | All 768 slots used | Every slot is taken, so 0 is returned; the record allocated before the test is not freed. |  |  | `ch_CreateByHandle:8` |
+| 15 | Some slots used | destroy | `used == 1` | No characters | The last character is removed: its slot is cleared, its index set to -1, its queued actions dropped, its model and extra objects destroyed in the scene context they belong to, and the record freed. | `used = 0` | `ch_DeleteActionQueue` `ch_KillMorph` `d3_KillObject` `ch_FreeAuxData` `m_free_debug` | `ch_Kill:11` |
+| 16 | Some slots used | destroy | `used > 1` | Some slots used | A character is removed and its slot becomes free. | `used = used - 1` | `ch_DeleteActionQueue` `ch_KillMorph` `d3_KillObject` `ch_FreeAuxData` `m_free_debug` | `ch_Kill:11` |
+| 17 | All 768 slots used | destroy |  | Some slots used | A character is removed from the full table, freeing one slot. | `used = 767` | `ch_DeleteActionQueue` `ch_KillMorph` `d3_KillObject` `ch_FreeAuxData` `m_free_debug` | `ch_Kill:11` |
+| 18 | any state | clear |  | No characters | Every occupied slot is destroyed. ch_Close (ch_Close:22) does the same after freeing the path grid map and the walk path buffers, and then frees the action pool. | `used = 0` | `ch_Kill` | `ch_KillAllCharacter:9` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | ch_Create() | A new character record is needed, directly or through ch_CreateAtPosition and ch_SpawnEntityCharacter. |
-| `create-at` | ch_CreateAtPosition() | A character is created and its model loaded at a position, for example by ch_SpawnEntityCharacter for a game entity. |
-| `load-slot` | ch_AllocateCharacterSlot(index) | ls_ReadCharacterRecord restores a saved character into the slot index stored in the save game. |
-| `destroy` | ch_DestroyCharacter(obj) | A single character is removed. |
-| `clear` | ch_ClearCharacters() / ch_ShutdownCharacters() | All characters are removed, when a scene is cleared or the character system shuts down. |
+| `create` | ch_Create() | A new character record is needed, directly or through ch_Load and ch_SpawnEntityCharacter. |
+| `create-at` | ch_Load() | A character is created and its model loaded at a position, for example by ch_SpawnEntityCharacter for a game entity. |
+| `load-slot` | ch_CreateByHandle(index) | ls_ReadCharacterRecord restores a saved character into the slot index stored in the save game. |
+| `destroy` | ch_Kill(obj) | A single character is removed. |
+| `clear` | ch_KillAllCharacter() / ch_Close() | All characters are removed, when a scene is cleared or the character system shuts down. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `used` | internal | int | 0 | 0..768 | Number of occupied entries in ch_CharacterSlots. |
+| `used` | internal | int | 0 | 0..768 | Number of occupied entries in ch_CharacterStock. |
 | `slot_free` | input | bool | 1 |  | The slot index requested by a save game load is empty. |
 | `mesh_ok` | input | bool | 1 |  | ch_CreateMesh loaded the character's model at the requested position. |
 
@@ -98,20 +98,20 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Create` | C source | EXACT | GOLDTL `0x00403200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_AllocateCharacterSlot` | C source | EXACT | GOLDTL `0x00403270` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_DestroyCharacter` | C source | EXACT | GOLDTL `0x004030e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_CreateAtPosition` | C source | EXACT | GOLDTL `0x00403b90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Create` | C source | EXACT | GOLDTL `0x00403200` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_CreateByHandle` | C source | EXACT | GOLDTL `0x00403270` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_Kill` | C source | EXACT | GOLDTL `0x004030e0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_Load` | C source | EXACT | GOLDTL `0x00403b90` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 | `ch_SpawnEntityCharacter` | C source | EXACT | GOLDTL `0x004fe2e0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `ch_ClearCharacters` | C source | EXACT | GOLDTL `0x0040c070` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_ShutdownCharacters` | C source | EXACT | GOLDTL `0x0040bfd0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_KillAllCharacter` | C source | EXACT | GOLDTL `0x0040c070` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_Close` | C source | EXACT | GOLDTL `0x0040bfd0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 
-- ch_DestroyCharacter returns 0 and does nothing when the pointer is null or not found in the table.
-- ch_DestroyCharacter calls the record's callback at +0x228 before destroying the model, and switches to the record's scene context (+0x88) while it destroys the 3D objects when that is not the active scene.
-- ch_ClearCharacters also writes 0 into each slot after ch_DestroyCharacter has already cleared it.
+- ch_Kill returns 0 and does nothing when the pointer is null or not found in the table.
+- ch_Kill calls the record's callback at +0x228 before destroying the model, and switches to the record's scene context (+0x88) while it destroys the 3D objects when that is not the active scene.
+- ch_KillAllCharacter also writes 0 into each slot after ch_Kill has already cleared it.
 - When slot 0 is used, the search loop in ch_Create pre-increments the index before the bound test, so with all slots up to 767 in use it reads entry 0x300, one pointer past the end of the 768 entry table (ch_Create:9); the following i < 0x300 test then rejects it.
-- ch_AllocateCharacterSlot allocates and zeroes the record before it checks the slot, and leaks it when the slot is already taken (ch_AllocateCharacterSlot:5-8).
-- ch_SpawnEntityCharacter stores the result of ch_CreateAtPosition at entity +0x184, names the model sp_<entity id> and links the model back to the entity.
-- ch_ClearCharacters: GOLD 0x0040b240, GOLDDE 0x0040b240, GOLDTL 0x0040c070 and GOLDDETL 0x0040af70.
+- ch_CreateByHandle allocates and zeroes the record before it checks the slot, and leaks it when the slot is already taken (ch_CreateByHandle:5-8).
+- ch_SpawnEntityCharacter stores the result of ch_Load at entity +0x184, names the model sp_<entity id> and links the model back to the entity.
+- ch_KillAllCharacter: GOLD 0x0040b240, GOLDDE 0x0040b240, GOLDTL 0x0040c070 and GOLDDETL 0x0040af70.

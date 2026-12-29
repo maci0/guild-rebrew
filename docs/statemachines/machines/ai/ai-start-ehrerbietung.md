@@ -74,10 +74,10 @@ stateDiagram-v2
 | 8 | Parent 0 or 0x47? | automatic |  | Top-level, has stat 0xe, not kind 3? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung:19` |
 | 9 | Top-level, has stat 0xe, not kind 3? | automatic | `busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartEhrerbietung:22` |
 | 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x276? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung:22` |
-| 11 | Building with object 0x276? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `gm_QueryEntities` | `ai_StartEhrerbietung:51` |
-| 12 | Building with object 0x276? | automatic |  | Target found? | A suitable building exists and a recipient is looked for. |  |  | `ai_StartEhrerbietung:51` |
-| 13 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartEhrerbietung:31` |
-| 14 | Target found? | automatic |  | Selected (returns 0x45) | The character will pay homage to the chosen person and stake some of its points. result = {type 7, +4 target id, +0xc 0, +0x10 stake}. | `stake = max(rnd, 2)`<br>`ret = 0x45` | `gm_RandomMod` | `ai_StartEhrerbietung:44` |
+| 11 | Building with object 0x276? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `gm_ff_Objekt` | `ai_StartEhrerbietung:50` |
+| 12 | Building with object 0x276? | automatic |  | Target found? | A suitable building exists and a recipient is looked for. |  |  | `ai_StartEhrerbietung:50` |
+| 13 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `amt_SelectPlayerCsh` `gm_RandomMod` | `ai_StartEhrerbietung:31` |
+| 14 | Target found? | automatic |  | Selected (returns 0x45) | The character will pay homage to the chosen person and stake some of its points. result = {type 7, +4 target id, +0xc 0, +0x10 stake}. | `stake = max(rnd, 2)`<br>`ret = 0x45` | `gm_RandomMod` | `ai_StartEhrerbietung:43` |
 
 ## Events
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 | `stat_level` | input | int | 1 |  | gm_CheckStatLevel(entity, 0xe). |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
 | `building_found` | input | bool | 1 |  | An owned category 0x1f building holds object 0x276. |
-| `target_found` | input | bool | 1 |  | ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target. |
+| `target_found` | input | bool | 1 |  | amt_SelectPlayerCsh(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target. |
 | `rnd` | input | int | 0 | 0..7 | gm_RandomMod(min(action points, 8)). |
 | `stake` | output | int | 0 |  | Value written to result+0x10: max(rnd, 2). |
 | `ret` | output | int | 0 |  | Return value of ai_StartEhrerbietung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
@@ -109,5 +109,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:48). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. The matched code does this.
+- The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:47). ai_RegisterSocialMethods:207 registers it with ai_RunEhrerbietung. With saved_method 0x45 am_ExecMethod would call the run callback of method 0x45. The matched code does this.
 - The target search runs for the first matching building only; a failed search returns 0 without trying other buildings.

@@ -84,7 +84,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The owner no longer loses action points from this effect. he_FreeAction released the record.",
+      "doc": "The owner no longer loses action points from this effect. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -95,7 +95,7 @@
       "event": "step",
       "guard": "!owner_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a3:10",
       "doc": "The afflicted character no longer exists, so the effect ends."
@@ -112,7 +112,7 @@
         "gm_AddTime",
         "gm_RandomMod",
         "gm_ModifyHealth",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
@@ -124,7 +124,7 @@
       "event": "step",
       "guard": "!owner_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a3:10",
       "doc": "The afflicted character no longer exists, so the effect ends."
@@ -141,7 +141,7 @@
         "gm_AddTime",
         "gm_RandomMod",
         "gm_ModifyHealth",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
@@ -153,7 +153,7 @@
       "event": "step",
       "guard": "!owner_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a3:10",
       "doc": "The afflicted character no longer exists, so the effect ends."
@@ -170,7 +170,7 @@
         "gm_AddTime",
         "gm_RandomMod",
         "gm_ModifyHealth",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
@@ -182,7 +182,7 @@
       "event": "step",
       "guard": "!owner_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a3:10",
       "doc": "The afflicted character no longer exists, so the effect ends."
@@ -199,7 +199,7 @@
         "gm_AddTime",
         "gm_RandomMod",
         "gm_ModifyHealth",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_PostEntityMessage"
       ],
       "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008. When the owner had action points the due time is then reset to now; with none it stays 3 to 5 hours ahead, so the record is freed that much later.",
@@ -210,7 +210,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a3:10",
       "doc": "The effect has run its course and is removed."
@@ -220,7 +220,7 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_UpdateEvent0a3:10",
       "doc": "The cancelled effect is removed."

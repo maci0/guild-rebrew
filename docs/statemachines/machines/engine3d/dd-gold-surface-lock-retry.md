@@ -4,7 +4,7 @@ Generated from [`data/engine3d/dd-gold-surface-lock-retry.json`](../../data/engi
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Drawing buffer lock (GOLD)](dd-gold-drawing-buffer.md)
 
-d3_LockSurface locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.
+dd_LockSurfaceFlags locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/dd-gold-surface-lock-retry)
 
@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Lock requested | lock-result | `hr == 0` | Locked | The picture memory is open and the game can draw into it. |  |  | `d3_LockSurface:12` |
-| 1 | Lock requested | lock-result | `hr == 1` | Restoring a lost surface | Result 0x887601c2 means the surface was lost, which can be repaired. |  |  | `d3_LockSurface:15` |
-| 2 | Lock requested | lock-result |  | Failed | Any other error ends the attempt. |  |  | `d3_LockSurface:16` |
-| 3 | Restoring a lost surface | restore-result | `restore_ok` | Lock requested | The surface has memory again, so the lock is repeated. |  |  | `d3_LockSurface:15` |
-| 4 | Restoring a lost surface | restore-result |  | Failed | The surface cannot be restored yet, typically while the game is still in the background. |  |  | `d3_LockSurface:16` |
+| 0 | Lock requested | lock-result | `hr == 0` | Locked | The picture memory is open and the game can draw into it. |  |  | `dd_LockSurfaceFlags:12` |
+| 1 | Lock requested | lock-result | `hr == 1` | Restoring a lost surface | Result 0x887601c2 means the surface was lost, which can be repaired. |  |  | `dd_LockSurfaceFlags:15` |
+| 2 | Lock requested | lock-result |  | Failed | Any other error ends the attempt. |  |  | `dd_LockSurfaceFlags:16` |
+| 3 | Restoring a lost surface | restore-result | `restore_ok` | Lock requested | The surface has memory again, so the lock is repeated. |  |  | `dd_LockSurfaceFlags:15` |
+| 4 | Restoring a lost surface | restore-result |  | Failed | The surface cannot be restored yet, typically while the game is still in the background. |  |  | `dd_LockSurfaceFlags:16` |
 
 ## Events
 
@@ -69,9 +69,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_LockSurface` | C source | RELOC | GOLD `0x0041de30` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
+| `dd_LockSurfaceFlags` | C source | RELOC | GOLD `0x0041de30` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 
 - In the DirectDraw headers 0x887601c2 is DDERR_SURFACELOST, and flags 0x801 are DDLOCK_WAIT with DDLOCK_NOSYSLOCK. The source does not name them.
-- dd_FillSurfaceRect in the same file uses the same loop around Blt (flags 0x1000400) but ignores the Restore result.
+- dd_ClearSurface in the same file uses the same loop around Blt (flags 0x1000400) but ignores the Restore result.

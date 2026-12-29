@@ -5,17 +5,17 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Computer player method 0x36: a guild master manipulates prices (Preismanipulation). The pick callback rates up to seven trades by workshop levels in town and by the price ratio of their goods, takes the trade with the lowest score as target and decides the direction (-1 or +1). The run callback forwards the order to gm_ExecZunftPreismanipulation.",
+  "summary": "Computer player method 0x36: a guild master manipulates prices (Preismanipulation). The pick callback rates up to seven trades by workshop levels in town and by the price ratio of their goods, takes the trade with the lowest score as target and decides the direction (-1 or +1). The run callback forwards the order to amt_ExecUseEhrenamtLevel1.",
   "sources": [
     {
-      "function": "ai_StartZunftPreismanipulation",
+      "function": "am_PssblZunftPreismanipulation",
       "module": "GOLDTL",
       "va": "0x0049f6d0",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "function": "ai_RunZunftPreismanipulation",
+      "function": "am_ExecZunftPreismanipulation",
       "module": "GOLDTL",
       "va": "0x0049fa80",
       "status": "RELOC",
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckZunftPreismanipulation(actor) == 1."
+      "doc": "amt_PossblUseEhrenamtLevel1(actor) == 1."
     },
     {
       "name": "pair_found",
@@ -116,26 +116,26 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartZunftPreismanipulation. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblZunftPreismanipulation. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     },
     {
       "name": "run_ret",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_RunZunftPreismanipulation. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+      "doc": "Return value of am_ExecZunftPreismanipulation. Nonzero makes am_ExecMethod apply the desire effects."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartZunftPreismanipulation()",
+      "label": "am_PssblZunftPreismanipulation()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     },
     {
       "id": "run",
-      "label": "ai_RunZunftPreismanipulation()",
-      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+      "label": "am_ExecZunftPreismanipulation()",
+      "doc": "am_ExecMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
     }
   ],
   "initial": "idle",
@@ -195,7 +195,7 @@
     {
       "id": "run-ok",
       "label": "Executed",
-      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+      "doc": "The run callback reported success, so am_ExecMethod applies the desire effects of the method."
     },
     {
       "id": "run-failed",
@@ -263,7 +263,7 @@
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_RunZunftPreismanipulation:1",
+      "src": "am_ExecZunftPreismanipulation:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -271,7 +271,7 @@
       "to": "rejected",
       "guard": "parent != 0 || mode != 0 || !allowed",
       "calls": [
-        "gm_CheckZunftPreismanipulation"
+        "amt_PossblUseEhrenamtLevel1"
       ],
       "returns": "0",
       "src": "0x0049f6d0",
@@ -281,7 +281,7 @@
       "from": "c-pre",
       "to": "c-pair",
       "calls": [
-        "gm_CheckZunftPreismanipulation"
+        "amt_PossblUseEhrenamtLevel1"
       ],
       "src": "0x0049f6d0",
       "doc": "This test is passed and the evaluation moves on to the next question."
@@ -292,7 +292,7 @@
       "guard": "!pair_found",
       "calls": [
         "gm_MapBuildingCatToGuildSlot",
-        "ai_EvalRecipePriceRatios"
+        "amt_CalcPriceInfo"
       ],
       "returns": "0",
       "src": "0x0049f6d0",
@@ -306,7 +306,7 @@
       ],
       "calls": [
         "gm_MapBuildingCatToGuildSlot",
-        "ai_EvalRecipePriceRatios"
+        "amt_CalcPriceInfo"
       ],
       "src": "0x0049f6d0",
       "doc": "This test is passed and the evaluation moves on to the next question."
@@ -421,24 +421,24 @@
         "run_ret = 0x36"
       ],
       "calls": [
-        "gm_ExecZunftPreismanipulation"
+        "amt_ExecUseEhrenamtLevel1"
       ],
       "returns": "0x36",
       "doc": "The order {3, guild slot, direction} is executed by the guild code.",
-      "src": "ai_RunZunftPreismanipulation:6"
+      "src": "am_ExecZunftPreismanipulation:6"
     },
     {
       "from": "r-type",
       "to": "run-failed",
       "returns": "0",
       "doc": "The stored request is not a price order.",
-      "src": "ai_RunZunftPreismanipulation:12"
+      "src": "am_ExecZunftPreismanipulation:12"
     }
   ],
   "notes": [
-    "ai_StartZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation:26-191.",
-    "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, ai_StartZunftPreismanipulation:205). The machine treats k as given.",
+    "am_PssblZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with am_PssblZunftPreismanipulation:26-191.",
+    "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, am_PssblZunftPreismanipulation:205). The machine treats k as given.",
     "Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.",
-    "ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr and has status RELOC."
+    "am_ExecZunftPreismanipulation is in am_PssblZunftAufruhr and has status RELOC."
   ]
 }

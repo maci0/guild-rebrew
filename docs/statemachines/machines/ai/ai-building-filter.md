@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-building-filter.json`](../../data/ai/ai-building-fil
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-ai_MatchesBuildingFilter decides whether a building suits an AI search. The filter holds a 64 bit set of building categories, an ownership rule (0 to 7) and an optional list of four excluded owners. ai_CollectMatchingBuildings and ai_FindEntityInFavorRange build such a filter and probe the 256 building slots with random start and step.
+ai_MatchesBuildingFilter decides whether a building suits an AI search. The filter holds a 64 bit set of building categories, an ownership rule (0 to 7) and an optional list of four excluded owners. ai_CollectMatchingBuildings and amt_SelectBuilding build such a filter and probe the 256 building slots with random start and step.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-building-filter)
 
@@ -96,12 +96,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_MatchesBuildingFilter` | native disassembly | EXACT | GOLDTL `0x005cfb00` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `ai_CollectMatchingBuildings` | C source | EXACT | GOLDTL `0x004a5fe0` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
-| `ai_FindEntityInFavorRange` | C source | EXACT | GOLDTL `0x004a5e60` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
+| `amt_SelectBuilding` | C source | EXACT | GOLDTL `0x004a5e60` | [`ai_objekte.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_objekte.c) |
 
 ## Notes
 
 - ai_MatchesBuildingFilter: GOLD 0x005c38f0, GOLDTL 0x005cfb00, GOLDDETL 0x005b1520. The whole GOLDTL body (512 bytes, jump table at 0x005cfce0) was read and agrees with the C reconstruction.
 - Natively the three results (category, ownership, exclusion) are computed in that order and combined at the end; the model tests them in an order that gives the same result.
 - Rule 7 compares the owner against the first word of *gm_CityEntity, the town entity's own id (0x005cfc70-0x005cfc76).
-- Both search helpers compare the favor against the same float, filter word 17, for the lower and upper bound (ai_CollectMatchingBuildings:48, ai_FindEntityInFavorRange:38; GOLDTL 0x004a6102 and 0x004a6110 both read [esp+0x5c] with the filter at esp+0x18). Neither helper writes that word, so it holds stale stack data; the minimum and maximum arguments only decide whether the test runs. With a favor window active only a favor equal to that stale value passes. Both helpers are RELOC matched.
-- ai_CollectMatchingBuildings returns up to maxCount building ids; ai_FindEntityInFavorRange stops at the first. About 27 routines call them, among them he_StartDeathPact, he_RunAssassinAction, he_InitSpionage, the secret room run routines and many ai_Start* action planners.
+- Both search helpers compare the favor against the same float, filter word 17, for the lower and upper bound (ai_CollectMatchingBuildings:48, amt_SelectBuilding:38; GOLDTL 0x004a6102 and 0x004a6110 both read [esp+0x5c] with the filter at esp+0x18). Neither helper writes that word, so it holds stale stack data; the minimum and maximum arguments only decide whether the test runs. With a favor window active only a favor equal to that stale value passes. Both helpers are RELOC matched.
+- ai_CollectMatchingBuildings returns up to maxCount building ids; amt_SelectBuilding stops at the first. About 27 routines call them, among them he_StartDeathPact, he_RunAssassinAction, he_AllocSpionage, the secret room run routines and many ai_Start* action planners.

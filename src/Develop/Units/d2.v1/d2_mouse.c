@@ -341,42 +341,42 @@ typedef struct {
 void d2_SetMouseTooltip(char* text);
 extern int d2_ExtraSymbolsResourceId;
 extern int d2_MouseCursorResourceId;
-void d2_SetClipRect(int, int, int, int);
+void shp_SetClipping(int, int, int, int);
 int d2_FindResourceByName(const char* name);
-int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
+int shp_OpenAnimation(short x, short y, void* img, int a4);
 extern int d2_HoverWheelWindow;
-void d2_ReleaseSurface(void* p);
+void gfx_KillSurface(void* p);
 extern int d2_HitWindowResult;
 #ifdef REBREW_GOLD
 void d2_PositionControl(short x, short y, int id);
 int d2_CreateElement(short x, short y, int type);
 int d2_MeasureTextWidth(const char* text, int font);
 extern int d2_HeadlineGoldBigResourceId;
-int d2_LockSurface(char*);
+int gfx_LockSurface(char*);
 int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
-int d2_UnlockSurface(void*);
+int gfx_UnlockSurface(void*);
 int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
 extern int tb_AnimationTicks;
-int d2_CreateSurface(int* descriptor, int flags);
-int d2_GetResourceBankEntry(int bank, unsigned int index);
+int gfx_CreateSurface(int* descriptor, int flags);
+int shp_GetShapePointer(int bank, unsigned int index);
 extern char* d2_MouseSoundBank;
 void d2_NoOp(int);
 int d2_UpdateSelectedControl(void);
-SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
+SOUND_VOICE* sb_PlayByName(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 #else
 void d2_PositionControl(int x, int y, int slot);
 void d2_SetFieldTextId(int a, int b);
 int d2_MeasureTextWidth(void* p, int a);
-extern Anim_100e7a0 d2_AnimationSlots[0x30];
+extern Anim_100e7a0 shp_Animation[0x30];
 void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
 void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
 extern volatile int tb_AnimationTicks;
-void* d2_CreateSurface(TexDesc* d, int fmt);
+void* gfx_CreateSurface(TexDesc* d, int fmt);
 Glyph* d2_GetBankEntry(char* font, int c);
 extern int d2_MouseSoundBank;
-void sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
+void sb_PlayByName(int handle, char* text, int a, int b, int c, int d, int e);
 void d2_WindowScrollChangedNoop(int index);
 #endif
 
@@ -445,7 +445,7 @@ DISPLAY_COUNTER d2_DisplayCounters[6];
 void d2_ResetSelectionAndInput(void)
 {
 	d2_MouseInputTables.d2_DialogButtonAction = 0xffffffff;
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 	io_LastKeyCode = 0;
 }
 
@@ -455,7 +455,7 @@ void d2_ResetSelectionAndInput(void)
 void d2_ResetSelectionAndInput(void)
 {
 	*&d2_MouseInputTables.d2_DialogButtonAction = 0xffffffff;
-	io_ClearInputState();
+	ctr_ClearMouseButtons();
 	*(char*) &io_LastKeyCode = 0;
 }
 
@@ -602,21 +602,21 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		return;
 	}
 	had_surface = *(int*) (obj + 0x34);
-	if (had_surface == 0 && d2_LockSurface(obj) == 0) {
+	if (had_surface == 0 && gfx_LockSurface(obj) == 0) {
 		return;
 	}
 	old_x = d2_ClipLeft;
 	old_y = d2_ClipTop;
 	old_width = d2_ClipRight;
 	old_height = d2_ClipBottom;
-	d2_SetClipRect(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
+	shp_SetClipping(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
 	if (d2_OverlayAnimSlotId == -1) {
 		d2_DrawSpriteFromSet(x, y, (int) obj, d2_CursorShapeBank, (unsigned char) d2_CursorStateId);
 	}
 	else {
-		d2_AnimationSlots[d2_OverlayAnimSlotId].x = x;
-		d2_AnimationSlots[d2_OverlayAnimSlotId].y = y;
-		d2_DrawAnimSlotFrame(d2_OverlayAnimSlotId, (int) obj);
+		shp_Animation[d2_OverlayAnimSlotId].x = x;
+		shp_Animation[d2_OverlayAnimSlotId].y = y;
+		shp_UpdateAnimation(d2_OverlayAnimSlotId, (int) obj);
 	}
 	old_font = d2_CurrentFont;
 	d2_SelectFont(d2_DefaultFontId + 1);
@@ -628,7 +628,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 			px = x + *(short*) (d2_FileObjTable + d2_MouseCursorResourceId * 84 + 80) + index % 3 * 26;
 			py = (d2_LineMetricSpan + 26) * (index / 3) + y;
 			resource = (char*) d2_GetResourceData(*entry);
-			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, d2_ResourceOffset, -2, 0)) {
+			if (shp_ShowShapeScaled(px, py, obj, resource, d2_ResourceOffset, -2, 0)) {
 				font = entry[1];
 				if (*entry >= 0xdf && *entry < 0x3bb) {
 					if (font != -1) {
@@ -661,9 +661,9 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	}
 	d2_AddDirtyRect(x, y, 128, 128);
 	d2_SelectFont(old_font);
-	d2_SetClipRect(old_x, old_y, old_width, old_height);
+	shp_SetClipping(old_x, old_y, old_width, old_height);
 	if (had_surface == 0) {
-		d2_UnlockSurface(obj);
+		gfx_UnlockSurface(obj);
 	}
 }
 
@@ -694,13 +694,13 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 	y0 = d2_ClipTop;
 	x1 = d2_ClipRight;
 	y1 = d2_ClipBottom;
-	d2_SetClipRect(0, 0, c->w, c->h);
+	shp_SetClipping(0, 0, c->w, c->h);
 	if (d2_OverlayAnimSlotId == -1) {
 		d2_DrawSpriteFromSet(x, y, c, (*(int*) &d2_CursorShapeBank), (*(int*) &d2_CursorStateId) & 0xffff);
 	}
 	else {
-		((Slot*) d2_AnimationSlots)[d2_OverlayAnimSlotId].x = x;
-		((Slot*) d2_AnimationSlots)[d2_OverlayAnimSlotId].y = y;
+		((Slot*) shp_Animation)[d2_OverlayAnimSlotId].x = x;
+		((Slot*) shp_Animation)[d2_OverlayAnimSlotId].y = y;
 		d2_DrawAnimationSlot(d2_OverlayAnimSlotId, (int) c);
 	}
 	old = d2_CurrentFont;
@@ -732,7 +732,7 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 		}
 	}
 	d2_SelectFont(old);
-	d2_SetClipRect(x0, y0, x1, y1);
+	shp_SetClipping(x0, y0, x1, y1);
 }
 
 #endif
@@ -782,15 +782,15 @@ void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 {
 	if (resource_id) {
 		if (d2_OverlayAnimSlotId != -1) {
-			d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+			shp_CloseAnimation(d2_OverlayAnimSlotId);
 			d2_OverlayAnimSlotId = -1;
 		}
 		d2_OverlayAnimSlotId =
-			d2_AllocAnimationSlot(d2_CursorScreenX, d2_CursorScreenY, d2_GetResourceData(resource_id), 0);
+			shp_OpenAnimation(d2_CursorScreenX, d2_CursorScreenY, d2_GetResourceData(resource_id), 0);
 	}
 	else {
 		if (d2_OverlayAnimSlotId != -1) {
-			d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+			shp_CloseAnimation(d2_OverlayAnimSlotId);
 			d2_OverlayAnimSlotId = -1;
 		}
 		d2_CursorStateId = 0;
@@ -800,7 +800,7 @@ void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00476ff0 */
 /* ADDRESS: GOLDDE 0x00477000 */
-void d2_UpdateMouseHoverAndScroll(void)
+void io_WindowHandler(void)
 {
 	register int ay;
 	int sel;
@@ -842,8 +842,8 @@ void d2_UpdateMouseHoverAndScroll(void)
 	}
 done:
 	d2_mouse_TailRegistry.d2_HoverPreviousControlId = d2_mouse_TailRegistry.d2_HoveredControlId;
-	d2_MouseInputTables.d2_HoverPreviousX = d2_CursorScreenX;
 	d2_MouseInputTables.d2_HoverPreviousY = d2_CursorScreenY;
+	d2_MouseInputTables.d2_HoverPreviousX = d2_CursorScreenX;
 	if (d2_CurrentFont != -1) {
 		sel = d2_CurrentFont;
 	}
@@ -897,7 +897,7 @@ done:
 
 #else
 /* ADDRESS: GOLDDETL 0x00466810 */
-void d2_UpdateMouseHoverAndScroll(void)
+void io_WindowHandler(void)
 {
 	int sel;
 	int btn;
@@ -996,7 +996,7 @@ done:
 /* ADDRESS: GOLDTL 0x00473df0 */
 /* ADDRESS: GOLDDETL 0x00466af0 */
 /* ADDRESS: GOLDDE 0x00477320 */
-void d2_InitOverlayState(void)
+void io_Open(void)
 {
 	TexDesc d;
 	int i;
@@ -1012,9 +1012,9 @@ void d2_InitOverlayState(void)
 	d.w = 0x40;
 	d.h = 0x40;
 #ifdef REBREW_GOLD
-	d2_mouse_TailRegistry.d2_OverlayCursorSurface = (void*) d2_CreateSurface((int*) &d, 1);
+	d2_mouse_TailRegistry.d2_OverlayCursorSurface = (void*) gfx_CreateSurface((int*) &d, 1);
 #else
-	d2_mouse_TailRegistry.d2_OverlayCursorSurface = d2_CreateSurface(&d, 1);
+	d2_mouse_TailRegistry.d2_OverlayCursorSurface = gfx_CreateSurface(&d, 1);
 #endif
 	for (i = 0; i < 3; i++) {
 		memset(&d, 0, sizeof(d));
@@ -1023,9 +1023,9 @@ void d2_InitOverlayState(void)
 		d.w = 0x80;
 		d.h = 0x80;
 #ifdef REBREW_GOLD
-		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = (void*) d2_CreateSurface((int*) &d, 3);
+		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = (void*) gfx_CreateSurface((int*) &d, 3);
 #else
-		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = d2_CreateSurface(&d, 3);
+		((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = gfx_CreateSurface(&d, 3);
 #endif
 	}
 	memset(&d, 0, sizeof(d));
@@ -1034,9 +1034,9 @@ void d2_InitOverlayState(void)
 	d.w = 0x100;
 	d.h = 0x100;
 #ifdef REBREW_GOLD
-	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = (void*) d2_CreateSurface((int*) &d, 3);
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = (void*) gfx_CreateSurface((int*) &d, 3);
 #else
-	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = d2_CreateSurface(&d, 3);
+	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = gfx_CreateSurface(&d, 3);
 #endif
 	for (i = 0; i < 6; i++) {
 		((Tag*) d2_DisplayCounters)[i].id = -1;
@@ -1048,23 +1048,23 @@ void d2_InitOverlayState(void)
 /* ADDRESS: GOLDTL 0x00473ed0 */
 /* ADDRESS: GOLDDETL 0x00466bd0 */
 /* ADDRESS: GOLDDE 0x00477420 */
-void d2_ShutdownOverlayState(void)
+void io_Close(void)
 {
 	int i;
 
 	if (d2_mouse_TailRegistry.d2_OverlayCursorSurface) {
-		d2_ReleaseSurface(d2_mouse_TailRegistry.d2_OverlayCursorSurface);
+		gfx_KillSurface(d2_mouse_TailRegistry.d2_OverlayCursorSurface);
 		d2_mouse_TailRegistry.d2_OverlayCursorSurface = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		if (((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex) {
-			d2_ReleaseSurface(((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex);
+			gfx_KillSurface(((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex);
 			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].tex = 0;
 			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].a = -1;
 			((TexSlot*) d2_mouse_TailRegistry.d2_OverlayTexSlots)[i].b = -1;
 		}
 	}
-	d2_ReleaseSurface((*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex);
+	gfx_KillSurface((*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex);
 	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).a = -1;
 	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).b = -1;
 	(*(TexSlot*) (&d2_mouse_TailRegistry.d2_OverlayLargeTexSlot)).tex = 0;
@@ -1073,7 +1073,7 @@ void d2_ShutdownOverlayState(void)
 /* ADDRESS: GOLDTL 0x00473f50 */
 /* ADDRESS: GOLDDETL 0x00466c50 */
 /* ADDRESS: GOLDDE 0x004774a0 */
-void d2_UpdateSpinValue(Spin* p, int start_value, int start_mouse_y, int current_mouse_y)
+void io_GetDigitInputValue(Spin* p, int start_value, int start_mouse_y, int current_mouse_y)
 {
 	int step;
 
@@ -1200,8 +1200,8 @@ void d2_HandleTextInput(void)
 
 		list = (ComboList*) *(int*) (&((D2_CONTROL_GOLD*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel]
 										  .parent);
-		if (((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
-			((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
+		if (((char*) control_QueueBuffers.ctr_KeyDown + 0x36)[0] == 0 &&
+			((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)[0] == 0) {
 			if (d2_MouseInputTables.d2_ComboCycleIndex >= list->count - 1) {
 				d2_MouseInputTables.d2_ComboCycleIndex = -1;
 			}
@@ -1272,8 +1272,8 @@ void d2_HandleTextInput(void)
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			if ((unsigned char) io_LastKeyCode >= 2 && (unsigned char) io_LastKeyCode <= 0xb &&
-				((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
-				((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
+				((char*) control_QueueBuffers.ctr_KeyDown + 0x36)[0] == 0 &&
+				((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)[0] == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
@@ -1287,12 +1287,12 @@ void d2_HandleTextInput(void)
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
 				d2_mouse_TailRegistry.d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
 															   (*(Combo**) &tp_d2_SelectedControl)->scroll) {
-				if (((char*) control_QueueBuffers.io_KeyDownTable + 0x36)[0] == 0 &&
-					((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)[0] == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyCode);
+				if (((char*) control_QueueBuffers.ctr_KeyDown + 0x36)[0] == 0 &&
+					((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)[0] == 0) {
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = ctr_GetASCII(0, 0, 0, io_LastKeyCode);
 				}
 				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyCode);
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = ctr_GetASCII(1, 0, 0, io_LastKeyCode);
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
@@ -1336,7 +1336,7 @@ void d2_HandleSliderDrag(void)
 		}
 		spin->pos = (d2_SliderDragStartValue - spin->min) * 4 / step + d2_SliderDragStartMouseY;
 	}
-	d2_UpdateSpinValue(
+	io_GetDigitInputValue(
 		(Spin*) ((D2_SLIDER_STATE*) tp_d2_SelectedControl),
 		d2_SliderDragStartValue,
 		d2_SliderDragStartMouseY,
@@ -1402,10 +1402,10 @@ void d2_HandleSliderInput(void)
 #endif
 		font = (*(char**) &s->data);
 #ifdef REBREW_GOLD
-		g = (Glyph*) d2_GetResourceBankEntry((int) font, 0);
-		d2_GetResourceBankEntry((int) font, 1);
-		d2_GetResourceBankEntry((int) font, 3);
-		bar = (Glyph*) d2_GetResourceBankEntry((int) font, 6);
+		g = (Glyph*) shp_GetShapePointer((int) font, 0);
+		shp_GetShapePointer((int) font, 1);
+		shp_GetShapePointer((int) font, 3);
+		bar = (Glyph*) shp_GetShapePointer((int) font, 6);
 #else
 		g = d2_GetBankEntry(font, 0);
 		d2_GetBankEntry(font, 1);
@@ -1584,8 +1584,8 @@ void d2_HandleTextInput(void)
 
 		list = (ComboList*) *(int*) (&((D2_CONTROL_TL*) d2_GuiElementTable)[(*(Combo**) &tp_d2_SelectedControl)->sel]
 										  .parent);
-		if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
-			(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+		if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) == 0 &&
+			(*(unsigned char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
 			if (d2_MouseInputTables.d2_ComboCycleIndex >= list->count - 1) {
 				d2_MouseInputTables.d2_ComboCycleIndex = -1;
 			}
@@ -1656,8 +1656,8 @@ void d2_HandleTextInput(void)
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			if ((unsigned char) io_LastKeyCode >= 2 && (unsigned char) io_LastKeyCode <= 0xb &&
-				(*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
-				(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
+				(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) == 0 &&
+				(*(unsigned char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
 				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
@@ -1671,12 +1671,12 @@ void d2_HandleTextInput(void)
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
 				d2_mouse_TailRegistry.d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
 															   (*(Combo**) &tp_d2_SelectedControl)->scroll) {
-				if ((*(char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x36)) == 0 &&
-					(*(unsigned char*) ((char*) control_QueueBuffers.io_KeyDownTable + 0x2a)) == 0) {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyCode);
+				if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x36)) == 0 &&
+					(*(unsigned char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x2a)) == 0) {
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = ctr_GetASCII(0, 0, 0, io_LastKeyCode);
 				}
 				else {
-					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyCode);
+					(*(Combo**) &tp_d2_SelectedControl)->text[len] = ctr_GetASCII(1, 0, 0, io_LastKeyCode);
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
@@ -1725,7 +1725,7 @@ int d2_UpdateSelectedControlDrag(void)
 		}
 		p->pos = (d2_SliderDragStartValue - p->min) * 4 / step + d2_SliderDragStartMouseY;
 	}
-	d2_UpdateSpinValue(
+	io_GetDigitInputValue(
 		(Spin*) (*(Spin_d2_UpdateSelectedControlDrag**) &tp_d2_SelectedControl),
 		d2_SliderDragStartValue,
 		d2_SliderDragStartMouseY,
@@ -1970,7 +1970,7 @@ handle_slider_and_tooltip:
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00478310 */
 /* ADDRESS: GOLDDE 0x00478320 */
-void d2_SelectControl(int slot)
+void io_SetCurrentInput(int slot)
 {
 	Item* it;
 	Item* cur;
@@ -2042,7 +2042,7 @@ void d2_SelectControl(int slot)
 /* Selects one GUI pool record */
 /* ADDRESS: GOLDTL 0x00474cf0 */
 /* ADDRESS: GOLDDETL 0x004679f0 */
-void d2_SelectControl(int slot)
+void io_SetCurrentInput(int slot)
 {
 	Item0474cf0* it;
 	Item0474cf0* p;
@@ -2114,8 +2114,8 @@ typedef GOLD_GUI_WINDOW M_WIN_T;
 #define M_RADIO ((D2_RADIO_GROUP*) ((char*) d2_FramePool.d2_RadioGroups + 0x4))
 #define M_SCROLL_CB d2_NoOp
 #define M_FORM_ID d2_mouse_TailRegistry.he_ActivePromptActorId
-#define M_X d2_CursorScreenX
-#define M_Y d2_CursorScreenY
+#define M_X mouse_x
+#define M_Y mouse_y
 #else
 #define M_OFF(g, t) (t)
 typedef int M_DIM_T;
@@ -2142,11 +2142,15 @@ void d2_ProcessMouseInput(void)
 	unsigned int* form_record;
 	int* hitWindow;
 	MouseRect* rect;
+#if defined(REBREW_GOLD)
+	short mouse_y;
+	short mouse_x;
+#endif
 
 #if !defined(REBREW_GOLD)
 	if (CursorOsBypass != 0) {
-		M_X = *(short*) control_QueueBuffers.io_PolledCursorState;
-		M_Y = (*(short*) ((char*) control_QueueBuffers.io_PolledCursorState + 0x2));
+		M_X = *(short*) control_QueueBuffers.ctr_MouseIntern;
+		M_Y = (*(short*) ((char*) control_QueueBuffers.ctr_MouseIntern + 0x2));
 	}
 #endif
 #ifdef REBREW_GOLD
@@ -2174,7 +2178,7 @@ void d2_ProcessMouseInput(void)
 	else {
 		d2_mouse_TailRegistry.d2_HoveredWindow = -1;
 	}
-	d2_UpdateMouseHoverAndScroll();
+	io_WindowHandler();
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x18)) != 0) {
 		ctrlId = d2_CurrentElementId;
 		if (d2_mouse_TailRegistry.d2_HoveredControlId != -1) {
@@ -2197,13 +2201,13 @@ void d2_ProcessMouseInput(void)
 					(*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) = (*(int*) ((idxOrCtrl) + (M_OFF(0x28, 0x38)))) ^ 1;
 					(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).value_03c) =
 						(((((D2_GUI_CONTROL*) d2_GuiElementTable)[d2_CurrentElementId])).value_038);
-					sb_PlayVoice(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				else if (d2_mouse_TailRegistry.d2_HoveredControlId == 1) {
-					sb_PlayVoice(d2_MouseSoundBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName(d2_MouseSoundBank, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				else {
-					sb_PlayVoice(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayByName(d2_MouseSoundBank, "MausclickLinks_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				ctrlId = d2_CurrentElementId;
 				radio_group_matched = 0;
@@ -2245,6 +2249,10 @@ void d2_ProcessMouseInput(void)
 		d2_MouseInputTables.tp_d2_HoveredControl = 0;
 		d2_MouseInputTables.d2_MousePressedChildId = -1;
 	}
+#if defined(REBREW_GOLD)
+	mouse_y = *(volatile short*) &d2_CursorScreenY;
+	mouse_x = *(volatile short*) &d2_CursorScreenX;
+#endif
 	d2_MousePressedRectId = -1;
 	sv_ActiveSceneDialogId = -1;
 #if !defined(REBREW_GOLD)
@@ -2342,7 +2350,7 @@ void d2_DrawHoverText(int fontId)
 /* ADDRESS: GOLDTL 0x00475290 */
 /* ADDRESS: GOLDDETL 0x00467f40 */
 /* ADDRESS: GOLDDE 0x00478890 */
-int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
+int io_OpenMouseWatch(int a, int b, int c, int d, int e)
 {
 	int n;
 #ifdef REBREW_GOLD
@@ -2375,7 +2383,7 @@ int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 /* ADDRESS: GOLDTL 0x004752e0 */
 /* ADDRESS: GOLDDETL 0x00467f90 */
 /* ADDRESS: GOLDDE 0x004788f0 */
-void d2_FreeHudRectSlot(int i)
+void io_CloseMouseWatch(int i)
 {
 	if (d2_mouse_TailRegistry.d2_HudRectSlotCount >= 1 && i >= 0) {
 #ifdef REBREW_GOLD

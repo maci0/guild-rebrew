@@ -5,31 +5,31 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "sequence",
-  "summary": "Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.",
+  "summary": "Runs once per round from main_RundenEnde. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.",
   "sources": [
     {
-      "function": "amt_UpdateAllOffices",
+      "function": "amt_CalcEhrenamt",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eafe0",
       "status": "RELOC"
     },
     {
-      "function": "amt_UpdateAllOffices",
+      "function": "amt_CalcEhrenamt",
       "basis": "source",
       "module": "GOLD",
       "va": "0x004e9260",
       "status": "RELOC"
     },
     {
-      "function": "amt_CheckZunftTaxLaw",
+      "function": "amt_ZunftExists",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eb180",
       "status": "RELOC"
     },
     {
-      "function": "amt_CollectOfficeGroup7",
+      "function": "amt_GetEhrenaemter",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8cb0",
@@ -81,7 +81,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(1, 0, 0x80) found an action."
+      "doc": "he_ff_Handlung(1, 0, 0x80) found an action."
     },
     {
       "name": "lo",
@@ -101,7 +101,7 @@
   "events": [
     {
       "id": "start",
-      "label": "amt_UpdateAllOffices()",
+      "label": "amt_CalcEhrenamt()",
       "doc": "The round update checks the council seats, once per game round."
     },
     {
@@ -130,7 +130,7 @@
     {
       "id": "checking",
       "label": "Checking council holders",
-      "doc": "The game checks whether each council member still fits the office. amt_CollectOfficeGroup7(1, 7) returns slots 30 to 36. Profession ranges by role: 0x1c 1 to 6, 0x1d 0x28 to 0x2d, 0x1e 0x22 to 0x27, 0x1f 0x2e to 0x33, 0x20 0x3a to 0x3f, 0x21 0x40 to 0x45, 0x22 0xd to 0x12."
+      "doc": "The game checks whether each council member still fits the office. amt_GetEhrenaemter(1, 7) returns slots 30 to 36. Profession ranges by role: 0x1c 1 to 6, 0x1d 0x28 to 0x2d, 0x1e 0x22 to 0x27, 0x1f 0x2e to 0x33, 0x20 0x3a to 0x3f, 0x21 0x40 to 0x45, 0x22 0xd to 0x12."
     },
     {
       "id": "guild-gate",
@@ -172,10 +172,10 @@
         "removed = 0"
       ],
       "calls": [
-        "amt_CollectOfficeGroup7"
+        "amt_GetEhrenaemter"
       ],
       "doc": "The round update starts by listing the seven council seats.",
-      "src": "amt_UpdateAllOffices:15"
+      "src": "amt_CalcEhrenamt:15"
     },
     {
       "from": "checking",
@@ -183,7 +183,7 @@
       "event": "check-slot",
       "guard": "!slot_held",
       "doc": "Nobody holds this council office, so there is nobody to check.",
-      "src": "amt_UpdateAllOffices:19"
+      "src": "amt_CalcEhrenamt:19"
     },
     {
       "from": "checking",
@@ -194,7 +194,7 @@
         "lo = role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))"
       ],
       "doc": "The council member still has the right to the office and keeps it.",
-      "src": "amt_UpdateAllOffices:63"
+      "src": "amt_CalcEhrenamt:63"
     },
     {
       "from": "checking",
@@ -205,27 +205,27 @@
         "removed++"
       ],
       "calls": [
-        "amt_NotifyOfficeLost",
-        "amt_SendOfficeCommand",
+        "amt_NotifyLostEhrenamt",
+        "amt_RequestSetAmtInst",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
       "doc": "Players are told, then a status 4 system command empties the slot. The function waits for the command.",
-      "src": "amt_UpdateAllOffices:70"
+      "src": "amt_CalcEhrenamt:70"
     },
     {
       "from": "checking",
       "to": "guild-gate",
       "event": "slots-done",
       "doc": "The holder checks are finished and the refill of the seats begins.",
-      "src": "amt_UpdateAllOffices:78"
+      "src": "amt_CalcEhrenamt:78"
     },
     {
       "from": "guild-gate",
       "to": "richest",
       "guard": "action_0x80_running",
       "doc": "The guild master step is skipped while an action of type 0x80 exists.",
-      "src": "amt_UpdateAllOffices:78"
+      "src": "amt_CalcEhrenamt:78"
     },
     {
       "from": "guild-gate",
@@ -234,7 +234,7 @@
         "amt_calc_zuenfte"
       ],
       "doc": "No action of type 0x80 is active, so the four guild master seats are refilled.",
-      "src": "amt_UpdateAllOffices:79"
+      "src": "amt_CalcEhrenamt:79"
     },
     {
       "from": "guild-masters",
@@ -244,7 +244,7 @@
         "amt_FillOffice0x1c0x1dFromRichest"
       ],
       "doc": "The guild masters are settled. The wealth based seats 0x1c and 0x1d follow.",
-      "src": "amt_UpdateAllOffices:84"
+      "src": "amt_CalcEhrenamt:84"
     },
     {
       "from": "richest",
@@ -254,20 +254,20 @@
         "amt_FillOffice0x22FromRichest"
       ],
       "doc": "Seats 0x1c and 0x1d are settled. Seat 0x22 follows.",
-      "src": "amt_UpdateAllOffices:85"
+      "src": "amt_CalcEhrenamt:85"
     },
     {
       "from": "office-22",
       "to": "done",
       "event": "step",
       "doc": "All council seats were refilled and the routine ends.",
-      "src": "amt_UpdateAllOffices:86"
+      "src": "amt_CalcEhrenamt:86"
     }
   ],
   "notes": [
-    "amt_UpdateAllOffices (GOLD 0x004e9260) is the Gold body of the same routine with the same switch and call order.",
-    "The switch on the role (amt_UpdateAllOffices:24) is a pure range table. Its default case skips roles outside 0x1c to 0x22.",
-    "amt_CheckZunftTaxLaw (amt_CheckZunftTaxLaw:1, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.",
-    "amt_NotifyOfficeLost is called even when the holder record is missing. It returns at once for a null pointer."
+    "amt_CalcEhrenamt (GOLD 0x004e9260) is the Gold body of the same routine with the same switch and call order.",
+    "The switch on the role (amt_CalcEhrenamt:24) is a pure range table. Its default case skips roles outside 0x1c to 0x22.",
+    "amt_ZunftExists (amt_ZunftExists:1, called from sim_BillPlayerTaxes) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.",
+    "amt_NotifyLostEhrenamt is called even when the holder record is missing. It returns at once for a null pointer."
   ]
 }

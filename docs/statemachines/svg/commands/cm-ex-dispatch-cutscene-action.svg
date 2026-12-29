@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1356 682" width="1356" height="682" role="img" aria-labelledby="t d" data-machine="cm-ex-dispatch-cutscene-action" data-key="f03ec3aab4e7" data-body="0 74 1356 608">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1356 682" width="1356" height="682" role="img" aria-labelledby="t d" data-machine="cm-ex-dispatch-cutscene-action" data-key="e7cf630ea5dd" data-body="0 74 1356 608">
 <title id="t">Cutscene action dispatch (command 0x55)</title><desc id="d">Command 0x55 replays one actor action of the running cutscene on every client. The packet names the cutscene, action kind and actor. It is ignored unless its cutscene is active locally.</desc>
 <style>
 .fa-bg{fill:#0a1130}

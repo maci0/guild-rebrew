@@ -20,7 +20,7 @@ Reviewed: a second reader compared every transition with the code.
 stateDiagram-v2
     state "Server list shown" as s0
     state "Scanning the network" as s1
-    state "In d2_PromptNetworkHost (browser hidden)" as s2
+    state "In main_JoinNetworkGame (browser hidden)" as s2
     state "Browser closed" as s3
     [*] --> s0
     s0 --> s1: frame [refresh]
@@ -41,22 +41,22 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Server list shown |  | initial | Form Menu\SEARCH_NETWORK with title text 0x1ca5. Each listed server shows its town coat of arms, name and player numbers (text 0x1cbc). Loop flags 0x24087. |  |
-| Scanning the network |  | normal | A message box (text txt_TextEntries[0x1cb1]) is shown while nt_ListenForServerAnnouncements listens on port 0x3039 for up to 3000 ms and collects at most 8 announcements. |  |
-| In d2_PromptNetworkHost (browser hidden) |  | normal | The player types the address of a host that did not show up in the list. |  |
+| Scanning the network |  | normal | A message box (text txt_TextEntries[0x1cb1]) is shown while bc_LookupServer listens on port 0x3039 for up to 3000 ms and collects at most 8 announcements. |  |
+| In main_JoinNetworkGame (browser hidden) |  | normal | The player types the address of a host that did not show up in the list. |  |
 | Browser closed |  | final | The radio group and the form are released; the caller continues with the join when the result is 1. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Server list shown | frame | `refresh` | Scanning the network | A scan is due, at entry or after a refresh request, so the game listens for server announcements. |  | `d2_OpenMessageBox` `nt_ListenForServerAnnouncements` | `0x00539a47` |
-| 1 | Server list shown | ticks1500 |  | Scanning the network | The list is older than 1500 game ticks and is refreshed automatically. |  | `d2_OpenMessageBox` `nt_ListenForServerAnnouncements` | `0x00539a47` |
-| 2 | Scanning the network | frame |  | Server list shown | The list is rebuilt from the announcements. Open lobbies (announcement state 0x3f) are listed only for a new game and are greyed out when full. Running saved games (state 0x7f) are listed only in load mode and only if the local copy Gamedata\network\<name>.SAV exists and its player ids match the announcement. | `refresh = 0`<br>`scans++` | `d2_DestroyForm` `d2_ClearWindowChildren` `d2_ClearRadioGroup` `d2_CreateRadioGroup` `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` `d2_FindResourceByName` `d2_AddElementToWindow` `d2_SetElementEnabled` `d2_AddToRadioGroup` `d2_CreateChildWindow` `d2_SetElementFont` `io_AppendText` | `0x00539a84` |
+| 0 | Server list shown | frame | `refresh` | Scanning the network | A scan is due, at entry or after a refresh request, so the game listens for server announcements. |  | `sv_AlertBox` `bc_LookupServer` | `0x00539a47` |
+| 1 | Server list shown | ticks1500 |  | Scanning the network | The list is older than 1500 game ticks and is refreshed automatically. |  | `sv_AlertBox` `bc_LookupServer` | `0x00539a47` |
+| 2 | Scanning the network | frame |  | Server list shown | The list is rebuilt from the announcements. Open lobbies (announcement state 0x3f) are listed only for a new game and are greyed out when full. Running saved games (state 0x7f) are listed only in load mode and only if the local copy Gamedata\network\<name>.SAV exists and its player ids match the announcement. | `refresh = 0`<br>`scans++` | `d2_DestroyForm` `d2_ClearWindowChildren` `d2_ClearRadioGroup` `d2_CreateRadioGroup` `vfs_Tfopen` `ls_LoadHeader` `vfs_fclose` `d2_FindResourceByName` `d2_AddElementToWindow` `d2_SetElementEnabled` `d2_AddToRadioGroup` `d2_CreateChildWindow` `d2_SetElementFont` `io_Text` | `0x00539a84` |
 | 3 | Server list shown | btn-refresh |  | Server list shown | The player asks for a fresh scan, which runs on the next frame. | `refresh = 1` |  | `0x00539f96` |
-| 4 | Server list shown | btn-join | `selected` | Browser closed | The player joins the selected server. Its address is written to the ini file as [Network] Host and copied for the connect step. In load mode with a saved game the save name is remembered, game flag 0x40 is set and town and player data are taken from the local savegame header. | `result = 1` | `WritePrivateProfileStringA` `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539e0e` |
-| 5 | Server list shown | btn-host |  | In d2_PromptNetworkHost (browser hidden) | The player chooses to enter a host address by hand. |  | `d2_SetFormVisibility` `d2_PromptNetworkHost` | `0x00539fad` |
-| 6 | In d2_PromptNetworkHost (browser hidden) | returned | `hostEntered` | Browser closed | An address was entered, so the browser closes and reports a chosen host. | `result = 1` | `d2_SetFormVisibility` `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539fb6` |
-| 7 | In d2_PromptNetworkHost (browser hidden) | returned | `!hostEntered` | Server list shown | The prompt was cancelled and the server list is shown again. |  | `d2_SetFormVisibility` | `0x00539fc2` |
+| 4 | Server list shown | btn-join | `selected` | Browser closed | The player joins the selected server. Its address is written to the ini file as [Network] Host and copied for the connect step. In load mode with a saved game the save name is remembered, game flag 0x40 is set and town and player data are taken from the local savegame header. | `result = 1` | `WritePrivateProfileStringA` `vfs_Tfopen` `ls_LoadHeader` `vfs_fclose` `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539e0e` |
+| 5 | Server list shown | btn-host |  | In main_JoinNetworkGame (browser hidden) | The player chooses to enter a host address by hand. |  | `d2_SetFormVisibility` `main_JoinNetworkGame` | `0x00539fad` |
+| 6 | In main_JoinNetworkGame (browser hidden) | returned | `hostEntered` | Browser closed | An address was entered, so the browser closes and reports a chosen host. | `result = 1` | `d2_SetFormVisibility` `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539fb6` |
+| 7 | In main_JoinNetworkGame (browser hidden) | returned | `!hostEntered` | Server list shown | The prompt was cancelled and the server list is shown again. |  | `d2_SetFormVisibility` | `0x00539fc2` |
 | 8 | Server list shown | rmb |  | Browser closed | The player right clicks to leave the multiplayer search without joining. |  | `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539d8b` |
 | 9 | Server list shown | esc |  | Browser closed | The player presses Escape to leave the multiplayer search without joining. |  | `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539d8b` |
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `loadMode` | input | bool | 0 |  | Argument: 1 when the player wants to continue a saved multiplayer game, 0 for a new game. |
 | `selected` | input | bool | 0 |  | A server row is selected in the radio group. |
-| `hostEntered` | input | bool | 1 |  | d2_PromptNetworkHost returned nonzero. |
+| `hostEntered` | input | bool | 1 |  | main_JoinNetworkGame returned nonzero. |
 | `refresh` | internal | bool | 1 |  | A list refresh is due. |
 | `result` | output | int | 0 |  | Return value: 1 when a host was chosen. |
 | `scans` | output | int | 0 |  | Number of network scans done. |
@@ -88,12 +88,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowServerBrowser` | native disassembly | EXACT | GOLDTL `0x00539930` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_SearchNetworkGame` | native disassembly | EXACT | GOLDTL `0x00539930` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - Transitions were read from the GOLDTL native code; where compared, the repository's C body agrees with its control flow.
-- Announcement states 0x3f and 0x7f are written by nt_ListenForServerAnnouncements (0x00402370, RELOC): packet type word 1 stores 0x2a bytes and marks the host 0x3f, type 4 stores 0x6a bytes and marks it 0x7f. The host builds type 1 for a new game in d2_StartLocalSessionSetup (0x00539490, RELOC) and type 4 for a loaded network save in ls_LoadNetworkSaveHeader (0x00539600, RELOC, copies the player ids from save header +0x78); the server thread broadcasts that record on port 0x3039 (ServerMainThread:110). So 0x3f is an open new game lobby and 0x7f a lobby for a saved game.
+- Announcement states 0x3f and 0x7f are written by bc_LookupServer (0x00402370, RELOC): packet type word 1 stores 0x2a bytes and marks the host 0x3f, type 4 stores 0x6a bytes and marks it 0x7f. The host builds type 1 for a new game in main_NewNetworkGame (0x00539490, RELOC) and type 4 for a loaded network save in main_LoadNetworkGame (0x00539600, RELOC, copies the player ids from save header +0x78); the server thread broadcasts that record on port 0x3039 (ServerMainThread:105). So 0x3f is an open new game lobby and 0x7f a lobby for a saved game.
 - The coat of arms resource is _STADTWAPPEN_<TOWN> with _STADTWAPPEN_BERLIN as fallback.
 - GOLD (0x00532e10) is 1739 bytes, GOLDTL and GOLDDETL 1771; the difference was not analysed.
 - The main menu and the multiplayer menu that call this browser are not covered by this machine.

@@ -58,7 +58,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. Tested first. Button presses in the same frame are ignored. |
 | `press-first` | First button pressed | The player picks the first graveyard action. Its button text is not named in this file. d2_CurrentElementId equals ids[0], text txt_TextEntries[0x4118]. |
 | `press-second` | Second button pressed | The player picks the second action, renting a grave. d2_CurrentElementId equals ids[1], text txt_TextEntries[0x4119]. |
-| `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7. |
+| `frame` | MASTER returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7. |
 
 ## Variables
 

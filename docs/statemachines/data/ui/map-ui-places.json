@@ -8,7 +8,7 @@
   "summary": "Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
   "sources": [
     {
-      "function": "d2_OpenContactEinkaufPanel",
+      "function": "lc_HandleEinkauf",
       "module": "GOLDTL",
       "va": "0x00597ec0",
       "status": "RELOC",
@@ -213,13 +213,13 @@
     {
       "id": "ui-d2-zunft-level2-start",
       "label": "Guild level 2 action start",
-      "doc": "Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
+      "doc": "Entry point of a Zunft (guild) action that needs a target building. amt_PossblUseEhrenamtLevel2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
       "machine": "ui-d2-zunft-level2-start"
     },
     {
       "id": "ui-d2-cursor-shape-bank",
       "label": "Mouse cursor shape bank",
-      "doc": "The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). d2_InitOverlayState clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.",
+      "doc": "The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). io_Open clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.",
       "machine": "ui-d2-cursor-shape-bank"
     },
     {
@@ -267,19 +267,19 @@
     {
       "id": "ui-d2-zunft-level2-menu",
       "label": "Zunft level 2 menu",
-      "doc": "Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.",
+      "doc": "Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_PossblUseEhrenamtLevel2 accepts the local player.",
       "machine": "ui-d2-zunft-level2-menu"
     },
     {
       "id": "ui-d2-zunft-menu",
       "label": "Zunft menu",
-      "doc": "Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169.",
+      "doc": "Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_PossblUseEhrenamtLevel3 and a text id chosen once from the player byte +0x169.",
       "machine": "ui-d2-zunft-menu"
     },
     {
       "id": "ui-d2-zunft-preismanip-menu",
       "label": "Zunft price manipulation menu",
-      "doc": "Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.",
+      "doc": "Frame loop that offers contact_ZUNFTLEVEL1 while amt_PossblUseEhrenamtLevel1 accepts the local player and opens the price manipulation dialog.",
       "machine": "ui-d2-zunft-preismanip-menu"
     }
   ],

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-zunft-preismanip-menu.json`](../../data/ui/ui-d2-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Public places and guild houses](map-ui-places.md)
 
-Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.
+Frame loop that offers contact_ZUNFTLEVEL1 while amt_PossblUseEhrenamtLevel1 accepts the local player and opens the price manipulation dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-zunft-preismanip-menu)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-level1` | Click contact_ZUNFTLEVEL1 | The player clicks the room object or contact point contact_ZUNFTLEVEL1. |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `canManip` | input | bool | 1 |  | gm_CheckZunftPreismanipulation(local player record) != 0. |
+| `canManip` | input | bool | 1 |  | amt_PossblUseEhrenamtLevel1(local player record) != 0. |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

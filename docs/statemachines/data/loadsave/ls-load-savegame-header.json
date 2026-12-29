@@ -1,21 +1,21 @@
 {
   "id": "ls-load-savegame-header",
-  "title": "ls_LoadSavegameHeader",
+  "title": "ls_LoadHeader",
   "level": 3,
   "parent": "ls-load-savegame",
   "subsystem": "loadsave",
   "kind": "sequence",
   "summary": "Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the load dialog's 160 by 120 preview picture.",
-  "stateVar": "ls_FileVersion, position in ls_LoadSavegameHeader",
+  "stateVar": "ls_FileVersion, position in ls_LoadHeader",
   "sources": [
     {
-      "function": "ls_LoadSavegameHeader",
+      "function": "ls_LoadHeader",
       "module": "SERVER",
       "va": "0x10012470",
       "basis": "source"
     },
     {
-      "function": "ls_LoadSavegameHeader",
+      "function": "ls_LoadHeader",
       "module": "GOLDTL",
       "va": "0x00521eb0",
       "basis": "source"
@@ -54,7 +54,7 @@
     {
       "id": "step",
       "label": "Next field group",
-      "doc": "The next group of ls_ReadVfsDataChecked calls runs."
+      "doc": "The next group of ls_memread calls runs."
     }
   ],
   "initial": "version",
@@ -116,7 +116,7 @@
         "m_alloc"
       ],
       "doc": "The file is empty or unreadable.",
-      "src": "ls_LoadSavegameHeader:18"
+      "src": "ls_LoadHeader:18"
     },
     {
       "from": "version",
@@ -126,7 +126,7 @@
         "m_alloc"
       ],
       "doc": "The format version is known.",
-      "src": "ls_LoadSavegameHeader:21"
+      "src": "ls_LoadHeader:21"
     },
     {
       "from": "basic",
@@ -137,7 +137,7 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the basic fields.",
-      "src": "ls_LoadSavegameHeader:22"
+      "src": "ls_LoadHeader:22"
     },
     {
       "from": "basic",
@@ -145,17 +145,17 @@
       "event": "step",
       "guard": "version >= 0x10028",
       "doc": "The file is new enough to hold session fields and a preview.",
-      "src": "ls_LoadSavegameHeader:39"
+      "src": "ls_LoadHeader:39"
     },
     {
       "from": "basic",
       "to": "tail",
       "event": "step",
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
       "doc": "A very old file has neither session fields nor a preview.",
-      "src": "ls_LoadSavegameHeader:107"
+      "src": "ls_LoadHeader:106"
     },
     {
       "from": "extended",
@@ -166,14 +166,14 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the session fields.",
-      "src": "ls_LoadSavegameHeader:40"
+      "src": "ls_LoadHeader:40"
     },
     {
       "from": "extended",
       "to": "preview",
       "event": "step",
       "doc": "The session fields are read.",
-      "src": "ls_LoadSavegameHeader:94"
+      "src": "ls_LoadHeader:94"
     },
     {
       "from": "preview",
@@ -184,18 +184,18 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the preview picture.",
-      "src": "ls_LoadSavegameHeader:94"
+      "src": "ls_LoadHeader:94"
     },
     {
       "from": "preview",
       "to": "tail",
       "event": "step",
       "calls": [
-        "d2_PackColorForPixelFormat",
-        "m_FreeTracked"
+        "dd_Colword",
+        "m_free_debug"
       ],
       "doc": "The preview is stored in ls_SavePreviewPixels (client only).",
-      "src": "ls_LoadSavegameHeader:107"
+      "src": "ls_LoadHeader:106"
     },
     {
       "from": "tail",
@@ -206,7 +206,7 @@
         "ret = 0"
       ],
       "doc": "The game no longer reads this format.",
-      "src": "ls_LoadSavegameHeader:110"
+      "src": "ls_LoadHeader:109"
     },
     {
       "from": "tail",
@@ -217,7 +217,7 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the tail fields.",
-      "src": "ls_LoadSavegameHeader:114"
+      "src": "ls_LoadHeader:113"
     },
     {
       "from": "tail",
@@ -227,12 +227,12 @@
         "ret = 1"
       ],
       "doc": "Everything about the savegame is known: version, title, options and preview picture.",
-      "src": "ls_LoadSavegameHeader:134"
+      "src": "ls_LoadHeader:133"
     }
   ],
   "notes": [
-    "Field meanings come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. srv_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.",
-    "Every early return 0 before ls_LoadSavegameHeader:107 leaves the 0xe100 byte scratch buffer allocated.",
-    "The server build allocates with the tag \"ls:tmp\" and has no pixel conversion (ls_LoadSavegameHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function."
+    "Field meanings come from users of the header: main_LoadNetworkGame reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. ls_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread test the flag byte at +4 with 2 and 4. Other fields are not named.",
+    "Every early return 0 before ls_LoadHeader:106 leaves the 0xe100 byte scratch buffer allocated.",
+    "The server build allocates with the tag \"ls:tmp\" and has no pixel conversion (ls_LoadHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function."
   ]
 }

@@ -5,7 +5,7 @@
   "parent": "app-engine-open",
   "subsystem": "app",
   "kind": "lifecycle",
-  "summary": "A timer callback, main_SampleFrameCounter, copies the frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. It is registered when the engine opens and removed at shutdown.",
+  "summary": "A timer callback, main_SampleFrameCounter, copies the frames counted by MASTER into main_FrameRate and resets the counter. It is registered when the engine opens and removed at shutdown.",
   "sources": [
     {
       "function": "main_InitFrameProfile",
@@ -36,7 +36,7 @@
       "status": "RELOC"
     },
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source"
@@ -66,7 +66,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop counts a frame",
+      "label": "MASTER counts a frame",
       "doc": "The frame loop finished drawing one frame and counts it."
     },
     {
@@ -112,7 +112,7 @@
         "frames++"
       ],
       "doc": "One more frame was drawn and counts towards the frame rate.",
-      "src": "main_RunFrameLoop:498"
+      "src": "MASTER:502"
     },
     {
       "from": "sampling",
@@ -132,7 +132,7 @@
       "calls": [
         "tb_CloseFunction"
       ],
-      "doc": "The callback is removed during shutdown (called from main_ShutdownGameModules).",
+      "doc": "The callback is removed during shutdown (called from main_CloseGameEngine).",
       "src": "main_CloseFrameRateTimer:3"
     }
   ],

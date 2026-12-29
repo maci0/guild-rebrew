@@ -13,16 +13,16 @@
  * Sizes differ genuinely per target; see error-contract-evidence. */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10027078 */
-extern int g_log_level_table[3]; /* 0x10027078 */
+extern int err_Channels[3]; /* 0x10027078 */
 /* ADDRESS: SERVER 0x10027084 */
-extern char g_log_format_table[3][32]; /* 0x10027084, three 0x20-byte names */
+extern char err_ChnNames[3][32]; /* 0x10027084, three 0x20-byte names */
 #else
 /* ADDRESS: GOLDTL 0x00677918 */
 /* ADDRESS: GOLD 0x005f6d48 */
-extern int g_log_level_table[12]; /* 0x677918 */
+extern int err_Channels[12]; /* 0x677918 */
 /* ADDRESS: GOLDTL 0x00677948 */
 /* ADDRESS: GOLD 0x005f6d78 */
-extern char g_log_format_table[12][32]; /* 0x677948, twelve 0x20-byte names */
+extern char err_ChnNames[12][32]; /* 0x677948, twelve 0x20-byte names */
 #endif
 /* ADDRESS: SERVER 0x10034610 */
 extern void (*err_PanicCallback)(void);
@@ -82,9 +82,9 @@ extern char g_office_slots[0x3f0];                  /* 0x101DE5A0 */
 extern int srv_ListenSocket;                        /* 0x101DEAEC, listen socket */
 extern unsigned char srv_ConnectionSlots[22566276]; /* 0x101DEB00, 9 slots, stride 0x264264, end 0x11764084 */
 /* ADDRESS: SERVER 0x11764088 */
-extern int srv_ListenPort;     /* 0x11764088 */
-extern char err_LogPath[260];  /* 0x11766100, MAX_PATH; ends at err_OutputHandle 0x11766204 */
-extern void* err_OutputHandle; /* 0x11766204 */
+extern int srv_ListenPort;    /* 0x11764088 */
+extern char err_LogPath[260]; /* 0x11766100, MAX_PATH; ends at err_conout 0x11766204 */
+extern void* err_conout;      /* 0x11766204 */
 
 /* .rdata */
 /* ADDRESS: SERVER 0x100241a0 */
@@ -194,7 +194,7 @@ extern int g_alloc_root_size_total;
 extern int g_alloc_root_count_max;
 extern int g_alloc_root_size_max;
 extern int g_alloc_root_spare;
-/* No g_alloc_root_name int: m_AllocRoot (40 B) owns the base; name fields are its members. */
+/* No g_alloc_root_name int: m_groups (40 B) owns the base; name fields are its members. */
 extern int g_alloc_root_name_4;
 
 #endif /* REBREW_GLOBALS_H */

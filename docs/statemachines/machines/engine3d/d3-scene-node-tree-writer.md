@@ -63,25 +63,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Presence byte | write | `saved` | Record type | The node is saved. A leading ! in the name of a hidden node is dropped. |  | `vfs_WriteByte` `vfs_WriteCString` `vfs_WriteInt` | `d3_WriteSceneNodeTree:14` |
-| 1 | Presence byte | write |  | Child and sibling | The node is not saved. Only a zero byte is written, but its children and siblings are still searched. |  | `vfs_WriteByte` | `d3_WriteSceneNodeTree:16` |
-| 2 | Record type | automatic | `kind == 1 \|\| kind == 4` | Model fields | The node shows a 3D model, visible or hidden, so its model data is written. |  | `vfs_WriteByte` `vfs_WriteInt` `vfs_WriteCString` | `d3_WriteSceneNodeTree:36` |
-| 3 | Record type | automatic | `kind == 2 \|\| kind == 3` | Transform fields | Kind 2 nodes and cameras have only a transform. |  | `vfs_WriteVec3` `vfs_WriteByte` | `d3_WriteSceneNodeTree:61` |
-| 4 | Record type | automatic | `kind == 0` | Kind 0 fields | Kind 0 has its own short record. |  | `vfs_WriteByte` `vfs_WriteInt32` `vfs_WriteVec3` | `d3_WriteSceneNodeTree:75` |
-| 5 | Record type | automatic | `kind >= 5 && kind <= 8` | Kind 5 to 8 fields | Kinds 5 to 8 share the long record with seven sub records. |  | `vfs_WriteByte` `vfs_WriteInt32` `vfs_WriteVec3` `vfs_WriteInt` | `d3_WriteSceneNodeTree:82` |
-| 6 | Record type | automatic |  | Unknown kind | Any other kind reports unknown object type. |  | `ReportMessage` | `d3_WriteSceneNodeTree:107` |
-| 7 | Model fields | automatic |  | Transform fields | The model case has no break, so the transform fields follow the model fields. |  | `vfs_WriteVec3` `vfs_WriteByte` | `d3_WriteSceneNodeTree:63` |
-| 8 | Transform fields | automatic |  | Child and sibling | Position and rotation of the node are written. Next come its children and siblings. |  | `vfs_WriteByte` | `d3_WriteSceneNodeTree:112` |
-| 9 | Kind 0 fields | automatic |  | Child and sibling | The short record of the kind 0 node is written. Next come its children and siblings. |  | `vfs_WriteByte` | `d3_WriteSceneNodeTree:112` |
-| 10 | Kind 5 to 8 fields | automatic |  | Child and sibling | The light record is written. Next come its children and siblings. |  | `vfs_WriteByte` | `d3_WriteSceneNodeTree:112` |
-| 11 | Unknown kind | automatic |  | Child and sibling | The record continues without a body. |  | `vfs_WriteByte` | `d3_WriteSceneNodeTree:112` |
-| 12 | Child and sibling | automatic |  | Event table written | The child subtree and then the remaining siblings are written by recursion (d3_WriteSceneNodeTree:116,128), then the event table. |  | `d3_WriteSceneNodeTree` `d3_WriteEventTable` | `d3_WriteSceneNodeTree:130` |
+| 0 | Presence byte | write | `saved` | Record type | The node is saved. A leading ! in the name of a hidden node is dropped. |  | `bio_wr_byte` `bio_wr_string` `bio_wr_int` | `wr_object:14` |
+| 1 | Presence byte | write |  | Child and sibling | The node is not saved. Only a zero byte is written, but its children and siblings are still searched. |  | `bio_wr_byte` | `wr_object:16` |
+| 2 | Record type | automatic | `kind == 1 \|\| kind == 4` | Model fields | The node shows a 3D model, visible or hidden, so its model data is written. |  | `bio_wr_byte` `bio_wr_int` `bio_wr_string` | `wr_object:36` |
+| 3 | Record type | automatic | `kind == 2 \|\| kind == 3` | Transform fields | Kind 2 nodes and cameras have only a transform. |  | `bio_wr_vec` `bio_wr_byte` | `wr_object:61` |
+| 4 | Record type | automatic | `kind == 0` | Kind 0 fields | Kind 0 has its own short record. |  | `bio_wr_byte` `vfs_WriteInt32` `bio_wr_vec` | `wr_object:75` |
+| 5 | Record type | automatic | `kind >= 5 && kind <= 8` | Kind 5 to 8 fields | Kinds 5 to 8 share the long record with seven sub records. |  | `bio_wr_byte` `vfs_WriteInt32` `bio_wr_vec` `bio_wr_int` | `wr_object:82` |
+| 6 | Record type | automatic |  | Unknown kind | Any other kind reports unknown object type. |  | `err_Inform` | `wr_object:107` |
+| 7 | Model fields | automatic |  | Transform fields | The model case has no break, so the transform fields follow the model fields. |  | `bio_wr_vec` `bio_wr_byte` | `wr_object:63` |
+| 8 | Transform fields | automatic |  | Child and sibling | Position and rotation of the node are written. Next come its children and siblings. |  | `bio_wr_byte` | `wr_object:112` |
+| 9 | Kind 0 fields | automatic |  | Child and sibling | The short record of the kind 0 node is written. Next come its children and siblings. |  | `bio_wr_byte` | `wr_object:112` |
+| 10 | Kind 5 to 8 fields | automatic |  | Child and sibling | The light record is written. Next come its children and siblings. |  | `bio_wr_byte` | `wr_object:112` |
+| 11 | Unknown kind | automatic |  | Child and sibling | The record continues without a body. |  | `bio_wr_byte` | `wr_object:112` |
+| 12 | Child and sibling | automatic |  | Event table written | The child subtree and then the remaining siblings are written by recursion (wr_object:116,128), then the event table. |  | `wr_object` `d3_WriteEventTable` | `wr_object:130` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `write` | d3_WriteSceneNodeTree(stream, node) | One call for one node, including the recursive calls. |
+| `write` | wr_object(stream, node) | One call for one node, including the recursive calls. |
 
 ## Variables
 
@@ -96,12 +96,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_WriteSceneNodeTree` | C source | EXACT | GOLDTL `0x00446540` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
-| `wr_object` | C source | RELOC | GOLD `0x0044a2c0` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
+| `wr_object` | C source | EXACT | GOLDTL `0x00446540` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
+| `wr_object` | C source | EXACT | GOLD `0x0044a2c0` | [`d3_interface_io.c`](../../../../src/Develop/Units/d3/d3_interface_io.c) |
 
 ## Notes
 
-- Kinds 5 to 8 are treated as lights elsewhere in the engine (d3_CheckObjectHasActiveSlot reads the same seven slot table). The exact names of kinds 0, 2, 5, 6, 7 and 8 are not defined in d3_object.h.
+- Kinds 5 to 8 are treated as lights elsewhere in the engine (ValidLightSetHelper reads the same seven slot table). The exact names of kinds 0, 2, 5, 6, 7 and 8 are not defined in d3_object.h.
 - wr_object (GOLD 0x0044a2c0, RELOC) was compared field by field with the TL writer (both RELOC). Same kinds, same record lengths, same order of vectors, the seven sub records and the child, sibling and event table tail. The differences are bit positions and two constants: GOLD keys the save flag on bit 1 of +0x211 instead of bit 7 of the flags, and the extra vector pair on bit 0 of +0x211 instead of bit 6. In the model record TL writes the bytes (flags bit 5, 1, ...) and an int 0 where GOLD writes (flags bit 7, flags bit 5, ...) and the int at +0x214. In the light record TL writes a constant 1 where GOLD writes flags bit 5, and reads the two ints from data+0x198 and +0x19c where GOLD reads +0x19c and +0x1a0.
 - has_child and has_next are shown as variables for the reader. They only decide the two link bytes and the recursion, not the state path.
 - GOLDDETL 0x0043dfa0 shares the C text.

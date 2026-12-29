@@ -44,7 +44,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No viewport is being drawn. The busy flag is clear. |  |
-| Four viewports |  | normal | Top, front and side cameras into three quarter viewports, then d3_MegaCamera with d3_RenderScene and d3_UpdateScene. |  |
+| Four viewports |  | normal | Top, front and side cameras into three quarter viewports, then d3_MegaCamera with d3_Draw and d3_Advance. |  |
 | One viewport |  | normal | Full viewport. A selected node of kind 3 becomes the active camera first. |  |
 | Node kind? |  | choice | After drawing, the scene editor picks a status line format by the kind of the selected node (camera, light, model and so on). |  |
 
@@ -52,8 +52,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `!busy && initialized && lock <= 0 && quad_view` | Four viewports | The built-in scene editor has its four pane layout on: draw top, front and side views plus the main camera. | `busy = 1`<br>`text = 0` | `d3_SetViewport` `d3_SetActiveCamera` `d3_RenderScene` `d3_UpdateScene` | `0x00444354` |
-| 1 | Idle | call | `!busy && initialized && lock <= 0` | One viewport | Normal play: draw one full viewport through the active camera. | `busy = 1`<br>`text = 0` | `d3_SetViewport` `d3_SetActiveCamera` `d3_RenderScene` `d3_UpdateScene` | `0x00444441` |
+| 0 | Idle | call | `!busy && initialized && lock <= 0 && quad_view` | Four viewports | The built-in scene editor has its four pane layout on: draw top, front and side views plus the main camera. | `busy = 1`<br>`text = 0` | `d3_SetViewVolume` `d3_SetActiveCamera` `d3_Draw` `d3_Advance` | `0x00444354` |
+| 1 | Idle | call | `!busy && initialized && lock <= 0` | One viewport | Normal play: draw one full viewport through the active camera. | `busy = 1`<br>`text = 0` | `d3_SetViewVolume` `d3_SetActiveCamera` `d3_Draw` `d3_Advance` | `0x00444441` |
 | 2 | Idle | call |  | Idle | Busy, not initialised or lock held: nothing is drawn. |  |  | `0x004441ef` |
 | 3 | Four viewports | drawn |  | Node kind? | The four panes are drawn; continue with the editor status line. |  |  | `0x004443f4` |
 | 4 | One viewport | drawn |  | Node kind? | The single view is drawn; continue with the editor status line. |  |  | `0x00444484` |

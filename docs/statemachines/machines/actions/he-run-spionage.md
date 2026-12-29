@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-spionage.json`](../../data/actions/he-run-spionage.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs action kind 0x18, HE_SPIONAGE (espionage) in he_ActionNames. A hired spy is spawned, walks from building to building in the town and, when the job time is over, walks to the watched house and delivers a report. Every state change is requested with cm_SendSetHE and the handler waits for that command before the next step.
 
@@ -63,15 +63,15 @@ stateDiagram-v2
 | 3 Walk to watched house | `3` | normal | The observation time is over and the spy heads for the watched house. While he walks, each check moves the due time 10 minutes on. |  |
 | 4 Spawn failed | `4` | normal | The spy could not be created; the job only waits for its end. Entered with the due time set to the job end time. |  |
 | -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state for the next call. If this client owns the spy, its actions are cancelled and it is removed with cm_RequestKillSpieler. Then the record is freed. |  |
-| Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
+| Freed |  | final | The action is over: he_FreeHandlungsEinheit released the record and its slot can be reused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also sends itself -1 to end the job. |  |  | `he_RunSpionage:10` |
-| 1 | -1/-2 Cancel requested | step | `owns_spy && spy_ok` | Freed | The job ends on the client that created the spy: the spy stops and is removed from the game. | `spy_killed = 1` | `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunSpionage:15` |
-| 2 | -1/-2 Cancel requested | step |  | Freed | The job ends without a spy to remove (other client, or the spy was never spawned). |  | `he_FreeAction` | `he_RunSpionage:18` |
+| 1 | -1/-2 Cancel requested | step | `owns_spy && spy_ok` | Freed | The job ends on the client that created the spy: the spy stops and is removed from the game. | `spy_killed = 1` | `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `he_RunSpionage:15` |
+| 2 | -1/-2 Cancel requested | step |  | Freed | The job ends without a spy to remove (other client, or the spy was never spawned). |  | `he_FreeHandlungsEinheit` | `he_RunSpionage:18` |
 | 3 | 0 Wait for spy spawn | step | `hold \|\| !cmd_done` | 0 Wait for spy spawn | The record is on hold or the last state change command is not confirmed yet, so the job does not advance. |  |  | `he_RunSpionage:21` |
 | 4 | 1 Pick next building | step | `hold \|\| !cmd_done` | 1 Pick next building | The record is on hold or the last state change command is not confirmed yet, so the job does not advance. |  |  | `he_RunSpionage:21` |
 | 5 | 2 Walk to building | step | `hold \|\| !cmd_done` | 2 Walk to building | The record is on hold or the last state change command is not confirmed yet, so the job does not advance. |  |  | `he_RunSpionage:21` |
@@ -81,16 +81,16 @@ stateDiagram-v2
 | 9 | 0 Wait for spy spawn | step |  | 4 Spawn failed | No spy could be created, so the job only waits for its end and no fee is charged. f_d8 = -1, due time = job end time. |  | `cm_SendSetHE` | `he_RunSpionage:55` |
 | 10 | 1 Pick next building | step | `!target_found` | -1/-2 Cancel requested | There is no building in town the spy could visit, so the job ends. cm_SendSetHE(-1) one minute ahead. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:88` |
 | 11 | 1 Pick next building | step | `!spy_ok` | -1/-2 Cancel requested | The spy character no longer exists, so the job is ended a minute later. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:102` |
-| 12 | 1 Pick next building | step |  | 2 Walk to building | The spy walks to the building; its id is kept in f_b4. The scan cursor f_bc advances by the stride f_c0 modulo 256. |  | `io_FormatTextBuffer` `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:98` |
+| 12 | 1 Pick next building | step |  | 2 Walk to building | The spy walks to the building; its id is kept in f_b4. The scan cursor f_bc advances by the stride f_c0 modulo 256. |  | `io_sprintf` `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:98` |
 | 13 | 2 Walk to building | step | `!target_ok` | -1/-2 Cancel requested | The building the spy was walking to no longer exists; the job is ended. |  | `cm_SendSetHE` | `he_RunSpionage:109` |
 | 14 | 2 Walk to building | step | `!spy_ok` | -1/-2 Cancel requested | The spy disappeared on the way; the job is ended with the due time 6 minutes after the previous one (5 added at the start of the step, 1 here). |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:115` |
 | 15 | 2 Walk to building | step | `!arrived` | 2 Walk to building | Not there yet: check again 10 minutes after the previous due time, because the 5 minutes added at the start of the step are added again. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:121` |
 | 16 | 2 Walk to building | step | `!watched_ok` | -1/-2 Cancel requested | The watched house was destroyed or lost its owner; there is nobody to report on, so the job ends. |  | `cm_SendSetHE` | `he_RunSpionage:135` |
-| 17 | 2 Walk to building | step | `time_up` | 3 Walk to watched house | Job time over: walk to the watched house. The due time is 5 minutes after the previous one. |  | `gm_ResolveEntityById` `gm_AddTime` `gm_IsEntityAtBuilding` `gm_CompareGameTime` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_SendSetHE` | `he_RunSpionage:129` |
-| 18 | 2 Walk to building | step |  | 1 Pick next building | Time left: pick the next building, due 5 minutes after the previous due time. |  | `gm_ResolveEntityById` `gm_AddTime` `gm_IsEntityAtBuilding` `gm_CompareGameTime` `cm_SendSetHE` | `he_RunSpionage:132` |
+| 17 | 2 Walk to building | step | `time_up` | 3 Walk to watched house | Job time over: walk to the watched house. The due time is 5 minutes after the previous one. |  | `gm_FindById` `gm_AddTime` `gm_IsEntityAtBuilding` `gm_VergleicheDatum` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_SendSetHE` | `he_RunSpionage:129` |
+| 18 | 2 Walk to building | step |  | 1 Pick next building | Time left: pick the next building, due 5 minutes after the previous due time. |  | `gm_FindById` `gm_AddTime` `gm_IsEntityAtBuilding` `gm_VergleicheDatum` `cm_SendSetHE` | `he_RunSpionage:132` |
 | 19 | 3 Walk to watched house | step | `!watched_ok` | -1/-2 Cancel requested | The watched house is gone before the spy got there; the job ends without a report. |  | `cm_SendSetHE` | `he_RunSpionage:162` |
 | 20 | 3 Walk to watched house | step | `spy_ok && !arrived` | 3 Walk to watched house | The spy is still walking to the watched house; look again 10 minutes after the previous due time (5 at the start of the step, 5 more here). |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:145` |
-| 21 | 3 Walk to watched house | step |  | -1/-2 Cancel requested | Report 0x1734 about the entity in f_c4 goes to the hiring house, then cm_SendSetHE(-1) ends the job. The message is skipped if f_c4 does not resolve. | `report = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunSpionage:162` |
+| 21 | 3 Walk to watched house | step |  | -1/-2 Cancel requested | Report 0x1734 about the entity in f_c4 goes to the hiring house, then cm_SendSetHE(-1) ends the job. The message is skipped if f_c4 does not resolve. | `report = 1` | `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunSpionage:162` |
 | 22 | 4 Spawn failed | step |  | -1/-2 Cancel requested | No spy could be created. The record idles until the job's end time and then ends without a fee or report. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage:166` |
 
 ## Events
@@ -128,5 +128,5 @@ stateDiagram-v2
 
 - Allowed target categories in state 1: bits of mask 0xa7fcc3a6 for categories 0 to 31, and category 0x20.
 - In state 3 a missing spy record skips the arrival test and the report is still posted (he_RunSpionage:142).
-- The create handler he_InitSpionage is not covered by this machine. he_RunSpyKillerCheck (assassin action) can end this action by sending state -1.
+- The create handler he_AllocSpionage is not covered by this machine. he_RunSpyKillerCheck (assassin action) can end this action by sending state -1.
 - GOLD 0x0055a280 and GOLDDETL 0x00548670 are RELOC with the same size.

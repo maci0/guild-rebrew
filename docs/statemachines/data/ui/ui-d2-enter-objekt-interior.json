@@ -176,7 +176,7 @@
       "to": "prepare",
       "event": "enter",
       "calls": [
-        "sv_ResetSelectionState",
+        "sv_DeselectAllObjects",
         "sv_ClearObjectSelection"
       ],
       "doc": "A room object was chosen inside a building. The base frame depth is raised for the room's dialogs.",
@@ -210,12 +210,12 @@
       "to": "dispatch",
       "event": "ready",
       "calls": [
-        "d3_SelectSceneContext",
-        "d3_InitUniverse",
-        "d3_UpdateBuildingView",
-        "d3_SetupInteriorScene",
-        "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SelectUniverse",
+        "d3_InflateUniverse",
+        "init_PrepareLocation",
+        "init_Location",
+        "d3_SetObjectPosition",
+        "d3_SetObjectAngle"
       ],
       "doc": "The player now sees the room. The building remembers the room id in its field +0x29.",
       "src": "d2_EnterObjektInterior:35"
@@ -429,11 +429,11 @@
       "event": "ready",
       "calls": [
         "d2_ClearStatusTextSlots",
-        "evt_RequestScriptExit",
+        "evt_ExitScript",
         "evt_WaitForScriptExit",
-        "d3_DeinitUniverse",
-        "d3_SelectSceneContext",
-        "gm_QueryEntities"
+        "d3_DeflateUniverse",
+        "d3_SelectUniverse",
+        "gm_ff_Objekt"
       ],
       "doc": "The previous scene context, camera position and camera step values are restored, the building field +0x29 goes back to the main room 0xfd and the base frame depth is lowered again. For a room without its own scene (0xfe) the two camera step values are restored from locals that only the scene branch fills (d2_EnterObjektInterior:49,60), so they get whatever the stack held.",
       "src": "d2_EnterObjektInterior:128"

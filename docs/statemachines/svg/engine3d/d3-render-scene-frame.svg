@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 3602" width="462" height="3602" role="img" aria-labelledby="t d" data-machine="d3-render-scene-frame" data-key="c140f8be376d" data-body="0 74 462 3528">
-<title id="t">Scene frame render pass order</title><desc id="d">Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 3602" width="462" height="3602" role="img" aria-labelledby="t d" data-machine="d3-render-scene-frame" data-key="85a5d917150b" data-body="0 74 462 3528">
+<title id="t">Scene frame render pass order</title><desc id="d">Orders the stages of one d3_Draw call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

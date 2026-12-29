@@ -1,7 +1,7 @@
 #ifndef D3_FLOOR_H
 #define D3_FLOOR_H
 
-void d3_FillWaterRegion(
+void DoFloodFill(
 	unsigned char* regionen,
 	int breite,
 	int x,
@@ -100,7 +100,7 @@ typedef char D3_FLOOR_GOLD_size_check[(sizeof(D3_FLOOR_GOLD) == 0x1c78) ? 1 : -1
 #endif
 
 /* The floor's origin and its three axes in view space. */
-extern float d3_FloorOrigin[4];
+extern float rstart[4];
 extern float d3_FloorAxisX[4];
 extern float d3_FloorAxisY[4];
 extern float d3_FloorAxisZ[4];

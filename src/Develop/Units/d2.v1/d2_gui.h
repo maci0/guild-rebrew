@@ -177,16 +177,16 @@ int d2_HitTestWindow(int x, int y);
 #endif
 #endif
 
-void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite);
-void d2_BlitRleShapePal16(void);
+void shp_ShowShapeBit16(int x, int y, int dst_bits, int sprite);
+void shp_ShowShapeBit8OnBit16(void);
 int d2_ConfirmEinbruch(int unused, char* e);
-int d2_ConfirmUseObjekt(unsigned short* item);
+int ob_UseInventory(unsigned short* item);
 int d2_CreateRenderToSurface(void);
 int d2_FindRadioSlotByValue(int a);
-int d2_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* out);
+int opt_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* out);
 int d2_RunPaymentTargetDialog(char* entity);
 int d2_RunSpionageDialog(char* rec);
-void d2_RunTagesordnungDialog(int a0, int a1, int level);
+void ob_RenderTagesordnung(int a0, int a1, int level);
 int d2_SelectBetriebsPruefungTarget(int unused, char* e);
 void d2_SelectPlauschTarget(void);
 void d2_SetHoverTooltip(char* obj, int text_id, char* name);
@@ -201,9 +201,14 @@ void d2_RunGraveyardDialog(unsigned char* input);
 
 int d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex);
 void d2_ShowMeisterbriefDialog(void);
-void d2_ShowNewCartDialog(int sourceObj);
+void ob_HandelTransportKarrenBauen(int sourceObj);
 void d2_ShowTaschendiebstahlDialog(char* obj);
+#if defined(REBREW_GOLD)
+#define d2_DrawSpriteFromSet shp_ShowShapeFromBank
+void shp_ShowShape16BitNoRS(int x, int y, int surf, short* shape);
+#else
 void d2_BlitRawShape16(int x, int y, int surf, short* shape);
+#endif
 int d2_UpdateTutCh1Cat0aStep(int* ev);
 int d2_UpdateTutCh2Node13Step(int* m);
 int d2_UpdateTutCh4Cat12Msg11Step(int* ev);
@@ -213,7 +218,7 @@ int d2_RunTaschendiebstahlDialog(int unused, char* param);
 #endif
 
 #ifndef REBREW_SERVER
-char d2_CollectDebugObject(int value);
+char misc_FindDummy(int value);
 #endif
 
 #ifndef REBREW_SERVER
@@ -232,7 +237,7 @@ void d2_ShowWeinkellerDialog(void);
 #endif
 
 #ifndef REBREW_SERVER
-int d2_ShowNetworkLoadGame(const char* preview);
+int opt_SaveGameNetwork(const char* preview);
 #endif
 
 #ifndef REBREW_SERVER
@@ -242,7 +247,7 @@ void d2_StartZollkasseTargetSelect(int building);
 #ifndef REBREW_SERVER
 void d2_UpdateEntityOverlays(int context);
 #endif
-int shp_ConvertTo16(char* p, int mode);
+int shp_ConvertShape(char* p, int mode);
 int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags);
 void d2_SetEditControlText(int slot, char* text);
 void d2_ShowAlchemyFormulaBook(int alchemyObjectArg);
@@ -261,11 +266,11 @@ int d2_DrawPersonTile(int x, int y, int win, void* selection);
 
 #ifndef REBREW_SERVER
 void d2_SetQuadAlpha(void* verts, unsigned char alpha);
-void d2_OpenBeichteDialog(unsigned char* e);
+void lc_KircheBeichte(unsigned char* e);
 #endif
-int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags);
+int opt_MessageBox(int arg, unsigned int flags);
 void d2_DrawLawCandidateStatus(int* o);
-void d2_SelectControl(int slot);
+void io_SetCurrentInput(int slot);
 void d2_SetBildArgument(int i, int v);
 
 #ifndef REBREW_SERVER
@@ -298,7 +303,7 @@ int d2_AddWindowImage(D2_GUI_COORD x, D2_GUI_COORD y, int image, int window_id, 
 int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char flags, int win);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 int d2_AllocGuiElement(void);
-int d2_AllocHudRectSlot(int a, int b, int c, int d, int e);
+int io_OpenMouseWatch(int a, int b, int c, int d, int e);
 int d2_AllocateElement(void);
 /* Text table names below are unused. Their number decides operand order in d2_CreateTutorialChapter2. */
 extern int d2_AlternLassenTitleTextId;
@@ -323,17 +328,21 @@ void d2_CenterWindowAxes(int index, unsigned char flags);
 int d2_CheckTutMsg1aNotCat12Node74(int* msg);
 int d2_CheckTutorialCueClicked(void);
 unsigned int d2_ChooseCharacterModel(int jobCode);
-int d2_ChooseMission(int missionKey);
+int mis_ChooseMission(int missionKey);
 void d2_ChooseNewLoan(char* p);
-int d2_ChoosePlayerCount(void);
+int main_ChoosePlayerCount(void);
 int d2_ChooseProfession(int flags);
 int d2_ChooseTutorial(void);
-void d2_ChooseWappen(void);
+void ob_ChooseWappenInGame(void);
 void d2_ClearActionPopupSlots(void);
-void d2_ClearAnimationSlot(int i);
+void shp_CloseAnimation(int i);
 void d2_ClearBookmarkSlot(char* p);
 void d2_ClearCombatHudSlots(void);
+#if defined(REBREW_GOLD)
+void d2_DestroyAllFades(void);
+#else
 void d2_ClearOverlaySprites(void);
+#endif
 void d2_ClearPaintbox(void);
 void d2_ClearPaintboxRect(int x, int y, int width, int height);
 void d2_ClearPreviewTexture(void);
@@ -348,12 +357,12 @@ extern int d2_ClipBottom;
 extern int d2_ClipLeft;
 extern int d2_ClipRight;
 extern int d2_ClipTop;
-void d2_CloseActionPopup(char* obj);
+void he_CloseForm(char* obj);
 void d2_CloseAllEntityStatusPopups(void);
 void d2_CloseDependencyDiagram(void);
 void d2_CloseInventoryPanel(void);
 void d2_CloseTutorialProgress(void);
-int d2_CompareRgb(char* left, char* right);
+int gfx_CompareRGBPixel(char* left, char* right);
 int d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int* countOut, int* sizesOut, int allowSplit);
 int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k);
 int d2_ConfirmFireAlchemist(char* a, int* unused);
@@ -362,9 +371,9 @@ int d2_ConfirmRentAGrave(char* who, int k);
 #ifndef REBREW_GOLD
 int d2_CreateElement(int x, int y, int resourceId);
 #endif
-void d2_CreateEventBar(void);
-int d2_CreateGebaeudeListPanel(void);
-int d2_CreateGebaeudeTooltip(int i);
+void he_OpenEventBar(void);
+int ob_PlayerStatsGebOpen(void);
+int hlp_Gebaeude(int i);
 int d2_CreateItemRowControls(int row, int id, int* out, int layer);
 int d2_CreateRentAGraveDialog(int* s, int a2);
 void d2_CreateRightAlignedText(int text, int b, int c, int d, int e);
@@ -378,10 +387,10 @@ int d2_CreateRouteWareSlot(
 	int layer,
 	int* out
 );
-int d2_CreateScrollPerga(void);
+int sv_OpenScrollPerga(void);
 int d2_CreateShowTxtElement(D2_GUI_COORD xpos, D2_GUI_COORD ypos, char* name);
-int d2_CreateTextButton(int x, int y, int resourceId, int text);
-int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
+int d2_CreateButton(int x, int y, int resourceId, int text);
+int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 int d2_CreateWindowTextButton(int a, int b, int c);
 extern int d2_CurrentElementId;
 extern int d2_CurrentFont;
@@ -399,14 +408,18 @@ void d2_DestroyElement(int index);
 void d2_DestroyHudForm(void);
 void d2_DestroyHudOverlay(void);
 void d2_DestroyMapDialog(int* obj);
-void d2_DestroyScrollPerga(void);
-void d2_DestroySelectionPanel(void);
+void sv_CloseScrollPerga(void);
+void sv_CloseInfoForm(void);
 int d2_DestroyWindow(int win);
 extern int d2_DialogCloseRequested;
 int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4);
 int d2_DispatchTutorialEvent(int a, int b, int c, int d);
+#if defined(REBREW_GOLD)
+void d2_UpdateAllFades(void);
+#else
 void d2_DrawAllSprites(void);
-void d2_DrawAnimSlotFrame(int slot, int dst);
+#endif
+void shp_UpdateAnimation(int slot, int dst);
 void d2_DrawAnimationSlot(int i, int tex);
 void d2_DrawBitmapElement(int slot, int surface);
 void d2_DrawCityCoatOfArms(void);
@@ -418,7 +431,11 @@ void d2_DrawField(int idx, int surf);
 void d2_DrawFieldSliderPopup(char* f, int surf);
 int d2_DrawMouseCursor(int x, int y);
 void d2_DrawNetLobbyPlayerInfo(void);
+#if defined(REBREW_GOLD)
+int shp_ShowShapeScaled(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
+#else
 int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
+#endif
 int d2_DrawPartyStoreItems(int x, int y, int mode);
 int d2_DrawPricedItemSlot(int x, int y, int layer, int itemId, int a5);
 #if defined(REBREW_GOLD)
@@ -428,34 +445,46 @@ int d2_DrawResource(int x, int y, int idx, int surface);
 #endif
 int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, float scale, int tint);
 void d2_DrawSegmentedBar(int x0, int y, int len, int t);
+#if defined(REBREW_GOLD)
+int shp_ShowShapeFromBankGrayed(int x, int y, void* surf, void* bank, unsigned int frameIdx);
+#else
 int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
+#endif
 void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar);
-void d2_DrawTextButton(int slotIndex, int surface);
+void d2_UpdateButton(int slotIndex, int surface);
 void d2_DrawTexturedQuad(int a1, int a2, int a3, int a4, int tex, float alpha);
 void d2_DrawValueGauge(int slotIndex, int surfaceArg);
 void d2_DrawPanelFrame(int wnd, int page, int icon);
 void d2_DrawWrappedText(int slot, int n, char* out);
-int d2_EditSlotTextInput(int a, int b, char* text);
+int opt_EnterSaveGameName(int a, int b, char* text);
 void d2_EvalCubicBezier2D(float* a, float* b, float* c, float* d, float t, float* out);
 int d2_FindFreeElementSlot(void);
 int d2_FindLinkedRecordIndex(char* p, char* target);
-void d2_FocusBookmarkSlot(void);
+void htk_CheckForQJ(void);
 void d2_FormatCandidateRolePair(char* o, char* buf);
 void d2_FormatPriceText(int price, int output);
 void d2_FormatWorkerFullName(void* record, void* output);
 extern char d2_FormsPath[256];
+#if defined(REBREW_GOLD)
 void d2_FreeAllSprites(void);
-void d2_ClearAnimationSlot(int index);
-void d2_FreeHudRectSlot(int i);
-void d2_ReleaseOverlaySprite(void* node);
-void d2_FreeSpriteRemapLut(void);
+#else
+void d2_DestroyAllFades(void);
+#endif
+void shp_CloseAnimation(int index);
+void io_CloseMouseWatch(int i);
+void d2_DestroyFade(void* node);
+void shp_Close(void);
 void d2_DestroyForm(int index);
-unsigned short d2_GetBardPoemTextId(unsigned short a0, unsigned short a1);
+unsigned short lr_ResolveRandomLabel(unsigned short a0, unsigned short a1);
 char* lb_GetFirstChatRecord(void);
 int d2_GetEntityGearIcons(char* entity, int* out);
 int d2_GetHudThemeResourceId(void);
 int d2_GetRadioGroupSelection(int a);
+#if defined(REBREW_GOLD)
 char* d2_GetShapeListEntry(char* p, int i);
+#else
+char* shp_GetShapePointer(char* p, int i);
+#endif
 void d2_GetValueGaugeStepLabel(int slot, int n, char* out);
 extern int d2_GrabpflegeTitleId;
 void d2_HandleEntityChooser(void);
@@ -468,10 +497,10 @@ void d2_HideTutorialHint(void);
 void d2_HideTutorialPrompt(void);
 int d2_HitTestGui(int x, int y);
 void d2_InitCombatUnitCards(void);
-void d2_InitDefaultBookmarks(void);
+void htk_SetPreSettings(void);
 void d2_InitDefaultMenueProfile(void);
 void d2_InitNetLobbyButtons(void);
-void d2_InitOverlayState(void);
+void io_Open(void);
 void d2_InitWorkerOverlaySlots(char* window_context, char* building);
 int d2_IsTutorialActionAllowed(int mask);
 int d2_IsTutorialInactive(void);
@@ -489,21 +518,21 @@ int d2_NoopTargetPickerCallback(void);
 void d2_NormalizeWindowButtonWidths(int win);
 void d2_OnLostRenderToSurface(void);
 int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4);
-void d2_OpenBuildingInfoPanel(void);
-void d2_OpenContactEinkaufPanel(char* e);
+void sv_InfopanelStandard(void);
+void lc_HandleEinkauf(char* e);
 void d2_OpenDuelTargetPicker(int enabled);
 void d2_OpenDunkleEcke(char* building, char* context);
 void d2_OpenFriedhofFogDialog(int building);
 void d2_OpenMarktstandPanel(int buildingArg, int queryTypeId);
-int d2_OpenObjektUpgradeTooltip(int id);
-void d2_OpenPersonInfoPanel(char* e);
+int hlp_ObjekteUpgrades(int id);
+void sv_InfopanelPersonen(char* e);
 void d2_OpenRathausGebInfo(void);
 void d2_OpenRaubzugDialog(int unused, char* e);
 void d2_OpenRazziaDialog(int e);
 void d2_OpenRentAGraveDialog(unsigned char* a0Arg);
 void d2_OpenStammtischDialog(char* building, char* room);
-void d2_OpenTagesordnungDialog(void);
-void d2_OpenTransporterInfoPanel(unsigned short* e);
+void ob_Tagesordnung_Overwiev(void);
+void sv_InfopanelTransporter(unsigned short* e);
 int d2_OpenTutorialMainDialog(void);
 void d2_OpenTutorialProgress(void);
 void d2_OpenUeberfallDialog(char* a);
@@ -520,14 +549,14 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons);
 void d2_PositionFormWindows(int groupIndex, int a1);
 void d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY);
-int d2_PromptNetworkHost(void);
+int main_JoinNetworkGame(void);
 int d2_PromptSoeldnerAmountDialog(void);
-void d2_PruneBookmarkSlots(void);
+void htk_ValidateGebKeys(void);
 int d2_QueryElementResourceSize(int id, int* out, int* out2);
-int d2_QuerySurfaceDesc(char* parent, int* out);
+int gfx_GetSurfaceInfo(char* parent, int* out);
 extern int d2_QueuedQuadCount;
 extern int d2_QuickChatLastTick;
-int d2_ReadBmp24Dimensions(const char* name);
+int gfx_GetBMP24Size(const char* name);
 void d2_RebuildQuadVertexBuffer(void);
 void d2_RefreshNetLobbyChatLog(void);
 void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel);
@@ -545,13 +574,13 @@ void d2_RenderDialogIconsAndText(int a);
 void d2_RenderDiceRollIcons(int a, unsigned char* p);
 void d2_RenderFormToTextures(int slot);
 void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int newflags, int xstart, int xlimit);
-void d2_RenderMarkupText(int a0, int a1);
+void d2_TextOut(int a0, int a1);
 void d2_RenderPlayerDiceIcons(int text, unsigned char* player);
-void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode);
+void lc_DrawProdSlotInfo(int windowId, int formId, int rowCount, int filterId, int mode);
 extern int d2_RenderSurfaceWidth;
 extern void* d2_RenderToSurface;
 void d2_ReorderControlStack(int slot);
-void d2_ResetBookmarkSlots(void);
+void htk_Init(void);
 void d2_ResetElementTriple(char* obj);
 void d2_ResetFormBackground(int form_idx);
 void d2_ResetKanoneHitTable(void);
@@ -565,44 +594,44 @@ void d2_ResetUiInputAndBounds(void);
 void d2_ResizeWindow(int w, int h, int win);
 void d2_RestoreFormPageTextures(int slot);
 void d2_RestoreHudAfterDialog(void);
-void d2_RestoreHudAfterPause(void);
+void opt_ReleaseOptionBackground(void);
 void d2_RestoreHudPanels(void);
 void d2_ResumeTutorialUpdates(void);
 void d2_RollSeanceAudioPairs(int n, int* a, int* b, int base);
 #include "Develop/Units/d2.v1/d2_route_state.h"
-void d2_RunAblassDialog(int churchBuilding, int message);
+void lc_KircheAblass(int churchBuilding, int message);
 void d2_RunAdvancedGfxOptionsDialog(void);
 void d2_RunAlchemistryWorkshopDialog(char* e);
 void d2_RunAlchemyDialog(char* building);
-void d2_RunAmtCandidatesMenu(void);
-void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst);
+void ob_AmtInfoMain(void);
+void ob_SelectKammer(void* cb, int textId, int enableFirst);
 int d2_RunBeatupDialog(unsigned short* entity);
 int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target);
 int d2_RunBeweiseSichtenDialog(char* e, char* a2);
-int d2_RunBonusAmountDialog(void);
+int ob_PersonalbuchBonus(void);
 void d2_RunBorrowerKrediteDialog(char* owner, int id);
 int d2_RunCardGameDialog(void);
 void d2_RunChatConsole(void);
-int d2_RunChooseCityDialog(int unused, int network);
-int d2_RunChooseHistoryDialog(void);
-int d2_RunChooseHistoryLevelDialog(int n);
+int main_ChooseCity(int unused, int network);
+int main_ChooseHistory(void);
+int mis_ChooseMissionContinueLevel(int n);
 int d2_RunChooseIntroMenu(void);
-int d2_RunChooseMissionDialog(void);
-void d2_RunChooseOpponentsDialog(int n);
-int d2_RunChoosePlayerDialog(int flags, int is_mission);
-int d2_RunChooseTalentDialog(void);
-void d2_RunChurchSermonDialog(char* building);
+int mis_ChooseMissionLevel(void);
+void main_ChooseDifficulty(int n);
+int main_ChoosePlayerSlow(int flags, int is_mission);
+int main_ChooseCharacterTalentInfo(void);
+void lc_KirchePredigtInit(char* building);
 void d2_RunContactMenu(void* a);
-int d2_RunCourtshipDialog(int entity, int* request);
+int ob_Werbung(int entity, int* request);
 int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind);
 int d2_RunDomizilSkillDialog(char* e, int* unused);
-void d2_RunDuellPromptDialog(void);
+void cut_RoundDuell(void);
 void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry);
 int d2_RunErpressungDialog(void* entity, void* request);
 void d2_RunFriedhofActions(int arg);
-void d2_RunGebHotkeysDialog(void);
-void d2_RunGelageDialog(char* a);
-int d2_RunGeldInfoDialog(void);
+void htk_Show(void);
+void ob_Gelage(char* a);
+int ob_PlayerStatsGeldOpen(void);
 void d2_RunGeldleiheWechselDialog(char* obj);
 void d2_RunGesetzbuchDialog(int cmd);
 void d2_RunGesetzbuchInfoDialog(int textId, int value);
@@ -610,13 +639,13 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1);
 void d2_RunHighOfficePrivilegeDialog(void);
 void d2_RunKerkermeisterBribeDialog(char* building);
 void d2_RunKerkerplanDialog(int obj);
-void d2_RunKircheSpendenDialog(char* gebaeude);
+void lc_KircheSpenden(char* gebaeude);
 void d2_RunKontorTradeHud(int a);
 void d2_RunKreditFreigabeDialog(char* o);
 void d2_RunKreditGeberDialog(char* building);
 void d2_RunLiegeplanDialog(int p);
-int d2_RunLoadNetworkGameDialog(void);
-int d2_RunMeisterListeDialog(void);
+int opt_LoadGameNetwork(void);
+int ob_PlayerStatsMeisterOpen(void);
 int d2_RunNetLobbySetup(void);
 void d2_RunOfficeDiscordDialog(int officeKind);
 int d2_RunOfficeDismissalDialog(unsigned short* target);
@@ -626,32 +655,32 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx);
 int d2_RunPlayerEditorDialog(int msg, int param);
 void d2_RunProdSettingsDialog(int building, unsigned short* actor);
 int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object);
-void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding);
-void d2_RunRoundSummaryDialog(void);
+void ob_GebaeudeRaumErweitern(unsigned char* productionBuilding);
+void main_RundenEndeSpieler(void);
 void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg);
-void d2_RunSchwarzesBrettDialog(void);
+void ob_PamphletBrett(void);
 char* d2_RunSeance(char* a1, char* scriptSubjectArg);
 void d2_RunSeanceDialog(char* e, char* res);
 void d2_RunSeanceItemsDialog(char* e, char* res);
 int d2_RunSeanceMenu(int entity, char* s, int resultOut);
 void d2_RunSeanceTreasureDialog(char* e, char* res);
-void d2_RunSpecialMissionDialog(int flags);
+void mis_ShowContinueNoMission(int flags);
 void d2_RunSpyCabinetDialog(int building);
 void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3);
-void d2_RunTaufeDialog(char* e, int unused);
-void d2_RunTheatreCutscenePicker(void);
-int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags);
+void lc_KircheTaufe(char* e, int unused);
+void misc_Theatre(void);
+int ob_Transport(int buildingArg, int modeFlags);
 int d2_RunUnterschlagungDialog(char* entity, int* request);
 void d2_RunWechselGebuehrenDialog(char* o);
 void d2_RunWeinkellerDialog(void);
-int d2_RunWerbungDialog(unsigned short* target);
+int ob_WerbungChoosePartnerAction(unsigned short* target);
 void d2_RunWorldHudLoop(void);
 void d2_RunZigeunerBlutracheDialog(void* arg);
 void d2_RunZigeunerInteriorHud(int a);
 void d2_RunZunftLevel2Menu(int a);
 void d2_RunZunftPreismanipulationDialog(int menu);
-void d2_SaveBookmarkSlot(int index);
-void d2_SaveScreenshot(void);
+void htk_SetGebKey(int index);
+void htk_GrabScreen(void);
 extern int d2_ScreenSurface;
 int d2_ScrollMapViewport(char* w);
 int d2_ScrollMinimapViewport(char* widget);
@@ -662,84 +691,88 @@ void d2_SelectClickedCombatWorker(void);
 void d2_SelectRadioGroup(int g, int sel);
 void d2_SelectSchutzgeldTarget(char* building);
 int d2_SendAlchemyResearch(char* e, int* list);
-void d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b);
+void shp_SetShapeColor(unsigned char r, unsigned char g, unsigned char b);
 void d2_SetDisplayCounter(int id, int val);
 void d2_SetValueGaugeStepLabels(int index, int count, ...);
 void d2_SetElementScale(int id, int scale);
 void d2_SetElementWidth(int index, int width);
-void d2_SetEventLeisteVisibility(int visible);
+void he_EventBarSetVisible(int visible);
 void d2_EqualizeWindowButtonWidths(int win);
 void d2_SetFieldEntryText(int index, int text_index);
 void d2_SetFormVisibilityIfAllowed(int k, int flag);
 void d2_SetFormControlsEnabled(int k, int flag);
-void d2_SetProgressPercent(int a, int pct);
-void d2_SetSurfaceClipRect(int x, int y, int w, int h, char* surf);
+void main_UpdateLoadingForm(int a, int pct);
+void gfx_SetClipping(int x, int y, int w, int h, char* surf);
 void d2_SetValueGaugeFlags(int i, int v);
 void d2_ShowAmountDialog(void);
 void d2_ShowAnschwaerzenDialog(int selected_obj);
-void d2_ShowBardPoemDialog(void);
+void ob_Tribuene(void);
 int d2_ShowBecircenDialog(unsigned short* target);
 void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e);
-void d2_ShowBuildingInfoPanel(unsigned char* building);
+void sv_InfopanelGebaeude(unsigned char* building);
 void d2_ShowBuildingMenu(void);
-void d2_ShowCharacterActionDebug(void);
-int d2_ShowChooseNetworkDialog(void);
+void misc_ShowPlayer(void);
+int main_ChooseNetwork(void);
 int d2_ShowChooseProfessionDialog2(void* actor, void* request);
 int d2_ShowDuelChallengeDialog(unsigned char* e);
 void d2_ShowDunkleEcke(char* building, char* a1);
-void d2_ShowFestInvitation(int a0, int a1);
-void d2_ShowGameOptions(void);
-void d2_ShowGebaeudeItemInfoPanel(unsigned short* item);
+void ob_Fest(int a0, int a1);
+void opt_GameOptions(void);
+void sv_InfopanelObjekte(unsigned short* item);
 int d2_ShowGesetzDialog(char* entity, int* request);
-void d2_ShowGraphicsOptions(void);
+void opt_GfxOptions(void);
 int d2_ShowIncitingHatredDialog(char* actor, char* request);
-void d2_ShowKircheTop5(void);
-void d2_ShowLagerInventoryDebug(void);
-int d2_ShowLoadGameMenu(void);
-void d2_ShowLoadingScreen(void);
+void lc_KircheTop5(void);
+void misc_MarketCheck(void);
+int opt_LoadGame(void);
+void main_LoadingFormAppears(void);
 void d2_ShowLoanDialog(char* p);
 void d2_ShowMeisterbriefPendingDialog(void);
-void d2_ShowMemoryStats(void);
+void misc_MemoryCheck(void);
 int d2_ShowMessageBox(char* text, unsigned int flags);
-int d2_ShowMissionBriefingDialog(int a1, int flags);
-void d2_ShowMissionForEntity(int key);
-void d2_ShowMissionSpecDialog(int a1, int flags);
-int d2_ShowNetworkLoadDialog(void);
-void d2_ShowNetworkLoadStatus(unsigned int message);
-int d2_ShowObjectTooltip(int itemId);
+int mis_PreviewMission(int a1, int flags);
+void mis_ShowMissionForPlayer(int key);
+void mis_ShowMission(int a1, int flags);
+int main_ContinueNetworkGame(void);
+void init_UpdateNetworkInit(unsigned int message);
+int hlp_ObjekteHandelsgut(int itemId);
 void d2_ShowOfficeApplicationDialog(void);
 void d2_ShowPlayerObjektCounts(void);
-void d2_ShowPrivilegMessage(char* x, int mode, int y);
+void prv_Panel(char* x, int mode, int y);
 void d2_ShowProductionSelection(char* a);
-void d2_ShowRenovationDialog(unsigned char* eArg);
-void d2_ShowScriptMemory(void);
-int d2_ShowServerBrowser(int a0);
-void d2_ShowSmapDiagnostics(void);
-void d2_ShowSoundOptions(void);
+void ob_GebaeudeRenovieren(unsigned char* eArg);
+void misc_CheckScripts(void);
+int main_SearchNetworkGame(int a0);
+void misc_CheckDummies(void);
+void opt_SfxOptions(void);
 void d2_ShowSpielerInfoDialog(void* raw_person, int read_only);
-void d2_ShowTaxStatistics(void);
+void sim_ViewTaxes(void);
 void d2_ShowTutorialInlineForm(void);
 int d2_ShowTutorialPage(void);
 void d2_ShowTutorialStepMessage(void);
-void d2_ShowUseObjDialog(char* text);
-void d2_ShutdownOverlayState(void);
+void obj_ShowObjFeedback(char* text);
+void io_Close(void);
 void d2_ShutdownTutorial(void);
 void d2_StartGrabpflege(int a);
-int d2_StartLocalSessionSetup(void);
+int main_NewNetworkGame(void);
 void d2_StartRaubzugTargetSelect(char* building);
-int d2_StartSinglePlayerChooseCity(void);
+int main_ChooseGame(void);
 extern int d2_SuppressOverlay;
 void d2_ToggleActionPopupBar(int a);
 void d2_ToggleMessageFilterFlag(int id, int on);
-void d2_ToggleMouseClipBounds(int save);
+void ctr_LimitMouse(int save);
 extern int d2_TutorialActive;
 int d2_TutorialAllowsFlag(int mask);
 extern int d2_TutorialPaused;
 extern int d2_TutorialSampleBanks[6];
 extern float d2_UiCenterScale;
 void d2_UpdateAllRoutePointImages(void);
+#if defined(REBREW_GOLD)
 void d2_UpdateAllScreenFades(void);
-void d2_UpdateAnimations(void);
+#else
+void d2_UpdateAllFades(void);
+#endif
+void shp_Timer(void);
 void d2_UpdateBuildingWorkerSlots(char* building);
 void d2_UpdateCardGameBetGauge(int show);
 void d2_UpdateCombatUnitHud(void);
@@ -748,14 +781,14 @@ void d2_UpdateGauge(unsigned char* e, void* g, int full);
 void d2_UpdateHudVisibility(int show);
 void d2_UpdateKanoneCamera(char* o, float dt);
 void d2_UpdateMouseCursorOffset(void);
-void d2_UpdateMouseHoverAndScroll(void);
+void io_WindowHandler(void);
 int d2_UpdateProgressBar(int h, int total, int reset);
-void d2_UpdateProgressOverlay(int phase, int cur, int max);
+void sv_HandleLoadingProgress(int phase, int cur, int max);
 int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int* controlIds, int* selectedIndex);
-void d2_UpdateScrollPerga(void);
+void sv_UpdateScrollPerga(void);
 int d2_UpdateSelectedControlDrag(void);
-void d2_UpdateSelectionPanel(void);
-void d2_UpdateSelectionPanels(void);
+void sv_UpdateInfoForm(void);
+void sv_HandleInfoForm(void);
 void d2_UpdateTutorialArrow(int mode);
 void d2_UpdateTutorialProgress(void);
 void d2_UpdateViewportCenter(int flags);
@@ -763,13 +796,13 @@ void d2_UpdateVoteTallyIcons(int a1, int reset, int row);
 void d2_UpdateWindowScroll(int win);
 void d2_UpdateWorkerOverlaySlots(int book_window, int current_building);
 extern int d2_WorkerOverlayCartCount;
-void d2_WritePixelRgb(char* pixel, char r, char g, char b);
+void gfx_SetRGBPixel(char* pixel, char r, char g, char b);
 extern int d3_ActiveCameraAnimation;
 extern short io_CursorXGold;
 extern short io_CursorYGold;
 extern short io_PolledCursorX;
 extern char str_d2_fadeinfo[];
-int shp_InitRenderState(int suppressDraw, int blendMode);
+int shp_Init(int suppressDraw, int blendMode);
 extern unsigned char shp_KeyColorBlue[3];
 extern unsigned int shp_KeyColorRedMask;
 extern int shp_SuppressDraw;
@@ -798,7 +831,7 @@ void d2_SetElementEnabled(int idx, int flag);
 void d2_RenderAndPresentFrame(void);
 void d2_InitWindowBounds(int index);
 void main_Menue(void);
-int shp_BuildLightTable(signed char bias);
+int shp_InitLightTable(signed char bias);
 #endif
 
 #endif

@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Flag 0x4 of the character flag word (+0x8c), set by ch_SetAnimationPaused."
+      "doc": "Flag 0x4 of the character flag word (+0x8c), set by ch_PauseCharacter."
     },
     {
       "name": "has_action",
@@ -76,7 +76,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ch_FindNearbyCharacters found a character within 20 units."
+      "doc": "ch_CheckForSamePosition found a character within 20 units."
     },
     {
       "name": "cell_found",
@@ -220,7 +220,7 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "All persons stand still, because character updates are switched off. ch_UpdateTime is stamped and ch_FootstepVoicesThisFrame reset before the test.",
+      "doc": "All persons stand still, because character updates are switched off. ch_Timer is stamped and ch_FootstepVoicesThisFrame reset before the test.",
       "src": "ch_Update:15"
     },
     {
@@ -228,7 +228,7 @@
       "to": "slot-check",
       "event": "update",
       "calls": [
-        "ch_BackupGrid"
+        "ch_BackupSupermap"
       ],
       "doc": "Backs up the path grid and the render context grid when their cached scene differs from d3_ActiveScene.",
       "src": "ch_Update:18"
@@ -261,8 +261,8 @@
         "cur_anim = 0"
       ],
       "calls": [
-        "d3_RemoveObjectAnimation",
-        "ch_ExecuteAction"
+        "d3a_Detach",
+        "ch_UpdateAction"
       ],
       "doc": "The idle noise animation is removed before the action runs.",
       "src": "ch_Update:37"
@@ -273,9 +273,9 @@
       "event": "next",
       "guard": "has_action",
       "calls": [
-        "ch_ExecuteAction"
+        "ch_UpdateAction"
       ],
-      "src": "ch_Update:45",
+      "src": "ch_Update:42",
       "doc": "The character has a queued action, so its handler runs."
     },
     {
@@ -283,7 +283,7 @@
       "to": "idle-avoid",
       "event": "next",
       "guard": "in_active_scene && !avoid_blocked",
-      "src": "ch_Update:48",
+      "src": "ch_Update:45",
       "doc": "An idle character in the visible scene is checked for standing too close to others."
     },
     {
@@ -293,14 +293,14 @@
       "actions": [
         "debug_flag8 = 0"
       ],
-      "src": "ch_Update:60",
+      "src": "ch_Update:57",
       "doc": "An idle character outside the visible scene, or one that is in an animation event, sits, is hidden, carries a model or has flag 0x8000, gets no crowd check, and its debug walk marker is cleared."
     },
     {
       "from": "run-action",
       "to": "attached-model",
       "event": "next",
-      "src": "ch_Update:62",
+      "src": "ch_Update:59",
       "doc": "The action handler returned and the pass goes on with the carried object."
     },
     {
@@ -312,12 +312,12 @@
         "avoid_walk_queued = 1"
       ],
       "calls": [
-        "ch_FindNearbyCharacters",
-        "ch_SelectNearbyPosition",
+        "ch_CheckForSamePosition",
+        "ch_GetNextPosition",
         "d3sm_3D2SuperMap",
-        "ch_CreateAction"
+        "ch_Action"
       ],
-      "src": "ch_Update:55",
+      "src": "ch_Update:52",
       "doc": "Other characters stand too close, so the idle character gets a short walk to a free cell nearby."
     },
     {
@@ -325,11 +325,11 @@
       "to": "attached-model",
       "event": "next",
       "calls": [
-        "ch_FindNearbyCharacters",
-        "ch_SelectNearbyPosition",
+        "ch_CheckForSamePosition",
+        "ch_GetNextPosition",
         "d3sm_3D2SuperMap"
       ],
-      "src": "ch_Update:51",
+      "src": "ch_Update:48",
       "doc": "Nobody is too close or no free cell was found, so the character stays where it is."
     },
     {
@@ -338,16 +338,16 @@
       "event": "next",
       "guard": "has_attached",
       "calls": [
-        "ch_UpdateAttachedModelPosition"
+        "ch_UpdateTransport"
       ],
-      "src": "ch_Update:63",
+      "src": "ch_Update:60",
       "doc": "The character carries an object, which is moved along with it."
     },
     {
       "from": "attached-model",
       "to": "lowpoly",
       "event": "next",
-      "src": "ch_Update:62",
+      "src": "ch_Update:59",
       "doc": "The character carries nothing."
     },
     {
@@ -358,14 +358,14 @@
       "calls": [
         "ch_Updatelowpoly"
       ],
-      "src": "ch_Update:66",
+      "src": "ch_Update:63",
       "doc": "The character has a simple model, so the detail switch is evaluated."
     },
     {
       "from": "lowpoly",
       "to": "idle-noise",
       "event": "next",
-      "src": "ch_Update:65",
+      "src": "ch_Update:62",
       "doc": "The character has no simple model."
     },
     {
@@ -375,7 +375,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_Update:68",
+      "src": "ch_Update:65",
       "doc": "The idle animation step runs and the pass goes on to the debug check."
     },
     {
@@ -384,16 +384,16 @@
       "event": "next",
       "guard": "!universe_ok",
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "Reports \"ch_Update(): invalid c->universe!\".",
-      "src": "ch_Update:98"
+      "src": "ch_Update:95"
     },
     {
       "from": "universe-check",
       "to": "slot-next",
       "event": "next",
-      "src": "ch_Update:97",
+      "src": "ch_Update:94",
       "doc": "The debug check is done and the pass leaves this character."
     },
     {
@@ -409,9 +409,9 @@
       "to": "fades",
       "event": "next",
       "calls": [
-        "ch_UpdateFades"
+        "ch_HandleFades"
       ],
-      "src": "ch_Update:101",
+      "src": "ch_Update:98",
       "doc": "All slots were visited, so the pass ends with the global fades."
     },
     {
@@ -422,7 +422,7 @@
         "ret = 1"
       ],
       "doc": "Every person has been moved for this frame. ch_LastUpdateTime is stamped and the function returns 1.",
-      "src": "ch_Update:103"
+      "src": "ch_Update:100"
     }
   ],
   "notes": [

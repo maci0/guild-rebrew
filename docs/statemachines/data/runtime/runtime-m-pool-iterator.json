@@ -5,17 +5,17 @@
   "parent": "runtime-m-pool-block-lifecycle",
   "subsystem": "runtime",
   "kind": "fsm",
-  "summary": "m_pool_first and m_pool_next walk all used items of a pool. The three word iterator holds the current block, the next slot index and the number of used items still to return from that block. It moves to the next block after the last used item.",
+  "summary": "m_pool_ff and m_pool_fn walk all used items of a pool. The three word iterator holds the current block, the next slot index and the number of used items still to return from that block. It moves to the next block after the last used item.",
   "stateVar": "it[0]",
   "sources": [
     {
-      "function": "m_pool_first",
+      "function": "m_pool_ff",
       "module": "GOLDTL",
       "va": "0x0041e3e0",
       "basis": "source"
     },
     {
-      "function": "m_pool_next",
+      "function": "m_pool_fn",
       "module": "GOLDTL",
       "va": "0x0041e350",
       "basis": "source"
@@ -29,7 +29,7 @@
       "init": 2,
       "min": 0,
       "max": 30,
-      "doc": "Blocks in the pool when m_pool_first is called."
+      "doc": "Blocks in the pool when m_pool_ff is called."
     },
     {
       "name": "used_per_block",
@@ -71,12 +71,12 @@
   "events": [
     {
       "id": "first",
-      "label": "m_pool_first(head, it)",
+      "label": "m_pool_ff(head, it)",
       "doc": "Start a walk over all records of a pool, for example all open file streams at exit."
     },
     {
       "id": "next",
-      "label": "m_pool_next(it)",
+      "label": "m_pool_fn(it)",
       "doc": "Continue the walk to the next record in use."
     }
   ],
@@ -115,7 +115,7 @@
         "index = 0",
         "remaining = 0"
       ],
-      "src": "m_pool_first:8",
+      "src": "m_pool_ff:8",
       "doc": "The caller starts a walk at the first block of the pool."
     },
     {
@@ -127,7 +127,7 @@
         "index = 0",
         "remaining = 0"
       ],
-      "src": "m_pool_first:8",
+      "src": "m_pool_ff:8",
       "doc": "The caller restarts the walk from the first block."
     },
     {
@@ -139,14 +139,14 @@
         "index = 0",
         "remaining = 0"
       ],
-      "src": "m_pool_first:8",
+      "src": "m_pool_ff:8",
       "doc": "The caller restarts a finished walk from the first block."
     },
     {
       "from": "at-item",
       "to": "stepping",
       "event": "next",
-      "src": "m_pool_next:11",
+      "src": "m_pool_fn:11",
       "doc": "The caller asks for the record after the current one."
     },
     {
@@ -156,7 +156,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_pool_next:11",
+      "src": "m_pool_fn:11",
       "doc": "The walk is over, so the caller gets nothing."
     },
     {
@@ -166,7 +166,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_pool_next:37",
+      "src": "m_pool_fn:37",
       "doc": "No blocks are left to look at. The walk ends."
     },
     {
@@ -177,7 +177,7 @@
         "blocks_left--"
       ],
       "doc": "Block without used items: move to its successor.",
-      "src": "m_pool_next:34"
+      "src": "m_pool_fn:34"
     },
     {
       "from": "stepping",
@@ -187,7 +187,7 @@
         "remaining = used_per_block"
       ],
       "doc": "Entering a block: load its used count.",
-      "src": "m_pool_next:16"
+      "src": "m_pool_fn:16"
     },
     {
       "from": "stepping",
@@ -200,7 +200,7 @@
         "ret = 1"
       ],
       "doc": "Last used item of the block: the iterator already points at the next block.",
-      "src": "m_pool_next:22"
+      "src": "m_pool_fn:22"
     },
     {
       "from": "stepping",
@@ -211,11 +211,11 @@
         "ret = 1"
       ],
       "doc": "Free slots (header 0) are skipped. The returned pointer is slot + 4.",
-      "src": "m_pool_next:27"
+      "src": "m_pool_fn:27"
     }
   ],
   "notes": [
-    "it[1] is set from a local loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_pool_next:27).",
-    "vfs_exit uses this pair to close every stream still in the pool at vfs_StreamPool (vfs_exit:18)."
+    "it[1] is set from a local loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_pool_fn:27).",
+    "vfs_Done uses this pair to close every stream still in the pool at vfs_StreamPool (vfs_Done:18)."
   ]
 }

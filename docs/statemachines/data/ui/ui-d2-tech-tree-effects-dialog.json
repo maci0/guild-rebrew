@@ -8,7 +8,7 @@
   "summary": "Dialog techtree\\auswirkungen (effects). It lists every effect class a building has upgrades for, each with a gauge of the current and possible level, refreshed every frame. Clicking a label opens a text box that explains the effect.",
   "sources": [
     {
-      "function": "d2_ShowTechTreeEffects",
+      "function": "ob_GebaeudeAuswirkungen",
       "module": "GOLDTL",
       "va": "0x005c3820",
       "basis": "native"
@@ -26,7 +26,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_ShowTechTreeEffects(building, owner)",
+      "label": "ob_GebaeudeAuswirkungen(building, owner)",
       "doc": "The player asks for the effects of a building's upgrades."
     },
     {
@@ -76,11 +76,11 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText",
+        "io_Text",
         "d2_GetWindowListItem",
         "gm_SumBuildingComponentValues",
         "d2_AddElementToWindow",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetControlText",
         "d2_AddWindowValueGauge",
         "d2_SetElementValue"
@@ -118,9 +118,9 @@
       "to": "explain",
       "event": "label-click",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_SetFormControlsEnabled",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The dialog is hidden and the explanation for the clicked effect is shown.",
       "src": "0x005c3bc4"

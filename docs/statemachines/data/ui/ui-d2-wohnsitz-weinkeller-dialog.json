@@ -68,7 +68,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
-        "io_AppendText"
+        "io_Text"
       ],
       "doc": "The form is loaded and filled.",
       "src": "d2_ShowWeinkellerDialog:9"
@@ -91,7 +91,7 @@
       "event": "confirm",
       "calls": [
         "gm_CountChildren",
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "d2_DestroyForm"
       ],
       "doc": "Not allowed: a message box shows text 0x42d3 when the count is nonzero or 0x42d2 when it is zero, then the dialog closes.",

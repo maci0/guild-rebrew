@@ -5,17 +5,17 @@
   "parent": "map-game-rules-time",
   "subsystem": "game-rules",
   "kind": "lifecycle",
-  "summary": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation. An animal is marked for removal in winter or once it is old enough, and a marked animal is removed when it is not visible, in winter, or while more animals exist than the detail setting allows.",
+  "summary": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). anm_Update spawns at most one animal every 350 ticks and updates one slot per call in rotation. An animal is marked for removal in winter or once it is old enough, and a marked animal is removed when it is not visible, in winter, or while more animals exist than the detail setting allows.",
   "stateVar": "gm_AmbientAnimals[i].objekt, .done",
   "sources": [
     {
-      "function": "gm_UpdateAmbientAnimals",
+      "function": "anm_Update",
       "module": "GOLDTL",
       "va": "0x004bbd70",
       "basis": "source"
     },
     {
-      "function": "gm_AllocAmbientAnimalSlot",
+      "function": "anm_CreateAnimal",
       "module": "GOLDTL",
       "va": "0x004bc010",
       "basis": "source"
@@ -35,7 +35,7 @@
       "init": 0,
       "min": 0,
       "max": 3,
-      "doc": "gm_GetSeason(gm_GameTime); 3 is winter."
+      "doc": "gm_time_GetRealSeason(gm_GameTime); 3 is winter."
     },
     {
       "name": "limit",
@@ -122,7 +122,7 @@
   "events": [
     {
       "id": "tick",
-      "label": "gm_UpdateAmbientAnimals(), spawn part",
+      "label": "anm_Update(), spawn part",
       "doc": "Called from the city view update; may spawn into this slot."
     },
     {
@@ -143,7 +143,7 @@
       "id": "roaming",
       "label": "Roaming",
       "value": "objekt != 0, done == 0",
-      "doc": "The animal walks around the city. Cats and dogs use anm_UpdateCat, farm animals anm_UpdateSheep, birds gm_InitAmbientBirds."
+      "doc": "The animal walks around the city. Cats and dogs use anm_UpdateCat, farm animals anm_UpdateSheep, birds anm_UpdateBird."
     },
     {
       "id": "retire-check",
@@ -168,22 +168,22 @@
         "active++"
       ],
       "calls": [
-        "gm_AllocAmbientAnimalSlot",
-        "gm_SpawnAmbientCat",
-        "ch_SpawnAmbientDog",
-        "gm_SpawnAmbientSheep",
-        "ch_SpawnAmbientCow",
-        "ch_SpawnAmbientLivestock"
+        "anm_CreateAnimal",
+        "anm_CreateCat",
+        "anm_CreateDog",
+        "anm_CreateSheep",
+        "anm_CreateCow",
+        "anm_CreateOutskirt"
       ],
       "doc": "A new animal appears. The spawn roll gets harder the more animals already exist, and nothing spawns in winter.",
-      "src": "gm_UpdateAmbientAnimals:19"
+      "src": "anm_Update:19"
     },
     {
       "from": "free",
       "to": "free",
       "event": "tick",
       "doc": "No spawn this call: not due, unlucky roll, winter, or kind 5 was rolled.",
-      "src": "gm_UpdateAmbientAnimals:43"
+      "src": "anm_Update:43"
     },
     {
       "from": "roaming",
@@ -191,11 +191,11 @@
       "event": "cursor",
       "guard": "season == 3",
       "doc": "The animal gets its movement update and is marked to leave because it is winter.",
-      "src": "gm_UpdateAmbientAnimals:64",
+      "src": "anm_Update:64",
       "calls": [
         "anm_UpdateCat",
         "anm_UpdateSheep",
-        "gm_InitAmbientBirds"
+        "anm_UpdateBird"
       ]
     },
     {
@@ -204,11 +204,11 @@
       "event": "cursor",
       "guard": "age > 0x834 && retire_roll",
       "doc": "After movement, the age test can mark the animal to leave once the game clock exceeds twice the sum of its creation tick and 2100. The unsigned integer quotient is then zero and the random draw must exceed zero.",
-      "src": "gm_UpdateAmbientAnimals:70",
+      "src": "anm_Update:70",
       "calls": [
         "anm_UpdateCat",
         "anm_UpdateSheep",
-        "gm_InitAmbientBirds"
+        "anm_UpdateBird"
       ]
     },
     {
@@ -218,10 +218,10 @@
       "calls": [
         "anm_UpdateCat",
         "anm_UpdateSheep",
-        "gm_InitAmbientBirds"
+        "anm_UpdateBird"
       ],
       "doc": "The animal gets its movement update and stays.",
-      "src": "gm_UpdateAmbientAnimals:47"
+      "src": "anm_Update:47"
     },
     {
       "from": "retire-check",
@@ -232,16 +232,16 @@
       ],
       "calls": [
         "gm_DestroyAmbientAnimal",
-        "ch_DestroyCharacter"
+        "ch_Kill"
       ],
       "doc": "The marked animal is removed: it is not visible, it is winter, or there are more animals than the detail setting allows.",
-      "src": "gm_UpdateAmbientAnimals:82"
+      "src": "anm_Update:82"
     },
     {
       "from": "retire-check",
       "to": "retiring",
       "doc": "The marked animal is still visible and within the budget, so it stays until a later cursor visit.",
-      "src": "gm_UpdateAmbientAnimals:73"
+      "src": "anm_Update:73"
     },
     {
       "from": "retiring",
@@ -250,14 +250,14 @@
       "calls": [
         "anm_UpdateCat",
         "anm_UpdateSheep",
-        "gm_InitAmbientBirds"
+        "anm_UpdateBird"
       ],
       "doc": "A marked animal still gets its movement update on each cursor visit, then the removal test runs again.",
-      "src": "gm_UpdateAmbientAnimals:47"
+      "src": "anm_Update:47"
     }
   ],
   "notes": [
-    "Kind 5 has no spawn case. gm_AllocAmbientAnimalSlot has already counted the slot by then, so the active count goes up by one without an animal (the slot itself stays free because objekt is still 0).",
+    "Kind 5 has no spawn case. anm_CreateAnimal has already counted the slot by then, so the active count goes up by one without an animal (the slot itself stays free because objekt is still 0).",
     "Kind 2 (birds) is never produced by the spawn roll in this function; the update switch handles it, so birds are created elsewhere.",
     "The retirement test is rand01 > (created + 0x834) / (now - (created + 0x834)) in unsigned integer division.",
     "The render flag byte is at node +0x163d in GoldTL and GOLDDETL and +0x096d in Gold.",

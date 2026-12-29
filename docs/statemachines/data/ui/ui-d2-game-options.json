@@ -8,7 +8,7 @@
  "summary": "Options page for game speed, mouse, scrolling, camera, tooltips, panel layout and help. Values are only written back when the accept button closed the page; a changed panel layout rebuilds the HUD panels.",
  "sources": [
   {
-   "function": "d2_ShowGameOptions",
+   "function": "opt_GameOptions",
    "module": "GOLDTL",
    "va": "0x005e3520",
    "basis": "source"
@@ -41,7 +41,7 @@
    "role": "output",
    "type": "bool",
    "init": 0,
-   "doc": "io_SaveIniSettings and gm_ApplyGameSettings ran."
+   "doc": "io_SaveIniSettings and opt_SetGameOptions ran."
   },
   {
    "name": "hudRebuilt",
@@ -102,7 +102,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks; all changes on the page are thrown away.",
-   "src": "d2_ShowGameOptions:156"
+   "src": "opt_GameOptions:156"
   },
   {
    "from": "open",
@@ -112,7 +112,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player presses Escape; all changes on the page are thrown away.",
-   "src": "d2_ShowGameOptions:156"
+   "src": "opt_GameOptions:156"
   },
   {
    "from": "open",
@@ -122,7 +122,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player cancels; all changes on the page are thrown away.",
-   "src": "d2_ShowGameOptions:166"
+   "src": "opt_GameOptions:166"
   },
   {
    "from": "open",
@@ -135,7 +135,7 @@
     "d2_GetControlValue"
    ],
    "doc": "The player accepts the settings. Invert mouse is always stored as off.",
-   "src": "d2_ShowGameOptions:162"
+   "src": "opt_GameOptions:162"
   },
   {
    "from": "commit",
@@ -148,14 +148,14 @@
    "calls": [
     "d2_SetFormVisibility",
     "d2_DestroyAllHudPanels",
-    "d2_InitHudPanels",
-    "d2_EnterMenuScreen",
+    "sv_OpenPanel",
+    "opt_CreateOptionBackground",
     "io_SaveIniSettings",
-    "gm_ApplyGameSettings",
+    "opt_SetGameOptions",
     "d2_DestroyForm"
    ],
    "doc": "The panel layout changed while in the town view, so the HUD panels are rebuilt with the new layout and the ground plan is marked for redraw before the options are saved to the ini file.",
-   "src": "d2_ShowGameOptions:183"
+   "src": "opt_GameOptions:183"
   },
   {
    "from": "commit",
@@ -165,11 +165,11 @@
    ],
    "calls": [
     "io_SaveIniSettings",
-    "gm_ApplyGameSettings",
+    "opt_SetGameOptions",
     "d2_DestroyForm"
    ],
    "doc": "The options are written to the ini file and applied to the running game.",
-   "src": "d2_ShowGameOptions:193"
+   "src": "opt_GameOptions:193"
   }
  ],
  "notes": [

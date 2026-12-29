@@ -71,7 +71,7 @@ stateDiagram-v2
 | 3 | Cart loop | automatic | `cart_index >= cart_count` | Idle | Every cart of the warehouse is on its way, in repair or left at home, so the routine returns 1. | `ret = 1`<br>returns `1` |  | `0x0048cd93` |
 | 4 | Cart loop | cart |  | Check cart | The next cart is looked at with an empty message. | `msg_type = 0`<br>`msg_skip = 0` |  | `0x0048c620` |
 | 5 | Check cart | automatic | `cart_byte12 < 0x21` | Send kind 0x10 message | The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading. |  |  | `0x0048c63c` |
-| 6 | Check cart | automatic |  | Sell the cart's load | The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows. | `msg_skip = active_trades > max_trades` | `he_CountActiveTradeActions` `ai_GetMaxActiveTradeActions` `gm_CalcEntityInventoryStats` `gm_QueryEntities` | `0x0048c705` |
+| 6 | Check cart | automatic |  | Sell the cart's load | The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows. | `msg_skip = active_trades > max_trades` | `ai_eval_CurrentTransporterCount` `ai_GetMaxActiveTradeActions` `gm_CalcEntityInventoryStats` `gm_ff_Objekt` | `0x0048c705` |
 | 7 | Send kind 0x10 message | automatic |  | Cart loop | The repair is ordered; the next cart follows. | `cart_index++` | `gm_AddTime` `cm_SendCopyEntityData` | `0x0048c6e6` |
 | 8 | Sell the cart's load | automatic |  | List purchases | The cart is empty and the proceeds are booked; now the shopping list is made. |  | `gm_GetSeasonPrice` `cm_SendSellObjekt` | `0x0048c90d` |
 | 9 | List purchases | automatic |  | Move credits for indexes 1..3 | Up to three purchases from one supplier are listed and their cost per account is known. |  | `gm_GetStorageSlotCapacity` | `0x0048ca4c` |
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_MeisterTradeFernEinkauf(meister, warehouse) | Called from ai_CalcMeisterLager. |
+| `call` | ai_MeisterTradeFernEinkauf(meister, warehouse) | Called from ai_CalcMeisterFern. |
 | `cart` | process next cart | One pass of the cart loop. In the game all passes run inside the same call. |
 
 ## Variables
@@ -96,7 +96,7 @@ stateDiagram-v2
 | `first_request_quantity` | input | int | 10 | 0..999 | Field +0x34 of ai_ResourceRequests[0] (0x100b0f4). |
 | `cart_count` | input | int | 2 | 0..16 | ai_TradeCartCount (0x100e74c). |
 | `cart_byte12` | input | int | 100 | 0..100 | Unsigned byte +0x12 of the current cart. |
-| `active_trades` | input | int | 0 | 0..64 | Result of he_CountActiveTradeActions. |
+| `active_trades` | input | int | 0 | 0..64 | Result of ai_eval_CurrentTransporterCount. |
 | `max_trades` | input | int | 5 | 5..16 | Result of ai_GetMaxActiveTradeActions. |
 | `abort_flag` | input | bool | 0 |  | ai_MeisterTradeAbortFlag (0x100b0a4). |
 | `cart_index` | internal | int | 0 |  | Loop index into ai_TradeCartList (0x100dbc0). |

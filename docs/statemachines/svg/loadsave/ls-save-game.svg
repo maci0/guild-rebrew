@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8012 952" width="8012" height="952" role="img" aria-labelledby="t d" data-machine="ls-save-game" data-key="c2e93be36180" data-body="0 74 8012 878">
-<title id="t">ls_SaveGame write sequence</title><desc id="d">Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_LoadCitySelectionScene.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8012 952" width="8012" height="952" role="img" aria-labelledby="t d" data-machine="ls-save-game" data-key="ef9f363a205d" data-body="0 74 8012 878">
+<title id="t">ls_SaveGame write sequence</title><desc id="d">Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_CreateCity.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

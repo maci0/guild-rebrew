@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(p, 2) is nonzero."
+      "doc": "sv_CompareSpielerAps(p, 2) is nonzero."
     },
     {
       "name": "victim_immune",
@@ -226,7 +226,7 @@
       "event": "click-person",
       "guard": "victim_immune",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "This person cannot be blackmailed right now; text 0x1d52.",
       "src": "d2_RunErpressungDialog:113"
@@ -237,7 +237,7 @@
       "event": "click-person",
       "guard": "evidence < 3",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "Fewer than three pieces of evidence are not enough; a message says so.",
       "src": "d2_RunErpressungDialog:117"
@@ -278,7 +278,7 @@
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers:84). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7."
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
+    "Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_Open1:84). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7."
   ]
 }

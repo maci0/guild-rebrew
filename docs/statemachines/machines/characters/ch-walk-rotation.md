@@ -51,17 +51,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-waypoint | `yaw_mrad < 0` | Turning, yaw negative (+0x108 < 0) | Also the exact end retarget, which stores -1.0 (ch_UpdateWalkOnPath:149). |  |  | `ch_UpdateWalkOnPath:188` |
-| 1 | any state | new-waypoint | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The new waypoint lies on the positive side of the character's heading. |  |  | `ch_UpdateWalkOnPath:188` |
-| 2 | any state | new-waypoint |  | Straight (+0x108 == 0) | The new waypoint lies straight ahead. |  |  | `ch_UpdateWalkOnPath:188` |
-| 3 | Turning, yaw negative (+0x108 < 0) | rotate | `abs(yaw_mrad) <= 40` | Straight (+0x108 == 0) | The remaining angle is small enough to snap the character onto the waypoint heading. |  | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:22` |
-| 4 | Turning, yaw negative (+0x108 < 0) | rotate | `clamped` | Straight (+0x108 == 0) | The turn step of this frame covers the rest of the angle, so the turn ends. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:55` |
-| 5 | Turning, yaw negative (+0x108 < 0) | rotate | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The fresh yaw overwrites +0x108, sign included. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:19` |
-| 6 | Turning, yaw negative (+0x108 < 0) | rotate |  | Turning, yaw negative (+0x108 < 0) | The character turns one more step and still does not face the waypoint. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:48` |
-| 7 | Turning, yaw positive (+0x108 > 0) | rotate | `abs(yaw_mrad) <= 40` | Straight (+0x108 == 0) | The remaining angle is small enough to snap the character onto the waypoint heading. |  | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:68` |
-| 8 | Turning, yaw positive (+0x108 > 0) | rotate | `clamped` | Straight (+0x108 == 0) | The turn step of this frame covers the rest of the angle, so the turn ends. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:101` |
-| 9 | Turning, yaw positive (+0x108 > 0) | rotate | `yaw_mrad < 0` | Turning, yaw negative (+0x108 < 0) | The turn step went past the waypoint heading, so the character now has to turn back the other way. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:65` |
-| 10 | Turning, yaw positive (+0x108 > 0) | rotate |  | Turning, yaw positive (+0x108 > 0) | The character turns one more step and still does not face the waypoint. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation:94` |
+| 0 | any state | new-waypoint | `yaw_mrad < 0` | Turning, yaw negative (+0x108 < 0) | Also the exact end retarget, which stores -1.0 (ch_WalkOnPathHandlePath:145). |  |  | `ch_WalkOnPathHandlePath:184` |
+| 1 | any state | new-waypoint | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The new waypoint lies on the positive side of the character's heading. |  |  | `ch_WalkOnPathHandlePath:184` |
+| 2 | any state | new-waypoint |  | Straight (+0x108 == 0) | The new waypoint lies straight ahead. |  |  | `ch_WalkOnPathHandlePath:184` |
+| 3 | Turning, yaw negative (+0x108 < 0) | rotate | `abs(yaw_mrad) <= 40` | Straight (+0x108 == 0) | The remaining angle is small enough to snap the character onto the waypoint heading. |  | `d3_SetObjectAngleDirect` | `ch_WalkOnPathRotation:22` |
+| 4 | Turning, yaw negative (+0x108 < 0) | rotate | `clamped` | Straight (+0x108 == 0) | The turn step of this frame covers the rest of the angle, so the turn ends. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectAngleDirect` | `ch_WalkOnPathRotation:55` |
+| 5 | Turning, yaw negative (+0x108 < 0) | rotate | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The fresh yaw overwrites +0x108, sign included. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectAngleDirect` | `ch_WalkOnPathRotation:19` |
+| 6 | Turning, yaw negative (+0x108 < 0) | rotate |  | Turning, yaw negative (+0x108 < 0) | The character turns one more step and still does not face the waypoint. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectAngleDirect` | `ch_WalkOnPathRotation:48` |
+| 7 | Turning, yaw positive (+0x108 > 0) | rotate | `abs(yaw_mrad) <= 40` | Straight (+0x108 == 0) | The remaining angle is small enough to snap the character onto the waypoint heading. |  | `d3_SetObjectAngleDirect` | `ch_WalkOnPathRotation:68` |
+| 8 | Turning, yaw positive (+0x108 > 0) | rotate | `clamped` | Straight (+0x108 == 0) | The turn step of this frame covers the rest of the angle, so the turn ends. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectAngleDirect` | `ch_WalkOnPathRotation:101` |
+| 9 | Turning, yaw positive (+0x108 > 0) | rotate | `yaw_mrad < 0` | Turning, yaw negative (+0x108 < 0) | The turn step went past the waypoint heading, so the character now has to turn back the other way. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectAngleDirect` | `ch_WalkOnPathRotation:65` |
+| 10 | Turning, yaw positive (+0x108 > 0) | rotate |  | Turning, yaw positive (+0x108 > 0) | The character turns one more step and still does not face the waypoint. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectAngleDirect` | `ch_WalkOnPathRotation:94` |
 | 11 | Straight (+0x108 == 0) | rotate | `missed && last_waypoint` | Straight (+0x108 == 0) | The character is placed on the waypoint. | `forced_arrival = 1` | `ch_SetPosition` | `ch_WalkOnPathRotation:117` |
 | 12 | Straight (+0x108 == 0) | rotate | `missed` | Straight (+0x108 == 0) | The character walked past the waypoint without touching it, so the waypoint counts as reached. | `forced_arrival = 1` |  | `ch_WalkOnPathRotation:121` |
 | 13 | Straight (+0x108 == 0) | rotate |  | Straight (+0x108 == 0) | The character walks straight toward the waypoint and has not passed it. | `forced_arrival = 0` |  | `ch_WalkOnPathRotation:114` |
@@ -70,14 +70,14 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `new-waypoint` | waypoint loaded | ch_UpdateWalkOnPath stored a new yaw. |
+| `new-waypoint` | waypoint loaded | ch_WalkOnPathHandlePath stored a new yaw. |
 | `rotate` | ch_WalkOnPathRotation() | A walk frame asks to turn the character a little further toward its current waypoint. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `yaw_mrad` | input | int | 0 |  | Yaw to the waypoint from d3_ComputeYawToTarget, in thousandths of a radian. |
+| `yaw_mrad` | input | int | 0 |  | Yaw to the waypoint from d3_GetYRotationAngle, in thousandths of a radian. |
 | `clamped` | input | bool | 0 |  | The stepped angle passed the target angle and was clamped to it. |
 | `missed` | input | bool | 0 |  | Distance to the waypoint exceeds 1.4 times the segment length (+0x10c). |
 | `last_waypoint` | input | bool | 0 |  | Waypoint index is at count - 1 or beyond. |
@@ -88,8 +88,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_WalkOnPathRotation` | C source | EXACT | GOLDTL `0x0040a200` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_UpdateWalkOnPath` | C source | EXACT | GOLDTL `0x00409c90` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_WalkOnPathRotation` | C source | EXACT | GOLDTL `0x0040a200` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_WalkOnPathHandlePath` | C source | EXACT | GOLDTL `0x00409c90` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 

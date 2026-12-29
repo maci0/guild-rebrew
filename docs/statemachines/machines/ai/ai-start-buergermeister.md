@@ -74,15 +74,15 @@ stateDiagram-v2
 | 3 | Mayor at top level? | automatic | `a0 != 0 \|\| a2 != 0 \|\| office != 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x0049d31f` |
 | 4 | Mayor at top level? | automatic |  | Town hall with funds found? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0049d340` |
 | 5 | Town hall with funds found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetGuildHall` | `0x0049d34c` |
-| 6 | Town hall with funds found? | automatic |  | Grow the town or maintain it? | The funds are read and all 0x100 building records are scanned for category 1 buildings. |  | `gm_GetGuildHall` `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_GetCityStatsSummary` | `0x0049d352` |
+| 6 | Town hall with funds found? | automatic |  | Grow the town or maintain it? | The funds are read and all 0x100 building records are scanned for category 1 buildings. |  | `gm_GetGuildHall` `gm_ff_Objekt` `gm_SumQueryEntryValues` `gm_GetCityStatsSummary` | `0x0049d352` |
 | 7 | Grow the town or maintain it? | automatic | `grow` | What to build? | The statistic exceeds the limit, so the mayor wants more or bigger buildings. |  |  | `0x0049d43c` |
 | 8 | Grow the town or maintain it? | automatic | `worst < 100` | Repair the worst building? | No growth is wanted and a damaged building exists. |  | `gm_RandomMod` | `0x0049d56d` |
 | 9 | Grow the town or maintain it? | automatic |  | Rejected (returns 0) | No growth is wanted and nothing is damaged. | returns `0` |  | `0x0049d56f` |
 | 10 | What to build? | automatic | `free_other` | Funds cover 40% of the value? | A plain building is free and becomes type 2. | `target_type = 2` | `gm_GetTypeProductValue` | `0x0049d454` |
 | 11 | What to build? | automatic | `free_type2` | Funds cover 40% of the value? | A type 2 building is free and becomes type 3. | `target_type = 3` | `gm_GetTypeProductValue` | `0x0049d481` |
 | 12 | What to build? | automatic | `funds < price * 12 / 10` | Rejected (returns 0) | A new building needs funds of 1.2 times its value (float at 0x664198, value taken from the C constant flt_1_2), which the town lacks. | `target_type = 1`<br>returns `0` | `gm_GetTypeProductValue` | `0x0049d50d` |
-| 13 | What to build? | automatic | `!site_ok` | Rejected (returns 0) | The town has no site for a new building, so the mayor drops the plan for this turn. | `target_type = 1`<br>returns `0` | `ai_PrepareBuildSite` `gm_GetTypeProductValue` | `0x0049d53c` |
-| 14 | What to build? | automatic |  | Selected (returns 0x2e or sub-method id) | A new type 1 building is ordered on the prepared site. | `target_type = 1`<br>`ret = 0x2e`<br>returns `0x2e` | `gm_GetTypeProductValue` `ai_PrepareBuildSite` | `0x0049d542` |
+| 13 | What to build? | automatic | `!site_ok` | Rejected (returns 0) | The town has no site for a new building, so the mayor drops the plan for this turn. | `target_type = 1`<br>returns `0` | `amt_PssblGebaeudeBauen` `gm_GetTypeProductValue` | `0x0049d53c` |
+| 14 | What to build? | automatic |  | Selected (returns 0x2e or sub-method id) | A new type 1 building is ordered on the prepared site. | `target_type = 1`<br>`ret = 0x2e`<br>returns `0x2e` | `gm_GetTypeProductValue` `amt_PssblGebaeudeBauen` | `0x0049d542` |
 | 15 | Funds cover 40% of the value? | automatic | `funds < price * 4 / 10` | Rejected (returns 0) | The town funds are too low for the upgrade. | returns `0` |  | `0x0049d4b2` |
 | 16 | Funds cover 40% of the value? | automatic |  | Selected (returns 0x2e or sub-method id) | The mayor will have a building of the town upgraded from the town funds. order = {type 4, target type, 1}, {type 4, building id, 1}. | `ret = 0x2e`<br>returns `0x2e` |  | `0x0049d4b8` |
 | 17 | Repair the worst building? | automatic | `worst - rnd32 > 0x41` | Rejected (returns 0) | The damage is not bad enough this time. | returns `0` |  | `0x0049d58f` |
@@ -93,7 +93,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartBuergermeister() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblBuergermeister() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -108,18 +108,18 @@ stateDiagram-v2
 | `free_other` | input | bool | 0 |  | A category 1 building of a type other than 2 and 3 exists with flag bits 0x45 clear. |
 | `free_type2` | input | bool | 0 |  | A type 2 building exists with flag bits 0x45 clear. |
 | `price` | input | int | 100000 |  | gm_GetTypeProductValue of the target type (2, 3 or 1). |
-| `site_ok` | input | bool | 1 |  | ai_PrepareBuildSite(0, actor, 1, ...) returns nonzero. |
+| `site_ok` | input | bool | 1 |  | amt_PssblGebaeudeBauen(0, actor, 1, ...) returns nonzero. |
 | `worst` | input | int | 100 | 0..100 | Lowest condition byte among category 1 buildings below 0x50 with flag bits 0x45 clear. 100 when none. |
 | `rnd32` | input | int | 0 | 0..31 | gm_RandomMod(0x20). |
 | `repair_ret` | input | int | 15 |  | Return value of ai_SelectBestMethod(0xf, actor, 0, ...). |
 | `target_type` | output | int | 0 | 1 = 1 new building, 2 = 2 upgrade, 3 = 3 upgrade | Building type written to the order. |
-| `ret` | output | int | 0 |  | Return value of ai_StartBuergermeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblBuergermeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBuergermeister` | C source | EXACT | GOLDTL `0x0049d300` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblBuergermeister` | C source | EXACT | GOLDTL `0x0049d300` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

@@ -9,13 +9,13 @@
   "stateVar": "err_TraceStackTop",
   "sources": [
     {
-      "function": "tr_AllocTraceBuffer",
+      "function": "tr_startup",
       "module": "GOLDTL",
       "va": "0x0042dfb0",
       "basis": "source"
     },
     {
-      "function": "tr_FreeStartupBuffer",
+      "function": "tr_shutdown",
       "module": "GOLDTL",
       "va": "0x0042e0e0",
       "basis": "source"
@@ -33,7 +33,7 @@
       "basis": "source"
     },
     {
-      "function": "DumpErrorContext",
+      "function": "tr_log",
       "module": "GOLDTL",
       "va": "0x0042e220",
       "basis": "source"
@@ -46,7 +46,7 @@
       "type": "int",
       "init": 128,
       "min": 0,
-      "doc": "Frame count requested from tr_AllocTraceBuffer. The client passes 0x80."
+      "doc": "Frame count requested from tr_startup. The client passes 0x80."
     },
     {
       "name": "alloc_ok",
@@ -80,7 +80,7 @@
         "-2": "already allocated",
         "-3": "out of memory"
       },
-      "doc": "Return value of tr_AllocTraceBuffer."
+      "doc": "Return value of tr_startup."
     },
     {
       "name": "trap",
@@ -94,13 +94,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Frames written by DumpErrorContext."
+      "doc": "Frames written by tr_log."
     }
   ],
   "events": [
     {
       "id": "alloc",
-      "label": "tr_AllocTraceBuffer(count)",
+      "label": "tr_startup(count)",
       "doc": "Client start reserves the stack once."
     },
     {
@@ -115,12 +115,12 @@
     },
     {
       "id": "dump",
-      "label": "DumpErrorContext()",
+      "label": "tr_log()",
       "doc": "A developer aid: writes all open notes to the tracker log to show what the game was doing."
     },
     {
       "id": "free",
-      "label": "tr_FreeStartupBuffer()",
+      "label": "tr_shutdown()",
       "doc": "Client exit releases the stack."
     }
   ],
@@ -149,7 +149,7 @@
         "ret = -1",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer:10",
+      "src": "tr_startup:10",
       "doc": "A request for zero frames is refused."
     },
     {
@@ -161,7 +161,7 @@
         "ret = -3",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer:17",
+      "src": "tr_startup:17",
       "doc": "The allocator has no memory for the frames, so the game runs without a context stack."
     },
     {
@@ -178,7 +178,7 @@
         "m_alloc"
       ],
       "doc": "Every frame is filled from a template that carries a guard string at offset 0 and at offset 0x74.",
-      "src": "tr_AllocTraceBuffer:20"
+      "src": "tr_startup:20"
     },
     {
       "from": "ready",
@@ -189,7 +189,7 @@
         "ret = -1",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer:10",
+      "src": "tr_startup:10",
       "doc": "A request for zero frames is refused, also when a stack already exists."
     },
     {
@@ -200,7 +200,7 @@
         "ret = -2",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer:13",
+      "src": "tr_startup:13",
       "doc": "A second allocation is refused. The existing stack stays in use."
     },
     {
@@ -275,7 +275,7 @@
         "dumped = 0",
         "trap = 0"
       ],
-      "src": "DumpErrorContext:6",
+      "src": "tr_log:6",
       "doc": "With no stack there is nothing to write to the tracker log."
     },
     {
@@ -287,10 +287,10 @@
         "trap = 0"
       ],
       "calls": [
-        "LogMessageInternal"
+        "err_DoLog"
       ],
       "doc": "Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log).",
-      "src": "DumpErrorContext:8"
+      "src": "tr_log:8"
     },
     {
       "from": "unallocated",
@@ -299,7 +299,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "tr_FreeStartupBuffer:21",
+      "src": "tr_shutdown:21",
       "doc": "Freeing a stack that was never allocated is a programming error and stops in the debugger."
     },
     {
@@ -312,9 +312,9 @@
         "trap = 0"
       ],
       "calls": [
-        "m_FreeTracked"
+        "m_free_debug"
       ],
-      "src": "tr_FreeStartupBuffer:4",
+      "src": "tr_shutdown:4",
       "doc": "At client exit all notes are closed, so the stack memory is returned to the allocator."
     },
     {
@@ -325,11 +325,11 @@
         "trap = 1"
       ],
       "doc": "Frames are still pushed (base < top). Nothing is freed.",
-      "src": "tr_FreeStartupBuffer:21"
+      "src": "tr_shutdown:21"
     }
   ],
   "notes": [
-    "Only GOLDTL has rows for PushErrorContext, PopErrorContext and DumpErrorContext. The servers compile no stack (in error.h).",
-    "tr_AllocTraceBuffer is filed under Units/m_alloc by address. It belongs to the error context code."
+    "Only GOLDTL has rows for PushErrorContext, PopErrorContext and tr_log. The servers compile no stack (in error.h).",
+    "tr_startup is filed under Units/m_alloc by address. It belongs to the error context code."
   ]
 }

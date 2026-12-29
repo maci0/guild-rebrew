@@ -99,12 +99,12 @@ typedef struct {
 	int count;
 } D3_TEXT_TOKEN;
 
-char* d3_ResolveTexturePath(int tex);
+char* ts_FindOnDisk(int tex);
 
 #if !defined(REBREW_GOLD)
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
-void d3_SetNodePosition(char*, float*);
+void d3_SetObjectPosition(char*, float*);
 
 void* d3_ParseMatDone(void* parserContext, void* materialRecord);
 void d3_InitMeshFaces(void);
@@ -229,9 +229,9 @@ int d3_ValidateTextureDimensions(int tex, char verbose)
 	int ok;
 	char msg[256];
 
-	name = d3_ResolveTexturePath(tex);
+	name = ts_FindOnDisk(tex);
 	if (name != 0) {
-		ok = ((unsigned char (*)(char*, int*, int*, int)) vfs_ReadBmpInfo)(name, &w, &h, 0);
+		ok = ((unsigned char (*)(char*, int*, int*, int)) bmp_GetSize)(name, &w, &h, 0);
 	}
 	if (name == 0 || ok == 0) {
 		if (verbose) {
@@ -708,6 +708,13 @@ void d3_ParseObjectName(void)
 void d3_ParseHasShadow(void)
 {
 }
+
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0044ee40 */
+void d2_NoOp(int x, int y, int surface, char* data)
+{
+}
+#endif
 
 /* ADDRESS: GOLD 0x0044ee20 */
 /* ADDRESS: GOLDTL 0x0044d700 */

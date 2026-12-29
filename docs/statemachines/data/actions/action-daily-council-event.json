@@ -126,11 +126,11 @@
     {
       "id": "create",
       "label": "he_AllocDailyCouncilEvent()",
-      "doc": "Create handler called from he_CreateEventFromRequest."
+      "doc": "Create handler called from he_AllocHandlungsEinheit."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
+      "label": "dispatch from he_Update",
       "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
     },
     {
@@ -149,7 +149,7 @@
     {
       "id": "created",
       "label": "Record allocated",
-      "doc": "The record was just allocated by he_CreateEventFromRequest and the create handler is about to run."
+      "doc": "The record was just allocated by he_AllocHandlungsEinheit and the create handler is about to run."
     },
     {
       "id": "s0",
@@ -227,7 +227,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDailyCouncilEvent:7",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
@@ -237,7 +237,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDailyCouncilEvent:7",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
@@ -335,6 +335,6 @@
   "notes": [
     "he_RunDailyCouncilEvent and he_AllocDailyCouncilEvent are RELOC in GOLDTL; the C bodies are the evidence.",
     "The name DailyCouncilEvent is the reconstruction's. The code only shows office applicant handling through amt_FindOfficeWantingApplicants, amt_SpawnOfficeCandidate and amt_PurchaseOfficeApplication.",
-    "0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (amt_FindOfficeWantingApplicants:1, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b."
+    "0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (amt_FindOfficeWantingApplicants:1, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_GetAmtInstByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b."
   ]
 }

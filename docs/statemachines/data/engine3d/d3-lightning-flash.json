@@ -5,7 +5,7 @@
   "parent": "d3-daylight-phase",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "During hours marked as stormy in the hourly table gm_HourlyWeatherSlots.samples.weather_variant_by_hour, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.",
+  "summary": "During hours marked as stormy in the hourly table gm_HourlyWeatherSlots.samples.weather_variant_by_hour, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, sv_SetLightByTime freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.",
   "sources": [
     {
       "function": "d3_UpdateLightningAndThunder",
@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateDaylightPhase",
+      "function": "sv_SetLightByTime",
       "module": "GOLDTL",
       "va": "0x0052a960",
       "basis": "source"
@@ -119,10 +119,10 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "sb_PlayVoice"
+        "sb_PlayByName"
       ],
       "doc": "Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it.",
-      "src": "d3_UpdateLightningAndThunder:17"
+      "src": "d3_UpdateLightningAndThunder:15"
     },
     {
       "from": "flash",
@@ -133,7 +133,7 @@
         "elapsed = length"
       ],
       "doc": "The flash length has passed. The next daylight update unfreezes the lighting.",
-      "src": "d3_UpdateDaylightPhase:48"
+      "src": "sv_SetLightByTime:48"
     },
     {
       "from": "flash",
@@ -143,28 +143,28 @@
         "elapsed++"
       ],
       "doc": "The flash still lights up the sky and the town.",
-      "src": "d3_UpdateDaylightPhase:48"
+      "src": "sv_SetLightByTime:48"
     },
     {
       "from": "dark",
       "to": "dark",
       "event": "tick",
       "doc": "No flash is running, so time passing changes nothing.",
-      "src": "d3_UpdateDaylightPhase:48"
+      "src": "sv_SetLightByTime:48"
     },
     {
       "from": "dark",
       "to": "dark",
       "event": "frame",
       "doc": "Calm hour or no luck on the roll: no strike this frame.",
-      "src": "d3_UpdateLightningAndThunder:12"
+      "src": "d3_UpdateLightningAndThunder:10"
     },
     {
       "from": "flash",
       "to": "flash",
       "event": "frame",
       "doc": "No new strike; the running flash continues.",
-      "src": "d3_UpdateLightningAndThunder:12"
+      "src": "d3_UpdateLightningAndThunder:10"
     },
     {
       "from": "*",
@@ -179,7 +179,7 @@
   ],
   "notes": [
     "The real length is gm_RandomMod(8) + 8; the simulator uses 8.",
-    "The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:22).",
+    "The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:20).",
     "GOLD 0x005306a0 and GOLDDETL 0x0051ea40 are RELOC twins."
   ]
 }

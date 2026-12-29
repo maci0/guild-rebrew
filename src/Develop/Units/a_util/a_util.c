@@ -23,16 +23,16 @@ typedef struct {
 	unsigned int biClrImportant;
 } BmpInfoHeader;
 
-VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+VFS_FILE* vfs_TFindFileAndDir(char*, VFS_DIR*, VFS_DIR**);
 char* vfs_fgets(char* buf, int size, void* f);
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fread(char* buf, int size, int count, char* stream);
 void vfs_WriteInt32(int, int);
-void vfs_WriteInt(int, int);
-void vfs_WriteByte(int, int);
+void bio_wr_int(int, int);
+void bio_wr_byte(int, int);
 void vfs_fseek(void* f, int off, int whence);
 void* m_alloc(int size, const char* tag);
-void m_FreeTracked(void* p);
-int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
+void m_free_debug(void* p);
+int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
 const unsigned int vfs_Crc32Table[256] = {
 	0,          0x77073096, 0xee0e612c, 0x990951ba, 0x76dc419,  0x706af48f, 0xe963a535, 0x9e6495a3, 0xedb8832,
@@ -67,7 +67,7 @@ const unsigned int vfs_Crc32Table[256] = {
 };
 char vfs_ConfigLineBuffer[256] = {0};
 
-/* Client twin of GOLD's vfs_CalcCrc32 (0x401000, 52 B): same crc32 over a */
+/* Client twin of GOLD's bio_crc32 (0x401000, 52 B): same crc32 over a */
 /* 256-entry table, but the client's table sits at 0x6624a0 (GOLD's at */
 /* 0x5eb380) and the loop shape that reproduces the client bytes is */
 /* `while (n > 0)` with a walking pointer. */
@@ -75,7 +75,7 @@ char vfs_ConfigLineBuffer[256] = {0};
 /* ADDRESS: GOLDTL 0x00401000 */
 /* ADDRESS: GOLDDETL 0x00401000 */
 /* ADDRESS: GOLDDE 0x00401000 */
-unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n)
+unsigned int bio_crc32(unsigned char* buf, unsigned int n)
 {
 	unsigned int crc;
 
@@ -92,7 +92,7 @@ unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n)
 /* ADDRESS: GOLD 0x00401040 */
 /* ADDRESS: GOLDTL 0x00401040 */
 /* ADDRESS: GOLDDE 0x00401040 */
-char* StripPathAndExt(char* path)
+char* bio_strip(char* path)
 {
 	char* p;
 	char* q;
@@ -117,10 +117,10 @@ char* StripPathAndExt(char* path)
 /* ADDRESS: GOLD 0x00401090 */
 /* ADDRESS: GOLDTL 0x00401090 */
 /* ADDRESS: GOLDDE 0x00401090 */
-int vfs_FileExists(char* path)
+int bio_fileexists(char* path)
 {
 	/* Native code reuses the argument slot for the resolved directory. */
-	return vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &path) != 0;
+	return vfs_TFindFileAndDir(path, vfs_RootDir, (VFS_DIR**) &path) != 0;
 }
 
 /* ADDRESS: GOLDDETL 0x004010b0 */

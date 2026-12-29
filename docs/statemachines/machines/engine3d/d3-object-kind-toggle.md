@@ -43,11 +43,11 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Visible (kind != 1) | hide |  | Hidden (kind 1) | The real kind is parked at +0x21c and the object becomes hidden. | `saved = kind`<br>`kind = 1` |  | `d3_SetObjectVisible:19` |
 | 1 | Hidden (kind 1) | hide |  | Hidden (kind 1) | Hiding a hidden object changes nothing, so the saved kind is not overwritten with 1. |  |  | `d3_SetObjectVisible:18` |
-| 2 | Hidden (kind 1) | show | `saved == 5 \|\| (single && saved == 6)` | Visible (kind != 1) | A hidden light comes back: a leading '!' is stripped from its name, the scene is relit and the saved kind is restored. The subtree callback relights only for kind 5. | `kind = saved` | `UpdateSceneLighting(0)` | `d3_SetObjectVisible:12` |
+| 2 | Hidden (kind 1) | show | `saved == 5 \|\| (single && saved == 6)` | Visible (kind != 1) | A hidden light comes back: a leading '!' is stripped from its name, the scene is relit and the saved kind is restored. The subtree callback relights only for kind 5. | `kind = saved` | `d3l_Calc(0)` | `d3_SetObjectVisible:12` |
 | 3 | Hidden (kind 1) | show |  | Visible (kind != 1) | Any other hidden object comes back with its saved kind after a leading '!' is stripped from its name. | `kind = saved` |  | `d3_SetObjectVisible:15` |
 | 4 | Visible (kind != 1) | show |  | Visible (kind != 1) | Showing a visible object changes nothing. |  |  | `d3_SetObjectVisible:7` |
-| 5 | Visible (kind != 1) | light-on | `kind == 5 && name_r` | Visible (kind != 1) | Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty. | `kind = 6` | `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback:5` |
-| 6 | Visible (kind != 1) | light-off | `kind == 6` | Visible (kind != 1) | Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty. | `kind = 5` | `d3_FreeObjectLightNodes` `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback:12` |
+| 5 | Visible (kind != 1) | light-on | `kind == 5 && name_r` | Visible (kind != 1) | Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty. | `kind = 6` | `d3_InvalidateObject` | `d3_ToggleObjectHighlightCallback:5` |
+| 6 | Visible (kind != 1) | light-off | `kind == 6` | Visible (kind != 1) | Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty. | `kind = 5` | `d3l_FreeRandomData` `d3_InvalidateObject` | `d3_ToggleObjectHighlightCallback:12` |
 
 ## Events
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | internal | int | 4 | 1 = hidden, 3 = camera, 4 = model, 5 = light, 6 = flickering light (d3_UpdateSceneLightFlickers animates kind 6), 7 = directional light | Object kind word at +0x218 that the renderer dispatches on. |
 | `saved` | internal | int | 0 |  | Saved kind at +0x21c, written when the object is hidden and copied back when it is shown. |
-| `single` | input | bool | 1 |  | 1 for d3_SetObjectVisible on one object, 0 for d3_SetSubObjectVisibleCallback during a d3_SetSubtreeVisible walk. Only the single-object path relights for a saved kind 6. |
+| `single` | input | bool | 1 |  | 1 for d3_SetObjectVisible on one object, 0 for SetTreeVisibleHelper during a d3_SetObjectTreeVisible walk. Only the single-object path relights for a saved kind 6. |
 | `name_r` | input | bool | 0 |  | First character of the object name is 'r' (0x72). Only such light objects take the Gold kind 5 to 6 toggle. |
 
 ## Sources
@@ -72,12 +72,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_SetObjectVisible` | C source | EXACT | GOLDDETL `0x0043b050` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_SetSubObjectVisibleCallback` | C source | EXACT | GOLDDETL `0x0043b100` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_SetSubtreeVisible` | C source | EXACT | GOLDDETL `0x0043b1a0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
-| `d3_ToggleObjectHighlightCallback` | C source | EXACT | GOLD `0x0043e110` | [`d3_objects.c`](../../../../src/Develop/Units/d3/d3_objects.c) |
+| `SetTreeVisibleHelper` | C source | EXACT | GOLDDETL `0x0043b100` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_SetObjectTreeVisible` | C source | EXACT | GOLDDETL `0x0043b1a0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_ToggleObjectHighlightCallback` | C source | EXACT | GOLD `0x0043e110` | [`d3_engine.c`](../../../../src/Develop/Units/d3/d3_engine.c) |
 
 ## Notes
 
-- d3_SetSubtreeVisible applies d3_SetSubObjectVisibleCallback to every object below the given node with visit mask 0x3ff (d3_SetSubtreeVisible:4).
-- d3_ToggleObjectHighlightCallback is the GOLD callback of d3_SetHighlightMode; the GOLDTL and GOLDDETL counterpart is d3_ToggleObjectHighlightCallback (GOLDTL 0x0043ac80), the same toggle without the d3_FreeObjectLightNodes call (see d3-object-highlight-mode).
+- d3_SetObjectTreeVisible applies SetTreeVisibleHelper to every object below the given node with visit mask 0x3ff (d3_SetObjectTreeVisible:4).
+- d3_ToggleObjectHighlightCallback is the GOLD callback of d3_SetHighlightMode; the GOLDTL and GOLDDETL counterpart is d3_ToggleObjectHighlightCallback (GOLDTL 0x0043ac80), the same toggle without the d3l_FreeRandomData call (see d3-object-highlight-mode).
 - The '!' prefix is stripped on show but never added on hide in these functions; where it is added was not traced.

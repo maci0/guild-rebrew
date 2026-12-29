@@ -14,7 +14,7 @@
       "basis": "native"
     },
     {
-      "function": "gm_ChangeBuildingRoom",
+      "function": "lc_ZimmerWechseln",
       "module": "GOLDTL",
       "basis": "source"
     }
@@ -88,7 +88,7 @@
     {
       "id": "reset",
       "label": "Indices reset",
-      "doc": "gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and d2_UpdateBuildingCameraAndUi write 0 to both indices."
+      "doc": "lc_ZimmerWechseln, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and sv_GameInterface write 0 to both indices."
     }
   ],
   "initial": "center",
@@ -149,7 +149,7 @@
       "to": "center",
       "event": "reset",
       "doc": "Entering a building or changing room starts from the room's main view again.",
-      "src": "gm_ChangeBuildingRoom:25"
+      "src": "lc_ZimmerWechseln:25"
     },
     {
       "from": "center",
@@ -161,8 +161,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -185,8 +185,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the right edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -209,8 +209,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the top edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -233,8 +233,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the bottom edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -272,8 +272,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the right edge: the camera glides back to the main view of the room or battlefield.",
       "src": "0x0052b214"
@@ -288,8 +288,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the top edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -312,8 +312,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the bottom edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -343,8 +343,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the left edge: the camera glides back to the main view of the room or battlefield.",
       "src": "0x0052b214"
@@ -367,8 +367,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the top edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -391,8 +391,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the bottom edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -422,8 +422,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -446,8 +446,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the right edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -478,8 +478,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the bottom edge: the camera glides back to the main view of the room or battlefield.",
       "src": "0x0052b214"
@@ -501,8 +501,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -525,8 +525,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the right edge and the scene has a view there: the camera glides to it over d3_CameraAnimDuration.",
       "src": "0x0052b214"
@@ -549,8 +549,8 @@
         "moves++"
       ],
       "calls": [
-        "d3_FreeObjectAnimation",
-        "d3_AnimateObjectTransform"
+        "d3a_DeleteObject",
+        "d3t_SetObject"
       ],
       "doc": "The cursor touched the top edge: the camera glides back to the main view of the room or battlefield.",
       "src": "0x0052b214"
@@ -572,10 +572,10 @@
     }
   ],
   "notes": [
-    "GOLD 0x00526030, GOLDDETL 0x00514090. Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (CompareVector3WithinTolerance against zero with tolerance 0.2) and the tail from d3_FreeObjectAnimation at 0x0052b1e3 to the cooldown write at 0x0052b214.",
+    "GOLD 0x00526030, GOLDDETL 0x00514090. Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (vCmp against zero with tolerance 0.2) and the tail from d3a_DeleteObject at 0x0052b1e3 to the cooldown write at 0x0052b214.",
     "A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.",
     "When the cursor y equals exactly the top or bottom limit the vertical branch leaves the step unchanged, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (d3_UpdateCameraAtScreenEdges:57-69, native 0x0052afed to 0x0052b002). Not modelled.",
-    "d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.",
+    "cmb_ShowPannings and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.",
     "d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (d2_EnterObjektInterior:49-141)."
   ]
 }

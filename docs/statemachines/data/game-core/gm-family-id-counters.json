@@ -27,7 +27,7 @@
       "basis": "source"
     },
     {
-      "function": "srv_RecvGame",
+      "function": "ls_RecvGame",
       "module": "SERVER",
       "va": "0x10014260",
       "basis": "source"
@@ -93,7 +93,7 @@
     {
       "id": "load",
       "label": "game state received",
-      "doc": "srv_RecvGame or ls_WaitAndLoadNetSave reads both counters from a saved or transmitted game."
+      "doc": "ls_RecvGame or ls_WaitAndLoadNetSave reads both counters from a saved or transmitted game."
     }
   ],
   "initial": "open",
@@ -121,7 +121,7 @@
         "human++"
       ],
       "doc": "The sixteenth and last dynasty is founded.",
-      "src": "gm_AllocSpieler:373"
+      "src": "gm_AllocSpieler:368"
     },
     {
       "from": "open",
@@ -133,7 +133,7 @@
         "human++"
       ],
       "doc": "A dynasty is founded. Its low four bits select its dynasty record.",
-      "src": "gm_AllocSpieler:373"
+      "src": "gm_AllocSpieler:368"
     },
     {
       "from": "open",
@@ -145,7 +145,7 @@
         "other++"
       ],
       "doc": "A common family gets the next running number.",
-      "src": "gm_AllocSpieler:381"
+      "src": "gm_AllocSpieler:376"
     },
     {
       "from": "open",
@@ -155,7 +155,7 @@
         "fam = 0x7fff"
       ],
       "doc": "The person belongs to no family.",
-      "src": "gm_AllocSpieler:377"
+      "src": "gm_AllocSpieler:372"
     },
     {
       "from": "full",
@@ -166,7 +166,7 @@
         "fam = 0xffff"
       ],
       "doc": "The founder is refused and gm_AllocSpieler returns 0xffff.",
-      "src": "gm_AllocSpieler:364"
+      "src": "gm_AllocSpieler:359"
     },
     {
       "from": "full",
@@ -178,7 +178,7 @@
         "other++"
       ],
       "doc": "Common families are not limited.",
-      "src": "gm_AllocSpieler:381"
+      "src": "gm_AllocSpieler:376"
     },
     {
       "from": "full",
@@ -188,7 +188,7 @@
         "fam = 0x7fff"
       ],
       "doc": "The person belongs to no family.",
-      "src": "gm_AllocSpieler:377"
+      "src": "gm_AllocSpieler:372"
     },
     {
       "from": "*",
@@ -210,7 +210,7 @@
         "human = loaded_human"
       ],
       "doc": "A loaded game already has all 16 dynasties.",
-      "src": "srv_RecvGame:47"
+      "src": "ls_RecvGame:37"
     },
     {
       "from": "*",
@@ -220,10 +220,10 @@
         "human = loaded_human"
       ],
       "doc": "A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value.",
-      "src": "srv_RecvGame:46-47"
+      "src": "ls_RecvGame:36-37"
     }
   ],
   "notes": [
-    "Preset citizens (role 0x10) also draw from the common counter (gm_AllocSpieler:161). Children take the family word of a parent and do not touch the counters (gm_AllocSpieler:539)."
+    "Preset citizens (role 0x10) also draw from the common counter (gm_AllocSpieler:156). Children take the family word of a parent and do not touch the counters (gm_AllocSpieler:534)."
   ]
 }

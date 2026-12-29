@@ -9,7 +9,7 @@
   "stateVar": "action[0]",
   "sources": [
     {
-      "function": "cut_PromptProzessChoice",
+      "function": "cut_RoundProzess",
       "module": "GOLDTL",
       "va": "0x004df1b0",
       "basis": "source"
@@ -198,7 +198,7 @@
       "actions": [
         "answer = -1"
       ],
-      "src": "cut_PromptProzessChoice:24",
+      "src": "cut_RoundProzess:24",
       "doc": "The court waits for an answer."
     },
     {
@@ -208,7 +208,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "cut_PromptProzessChoice:30",
+      "src": "cut_RoundProzess:30",
       "doc": "The player is the defendant."
     },
     {
@@ -218,7 +218,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "cut_PromptProzessChoice:58",
+      "src": "cut_RoundProzess:58",
       "doc": "The player is the accuser."
     },
     {
@@ -229,7 +229,7 @@
         "gm_GenerateShuffledIndices",
         "gm_CalcPersonWealth"
       ],
-      "src": "cut_PromptProzessChoice:88",
+      "src": "cut_RoundProzess:88",
       "doc": "The player is the accuser and has paid."
     },
     {
@@ -239,7 +239,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "cut_PromptProzessChoice:124",
+      "src": "cut_RoundProzess:121",
       "doc": "The player is the torturer."
     },
     {
@@ -249,7 +249,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "cut_PromptProzessChoice:182",
+      "src": "cut_RoundProzess:179",
       "doc": "The player sits on the bench."
     },
     {
@@ -260,20 +260,20 @@
         "gm_CalcProzessBasePenalty",
         "gm_ValidateProzessCharge"
       ],
-      "src": "cut_PromptProzessChoice:216",
+      "src": "cut_RoundProzess:213",
       "doc": "The player is the judge."
     },
     {
       "from": "route",
       "to": "question6",
       "guard": "phase == 6 && role == 0",
-      "src": "cut_PromptProzessChoice:153",
+      "src": "cut_RoundProzess:150",
       "doc": "The player is the defendant."
     },
     {
       "from": "route",
       "to": "answered",
-      "src": "cut_PromptProzessChoice:26",
+      "src": "cut_RoundProzess:26",
       "doc": "Somebody else has to decide."
     },
     {
@@ -283,7 +283,7 @@
       "actions": [
         "answer = pick == 2 ? 1 : 0"
       ],
-      "src": "cut_PromptProzessChoice:44",
+      "src": "cut_RoundProzess:44",
       "doc": "Button 1 denies, button 2 confesses."
     },
     {
@@ -293,7 +293,7 @@
       "actions": [
         "answer = pick == 2 ? 1 : 0"
       ],
-      "src": "cut_PromptProzessChoice:72",
+      "src": "cut_RoundProzess:72",
       "doc": "Button 1 refuses, button 2 pays."
     },
     {
@@ -303,7 +303,7 @@
       "actions": [
         "answer = (drawn + pick - 1) % 7"
       ],
-      "src": "cut_PromptProzessChoice:111",
+      "src": "cut_RoundProzess:108",
       "doc": "The player picks one of the three instruments."
     },
     {
@@ -317,7 +317,7 @@
       "calls": [
         "cm_RequestCopyEntityData"
       ],
-      "src": "cut_PromptProzessChoice:141",
+      "src": "cut_RoundProzess:138",
       "doc": "Button 2 spares the defendant. The relation between the two improves by 35 points."
     },
     {
@@ -327,7 +327,7 @@
       "actions": [
         "answer = 0"
       ],
-      "src": "cut_PromptProzessChoice:138",
+      "src": "cut_RoundProzess:135",
       "doc": "Button 1 shows no mercy."
     },
     {
@@ -337,7 +337,7 @@
       "actions": [
         "answer = pick == 2 ? 0 : 1"
       ],
-      "src": "cut_PromptProzessChoice:198",
+      "src": "cut_RoundProzess:195",
       "doc": "Button 1 says not guilty, button 2 guilty."
     },
     {
@@ -347,7 +347,7 @@
       "actions": [
         "answer = base + pick - 1"
       ],
-      "src": "cut_PromptProzessChoice:249",
+      "src": "cut_RoundProzess:246",
       "doc": "The judge picks the mild, middle or hard sentence."
     },
     {
@@ -357,62 +357,62 @@
       "actions": [
         "answer = pick == 1 ? 1 : 0"
       ],
-      "src": "cut_PromptProzessChoice:167",
+      "src": "cut_RoundProzess:164",
       "doc": "Button 1 means yes, button 2 no."
     },
     {
       "from": "plea",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:39",
+      "src": "cut_RoundProzess:39",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "torture-fee",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:67",
+      "src": "cut_RoundProzess:67",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "instrument",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:105",
+      "src": "cut_RoundProzess:102",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "mercy",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:133",
+      "src": "cut_RoundProzess:130",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "vote",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:193",
+      "src": "cut_RoundProzess:190",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "sentence",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:244",
+      "src": "cut_RoundProzess:241",
       "doc": "The player took too long and the default answer counts."
     },
     {
       "from": "question6",
       "to": "answered",
       "event": "timeout",
-      "src": "cut_PromptProzessChoice:162",
+      "src": "cut_RoundProzess:159",
       "doc": "The player took too long and the default answer counts."
     }
   ],
   "notes": [
     "In the GOLD edition the second button has the number 0 instead of 2 (GOLD.CUT_OK_ACTION:1).",
     "The offered instruments are a shuffled list; the model continues from the first one instead.",
-    "The plea also stores the health of the defendant for the torture that may follow (cut_PromptProzessChoice:29)."
+    "The plea also stores the health of the defendant for the torture that may follow (cut_RoundProzess:29)."
   ]
 }

@@ -1,0 +1,277 @@
+.palette-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold-hi);
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line-hi);
+  background: var(--bg-2);
+  font: 500 12.5px var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.palette-btn:hover {
+  border-color: var(--gold);
+  background: var(--panel);
+  color: var(--ink);
+}
+.palette-btn kbd {
+  font: 500 11px/1 var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--bg);
+}
+
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: clamp(40px, 11vh, 110px) 16px 24px;
+  background: rgb(4 7 22 / 0.72);
+  backdrop-filter: blur(8px);
+}
+.palette-backdrop[hidden] {
+  display: none;
+}
+
+.palette-dialog {
+  width: min(680px, 100%);
+  max-height: min(620px, 78vh);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line-hi);
+  border-top-color: var(--gold);
+  background: linear-gradient(180deg, rgb(24 36 90 / 0.98), rgb(10 17 48 / 0.98) 120px);
+  box-shadow: 0 28px 90px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(227 180 75 / 0.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .palette-backdrop:not([hidden]) {
+    animation: palette-fade 0.12s ease-out;
+  }
+  .palette-backdrop:not([hidden]) .palette-dialog {
+    animation: palette-rise 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes palette-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes palette-rise {
+    from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+.palette-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.palette-icon {
+  flex: none;
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+.palette-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 400 16px/1.3 var(--sans);
+}
+.palette-input::placeholder {
+  color: var(--muted);
+}
+.palette-esc {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 500 11px/1 var(--mono);
+  padding: 4px 7px;
+  cursor: pointer;
+}
+.palette-esc:hover {
+  border-color: var(--line-hi);
+  color: var(--ink);
+}
+
+.palette-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgb(7 12 36 / 0.45);
+  overflow-x: auto;
+}
+.palette-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 12.5px var(--sans);
+  padding: 3px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.palette-tab b {
+  font: 500 10.5px var(--mono);
+  opacity: 0.78;
+}
+.palette-tab:hover {
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.04);
+}
+.palette-tab[aria-pressed="true"] {
+  color: var(--gold-hi);
+  background: var(--panel-hi);
+  border-color: rgb(227 180 75 / 0.55);
+}
+
+.palette-list {
+  margin: 0;
+  padding: 6px 8px 10px;
+  list-style: none;
+  overflow-y: auto;
+}
+.palette-group {
+  padding: 10px 10px 4px;
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.palette-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.palette-item[aria-selected="true"] {
+  background: var(--panel-hi);
+  box-shadow: inset 2px 0 0 var(--gold);
+}
+.palette-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.palette-title {
+  font: 600 14px/1.25 var(--sans);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-title.serif {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.palette-sub {
+  grid-column: 2 / -1;
+  font: 400 12px/1.3 var(--sans);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-sub code {
+  color: var(--ink-2);
+  font-size: 11.5px;
+}
+.palette-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11px var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.palette-badge {
+  border: 1px solid var(--line-hi);
+  border-radius: 999px;
+  padding: 1px 6px;
+  font: 500 10.5px/1.3 var(--sans);
+  color: var(--ink-2);
+}
+.palette-badge.teal {
+  color: var(--verdigris);
+  border-color: rgb(77 255 122 / 0.35);
+}
+.palette-badge.gold {
+  color: var(--gold-hi);
+  border-color: rgb(227 180 75 / 0.45);
+}
+.palette-badge.seal {
+  color: #f49b94;
+  border-color: rgb(226 85 76 / 0.45);
+}
+.palette-list mark {
+  background: rgb(227 180 75 / 0.28);
+  color: var(--gold-hi);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.palette-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.palette-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  background: rgb(7 12 36 / 0.6);
+  font: 400 11.5px var(--sans);
+  color: var(--muted);
+}
+.palette-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.palette-foot kbd {
+  font: 500 10.5px/1 var(--mono);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--bg);
+}
+
+@media (max-width: 720px) {
+  .palette-btn span { display: none; }
+  .palette-btn kbd { display: none; }
+  .palette-btn::before { content: "Jump"; }
+  .palette-foot .palette-graph-hint { display: none; }
+}

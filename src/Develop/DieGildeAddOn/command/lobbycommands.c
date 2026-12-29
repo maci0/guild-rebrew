@@ -22,7 +22,7 @@ int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 	int result;
 
 	if ((*player & 0x6000) != 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x244, "invalid client state", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x244, "invalid client state", 1);
 		*msg = 2;
 		result = srv_PutConnSCommand(player, msg);
 		return (result + 1 == 0) ? -1 : 0;
@@ -45,7 +45,7 @@ int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 	if (result == -1) {
 		return -1;
 	}
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x258, "Got lb_ExPlayerlist", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x258, "Got lb_ExPlayerlist", 1);
 	return 0;
 }
 
@@ -60,7 +60,7 @@ int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 	unsigned char* conn;
 
 	if ((*player & 0x6000) != 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x264, "invalid client state", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x264, "invalid client state", 1);
 		*msg = 2;
 		result = srv_PutConnSCommand(player, msg);
 		return (result + 1 == 0) ? -1 : 0;
@@ -71,7 +71,7 @@ int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 		return (result + 1 == 0) ? -1 : 0;
 	}
 	if ((unsigned int) *(int*) (msg + 0x18) > 1) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x279, "invalid client data", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x279, "invalid client data", 1);
 		*msg = 2;
 		result = srv_PutConnSCommand(player, msg);
 		return (result + 1 == 0) ? -1 : 0;
@@ -97,7 +97,7 @@ int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 			return -1;
 		}
 	}
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x28c, "Got lb_ExPlayerReadyStatus", 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x28c, "Got lb_ExPlayerReadyStatus", 1);
 	return 0;
 }
 
@@ -122,12 +122,12 @@ int lb_ExPlayerHasJoined(char* player, char* msg)
 
 	flags = *(unsigned int*) player;
 	if ((flags & 0x4000) != 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x29a, "invalid client state", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x29a, "invalid client state", 1);
 		msg[0] = 2;
 		return srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1 ? -1 : 0;
 	}
 	else if ((flags & 0x2000) == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2a4, "invalid client state", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2a4, "invalid client state", 1);
 		msg[0] = 2;
 		return srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1 ? -1 : 0;
 	}
@@ -145,7 +145,7 @@ join:
 		}
 	}
 	if (count >= srv_MaxPlayers) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2b1, "Game is full", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2b1, "Game is full", 1);
 		msg[0] = 2;
 		if (srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1) {
 			return -1;
@@ -235,13 +235,13 @@ join:
 #endif
 
 	sprintf(buf, "lb_ExPlayerHasJoined: before <<memcpy>>: %i", *(unsigned int*) player);
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2dd, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2dd, buf, 1);
 	memcpy((char*) player + 0x26420c, m14, 87);
 	sprintf(buf, "lb_ExPlayerHasJoined: after <<memcpy>>: %i", *(unsigned int*) player);
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2e2, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2e2, buf, 1);
 	*(unsigned int*) player &= ~0x2000;
 	sprintf(buf, "lb_ExPlayerHasJoined: before <<srv_PutConnSCommand>>: %i", *(unsigned int*) player);
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2e7, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2e7, buf, 1);
 
 	for (slot = (PlayerSlot*) srv_ConnectionSlots; (int) slot < (int) srv_ConnectionSlots + 0x1321320;
 		 slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
@@ -254,7 +254,7 @@ join:
 	}
 
 	sprintf(buf, "lb_ExPlayerHasJoined: status on exit: %i", *(unsigned int*) player);
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2ef, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2ef, buf, 1);
 	return 0;
 }
 
@@ -269,7 +269,7 @@ int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
 
 	status = *a;
 	if (status & 0x6000) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2fc, "invalid client state", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2fc, "invalid client state", 1);
 		*(unsigned char*) b = 2;
 		return srv_PutConnSCommand(a, (unsigned char*) b) == -1 ? -1 : 0;
 	}
@@ -304,7 +304,7 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 
 	if ((*player & 0x6000) != 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x31d, "invalid client state", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x31d, "invalid client state", 1);
 #endif
 		*msg = 2;
 		result = srv_PutConnSCommand(player, msg);
@@ -384,7 +384,7 @@ int lb_HandleEntitySync(int player, int msg)
 
 	if ((*(unsigned int*) player & 0x6000) != 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x354, "invalid client state", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x354, "invalid client state", 1);
 #endif
 		*(char*) msg = 2;
 		return (srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1) ? -1 : 0;
@@ -419,7 +419,7 @@ int cm_RouteCommand(unsigned int* player, unsigned char* msg)
 
 	if ((*player & 0x6000) != 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x37b, "invalid client state", 1);
+		err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x37b, "invalid client state", 1);
 #endif
 		*msg = 2;
 		return (srv_PutConnSCommand(player, msg) + 1 == 0) ? -1 : 0;
@@ -470,7 +470,7 @@ int lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg)
 
 	sprintf(buf, "lb_ExLobbyServerCommand: %i", *(unsigned char*) (msg + 0x10));
 #if !defined(REBREW_SERVERDE)
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x3a5, buf, 1);
+	err_DoLog("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x3a5, buf, 1);
 #endif
 	switch (*(int*) (msg + 0x10)) {
 	case 0:

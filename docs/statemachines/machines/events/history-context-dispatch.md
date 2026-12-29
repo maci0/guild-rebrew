@@ -110,7 +110,7 @@ stateDiagram-v2
 | STADTKASSE | `9` | choice | A sum of money: a percentage of the town treasury. |  |
 | RND_KIRCHENBERUF | `10` | choice | A random person with a church profession (classes 0xd to 0x12). | [Random office holder or cleric](history-random-person.md) |
 | RND_REICH | `11` | choice | One of the five richest people, chosen at random. | [One of the five richest](history-top-five-pick.md) |
-| RND_NPC_EINWOHNER | `12` | choice | An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsLivingPersonKind0, with no random draw (hst_HandleRndNpcEinwohner). |  |
+| RND_NPC_EINWOHNER | `12` | choice | An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsLivingPersonKind0, with no random draw (hchk_RndNPCEinwohner). |  |
 | RND_HANDELSHERR | `13` | choice | One of the five richest merchants and craftsmen, chosen at random. | [One of the five richest](history-top-five-pick.md) |
 | RND_SPIELER | `14` | choice | A random player character who is not yet in any group. |  |
 | Placeholder filled |  | final | The name or amount has been written into the chronicle text. |  |
@@ -124,21 +124,21 @@ stateDiagram-v2
 | 1 | Check prefix and slot | automatic | `sel != 4 && (slot < 0 \|\| slot > 7)` | Placeholder failed | Only eight picks fit in a group (message: Wrong slot reference). | returns `0` |  | `0x004b23be` |
 | 2 | Check prefix and slot | automatic |  | Choose the handler | Prefix and slot are valid. A _NEW placeholder stores its kind in the slot; _USE takes the kind from there. | `kind_saved = sel == 0 && token < 15` |  | `0x004b23f9` |
 | 3 | Choose the handler | automatic | `token >= 15` | Placeholder failed | The placeholder name is not one of the fifteen known ones (message: Unknown Replacement). | returns `0` |  | `0x004b2470` |
-| 4 | Choose the handler | automatic | `token == 0` | BUERGERMEISTER | The placeholder BUERGERMEISTER asks its handler for a pick. |  | `hst_HandleBuergermeister` | `hst_HandleBuergermeister:1` |
-| 5 | Choose the handler | automatic | `token == 1` | BISCHOF | The placeholder BISCHOF asks its handler for a pick. |  | `hst_HandleBischof` | `hst_HandleBischof:1` |
-| 6 | Choose the handler | automatic | `token == 2` | RND_GILDENMEISTER | The placeholder RND_GILDENMEISTER asks its handler for a pick. |  | `hst_HandleRndGildenmeister` | `hst_HandleRndGildenmeister:1` |
-| 7 | Choose the handler | automatic | `token == 3` | RND_AMTSTRAEGERIN | The placeholder RND_AMTSTRAEGERIN asks its handler for a pick. |  | `hst_HandleRndAmtstraegerin` | `hst_HandleRndAmtstraegerin:1` |
-| 8 | Choose the handler | automatic | `token == 4` | RND_AMTSTRAEGER | The placeholder RND_AMTSTRAEGER asks its handler for a pick. |  | `hst_HandleRndAmtstraeger` | `hst_HandleRndAmtstraeger:1` |
-| 9 | Choose the handler | automatic | `token == 5` | RND_AMTSPERSON | The placeholder RND_AMTSPERSON asks its handler for a pick. |  | `hst_HandleRndAmtsperson` | `hst_HandleRndAmtsperson:1` |
-| 10 | Choose the handler | automatic | `token == 6` | REICHSTER_EINWOHNER | The placeholder REICHSTER_EINWOHNER asks its handler for a pick. |  | `hst_SelectRichestPerson` | `hst_SelectRichestPerson:1` |
-| 11 | Choose the handler | automatic | `token == 7` | BESTES_WIRTSHAUS | The placeholder BESTES_WIRTSHAUS asks its handler for a pick. |  | `hst_HandleBestesWirtshaus` | `hst_HandleBestesWirtshaus:1` |
-| 12 | Choose the handler | automatic | `token == 8` | GELD | The placeholder GELD asks its handler for a pick. |  | `hst_HandleGeld` | `hst_HandleGeld:1` |
-| 13 | Choose the handler | automatic | `token == 9` | STADTKASSE | The placeholder STADTKASSE asks its handler for a pick. |  | `hst_HandleStadtkasse` | `hst_HandleStadtkasse:1` |
-| 14 | Choose the handler | automatic | `token == 10` | RND_KIRCHENBERUF | The placeholder RND_KIRCHENBERUF asks its handler for a pick. |  | `hst_HandleRndKirchenberuf` | `hst_HandleRndKirchenberuf:1` |
-| 15 | Choose the handler | automatic | `token == 11` | RND_REICH | The placeholder RND_REICH asks its handler for a pick. |  | `hst_HandleRndReich` | `hst_HandleRndReich:1` |
-| 16 | Choose the handler | automatic | `token == 12` | RND_NPC_EINWOHNER | The placeholder RND_NPC_EINWOHNER asks its handler for a pick. |  | `hst_HandleRndNpcEinwohner` | `hst_HandleRndNpcEinwohner:1` |
-| 17 | Choose the handler | automatic | `token == 13` | RND_HANDELSHERR | The placeholder RND_HANDELSHERR asks its handler for a pick. |  | `hst_HandleRndHandelsherr` | `hst_HandleRndHandelsherr:1` |
-| 18 | Choose the handler | automatic | `token == 14` | RND_SPIELER | The placeholder RND_SPIELER asks its handler for a pick. |  | `hst_HandleRndSpieler` | `hst_HandleRndSpieler:1` |
+| 4 | Choose the handler | automatic | `token == 0` | BUERGERMEISTER | The placeholder BUERGERMEISTER asks its handler for a pick. |  | `hchk_Buergermeister` | `hchk_Buergermeister:1` |
+| 5 | Choose the handler | automatic | `token == 1` | BISCHOF | The placeholder BISCHOF asks its handler for a pick. |  | `hchk_Bischof` | `hchk_Bischof:1` |
+| 6 | Choose the handler | automatic | `token == 2` | RND_GILDENMEISTER | The placeholder RND_GILDENMEISTER asks its handler for a pick. |  | `hchk_RndGildenmeister` | `hchk_RndGildenmeister:1` |
+| 7 | Choose the handler | automatic | `token == 3` | RND_AMTSTRAEGERIN | The placeholder RND_AMTSTRAEGERIN asks its handler for a pick. |  | `hchk_RndAmtstraegerin` | `hchk_RndAmtstraegerin:1` |
+| 8 | Choose the handler | automatic | `token == 4` | RND_AMTSTRAEGER | The placeholder RND_AMTSTRAEGER asks its handler for a pick. |  | `hchk_RndAmtstraeger` | `hchk_RndAmtstraeger:1` |
+| 9 | Choose the handler | automatic | `token == 5` | RND_AMTSPERSON | The placeholder RND_AMTSPERSON asks its handler for a pick. |  | `hchk_RndAmtsperson` | `hchk_RndAmtsperson:1` |
+| 10 | Choose the handler | automatic | `token == 6` | REICHSTER_EINWOHNER | The placeholder REICHSTER_EINWOHNER asks its handler for a pick. |  | `hchk_ReichsterEinwohner` | `hchk_ReichsterEinwohner:1` |
+| 11 | Choose the handler | automatic | `token == 7` | BESTES_WIRTSHAUS | The placeholder BESTES_WIRTSHAUS asks its handler for a pick. |  | `hchk_BestesWirtshaus` | `hchk_BestesWirtshaus:1` |
+| 12 | Choose the handler | automatic | `token == 8` | GELD | The placeholder GELD asks its handler for a pick. |  | `hchk_Geld` | `hchk_Geld:1` |
+| 13 | Choose the handler | automatic | `token == 9` | STADTKASSE | The placeholder STADTKASSE asks its handler for a pick. |  | `hchk_Stadtkasse` | `hchk_Stadtkasse:1` |
+| 14 | Choose the handler | automatic | `token == 10` | RND_KIRCHENBERUF | The placeholder RND_KIRCHENBERUF asks its handler for a pick. |  | `hchk_RndKirchenberuf` | `hchk_RndKirchenberuf:1` |
+| 15 | Choose the handler | automatic | `token == 11` | RND_REICH | The placeholder RND_REICH asks its handler for a pick. |  | `hchk_RndReich` | `hchk_RndReich:1` |
+| 16 | Choose the handler | automatic | `token == 12` | RND_NPC_EINWOHNER | The placeholder RND_NPC_EINWOHNER asks its handler for a pick. |  | `hchk_RndNPCEinwohner` | `hchk_RndNPCEinwohner:1` |
+| 17 | Choose the handler | automatic | `token == 13` | RND_HANDELSHERR | The placeholder RND_HANDELSHERR asks its handler for a pick. |  | `hchk_RndHandelsherr` | `hchk_RndHandelsherr:1` |
+| 18 | Choose the handler | automatic | `token == 14` | RND_SPIELER | The placeholder RND_SPIELER asks its handler for a pick. |  | `hchk_RndSpieler` | `hchk_RndSpieler:1` |
 | 19 | BUERGERMEISTER | automatic | `handler_ok` | Placeholder filled | BUERGERMEISTER found a match and wrote it into the text. | returns `1` |  | `0x004b249c` |
 | 20 | BUERGERMEISTER | automatic |  | Placeholder failed | BUERGERMEISTER found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too. | `group_active = 0`<br>returns `0` |  | `0x004b24a4` |
 | 21 | BISCHOF | automatic | `handler_ok` | Placeholder filled | BISCHOF found a match and wrote it into the text. | returns `1` |  | `0x004b249c` |
@@ -187,21 +187,21 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `hst_ParseContext` | native disassembly | EXACT | GOLDTL `0x004b2300` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleBuergermeister` | C source | EXACT | GOLDTL `0x004ae2a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleBischof` | C source | EXACT | GOLDTL `0x004ae3c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndGildenmeister` | C source | EXACT | GOLDTL `0x004ae4e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndAmtstraegerin` | C source | EXACT | GOLDTL `0x004ae740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndAmtstraeger` | C source | EXACT | GOLDTL `0x004aea40` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndAmtsperson` | C source | EXACT | GOLDTL `0x004aed40` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_SelectRichestPerson` | C source | EXACT | GOLDTL `0x004af050` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleBestesWirtshaus` | C source | EXACT | GOLDTL `0x004af1d0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleGeld` | C source | EXACT | GOLDTL `0x004af2f0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleStadtkasse` | C source | EXACT | GOLDTL `0x004af400` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndKirchenberuf` | C source | EXACT | GOLDTL `0x004af530` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndReich` | C source | EXACT | GOLDTL `0x004af800` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndNpcEinwohner` | C source | EXACT | GOLDTL `0x004afa10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndHandelsherr` | C source | EXACT | GOLDTL `0x004afb60` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
-| `hst_HandleRndSpieler` | C source | EXACT | GOLDTL `0x004afd70` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_Buergermeister` | C source | EXACT | GOLDTL `0x004ae2a0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_Bischof` | C source | EXACT | GOLDTL `0x004ae3c0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndGildenmeister` | C source | EXACT | GOLDTL `0x004ae4e0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndAmtstraegerin` | C source | EXACT | GOLDTL `0x004ae740` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndAmtstraeger` | C source | EXACT | GOLDTL `0x004aea40` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndAmtsperson` | C source | EXACT | GOLDTL `0x004aed40` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_ReichsterEinwohner` | C source | EXACT | GOLDTL `0x004af050` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_BestesWirtshaus` | C source | EXACT | GOLDTL `0x004af1d0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_Geld` | C source | EXACT | GOLDTL `0x004af2f0` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_Stadtkasse` | C source | EXACT | GOLDTL `0x004af400` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndKirchenberuf` | C source | EXACT | GOLDTL `0x004af530` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndReich` | C source | EXACT | GOLDTL `0x004af800` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndNPCEinwohner` | C source | EXACT | GOLDTL `0x004afa10` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndHandelsherr` | C source | EXACT | GOLDTL `0x004afb60` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
+| `hchk_RndSpieler` | C source | EXACT | GOLDTL `0x004afd70` | [`hst_text.c`](../../../../src/Develop/DieGildeAddOn/game/hst_text.c) |
 
 ## Sub-machines
 
@@ -216,4 +216,5 @@ stateDiagram-v2
 - RND_AMTSTRAEGER and RND_AMTSTRAEGERIN share one code; RND_AMTSTRAEGERIN stands first in the table, so the longer name is found.
 - The BISCHOF search accepts a person with office 0x15 without testing that he is active, because the active test only belongs to office 0x1a. With _USE only office 0x15 is accepted.
 - hst_ResetHistoryGroup clears only the first four of the eight slots, while hst_IsCandidateUnlisted checks all eight. Slots 4 to 7 can keep people from an earlier entry.
-- hst_SplitFormatPrefix takes the text between the dashes as format string; one character after the second dash is the handler's option digit.
+- hst_SplitFormatPrefix takes the text between the dashes as the format string. The character after the second dash is the handler's option digit.
+- DirectDraw context handlers use native aligned zero fills for temporary records, including the mayor, bishop, and random officeholder handlers.

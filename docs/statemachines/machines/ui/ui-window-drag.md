@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Not dragging | frame | `middleHeld` | 1 Dragging | The player grabs the map. The cursor is limited so that the map cannot be pulled past its edges. The press call does not return early: it falls through to the offset update, so the map already follows the polled cursor in this frame. | `osBypass = 0`<br>`startCursorX = cursorX`<br>`startCursorY = cursorY`<br>`startOffX = offX`<br>`startOffY = offY`<br>`boundLeft = startCursorX - startOffX`<br>`boundRight = mapWidth - startOffX - 0x200 + startCursorX`<br>`boundTop = startCursorY - startOffY`<br>`boundBottom = mapHeight - startOffY - 0x168 + startCursorY`<br>`ret = (offX != startOffX + cursorX - startCursorX) \|\| (offY != startOffY + cursorY - startCursorY)`<br>`offX = startOffX + cursorX - startCursorX`<br>`offY = startOffY + cursorY - startCursorY` |  | `d2_UpdateWindowDrag:8` |
 | 1 | 0 Not dragging | frame |  | 0 Not dragging | The player is not dragging, so the view stays where it is. | `ret = 0` |  | `d2_UpdateWindowDrag:39` |
-| 2 | 1 Dragging | frame | `!middleHeld` | 0 Not dragging | The player lets go. The map stays where it is and the cursor returns to a stored position. | `boundLeft = 0`<br>`boundRight = 799`<br>`boundTop = 0`<br>`boundBottom = 599`<br>`startCursorX = 0`<br>`startCursorY = 0`<br>`osBypass = 1`<br>`ret = 0` | `io_SetMouseCursorPos` | `d2_UpdateWindowDrag:27` |
+| 2 | 1 Dragging | frame | `!middleHeld` | 0 Not dragging | The player lets go. The map stays where it is and the cursor returns to a stored position. | `boundLeft = 0`<br>`boundRight = 799`<br>`boundTop = 0`<br>`boundBottom = 599`<br>`startCursorX = 0`<br>`startCursorY = 0`<br>`osBypass = 1`<br>`ret = 0` | `ctr_SetMouse` | `d2_UpdateWindowDrag:27` |
 | 3 | 1 Dragging | frame |  | 1 Dragging | The map moves with the mouse. | `ret = (offX != startOffX + cursorX - startCursorX) \|\| (offY != startOffY + cursorY - startCursorY)`<br>`offX = startOffX + cursorX - startCursorX`<br>`offY = startOffY + cursorY - startCursorY` |  | `d2_UpdateWindowDrag:41` |
 
 ## Events
@@ -54,7 +54,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `middleHeld` | input | bool | 0 |  | The player is holding the right mouse button (code name io_MiddleButtonHeld, 0x14ce8e8). |
-| `cursorX` | input | int | 400 |  | Cursor X. The start is read from io_ActiveCursorX (g_14ce8c0), later frames read io_PolledCursorState (g_14cf900). |
+| `cursorX` | input | int | 400 |  | Cursor X. The start is read from io_ActiveCursorX (g_14ce8c0), later frames read ctr_MouseIntern (g_14cf900). |
 | `cursorY` | input | int | 300 |  | Cursor Y (g_14ce8c2 at the start, g_14cf902 afterwards). |
 | `mapWidth` | input | int | 2048 |  | d2_CityMapWidth (g_778d24). |
 | `mapHeight` | input | int | 1440 |  | d2_CityMapHeight (g_778d20). |
@@ -83,4 +83,4 @@ stateDiagram-v2
 - On the release call the model restores the bounds to fixed numbers. The game restores whatever was saved on the press.
 - GOLD (0x005a7b30): same logic with window offsets +0x258 (X) and +0x248 (Y) and GOLD globals (d2_GoldWindowDragActive and others).
 - g_100f1e8 is the x position of the mouse cursor in pixels, read by the cursor drawing; g_100f1ec is taken to be its y (inference). The release call writes the saved cursor back to them.
-- The code name io_MiddleButtonHeld is misleading: io_UpdateMouseClickState sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels.
+- The code name io_MiddleButtonHeld is misleading: ctr_MouseButtonEvent sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels.

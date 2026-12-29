@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
+      "doc": "sv_MeisterAktiv(building) returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "level",
@@ -46,7 +46,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "good_count",
@@ -103,7 +103,7 @@
       "id": "check",
       "label": "Owner check",
       "kind": "choice",
-      "doc": "The building's owner may be blocked from acting (d2_CheckOwnerBlocked). In that case the search dialog is not offered."
+      "doc": "The building's owner may be blocked from acting (sv_MeisterAktiv). In that case the search dialog is not offered."
     },
     {
       "id": "open",
@@ -113,7 +113,7 @@
     {
       "id": "waiting",
       "label": "Wait for the command",
-      "doc": "Runs main_RunFrameLoop(0, 0x20007) until the command status is nonzero."
+      "doc": "Runs MASTER(0, 0x20007) until the command status is nonzero."
     },
     {
       "id": "closed",
@@ -146,7 +146,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_InitPlayerBar",
-        "d2_ResetBuildingUiSlots",
+        "lc_InitSlotInfo",
         "d2_AddElementToWindow"
       ],
       "doc": "The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected.",
@@ -174,7 +174,7 @@
         "msgbox = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox",
+        "sv_MessageBox",
         "sv_ClearObjectSelection"
       ],
       "doc": "The player picks a good without any worker selected. A message box says so and the dialog stays open.",
@@ -208,7 +208,7 @@
         "sv_ClearObjectSelection",
         "d2_RestoreHudAfterDialog",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",
       "src": "d2_RunRohstoffsuchenDialog:96"

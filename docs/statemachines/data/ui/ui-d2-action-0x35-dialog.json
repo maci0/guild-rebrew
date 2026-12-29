@@ -50,14 +50,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, 1) returned nonzero."
+      "doc": "sv_CompareSpielerAps(player, 1) returned nonzero."
     },
     {
       "name": "close_requested",
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "res",
@@ -150,7 +150,7 @@
         "msgbox = 1"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The action count lookup for this target fails. Message 0x190f is shown (wording not in this file) and nothing starts.",
       "src": "d2_RunAction0x35Dialog:19"
@@ -163,7 +163,7 @@
         "msgbox = 2"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "The player already runs a Heimsuchung (haunting, action 0x88) against the target. Message 0x409f is shown and nothing starts.",
       "src": "d2_RunAction0x35Dialog:30"
@@ -176,7 +176,7 @@
         "msgbox = 3"
       ],
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "doc": "More than three such actions already exist. Message 0x190e is shown and nothing starts.",
       "src": "d2_RunAction0x35Dialog:39"

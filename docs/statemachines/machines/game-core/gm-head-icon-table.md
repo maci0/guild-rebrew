@@ -40,8 +40,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No table | load |  | Table loaded | Pass 1 counts 0x80-byte reads until feof, then m_alloc(count * 48). Pass 2 resets the count and copies each record into its 48-byte entry. The read that hits the end of the file is counted too, so the table gets one entry more than the file has records, a second copy of the last record. | `count = file_ok ? records + 1 : 0` | `fopen` `fread` `fclose` `m_alloc` | `init_LoadCharacterNames:1` |
 | 1 | Table loaded | load |  | Table loaded | The old table is not freed first. | `count = file_ok ? records + 1 : 0` |  | `init_LoadCharacterNames:20` |
-| 2 | Table loaded | append |  | Table loaded | Only when the BMP loads and a sprite is created. The entry name is the file name without extension. | `count++` | `d2_ReadBmp24Dimensions` `d2_LoadBmp24Surface` `shp_CreateSpriteFromSurface` `d2_AppendShapeToBank` `m_FreeTracked` `d2_ReleaseSurface` | `sim_LoadBmpShape:20` |
-| 3 | Table loaded | free |  | No table | The count global is not reset by this function, the model zeroes it for display. | `count = 0` | `m_FreeTracked` | `gm_FreeHeadIconTable:3` |
+| 2 | Table loaded | append |  | Table loaded | Only when the BMP loads and a sprite is created. The entry name is the file name without extension. | `count++` | `gfx_GetBMP24Size` `gfx_LoadBMP24` `shp_GrabShape` `shp_AddShapeToBank` `m_free_debug` `gfx_KillSurface` | `sim_LoadBmpShape:20` |
+| 3 | Table loaded | free |  | No table | The count global is not reset by this function, the model zeroes it for display. | `count = 0` | `m_free_debug` | `gm_FreeHeadIconTable:3` |
 
 ## Events
 

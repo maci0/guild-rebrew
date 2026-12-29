@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_UpdateMouseClickState` | C source | EXACT | GOLDTL `0x00411b80` | [`control.c`](../../../../src/Develop/Units/control/control.c) |
+| `ctr_MouseButtonEvent` | C source | EXACT | GOLDTL `0x00411b80` | [`controls.c`](../../../../src/Develop/Units/controls/controls.c) |
 
 ## Notes
 

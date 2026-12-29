@@ -8,7 +8,7 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "function": "he_RunWorkerStealAction",
+      "function": "he_RunPersonalStehlen",
       "module": "GOLDTL",
       "va": "0x00566950",
       "basis": "source"
@@ -34,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The workplace has an object of type 0x2a or 0x116 (gm_QueryEntities(list, 2, 6, ..))."
+      "doc": "The workplace has an object of type 0x2a or 0x116 (gm_ff_Objekt(list, 2, 6, ..))."
     },
     {
       "name": "items",
@@ -91,7 +91,7 @@
       "from": "s0",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWorkerStealAction:15",
+      "src": "he_RunPersonalStehlen:15",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -99,9 +99,9 @@
       "to": "freed",
       "event": "step",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunWorkerStealAction:17",
+      "src": "he_RunPersonalStehlen:17",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -115,18 +115,18 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_GetEntityRelation",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindBuildingPrimarySlot",
-        "gm_NextEntityQueryMatch",
+        "gm_fn_Objekt",
         "gm_RandomMod",
         "gm_GetSeasonPrice",
         "cm_SendSellObjekt",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The employee steals one random item from the storage and the employer is told. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09).",
-      "src": "he_RunWorkerStealAction:42"
+      "src": "he_RunPersonalStehlen:42"
     },
     {
       "from": "s0",
@@ -135,18 +135,18 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_GetEntityRelation",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_FindBuildingPrimarySlot",
-        "gm_NextEntityQueryMatch",
-        "he_FreeAction"
+        "gm_fn_Objekt",
+        "he_FreeHandlungsEinheit"
       ],
-      "src": "he_RunWorkerStealAction:77",
+      "src": "he_RunPersonalStehlen:71",
       "doc": "No theft: the employee is gone or content enough, or the storage is missing or empty."
     }
   ],
   "notes": [
     "RELOC in GOLD 0x0055e670, GOLDTL 0x00566950 and GOLDDETL 0x0054c9e0.",
-    "The item list buffer holds 32 pointers and the fill loop has no bound (he_RunWorkerStealAction:38)."
+    "The item list buffer holds 32 pointers and the fill loop has no bound (he_RunPersonalStehlen:38)."
   ],
   "subsystem": "actions"
 }

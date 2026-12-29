@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1075 927" width="1075" height="927" role="img" aria-labelledby="t d" data-machine="ai-privilege-dispatch" data-key="f4a32a0f4ea8" data-body="0 74 1075 853">
-<title id="t">AI privilege dispatch (ai_DispatchPrivilege)</title><desc id="d">Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege number selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1075 927" width="1075" height="927" role="img" aria-labelledby="t d" data-machine="ai-privilege-dispatch" data-key="c66c027b47fa" data-body="0 74 1075 853">
+<title id="t">AI privilege dispatch (aimp_ExecActivePrivs)</title><desc id="d">Turns a privilege order (kind 0x10) into a prv_EvalPriv call. The privilege number selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="1075" height="927" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ai · 3 states · 13 transitions</text>
-<text class="fa-title" x="24" y="53">AI privilege dispatch (ai_DispatchPrivilege)</text>
+<text class="fa-title" x="24" y="53">AI privilege dispatch (aimp_ExecActivePrivs)</text>
 <line class="fa-rule" x1="24" y1="66" x2="521.5" y2="66"/><line class="fa-rule" x1="553.5" y1="66" x2="1051" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="537.5" cy="66.0" r="7"/><circle cx="537.5" cy="66.0" r="2.4"/><line x1="544.5" y1="66.0" x2="547.5" y2="66.0"/><line x1="542.4" y1="70.9" x2="544.6" y2="73.1"/><line x1="537.5" y1="73.0" x2="537.5" y2="76.0"/><line x1="532.6" y1="70.9" x2="530.4" y2="73.1"/><line x1="530.5" y1="66.0" x2="527.5" y2="66.0"/><line x1="532.6" y1="61.1" x2="530.4" y2="58.9"/><line x1="537.5" y1="59.0" x2="537.5" y2="56.0"/><line x1="542.4" y1="61.1" x2="544.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

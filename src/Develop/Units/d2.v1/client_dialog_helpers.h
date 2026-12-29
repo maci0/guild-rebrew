@@ -7,9 +7,9 @@
  * - d2_GetControlValue: 2-arg form (d2_RunKreditFreigabeDialog.c) kept, inferred.
  * - cm_RequestTransferCurrencyNoKill: int return kept (vs void elsewhere).
  * - gm_GetSeasonTreasury: (short*, unsigned char) call-site form kept (defined char*, char in spiel.c).
- * - ai_StartKreditNehmen (0x0049e900): definition (int, short*, char*, char*, char*) kept.
- * - ai_PrepareBuildSite: Cmd* form kept (matches 0x00498670 call sites; defined char*x5, int).
- * - ai_StartWohnsitzBauen: definition (int, short*, int, Cmd*, Cmd*) kept.
+ * - am_PssblKreditNehmen (0x0049e900): definition (int, short*, char*, char*, char*) kept.
+ * - amt_PssblGebaeudeBauen: Cmd* form kept (matches 0x00498670 call sites; defined char*x5, int).
+ * - am_PssblWohnsitzBauen: definition (int, short*, int, Cmd*, Cmd*) kept.
  * - g_868050, g_90e094: unsigned char* majority form kept.
  * client_types.h defines Sample_99ec20; callers declare g_99ec20[16].
  */
@@ -31,7 +31,7 @@ typedef struct {
 
 /* Action packet passed between the AI selectors and the action runners,
  * SIZE 0x18. Same layout in GOLDTL.ai_StartWohnsitzBauen.c, GOLDTL.ai_StartKreditNehmen.c (0x0049e900)
- * and GOLDTL.ai_PrepareBuildSite.c (there called Blk24). */
+ * and GOLDTL.amt_PssblGebaeudeBauen.c (there called Blk24). */
 typedef struct Cmd {
 	char kind;
 	int f1;
@@ -63,14 +63,14 @@ extern unsigned char gm_ActiveTownIndex;
 /* Current cursor or selection triple. Seen in row 0x00589d00. */
 
 /* Unit type table, indexed by the type byte of an entity record and
- * walked with a 0x24d stride. GOLDTL.ai_PrepareBuildSite.c. */
+ * walked with a 0x24d stride. GOLDTL.amt_PssblGebaeudeBauen.c. */
 
 /* Entity record array walked with a 0xa9 stride (0xa900 bytes total).
  * GOLDTL.ai_StartWohnsitzKaufen.c and row 0x00498670. */
 
-/* Graph and frame drawing. d2_DrawLine draws one line segment.
+/* Graph and frame drawing. d2_Line draws one line segment.
  * Matched sibling 0x005d3c20. */
-void d2_DrawLine(int x0, int y0, int x1, int y1, unsigned char r, unsigned char g, unsigned char b);
+void d2_Line(int x0, int y0, int x1, int y1, unsigned char r, unsigned char g, unsigned char b);
 
 /* Graph drawers, all matched RELOC. */
 void d2_DrawYellowHistoryGraph(GRAPH_VALUE cur, int w, int h);
@@ -94,8 +94,8 @@ int d2_CreateWindow(short a, short b, short c, int d, unsigned int e);
 #else
 int d2_CreateWindow(unsigned int a, unsigned int b, unsigned int c, int d, unsigned int e);
 #endif
-int io_AppendText(char*, ...);
-int main_RunFrameLoop(int handler_fn, unsigned int flags);
+int io_Text(char*, ...);
+int MASTER(int handler_fn, unsigned int flags);
 void d2_DestroyForm(int handle);
 int d2_GetControlValue(int handle);
 
@@ -109,7 +109,7 @@ int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amoun
 
 /* Dialog text output. Variadic at every TL call site; see the conflict
  * note above. */
-void io_FormatTextBuffer(char* out, int id, ...);
+void io_sprintf(char* out, int id, ...);
 
 /* inferred: seven stack arguments counted at row 0x00549c50 */
 int he_MessageBoxQuickjump(
@@ -130,13 +130,13 @@ int he_PostEntityMessage(int id, int arg, char* text1, int flags, int value, cha
 /* Entity float value. */
 float gm_GetSeasonPrice(int id, unsigned char kind);
 
-/* AI action selection and scoring. ai_StartWohnsitzBauen picks the records for one
- * action code; ai_StartKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
- * ai_PrepareBuildSite checks whether the unit can start the action. Types and
+/* AI action selection and scoring. am_PssblWohnsitzBauen picks the records for one
+ * action code; am_PssblKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
+ * amt_PssblGebaeudeBauen checks whether the unit can start the action. Types and
  * argument shapes come from their own definitions; see conflicts above. */
-int ai_StartWohnsitzBauen(int action, short* target, int a2, Cmd* out1, Cmd* out2);
-int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
-int ai_PrepareBuildSite(int action, short* ent, int mode, Cmd* cmd, Cmd* out, int want);
+int am_PssblWohnsitzBauen(int action, short* target, int a2, Cmd* out1, Cmd* out2);
+int am_PssblKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
+int amt_PssblGebaeudeBauen(int action, short* ent, int mode, Cmd* cmd, Cmd* out, int want);
 
 /* Entity season/kind value. The entity is a short* record and the second
  * argument is the active player byte. */
@@ -187,7 +187,7 @@ void d2_OpenFriedhofGehilfenDialog(char* e);
 #endif
 
 #ifndef REBREW_SERVER
-int d2_ReadBmpDimensions(const char* name);
+int gfx_GetBMPSize(const char* name);
 #endif
 
 #ifndef REBREW_SERVER
@@ -202,7 +202,7 @@ void he_RunDuellIntro(char* o);
 #endif
 void he_RunMeisterpruefung(char* a);
 void he_RunMeisterpruefungNoticePrompt(char* u);
-void he_RunSchutzgeldDialog(int dlg, int a1, int a2);
+void he_RunSchutzgeldMsg(int dlg, int a1, int a2);
 
 int d2_CheckTutCh4Cat12Action78Gate(int* m);
 int d2_ConfirmPatrol(int unused, char* str);
@@ -212,7 +212,7 @@ void d2_SetQuadVertexColor(int* v, unsigned char r, unsigned char g, unsigned ch
 #endif
 
 #ifndef REBREW_SERVER
-void d2_HandleTalentLevelDialog(void* p);
+void he_RunTalentStufe(void* p);
 #endif
 
 #ifndef REBREW_SERVER

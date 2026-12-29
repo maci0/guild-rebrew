@@ -8,7 +8,7 @@
   "summary": "Modal loop that creates the scrolling parchment (Perga), updates it every frame and destroys it after a right click ends the frame loop.",
   "sources": [
     {
-      "function": "d2_RunScrollPerga",
+      "function": "misc_TestScrollPerga",
       "module": "GOLDTL",
       "va": "0x005b4460",
       "status": "RELOC",
@@ -28,14 +28,14 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The parchment exists (between d2_CreateScrollPerga and d2_DestroyScrollPerga)."
+      "doc": "The parchment exists (between sv_OpenScrollPerga and sv_CloseScrollPerga)."
     }
   ],
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunScrollPerga()",
-      "doc": "The game shows a scrolling parchment text, set up in d2_CreateScrollPerga and not visible here."
+      "label": "misc_TestScrollPerga()",
+      "doc": "The game shows a scrolling parchment text, set up in sv_OpenScrollPerga and not visible here."
     },
     {
       "id": "right-click",
@@ -44,7 +44,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -58,7 +58,7 @@
     {
       "id": "scrolling",
       "label": "Scrolling",
-      "doc": "The parchment is on screen and its text scrolls. Frame mask 0x657c7. d2_UpdateScrollPerga runs every frame."
+      "doc": "The parchment is on screen and its text scrolls. Frame mask 0x657c7. sv_UpdateScrollPerga runs every frame."
     },
     {
       "id": "closed",
@@ -76,9 +76,9 @@
         "alive = 1",
         "close_requested = 0"
       ],
-      "src": "d2_RunScrollPerga:3",
+      "src": "misc_TestScrollPerga:3",
       "calls": [
-        "d2_CreateScrollPerga"
+        "sv_OpenScrollPerga"
       ],
       "doc": "The parchment is created and starts scrolling."
     },
@@ -89,7 +89,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunScrollPerga:6",
+      "src": "misc_TestScrollPerga:6",
       "doc": "The player ends the scroll with the right mouse button."
     },
     {
@@ -100,9 +100,9 @@
       "actions": [
         "alive = 0"
       ],
-      "src": "d2_RunScrollPerga:10",
+      "src": "misc_TestScrollPerga:10",
       "calls": [
-        "d2_DestroyScrollPerga"
+        "sv_CloseScrollPerga"
       ],
       "doc": "The parchment is taken off the screen."
     },
@@ -110,9 +110,9 @@
       "from": "scrolling",
       "to": "scrolling",
       "event": "frame",
-      "src": "d2_RunScrollPerga:5",
+      "src": "misc_TestScrollPerga:5",
       "calls": [
-        "d2_UpdateScrollPerga"
+        "sv_UpdateScrollPerga"
       ],
       "doc": "The text moves on by one frame."
     }

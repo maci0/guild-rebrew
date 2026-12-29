@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot filled the owner's popup field +0x74."
+      "doc": "he_OpenForm filled the owner's popup field +0x74."
     },
     {
       "name": "tutorial_hud",
@@ -129,7 +129,7 @@
       "to": "create",
       "event": "open",
       "calls": [
-        "d2_CreateActionPopupSlot"
+        "he_OpenForm"
       ],
       "doc": "The tutorial asks for its explanation popup.",
       "src": "d2_OpenTutorialMainDialog:13"
@@ -198,8 +198,8 @@
         "ret = 1"
       ],
       "calls": [
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice"
+        "sb_IsSamplePlaying",
+        "sb_Stop"
       ],
       "doc": "The player clicked continue, which cuts off a voice line still playing.",
       "src": "d2_PollTutorialVoiceDone:23"
@@ -223,8 +223,8 @@
         "ret = 1"
       ],
       "calls": [
-        "sb_CheckVoicePlaying",
-        "sb_StopVoice"
+        "sb_IsSamplePlaying",
+        "sb_Stop"
       ],
       "doc": "The player pressed Enter instead of clicking, which cuts off a voice line still playing.",
       "src": "d2_PollTutorialVoiceDone:33"

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1379 4364" width="1379" height="4364" role="img" aria-labelledby="t d" data-machine="cm-command-dispatch-20-3f" data-key="3ad03f4e1d6d" data-body="0 74 1379 4290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1355 4364" width="1355" height="4364" role="img" aria-labelledby="t d" data-machine="cm-command-dispatch-20-3f" data-key="85f0366d95dd" data-body="0 74 1355 4290">
 <title id="t">Command ids 0x20 to 0x3f</title><desc id="d">Handler routing for command ids 0x20 to 0x3f: system, crime, cutscene, movement and building commands. Each id has one client handler and one server handler.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -25,10 +25,10 @@
 .fa-head{fill:#5a669a;fill:context-stroke}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="1379" height="4364" rx="10"/>
+<rect class="fa-bg" width="1355" height="4364" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · commands · 33 states · 96 transitions</text>
 <text class="fa-title" x="24" y="53">Command ids 0x20 to 0x3f</text>
-<line class="fa-rule" x1="24" y1="66" x2="673.5" y2="66"/><line class="fa-rule" x1="705.5" y1="66" x2="1355" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="689.5" cy="66.0" r="7"/><circle cx="689.5" cy="66.0" r="2.4"/><line x1="696.5" y1="66.0" x2="699.5" y2="66.0"/><line x1="694.4" y1="70.9" x2="696.6" y2="73.1"/><line x1="689.5" y1="73.0" x2="689.5" y2="76.0"/><line x1="684.6" y1="70.9" x2="682.4" y2="73.1"/><line x1="682.5" y1="66.0" x2="679.5" y2="66.0"/><line x1="684.6" y1="61.1" x2="682.4" y2="58.9"/><line x1="689.5" y1="59.0" x2="689.5" y2="56.0"/><line x1="694.4" y1="61.1" x2="696.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="661.5" y2="66"/><line class="fa-rule" x1="693.5" y1="66" x2="1331" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="677.5" cy="66.0" r="7"/><circle cx="677.5" cy="66.0" r="2.4"/><line x1="684.5" y1="66.0" x2="687.5" y2="66.0"/><line x1="682.4" y1="70.9" x2="684.6" y2="73.1"/><line x1="677.5" y1="73.0" x2="677.5" y2="76.0"/><line x1="672.6" y1="70.9" x2="670.4" y2="73.1"/><line x1="670.5" y1="66.0" x2="667.5" y2="66.0"/><line x1="672.6" y1="61.1" x2="670.4" y2="58.9"/><line x1="677.5" y1="59.0" x2="677.5" y2="56.0"/><line x1="682.4" y1="61.1" x2="684.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
 <path class="fa-line" d="M40.0,2121.0 C40.0,2121.0 62.0,2121.0 84.0,2121.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,2121.0 C40.0,2121.0 62.0,2121.0 84.0,2121.0"/></g>
@@ -690,16 +690,16 @@
 <text x="1142.5" y="3274" text-anchor="middle">0x22 cmdt_ADD_STRAFTAT</text>
 </g>
 <g class="fa-state" data-id="c23">
-<rect x="1032" y="3114" width="236" height="44" rx="22"/>
-<text x="1150" y="3141" text-anchor="middle">0x23 cm_ExRemoveStraftat</text>
+<rect x="1032" y="3114" width="221" height="44" rx="22"/>
+<text x="1142.5" y="3141" text-anchor="middle">0x23 cm_ExKillStraftat</text>
 </g>
 <g class="fa-state" data-id="c24">
-<rect x="1032" y="55" width="221" height="44" rx="22"/>
-<text x="1142.5" y="82" text-anchor="middle">0x24 cm_ExLinkEvidence</text>
+<rect x="1032" y="55" width="197" height="44" rx="22"/>
+<text x="1130.5" y="82" text-anchor="middle">0x24 cm_ExAddBeweis</text>
 </g>
 <g class="fa-state" data-id="c25">
-<rect x="1032" y="2582" width="260" height="44" rx="22"/>
-<text x="1162" y="2609" text-anchor="middle">0x25 cm_ExClearEvidenceLink</text>
+<rect x="1032" y="2582" width="205" height="44" rx="22"/>
+<text x="1134.5" y="2609" text-anchor="middle">0x25 cm_ExKillBeweis</text>
 </g>
 <g class="fa-state" data-id="c26">
 <rect x="1032" y="3513" width="213" height="44" rx="22"/>
@@ -710,16 +710,16 @@
 <text x="1150" y="3407" text-anchor="middle">0x27 cmdt_ALLOC_CUTSCENE</text>
 </g>
 <g class="fa-state" data-id="c28">
-<rect x="1032" y="853" width="276" height="44" rx="22"/>
-<text x="1170" y="880" text-anchor="middle">0x28 cm_ExCreateCutsceneEntry</text>
+<rect x="1032" y="853" width="229" height="44" rx="22"/>
+<text x="1146.5" y="880" text-anchor="middle">0x28 cm_ExAllocCutscene</text>
 </g>
 <g class="fa-state" data-id="c29">
-<rect x="1032" y="1252" width="299" height="44" rx="22"/>
-<text x="1181.5" y="1279" text-anchor="middle">0x29 cm_ExAddCutsceneParticipant</text>
+<rect x="1032" y="1252" width="276" height="44" rx="22"/>
+<text x="1170" y="1279" text-anchor="middle">0x29 cm_ExAddPlayerToCutscene</text>
 </g>
 <g class="fa-state" data-id="c2a">
-<rect x="1032" y="4045" width="323" height="44" rx="22"/>
-<text x="1193.5" y="4072" text-anchor="middle">0x2a cm_ExRemoveCutsceneParticipant</text>
+<rect x="1032" y="4045" width="276" height="44" rx="22"/>
+<text x="1170" y="4072" text-anchor="middle">0x2a cm_ExDelPlayerInCutscene</text>
 </g>
 <g class="fa-state" data-id="c2b">
 <rect x="1032" y="188" width="283" height="44" rx="22"/>
@@ -746,12 +746,12 @@
 <text x="1166" y="2210" text-anchor="middle">0x30 cm_ExChrGotoSceneObject</text>
 </g>
 <g class="fa-state" data-id="c31">
-<rect x="1032" y="1119" width="299" height="44" rx="22"/>
-<text x="1181.5" y="1146" text-anchor="middle">0x31 cm_ExCancelCharacterActions</text>
+<rect x="1032" y="1119" width="189" height="44" rx="22"/>
+<text x="1126.5" y="1146" text-anchor="middle">0x31 cm_ExChrAbort</text>
 </g>
 <g class="fa-state" data-id="c32">
-<rect x="1032" y="1385" width="268" height="44" rx="22"/>
-<text x="1166" y="1412" text-anchor="middle">0x32 cm_SetCharacterPosition</text>
+<rect x="1032" y="1385" width="197" height="44" rx="22"/>
+<text x="1130.5" y="1412" text-anchor="middle">0x32 cm_ExChrSetPos</text>
 </g>
 <g class="fa-state" data-id="c33">
 <rect x="1032" y="720" width="252" height="44" rx="22"/>
@@ -766,12 +766,12 @@
 <text x="1154" y="1013" text-anchor="middle">0x35 cm_ExChrGotoBuilding</text>
 </g>
 <g class="fa-state" data-id="c36">
-<rect x="1032" y="2981" width="182" height="44" rx="22"/>
-<text x="1123" y="3008" text-anchor="middle">0x36 cm_ExUseGate</text>
+<rect x="1032" y="2981" width="205" height="44" rx="22"/>
+<text x="1134.5" y="3008" text-anchor="middle">0x36 cm_ExChrUseGate</text>
 </g>
 <g class="fa-state" data-id="c37">
-<rect x="1032" y="1917" width="299" height="44" rx="22"/>
-<text x="1181.5" y="1944" text-anchor="middle">0x37 cm_ExPlayCharacterAnimation</text>
+<rect x="1032" y="1917" width="205" height="44" rx="22"/>
+<text x="1134.5" y="1944" text-anchor="middle">0x37 cm_ExChrPlayAni</text>
 </g>
 <g class="fa-state" data-id="c38">
 <rect x="1032" y="454" width="252" height="44" rx="22"/>

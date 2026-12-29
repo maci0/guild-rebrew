@@ -4,7 +4,7 @@ Generated from [`data/engine3d/ch-low-poly-mode.json`](../../data/engine3d/ch-lo
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md) / [Apply graphics options to the engine](d3-graphics-options-apply.md)
 
-ch_SetLowPolyMode applies the character detail option to every character slot and stores ch_LowPolyMode = 2 - option. Characters either get a low poly stand-in model for distant views or lose it. A cutscene forces 0 while it runs and puts the previous value back afterwards.
+ch_SetCharacterDetail applies the character detail option to every character slot and stores ch_LowPolyMode = 2 - option. Characters either get a low poly stand-in model for distant views or lose it. A cutscene forces 0 while it runs and puts the previous value back afterwards.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-low-poly-mode)
 
@@ -46,9 +46,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | set | `mode == 0` | 2 Stand-ins on (option 0) | Lowest character detail: each character without a stand-in gets one built in its own scene context. |  | `d3_SelectSceneContext` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetLowPolyMode:20` |
-| 1 | any state | set | `mode == 1` | 1 Stand-ins on (option 1) | Medium character detail: stand-ins are built the same way, only the stored mode differs. |  | `d3_SelectSceneContext` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetLowPolyMode:20` |
-| 2 | any state | set | `mode == 2` | 0 Stand-ins off (option 2) | Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed. |  | `d3_SelectSceneContext` `d3_RemoveObjectAnim` `d3_DestroyObject` | `ch_SetLowPolyMode:13` |
+| 0 | any state | set | `mode == 0` | 2 Stand-ins on (option 0) | Lowest character detail: each character without a stand-in gets one built in its own scene context. |  | `d3_SelectUniverse` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetCharacterDetail:20` |
+| 1 | any state | set | `mode == 1` | 1 Stand-ins on (option 1) | Medium character detail: stand-ins are built the same way, only the stored mode differs. |  | `d3_SelectUniverse` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetCharacterDetail:20` |
+| 2 | any state | set | `mode == 2` | 0 Stand-ins off (option 2) | Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed. |  | `d3_SelectUniverse` `d3t_KillAllAnimations` `d3_KillObject` | `ch_SetCharacterDetail:13` |
 | 3 | 2 Stand-ins on (option 0) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 2` |  | `0x004e5cbf` |
 | 4 | 1 Stand-ins on (option 1) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 1` |  | `0x004e5cbf` |
 | 5 | 0 Stand-ins off (option 2) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 0` |  | `0x004e5cbf` |
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `set` | ch_SetLowPolyMode(mode) | The character detail option is applied to all characters. |
+| `set` | ch_SetCharacterDetail(mode) | The character detail option is applied to all characters. |
 | `cutscene-start` | cut_ExecuteCutscene: start | A cutscene begins playing after its screen fade. |
 | `cutscene-end` | cut_ExecuteCutscene: end | The cutscene has ended and its characters are destroyed. |
 
@@ -75,11 +75,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_SetLowPolyMode` | C source | EXACT | GOLDTL `0x00403330` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_SetCharacterDetail` | C source | EXACT | GOLDTL `0x00403330` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 | `cut_ExecuteCutscene` | native disassembly | EXACT | GOLDTL `0x004e5a00` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 
 ## Notes
 
 - The function loops over all 0x300 character slots, quietly selects each character's scene context and finally restores the previous one.
-- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:158) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:248), skipped when the cutscene leaves through the jump at 0x004e5ed5.
+- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetCharacterDetail only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:162) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:252), skipped when the cutscene leaves through the jump at 0x004e5ed5.
 - For an argument above 2 no stand-in work is done but 2 - mode is still stored.

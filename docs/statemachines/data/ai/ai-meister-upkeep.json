@@ -5,7 +5,7 @@
   "parent": "ai-overview",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the trade's specific duty. It was read from the native call sequence of ai_CalcMeisterWache.",
+  "summary": "The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_CalcMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the trade's specific duty. It was read from the native call sequence of ai_CalcMeisterWache.",
   "sources": [
     {
       "function": "ai_CalcMeisterWache",
@@ -27,7 +27,7 @@
     {
       "id": "pass",
       "label": "ai_CalcMeisterWache(meister)",
-      "doc": "ai_EvaluateMeister routes the building to its master routine."
+      "doc": "ai_CalcMeister routes the building to its master routine."
     },
     {
       "id": "next",
@@ -68,7 +68,7 @@
     {
       "id": "upgrade",
       "label": "Capacity upgrade",
-      "doc": "The master tries to get more storage space for his building. gm_TryAutoUpgradeBuildingSlots runs first, then the master's own paid upgrade request for the store.",
+      "doc": "The master tries to get more storage space for his building. ai_MeisterLagerBauen runs first, then the master's own paid upgrade request for the store.",
       "machine": "ai-ausbau-upgrade-request"
     },
     {
@@ -97,7 +97,7 @@
       "event": "pass",
       "guard": "has_store",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "ai_CollectGoodsResources"
       ],
       "doc": "The building has a goods store (object 0x2a), so the economic part runs.",
@@ -150,7 +150,7 @@
       "to": "upgrade",
       "event": "next",
       "calls": [
-        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_MeisterLagerBauen",
         "ai_RequestAusbauUpgrade"
       ],
       "doc": "The pass moves on: capacity upgrade.",
@@ -161,7 +161,7 @@
       "to": "stall",
       "event": "next",
       "calls": [
-        "ai_UpgradeMasterBuilding"
+        "ai_MeisterUpgrades"
       ],
       "doc": "The pass moves on: buy stall goods.",
       "src": "0x004803b9"
@@ -194,7 +194,7 @@
   ],
   "notes": [
     "ai_CalcMeisterWache: GOLDTL 0x00480330. The call order 0x00480354 to 0x004803c5 was confirmed in the disassembly.",
-    "ai_CalcMeisterDiebe (GOLDTL 0x004813b0, RELOC) and ai_CalcMeisterRaeuber (0x004823c0) show the same chain in their C bodies (ai_CalcMeisterDiebe:37-57, ai_CalcMeisterRaeuber:39-48). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:54).",
+    "ai_CalcMeisterDiebe (GOLDTL 0x004813b0, RELOC) and ai_CalcMeisterRaeuber (0x004823c0) show the same chain in their C bodies (ai_CalcMeisterDiebe:36-56, ai_CalcMeisterRaeuber:39-48). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_PickWorkersForTraining only when its building holds object 0x60 (ai_CalcMeisterDiebe:53).",
     "Workshop masters of producing trades use ai-master-production instead; the warehouse master (Lager) uses the choice described in ai-meister-trade."
   ]
 }

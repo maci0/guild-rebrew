@@ -1,6 +1,6 @@
 {
   "id": "app-io-entity-name-format",
-  "title": "Person name layouts (io_FormatEntityNameMarkup)",
+  "title": "Person name layouts (io_SpielerNameMitUmbruch)",
   "level": 2,
   "parent": "app-overview",
   "subsystem": "app",
@@ -8,7 +8,7 @@
   "summary": "Builds the display name of a character in one of nine layouts selected by the format argument, from the first name, family name, sex, titles and offices stored in the entity slot. name_variant 2 produces the possessive form.",
   "sources": [
     {
-      "function": "io_FormatEntityNameMarkup",
+      "function": "io_SpielerNameMitUmbruch",
       "module": "GOLDTL",
       "va": "0x005186c0",
       "basis": "source",
@@ -50,7 +50,7 @@
   "events": [
     {
       "id": "format",
-      "label": "io_FormatEntityNameMarkup()",
+      "label": "io_SpielerNameMitUmbruch()",
       "doc": "Some text code asks for the display name of an entity in a given layout."
     },
     {
@@ -149,7 +149,7 @@
         "ret = 0"
       ],
       "doc": "No such entity: a placeholder text is written.",
-      "src": "io_FormatEntityNameMarkup:9"
+      "src": "io_SpielerNameMitUmbruch:9"
     },
     {
       "from": "check",
@@ -160,7 +160,7 @@
         "ret = 1"
       ],
       "doc": "The entity is the town, so its name comes from the town table.",
-      "src": "io_FormatEntityNameMarkup:21"
+      "src": "io_SpielerNameMitUmbruch:21"
     },
     {
       "from": "check",
@@ -171,7 +171,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 1.",
-      "src": "io_FormatEntityNameMarkup:29"
+      "src": "io_SpielerNameMitUmbruch:29"
     },
     {
       "from": "check",
@@ -182,7 +182,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 2.",
-      "src": "io_FormatEntityNameMarkup:41"
+      "src": "io_SpielerNameMitUmbruch:41"
     },
     {
       "from": "check",
@@ -193,7 +193,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 3.",
-      "src": "io_FormatEntityNameMarkup:54"
+      "src": "io_SpielerNameMitUmbruch:54"
     },
     {
       "from": "check",
@@ -204,7 +204,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 4.",
-      "src": "io_FormatEntityNameMarkup:98"
+      "src": "io_SpielerNameMitUmbruch:98"
     },
     {
       "from": "check",
@@ -215,7 +215,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 5.",
-      "src": "io_FormatEntityNameMarkup:136"
+      "src": "io_SpielerNameMitUmbruch:136"
     },
     {
       "from": "check",
@@ -226,7 +226,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 6.",
-      "src": "io_FormatEntityNameMarkup:143"
+      "src": "io_SpielerNameMitUmbruch:143"
     },
     {
       "from": "check",
@@ -237,7 +237,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 7.",
-      "src": "io_FormatEntityNameMarkup:161"
+      "src": "io_SpielerNameMitUmbruch:161"
     },
     {
       "from": "check",
@@ -248,7 +248,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 8.",
-      "src": "io_FormatEntityNameMarkup:185"
+      "src": "io_SpielerNameMitUmbruch:185"
     },
     {
       "from": "check",
@@ -259,70 +259,70 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 9.",
-      "src": "io_FormatEntityNameMarkup:213"
+      "src": "io_SpielerNameMitUmbruch:213"
     },
     {
       "from": "first-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:29"
+      "src": "io_SpielerNameMitUmbruch:29"
     },
     {
       "from": "title-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:41"
+      "src": "io_SpielerNameMitUmbruch:41"
     },
     {
       "from": "office-full-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:54"
+      "src": "io_SpielerNameMitUmbruch:54"
     },
     {
       "from": "role-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:98"
+      "src": "io_SpielerNameMitUmbruch:98"
     },
     {
       "from": "office-only",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:136"
+      "src": "io_SpielerNameMitUmbruch:136"
     },
     {
       "from": "family-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:143"
+      "src": "io_SpielerNameMitUmbruch:143"
     },
     {
       "from": "full-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:161"
+      "src": "io_SpielerNameMitUmbruch:161"
     },
     {
       "from": "titled-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:185"
+      "src": "io_SpielerNameMitUmbruch:185"
     },
     {
       "from": "status-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:213"
+      "src": "io_SpielerNameMitUmbruch:213"
     },
     {
       "from": "check",
@@ -332,13 +332,13 @@
         "ret = 1"
       ],
       "doc": "An unknown layout number writes nothing but still returns 1.",
-      "src": "io_FormatEntityNameMarkup:28"
+      "src": "io_SpielerNameMitUmbruch:28"
     }
   ],
   "notes": [
     "RELOC in GoldTL (0x5186c0), GoldDETL (0x503130) and Gold (0x514ec0).",
     "The range test rejects index 0xfffe first, so the placeholder branch for 0xfffe that follows it cannot be reached.",
-    "No C source calls this function by name. In GoldTL it is called at 0x0052dfa9 (d2_ShowBuildingInfoPanel), 0x0052e68b (d2_OpenBuildingInfoPanel), 0x0052e865 (d2_OpenPersonInfoPanel), 0x0052eab7 and 0x0052ef09 (d2_UpdateSelectionPanel area), the building and person panels.",
+    "No C source calls this function by name. In GoldTL it is called at 0x0052dfa9 (sv_InfopanelGebaeude), 0x0052e68b (sv_InfopanelStandard), 0x0052e865 (sv_InfopanelPersonen), 0x0052eab7 and 0x0052ef09 (sv_UpdateInfoForm area), the building and person panels.",
     "The text bank base numbers come in pairs selected by byte +9 of the slot (sex). In the game's text data the lower base of each pair is the male bank (keys _TITEL_MAENNLICH 0x114, _BERUFE_MAENNLICH 0x130, _PERSONAL_MAENNLICH 0x20d, _AEMTER_MAENNLICH 0x253) and the higher the female bank (0x11e, 0x18f, 0x230, 0x27b), so byte +9 is 0 for men and nonzero for women."
   ]
 }

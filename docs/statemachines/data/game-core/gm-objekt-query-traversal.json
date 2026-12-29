@@ -9,7 +9,7 @@
   "stateVar": "gm_ObjectQueryTraversalDepth",
   "sources": [
     {
-      "function": "gm_NextEntityQueryMatch",
+      "function": "gm_fn_Objekt",
       "module": "GOLDTL",
       "va": "0x00502850",
       "basis": "source"
@@ -81,14 +81,14 @@
         "depth++"
       ],
       "doc": "Only while gm_QueryActive is set: the start record's child list is pushed.",
-      "src": "gm_NextEntityQueryMatch:16"
+      "src": "gm_fn_Objekt:16"
     },
     {
       "from": "walking",
       "to": "walking",
       "event": "first",
       "doc": "The start object has no contents to remember, or nested search is off.",
-      "src": "gm_NextEntityQueryMatch:15"
+      "src": "gm_fn_Objekt:15"
     },
     {
       "from": "walking",
@@ -99,7 +99,7 @@
         "depth++"
       ],
       "doc": "Move to the sibling and push its child list head.",
-      "src": "gm_NextEntityQueryMatch:93"
+      "src": "gm_fn_Objekt:93"
     },
     {
       "from": "walking",
@@ -107,7 +107,7 @@
       "event": "advance",
       "guard": "has_sibling",
       "doc": "The lookup moves to the next object in the same container.",
-      "src": "gm_NextEntityQueryMatch:88"
+      "src": "gm_fn_Objekt:88"
     },
     {
       "from": "walking",
@@ -115,7 +115,7 @@
       "event": "advance",
       "guard": "include_children && depth > 0 && has_kids",
       "doc": "Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged.",
-      "src": "gm_NextEntityQueryMatch:100"
+      "src": "gm_fn_Objekt:100"
     },
     {
       "from": "walking",
@@ -126,14 +126,14 @@
         "depth--"
       ],
       "doc": "Pop one child list head as the new cursor.",
-      "src": "gm_NextEntityQueryMatch:100"
+      "src": "gm_fn_Objekt:100"
     },
     {
       "from": "walking",
       "to": "ended",
       "event": "advance",
       "doc": "Cursor becomes 0 and the next call returns null.",
-      "src": "gm_NextEntityQueryMatch:89"
+      "src": "gm_fn_Objekt:89"
     },
     {
       "from": "ended",
@@ -142,8 +142,8 @@
       "actions": [
         "depth = 0"
       ],
-      "doc": "A new gm_QueryEntities call resets the depth to 0 and sets a new cursor.",
-      "src": "SERVER.gm_QueryEntities:24"
+      "doc": "A new gm_ff_Objekt call resets the depth to 0 and sets a new cursor.",
+      "src": "SERVER.gm_ff_Objekt:24"
     }
   ],
   "notes": [

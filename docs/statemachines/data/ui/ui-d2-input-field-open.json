@@ -110,7 +110,7 @@
         "ret = -1"
       ],
       "calls": [
-        "ReportMessage"
+        "err_Inform"
       ],
       "doc": "All 127 usable slots are taken. An error message is reported.",
       "src": "d2_OpenInputIcon:86"

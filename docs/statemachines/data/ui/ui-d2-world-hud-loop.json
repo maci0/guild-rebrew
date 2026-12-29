@@ -110,7 +110,7 @@
     },
     {
       "id": "exit",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The town view frame loop ends."
     }
   ],
@@ -119,12 +119,12 @@
     {
       "id": "setup",
       "label": "Setup",
-      "doc": "Resets the world scene, rebuilds floor geometry if dirty, saves mouse bounds. With client mode bit 4 it may open d2_ChooseWappen; with bit 1 on turn tick 1 it snaps the camera to the first own building that is not the residence."
+      "doc": "Resets the world scene, rebuilds floor geometry if dirty, saves mouse bounds. With client mode bit 4 it may open ob_ChooseWappenInGame; with bit 1 on turn tick 1 it snaps the camera to the first own building that is not the residence."
     },
     {
       "id": "town",
       "label": "Town view frame loop",
-      "doc": "Loop flags 0x67fff. Calls lc_PlayerInJail while the jail byte is positive, d3_UpdateCameraController, d3_HandleCameraLevelKey and d2_HandleMarketSquareObjects each frame.",
+      "doc": "Loop flags 0x67fff. Calls lc_PlayerInJail while the jail byte is positive, sv_HandleScrolling, d3_HandleCameraLevelKey and d2_HandleMarketSquareObjects each frame.",
       "machine": "ui-d2-world-hud-smoke-phase"
     },
     {
@@ -146,7 +146,7 @@
     {
       "id": "teardown",
       "label": "Teardown",
-      "doc": "Stops ambience, clears tooltip, banner and selection, resets cursor state, restores the saved mouse bounds and calls main_RunFrameLoop(0, 0x67fff).",
+      "doc": "Stops ambience, clears tooltip, banner and selection, resets cursor state, restores the saved mouse bounds and calls MASTER(0, 0x67fff).",
       "kind": "final"
     }
   ],
@@ -159,15 +159,15 @@
         "inHud = 1"
       ],
       "calls": [
-        "gm_GetSeason",
-        "d3_ResetWorldSceneState",
-        "d3_BuildFloorGeometry",
-        "d2_ChooseWappen",
+        "gm_time_GetRealSeason",
+        "init_PrepareCity",
+        "d3fl_CalcDivision",
+        "ob_ChooseWappenInGame",
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",
         "d3_SnapCameraToEntity",
-        "snd_PlayMarketAmbient",
-        "tb_SetCallbackPaused"
+        "snd_InitMarket",
+        "tb_PauseFunction"
       ],
       "src": "d2_RunWorldHudLoop:16",
       "doc": "The player arrives in the town view. Ambient sound starts and the game clock runs."
@@ -318,12 +318,12 @@
         "inHud = 0"
       ],
       "calls": [
-        "snd_StopMarketAmbient",
+        "snd_DestroyMarket",
         "d2_SetMouseTooltip",
         "d2_ShowStatusBanner",
-        "sv_ResetSelectionState",
-        "io_SetMouseCursorPos",
-        "main_RunFrameLoop"
+        "sv_DeselectAllObjects",
+        "ctr_SetMouse",
+        "MASTER"
       ],
       "src": "d2_RunWorldHudLoop:194",
       "doc": "The town view frame loop reports that it is finished; this function does not show why."

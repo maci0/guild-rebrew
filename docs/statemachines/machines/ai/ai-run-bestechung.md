@@ -40,14 +40,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind != 7 \|\| o2_kind != 0x12 \|\| !target_ok` | Rejected | Not a bribe order, or the person is gone. | `ret = 0`<br>returns `0` |  | `ai_RunBestechung:9` |
-| 1 | any state | run |  | Bribe paid | The briber hands over the money. A human player reads who bribed them and how much (text 0x1751). | `ret = 9`<br>`favor_factor = bonus ? 6 : 4`<br>`notified = target_human`<br>returns `9` | `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `cm_RequestChangeBits` `he_PostEntityMessage` | `ai_RunBestechung:19` |
+| 0 | any state | run | `o1_kind != 7 \|\| o2_kind != 0x12 \|\| !target_ok` | Rejected | Not a bribe order, or the person is gone. | `ret = 0`<br>returns `0` |  | `am_ExecBestechung:9` |
+| 1 | any state | run |  | Bribe paid | The briber hands over the money. A human player reads who bribed them and how much (text 0x1751). | `ret = 9`<br>`favor_factor = bonus ? 6 : 4`<br>`notified = target_human`<br>returns `9` | `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `cm_RequestChangeBits` `he_PostEntityMessage` | `am_ExecBestechung:19` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `run` | ai_RunBestechung() | ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
+| `run` | am_ExecBestechung() | am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector. |
 
 ## Variables
 
@@ -60,13 +60,13 @@ stateDiagram-v2
 | `target_human` | input | bool | 0 |  | The target is a human player (kind 6 or 7). |
 | `favor_factor` | output | int | 0 |  | Multiplier used for the favor gain. |
 | `notified` | output | bool | 0 |  | A message was posted to the target. |
-| `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
+| `ret` | output | int | 0 |  | Value returned to am_ExecMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunBestechung` | C source | EXACT | GOLDTL `0x00496ca0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_ExecBestechung` | C source | EXACT | GOLDTL `0x00496ca0` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 

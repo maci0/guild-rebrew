@@ -76,11 +76,11 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `office7_occupied` | input | bool | 1 |  | amt_HasOccupiedOfficeType7() returned nonzero. Polled every frame. |
+| `office7_occupied` | input | bool | 1 |  | amt_EhrenamtExists() returned nonzero. Polled every frame. |
 | `sub_result` | input | int | 1 |  | Value returned by the sub dialog. Nonzero is the picked record. |
 | `has_callback` | input | bool | 0 |  | The callback argument is not null. |
 | `keep_open` | input | bool | 0 |  | Query byte +0x14 has mask 4 set: the caller wants the overview to stay open after a pick. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `btn8_enabled` | output | bool | 1 |  | Ninth picture button is clickable (fields +0x5c = 1, +0x1d0 = 3). |
 | `result` | output | int | 0 |  | Return value: the picked person record, or 0 when nobody was picked. |
 

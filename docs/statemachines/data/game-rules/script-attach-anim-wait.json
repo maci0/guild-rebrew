@@ -1,21 +1,21 @@
 {
   "id": "script-attach-anim-wait",
-  "title": "Script command AttachAnim wait",
+  "title": "Script command ecmd_AttachAnim wait",
   "level": 4,
   "parent": "map-game-rules-missions",
   "subsystem": "game-rules",
   "kind": "protocol",
-  "summary": "The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.",
+  "summary": "The scene script commands ecmd_AttachAnim and ecmd_AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is polled until none of the character's three animation slots is busy.",
   "stateVar": "evt_CurrentScript + 0xc60 (wait function pointer)",
   "sources": [
     {
-      "function": "AttachAnim",
+      "function": "ecmd_AttachAnim",
       "module": "GOLDTL",
       "va": "0x0040ed40",
       "basis": "source"
     },
     {
-      "function": "AttachAnimLooped",
+      "function": "ecmd_AttachAnimLooped",
       "module": "GOLDTL",
       "va": "0x0040eff0",
       "basis": "source"
@@ -48,13 +48,13 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_AttachAnimationToContext was called."
+      "doc": "d3a_Attach was called."
     }
   ],
   "events": [
     {
       "id": "command",
-      "label": "AttachAnim(character, animation, kind)",
+      "label": "ecmd_AttachAnim(character, animation, kind)",
       "doc": "The script reaches the command."
     },
     {
@@ -68,12 +68,12 @@
     {
       "id": "running",
       "label": "Script running",
-      "doc": "The script executes commands. No AttachAnim wait is pending."
+      "doc": "The script executes commands. No ecmd_AttachAnim wait is pending."
     },
     {
       "id": "waiting",
       "label": "Waiting for animation",
-      "doc": "The script sleeps until the character has finished the animation. +0xc60 of the script holds AttachAnim as wait function."
+      "doc": "The script sleeps until the character has finished the animation. +0xc60 of the script holds ecmd_AttachAnim as wait function."
     }
   ],
   "transitions": [
@@ -86,12 +86,12 @@
         "attached = valid"
       ],
       "calls": [
-        "d3_FindAnimByName",
+        "d3a_Find",
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "doc": "The .baf animation is loaded if needed and queued on the character. Because the script is in blocking mode it goes to sleep until the animation ends.",
-      "src": "AttachAnim:54"
+      "src": "ecmd_AttachAnim:54"
     },
     {
       "from": "running",
@@ -101,12 +101,12 @@
         "attached = valid"
       ],
       "calls": [
-        "d3_FindAnimByName",
+        "d3a_Find",
         "d3_LoadAnimStream",
-        "d3_AttachAnimationToContext"
+        "d3a_Attach"
       ],
       "doc": "The animation is queued on the character and the script carries on at once.",
-      "src": "AttachAnim:51"
+      "src": "ecmd_AttachAnim:51"
     },
     {
       "from": "waiting",
@@ -114,19 +114,19 @@
       "event": "poll",
       "guard": "slots_busy",
       "doc": "The character is still animating, so the wait function is registered again and the script stays asleep.",
-      "src": "AttachAnim:24"
+      "src": "ecmd_AttachAnim:24"
     },
     {
       "from": "waiting",
       "to": "running",
       "event": "poll",
       "doc": "All three animation slots are empty. The wait is not renewed and the script resumes with its next command.",
-      "src": "AttachAnim:28"
+      "src": "ecmd_AttachAnim:28"
     }
   ],
   "notes": [
-    "AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped:54).",
-    "The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (AttachAnim:18).",
-    "AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped:24)."
+    "ecmd_AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. ecmd_AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'ecmd_AttachAnimLooped(): Could not find animation-file...' when the attach fails (ecmd_AttachAnimLooped:54).",
+    "The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (ecmd_AttachAnim:18).",
+    "ecmd_AttachAnimLooped also tests the draw data pointer for null in the poll loop (ecmd_AttachAnimLooped:24)."
   ]
 }

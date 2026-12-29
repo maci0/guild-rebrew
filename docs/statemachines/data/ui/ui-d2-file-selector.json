@@ -8,7 +8,7 @@
   "summary": "Modal file list (form menu\\fileselector). In pick mode (mode bit 0) a click on a file row returns that path at once. Otherwise a click copies the name into an edit field and the OK button returns the typed name.",
   "sources": [
     {
-      "function": "d2_OpenFileSelector",
+      "function": "opt_OpenFileSelector",
       "module": "GOLDTL",
       "va": "0x005dfb40",
       "status": "RELOC",
@@ -28,7 +28,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "field_set",
@@ -48,7 +48,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_OpenFileSelector(wait, mode, title, dir, ext, out)",
+      "label": "opt_OpenFileSelector(wait, mode, title, dir, ext, out)",
       "doc": "Another part of the game calls this function, which starts the dialog or menu."
     },
     {
@@ -99,10 +99,10 @@
       "guard": "pick_mode",
       "calls": [
         "d2_LoadForm",
-        "vfs_ListFilesByExtension"
+        "opt_GetFiles"
       ],
       "doc": "The caller asked for pick mode. The files with the requested extension are listed without a name field.",
-      "src": "d2_OpenFileSelector:29"
+      "src": "opt_OpenFileSelector:29"
     },
     {
       "from": "idle",
@@ -110,11 +110,11 @@
       "event": "enter",
       "calls": [
         "d2_LoadForm",
-        "vfs_ListFilesByExtension",
+        "opt_GetFiles",
         "d2_GetWindowListItem"
       ],
       "doc": "The caller asked for name entry. The file list is shown together with an edit field and an OK button.",
-      "src": "d2_OpenFileSelector:30"
+      "src": "opt_OpenFileSelector:30"
     },
     {
       "from": "open-pick",
@@ -128,7 +128,7 @@
         "sprintf"
       ],
       "doc": "The player clicks a file in pick mode. That file's path is returned to the caller and the dialog closes.",
-      "src": "d2_OpenFileSelector:55"
+      "src": "opt_OpenFileSelector:55"
     },
     {
       "from": "open-name",
@@ -141,7 +141,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The player clicks a file in name mode. Its name is copied into the edit field so it can be reused or edited.",
-      "src": "d2_OpenFileSelector:61"
+      "src": "opt_OpenFileSelector:61"
     },
     {
       "from": "open-name",
@@ -156,7 +156,7 @@
         "sprintf"
       ],
       "doc": "The player presses OK. The text in the name field becomes the returned path and the dialog closes.",
-      "src": "d2_OpenFileSelector:67"
+      "src": "opt_OpenFileSelector:67"
     },
     {
       "from": "open-pick",
@@ -166,7 +166,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenFileSelector:49"
+      "src": "opt_OpenFileSelector:49"
     },
     {
       "from": "open-name",
@@ -176,7 +176,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenFileSelector:49"
+      "src": "opt_OpenFileSelector:49"
     },
     {
       "from": "open-pick",
@@ -186,7 +186,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenFileSelector:48"
+      "src": "opt_OpenFileSelector:48"
     },
     {
       "from": "open-name",
@@ -196,11 +196,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenFileSelector:48"
+      "src": "opt_OpenFileSelector:48"
     }
   ],
   "notes": [
-    "The loop tests main_RunFrameLoop before the body, so inputs are read one frame after they occur.",
-    "GOLD (0x005d3600, GOLD.d2_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm."
+    "The loop tests MASTER before the body, so inputs are read one frame after they occur.",
+    "GOLD (0x005d3600, GOLD.opt_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm."
   ]
 }

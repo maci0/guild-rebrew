@@ -25,7 +25,7 @@
         "0": "none",
         "1": "d2_RunCityScrollMapDialog with callback d2_RunSabotageDialog",
         "2": "d2_OpenTargetPicker with callback d2_RunBeatupDialog",
-        "3": "d2_RunTalenteDialog(entity, mode, 2)",
+        "3": "ob_TalentTrainieren(entity, mode, 2)",
         "4": "d2_OpenPaymentTargetPicker"
       },
       "doc": "Last picker or dialog started."
@@ -59,7 +59,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop reports that the menu should end, for example after a right click or a scene change."
     }
   ],
@@ -73,7 +73,7 @@
     {
       "id": "menu",
       "label": "Menu loop",
-      "doc": "The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first main_RunFrameLoop call happens before any text is registered."
+      "doc": "The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first MASTER call happens before any text is registered."
     },
     {
       "id": "closed",
@@ -105,7 +105,7 @@
       ],
       "src": "d2_RunSabotageActionsHud:16",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_RunCityScrollMapDialog"
       ],
       "doc": "The player picks a building to sabotage on the city map and continues in the sabotage order dialog. Building request: a = 1, size = -1, kind = 6, c = 0xe07c43b4, d = 3, id = 0x727, prompt text 0x16ff."
@@ -119,9 +119,9 @@
       ],
       "src": "d2_RunSabotageActionsHud:68",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "d2_OpenTargetPicker",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The player picks a person to have beaten up and continues in the beat up dialog. Person request: size = 0x400, kind = 6, mask from gm_TargetPersonTypeMask and gm_TargetPersonFilter, id = 0x727, prompt text 0x1707."
     },
@@ -134,7 +134,7 @@
       ],
       "src": "d2_RunSabotageActionsHud:82",
       "calls": [
-        "d2_RunTalenteDialog"
+        "ob_TalentTrainieren"
       ],
       "doc": "The talents dialog opens on page 2, which this menu uses for the night actions."
     },

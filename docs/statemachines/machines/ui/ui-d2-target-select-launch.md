@@ -52,15 +52,15 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No picker | start |  | Owner check and routing | An action entry point is called for a building. |  |  | `d2_StartEinbruchTargetSelect:6` |
 | 1 | Owner check and routing | automatic | `blocked \|\| !has_building` | No picker | The owner is blocked or no building was given, so nothing opens. |  |  | `d2_StartEinbruchTargetSelect:6` |
-| 2 | Owner check and routing | automatic | `action == 0` | City map picker | Einbruch: buildings matching filter 0xa07443b4 can be picked, title text 0x19e2, and the pick goes to d2_ConfirmEinbruch. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_ConfirmEinbruch` | `d2_StartEinbruchTargetSelect:20` |
-| 3 | Owner check and routing | automatic | `action == 1` | City map picker | Raubzug: buildings matching filter 0xa07443a0 can be picked, title text 0x1a83, and the pick opens d2_OpenRaubzugDialog. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_OpenRaubzugDialog` | `d2_StartRaubzugTargetSelect:20` |
-| 4 | Owner check and routing | automatic | `action == 2 && is_town_watch` | City map picker | Spy from a town watch building (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6 'Which building do you want to scout?', then d2_ShowThievesGuildSpyDialog. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker:14` |
-| 5 | Owner check and routing | automatic | `action == 2` | City map picker | Spy from another building: filter 0xa7fd43b4 with category 0x20 in the extra word, title text 0x19f6, then d2_ShowThievesGuildSpyDialog. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker:18` |
+| 2 | Owner check and routing | automatic | `action == 0` | City map picker | Einbruch: buildings matching filter 0xa07443b4 can be picked, title text 0x19e2, and the pick goes to d2_ConfirmEinbruch. |  | `d2_InitPlayerBar` `io_sprintf` `d2_RunCityScrollMapDialog` `d2_ConfirmEinbruch` | `d2_StartEinbruchTargetSelect:20` |
+| 3 | Owner check and routing | automatic | `action == 1` | City map picker | Raubzug: buildings matching filter 0xa07443a0 can be picked, title text 0x1a83, and the pick opens d2_OpenRaubzugDialog. |  | `d2_InitPlayerBar` `io_sprintf` `d2_RunCityScrollMapDialog` `d2_OpenRaubzugDialog` | `d2_StartRaubzugTargetSelect:20` |
+| 4 | Owner check and routing | automatic | `action == 2 && is_town_watch` | City map picker | Spy from a town watch building (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6 'Which building do you want to scout?', then d2_ShowThievesGuildSpyDialog. |  | `d2_InitPlayerBar` `io_sprintf` `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker:14` |
+| 5 | Owner check and routing | automatic | `action == 2` | City map picker | Spy from another building: filter 0xa7fd43b4 with category 0x20 in the extra word, title text 0x19f6, then d2_ShowThievesGuildSpyDialog. |  | `d2_InitPlayerBar` `io_sprintf` `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker:18` |
 | 6 | Owner check and routing | automatic | `action == 3` | City map picker | Zollkasse: filter 0xa0744300, any size, and the pick goes to d2_SelectBetriebsPruefungTarget (business audit target). |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` `d2_SelectBetriebsPruefungTarget` | `d2_StartZollkasseTargetSelect:13` |
 | 7 | Owner check and routing | automatic | `action == 4` | Graveyard picker | Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege. |  | `d2_RunGraveyardPickerDialog` `d2_ConfirmGrabpflege` | `d2_StartGrabpflege:4` |
 | 8 | Owner check and routing | automatic |  | No picker | Unknown action value: nothing opens. |  |  | `d2_StartEinbruchTargetSelect:6` |
 | 9 | City map picker | picker-closed |  | No picker | The HUD is restored and the object selection is cleared. |  | `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` | `d2_StartEinbruchTargetSelect:21` |
-| 10 | Graveyard picker | picker-closed |  | No picker | Camera and UI mode are ended. |  | `d3_EndCameraAndUiMode` | `d2_StartGrabpflege:11` |
+| 10 | Graveyard picker | picker-closed |  | No picker | Camera and UI mode are ended. |  | `sv_ZoomOut` | `d2_StartGrabpflege:11` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `action` | input | int | 0 | 0 = Einbruch (burglary), 1 = Raubzug (raid), 2 = Spy, 3 = Zollkasse (customs till), 4 = Grabpflege (grave care) | Which entry point was called. |
-| `blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `blocked` | input | bool | 0 |  | sv_MeisterAktiv(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `has_building` | input | bool | 1 |  | The building pointer is not null. |
 | `is_town_watch` | input | bool | 0 |  | Spy only: the building's prototype category is 0x13, the town watch buildings (Guard House, Town Watch, Garrison in A_Geb.dat). |
 

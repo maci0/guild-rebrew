@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-txt-compile.json`](../../data/runtime/runt
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-txt_OpenText reads the text definition file of the selected language and follows its #include lines to the text source files. For each included file in turn it parses every text entry and its label, packs that file's strings into its own text bank and writes the bank as <file>.res; after the last file it writes, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine:12). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.
+txt_OpenText reads the text definition file of the selected language and follows its #include lines to the text source files. For each included file in turn it parses every text entry and its label, packs that file's strings into its own text bank and writes the bank as <file>.res; after the last file it writes, on request, a C header with the text ids. The engine start calls it once (main_OpenGameEngine:12). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-txt-compile)
 
@@ -71,15 +71,15 @@ stateDiagram-v2
 | 0 | Texts not loaded | open |  | Allocate the entry table | The engine start asks for the texts of the configured language (the string "german" is referenced at 0x0042c124 while the paths are built). | `loaded = 0`<br>`box = 0`<br>`file = 1` |  | `0x0042bfb3` |
 | 1 | Allocate the entry table | automatic | `fail_at == 1` | Compile failed | The allocator has no memory for the entry table. | `box = 1` | `MessageBoxA` | `0x0042bfd3` |
 | 2 | Allocate the entry table | automatic |  | Read the definition file | The table exists and the definition file is opened. |  |  | `0x0042c0d8` |
-| 3 | Read the definition file | automatic | `fail_at == 2` | Compile failed | The definition file is missing, for example after a broken install. | `box = 2` | `MessageBoxA` `m_FreeTracked` | `0x0042c19c` |
+| 3 | Read the definition file | automatic | `fail_at == 2` | Compile failed | The definition file is missing, for example after a broken install. | `box = 2` | `MessageBoxA` `m_free_debug` | `0x0042c19c` |
 | 4 | Read the definition file | automatic | `fail_at == 3` | Parse the text source files | The definition file holds more than 0x60 #define lines. The box is shown after the line was already stored, and the scan goes on (0x0042c479); the run does not end here. | `box = 3` | `MessageBoxA` | `0x0042c473` |
 | 5 | Read the definition file | automatic |  | Parse the text source files | The directives #outputpath (0x0042c1fd), #headerfile (0x0042c24e), #include (0x0042c2a3, at most 0x80 files) and #define (0x0042c40d) were collected. |  |  | `0x0042c2a3` |
-| 6 | Parse the text source files | automatic | `fail_at == 4` | Compile failed | An included text file cannot be opened. | `box = 4` | `sprintf` `MessageBoxA` `m_FreeTracked` | `0x0042d115` |
+| 6 | Parse the text source files | automatic | `fail_at == 4` | Compile failed | An included text file cannot be opened. | `box = 4` | `sprintf` `MessageBoxA` `m_free_debug` | `0x0042d115` |
 | 7 | Parse the text source files | automatic | `fail_at == 5` | Compile failed | A text line ends without ';' (0x0042d177) or a text has too many labels ("Zuviele Label! Zeile:%i", 0x0042d1d7). The box names file and line. Other syntax boxes (plain syntax error, line too long, missing /* or */) are shown with the caption "Error in textfile" and parsing continues with the next line. | `box = 5` | `sprintf` `MessageBoxA` | `0x0042d160` |
 | 8 | Parse the text source files | automatic | `fail_at == 6` | Compile failed | More than 0x4800 text entries were found. | `box = 6` | `MessageBoxA` | `0x0042d30f` |
 | 9 | Parse the text source files | automatic |  | Build the text bank | All files were parsed without error. |  |  | `0x0042ccfa` |
 | 10 | Build the text bank | automatic | `fail_at == 7` | Compile failed | The allocator has no memory for the text bank. | `box = 7` | `MessageBoxA` | `0x0042d355` |
-| 11 | Build the text bank | automatic |  | Write the .res file | The strings are copied into the bank. A consistency check can report "txt_OpenText():Zugriffsverletzung!" (access violation) through ReportMessage at 0x0042cddc. |  | `m_alloc` | `0x0042cd0a` |
+| 11 | Build the text bank | automatic |  | Write the .res file | The strings are copied into the bank. A consistency check can report "txt_OpenText():Zugriffsverletzung!" (access violation) through err_Inform at 0x0042cddc. |  | `m_alloc` | `0x0042cd0a` |
 | 12 | Write the .res file | automatic | `fail_at == 8` | Compile failed | The .res file cannot be written, for example in a read only install folder. | `box = 8` | `MessageBoxA` | `0x0042d38d` |
 | 13 | Write the .res file | automatic | `file < includes` | Parse the text source files | The file was compiled. The include index is incremented and the next #include file is opened, parsed and gets its own bank and .res file. | `file++` | `sprintf` | `0x0042d064` |
 | 14 | Write the .res file | automatic |  | Write the header file | The last file was written and the text "txt_OpenText(): %s compiled!" formatted; the header step follows the include loop. |  | `sprintf` | `0x0042d039` |

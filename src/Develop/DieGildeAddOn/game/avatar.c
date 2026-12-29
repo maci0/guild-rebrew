@@ -861,7 +861,7 @@ GM_PRESET_CHARACTER_SLOT gm_PresetCharacterSlots[32] = {
 
 /* ADDRESS: GOLDDETL 0x004db340 */
 /* ADDRESS: GOLDDE 0x004ed170 */
-char* gm_PickUnusedPresetCharacter(void)
+char* av_CreateRandomAvatar(void)
 {
 	unsigned int idx;
 	int counter;
@@ -922,7 +922,7 @@ int* gm_FindSaveFourCCEntry(int id)
 
 /* ADDRESS: GOLDDETL 0x004db3b0 */
 /* ADDRESS: GOLDDE 0x004ed1e0 */
-int ls_SaveAvatarStates(int stream)
+int av_fio_SaveAvatar(int stream)
 {
 	unsigned int n;
 	unsigned int i;
@@ -949,7 +949,7 @@ int ls_SaveAvatarStates(int stream)
 /* ADDRESS: GOLDTL 0x004ef0d0 */
 /* ADDRESS: GOLDDETL 0x004db440 */
 /* ADDRESS: GOLDDE 0x004ed270 */
-int ls_LoadAvatarStates(void* file)
+int av_fio_LoadAvatar(void* file)
 {
 	unsigned char savedState;
 	char avatarKeyText[5];
@@ -962,7 +962,7 @@ int ls_LoadAvatarStates(void* file)
 	if (file == 0) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&savedAvatarCount, 4, 1, file)) {
+	if (!ls_memread(&savedAvatarCount, 4, 1, file)) {
 		return 0;
 	}
 	if (savedAvatarCount != 32) {
@@ -972,10 +972,10 @@ int ls_LoadAvatarStates(void* file)
 		gm_PresetCharacterSlots[presetSlotIndex].state = 0xff;
 	}
 	for (avatarRecordIndex = 0; avatarRecordIndex < savedAvatarCount; avatarRecordIndex++) {
-		if (!ls_ReadVfsDataChecked(&avatarKey, 4, 1, file)) {
+		if (!ls_memread(&avatarKey, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&savedState, 1, 1, file)) {
+		if (!ls_memread(&savedState, 1, 1, file)) {
 			return 0;
 		}
 		for (presetSlotIndex = 0; presetSlotIndex < 32; presetSlotIndex++) {

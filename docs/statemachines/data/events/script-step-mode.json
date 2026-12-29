@@ -24,7 +24,7 @@
       "basis": "source"
     },
     {
-      "function": "evt_RunGfxScript",
+      "function": "evt_ExecuteScript",
       "module": "GOLDTL",
       "va": "0x00429670",
       "basis": "source"
@@ -36,13 +36,13 @@
       "basis": "source"
     },
     {
-      "function": "evt_RequestScriptExit",
+      "function": "evt_ExitScript",
       "module": "GOLDTL",
       "va": "0x00428720",
       "basis": "source"
     },
     {
-      "function": "PlayAnimation",
+      "function": "PlayCharacterAni",
       "module": "GOLDTL",
       "basis": "source"
     }
@@ -79,7 +79,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "evt_RunGfxScript repeats the statement loop within one step, without testing the wait field between passes."
+      "doc": "evt_ExecuteScript repeats the statement loop within one step, without testing the wait field between passes."
     }
   ],
   "events": [
@@ -105,7 +105,7 @@
     },
     {
       "id": "exit-request",
-      "label": "evt_RequestScriptExit",
+      "label": "evt_ExitScript",
       "doc": "The script is asked to end and may still clean up."
     }
   ],
@@ -121,13 +121,13 @@
       "id": "single",
       "label": "Single step",
       "value": "1",
-      "doc": "Scene commands such as PlayAnimation, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished."
+      "doc": "Scene commands such as PlayCharacterAni, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished."
     },
     {
       "id": "multi",
       "label": "Multi step",
       "value": "2",
-      "doc": "A whole stretch of script runs in one frame, so the steps in between are not seen. evt_RunGfxScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript:30-33)."
+      "doc": "A whole stretch of script runs in one frame, so the steps in between are not seen. evt_ExecuteScript repeats the statement loop while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_ExecuteScript:30-33)."
     }
   ],
   "transitions": [
@@ -199,13 +199,13 @@
         "loops_in_step = 1"
       ],
       "doc": "The exit function always runs in multi step mode so the clean-up finishes quickly.",
-      "src": "evt_RequestScriptExit:18"
+      "src": "evt_ExitScript:18"
     }
   ],
   "notes": [
     "Without an exit function an exit request frees the script and the mode no longer matters; that case has no transition here.",
-    "The single step test (+0xc84 == 1) appears in PlayAnimation, AttachAnim, AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ecmd_ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayAnimation and WaitForSample were read.",
+    "The single step test (+0xc84 == 1) appears in PlayCharacterAni, ecmd_AttachAnim, ecmd_AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayCharacterAni and WaitForSample were read.",
     "evt_ExecuteCommand saves the command arguments for the later repeat call only when the mode is 1 and a wait was set, or when the waiting command is ecmd_Sleep.",
-    "evt_CallScriptFunction (start with arguments) does not reset the mode."
+    "evt_RunScriptWithCommandline (start with arguments) does not reset the mode."
   ]
 }

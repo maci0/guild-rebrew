@@ -4,7 +4,7 @@ Generated from [`data/game-rules/mission-action-counter.json`](../../data/game-r
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Missions, scripts and debug keys](map-game-rules-missions.md)
 
-Campaign missions of five kinds count the player's deeds: gm_IncrementMissionActionCount adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.
+Campaign missions of five kinds count the player's deeds: mis_Notify adds one to the active mission's counter when the deed kind matches the mission kind. Other kinds are checked from game state and ignore this call.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/mission-action-counter)
 
@@ -42,26 +42,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No deed counted | deed | `!has_mission` | No deed counted | The character has no mission (free play or an AI character). | `ret = 0` |  | `gm_IncrementMissionActionCount:6` |
-| 1 | No deed counted | deed | `(kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28) && mission_kind == kind` | Deeds counted | The first deed of the kind the mission asks for is counted. | `count++`<br>`ret = 1` |  | `gm_IncrementMissionActionCount:16` |
-| 2 | No deed counted | deed | `kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28` | No deed counted | A counting deed, but the mission asks for something else. | `ret = 1` |  | `gm_IncrementMissionActionCount:18` |
-| 3 | No deed counted | deed |  | No deed counted | All other mission kinds are state checks, not counters. | `ret = 0` |  | `gm_IncrementMissionActionCount:44` |
-| 4 | Deeds counted | deed | `!has_mission` | Deeds counted | The character has no mission (free play or an AI character). | `ret = 0` |  | `gm_IncrementMissionActionCount:6` |
-| 5 | Deeds counted | deed | `(kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28) && mission_kind == kind` | Deeds counted | The deed is the one the mission asks for and is counted. | `count++`<br>`ret = 1` |  | `gm_IncrementMissionActionCount:16` |
-| 6 | Deeds counted | deed | `kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28` | Deeds counted | A counting deed, but the mission asks for something else. | `ret = 1` |  | `gm_IncrementMissionActionCount:18` |
-| 7 | Deeds counted | deed |  | Deeds counted | All other mission kinds are state checks, not counters. | `ret = 0` |  | `gm_IncrementMissionActionCount:44` |
+| 0 | No deed counted | deed | `!has_mission` | No deed counted | The character has no mission (free play or an AI character). | `ret = 0` |  | `mis_Notify:6` |
+| 1 | No deed counted | deed | `(kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28) && mission_kind == kind` | Deeds counted | The first deed of the kind the mission asks for is counted. | `count++`<br>`ret = 1` |  | `mis_Notify:16` |
+| 2 | No deed counted | deed | `kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28` | No deed counted | A counting deed, but the mission asks for something else. | `ret = 1` |  | `mis_Notify:18` |
+| 3 | No deed counted | deed |  | No deed counted | All other mission kinds are state checks, not counters. | `ret = 0` |  | `mis_Notify:44` |
+| 4 | Deeds counted | deed | `!has_mission` | Deeds counted | The character has no mission (free play or an AI character). | `ret = 0` |  | `mis_Notify:6` |
+| 5 | Deeds counted | deed | `(kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28) && mission_kind == kind` | Deeds counted | The deed is the one the mission asks for and is counted. | `count++`<br>`ret = 1` |  | `mis_Notify:16` |
+| 6 | Deeds counted | deed | `kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28` | Deeds counted | A counting deed, but the mission asks for something else. | `ret = 1` |  | `mis_Notify:18` |
+| 7 | Deeds counted | deed |  | Deeds counted | All other mission kinds are state checks, not counters. | `ret = 0` |  | `mis_Notify:44` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `deed` | gm_IncrementMissionActionCount(entity, kind) | A blackmail, a trial, a recorded crime of the local player, a won defence or a wedding has just happened. |
+| `deed` | mis_Notify(entity, kind) | A blackmail, a trial, a recorded crime of the local player, a won defence or a wedding has just happened. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_mission` | input | bool | 1 |  | gm_FindMissionByEntityId finds a mission whose entity id (mission +4) equals the character's id (record +4). The callers pass the character record. |
+| `has_mission` | input | bool | 1 |  | mis_FindActiveMission finds a mission whose entity id (mission +4) equals the character's id (record +4). The callers pass the character record. |
 | `mission_kind` | input | int | 11 | 0..64 | Kind of the active mission (mission +0). |
 | `kind` | input | int | 11 | 11 = 0xb Erpressung (blackmail) started, 19 = 0x13 Prozess (trial), 23 = 0x17 crime recorded with the local player as offender, 28 = 0x1c battle ended as defender, 40 = 0x28 wedding | Deed kind passed by the caller. |
 | `count` | output | int | 0 |  | Mission +0x1c: deeds counted. |
@@ -71,9 +71,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_IncrementMissionActionCount` | C source | EXACT | GOLDTL `0x004b4650` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
+| `mis_Notify` | C source | EXACT | GOLDTL `0x004b4650` | [`gm_mission.c`](../../../../src/Develop/DieGildeAddOn/ai/gm_mission.c) |
 
 ## Notes
 
-- Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_RunProzess (0x13), d2_ShowCombatEndCutscene for the defender (0x1c), cut_PlayHochzeitCutscene for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).
+- Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_MainProzess (0x13), cmb_Finished for the defender (0x1c), cut_MainHochzeit for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).
 - Named non counting kinds in the source: HAS_THREE_FULLY_EQUIPPED_BUILDINGS, CHECK_SECONDARY_AMOUNT_THRESHOLD, HAS_MIN_ENTITY_GOLD, HAS_THREE_TYPE7_ENTITIES, HAS_THREE_ENTITY_HOLDINGS, HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP.

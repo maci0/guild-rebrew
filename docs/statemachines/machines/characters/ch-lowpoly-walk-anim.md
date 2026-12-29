@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No low poly clip | update | `cur_walk && attach_ok` | Low poly walk clip attached | The clip starts at the current frame of the high poly clip. |  | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_Updatelowpoly:100` |
-| 1 | No low poly clip | update | `cur_walk` | Attach failed (flag 0x80) | The character walks but the walk clip of the simple model could not be attached. |  | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_Updatelowpoly:100` |
-| 2 | No low poly clip | update |  | No low poly clip | The character does not walk, so the simple model needs no clip. |  |  | `ch_Updatelowpoly:83` |
-| 3 | Low poly walk clip attached | update | `!cur_anim` | No low poly clip | The character stopped, so the simple model's walk clip is removed. |  | `d3_RemoveObjectAnim` | `ch_Updatelowpoly:115` |
-| 4 | Low poly walk clip attached | update |  | Low poly walk clip attached | Playback speed (+0x60 of the clip) is copied. |  |  | `ch_Updatelowpoly:115` |
+| 0 | No low poly clip | update | `cur_walk && attach_ok` | Low poly walk clip attached | The clip starts at the current frame of the high poly clip. |  | `d3a_Find` `d3_LoadAnimStream` `d3a_Attach` | `ch_Updatelowpoly:93` |
+| 1 | No low poly clip | update | `cur_walk` | Attach failed (flag 0x80) | The character walks but the walk clip of the simple model could not be attached. |  | `d3a_Find` `d3_LoadAnimStream` `d3a_Attach` | `ch_Updatelowpoly:93` |
+| 2 | No low poly clip | update |  | No low poly clip | The character does not walk, so the simple model needs no clip. |  |  | `ch_Updatelowpoly:76` |
+| 3 | Low poly walk clip attached | update | `!cur_anim` | No low poly clip | The character stopped, so the simple model's walk clip is removed. |  | `d3t_KillAllAnimations` | `ch_Updatelowpoly:108` |
+| 4 | Low poly walk clip attached | update |  | Low poly walk clip attached | Playback speed (+0x60 of the clip) is copied. |  |  | `ch_Updatelowpoly:108` |
 
 ## Events
 
@@ -60,13 +60,13 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `cur_walk` | input | bool | 0 |  | Current clip (+0x70) exists and its stream name contains gehen or karren_ziehen. |
 | `cur_anim` | input | bool | 0 |  | Current clip (+0x70) exists. |
-| `attach_ok` | input | bool | 1 |  | d3_AttachAnimationToContext returned a clip for gehen_<model>_LOW.baf. |
+| `attach_ok` | input | bool | 1 |  | d3a_Attach returned a clip for gehen_<model>_LOW.baf. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Updatelowpoly` | C source | EXACT | GOLDTL `0x004033e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Updatelowpoly` | C source | EXACT | GOLDTL `0x004033e0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 

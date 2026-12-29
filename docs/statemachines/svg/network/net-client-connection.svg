@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 893 632" width="893" height="632" role="img" aria-labelledby="t d" data-machine="net-client-connection" data-key="5853e6aa2348" data-body="0 74 893 558">
-<title id="t">Client TCP connection to the server</title><desc id="d">The game client's single TCP connection to the game server. nt_ConnectTcp opens it at game start, nt_Recv and nt_FlushSend close it on a socket error or when the server closes, and nt_CloseClientConnection closes it at shutdown. The command layer tests nt_ClientSocket and nt_ConnectionClosed to tell single player, connected and lost.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 893 632" width="893" height="632" role="img" aria-labelledby="t d" data-machine="net-client-connection" data-key="5e927ca854fe" data-body="0 74 893 558">
+<title id="t">Client TCP connection to the server</title><desc id="d">The game client's single TCP connection to the game server. nt_InitTCP opens it at game start, nt_Recv and nt_Send close it on a socket error or when the server closes, and nt_Exit closes it at shutdown. The command layer tests nt_ClientSocket and nt_ConnectionClosed to tell single player, connected and lost.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

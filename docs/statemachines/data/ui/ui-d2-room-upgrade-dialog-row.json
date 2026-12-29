@@ -9,7 +9,7 @@
   "stateVar": "d2_Controls[row button].value_05c and the row label",
   "sources": [
     {
-      "function": "d2_RunRoomUpgradeDialog",
+      "function": "ob_GebaeudeRaumErweitern",
       "module": "GOLDTL",
       "va": "0x005c2a40",
       "status": "RELOC",
@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_QueryEntities(building+0x5d, 1, 0, room type) is nonzero."
+      "doc": "gm_ff_Objekt(building+0x5d, 1, 0, room type) is nonzero."
     },
     {
       "name": "enabled",
@@ -75,7 +75,7 @@
       ],
       "src": "0x005c3034",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_SetLabelText"
       ],
       "doc": "The room now exists in the building, so the row is marked as installed."
@@ -91,7 +91,7 @@
       "src": "0x005c2f6e",
       "calls": [
         "d2_SetLabelText",
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "A build order for this room is running, so the row turns into a progress display."
     },
@@ -102,7 +102,7 @@
       "guard": "installed",
       "src": "0x005c3034",
       "calls": [
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "d2_SetLabelText"
       ],
       "doc": "Construction finished and the room now exists in the building."
@@ -114,7 +114,7 @@
       "guard": "action_running",
       "src": "0x005c2fd2",
       "calls": [
-        "gm_GetElapsedMinutes"
+        "gm_time_DeltaTime"
       ],
       "doc": "Construction continues and the progress bar grows. The gauge value is updated."
     }

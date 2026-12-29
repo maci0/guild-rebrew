@@ -50,7 +50,7 @@
       "basis": "source"
     },
     {
-      "function": "amt_ApplyOfficeAssignment",
+      "function": "amt_ExSetAmtInst",
       "module": "GOLDTL",
       "va": "0x004e8360",
       "basis": "source"
@@ -106,7 +106,7 @@
     {
       "id": "spawn-check",
       "label": "amt_SpawnHistoricalOfficeHolders()",
-      "doc": "Step 1 of he_RunSpecialOffices and the end of amt_InitOfficeHolders."
+      "doc": "Step 1 of he_RunSpecialOffices and the end of init_Stadtaemter."
     },
     {
       "id": "character-created",
@@ -121,7 +121,7 @@
     {
       "id": "ruler-killed",
       "label": "gm_KillSpieler(ruler)",
-      "doc": "The ruler character dies or is removed for any reason (also through the retire step's own kill request). gm_KillSpieler calls gm_CleanupPlayerActions, which calls amt_ClearEntityOffices."
+      "doc": "The ruler character dies or is removed for any reason (also through the retire step's own kill request). gm_KillSpieler calls gm_CleanupPlayerActions, which calls amt_GarbageAmt."
     },
     {
       "id": "command-applied",
@@ -199,7 +199,7 @@
       "event": "retire-check",
       "guard": "end_reached",
       "calls": [
-        "amt_SendOfficeCommand",
+        "amt_RequestSetAmtInst",
         "cm_RequestKillSpieler",
         "he_PostEntityMessage"
       ],
@@ -218,9 +218,9 @@
       "to": "vacant",
       "event": "ruler-killed",
       "calls": [
-        "amt_ClearEntityOffices"
+        "amt_GarbageAmt"
       ],
-      "doc": "A ruler who dies before his end year loses the slot at once: amt_ClearEntityOffices sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached.",
+      "doc": "A ruler who dies before his end year loses the slot at once: amt_GarbageAmt sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached.",
       "src": "gm_KillSpieler:23"
     },
     {
@@ -228,7 +228,7 @@
       "to": "vacant",
       "event": "ruler-killed",
       "calls": [
-        "amt_ClearEntityOffices"
+        "amt_GarbageAmt"
       ],
       "doc": "The requested kill of the retired ruler clears his slot as well.",
       "src": "gm_KillSpieler:23"
@@ -238,7 +238,7 @@
       "to": "vacant",
       "event": "command-applied",
       "doc": "The ruler slot is empty again and the next historical ruler can be spawned.",
-      "src": "amt_ApplyOfficeAssignment:156"
+      "src": "amt_ExSetAmtInst:156"
     }
   ],
   "notes": [

@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog closed | open |  | Question shown | The player's evidence against the victim is collected and the dialog is shown. | `result = 0` | `gs_CollectEvidenceForTarget` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` | `gm_HandleErpressung:19` |
-| 1 | Question shown | accept | `evidence >= roll` | Dialog closed | The evidence holds: action 0x45 is sent with the player as blackmailer (+0xac) and the picked person as victim (+0xb0), and the client waits for it. When the player's flag 0x100 is set, text 0x1d5a tells how long the hold lasts (now + 96 hours). | `result = 1` | `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` `cm_GetCommandStatus` `cm_StepCommandQueue` `cm_GetCommandResult` `io_FormatTextBuffer` `d2_ShowModalMessageBox` `d2_DestroyForm` | `gm_HandleErpressung:38` |
-| 2 | Question shown | accept |  | Dialog closed | The evidence is too weak: the favor between the two drops by 26, the player loses 2 action points and text 0x1d59 reports the failure. | `result = 0` | `gm_RandomMod` `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `io_FormatTextBuffer` `d2_ShowModalMessageBox` `d2_DestroyForm` | `gm_HandleErpressung:65` |
-| 3 | Question shown | decline |  | Dialog closed | The player takes the second answer and nothing happens. | `result = 0` | `d2_DestroyForm` | `gm_HandleErpressung:73` |
-| 4 | Question shown | right-click |  | Dialog closed | The dialog is dismissed without a decision. |  | `d2_DestroyForm` | `gm_HandleErpressung:78` |
+| 0 | Dialog closed | open |  | Question shown | The player's evidence against the victim is collected and the dialog is shown. | `result = 0` | `gs_CollectEvidenceForTarget` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` | `gm_HandleErpressung:19` |
+| 1 | Question shown | accept | `evidence >= roll` | Dialog closed | The evidence holds: action 0x45 is sent with the player as blackmailer (+0xac) and the picked person as victim (+0xb0), and the client waits for it. When the player's flag 0x100 is set, text 0x1d5a tells how long the hold lasts (now + 96 hours). | `result = 1` | `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` `cm_GetCommandStatus` `cm_StepCommandQueue` `cm_GetCommandResult` `io_sprintf` `sv_MessageBox` `d2_DestroyForm` | `gm_HandleErpressung:31` |
+| 2 | Question shown | accept |  | Dialog closed | The evidence is too weak: the favor between the two drops by 26, the player loses 2 action points and text 0x1d59 reports the failure. | `result = 0` | `gm_RandomMod` `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `io_sprintf` `sv_MessageBox` `d2_DestroyForm` | `gm_HandleErpressung:58` |
+| 3 | Question shown | decline |  | Dialog closed | The player takes the second answer and nothing happens. | `result = 0` | `d2_DestroyForm` | `gm_HandleErpressung:66` |
+| 4 | Question shown | right-click |  | Dialog closed | The dialog is dismissed without a decision. |  | `d2_DestroyForm` | `gm_HandleErpressung:71` |
 
 ## Events
 

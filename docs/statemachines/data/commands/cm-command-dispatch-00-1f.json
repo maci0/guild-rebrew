@@ -72,7 +72,7 @@
       "id": "c00",
       "label": "0x00 plain packet type check",
       "value": "0x00",
-      "doc": "Plain packet with no game effect. The client only marks the request as done. Spent payload fragments also end up with this type. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+      "doc": "Plain packet with no game effect. The client only marks the request as done. Spent payload fragments also end up with this type. Client handler: cm_ExNone. Server handler: cm_ExNone."
     },
     {
       "id": "c01",
@@ -90,7 +90,7 @@
       "id": "c03",
       "label": "0x03 queue init handshake",
       "value": "0x03",
-      "doc": "Handshake a client sends when it sets up its command queue; the server answers it in the lobby receive path. If one reaches the game dispatch, cm_ChkCommandType rejects it because 0x03 is not one of the types 0x00, 0x05, 0x06 and 0x07 it accepts. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+      "doc": "Handshake a client sends when it sets up its command queue; the server answers it in the lobby receive path. If one reaches the game dispatch, cm_ExNone rejects it because 0x03 is not one of the types 0x00, 0x05, 0x06 and 0x07 it accepts. Client handler: cm_ExNone. Server handler: cm_ExNone."
     },
     {
       "id": "c04",
@@ -102,19 +102,19 @@
       "id": "c05",
       "label": "0x05 group begin",
       "value": "0x05",
-      "doc": "Start of a command group, a set of commands that must all be allowed or all be refused. The queue walker normally rewrites it to 1 or 2 before it is dispatched. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+      "doc": "Start of a command group, a set of commands that must all be allowed or all be refused. The queue walker normally rewrites it to 1 or 2 before it is dispatched. Client handler: cm_ExNone. Server handler: cm_ExNone."
     },
     {
       "id": "c06",
       "label": "0x06 group end",
       "value": "0x06",
-      "doc": "End of a command group. Like the group start it is normally rewritten to 1 or 2 before dispatch. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+      "doc": "End of a command group. Like the group start it is normally rewritten to 1 or 2 before dispatch. Client handler: cm_ExNone. Server handler: cm_ExNone."
     },
     {
       "id": "c07",
       "label": "0x07 raw payload fragment",
       "value": "0x07",
-      "doc": "One 128 byte piece of a long payload (for example a chat text or a record). The client never runs it; it is consumed when its owning command is reassembled. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+      "doc": "One 128 byte piece of a long payload (for example a chat text or a record). The client never runs it; it is consumed when its owning command is reassembled. Client handler: cm_ExNone. Server handler: cm_ExNone."
     },
     {
       "id": "c08",
@@ -258,7 +258,7 @@
       "id": "c1f",
       "label": "0x1f cm_ExExitToMainFrame",
       "value": "0x1f",
-      "doc": "Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_RunGameLoop), so open dialogs and screens return to the running game without leaving it. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
+      "doc": "Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_PlayGame), so open dialogs and screens return to the running game without leaving it. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
     }
   ],
   "transitions": [
@@ -268,7 +268,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x00",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Plain packet with no game effect. The client only marks the request as done. Spent payload fragments also end up with this type.",
       "src": "0x0068a9e0"
@@ -279,9 +279,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x00",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
-      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "doc": "The server keeps no state for this command. Its handler cm_ExNone only reports success, and the packet is relayed to every player.",
       "src": "SERVER.cm_CommandDispatchTable:2"
     },
     {
@@ -355,9 +355,9 @@
       "event": "exec-client",
       "guard": "cmd == 0x03",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. cm_ChkCommandType returns 1 for type 0x03 without marking the request done, so nothing changes.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. cm_ExNone returns 1 for type 0x03 without marking the request done, so nothing changes.",
       "src": "0x0068a9ec"
     },
     {
@@ -366,9 +366,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x03",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
-      "doc": "cm_ChkCommandType returns 1 for type 0x03 and logs \"Invalid Commandtype in Execution\". The server then sends the packet back to its sender only, as type 0x02, instead of relaying it.",
+      "doc": "cm_ExNone returns 1 for type 0x03 and logs \"Invalid Commandtype in Execution\". The server then sends the packet back to its sender only, as type 0x02, instead of relaying it.",
       "src": "SERVER.cm_CommandDispatchTable:5"
     },
     {
@@ -413,7 +413,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x05",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Start of a command group, a set of commands that must all be allowed or all be refused. The queue walker normally rewrites it to 1 or 2 before it is dispatched.",
       "src": "0x0068a9f4"
@@ -424,9 +424,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x05",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
-      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "doc": "The server keeps no state for this command. Its handler cm_ExNone only reports success, and the packet is relayed to every player.",
       "src": "SERVER.cm_CommandDispatchTable:7"
     },
     {
@@ -442,7 +442,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x06",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. End of a command group. Like the group start it is normally rewritten to 1 or 2 before dispatch.",
       "src": "0x0068a9f8"
@@ -453,9 +453,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x06",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
-      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "doc": "The server keeps no state for this command. Its handler cm_ExNone only reports success, and the packet is relayed to every player.",
       "src": "SERVER.cm_CommandDispatchTable:8"
     },
     {
@@ -471,7 +471,7 @@
       "event": "exec-client",
       "guard": "cmd == 0x07",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
       "doc": "A client runs this command when it comes back from the server, or at once when playing offline. One 128 byte piece of a long payload (for example a chat text or a record). The client never runs it; it is consumed when its owning command is reassembled.",
       "src": "0x0068a9fc"
@@ -482,9 +482,9 @@
       "event": "exec-server",
       "guard": "cmd == 0x07",
       "calls": [
-        "cm_ChkCommandType"
+        "cm_ExNone"
       ],
-      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "doc": "The server keeps no state for this command. Its handler cm_ExNone only reports success, and the packet is relayed to every player.",
       "src": "SERVER.cm_CommandDispatchTable:9"
     },
     {

@@ -8,7 +8,7 @@
   "summary": "First step of the new game setup. Lists the city map files, spawns a marker per city on the 3D map and lets the player pick one. Accepting leads to the difficulty menu and the history wizard, or returns at once in a network game.",
   "sources": [
     {
-      "function": "d2_RunChooseCityDialog",
+      "function": "main_ChooseCity",
       "module": "GOLDTL",
       "va": "0x0053ed60",
       "status": "RELOC",
@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Every listed map file opened and ls_LoadSavegameHeader succeeded."
+      "doc": "Every listed map file opened and ls_LoadHeader succeeded."
     },
     {
       "name": "ret",
@@ -41,7 +41,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_RunChooseCityDialog(unused, network)",
+      "label": "main_ChooseCity(unused, network)",
       "doc": "The game calls this function."
     },
     {
@@ -76,7 +76,7 @@
     },
     {
       "id": "opponents-closed",
-      "label": "d2_RunChooseOpponentsDialog returns",
+      "label": "main_ChooseDifficulty returns",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
@@ -91,12 +91,12 @@
     },
     {
       "id": "history-ok",
-      "label": "d2_RunChooseHistoryDialog returns nonzero",
+      "label": "main_ChooseHistory returns nonzero",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "history-back",
-      "label": "d2_RunChooseHistoryDialog returns 0",
+      "label": "main_ChooseHistory returns 0",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     }
   ],
@@ -172,8 +172,8 @@
       "calls": [
         "d3_ClearSceneObjectCache",
         "d2_ClearStatusTextSlots",
-        "vfs_ListFilesByExtension",
-        "ls_LoadSavegameHeader",
+        "opt_GetFiles",
+        "ls_LoadHeader",
         "d3_SpawnCityMapMarker",
         "RegisterStatusText"
       ],
@@ -184,15 +184,15 @@
       "from": "c-load",
       "to": "load-failed",
       "guard": "!maps_ok",
-      "doc": "A city map file could not be opened or its header not read, so the player gets no city choice (d2_RunChooseCityDialog:43-50).",
+      "doc": "A city map file could not be opened or its header not read, so the player gets no city choice (main_ChooseCity:43-50).",
       "src": "0x0053ed60"
     },
     {
       "from": "c-load",
       "to": "browsing",
       "calls": [
-        "d3_CreateSceneModelObject",
-        "d3_ApplyObjectAnimation",
+        "d3_CreateObject",
+        "d3t_StartAnimation",
         "cut_PlayEventScript",
         "cut_WaitForScript",
         "d2_LoadForm",
@@ -206,7 +206,7 @@
       "to": "browsing",
       "event": "click-city",
       "calls": [
-        "d3_AnimateObjectTransform",
+        "d3t_SetObject",
         "txt_FindEntryIndex",
         "d3_SetObjectVisible"
       ],
@@ -219,7 +219,7 @@
       "event": "click-opponents",
       "calls": [
         "d2_SetFormVisibility",
-        "d2_RunChooseOpponentsDialog"
+        "main_ChooseDifficulty"
       ],
       "doc": "The player opens the opponent strength settings.",
       "src": "0x0053f337"
@@ -278,7 +278,7 @@
       "to": "history",
       "event": "intro-ok",
       "calls": [
-        "d2_RunChooseHistoryDialog"
+        "main_ChooseHistory"
       ],
       "doc": "A difficulty was chosen, so the history wizard follows.",
       "src": "0x0053f3a0"
@@ -330,7 +330,7 @@
   ],
   "notes": [
     "The transitions were read from GoldTL 0x0053ed60 and agree with the C body unless a note says otherwise.",
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "The load part before 0x0053f1a0 was checked against the C body only by its call order; its src refs use the function address.",
     "After the opponents dialog returns, the code tests the button action and current element again (0x0053f34a), so a click that ended that dialog can count as the first row button. The model returns to browsing.",
     "Loop flags 0x10d6. On exit both forms, the tower object and all city markers are destroyed.",

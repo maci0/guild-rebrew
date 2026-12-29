@@ -4,7 +4,7 @@ Generated from [`data/game-rules/grid-path-search.json`](../../data/game-rules/g
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Fights and movement](map-game-rules-combat.md)
 
-RunBidirectionalPathSearch finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.
+pf_DoFindPath finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/grid-path-search)
 
@@ -56,27 +56,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | search |  | Set up search | A character wants to walk somewhere in town and needs a route. | `steps = 0`<br>`found = 0` |  | `RunBidirectionalPathSearch:8` |
-| 1 | Path found | search |  | Set up search | The next route is requested. | `steps = 0`<br>`found = 0` |  | `RunBidirectionalPathSearch:8` |
-| 2 | No path | search |  | Set up search | The next route is requested. | `steps = 0`<br>`found = 0` |  | `RunBidirectionalPathSearch:8` |
-| 3 | Set up search | automatic | `same_cell` | Path found | The character already stands on the destination cell. | `found = 1` |  | `RunBidirectionalPathSearch:37` |
-| 4 | Set up search | automatic | `blocked` | No path | This kind of mover cannot enter the start or goal terrain, so no search is made. |  |  | `RunBidirectionalPathSearch:53` |
-| 5 | Set up search | automatic |  | Expanding from start | The first node is expanded from the start side (forward flag 4, reverse flag 8). |  | `ExpandPathNode` | `RunBidirectionalPathSearch:65` |
-| 6 | Expanding from start | expanded | `result == 0` | No path | The start side has no reachable node left. RunBidirectionalPathSearch:100 is the same test inside the loop. |  |  | `RunBidirectionalPathSearch:67` |
-| 7 | Expanding from start | expanded | `result == 1` | Path found | The start side reached the goal cell itself. The parent links are turned around so they lead from start to goal. | `found = 1` | `ReversePathLinks` | `RunBidirectionalPathSearch:72` |
-| 8 | Expanding from start | expanded | `result == 2` | Path found | The start side stepped on a node the goal side had already visited. The two half routes are joined at the meeting node. | `found = 1` | `ReversePathLinks` | `RunBidirectionalPathSearch:77` |
-| 9 | Expanding from start | expanded | `result == 3` | Expanding from goal | Nothing decisive yet. It is the goal side's turn (forward flag 8, reverse flag 4). |  | `ExpandPathNode` | `RunBidirectionalPathSearch:82` |
-| 10 | Expanding from goal | expanded | `result == 0` | No path | The goal side has no reachable node left. |  |  | `RunBidirectionalPathSearch:84` |
-| 11 | Expanding from goal | expanded | `result == 1` | Path found | The goal side reached the start cell. Its links already point from start to goal. | `found = 1` |  | `RunBidirectionalPathSearch:87` |
-| 12 | Expanding from goal | expanded | `result == 2` | Path found | The goal side stepped on a node the start side had visited. The start half is reversed and joined to the goal half. | `found = 1` | `ReversePathLinks` | `RunBidirectionalPathSearch:92` |
-| 13 | Expanding from goal | expanded | `result == 3` | Expanding from start | One full round is done. The start side expands again. | `steps++` | `ExpandPathNode` | `RunBidirectionalPathSearch:98` |
+| 0 | Idle | search |  | Set up search | A character wants to walk somewhere in town and needs a route. | `steps = 0`<br>`found = 0` |  | `pf_DoFindPath:8` |
+| 1 | Path found | search |  | Set up search | The next route is requested. | `steps = 0`<br>`found = 0` |  | `pf_DoFindPath:8` |
+| 2 | No path | search |  | Set up search | The next route is requested. | `steps = 0`<br>`found = 0` |  | `pf_DoFindPath:8` |
+| 3 | Set up search | automatic | `same_cell` | Path found | The character already stands on the destination cell. | `found = 1` |  | `pf_DoFindPath:37` |
+| 4 | Set up search | automatic | `blocked` | No path | This kind of mover cannot enter the start or goal terrain, so no search is made. |  |  | `pf_DoFindPath:53` |
+| 5 | Set up search | automatic |  | Expanding from start | The first node is expanded from the start side (forward flag 4, reverse flag 8). |  | `pf_EvalFlds` | `pf_DoFindPath:65` |
+| 6 | Expanding from start | expanded | `result == 0` | No path | The start side has no reachable node left. pf_DoFindPath:100 is the same test inside the loop. |  |  | `pf_DoFindPath:67` |
+| 7 | Expanding from start | expanded | `result == 1` | Path found | The start side reached the goal cell itself. The parent links are turned around so they lead from start to goal. | `found = 1` | `pf_InvertPath` | `pf_DoFindPath:72` |
+| 8 | Expanding from start | expanded | `result == 2` | Path found | The start side stepped on a node the goal side had already visited. The two half routes are joined at the meeting node. | `found = 1` | `pf_InvertPath` | `pf_DoFindPath:77` |
+| 9 | Expanding from start | expanded | `result == 3` | Expanding from goal | Nothing decisive yet. It is the goal side's turn (forward flag 8, reverse flag 4). |  | `pf_EvalFlds` | `pf_DoFindPath:82` |
+| 10 | Expanding from goal | expanded | `result == 0` | No path | The goal side has no reachable node left. |  |  | `pf_DoFindPath:84` |
+| 11 | Expanding from goal | expanded | `result == 1` | Path found | The goal side reached the start cell. Its links already point from start to goal. | `found = 1` |  | `pf_DoFindPath:87` |
+| 12 | Expanding from goal | expanded | `result == 2` | Path found | The goal side stepped on a node the start side had visited. The start half is reversed and joined to the goal half. | `found = 1` | `pf_InvertPath` | `pf_DoFindPath:92` |
+| 13 | Expanding from goal | expanded | `result == 3` | Expanding from start | One full round is done. The start side expands again. | `steps++` | `pf_EvalFlds` | `pf_DoFindPath:98` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `search` | RunBidirectionalPathSearch(grid, x, y, goal_x, goal_y, terrain_kind) | A character needs a route between two grid cells. |
-| `expanded` | ExpandPathNode returns | One node of the active side was expanded and the next best node of that side is known. |
+| `search` | pf_DoFindPath(grid, x, y, goal_x, goal_y, terrain_kind) | A character needs a route between two grid cells. |
+| `expanded` | pf_EvalFlds returns | One node of the active side was expanded and the next best node of that side is known. |
 
 ## Variables
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `same_cell` | input | bool | 0 |  | Start and goal are the same grid cell. |
 | `blocked` | input | bool | 0 |  | The terrain cost of the start or goal cell is negative for this mover type, so it cannot stand there. |
-| `result` | input | int | 3 | 0 = no node left (0xffff), 1 = reached the other end, 2 = node seen by both sides (flags 0x0c), 3 = ordinary node | What the last ExpandPathNode call returned. |
+| `result` | input | int | 3 | 0 = no node left (0xffff), 1 = reached the other end, 2 = node seen by both sides (flags 0x0c), 3 = ordinary node | What the last pf_EvalFlds call returned. |
 | `steps` | internal | int | 0 | 0..30000 | ch_PathSearchSteps, completed rounds of one forward and one backward expansion. |
 | `found` | output | bool | 0 |  | 1 when the start node is returned with a linked path, 0 when 0xffff is returned. |
 
@@ -92,13 +92,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `RunBidirectionalPathSearch` | C source | EXACT | GOLDTL `0x004214c0` | [`path.c`](../../../../src/Develop/Units/path/path.c) |
-| `RunForwardPathSearch` | C source | EXACT | GOLDTL `0x00421890` | [`path.c`](../../../../src/Develop/Units/path/path.c) |
+| `pf_DoFindPath` | C source | EXACT | GOLDTL `0x004214c0` | [`pathfind.c`](../../../../src/Develop/Units/pathfind/pathfind.c) |
+| `RunForwardPathSearch` | C source | EXACT | GOLDTL `0x00421890` | [`pathfind.c`](../../../../src/Develop/Units/pathfind/pathfind.c) |
 
 ## Notes
 
+- The indexed loads in pf_DoFindPath and RunForwardPathSearch select pf_UpCstTable and pf_DwnCstTable for separate weights. Base v1.01 has five 0.25f entries per table. All four Gold clients retain those entries and have a sixth entry of 0.0f.
 - Node flags: 1 marks the start node together with side bit 4, 8 marks nodes of the goal side. A node with both 4 and 8 set was reached by both fronts.
-- ch_PathHeuristicScale is summed from the cost table and then overwritten with 7.0 (RunBidirectionalPathSearch:55-61).
-- RunForwardPathSearch:9-81 uses the same setup and only the forward state: it loops on ExpandPathNode from the start side until the goal or a marked node is reached.
-- The Gold twins RunBidirectionalPathSearch (0x004250a0) and RunForwardPathSearch (0x00425470) have the same length and the same instruction sequence as the GoldTL bodies 0x004214c0 (256 instructions) and 0x00421890 (206 instructions) once absolute addresses are masked, so the machine holds for Gold too.
-- ExpandPathNode was read from GoldTL 0x00421ba0 to 0x00421f08 and follows ExpandPathNode:1-104. It closes the node (flag 2, clears open flag 1), unlinks it from the open list, and visits the 8 neighbours. A neighbour already marked by the other front (reverse flag, test at 0x00421c4b) ends the step: both nodes get the other side's flag, ch_PathMeetNode is set and the expanded node is returned (0x00421ed7). Neighbours with a negative terrain cost are skipped (0x00421c7a). The neighbour index is the node plus the column step (0x678c10: -1, 0, 1, 0, -1, 1, 1, -1) plus the row step (0x678c20: 0, -64, 0, 64, -64, -64, 64, 64), so the row step assumes a grid 64 cells wide. The step cost is the terrain cost of the neighbour's type times the direction factor (0x678c30: 1.0 for the four straight steps, 1.41421 for the diagonals) plus the parent's g (0x00421c68..0x00421c75); the current C (ExpandPathNode:24-33) computes the same. New or improved neighbours get g, the Manhattan distance to the goal times ch_PathHeuristicScale as h, and f = g + h, and are inserted into the open list, a doubly linked list sorted by f through +0x16 (next) and +0x18 (previous) (0x00421dd7..0x00421e9b). The return value is the head of the open list, 0xffff when it is empty; reaching the goal returns it at once (0x00421ea0). The caller turns these returns into the results 0 to 3 used here.
+- ch_PathHeuristicScale is summed from the cost table and then overwritten with 7.0 (pf_DoFindPath:55-61).
+- RunForwardPathSearch:9-81 uses the same setup and only the forward state: it loops on pf_EvalFlds from the start side until the goal or a marked node is reached.
+- The Gold twins pf_DoFindPath (0x004250a0) and RunForwardPathSearch (0x00425470) have the same length and the same instruction sequence as the GoldTL bodies 0x004214c0 (256 instructions) and 0x00421890 (206 instructions) once absolute addresses are masked, so the machine holds for Gold too.
+- pf_EvalFlds was read from GoldTL 0x00421ba0 to 0x00421f08 and follows pf_EvalFlds:1-104. It closes the node (flag 2, clears open flag 1), unlinks it from the open list, and visits the 8 neighbours. A neighbour already marked by the other front (reverse flag, test at 0x00421c4b) ends the step: both nodes get the other side's flag, ch_PathMeetNode is set and the expanded node is returned (0x00421ed7). Neighbours with a negative terrain cost are skipped (0x00421c7a). The neighbour index is the node plus the column step (0x678c10: -1, 0, 1, 0, -1, 1, 1, -1) plus the row step (0x678c20: 0, -64, 0, 64, -64, -64, 64, 64), so the row step assumes a grid 64 cells wide. The step cost is the terrain cost of the neighbour's type times the direction factor (0x678c30: 1.0 for the four straight steps, 1.41421 for the diagonals) plus the parent's g (0x00421c68..0x00421c75); the current C (pf_EvalFlds:24-33) computes the same. New or improved neighbours get g, the Manhattan distance to the goal times ch_PathHeuristicScale as h, and f = g + h, and are inserted into the open list, a doubly linked list sorted by f through +0x16 (next) and +0x18 (previous) (0x00421dd7..0x00421e9b). The return value is the head of the open list, 0xffff when it is empty; reaching the goal returns it at once (0x00421ea0). The caller turns these returns into the results 0 to 3 used here.

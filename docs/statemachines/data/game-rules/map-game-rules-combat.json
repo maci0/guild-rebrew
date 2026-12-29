@@ -20,13 +20,13 @@
       "basis": "source"
     },
     {
-      "function": "RunBidirectionalPathSearch",
+      "function": "pf_DoFindPath",
       "module": "GOLDTL",
       "va": "0x004214c0",
       "basis": "source"
     },
     {
-      "function": "gm_UpdateTaskProgress",
+      "function": "cmb_ExecuteCommandsMaster",
       "module": "GOLDTL",
       "va": "0x004d8d00",
       "basis": "native"
@@ -82,13 +82,13 @@
     {
       "id": "grid-path-search",
       "label": "Grid path search",
-      "doc": "RunBidirectionalPathSearch finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.",
+      "doc": "pf_DoFindPath finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.",
       "machine": "grid-path-search"
     },
     {
       "id": "combat-unit-task",
       "label": "Tactical combat unit task",
-      "doc": "In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. gm_UpdateTaskProgress steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.",
+      "doc": "In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. cmb_ExecuteCommandsMaster steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.",
       "machine": "combat-unit-task"
     }
   ],

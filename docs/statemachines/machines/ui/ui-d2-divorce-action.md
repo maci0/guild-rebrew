@@ -64,7 +64,7 @@ stateDiagram-v2
 | 2 | Player or computer? | automatic |  | Confirmation shown | The character is a player, so the confirmation dialog opens. |  | `gm_CalcPersonWealth` `gm_LookupEntityRecordById` `d2_LoadForm` | `d2_RunDivorceAction:39` |
 | 3 | Computer decision | automatic | `!ai_willing` | Returned 0x22 | Too few action points (+0x194) or too little cash. | `ret = 0x22` |  | `d2_RunDivorceAction:14` |
 | 4 | Computer decision | automatic |  | Returned 0x11 | The spouse links of both partners are cleared, 8 points are deducted and the settlement is paid. | `ret = 0x11` | `cm_RequestModifyHealth` `cm_RequestChangeAttribute` `cm_RequestMoveCredits` `cm_StepCommandQueue` | `d2_RunDivorceAction:23` |
-| 5 | Confirmation shown | click-accept | `can_do` | Returned 0x81 | The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; each of these three requests is awaited before the next. | `ret = 0x81` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `cm_RequestMoveCredits` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDivorceAction:65` |
+| 5 | Confirmation shown | click-accept | `can_do` | Returned 0x81 | The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; each of these three requests is awaited before the next. | `ret = 0x81` | `sv_CompareSpielerAps` `sv_CompareSpielerWaehrung` `cm_RequestModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `cm_RequestMoveCredits` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDivorceAction:65` |
 | 6 | Confirmation shown | click-accept |  | Confirmation shown | The player lacks the action points or the money, so nothing happens and the dialog stays. |  |  | `d2_RunDivorceAction:61` |
 | 7 | Confirmation shown | click-cancel |  | Returned 2 | The player presses the cancel button. | `ret = 2` |  | `d2_RunDivorceAction:93` |
 | 8 | Confirmation shown | right-click |  | Returned 2 | The player right clicks, which dismisses the dialog. | `ret = 2` |  | `d2_RunDivorceAction:99` |
@@ -84,7 +84,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `is_player` | input | bool | 1 |  | Entity state is 6 or 7 (player or remote player). |
 | `ai_willing` | input | bool | 1 |  | Non player path: the action points (+0x194) are at least 8 and cash is at least 12 percent of the wealth. |
-| `can_do` | input | bool | 1 |  | d2_CheckActionBlocker(p, 8) passes and gm_CheckEntityStock covers the settlement. |
+| `can_do` | input | bool | 1 |  | sv_CompareSpielerAps(p, 8) passes and sv_CompareSpielerWaehrung covers the settlement. |
 | `ret` | output | int | 0 | 2 = cancelled, 17 = 0x11 done without dialog, 34 = 0x22 refused, 129 = 0x81 done by player | Return value. |
 
 ## Sources
@@ -95,7 +95,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The scan listed this file for a state write; the write is the local return mode (s.mode), not persistent state.
-- Field +0x194 holds the action points; d2_CheckActionBlocker compares the same field with the cost.
+- Field +0x194 holds the action points; sv_CompareSpielerAps compares the same field with the cost.
 - GOLD uses accept action 0 through DIVORCE_ACCEPT. Loop flags 0x657c7.

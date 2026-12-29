@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1185 971" width="1185" height="971" role="img" aria-labelledby="t d" data-machine="app-io-entity-name-format" data-key="77e261d0d255" data-body="0 74 1185 897">
-<title id="t">Person name layouts (io_FormatEntityNameMarkup)</title><desc id="d">Builds the display name of a character in one of nine layouts selected by the format argument, from the first name, family name, sex, titles and offices stored in the entity slot. name_variant 2 produces the possessive form.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1185 971" width="1185" height="971" role="img" aria-labelledby="t d" data-machine="app-io-entity-name-format" data-key="ee701e9a80f3" data-body="0 74 1185 897">
+<title id="t">Person name layouts (io_SpielerNameMitUmbruch)</title><desc id="d">Builds the display name of a character in one of nine layouts selected by the format argument, from the first name, family name, sex, titles and offices stored in the entity slot. name_variant 2 produces the possessive form.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="1185" height="971" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · app · 13 states · 21 transitions</text>
-<text class="fa-title" x="24" y="53">Person name layouts (io_FormatEntityNameMarkup)</text>
+<text class="fa-title" x="24" y="53">Person name layouts (io_SpielerNameMitUmbruch)</text>
 <line class="fa-rule" x1="24" y1="66" x2="576.5" y2="66"/><line class="fa-rule" x1="608.5" y1="66" x2="1161" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="592.5" cy="66.0" r="7"/><circle cx="592.5" cy="66.0" r="2.4"/><line x1="599.5" y1="66.0" x2="602.5" y2="66.0"/><line x1="597.4" y1="70.9" x2="599.6" y2="73.1"/><line x1="592.5" y1="73.0" x2="592.5" y2="76.0"/><line x1="587.6" y1="70.9" x2="585.4" y2="73.1"/><line x1="585.5" y1="66.0" x2="582.5" y2="66.0"/><line x1="587.6" y1="61.1" x2="585.4" y2="58.9"/><line x1="592.5" y1="59.0" x2="592.5" y2="56.0"/><line x1="597.4" y1="61.1" x2="599.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

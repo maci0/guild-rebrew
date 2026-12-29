@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/he-run-transport-wear-check.json`](../../data/actions/he-run-transport-wear-check.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Transport action (kind 0x0f)](he-run-transport.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md) / [Transport action (kind 0x0f)](he-run-transport.md)
 
 After each travel tick he_RunTransport increments the counter at +0xd4. On tick 5 the transporter can be lost. From tick 5 on, a one-time roll stored in byte +0xf1 decides whether the transporter takes 10 points of condition damage. Kind 0x0f is HE_TRANSPORT (transport) in he_ActionNames.
 
@@ -55,9 +55,9 @@ stateDiagram-v2
 | 3 | 0 Not rolled | tick |  | 0 Not rolled | Too early in the journey for any roll; only the tick counter advances. | `ticks++` |  | `0x0055ed14` |
 | 4 | 1 Roll passed | tick |  | 1 Roll passed | The wear test is already passed; only the tick counter advances. | `ticks++` |  | `0x0055ed06` |
 | 5 | 2 Damaged | tick |  | 2 Damaged | The damage is already applied; only the tick counter advances. | `ticks++` |  | `0x0055ed06` |
-| 6 | 0 Not rolled | repath |  | 0 Not rolled | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:169` |
-| 7 | 1 Roll passed | repath |  | 1 Roll passed | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:169` |
-| 8 | 2 Damaged | repath |  | 2 Damaged | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:169` |
+| 6 | 0 Not rolled | repath |  | 0 Not rolled | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:160` |
+| 7 | 1 Roll passed | repath |  | 1 Roll passed | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:160` |
+| 8 | 2 Damaged | repath |  | 2 Damaged | The walk into a building was restarted, so the tick count starts over. | `ticks = 0` |  | `he_StepTransportEntry:160` |
 
 ## Events
 

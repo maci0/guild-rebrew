@@ -8,13 +8,13 @@
   "summary": "Executes methods 0x0c (buy goods on the market for the character) and 0x0e (buy a room extension for a building). Both send one purchase at the current season price.",
   "sources": [
     {
-      "function": "ai_RunObjektKaufen",
+      "function": "am_ExecObjektKaufenMarkt",
       "module": "GOLDTL",
       "va": "0x0049c2b0",
       "basis": "source"
     },
     {
-      "function": "ai_RunRaumKaufen",
+      "function": "am_ExecRaumKaufen",
       "module": "GOLDTL",
       "va": "0x00497670",
       "basis": "source"
@@ -48,13 +48,13 @@
   "events": [
     {
       "id": "run-objekt",
-      "label": "ai_RunObjektKaufen()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecObjektKaufenMarkt()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     },
     {
       "id": "run-raum",
-      "label": "ai_RunRaumKaufen()",
-      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+      "label": "am_ExecRaumKaufen()",
+      "doc": "am_ExecMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
     }
   ],
   "initial": "idle",
@@ -95,7 +95,7 @@
       ],
       "returns": "0x0c",
       "doc": "The character pays the season price for the goods.",
-      "src": "ai_RunObjektKaufen:8"
+      "src": "am_ExecObjektKaufenMarkt:8"
     },
     {
       "from": "*",
@@ -106,7 +106,7 @@
       ],
       "returns": "0",
       "doc": "The order is not a goods order.",
-      "src": "ai_RunObjektKaufen:5"
+      "src": "am_ExecObjektKaufenMarkt:5"
     },
     {
       "from": "*",
@@ -123,7 +123,7 @@
       ],
       "returns": "0x0e",
       "doc": "The owner buys a room extension for the building.",
-      "src": "ai_RunRaumKaufen:12"
+      "src": "am_ExecRaumKaufen:12"
     },
     {
       "from": "*",
@@ -134,7 +134,7 @@
       ],
       "returns": "0",
       "doc": "The building is gone or the order is not a goods order.",
-      "src": "ai_RunRaumKaufen:6"
+      "src": "am_ExecRaumKaufen:6"
     }
   ],
   "notes": [

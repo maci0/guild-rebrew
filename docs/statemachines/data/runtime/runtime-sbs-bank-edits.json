@@ -5,7 +5,7 @@
   "parent": "runtime-sbs-compile",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. Outside the sbs_ functions only sb_ShutdownAudio calls one of them (sbs_DestroySB), and nothing in src/Develop calls sb_ShutdownAudio.",
+  "summary": "The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. Outside the sbs_ functions only sb_ShutdownAudio calls one of them (sbs_DestroySampleBank), and nothing in src/Develop calls sb_ShutdownAudio.",
   "stateVar": "sbs_BankManager, sbs_BankCount",
   "sources": [
     {
@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "sbs_DestroySB",
+      "function": "sbs_DestroySampleBank",
       "module": "GOLDTL",
       "va": "0x00425810",
       "basis": "source"
@@ -96,7 +96,7 @@
     {
       "id": "edit",
       "label": "add, remove or rename",
-      "doc": "Any successful edit: sbs_AddSample, sbs_AddSampleToSet, sbs_CreateSet, sbs_RemoveSetSamples, sbs_FreeSampleBank, sbs_UnloadSoundBanks, sbs_RenameCurrentSet or sbs_RenameNamedSet."
+      "doc": "Any successful edit: sbs_AddSample, sbs_AddSampleToSet, sbs_CreateSet, sbs_DeleteSampleFromVariation, sbs_DeleteVariation, sbs_DeleteSample, sbs_RenameCurrentSet or sbs_RenameNamedSet."
     },
     {
       "id": "write",
@@ -110,7 +110,7 @@
     },
     {
       "id": "destroy",
-      "label": "sbs_DestroySB()",
+      "label": "sbs_DestroySampleBank()",
       "doc": "Free every sample and set record and the root record."
     }
   ],
@@ -143,7 +143,7 @@
         "ret = 0"
       ],
       "calls": [
-        "sbs_DestroySB",
+        "sbs_DestroySampleBank",
         "m_alloc"
       ],
       "src": "sbs_CreateSB:50",
@@ -170,7 +170,7 @@
         "ret = 0"
       ],
       "calls": [
-        "sbs_DestroySB",
+        "sbs_DestroySampleBank",
         "m_alloc"
       ],
       "src": "sbs_CreateSB:5",
@@ -185,7 +185,7 @@
         "ret = -1"
       ],
       "calls": [
-        "sbs_DestroySB",
+        "sbs_DestroySampleBank",
         "m_alloc"
       ],
       "src": "sbs_CreateSB:54",
@@ -201,7 +201,7 @@
         "ret = -1"
       ],
       "calls": [
-        "sbs_DestroySB",
+        "sbs_DestroySampleBank",
         "m_alloc"
       ],
       "src": "sbs_CreateSB:54",
@@ -243,7 +243,7 @@
         "ret = 0"
       ],
       "calls": [
-        "sbs_DestroySB",
+        "sbs_DestroySampleBank",
         "m_alloc"
       ],
       "src": "sbs_CreateSB:5",
@@ -339,11 +339,11 @@
         "ret = 0"
       ],
       "calls": [
-        "sbs_FreeSampleBank",
-        "sbs_UnloadSoundBanks",
-        "m_FreeTracked"
+        "sbs_DeleteVariation",
+        "sbs_DeleteSample",
+        "m_free_debug"
       ],
-      "src": "sbs_DestroySB:9",
+      "src": "sbs_DestroySampleBank:9",
       "doc": "All set and sample records and the root record are freed."
     },
     {
@@ -355,11 +355,11 @@
         "ret = 0"
       ],
       "calls": [
-        "sbs_FreeSampleBank",
-        "sbs_UnloadSoundBanks",
-        "m_FreeTracked"
+        "sbs_DeleteVariation",
+        "sbs_DeleteSample",
+        "m_free_debug"
       ],
-      "src": "sbs_DestroySB:10",
+      "src": "sbs_DestroySampleBank:10",
       "doc": "Unsaved edits are discarded with the bank."
     },
     {
@@ -369,12 +369,12 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_DestroySB:13",
+      "src": "sbs_DestroySampleBank:13",
       "doc": "Destroying without a bank fails."
     }
   ],
   "notes": [
-    "sbs_FreeSampleBank and sbs_UnloadSoundBanks raise the counter while sbs_DestroySB frees records, before it sets the counter to 0; the net effect is 0.",
+    "sbs_DeleteVariation and sbs_DeleteSample raise the counter while sbs_DestroySampleBank frees records, before it sets the counter to 0; the net effect is 0.",
     "sbs_LoadSampleBanks was read from GOLDTL 0x00424de0: it returns -1 at once when sbs_BankManager is set (0x00424df9), opens the file, allocates the root record and parses it. It never reads or writes sbs_BankCount (0x006b7d6c). Its parse failure paths after the root allocation were not modelled. Nothing in src/Develop calls it.",
     "The edit event merges the success paths of several edit functions; each of them returns -1 without raising the counter when the named set or sample is missing."
   ]

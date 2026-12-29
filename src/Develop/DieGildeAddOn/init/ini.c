@@ -16,7 +16,7 @@ int txt_FindEntryIndex(char*);
 
 /* ADDRESS: GOLDDETL 0x00501c10 */
 /* ADDRESS: GOLDDE 0x00513970 */
-int io_ParseCsvIntList(char* s, int* out, int max)
+int init_GetProfileElements(char* s, int* out, int max)
 {
 	char buf[256];
 	int done;
@@ -47,7 +47,7 @@ int io_ParseCsvIntList(char* s, int* out, int max)
 /* ADDRESS: GOLDTL 0x00517250 */
 /* ADDRESS: GOLDDETL 0x00501cc0 */
 /* ADDRESS: GOLDDE 0x00513a20 */
-int gm_LoadCityIniData(char* name, int idx)
+int init_ReadStadtFromProfile(char* name, int idx)
 {
 	char staedte[8][0x40];
 	int werte[0x40];
@@ -68,7 +68,7 @@ int gm_LoadCityIniData(char* name, int idx)
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Stadtname", "Unknown", buf, 0x100, datei);
 	strcpy(p, buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "KartenPosition", "0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x40), 2);
+	init_GetProfileElements(buf, (int*) (p + 0x40), 2);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Glaube", "0", buf, 0x100, datei);
 	p[0x49] = (unsigned char) atoi(buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "HistorieStart", "1400", buf, 0x100, datei);
@@ -76,13 +76,13 @@ int gm_LoadCityIniData(char* name, int idx)
 	GetPrivateProfileStringA("A - ALLGEMEIN", "HistorieEnde", "1400", buf, 0x100, datei);
 	*(int*) (p + 0x50) = atoi(buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Waehrung", "ob_GOLDGULDEN", buf, 0x100, datei);
-	*(unsigned short*) (p + 0x54) = gm_FindObjektPrototypeByName((buf + 3));
+	*(unsigned short*) (p + 0x54) = gm_GetObjektByName((buf + 3));
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Land", "0", buf, 0x100, datei);
 	p[0x60] = (unsigned char) atoi(buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Sprache", "0", buf, 0x100, datei);
 	p[0x61] = (unsigned char) atoi(buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "KartenOffset", "0, 0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x2ec), 2);
+	init_GetProfileElements(buf, (int*) (p + 0x2ec), 2);
 	if (idx == 0) {
 		count = 0;
 		GetPrivateProfileStringA("A - ALLGEMEIN", "NachbarStadt", "", buf, 0x100, datei);
@@ -99,7 +99,7 @@ int gm_LoadCityIniData(char* name, int idx)
 			count++;
 		}
 		for (i = 0; i < count; i++) {
-			gm_LoadCityIniData(staedte[i], i + 1);
+			init_ReadStadtFromProfile(staedte[i], i + 1);
 		}
 	}
 	GetPrivateProfileStringA("A - ALLGEMEIN", "MaxPlayer", "4", buf, 0x100, datei);
@@ -107,25 +107,25 @@ int gm_LoadCityIniData(char* name, int idx)
 	for (i = 0; i < 0xa; i++) {
 		sprintf(staedte[0], "Einwohner_%i", i);
 		GetPrivateProfileStringA("A - EINWOHNER", staedte[0], "1400,0", buf, 0x100, datei);
-		io_ParseCsvIntList(buf, werte, 2);
+		init_GetProfileElements(buf, werte, 2);
 		*(int*) (p + 0x64 + i * 8) = werte[0];
 		*(int*) (p + 0x64 + i * 8 + 4) = werte[1];
 	}
 	for (i = 0; i < 0xa; i++) {
 		sprintf(staedte[0], "Prunk_%i", i);
 		GetPrivateProfileStringA("A - PRUNK", staedte[0], "1400,0", buf, 0x100, datei);
-		io_ParseCsvIntList(buf, werte, 2);
+		init_GetProfileElements(buf, werte, 2);
 		*(int*) (p + 0xb4 + i * 8) = werte[0];
 		*(int*) (p + 0xb4 + i * 8 + 4) = werte[1];
 	}
 	GetPrivateProfileStringA("B - WETTER", "Regenwahrscheinlichkeit", "0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x108), 4);
+	init_GetProfileElements(buf, (int*) (p + 0x108), 4);
 	GetPrivateProfileStringA("B - WETTER", "Schneewahrscheinlichkeit", "0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x118), 4);
+	init_GetProfileElements(buf, (int*) (p + 0x118), 4);
 	GetPrivateProfileStringA("B - WETTER", "Zufrierenwahrscheinlichkeit", "0", buf, 0x100, datei);
 	*(int*) (p + 0x128) = atoi(buf);
 	GetPrivateProfileStringA("C - PRIVILEGIEN", "Privilegien", "0,0,0,0,0,0,0,0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, werte, 0xb);
+	init_GetProfileElements(buf, werte, 0xb);
 	for (i = 0; i < 0xb; i++) {
 		p[0x12c + i] = (unsigned char) werte[i];
 	}
@@ -149,24 +149,24 @@ int gm_LoadCityIniData(char* name, int idx)
 				q[0] = (unsigned char) atoi(tok);
 			}
 			else {
-				*(unsigned short*) (p + 0x142 + i * 0x12 + k * 2) = gm_FindObjektPrototypeByName((tok + 3));
+				*(unsigned short*) (p + 0x142 + i * 0x12 + k * 2) = gm_GetObjektByName((tok + 3));
 			}
 			tok = strtok(0, ",");
 			k++;
 		}
 	}
 	GetPrivateProfileStringA("F - GESETZE", "Verfassungsgesetze", "0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x1dc), 0xc);
+	init_GetProfileElements(buf, (int*) (p + 0x1dc), 0xc);
 	GetPrivateProfileStringA("F - GESETZE", "Finanzgesetze", "0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x20c), 0xc);
+	init_GetProfileElements(buf, (int*) (p + 0x20c), 0xc);
 	GetPrivateProfileStringA("F - GESETZE", "Strafgesetze", "0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x22c), 0xc);
+	init_GetProfileElements(buf, (int*) (p + 0x22c), 0xc);
 	GetPrivateProfileStringA("F - GESETZE", "Gildengesetze", "0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x25c), 0xc);
+	init_GetProfileElements(buf, (int*) (p + 0x25c), 0xc);
 	GetPrivateProfileStringA("F - GESETZE", "Kirchengesetze", "0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x274), 0xc);
+	init_GetProfileElements(buf, (int*) (p + 0x274), 0xc);
 	GetPrivateProfileStringA("F - GESETZE", "DiebeRaeubergesetze", "0,0,0,0", buf, 0x100, datei);
-	io_ParseCsvIntList(buf, (int*) (p + 0x290), 0xc);
+	init_GetProfileElements(buf, (int*) (p + 0x290), 0xc);
 	{
 		char sep[2] = ",";
 
@@ -180,7 +180,7 @@ int gm_LoadCityIniData(char* name, int idx)
 			while (isspace(*tok)) {
 				tok++;
 			}
-			((unsigned short*) (p + 0x2ac))[k] = gm_FindObjektPrototypeByName((tok + 3));
+			((unsigned short*) (p + 0x2ac))[k] = gm_GetObjektByName((tok + 3));
 			tok = strtok(0, sep);
 			k++;
 		}
@@ -198,7 +198,7 @@ int gm_LoadCityIniData(char* name, int idx)
 			while (isspace(*tok)) {
 				tok++;
 			}
-			((unsigned short*) (p + 0x2cc))[k] = gm_FindObjektPrototypeByName((tok + 3));
+			((unsigned short*) (p + 0x2cc))[k] = gm_GetObjektByName((tok + 3));
 			tok = strtok(0, sep);
 			k++;
 		}

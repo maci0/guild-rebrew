@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckPrivilege(0x16, subject, query) & 2."
+      "doc": "prv_EvalPriv(0x16, subject, query) & 2."
     },
     {
       "name": "has_usable",

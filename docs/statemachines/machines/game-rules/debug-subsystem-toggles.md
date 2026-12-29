@@ -58,7 +58,7 @@ stateDiagram-v2
 | 7 | Key dispatch | automatic | `scancode == 4` | Waiting for key | Key 3 switches the drawing of the 3D scene on or off. A banner shows the new state ('update d3 on' or 'off'). | `d3_on = !d3_on` | `d2_ShowStatusBanner` | `gm_DispatchDebugSubsystemKeys:84` |
 | 8 | Key dispatch | automatic | `scancode == 25` | Waiting for key | Key P switches the drawing of the interface panels on or off. A banner shows the new state ('update panel on' or 'off'). | `panel_on = !panel_on` | `d2_ShowStatusBanner` | `gm_DispatchDebugSubsystemKeys:92` |
 | 9 | Key dispatch | automatic | `scancode == 37 && selected` | Waiting for key | Key K sends cutscene message 0xa2 for the selected object. What that cutscene shows was not read. |  | `d2_BroadcastCutscene0xa2` | `gm_DispatchDebugSubsystemKeys:11` |
-| 10 | Key dispatch | automatic | `scancode == 19` | Waiting for key | Key R opens the trade route editor for the selected object, or for the first matching object when nothing is selected. |  | `d2_RunTradeRouteEditor` `gm_QueryEntities` | `gm_DispatchDebugSubsystemKeys:25` |
+| 10 | Key dispatch | automatic | `scancode == 19` | Waiting for key | Key R opens the trade route editor for the selected object, or for the first matching object when nothing is selected. |  | `d2_RunTradeRouteEditor` `gm_ff_Objekt` | `gm_DispatchDebugSubsystemKeys:25` |
 | 11 | Key dispatch | automatic | `scancode == 20` | Waiting for key | Key T takes 1000 health from the local player's character, which kills it. Used to test death and inheritance. |  | `gm_ApplyEntityHealthDelta` | `gm_DispatchDebugSubsystemKeys:64` |
 | 12 | Key dispatch | automatic | `scancode == 21 && net_host` | Waiting for key | In a network game key Y sends system message 0x11 with a 31 dword record whose first dword is -1 and the rest 0. Its effect on the host was not read. |  | `cm_RequestSysMessage` | `gm_DispatchDebugSubsystemKeys:72` |
 | 13 | Key dispatch | automatic |  | Waiting for key | Other keys do nothing in this set. |  |  | `gm_DispatchDebugSubsystemKeys:100` |
@@ -93,5 +93,5 @@ stateDiagram-v2
 
 ## Notes
 
-- All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, d2_ShowSupermap clears and restores the characters flag (d2_ShowSupermap:17,77); that dialog is probably unused, since nothing outside it refers to 0x005b5290.
+- All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, misc_ShowSupermap clears and restores the characters flag (misc_ShowSupermap:17,77); that dialog is probably unused, since nothing outside it refers to 0x005b5290.
 - Key letters are the US layout names of the scancodes.

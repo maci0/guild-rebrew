@@ -135,7 +135,7 @@
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "The loop flags are cut_EventLoopFlags. There is no right click handling.",
     "The caller decides what the values 0, 1 and 2 mean; this function only maps the items."
   ]

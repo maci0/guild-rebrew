@@ -4,7 +4,7 @@ Generated from [`data/audio/music-override.json`](../../data/audio/music-overrid
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md) / [Background music scheduler](music-scheduler.md)
 
-msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cut_RunGfxCutscene and cut_CleanupCombatScene are the callers found.
+msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cmb_Intro and cmb_Done are the callers found.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/music-override)
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Normal | override |  | Apply track or duck | A scene takes over the music. The ambient sound setting is saved and ambient sound is switched off. | `saved = ambient`<br>`ambient = 0` |  | `msx_OverrideMusicTrack:6` |
 | 1 | 1 Override active | override |  | Apply track or duck | A second override request only changes the piece or ducks again. The saved ambient setting is kept. |  |  | `msx_OverrideMusicTrack:8` |
-| 2 | Apply track or duck | automatic | `music_on && has_track` | 1 Override active | The current track is stopped with a fade and the new track becomes tp_msx_CurrentTrack and tp_msx_MusicTrack. | `override_track = 1` | `msx_StopTrack` `msx_StartTrack` | `msx_OverrideMusicTrack:13` |
+| 2 | Apply track or duck | automatic | `music_on && has_track` | 1 Override active | The current track is stopped with a fade and the new track becomes tp_msx_CurrentTrack and tp_msx_MusicTrack. | `override_track = 1` | `msx_StopTrackByHandle` `msx_PlayTrackByName` | `msx_OverrideMusicTrack:13` |
 | 3 | Apply track or duck | automatic | `music_on` | 1 Override active | No piece was named: the running music is turned down to 40 percent over 2 seconds. | `duck = 40` | `msx_FadeMasterVolumeIfTrackActive` | `msx_OverrideMusicTrack:16` |
 | 4 | Apply track or duck | automatic |  | 1 Override active | Music is switched off in the options, so only the ambient sound was silenced. |  |  | `msx_OverrideMusicTrack:8` |
 | 5 | 1 Override active | restore | `music_on && !override_track` | 0 Normal | The scene ends without an override piece playing: ambient sound comes back and the music returns to full loudness over 3 seconds. | `ambient = saved`<br>`duck = 100` | `msx_FadeMasterVolumeIfTrackActive` | `msx_RestoreMusicVolume:6` |
@@ -85,5 +85,5 @@ stateDiagram-v2
 
 - msx_RestoreMusicVolume tests only msx_MusicEnabled, not the frequency.
 - msx_PlayOrFadeTrack is the same body without the override flag and the ambient switch.
-- msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_RunProzess, cut_PlayHinrichtung, cut_RunAuction (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_PlayHochzeitCutscene, cut_RunPleiteCutscene, cut_PlayDeathCutscene, EvtSensenmann, and with track 0 he_salon_scenes and cut_RunOfficeSessions.
+- msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_MainProzess, cut_MainHinrichtung, cut_MainPacht (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_MainHochzeit, cut_MainPleite, cut_MainTod, he_RunSensenmann, and with track 0 he_salon_scenes and cut_MainSitzung.
 - The scheduler skips its location check while tp_msx_CurrentTrack == tp_msx_MusicTrack.

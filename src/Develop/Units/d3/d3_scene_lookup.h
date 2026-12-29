@@ -5,8 +5,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
+#define d3_FindObject(root, flags, ptr, name) d3_FindObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
 #endif
 
 #endif

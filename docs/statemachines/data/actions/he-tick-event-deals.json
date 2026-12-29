@@ -30,7 +30,7 @@
     {
       "id": "round",
       "label": "he_TickEventDeals()",
-      "doc": "One call from gm_RunRoundUpdate (also called once from gm_InitGameSession)."
+      "doc": "One call from main_RundenEnde (also called once from main_InitGame)."
     }
   ],
   "initial": "active",

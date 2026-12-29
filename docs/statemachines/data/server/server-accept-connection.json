@@ -160,7 +160,7 @@
       "src": "srv_AcceptConnections:34",
       "doc": "All eight seats are taken, so the server falls back to the spare slot used to turn clients away.",
       "calls": [
-        "LogMessageInternal"
+        "err_DoLog"
       ]
     },
     {
@@ -216,7 +216,7 @@
       "calls": [
         "GetTickCount",
         "sprintf",
-        "LogMessageInternal"
+        "err_DoLog"
       ]
     },
     {
@@ -231,7 +231,7 @@
       "calls": [
         "GetTickCount",
         "sprintf",
-        "LogMessageInternal"
+        "err_DoLog"
       ]
     }
   ],

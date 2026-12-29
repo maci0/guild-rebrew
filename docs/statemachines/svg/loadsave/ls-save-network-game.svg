@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1332" width="420" height="1332" role="img" aria-labelledby="t d" data-machine="ls-save-network-game" data-key="1ab56818ab10" data-body="0 74 420 1258">
-<title id="t">ls_SaveNetworkGame: saving a network game</title><desc id="d">Saving in a network game. The saving client syncs all clients, writes a header only file to compute a checksum of the save header, announces it with a system message, waits until every player answered, syncs again and then writes two files: the server part (.SRV, flags 6) and the client part (.SAV, flags 5).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1332" width="420" height="1332" role="img" aria-labelledby="t d" data-machine="ls-save-network-game" data-key="a3c562a9cf7a" data-body="0 74 420 1258">
+<title id="t">opt_MakeNetworkSave: saving a network game</title><desc id="d">Saving in a network game. The saving client syncs all clients, writes a header only file to compute a checksum of the save header, announces it with a system message, waits until every player answered, syncs again and then writes two files: the server part (.SRV, flags 6) and the client part (.SAV, flags 5).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="420" height="1332" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Protocol · level 2 · loadsave · 9 states · 9 transitions</text>
-<text class="fa-title" x="24" y="53">ls_SaveNetworkGame: saving a netwo…</text>
+<text class="fa-title" x="24" y="53">opt_MakeNetworkSave: saving a netw…</text>
 <line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(5.5,74)">
 <g class="fa-edge" data-init="1">

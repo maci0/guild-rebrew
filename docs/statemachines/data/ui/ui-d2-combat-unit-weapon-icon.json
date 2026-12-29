@@ -30,7 +30,7 @@
       "init": 0,
       "min": 0,
       "max": 8,
-      "doc": "First field of the record from gm_GetUnitWeaponSpec, 0 when the unit has no weapon record."
+      "doc": "First field of the record from cmb_GetPlayerWeaponPlayerBar, 0 when the unit has no weapon record."
     },
     {
       "name": "ammo_class",
@@ -46,7 +46,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_FindEntityActiveItem returned an item."
+      "doc": "cmb_GetPlayerWeaponObject returned an item."
     },
     {
       "name": "shown_weapon",

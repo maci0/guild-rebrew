@@ -5,10 +5,10 @@
   "parent": "cut-execute-cutscene",
   "subsystem": "cutscenes",
   "kind": "sequence",
-  "summary": "cut_PlayHochzeitCutscene plays the church wedding of two entities: it loads the HOCHZEIT_NEU sample bank, the KIRCHE_HOCHZEIT scene, the wedding music and a subtitle form, then runs the scripts hochzeit-create, intro and reden1 to reden4 with five spoken parts, each shown as a subtitle. Every wait ends the cutscene early on a right mouse click; the normal end and the abort both go through cut_ReleaseSceneContexts, which plays hochzeit-exit.esc and cleans up.",
+  "summary": "cut_MainHochzeit plays the church wedding of two entities: it loads the HOCHZEIT_NEU sample bank, the KIRCHE_HOCHZEIT scene, the wedding music and a subtitle form, then runs the scripts hochzeit-create, intro and reden1 to reden4 with five spoken parts, each shown as a subtitle. Every wait ends the cutscene early on a right mouse click; the normal end and the abort both go through cut_ReleaseSceneContexts, which plays hochzeit-exit.esc and cleans up.",
   "sources": [
     {
-      "function": "cut_PlayHochzeitCutscene",
+      "function": "cut_MainHochzeit",
       "module": "GOLDTL",
       "va": "0x004e2090",
       "status": "RELOC",
@@ -63,13 +63,13 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "sb_CheckVoicePlaying reports the current spoken part still playing; the cutscene polls it in 1000 unit waits."
+      "doc": "sb_IsSamplePlaying reports the current spoken part still playing; the cutscene polls it in 1000 unit waits."
     }
   ],
   "events": [
     {
       "id": "play",
-      "label": "cut_PlayHochzeitCutscene(event)",
+      "label": "cut_MainHochzeit(event)",
       "doc": "A wedding event is executed."
     }
   ],
@@ -118,7 +118,7 @@
       "to": "idle",
       "event": "play",
       "guard": "!both_found",
-      "src": "cut_PlayHochzeitCutscene:15",
+      "src": "cut_MainHochzeit:15",
       "doc": "One of the two entities is gone, so nothing is played."
     },
     {
@@ -127,7 +127,7 @@
       "event": "play",
       "guard": "both_found",
       "calls": [
-        "gm_IncrementMissionActionCount",
+        "mis_Notify",
         "cm_RequestChangeBits",
         "sb_LoadLocalizedSampleBankIfAllowed",
         "cut_StartSceneCutscene",
@@ -135,7 +135,7 @@
         "d2_LoadForm",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHochzeitCutscene:27",
+      "src": "cut_MainHochzeit:27",
       "doc": "Entities of kind 6 get mission counter 0x28 increased, both get change bit 0x40000 on field 0x1c8, the event loop flags become 0x702c6 and the overlay is suppressed. When the first entity's byte 9 is set the two are swapped, so the create script gets the names in a fixed order."
     },
     {
@@ -144,10 +144,10 @@
       "guard": "!right_click",
       "calls": [
         "cut_WaitForTimeoutOrInput",
-        "io_AppendText",
+        "io_Text",
         "d3snd_PlaySoundEffectIfAllowed"
       ],
-      "src": "cut_PlayHochzeitCutscene:55",
+      "src": "cut_MainHochzeit:55",
       "doc": "After the intro wait the subtitle form is shown and the opening words start."
     },
     {
@@ -158,7 +158,7 @@
         "cut_WaitForScriptOrInput",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHochzeitCutscene:79",
+      "src": "cut_MainHochzeit:79",
       "doc": "The voice has ended, the subtitle is cleared, the reden1 script has finished and a 1000 unit pause has passed."
     },
     {
@@ -169,7 +169,7 @@
         "cut_WaitForScriptOrInput",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHochzeitCutscene:118",
+      "src": "cut_MainHochzeit:118",
       "doc": "Both voices have ended and the reden2 script has finished."
     },
     {
@@ -180,7 +180,7 @@
         "cut_WaitForScriptOrInput",
         "evt_StartGfxScript"
       ],
-      "src": "cut_PlayHochzeitCutscene:163",
+      "src": "cut_MainHochzeit:163",
       "doc": "Both voices have ended and the reden3 script has finished."
     },
     {
@@ -191,7 +191,7 @@
         "cut_WaitForScriptOrInput",
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:184",
+      "src": "cut_MainHochzeit:184",
       "doc": "The closing voice and the reden4 script have ended; the script handle is set to -1 and the scene is released normally."
     },
     {
@@ -201,7 +201,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:52",
+      "src": "cut_MainHochzeit:52",
       "doc": "A right click during the intro wait ends the cutscene."
     },
     {
@@ -211,7 +211,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:61",
+      "src": "cut_MainHochzeit:61",
       "doc": "A right click during the opening words ends the cutscene; the running voice is stopped."
     },
     {
@@ -221,7 +221,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:86",
+      "src": "cut_MainHochzeit:86",
       "doc": "A right click during the first question ends the cutscene."
     },
     {
@@ -231,7 +231,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:131",
+      "src": "cut_MainHochzeit:131",
       "doc": "A right click during the second question ends the cutscene."
     },
     {
@@ -241,7 +241,7 @@
       "calls": [
         "cut_ReleaseSceneContexts"
       ],
-      "src": "cut_PlayHochzeitCutscene:169",
+      "src": "cut_MainHochzeit:169",
       "doc": "A right click during the closing words ends the cutscene."
     }
   ],
@@ -249,6 +249,6 @@
     "cut_WaitForTimeoutOrInput ends a wait when gm_GameTicks reaches the start plus the argument divided by 14, so the 0x5dc, 1000 and 500 arguments are about 107, 71 and 36 game ticks.",
     "With cut_SkipMode set every wait returns 0 at once; the voices are started but not awaited, and the scene is still released at the end.",
     "cut_ReleaseSceneContexts restores the music, clears cut_StartTick and d2_SuppressOverlay and always returns 1, which the waits pass back so the cutscene returns.",
-    "Speech texts 0x1aa9, 0x1aac, 0x1aaa, 0x1aab and 0x1aad are passed to io_AppendText as resource ids. Their wording was read from the game's text data (key _CUT_HEIRAT, entries 0 to 4)."
+    "Speech texts 0x1aa9, 0x1aac, 0x1aaa, 0x1aab and 0x1aad are passed to io_Text as resource ids. Their wording was read from the game's text data (key _CUT_HEIRAT, entries 0 to 4)."
   ]
 }

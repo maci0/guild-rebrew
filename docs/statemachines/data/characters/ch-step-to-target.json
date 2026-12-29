@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "ch_BuildWalkPath",
+      "function": "ch_WalkOnPathInit",
       "module": "GOLDTL",
       "va": "0x004094c0",
       "basis": "source"
@@ -67,8 +67,8 @@
     },
     {
       "id": "path-fail",
-      "label": "ch_BuildWalkPath() finds no path",
-      "doc": "A walk action of this character asked FindPath for a route and got none."
+      "label": "ch_WalkOnPathInit() finds no path",
+      "doc": "A walk action of this character asked pf_FindPath for a route and got none."
     }
   ],
   "initial": "idle",
@@ -115,8 +115,8 @@
         "snapped = 1"
       ],
       "calls": [
-        "d3_SetObjectOffset",
-        "d3_SetNodePosition"
+        "d3_SetObjectPostCenter",
+        "d3_SetObjectPosition"
       ],
       "doc": "The target vector is reset to d3_ZeroVec4.",
       "src": "ch_StepToTargetPosition:42"
@@ -131,7 +131,7 @@
         "snapped = 0"
       ],
       "calls": [
-        "d3_SetObjectOffset"
+        "d3_SetObjectPostCenter"
       ],
       "doc": "The budget ran out before the target was reached. The offset stays as it is.",
       "src": "ch_StepToTargetPosition:37"
@@ -144,8 +144,8 @@
         "steps--"
       ],
       "calls": [
-        "d3_NormalizeVector",
-        "d3_SetObjectOffset"
+        "vNormalize",
+        "d3_SetObjectPostCenter"
       ],
       "src": "ch_StepToTargetPosition:37",
       "doc": "The character slides one step closer and one step of its budget is used up."
@@ -159,13 +159,13 @@
         "snapped = 0"
       ],
       "calls": [
-        "FindPath"
+        "pf_FindPath"
       ],
-      "src": "ch_BuildWalkPath:113",
+      "src": "ch_WalkOnPathInit:113",
       "doc": "When a walk finds no route the glide is cancelled at once. Offset and target position stay unchanged."
     }
   ],
   "notes": [
-    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath:113, clears it. gm_EquipDuelist:7 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused."
+    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_WalkOnPathInit:113, clears it. gm_EquipDuelist:7 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused."
   ]
 }

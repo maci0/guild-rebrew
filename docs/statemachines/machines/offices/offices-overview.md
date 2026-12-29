@@ -83,7 +83,7 @@ stateDiagram-v2
 | Office swap between two holders |  | normal | A third character makes two office holders of the same group and level exchange seats, at a cost of 6 of his action points. For the local player the caller waits for the command result. | [Office swap between two holders](amt-office-swap.md) |
 | Office table lifecycle |  | normal | The 42 entry office table (Aemter) is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id. | [Office table lifecycle (reset, populate, save, load)](amt-office-table-lifecycle.md) |
 | Outside candidates for unwanted offices |  | normal | Office side of the daily council event: when a low or middle city office is vacant and has at most one applicant, one or two outside candidates are spawned. Each is given a starting sum and applies for the office, so that elections do not run dry. | [Outside candidates for unwanted offices](amt-office-npc-candidate.md) |
-| Round update of the council offices |  | normal | Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. | [Round update of the council offices](amt-council-office-reconcile.md) |
+| Round update of the council offices |  | normal | Runs once per round from main_RundenEnde. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. | [Round update of the council offices](amt-council-office-reconcile.md) |
 | Start of a court trial |  | normal | Turns an accusation into a trial request. | [Start of a court trial (Prozess)](gs-court-trial-start.md) |
 | Title offices 0x23 to 0x25: nominate, |  | normal | Awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4. | [Title offices 0x23 to 0x25: nominate, vacate, assign](amt-title-office-cycle.md) |
 
@@ -149,16 +149,16 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gs_RemoveStraftat` | C source | EXACT | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `amt_ProcessOfficeElections` | C source | EXACT | GOLDTL `0x004e9ee0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_PossblUseEhrenamtLevel1` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SpawnHistoricalOfficeHolders` | C source | EXACT | GOLDTL `0x004ad1c0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
-| `amt_ApplyForOffice` | C source | EXACT | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SendOfficeCommand` | C source | EXACT | GOLDTL `0x004e8240` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_RequestBewerbung` | C source | EXACT | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExSetAmtInst` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_RequestSetAmtInst` | C source | EXACT | GOLDTL `0x004e8240` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_HandleOfficeSupport` | C source | EXACT | GOLDTL `0x005dac90` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `amt_SendSameOfficeCommand` | C source | EXACT | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_RequestSwapAemter` | C source | EXACT | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_fio_LoadAemter` | C source | EXACT | GOLDTL `0x004ec520` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_FindOfficeWantingApplicants` | C source | EXACT | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_UpdateAllOffices` | C source | EXACT | GOLDTL `0x004eafe0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_CalcEhrenamt` | C source | EXACT | GOLDTL `0x004eafe0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gs_StartCourtTrial` | C source | EXACT | GOLDTL `0x005d9ca0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `amt_NominateSpecialOfficeCandidates` | C source | EXACT | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 
@@ -176,7 +176,7 @@ stateDiagram-v2
 - [Office swap between two holders](amt-office-swap.md): A third character makes two office holders of the same group and level exchange seats, at a cost of 6 of his action points. For the local player the caller waits for the command result.
 - [Office table lifecycle (reset, populate, save, load)](amt-office-table-lifecycle.md): The 42 entry office table (Aemter) is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.
 - [Outside candidates for unwanted offices](amt-office-npc-candidate.md): Office side of the daily council event: when a low or middle city office is vacant and has at most one applicant, one or two outside candidates are spawned. Each is given a starting sum and applies for the office, so that elections do not run dry.
-- [Round update of the council offices](amt-council-office-reconcile.md): Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.
+- [Round update of the council offices](amt-council-office-reconcile.md): Runs once per round from main_RundenEnde. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.
 - [Start of a court trial (Prozess)](gs-court-trial-start.md): Turns an accusation into a trial request. It needs a court building, picks the judge, adds the holder of office 0x11 when neither party holds it, finds two further participants near the accuser and sends the trial message (type 0x2c) that starts the court cutscene.
 - [Title offices 0x23 to 0x25: nominate, vacate, assign](amt-title-office-cycle.md): Awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4. Up to four holders of the matching top city office are nominated, the current title holder is removed, and the ruler picks the nominee with the best score. A system message shares the selected index with all machines.
 

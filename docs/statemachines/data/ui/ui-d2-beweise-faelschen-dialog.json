@@ -37,14 +37,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, price[level], town) returned nonzero."
+      "doc": "sv_CompareSpielerWaehrung(player, price[level], town) returned nonzero."
     },
     {
       "name": "blocker_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, points[level]) returned 1."
+      "doc": "sv_CompareSpielerAps(player, points[level]) returned 1."
     },
     {
       "name": "no_assassin",
@@ -58,7 +58,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "sent",
@@ -117,7 +117,7 @@
     {
       "id": "waiting",
       "label": "Wait for the command",
-      "doc": "The order to forge evidence was sent. main_RunFrameLoop(0, 0x20007) keeps the screen running until the game answers with a nonzero status."
+      "doc": "The order to forge evidence was sent. MASTER(0, 0x20007) keeps the screen running until the game answers with a nonzero status."
     },
     {
       "id": "closed",
@@ -149,7 +149,7 @@
       "from": "pick",
       "to": "open",
       "calls": [
-        "amt_GetRoleLevel",
+        "amt_GetLevelOfAmt",
         "d2_LoadForm",
         "d2_AddWindowValueGauge",
         "d2_GetWindowListItem"
@@ -166,16 +166,16 @@
         "sent = 1"
       ],
       "calls": [
-        "gm_CheckEntityStock",
-        "d2_CheckActionBlocker",
+        "sv_CompareSpielerWaehrung",
+        "sv_CompareSpielerAps",
         "he_HasNoActiveAssassinAction",
         "gm_GetEntityTableEntry",
         "cm_RequestTransferCurrencyNoKill",
         "gm_ModifyHealth",
-        "ai_FindEntityInFavorRange",
+        "amt_SelectBuilding",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an ai_FindEntityInFavorRange search around the player.",
+      "doc": "The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an amt_SelectBuilding search around the player.",
       "src": "d2_RunBeweiseFaelschenDialog:81"
     },
     {
@@ -186,7 +186,7 @@
         "close_requested = 1"
       ],
       "calls": [
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "The server processed the order. A sound confirms it and the dialog closes.",
       "src": "d2_RunBeweiseFaelschenDialog:159"
@@ -217,15 +217,15 @@
       "guard": "close_requested",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "doc": "The dialog is removed and the camera returns to the cabinet room.",
       "src": "d2_RunBeweiseFaelschenDialog:167"
     }
   ],
   "notes": [
-    "The early return without a target does not call d3_EndCameraAndUiMode (d2_RunBeweiseFaelschenDialog:27).",
-    "A failed check leaves the dialog open. The checks show their own message boxes: gm_CheckEntityStock text 0x75, d2_CheckActionBlocker text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.",
+    "The early return without a target does not call sv_ZoomOut (d2_RunBeweiseFaelschenDialog:27).",
+    "A failed check leaves the dialog open. The checks show their own message boxes: sv_CompareSpielerWaehrung text 0x75, sv_CompareSpielerAps text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.",
     "The target picker state links to ui-d2-target-picker, which keeps its own parent."
   ]
 }

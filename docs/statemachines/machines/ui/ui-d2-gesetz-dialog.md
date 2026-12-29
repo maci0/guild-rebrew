@@ -53,7 +53,7 @@ stateDiagram-v2
 | AI path: law set, returned 0 |  | final | A computer controlled office holder changed the law directly, paid 2 action points and used up the privilege. |  |
 | Returned 0: no law entry or unknown category |  | final | The law could not be found or has an unknown kind, so the player gets no dialog. |  |
 | Form privillegien\gesetz open |  | normal | Text 0x1ba9. Category 0 uses text 0x13d0 with a numeric control, 1 text 0x13da, 2 text 0x13e3 (toggle, no second control), 3 text 0x13e9. While open, the second control is enabled only when the chosen value differs from the current one. Loop flags 0x657c7. |  |
-| Form destroyed |  | final | The Gesetz (law) dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The Gesetz (law) dialog is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 
@@ -64,9 +64,9 @@ stateDiagram-v2
 | 2 | Request checks | call | `!human && (!lawFound \|\| !aiValueOk)` | Returned 0x60: bad request | The computer player asked for a value that is unchanged or outside the law's allowed range. | `result = 0x60` | `gm_GetLawEntry` | `0x005d65d3` |
 | 3 | Request checks | call | `!human` | AI path: law set, returned 0 | The computer player sets the new law value at once, without any dialog. | `result = 0`<br>`usedFlag = level == 1 ? 0x80000 : 0x100000` | `gm_SetLawValue` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `0x005d6613` |
 | 4 | Request checks | call | `!lawFound \|\| category > 3` | Returned 0: no law entry or unknown category | For an unknown category the form was already loaded and is not destroyed. | `result = 0` | `gm_GetLawEntry` | `0x005d667c` |
-| 5 | Request checks | call |  | Form privillegien\gesetz open | The player sees the law with its current setting and a control to choose a new one. |  | `d2_LoadForm` `io_AppendText` `d2_SetElementValue` | `0x005d66a9` |
+| 5 | Request checks | call |  | Form privillegien\gesetz open | The player sees the law with its current setting and a control to choose a new one. |  | `d2_LoadForm` `io_Text` `d2_SetElementValue` | `0x005d66a9` |
 | 6 | Form privillegien\gesetz open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `0x005d682b` |
-| 7 | Form privillegien\gesetz open | btn2 | `blockerOk && cmdOk` | Form destroyed | The new value is 1 minus the current value for category 2, else the control value minus the list base. The queue is stepped until the command has a status, then 2 action points are charged. | `result = 0x80`<br>`usedFlag = level == 1 ? 0x80000 : 0x100000` | `d2_CheckActionBlocker` `d2_GetControlValue` `gm_SetLawValue` `cm_GetCommandStatus` `cm_StepCommandQueue` `cm_RequestModifyHealth` `cm_RequestChangeBits` `d2_DestroyForm` | `0x005d6897` |
+| 7 | Form privillegien\gesetz open | btn2 | `blockerOk && cmdOk` | Form destroyed | The new value is 1 minus the current value for category 2, else the control value minus the list base. The queue is stepped until the command has a status, then 2 action points are charged. | `result = 0x80`<br>`usedFlag = level == 1 ? 0x80000 : 0x100000` | `sv_CompareSpielerAps` `d2_GetControlValue` `gm_SetLawValue` `cm_GetCommandStatus` `cm_StepCommandQueue` `cm_RequestModifyHealth` `cm_RequestChangeBits` `d2_DestroyForm` | `0x005d6897` |
 | 8 | Form privillegien\gesetz open | btn2 | `blockerOk` | Form destroyed | The law is not changed and the player pays nothing, yet the caller is told that it worked. gm_SetLawValue returned -1, but the result is still 0x80. | `result = 0x80` | `gm_SetLawValue` `d2_DestroyForm` | `0x005d68f5` |
 | 9 | Form privillegien\gesetz open | btn1 |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `0x005d68f5` |
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 | `lawFound` | input | bool | 1 |  | gm_GetLawEntry(request[1], rec) != 0. |
 | `aiValueOk` | input | bool | 1 |  | AI path: the requested value differs from the current value and lies within minimum and maximum. |
 | `category` | input | int | 0 | 0 = number with range, 1 = choice list 0x13dd, 2 = on/off toggle, 3 = choice list 0x13ec | Law category byte. |
-| `blockerOk` | input | bool | 1 |  | d2_CheckActionBlocker(actor, 2) != 0. |
+| `blockerOk` | input | bool | 1 |  | sv_CompareSpielerAps(actor, 2) != 0. |
 | `cmdOk` | input | bool | 1 |  | gm_SetLawValue returned a command handle other than -1. |
 | `usedFlag` | output | int | 0 |  | Flag set in field 0x1c8 of the office holder. |
 | `result` | output | int | 0 |  | Value returned to the caller. |

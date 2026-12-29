@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "function": "he_RunDailyRoutine",
+      "function": "he_RunSimPersonal",
       "module": "GOLDTL",
       "va": "0x00567590",
       "basis": "native"
@@ -44,7 +44,7 @@
       "init": 7,
       "min": 0,
       "max": 23,
-      "doc": "gm_BuildingOpenHours[season] (float table at 0x696540, index from gm_GetSeason)."
+      "doc": "gm_BuildingOpenHours[season] (float table at 0x696540, index from gm_time_GetRealSeason)."
     },
     {
       "name": "close_hour",
@@ -113,8 +113,8 @@
     },
     {
       "id": "tick",
-      "label": "he_RunDailyRoutine()",
-      "doc": "One dispatch from he_RunDueActions."
+      "label": "he_RunSimPersonal()",
+      "doc": "One dispatch from he_Update."
     },
     {
       "id": "cancel",
@@ -162,10 +162,10 @@
       "to": "s0",
       "event": "create",
       "calls": [
-        "gm_GetSeason",
-        "sim_SetSyncParams"
+        "gm_time_GetRealSeason",
+        "gm_SetTime"
       ],
-      "doc": "A new working day is prepared; the first workers leave home from 06:15. +0xb0 = 3, +0xac = 0, start time +0x44 = now, due = today at sim_SetSyncParams(6, 0xf, 0).",
+      "doc": "A new working day is prepared; the first workers leave home from 06:15. +0xb0 = 3, +0xac = 0, start time +0x44 = now, due = today at gm_SetTime(6, 0xf, 0).",
       "src": "he_StartSimPersonal:8"
     },
     {
@@ -187,7 +187,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00567fc4",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
@@ -206,7 +206,7 @@
         "cm_RequestCancelEntityEvent",
         "cm_RequestChrMoveToUniverse",
         "cm_RequestChrWalkToDummy",
-        "sim_SetSyncParams"
+        "gm_SetTime"
       ],
       "doc": "The shops open, and every worker not yet there is put straight at the workplace entrance. Applies to every worker without flag 0x1000 whose return target differs from the current place; each is placed at dummy_EINGANG of the workplace and flagged. due = today at the closing hour, action_state = 1, +0xac = 0.",
       "src": "0x0056795d"
@@ -224,7 +224,7 @@
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "doc": "Before opening: the scan stops after the first worker it sends walking (\"Go to work\"). That needs hour < open_hour - 1, a workplace not owned by a human player (slot kind not 6 or 7), fewer than 0x20 characters from ch_CountCharacters(0, 0) and workplace and the building the worker is in closer than the float at 0x665ec4. due = now + 5 minutes.",
+      "doc": "Before opening: the scan stops after the first worker it sends walking (\"Go to work\"). That needs hour < open_hour - 1, a workplace not owned by a human player (slot kind not 6 or 7), fewer than 0x20 characters from ch_GetCharacterCount(0, 0) and workplace and the building the worker is in closer than the float at 0x665ec4. due = now + 5 minutes.",
       "src": "0x00567834"
     },
     {
@@ -246,7 +246,7 @@
       "from": "s0",
       "to": "s0",
       "event": "tick",
-      "doc": "Nothing to move and not yet opening time. The due time is left unchanged, so the handler runs again on the next he_RunDueActions pass.",
+      "doc": "Nothing to move and not yet opening time. The due time is left unchanged, so the handler runs again on the next he_Update pass.",
       "src": "0x00567860"
     },
     {
@@ -255,7 +255,7 @@
       "event": "tick",
       "guard": "mode_bit7",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00567980",
       "doc": "The client mode flag with bit 7 is set; in that mode the evening phase is skipped and the routine ends. What the mode stands for is unknown."
@@ -266,7 +266,7 @@
       "event": "tick",
       "guard": "!same_day",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00567991",
       "doc": "The calendar day changed since the routine was created, so this day's routine is stale and is dropped."
@@ -286,7 +286,7 @@
         "cm_RequestChrMoveToUniverse",
         "cm_RequestChrWalkToDummy",
         "cm_RequestChangeBits",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "Final sweep, in the first dispatch whose whole hour is above closing + 2 (native strict compare at 0x00567dc2): every remaining worker without flag 0x800 is placed at home (dummy_EINGANG, or dummy_TUER when no inner target exists) or at a tavern, flagged, then the record is freed. In the season whose closing hour is 21 this never happens, because the hour never exceeds 23; the record is then freed by the day check.",
       "src": "0x00567fb1"
@@ -321,7 +321,7 @@
     }
   ],
   "notes": [
-    "Verified from the GoldTL disassembly: the jump table on action_state + 2 (0x00567fd8: -2 and -1 free, 0 and 1 as modelled), the single state write (0x0056795d), the three he_FreeAction sites, the hour comparisons against the open and close tables, the day and mode tests at 0x00567979, the flag tests and writes (0x1000 and 0x800) and the order of all calls. These agree with the C body.",
+    "Verified from the GoldTL disassembly: the jump table on action_state + 2 (0x00567fd8: -2 and -1 free, 0 and 1 as modelled), the single state write (0x0056795d), the three he_FreeHandlungsEinheit sites, the hour comparisons against the open and close tables, the day and mode tests at 0x00567979, the flag tests and writes (0x1000 and 0x800) and the order of all calls. These agree with the C body.",
     "The per-entity filters of the five scan loops were checked in the GoldTL disassembly. Each loop walks the entity slots with esi at a fixed field (0x7f4e0c = slot +0x16c, 0x7f4e04 = +0x164, 0x7f4e24 = +0x184) and tests the employment bytes +0x164/+0x165, the workplace building +0x16c, +0x170 (final sweep only), the current place +0x184 and the flag word +0x1c8; the evening passes skip workplaces whose building prototype type is 4, 0x10 or 0x13. All five loops agree with the C body. The float constants are [0x665ec4] 7000.0 (distance limit, 0x00567711), [0x6628a0] 1.0 (one hour before opening, 0x0056773f) and [0x662918] 2.0 (two hours after closing, 0x00567dbc), as in the C body.",
     "Buildings whose prototype type is 4, 0x10 or 0x13 are skipped by the evening passes.",
     "In the evening pass for player owned workplaces the walk home with an inner target is skipped once 0x40 characters were handled in the pass; the character is still flagged.",

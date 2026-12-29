@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1208 892" width="1208" height="892" role="img" aria-labelledby="t d" data-machine="ai-method-use-parfuem" data-key="9f3fadd3cfdf" data-body="0 74 1208 818">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1208 892" width="1208" height="892" role="img" aria-labelledby="t d" data-machine="ai-method-use-parfuem" data-key="8fbdff5f5b09" data-body="0 74 1208 818">
 <title id="t">AI method 0x23 Use Parfuem</title><desc id="d">Computer player method 0x23: use a perfume (Parfuem). The pick callback only accepts a nested request of type 1 with request code 3. The run callback uses the item and stores four scaled effect values in g_10099d0.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -53,15 +53,15 @@
 <g class="fa-edge" data-i="9">
 <path class="fa-line" d="M484.0,258.0 C576.0,287.0 576.0,301.5 576.0,314.3 C576.0,327.0 576.0,338.0 576.0,351.7 C576.0,365.5 576.0,382.0 576.0,404.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M484.0,258.0 C576.0,287.0 576.0,301.5 576.0,314.3 C576.0,327.0 576.0,338.0 576.0,351.7 C576.0,365.5 576.0,382.0 576.0,404.0"/></g>
 <g class="fa-edge" data-i="10">
-<path class="fa-line" d="M484.0,214.0 C506.8,185.0 712.0,156.0 712.0,156.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M484.0,214.0 C506.8,185.0 712.0,156.0 712.0,156.0"/></g>
+<path class="fa-line" d="M484.0,214.0 C508.6,185.0 730.0,156.0 730.0,156.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M484.0,214.0 C508.6,185.0 730.0,156.0 730.0,156.0"/></g>
 <g class="fa-edge" data-i="11">
-<path class="fa-line" d="M745.0,156.0 C643.0,185.0 643.0,199.5 643.0,212.8 C643.0,226.2 643.0,238.3 643.0,250.5 C643.0,262.7 643.0,274.8 643.0,293.1 C643.0,311.3 643.0,335.7 643.0,353.3 C643.0,371.0 643.0,382.0 631.0,404.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M745.0,156.0 C643.0,185.0 643.0,199.5 643.0,212.8 C643.0,226.2 643.0,238.3 643.0,250.5 C643.0,262.7 643.0,274.8 643.0,293.1 C643.0,311.3 643.0,335.7 643.0,353.3 C643.0,371.0 643.0,382.0 631.0,404.0"/></g>
+<path class="fa-line" d="M753.0,156.0 C643.0,185.0 643.0,199.5 643.0,212.8 C643.0,226.2 643.0,238.3 643.0,250.5 C643.0,262.7 643.0,274.8 643.0,293.1 C643.0,311.3 643.0,335.7 643.0,353.3 C643.0,371.0 643.0,382.0 631.0,404.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M753.0,156.0 C643.0,185.0 643.0,199.5 643.0,212.8 C643.0,226.2 643.0,238.3 643.0,250.5 C643.0,262.7 643.0,274.8 643.0,293.1 C643.0,311.3 643.0,335.7 643.0,353.3 C643.0,371.0 643.0,382.0 631.0,404.0"/></g>
 <g class="fa-edge" data-i="12">
 <path class="fa-line" d="M777.0,156.0 C777.0,185.0 777.0,210.5 777.0,236.0 C777.0,261.5 777.0,287.0 777.0,316.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M777.0,156.0 C777.0,185.0 777.0,210.5 777.0,236.0 C777.0,261.5 777.0,287.0 777.0,316.0"/></g>
 <g class="fa-edge" data-i="13">
-<path class="fa-line" d="M810.0,156.0 C956.0,185.0 956.0,199.5 956.0,210.4 C956.0,221.3 956.0,228.7 956.0,236.0 C956.0,243.3 956.0,250.7 956.0,261.6 C956.0,272.5 956.0,287.0 805.0,316.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M810.0,156.0 C956.0,185.0 956.0,199.5 956.0,210.4 C956.0,221.3 956.0,228.7 956.0,236.0 C956.0,243.3 956.0,250.7 956.0,261.6 C956.0,272.5 956.0,287.0 805.0,316.0"/></g>
+<path class="fa-line" d="M801.0,156.0 C956.0,185.0 956.0,199.5 956.0,210.4 C956.0,221.3 956.0,228.7 956.0,236.0 C956.0,243.3 956.0,250.7 956.0,261.6 C956.0,272.5 956.0,287.0 805.0,316.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M801.0,156.0 C956.0,185.0 956.0,199.5 956.0,210.4 C956.0,221.3 956.0,228.7 956.0,236.0 C956.0,243.3 956.0,250.7 956.0,261.6 C956.0,272.5 956.0,287.0 805.0,316.0"/></g>
 <g class="fa-edge" data-i="14">
-<path class="fa-line" d="M843.0,156.0 C1119.0,185.0 1119.0,199.5 1119.0,210.4 C1119.0,221.3 1119.0,228.7 1119.0,236.0 C1119.0,243.3 1119.0,250.7 1119.0,261.6 C1119.0,272.5 1119.0,287.0 832.0,316.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M843.0,156.0 C1119.0,185.0 1119.0,199.5 1119.0,210.4 C1119.0,221.3 1119.0,228.7 1119.0,236.0 C1119.0,243.3 1119.0,250.7 1119.0,261.6 C1119.0,272.5 1119.0,287.0 832.0,316.0"/></g>
+<path class="fa-line" d="M824.0,156.0 C1119.0,185.0 1119.0,199.5 1119.0,210.4 C1119.0,221.3 1119.0,228.7 1119.0,236.0 C1119.0,243.3 1119.0,250.7 1119.0,261.6 C1119.0,272.5 1119.0,287.0 832.0,316.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M824.0,156.0 C1119.0,185.0 1119.0,199.5 1119.0,210.4 C1119.0,221.3 1119.0,228.7 1119.0,236.0 C1119.0,243.3 1119.0,250.7 1119.0,261.6 C1119.0,272.5 1119.0,287.0 832.0,316.0"/></g>
 <g class="fa-edge" data-i="0">
 <rect class="fa-lbg" x="317.0" y="492.0" width="85" height="34" rx="4"/>
 <text class="fa-ev" x="359.5" y="506.0" text-anchor="middle">start</text>
@@ -151,8 +151,8 @@
 <text x="439" y="241" text-anchor="middle">Item and definition present?</text>
 </g>
 <g class="fa-state fa-choice" data-id="r-use">
-<rect x="679" y="112" width="197" height="44" rx="22"/>
-<text x="777.5" y="139" text-anchor="middle">gm_UseSpecialObject</text>
+<rect x="706" y="112" width="142" height="44" rx="22"/>
+<text x="777" y="139" text-anchor="middle">ob_UseObject</text>
 </g>
 <g class="fa-state" data-id="run-ok">
 <rect x="749" y="316" width="111" height="44" rx="22"/>

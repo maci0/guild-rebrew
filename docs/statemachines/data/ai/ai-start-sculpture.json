@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_PrepareBuildSite returns nonzero."
+      "doc": "amt_PssblGebaeudeBauen returns nonzero."
     },
     {
       "name": "price",
@@ -140,7 +140,7 @@
     {
       "id": "c-loan",
       "label": "Ask for a loan",
-      "doc": "ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes this callback's answer, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen:23), so it is always 0.",
+      "doc": "am_PssblKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes this callback's answer, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (am_PssblKreditNehmen:23), so it is always 0.",
       "kind": "choice",
       "machine": "ai-start-kredit-nehmen"
     },
@@ -187,7 +187,7 @@
       "guard": "!eligible || phase != 0 || (action != 0x43 && action != 0) || build_active",
       "calls": [
         "ai_CheckSculptureEligibility",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "returns": "0",
       "src": "0x0048e850",
@@ -205,7 +205,7 @@
       "guard": "has_building && upgradable",
       "calls": [
         "gm_GetTypeProductValue",
-        "ai_PrepareBuildSite"
+        "amt_PssblGebaeudeBauen"
       ],
       "doc": "The building can grow one level. The upgrade costs 30% of the next type's value.",
       "src": "0x0048e850"
@@ -222,7 +222,7 @@
       "from": "c-have",
       "to": "c-new-site",
       "calls": [
-        "ai_PrepareBuildSite",
+        "amt_PssblGebaeudeBauen",
         "gm_CalcBuildingCost"
       ],
       "doc": "The actor has no such building and looks for a place to build one.",
@@ -233,7 +233,7 @@
       "to": "rejected",
       "guard": "!site_ok",
       "returns": "0",
-      "doc": "The monument cannot be enlarged, because ai_PrepareBuildSite finds no usable site. The plan is dropped for this turn.",
+      "doc": "The monument cannot be enlarged, because amt_PssblGebaeudeBauen finds no usable site. The plan is dropped for this turn.",
       "src": "0x0048e850"
     },
     {
@@ -272,7 +272,7 @@
       "to": "rejected",
       "guard": "!site_ok",
       "returns": "0",
-      "doc": "The monument cannot be built, because ai_PrepareBuildSite finds no usable site. The plan is dropped for this turn.",
+      "doc": "The monument cannot be built, because amt_PssblGebaeudeBauen finds no usable site. The plan is dropped for this turn.",
       "src": "0x0048e850"
     },
     {
@@ -310,7 +310,7 @@
       "from": "c-loan",
       "to": "rejected",
       "calls": [
-        "ai_StartKreditNehmen"
+        "am_PssblKreditNehmen"
       ],
       "returns": "0",
       "doc": "The loan callback refuses parent id 0x43, so no loan is taken and nothing is built this turn. out1 keeps the shortfall record.",
@@ -319,6 +319,6 @@
   ],
   "notes": [
     "The transitions were read from the GOLDTL decompile at 0x0048e850. The C body in ai_StartSculpture:12-80 shows the same control flow.",
-    "The native call at 0x0048e9a0 pushes 0x43 as parent id for ai_StartKreditNehmen (RELOC), whose test at ai_StartKreditNehmen:23 accepts only 0x33, 0x13, 0x10 and 0x11. The loan path therefore never succeeds in this matched code."
+    "The native call at 0x0048e9a0 pushes 0x43 as parent id for am_PssblKreditNehmen (RELOC), whose test at am_PssblKreditNehmen:23 accepts only 0x33, 0x13, 0x10 and 0x11. The loan path therefore never succeeds in this matched code."
   ]
 }

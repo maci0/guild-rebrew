@@ -46,15 +46,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `mode == 0 && hidden` | Neither model shown | Simple models are switched off and the character is hidden, so nothing is drawn. |  |  | `ch_Updatelowpoly:132` |
-| 1 | any state | update | `mode == 0` | High poly model shown | Simple models are switched off, so the detailed model is always used. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:132` |
+| 0 | any state | update | `mode == 0 && hidden` | Neither model shown | Simple models are switched off and the character is hidden, so nothing is drawn. |  |  | `ch_Updatelowpoly:125` |
+| 1 | any state | update | `mode == 0` | High poly model shown | Simple models are switched off, so the detailed model is always used. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:125` |
 | 2 | any state | update | `forced` | Low poly model shown | The hidden flag is not checked on this path. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:18` |
-| 3 | any state | update | `in_city && mode == 1 && camera_near && hidden` | Neither model shown | The camera is close in the city but the character is hidden, so nothing is drawn. |  |  | `ch_Updatelowpoly:72` |
-| 4 | any state | update | `in_city && mode == 1 && camera_near` | High poly model shown | The camera is close to the character in the city, so the detailed model is used. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:72` |
-| 5 | any state | update | `in_city && in_sector && !hidden` | Low poly model shown | The low poly node follows the position (tolerance 2.0) and rotation (tolerance 0.05) of the high poly node. |  | `d3_SetObjectVisible` `d3_SetNodePosition` `d3_SetObjectRotation` | `ch_Updatelowpoly:46` |
+| 3 | any state | update | `in_city && mode == 1 && camera_near && hidden` | Neither model shown | The camera is close in the city but the character is hidden, so nothing is drawn. |  |  | `ch_Updatelowpoly:65` |
+| 4 | any state | update | `in_city && mode == 1 && camera_near` | High poly model shown | The camera is close to the character in the city, so the detailed model is used. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:65` |
+| 5 | any state | update | `in_city && in_sector && !hidden` | Low poly model shown | The low poly node follows the position (tolerance 2.0) and rotation (tolerance 0.05) of the high poly node. |  | `d3_SetObjectVisible` `d3_SetObjectPosition` `d3_SetObjectAngle` | `ch_Updatelowpoly:46` |
 | 6 | any state | update | `in_city` | Neither model shown | The character is in the city but hidden or outside the drawn sector, so both models are off. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:51` |
-| 7 | any state | update | `in_sector && !hidden` | High poly model shown | The character is in a drawn indoor scene, so the detailed model is used. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:122` |
-| 8 | any state | update |  | Neither model shown | The character is hidden or outside the drawn scene, so both models are off. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:127` |
+| 7 | any state | update | `in_sector && !hidden` | High poly model shown | The character is in a drawn indoor scene, so the detailed model is used. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:115` |
+| 8 | any state | update |  | Neither model shown | The character is hidden or outside the drawn scene, so both models are off. |  | `d3_SetObjectVisible` | `ch_Updatelowpoly:120` |
 
 ## Events
 
@@ -77,9 +77,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_Updatelowpoly` | C source | EXACT | GOLDTL `0x004033e0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_SetVisible` | C source | EXACT | GOLDTL `0x00402a00` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_LeaveLowPolyUnchanged` | C source | EXACT | GOLDTL `0x00403870` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_Updatelowpoly` | C source | EXACT | GOLDTL `0x004033e0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_SetVisible` | C source | EXACT | GOLDTL `0x00402a00` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_LeaveLowPolyUnchanged` | C source | EXACT | GOLDTL `0x00403870` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Sub-machines
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 ## Notes
 
 - Visibility is only switched when the node's field +0x218 shows that a change is needed (1 means currently hidden).
-- GOLD (0x00402ba0, GOLD.ch_Updatelowpoly) also calls d3_UpdateObjectLighting after showing a model and uses model offsets +0x200, +0x84, +0x1c and +0x7c where GOLDTL uses +0x204, +0x390, +0x328 and +0x388.
+- GOLD (0x00402ba0, GOLD.ch_Updatelowpoly) also calls d3l_CalcObject after showing a model and uses model offsets +0x200, +0x84, +0x1c and +0x7c where GOLDTL uses +0x204, +0x390, +0x328 and +0x388.
 - ch_LeaveLowPolyUnchanged (GOLDTL 0x00403870) is a three byte function that returns 0.
-- The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly:79) runs on every city path, also when the near camera shows the detailed model, but not on the forced path, which returns at ch_Updatelowpoly:25.
+- The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly:72) runs on every city path, also when the near camera shows the detailed model, but not on the forced path, which returns at ch_Updatelowpoly:25.
 - ch_SetVisible calls ch_Updatelowpoly after changing flag 0x20 (ch_SetVisible:20).

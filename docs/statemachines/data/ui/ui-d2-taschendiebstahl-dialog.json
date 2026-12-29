@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch found an action 0x49 of this building whose field +0xac is the target id."
+      "doc": "he_ff_Handlung found an action 0x49 of this building whose field +0xac is the target id."
     },
     {
       "name": "selected",
@@ -102,7 +102,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The attack order dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The attack order dialog is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],
@@ -131,7 +131,7 @@
         "closeCode = 2"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "he_AssignActionSlot",
         "d2_DestroyForm"
@@ -145,9 +145,9 @@
       "event": "pick-yes",
       "guard": "selected == 0",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_RunTaschendiebstahlDialog:74",
       "doc": "The player confirmed without having anyone selected."
@@ -163,11 +163,11 @@
         "closeCode = 2"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
-        "d2_ShowModalMessageBox"
+        "snd_WorkerComment",
+        "sv_MessageBox"
       ],
       "src": "d2_RunTaschendiebstahlDialog:90",
       "doc": "More than six men were selected; the first six are sent and the player is told about the limit."
@@ -182,10 +182,10 @@
         "closeCode = 2"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "d2_DestroyForm"
       ],
       "src": "d2_RunTaschendiebstahlDialog:77",

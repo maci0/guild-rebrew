@@ -32,7 +32,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Resolution passed to d3sm_CreateMap for tp_ch_PathGrid."
+      "doc": "Resolution passed to d3sm_Create for tp_ch_PathGrid."
     },
     {
       "name": "ret",
@@ -98,9 +98,9 @@
       "to": "park",
       "event": "load",
       "calls": [
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
-      "doc": "d3_SelectSceneContext(1, 0).",
+      "doc": "d3_SelectUniverse(1, 0).",
       "src": "d3_LoadSceneAndTerrain:5"
     },
     {
@@ -108,7 +108,7 @@
       "to": "disposed",
       "event": "step",
       "calls": [
-        "d3_DisposeSceneContext"
+        "d3_DeleteUniverse"
       ],
       "doc": "The previous world scene is destroyed before the new one is read.",
       "src": "d3_LoadSceneAndTerrain:6"
@@ -118,10 +118,10 @@
       "to": "loaded",
       "event": "step",
       "calls": [
-        "d3_SelectSceneContext",
+        "d3_SelectUniverse",
         "d3_LoadScene"
       ],
-      "doc": "d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress).",
+      "doc": "d3_LoadScene(0, stream, main_HandleLoadingProgress).",
       "src": "d3_LoadSceneAndTerrain:7"
     },
     {
@@ -129,7 +129,7 @@
       "to": "reselected",
       "event": "step",
       "calls": [
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "Selecting context 1 and back stores the new scene in its slot and reloads it, the same way any later switch will.",
       "src": "d3_LoadSceneAndTerrain:9"
@@ -142,7 +142,7 @@
         "grid_res = floor_kind == 0x40 ? 0x80 : 0x100"
       ],
       "calls": [
-        "d3sm_CreateMap"
+        "d3sm_Create"
       ],
       "doc": "Floor kind 0x40 gives a 0x80 grid, every other kind 0x100. The third argument is 2.",
       "src": "d3_LoadSceneAndTerrain:12"
@@ -152,8 +152,8 @@
       "to": "bound",
       "event": "step",
       "calls": [
-        "d3_SelectSceneContext",
-        "d3_TraverseSceneObjects"
+        "d3_SelectUniverse",
+        "d3_EnumObjectsUniverseNoUserData"
       ],
       "doc": "The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag.",
       "src": "d3_LoadSceneAndTerrain:22"
@@ -166,13 +166,13 @@
         "ret = 1"
       ],
       "calls": [
-        "d3_SelectSceneContext"
+        "d3_SelectUniverse"
       ],
       "doc": "The context that was current before the bind phase is selected again.",
       "src": "d3_LoadSceneAndTerrain:28"
     }
   ],
   "notes": [
-    "GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_CreateMap, adds d3_SetFloorTextureResolution(0x80) and uses d3_BindBuildingSceneObjects plus the callback at 0x51d560 for the two visits."
+    "GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_Create, adds d3fl_SetTextureSize(0x80) and uses d3_BindBuildingSceneObjects plus the callback at 0x51d560 for the two visits."
   ]
 }

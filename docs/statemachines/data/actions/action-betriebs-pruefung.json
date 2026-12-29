@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "(100 - gm_GetEntityMood(building)) * 0.01 > 0.2, or gm_QueryEntities(0, 2, 7, 4, 0x1d) finds an object of this building with f_12 < 0x50."
+      "doc": "(100 - gm_GetEntityMood(building)) * 0.01 > 0.2, or gm_ff_Objekt(0, 2, 7, 4, 0x1d) finds an object of this building with f_12 < 0x50."
     },
     {
       "name": "fined",
@@ -73,13 +73,13 @@
   "events": [
     {
       "id": "create",
-      "label": "he_CreateEventFromRequest",
+      "label": "he_AllocHandlungsEinheit",
       "doc": "The create handler runs once when the record is allocated, with action_state = 0."
     },
     {
       "id": "tick",
-      "label": "dispatch from he_RunDueActions",
-      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+      "label": "dispatch from he_Update",
+      "doc": "One call of the dispatch handler. he_Update calls it when the record's due time (+0x52) has passed."
     },
     {
       "id": "cancel",
@@ -169,7 +169,7 @@
       "event": "tick",
       "guard": "!refs_ok",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunBetriebsPruefung:20",
       "doc": "The inspector, the building or the building's owner no longer exists, so the inspection is dropped."
@@ -179,7 +179,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunBetriebsPruefung:20",
       "doc": "The cancelled action is removed and its record slot released."
@@ -222,7 +222,7 @@
       ],
       "calls": [
         "gm_GetEntityMood",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "gm_CalculateGebaeudeValue",
         "cm_RequestTransferCurrencyNoKill",
         "he_PostEntityMessage",
@@ -240,7 +240,7 @@
       ],
       "calls": [
         "gm_GetEntityMood",
-        "gm_QueryEntities",
+        "gm_ff_Objekt",
         "he_PostEntityMessage",
         "he_MessageBoxQuickjump"
       ],
@@ -255,7 +255,7 @@
         "he_AssignActionSlot",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "doc": "The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record.",
       "src": "he_RunBetriebsPruefung:109"

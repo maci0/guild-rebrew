@@ -1,15 +1,15 @@
 {
   "id": "ls-save-network-game",
-  "title": "ls_SaveNetworkGame: saving a network game",
+  "title": "opt_MakeNetworkSave: saving a network game",
   "level": 2,
   "parent": "loadsave-overview",
   "subsystem": "loadsave",
   "kind": "protocol",
   "summary": "Saving in a network game. The saving client syncs all clients, writes a header only file to compute a checksum of the save header, announces it with a system message, waits until every player answered, syncs again and then writes two files: the server part (.SRV, flags 6) and the client part (.SAV, flags 5).",
-  "stateVar": "ls_NetSavePeerChecksums[8].id, position in ls_SaveNetworkGame",
+  "stateVar": "ls_NetSavePeerChecksums[8].id, position in opt_MakeNetworkSave",
   "sources": [
     {
-      "function": "ls_SaveNetworkGame",
+      "function": "opt_MakeNetworkSave",
       "module": "GOLDTL",
       "va": "0x005e41b0",
       "basis": "source"
@@ -58,7 +58,7 @@
   "events": [
     {
       "id": "call",
-      "label": "ls_SaveNetworkGame(name, title)",
+      "label": "opt_MakeNetworkSave(name, title)",
       "doc": "The player saves during a network game."
     },
     {
@@ -124,7 +124,7 @@
       "event": "call",
       "guard": "!mode4",
       "doc": "The game is not in the mode that allows a network save.",
-      "src": "ls_SaveNetworkGame:16"
+      "src": "opt_MakeNetworkSave:16"
     },
     {
       "from": "idle",
@@ -134,7 +134,7 @@
         "answers = 0"
       ],
       "doc": "A network save starts and old answers are forgotten.",
-      "src": "ls_SaveNetworkGame:12"
+      "src": "opt_MakeNetworkSave:12"
     },
     {
       "from": "sync-before",
@@ -144,21 +144,21 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "All clients stand at the same point.",
-      "src": "ls_SaveNetworkGame:17"
+      "src": "opt_MakeNetworkSave:17"
     },
     {
       "from": "probe",
       "to": "collect",
       "event": "step",
       "calls": [
-        "ls_LoadSavePreview",
-        "ls_WriteSaveHeader",
-        "ls_LoadSavegameHeader",
-        "vfs_CalcCrc32",
+        "opt_LoadScreenshot",
+        "ls_SaveHeader",
+        "ls_LoadHeader",
+        "bio_crc32",
         "cm_RequestSysMessage"
       ],
       "doc": "The header checksum is known and announced to all players.",
-      "src": "ls_SaveNetworkGame:45"
+      "src": "opt_MakeNetworkSave:45"
     },
     {
       "from": "collect",
@@ -169,14 +169,14 @@
         "cm_StepCommandQueue"
       ],
       "doc": "Some players have not answered yet.",
-      "src": "ls_SaveNetworkGame:47"
+      "src": "opt_MakeNetworkSave:47"
     },
     {
       "from": "collect",
       "to": "sync-after",
       "event": "step",
       "doc": "Every player has reported, so all can save together.",
-      "src": "ls_SaveNetworkGame:56"
+      "src": "opt_MakeNetworkSave:56"
     },
     {
       "from": "sync-after",
@@ -186,7 +186,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "All clients are at the same point again.",
-      "src": "ls_SaveNetworkGame:56"
+      "src": "opt_MakeNetworkSave:56"
     },
     {
       "from": "write-srv",
@@ -199,7 +199,7 @@
         "ls_SaveGame"
       ],
       "doc": "The file for the server is on disk. Next comes the player's own file.",
-      "src": "ls_SaveNetworkGame:58"
+      "src": "opt_MakeNetworkSave:58"
     },
     {
       "from": "write-sav",
@@ -213,13 +213,13 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "The client part is on disk. It replaces the header only probe file of the same name.",
-      "src": "ls_SaveNetworkGame:60"
+      "src": "opt_MakeNetworkSave:60"
     }
   ],
   "notes": [
-    "Every client of the network game runs this function: system message 15 (cm_ExSysMessage:117) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop:544). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:131, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_WriteSaveHeader stores the eight collected CRCs in the header (ls_WriteSaveHeader:168).",
-    "The results of both ls_SaveGame calls and of ls_WriteSaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (ls_SaveNetworkGame:31,36).",
-    "The answer wait loop has no timeout and does not pump window messages (ls_SaveNetworkGame:47).",
+    "Every client of the network game runs this function: system message 15 (cm_ExSysMessage:117) stores the save slot and title on all machines, and each main loop then calls opt_MakeNetworkSave (MASTER:548). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:131, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_SaveHeader stores the eight collected CRCs in the header (ls_SaveHeader:168).",
+    "The results of both ls_SaveGame calls and of ls_SaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (opt_MakeNetworkSave:31,36).",
+    "The answer wait loop has no timeout and does not pump window messages (opt_MakeNetworkSave:47).",
     "GOLD 0x005d7680 and GOLDDETL 0x005c55c0 build the same body, status RELOC."
   ]
 }

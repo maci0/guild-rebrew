@@ -92,8 +92,8 @@ stateDiagram-v2
 | 14 | 4 Coat of arms | key-enter |  | 5 Commit | The player keeps the highlighted crest and confirms with Enter. | `redraw = 1` |  | `d2_RunPlayerEditorDialog:239` |
 | 15 | 4 Coat of arms | click-crest |  | 5 Commit | The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is final. |  |  | `d2_RunPlayerEditorDialog:243` |
 | 16 | 5 Commit | frame |  | 5 Commit | The finished character is committed: the selected crest becomes the player's coat of arms, the setup is marked complete (result 1) and the wizard asks to close. | `result = 1`<br>`close_requested = 1` |  | `d2_RunPlayerEditorDialog:255` |
-| 17 | 0 First name | frame |  | 0 First name | An idle frame at the first name: only the first window is visible and the first name field has the text cursor. | `redraw = 0` | `d2_GetWindowListItem` `D2_SET_SLOT_VISIBILITY` `d2_SelectControl` | `d2_RunPlayerEditorDialog:171` |
-| 18 | 1 Family name | frame |  | 1 Family name | An idle frame at the family name: two windows are visible and the family name field has the text cursor. | `redraw = 0` | `D2_SET_SLOT_VISIBILITY` `d2_SelectControl` | `d2_RunPlayerEditorDialog:171` |
+| 17 | 0 First name | frame |  | 0 First name | An idle frame at the first name: only the first window is visible and the first name field has the text cursor. | `redraw = 0` | `d2_GetWindowListItem` `D2_SET_SLOT_VISIBILITY` `io_SetCurrentInput` | `d2_RunPlayerEditorDialog:171` |
+| 18 | 1 Family name | frame |  | 1 Family name | An idle frame at the family name: two windows are visible and the family name field has the text cursor. | `redraw = 0` | `D2_SET_SLOT_VISIBILITY` `io_SetCurrentInput` | `d2_RunPlayerEditorDialog:171` |
 | 19 | 2 Gender | frame |  | 2 Gender | An idle frame at the gender choice: the two gender buttons are live. | `redraw = 0` | `d2_UpdateRadioGroup` | `d2_RunPlayerEditorDialog:208` |
 | 20 | 3 Faith | frame |  | 3 Faith | An idle frame at the faith choice: the two faith buttons are live. | `redraw = 0` | `d2_UpdateRadioGroup` | `d2_RunPlayerEditorDialog:223` |
 | 21 | 4 Coat of arms | frame |  | 4 Coat of arms | An idle frame at the crest choice: the crest grid is live. | `redraw = 0` | `d2_UpdateRadioGroup` | `d2_RunPlayerEditorDialog:238` |
@@ -116,7 +116,7 @@ stateDiagram-v2
 | `click-faith1` | Button Catharic (faith 1) | The player clicks the Catharic button. |
 | `click-crest` | Crest button | The player clicks one of the eight coats of arms (resources 0x59a to 0x5a1). |
 | `lobby-update` | Lobby list changed | The network lobby reports a change in its player list. |
-| `frame` | main_RunFrameLoop returns | One rendered frame has passed. The frame handler is d2_RunChoosePlayerDialog with the caller's mask. |
+| `frame` | MASTER returns | One rendered frame has passed. The frame handler is main_ChoosePlayerSlow with the caller's mask. |
 
 ## Variables
 
@@ -141,4 +141,4 @@ stateDiagram-v2
 - If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog stays open with nothing active until back is used (d2_RunPlayerEditorDialog:239-253; not modeled as a state).
 - At step 5 both branches of the gm_SelectedMissionIndex test set result = 1.
 - GOLD and GOLDDE compile the same body with the GOLD control layout (macros at the top of the file). Addresses: GOLD 0x0058b220, GOLDDE 0x0058af50, GOLDTL 0x005936f0 and GOLDDETL 0x005793a0.
-- The four button texts are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9], next to the row headers 0x1ad4 "Now enter your gender!" and 0x1ad7 "What is your faith?"; d2_RunChoosePlayerDialog uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog:63,75), so gender 0 is male and faith 0 Catholic.
+- The four button texts are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9], next to the row headers 0x1ad4 "Now enter your gender!" and 0x1ad7 "What is your faith?"; main_ChoosePlayerSlow uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog:63,75), so gender 0 is male and faith 0 Catholic.

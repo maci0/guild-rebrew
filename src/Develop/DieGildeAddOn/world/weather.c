@@ -35,7 +35,7 @@ extern const float flt_60_0;
 
 float d3_ClampNormalizeFloat(float x);
 float gm_RandomFloat01(void);
-int gm_GetElapsedMinutes(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
+int gm_time_DeltaTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
 /* ADDRESS: GOLDTL 0x005e8850 */
 /* ADDRESS: GOLD 0x005dbd60 */
@@ -126,7 +126,7 @@ void gm_UpdateWeatherWave(void)
 	ts.hour = gm_WeatherWave.hour;
 	ts.minute = gm_WeatherWave.minute;
 	ts.second = 0;
-	elapsedMinutes = gm_GetElapsedMinutes(&ts, ((GAME_TIMESTAMP*) &gm_ClockTimestampNow));
+	elapsedMinutes = gm_time_DeltaTime(&ts, ((GAME_TIMESTAMP*) &gm_ClockTimestampNow));
 	elapsedHours = elapsedMinutes * (1.0f / 60.0f);
 	if (!(elapsedHours < 0.0f)) {
 		hour = (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).hour;
@@ -179,29 +179,29 @@ int ls_SaveWeatherState(int saveStream)
 /* ADDRESS: GOLDDE 0x005dc0c0 */
 int ls_LoadWeatherState(void* stream)
 {
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.day, 4, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.day, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.hour, 4, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.hour, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.minute, 4, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.minute, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.directionX, 0x60, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.directionX, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave.directionZ, 0x60, 1, stream) == 0) {
+	if (ls_memread(&gm_WeatherWave.directionZ, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(gm_WeatherWave.base, 0x60, 1, stream) == 0) {
+	if (ls_memread(gm_WeatherWave.base, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(gm_WeatherWave.swing, 0x60, 1, stream) == 0) {
+	if (ls_memread(gm_WeatherWave.swing, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(gm_WeatherWave.speed, 0x60, 1, stream) == 0) {
+	if (ls_memread(gm_WeatherWave.speed, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	return ls_ReadVfsDataChecked(&gm_WeatherWave.phase, 4, 1, stream) != 0;
+	return ls_memread(&gm_WeatherWave.phase, 4, 1, stream) != 0;
 }

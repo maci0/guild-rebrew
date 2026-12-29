@@ -4,7 +4,7 @@ Generated from [`data/game-rules/ambient-audio.json`](../../data/game-rules/ambi
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md)
 
-gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. Rain, winter and interiors silence the loops.
+snd_UpdateAmbientSfx runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. Rain, winter and interiors silence the loops.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ambient-audio)
 
@@ -55,36 +55,36 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No cricket loop | frame | `!outdoor` | No cricket loop | Inside a building or with ambient sound off: all timers are reset so nothing fires right after coming back out. |  |  | `gm_UpdateAmbientAudio:273` |
-| 1 | Cricket voice | frame | `!outdoor \|\| season_changed` | No cricket loop | The player went indoors or the season changed: the cricket voice stops. | `primary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio:18` |
-| 2 | Cricket voice and base loop | frame | `!outdoor \|\| season_changed` | No cricket loop | The player went indoors or the season changed: both loops stop. | `primary = 0`<br>`secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio:23` |
-| 3 | Cricket voice | frame | `rain > 100 \|\| (season == 3 && !cricket_due)` | No cricket loop | Heavy rain or winter silences the crickets. | `primary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio:68` |
-| 4 | Cricket voice and base loop | frame | `rain > 100 \|\| (season == 3 && !cricket_due)` | No cricket loop | Heavy rain or winter silences both loops. | `primary = 0`<br>`secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio:68` |
-| 5 | No cricket loop | frame | `cricket_due && cricket_luck && season == 1` | Cricket voice and base loop | The cricket timer fires in season 1: a variation and the base loop start together. | `primary = 1`<br>`secondary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio:148` |
-| 6 | No cricket loop | frame | `cricket_due && cricket_luck` | Cricket voice | The cricket timer fires and the probability roll passes: Grillen_l starts with a random loop count. | `primary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio:134` |
-| 7 | Cricket voice | frame | `cricket_due && season == 1` | Cricket voice and base loop | In season 1 the base loop is added on the next timer. | `secondary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio:148` |
-| 8 | Cricket voice and base loop | frame | `cricket_due && season != 1` | Cricket voice | Outside summer the endless loop is dropped when the timer fires. Not reachable in practice, because a season change already stops both voices; the original code would also write through the cleared pointer here. | `secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio:174` |
-| 9 | Cricket voice | frame | `cricket_due && cricket_luck && voices <= 2` | Cricket voice | The timer fires again and the current playback has at most 2 loops left: a new Grillen_l playback starts. The old voice is not stopped; only the pointer is replaced, so it plays out its remaining loops. |  | `sb_PlayVoice` | `gm_UpdateAmbientAudio:121` |
-| 10 | Cricket voice | frame |  | Cricket voice | Between timers only the volume is adjusted to the camera height. |  | `sb_SetVoiceVolume` | `gm_UpdateAmbientAudio:100` |
-| 11 | Cricket voice and base loop | frame |  | Cricket voice and base loop | Between timers only the volumes are adjusted to the camera height. |  | `sb_SetVoiceVolume` | `gm_UpdateAmbientAudio:100` |
-| 12 | No cricket loop | frame | `cricket_due && season == 1` | Base loop only | The cricket timer fires in summer but the probability roll fails: only the endless loop starts. | `secondary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio:146` |
-| 13 | Base loop only | frame | `!outdoor \|\| season_changed \|\| rain > 100` | No cricket loop | The player went indoors, the season changed or heavy rain began: the endless loop stops. | `secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio:69` |
-| 14 | Base loop only | frame | `cricket_due && cricket_luck` | Cricket voice and base loop | The timer fires and the roll passes: a limited playback joins the endless loop. | `primary = 1` | `sb_PlayVoice` `sb_SetVoiceVolume` | `gm_UpdateAmbientAudio:134` |
-| 15 | Base loop only | frame |  | Base loop only | The endless loop volume follows the camera height. |  | `sb_SetVoiceVolume` | `gm_UpdateAmbientAudio:100` |
-| 16 | No cricket loop | frame |  | No cricket loop | The player hears no crickets, and it is not yet time for them to start. |  |  | `gm_UpdateAmbientAudio:12` |
+| 0 | No cricket loop | frame | `!outdoor` | No cricket loop | Inside a building or with ambient sound off: all timers are reset so nothing fires right after coming back out. |  |  | `snd_UpdateAmbientSfx:272` |
+| 1 | Cricket voice | frame | `!outdoor \|\| season_changed` | No cricket loop | The player went indoors or the season changed: the cricket voice stops. | `primary = 0` | `sb_Stop` | `snd_UpdateAmbientSfx:18` |
+| 2 | Cricket voice and base loop | frame | `!outdoor \|\| season_changed` | No cricket loop | The player went indoors or the season changed: both loops stop. | `primary = 0`<br>`secondary = 0` | `sb_Stop` | `snd_UpdateAmbientSfx:23` |
+| 3 | Cricket voice | frame | `rain > 100 \|\| (season == 3 && !cricket_due)` | No cricket loop | Heavy rain or winter silences the crickets. | `primary = 0` | `sb_Stop` | `snd_UpdateAmbientSfx:67` |
+| 4 | Cricket voice and base loop | frame | `rain > 100 \|\| (season == 3 && !cricket_due)` | No cricket loop | Heavy rain or winter silences both loops. | `primary = 0`<br>`secondary = 0` | `sb_Stop` | `snd_UpdateAmbientSfx:67` |
+| 5 | No cricket loop | frame | `cricket_due && cricket_luck && season == 1` | Cricket voice and base loop | The cricket timer fires in season 1: a variation and the base loop start together. | `primary = 1`<br>`secondary = 1` | `sb_PlayByName` | `snd_UpdateAmbientSfx:147` |
+| 6 | No cricket loop | frame | `cricket_due && cricket_luck` | Cricket voice | The cricket timer fires and the probability roll passes: Grillen_l starts with a random loop count. | `primary = 1` | `sb_PlayByName` | `snd_UpdateAmbientSfx:133` |
+| 7 | Cricket voice | frame | `cricket_due && season == 1` | Cricket voice and base loop | In season 1 the base loop is added on the next timer. | `secondary = 1` | `sb_PlayByName` | `snd_UpdateAmbientSfx:147` |
+| 8 | Cricket voice and base loop | frame | `cricket_due && season != 1` | Cricket voice | Outside summer the endless loop is dropped when the timer fires. Not reachable in practice, because a season change already stops both voices; the original code would also write through the cleared pointer here. | `secondary = 0` | `sb_Stop` | `snd_UpdateAmbientSfx:173` |
+| 9 | Cricket voice | frame | `cricket_due && cricket_luck && voices <= 2` | Cricket voice | The timer fires again and the current playback has at most 2 loops left: a new Grillen_l playback starts. The old voice is not stopped; only the pointer is replaced, so it plays out its remaining loops. |  | `sb_PlayByName` | `snd_UpdateAmbientSfx:120` |
+| 10 | Cricket voice | frame |  | Cricket voice | Between timers only the volume is adjusted to the camera height. |  | `sb_SetVolume` | `snd_UpdateAmbientSfx:99` |
+| 11 | Cricket voice and base loop | frame |  | Cricket voice and base loop | Between timers only the volumes are adjusted to the camera height. |  | `sb_SetVolume` | `snd_UpdateAmbientSfx:99` |
+| 12 | No cricket loop | frame | `cricket_due && season == 1` | Base loop only | The cricket timer fires in summer but the probability roll fails: only the endless loop starts. | `secondary = 1` | `sb_PlayByName` | `snd_UpdateAmbientSfx:145` |
+| 13 | Base loop only | frame | `!outdoor \|\| season_changed \|\| rain > 100` | No cricket loop | The player went indoors, the season changed or heavy rain began: the endless loop stops. | `secondary = 0` | `sb_Stop` | `snd_UpdateAmbientSfx:68` |
+| 14 | Base loop only | frame | `cricket_due && cricket_luck` | Cricket voice and base loop | The timer fires and the roll passes: a limited playback joins the endless loop. | `primary = 1` | `sb_PlayByName` `sb_SetVolume` | `snd_UpdateAmbientSfx:133` |
+| 15 | Base loop only | frame |  | Base loop only | The endless loop volume follows the camera height. |  | `sb_SetVolume` | `snd_UpdateAmbientSfx:99` |
+| 16 | No cricket loop | frame |  | No cricket loop | The player hears no crickets, and it is not yet time for them to start. |  |  | `snd_UpdateAmbientSfx:12` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | gm_UpdateAmbientAudio() | Called from main_RunFrameLoop every frame. |
+| `frame` | snd_UpdateAmbientSfx() | Called from MASTER every frame. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `outdoor` | input | bool | 1 |  | A terrain floor is loaded (d3_CurrentFloor) and ambient sound is enabled. |
-| `season` | input | int | 1 | 0..3 | gm_GetSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter. |
+| `season` | input | int | 1 | 0..3 | gm_time_GetRealSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter. |
 | `season_changed` | input | bool | 0 |  | The season differs from gm_AmbientLastSeason. |
 | `rain` | input | int | 0 | 0..1000 | Strength of the rain effect, 0 without rain. |
 | `cricket_due` | input | bool | 0 |  | The cricket timer of the season row ran out (base interval plus up to 2000 ticks) and rain is below 100. |
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateAmbientAudio` | C source | EXACT | GOLDTL `0x004c16c0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `snd_UpdateAmbientSfx` | C source | EXACT | GOLDTL `0x004c16c0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

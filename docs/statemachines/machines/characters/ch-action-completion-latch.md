@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-action-completion-latch.json`](../../data/ch
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md)
 
-Byte +0x85 of the character remembers the started byte (+0x6c) of the animation whose action completion callback already ran. ch_ExecuteAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.
+Byte +0x85 of the character remembers the started byte (+0x6c) of the animation whose action completion callback already ran. ch_UpdateAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-action-completion-latch)
 
@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Armed (+0x85 differs from the started byte) | execute | `has_callback && cur_anim && !pending_anim && frame_reached` | Latched (+0x85 equals the started byte) | The animation reached the frame the action asked for, so the game calls the action's completion callback once. | `fired = 1` |  | `ch_ExecuteAction:17` |
-| 1 | Armed (+0x85 differs from the started byte) | execute |  | Armed (+0x85 differs from the started byte) | The animation has not reached the callback frame yet, or there is nothing to call, so nothing fires. | `fired = 0` |  | `ch_ExecuteAction:13` |
-| 2 | Latched (+0x85 equals the started byte) | execute |  | Latched (+0x85 equals the started byte) | The callback already ran for this animation, so the frame check is skipped. | `fired = 0` |  | `ch_ExecuteAction:15` |
+| 0 | Armed (+0x85 differs from the started byte) | execute | `has_callback && cur_anim && !pending_anim && frame_reached` | Latched (+0x85 equals the started byte) | The animation reached the frame the action asked for, so the game calls the action's completion callback once. | `fired = 1` |  | `ch_UpdateAction:17` |
+| 1 | Armed (+0x85 differs from the started byte) | execute |  | Armed (+0x85 differs from the started byte) | The animation has not reached the callback frame yet, or there is nothing to call, so nothing fires. | `fired = 0` |  | `ch_UpdateAction:13` |
+| 2 | Latched (+0x85 equals the started byte) | execute |  | Latched (+0x85 equals the started byte) | The callback already ran for this animation, so the frame check is skipped. | `fired = 0` |  | `ch_UpdateAction:15` |
 | 3 | Latched (+0x85 equals the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation was attached, so the callback may fire again for it. | `fired = 0` |  | `ch_AttachAni:44` |
 | 4 | Armed (+0x85 differs from the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation replaced one whose callback never fired. The latch stays open. | `fired = 0` |  | `ch_CheckAniMorph:119` |
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `attach` | animation attached | ch_AttachAni or ch_CheckAniMorph stored a new animation and set +0x85 to -1. |
-| `execute` | ch_ExecuteAction() | The per frame run of the character's head action, which also checks whether the completion callback is due. |
+| `execute` | ch_UpdateAction() | The per frame run of the character's head action, which also checks whether the completion callback is due. |
 
 ## Variables
 
@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_AttachAni` | C source | EXACT | GOLDTL `0x00404dc0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
-| `ch_CheckAniMorph` | C source | EXACT | GOLDDETL `0x00403af0` | [`ch.c`](../../../../src/Develop/Units/ch/ch.c) |
+| `ch_UpdateAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_AttachAni` | C source | EXACT | GOLDTL `0x00404dc0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
+| `ch_CheckAniMorph` | C source | EXACT | GOLDDETL `0x00403af0` | [`character.c`](../../../../src/Develop/Units/character/character.c) |
 
 ## Notes
 

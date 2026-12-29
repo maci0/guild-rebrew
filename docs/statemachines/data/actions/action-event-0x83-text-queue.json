@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_OpenProfessionHelpEvents",
+      "function": "he_AllocHelpSupervisor",
       "module": "GOLDTL",
       "va": "0x00570000",
       "basis": "source"
@@ -63,7 +63,7 @@
     {
       "id": "tick",
       "label": "he_RunEvent0x83TextQueue(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -94,7 +94,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The player gets no more profession help texts from this queue. he_FreeAction released the record.",
+      "doc": "The player gets no more profession help texts from this queue. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -134,7 +134,7 @@
       "to": "freed",
       "event": "tick",
       "calls": [
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunEvent0x83TextQueue:8",
       "doc": "The cancelled action is released on its next call; nothing else happens."
@@ -156,7 +156,7 @@
   ],
   "notes": [
     "GOLD 0x00567d20, GOLDTL 0x005700d0 and GOLDDETL 0x00556090 are RELOC with the same size.",
-    "he_OpenProfessionHelpEvents picks the script by the local player's profession class (help_events_hw, help_events_alpa, help_events_kirche, help_events_wirt, help_events_dieb) and seeds +0x52, +0x56 and +0x58 from the first step (he_OpenProfessionHelpEvents:24).",
+    "he_AllocHelpSupervisor picks the script by the local player's profession class (help_events_hw, help_events_alpa, help_events_kirche, help_events_wirt, help_events_dieb) and seeds +0x52, +0x56 and +0x58 from the first step (he_AllocHelpSupervisor:24).",
     "The writer of -1 / -2 is outside this function."
   ]
 }

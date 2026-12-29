@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1645 516" width="1645" height="516" role="img" aria-labelledby="t d" data-machine="runtime-vfs-dir-node-lifecycle" data-key="c73ece77fc38" data-body="0 74 1645 442">
-<title id="t">Directory node lifecycle</title><desc id="d">A directory node collects its files in a linked list of pending entries while the tree is scanned. vfs_FinishFiles turns the list into a table sorted by name and marks the node loaded. Lookups use binary search and only see loaded nodes.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1645 516" width="1645" height="516" role="img" aria-labelledby="t d" data-machine="runtime-vfs-dir-node-lifecycle" data-key="5ec5b90acb64" data-body="0 74 1645 442">
+<title id="t">Directory node lifecycle</title><desc id="d">A directory node collects its files in a linked list of pending entries while the tree is scanned. vfs_ISortFiles turns the list into a table sorted by name and marks the node loaded. Lookups use binary search and only see loaded nodes.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

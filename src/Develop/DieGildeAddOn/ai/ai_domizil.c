@@ -92,25 +92,25 @@ typedef struct Req {
 } Req;
 
 void* gm_StartFilteredEntitySearch(int a, int b, int c, int d, int id);
-int he_StartHandlungSearch(int, ...);
+int he_ff_Handlung(int, ...);
 int gm_CalcBuildingCost(char*, int);
 int gm_SumQueryEntryValues(int, unsigned char);
-int ai_PrepareBuildSite(int, char*, int, void*, void*, int);
-int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
+int amt_PssblGebaeudeBauen(int, char*, int, void*, void*, int);
+int am_PssblKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
-OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, int, int);
 unsigned short gm_RandomMod(int n);
-int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
+int amt_SelectPlayerCsh(char* e, int a, int* b, int c, float r, int* out);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void gm_ModifyHealth(int, int);
 /* SIZE 0x8 */
-int ai_FindEntityInFavorRange(
+int amt_SelectBuilding(
 	unsigned short* entity,
 	int kind,
 	int filterLo,
@@ -123,9 +123,9 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void cm_SendSlotAddNCta(void*);
 int __ftol(void);
 extern char* ai_FeudTargetEntity;
-void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
+void amt_GetPlayerInventoryInfo(char* e, int n, Slot* slots, Counts* cnt);
 /* SIZE 0x14 */
-float* gm_LookupSpecialObject(int id);
+float* ob_ObjectIsPotion(int id);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 int ai_PrepareSecretRoomAction0(char* actor, char* action_out, char* target_out);
 int ai_SetupSecretRoomMode1(char* e, char* action, char* target);
@@ -195,8 +195,7 @@ int ai_StartDomizil(
 	char* entity = actor_or_home;
 
 	if (gm_CheckDomizilActionState((ENTITY_RECORD*) actor_or_home, (int*) &actor_or_home) && action_phase == 0 &&
-		(action_code == 0x40 || action_code == 0) &&
-		he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entity) == 0) {
+		(action_code == 0x40 || action_code == 0) && he_ff_Handlung(2, 0, 0xd, 2, *(unsigned short*) entity) == 0) {
 		if (actor_or_home != 0) {
 			if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) actor_or_home].level <
 					3 &&
@@ -208,7 +207,7 @@ int ai_StartDomizil(
 				site.f2 = 1;
 				actor_or_home = (char*) gm_GetTypeProductValue(build.f1);
 				action_phase = ((int) actor_or_home * 0.3f);
-				if (ai_PrepareBuildSite(action_code, entity, 0, (int*) &build, (int*) &site, 0) != 0) {
+				if (amt_PssblGebaeudeBauen(action_code, entity, 0, (int*) &build, (int*) &site, 0) != 0) {
 					actor_or_home = (char*) gm_SumQueryEntryValues(*(int*) (entity + 0x178), gm_ActiveTownIndex);
 					available_funds = ((int) actor_or_home * 0.95f);
 					if (available_funds < action_phase) {
@@ -217,7 +216,7 @@ int ai_StartDomizil(
 							((DOMIZIL_REQUEST*) out_action_request)->kind = 0x12;
 							((DOMIZIL_REQUEST*) out_action_request)->f2 = (int) actor_or_home;
 							return ((int (*)(int, char*, int, int*, int*))
-										ai_StartKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
+										am_PssblKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
 						}
 						return 0;
 					}
@@ -233,7 +232,7 @@ int ai_StartDomizil(
 			site.kind = 5;
 			site.f1 = 0x4b;
 			site.f2 = 1;
-			if (ai_PrepareBuildSite(action_code, entity, 0, (int*) &site, (int*) &build, 1) != 0) {
+			if (amt_PssblGebaeudeBauen(action_code, entity, 0, (int*) &site, (int*) &build, 1) != 0) {
 				action_phase = gm_CalcBuildingCost(entity, site.f1);
 				actor_or_home = (char*) gm_SumQueryEntryValues(*(int*) (entity + 0x178), gm_ActiveTownIndex);
 				available_funds = ((int) actor_or_home * 0.95f);
@@ -243,7 +242,7 @@ int ai_StartDomizil(
 						((DOMIZIL_REQUEST*) out_action_request)->kind = 0x12;
 						((DOMIZIL_REQUEST*) out_action_request)->f2 = action_phase - available_funds;
 						return ((int (*)(int, char*, int, int*, int*))
-									ai_StartKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
+									am_PssblKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
 					}
 					return 0;
 				}
@@ -309,7 +308,7 @@ int ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2)
 	if (t == 0) {
 		return 0;
 	}
-	if (gm_QueryEntities(t->object_list_head.s32, 2, 6, 0, 0x266) == 0) {
+	if (gm_ff_Objekt(t->object_list_head.s32, 2, 6, 0, 0x266) == 0) {
 		a.type = 2;
 		a.a = 0x266;
 		a.b = 1;
@@ -366,7 +365,7 @@ int ai_PrepareSecretRoomAction0(char* actor, char* action_out, char* target_out)
 		return 0;
 	}
 	mask = 0xf00500;
-	if (ai_SelectRankedCandidates(actor, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
+	if (amt_SelectPlayerCsh(actor, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
 		return 0;
 	}
 	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx]);
@@ -396,11 +395,11 @@ int ai_SetupSecretRoomMode1(char* e, char* action, char* target)
 	int k;
 
 	mask = 0xf00500;
-	if (ai_SelectRankedCandidates(e, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
+	if (amt_SelectPlayerCsh(e, 1, &mask, 0, gm_RandomMod(0x20) + 25.0f, &idx) == 0) {
 		return 0;
 	}
 	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx]);
-	n = amt_GetRoleLevel(t->role_flags[1]) / 3 + 2;
+	n = amt_GetLevelOfAmt(t->role_flags[1]) / 3 + 2;
 	thr[0] = n + 3;
 	thr[1] = n + 5;
 	thr[2] = n + 8;
@@ -440,14 +439,14 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 	mask = 0xf00500;
 	{
 		int idx;
-		if (ai_SelectRankedCandidates(actor, 1, &mask, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
+		if (amt_SelectPlayerCsh(actor, 1, &mask, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
 			return 0;
 		}
 		target = ((ENTITY_RECORD*) &(
 			(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 		)[(unsigned short) idx]);
 	}
-	n = amt_GetRoleLevel(target->role_flags[1]) / 3 + 2;
+	n = amt_GetLevelOfAmt(target->role_flags[1]) / 3 + 2;
 	thr[0] = (float) n;
 	thr[1] = ((float) n * 1.5f);
 	thr[2] = ((float) n * 2);
@@ -589,7 +588,7 @@ int ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)((char*) p, 0, f, 0, 100.0f, &found);
+			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
 		((HE_MESSAGE_99*) msg)->f_58 = found;
 	}
 	cm_SendCopyEntityData(msg);
@@ -637,7 +636,7 @@ int ai_RunSecretRoomMode1(char* entity, char* request, char* params)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)((char*) p, 0, f, 0, 100.0f, &found);
+			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
 		((HE_MESSAGE_99*) msg)->f_58 = found;
 	}
 	cm_SendCopyEntityData(msg);
@@ -686,7 +685,7 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)((char*) p, 0, f, 0, 100.0f, &found);
+			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
 		((HE_MESSAGE_99*) msg)->f_58 = found;
 	}
 	cm_SendCopyEntityData(msg);
@@ -722,7 +721,7 @@ int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 	filter.mask = 0x7b4c4a0;
 	filter.b = 0;
 	((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-		 ai_FindEntityInFavorRange)(entity, 0, filter, 0, 100.0f, &found);
+		 amt_SelectBuilding)(entity, 0, filter, 0, 100.0f, &found);
 	((HE_MESSAGE_99*) msg)->f_58 = found;
 	cm_SendCopyEntityData(msg);
 	return 1;
@@ -754,7 +753,7 @@ int ai_StartCannonTower(int action, char* actor, int busy, char* firstAction, ch
 	if (e == 0) {
 		return 0;
 	}
-	if (gm_QueryEntities(e->object_list_head.s32, 2, 6, 0, 0x256) == 0) {
+	if (gm_ff_Objekt(e->object_list_head.s32, 2, 6, 0, 0x256) == 0) {
 		m1.kind = 2;
 		m1.a = 0x256;
 		m1.b = 1;
@@ -779,10 +778,10 @@ int ai_StartCannonTower(int action, char* actor, int busy, char* firstAction, ch
 	f.mask = 0xe07c43b4;
 	f.b = 1;
 	if (((int (*)(char*, int, F8, int, float, int*))
-			 ai_FindEntityInFavorRange)(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
+			 amt_SelectBuilding)(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) &actor, 0, 0, out);
+	gm_FindById((void**) &actor, 0, 0, out);
 	if (actor == 0) {
 		return 0;
 	}
@@ -810,11 +809,11 @@ int ai_RunCannonTower(int actor, char* cannon_entry, char* secondary_entry)
 	if (cannon_entry[0] != 4 || secondary_entry[0] != 4) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&cannon), 0, 0, *(int*) (cannon_entry + 4));
+	gm_FindById((void**) (&cannon), 0, 0, *(int*) (cannon_entry + 4));
 	if (!cannon) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&secondary_entity), 0, 0, *(int*) (secondary_entry + 4));
+	gm_FindById((void**) (&secondary_entity), 0, 0, *(int*) (secondary_entry + 4));
 	if (!secondary_entity) {
 		return 0;
 	}
@@ -864,7 +863,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 	e = ent;
 	if (ai_CheckSculptureEligibility(ent, (unsigned short**) &ent) != 0) {
 		if (opt == 0 && (action == 0x43 || action == 0)) {
-			if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) e) == 0) {
+			if (he_ff_Handlung(2, 0, 0xd, 2, *(unsigned short*) e) == 0) {
 				if (ent != 0) {
 					c = *(unsigned char*) ent;
 					if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[c].level < 3 &&
@@ -877,7 +876,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 						ent = (char*) gm_GetTypeProductValue(c + 1);
 						need = ((float) (int) ent * 0.3f);
 						opt = (char*) need;
-						if (ai_PrepareBuildSite(action, e, 0, (char*) rec2.v, (char*) rec1.v, 0) != 0) {
+						if (amt_PssblGebaeudeBauen(action, e, 0, (char*) rec2.v, (char*) rec1.v, 0) != 0) {
 							ent = (char*) gm_SumQueryEntryValues(*(int*) (e + 0x178), gm_ActiveTownIndex);
 							have = ((float) (int) ent * 0.5f);
 							if (have < need) {
@@ -886,7 +885,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 									*(int*) (out1 + 8) = (int) ent;
 									*(unsigned char*) out1 = 0x12;
 									return ((int (*)(int a, char* e, int b, char* out1, char* out2))
-												ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
+												am_PssblKreditNehmen)(0x43, e, 0, out1, out2);
 								}
 								return 0;
 							}
@@ -902,7 +901,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 					*(unsigned char*) rec1.v = 5;
 					*(rec1.v + 1) = 0x54;
 					*(rec1.v + 2) = 1;
-					if (ai_PrepareBuildSite(action, e, 0, (char*) rec1.v, (char*) rec2.v, 1) != 0) {
+					if (amt_PssblGebaeudeBauen(action, e, 0, (char*) rec1.v, (char*) rec2.v, 1) != 0) {
 						need = gm_CalcBuildingCost(e, *(rec1.v + 1));
 						opt = (char*) need;
 						ent = (char*) gm_SumQueryEntryValues(*(int*) (e + 0x178), gm_ActiveTownIndex);
@@ -913,7 +912,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 								*(int*) (out1 + 8) = need - have;
 								*(unsigned char*) out1 = 0x12;
 								return ((int (*)(int a, char* e, int b, char* out1, char* out2))
-											ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
+											am_PssblKreditNehmen)(0x43, e, 0, out1, out2);
 							}
 							return 0;
 						}
@@ -1001,7 +1000,7 @@ int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 	slot[12].special_object_id = 0x2c0;
 	slot[13].special_object_id = 0x2be;
 	slot[14].special_object_id = 0x2b9;
-	gm_CheckEntityObjectSlots(e, 0xf, slot, &cnt);
+	amt_GetPlayerInventoryInfo(e, 0xf, slot, &cnt);
 	if ((cnt.total != 6 || cnt.free != 0) && cnt.blocked != 0xf) {
 		if (cnt.total < 6) {
 			if (cnt.free == 0) {
@@ -1049,7 +1048,7 @@ int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 			int picked;
 			int mask;
 			mask = 0xf00500;
-			if (ai_SelectRankedCandidates(e, 1, &mask, 0, (float) gm_RandomMod(0x20) + 10.0f, &picked)) {
+			if (amt_SelectPlayerCsh(e, 1, &mask, 0, (float) gm_RandomMod(0x20) + 10.0f, &picked)) {
 				b->type = 7;
 				b->a = *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + (picked & 0xffff) * 0x21c);
 				b->b = -1;
@@ -1066,11 +1065,10 @@ int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 				out = -1;
 				if (ai_FeudTargetEntity != 0) {
 					((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-						 ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &out);
+						 amt_SelectBuilding)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &out);
 				}
-				if (out != -1 || ((
-									 int (*)(char* p, int kind, F8 f, int c, float r, int* out)
-								 ) ai_FindEntityInFavorRange)(e, 6, f, 0, (float) gm_RandomMod(0x20) + 16.0f, &out)) {
+				if (out != -1 || ((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
+									  amt_SelectBuilding)(e, 6, f, 0, (float) gm_RandomMod(0x20) + 16.0f, &out)) {
 					b->type = 4;
 					b->a = out;
 					b->b = -1;
@@ -1113,11 +1111,11 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 		if (t == 0) {
 			return 0;
 		}
-		s = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (t + 0x5d), 2, 6, 0, 0x2a);
+		s = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int*) (t + 0x5d), 2, 6, 0, 0x2a);
 		if (s == 0) {
 			return 0;
 		}
-		t = (char*) gm_QueryEntities(s->children, 2, 6, 0, *(int*) (p + 4));
+		t = (char*) gm_ff_Objekt(s->children, 2, 6, 0, *(int*) (p + 4));
 		if (t == 0 || *(int*) (t + 0xe) <= 1) {
 			return 0;
 		}
@@ -1127,19 +1125,18 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 	if (*p != 1) {
 		return 0;
 	}
-	s = (OBJECT_INSTANCE*) ((char* (*)(int, int, int, ...))
-								gm_QueryEntities)(*(int*) (e + 0x178), 1, 1, *(int*) (p + 4));
+	s = (OBJECT_INSTANCE*) ((char* (*)(int, int, int, ...)) gm_ff_Objekt)(*(int*) (e + 0x178), 1, 1, *(int*) (p + 4));
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(s->type.u16);
+	d = ob_ObjectIsPotion(s->type.u16);
 	if (d) {
 		request.s = (unsigned short*) s;
 		request.id = *(int*) (q + 4);
 		request.arg = *(int*) (q + 8);
 		request.dir = 0;
 		request.pad = 0;
-		if (gm_UseSpecialObject((struct Ent*) e, (struct Cmd*) &request) == 1) {
+		if (ob_UseObject((struct Ent*) e, (struct Cmd*) &request) == 1) {
 			if (request.dir == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3];
@@ -1207,7 +1204,7 @@ int ai_RegisterDomizilMethods(char* e)
 	}
 	d.type = 0x40;
 	strcpy(d.name, "Build Domizil");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartDomizil;
 	d.run = ai_RunDomizil;
 	d.flags = 0x1c3;
@@ -1259,7 +1256,7 @@ int ai_RegisterDomizilMethods(char* e)
 	}
 	d.type = 0x41;
 	strcpy(d.name, "UseSecretRoom");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartSecretRoom;
 	d.run = ai_RunSecretRoom;
 	d.flags = 0x1c3;
@@ -1311,7 +1308,7 @@ int ai_RegisterDomizilMethods(char* e)
 	}
 	d.type = 0x42;
 	strcpy(d.name, "UseCannonTower");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartCannonTower;
 	d.run = ai_RunCannonTower;
 	d.flags = 0x1c1;
@@ -1363,7 +1360,7 @@ int ai_RegisterDomizilMethods(char* e)
 	}
 	d.type = 0x43;
 	strcpy(d.name, "BuildSculpture");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartSculpture;
 	d.run = ai_RunSculpture;
 	d.flags = 3;
@@ -1415,7 +1412,7 @@ int ai_RegisterDomizilMethods(char* e)
 	}
 	d.type = 0x48;
 	strcpy(d.name, "UseAlchemistryItems");
-	d.score = ai_ComputeBaseActionScore;
+	d.score = amt_EvalDesireStd;
 	d.start = ai_StartAlchemistryItems;
 	d.run = ai_RunAlchemistryItems;
 	d.flags = 0x1c3;

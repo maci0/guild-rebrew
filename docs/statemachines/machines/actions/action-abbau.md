@@ -2,7 +2,7 @@
 
 Generated from [`data/actions/action-abbau.json`](../../data/actions/action-abbau.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
 Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While workers are assigned it burns down a work counter in steps of 5 game seconds and books one batch of the mined ware each time the counter reaches zero. When the last worker leaves it moves to state 2 and frees itself on the next dispatch unless a worker came back; it also frees itself when the building or the deposit is gone.
 
@@ -43,43 +43,43 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Created | `0` | initial | The mining job was just ordered, but nobody has dug yet. he_StartAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing. |  |
+| 0 Created | `0` | initial | The mining job was just ordered, but nobody has dug yet. he_AllocAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing. |  |
 | 1 Mining | `1` | normal | Workers present. Every 60 worked minutes the favor bonus is recomputed and worker fatigue is copied. |  |
 | 2 No workers | `2` | normal | Both worker counts are zero. The next dispatch, normally the next game tick since the due time is not moved, frees the job unless a worker was assigned meanwhile. |  |
 | -2 Owner invalid | `-2` | normal | The owner of the mining job no longer exists. The next dispatch releases the workers. Set by he_CancelInvalidBuildingAction. |  |
-| Freed |  | final | Mining has stopped and the workers are free. he_FreeAction cleared the record. |  |
+| Freed |  | final | Mining has stopped and the workers are free. he_FreeHandlungsEinheit cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `!building_found` | Freed | Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:17` |
+| 0 | any state | tick | `!building_found` | Freed | Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAbbau:17` |
 | 1 | 0 Created | tick |  | 1 Mining | First dispatch after creation: mining starts. |  |  | `he_RunAbbau:41` |
 | 2 | 1 Mining | tick | `workers == 0` | 2 No workers | The last worker was taken off the job. Mining pauses. |  |  | `he_RunAbbau:44` |
-| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:86` |
+| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_sprintf` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAbbau:86` |
 | 4 | 1 Mining | tick | `due && work_left <= 1` | 1 Mining | Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter. | `batches++`<br>`work_left = 3` | `cm_SendSellObjekt` `gm_AddTime` | `he_RunAbbau:120` |
 | 5 | 1 Mining | tick | `due` | 1 Mining | The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass. | `work_left--` | `gm_CalcElapsedWorkMinutes` `gm_AddTime` | `he_RunAbbau:81` |
 | 6 | 1 Mining | tick |  | 1 Mining | The miners keep working. The next 5 second step is not due yet, so nothing is booked. |  |  | `he_RunAbbau:73` |
 | 7 | 2 No workers | tick | `workers > 0` | 1 Mining | A worker was assigned again. Mining resumes. |  |  | `he_RunAbbau:136` |
-| 8 | 2 No workers | tick |  | Freed | Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:142 that would write -1 cannot run because he_RunAbbau:17 already returned. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:145` |
+| 8 | 2 No workers | tick |  | Freed | Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:142 that would write -1 cannot run because he_RunAbbau:17 already returned. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAbbau:145` |
 | 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x03 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau:160` |
+| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_AssignActionSlot` `he_FreeHandlungsEinheit` | `he_RunAbbau:160` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | he_RunDueActions dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
+| `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `building_found` | input | bool | 1 |  | gm_ResolveEntityById found the building named by +0xb8. |
+| `building_found` | input | bool | 1 |  | gm_FindById found the building named by +0xb8. |
 | `workers` | input | int | 1 | 0..8 | f_14 + f_18 (+0x14, +0x18): assigned worker counts. The work rate is f_18 + 2 * f_14. |
-| `due` | input | bool | 1 |  | gm_CompareGameTime(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending. |
-| `deposit_found` | input | bool | 1 |  | gm_QueryEntities found ware +0xac in the source object +0xbc. |
+| `due` | input | bool | 1 |  | gm_VergleicheDatum(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending. |
+| `deposit_found` | input | bool | 1 |  | gm_ff_Objekt found ware +0xac in the source object +0xbc. |
 | `work_left` | internal | int | 3 | 0.. | f_b0 (+0xb0): work units left for the current batch. Reloaded from the ware prototype value_022. The simulator burns one unit per step. |
 | `batches` | output | int | 0 |  | Batches booked with cm_SendSellObjekt. |
 | `exhausted_msg` | output | bool | 0 |  | 1 after message 0x1bb7 (deposit exhausted) went to the owner. |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunAbbau` | C source | EXACT | GOLDTL `0x00571240` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
-| `he_StartAbbau` | C source | EXACT | GOLDTL `0x00571140` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
+| `he_AllocAbbau` | C source | EXACT | GOLDTL `0x00571140` | [`he_core.c`](../../../../src/Develop/DieGildeAddOn/messages/he_core.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Notes

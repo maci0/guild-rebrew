@@ -76,7 +76,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -108,7 +108,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The result screen is removed (d2_DestroyForm), then evt_RequestScriptExit stops the crypt scene script when it is running."
+      "doc": "The result screen is removed (d2_DestroyForm), then evt_ExitScript stops the crypt scene script when it is running."
     }
   ],
   "transitions": [
@@ -149,8 +149,8 @@
       ],
       "src": "d2_RunSeanceDialog:63",
       "calls": [
-        "io_AppendText",
-        "d3snd_QueueSound"
+        "io_Text",
+        "snd_SpeechQueued"
       ],
       "doc": "The spirit does not come. The player gets nothing."
     },
@@ -165,8 +165,8 @@
       "calls": [
         "cm_RequestLinkEvidence",
         "gm_IncreaseEntityStat",
-        "io_AppendText",
-        "d3snd_QueueSound"
+        "io_Text",
+        "snd_SpeechQueued"
       ],
       "doc": "The spirit links up to 4 pieces of evidence against the target to the player. gm_IncreaseEntityStat(local slot, 1)."
     },
@@ -179,8 +179,8 @@
       "src": "d2_RunSeanceDialog:52",
       "calls": [
         "cm_RequestMoveCredits",
-        "io_AppendText",
-        "d3snd_QueueSound"
+        "io_Text",
+        "snd_SpeechQueued"
       ],
       "doc": "The spirit comes but there is nobody to accuse, so it leaves money instead: (gm_RandomMod(0x200) + 0x200) << 5."
     },
@@ -202,7 +202,7 @@
       "src": "d2_RunSeanceDialog:71",
       "calls": [
         "d2_DestroyForm",
-        "evt_RequestScriptExit"
+        "evt_ExitScript"
       ],
       "doc": "The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit."
     },

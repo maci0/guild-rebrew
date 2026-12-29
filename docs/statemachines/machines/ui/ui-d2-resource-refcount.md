@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `add` | d2_AddRefcount(i) | A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_SetElementImage:26). |
+| `add` | d2_AddRefcount(i) | A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateButton, d2_LoadForm, d2_SetBackdropResource and d2_SetElementImage:26). |
 | `sub` | d2_SubRefcount(i) | A control that showed this resource goes away. |
 
 ## Variables

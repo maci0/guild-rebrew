@@ -59,17 +59,17 @@ stateDiagram-v2
 | List mode | `0` | normal | The player sees the people tied to the office and can pick one. sel = 0. Frame mask 0x657c7. |  |
 | Detail mode | `1` | normal | The player is holding the button on one person, whom the header names instead of the office. sel = 1 while the flag stays held. |  |
 | Closed |  | final | The picker is gone and the caller receives the picked person, or nothing. d2_DestroyForm, returns the result. |  |
-| Rejected |  | final | There was nobody to list, so the picker closes at once. Sets d2_DialogCloseRequested, runs main_RunFrameLoop once, destroys the form and returns null. |  |
+| Rejected |  | final | There was nobody to list, so the picker closes at once. Sets d2_DialogCloseRequested, runs MASTER once, destroys the form and returns null. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Rebuild rows | A caller needs the player to pick a person tied to an office (Amt), and the picker opens. | `sel = 0`<br>`result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` | `0x005caddf` |
-| 1 | Rebuild rows | automatic | `office_kind < 0 \|\| office_kind > 8` | Rejected | The office kind is outside the known kinds 0 to 8, so there is no list to show. The shared fail exit requests a close, runs one frame and destroys the form. | `result = 0` | `main_RunFrameLoop` `d2_DestroyForm` | `0x005cafa5` |
-| 2 | Rebuild rows | automatic | `count == 0` | Rejected | Nobody was found for this office kind, so there is nothing to pick. | `result = 0` | `main_RunFrameLoop` `d2_DestroyForm` | `0x005caff1` |
-| 3 | Rebuild rows | automatic | `sel` | Detail mode | The grid is drawn with the inspected person's name in the header. |  | `io_AppendText` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `0x005cae1f` |
-| 4 | Rebuild rows | automatic |  | List mode | The grid is drawn with the office title in the header. |  | `io_AppendText` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `0x005cae1f` |
+| 1 | Rebuild rows | automatic | `office_kind < 0 \|\| office_kind > 8` | Rejected | The office kind is outside the known kinds 0 to 8, so there is no list to show. The shared fail exit requests a close, runs one frame and destroys the form. | `result = 0` | `MASTER` `d2_DestroyForm` | `0x005cafa5` |
+| 2 | Rebuild rows | automatic | `count == 0` | Rejected | Nobody was found for this office kind, so there is nothing to pick. | `result = 0` | `MASTER` `d2_DestroyForm` | `0x005caff1` |
+| 3 | Rebuild rows | automatic | `sel` | Detail mode | The grid is drawn with the inspected person's name in the header. |  | `io_Text` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `0x005cae1f` |
+| 4 | Rebuild rows | automatic |  | List mode | The grid is drawn with the office title in the header. |  | `io_Text` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `0x005cae1f` |
 | 5 | any state | right-click | `!sel` | List mode | The player cancels the picker with the right mouse button. | `close_requested = 1` |  | `0x005cb265` |
 | 6 | any state | right-click | `sel` | Detail mode | The player cancels the picker with the right mouse button while inspecting a person. | `close_requested = 1` |  | `0x005cb265` |
 | 7 | List mode | hold-on-row | `count > 0 && row_has_ent` | Rebuild rows | The player holds the button on a person card to inspect that person. A row whose record starts with 0xffff still forces a redraw but stays in list mode. | `sel = row_valid`<br>`result = 0` |  | `0x005cb2db` |
@@ -95,13 +95,13 @@ stateDiagram-v2
 | `hold-on-row` | Flag 0x14ce8e8 held on a row | The player holds the right mouse button on a person card (longer than 0x0f timer ticks or dragged) to inspect that person. The C source names the flag io_MiddleButtonHeld, but it is the right button hold flag. d2_CurrentElementId equals the row's h2 handle. |
 | `release` | Flag 0x14ce8e8 clear | The player lets go of the right button that was held on a person card. |
 | `click-row` | Left press on a row | The player left clicks a person card to pick that person. io_LeftButtonPressed (0x14ce8d8) is set, d2_DialogButtonAction (0x100f1dc) is not -1 and d2_CurrentElementId equals the row's h1 handle. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
+| `frame` | MASTER returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `office_kind` | input | int | 1 | 0 = slots with kind byte 5, 6 or 7, 1 = amt_FindOfficeSlotsByKind(kind, 6), 7 = amt_CollectOfficeGroup7(0, 6), 8 = amt_FindOfficeSlotsByKind(8, 5), 9 = invalid | First argument. Selects the row source. |
+| `office_kind` | input | int | 1 | 0 = slots with kind byte 5, 6 or 7, 1 = amt_GetAmtGroupByClass(kind, 6), 7 = amt_GetEhrenaemter(0, 6), 8 = amt_GetAmtGroupByClass(8, 5), 9 = invalid | First argument. Selects the row source. |
 | `count` | input | int | 3 | 0..8 | Rows found by the rebuild. |
 | `row_has_ent` | input | bool | 1 |  | The row under the cursor has a person record pointer. |
 | `row_valid` | input | bool | 1 |  | The first word of that person record is not 0xffff. |
@@ -119,12 +119,12 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Office list row status icons](ui-d2-office-list-dialog-row-status.md): For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by gm_GetEntityHealth thresholds.
+- [Office list row status icons](ui-d2-office-list-dialog-row-status.md): For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by sim_GetPlayerHealth thresholds.
 
 ## Notes
 
 - GOLDTL 0x005cadc0, GOLDDETL 0x005ac850. All transitions were read from the GOLDTL listing. The C body shows the same branches.
 - In list mode a click is only handled while flag 0x14ce8e8 is clear, in detail mode only while it is held, because a clear flag leaves detail mode first (0x005cb302).
 - A click whose element matches no row handle still sets the redraw flag (0x005cb3cb). This is modeled only through the click-row transitions.
-- 0x14ce8e8 (C name io_MiddleButtonHeld) is a right button hold flag, not the middle button. io_PopQueuedInputState (0x00412709) copies it from dword 10 of the queued copy of the raw mouse state at 0x14ce920; that dword (0x14ce948) is written only by io_ClearInputState and io_UpdateMouseClickState, which sets it while the right button (raw dword 9, DirectInput button 1) is down and either more than 0x0f timer ticks have passed since the press (0x00411d2a) or the cursor moved more than 3 pixels from the press point (0x00411d6b). A right release after that is swallowed and the flag cleared (0x00411d8b, 0x00411d91). The middle button (DirectInput button 2) uses raw dwords 12, 13 and 15.
-- The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.
+- 0x14ce8e8 (C name io_MiddleButtonHeld) is a right button hold flag, not the middle button. ctr_Update (0x00412709) copies it from dword 10 of the queued copy of the raw mouse state at 0x14ce920; that dword (0x14ce948) is written only by ctr_ClearMouseButtons and ctr_MouseButtonEvent, which sets it while the right button (raw dword 9, DirectInput button 1) is down and either more than 0x0f timer ticks have passed since the press (0x00411d2a) or the cursor moved more than 3 pixels from the press point (0x00411d6b). A right release after that is swallowed and the flag cleared (0x00411d8b, 0x00411d91). The middle button (DirectInput button 2) uses raw dwords 12, 13 and 15.
+- The exit condition of MASTER is modeled as d2_DialogCloseRequested being set.

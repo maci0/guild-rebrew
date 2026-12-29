@@ -41,7 +41,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0."
+      "doc": "gm_VergleicheDatum(action+0x52, gm_GameTime) < 0."
     },
     {
       "name": "offer_high_enough",
@@ -89,7 +89,7 @@
     {
       "id": "tick",
       "label": "he_RunGebaeudeKaufangebot(action)",
-      "doc": "One call from he_RunQueuedActions through the handler table."
+      "doc": "One call from he_UpdateRealTime through the handler table."
     },
     {
       "id": "cancel",
@@ -120,7 +120,7 @@
     {
       "id": "freed",
       "label": "Freed",
-      "doc": "The purchase offer is accepted, rejected or withdrawn. he_FreeAction released the record.",
+      "doc": "The purchase offer is accepted, rejected or withdrawn. he_FreeHandlungsEinheit released the record.",
       "kind": "final"
     }
   ],
@@ -136,21 +136,21 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "gm_SearchTable67",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x005647a0",
-      "doc": "The bidder or the building no longer exists, so the offer is dropped without a message. Only he_FreeAction runs (0x0056479f): if the building still exists, the offer flag 0x200 that he_StartGebaeudeKaufangebot set in its field +0x5a is not cleared on this path."
+      "doc": "The bidder or the building no longer exists, so the offer is dropped without a message. Only he_FreeHandlungsEinheit runs (0x0056479f): if the building still exists, the offer flag 0x200 that he_StartGebaeudeKaufangebot set in its field +0x5a is not cleared on this path."
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "tick",
       "guard": "lookups_ok && owner_is_player",
-      "doc": "d2_CreateActionPopupSlot(action, 0, 0, \"misc\\EventMessagebox_NULL\", 0x5ec), d2_SetForm, io_AppendText(0x17e8, bidder, building, offer), action_state++ (0x5647f3).",
+      "doc": "he_OpenForm(action, 0, 0, \"misc\\EventMessagebox_NULL\", 0x5ec), d2_SetForm, io_Text(0x17e8, bidder, building, offer), action_state++ (0x5647f3).",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "0x005647b2"
     },
@@ -160,7 +160,7 @@
       "event": "tick",
       "guard": "lookups_ok && !owner_is_player && !due",
       "calls": [
-        "gm_CompareGameTime"
+        "gm_VergleicheDatum"
       ],
       "src": "0x005644ee",
       "doc": "The AI owner has not reached its decision time yet, so the offer stays open."
@@ -173,18 +173,18 @@
       "actions": [
         "result = 1"
       ],
-      "doc": "The AI owner sells. Text 0x17e9 to the bidder, cm_RequestChangeBits(building, 0x5a, 2, 2, 0x200), the bidder pays the offer to the owner with cm_RequestTransferCurrencyNoKill(owner id, bidder id, town, offer), cm_SendSetGebBesitzer(building, bidder, bidder or -1), cm_RequestChangeBits(building, 0x5a, 2, 0, 2), he_FreeAction (0x564730).",
+      "doc": "The AI owner sells. Text 0x17e9 to the bidder, cm_RequestChangeBits(building, 0x5a, 2, 2, 0x200), the bidder pays the offer to the owner with cm_RequestTransferCurrencyNoKill(owner id, bidder id, town, offer), cm_SendSetGebBesitzer(building, bidder, bidder or -1), cm_RequestChangeBits(building, 0x5a, 2, 0, 2), he_FreeHandlungsEinheit (0x564730).",
       "calls": [
         "gm_CalculateGebaeudeValue",
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",
         "gm_CalcEntityFavor",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
         "cm_RequestTransferCurrencyNoKill",
         "cm_SendSetGebBesitzer",
-        "he_FreeAction"
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00564680"
     },
@@ -196,15 +196,15 @@
       "actions": [
         "result = 2"
       ],
-      "doc": "Text 0x17ea to the bidder, clears building flag 0x200, d2_CloseActionPopup, then he_FreeAction is called twice (0x564797 and 0x5647a0).",
+      "doc": "Text 0x17ea to the bidder, clears building flag 0x200, he_CloseForm, then he_FreeHandlungsEinheit is called twice (0x564797 and 0x5647a0).",
       "calls": [
         "gm_CalculateGebaeudeValue",
         "gm_CalcEntityFavor",
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056474d"
     },
@@ -224,15 +224,15 @@
       "actions": [
         "result = 1"
       ],
-      "doc": "Same accept sequence as for an AI owner, then d2_CloseActionPopup and he_FreeAction (0x56490b).",
+      "doc": "Same accept sequence as for an AI owner, then he_CloseForm and he_FreeHandlungsEinheit (0x56490b).",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
         "cm_RequestTransferCurrencyNoKill",
         "cm_SendSetGebBesitzer",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00564858"
     },
@@ -244,13 +244,13 @@
       "actions": [
         "result = 2"
       ],
-      "doc": "Text 0x17ea to the bidder, clears building flag 0x200, d2_CloseActionPopup, he_FreeAction (0x5649a8).",
+      "doc": "Text 0x17ea to the bidder, clears building flag 0x200, he_CloseForm, he_FreeHandlungsEinheit (0x5649a8).",
       "calls": [
-        "io_FormatTextBuffer",
+        "io_sprintf",
         "he_MessageBoxQuickjump",
         "cm_RequestChangeBits",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00564932"
     },
@@ -272,8 +272,8 @@
       "calls": [
         "gm_SearchTable67",
         "cm_RequestChangeBits",
-        "d2_CloseActionPopup",
-        "he_FreeAction"
+        "he_CloseForm",
+        "he_FreeHandlungsEinheit"
       ],
       "src": "0x00564977",
       "doc": "The cancelled offer is withdrawn: the building's offer flag 0x200 is cleared, the popup is closed and the record is released."

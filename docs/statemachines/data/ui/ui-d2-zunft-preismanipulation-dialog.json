@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call gm_ExecZunftPreismanipulation with kind 3, the selected index plus 1 and direction 1 or -1.",
+  "summary": "Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call amt_ExecUseEhrenamtLevel1 with kind 3, the selected index plus 1 and direction 1 or -1.",
   "sources": [
     {
       "function": "d2_RunZunftPreismanipulationDialog",
@@ -22,7 +22,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "gm_CheckZunftPreismanipulation(player)."
+      "doc": "amt_PossblUseEhrenamtLevel1(player)."
     },
     {
       "name": "cur",
@@ -108,7 +108,7 @@
     },
     {
       "id": "blocked",
-      "label": "d2_CheckActionBlocker(player, 3) shown",
+      "label": "sv_CompareSpielerAps(player, 3) shown",
       "doc": "Any check result other than 1 and -1.",
       "kind": "final"
     },
@@ -126,7 +126,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The Zunft (guild) dialog for Preismanipulation (price manipulation) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The Zunft (guild) dialog for Preismanipulation (price manipulation) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],
@@ -137,7 +137,7 @@
       "event": "call",
       "guard": "check == -1",
       "calls": [
-        "d2_ShowModalMessageBox"
+        "sv_MessageBox"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:18",
       "doc": "The guild rule check reports a hard refusal."
@@ -155,10 +155,10 @@
       "event": "call",
       "guard": "check != 1",
       "calls": [
-        "d2_CheckActionBlocker"
+        "sv_CompareSpielerAps"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:22",
-      "doc": "The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). d2_CheckActionBlocker shows the not enough points notice 0x74 only when +0x194 is below 3, so result 0 with enough points shows nothing."
+      "doc": "The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). sv_CompareSpielerAps shows the not enough points notice 0x74 only when +0x194 is below 3, so result 0 with enough points shows nothing."
     },
     {
       "from": "entry",
@@ -181,7 +181,7 @@
       "event": "rmb",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:63",
       "doc": "The player right clicks to leave."
@@ -192,7 +192,7 @@
       "event": "btn-cancel",
       "calls": [
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:68",
       "doc": "The player cancels, so no price is changed."
@@ -206,9 +206,9 @@
         "good = cur + 1"
       ],
       "calls": [
-        "gm_ExecZunftPreismanipulation",
+        "amt_ExecUseEhrenamtLevel1",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:71",
       "doc": "The player manipulates the price of the selected good in the positive direction."
@@ -222,9 +222,9 @@
         "good = cur + 1"
       ],
       "calls": [
-        "gm_ExecZunftPreismanipulation",
+        "amt_ExecUseEhrenamtLevel1",
         "d2_DestroyForm",
-        "d3_EndCameraAndUiMode"
+        "sv_ZoomOut"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:79",
       "doc": "The player manipulates the price of the selected good in the negative direction."
@@ -238,7 +238,7 @@
         "cur = clicked"
       ],
       "calls": [
-        "io_AppendText"
+        "io_Text"
       ],
       "src": "d2_RunZunftPreismanipulationDialog:89",
       "doc": "The player selects a different good and its description is shown."

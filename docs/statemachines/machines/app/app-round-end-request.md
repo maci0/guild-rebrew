@@ -2,9 +2,9 @@
 
 Generated from [`data/app/app-round-end-request.json`](../../data/app/app-round-end-request.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (MASTER)](app-frame-loop.md)
 
-main_RoundEndRequested (0x774960) latches the end of the playable part of a round. The frame loop sets it when the clock reaches 23:00 offline, when the server announced the round end, or when the player ends the round with the End key or the HUD clock. While set, the world HUD loop is told to close. main_RunGameLoop clears it before the next world HUD loop.
+main_RoundEndRequested (0x774960) latches the end of the playable part of a round. The frame loop sets it when the clock reaches 23:00 offline, when the server announced the round end, or when the player ends the round with the End key or the HUD clock. While set, the world HUD loop is told to close. main_PlayGame clears it before the next world HUD loop.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-round-end-request)
 
@@ -33,16 +33,16 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not requested | `0` | initial | The round is being played and nobody has asked to end it. |  |
-| Requested | `1` | normal | The round is ending. The world HUD is closed so that main_RunGameLoop can show the summary. |  |
+| Requested | `1` | normal | The round is ending. The world HUD is closed so that main_PlayGame can show the summary. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not requested | frame | `!suppress && !tutorial && ((!close_req && !inside_building && server_round_end) \|\| (offline && hour >= 0x17))` | Requested | The day is over: the player sees message box txt_TextEntries[0x81] (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags \|= 0x100000 and unwinds to main_RunGameLoop. | `clock_paused = 1` | `tb_SetCallbackPaused` `d2_RunMessageBox` `main_ExitToFrameHandler` | `main_RunFrameLoop:503` |
-| 1 | Not requested | end-key | `!suppress && !advance_open && !network && all_controllable` | Requested | The player ends the round by hand while controlling all characters; no message box is shown. |  | `main_ExitToFrameHandler` | `main_RunFrameLoop:418` |
-| 2 | Not requested | end-key | `!suppress && !advance_open && !network` | Not requested | Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead. |  | `main_RunAdvanceGameDialog` | `main_RunFrameLoop:415` |
-| 3 | Requested | frame | `!close_req && hud_on_top` | Requested | The world HUD loop is told to close so the round can end. | `close_world_hud = 1` |  | `main_RunFrameLoop:517` |
+| 0 | Not requested | frame | `!suppress && !tutorial && ((!close_req && !inside_building && server_round_end) \|\| (offline && hour >= 0x17))` | Requested | The day is over: the player sees message box txt_TextEntries[0x81] (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags \|= 0x100000 and unwinds to main_PlayGame. | `clock_paused = 1` | `tb_PauseFunction` `sv_MessageBoxMaster` `main_ExitToFrameHandler` | `MASTER:507` |
+| 1 | Not requested | end-key | `!suppress && !advance_open && !network && all_controllable` | Requested | The player ends the round by hand while controlling all characters; no message box is shown. |  | `main_ExitToFrameHandler` | `MASTER:422` |
+| 2 | Not requested | end-key | `!suppress && !advance_open && !network` | Not requested | Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead. |  | `main_RunAdvanceGameDialog` | `MASTER:419` |
+| 3 | Requested | frame | `!close_req && hud_on_top` | Requested | The world HUD loop is told to close so the round can end. | `close_world_hud = 1` |  | `MASTER:521` |
 | 4 | Requested | world-hud-start |  | Not requested | A new round of play begins, so the old end request is forgotten. ai_SysMessageRoundFlag and main_RoundEndRequested are zeroed just before d2_RunWorldHudLoop. | `clock_paused = 0`<br>`close_world_hud = 0` |  | `0x00544403` |
 
 ## Events
@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `frame` | Frame loop check | The frame loop checks once per frame whether the round should end. |
 | `end-key` | End key (0xcf) or click on the HUD clock | The player presses the End key (scan code 0xcf) or clicks the HUD clock to end the round early. |
-| `world-hud-start` | main_RunGameLoop starts the world HUD | The session code starts the world HUD for a new round and clears an old request. |
+| `world-hud-start` | main_PlayGame starts the world HUD | The session code starts the world HUD for a new round and clears an old request. |
 
 ## Variables
 
@@ -68,19 +68,19 @@ stateDiagram-v2
 | `advance_open` | input | bool | 0 |  | main_AdvanceDialogActive. |
 | `all_controllable` | input | bool | 0 |  | gm_AllEntitiesControllable. |
 | `hud_on_top` | input | bool | 1 |  | The top frame handler is d2_RunWorldHudLoop. |
-| `clock_paused` | output | bool | 0 |  | gm_AdvanceGameClock timer callback paused. |
+| `clock_paused` | output | bool | 0 |  | main_TimerEvent timer callback paused. |
 | `close_world_hud` | output | bool | 0 |  | d2_DialogCloseRequested was set to 1 for the world HUD loop. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `main_RunGameLoop` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `MASTER` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `main_PlayGame` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- The reset is read from the GoldTL bytes of main_RunGameLoop. The setters are in main_RunFrameLoop, which is RELOC.
-- One more writer: d2_ShowEndRoundDialog (GOLDTL 0x538480, RELOC) runs form "Runde beenden" and, when the player picks button 2, sets main_RoundEndRequested to 1 (write at 0x005384e5) and unwinds to main_RunGameLoop (d2_ShowEndRoundDialog:18). The source tree has no caller, and a byte scan of GoldTL finds no call, jump or pointer to 0x00538480 outside the function itself, so this writer is probably never reached.
-- The clock is resumed by main_RunGameLoop in its round end (tb_SetCallbackPaused(gm_AdvanceGameClock, 0) at 0x5445b1), only on the offline path.
-- Direct writes in GoldTL: set to 1 at 0x00537c0f and 0x00537e2a (main_RunFrameLoop) and 0x005384e5 (d2_ShowEndRoundDialog), cleared at 0x00544403 (main_RunGameLoop).
+- The reset is read from the GoldTL bytes of main_PlayGame. The setters are in MASTER, which is RELOC.
+- One more writer: main_RundeBeenden (GOLDTL 0x538480, RELOC) runs form "Runde beenden" and, when the player picks button 2, sets main_RoundEndRequested to 1 (write at 0x005384e5) and unwinds to main_PlayGame (main_RundeBeenden:18). The source tree has no caller, and a byte scan of GoldTL finds no call, jump or pointer to 0x00538480 outside the function itself, so this writer is probably never reached.
+- The clock is resumed by main_PlayGame in its round end (tb_PauseFunction(main_TimerEvent, 0) at 0x5445b1), only on the offline path.
+- Direct writes in GoldTL: set to 1 at 0x00537c0f and 0x00537e2a (MASTER) and 0x005384e5 (main_RundeBeenden), cleared at 0x00544403 (main_PlayGame).

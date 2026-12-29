@@ -188,15 +188,15 @@ unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char
 int d2_ActiveCannonUiState[8];
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern Set_ls_LoadRenderSlots gm_CannonTowerSlotStates[8];
-void d3_SelectSceneContext(int, int);
-int gm_GetElapsedMinutes(char*, char*);
+void d3_SelectUniverse(int, int);
+int gm_time_DeltaTime(char*, char*);
 int d3_StepBallisticProjectile(Sefde0Entry*);
 int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj);
-char* d3_CreateSceneModelObject(int, float*, float*, char*);
-void d3_SetNodePosition(char*, int*);
+char* d3_CreateObject(int, float*, float*, char*);
+void d3_SetObjectPosition(char*, int*);
 
-void d3_TransformPoint(char* obj, float* in, float* out);
-int d3_CreateSmokeEmitter(
+void d3r_World(char* obj, float* in, float* out);
+int d3t_PartCreateExpSmoke(
 	int a1,
 	float* pos,
 	int n,
@@ -211,7 +211,7 @@ int d3_CreateSmokeEmitter(
 	int a12,
 	CANNON_FX_COLOR a13
 );
-int d3_SpawnRockDebrisEffect(
+int d3t_PartCreateExpSpray(
 	int a1,
 	float* pos,
 	int n,
@@ -225,9 +225,9 @@ int d3_SpawnRockDebrisEffect(
 	float a11,
 	CANNON_FX_COLOR a12
 );
-int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
-char* sb_PrepareVoice(int bank, char* name);
-void d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
+int* d3t_PartCreateExp(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
+char* sb_GetHandle(int bank, char* name);
+void d3snd_PlayOnce(int a1, int a2, int a3, float a4);
 void cm_SendCopyEntityData(char* packet);
 void cm_BeginPacketFieldDelta(char* src, int id);
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
@@ -237,7 +237,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void gm_ModifyHealth(int, int);
 int cm_SendCannonVolley(void*);
 int gm_SumQueryEntryValues(int, unsigned char);
-int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
+int gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, int* resultOut);
 
 char gm_CannonLastUpdateTime[14] = {0};
@@ -442,51 +442,51 @@ int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 {
 	int i;
 
-	if (!ls_ReadVfsDataChecked(gm_CannonLastUpdateTime, 4, 1, saveStream)) {
+	if (!ls_memread(gm_CannonLastUpdateTime, 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0x4), 2, 1, saveStream)) {
+	if (!ls_memread((gm_CannonLastUpdateTime + 0x4), 2, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0x6), 4, 1, saveStream)) {
+	if (!ls_memread((gm_CannonLastUpdateTime + 0x6), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0xa), 4, 1, saveStream)) {
+	if (!ls_memread((gm_CannonLastUpdateTime + 0xa), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[0]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[0]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[1]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[1]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[2]), 0xc, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[2]), 0xc, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[5]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[5]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[6]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[6]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, saveStream)) {
+	if (!ls_memread((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, saveStream)) {
 		return 0;
 	}
 	for (i = 0; i < 8; i++) {
 		RenderSlot* slot = &((RenderSlot*) ((char*) gm_CannonTowers))[i];
 		RenderSlotEntry* entry = slot->entry;
 
-		if (!ls_ReadVfsDataChecked(&slot->id, 4, 1, saveStream)) {
+		if (!ls_memread(&slot->id, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&slot->s[0], 4, 1, saveStream)) {
+		if (!ls_memread(&slot->s[0], 4, 1, saveStream)) {
 			return 0;
 		}
 		if (saveVersion >= 0x10055) {
-			if (!ls_ReadVfsDataChecked(&slot->s[1], 4, 1, saveStream)) {
+			if (!ls_memread(&slot->s[1], 4, 1, saveStream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&slot->s[2], 4, 1, saveStream)) {
+			if (!ls_memread(&slot->s[2], 4, 1, saveStream)) {
 				return 0;
 			}
 		}
@@ -494,94 +494,94 @@ int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 			slot->s[1] = 1.0f;
 			slot->s[2] = 1.0f;
 		}
-		if (!ls_ReadVfsDataChecked(&slot->mode, 4, 1, saveStream)) {
+		if (!ls_memread(&slot->mode, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry->vec_0, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry->vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry->vec_10, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry->vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry->vec_20, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry->vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry->vec_40, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry->vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->f_50, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->f_54, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->f_58, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->state, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry->steps, 4, 1, saveStream)) {
+		if (!ls_memread(&entry->steps, 4, 1, saveStream)) {
 			return 0;
 		}
 		entry->ticks = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked(entry[1].vec_0, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[1].vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[1].vec_10, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[1].vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[1].vec_20, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[1].vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[1].vec_40, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[1].vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].f_50, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].f_54, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].f_58, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].state, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[1].steps, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[1].steps, 4, 1, saveStream)) {
 			return 0;
 		}
 		entry[1].ticks = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked(entry[2].vec_0, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[2].vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[2].vec_10, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[2].vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[2].vec_20, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[2].vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(entry[2].vec_40, 0x10, 1, saveStream)) {
+		if (!ls_memread(entry[2].vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].f_50, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].f_54, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].f_58, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].state, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&entry[2].steps, 4, 1, saveStream)) {
+		if (!ls_memread(&entry[2].steps, 4, 1, saveStream)) {
 			return 0;
 		}
 		entry[2].ticks = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked(slot->active, 0xc, 1, saveStream)) {
+		if (!ls_memread(slot->active, 0xc, 1, saveStream)) {
 			return 0;
 		}
 		slot->ctx = &gm_CannonTowerSlotStates[i];
@@ -617,16 +617,16 @@ void d3_DestroySceneSlotObjects(void)
 	int j;
 
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 3; j++) {
 			if (gm_CannonTowers[i].h[j] != 0) {
-				d3_DestroyObject((D3_OBJECT*) (gm_CannonTowers[i].h[j]));
+				d3_KillObject((D3_OBJECT*) (gm_CannonTowers[i].h[j]));
 				gm_CannonTowers[i].h[j] = 0;
 			}
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectUniverse(save, 1);
 }
 
 /* ADDRESS: GOLDDETL 0x004dc0a0 */
@@ -690,7 +690,7 @@ void d3_UpdateCannonProjectiles(void)
 	int runs;
 	float step;
 
-	elapsed = gm_GetElapsedMinutes((char*) &gm_CannonLastUpdateTime, (char*) &gm_ClockTimestampNow);
+	elapsed = gm_time_DeltaTime((char*) &gm_CannonLastUpdateTime, (char*) &gm_ClockTimestampNow);
 	if (elapsed < 0) {
 		elapsed = 0;
 	}
@@ -698,7 +698,7 @@ void d3_UpdateCannonProjectiles(void)
 	*(pos14_7f4c00*) gm_CannonLastUpdateTime = gm_ClockTimestampNow;
 	step *= 0.1f;
 	save = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 1);
+	d3_SelectUniverse(0, 1);
 	for (slot = 0; slot < 8; slot++) {
 		if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].id != -1) {
 			count = 0;
@@ -739,12 +739,8 @@ void d3_UpdateCannonProjectiles(void)
 						}
 						if (runs != 0) {
 							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] == 0) {
-								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = d3_CreateSceneModelObject(
-									0,
-									(float*) &d3_ZeroVec4,
-									(float*) &d3_ZeroRotationVec4,
-									"kugel"
-								);
+								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] =
+									d3_CreateObject(0, (float*) &d3_ZeroVec4, (float*) &d3_ZeroRotationVec4, "kugel");
 #if defined(REBREW_GOLD)
 								*(unsigned char*) (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] + 0x211) |=
 									4;
@@ -761,14 +757,14 @@ void d3_UpdateCannonProjectiles(void)
 									~2;
 #endif
 							}
-							d3_SetNodePosition(
+							d3_SetObjectPosition(
 								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i],
 								&((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].obj
 							);
 						}
 						if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state == 3) {
 							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] != 0) {
-								d3_DestroyObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
+								d3_KillObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
 								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = 0;
 							}
 							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].data != 0) {
@@ -786,7 +782,7 @@ void d3_UpdateCannonProjectiles(void)
 						else if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].entry[i].state == 2) {
 							count++;
 							if (((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] != 0) {
-								d3_DestroyObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
+								d3_KillObject((D3_OBJECT*) ((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i]);
 								((D3_PROJECTILE_SLOT*) gm_CannonTowers)[slot].objects[i] = 0;
 							}
 							gm_ApplyCannonImpact(
@@ -818,7 +814,7 @@ void d3_UpdateCannonProjectiles(void)
 			}
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectUniverse(save, 1);
 }
 
 /* ADDRESS: GOLD 0x004ee360 */
@@ -884,7 +880,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		if (*(int*) (rec + 0x61) == 0) {
 			continue;
 		}
-		d3_TransformPoint((char*) *(int*) (rec + 0x61), (float*) ((char*) *(int*) (rec + 0x61) + 0x4c), pv);
+		d3r_World((char*) *(int*) (rec + 0x61), (float*) ((char*) *(int*) (rec + 0x61) + 0x4c), pv);
 		dx = cp[0] - pv[0];
 		dy = cp[1] - pv[1];
 		dz = cp[2] - pv[2];
@@ -896,7 +892,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		}
 		scale = 1.0f / (dist * 0.005f + 1.0f);
 		s2 = 1.0f / ((dist * 0.0002f + 0.005f) * dist + 1.0f);
-		d3_CalcObjectWorldBounds(va, vb, (char*) *(int*) (rec + 0x61));
+		d3t_CalcBBoxAlongAxis(va, vb, (char*) *(int*) (rec + 0x61));
 		vb[0] -= va[0];
 		vb[1] -= va[1];
 		vb[2] -= va[2];
@@ -981,8 +977,8 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 	hi[2] *= hi[3];
 	hi[1] = 0.0f;
 	cp[1] += 10.0f;
-	d3_CreateSmokeEmitter(0, cp, 200, 25.0f, 70.0f, dist * 0.25f, 900.0f, 100.0f, 70.0f, hi, 1500, 7, color);
-	d3_SpawnRockDebrisEffect(0, cp, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, color);
+	d3t_PartCreateExpSmoke(0, cp, 200, 25.0f, 70.0f, dist * 0.25f, 900.0f, 100.0f, 70.0f, hi, 1500, 7, color);
+	d3t_PartCreateExpSpray(0, cp, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, color);
 	if (count != 0) {
 		shape = dist * 0.03f;
 		vertical = dist * 0.6f;
@@ -993,10 +989,10 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 		vertical = dist * 0.3f;
 		radial = dist * 0.1f;
 	}
-	d3_CreateExplosionEmitter(0, cp, 0x96, radial, vertical, shape, 80.0f, 200);
-	p = sb_PrepareVoice(0, "Explosion");
+	d3t_PartCreateExp(0, cp, 0x96, radial, vertical, shape, 80.0f, 200);
+	p = sb_GetHandle(0, "Explosion");
 	if (p != 0) {
-		d3snd_PlayObjectSound((int) p, *(int*) (best + 0x61), 0x6b, 12200.0f);
+		d3snd_PlayOnce((int) p, *(int*) (best + 0x61), 0x6b, 12200.0f);
 	}
 	if (applyDamage) {
 		char* ent;
@@ -1005,7 +1001,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, in
 			if (out.slot[i].id == -1) {
 				continue;
 			}
-			gm_ResolveEntityById((void**) &ent, 0, 0, out.slot[i].id);
+			gm_FindById((void**) &ent, 0, 0, out.slot[i].id);
 			p = ent;
 			if (p == 0) {
 				continue;
@@ -1277,7 +1273,7 @@ void gm_PruneInvalidEntitySlots(void)
 
 	for (i = 0; i < 8; i++) {
 		if (((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id != -1) {
-			gm_ResolveEntityById((void**) (&r), 0, 0, ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id);
+			gm_FindById((void**) (&r), 0, 0, ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].id);
 			if ((r == 0 && ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].flags == 0) ||
 				(((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*r].category != 0x1e &&
 				 ((Slot170_gm_PruneInvalidEntitySlots*) gm_CannonTowers)[i].flags == 0)) {
@@ -1432,23 +1428,23 @@ void gm_GetArtilleryLimits(char* p, int* a, int* b)
 {
 	*b = 0;
 	*a = 0;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x265)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x265)) {
 		*a = 2;
 	}
 	else {
-		*a = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x263) != 0;
+		*a = gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x263) != 0;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x264)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x264)) {
 		*b = 4;
 	}
-	else if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x262)) {
+	else if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x262)) {
 		*b = 3;
 	}
-	else if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25e)) {
+	else if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25e)) {
 		*b = 2;
 	}
 	else {
-		*b = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25a) != 0;
+		*b = gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25a) != 0;
 	}
 }
 
@@ -1461,15 +1457,15 @@ void gm_CalcArtillerySpread(char* p, float* o1, float* o2)
 
 	x = 0.02f;
 	y = 0.2f;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25c)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25c)) {
 		x = 0.02f - 0.003f;
 		y = 0.17f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25f)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25f)) {
 		x -= 0.003f;
 		y -= 0.03f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x260)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x260)) {
 		x -= 0.004f;
 		y -= 0.04f;
 	}
@@ -1484,13 +1480,13 @@ float gm_GetCannonPowerScale(char* p)
 	float v;
 
 	v = 1.0f;
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x259)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x259)) {
 		v = 1.05f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25b)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x25b)) {
 		v = v + 0.05f;
 	}
-	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x261)) {
+	if (gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x261)) {
 		return v + 0.05f;
 	}
 	return v;
