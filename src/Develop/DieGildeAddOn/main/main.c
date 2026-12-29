@@ -7753,8 +7753,15 @@ void main_RundenEndeSpieler(void)
 				priv[2]
 			);
 		}
+#if defined(REBREW_GOLD)
+		k = priv[2];
+		k += priv[1];
+		d1f8 += k;
+		c1fc += k;
+#else
 		d1f8 += priv[1] + priv[2];
 		c1fc += priv[1] + priv[2];
+#endif
 	}
 	n = sim_BillPlayerTaxes(((*(int*) &gm_LocalPlayerSlot)), (int*) &revenue, 0);
 	if (n != 0) {
