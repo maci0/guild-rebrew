@@ -397,7 +397,7 @@ void anm_CreateOutskirt(AMBIENT_ANIMAL_SLOT* entry, int kind)
 	obj = ch_Load(buf, pos);
 	entry->objekt = obj;
 	if (obj != 0) {
-		((CH_CHARACTER_RECORD*) obj)->f_1a0 = 1.0f;
+		((CH_CHARACTER_RECORD*) obj)->move_speed_scale = 1.0f;
 		entry->pos[0] = pos[0];
 		entry->pos[1] = pos[1];
 		entry->pos[2] = pos[2];

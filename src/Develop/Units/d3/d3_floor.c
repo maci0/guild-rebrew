@@ -4776,7 +4776,7 @@ int* d3fl_Create(D3_FLOOR_SPEC* floorSpec)
 
 	floor = (D3_FLOOR_GOLD*) m_alloc(sizeof(D3_FLOOR_GOLD), "d3_fl:Floor");
 	strcpy((char*) floor->pad_19e4, (char*) floorSpec->height_map_basename);
-	strcpy(&floor->f_1a24, (char*) floorSpec->texture_map_basename);
+	strcpy(&floor->textureMapBasename, (char*) floorSpec->texture_map_basename);
 	floor->chunkRenderModeFlags =
 		(floor->chunkRenderModeFlags ^ d3_FloorRenderModeFlags) & 0xf ^ floor->chunkRenderModeFlags;
 
@@ -5692,8 +5692,8 @@ int* d3_CreateFloor(
 			d3_LoadFloorTexture((D3_FLOOR_TL*) floor, textureNames[i], -1);
 		}
 	}
-	strncpy(&floor->f_7da4, primaryName, 0x40);
-	strncpy(&floor->f_7de4, secondaryName, 0x40);
+	strncpy(&floor->heightMapBasename, primaryName, 0x40);
+	strncpy(&floor->textureMapBasename, secondaryName, 0x40);
 	d3_InitFloorGrid((Grid*) floor);
 	return (int*) floor;
 }

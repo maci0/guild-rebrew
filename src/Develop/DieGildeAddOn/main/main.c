@@ -4034,7 +4034,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 			selected = 1;
 		}
 		if (character != 0) {
-			((CH_CHARACTER_RECORD*) character)->f_8c |= 8;
+			((CH_CHARACTER_RECORD*) character)->flags |= 8;
 		}
 		if (prev_idx != idx) {
 			gfx_script = evt_OpenScript("Effekte/choose_character.esc");
@@ -4060,7 +4060,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 					if (!MASTER(0, 0x12d6)) {
 						break;
 					}
-				} while (((CH_CHARACTER_RECORD*) character)->f_128.s32 != 0);
+				} while (((CH_CHARACTER_RECORD*) character)->active_action.s32 != 0);
 				ch_Kill(character);
 			}
 #if defined(REBREW_GOLD)
@@ -4097,7 +4097,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 			ch_SetVisible(character, 0);
 			*(unsigned char*) (((CH_CHARACTER_RECORD*) character)->scene_object.s32 + MODEL_SELECTION_FLAG_OFFSET) &=
 				MODEL_SELECTION_FLAG_MASK;
-			((CH_CHARACTER_RECORD*) character)->f_8c |= 8;
+			((CH_CHARACTER_RECORD*) character)->flags |= 8;
 			ch_Action(character, 0x38, 1);
 			prev_idx = idx;
 		}

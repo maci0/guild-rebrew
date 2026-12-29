@@ -5,8 +5,8 @@
 typedef struct {
 	int width;
 	int height;
-	int f_8;
-	int format; /* D3DFORMAT */
+	int depth_stencil_format; /* D3DFORMAT; reuses D3DDISPLAYMODE.RefreshRate slot */
+	int format;               /* D3DFORMAT */
 } DISPLAY_MODE_INFO;
 /* SIZE 0x10 */
 

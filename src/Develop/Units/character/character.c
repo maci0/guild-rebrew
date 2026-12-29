@@ -852,7 +852,7 @@ void* ch_Create(void)
 	}
 	if (i < 0x300) {
 		ch_Storage.ch_CharacterStock[i] = p;
-		((CH_CHARACTER_RECORD*) p)->f_0 = i;
+		((CH_CHARACTER_RECORD*) p)->slot_index = i;
 		return p;
 	}
 	m_free_debug(p);
@@ -6791,10 +6791,10 @@ char* ch_WalkToDummy(char* owner, char* target_object)
 		walk_action =
 			ch_Action(owner, 0x2d, grid_x, grid_y, d3t_GetUniverseByPtr(*(char**) (target_object + CH_SCENE_OFF)));
 		if (walk_action != 0) {
-			((CH_ACTION_RECORD*) walk_action)->f_160 |= 0x10;
-			((CH_ACTION_RECORD*) walk_action)->f_144 = world_position[0];
-			((CH_ACTION_RECORD*) walk_action)->f_148 = world_position[1];
-			((CH_ACTION_RECORD*) walk_action)->f_14c = world_position[2];
+			((CH_ACTION_RECORD*) walk_action)->search_flags |= 0x10;
+			((CH_ACTION_RECORD*) walk_action)->target_pos_x = world_position[0];
+			((CH_ACTION_RECORD*) walk_action)->target_pos_y = world_position[1];
+			((CH_ACTION_RECORD*) walk_action)->target_pos_z = world_position[2];
 		}
 	}
 	return walk_action;
@@ -6835,10 +6835,10 @@ void ch_WalkToRandomDummy(char* ev)
 		d3r_World(door, door + 0x4c, pos);
 		if (d3sm_3D2SuperMap((float*) map, pos, &col, &row, &height)) {
 			walk = (CH_ACTION_RECORD*) ch_InsertAction(*(char**) (ev + 0x14), ev, 0x2d, col, row, room);
-			walk->f_160 |= 0x10;
-			walk->f_144 = pos[0];
-			walk->f_148 = pos[1];
-			walk->f_14c = pos[2];
+			walk->search_flags |= 0x10;
+			walk->target_pos_x = pos[0];
+			walk->target_pos_y = pos[1];
+			walk->target_pos_z = pos[2];
 			strcpy(((char*) walk) + 0x70, "Walk2RndDummy");
 		}
 	}
@@ -6876,10 +6876,10 @@ void ch_WalkToDummyAndRotate(char* owner, char* e)
 	ang = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, b);
 	if (d3sm_3D2SuperMap((float*) g, a, &x, &y, (float*) &z)) {
 		r = ch_Action(owner, 0x2d, x, y, d3t_GetUniverseByPtr(SCENE_CONTEXT(e)));
-		((CH_ACTION_RECORD*) r)->f_160 |= 0x10;
-		((CH_ACTION_RECORD*) r)->f_144 = a[0];
-		((CH_ACTION_RECORD*) r)->f_148 = a[1];
-		((CH_ACTION_RECORD*) r)->f_14c = a[2];
+		((CH_ACTION_RECORD*) r)->search_flags |= 0x10;
+		((CH_ACTION_RECORD*) r)->target_pos_x = a[0];
+		((CH_ACTION_RECORD*) r)->target_pos_y = a[1];
+		((CH_ACTION_RECORD*) r)->target_pos_z = a[2];
 		ch_Action(owner, 7, (int) (-ang * 57.29577791868204), 1);
 	}
 }

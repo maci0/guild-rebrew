@@ -90,7 +90,7 @@ char* CreateCharacter(char** resource, float* x, float* y, float* z)
 		);
 	}
 	else {
-		((CH_CHARACTER_RECORD*) character)->f_30 = *(int*) (evt_CurrentScript + 0x104);
+		((CH_CHARACTER_RECORD*) character)->gate_entity_id = *(int*) (evt_CurrentScript + 0x104);
 	}
 	return character;
 }
@@ -128,7 +128,7 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 		rot[1] = vGetYAngleBetweenOneWay(d3_UnitAxisVectors, dir);
 		d3_SetObjectAngle(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, rot);
 		d3_SetObjectPosition(((CH_CHARACTER_RECORD*) ch)->scene_object.vp, pos);
-		((CH_CHARACTER_RECORD*) ch)->f_30 = *(int*) (evt_CurrentScript + 0x104);
+		((CH_CHARACTER_RECORD*) ch)->gate_entity_id = *(int*) (evt_CurrentScript + 0x104);
 	}
 	else {
 		evt_ScriptError(

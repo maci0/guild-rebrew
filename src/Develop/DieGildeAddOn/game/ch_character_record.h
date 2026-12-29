@@ -5,10 +5,10 @@
 #pragma pack(push, 1)
 /* SIZE 0x244 */
 typedef struct CH_CHARACTER_RECORD {
-	int f_0;                   /* +0x000 */
+	int slot_index;            /* +0x000 */
 	unsigned char pad_4[0x28]; /* +0x004 */
 	int building_entity_id;    /* +0x02c */
-	int f_30;                  /* +0x030 */
+	int gate_entity_id;        /* +0x030 */
 	union {                    /* +0x034 */
 		char* p;
 		int s32;
@@ -16,18 +16,18 @@ typedef struct CH_CHARACTER_RECORD {
 	} scene_object;
 	unsigned char pad_38[0x50]; /* +0x038 */
 	int scene_context_handle;   /* +0x088 */
-	unsigned short f_8c;        /* +0x08c */
+	unsigned short flags;       /* +0x08c */
 	unsigned char pad_8e[0x96]; /* +0x08e */
-	int f_124;                  /* +0x124 */
+	int linked_transporter;     /* +0x124 */
 	union {                     /* +0x128 */
 		char* p;
 		int s32;
-	} f_128;
+	} active_action;
 	unsigned char pad_12c[0x74]; /* +0x12c */
-	float f_1a0;                 /* +0x1a0 */
+	float move_speed_scale;      /* +0x1a0 */
 	unsigned char pad_1a4[0x98]; /* +0x1a4 */
 	int f_23c;                   /* +0x23c */
-	unsigned char f_240;         /* +0x240 */
+	unsigned char path_flags;    /* +0x240 */
 	unsigned char pad_241[0x3];  /* +0x241 */
 } CH_CHARACTER_RECORD;
 #pragma pack(pop)

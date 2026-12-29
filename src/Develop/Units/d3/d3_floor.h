@@ -75,7 +75,7 @@ typedef struct D3_FLOOR_GOLD {
 		void* vp;
 	} waterRegions;
 	unsigned char pad_19e4[0x40]; /* +0x19e4 */
-	char f_1a24;                  /* +0x1a24 */
+	char textureMapBasename;      /* +0x1a24 */
 	unsigned char pad_1a25[0x3f]; /* +0x1a25 */
 	char textureNames[0x200];     /* +0x1a64 */
 	float mediumLodDistance;      /* +0x1c64 */
@@ -204,9 +204,9 @@ typedef struct D3_FLOOR_TL {
 	unsigned char pad_9c[0x4];      /* +0x09c */
 	D3_FLOOR_CELL cells[8][8];      /* +0x0a0 */
 	int waterRegions;               /* +0x7da0 */
-	char f_7da4;                    /* +0x7da4 */
+	char heightMapBasename;         /* +0x7da4 */
 	unsigned char pad_7da5[0x3f];   /* +0x7da5 */
-	char f_7de4;                    /* +0x7de4 */
+	char textureMapBasename;        /* +0x7de4 */
 	unsigned char pad_7de5[0x3f];   /* +0x7de5 */
 	char textureNames[0x200];       /* +0x7e24 */
 	float mediumLodDistance;        /* +0x8024 */

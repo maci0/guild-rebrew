@@ -741,6 +741,12 @@ producer_functions = [
     "ch_GetFreeQueueEntry",
 ]
 
+[records.ch_action.field_names]
+"0x144" = "target_pos_x"
+"0x148" = "target_pos_y"
+"0x14c" = "target_pos_z"
+"0x160" = "search_flags"
+
 [records.ch_action.field_records]
 
 [[records.ch_action.name_sources]]
@@ -1351,6 +1357,10 @@ seed_params = [
     "d3_UpdateFloorVisibility:0",
 ]
 
+[records.d3_floor_tl.field_names]
+"0x7da4" = "heightMapBasename"
+"0x7de4" = "textureMapBasename"
+
 [records.d3_floor_tl.field_records]
 
 [records.d3_floor_tl.byte_span_names]
@@ -1380,6 +1390,9 @@ seed_params = [
     "d3_SaveFloor:1",
     "fcn_00442080:0",
 ]
+
+[records.d3_floor_gold.field_names]
+"0x1a24" = "textureMapBasename"
 
 [records.d3_floor_gold.field_records]
 
@@ -2402,9 +2415,16 @@ producer_functions = [
 seed_locals = ["ch_Create:p"]
 
 [records.ch_character_record.field_names]
+"0x0" = "slot_index"
 "0x2c" = "building_entity_id"
+"0x30" = "gate_entity_id"
 "0x34" = "scene_object"
 "0x88" = "scene_context_handle"
+"0x8c" = "flags"
+"0x124" = "linked_transporter"
+"0x128" = "active_action"
+"0x1a0" = "move_speed_scale"
+"0x240" = "path_flags"
 
 [records.d3_draw_part_tl]
 access_views = true

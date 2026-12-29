@@ -523,7 +523,7 @@ struct ALLOC_CHAR_RECORD {
 #pragma pack(push, 1)
 
 #if !defined(REBREW_SERVER)
-/* Sub-record at CH_CHARACTER_RECORD.f_128; only +0xf0/+0xf4 evidenced here. */
+/* Sub-record at CH_CHARACTER_RECORD.active_action; only +0xf0/+0xf4 evidenced here. */
 typedef struct CH_SUB_RECORD_VIEW {
 	unsigned char pad_0[0xf0];
 	int count_f0;
@@ -11556,8 +11556,9 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 		if (k < 0) {
 			goto end;
 		}
-		if (((CH_CHARACTER_RECORD*) o)->f_30 != -1) {
-			q = (OBJECT_INSTANCE*) gm_ff_Objekt(C->object_list_head.s32, 1, 1, ((CH_CHARACTER_RECORD*) o)->f_30);
+		if (((CH_CHARACTER_RECORD*) o)->gate_entity_id != -1) {
+			q = (OBJECT_INSTANCE*)
+				gm_ff_Objekt(C->object_list_head.s32, 1, 1, ((CH_CHARACTER_RECORD*) o)->gate_entity_id);
 			if (q != 0 && q->type.u16 != 0xfd) {
 				name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
 				sprintf(buf, "dummy_gate_ob_%s", strupr(name + 1));
@@ -11680,7 +11681,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			u = d3_FindObject(0, 0x100, 0, e + 0x1d);
 		}
 		else if (B->scene_object.s32 != 0) {
-			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0) {
+			if (((CH_CHARACTER_RECORD*) o)->linked_transporter != 0) {
 				u = he_PickRandomTransporterDummy(B->scene_object.p);
 			}
 			else {
@@ -11790,7 +11791,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			}
 			ch_Action(o, 0x38, 1);
 			d3_SelectUniverse(k, 1);
-			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0) {
+			if (((CH_CHARACTER_RECORD*) o)->linked_transporter != 0) {
 				u = d3_FindObject(0, 0x100, 0, "dummy_TRANSPORTER");
 			}
 			else {
@@ -11856,7 +11857,7 @@ int cm_ExChrUseGate(char* command, char* result)
 	building = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (command + 0x14));
 	destination_gate_object =
 		(OBJECT_INSTANCE*) gm_ff_Objekt(building->object_list_head.s32, 1, 1, *(int*) (command + 0x18));
-	source_gate_entity_id = ((CH_CHARACTER_RECORD*) character)->f_30;
+	source_gate_entity_id = ((CH_CHARACTER_RECORD*) character)->gate_entity_id;
 	if (source_gate_entity_id != -1) {
 		source_gate_object =
 			(OBJECT_INSTANCE*) gm_ff_Objekt(building->object_list_head.s32, 1, 1, source_gate_entity_id);
@@ -13717,10 +13718,10 @@ int cm_ExCreateCutsceneCharAction(char* x, char* out)
 			*(int*) (x + 0x2c),
 			d3t_GetUniverseByPtr(((CH_CHARACTER_RECORD*) a)->scene_context_handle)
 		);
-		((CH_ACTION_RECORD*) o)->f_160 |= 2;
+		((CH_ACTION_RECORD*) o)->search_flags |= 2;
 		if (b != 0) {
 			strcpy(o + 0x114, x + 0x30);
-			((CH_ACTION_RECORD*) o)->f_160 |= 8;
+			((CH_ACTION_RECORD*) o)->search_flags |= 8;
 		}
 		out[0] = 1;
 		out[1] = 0;
@@ -13752,7 +13753,7 @@ int cm_ExUpdateCharacterSubRecord(char* x, char* out)
 	if (a == 0) {
 		return 1;
 	}
-	c = (CH_SUB_RECORD_VIEW*) ((CH_CHARACTER_RECORD*) a)->f_128.p;
+	c = (CH_SUB_RECORD_VIEW*) ((CH_CHARACTER_RECORD*) a)->active_action.p;
 	if (c == 0 || ((char*) c)[9] != 0x3a) {
 		return 2;
 	}

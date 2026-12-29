@@ -452,8 +452,8 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 		PRESENT->format = mode.format;
 		PRESENT->width = mode.width;
 		PRESENT->height = mode.height;
-		PRESENT->autoDepthStencilFormat = mode.f_8;
-		PRESENT->enableAutoDepthStencil = mode.f_8 != 0;
+		PRESENT->autoDepthStencilFormat = mode.depth_stencil_format;
+		PRESENT->enableAutoDepthStencil = mode.depth_stencil_format != 0;
 		PRESENT->flags = 0;
 		PRESENT->presentationInterval = 0;
 		PRESENT->refreshRate = 0;

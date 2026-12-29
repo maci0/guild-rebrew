@@ -31,11 +31,11 @@ typedef struct CH_ACTION_RECORD {
 	int unbekannt_034;           /* +0x034 */
 	int unbekannt_038;           /* +0x038 */
 	unsigned char pad_3c[0x108]; /* +0x03c */
-	float f_144;                 /* +0x144 */
-	float f_148;                 /* +0x148 */
-	float f_14c;                 /* +0x14c */
+	float target_pos_x;          /* +0x144 */
+	float target_pos_y;          /* +0x148 */
+	float target_pos_z;          /* +0x14c */
 	unsigned char pad_150[0x10]; /* +0x150 */
-	int f_160;                   /* +0x160 */
+	int search_flags;            /* +0x160 */
 	unsigned char pad_164[0xc];  /* +0x164 */
 	int unbekannt_170;           /* +0x170 */
 	int unbekannt_174;           /* +0x174 */
