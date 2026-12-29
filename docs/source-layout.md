@@ -39,6 +39,12 @@ The four parser callbacks in `d3_io_a.c` reference `d2_NoOp` at native
 is placed there by inference. The rebuilt linker still folds it with the
 empty scene callbacks and selects `scene.c.obj`.
 
+German DirectDraw starts `he_events.c` with `he_SetActionDeadlineToCurrentTime`
+at `0x00541a50` and places `he_InitAction0x56` between `he_HandleAction0x4b`
+and `he_StepActionTimer`. Both `main.c` and `lobby.c` define the profession
+chooser: the position of its form-name literal in `.data` requires the `main.c`
+copy, and `/OPT:ICF` keeps the `lobby.c` body.
+
 The Gold and AddOn layout governs this tree. The AddOn v2.00 server cites
 `DieGildeAddOn/` and `DieGildeAddOnServer/` and names `alchemistry_logic.c`,
 `friedhof_logic.c` and `lobbycommands.c`. The German base v1.01 catalog

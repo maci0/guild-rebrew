@@ -7122,12 +7122,12 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0xe */
 
+#if !defined(REBREW_GOLDDE)
 void he_StartWorkerStealAction(char* obj)
 {
 	*(HE_ACTION_TIMESTAMP*) (obj + 0x52) = *(HE_ACTION_TIMESTAMP*) (obj + 0x44);
 }
-
-#if defined(REBREW_GOLDDE)
+#else
 /* ADDRESS: GOLDDE 0x0055e3a0 */
 void he_ResetActionEndTime(char* action)
 {

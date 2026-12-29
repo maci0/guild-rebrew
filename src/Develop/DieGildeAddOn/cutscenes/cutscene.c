@@ -47,7 +47,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/Units/d2.v1/control_kinds.h"
 #if defined(REBREW_GOLD)
-#include "Develop/DieGildeAddOn/game/client_input.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #endif
 /* clang-format on */
 

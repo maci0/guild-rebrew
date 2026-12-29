@@ -4544,6 +4544,15 @@ void he_StartRaubritter(char* p)
 }
 
 #endif
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x005482c0 */
+void he_InitAction0x56(char* u)
+{
+	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
+	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
+}
+#endif
+
 /* ADDRESS: GOLD 0x00548510 */
 /* ADDRESS: GOLDTL 0x005504c0 */
 /* ADDRESS: GOLDDETL 0x00536920 */
@@ -4814,13 +4823,14 @@ void he_RunMeisterpruefungExam(char* u)
 	}
 }
 
+#if !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDDETL 0x00536fd0 */
-/* ADDRESS: GOLDDE 0x005482c0 */
 void he_InitAction0x56(char* u)
 {
 	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
 }
+#endif
 
 /* ADDRESS: GOLDTL 0x00550be0 */
 /* ADDRESS: GOLDDETL 0x00537010 */

@@ -32,16 +32,15 @@ typedef char
 typedef struct TS_TEXTURE_GLOBALS {
 	float ts_TexScrollY[32];
 	float ts_TexScrollX[32];
-	D3_TEX_STATUSDATA status;
 } TS_TEXTURE_GLOBALS;
-typedef char check_ts_texture_Globals_size[sizeof(TS_TEXTURE_GLOBALS) == 284 ? 1 : -1];
+typedef char check_ts_texture_Globals_size[sizeof(TS_TEXTURE_GLOBALS) == 256 ? 1 : -1];
 typedef char check_ts_texture_Globals_ts_TexScrollY_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollY) == 0 ? 1 : -1];
 typedef char check_ts_texture_Globals_ts_TexScrollX_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollX) == 128 ? 1 : -1];
-typedef char check_ts_texture_Globals_status_off[offsetof(TS_TEXTURE_GLOBALS, status) == 256 ? 1 : -1];
 extern unsigned int d3_TextureBankCount;
 #define D3_TEXTURE_BANK_COUNT d3_TextureBankCount
 extern TS_TEXTURE_GLOBALS ts_texture_Globals;
-#define d3_tex_StatusData ts_texture_Globals.status
+extern D3_TEX_STATUSDATA d3_tex_StatusData;
+typedef char check_ts_texture_Globals_status_off[offsetof(TS_TEXTURE_GLOBALS, ts_TexScrollX) == 128 ? 1 : -1];
 #else
 typedef struct TS_TEXTURE_GLOBALS {
 #if !defined(REBREW_GOLDDETL)
