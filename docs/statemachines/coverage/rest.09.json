@@ -210,6 +210,11 @@
     "reason": "Blits shape idx of a shape bank, failing on a null bank or an index past the count."
   },
   {
+    "functions": ["GOLD.shp_ShowShapeFromBank"],
+    "verdict": "stateless",
+    "reason": "DirectDraw shape-bank dispatch validates the frame and passes its backing shape to shp_ShowShape."
+  },
+  {
     "functions": ["shp_ShowShapeFromBankWithMode"],
     "verdict": "stateless",
     "reason": "Blits a bank shape with its draw mode byte temporarily set to 5 and restored afterwards."

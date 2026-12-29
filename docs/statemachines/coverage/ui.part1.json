@@ -59,9 +59,14 @@
     "reason": "Primary source of ui-d2-thief-rescue-attempt."
   },
   {
-    "functions": ["d2_BlitRawShape16"],
+    "functions": ["shp_ShowShape16BitNoRS"],
     "verdict": "stateless",
     "reason": "Clipped 16-bit copy with three draw modes (copy, half-dark, palette remap); records the last drawn shape size. Native GOLD 0x0047ba50 checked."
+  },
+  {
+    "functions": ["d2_BlitRawShape16"],
+    "verdict": "stateless",
+    "reason": "Records the width and height of a raw shape in the T&L renderer."
   },
   {
     "functions": ["shp_ShowShapeBit16Clipped"],

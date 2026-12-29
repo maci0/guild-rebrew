@@ -141,7 +141,7 @@ through `IDirect3DDevice8`.
 
 | Function | What differs |
 | --- | --- |
-| `d2_BlitRawShape16` | Gold draws the clipped shape; T&L only stores its size |
+| `shp_ShowShape16BitNoRS` (DirectDraw), `d2_BlitRawShape16` (T&L) | DirectDraw draws the clipped shape; T&L only stores its size |
 | `shp_ShowShapeBit16Clipped`, `shp_ShowShapeBit8`, `shp_ShowShapeBit8OnBit16` | Gold draws; T&L only clears the last drawn size |
 | `shp_ShowShapeBit16` | hand-written assembly in both; Gold has six draw modes, T&L reaches only the copy |
 | `d2_ClearScreen` | Gold clears the screen surface twice and presents once; T&L clears through the device and drops the backdrop |
@@ -150,7 +150,7 @@ through `IDirect3DDevice8`.
 | `d2_CreateWindow` | same steps, other stack layout; a shared text matches Gold and leaves T&L at 86.09, the best T&L variant reaches 95.25 with Gold at 79.82 |
 | `d2_DestroyElement` | Gold also frees surface elements and marks the area dirty without an active window; T&L frees the buffer of kind 0x47 as a surface |
 | `d2_DestroyForm` | Gold releases two surfaces; T&L releases two pairs in a loop |
-| `d2_DrawSpriteFromSet` | Gold checks the frame number and draws from a shape bank; T&L draws a tinted sprite |
+| `shp_ShowShapeFromBank` (DirectDraw), `d2_DrawSpriteFromSet` (T&L) | DirectDraw checks the frame number and draws from a shape bank; T&L draws a tinted sprite |
 | `sv_OpenPanel` | Gold cuts one shape for the right bar; T&L creates three tiled surfaces |
 | `sv_OpenBook` | T&L puts the page textures into the materials of the book itself; Gold updates the object lighting |
 | `gfx_KillSurface`, `gfx_UnlockSurface` | Gold frees the pixel memory and calls the surface functions; T&L calls the texture and its level |

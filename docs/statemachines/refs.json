@@ -6355,6 +6355,7 @@
 "shp_ShapeBlendMode": {"at":"GOLDTL 0x0100f1bc"},
 "shp_ShowScaledShapeFromBank": {"at":"GOLDTL 0x00479c30","body":"t1mC4aYo2MBGl6cd2HKrE8_ZPEi5ltLRowib6gRaCJLRowibFI2MiOEpfLLIOPPtE0LRo6r1o6iIQmz19wibrbUdX7wibwibg20C7Ig20wibuQzwibMB3QgieQmg20wib","lines":{"10":"if (bank == 0) {","13":"if (shapeIndex > *(unsigned short*) (bank + 0x2a)) {","18":"if (shp_SuppressDraw == 0) {","19":"save = d2_RenderSurfaceWidth;","23":"return 0;","27":"result = d2_DrawAlternateScaledSpriteNoop(x, y, surface, entry, abs(scale));","30":"result = d2_DrawScaledRleSprite(x, y, surface, (unsigned short*) entry, abs(scale));","33":"return result;","35":"return result;","37":"d2_RenderSurfaceWidth = save;","39":"absScale = abs(scale);"}},
 "shp_ShowShape": {"at":"GOLDTL 0x00478fc0"},
+"shp_ShowShape16BitNoRS": {"at":"GOLD 0x0047ba50"},
 "shp_ShowShapeBit16": {"at":"GOLDTL 0x0047a320"},
 "shp_ShowShapeBit16Clipped": {"at":"GOLDTL 0x004774e0"},
 "shp_ShowShapeBit8": {"at":"GOLDTL 0x00477500"},

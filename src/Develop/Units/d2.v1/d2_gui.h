@@ -203,7 +203,12 @@ int d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex);
 void d2_ShowMeisterbriefDialog(void);
 void ob_HandelTransportKarrenBauen(int sourceObj);
 void d2_ShowTaschendiebstahlDialog(char* obj);
+#if defined(REBREW_GOLD)
+#define d2_DrawSpriteFromSet shp_ShowShapeFromBank
+void shp_ShowShape16BitNoRS(int x, int y, int surf, short* shape);
+#else
 void d2_BlitRawShape16(int x, int y, int surf, short* shape);
+#endif
 int d2_UpdateTutCh1Cat0aStep(int* ev);
 int d2_UpdateTutCh2Node13Step(int* m);
 int d2_UpdateTutCh4Cat12Msg11Step(int* ev);

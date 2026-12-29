@@ -230,7 +230,7 @@ extern unsigned int shp_FillColor32;
 #endif
 void shp_ShowShapeBit16Clipped(int, int, int, Spr*);
 void shp_ShowShapeBit8(int, int, int, Spr*);
-int d2_DrawSpriteFromSet(int x, int y, int dst, char* rec, unsigned char frame);
+int shp_ShowShapeFromBank(int x, int y, int dst, char* rec, unsigned char frame);
 
 unsigned short* shp_ActivePalette16 = 0;
 /* ADDRESS: GOLD 0x00f8a520 */
@@ -1780,7 +1780,7 @@ void d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047ba50 */
 /* ADDRESS: GOLDDE 0x0047ba60 */
-void d2_BlitRawShape16(int x, int y, int surface, short* shape)
+void shp_ShowShape16BitNoRS(int x, int y, int surface, short* shape)
 {
 	int drawHeight;
 	int width;
@@ -2102,7 +2102,11 @@ int shp_ShowShape(int x, int y, Surf_d2_BlitShape* s, Spr* spr)
 			case 2:
 				return 1;
 			case 1:
+#if defined(REBREW_GOLD)
+				shp_ShowShape16BitNoRS(x, y, (int) s, (short*) spr);
+#else
 				d2_BlitRawShape16(x, y, (int) s, (short*) spr);
+#endif
 				return 1;
 			}
 		}
@@ -2460,7 +2464,7 @@ int shp_AddShapeToBank(Shape_d2_SetShapeBankPalette* shape, Bank_d2_SetShapeBank
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047c6e0 */
 /* ADDRESS: GOLDDE 0x0047c6f0 */
-int d2_DrawSpriteFromSet(int a, int b, int c, char* shape, unsigned char frame)
+int shp_ShowShapeFromBank(int a, int b, int c, char* shape, unsigned char frame)
 {
 	char buf[0x80];
 
@@ -3155,7 +3159,7 @@ void d2_DrawAnimSlotFrame(int slot, int dst)
 				(unsigned char) d2_AnimationSlots[slot].w6
 			);
 		}
-		d2_DrawSpriteFromSet(x, y, dst, d2_AnimationSlots[slot].seq, (unsigned char) d2_AnimationSlots[slot].w6);
+		shp_ShowShapeFromBank(x, y, dst, d2_AnimationSlots[slot].seq, (unsigned char) d2_AnimationSlots[slot].w6);
 	}
 }
 #else

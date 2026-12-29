@@ -5,15 +5,15 @@
 <text class="t" x="32" y="66">1430 machines, 7846 states, 16687 transitions</text>
 <text class="big" x="948" y="72" text-anchor="end">100.0%</text>
 <rect x="32" y="92" width="916" height="10" rx="5" fill="#1b2860"/>
-<rect x="32.0" y="92" width="392.3" height="10" fill="#e3b44b"/>
-<rect x="424.3" y="92" width="343.0" height="10" fill="#9a7a33"/>
-<rect x="767.3" y="92" width="17.3" height="10" fill="#3fbf68"/>
-<rect x="784.6" y="92" width="163.4" height="10" fill="#2f3b6e"/>
+<rect x="32.0" y="92" width="392.1" height="10" fill="#e3b44b"/>
+<rect x="424.1" y="92" width="342.9" height="10" fill="#9a7a33"/>
+<rect x="767.0" y="92" width="17.3" height="10" fill="#3fbf68"/>
+<rect x="784.3" y="92" width="163.7" height="10" fill="#2f3b6e"/>
 <rect x="32" y="116" width="10" height="10" rx="2" fill="#e3b44b"/><text class="s" x="48" y="125">machine 2446</text>
 <rect x="164" y="116" width="10" height="10" rx="2" fill="#9a7a33"/><text class="s" x="180" y="125">part-of 2139</text>
 <rect x="296" y="116" width="10" height="10" rx="2" fill="#4f7fd6"/><text class="s" x="312" y="125">twin 0</text>
 <rect x="428" y="116" width="10" height="10" rx="2" fill="#3fbf68"/><text class="s" x="444" y="125">lookup 108</text>
-<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1019</text>
+<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1021</text>
 <rect x="692" y="116" width="10" height="10" rx="2" fill="#5b6485"/><text class="s" x="708" y="125">library 0</text>
 <rect x="824" y="116" width="10" height="10" rx="2" fill="#d8463f"/><text class="s" x="840" y="125">unruled 0</text>
 <text class="s" x="32" y="159">actions</text>
@@ -3244,7 +3244,7 @@
 <rect x="359" y="892" width="9" height="9" rx="1.5" fill="#e3b44b"><title>srv_ReceivePacketHeader</title></rect>
 <rect x="370" y="892" width="9" height="9" rx="1.5" fill="#e3b44b"><title>srv_SendPlayerData</title></rect>
 <text class="s" x="32" y="924">ui</text>
-<text class="n" x="948" y="924" text-anchor="end">1006/1006</text>
+<text class="n" x="948" y="924" text-anchor="end">1008/1008</text>
 <rect x="150" y="915" width="9" height="9" rx="1.5" fill="#e3b44b"><title>CountDisplayCounters</title></rect>
 <rect x="161" y="915" width="9" height="9" rx="1.5" fill="#e3b44b"><title>ai_MatchesBuildingFilter</title></rect>
 <rect x="172" y="915" width="9" height="9" rx="1.5" fill="#e3b44b"><title>amt_HandleOfficeSupport</title></rect>
@@ -4242,15 +4242,17 @@
 <rect x="788" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_SetClipping</title></rect>
 <rect x="799" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_SetPalette</title></rect>
 <rect x="810" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShadeBoxAsm</title></rect>
-<rect x="821" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeBit16</title></rect>
-<rect x="832" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeBit16Clipped</title></rect>
-<rect x="843" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeBit8</title></rect>
-<rect x="854" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeFromBank</title></rect>
-<rect x="865" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeFromBankRle</title></rect>
-<rect x="876" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeFromBankWithMode</title></rect>
-<rect x="887" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_SuppressBankEntryDraw</title></rect>
-<rect x="898" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_WriteFrameOffsets</title></rect>
-<rect x="909" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vfs_ResourceShutdownNoop</title></rect>
+<rect x="821" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShape16BitNoRS</title></rect>
+<rect x="832" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeBit16</title></rect>
+<rect x="843" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeBit16Clipped</title></rect>
+<rect x="854" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeBit8</title></rect>
+<rect x="865" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeFromBank</title></rect>
+<rect x="876" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeFromBankRle</title></rect>
+<rect x="887" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_ShowShapeFromBankWithMode</title></rect>
+<rect x="898" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_SuppressBankEntryDraw</title></rect>
+<rect x="909" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>shp_WriteFrameOffsets</title></rect>
+<rect x="920" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vfs_ResourceShutdownNoop</title></rect>
+<rect x="931" y="1047" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>GOLD.shp_ShowShapeFromBank</title></rect>
 <text class="s" x="32" y="1079">unassigned</text>
 <text class="n" x="948" y="1079" text-anchor="end">1513/1513</text>
 <rect x="150" y="1070" width="9" height="9" rx="1.5" fill="#e3b44b"><title>MASTER</title></rect>
@@ -5766,5 +5768,5 @@
 <rect x="458" y="1279" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>sv_ChangeWappen</title></rect>
 <rect x="469" y="1279" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>sv_CompareSpielerWaehrung</title></rect>
 <rect x="480" y="1279" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>sv_ShowStatusText</title></rect>
-<text class="k" x="32" y="1334">5712 of 5712 functions ruled on</text>
+<text class="k" x="32" y="1334">5714 of 5714 functions ruled on</text>
 </svg>
