@@ -848,7 +848,7 @@ extern float d3_PointLightPowerScale;
 extern int d3_PrefixObjectCount;
 extern float d3_ProjectileTimeScale;
 extern char d3_QuadViewEnabled;
-extern void* d3_QuadtreeLinkPool;
+extern void* d3q_marker_root;
 extern void* d3_QuadtreeNodePool;
 extern char d3_ReflectionPassActive;
 void d3fl_ReloadTextures(char* floor);

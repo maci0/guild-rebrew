@@ -3694,6 +3694,7 @@ instruction, and edition differences.
 
 ### [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md)
 
+- GOLD d3fl_Draw writes the three camera-space floor origin components of rstart at 0x00443b45, 0x00443b67 and 0x00443b87.
 - Setters: GOLD.d3fl_ForceRedraw:7, d3fl_ForceRedraw:7, d3fl_CalcDivision:84,87 (d3fl_CalcDivision), d3_MarkFloorUniformBlocks:27, PrepFloorAlloc:68, d3fl_Inflate:25, GOLD.d3_InvalidateAll:14, d3_InvalidateAll:14, PrepareFloorWater:525. d3_CreateFloor:62 and d3_LoadFloorPatch:141 mask renderFlags with 0xe1, which keeps bit 0.
 - The consumer, d3fl_Draw, was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3fl_Draw:134,640 show the same.
 - GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateAll 0x00438b32, d3fl_ForceRedraw 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3fl_CalcDivision 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (rd2s 0x0043bc3a reads bits 2 to 4, d3fl_CalcLight 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions.
@@ -4936,6 +4937,7 @@ instruction, and edition differences.
 
 ### [Grid path search](machines/game-rules/grid-path-search.md)
 
+- The indexed loads in pf_DoFindPath and RunForwardPathSearch select pf_UpCstTable and pf_DwnCstTable for separate weights. Base v1.01 has five 0.25f entries per table. All four Gold clients retain those entries and have a sixth entry of 0.0f.
 - Node flags: 1 marks the start node together with side bit 4, 8 marks nodes of the goal side. A node with both 4 and 8 set was reached by both fronts.
 - ch_PathHeuristicScale is summed from the cost table and then overwritten with 7.0 (pf_DoFindPath:55-61).
 - RunForwardPathSearch:9-81 uses the same setup and only the forward state: it loops on pf_EvalFlds from the start side until the goal or a marked node is reached.

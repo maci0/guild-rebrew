@@ -92723,11 +92723,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00633db4"]
 type = "char[4]"
-name = "d3_QuadtreeLinkPool"
+name = "d3q_marker_root"
 size = 4
 section = ".bss"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:15+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
@@ -118138,11 +118138,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b89a4"]
 type = "char[4]"
-name = "d3_QuadtreeLinkPool"
+name = "d3q_marker_root"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-28T08:00:24+00:00"
+updated_at = "2026-12-29T05:36:54+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
@@ -136031,11 +136031,11 @@ moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDETL.0x00661cc4"]
 type = "char[4]"
-name = "d3_QuadtreeLinkPool"
+name = "d3q_marker_root"
 size = 4
 section = ".bss"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:15+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
@@ -186559,13 +186559,13 @@ file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
 ["GOLDDE.0x00633db4"]
-name = "d3_QuadtreeLinkPool"
+name = "d3q_marker_root"
 type = "char[4]"
 size = 4
 section = ".bss"
 storage_kind = "object"
-updated_by = "rehome"
-updated_at = "2026-12-28T03:36:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:15+00:00"
 file = "src/Develop/Units/d3/d3_quad.c"
 moved_from = "src/Develop/Units/d3/d3_quadtree.c"
 
@@ -195954,11 +195954,11 @@ updated_at = "2026-12-23T15:12:12+00:00"
 
 ["GOLD.0x00fbbd30"]
 type = "float"
-name = "d3_FloorOrigin"
+name = "rstart"
 size = 16
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T15:57:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:21+00:00"
 
 ["GOLD.0x00fc0d50"]
 type = "float"
@@ -195994,11 +195994,11 @@ updated_at = "2026-12-23T15:57:53+00:00"
 
 ["GOLDDE.0x00fbbd30"]
 type = "float"
-name = "d3_FloorOrigin"
+name = "rstart"
 size = 16
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T15:57:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:21+00:00"
 
 ["GOLDDE.0x00fc0d50"]
 type = "float"
@@ -196427,23 +196427,23 @@ updated_at = "2026-12-28T04:16:55+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f8110"]
-name = "ch_PathTerrainWeightA"
+name = "pf_UpCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:05+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f8128"]
-name = "ch_PathTerrainWeightB"
+name = "pf_DwnCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:10+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLD.0x005f88c8"]
@@ -203149,13 +203149,13 @@ built_va = "0x678c30"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678db8"]
-name = "ch_PathTerrainWeightA"
+name = "pf_UpCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
 updated_by = "verify"
-updated_at = "2026-12-28T04:18:22+00:00"
+updated_at = "2026-12-29T05:36:54+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
@@ -203168,13 +203168,13 @@ built_va = "0x678db8"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00678dd0"]
-name = "ch_PathTerrainWeightB"
+name = "pf_DwnCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
 updated_by = "verify"
-updated_at = "2026-12-28T04:18:22+00:00"
+updated_at = "2026-12-29T05:36:54+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 status = "EXACT"
 
@@ -208746,23 +208746,23 @@ updated_at = "2026-12-28T04:16:55+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f8110"]
-name = "ch_PathTerrainWeightA"
+name = "pf_UpCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:05+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f8128"]
-name = "ch_PathTerrainWeightB"
+name = "pf_DwnCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:10+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDE.0x005f88c8"]
@@ -215312,23 +215312,23 @@ updated_at = "2026-12-28T04:16:55+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623bd0"]
-name = "ch_PathTerrainWeightA"
+name = "pf_UpCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:05+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00623be8"]
-name = "ch_PathTerrainWeightB"
+name = "pf_DwnCstTable"
 type = "float[6]"
 size = 24
 section = ".data"
 file = "src/Develop/Units/pathfind/pathfind.c"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:16:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:35:10+00:00"
 moved_from = "src/Develop/Units/path/path.c"
 
 ["GOLDDETL.0x00624f5c"]

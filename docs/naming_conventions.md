@@ -189,6 +189,10 @@ not make it a game routine or prove a selected archive provider.
 - Match an earlier global to Gold through its operands and owning storage.
   Preserve the Gold layout and extent. `pf_TTCstTable` grew from five rows to
   six in Gold and changed one inherited cost.
+- Match `pf_UpCstTable` and `pf_DwnCstTable` by their distinct path-search
+  operands. Each Gold array has six floats.
+- Match `d3q_marker_root` by its three allocator call sites and `rstart` by
+  the three camera-space floor-origin stores.
 - Match `nt_Conn` through connection initialization and field accesses, and
   `nt_CommandTraffic` through the clear and count routines. Gold keeps a
   24-byte client connection and 106 traffic rows of four dwords in `net.c`.

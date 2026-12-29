@@ -287,7 +287,29 @@ clients. COFF extents stayed the same.
 
 The new COFF order matches the MSVC name hashes. Each isolated spelling
 would cross an unchanged COMMON neighbor. Even the smallest predicted shift,
-the 32-by-32 table, crosses `d3_FloorOrigin`.
+the 32-by-32 table, crosses the floor origin, then named `d3_FloorOrigin`.
+
+The floor origin now uses `rstart`. Its 16-byte allocation stays at raw
+`0x00fbcc80` in both DirectDraw clients. The native address is `0x00fbbd30`.
+
+Nine other Base globals keep their Gold spellings. Each proposed spelling
+crosses at least one fixed COMMON in the pretrial order of both DirectDraw
+`d3_floor.c.obj` files.
+
+| Base v1.01 | Gold source | Gold → Base bucket | COMMONs crossed |
+| --- | --- | ---: | ---: |
+| `bp_w_l` | `d3_FloorWaterLowerUv` | 572 → 216 | 3 |
+| `bp_w_r` | `d3_FloorWaterUpperUv` | 752 → 226 | 9 |
+| `amb_light` | `d3_FloorAmbient` | 878 → 470 | 14 |
+| `rdown` | `d3_FloorAxisY` | 842 → 230 | 13 |
+| `lightscale` | `d3_FloorLight` | 755 → 53 | 12 |
+| `rup` | `d3_FloorAxisZ` | 843 → 420 | 13 |
+| `xtra_light` | `d3_FloorHighlight` | 741 → 207 | 9 |
+| `fbp_random_table` | `d3_FloorTileUvs` | 187 → 600 | 7 |
+| `rright` | `d3_FloorAxisX` | 837 → 544 | 11 |
+
+The 272-byte Base `xtra_light` range also exceeds Gold's evidenced
+highlight vector extent.
 
 Gold storage aggregates carry the former `d3_universes` and
 `ScreenCornerVectors` as interior fields. The DirectDraw animation reset

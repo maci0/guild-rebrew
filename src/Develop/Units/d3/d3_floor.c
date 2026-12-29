@@ -698,7 +698,7 @@ unsigned char d3_FloorBlendWeights16[1024];
 float d3_FloorAxisZ[4];
 int d3_FloorSourcePitch;
 float d3_FloorAmbient[4];
-float d3_FloorOrigin[4];
+float rstart[4];
 unsigned char d3_FloorBlendWeights32[4096];
 unsigned char d3_FloorBlendWeights64[16384];
 int d3_FloorTexelBytes;
@@ -4948,36 +4948,36 @@ float* d3fl_GetTileBBox(char* floor, char* chunk, int gridX, int gridY)
 	fy0 = (float) (gridY * n);
 	fy1 = (float) ((gridY + 1) * n);
 	z = (float) *(unsigned char*) (chunk + 0x5c);
-	edge[0] = (d3_FloorAxisX[0] * fx0) + d3_FloorOrigin[0];
-	edge[1] = (d3_FloorAxisX[1] * fx0) + d3_FloorOrigin[1];
-	edge[2] = (d3_FloorAxisX[2] * fx0) + d3_FloorOrigin[2];
+	edge[0] = (d3_FloorAxisX[0] * fx0) + rstart[0];
+	edge[1] = (d3_FloorAxisX[1] * fx0) + rstart[1];
+	edge[2] = (d3_FloorAxisX[2] * fx0) + rstart[2];
 	base[0] = (d3_FloorAxisY[0] * fy0) + edge[0];
 	base[1] = (d3_FloorAxisY[1] * fy0) + edge[1];
 	base[2] = (d3_FloorAxisY[2] * fy0) + edge[2];
 	d3_FloorBoxVertices[0].x = (d3_FloorAxisZ[0] * z) + base[0];
 	d3_FloorBoxVertices[0].y = (d3_FloorAxisZ[1] * z) + base[1];
 	d3_FloorBoxVertices[0].z = (d3_FloorAxisZ[2] * z) + base[2];
-	edge[0] = (d3_FloorAxisX[0] * fx1) + d3_FloorOrigin[0];
-	edge[1] = (d3_FloorAxisX[1] * fx1) + d3_FloorOrigin[1];
-	edge[2] = (d3_FloorAxisX[2] * fx1) + d3_FloorOrigin[2];
+	edge[0] = (d3_FloorAxisX[0] * fx1) + rstart[0];
+	edge[1] = (d3_FloorAxisX[1] * fx1) + rstart[1];
+	edge[2] = (d3_FloorAxisX[2] * fx1) + rstart[2];
 	base[0] = (d3_FloorAxisY[0] * fy0) + edge[0];
 	base[1] = (d3_FloorAxisY[1] * fy0) + edge[1];
 	base[2] = (d3_FloorAxisY[2] * fy0) + edge[2];
 	d3_FloorBoxVertices[1].x = (d3_FloorAxisZ[0] * z) + base[0];
 	d3_FloorBoxVertices[1].y = (d3_FloorAxisZ[1] * z) + base[1];
 	d3_FloorBoxVertices[1].z = (d3_FloorAxisZ[2] * z) + base[2];
-	edge[0] = (d3_FloorAxisX[0] * fx1) + d3_FloorOrigin[0];
-	edge[1] = (d3_FloorAxisX[1] * fx1) + d3_FloorOrigin[1];
-	edge[2] = (d3_FloorAxisX[2] * fx1) + d3_FloorOrigin[2];
+	edge[0] = (d3_FloorAxisX[0] * fx1) + rstart[0];
+	edge[1] = (d3_FloorAxisX[1] * fx1) + rstart[1];
+	edge[2] = (d3_FloorAxisX[2] * fx1) + rstart[2];
 	base[0] = (d3_FloorAxisY[0] * fy1) + edge[0];
 	base[1] = (d3_FloorAxisY[1] * fy1) + edge[1];
 	base[2] = (d3_FloorAxisY[2] * fy1) + edge[2];
 	d3_FloorBoxVertices[2].x = (d3_FloorAxisZ[0] * z) + base[0];
 	d3_FloorBoxVertices[2].y = (d3_FloorAxisZ[1] * z) + base[1];
 	d3_FloorBoxVertices[2].z = (d3_FloorAxisZ[2] * z) + base[2];
-	edge[0] = (d3_FloorAxisX[0] * fx0) + d3_FloorOrigin[0];
-	edge[1] = (d3_FloorAxisX[1] * fx0) + d3_FloorOrigin[1];
-	edge[2] = (d3_FloorAxisX[2] * fx0) + d3_FloorOrigin[2];
+	edge[0] = (d3_FloorAxisX[0] * fx0) + rstart[0];
+	edge[1] = (d3_FloorAxisX[1] * fx0) + rstart[1];
+	edge[2] = (d3_FloorAxisX[2] * fx0) + rstart[2];
 	base[0] = (d3_FloorAxisY[0] * fy1) + edge[0];
 	base[1] = (d3_FloorAxisY[1] * fy1) + edge[1];
 	base[2] = (d3_FloorAxisY[2] * fy1) + edge[2];
@@ -4985,36 +4985,36 @@ float* d3fl_GetTileBBox(char* floor, char* chunk, int gridX, int gridY)
 	d3_FloorBoxVertices[3].y = (d3_FloorAxisZ[1] * z) + base[1];
 	d3_FloorBoxVertices[3].z = (d3_FloorAxisZ[2] * z) + base[2];
 	z = (float) *(unsigned char*) (floor + 0x13d + (gridX + gridY * 8) * 100);
-	edge[0] = (d3_FloorAxisX[0] * fx0) + d3_FloorOrigin[0];
-	edge[1] = (d3_FloorAxisX[1] * fx0) + d3_FloorOrigin[1];
-	edge[2] = (d3_FloorAxisX[2] * fx0) + d3_FloorOrigin[2];
+	edge[0] = (d3_FloorAxisX[0] * fx0) + rstart[0];
+	edge[1] = (d3_FloorAxisX[1] * fx0) + rstart[1];
+	edge[2] = (d3_FloorAxisX[2] * fx0) + rstart[2];
 	base[0] = (d3_FloorAxisY[0] * fy0) + edge[0];
 	base[1] = (d3_FloorAxisY[1] * fy0) + edge[1];
 	base[2] = (d3_FloorAxisY[2] * fy0) + edge[2];
 	d3_FloorBoxVertices[4].x = (d3_FloorAxisZ[0] * z) + base[0];
 	d3_FloorBoxVertices[4].y = (d3_FloorAxisZ[1] * z) + base[1];
 	d3_FloorBoxVertices[4].z = (d3_FloorAxisZ[2] * z) + base[2];
-	edge[0] = (d3_FloorAxisX[0] * fx1) + d3_FloorOrigin[0];
-	edge[1] = (d3_FloorAxisX[1] * fx1) + d3_FloorOrigin[1];
-	edge[2] = (d3_FloorAxisX[2] * fx1) + d3_FloorOrigin[2];
+	edge[0] = (d3_FloorAxisX[0] * fx1) + rstart[0];
+	edge[1] = (d3_FloorAxisX[1] * fx1) + rstart[1];
+	edge[2] = (d3_FloorAxisX[2] * fx1) + rstart[2];
 	base[0] = (d3_FloorAxisY[0] * fy0) + edge[0];
 	base[1] = (d3_FloorAxisY[1] * fy0) + edge[1];
 	base[2] = (d3_FloorAxisY[2] * fy0) + edge[2];
 	d3_FloorBoxVertices[5].x = (d3_FloorAxisZ[0] * z) + base[0];
 	d3_FloorBoxVertices[5].y = (d3_FloorAxisZ[1] * z) + base[1];
 	d3_FloorBoxVertices[5].z = (d3_FloorAxisZ[2] * z) + base[2];
-	edge[0] = (d3_FloorAxisX[0] * fx1) + d3_FloorOrigin[0];
-	edge[1] = (d3_FloorAxisX[1] * fx1) + d3_FloorOrigin[1];
-	edge[2] = (d3_FloorAxisX[2] * fx1) + d3_FloorOrigin[2];
+	edge[0] = (d3_FloorAxisX[0] * fx1) + rstart[0];
+	edge[1] = (d3_FloorAxisX[1] * fx1) + rstart[1];
+	edge[2] = (d3_FloorAxisX[2] * fx1) + rstart[2];
 	base[0] = (d3_FloorAxisY[0] * fy1) + edge[0];
 	base[1] = (d3_FloorAxisY[1] * fy1) + edge[1];
 	base[2] = (d3_FloorAxisY[2] * fy1) + edge[2];
 	d3_FloorBoxVertices[6].x = (d3_FloorAxisZ[0] * z) + base[0];
 	d3_FloorBoxVertices[6].y = (d3_FloorAxisZ[1] * z) + base[1];
 	d3_FloorBoxVertices[6].z = (d3_FloorAxisZ[2] * z) + base[2];
-	edge[0] = (d3_FloorAxisX[0] * fx0) + d3_FloorOrigin[0];
-	edge[1] = (d3_FloorAxisX[1] * fx0) + d3_FloorOrigin[1];
-	edge[2] = (d3_FloorAxisX[2] * fx0) + d3_FloorOrigin[2];
+	edge[0] = (d3_FloorAxisX[0] * fx0) + rstart[0];
+	edge[1] = (d3_FloorAxisX[1] * fx0) + rstart[1];
+	edge[2] = (d3_FloorAxisX[2] * fx0) + rstart[2];
 	base[0] = (d3_FloorAxisY[0] * fy1) + edge[0];
 	base[1] = (d3_FloorAxisY[1] * fy1) + edge[1];
 	base[2] = (d3_FloorAxisY[2] * fy1) + edge[2];
@@ -5870,9 +5870,9 @@ void DrawFloorWater(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 		y = water->row;
 		row_cell = (y & mask) * side;
 		along = y;
-		position[0] = (float) (along * d3_FloorAxisY[0]) + d3_FloorOrigin[0];
-		position[1] = (float) (along * d3_FloorAxisY[1]) + d3_FloorOrigin[1];
-		position[2] = (float) (along * d3_FloorAxisY[2]) + d3_FloorOrigin[2];
+		position[0] = (float) (along * d3_FloorAxisY[0]) + rstart[0];
+		position[1] = (float) (along * d3_FloorAxisY[1]) + rstart[1];
+		position[2] = (float) (along * d3_FloorAxisY[2]) + rstart[2];
 		scale = (float) water->first;
 		position[0] += scale * d3_FloorAxisX[0];
 		position[1] += scale * d3_FloorAxisX[1];
@@ -6226,12 +6226,12 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 	dx = floor->position[0] - *(float*) (d3_ActiveCamera + 0x4c);
 	dy = floor->position[1] - *(float*) (d3_ActiveCamera + 0x50);
 	dz = floor->position[2] - *(float*) (d3_ActiveCamera + 0x54);
-	(d3_FloorOrigin)[0] = (dx) * *(float*) (d3_ActiveCamera + 0x18c) + (dy) * *(float*) (d3_ActiveCamera + 0x19c) +
-						  (dz) * *(float*) (d3_ActiveCamera + 0x1ac);
-	(d3_FloorOrigin)[1] = (dx) * *(float*) (d3_ActiveCamera + 0x190) + (dy) * *(float*) (d3_ActiveCamera + 0x1a0) +
-						  (dz) * *(float*) (d3_ActiveCamera + 0x1b0);
-	(d3_FloorOrigin)[2] = (dx) * *(float*) (d3_ActiveCamera + 0x194) + (dy) * *(float*) (d3_ActiveCamera + 0x1a4) +
-						  (dz) * *(float*) (d3_ActiveCamera + 0x1b4);
+	(rstart)[0] = (dx) * *(float*) (d3_ActiveCamera + 0x18c) + (dy) * *(float*) (d3_ActiveCamera + 0x19c) +
+				  (dz) * *(float*) (d3_ActiveCamera + 0x1ac);
+	(rstart)[1] = (dx) * *(float*) (d3_ActiveCamera + 0x190) + (dy) * *(float*) (d3_ActiveCamera + 0x1a0) +
+				  (dz) * *(float*) (d3_ActiveCamera + 0x1b0);
+	(rstart)[2] = (dx) * *(float*) (d3_ActiveCamera + 0x194) + (dy) * *(float*) (d3_ActiveCamera + 0x1a4) +
+				  (dz) * *(float*) (d3_ActiveCamera + 0x1b4);
 	(d3_FloorAxisX)[0] = (floor->axis_x)[0] * ((float*) (d3_ActiveCamera + 0x18c))[0] +
 						 (floor->axis_x)[1] * ((float*) (d3_ActiveCamera + 0x18c))[4] +
 						 (floor->axis_x)[2] * ((float*) (d3_ActiveCamera + 0x18c))[8];
@@ -6283,9 +6283,9 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 				a[0] = a[0] + b[0];
 				a[1] = a[1] + b[1];
 				a[2] = a[2] + b[2];
-				base[0] = d3_FloorOrigin[0] + a[0];
-				base[1] = d3_FloorOrigin[1] + a[1];
-				base[2] = d3_FloorOrigin[2] + a[2];
+				base[0] = rstart[0] + a[0];
+				base[1] = rstart[1] + a[1];
+				base[2] = rstart[2] + a[2];
 				count = span / step + 1;
 				nx = col == 7 ? count - 4 / step : count;
 				ny = row == 7 ? count - 4 / step : count;
@@ -6396,7 +6396,7 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 					split = floor->chunks[row][col].splits;
 					if (col < 7 && floor->chunks[row][col + 1].step > 0 && floor->chunks[row][col + 1].step < step) {
 						VEC_SCALE(a, (float) (x0 + span), d3_FloorAxisX);
-						VEC_ADD(a, a, d3_FloorOrigin);
+						VEC_ADD(a, a, rstart);
 						VEC_SCALE(b, (float) (y0 + half), d3_FloorAxisY);
 						VEC_ADD(a, a, b);
 						scale = (float) step;
@@ -6471,7 +6471,7 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 						a[0] = x_scale * d3_FloorAxisX[0];
 						a[1] = (float) x_scale * d3_FloorAxisX[1];
 						a[2] = x_scale * d3_FloorAxisX[2];
-						VEC_ADD(a, a, d3_FloorOrigin);
+						VEC_ADD(a, a, rstart);
 						VEC_SCALE(b, (float) (y0 + half), d3_FloorAxisY);
 						VEC_ADD(a, a, b);
 						scale = (float) step;
@@ -6542,7 +6542,7 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 					}
 					if (row > 0 && floor->chunks[row - 1][col].step > 0 && floor->chunks[row - 1][col].step < step) {
 						VEC_SCALE(a, (float) (x0 + (step >> 1)), d3_FloorAxisX);
-						VEC_ADD(a, a, d3_FloorOrigin);
+						VEC_ADD(a, a, rstart);
 						scale = (float) y0;
 						VEC_SCALE(b, scale, d3_FloorAxisY);
 						VEC_ADD(a, a, b);
@@ -6616,7 +6616,7 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 					}
 					if (row < 7 && floor->chunks[row + 1][col].step > 0 && floor->chunks[row + 1][col].step < step) {
 						VEC_SCALE(a, (float) (x0 + (step >> 1)), d3_FloorAxisX);
-						VEC_ADD(a, a, d3_FloorOrigin);
+						VEC_ADD(a, a, rstart);
 						VEC_SCALE(b, (float) (y0 + span), d3_FloorAxisY);
 						VEC_ADD(a, a, b);
 						edge_scale = (float) step;
@@ -6672,9 +6672,9 @@ void d3fl_Draw(FLOOR* floor, unsigned char animate)
 					split = floor->chunks[row][col].splits;
 					for (i = 0; i < floor->chunks[row][col].split_count; i++) {
 						height = (float) heights[split->y * side + split->x];
-						(a)[0] = ((float) split->x) * (d3_FloorAxisX)[0] + (d3_FloorOrigin)[0];
-						(a)[1] = ((float) split->x) * (d3_FloorAxisX)[1] + (d3_FloorOrigin)[1];
-						(a)[2] = ((float) split->x) * (d3_FloorAxisX)[2] + (d3_FloorOrigin)[2];
+						(a)[0] = ((float) split->x) * (d3_FloorAxisX)[0] + (rstart)[0];
+						(a)[1] = ((float) split->x) * (d3_FloorAxisX)[1] + (rstart)[1];
+						(a)[2] = ((float) split->x) * (d3_FloorAxisX)[2] + (rstart)[2];
 						(b)[0] = ((float) split->y) * (d3_FloorAxisY)[0] + (a)[0];
 						(b)[1] = ((float) split->y) * (d3_FloorAxisY)[1] + (a)[1];
 						(b)[2] = ((float) split->y) * (d3_FloorAxisY)[2] + (a)[2];
