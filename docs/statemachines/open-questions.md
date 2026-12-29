@@ -2177,6 +2177,7 @@ instruction, and edition differences.
 
 ### [Frame loop key dispatch](machines/app/app-frame-hotkeys.md)
 
+- Both T&L clients clear all eleven 12-byte camera bookmark slots in htk_Init before assigning the scan codes.
 - Key names follow the DirectInput keyboard scan code table (DIK_ESCAPE 0x01, DIK_Q 0x10, DIK_RETURN 0x1c, DIK_S 0x1f, DIK_SPACE 0x39, DIK_SUBTRACT 0x4a, DIK_ADD 0x4e, DIK_F12 0x58, DIK_END 0xcf). The code compares raw numbers only.
 - In the code a bookmark scan also runs after key 0x58 and for the keys handled elsewhere; the dispatcher shows only the first match.
 - htk_Handle: GOLD 0x00589f60, GOLDDE 0x00589c90, GOLDTL 0x00592470 and GOLDDETL 0x00578120. htk_HandleSpecial: GOLD 0x00589fc0, GOLDDE 0x00589cf0, GOLDTL 0x005924d0 and GOLDDETL 0x00578180.
@@ -2208,6 +2209,7 @@ instruction, and edition differences.
 
 ### [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md)
 
+- In both T&L clients, init_Open sets the first 34 bytes of the 36-byte building-category table and the first 732 bytes of the 736-byte scene-context table to -1.
 - init_LoadGebaeudeScene is read from C. The branch structure of init_LoadObjektScene was read from the GoldTL bytes at 0x510c90; it agrees with the C source. init_LoadGebaeudeScene: GOLD 0x0050dc30, GOLDDE 0x0050dc30, GOLDTL 0x005110d0 and GOLDDETL 0x004fbda0. init_LoadObjektScene: GOLD 0x0050d7f0, GOLDDE 0x0050d7f0, GOLDTL 0x00510c90 and GOLDDETL 0x004fb960.
 - Both functions pause the game clock callback (main_TimerEvent) around the load when mode bit 0x08 is set and it was not already paused, and resume it on every exit path.
 - Differences of init_LoadObjektScene: it fades before the cache check with loop flags | 0x100080 (the Gebaeude version uses | 0x80 and, for a first load, also fades when d2_InsideBuildingActive is set), traverses with mask 0x1e0 instead of 0x160, calls ch_UpdateCharacterHeight for characters that keep their position, and on a failed d3_LoadScene jumps straight to the clock resume (0x00510db7 and 0x00510e6b to 0x00511011) without selecting the saved context again.
