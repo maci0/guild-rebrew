@@ -32,6 +32,13 @@ Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
 placement evidence; automatic address clustering alone does not.
 
+German DirectDraw places `he_RunFreeAction` between `he_StartAction0x9a` and
+`he_StartAction0x9b`, so its reconstructed definition lives in `he_assassin.c`.
+The four parser callbacks in `d3_io_a.c` reference `d2_NoOp` at native
+`0x0044ee40`, between two parser functions. The German DirectDraw definition
+is placed there by inference. The rebuilt linker still folds it with the
+empty scene callbacks and selects `scene.c.obj`.
+
 The Gold and AddOn layout governs this tree. The AddOn v2.00 server cites
 `DieGildeAddOn/` and `DieGildeAddOnServer/` and names `alchemistry_logic.c`,
 `friedhof_logic.c` and `lobbycommands.c`. The German base v1.01 catalog

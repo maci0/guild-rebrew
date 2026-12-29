@@ -56,7 +56,7 @@
   {
     "functions": ["he_RunFreeAction"],
     "verdict": "stateless",
-    "reason": "5-byte body that only tail-calls he_FreeHandlungsEinheit(u). It reads no state; the action is freed on its first call."
+    "reason": "Tail-calls he_FreeHandlungsEinheit on its first invocation. German DirectDraw places the thunk at 0x0056f040 between the 0x9a and 0x9b handlers."
   },
   {
     "functions": ["he_RunFreieArbeit"],

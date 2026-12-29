@@ -1016,7 +1016,7 @@
   {
     "functions": ["d2_NoOp"],
     "verdict": "stateless",
-    "reason": "Empty Gold callback that ignores its four arguments."
+    "reason": "Empty Gold callback. German DirectDraw also uses its native address, 0x0044ee40, for four mesh and object parser callbacks."
   },
   {
     "functions": ["d2_PopulateSubformListA"],
