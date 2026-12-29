@@ -4316,7 +4316,7 @@ instruction, and edition differences.
 
 - The wrap is one subtraction or addition, not a modulo. A step larger than 1.0 leaves the offset outside the range.
 - With dt == 0 the function returns at ts_AdvanceAnims:8 and the tick is not rewritten.
-- Other writers: ts_Init (ts_Init:8-11, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. ts_Reset (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.
+- Other writers: ts_Init (ts_Init:8-11, RELOC) zeroes ts_TexScrollY at 0x10404c0 and ts_TexScrollX at 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. ts_Reset (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.
 
 ### [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md)
 

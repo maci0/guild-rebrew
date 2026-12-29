@@ -101,8 +101,8 @@ typedef struct D3_TEXTURE {
 } D3_TEXTURE;
 /* SIZE 0x80 (Gold), 0x70 (T&L) */
 
-int d3_DefaultMipLevels = 8;
-static const float d3_TextureScrollSpeeds[15] = {
+int ts_MaxMipMapLevels = 8;
+static const float ts_ScrollAdvance[15] = {
 	0.000033333334f,
 	0.00006666667f,
 	0.000100000005f,
@@ -120,7 +120,7 @@ static const float d3_TextureScrollSpeeds[15] = {
 	0.0016666666f
 };
 /* Milliseconds a frame lasts, by animation rate minus one. */
-const unsigned int d3_TextureFramePeriods[10] = {15, 13, 11, 9, 8, 7, 5, 3, 2, 1};
+const unsigned int ts_TexDivider[10] = {15, 13, 11, 9, 8, 7, 5, 3, 2, 1};
 static char d3_ResolvedTexturePathBuf[256];
 static int d3_TextureReloadResetState = 0;
 int d3_TextureUnused = 0; /* 4 bytes no code names */
@@ -352,7 +352,7 @@ void tssc_Create(D3_TEXTURE* texture, unsigned int paletteCount, unsigned char* 
 		mip_levels = 0;
 	}
 	else {
-		mip_levels = d3_DefaultMipLevels;
+		mip_levels = ts_MaxMipMapLevels;
 	}
 	if (texture->alpha_format) {
 		d3d_CreateTexture(
@@ -421,7 +421,7 @@ void d3_CreateTextureSurface(D3_TEXTURE* texture, int format, int usage)
 {
 	unsigned char additional_mip_levels;
 
-	additional_mip_levels = texture->no_mip_levels ? 0 : d3_DefaultMipLevels;
+	additional_mip_levels = texture->no_mip_levels ? 0 : ts_MaxMipMapLevels;
 	texture->format = format;
 	d3_CreateDeviceTexture(texture->width, format, usage, &texture->handle, additional_mip_levels);
 }
@@ -476,7 +476,7 @@ void ts_Init(int textures, int hicol, int flags, int mode)
 	zero = 0;
 	d3_tex_StatusData.d3_TextureRootDir = zero;
 	d3_HiColorTextureCapacity = hicol;
-	d3_DefaultMipLevels = flags;
+	ts_MaxMipMapLevels = flags;
 	d3_HiColorTextureCount = zero;
 	d3_tex_StatusData.d3_TextureCount = zero;
 	d3_TextureBank = m_alloc(textures * sizeof(D3_TEXTURE), "d3_ts:InitTextures(tex)");
@@ -486,9 +486,9 @@ void ts_Init(int textures, int hicol, int flags, int mode)
 	else {
 		d3_HiColorTextureBank = (D3_PALETTE*) zero;
 	}
-	memset(ts_texture_Globals.d3_TextureScrollUOffsets, 0, sizeof(ts_texture_Globals.d3_TextureScrollUOffsets));
+	memset(ts_texture_Globals.ts_TexScrollY, 0, sizeof(ts_texture_Globals.ts_TexScrollY));
 	d3_tex_StatusData.d3_NextTextureId = zero;
-	memset(ts_texture_Globals.d3_TextureScrollVOffsets, 0, sizeof(ts_texture_Globals.d3_TextureScrollVOffsets));
+	memset(ts_texture_Globals.ts_TexScrollX, 0, sizeof(ts_texture_Globals.ts_TexScrollX));
 	d3_tex_StatusData.d3_TextureScrollLastTick = gm_GameTicks;
 	tssc_Init(mode);
 }
@@ -500,12 +500,12 @@ void ts_Init(unsigned int texture_slot_count, int default_mip_levels)
 {
 	d3_tex_StatusData.d3_TextureRootDir = 0;
 	D3_TEXTURE_BANK_COUNT = texture_slot_count;
-	d3_DefaultMipLevels = default_mip_levels;
+	ts_MaxMipMapLevels = default_mip_levels;
 	d3_tex_StatusData.d3_TextureCount = 0;
 	d3_TextureBank = m_alloc(texture_slot_count * sizeof(D3_TEXTURE), "d3_ts:InitTextures(tex)");
-	memset(ts_texture_Globals.d3_TextureScrollUOffsets, 0, sizeof(ts_texture_Globals.d3_TextureScrollUOffsets));
+	memset(ts_texture_Globals.ts_TexScrollY, 0, sizeof(ts_texture_Globals.ts_TexScrollY));
 	d3_tex_StatusData.d3_NextTextureId = 0;
-	memset(ts_texture_Globals.d3_TextureScrollVOffsets, 0, sizeof(ts_texture_Globals.d3_TextureScrollVOffsets));
+	memset(ts_texture_Globals.ts_TexScrollX, 0, sizeof(ts_texture_Globals.ts_TexScrollX));
 	d3_tex_StatusData.d3_TextureScrollLastTick = gm_GameTicks;
 }
 
@@ -683,10 +683,10 @@ void ts_Reset(void)
 	/* clang-format on */
 #endif
 	d3_tex_StatusData.d3_TextureCount = 0;
-	ts_texture_Globals.d3_TextureScrollUOffsets[3] = 0.0f;
-	ts_texture_Globals.d3_TextureScrollUOffsets[2] = 0.0f;
-	ts_texture_Globals.d3_TextureScrollUOffsets[1] = 0.0f;
-	ts_texture_Globals.d3_TextureScrollUOffsets[0] = 0.0f;
+	ts_texture_Globals.ts_TexScrollY[3] = 0.0f;
+	ts_texture_Globals.ts_TexScrollY[2] = 0.0f;
+	ts_texture_Globals.ts_TexScrollY[1] = 0.0f;
+	ts_texture_Globals.ts_TexScrollY[0] = 0.0f;
 	d3_tex_StatusData.d3_NextTextureId = 0;
 	d3_tex_StatusData.d3_TextureScrollLastTick = gm_GameTicks;
 	d3_TextureReloadResetState = 0;
@@ -726,7 +726,7 @@ void ts_Done(void)
 	d3_HiColorTextureCount = 0;
 #endif
 	d3_tex_StatusData.d3_TextureCount = 0;
-	d3_DefaultMipLevels = 0;
+	ts_MaxMipMapLevels = 0;
 #ifdef REBREW_GOLD
 	tssc_Done();
 #endif
@@ -1382,7 +1382,7 @@ char ts_AdvanceObjectAnim(TEXTURED_OBJECT* object, unsigned int animation_time)
 				animation_id = base_frame->animation_id;
 				active_frame = ts_GetFrame(
 					base_frame - d3_TextureBank,
-					(animation_time / d3_TextureFramePeriods[base_frame->animation.frame.rate - 1] + object_phase) %
+					(animation_time / ts_TexDivider[base_frame->animation.frame.rate - 1] + object_phase) %
 						base_frame->animation.frame.count
 				);
 				materials = object->context->materials;
@@ -1395,7 +1395,7 @@ char ts_AdvanceObjectAnim(TEXTURED_OBJECT* object, unsigned int animation_time)
 #else
 				textures[texture_count + texture_index] = ts_GetFrame(
 					base_frame - d3_TextureBank,
-					(animation_time / d3_TextureFramePeriods[base_frame->animation.frame.rate - 1] + object_phase) %
+					(animation_time / ts_TexDivider[base_frame->animation.frame.rate - 1] + object_phase) %
 						base_frame->animation.frame.count
 				);
 #endif
@@ -1422,25 +1422,25 @@ void ts_AdvanceAnims(unsigned int now)
 	dt = now - d3_tex_StatusData.d3_TextureScrollLastTick;
 	d3_tex_StatusData.d3_TextureScrollLastTick = now;
 	for (i = 0; i < 15; i++) {
-		d = dt * d3_TextureScrollSpeeds[i];
-		ts_texture_Globals.d3_TextureScrollVOffsets[i + 1] += d;
-		if (ts_texture_Globals.d3_TextureScrollVOffsets[i + 1] > 1.0f) {
-			ts_texture_Globals.d3_TextureScrollVOffsets[i + 1] -= 1.0f;
+		d = dt * ts_ScrollAdvance[i];
+		ts_texture_Globals.ts_TexScrollX[i + 1] += d;
+		if (ts_texture_Globals.ts_TexScrollX[i + 1] > 1.0f) {
+			ts_texture_Globals.ts_TexScrollX[i + 1] -= 1.0f;
 		}
-		ts_texture_Globals.d3_TextureScrollUOffsets[i + 1] += d;
-		if (ts_texture_Globals.d3_TextureScrollUOffsets[i + 1] > 1.0f) {
-			ts_texture_Globals.d3_TextureScrollUOffsets[i + 1] -= 1.0f;
+		ts_texture_Globals.ts_TexScrollY[i + 1] += d;
+		if (ts_texture_Globals.ts_TexScrollY[i + 1] > 1.0f) {
+			ts_texture_Globals.ts_TexScrollY[i + 1] -= 1.0f;
 		}
 	}
 	for (i = 0; i < 15; i++) {
-		d = dt * d3_TextureScrollSpeeds[i];
-		ts_texture_Globals.d3_TextureScrollVOffsets[i + 17] -= d;
-		if (ts_texture_Globals.d3_TextureScrollVOffsets[i + 17] < 0.0f) {
-			ts_texture_Globals.d3_TextureScrollVOffsets[i + 17] += 1.0f;
+		d = dt * ts_ScrollAdvance[i];
+		ts_texture_Globals.ts_TexScrollX[i + 17] -= d;
+		if (ts_texture_Globals.ts_TexScrollX[i + 17] < 0.0f) {
+			ts_texture_Globals.ts_TexScrollX[i + 17] += 1.0f;
 		}
-		ts_texture_Globals.d3_TextureScrollUOffsets[i + 17] -= d;
-		if (ts_texture_Globals.d3_TextureScrollUOffsets[i + 17] < 0.0f) {
-			ts_texture_Globals.d3_TextureScrollUOffsets[i + 17] += 1.0f;
+		ts_texture_Globals.ts_TexScrollY[i + 17] -= d;
+		if (ts_texture_Globals.ts_TexScrollY[i + 17] < 0.0f) {
+			ts_texture_Globals.ts_TexScrollY[i + 17] += 1.0f;
 		}
 	}
 }
@@ -1501,7 +1501,7 @@ void ts_Validate(D3_TEXTURE* texture, unsigned char reload)
 				if (texture->source != 0 && texture->name[0] != '*') {
 					path = ts_FindOnDisk(texture->name);
 					if (path != 0) {
-						int mip_levels = texture->no_mip_levels ? 0 : d3_DefaultMipLevels;
+						int mip_levels = texture->no_mip_levels ? 0 : ts_MaxMipMapLevels;
 
 						d3_TextureMipSkip = texture->disable_mip_skip ? 0 : saved_mip_skip;
 						if (texture->alpha_format) {
@@ -1869,7 +1869,7 @@ void ts_Validate(D3_TEXTURE* texture)
 		if (texture->handle == 0 && texture->source != 0 && texture->name[0] != '*') {
 			path = ts_FindOnDisk(texture->name);
 			if (path != 0) {
-				int mip_levels = d3_DefaultMipLevels;
+				int mip_levels = ts_MaxMipMapLevels;
 
 				d3_TextureMipSkip = texture->disable_mip_skip ? 0 : saved_mip_skip;
 				d3_LoadTextureFromFile(

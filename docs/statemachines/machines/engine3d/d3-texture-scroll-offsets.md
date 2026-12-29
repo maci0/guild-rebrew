@@ -51,7 +51,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `dt` | input | int | 1 | 0.. | now minus d3_TextureScrollLastTick. |
-| `speed` | input | int | 10 | 0.. | One d3_TextureScrollSpeeds entry in thousandths per tick. |
+| `speed` | input | int | 10 | 0.. | One ts_ScrollAdvance entry in thousandths per tick. |
 | `up` | internal | int | 0 |  | One rising offset (g_1040544, g_10404c4) in thousandths. |
 | `down` | internal | int | 0 |  | One falling offset (g_1040584, g_1040504) in thousandths. |
 
@@ -65,4 +65,4 @@ stateDiagram-v2
 
 - The wrap is one subtraction or addition, not a modulo. A step larger than 1.0 leaves the offset outside the range.
 - With dt == 0 the function returns at ts_AdvanceAnims:8 and the tick is not rewritten.
-- Other writers: ts_Init (ts_Init:8-11, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. ts_Reset (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.
+- Other writers: ts_Init (ts_Init:8-11, RELOC) zeroes ts_TexScrollY at 0x10404c0 and ts_TexScrollX at 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. ts_Reset (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.

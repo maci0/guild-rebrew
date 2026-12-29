@@ -5756,7 +5756,7 @@ void UpdateWaterRegions(unsigned int animation_time, unsigned int material_count
 			if (FLOOR_FRAME_COUNT(base_texture) > 0 && (FLOOR_RATE_FLAGS(base_texture) & 0xf) > 0) {
 				((D3_FLOOR_MATERIAL*) material)->active_texture = ts_GetFrame(
 					FLOOR_TEXTURE_INDEX((int) (base_texture - ((char*) d3_TextureBank))),
-					(animation_time / d3_TextureFramePeriods[(FLOOR_RATE_FLAGS(base_texture) & 0xf) - 1]) %
+					(animation_time / ts_TexDivider[(FLOOR_RATE_FLAGS(base_texture) & 0xf) - 1]) %
 						FLOOR_FRAME_COUNT(base_texture)
 				);
 			}

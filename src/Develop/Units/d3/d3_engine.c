@@ -2314,9 +2314,8 @@ void DrawPolys_D3D(void)
 		if (texture != 0) {
 			float scroll;
 
-			d3_TriangleOffsetU =
-				ts_texture_Globals.d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
-			scroll = ts_texture_Globals.d3_TextureScrollUOffsets[texture->scroll_v & 0x1f];
+			d3_TriangleOffsetU = ts_texture_Globals.ts_TexScrollX[texture->scroll_u & 0x1f] + triangle->offset_u;
+			scroll = ts_texture_Globals.ts_TexScrollY[texture->scroll_v & 0x1f];
 			d3_TriangleOffsetV = scroll + triangle->offset_v;
 		}
 		else {

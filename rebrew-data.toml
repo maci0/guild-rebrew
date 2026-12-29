@@ -80034,13 +80034,13 @@ built_va = "0x5b3e08"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005ebc28"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_ScrollAdvance"
 type = "const float[15]"
-name = "d3_TextureScrollSpeeds"
 size = 60
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:32+00:00"
 storage_kind = "object"
 
 ["GOLD.0x005ebc28".verification]
@@ -80051,6 +80051,7 @@ definition_hash = "689ccbaf013baa3154a747f1ed507a4699b85ad21c93760df98a2f9d4ee0a
 built_va = "0x5b3d0c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
+
 ["GOLD.0x005ece38"]
 type = "float"
 name = "flt_0_00125"
@@ -82730,13 +82731,13 @@ input_hash = "3b364209537b025955130e5cf2a2f13bd2176f428b98b82c73d36d3709e54895"
 definition_hash = "54e72ef142bcd47136f62397a926b2b1ad336c7aeefb2d0cfa26fe7fa9249506"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005fd0b0"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_MaxMipMapLevels"
 type = "int"
-name = "d3_DefaultMipLevels"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:44+00:00"
 storage_kind = "object"
 
 ["GOLD.0x005fd0b0".verification]
@@ -82747,6 +82748,7 @@ definition_hash = "fd5a732e5a06a753c07fe8f5cada67f75bae2b0f7cfd2727099e47a44b52a
 built_va = "0x620704"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
+
 ["GOLD.0x005fd11c"]
 type = "char[5]"
 name = "str_dot_BMP_upper"
@@ -99107,14 +99109,14 @@ built_va = "0x61f948"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00fb90a0"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollY"
 type = "float[32]"
-name = "d3_TextureScrollUOffsets"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLD.0x00fb90a0".verification]
 status = "VERIFIED"
@@ -99122,15 +99124,16 @@ writer = "verify"
 input_hash = "dd3bee288ea878f8998cdbcda858e4beefc716030a06d8f25744cd178636939b"
 definition_hash = "eb2569b39bd551fdd8eb94a6b021e728727a4139a2485ba658436e5d49d89a24"
 measured_at = "2026-12-17T23:57:08+00:00"
+
 ["GOLD.0x00fb9120"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollX"
 type = "float[32]"
-name = "d3_TextureScrollVOffsets"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLD.0x00fb9120".verification]
 status = "VERIFIED"
@@ -99138,6 +99141,7 @@ writer = "verify"
 input_hash = "9cb2c1c8f6f8041f69d981f472c93c5de7235f99b93dde4b3650ced3374e80ad"
 definition_hash = "0a4f3e9831a38215a2becc66cf4ae4c4e6d663b888ddf0ab46b3803bbef8bc91"
 measured_at = "2026-12-17T23:57:08+00:00"
+
 ["GOLD.0x00fb91ac"]
 type = "unsigned int"
 name = "d3_TextureScrollLastTick"
@@ -101725,13 +101729,13 @@ built_va = "0x662e68"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x00662e70"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_ScrollAdvance"
 type = "const float[15]"
-name = "d3_TextureScrollSpeeds"
 size = 60
 section = ".rdata"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_at = "2026-12-29T06:22:42+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -101743,6 +101747,7 @@ definition_hash = "3e8299b41f64b4b9cb19823d763d5879c9ab2934336b19fb951f908063054
 built_va = "0x662e70"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
+
 ["GOLDTL.0x00664080"]
 type = "float"
 name = "flt_0_00125"
@@ -105491,13 +105496,13 @@ built_va = "0x67bd1c"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x0067bd2c"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_MaxMipMapLevels"
 type = "int"
-name = "d3_DefaultMipLevels"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_at = "2026-12-29T06:22:42+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -105509,6 +105514,7 @@ definition_hash = "9b4ae7d324fc6307316d006caaa0caa799fe60dbbe93be61c6001fc14b474
 built_va = "0x67bd2c"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
+
 ["GOLDTL.0x0067bd30"]
 type = "char[5]"
 name = "str_dot_BMP_upper"
@@ -125577,14 +125583,14 @@ built_va = "0x10404a0"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x010404c0"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollY"
 type = "float[32]"
-name = "d3_TextureScrollUOffsets"
 size = 128
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:22:42+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 status = "EXACT"
 
 ["GOLDTL.0x010404c0".verification]
@@ -125595,15 +125601,16 @@ definition_hash = "655e910fa44bc782aea02cdb70a099c4166774b659b82d317d7a967f5540f
 built_va = "0x10404c0"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
+
 ["GOLDTL.0x01040540"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollX"
 type = "float[32]"
-name = "d3_TextureScrollVOffsets"
 size = 128
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T06:22:42+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 status = "EXACT"
 
 ["GOLDTL.0x01040540".verification]
@@ -125614,6 +125621,7 @@ definition_hash = "a53607ed3c837c269e8fd787b3b428261f5d76994ec676dc2cc5eb2937755
 built_va = "0x1040540"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
+
 ["GOLDTL.0x010405c8"]
 type = "unsigned int"
 name = "d3_TextureScrollLastTick"
@@ -128365,13 +128373,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00615d70"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_ScrollAdvance"
 type = "const float[15]"
-name = "d3_TextureScrollSpeeds"
 size = 60
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:32+00:00"
 storage_kind = "object"
 
 ["GOLDDETL.0x00616f80"]
@@ -130220,13 +130228,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x006265e4"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_MaxMipMapLevels"
 type = "int"
-name = "d3_DefaultMipLevels"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:44+00:00"
 storage_kind = "object"
 
 ["GOLDDETL.0x006265e8"]
@@ -139613,24 +139621,24 @@ storage_kind = "object"
 file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDETL.0x00fe5900"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollY"
 type = "float[32]"
-name = "d3_TextureScrollUOffsets"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDETL.0x00fe5980"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollX"
 type = "float[32]"
-name = "d3_TextureScrollVOffsets"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDETL.0x00fe5a08"]
 type = "unsigned int"
@@ -173956,13 +173964,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x005ebc28"]
-name = "d3_TextureScrollSpeeds"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_ScrollAdvance"
 type = "const float[15]"
 size = 60
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:32+00:00"
 storage_kind = "object"
 
 ["GOLDDE.0x005ece18"]
@@ -177460,13 +177468,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x005fd0b0"]
-name = "d3_DefaultMipLevels"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_MaxMipMapLevels"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
-file = "src/Develop/Units/d3/ts_texture.c"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:44+00:00"
 storage_kind = "object"
 
 ["GOLDDE.0x005fd11c"]
@@ -192642,24 +192650,24 @@ storage_kind = "object"
 file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDE.0x00fb90a0"]
-name = "d3_TextureScrollUOffsets"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollY"
 type = "float[32]"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDE.0x00fb9120"]
-name = "d3_TextureScrollVOffsets"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexScrollX"
 type = "float[32]"
 size = 128
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_at = "2026-12-29T06:21:52+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDE.0x00fb91a0"]
 name = "d3_NextTextureId"
@@ -199502,31 +199510,39 @@ updated_at = "2026-12-25T10:50:50+00:00"
 
 ["GOLD.0x00fb90a4"]
 name = "g_10404c4"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLD.0x00fb90e4"]
 name = "g_1040504"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLD.0x00fb9124"]
 name = "g_1040544"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLD.0x00fb9164"]
 name = "g_1040584"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLD.0x00fb91a4"]
 name = "d3_HiColorTextureBank"
@@ -205691,31 +205707,39 @@ type = "int[]"
 
 ["GOLDTL.0x010404c4"]
 name = "g_10404c4"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDTL.0x01040504"]
 name = "g_1040504"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDTL.0x01040544"]
 name = "g_1040544"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDTL.0x01040584"]
 name = "g_1040584"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDTL.0x01040954"]
 name = "d3_SceneRenderListTailNext"
@@ -211821,31 +211845,39 @@ updated_at = "2026-12-25T10:50:50+00:00"
 
 ["GOLDDE.0x00fb90a4"]
 name = "g_10404c4"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDE.0x00fb90e4"]
 name = "g_1040504"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDE.0x00fb9124"]
 name = "g_1040544"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDE.0x00fb9164"]
 name = "g_1040584"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDE.0x00fb91a4"]
 name = "d3_HiColorTextureBank"
@@ -217714,31 +217746,39 @@ type = "int[]"
 
 ["GOLDDETL.0x00fe5904"]
 name = "g_10404c4"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDETL.0x00fe5944"]
 name = "g_1040504"
-storage_kind = "alias"
-backing = "d3_TextureScrollUOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollY"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDETL.0x00fe5984"]
 name = "g_1040544"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDETL.0x00fe59c4"]
 name = "g_1040584"
-storage_kind = "alias"
-backing = "d3_TextureScrollVOffsets"
 type = "float[15]"
 size = 60
+storage_kind = "alias"
+backing = "ts_TexScrollX"
+updated_by = "data"
+updated_at = "2026-12-29T06:21:52+00:00"
 
 ["GOLDDETL.0x00fe5d94"]
 name = "d3_SceneRenderListTailNext"
@@ -223804,26 +223844,26 @@ updated_at = "2026-12-26T20:04:49+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/hst_event_handlers.c"
 
 ["GOLDTL.0x00662eac"]
-name = "d3_TextureFramePeriods"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexDivider"
 type = "const unsigned int[10]"
-storage_kind = "object"
-backing = "d3_TextureScrollSpeeds"
-moved_from = "0x662ea8"
-updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
 size = 40
 section = ".rdata"
-file = "src/Develop/Units/d3/ts_texture.c"
+storage_kind = "object"
+moved_from = "0x662ea8"
+updated_by = "verify"
+updated_at = "2026-12-29T06:22:42+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x00662eac".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "29574750763fe17d7fe90c3bbde91717e3b2b4060890c16e2aa9070327774eaf"
-definition_hash = "af34aa02fed510e4b929704fa7dfd5f9ee5459661a5b013492991b2fe205f708"
+status = "EXACT"
+input_hash = "2e7345091effe62333105cbca1a20fc5a9249420e7cda8b7c2f78462d87616e2"
+definition_hash = "bcdaa18699c0cdb548f81903db70ab672ed3165f2ce0a55a18c567adc01b2d08"
 built_va = "0x662eac"
 placement_method = "link-symbol"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-29T06:22:42+00:00"
+
 ["GOLDTL.0x006817f0"]
 name = "d3snd_WindSeasons"
 type = "D3SND_WIND_SEASON[4]"
@@ -224075,13 +224115,13 @@ placement_method = "link-symbol"
 writer = "verify"
 measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLD.0x005ebc64"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexDivider"
 type = "const unsigned int[10]"
-name = "d3_TextureFramePeriods"
 size = 40
 section = ".rdata"
-file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:41+00:00"
 storage_kind = "object"
 
 ["GOLD.0x005ee094"]
@@ -224112,16 +224152,15 @@ updated_by = "data"
 updated_at = "2026-12-26T08:53:54+00:00"
 
 ["GOLDDETL.0x00615dac"]
-name = "d3_TextureFramePeriods"
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexDivider"
 type = "const unsigned int[10]"
-storage_kind = "object"
-backing = "d3_TextureScrollSpeeds"
-moved_from = "0x615da8"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:12+00:00"
 size = 40
 section = ".rdata"
-file = "src/Develop/Units/d3/ts_texture.c"
+storage_kind = "object"
+moved_from = "0x615da8"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:41+00:00"
 
 ["GOLDDETL.0x0062be40"]
 name = "d3snd_WindSeasons"
@@ -224313,13 +224352,13 @@ placement_method = "link-symbol"
 writer = "verify"
 measured_at = "2026-12-28T20:53:23+00:00"
 ["GOLDDE.0x005ebc64"]
+file = "src/Develop/Units/d3/ts_texture.c"
+name = "ts_TexDivider"
 type = "const unsigned int[10]"
-name = "d3_TextureFramePeriods"
 size = 40
 section = ".rdata"
-file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T06:21:41+00:00"
 storage_kind = "object"
 
 ["GOLDDE.0x005ee094"]
