@@ -71,11 +71,11 @@ typedef struct ENTITY_SLOT {
 	} max_hp;
 	unsigned char pad_52[0x2];  /* +0x052 */
 	int f_54;                   /* +0x054 */
-	unsigned char f_58;         /* +0x058 */
+	unsigned char generation;   /* +0x058 */
 	unsigned char pad_59[0x3];  /* +0x059 */
 	int spouse_entity_id;       /* +0x05c */
-	int f_60;                   /* +0x060 */
-	int f_64;                   /* +0x064 */
+	int mother_entity_id;       /* +0x060 */
+	int father_entity_id;       /* +0x064 */
 	unsigned char pad_68[0x14]; /* +0x068 */
 	union {                     /* +0x07c */
 		float f32;
@@ -107,13 +107,13 @@ typedef struct ENTITY_SLOT {
 	union { /* +0x166 */
 		char c;
 		unsigned char u8;
-	} f_166;
+	} office_type;
 	union { /* +0x167 */
 		char c;
 		unsigned char u8;
 	} f_167;
-	unsigned char f_168; /* +0x168 */
-	union {              /* +0x169 */
+	unsigned char applied_office_type; /* +0x168 */
+	union {                            /* +0x169 */
 		char c;
 		unsigned char u8;
 	} grade;
@@ -139,7 +139,7 @@ typedef struct ENTITY_SLOT {
 		char* p;
 		int s32;
 		void* vp;
-	} f_17c;
+	} assigned_action;
 	unsigned char task_state;   /* +0x180 */
 	unsigned char pad_181[0x3]; /* +0x181 */
 	union {                     /* +0x184 */
@@ -155,18 +155,18 @@ typedef struct ENTITY_SLOT {
 	union {                     /* +0x194 */
 		int s32;
 		unsigned int u32;
-	} f_194;
+	} action_points;
 	int f_198;                  /* +0x198 */
 	int f_19c;                  /* +0x19c */
 	int f_1a0;                  /* +0x1a0 */
 	int f_1a4;                  /* +0x1a4 */
 	unsigned char pad_1a8[0x4]; /* +0x1a8 */
-	int f_1ac;                  /* +0x1ac */
+	int wealth;                 /* +0x1ac */
 	unsigned char f_1b0;        /* +0x1b0 */
 	union {                     /* +0x1b1 */
 		char c;
 		unsigned char u8;
-	} f_1b1;
+	} blocked_turns;
 	unsigned char pad_1b2[0x2]; /* +0x1b2 */
 	union {                     /* +0x1b4 */
 		int s32;
@@ -174,14 +174,14 @@ typedef struct ENTITY_SLOT {
 		char c;
 		unsigned char u8;
 	} f_1b4;
-	int ai_spending_budget;     /* +0x1b8 */
-	unsigned short f_1bc;       /* +0x1bc */
-	unsigned char pad_1be[0x2]; /* +0x1be */
-	int ai_target_entity_id;    /* +0x1c0 */
-	unsigned char f_1c4;        /* +0x1c4 */
-	signed char f_1c5;          /* +0x1c5 */
-	unsigned char pad_1c6[0x2]; /* +0x1c6 */
-	union {                     /* +0x1c8 */
+	int ai_spending_budget;             /* +0x1b8 */
+	unsigned short ai_planned_goods_id; /* +0x1bc */
+	unsigned char pad_1be[0x2];         /* +0x1be */
+	int ai_target_entity_id;            /* +0x1c0 */
+	unsigned char f_1c4;                /* +0x1c4 */
+	signed char f_1c5;                  /* +0x1c5 */
+	unsigned char pad_1c6[0x2];         /* +0x1c6 */
+	union {                             /* +0x1c8 */
 		int s32;
 		unsigned int u32;
 		char c;

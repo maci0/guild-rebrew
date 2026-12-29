@@ -571,7 +571,7 @@ void d2_RunSpyCabinetDialog(int building)
 		sv_ZoomOut();
 		return;
 	}
-	n = amt_GetLevelOfAmt(((ENTITY_SLOT*) targetEntity)->f_166.u8) / 3 + 2;
+	n = amt_GetLevelOfAmt(((ENTITY_SLOT*) targetEntity)->office_type.u8) / 3 + 2;
 	ids[0] = n + 3;
 	ids[1] = n + 5;
 	ids[2] = n + 8;

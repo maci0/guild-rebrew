@@ -323,7 +323,7 @@ void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 	kandidaten_zahl = 0;
 	gm_EntityCandidateCount = 0;
 	memset(ai_ActionCandidates, 0, 0x180);
-	if (0 == subjekt->f_166.u8) {
+	if (0 == subjekt->office_type.u8) {
 		zaehler = amt_GetUsedAmtGroupByClass(1, 6, out);
 		for (i = 0; i < zaehler; i++) {
 			if (amt_GetLevelOfAmt(out[i].role_id) >= 3) {
@@ -378,8 +378,8 @@ void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 		kandidaten[4] = 0;
 		kandidaten[5] = 0;
 		kandidaten[6] = 0;
-		klasse = amt_GetLevelOfAmt(subjekt->f_166.u8);
-		amt_GetAmtProtByAmtType(subjekt->f_166.u8, &r);
+		klasse = amt_GetLevelOfAmt(subjekt->office_type.u8);
+		amt_GetAmtProtByAmtType(subjekt->office_type.u8, &r);
 		amts_gruppe = r.entity_id_feld;
 		if (amts_gruppe > 0 && amts_gruppe < 4) {
 			if (amts_gruppe == 1) {
@@ -530,10 +530,10 @@ void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 			}
 		}
 	}
-	if (subjekt->f_168) {
+	if (subjekt->applied_office_type) {
 		int anzahl;
 
-		anzahl = amt_CollectOfficeCandidates(subjekt->f_168, 6, (char**) &kandidaten[4]);
+		anzahl = amt_CollectOfficeCandidates(subjekt->applied_office_type, 6, (char**) &kandidaten[4]);
 		for (i = 0; i < anzahl; i++) {
 			if ((char*) kandidaten[4 + i] == ((char*) subjekt)) {
 				continue;
@@ -559,7 +559,7 @@ void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 			kandidaten_zahl++;
 		}
 	}
-	if (subjekt->f_168 || subjekt->entity_state.u8 == 5) {
+	if (subjekt->applied_office_type || subjekt->entity_state.u8 == 5) {
 		for (i = 0; i < 0x300; i++) {
 			int flags;
 
@@ -577,7 +577,8 @@ void amt_GenTargets4Plr(AI_TURN_ENTITY* subjectArg)
 				subjekt->entity_state.u8 == 5) {
 				flags = 1;
 			}
-			if (((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].f_168 == subjekt->f_168) {
+			if (((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].applied_office_type ==
+				subjekt->applied_office_type) {
 				flags |= 4;
 			}
 			if (!flags) {

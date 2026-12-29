@@ -7641,12 +7641,12 @@ void gm_StartGroundPickupAnimation(int* a)
 	e = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(a[0]);
 	ch_Abort((char*) e->character_instance.s32);
 	d3_FindObject(0, 0x40, 0, (char*) (a + 4));
-	h = e->f_1ac;
+	h = e->wealth;
 	if (h != 0) {
 		q = *(char**) (e->character_instance.p + 0x34);
 		d3_MoveObject2World((char*) h, q + 0x4c, q + 0x18c);
 		d3_SetObjectVisible((char*) h, 1);
-		e->f_1ac = 0;
+		e->wealth = 0;
 	}
 	o = ch_Action((char*) e->character_instance.s32, 0x2e, 1);
 	*(blk24*) (o + 0xf0) = *(blk24*) "spezial/einhaendig_vom_boden_nehmen";

@@ -2893,7 +2893,7 @@ void he_RunWerbung(char* action_record)
 			if (werber->entity_state.u8 != 6) {
 				goto Lneg;
 			}
-			eltern_a = gm_LookupEntityRecordById(zielperson->f_60);
+			eltern_a = gm_LookupEntityRecordById(zielperson->mother_entity_id);
 			ziel_ehepartner = gm_LookupEntityRecordById(zielperson->spouse_entity_id);
 			if (eltern_a != 0 && eltern_a->health.u8 > 0 && zielperson->entity_state.u8 != 5) {
 				io_sprintf(zeile_buf, 0x1ceb, eltern_a->entity_index.u16, werber->entity_index.u16);
@@ -2915,7 +2915,7 @@ void he_RunWerbung(char* action_record)
 		if (eignung == 0) {
 			if (werber->entity_state.u8 == 6) {
 				ENTITY_SLOT* eltern_a2;
-				eltern_a2 = gm_LookupEntityRecordById(zielperson->f_60);
+				eltern_a2 = gm_LookupEntityRecordById(zielperson->mother_entity_id);
 				if (eltern_a2 != 0 && eltern_a2->health.u8 > 0 && zielperson->entity_state.u8 != 5) {
 					io_sprintf(zeile_buf, 0x1ceb, eltern_a2->entity_index.u16, werber->entity_index.u16);
 					io_sprintf(zeile_buf + strlen(zeile_buf), 0x1cec);
@@ -2994,7 +2994,7 @@ void he_RunWerbung(char* action_record)
 			if (werber->entity_state.u8 != 6) {
 				goto Lneg;
 			}
-			eltern_a = gm_LookupEntityRecordById(zielperson->f_60);
+			eltern_a = gm_LookupEntityRecordById(zielperson->mother_entity_id);
 			ziel_ehepartner = gm_LookupEntityRecordById(zielperson->spouse_entity_id);
 			if (eltern_a != 0 && eltern_a->health.u8 > 0 && zielperson->entity_state.u8 != 5) {
 				io_sprintf(zeile_buf, 0x1ceb, eltern_a->entity_index.u16, werber->entity_index.u16);
@@ -4086,7 +4086,7 @@ void he_DeclineDuell(char* action, ENTITY_SLOT* firstEntity, ENTITY_SLOT* second
 		cm_RequestChangeBits(firstEntity->entity_id.s32, 0x1c8, 4, 0, 0x400);
 		cm_RequestChangeBits(secondEntity->entity_id.s32, 0x1c8, 4, 0, 0x400);
 	}
-	if (secondEntity->f_166.u8 != 0) {
+	if (secondEntity->office_type.u8 != 0) {
 		if (amt_GetAmtByPlayer((unsigned char*) secondEntity, &role, &slot) != 0) {
 			ret = role.v[1];
 		}
@@ -4283,7 +4283,7 @@ void he_StartDuellCutscene(char* action)
 		io_sprintf(text, 0x1d81, target->entity_index.u16, target->entity_index.u16, label);
 		he_PostEntityMessage(challenger->entity_id.s32, challenger->entity_id.s32, text, 0, 0x5fa, 0);
 	}
-	if (target->f_166.u8 != 0) {
+	if (target->office_type.u8 != 0) {
 		home = amt_GetAmtByPlayer((char*) target, tmp, tmp2);
 		if (home != 0) {
 			level = tmp[1];

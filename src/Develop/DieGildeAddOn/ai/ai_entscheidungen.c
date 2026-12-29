@@ -969,10 +969,10 @@ char* gm_SelectEntityHeir(char* e)
 			for (i = 0; i < 5; i++) {
 				t = gm_LookupEntityRecordById(((int*) (e + 0x68))[i]);
 				if (t != 0) {
-					if (t->f_60 == *(int*) (e + 4)) {
+					if (t->mother_entity_id == *(int*) (e + 4)) {
 						k = 1;
 					}
-					else if (t->f_64 == *(int*) (e + 4)) {
+					else if (t->father_entity_id == *(int*) (e + 4)) {
 						k = 2;
 					}
 					else {

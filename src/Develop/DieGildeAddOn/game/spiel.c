@@ -6917,7 +6917,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 			if (*rec != 3) {
 				result = 0x5081;
 			}
-			ch = geb->f_166.u8;
+			ch = geb->office_type.u8;
 			if (ch == 0xf || ch == 0xe || ch == 0xd) {
 				result |= 0x502;
 			}
@@ -6965,7 +6965,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 			if (*(unsigned short*) (building + 0x27) == playerIndex) {
 				result |= 0x5660;
 			}
-			if (geb->f_166.u8 == 0xf) {
+			if (geb->office_type.u8 == 0xf) {
 				result |= 0x30;
 			}
 			break;

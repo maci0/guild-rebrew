@@ -1398,7 +1398,7 @@ void cut_RoundSitzung(char* o, int* m)
 		return;
 	}
 	a = gm_LookupEntityRecordById(*(int*) (o + 0x10));
-	if (a == 0 || a[0x166] == 0 || ((ENTITY_SLOT*) a)->f_1b1.u8 > 0) {
+	if (a == 0 || a[0x166] == 0 || ((ENTITY_SLOT*) a)->blocked_turns.u8 > 0) {
 		return;
 	}
 	if (m[0] == 1) {
@@ -1458,7 +1458,7 @@ void cut_AISitzung(char* obj, int* request)
 	if (entity[0x166] == 0) {
 		return;
 	}
-	if (((ENTITY_SLOT*) entity)->f_1b1.u8 > 0) {
+	if (((ENTITY_SLOT*) entity)->blocked_turns.u8 > 0) {
 		return;
 	}
 	if (request[0] == 1) {
@@ -1523,7 +1523,7 @@ int cut_ChkProzess(char* cmd)
 	error = 0;
 	a = gm_LookupEntityRecordById(*(int*) (cmd + 0x34));
 	if (a != 0 && a->entity_state.c != 15 && a->health.c != 0) {
-		if (a->f_1b1.c != 0) {
+		if (a->blocked_turns.c != 0) {
 			bad = a;
 			error = 7;
 			unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
@@ -1543,7 +1543,7 @@ int cut_ChkProzess(char* cmd)
 	if (error == 0) {
 		if (b != 0 && b->entity_state.c != 15 && b->health.c != 0) {
 			/* Native second-participant validation reuses the first. */
-			if (a->f_1b1.c != 0) {
+			if (a->blocked_turns.c != 0) {
 				bad = a;
 				error = 7;
 				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
@@ -1563,7 +1563,7 @@ int cut_ChkProzess(char* cmd)
 	c = gm_LookupEntityRecordById(*(int*) (cmd + 0x3c));
 	if (error == 0) {
 		if (c != 0 && c->entity_state.c != 15 && c->health.c != 0) {
-			if (c->f_1b1.c != 0) {
+			if (c->blocked_turns.c != 0) {
 				bad = c;
 				error = 7;
 				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
@@ -1583,7 +1583,7 @@ int cut_ChkProzess(char* cmd)
 	d = gm_LookupEntityRecordById(*(int*) (cmd + 0x40));
 	if (error == 0) {
 		if (d != 0 && d->entity_state.c != 15 && d->health.c != 0) {
-			if (d->f_1b1.c != 0) {
+			if (d->blocked_turns.c != 0) {
 				bad = d;
 				error = 7;
 				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
@@ -1603,7 +1603,7 @@ int cut_ChkProzess(char* cmd)
 	e = gm_LookupEntityRecordById(*(int*) (cmd + 0x44));
 	if (error == 0) {
 		if (e != 0 && e->entity_state.c != 15 && e->health.c != 0) {
-			if (e->f_1b1.c != 0) {
+			if (e->blocked_turns.c != 0) {
 				bad = e;
 				error = 7;
 				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
@@ -1623,7 +1623,7 @@ int cut_ChkProzess(char* cmd)
 	f = gm_LookupEntityRecordById(*(int*) (cmd + 0x48));
 	if (error == 0 && (unsigned char) cmd[0x30] >= 6) {
 		if (f != 0 && f->entity_state.c != 15 && f->health.c != 0) {
-			if (f->f_1b1.c != 0) {
+			if (f->blocked_turns.c != 0) {
 				bad = f;
 				error = 7;
 				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
@@ -2515,7 +2515,7 @@ void cut_MainProzess(char* event_arg)
 			}
 		}
 		urteil = *(int*) (((char*) cutscene_Workspace.cut_ParticipantSlots + 0x94) + i * 0x35c);
-		if ((unsigned int) urteil >= 4 && anklaeger->entity_state.c == 6 && angeklagter->f_166.c != 0) {
+		if ((unsigned int) urteil >= 4 && anklaeger->entity_state.c == 6 && angeklagter->office_type.c != 0) {
 			mis_Notify((int) anklaeger, 0x13);
 		}
 		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
@@ -2537,7 +2537,7 @@ void cut_MainProzess(char* event_arg)
 		d2_SetForm(cut_DuelHudFormId, 0);
 		cut_FormatProzessPunishment((int) angeklagter, urteil, datei_buf);
 		io_Text((char*) ((int) datei_buf));
-		if (angeklagter->f_166.c != 0) {
+		if (angeklagter->office_type.c != 0) {
 			if (urteil == 4 || urteil == 6 || urteil == 8) {
 				int* p;
 
@@ -3396,7 +3396,7 @@ void cut_HandleDuellOfficeLoss(char* duel)
 		if (!(gm_GetEntitySkill(first_entity, 3) > gm_GetEntitySkill(second_entity, 3))) {
 			losing_entity = first_entity;
 		}
-		if (((ENTITY_SLOT*) losing_entity)->f_166.u8 != 0) {
+		if (((ENTITY_SLOT*) losing_entity)->office_type.u8 != 0) {
 			if (amt_GetAmtByPlayer((unsigned char*) losing_entity, office_role, office_slot) != 0) {
 #if defined(REBREW_GOLD)
 				if (*(int*) (duel + 0xc) == *(int*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 4 +

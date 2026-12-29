@@ -3616,7 +3616,7 @@ void he_AllocSpielerTrainieren(char* u)
 
 	q = 0;
 	h = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
-	if (h != 0 && (h->f_17c.p == 0 || *h->f_17c.p != 0x16)) {
+	if (h != 0 && (h->assigned_action.p == 0 || *h->assigned_action.p != 0x16)) {
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->target_entity_id);
 		if (e != 0) {
 			if (((HE_ACTION_RECORD*) u)->f_b4.s32 != -1) {
@@ -7363,7 +7363,7 @@ void he_RunCaptiveReleaseOffer(int action)
 #endif
 			io_sprintf(buf, 0x19b3, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
-			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
+			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->blocked_turns.u8, 0);
 		}
 		else if (selection == 1) {
 			io_sprintf(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
@@ -7383,11 +7383,11 @@ void he_RunCaptiveReleaseOffer(int action)
 				a->entity_index.u16,
 				b->entity_index.u16,
 				((HE_ACTION_RECORD*) action)->f_b4.s32,
-				a->f_1b1.u8 * 16000
+				a->blocked_turns.u8 * 16000
 			)) {
 			io_sprintf(buf, 0x19b3, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
-			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
+			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->blocked_turns.u8, 0);
 		}
 		else {
 			io_sprintf(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
@@ -8918,7 +8918,7 @@ void he_RunSpielerEntfuehrt(char* eventTrack)
 		if (gebaeude->f_65.s32 == -1) {
 			gebaeude->f_65.s32 = geisel->entity_id.s32;
 		}
-		if (geisel->f_1b1.u8 <= 0) {
+		if (geisel->blocked_turns.u8 <= 0) {
 			int kein_halter;
 			kein_halter = -1;
 			if ((((HE_ACTION_RECORD*) eventTrack)->flags.u8 & 2) != 0) {
@@ -8952,16 +8952,16 @@ void he_RunSpielerEntfuehrt(char* eventTrack)
 		if ((besitzer[0x1b4] & 1) == 0) {
 			return;
 		}
-		if (geisel->f_1b1.u8 >= 4) {
+		if (geisel->blocked_turns.u8 >= 4) {
 			anteil = 0.1f;
 		}
-		else if (geisel->f_1b1.u8 == 3) {
+		else if (geisel->blocked_turns.u8 == 3) {
 			anteil = 0.06f;
 		}
-		else if (geisel->f_1b1.u8 == 2) {
+		else if (geisel->blocked_turns.u8 == 2) {
 			anteil = 0.04f;
 		}
-		else if (geisel->f_1b1.u8 == 1) {
+		else if (geisel->blocked_turns.u8 == 1) {
 			anteil = 0.02f;
 		}
 		vermoegen = gm_CalcPersonWealth(geisel->entity_index.u16);
@@ -8987,7 +8987,7 @@ void he_RunSpielerEntfuehrt(char* eventTrack)
 	else {
 		geisel = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
 		if (geisel != 0) {
-			geisel->f_1b1.c = 0;
+			geisel->blocked_turns.c = 0;
 		}
 		he_FreeHandlungsEinheit(eventTrack);
 	}
@@ -9089,7 +9089,7 @@ void he_RunLoesegeld(char* action)
 					);
 					cm_RequestChangeAttribute();
 				}
-				cm_SendBlockCharacter(hostage->entity_id.s32, -(int) hostage->f_1b1.u8, 0);
+				cm_SendBlockCharacter(hostage->entity_id.s32, -(int) hostage->blocked_turns.u8, 0);
 				cm_RequestTransferCurrencyNoKill(
 					ransom_payer->entity_id.s32,
 					hostage->entity_id.s32,
@@ -9181,7 +9181,7 @@ void he_RunLoesegeld(char* action)
 					&home_target_and_clear_value[1]
 				);
 				cm_RequestChangeAttribute();
-				cm_SendBlockCharacter(hostage->entity_id.s32, -(int) hostage->f_1b1.u8, 0);
+				cm_SendBlockCharacter(hostage->entity_id.s32, -(int) hostage->blocked_turns.u8, 0);
 				cm_RequestTransferCurrencyNoKill(
 					ransom_payer->entity_id.s32,
 					hostage->entity_id.s32,

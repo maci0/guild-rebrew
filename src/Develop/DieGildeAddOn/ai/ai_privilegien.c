@@ -558,8 +558,8 @@ int ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int unused4, c
 	do {
 		if (d[i] >= threshold) {
 			p = gm_LookupEntityRecordById(ids[i]);
-			if (p && p->entity_state.c != 0xf && p->health.c && p->f_166.c != 0xd && p->f_166.c != 0x1b &&
-				p->f_166.c != 0xf && p->f_166.c != 0x15) {
+			if (p && p->entity_state.c != 0xf && p->health.c && p->office_type.c != 0xd && p->office_type.c != 0x1b &&
+				p->office_type.c != 0xf && p->office_type.c != 0x15) {
 				out[0] = 7;
 				*(int*) (out + 4) = p->entity_id.s32;
 				return 1;
@@ -642,8 +642,9 @@ int ai_PreparePriv0x03(int unused1, char* actor, int unused2, int unused3, char*
 	do {
 		if (d[i] >= thr) {
 			candidate = gm_LookupEntityRecordById(ids[i]);
-			if (candidate && candidate->entity_state.c != 0xf && candidate->health.c && candidate->f_166.c != 0xd &&
-				candidate->f_166.c != 0x1b && candidate->f_166.c != 0xf && candidate->f_166.c != 0x15) {
+			if (candidate && candidate->entity_state.c != 0xf && candidate->health.c &&
+				candidate->office_type.c != 0xd && candidate->office_type.c != 0x1b &&
+				candidate->office_type.c != 0xf && candidate->office_type.c != 0x15) {
 				out[0] = 7;
 				*(int*) (out + 4) = candidate->entity_id.s32;
 				return 1;
@@ -681,7 +682,7 @@ int ai_PreparePrivErpressung(int unused1, char* actor, int unused3, int unused4,
 	do {
 		if (d[i] >= 4) {
 			target = gm_LookupEntityRecordById(ids[i]);
-			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetAmtProtByAmtType(target->f_166.u8, &info) &&
+			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetAmtProtByAmtType(target->office_type.u8, &info) &&
 				info.level >= 4) {
 				out[0] = 7;
 				*(int*) (out + 4) = target->entity_id.s32;

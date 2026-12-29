@@ -469,7 +469,7 @@ AI_TURN_ENTITY* ai_CalcMainTarget(AI_TURN_ENTITY* entityArg)
 	if (entity->patrol_target == -1) {
 		best = -1;
 		bestscore = 128.0f;
-		if (!(entity->f_166.c != 0 || entity->grade.c != 0 || entity->entity_state.c == 5)) {
+		if (!(entity->office_type.c != 0 || entity->grade.c != 0 || entity->entity_state.c == 5)) {
 			return (0);
 		}
 		for (i = 0; i < 0x300; i++) {
@@ -477,7 +477,7 @@ AI_TURN_ENTITY* ai_CalcMainTarget(AI_TURN_ENTITY* entityArg)
 			if ((i != self && ((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_state.c == 6) ||
 				((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_state.c == 7 ||
 				(ai_IsSimulated((char*) &((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]) != 0 &&
-				 (((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].f_166.c != 0 ||
+				 (((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].office_type.c != 0 ||
 				  ((ENTITY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].grade.c != 0))) {
 				d = abs(amt_GetEffectiveRoleLevel(i, 0) - amt_GetEffectiveRoleLevel(self, 0));
 				f = (10.0f - (float) d * 0.5f) * 0.1f;
@@ -530,8 +530,8 @@ AI_TURN_ENTITY* ai_CalcMainTarget(AI_TURN_ENTITY* entityArg)
 	}
 	other = gm_LookupEntityRecordById(entity->patrol_target);
 	/* action: 0 = end the feud, 1 = escalate, 2 = keep level 1, 3 = raise the level */
-	if ((entity->f_166.c != 0 || entity->grade.c != 0 || entity->entity_state.c == 5) && other != 0 &&
-		(other->grade.c != 0 || other->f_166.c != 0 || other->entity_state.c == 6 || other->entity_state.c == 7 ||
+	if ((entity->office_type.c != 0 || entity->grade.c != 0 || entity->entity_state.c == 5) && other != 0 &&
+		(other->grade.c != 0 || other->office_type.c != 0 || other->entity_state.c == 6 || other->entity_state.c == 7 ||
 		 other->entity_state.c == 5) &&
 		entity->f_215.u8 <= entity->f_216.u8 + 5) {
 		if (entity->f_215.u8 >= entity->f_216.u8) {

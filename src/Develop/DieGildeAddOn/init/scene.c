@@ -2223,13 +2223,13 @@ int init_Stadtaemter(void)
 				cm_StepCommandQueue();
 			}
 		}
-		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x18 || ((ENTITY_SLOT*) p)->f_166.u8 == 0x1a ||
-			((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
+		if (((ENTITY_SLOT*) p)->office_type.u8 == 0x18 || ((ENTITY_SLOT*) p)->office_type.u8 == 0x1a ||
+			((ENTITY_SLOT*) p)->office_type.u8 == 0x1b) {
 			k = cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x80, 0);
 		}
 		else if (
-			((ENTITY_SLOT*) p)->f_166.u8 == 0x16 || ((ENTITY_SLOT*) p)->f_166.u8 == 0x17 ||
-			((ENTITY_SLOT*) p)->f_166.u8 == 0x19
+			((ENTITY_SLOT*) p)->office_type.u8 == 0x16 || ((ENTITY_SLOT*) p)->office_type.u8 == 0x17 ||
+			((ENTITY_SLOT*) p)->office_type.u8 == 0x19
 		) {
 			k = cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x40, 0);
 		}
@@ -2244,15 +2244,15 @@ int init_Stadtaemter(void)
 				cm_StepCommandQueue();
 			}
 		}
-		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
+		if (((ENTITY_SLOT*) p)->office_type.u8 == 0x1b) {
 			amt_GetAmtInstByType(0x25, &office_type_37_slot);
 			amt_RequestSetNewAmtstraeger(office_type_37_slot.id, p, 0xff);
 		}
-		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1a) {
+		else if (((ENTITY_SLOT*) p)->office_type.u8 == 0x1a) {
 			amt_GetAmtInstByType(0x24, &office_type_36_slot);
 			amt_RequestSetNewAmtstraeger(office_type_36_slot.id, p, 0xff);
 		}
-		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
+		else if (((ENTITY_SLOT*) p)->office_type.u8 == 0x19) {
 			amt_GetAmtInstByType(0x23, &office_type_35_slot);
 			amt_RequestSetNewAmtstraeger(office_type_35_slot.id, p, 0xff);
 		}

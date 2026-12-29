@@ -582,7 +582,7 @@ int d2_CreatePersonTooltip(ENTITY_SLOT* entity)
 	if (entity->entity_state.c != 0x14) {
 		io_Text((char*) (0x2b), (int) gm_GetEntityAge(entity->entity_index.u16));
 	}
-	if (entity->f_166.c == 0 && entity->grade.c == 0 && (entity->entity_flags.s32 & 0xe00) == 0) {
+	if (entity->office_type.c == 0 && entity->grade.c == 0 && (entity->entity_flags.s32 & 0xe00) == 0) {
 		if ((entity->entity_flags.s32 & 0x3000) != 0) {
 			if ((entity->entity_flags.s32 & 0x1000) != 0) {
 				roleOffset = 0x26;
@@ -636,8 +636,8 @@ int d2_CreatePersonTooltip(ENTITY_SLOT* entity)
 		if ((entity->entity_flags.s32 & 0xe00) != 0) {
 			io_Text("$3>%s$A", (entity->gender.c != 0 ? 0x27b : 0x253) + roleOffset);
 		}
-		if (entity->f_166.c != 0) {
-			io_Text("$3>%s$A", (entity->gender.c != 0 ? 0x27b : 0x253) + entity->f_166.u8);
+		if (entity->office_type.c != 0) {
+			io_Text("$3>%s$A", (entity->gender.c != 0 ? 0x27b : 0x253) + entity->office_type.u8);
 		}
 		if (entity->grade.c != 0) {
 			io_Text("$3>%s$A", (entity->gender.c != 0 ? 0x27b : 0x253) + entity->grade.u8);
@@ -726,12 +726,12 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 		gm_GetOppositeStatIndex(w->occupation_code.u8)
 	);
 	io_Text((char*) (0x2d));
-	if (w->f_166.c == 0 && w->grade.c == 0) {
+	if (w->office_type.c == 0 && w->grade.c == 0) {
 		io_Text("$3>%s$A", 0x253);
 	}
 	else {
-		if (w->f_166.c != 0) {
-			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->f_166.u8);
+		if (w->office_type.c != 0) {
+			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->office_type.u8);
 		}
 		if (w->grade.c != 0) {
 			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->grade.u8);
@@ -811,7 +811,7 @@ int d2_ShowPersonTooltip(ENTITY_SLOT* w)
 	if (w->entity_state.c != 0x14) {
 		io_Text((char*) (0x2b), (int) gm_GetEntityAge(w->entity_index.u16));
 	}
-	if (w->f_166.c == 0 && w->grade.c == 0 && (w->entity_flags.s32 & 0xe00) == 0) {
+	if (w->office_type.c == 0 && w->grade.c == 0 && (w->entity_flags.s32 & 0xe00) == 0) {
 		if ((w->entity_flags.s32 & 0x3000) != 0) {
 			if ((w->entity_flags.s32 & 0x1000) != 0) {
 				t = 0x26;
@@ -865,8 +865,8 @@ int d2_ShowPersonTooltip(ENTITY_SLOT* w)
 		if ((w->entity_flags.s32 & 0xe00) != 0) {
 			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + t);
 		}
-		if (w->f_166.c != 0) {
-			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->f_166.u8);
+		if (w->office_type.c != 0) {
+			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->office_type.u8);
 		}
 		if (w->grade.c != 0) {
 			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->grade.u8);
@@ -956,12 +956,12 @@ void d2_RunPersonDialog(ENTITY_SLOT* w)
 		gm_GetOppositeStatIndex(w->occupation_code.u8)
 	);
 	io_Text((char*) (0x2d));
-	if (w->f_166.c == 0 && w->grade.c == 0) {
+	if (w->office_type.c == 0 && w->grade.c == 0) {
 		io_Text("$3>%s$A", 0x253);
 	}
 	else {
-		if (w->f_166.c != 0) {
-			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->f_166.u8);
+		if (w->office_type.c != 0) {
+			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->office_type.u8);
 		}
 		if (w->grade.c != 0) {
 			io_Text("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->grade.u8);

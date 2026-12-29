@@ -199,13 +199,13 @@ int io_SpielerName(int entityIndex, unsigned char name_variant, unsigned char fo
 		}
 		break;
 	case 3:
-		if (((ENTITY_SLOT*) p)->f_166.u8) {
+		if (((ENTITY_SLOT*) p)->office_type.u8) {
 			if (p[0x40]) {
 				sprintf(
 					nameOut,
 					"%s %s %s",
 					io_GetCase(
-						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
+						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->office_type.u8],
 						1,
 						4
 					),
@@ -218,7 +218,7 @@ int io_SpielerName(int entityIndex, unsigned char name_variant, unsigned char fo
 					nameOut,
 					"%s %s",
 					io_GetCase(
-						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
+						txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->office_type.u8],
 						1,
 						4
 					),
@@ -277,7 +277,11 @@ int io_SpielerName(int entityIndex, unsigned char name_variant, unsigned char fo
 		sprintf(
 			nameOut,
 			"%s",
-			io_GetCase(txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4)
+			io_GetCase(
+				txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->office_type.u8],
+				1,
+				4
+			)
 		);
 		break;
 	case 6:
@@ -343,11 +347,11 @@ int io_SpielerName(int entityIndex, unsigned char name_variant, unsigned char fo
 				)
 			);
 		}
-		if (((ENTITY_SLOT*) p)->f_166.u8) {
+		if (((ENTITY_SLOT*) p)->office_type.u8) {
 			strcpy(
 				(char*) b2,
 				io_GetCase(
-					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
+					txt_TextTable.txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->office_type.u8],
 					name_variant,
 					4
 				)
@@ -364,7 +368,7 @@ int io_SpielerName(int entityIndex, unsigned char name_variant, unsigned char fo
 		else {
 			strcpy((char*) b1, p + 0x30);
 		}
-		if (((ENTITY_SLOT*) p)->f_166.u8) {
+		if (((ENTITY_SLOT*) p)->office_type.u8) {
 			sprintf(nameOut, "%s %s", (char*) b2, (char*) b1);
 		}
 		else {
@@ -390,7 +394,7 @@ int io_SpielerName(int entityIndex, unsigned char name_variant, unsigned char fo
 			}
 		}
 		else {
-			i = ((ENTITY_SLOT*) p)->f_166.u8;
+			i = ((ENTITY_SLOT*) p)->office_type.u8;
 		}
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
 			strcpy(

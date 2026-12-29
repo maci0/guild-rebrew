@@ -129,7 +129,7 @@ int ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 	t = 0;
 	b1->d = 0;
 	b1->c = q->entity_id.s32;
-	if (((ENTITY_SLOT*) e)->f_194.s32 < 4) {
+	if (((ENTITY_SLOT*) e)->action_points.s32 < 4) {
 		return 0;
 	}
 	if (gm_ff_Objekt(q->object_list_head.s32, 2, 0, 0x1fc, 6) == 0) {
@@ -216,7 +216,7 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 	h = gm_RandomMod(3);
 	*(int*) (req + 0x10) = 1;
 	*(int*) (req + 0xc) = building->entity_id.s32;
-	if ((unsigned int) ((h + 2) * (w + 2)) > ((ENTITY_SLOT*) actor)->f_194.u32) {
+	if ((unsigned int) ((h + 2) * (w + 2)) > ((ENTITY_SLOT*) actor)->action_points.u32) {
 		return 0;
 	}
 	if (!gm_ff_Objekt(building->object_list_head.s32, 2, 0, 0x211, 6)) {

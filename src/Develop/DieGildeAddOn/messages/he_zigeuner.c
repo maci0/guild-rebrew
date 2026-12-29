@@ -536,7 +536,7 @@ void he_ChargeOrCurseZigeuner(char* o, int lvl)
 			n += 4;
 		}
 	}
-	if (((ENTITY_SLOT*) o)->f_194.s32 >= n) {
+	if (((ENTITY_SLOT*) o)->action_points.s32 >= n) {
 		gm_ModifyHealth(((ENTITY_SLOT*) o)->entity_id.s32, -n);
 		io_sprintf(buf, 0x41db, n);
 		he_PostEntityMessage(((ENTITY_SLOT*) o)->entity_id.s32, -1, buf, 1, 0x5fa, "_NACHRICHTEN_ZIGEUNER_00");
@@ -580,7 +580,7 @@ void he_UpdateEvent09e(Node_he_UpdateEvent09e* o)
 	if (a == 0) {
 		goto cleanup;
 	}
-	h = a->f_194.s32;
+	h = a->action_points.s32;
 	if (h != 0) {
 		gm_ModifyHealth(a->entity_id.s32, -h);
 		m = h / 2;
@@ -1169,8 +1169,8 @@ void he_UpdateEvent0a3(char* a)
 	}
 	((HE_ACTION_RECORD*) a)->action_state = ((HE_ACTION_RECORD*) a)->action_state + 1;
 	gm_AddTime((pos14_7f4c00*) (a + 0x52), ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 3, 0, 0);
-	if (e->f_194.s32 >= 1) {
-		v = ((gm_RandomMod(2) + 1) < e->f_194.s32) ? (gm_RandomMod(2) + 1) : e->f_194.s32;
+	if (e->action_points.s32 >= 1) {
+		v = ((gm_RandomMod(2) + 1) < e->action_points.s32) ? (gm_RandomMod(2) + 1) : e->action_points.s32;
 		gm_ModifyHealth(e->entity_id.s32, -v);
 		if (e->entity_state.c == 6 || e->entity_state.c == 7) {
 			io_sprintf(buf, 0x1008, v);

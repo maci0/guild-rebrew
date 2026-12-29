@@ -1543,7 +1543,7 @@ int he_StartUpgraden(char* p)
 
 	v = 0;
 	s = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_ac.s32);
-	if (s != 0 && (s->f_17c.p == 0 || *(unsigned char*) s->f_17c.p != 0x8f) &&
+	if (s != 0 && (s->assigned_action.p == 0 || *(unsigned char*) s->assigned_action.p != 0x8f) &&
 		(e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->target_entity_id)) != 0) {
 		if (((HE_ACTION_RECORD*) p)->f_b4.s32 != -1) {
 			v = (int)

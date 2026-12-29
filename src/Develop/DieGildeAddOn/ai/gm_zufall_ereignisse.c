@@ -419,7 +419,7 @@ int rndm_ExSpekulationplus(int* noticeRequest)
 	if (ent == 0) {
 		return 1;
 	}
-	if (ent->f_166.u8 == 0xe) {
+	if (ent->office_type.u8 == 0xe) {
 		return 0x400;
 	}
 	v = gm_RandomMod(3) & 0xffff;
@@ -456,10 +456,10 @@ int rndm_ExBestechung(int* request)
 	if (ent == 0) {
 		return 1;
 	}
-	if (ent->f_166.u8 == 0) {
+	if (ent->office_type.u8 == 0) {
 		return 0x400;
 	}
-	r = amt_GetAmtClassByType(ent->f_166.u8);
+	r = amt_GetAmtClassByType(ent->office_type.u8);
 	if (r == 0 || r >= 7) {
 		return 0x400;
 	}
@@ -531,7 +531,7 @@ int rndm_ExGluecksspiel(int* request)
 	if (f == 0) {
 		return 1;
 	}
-	if (f->f_166.u8 == 0xe) {
+	if (f->office_type.u8 == 0xe) {
 		return 0x400;
 	}
 	r = gm_RandomMod(3);
@@ -782,7 +782,7 @@ int rndm_ExSteuermin(void* request)
 	if (p == 0) {
 		return 1;
 	}
-	if (p->f_166.c == 0xe) {
+	if (p->office_type.c == 0xe) {
 		return 0x400;
 	}
 	if (ob_PotionActive(p, 0x290) != 0) {
@@ -911,7 +911,7 @@ int rndm_ExWohltat(void* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (entity->f_166.c == 0 && entity->grade.c == 0) {
+	if (entity->office_type.c == 0 && entity->grade.c == 0) {
 		return 0x400;
 	}
 	if (ob_PotionActive(entity, 0x290) != 0) {
@@ -1604,7 +1604,7 @@ int rndm_ExSpielerApMinus(int* request)
 	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
-	if (e->f_194.s32 < n) {
+	if (e->action_points.s32 < n) {
 		return 0x400;
 	}
 	io_sprintf(buf, *(unsigned short*) (request + 1) + 0x12e7, n);
@@ -3279,7 +3279,7 @@ int rndv_ExecEvent(GM_ENTITY_MESSAGE* msg)
 		return -1;
 	}
 	entity = gm_LookupEntityRecordById(msg->who);
-	if (entity == 0 || entity->f_1b1.u8 > 0) {
+	if (entity == 0 || entity->blocked_turns.u8 > 0) {
 		return 0x400;
 	}
 	if (msg->op < 0x45) {

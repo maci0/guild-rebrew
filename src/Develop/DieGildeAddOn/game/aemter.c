@@ -5047,7 +5047,7 @@ unsigned int amt_ExecUseEhrenamtLevel3(ENTITY_SLOT* e, unsigned int* target)
 		if (h == 0) {
 			return 0;
 		}
-		if (h->f_166.c == 0) {
+		if (h->office_type.c == 0) {
 			return 0;
 		}
 		if ((char*) h == (char*) e) {

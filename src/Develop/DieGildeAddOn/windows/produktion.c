@@ -6175,7 +6175,7 @@ void d2_RunTechTreeDialog(char* building, int category)
 						else {
 							io_sprintf(buf, 0x1b, req, building, sel * 2 + TXT_OBJEKT_NAMES);
 							if (((int (*)(char*, int)) sv_MessageBox)(buf, 1)) {
-								if (req > house->f_194.s32) {
+								if (req > house->action_points.s32) {
 									io_sprintf(buf, 0x74, req);
 									sv_MessageBox((int) buf, 0);
 								}
@@ -9833,7 +9833,7 @@ void d2_RunMeisterpruefungDialog(void)
 	while (MASTER((int) d2_RunMeisterpruefungDialog, 0x677c7) != 0) {
 		if ((mode = d2_MouseInputTables.d2_DialogButtonAction) != -1 && grade >= 1.0) {
 			if (mode == DIALOG_BUTTON_OK) {
-				if (slot->f_194.s32 < 4) {
+				if (slot->action_points.s32 < 4) {
 					io_sprintf(text, 0x74, 4);
 					sv_MessageBox((int) text, 4);
 				}
@@ -15918,7 +15918,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 						d2_DrawPersonCard(items[i].x, items[i].y, d2_CurrentWindowId, 0x56, &items[i], 1);
 					}
 				}
-				if (n < 4 && ((ENTITY_SLOT*) who)->f_168 == 0) {
+				if (n < 4 && ((ENTITY_SLOT*) who)->applied_office_type == 0) {
 					d2_SetElementEnabled(ha, 1);
 				}
 				else {
@@ -17008,7 +17008,7 @@ void lc_KircheAblass(int churchBuilding, int message)
 					cm_StepCommandQueue();
 				} while (1);
 			}
-			io_sprintf(text, 0x1964, rec->f_1ac, gm_GetKircheRank(gm_LocalPlayerSlot, 0));
+			io_sprintf(text, 0x1964, rec->wealth, gm_GetKircheRank(gm_LocalPlayerSlot, 0));
 			sv_MessageBox((int) text, 0x100);
 			changed = 1;
 			d2_DialogCloseRequested = 1;
@@ -19015,7 +19015,7 @@ void d2_RunLoesegeldDialog(char* rec)
 		sv_MessageBox((int) txt_TextTable.txt_TextEntries[6602], 0);
 		return;
 	}
-	cls = ent->f_1b1.u8;
+	cls = ent->blocked_turns.u8;
 	if (cls >= 4) {
 		weight = 0.1f;
 	}
@@ -19077,7 +19077,7 @@ void d2_RunLoesegeldDialog(char* rec)
 				cm_BeginPacketFieldDelta(rec, ((BUILDING_RECORD*) rec)->entity_id.s32);
 				cm_AppendPacketFieldDelta(4, 1, (rec - cm_AttrDeltaBase) + 0x65, &flags);
 				cm_RequestChangeAttribute();
-				cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->f_1b1.u8, 0);
+				cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->blocked_turns.u8, 0);
 				io_sprintf(line, 0x19c6, ent->entity_index.u16);
 				sv_MessageBox((int) line, 0);
 				d2_DialogCloseRequested = 1;
@@ -19116,25 +19116,25 @@ void d2_AttemptThiefRescue(char* rec)
 	ent2 = (ENTITY_SLOT*) ((int) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable)) +
 						   (unsigned int) *(unsigned short*) (rec + 0x27) * 540);
 	d2_SetOverlayAnimation(0, 0);
-	io_sprintf(text, 0x3fea, ent->f_1b1.u8 * 2);
+	io_sprintf(text, 0x3fea, ent->blocked_turns.u8 * 2);
 	if (((int (*)(char*, int)) sv_MessageBox)(text, 0x11) == 0) {
 		goto done;
 	}
-	if (sv_CompareSpielerAps((char*) ent, ent->f_1b1.u8 * 2) == 0) {
+	if (sv_CompareSpielerAps((char*) ent, ent->blocked_turns.u8 * 2) == 0) {
 		goto done;
 	}
 	f = gm_GetEntitySkill((char*) ent, 4);
 	f = gm_GetEntitySkill((char*) ent, 3) + f;
 	f = gm_GetEntitySkill((char*) ent, 2) + f;
 	f = f * 0.2f + 0.15f;
-	cm_RequestModifyHealth(ent->entity_id.s32, -(int) ent->f_1b1.u8 * 2);
+	cm_RequestModifyHealth(ent->entity_id.s32, -(int) ent->blocked_turns.u8 * 2);
 	if (gm_RandomFloat01() < f) {
 		int flags = -1;
 
 		cm_BeginPacketFieldDelta(rec, *(int*) (rec + 1));
 		cm_AppendPacketFieldDelta(4, 1, (rec - cm_AttrDeltaBase) + 0x65, &flags);
 		cm_RequestChangeAttribute();
-		cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->f_1b1.u8, 0);
+		cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->blocked_turns.u8, 0);
 		if (ent->character_instance.s32 != 0) {
 			if (he_GetEntityHomeTarget((char*) ent, &a, &b, 0) != 0) {
 				ch_StartMovement(ent->entity_id.s32, a, b, 0, 0, "L\xf6segeld");

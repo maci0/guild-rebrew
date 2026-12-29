@@ -14575,8 +14575,8 @@ int cm_ExChangePlayerAp(CM_MODIFY_HEALTH_CMD* cmd, char* result)
 	if (entity_slot == 0) {
 		return 1;
 	}
-	candidate_health = cmd->health_delta + entity_slot->f_194.s32;
-	entity_slot->f_194.s32 = MIN(MAX(candidate_health, 0), 0x32);
+	candidate_health = cmd->health_delta + entity_slot->action_points.s32;
+	entity_slot->action_points.s32 = MIN(MAX(candidate_health, 0), 0x32);
 	if (result != 0) {
 		result[0] = 1;
 	}
@@ -14601,10 +14601,11 @@ int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* command, char* result)
 	if (entity_slot == 0) {
 		return 1;
 	}
-	updated_stamina = entity_slot->f_1b1.u8 + command->stamina_delta;
-	entity_slot->f_1b1.u8 = MIN(MAX(updated_stamina, 0), 0xff);
-	entity_slot->f_1b1.u8 = MAX(0, entity_slot->f_1b1.u8);
-	if (entity_slot->entity_index.u16 == gm_LocalPlayerSlot && gm_InWorldHud != 0 && entity_slot->f_1b1.u8 > 0) {
+	updated_stamina = entity_slot->blocked_turns.u8 + command->stamina_delta;
+	entity_slot->blocked_turns.u8 = MIN(MAX(updated_stamina, 0), 0xff);
+	entity_slot->blocked_turns.u8 = MAX(0, entity_slot->blocked_turns.u8);
+	if (entity_slot->entity_index.u16 == gm_LocalPlayerSlot && gm_InWorldHud != 0 &&
+		entity_slot->blocked_turns.u8 > 0) {
 		main_ExitToFrameHandler((int) d2_RunWorldHudLoop);
 	}
 	amt_GarbageInJail((int) (char*) entity_slot, command->vacate_offices);

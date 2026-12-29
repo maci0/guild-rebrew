@@ -1402,7 +1402,7 @@ void ai_CalcMeisterMine(ENTITY_SLOT* meister)
 	action_found = 0;
 	action = he_ff_Handlung(2, 0, 9, 3, ((BUILDING_RECORD*) meister->home_building.p)->entity_id.s32);
 	if (action != 0) {
-		if (meister->f_17c.p != action) {
+		if (meister->assigned_action.p != action) {
 			he_AssignActionSlot(
 				((BUILDING_RECORD*) meister->home_building.p),
 				0,
@@ -1618,8 +1618,8 @@ planned:
 			*(int*) (((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].character_instance.p + 0x2c) ==
 				((BUILDING_RECORD*) ((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].home_building.p)
 					->entity_id.s32 &&
-			(((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].f_17c.p == 0 ||
-			 *(unsigned char*) ((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].f_17c.p != 0x28) &&
+			(((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].assigned_action.p == 0 ||
+			 *(unsigned char*) ((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].assigned_action.p != 0x28) &&
 			(!action_found || meister != &((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i])) {
 			he_AssignActionSlot(
 				((BUILDING_RECORD*) meister->home_building.p),
@@ -2670,7 +2670,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 				*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
 					((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
 				summe++;
-				if (!ENTITIES[i].f_17c.p) {
+				if (!ENTITIES[i].assigned_action.p) {
 					treffer++;
 				}
 			}
@@ -2831,7 +2831,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 						for (i = 0; anzahl < ressourcen_zahl && i < 768; i++) {
 							if (ENTITIES[i].entity_index.u16 != 0xffff &&
 								ENTITIES[i].home_building.p == meister->home_building.p && ENTITIES[i].role_id.u8 &&
-								!ENTITIES[i].f_17c.p && ENTITIES[i].character_instance.p &&
+								!ENTITIES[i].assigned_action.p && ENTITIES[i].character_instance.p &&
 								*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
 									((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
 								nachricht.candidate_entity_ids[anzahl] = ENTITIES[i].entity_id.s32;
@@ -2890,7 +2890,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 					for (i = 0; anzahl < ressourcen_zahl && i < 768; i++) {
 						if (ENTITIES[i].entity_index.u16 != 0xffff &&
 							ENTITIES[i].home_building.p == meister->home_building.p && ENTITIES[i].role_id.u8 &&
-							!ENTITIES[i].f_17c.p && ENTITIES[i].character_instance.p &&
+							!ENTITIES[i].assigned_action.p && ENTITIES[i].character_instance.p &&
 							*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
 								((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
 							nachricht.candidate_entity_ids[anzahl] = ENTITIES[i].entity_id.s32;
@@ -3011,7 +3011,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 				for (i = 0; anzahl < ressourcen_zahl && i < 768; i++) {
 					if (ENTITIES[i].entity_index.u16 != 0xffff &&
 						ENTITIES[i].home_building.p == meister->home_building.p && ENTITIES[i].role_id.u8 &&
-						!ENTITIES[i].f_17c.p && ENTITIES[i].character_instance.p &&
+						!ENTITIES[i].assigned_action.p && ENTITIES[i].character_instance.p &&
 						*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
 							((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
 						nachricht.candidate_entity_ids[anzahl] = ENTITIES[i].entity_id.s32;
@@ -3048,7 +3048,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 			anzahl = 0;
 			for (i = 0; anzahl < ressourcen_zahl && i < 768; i++) {
 				if (ENTITIES[i].entity_index.u16 != 0xffff && ENTITIES[i].home_building.p == meister->home_building.p &&
-					ENTITIES[i].role_id.u8 && !ENTITIES[i].f_17c.p && ENTITIES[i].character_instance.p &&
+					ENTITIES[i].role_id.u8 && !ENTITIES[i].assigned_action.p && ENTITIES[i].character_instance.p &&
 					*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
 						((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
 					nachricht.candidate_entity_ids[anzahl] = ENTITIES[i].entity_id.s32;
@@ -3979,13 +3979,13 @@ void ai_PlanMasterProduction(Master47de* master)
 	if ((*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 8 &&
 		(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) != 0xd) {
 		for (i = 0; i < ai_GoodsPlanCount; i++) {
-			if (ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id == e->f_1bc) {
+			if (ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id == e->ai_planned_goods_id) {
 				if (ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].capacity >=
 						PROT(ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id).value_036 &&
 					ai_CanProduceGood((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i], 1) != 0) {
 					ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].flags |= 8;
 					ai_PlanGoodIngredients((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i]);
-					e->f_1bc = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id;
+					e->ai_planned_goods_id = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id;
 					found = 1;
 				}
 				break;
@@ -3994,18 +3994,18 @@ void ai_PlanMasterProduction(Master47de* master)
 		e->f_1b4.u32 &= ~0x100;
 	}
 	else if ((e->f_1b4.u32 & 0x100) == 0) {
-		e->f_1bc = 0;
+		e->ai_planned_goods_id = 0;
 		e->f_1b4.u32 |= 0x100;
 	}
-	else if (e->f_1bc != 0) {
+	else if (e->ai_planned_goods_id != 0) {
 		for (i = 0; i < ai_GoodsPlanCount; i++) {
-			if (ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id == e->f_1bc) {
+			if (ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id == e->ai_planned_goods_id) {
 				if (ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].capacity >=
 						PROT(ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id).value_036 &&
 					ai_CanProduceGood((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i], 1) != 0) {
 					ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].flags |= 8;
 					ai_PlanGoodIngredients((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i]);
-					e->f_1bc = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id;
+					e->ai_planned_goods_id = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id;
 					found = 1;
 				}
 				break;
@@ -4044,7 +4044,8 @@ void ai_PlanMasterProduction(Master47de* master)
 									(char*) e,
 									(int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i]
 								);
-								e->f_1bc = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id;
+								e->ai_planned_goods_id =
+									(unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id;
 								sprintf(
 									msg,
 									"Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
@@ -4056,7 +4057,8 @@ void ai_PlanMasterProduction(Master47de* master)
 						else {
 							ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].flags |= 8;
 							ai_PlanGoodIngredients((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i]);
-							e->f_1bc = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id;
+							e->ai_planned_goods_id =
+								(unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[i].goods_id;
 							sprintf(
 								msg,
 								"Produktion von %s starten, da Humanplayer es so will.",
@@ -4099,7 +4101,7 @@ void ai_PlanMasterProduction(Master47de* master)
 			ai_CanProduceGood((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]], 1) != 0) {
 			ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]].flags |= 8;
 			ai_PlanGoodIngredients((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]]);
-			e->f_1bc = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]].goods_id;
+			e->ai_planned_goods_id = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]].goods_id;
 			sprintf(
 				msg,
 				"Produktion von %s starten",
@@ -4127,7 +4129,7 @@ void ai_PlanMasterProduction(Master47de* master)
 					ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]].stock &&
 			ai_CanProduceGood((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]], 0) != 0) {
 			ai_PlanGoodIngredients((char*) e, (int*) &ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]]);
-			e->f_1bc = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]].goods_id;
+			e->ai_planned_goods_id = (unsigned short) ai_GoodsPlanBuffer.ai_ProductionGoodsPlans[order[i]].goods_id;
 			sprintf(
 				msg,
 				"Produktion von %s starten obwohl Rohstoffe fehlen",
@@ -4136,7 +4138,7 @@ void ai_PlanMasterProduction(Master47de* master)
 			goto tail;
 		}
 	}
-	e->f_1bc = 0;
+	e->ai_planned_goods_id = 0;
 tail:
 	ai_ClearUnusedPlannedStorage((void*) rec1);
 	ai_PlanResourceRestock((int) e, (void*) rec1);

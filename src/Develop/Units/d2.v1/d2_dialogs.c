@@ -6331,11 +6331,11 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 					gen_mitte[3].entity_id_tmp = verwandter->entity_index.u16;
 				}
 			}
-			verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(wurzel->f_64);
+			verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(wurzel->father_entity_id);
 			if (verwandter) {
 				gen_eltern[1].entity_id_tmp = verwandter->entity_index.u16;
 			}
-			verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(wurzel->f_60);
+			verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(wurzel->mother_entity_id);
 			if (verwandter) {
 				ENTITY_SLOT* geschwister;
 				int j;
@@ -7456,10 +7456,10 @@ int ob_WerbungPossibleById(int actorId, int targetId)
 	if (actor->spouse_entity_id != -1 && actor->spouse_entity_id != targetId) {
 		return -0x404;
 	}
-	if (actor->f_1b1.u8 > 0) {
+	if (actor->blocked_turns.u8 > 0) {
 		return -0x405;
 	}
-	if (target->f_1b1.u8 > 0) {
+	if (target->blocked_turns.u8 > 0) {
 		return -0x406;
 	}
 	return abs(amt_GetEffectiveRoleLevel(actor->entity_index.u16, 0) -
@@ -9144,7 +9144,7 @@ int d2_RunDivorceAction(char* p)
 	s.sel = -1;
 	s.mode = 0;
 	if (((ENTITY_SLOT*) p)->entity_state.u8 != 6 && ((ENTITY_SLOT*) p)->entity_state.u8 != 7) {
-		if (((ENTITY_SLOT*) p)->f_194.s32 < 8) {
+		if (((ENTITY_SLOT*) p)->action_points.s32 < 8) {
 			return 0x22;
 		}
 		w = gm_CalcPersonWealth(((ENTITY_SLOT*) p)->entity_index.u16);
