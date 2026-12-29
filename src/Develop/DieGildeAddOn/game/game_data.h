@@ -607,7 +607,7 @@ extern void* evt_Console;
 int evt_GetScriptCnt(void);
 char* evt_SearchOperator(char* s, int unused, char* end);
 void* evt_FindSymbol(char* ctx, char* name);
-extern char* evt_GfxScriptStack[0x20];
+extern char* script_stack[0x20];
 extern int evt_GfxScriptStackDepth;
 int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);
 void evt_ProcessInclude(void);

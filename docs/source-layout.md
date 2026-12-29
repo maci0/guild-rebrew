@@ -130,6 +130,17 @@ uses `init_BuildObjectProducerTables` in the early slot and
 `gm_InitObjektHersteller` in the late slot. These slots preserve MSVC 6 object
 layout. The atlas qualifies the server references where the names overlap.
 
+### Allocator and script storage
+
+`m_groups` names the 40-byte allocator root. The four clients define it in
+`m_alloc.c`; both servers select it from their `bss_late.c` archive. Interior
+aliases retain their existing offsets.
+
+The clients define `script_stack` in `script.c` as a 128-byte array of 32 script
+pointers. Its COMMON precedes the separate script aggregate. `commands_d3.c`
+defines the 164-byte `emitter` configuration used by `CreateEmitter`. Both
+client objects retain their COMMON extents.
+
 ### Functions with two bodies
 
 A family difference in one body goes under `REBREW_GOLD` inside it: a member

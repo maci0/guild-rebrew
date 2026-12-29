@@ -4,7 +4,7 @@ Generated from [`data/events/script-slot-lifecycle.json`](../../data/events/scri
 
 [Atlas](../../README.md) / [events](README.md) / [All systems of the game](../app/game-systems.md) / [Event scripts overview](events-overview.md)
 
-The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). evt_ExecuteScripts steps every running slot once per call through evt_ExecuteScript.
+The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). evt_ExecuteScripts steps every running slot once per call through evt_ExecuteScript. The client executor saves and restores the current script pointer through the 32-entry script_stack.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/script-slot-lifecycle)
 

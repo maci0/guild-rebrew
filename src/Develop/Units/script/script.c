@@ -175,7 +175,7 @@ int evt_ReturnValue = 0;
 int evt_BraceDepth = 0;
 int evt_GfxScriptStackDepth = 0;
 /* COMMON: LINK places these by the hash of their names. */
-char* evt_GfxScriptStack[32];
+char* script_stack[32];
 SCRIPT_STORAGE script_Storage;
 /* the lexer counts from 1 */
 
@@ -2469,7 +2469,7 @@ void evt_ExecuteScript(char* s)
 	saved = -1;
 	evt_LastGfxScriptId = -1;
 	if (evt_GfxScriptStackDepth < 0x20) {
-		evt_GfxScriptStack[evt_GfxScriptStackDepth] = evt_CurrentScript;
+		script_stack[evt_GfxScriptStackDepth] = evt_CurrentScript;
 		evt_GfxScriptStackDepth++;
 	}
 	evt_CurrentScript = s;
@@ -2478,8 +2478,8 @@ void evt_ExecuteScript(char* s)
 		c = *(char**) (s + 0xc94);
 		if (c != 0 && *(int*) (c + 0x30) != *(int*) (s + 0x104) && *(int*) (c + 0x2c) != *(int*) (s + 0x104)) {
 			if (evt_GfxScriptStackDepth > 0) {
-				evt_CurrentScript = evt_GfxScriptStack[--evt_GfxScriptStackDepth];
-				evt_GfxScriptStack[evt_GfxScriptStackDepth] = 0;
+				evt_CurrentScript = script_stack[--evt_GfxScriptStackDepth];
+				script_stack[evt_GfxScriptStackDepth] = 0;
 			}
 			return;
 		}
@@ -2500,8 +2500,8 @@ void evt_ExecuteScript(char* s)
 		}
 	}
 	if (evt_GfxScriptStackDepth > 0) {
-		evt_CurrentScript = evt_GfxScriptStack[--evt_GfxScriptStackDepth];
-		evt_GfxScriptStack[evt_GfxScriptStackDepth] = 0;
+		evt_CurrentScript = script_stack[--evt_GfxScriptStackDepth];
+		script_stack[evt_GfxScriptStackDepth] = 0;
 	}
 }
 

@@ -5,7 +5,7 @@
   "parent": "events-overview",
   "subsystem": "events",
   "kind": "lifecycle",
-  "summary": "The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). evt_ExecuteScripts steps every running slot once per call through evt_ExecuteScript.",
+  "summary": "The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). evt_ExecuteScripts steps every running slot once per call through evt_ExecuteScript. The client executor saves and restores the current script pointer through the 32-entry script_stack.",
   "stateVar": "script +0x124 (flags), +0x100 (id), +0xc60 (waiting command)",
   "sources": [
     {

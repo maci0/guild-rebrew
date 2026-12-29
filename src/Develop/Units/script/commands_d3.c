@@ -316,7 +316,7 @@ int d3t_DeleteRain(int value);
 extern Emitter* d3ps_Create(int, const char*, Flags, float, int, void (*)(void));
 /* StopCameraFlight: d3_FreeObjectAnimation(d3_ActiveCamera); zero [0x6310e8] and [0x6310e4]. */
 void d3a_DeleteObject(void*);
-extern EMITTER_CONFIG evt_DefaultEmitterConfig;
+extern EMITTER_CONFIG emitter;
 void d3ps_CreateEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
 
 #if !defined(REBREW_GOLD)
@@ -341,7 +341,7 @@ int SetEmitterRebirthFill();
 void ecmd_CreateObject(int* x, int* y, int* z, int* nameRef);
 #endif
 
-EMITTER_CONFIG evt_DefaultEmitterConfig;
+EMITTER_CONFIG emitter;
 
 /* ADDRESS: GOLDDETL 0x0040d3b0 */
 /* ADDRESS: GOLDDE 0x0040d680 */
@@ -1582,7 +1582,7 @@ void CreateEmitter(
 	len = 0xa4;
 #ifdef NOASM
 	{
-		char* fill_dst_ = (char*) (&evt_DefaultEmitterConfig);
+		char* fill_dst_ = (char*) (&emitter);
 		int fill_len_ = (int) (len);
 
 		while (fill_len_-- > 0) {
@@ -1597,7 +1597,7 @@ void CreateEmitter(
 	 * (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, offset evt_DefaultEmitterConfig ; edi = destination
+		mov edi, offset emitter ; edi = destination
 		mov ebx, len                             ; ebx = byte count
 		xor eax, eax                             ; fill value 0
 		lea ecx, [edi+edi*2]                     ; ecx = 3 * destination
@@ -1615,29 +1615,29 @@ void CreateEmitter(
 	}
 	/* clang-format on */
 #endif
-	evt_DefaultEmitterConfig.head = *u.p;
-	evt_DefaultEmitterConfig.f10 = 10.0f;
-	evt_DefaultEmitterConfig.f50 = 50.0f;
-	evt_DefaultEmitterConfig.f30 = 30.0f;
-	evt_DefaultEmitterConfig.v60 = d3_BasisUpX;
-	evt_DefaultEmitterConfig.v64 = d3_BasisUpY;
-	evt_DefaultEmitterConfig.v68 = d3_BasisUpZ;
-	evt_DefaultEmitterConfig.one = 1.0f;
-	evt_DefaultEmitterConfig.f255 = 255.0f;
-	evt_DefaultEmitterConfig.n14 = 0x14;
-	evt_DefaultEmitterConfig.na0 = 0xa0;
-	evt_DefaultEmitterConfig.nb4 = 0xb4;
-	evt_DefaultEmitterConfig.b9e = 0xff;
-	evt_DefaultEmitterConfig.b9d = 0xff;
-	evt_DefaultEmitterConfig.b9c = 0xff;
-	evt_DefaultEmitterConfig.b9f = 0;
-	evt_DefaultEmitterConfig.flags |= 0x20;
+	emitter.head = *u.p;
+	emitter.f10 = 10.0f;
+	emitter.f50 = 50.0f;
+	emitter.f30 = 30.0f;
+	emitter.v60 = d3_BasisUpX;
+	emitter.v64 = d3_BasisUpY;
+	emitter.v68 = d3_BasisUpZ;
+	emitter.one = 1.0f;
+	emitter.f255 = 255.0f;
+	emitter.n14 = 0x14;
+	emitter.na0 = 0xa0;
+	emitter.nb4 = 0xb4;
+	emitter.b9e = 0xff;
+	emitter.b9d = 0xff;
+	emitter.b9c = 0xff;
+	emitter.b9f = 0;
+	emitter.flags |= 0x20;
 	/* Blend bit 0 of byte 2 with *tagFlag, then set bit 1. The xor form keeps
 	 * the old byte in al so it cannot rise above the 0xff stores. */
 	u.b[2] = (((u.b[2] ^ *tagFlag) & 1) ^ u.b[2]);
 	u.b[2] = (u.b[2] | 2);
 	u.b[0] = *tagLow;
-	d3ps_CreateEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &evt_DefaultEmitterConfig);
+	d3ps_CreateEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &emitter);
 }
 #pragma optimize("", on)
 

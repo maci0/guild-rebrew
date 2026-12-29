@@ -22624,25 +22624,25 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x117640a0"]
 file = "src/bss_layout/bss_late.c"
-name = "m_AllocRoot"
+name = "m_groups"
 kind = "GLOBAL"
 type = "struct ALLOC_GROUP_NODE"
 size = 40
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-11-20T17:34:23+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "object"
-link_symbol = "_g_alloc_root_name"
+link_symbol = "_m_groups"
 status = "EXACT"
 
 ["SERVER.0x117640a0".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "90989e51d0de146548c4b884c9d539cd39bc68fc09cfa3f62c48b6424dfd4a20"
-definition_hash = "4daaa2a210c8ca67a1b89e1e203165de186d59f5f383bc80a72c0e13ded6ab6e"
+status = "EXACT"
+input_hash = "0367ef4857f2d0444c36f1cecc51718a62ca60127a15625cd906c6ef313f87cb"
+definition_hash = "69e51f08454e79a1c7648d7d04c534bf85951ce6c8f427706515f1d82630c0bc"
 built_va = "0x117640a0"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640a4"]
 file = "src/bss_layout/bss_late.c"
@@ -22651,21 +22651,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T16:37:02+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot at +4; int, 4 bytes; backing struct ALLOC_GROUP_NODE (40 bytes) at 0x117640a0, no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640a4".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "927dd5086d98c31f0fc127baa3eae3564bc78ade5ba7da495f00955d7881c7d9"
-definition_hash = "508e73ad1e9f089593422e814be719ef956b575c895543731383c4fb3c2c2259"
+status = "EXACT"
+input_hash = "ade619da4a029e53b3947a0c2ab46b09f625e735bad4ac7fa592e01107f5d108"
+definition_hash = "0a95b7a89d735b7a668f954716603248a48b336859ebfdf986019c0545783897"
 built_va = "0x117640a4"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640a8"]
 file = "src/bss_layout/bss_late.c"
@@ -22675,21 +22675,21 @@ type = "char[8]"
 size = 8
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-08T03:22:56+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 link_symbol = "_m_AllocRoot_layout_at_8"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 8; char[8], 8 bytes; no separate allocation."
 status = "EXACT"
 
 ["SERVER.0x117640a8".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "fbffc59896793a3a331f8c4a0bb0b5ac2f2b4e4828c94430f3065c1f2509d721"
-definition_hash = "365879171e3cd370c3ee66fd77ebabe9a1dee62c044722b2b85bcf26c5265f10"
+status = "EXACT"
+input_hash = "13f09b906cd5bcce7bfd7126c7c7d797d19f712bce9b65333ff93a2a31b5ba66"
+definition_hash = "3f112ac148d9158ecf0e541a41eedc4102d4a804fee5ef96ab4f733d38b53850"
 built_va = "0x117640a8"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640b0"]
 file = "src/bss_layout/bss_late.c"
@@ -22698,21 +22698,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 16; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640b0".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "d34a5228e90b40569b1297669c53994c6c345aeafa3ddd97ef7fe24b34508811"
-definition_hash = "ae8db10fb700f7947204236dd478bba2780fd19e0fe28553cbbea46372c3c73b"
+status = "EXACT"
+input_hash = "e1c84fff31b7060e40d699c9a85d781172f9da53a4ef2cc2babefbd869d8fd94"
+definition_hash = "4039c3bd0ee182b38d73507bdb1f01915917846b7d9c4d1bec57919c123d869d"
 built_va = "0x117640b0"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640b4"]
 file = "src/bss_layout/bss_late.c"
@@ -22721,21 +22721,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 20; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640b4".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "57fe92e6736ab7999bc5d90bf37f41142a8a899c54e064a8f1c246e26214a8b2"
-definition_hash = "3f7e29624093f23ae56be2b305a490d0e8d7f992379bd8b7dbb090f650a5c366"
+status = "EXACT"
+input_hash = "ed4bd2c5aaca4d31dd50f376fc8a8c1886975735237b2ff19b1146cbb28fdea1"
+definition_hash = "8818b8900140b43e8fc292b5d8ccceb76b8e2a36105ed60a840f67b8ca2da523"
 built_va = "0x117640b4"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640b8"]
 file = "src/bss_layout/bss_late.c"
@@ -22744,21 +22744,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 24; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640b8".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "5d4f68fea76c324d1b8f39c8d68e2b805d358afcacd4aa1fefcce587e4c50c0b"
-definition_hash = "ad5c79344e028f81863474fda35c890893c96db4ba138a4b487f69555ef1dae9"
+status = "EXACT"
+input_hash = "7482802261de230c2370b22fd54d6adc859c9cbe2822841164f25fb8ec1bec07"
+definition_hash = "0ed1282dbcc3f1c9d2c098eeecb66492a4b472e1b46bb2e44fdd75e510bb5139"
 built_va = "0x117640b8"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640bc"]
 file = "src/bss_layout/bss_late.c"
@@ -22767,21 +22767,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 28; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640bc".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "279b800fac23f7557d51f564fd153df4959ac5fcd7bd3bbec885be99c411d16c"
-definition_hash = "552bec00bf8e6e3f90468ba946ad66af1a4beadf3922c256febc3aabf6f22a98"
+status = "EXACT"
+input_hash = "e33d3d8ed3b55de19fe265ae69b6edb2865518d2ed4956d6a77c22a2b553400e"
+definition_hash = "9425a9fc263daf54a693973e03a84a219b4d18c491916e70d865b7593c334732"
 built_va = "0x117640bc"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640c0"]
 file = "src/bss_layout/bss_late.c"
@@ -22790,21 +22790,21 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 32; int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640c0".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "18ad635621438cd5a3814c2ccf1041a35f78ff6be2398ac83e519681df1f527e"
-definition_hash = "6f2feb3c78134df61506ce1ab5eaf6995ad2aef72226a40b2eda2ecc4dd3ba92"
+status = "EXACT"
+input_hash = "5bfc9fbbf91ecba542d940476011730ea56c0ff50390e5aefa81c0c17f9a2a55"
+definition_hash = "44a652467a6d74cb660bb87960dbd8440a9d38303819ff21b2a942e413ab4ec7"
 built_va = "0x117640c0"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640c4"]
 file = "src/bss_layout/bss_late.c"
@@ -22813,21 +22813,21 @@ kind = "GLOBAL"
 type = "struct ALLOC_GROUP_NODE*"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "alias"
-backing = "m_AllocRoot"
-status = "EXACT"
+backing = "m_groups"
 note = "Interior view of m_AllocRoot (0x117640a0) at offset 36; struct ALLOC_GROUP_NODE*, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x117640c4".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "f9a1440917353edbe12ace935788b983fc81e71acb6baf68a8027220205fd06c"
-definition_hash = "296c04fcb29dcf99ba4eb973ddbcf693c8f0234387e62708e5b9f27021c0a7b1"
+status = "EXACT"
+input_hash = "04233fb39686758d5901dd2e8cbea962751bde6137342987d5021c26f56c742b"
+definition_hash = "c5de6044798215f1c6a7a7c5b7b05417ba1fe8e7f07ce9d4000f344029aea53f"
 built_va = "0x117640c4"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:39+00:00"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T05:46:02+00:00"
 
 ["SERVER.0x117640c8"]
 file = "src/bss_layout/bss_late.c"
@@ -29209,12 +29209,12 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0145e1e0"]
 storage_kind = "object"
 type = "char *[0x20]"
-name = "evt_GfxScriptStack"
+name = "script_stack"
 size = 128
 section = ".bss"
 note = "storage object established from GOLD twin 0x0042ada0 xrefs, original owning TU unknown, citing data-evidence2.md. GOLD twin of TL g_14c9320: char pointer stack base 0x0145e1e0, 0x20 elements, 128 bytes, loads at base minus 4 after decrement, no source definition, owner unknown"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:13+00:00"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x0145e1e0".verification]
@@ -100063,11 +100063,11 @@ definition_hash = "1effd14129f5451933c96278fb57b43fbc4ba03710f1a65522bf114f46573
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01461400"]
 type = "struct ALLOC_GROUP_NODE"
-name = "m_AllocRoot"
+name = "m_groups"
 size = 40
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:02+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 
@@ -100492,21 +100492,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01468620"]
 type = "EMITTER_CONFIG"
-name = "evt_DefaultEmitterConfig"
+name = "emitter"
 size = 164
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T05:46:02+00:00"
+status = "EXACT"
 
 ["GOLD.0x01468620".verification]
-status = "DISPLACED"
 writer = "verify"
-input_hash = "b4093b1d3ffe90b1cbbcc1520c4819da90d53054bed36a796f147f0a9b0db6ae"
+status = "EXACT"
+input_hash = "324d38bc5997de8086fc53f469390c5e56280fd9d4e28430332a5b143f6b4b00"
 definition_hash = "df1e7ab8422b2caee66132361e296ff6cda48bfa40074d9ef2236a3b0126c9a8"
-built_va = "0x1cf0e58"
+built_va = "0x1468620"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-29T05:46:02+00:00"
 ["GOLD.0x014696e0"]
 type = "struct path_421350"
 name = "ch_Path"
@@ -127114,11 +127114,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cc5c0"]
 type = "struct ALLOC_GROUP_NODE"
-name = "m_AllocRoot"
+name = "m_groups"
 size = 40
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 status = "EXACT"
@@ -127721,11 +127721,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-28T10:18:44+00:00"
 ["GOLDTL.0x014cfb60"]
 type = "EMITTER_CONFIG"
-name = "evt_DefaultEmitterConfig"
+name = "emitter"
 size = 164
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cfb60".verification]
@@ -140342,11 +140342,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x014714c0"]
 type = "struct ALLOC_GROUP_NODE"
-name = "m_AllocRoot"
+name = "m_groups"
 size = 40
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:02+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 
@@ -140637,11 +140637,11 @@ backing = "ctr_KeyDown"
 
 ["GOLDDETL.0x01474a60"]
 type = "EMITTER_CONFIG"
-name = "evt_DefaultEmitterConfig"
+name = "emitter"
 size = 164
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-29T05:43:42+00:00"
 
 ["GOLDDETL.0x01475b20"]
 type = "struct path_421350"
@@ -141900,26 +141900,26 @@ placement_method = "identical-image"
 measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x11760c80"]
 type = "struct ALLOC_GROUP_NODE"
-name = "m_AllocRoot"
+name = "m_groups"
 size = 40
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:25+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T05:46:02+00:00"
 storage_kind = "object"
-link_symbol = "_g_alloc_root_name"
+link_symbol = "_m_groups"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11760c80 (_m_AllocRoot in src/bss_layout/bss_late.c)."
 status = "EXACT"
 
 ["SERVERDE.0x11760c80".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "f2a5af3a855ca9bf8bbbbefb05da16a78dc762b10c6431622c73f8bf9090d4f5"
-definition_hash = "be37bdea98fdacd0e25cb931bc25d16fb8644e7d68e14c7a56d76228076c1a22"
+status = "EXACT"
+input_hash = "4ccba62abd38002831102505eec7c7b9f403452c53183d9e96944b608b6a205a"
+definition_hash = "dd921c8fdfd82ebf4351439f55fcfc4493bfbcb02ade6bfa78f9b26d1d94abe1"
 built_va = "0x11760c80"
-placement_method = "identical-image"
-measured_at = "2026-12-26T06:15:42+00:00"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T05:46:02+00:00"
 ["SERVERDE.0x11760cc0"]
 type = "char[8192]"
 name = "err_Buffer"
@@ -193478,13 +193478,13 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0145e1e0"]
-name = "evt_GfxScriptStack"
+name = "script_stack"
 type = "char *[0x20]"
 size = 128
 section = ".bss"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:46+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:13+00:00"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x01460260"]
@@ -193811,12 +193811,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x01461400"]
-name = "m_AllocRoot"
+name = "m_groups"
 type = "struct ALLOC_GROUP_NODE"
 size = 40
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:38:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:02+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/m_alloc/m_alloc.c"
 
@@ -194371,12 +194371,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x01468620"]
-name = "evt_DefaultEmitterConfig"
+name = "emitter"
 type = "EMITTER_CONFIG"
 size = 164
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-29T05:43:28+00:00"
 
 ["GOLDDE.0x01468ae0"]
 name = "ch_CharacterStock"
@@ -202443,44 +202443,56 @@ updated_at = "2026-12-26T04:58:00+00:00"
 ["GOLD.0x01461404"]
 name = "g_alloc_root_name_4"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01461410"]
 name = "g_alloc_root_size_total"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01461414"]
 name = "g_alloc_root_count"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01461418"]
 name = "g_alloc_root_size_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x0146141c"]
 name = "g_alloc_root_count_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01461420"]
 name = "g_alloc_root_spare"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLD.0x01463568"]
 name = "dd_BytesPerPixel"
@@ -208242,14 +208254,14 @@ type = "char *"
 size = 4
 
 ["GOLDTL.0x014c9320"]
-name = "evt_GfxScriptStack"
+name = "script_stack"
 type = "char *[32]"
 size = 128
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:46:02+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014c9320".verification]
@@ -208387,44 +208399,56 @@ updated_at = "2026-12-26T04:58:04+00:00"
 ["GOLDTL.0x014cc5c4"]
 name = "g_alloc_root_name_4"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5d0"]
 name = "g_alloc_root_size_total"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5d4"]
 name = "g_alloc_root_count"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5d8"]
 name = "g_alloc_root_size_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5dc"]
 name = "g_alloc_root_count_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014cc5e0"]
 name = "g_alloc_root_spare"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDTL.0x014ce72c"]
 name = "d3d_DeviceType"
@@ -214736,44 +214760,56 @@ updated_at = "2026-12-26T04:58:02+00:00"
 ["GOLDDE.0x01461404"]
 name = "g_alloc_root_name_4"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01461410"]
 name = "g_alloc_root_size_total"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01461414"]
 name = "g_alloc_root_count"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01461418"]
 name = "g_alloc_root_size_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x0146141c"]
 name = "g_alloc_root_count_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01461420"]
 name = "g_alloc_root_spare"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDE.0x01463568"]
 name = "dd_BytesPerPixel"
@@ -220292,14 +220328,14 @@ type = "char *"
 size = 4
 
 ["GOLDDETL.0x0146e2a0"]
-name = "evt_GfxScriptStack"
+name = "script_stack"
 type = "char *[32]"
 size = 128
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:36:50+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:43:13+00:00"
 
 ["GOLDDETL.0x01470330"]
 name = "evt_KeywordWhile"
@@ -220421,44 +220457,56 @@ updated_at = "2026-12-28T12:40:26+00:00"
 ["GOLDDETL.0x014714c4"]
 name = "g_alloc_root_name_4"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714d0"]
 name = "g_alloc_root_size_total"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714d4"]
 name = "g_alloc_root_count"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714d8"]
 name = "g_alloc_root_size_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714dc"]
 name = "g_alloc_root_count_max"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x014714e0"]
 name = "g_alloc_root_spare"
 storage_kind = "alias"
-backing = "m_AllocRoot"
+backing = "m_groups"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-29T05:43:05+00:00"
 
 ["GOLDDETL.0x0147362c"]
 name = "d3d_DeviceType"
