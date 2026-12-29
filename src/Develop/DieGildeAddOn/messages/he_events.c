@@ -5074,14 +5074,15 @@ void he_RunAction0x5a(char* action)
 	}
 }
 
+#if !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLD 0x005491f0 */
 /* ADDRESS: GOLDDETL 0x00537600 */
-/* ADDRESS: GOLDDE 0x00549040 */
 void he_StartPeriodicStipend(char* u)
 {
 	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 }
+#endif
 
 /* ADDRESS: GOLD 0x00549230 */
 /* ADDRESS: GOLDTL 0x00551250 */
@@ -5110,6 +5111,15 @@ void he_RunPeriodicStipend(char* u)
 		break;
 	}
 }
+
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x00549040 */
+void he_StartPeriodicStipend(char* u)
+{
+	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
+	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
+}
+#endif
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005512f0 */

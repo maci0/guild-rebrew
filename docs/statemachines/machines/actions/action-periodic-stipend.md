@@ -69,6 +69,7 @@ stateDiagram-v2
 
 ## Notes
 
+- German DirectDraw places the recurring callback before its initializer. Their native entries are 0x00548fa0 and 0x00549040.
 - The loop ends when the decremented counter equals 0, so a start value of 0 or less never ends by itself.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - GOLD 0x00549230 and GOLDDETL 0x00537640 have the same size (159 bytes).
