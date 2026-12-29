@@ -453,7 +453,6 @@ int htk_Save(int saveStream)
 
 /* --- htk_Load.c --- */
 
-extern int d2_ScreenshotIndex;
 /* ADDRESS: GOLD 0x00589e00 */
 /* ADDRESS: GOLDTL 0x00592370 */
 /* ADDRESS: GOLDDETL 0x00578020 */

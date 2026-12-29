@@ -2443,7 +2443,6 @@ void ob_KarrenVerkaufen(int n, char** items)
 #pragma intrinsic(memset)
 
 /* SIZE 0xe */
-extern unsigned char cm_LastCartEscortCount;
 
 /* HE_MESSAGE_HEADER (0x58) plus the cart-transfer tail written below. */
 #pragma pack(push, 1)
@@ -3071,7 +3070,6 @@ typedef struct {
 	char selected_entity_list[0x80];
 } TRADE_PANEL_BUFFERS;
 
-extern char* d2_InventoryPanelEntity;
 extern int d2_SelectedEntityUiFlags;
 D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 int d2_ScrollbarDownButtonId;
@@ -10669,11 +10667,6 @@ int ob_PotionActiveInBuilding(BUILDING_RECORD* entity, int objekt_id)
 
 /* --- gm_TickStampedItems.c --- */
 extern unsigned short gm_LocalPlayerSlot;
-extern int g_6f2f68;
-extern int g_6f2f6c;
-extern int g_6f2f70;
-extern unsigned short g_6f2f74;
-extern int g_6f2f78;
 extern unsigned char gm_ActiveTownIndex;
 
 typedef struct INV_STAMPED_ENTITY_SLOT {
@@ -11092,7 +11085,6 @@ void d2_ResetTrainingRows(void)
 }
 
 /* --- d2_UpdateTrainingRows.c --- */
-extern int d2_TrainingRowCount;
 #if defined(REBREW_GOLD)
 
 #define TRAINING_ENTITY_LIST_END ((int) &hud_State.d3_DaylightCloudFactor)
@@ -11116,8 +11108,6 @@ int gm_MapEntityToCategorySlot(int);
 void d2_AddDisplayCounter(int key, int amt);
 #else
 #define TRAINING_ENTITY_LIST_END ((int) hud_State.ch_ContextCharacters + 0x80)
-
-extern char* lpObjektePROT;
 
 int d2_AddWindowField(int, int, int, int, int);
 
@@ -12583,7 +12573,6 @@ int ob_PlayerStatsGeldOpen(void)
 #endif
 
 /* --- d2_CreateGebaeudeListPanel.c --- */
-extern int d2_PlayerStatsBuildingCount;
 
 int d2_PopulateOwnerBuildingList(unsigned short*, int, int*);
 

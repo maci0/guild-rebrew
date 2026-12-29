@@ -403,7 +403,6 @@ char d3_EnumObjectsUniverseNoUserData(char* scene, char* node, unsigned int flag
 
 /* --- TransformPoints.c --- */
 #ifdef REBREW_GOLD
-extern char d3_FogEnabled;
 extern unsigned char d3_HardwareRendering;
 #if defined(REBREW_GOLD)
 volatile float d3_FogVertexDistSquared;
@@ -418,7 +417,6 @@ extern char d3_MirrorClipContext[];
 extern void* d3_PolyList1;
 extern void* d3_PolyList2;
 #endif
-extern char d3_HardwareAvailable;
 
 /* ADDRESS: GOLD 0x00438f60 */
 /* ADDRESS: GOLDDE 0x00438f60 */
@@ -3123,11 +3121,8 @@ void d3_DrawPolys(void)
 #endif
 
 /* --- d3_GetLastRenderedFaceCount.c --- */
-extern int d3_LastRenderedFaceCount;
-extern int d3_LastFrameFaceCount;
 extern int d3_LastRenderedVertexCount;
 extern int d3_LastFrameVertexCount;
-extern int d3_LastFramePolyCount;
 extern int d3_LastSceneAuxStat;
 extern int d3_LastSceneStat;
 #if !defined(REBREW_GOLD)
@@ -6661,7 +6656,6 @@ extern void* d3_MirrorObject;
 extern int d3_LastFrameVisibleVertexCount;
 extern int d3_LastFrameShadowFaceCount;
 extern int d3_LastFrameTextureBytes;
-extern int d3_LastFrameVertexCount;
 #else
 extern int d3_LastFrameVisibleVertexCount, d3_LastFrameShadowFaceCount, d3_LastFrameTextureBytes;
 #endif
@@ -6959,12 +6953,6 @@ void d3_Draw(unsigned int pass, int update_animated_materials)
 #endif
 
 /* --- d3_Advance.c --- */
-extern unsigned int d3_SceneFrameRate;
-extern unsigned int d3_SceneShortFrameRate;
-extern unsigned int d3_SceneFrameCount;
-extern unsigned int d3_SceneLastFrameTick;
-extern unsigned int d3_SceneLastShortTick;
-extern unsigned int d3_SceneShortFrameCount;
 #ifdef REBREW_GOLD
 char d3a_AdvanceObject(char* object, void* ctx);
 #endif

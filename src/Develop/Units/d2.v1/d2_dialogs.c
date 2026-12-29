@@ -3333,7 +3333,6 @@ void d2_UpdateMatchAttitudeBars(unsigned short* self, unsigned int n, Match* arr
 }
 
 /* --- d2_ShowTabbedSelectionDialog.c --- */
-extern unsigned int d2_SelectionDialogActiveTab;
 
 /* Private layout views inferred from native accesses; they allocate no
  * storage and are visible only to this translation unit. */
@@ -5051,8 +5050,6 @@ void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
 #endif
 
 /* --- d2_RunProdSettingsDialog.c --- */
-
-extern int d2_ProdSettingsFocusMode;
 
 typedef struct ProdSettingsConfig {
 	unsigned int flags;
@@ -8030,8 +8027,6 @@ void d2_DrawMoodHistoryGraph(MOOD_GRAPH_VALUES s, int w, int h)
 /* SIZE 0x14 */
 typedef GRAPH_SAMPLE Sample;
 
-extern GRAPH_SAMPLE gm_CityHistorySamples[16];
-
 /* ADDRESS: GOLDDETL 0x005b51e0 */
 /* ADDRESS: GOLDDE 0x005c7560 */
 void d2_DrawYellowHistoryGraph(GRAPH_VALUE cur, int w, int h)
@@ -8439,8 +8434,6 @@ typedef struct DLG_67_Ent {
 	char pad60[0x294];
 } DLG_67_Ent;
 /* SIZE 0x2f4 */
-
-extern unsigned short d2_CityStatsSeriesMask;
 
 int d2_TutorialAllowsFlag(int a);
 void d2_DispatchTutorialInput(int a, int b, int c, int d);

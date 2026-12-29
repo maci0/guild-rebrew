@@ -2658,7 +2658,6 @@ void gm_CollectAllTaxes(void)
 }
 
 /* --- gm_RefreshEntityChainStats.c --- */
-extern int gm_QueuedCommandCount;
 #if defined(REBREW_GOLD)
 
 int sim_eval_ReichsterEinwohner(short* out, int* value);

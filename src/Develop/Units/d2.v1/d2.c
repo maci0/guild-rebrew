@@ -237,21 +237,6 @@ typedef struct D2_0_VfsEntry {
 } D2_0_VfsEntry;
 /* SIZE 0x54 */
 
-extern int d2_ResourceCount;
-extern int d2_LastTextHeight;
-extern int d2_LastTextWidth;
-extern char* d2_CurrentWindow;
-extern int d2_OpenWindowCount;
-extern int d2_RenderedFrameCounter;
-extern int d2_MaxAllocatedElementId;
-extern int d2_ResourceCacheBytes;
-extern char* d2_CurrentFontBank;
-extern char* d2_BlackTexture;
-extern void** d2_ZOrderStack;
-extern FILE* d2_ResourceFile;
-extern char* d2_DirtyRectBuffers;
-extern char* d2_RedrawInfo1;
-extern char* d2_RedrawInfo2;
 extern struct DirtyRect* d2_DirtyRects;
 extern char* d2_ExcludedShapeNames;
 
@@ -263,8 +248,6 @@ void gfx_KillSurface(void* o);
 #if defined(REBREW_GOLD)
 extern void* d2_FrontSurface;
 extern char* d2_GoldUiDrawingSurface;
-extern char* d2_DirtyRectBuffers;
-extern char* d2_RedrawInfo1;
 #endif
 
 /* ADDRESS: GOLD 0x00468790 */
@@ -467,9 +450,6 @@ typedef struct {
 
 char d2_MarkupTokens[17152];
 D2_SCREEN_DIMENSION d2_ViewportWidth;
-extern int d2_MarkupRunCount;
-extern int d2_MarkupTextColor;
-extern int d2_SuppressTextOutput;
 
 char* d2_SelectFont(int font);
 int d2_MeasureTextWidth(char* text, int font);
@@ -1031,7 +1011,6 @@ void d2_FlushDirtyRects(void)
 
 /* --- d2_AddDirtyRect.c --- */
 #if defined(REBREW_GOLD)
-extern int d2_DirtyRectCounts[];
 
 typedef struct DirtyRectGold {
 	int x;
@@ -1526,9 +1505,6 @@ typedef struct {
 	unsigned short h;
 	unsigned short pad6;
 } D2_GLYPH;
-
-extern int d2_TooltipTargetElemId;
-extern int d2_TooltipTargetElement;
 
 int d2_MeasureTextWidth(char* s, int font);
 void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags);
@@ -8083,9 +8059,6 @@ void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b)
 
 /* --- d2_DrawWordWrappedText.c --- */
 
-extern int d2_LastTextMinX;
-extern int d2_LastTextMinY;
-
 int d2_DrawSpriteFromSet(int x, int y, int surface, void* font, int c);
 int d2_DrawDimmedSpriteFrame(int x, int y, int surface, void* font, int c);
 int d2_DrawHighlightSprite(int x, int y, int surface, void* font, int c);
@@ -12706,7 +12679,6 @@ void d2_SetEditControlText(int slot, char* text)
 
 /* --- d2_FrameTimerCallback.c --- */
 #if !defined(REBREW_GOLD)
-extern int d2_PreviousFrameCounter;
 
 /* ADDRESS: GOLDTL 0x00470080 */
 void __stdcall d2_FrameTimerCallback(int timerId, int msg, int userData, int reserved1, int reserved2)
@@ -13152,7 +13124,6 @@ void d2_BringFormToFront(int k)
 /* --- d2_LoadForm.c --- */
 #pragma intrinsic(memset)
 
-extern int d2_LoadFormDirectFlag;
 extern int vfs_RootDir;
 
 void* vfs_Tfopen(const char* name, const char* mode, void* root);

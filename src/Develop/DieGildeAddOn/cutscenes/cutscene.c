@@ -125,7 +125,6 @@ void msx_StartMusicIfAllowed();
 void* gm_LookupEntityRecordById(int);
 
 /* --- cut_SkipCombatCutscene.c --- */
-extern int cut_DuelTurnCounter;
 void cut_ResolveSimpleCombat(void*);
 void cmb_CombatLoop(void*, void*);
 
@@ -348,9 +347,6 @@ void d2_AddPageCounterElement(int unused, void* ctx)
 /* --- d2_UpdateVoteTallyIcons.c --- */
 #if !defined(REBREW_GOLD)
 /* Owned (GOLDTL) by src/Develop/Units/d2.v1/d2_AddCouncilSeatMarker.c. */
-extern int d2_VoteRow0Count;
-extern int d2_VoteRow1Count;
-extern int d2_VoteRow2Count;
 
 void d2_SetElementFont(int, int);
 
@@ -1293,8 +1289,6 @@ int d2_RunCouncilVoteDialog(ENTITY_SLOT* subjectEntity, ENTITY_SLOT* candidateA,
 }
 
 /* --- cut_ShowSessionDialog.c --- */
-
-extern int cut_EventLoopFlags;
 
 int d2_RunCouncilVoteDialog(ENTITY_SLOT* voter, ENTITY_SLOT* first, char* second, int* out);
 int amt_GetAmtInstById(unsigned char key, void* out);
@@ -3461,8 +3455,6 @@ typedef struct {
 	int v[6];
 } Chunk24;
 
-extern int cut_SkipMode;
-
 int sb_LoadLocalizedSampleBank(char* name, int x);
 int cut_PlayEventScript(const char* name);
 int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName);
@@ -5497,9 +5489,6 @@ void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int d
 #define SCENE_BUSY_FLAGS ((char*) ((char*) &d3_SceneCtxData.d3_Universes + 0x3d5))
 #endif
 
-extern unsigned char* cut_BlackFadeOverlay;
-extern int he_SalonSceneFlags;
-
 unsigned char* d2_CreateFade(
 	int left,
 	int top,
@@ -6188,9 +6177,6 @@ typedef struct {
 	unsigned char a;
 } D3_SKY_COLOR;
 
-extern int d3_CutsceneSkyDome;
-extern int d3_CutsceneSkyLayer;
-
 #ifdef REBREW_GOLD
 int* d3sky_Create(float a, float b, float c);
 #else
@@ -6596,8 +6582,6 @@ typedef struct {
 	char pad9[0xb];
 } cmd_entry;
 /* SIZE 0x14 */
-
-extern int cut_DuelTurnPhase; /* 0x00772f28 */
 
 /* The second and third callback and the flag of every event kind. */
 int cm_RequestSysMessage(int, void*);
@@ -7938,7 +7922,6 @@ char d3_ApplyObjectTextureSetCallback(char* obj, int* id)
 }
 
 /* --- d2_group.c --- */
-extern unsigned int d2_ProgressBarStartTick;
 typedef struct {
 	char pad0[0xc];
 	int w;
@@ -7953,8 +7936,6 @@ typedef struct {
 	char pad24[0x2d0];
 } Obj2f4;
 typedef List8c_102cbc8 List8c;
-
-extern char d2_MessageBoxActiveLock;
 
 int d2_CreateRadioGroup(int n, ...);
 void d2_UpdateRadioGroup(int);

@@ -969,9 +969,6 @@ void ch_SetCharacterDetail(unsigned char mode)
 }
 
 /* --- ch_Updatelowpoly.c --- */
-extern int ch_LowPolyMode;
-extern int ch_RenderSceneId;
-extern int ch_RenderSectorId;
 
 #if defined(REBREW_GOLD)
 /* d3_animation.h declares d3_FindAnimByName/d3_LoadAnimStream with different
@@ -1633,8 +1630,6 @@ struct kind_404150 {
 	char pad[5];
 	char name[0x47];
 };
-
-extern int ch_AttachFrameValue;
 
 /* Attaches the named motion of a character kind to an object. */
 /* ADDRESS: GOLD 0x00403950 */
@@ -4685,9 +4680,6 @@ typedef struct {
 	int flags;
 } OCCUPIED_CELL;
 
-extern float ch_WalkPathWorldOffset[4];
-extern void* ch_PathGridMap;
-
 unsigned short pf_FindPath();
 
 #define IS_WALKING(walk) ((walk) && (walk)->kind == '-' && (walk)->state == -1)
@@ -5411,7 +5403,6 @@ int ch_StartTurn90Animation(char* owner, float angle)
 /* --- ch_WalkOnPathInit.c --- */
 
 /* Path start offset vector, VA_6B5C38..0x6b5c44. */
-extern char ch_SceneDebugSwitch;
 /* Scratch path of the walk orders. */
 CH_STORAGE ch_Storage;
 
@@ -5600,10 +5591,6 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 /* Plays the surface walking sound for the current path step: picks the
  * material name from the step type and remembers the step type on the object. */
 
-extern int d3snd_FootstepSampleBank;
-extern char ch_cur_stepsample[];
-extern int ch_FootstepVoicesThisFrame;
-
 /* Surface name pools referenced by the reference body. */
 
 char* sb_GetHandle(int, int);
@@ -5758,7 +5745,6 @@ int ch_WalkOnPathAttachAni(char* ev, char* step)
 }
 
 /* --- ch_WalkOnPathHandlePath.c --- */
-extern int ch_Timer;
 
 /* Keep the native declaration order. */
 int vCmp(float* a, float* b, float eps);
@@ -7077,8 +7063,6 @@ void ch_Pause(char* entry)
 }
 
 /* --- ch_Init.c --- */
-extern char* ch_PathGridSceneCache;
-extern char* ch_RenderContextSceneCache;
 
 /* ADDRESS: GOLD 0x0040af90 */
 /* ADDRESS: GOLDTL 0x0040bdc0 */
