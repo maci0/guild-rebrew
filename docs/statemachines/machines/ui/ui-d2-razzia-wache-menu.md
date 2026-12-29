@@ -66,7 +66,7 @@ stateDiagram-v2
 | `click-ausspionieren` | Click contact_GEBAEUDE_AUSSPIONIEREN | The player clicks Gebaeude ausspionieren (spy on a building). |
 | `click-info` | Click ub_INFORMATIONSPERGAMENT | The player clicks the Informationspergament (information parchment). |
 | `click-transport` | Click contact_TRANSPORT | The player clicks the transport spot. |
-| `loop-end` | main_RunFrameLoop returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
+| `loop-end` | MASTER returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
 
 ## Variables
 

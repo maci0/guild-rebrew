@@ -652,7 +652,7 @@ extern int nt_Socket;
 
 #if !defined(REBREW_LEGACY_SERVER_LAYOUT)
 void cm_RequestSysMessage(char kind, char* data);
-extern void main_RunGameLoop(int skipBuildingInit);
+extern void main_PlayGame(int skipBuildingInit);
 int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 #endif
 
@@ -3928,7 +3928,7 @@ int cm_ExecCommand(void)
 		} while ((int) p < (int) command_StatusBlock.cm_CommandStatusQueue + 0x50000);
 		if (!main_ExitGameLoopFlag) {
 			main_ExitGameLoopFlag = 1;
-			main_ExitToFrameHandler((int) main_RunGameLoop);
+			main_ExitToFrameHandler((int) main_PlayGame);
 			node = command_FrontStore.cm_CommandQueueHead;
 		}
 	}
@@ -10246,7 +10246,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 int cm_ExExitToFrameLoop(int unused, char* result)
 {
 	(void) unused;
-	main_ExitToFrameHandler((int) main_RunGameLoop);
+	main_ExitToFrameHandler((int) main_PlayGame);
 	if (result != 0) {
 		*result = 1;
 	}
@@ -10260,7 +10260,7 @@ int cm_ExExitToFrameLoop(int unused, char* result)
 /* ADDRESS: GOLDDETL 0x004b6d10 */
 int cm_ExExitToMainFrame(int unused, char* out)
 {
-	main_ExitToFrameHandler((int) main_RunGameLoop);
+	main_ExitToFrameHandler((int) main_PlayGame);
 	if (out != 0) {
 		*out = 1;
 	}
@@ -10343,9 +10343,9 @@ int cm_ExSysMessage(char* pkt, char* out)
 			}
 			break;
 		case 3:
-			v = tb_FunctionPaused((void*) gm_AdvanceGameClock);
+			v = tb_FunctionPaused((void*) main_TimerEvent);
 			if (v == 0) {
-				tb_PauseFunction((void*) gm_AdvanceGameClock, 1);
+				tb_PauseFunction((void*) main_TimerEvent, 1);
 			}
 			((GAME_TIMESTAMP*) &gm_ClockTimestampNow)->unit_0 = *(int*) ((char*) &packet + 0x11);
 			((GAME_TIMESTAMP*) &gm_ClockTimestampNow)->second = *(int*) ((char*) &packet + 0x1b);
@@ -10353,7 +10353,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 			((GAME_TIMESTAMP*) &gm_ClockTimestampNow)->hour = *(unsigned short*) ((char*) &packet + 0x15);
 			app_RuntimeRecords.gm_SyncGameTime = gm_ClockTimestampNow;
 			if (v == 0) {
-				tb_PauseFunction((void*) gm_AdvanceGameClock, 0);
+				tb_PauseFunction((void*) main_TimerEvent, 0);
 			}
 			break;
 		case 4:

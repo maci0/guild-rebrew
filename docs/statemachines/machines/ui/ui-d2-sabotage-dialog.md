@@ -79,7 +79,7 @@ stateDiagram-v2
 | `choose-order` | Order entry chosen | The player clicks the order line on the scroll. d2_DialogButtonAction equals 2 and d2_CurrentElementId is the list item of text 0x1700. |
 | `press-close` | Button action 1 | The player presses the scroll's close control. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
-| `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7. |
+| `frame` | MASTER returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7. |
 
 ## Variables
 
@@ -105,7 +105,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop is a while loop: main_RunFrameLoop runs before the first input check.
+- The loop is a while loop: MASTER runs before the first input check.
 - The packet buffer ev also holds the 0x1705 message text, so packet fields the loop does not write keep whatever the stack held. The source comment records this as native behavior.
 - No credit move is sent here. The price travels in the packet at +0x7c.
 - Addresses: GOLD 0x005b3780, GOLDDE 0x005b3630, GOLDTL 0x005bf0d0 and GOLDDETL 0x005a1510.

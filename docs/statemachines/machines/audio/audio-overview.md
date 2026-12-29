@@ -47,7 +47,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Sound running |  | initial | Music and sound play without a change of state. |  |
-| Background music scheduler |  | normal | Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. | [Background music scheduler](music-scheduler.md) |
+| Background music scheduler |  | normal | Chooses the background music while the world HUD is shown. MASTER calls snd_UpdateMsx every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. | [Background music scheduler](music-scheduler.md) |
 | Miles Sound System startup flag |  | normal | msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). sfx_Init sets it to -1 after AIL_startup and sfx_Exit clears it after closing all streams, samples and wave drivers. | [Miles Sound System startup flag](msx-ail-lifecycle.md) |
 | Music drivers and update thread |  | normal | msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers. | [Music drivers and update thread](music-driver-lifecycle.md) |
 | Music master volume fade |  | normal | Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). msx_Fade arms a linear ramp toward a target scale and msx_PositionTracker advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs. | [Music master volume fade](music-master-fade.md) |
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StopOutdoorTrackOnSeason` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `snd_UpdateMsx` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 | `sfx_Init` | C source | EXACT | GOLDTL `0x0042a080` | [`sfx.c`](../../../../src/Develop/Units/sfx/sfx.c) |
 | `msx_Init` | C source | EXACT | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `msx_Fade` | C source | EXACT | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
@@ -101,7 +101,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Background music scheduler](music-scheduler.md): Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.
+- [Background music scheduler](music-scheduler.md): Chooses the background music while the world HUD is shown. MASTER calls snd_UpdateMsx every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.
 - [Miles Sound System startup flag](msx-ail-lifecycle.md): msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). sfx_Init sets it to -1 after AIL_startup and sfx_Exit clears it after closing all streams, samples and wave drivers. The stream, sample and driver wrappers (for example sfx_StartStream) return -1 while it is 0; sfx_SetMasterVolume does not test it and checks only that the driver is in sfx_pOutputDevs.
 - [Music drivers and update thread](music-driver-lifecycle.md): msx_Init opens the track driver and the ambient driver and starts msx_ThreadFunc. The thread wakes every 23 ms and calls msx_PositionTracker when more than 1/20 s has passed. msx_Exit sets the stop flag and releases both drivers.
 - [Music master volume fade](music-master-fade.md): Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). msx_Fade arms a linear ramp toward a target scale and msx_PositionTracker advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.

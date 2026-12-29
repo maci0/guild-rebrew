@@ -82,7 +82,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -160,7 +160,7 @@
         "d2_GetWindowListItem",
         "d2_SetElementValue",
         "d2_SetOverlayAnimation",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The offer parchment opens with the building's value as the suggested price. One frame runs with a null handler at 0x5c36b5 before the loop."
     },

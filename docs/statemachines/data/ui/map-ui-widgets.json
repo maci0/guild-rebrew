@@ -76,7 +76,7 @@
       "basis": "source"
     },
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source"
@@ -365,7 +365,7 @@
     {
       "id": "ui-dialog-loop",
       "label": "Modal dialog run loop",
-      "doc": "Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame.",
+      "doc": "Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls MASTER(handler, flags) once per frame.",
       "machine": "ui-dialog-loop"
     },
     {

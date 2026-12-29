@@ -106,7 +106,7 @@ stateDiagram-v2
 | 0 weather day and RNG seed | `0` | normal | At the start of a round every client gets the same weather and random numbers. Calls srv_SeedRandom with +0x15 and gm_UpdateWeatherAndSky with day +0x11. |  |
 | 1 no client action | `1` | normal | The server sets flag 0x20 of the sender's connection slot. |  |
 | 2 net sync flags | `2` | normal | The server announces that the day is over and tells each client whether it is the one that runs the night's calculations. Sets the round end flag at 0xfb5744 (ai_SysMessageRoundFlag) to 1. Payload nonzero: nt_NetSyncFlags = (flags & ~0x10) \| 8. Payload zero: (flags & ~8) \| 0x10. |  |
-| 3 set game time | `3` | normal | Pauses the gm_AdvanceGameClock callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback. |  |
+| 3 set game time | `3` | normal | Pauses the main_TimerEvent callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback. |  |
 | 4 refresh building view | `4` | normal | Looks up the Gebaeude by id +0x11 and calls init_PrepareLocation with the object found for +0x15, or 0xfd when none is found. |  |
 | 5 reseed RNG | `5` | normal | All clients get the same random numbers before a due history scroll is shown, and may then show it. Calls srv_SeedRandom with +0x11 and clears hst_DueHistoryScrollActive, for which hst_ShowDueHistoryScroll waits. |  |
 | 6 store byte 0x6a375c | `6` | normal | Stores bits 8..15 of the dword at +0x10. |  |

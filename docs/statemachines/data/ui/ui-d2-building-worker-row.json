@@ -162,7 +162,7 @@
         "selected = 1"
       ],
       "calls": [
-        "d3snd_PlayObjectClickSound"
+        "snd_WorkerClick"
       ],
       "doc": "The player marks the worker. The worker's click sound plays.",
       "src": "0x00529cdb"

@@ -166,7 +166,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One rendered frame of the menu has passed. The call returns 0 once a close was requested."
     }
   ],
@@ -186,7 +186,7 @@
       "id": "left-game",
       "label": "Left the game loop",
       "kind": "final",
-      "doc": "The player loaded another game or quit. main_ExitToFrameHandler(main_RunGameLoop) only sets d2_DialogCloseRequested to the number of loops above the game loop, so the next frame call returns 0 and the usual cleanup runs (HUD restored, clock resumed in single player, ambient sound back), except that tutorial updates stay paused because main_ExitGameLoopFlag is set. The loops below the menu then close down to main_RunGameLoop."
+      "doc": "The player loaded another game or quit. main_ExitToFrameHandler(main_PlayGame) only sets d2_DialogCloseRequested to the number of loops above the game loop, so the next frame call returns 0 and the usual cleanup runs (HUD restored, clock resumed in single player, ambient sound back), except that tutorial updates stay paused because main_ExitGameLoopFlag is set. The loops below the menu then close down to main_PlayGame."
     },
     {
       "id": "closed",
@@ -218,7 +218,7 @@
         "d2_PauseTutorialUpdates",
         "d2_CreateRadioGroup",
         "msx_SetAmbientMasterVolume",
-        "snd_StopMarketAmbient"
+        "snd_DestroyMarket"
       ],
       "doc": "The menu opens. A screenshot for the save preview is captured first, the seven buttons are built, load and save are greyed out where the game mode forbids them, the clock stops in single player and the market ambience goes silent."
     },
@@ -391,7 +391,7 @@
         "d2_ClearRadioGroup",
         "d2_DestroyForm",
         "msx_SetAmbientMasterVolume",
-        "snd_PlayMarketAmbient",
+        "snd_InitMarket",
         "d2_ResumeTutorialUpdates"
       ],
       "doc": "The menu is torn down and the game continues: HUD back, clock running again in single player, ambient volume and market ambience restored."
@@ -408,9 +408,9 @@
     }
   ],
   "notes": [
-    "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (opt_InGameOptions:129-146) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
+    "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_PlayGame on the handler stack. The next MASTER call of this menu then returns 0, so the cleanup (opt_InGameOptions:129-146) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
     "GOLDTL and GOLDDETL share one body. The file holds a second body for GOLD and GOLDDE with the same control flow, buttons, flag tests and exits. Addresses: GOLD 0x005d78c0, GOLDDE 0x005d7770, GOLDTL 0x005e43f0 and GOLDDETL 0x005c5800.",
     "Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.",
-    "Bit 0x10 of gm_ClientModeFlags marks the hosting side. Only d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and ls_LoadNetworkSaveHeader (0x50), when a network save is loaded for hosting, set it. With bit 4 (network game) set, the save button stays enabled only for the host."
+    "Bit 0x10 of gm_ClientModeFlags marks the hosting side. Only main_NewNetworkGame, which sets the host name to 127.0.0.1 and publishes the local session, and main_LoadNetworkGame (0x50), when a network save is loaded for hosting, set it. With bit 4 (network game) set, the save button stays enabled only for the host."
   ]
 }

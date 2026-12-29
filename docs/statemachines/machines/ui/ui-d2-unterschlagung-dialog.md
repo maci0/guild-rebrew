@@ -54,7 +54,7 @@ stateDiagram-v2
 | Form privillegien\unterschlagung open |  | normal | Text 0x1dc2. Loop flags 0x657c7. |  |
 | Waiting for command status |  | normal | The request went to the server and the game blocks here until the server reports a status for it. |  |
 | Message 0x1dc3 with the amount |  | normal | The player is told how much money was embezzled. |  |
-| Form destroyed |  | final | The Unterschlagung (embezzlement) dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The Unterschlagung (embezzlement) dialog is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

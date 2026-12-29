@@ -110,7 +110,7 @@
     },
     {
       "id": "exit",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The town view frame loop ends."
     }
   ],
@@ -146,7 +146,7 @@
     {
       "id": "teardown",
       "label": "Teardown",
-      "doc": "Stops ambience, clears tooltip, banner and selection, resets cursor state, restores the saved mouse bounds and calls main_RunFrameLoop(0, 0x67fff).",
+      "doc": "Stops ambience, clears tooltip, banner and selection, resets cursor state, restores the saved mouse bounds and calls MASTER(0, 0x67fff).",
       "kind": "final"
     }
   ],
@@ -166,7 +166,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_FindNextFilteredEntity",
         "d3_SnapCameraToEntity",
-        "snd_PlayMarketAmbient",
+        "snd_InitMarket",
         "tb_PauseFunction"
       ],
       "src": "d2_RunWorldHudLoop:16",
@@ -318,12 +318,12 @@
         "inHud = 0"
       ],
       "calls": [
-        "snd_StopMarketAmbient",
+        "snd_DestroyMarket",
         "d2_SetMouseTooltip",
         "d2_ShowStatusBanner",
         "sv_DeselectAllObjects",
         "ctr_SetMouse",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "d2_RunWorldHudLoop:194",
       "doc": "The town view frame loop reports that it is finished; this function does not show why."

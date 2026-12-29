@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-dialog-loop.json`](../../data/ui/ui-dialog-loop.json
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md)
 
-Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame. The first call pushes the handler on main_FrameHandlerStack, later calls return 1 while the handler is on top. The dialog body reads d2_DialogButtonAction and d2_CurrentElementId, and ends the loop by writing d2_DialogCloseRequested. The next call pops the handler and returns 0, after which the dialog destroys its form.
+Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls MASTER(handler, flags) once per frame. The first call pushes the handler on main_FrameHandlerStack, later calls return 1 while the handler is on top. The dialog body reads d2_DialogButtonAction and d2_CurrentElementId, and ends the loop by writing d2_DialogCloseRequested. The next call pops the handler and returns 0, after which the dialog destroys its form.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-dialog-loop)
 
@@ -22,7 +22,7 @@ stateDiagram-v2
     state "Form loaded, handler not registered" as s1
     state "First call∶ register handler" as s2
     state "Handler on top of the stack" as s3
-    state "main_RunFrameLoop returned 0" as s4
+    state "MASTER returned 0" as s4
     state "Form destroyed" as s5
     [*] --> s0
     s0 --> s1: open
@@ -45,35 +45,35 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Dialog not running |  | initial | No dialog of this kind is open. The player sees the screen below it (world, menu or another dialog). |  |
-| Form loaded, handler not registered |  | normal | Dialogs written as do/while run their body once in this state before the first main_RunFrameLoop call. |  |
+| Form loaded, handler not registered |  | normal | Dialogs written as do/while run their body once in this state before the first MASTER call. |  |
 | First call: register handler |  | choice | The first frame call decides whether the dialog may start: a pending close request or an already running handler refuses it. |  |
 | Handler on top of the stack |  | normal | Each frame: window messages, input queue, mouse hit test, game update, render, present. The body runs after each call that returned 1. | [Dialog button action latch](ui-dialog-button-action.md) |
-| main_RunFrameLoop returned 0 |  | normal | The loop condition failed. The dialog function continues behind its loop. |  |
+| MASTER returned 0 |  | normal | The loop condition failed. The dialog function continues behind its loop. |  |
 | Form destroyed |  | final | The dialog windows are gone and the function returns its result to the caller. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog not running | open |  | Form loaded, handler not registered | The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear. | `button_action = -1`<br>`ret = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_GetWindowListItem` `d2_SetForm` `io_Text` | `d2_ChoosePlayerCount:9` |
-| 1 | Form loaded, handler not registered | frame |  | First call: register handler | The handler differs from the stack top, so ctr_ClearMouseButtons runs first (main_RunFrameLoop:24). | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action` | `main_PumpWindowMessages` `ctr_Update` `ctr_ClearMouseButtons` `d2_ProcessMouseInput` | `main_RunFrameLoop:51` |
-| 2 | First call: register handler | automatic | `close_requested != 0` | main_RunFrameLoop returned 0 | A pending close request refuses the registration. The handler is not pushed and the counter is not decremented. | `ret = 0` |  | `main_RunFrameLoop:68` |
-| 3 | First call: register handler | automatic | `on_stack_elsewhere` | main_RunFrameLoop returned 0 | Message MASTER: Function already registrated. | `ret = 0` | `err_Inform` | `main_RunFrameLoop:76` |
-| 4 | First call: register handler | automatic |  | Handler on top of the stack | The dialog becomes the active modal layer: it is pushed on the handler stack and its loop body starts. | `depth++`<br>`ret = 1` |  | `main_RunFrameLoop:83` |
-| 5 | Handler on top of the stack | frame | `close_requested != 0` | main_RunFrameLoop returned 0 | The stack slot is cleared and main_FrameLoopDepth decremented. A counter above 1 stays nonzero and also ends the enclosing loops. | `close_requested--`<br>`depth--`<br>`ret = 0` |  | `main_RunFrameLoop:87` |
-| 6 | Handler on top of the stack | frame |  | Handler on top of the stack | A normal frame while the dialog is open: input is polled, the game and the screen are updated, and the body may react to a button. | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action`<br>`ret = 1` | `d2_ProcessMouseInput` `he_UpdateRealTime` `d2_RenderAllElements` `ctr_GetMouse` `d3_PresentFrame` | `main_RunFrameLoop:65` |
-| 7 | Handler on top of the stack | request-close |  | Handler on top of the stack | The dialog decides to close, for example after a right click, Escape or a pressed button. The close takes effect at the next frame call. | `close_requested = 1` |  | `d2_ChoosePlayerCount:25` |
-| 8 | Dialog not running | request-unwind |  | Dialog not running | Outside code asks for open dialogs to close while this one is not running. The pending request blocks the next dialog from starting. | `close_requested = unwind_levels` |  | `main_RunFrameLoop:34` |
-| 9 | Form loaded, handler not registered | request-unwind |  | Form loaded, handler not registered | A close request arrives after the form was built but before the first frame call. The dialog will not register and ends at once. | `close_requested = unwind_levels` |  | `main_RunFrameLoop:34` |
-| 10 | Handler on top of the stack | request-unwind |  | Handler on top of the stack | main_RunFrameLoop:34: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:113: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:523: round end while d2_RunWorldHudLoop is on top. | `close_requested = unwind_levels` | `cut_FindCutsceneById` `d2_ShowStatusBanner` | `main_RunFrameLoop:34` |
-| 11 | main_RunFrameLoop returned 0 | destroy |  | Form destroyed | The dialog removes its windows from the screen and returns. |  | `d2_DestroyForm` `d2_DestroyForm` | `d2_ChoosePlayerCount:38` |
+| 0 | Dialog not running | open |  | Form loaded, handler not registered | The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear. | `button_action = -1`<br>`ret = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_GetWindowListItem` `d2_SetForm` `io_Text` | `main_ChoosePlayerCount:9` |
+| 1 | Form loaded, handler not registered | frame |  | First call: register handler | The handler differs from the stack top, so ctr_ClearMouseButtons runs first (MASTER:24). | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action` | `main_PumpWindowMessages` `ctr_Update` `ctr_ClearMouseButtons` `d2_ProcessMouseInput` | `MASTER:51` |
+| 2 | First call: register handler | automatic | `close_requested != 0` | MASTER returned 0 | A pending close request refuses the registration. The handler is not pushed and the counter is not decremented. | `ret = 0` |  | `MASTER:68` |
+| 3 | First call: register handler | automatic | `on_stack_elsewhere` | MASTER returned 0 | Message MASTER: Function already registrated. | `ret = 0` | `err_Inform` | `MASTER:76` |
+| 4 | First call: register handler | automatic |  | Handler on top of the stack | The dialog becomes the active modal layer: it is pushed on the handler stack and its loop body starts. | `depth++`<br>`ret = 1` |  | `MASTER:83` |
+| 5 | Handler on top of the stack | frame | `close_requested != 0` | MASTER returned 0 | The stack slot is cleared and main_FrameLoopDepth decremented. A counter above 1 stays nonzero and also ends the enclosing loops. | `close_requested--`<br>`depth--`<br>`ret = 0` |  | `MASTER:87` |
+| 6 | Handler on top of the stack | frame |  | Handler on top of the stack | A normal frame while the dialog is open: input is polled, the game and the screen are updated, and the body may react to a button. | `button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action`<br>`ret = 1` | `d2_ProcessMouseInput` `he_UpdateRealTime` `d2_RenderAllElements` `ctr_GetMouse` `d3_PresentFrame` | `MASTER:65` |
+| 7 | Handler on top of the stack | request-close |  | Handler on top of the stack | The dialog decides to close, for example after a right click, Escape or a pressed button. The close takes effect at the next frame call. | `close_requested = 1` |  | `main_ChoosePlayerCount:25` |
+| 8 | Dialog not running | request-unwind |  | Dialog not running | Outside code asks for open dialogs to close while this one is not running. The pending request blocks the next dialog from starting. | `close_requested = unwind_levels` |  | `MASTER:34` |
+| 9 | Form loaded, handler not registered | request-unwind |  | Form loaded, handler not registered | A close request arrives after the form was built but before the first frame call. The dialog will not register and ends at once. | `close_requested = unwind_levels` |  | `MASTER:34` |
+| 10 | Handler on top of the stack | request-unwind |  | Handler on top of the stack | MASTER:34: local player in entity state 6 or 7 with a kind 8 cutscene. MASTER:113: cut_UpdateCutscenes with main_AdvanceDialogActive. MASTER:523: round end while d2_RunWorldHudLoop is on top. | `close_requested = unwind_levels` | `cut_FindCutsceneById` `d2_ShowStatusBanner` | `MASTER:34` |
+| 11 | MASTER returned 0 | destroy |  | Form destroyed | The dialog removes its windows from the screen and returns. |  | `d2_DestroyForm` `d2_DestroyForm` | `main_ChoosePlayerCount:38` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `open` | Dialog function entered | d2_LoadForm, a centering call, d2_SetForm and control setup. |
-| `frame` | main_RunFrameLoop(handler, flags) | One call from the dialog loop condition. |
+| `frame` | MASTER(handler, flags) | One call from the dialog loop condition. |
 | `request-close` | Dialog body writes d2_DialogCloseRequested = 1 | Typical causes: right button released, Escape, a button action. |
 | `request-unwind` | Outside code writes d2_DialogCloseRequested | Jail cutscene rule, cutscene start, round end and d2_EnterBuildingObjekt close several nested dialogs at once. |
 | `destroy` | Dialog frees its form | d2_DestroyForm after the loop. |
@@ -91,15 +91,15 @@ stateDiagram-v2
 | `clickable` | input | bool | 1 |  | The hit control has field +0x58 or +0x5c set and its kind is not 0x45 (slider). |
 | `unwind_levels` | input | int | 1 | 1.. | Value an outside caller writes to d2_DialogCloseRequested, for example main_FrameLoopDepth - main_BaseFrameLoopDepth. |
 | `button_action` | output | int | -1 |  | d2_DialogButtonAction read by the dialog body. -1 means no button this frame. |
-| `ret` | output | int | 0 |  | Return value of main_RunFrameLoop. 0 ends the dialog loop. |
+| `ret` | output | int | 0 |  | Return value of MASTER. 0 ends the dialog loop. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `MASTER` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
 | `d2_ProcessMouseInput` | C source | EXACT | GOLDTL `0x00474e80` | [`d2_mouse.c`](../../../../src/Develop/Units/d2.v1/d2_mouse.c) |
-| `d2_ChoosePlayerCount` | C source | EXACT | GOLDTL `0x00539380` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_ChoosePlayerCount` | C source | EXACT | GOLDTL `0x00539380` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 
@@ -166,8 +166,8 @@ stateDiagram-v2
 - [History mission wrap up](ui-d2-finish-history-mission-dialog.md): Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player play on without a mission, quit to the main loop, or take the next mission level. System message 10 reports the choice to the game.
 - [Host a network game](ui-d2-host-network-game.md): Main menu path for hosting a network game. The player first picks the number of players, then the city and character. If both dialogs are confirmed the local session record is filled and published, otherwise the menu backdrop is restored.
 - [Interrogation privilege, mode 2](ui-d2-verhoer-mode2.md): The second version of the Verhoer (interrogation) privilege. It sends action 0x45, HE_ERPRESSUNG (blackmail), with a nonzero mode at +0xb4: for 24 hours instead of 96 the target counts as blackmailed and the holder can use the target's privileges. The mode is 2 here. A human player picks a target from an office list and confirms in the dialog privillegien\verhoer. A computer character decides at once and returns a status code.
-- [Kerker cell menu loop](ui-d2-kerker-zelle-menu.md): Modal click menu inside a Kerker (dungeon) cell. On entry it spawns or moves the prisoner character, then each frame registers the clickable status texts and routes a click to the kidnap, ransom or escape dialog. It ends when main_RunFrameLoop returns 0 and then destroys the character it spawned.
-- [Kerkermeister menu loop](ui-d2-kerkermeister-menu.md): Modal click menu at the Kerkermeister (jailer). While the local player's slot field +0x1b1 is above 0 it offers contact_BESTECHEN and opens the bribe dialog on a click. It ends when main_RunFrameLoop returns 0.
+- [Kerker cell menu loop](ui-d2-kerker-zelle-menu.md): Modal click menu inside a Kerker (dungeon) cell. On entry it spawns or moves the prisoner character, then each frame registers the clickable status texts and routes a click to the kidnap, ransom or escape dialog. It ends when MASTER returns 0 and then destroys the character it spawned.
+- [Kerkermeister menu loop](ui-d2-kerkermeister-menu.md): Modal click menu at the Kerkermeister (jailer). While the local player's slot field +0x1b1 is above 0 it offers contact_BESTECHEN and opens the bribe dialog on a click. It ends when MASTER returns 0.
 - [Kerkerplan dialog](ui-d2-kerkerplan-dialog.md): Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of type 0xba in the building, lists every person of the entity table who is held (+0x1b1 above 0) and not hostage in a thieves guild building, and closes on a right click.
 - [Kirche altar menu loop](ui-d2-kirche-altar-menu.md): Modal click menu at the Kirche (church) altar. Each frame it registers contact_TOP5 and contact_ABLASS and routes a click to the top 5 list or the Ablass (indulgence) dialog.
 - [Kirche menu loop](ui-d2-kirche-menu.md): Modal click menu in the Kirche (church). The entries depend on d2_SelectedEntityUiFlags bit 0x200 and on whether the church belongs to another player. Clicks open the sermon, baptism, confession or donation dialog.
@@ -223,7 +223,7 @@ stateDiagram-v2
 - [Produktion dialog](ui-d2-produktion-dialog.md): Modal workshop production dialog (form Handel\Handel_PRODUKTION) that assigns workers to type 4 production actions, one per ware row. Its state is the worker selection: with no worker selected a row button selects the idle workers already producing that ware, otherwise it runs the order checks and assigns the selected workers. A right click first clears the selection and closes only when nothing is selected and the tutorial allows it. The first frame restores the scroll page from building+0x59; closing saves it there.
 - [Produktion stock row status icon](ui-d2-produktion-stock-row-icon.md): Each goods row of the Produktion (production) stock list can carry a small status icon. On every refresh the game looks for an action of type 4, then type 3, tied to the row's good, and shows the icon that matches: working, waiting, or the type 3 icon. The row's progress bar is fed from the same action.
 - [Profession select dialog](ui-d2-profession-select-dialog.md): Modal dialog that lets a character of type 6 pick one of 15 profession buttons (ids 0x5a2 to 0x5b0). A left click on a button is refused while a type 0x26 action of the local player runs. Otherwise the choice is checked against the action point cost (4 for an available profession, 8 for a locked slot), confirmed in a message box and sent as a level change plus an action point charge. It returns 0x10 after a confirmed change, else 0.
-- [Raeuber interior HUD loop](ui-d2-raeuber-interior-hud.md): Modal click menu inside a Raeuber (robber) building. Each frame it registers the status texts allowed by d2_SelectedEntityUiFlags bits 0x200 and 0x400, updates the interior state and routes a click to one of ten actions. It ends when main_RunFrameLoop returns 0.
+- [Raeuber interior HUD loop](ui-d2-raeuber-interior-hud.md): Modal click menu inside a Raeuber (robber) building. Each frame it registers the status texts allowed by d2_SelectedEntityUiFlags bits 0x200 and 0x400, updates the interior state and routes a click to one of ten actions. It ends when MASTER returns 0.
 - [Raeuberlager (robber camp) Schutzgeld order dialog](ui-d2-raeuberlager-target-dialog.md): The player sends a man from the robber camp to demand Schutzgeld (protection money) from a building. Modal confirm dialog (form LOCATIONS\RAEUBERLAGER\STANDARD) that starts action 0x62, HE_SCHUTZGELD. Four prechecks can end it early, three with a message box. The first list item sends the action packet and closes; the second or a right click closes without sending.
 - [Raeuberlager menu loop](ui-d2-raeuberlager-menu.md): Modal click menu in the Raeuberlager (robber camp, also used for the thieves guild room). On entry it shows or hides the scene object ub_GROSSSCHWERT by building level, then each frame registers the status texts allowed by d2_SelectedEntityUiFlags and routes a click to one of seven dialogs.
 - [Rathaus (town hall) building sale list](ui-d2-rathaus-geb-info.md): Modal list of buildings that are flagged for sale (state flag mask 2) and have a type 0x1b action. The list is rebuilt whenever a listed building's state flags change. A click on a foreign building the player can afford enters it.
@@ -295,9 +295,9 @@ stateDiagram-v2
 
 ## Notes
 
-- main_RunFrameLoop: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. The GOLD listing was read for the handler part (0x00530aba to 0x00530b90): mouse input with flag 4, the same handler stack at 0x75f780 (8 byte slots, 0x400 bytes, depth 0x6f229c), the "already registered" report, and the decrement of d2_DialogCloseRequested (0x6f22a0) with a pop of the stack. A handler of 0 returns 1 (0x00530b8b). The protocol matches the GOLDTL C body.
+- MASTER: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. The GOLD listing was read for the handler part (0x00530aba to 0x00530b90): mouse input with flag 4, the same handler stack at 0x75f780 (8 byte slots, 0x400 bytes, depth 0x6f229c), the "already registered" report, and the decrement of d2_DialogCloseRequested (0x6f22a0) with a pop of the stack. A handler of 0 returns 1 (0x00530b8b). The protocol matches the GOLDTL C body.
 - d2_ProcessMouseInput was SIZE_MISMATCH when read. Its write of d2_DialogButtonAction in GOLDTL 0x00474f2a..0x004750fc matches the C body.
-- d2_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats d2_ChoosePlayerCount:9-38 with its own form and buttons.
+- main_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats main_ChoosePlayerCount:9-38 with its own form and buttons.
 - Button action codes used by the dialogs: 1 is cancel in all editions, the accept code is 2 in GOLDTL and GOLDDETL and 0 in GOLD (see the *_ACCEPT macros in the dialog files).
-- A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop:97). Fade loops and command waits use it.
+- A call with handler 0 never touches the stack and always returns 1 (MASTER:97). Fade loops and command waits use it.
 - The frame mask (flags) selects what a frame does: 1 game actions, 4 mouse, 0x40 3D scene, 0x80 2D render and present, 0x100 building camera, 0x2000 hotkeys and pause menu, 0x10000 no cutscenes and no round end. Common masks are 0x677c7 (dialog over the world) and 0x24087 (menu).

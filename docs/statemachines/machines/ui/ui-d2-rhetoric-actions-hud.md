@@ -63,7 +63,7 @@ stateDiagram-v2
 | `click-rhetorik` | Click contact_RHETORIK | The player clicks the Rhetorik entry to see the rhetoric talents. |
 | `key-19` | Key scancode 0x19 | A debug shortcut key (scancode 0x19, the P key) is pressed. |
 | `key-20` | Key scancode 0x20 | A debug shortcut key (scancode 0x20, the D key) is pressed. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that the menu should end, for example after a right click or a scene change. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that the menu should end, for example after a right click or a scene change. |
 
 ## Variables
 

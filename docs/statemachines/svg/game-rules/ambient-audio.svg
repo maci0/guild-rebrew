@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1702 586" width="1702" height="586" role="img" aria-labelledby="t d" data-machine="ambient-audio" data-key="d5439b83a145" data-body="0 74 1702 512">
-<title id="t">Outdoor ambient sound</title><desc id="d">gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. Rain, winter and interiors silence the loops.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1702 586" width="1702" height="586" role="img" aria-labelledby="t d" data-machine="ambient-audio" data-key="3a400fbba173" data-body="0 74 1702 512">
+<title id="t">Outdoor ambient sound</title><desc id="d">snd_UpdateAmbientSfx runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. Rain, winter and interiors silence the loops.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -66,7 +66,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void* cut_FindCutsceneById(int);
 int he_OpenForm(void*, int, int, void*, int);
 int d2_SetForm(int, int);
-int d3snd_QueueSound(int, int, void*, int, int);
+int snd_SpeechQueued(int, int, void*, int, int);
 int evt_RunScriptWithCommandline(void*, int, ...);
 void* evt_FindById(int);
 int evt_ExitScript(void*);
@@ -2687,7 +2687,7 @@ void he_RunMessageBox(char* e)
 		if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) {
 			str = *(char**) (e + 0x7c) + strlen(*(char**) (e + 0x7c)) + 1;
 			memcpy(text, str, strlen(str) + 1);
-			((HE_ACTION_RECORD*) e)->f_ec = d3snd_QueueSound(-7, 0, text, 0, 0x7d0);
+			((HE_ACTION_RECORD*) e)->f_ec = snd_SpeechQueued(-7, 0, text, 0, 0x7d0);
 		}
 		*(pos14_7f4c00*) (e + 0x44) = gm_ClockTimestampNow;
 		*(pos14_7f4c00*) (e + 0x52) = gm_ClockTimestampNow;
@@ -6136,20 +6136,20 @@ void he_RunMeisterPruefungMsg(char* u)
 			if (h->gender.c == 0) {
 				if (n <= 0xc) {
 					r = (int) sb_GetSampleBankHandle((int) "BERUF_TRAINING_SPIELER_MAENNLICH");
-					d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_MAENNLICH", n - 1, 0);
+					snd_SpeechQueued(-8, r, "BERUF_TRAINING_SPIELER_MAENNLICH", n - 1, 0);
 				}
 				else {
 					r = (int) sb_GetSampleBankHandle((int) "ADDON_BERUF_TRAINING_SPIELER_MAENNLICH");
-					d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_MAENNLICH", n - 0xd, 0);
+					snd_SpeechQueued(-8, r, "BERUF_TRAINING_SPIELER_MAENNLICH", n - 0xd, 0);
 				}
 			}
 			else if (n <= 0xc) {
 				r = (int) sb_GetSampleBankHandle((int) "BERUF_TRAINING_SPIELER_WEIBLICH");
-				d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 1, 0);
+				snd_SpeechQueued(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 1, 0);
 			}
 			else {
 				r = (int) sb_GetSampleBankHandle((int) "ADDON_BERUF_TRAINING_SPIELER_WEIBLICH");
-				d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 0xd, 0);
+				snd_SpeechQueued(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 0xd, 0);
 			}
 			io_Text((char*) (0x159a), h->entity_index.u16, lvl + 0x1556, n + text, 4);
 		}
@@ -6314,22 +6314,22 @@ void he_RunMeisterBestanden(int action)
 			guild_signature_bank = (int) sb_GetSampleBankHandle((int) "BERUFE_VEREINIGUNG_UNTERSCHRIFT");
 		}
 		if (statIndex < 3) {
-			d3snd_QueueSound(-7, 0, "FanfarePositivKurz", -1, 0);
+			snd_SpeechQueued(-7, 0, "FanfarePositivKurz", -1, 0);
 		}
 		else if (statIndex < 5) {
-			d3snd_QueueSound(-7, 0, "FanfarePositivMittel", -1, 0);
+			snd_SpeechQueued(-7, 0, "FanfarePositivMittel", -1, 0);
 		}
 		else {
-			d3snd_QueueSound(-7, 0, "FanfarePositivLang", -1, 0);
+			snd_SpeechQueued(-7, 0, "FanfarePositivLang", -1, 0);
 		}
-		d3snd_QueueSound(-6, exam_passed_bank, "SELBST", 1, 0);
-		d3snd_QueueSound(-8, profession_names_bank, name, statIndex - 2, 0);
-		d3snd_QueueSound(-6, exam_passed_bank, "SELBST", 0, 0);
+		snd_SpeechQueued(-6, exam_passed_bank, "SELBST", 1, 0);
+		snd_SpeechQueued(-8, profession_names_bank, name, statIndex - 2, 0);
+		snd_SpeechQueued(-6, exam_passed_bank, "SELBST", 0, 0);
 		statIndex--;
-		d3snd_QueueSound(-8, building_names_bank, name, (3.0 - ((double) statIndex + 1.0) * 0.5), 0);
-		d3snd_QueueSound(-6, exam_passed_bank, "GEZEICHNET", -1, 0);
-		d3snd_QueueSound(-8, guild_signature_bank, "_BERUFE_VEREINIGUNG_UNTERSCHRIFT", x > 12 ? x - 13 : x - 1, 0);
-		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
+		snd_SpeechQueued(-8, building_names_bank, name, (3.0 - ((double) statIndex + 1.0) * 0.5), 0);
+		snd_SpeechQueued(-6, exam_passed_bank, "GEZEICHNET", -1, 0);
+		snd_SpeechQueued(-8, guild_signature_bank, "_BERUFE_VEREINIGUNG_UNTERSCHRIFT", x > 12 ? x - 13 : x - 1, 0);
+		snd_SpeechQueued(-7, 0, "MausclickLinks_s_01", -1, 0);
 		((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 		return;
 	case 2:
@@ -10808,7 +10808,7 @@ void he_RunEvtGrossBrand(char* action)
 	n = 0;
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
-		d3snd_QueueSound(-8, zero, "Brand_Beginn", -1, 100);
+		snd_SpeechQueued(-8, zero, "Brand_Beginn", -1, 100);
 		((HE_ACTION_RECORD*) action)->action_state += 1;
 		return;
 	case 1:
@@ -10913,7 +10913,7 @@ void he_RunEvtGrossBrand(char* action)
 			} while (rec != (char*) zero);
 		}
 		if (rec == (char*) zero) {
-			d3snd_QueueSound(-8, zero, "Brand_Ende", -1, 100);
+			snd_SpeechQueued(-8, zero, "Brand_Ende", -1, 100);
 			he_FreeHandlungsEinheit(action);
 			return;
 		}
@@ -11059,7 +11059,7 @@ void he_RunEvtBrand(char* action)
 							d3snd_PlayOnce((int) r, (char*) e->scene_object.s32, 0x6b, 2200.0f);
 						}
 						if (e->slot_index.u16 == gm_LocalPlayerSlot) {
-							d3snd_QueueSound(-8, 0, "Brand_Betroffen", 0, 100);
+							snd_SpeechQueued(-8, 0, "Brand_Betroffen", 0, 100);
 							if (action[0x104]) {
 								io_sprintf(text, 0x42d6, e);
 								he_MessageBoxQuickjump(
@@ -11181,15 +11181,15 @@ void he_RunEvtBrand(char* action)
 					(unsigned int) tb_TimerTicks > ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d) {
 					d = e->condition_percent.c - i;
 					if (d <= 0) {
-						d3snd_QueueSound(-8, 0, "Brand_Zerstoert", 2, 100);
+						snd_SpeechQueued(-8, 0, "Brand_Zerstoert", 2, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 					else if (d <= 0xa) {
-						d3snd_QueueSound(-8, 0, "Brand_Zerstoert", 1, 100);
+						snd_SpeechQueued(-8, 0, "Brand_Zerstoert", 1, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 					else if (d <= 0x19) {
-						d3snd_QueueSound(-8, 0, "Brand_Zerstoert", 0, 100);
+						snd_SpeechQueued(-8, 0, "Brand_Zerstoert", 0, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 				}
@@ -11894,17 +11894,17 @@ void he_RunNachtwaechter(char* action)
 			goto sync_time;
 		}
 		if (*&gm_InWorldHud) {
-			d3snd_QueueSound(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
+			snd_SpeechQueued(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
 		}
 		if (*(char*) ((char (*)[])(&io_GameOptions.io_OptNightWatchman)) != 0 && *&gm_InWorldHud != 0 &&
 			(gm_RandomMod(10) & 0xffff) > 7 && *&gm_InWorldHud != 0) {
-			d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ANKUENDIGUNGEN", -1, 0xfa);
+			snd_SpeechQueued(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ANKUENDIGUNGEN", -1, 0xfa);
 			if (*(float*) (idx * 4 + (int) &gm_BuildingOpenHours) == 7.0f) {
-				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_MORGENS_ZEIT_7", -1, 0xfa);
+				snd_SpeechQueued(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_MORGENS_ZEIT_7", -1, 0xfa);
 			}
 			else if (*(float*) (idx * 4 + (int) &gm_BuildingOpenHours) == 8.0f) {
 				if (idx == 2) {
-					d3snd_QueueSound(
+					snd_SpeechQueued(
 						((HE_ACTION_RECORD*) action)->f_ac.s32,
 						0,
 						"_NACHTWAECHTER_MORGENS_ZEIT_HERBST",
@@ -11913,7 +11913,7 @@ void he_RunNachtwaechter(char* action)
 					);
 				}
 				else {
-					d3snd_QueueSound(
+					snd_SpeechQueued(
 						((HE_ACTION_RECORD*) action)->f_ac.s32,
 						0,
 						"_NACHTWAECHTER_MORGENS_ZEIT_8",
@@ -11923,10 +11923,10 @@ void he_RunNachtwaechter(char* action)
 				}
 			}
 			else if (*(float*) (idx * 4 + (int) &gm_BuildingOpenHours) == 9.0f) {
-				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_MORGENS_ZEIT_9", -1, 0x3e8);
+				snd_SpeechQueued(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_MORGENS_ZEIT_9", -1, 0x3e8);
 			}
 			if ((gm_RandomMod(10) & 0xffff) > 7) {
-				d3snd_QueueSound(
+				snd_SpeechQueued(
 					((HE_ACTION_RECORD*) action)->f_ac.s32,
 					0,
 					"_NACHTWAECHTER_MORGENS_SPRUECHE",
@@ -11949,17 +11949,17 @@ void he_RunNachtwaechter(char* action)
 			goto sync_time;
 		}
 		if (*&gm_InWorldHud) {
-			d3snd_QueueSound(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
+			snd_SpeechQueued(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
 		}
 		if (*(char*) ((char (*)[])(&io_GameOptions.io_OptNightWatchman)) != 0 && *&gm_InWorldHud != 0 &&
 			(gm_RandomMod(10) & 0xffff) > 7 && *&gm_InWorldHud != 0) {
-			d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ANKUENDIGUNGEN", -1, 0xfa);
+			snd_SpeechQueued(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ANKUENDIGUNGEN", -1, 0xfa);
 			if (*(float*) (idx * 4 + (int) gm_BuildingCloseHours) == 19.0f) {
-				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ABENDS_ZEIT_7", -1, 0xfa);
+				snd_SpeechQueued(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ABENDS_ZEIT_7", -1, 0xfa);
 			}
 			else if (*(float*) (idx * 4 + (int) gm_BuildingCloseHours) == 20.0f) {
 				if (idx == 2) {
-					d3snd_QueueSound(
+					snd_SpeechQueued(
 						((HE_ACTION_RECORD*) action)->f_ac.s32,
 						0,
 						"_NACHTWAECHTER_ABENDS_ZEIT_8_HERBST",
@@ -11968,7 +11968,7 @@ void he_RunNachtwaechter(char* action)
 					);
 				}
 				else {
-					d3snd_QueueSound(
+					snd_SpeechQueued(
 						((HE_ACTION_RECORD*) action)->f_ac.s32,
 						0,
 						"_NACHTWAECHTER_ABENDS_ZEIT_8",
@@ -11978,10 +11978,10 @@ void he_RunNachtwaechter(char* action)
 				}
 			}
 			else if (*(float*) (idx * 4 + (int) gm_BuildingCloseHours) == 21.0f) {
-				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ABENDS_ZEIT_9", -1, 0xfa);
+				snd_SpeechQueued(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ABENDS_ZEIT_9", -1, 0xfa);
 			}
 			if ((gm_RandomMod(10) & 0xffff) > 7) {
-				d3snd_QueueSound(
+				snd_SpeechQueued(
 					((HE_ACTION_RECORD*) action)->f_ac.s32,
 					0,
 					"_NACHTWAECHTER_ABENDS_SPRUECHE",
@@ -12003,9 +12003,9 @@ void he_RunNachtwaechter(char* action)
 			goto sync_time;
 		}
 		if (*&gm_InWorldHud) {
-			d3snd_QueueSound(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
+			snd_SpeechQueued(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
 			if (*(char*) ((char (*)[])(&io_GameOptions.io_OptNightWatchman)) != 0 && (gm_RandomMod(10) & 0xffff) > 7) {
-				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_NACHTS_ENDE", -1, 0xfa);
+				snd_SpeechQueued(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_NACHTS_ENDE", -1, 0xfa);
 			}
 		}
 		he_FreeHandlungsEinheit((void*) action);

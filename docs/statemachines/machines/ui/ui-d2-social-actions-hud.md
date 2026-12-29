@@ -57,7 +57,7 @@ stateDiagram-v2
 | `click-festgeben` | Click contact_FESTGEBEN | The player clicks the Fest geben (give a feast) hotspot. |
 | `click-kampf` | Click contact_KAMPF | The player clicks the Kampf (fight) hotspot. |
 | `click-anschwaerzen` | Click contact_ANSCHWAERZEN | The player clicks the Anschwaerzen (denounce) hotspot. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop ends because the player left the spot or the scene changed. |
+| `loop-end` | MASTER returns 0 | The frame loop ends because the player left the spot or the scene changed. |
 
 ## Variables
 

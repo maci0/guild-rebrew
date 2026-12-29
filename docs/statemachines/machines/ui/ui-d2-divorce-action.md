@@ -95,7 +95,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The scan listed this file for a state write; the write is the local return mode (s.mode), not persistent state.
 - Field +0x194 holds the action points; sv_CompareSpielerAps compares the same field with the cost.
 - GOLD uses accept action 0 through DIVORCE_ACCEPT. Loop flags 0x657c7.

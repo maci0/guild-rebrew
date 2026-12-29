@@ -194,7 +194,7 @@
         "he_FreeHandlungsEinheit",
         "main_ExitToFrameHandler"
       ],
-      "doc": "The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_RunGameLoop.",
+      "doc": "The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_PlayGame.",
       "src": "he_UpdateTutorialEvent:8"
     }
   ],

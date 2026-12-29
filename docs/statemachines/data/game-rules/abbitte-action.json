@@ -100,7 +100,7 @@
     {
       "id": "dialog",
       "label": "Modal dialog open",
-      "doc": "The player sees the confirmation form. main_RunFrameLoop runs until d2_DialogCloseRequested is set."
+      "doc": "The player sees the confirmation form. MASTER runs until d2_DialogCloseRequested is set."
     },
     {
       "id": "closed",

@@ -12477,27 +12477,27 @@
   {
     "va": 4981472,
     "size": 400,
-    "name": "fcn.004c02e0"
+    "name": "snd_QueueManager"
   },
   {
     "va": 4981872,
     "size": 2542,
-    "name": "fcn.004c0470"
+    "name": "snd_UpdateWeatherSfx"
   },
   {
     "va": 4984416,
     "size": 2621,
-    "name": "fcn.004c0e60"
+    "name": "snd_UpdateAmbientSfx"
   },
   {
     "va": 4987040,
     "size": 808,
-    "name": "fcn.004c18a0"
+    "name": "snd_TriggerLocationMsx"
   },
   {
     "va": 4987856,
     "size": 960,
-    "name": "fcn.004c1bd0"
+    "name": "snd_TriggerSeasonMsx"
   },
   {
     "va": 4988816,
@@ -12507,12 +12507,12 @@
   {
     "va": 4988864,
     "size": 64,
-    "name": "fcn.004c1fc0"
+    "name": "snd_GetTrackByGebType"
   },
   {
     "va": 4988928,
     "size": 1008,
-    "name": "fcn.004c2000"
+    "name": "snd_UpdateMsx"
   },
   {
     "va": 4989936,
@@ -12537,17 +12537,17 @@
   {
     "va": 4990224,
     "size": 590,
-    "name": "fcn.004c2510"
+    "name": "snd_GetSpeechHandle"
   },
   {
     "va": 4990816,
     "size": 112,
-    "name": "fcn.004c2760"
+    "name": "snd_Speech"
   },
   {
     "va": 4990928,
     "size": 96,
-    "name": "fcn.004c27d0"
+    "name": "snd_SpeechQueued"
   },
   {
     "va": 4991024,
@@ -12562,22 +12562,22 @@
   {
     "va": 4992000,
     "size": 101,
-    "name": "fcn.004c2c00"
+    "name": "snd_UnloadLocationBanks"
   },
   {
     "va": 4992112,
     "size": 112,
-    "name": "fcn.004c2c70"
+    "name": "snd_WorkerClick"
   },
   {
     "va": 4992224,
     "size": 64,
-    "name": "fcn.004c2ce0"
+    "name": "snd_WorkerGroupClick"
   },
   {
     "va": 4992288,
     "size": 526,
-    "name": "d3snd_PlayWorkerOrderVoice",
+    "name": "snd_WorkerComment",
     "extent_history": [
       {
         "old_size": 960,
@@ -12591,7 +12591,7 @@
   {
     "va": 4992816,
     "size": 417,
-    "name": "d3snd_PlayShopFavorGreeting",
+    "name": "snd_IntroductionCallback",
     "extent_history": [
       {
         "old_size": null,
@@ -12605,12 +12605,12 @@
   {
     "va": 4993248,
     "size": 91,
-    "name": "fcn.004c30e0"
+    "name": "snd_InitMarket"
   },
   {
     "va": 4993344,
     "size": 56,
-    "name": "fcn.004c3140"
+    "name": "snd_DestroyMarket"
   },
   {
     "va": 4993408,
@@ -19431,7 +19431,7 @@
   {
     "va": 5431376,
     "size": 110,
-    "name": "fcn.0052e050"
+    "name": "sv_ShowStatusText"
   },
   {
     "va": 5431488,
@@ -19521,7 +19521,7 @@
   {
     "va": 5436096,
     "size": 124,
-    "name": "fcn.0052f2c0"
+    "name": "sv_DrawSelFrame"
   },
   {
     "va": 5436224,
@@ -19636,17 +19636,17 @@
   {
     "va": 5441952,
     "size": 3100,
-    "name": "fcn.005309a0"
+    "name": "MASTER"
   },
   {
     "va": 5445056,
     "size": 166,
-    "name": "fcn.005315c0"
+    "name": "main_TimerEvent"
   },
   {
     "va": 5445232,
     "size": 31,
-    "name": "fcn.00531670"
+    "name": "main_CloseWindow"
   },
   {
     "va": 5445264,
@@ -19656,17 +19656,17 @@
   {
     "va": 5445328,
     "size": 128,
-    "name": "fcn.005316d0"
+    "name": "main_CloseGameEngine"
   },
   {
     "va": 5445456,
     "size": 47,
-    "name": "fcn.00531750"
+    "name": "main_CloseProg"
   },
   {
     "va": 5445504,
     "size": 627,
-    "name": "fcn.00531780",
+    "name": "WindowProc",
     "extent_history": [
       {
         "old_size": null,
@@ -19680,7 +19680,7 @@
   {
     "va": 5446144,
     "size": 333,
-    "name": "fcn.00531a00"
+    "name": "main_BuildVersionString"
   },
   {
     "va": 5446480,
@@ -19705,7 +19705,7 @@
   {
     "va": 5446736,
     "size": 1287,
-    "name": "fcn.00531c50",
+    "name": "main_OpenGfxEngine",
     "extent_history": [
       {
         "old_size": 1296,
@@ -19719,52 +19719,52 @@
   {
     "va": 5448032,
     "size": 911,
-    "name": "fcn.00532160"
+    "name": "main_OpenGameEngine"
   },
   {
     "va": 5448944,
     "size": 520,
-    "name": "fcn.005324f0"
+    "name": "main_OpenWindow"
   },
   {
     "va": 5449472,
     "size": 221,
-    "name": "fcn.00532700"
+    "name": "main_CreateCity"
   },
   {
     "va": 5449696,
     "size": 257,
-    "name": "fcn.005327e0"
+    "name": "main_ChoosePlayerCount"
   },
   {
     "va": 5449968,
     "size": 384,
-    "name": "fcn.005328f0"
+    "name": "main_NewNetworkGame"
   },
   {
     "va": 5450352,
     "size": 436,
-    "name": "fcn.00532a70"
+    "name": "main_LoadNetworkGame"
   },
   {
     "va": 5450800,
     "size": 354,
-    "name": "fcn.00532c30"
+    "name": "main_JoinNetworkGame"
   },
   {
     "va": 5451168,
     "size": 1739,
-    "name": "fcn.00532da0"
+    "name": "main_SearchNetworkGame"
   },
   {
     "va": 5452912,
     "size": 309,
-    "name": "fcn.00533470"
+    "name": "main_ContinueNetworkGame"
   },
   {
     "va": 5453232,
     "size": 396,
-    "name": "fcn.005335b0"
+    "name": "main_ChooseNetwork"
   },
   {
     "va": 5453632,
@@ -19789,12 +19789,12 @@
   {
     "va": 5457136,
     "size": 273,
-    "name": "fcn.005344f0"
+    "name": "main_CreateCharacter"
   },
   {
     "va": 5457424,
     "size": 1312,
-    "name": "fcn.00534610"
+    "name": "main_ChooseCharacterTalentInfo"
   },
   {
     "va": 5458736,
@@ -19804,22 +19804,22 @@
   {
     "va": 5462512,
     "size": 2014,
-    "name": "fcn.005359f0"
+    "name": "main_ChooseCharacter"
   },
   {
     "va": 5464528,
     "size": 1956,
-    "name": "fcn.005361d0"
+    "name": "main_ChoosePlayerSlow"
   },
   {
     "va": 5466496,
     "size": 1015,
-    "name": "fcn.00536980"
+    "name": "main_ChooseHistory"
   },
   {
     "va": 5467520,
     "size": 249,
-    "name": "fcn.00536d80"
+    "name": "main_ChooseStammbaum"
   },
   {
     "va": 5467776,
@@ -19829,37 +19829,37 @@
   {
     "va": 5468224,
     "size": 496,
-    "name": "fcn.00537040"
+    "name": "main_ChooseDifficulty"
   },
   {
     "va": 5468720,
     "size": 1790,
-    "name": "fcn.00537230"
+    "name": "main_ChooseCity"
   },
   {
     "va": 5470512,
     "size": 73,
-    "name": "fcn.00537930"
+    "name": "main_ChooseGame"
   },
   {
     "va": 5470592,
     "size": 366,
-    "name": "fcn.00537980"
+    "name": "main_LoadingFormAppears"
   },
   {
     "va": 5470960,
     "size": 108,
-    "name": "fcn.00537af0"
+    "name": "main_UpdateLoadingForm"
   },
   {
     "va": 5471072,
     "size": 128,
-    "name": "fcn.00537b60"
+    "name": "main_HandleLoadingProgress"
   },
   {
     "va": 5471200,
     "size": 143,
-    "name": "fcn.00537be0"
+    "name": "main_LoadingFormDisappears"
   },
   {
     "va": 5471344,
@@ -19874,7 +19874,7 @@
   {
     "va": 5471712,
     "size": 337,
-    "name": "fcn.00537de0",
+    "name": "main_InitGame",
     "extent_history": [
       {
         "old_size": 861,
@@ -19888,7 +19888,7 @@
   {
     "va": 5472064,
     "size": 509,
-    "name": "fcn.00537f40",
+    "name": "main_CloseGame",
     "extent_history": [
       {
         "old_size": null,
@@ -19907,37 +19907,37 @@
   {
     "va": 5473504,
     "size": 4402,
-    "name": "fcn.005384e0"
+    "name": "main_RundenBeginnSpieler"
   },
   {
     "va": 5477920,
     "size": 592,
-    "name": "fcn.00539620"
+    "name": "main_HotseatCleanUp"
   },
   {
     "va": 5478512,
     "size": 2521,
-    "name": "fcn.00539870"
+    "name": "main_RundenEndeSpieler"
   },
   {
     "va": 5481040,
     "size": 512,
-    "name": "fcn.0053a250"
+    "name": "main_CheckMeister"
   },
   {
     "va": 5481552,
     "size": 202,
-    "name": "fcn.0053a450"
+    "name": "main_CheckPlayer"
   },
   {
     "va": 5481760,
     "size": 3510,
-    "name": "fcn.0053a520"
+    "name": "main_CheckBetriebe"
   },
   {
     "va": 5485280,
     "size": 1349,
-    "name": "fcn.0053b2e0"
+    "name": "main_RundenEnde"
   },
   {
     "va": 5486640,
@@ -19947,17 +19947,17 @@
   {
     "va": 5486656,
     "size": 725,
-    "name": "fcn.0053b840"
+    "name": "main_AllocHumanPlayer"
   },
   {
     "va": 5487392,
     "size": 3727,
-    "name": "fcn.0053bb20"
+    "name": "main_PlayGame"
   },
   {
     "va": 5491120,
     "size": 390,
-    "name": "fcn.0053c9b0",
+    "name": "main_ShowIntro",
     "extent_history": [
       {
         "old_size": 823,
@@ -19971,7 +19971,7 @@
   {
     "va": 5491520,
     "size": 423,
-    "name": "fcn.0053cb40",
+    "name": "main_ShowOutro",
     "extent_history": [
       {
         "old_size": null,
@@ -23794,32 +23794,32 @@
   {
     "va": 5799392,
     "size": 17,
-    "name": "fcn.00587de0"
+    "name": "hlp_Init"
   },
   {
     "va": 5799424,
     "size": 863,
-    "name": "fcn.00587e00"
+    "name": "hlp_Check"
   },
   {
     "va": 5800288,
     "size": 419,
-    "name": "fcn.00588160"
+    "name": "hlp_Gebaeude"
   },
   {
     "va": 5800720,
     "size": 1596,
-    "name": "fcn.00588310"
+    "name": "hlp_ObjekteHandelsgut"
   },
   {
     "va": 5802320,
     "size": 598,
-    "name": "fcn.00588950"
+    "name": "hlp_ObjekteUpgrades"
   },
   {
     "va": 5802928,
     "size": 176,
-    "name": "fcn.00588bb0"
+    "name": "hlp_Contact"
   },
   {
     "va": 5803104,
@@ -23839,62 +23839,62 @@
   {
     "va": 5805072,
     "size": 63,
-    "name": "fcn.00589410"
+    "name": "htk_Init"
   },
   {
     "va": 5805136,
     "size": 113,
-    "name": "fcn.00589450"
+    "name": "htk_ValidateGebKeys"
   },
   {
     "va": 5805264,
     "size": 151,
-    "name": "fcn.005894d0"
+    "name": "htk_CheckForQJ"
   },
   {
     "va": 5805424,
     "size": 256,
-    "name": "fcn.00589570"
+    "name": "htk_SetGebKey"
   },
   {
     "va": 5805680,
     "size": 1066,
-    "name": "fcn.00589670"
+    "name": "htk_Show"
   },
   {
     "va": 5806752,
     "size": 144,
-    "name": "fcn.00589aa0"
+    "name": "htk_Save"
   },
   {
     "va": 5806896,
     "size": 144,
-    "name": "fcn.00589b30"
+    "name": "htk_Load"
   },
   {
     "va": 5807040,
     "size": 198,
-    "name": "fcn.00589bc0"
+    "name": "htk_GrabScreen"
   },
   {
     "va": 5807248,
     "size": 86,
-    "name": "fcn.00589c90"
+    "name": "htk_Handle"
   },
   {
     "va": 5807344,
     "size": 264,
-    "name": "fcn.00589cf0"
+    "name": "htk_HandleSpecial"
   },
   {
     "va": 5807616,
     "size": 80,
-    "name": "fcn.00589e00"
+    "name": "htk_CreateGebKey"
   },
   {
     "va": 5807696,
     "size": 184,
-    "name": "fcn.00589e50"
+    "name": "htk_SetPreSettings"
   },
   {
     "va": 5807888,
@@ -23939,7 +23939,7 @@
   {
     "va": 5814400,
     "size": 496,
-    "name": "fcn.0058b880"
+    "name": "main_ChooseProfession"
   },
   {
     "va": 5814896,

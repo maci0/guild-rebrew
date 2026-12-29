@@ -37,7 +37,7 @@
         "1": "close this dialog",
         "3": "close this dialog and the two frame-loop levels below it"
       },
-      "doc": "d2_DialogCloseRequested: number of frame-loop levels still to close. main_RunFrameLoop pops one level per call and decrements it, so 3 also ends the two dialog loops under this one (the target picker opened by d2_RunHighOfficePrivilegeDialog and the level below it)."
+      "doc": "d2_DialogCloseRequested: number of frame-loop levels still to close. MASTER pops one level per call and decrements it, so 3 also ends the two dialog loops under this one (the target picker opened by d2_RunHighOfficePrivilegeDialog and the level below it)."
     },
     {
       "name": "sent",
@@ -70,7 +70,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
     }
   ],
@@ -157,7 +157,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one."
+      "doc": "An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. MASTER decrements d2_DialogCloseRequested by one."
     },
     {
       "from": "open",

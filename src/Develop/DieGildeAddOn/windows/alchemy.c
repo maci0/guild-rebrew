@@ -204,7 +204,7 @@ int d2_AddElementToWindow(int, int, int, int);
 int io_sprintf(char*, int, ...);
 void d2_SetElementFont(int, int);
 void d2_CreateButtonRow(int, int, void*, int, int, int);
-int main_RunFrameLoop(int, int);
+int MASTER(int, int);
 int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
 void sv_MessageBoxGreen(void*, char*, int);
 void* ahm_GetWorkshopOwner(struct BUILDING_RECORD* building);
@@ -397,7 +397,7 @@ void d2_RunAlchemyDialog(char* building)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunAlchemyDialog, 0x677c7));
+	} while (MASTER((int) d2_RunAlchemyDialog, 0x677c7));
 	d2_ClearRadioGroup(dlg.group);
 	d2_DestroyForm((int) dlg.form);
 	sv_ZoomOut();
@@ -434,7 +434,7 @@ int d2_DispatchAlchemyOrder(char* building, ALCHEMY_DRAW_SLOT* order, int cost)
 			if (sv_MessageBox(buf, 1) != 0) {
 				r = ahm_DispatchAlchemistCommand(building, order);
 				while (r != -1 && cm_GetCommandStatus(r) == 0) {
-					main_RunFrameLoop(0, 0x20007);
+					MASTER(0, 0x20007);
 				}
 				if (cm_GetCommandStatus(r) == 1) {
 					ahm_ClearDrawSlot(order);
@@ -503,7 +503,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-		} while (main_RunFrameLoop((int) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
+		} while (MASTER((int) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
 		d2_DestroyForm(ids[0]);
 		return;
 	}
@@ -644,7 +644,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				d2_SendAlchemyResearch(e, (int*) records);
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
+	} while (MASTER((int) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
 	d2_ClearRadioGroup(ids[4]);
 	d2_DestroyForm(ids[0]);
 	sv_ZoomOut();
@@ -769,7 +769,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-		} while (main_RunFrameLoop((int) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
+		} while (MASTER((int) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
 		d2_DestroyForm(ids[0]);
 		return;
 	}
@@ -891,7 +891,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 			workshop_owner = ahm_GetWorkshopOwner((struct BUILDING_RECORD*) e);
 			if (workshop_owner == 0) {
 				d2_DialogCloseRequested = 1;
-				main_RunFrameLoop((int) d2_RunAlchemistryWorkshopDialog, 0x20007);
+				MASTER((int) d2_RunAlchemistryWorkshopDialog, 0x20007);
 				d2_DestroyForm(ids[0]);
 				return;
 			}
@@ -987,7 +987,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 				d2_SetFormVisibility(ids[0], 1);
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunAlchemistryWorkshopDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunAlchemistryWorkshopDialog, 0x677c7) != 0);
 	d2_DestroyForm(ids[0]);
 	sv_ZoomOut();
 }
@@ -1056,7 +1056,7 @@ int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunDomizilSkillConfirmDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunDomizilSkillConfirmDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	return 1;
 }
@@ -1107,7 +1107,7 @@ int d2_RunDomizilSkillDialog(char* e, int* unused)
 		p = ahm_GetWorkshopOwner((struct BUILDING_RECORD*) e);
 		if (p == 0) {
 			d2_DialogCloseRequested = 1;
-			main_RunFrameLoop((int) d2_RunDomizilSkillDialog, 0x20007);
+			MASTER((int) d2_RunDomizilSkillDialog, 0x20007);
 			d2_DestroyForm(h);
 			return 0;
 		}
@@ -1140,7 +1140,7 @@ int d2_RunDomizilSkillDialog(char* e, int* unused)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunDomizilSkillDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunDomizilSkillDialog, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	return r;
 }
@@ -1176,7 +1176,7 @@ int d2_ConfirmFireAlchemist(char* a, int* unused)
 		p = ahm_GetWorkshopOwner((struct BUILDING_RECORD*) a);
 		if (p == 0) {
 			d2_DialogCloseRequested = 1;
-			main_RunFrameLoop((int) d2_ConfirmFireAlchemist, 0x20007);
+			MASTER((int) d2_ConfirmFireAlchemist, 0x20007);
 			d2_DestroyForm(h);
 			return 0;
 		}
@@ -1194,7 +1194,7 @@ int d2_ConfirmFireAlchemist(char* a, int* unused)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ConfirmFireAlchemist, 0x677c7) != 0);
+	} while (MASTER((int) d2_ConfirmFireAlchemist, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	return result;
 }

@@ -138,7 +138,7 @@
     "machine": "ui-d2-own-beweise-sichten-dialog"
   },
   {
-    "functions": ["d2_RunParentProfessionSelection"],
+    "functions": ["main_ChooseCharacter"],
     "verdict": "machine",
     "machine": "ui-d2-parent-profession-selection"
   },
@@ -255,7 +255,7 @@
     "reason": "Primary source of ui-d2-room-upgrade-dialog. Also a source of ui-d2-room-upgrade-dialog-row."
   },
   {
-    "functions": ["d2_RunRoundSummaryDialog"],
+    "functions": ["main_RundenEndeSpieler"],
     "verdict": "machine",
     "machine": "ui-d2-round-summary-dialog"
   },

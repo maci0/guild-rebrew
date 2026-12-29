@@ -19,7 +19,7 @@ stateDiagram-v2
     direction LR
     state "No file access" as s0
     state "init_LoadNetworkGame∶ client continues a" as s1
-    state "ls_LoadNetworkSaveHeader∶ host picks a" as s2
+    state "main_LoadNetworkGame∶ host picks a" as s2
     state "ls_LoadGame read sequence" as s3
     state "ls_SaveGame write sequence" as s4
     state "opt_MakeNetworkSave∶ saving a network game" as s5
@@ -48,7 +48,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No file access |  | initial | The world is in memory and no save file is open. |  |
 | init_LoadNetworkGame: client continues a |  | normal | How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs. | [init_LoadNetworkGame: client continues a saved network game](ls-load-network-game.md) |
-| ls_LoadNetworkSaveHeader: host picks a |  | normal | Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings. | [ls_LoadNetworkSaveHeader: host picks a saved network game](ls-load-network-save-header.md) |
+| main_LoadNetworkGame: host picks a |  | normal | Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings. | [main_LoadNetworkGame: host picks a saved network game](ls-load-network-save-header.md) |
 | ls_LoadGame read sequence |  | normal | Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene. | [ls_LoadGame read sequence](ls-load-savegame.md) |
 | ls_SaveGame write sequence |  | normal | Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. | [ls_SaveGame write sequence](ls-save-game.md) |
 | opt_MakeNetworkSave: saving a network game |  | normal | Saving in a network game. | [opt_MakeNetworkSave: saving a network game](ls-save-network-game.md) |
@@ -61,8 +61,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No file access | to-ls-load-network-game |  | init_LoadNetworkGame: client continues a | The lobby continues a saved network game. |  |  |  |
 | 1 | init_LoadNetworkGame: client continues a | done |  | No file access | init_LoadNetworkGame: client continues a has finished its step and control returns to the caller. |  |  |  |
-| 2 | No file access | to-ls-load-network-save-header |  | ls_LoadNetworkSaveHeader: host picks a | The host picks a saved network game. |  |  |  |
-| 3 | ls_LoadNetworkSaveHeader: host picks a | done |  | No file access | ls_LoadNetworkSaveHeader: host picks a has finished its step and control returns to the caller. |  |  |  |
+| 2 | No file access | to-ls-load-network-save-header |  | main_LoadNetworkGame: host picks a | The host picks a saved network game. |  |  |  |
+| 3 | main_LoadNetworkGame: host picks a | done |  | No file access | main_LoadNetworkGame: host picks a has finished its step and control returns to the caller. |  |  |  |
 | 4 | No file access | to-ls-load-savegame |  | ls_LoadGame read sequence | A savegame or a city file is loaded. |  |  |  |
 | 5 | ls_LoadGame read sequence | done |  | No file access | ls_LoadGame read sequence has finished its step and control returns to the caller. |  |  |  |
 | 6 | No file access | to-ls-save-game |  | ls_SaveGame write sequence | The player saves or the round autosave is due. |  |  |  |
@@ -79,7 +79,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `to-ls-load-network-game` | init_LoadNetworkGame: client continues a | The lobby continues a saved network game: init_LoadNetworkGame: client continues a saved network game. |
-| `to-ls-load-network-save-header` | ls_LoadNetworkSaveHeader: host picks a | The host picks a saved network game: ls_LoadNetworkSaveHeader: host picks a saved network game. |
+| `to-ls-load-network-save-header` | main_LoadNetworkGame: host picks a | The host picks a saved network game: main_LoadNetworkGame: host picks a saved network game. |
 | `to-ls-load-savegame` | ls_LoadGame read sequence | A savegame or a city file is loaded: ls_LoadGame read sequence. |
 | `to-ls-save-game` | ls_SaveGame write sequence | The player saves or the round autosave is due: ls_SaveGame write sequence. |
 | `to-ls-save-network-game` | opt_MakeNetworkSave: saving a network game | A network game is saved: opt_MakeNetworkSave: saving a network game. |
@@ -92,7 +92,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `init_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `ls_LoadNetworkSaveHeader` | C source | EXACT | GOLDTL `0x00539600` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00539600` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `ls_LoadGame` | C source | EXACT | GOLDTL `0x00521920` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `ls_SaveGame` | C source | EXACT | GOLDTL `0x0051e080` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `opt_MakeNetworkSave` | C source | EXACT | GOLDTL `0x005e41b0` | [`options.c`](../../../../src/Develop/DieGildeAddOn/windows/options.c) |
@@ -104,9 +104,9 @@ stateDiagram-v2
 - [init_LoadNetworkGame: client continues a saved network game](ls-load-network-game.md): How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs.
 - [init_NetworkGame: client start of a new network game](ls-start-network-game.md): What a client does between leaving the lobby and playing a new network game. It waits for its role from the server, the host uploads the start savegame, every client downloads and loads it, creates its player character, receives mission and start money, waits for the go command and syncs twice with the other clients.
 - [ls_LoadGame read sequence](ls-load-savegame.md): Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene. Any failing block closes the file and returns 0.
-- [ls_LoadNetworkSaveHeader: host picks a saved network game](ls-load-network-save-header.md): Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.
 - [ls_RecvGame: server loads the uploaded savegame](ls-server-recv-game.md): The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter, then turns saved ids into pointers. It reads no scene or client only blocks.
-- [ls_SaveGame write sequence](ls-save-game.md): Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_LoadCitySelectionScene.
+- [ls_SaveGame write sequence](ls-save-game.md): Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_CreateCity.
+- [main_LoadNetworkGame: host picks a saved network game](ls-load-network-save-header.md): Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.
 - [opt_MakeNetworkSave: saving a network game](ls-save-network-game.md): Saving in a network game. The saving client syncs all clients, writes a header only file to compute a checksum of the save header, announces it with a system message, waits until every player answered, syncs again and then writes two files: the server part (.SRV, flags 6) and the client part (.SAV, flags 5).
 
 ## Notes

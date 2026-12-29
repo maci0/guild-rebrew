@@ -129,9 +129,9 @@
       "actions": [
         "sound = 1"
       ],
-      "doc": "d3snd_QueueSound(-8, 0, \"Brand_Beginn\", -1, 100); action_state++.",
+      "doc": "snd_SpeechQueued(-8, 0, \"Brand_Beginn\", -1, 100); action_state++.",
       "calls": [
-        "d3snd_QueueSound"
+        "snd_SpeechQueued"
       ],
       "src": "0x0056cb25"
     },
@@ -194,11 +194,11 @@
       "actions": [
         "sound = 2"
       ],
-      "doc": "d3snd_QueueSound(-8, 0, \"Brand_Ende\", -1, 100), he_FreeHandlungsEinheit.",
+      "doc": "snd_SpeechQueued(-8, 0, \"Brand_Ende\", -1, 100), he_FreeHandlungsEinheit.",
       "calls": [
         "he_ff_Handlung",
         "he_fn_Handlung",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "he_FreeHandlungsEinheit"
       ],
       "src": "0x0056cdd9"

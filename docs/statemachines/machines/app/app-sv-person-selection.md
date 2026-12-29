@@ -2,7 +2,7 @@
 
 Generated from [`data/app/app-sv-person-selection.json`](../../data/app/app-sv-person-selection.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (MASTER)](app-frame-loop.md)
 
 Keeps the set of selected characters inside a building (selected flag per entity slot, sv_SelectedPersonCount) and turns clicks into orders for them: walk to a floor point, use a gate, or redirect a Streife (patrol). A left drag pulls a selection box. A right click clears the selection. The count is rebuilt from the slot flags every frame.
 
@@ -52,11 +52,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nobody selected | select-click |  | People selected | The player clicked one of his people, who is now selected. Done by sv_HandleObjects. | `count = 1` | `sv_ClearObjectSelection` `d3snd_PlayObjectClickSound` | `0x005308ee` |
-| 1 | People selected | select-click |  | People selected | Clicking another person replaces the selection. | `count = 1` | `sv_ClearObjectSelection` `d3snd_PlayObjectClickSound` | `0x005308ee` |
+| 0 | Nobody selected | select-click |  | People selected | The player clicked one of his people, who is now selected. Done by sv_HandleObjects. | `count = 1` | `sv_ClearObjectSelection` `snd_WorkerClick` | `0x005308ee` |
+| 1 | People selected | select-click |  | People selected | Clicking another person replaces the selection. | `count = 1` | `sv_ClearObjectSelection` `snd_WorkerClick` | `0x005308ee` |
 | 2 | Nobody selected | drag-start | `own_building && !right_held` | Selection box open | The player starts to drag a box in an own building. |  | `d3_BeginSelectionBox` | `0x005316c9` |
 | 3 | People selected | drag-start | `own_building && !right_held` | Selection box open | A new box is started; what it catches replaces the selection. |  | `d3_BeginSelectionBox` | `0x005316c9` |
-| 4 | Selection box open | drag-end |  | Recount | The button is released: a sound plays, the box disappears and the people it marked are counted. |  | `d3snd_PlaySelectedObjectClickSound` `d3_ClearSelectionBox` | `0x00531672` |
+| 4 | Selection box open | drag-end |  | Recount | The button is released: a sound plays, the box disappears and the people it marked are counted. |  | `snd_WorkerGroupClick` `d3_ClearSelectionBox` | `0x00531672` |
 | 5 | People selected | ground-click | `inside` | People selected | Each selected, controllable person is told to walk. The first search starts at the clicked cell and tries nearby offsets. The offset counter advances across all people in this click. At eight or more tries the code falls back to the clicked cell. It stops the person's running action and script before sending the walk order. | `orders += count` | `d3sm_Screen2SuperMap` `he_AssignActionSlot` `evt_ExitScript` `cm_RequestWalkOnPath` | `0x005318f7` |
 | 6 | People selected | gate-click |  | Nobody selected | The people of the current scene are sent through the clicked gate or out of the building, and the selection is dropped. | `orders += count`<br>`count = 0` | `cm_SendCancelCharacterActions` `he_AssignActionSlot` `init_GetObjectUniverse` `init_GetGebaeudeUniverse` `cm_RequestUseGate` `sv_ClearObjectSelection` | `0x00531a23` |
 | 7 | People selected | patrol-click |  | People selected | The click recorded a building as target (global 0x7e4318). he_RedirectStreifeSelection sends the selected Streife (patrol) there; what else that function does is outside this slice. |  | `he_RedirectStreifeSelection` | `0x00531a58` |
@@ -104,6 +104,6 @@ stateDiagram-v2
 - Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects).
 - The left drag latch is state index 5 of the mouse state (symbol io_LeftButtonDoubleClicked); see app-io-mouse-left-click.
 - With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 equal GoldTL 0x531620 instruction for instruction; only the call targets carry other names in the Gold symbol set (d3_ClearSelectionBox, d3sm_Screen2SuperMap) and the library routines sit at other addresses.
-- Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from main_RunFrameLoop, outside this slice.
+- Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from MASTER, outside this slice.
 - The gate order loop walks the 32 entries of ch_ContextCharacters and uses each entry with byte +0x188 set, not only entities whose slot flag is selected.
 - A display counter is added for a selected person only while its action record matches its owner (+0x2c) and the player is inside a building or has a building other than type 0x120 selected.

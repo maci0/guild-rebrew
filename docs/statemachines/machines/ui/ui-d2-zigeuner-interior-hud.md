@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-zutaten` | Click contact_ZUTATEN_SUCHEN_ZIGEUNER (search ingredients) | The player clicks the room object or contact point contact_ZUTATEN_SUCHEN_ZIGEUNER (search ingredients). |
 | `click-transport` | Click contact_TRANSPORT | The player clicks the room object or contact point contact_TRANSPORT. |
 | `click-prod` | Click contact_PRODUKTION_ZIGEUNER | The player clicks the room object or contact point contact_PRODUKTION_ZIGEUNER. |

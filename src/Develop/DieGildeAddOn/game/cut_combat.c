@@ -415,7 +415,7 @@ void d3_MoveObject2World(char*, char*, char*);
 void d3_SetObjectVisible(char*, int);
 void d2_ShowStatusBanner(char*);
 unsigned char d3_SetObjectTreeVisible(int, unsigned char);
-int main_RunFrameLoop(int, int);
+int MASTER(int, int);
 int evt_FindById(int);
 void evt_ExitScript(int);
 void d2_CloseWindow(int);
@@ -446,8 +446,8 @@ void d2_DestroyElement(int id);
 int d2_CreateElement(int x, int y, int resourceId);
 void d2_SetElementScale(int id, int scale);
 int cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
-int* d3snd_QueueSound(int, int, char*, int, int);
-int d3snd_PlaySoundEffect(int, int, int, int);
+int* snd_SpeechQueued(int, int, char*, int, int);
+int snd_Speech(int, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ch_SpawnEntityCharacter(char*, int, int*, int*, int, int*);
 int d3t_StartAnimation(char* obj, char* name, int k);
@@ -1610,7 +1610,7 @@ void evt_WaitAndCancelScript(int id)
 	if (cut_SkipMode != 0) {
 		return;
 	}
-	if (main_RunFrameLoop(0, 0x7d6c6) != 0) {
+	if (MASTER(0, 0x7d6c6) != 0) {
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode != 0) {
 				break;
@@ -1618,7 +1618,7 @@ void evt_WaitAndCancelScript(int id)
 			if (evt_FindById(id) == 0) {
 				return;
 			}
-		} while (main_RunFrameLoop(0, 0x7d6c6) != 0);
+		} while (MASTER(0, 0x7d6c6) != 0);
 	}
 	r = evt_FindById(id);
 	if (r != 0) {
@@ -2758,7 +2758,7 @@ void d2_SelectClickedCombatWorker(void)
 			cut_ClearStatusOverlaySlots();
 			t[0x188] = 1;
 			if (*(int*) (t + 0x16c) == (*(int*) &cut_CombatDefenderEntity)) {
-				d3snd_QueueSound(
+				snd_SpeechQueued(
 					*(unsigned short*) t,
 					cut_AttackerClickSampleBank,
 					"_ARBEITER_KOMMENTARE_KLICK",
@@ -2767,7 +2767,7 @@ void d2_SelectClickedCombatWorker(void)
 				);
 			}
 			else {
-				d3snd_QueueSound(
+				snd_SpeechQueued(
 					*(unsigned short*) t,
 					cut_DefenderClickSampleBank,
 					"_ARBEITER_KOMMENTARE_KLICK",
@@ -3132,20 +3132,10 @@ void cut_UpdateCombatSelectionBox(int context)
 					continue;
 				}
 				if (cut_ActivePlayerEntity == cut_CombatDefenderEntity) {
-					d3snd_PlaySoundEffect(
-						*(unsigned short*) o,
-						cut_AttackerOrderSampleBank,
-						(int) "_K_C2C_BEFEHL_ERHALTEN",
-						-1
-					);
+					snd_Speech(*(unsigned short*) o, cut_AttackerOrderSampleBank, (int) "_K_C2C_BEFEHL_ERHALTEN", -1);
 				}
 				else {
-					d3snd_PlaySoundEffect(
-						*(unsigned short*) o,
-						cut_DefenderOrderSampleBank,
-						(int) "_K_C2C_BEFEHL_ERHALTEN",
-						-1
-					);
+					snd_Speech(*(unsigned short*) o, cut_DefenderOrderSampleBank, (int) "_K_C2C_BEFEHL_ERHALTEN", -1);
 				}
 				o[0x188] = 0;
 			}
@@ -5117,7 +5107,7 @@ void cut_RunCombatTickLoop(int dur)
 	int start;
 
 	start = cut_CurrentTick;
-	if (main_RunFrameLoop((int) cut_RunCombatTickLoop, 0x7d6c6) != 0) {
+	if (MASTER((int) cut_RunCombatTickLoop, 0x7d6c6) != 0) {
 		do {
 			d3_UpdateCameraAtScreenEdges();
 			cut_UpdateCombatHoverTarget();
@@ -5127,7 +5117,7 @@ void cut_RunCombatTickLoop(int dur)
 				d2_DialogCloseRequested = 1;
 			}
 			cut_UpdateCombatEffects();
-		} while (main_RunFrameLoop((int) cut_RunCombatTickLoop, 0x7d6c6) != 0);
+		} while (MASTER((int) cut_RunCombatTickLoop, 0x7d6c6) != 0);
 	}
 }
 
@@ -5140,7 +5130,7 @@ void cut_RunBattleFrameLoop(char* context)
 	int busy;
 	int i;
 
-	while (cut_CombatCancelledEntity == 0 && main_RunFrameLoop((int) cut_RunBattleFrameLoop, 0x7d6c6) != 0) {
+	while (cut_CombatCancelledEntity == 0 && MASTER((int) cut_RunBattleFrameLoop, 0x7d6c6) != 0) {
 		d3_UpdateCameraAtScreenEdges();
 		busy = 0;
 		for (i = 0; i < 16; i++) {
@@ -5292,10 +5282,10 @@ void cmb_AttackCallback(int action_context)
 		}
 		if (sound_roll > 8) {
 			if (*(int*) (action_context + 0x188) != *(int*) ((int) cut_CombatDefenderEntity + 4)) {
-				d3snd_QueueSound(*target, cut_AttackerPainSampleBank, "_K_C2C_SCHMERZ", -1, 500);
+				snd_SpeechQueued(*target, cut_AttackerPainSampleBank, "_K_C2C_SCHMERZ", -1, 500);
 			}
 			else {
-				d3snd_QueueSound(*target, cut_DefenderPainSampleBank, "_K_C2C_SCHMERZ", -1, 500);
+				snd_SpeechQueued(*target, cut_DefenderPainSampleBank, "_K_C2C_SCHMERZ", -1, 500);
 			}
 		}
 		else if (sound_roll > 5) {
@@ -6039,7 +6029,7 @@ unsigned int cmb_Begin(int dialogState)
 		d2_DrawCombatParticipants((char*) (dialogState + 0xc0), 0, 0xb4);
 		d2_GetWindowListItem(win, 2, sel);
 		d2_GetWindowListItem(win, 2, sel + 1);
-		t = main_RunFrameLoop((int) cmb_Begin, 0x7d6c6);
+		t = MASTER((int) cmb_Begin, 0x7d6c6);
 		while (t) {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 				d2_DialogCloseRequested = 1;
@@ -6056,7 +6046,7 @@ unsigned int cmb_Begin(int dialogState)
 				d2_DialogCloseRequested = 1;
 			}
 
-			t = main_RunFrameLoop((int) cmb_Begin, 0x7d6c6);
+			t = MASTER((int) cmb_Begin, 0x7d6c6);
 		}
 	}
 	if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) == 6 &&
@@ -6152,7 +6142,7 @@ unsigned int cmb_Begin(int dialogState)
 		if (!clicked) {
 			d2_SetSlotVisibility(t4, 0);
 		}
-		t = main_RunFrameLoop((int) cmb_Begin, 0x7d6c6);
+		t = MASTER((int) cmb_Begin, 0x7d6c6);
 		while (t) {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 				d2_DialogCloseRequested = 1;
@@ -6198,7 +6188,7 @@ unsigned int cmb_Begin(int dialogState)
 					}
 				}
 			}
-			t = main_RunFrameLoop((int) cmb_Begin, 0x7d6c6);
+			t = MASTER((int) cmb_Begin, 0x7d6c6);
 		}
 	}
 	else if (
@@ -6412,7 +6402,7 @@ void cmb_Finished(COMBAT_CUTSCENE_DLG* ctx)
 	else {
 		io_Text((char*) (0x118f), *(unsigned short*) (char*) cut_CombatDefenderEntity, *cut_CombatAttackerEntity);
 	}
-	while (main_RunFrameLoop((int) cmb_Finished, 0x7d6c6) != 0) {
+	while (MASTER((int) cmb_Finished, 0x7d6c6) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) ||
 			d2_MouseInputTables.d2_DialogButtonAction == COMBAT_ACCEPT_ACTION) {
 			d2_DialogCloseRequested = 1;
@@ -6452,7 +6442,7 @@ void cmb_Finished(COMBAT_CUTSCENE_DLG* ctx)
 	io_Text((char*) ((int) "$7A"));
 	io_Text((char*) (0x1193), *cut_CombatAttackerEntity, mode + 0x1125);
 	d2_DrawCombatParticipants(zeile_rec = self + 0x80, 0, 0x12c);
-	while (main_RunFrameLoop((int) cmb_Finished, 0x7d6c6) != 0) {
+	while (MASTER((int) cmb_Finished, 0x7d6c6) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) ||
 			d2_MouseInputTables.d2_DialogButtonAction == COMBAT_ACCEPT_ACTION) {
 			d2_DialogCloseRequested = 1;
@@ -6806,7 +6796,7 @@ void cmb_Finished(COMBAT_CUTSCENE_DLG* ctx)
 			}
 		}
 	}
-	while (warten != 0 && main_RunFrameLoop((int) cmb_Finished, 0x7d6c6) != 0) {
+	while (warten != 0 && MASTER((int) cmb_Finished, 0x7d6c6) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) ||
 			d2_MouseInputTables.d2_DialogButtonAction == COMBAT_ACCEPT_ACTION) {
 			d2_DialogCloseRequested = 1;
@@ -7449,10 +7439,10 @@ void cmb_ActAttack(int* p)
 make_task:
 	if ((unsigned short) gm_RandomMod(10) > 8) {
 		if (*(int*) (save + 4) == *(int*) ((char*) cut_CombatDefenderEntity + 4)) {
-			d3snd_QueueSound(rec->entity_index.u16, cut_AttackerAttackSampleBank, "_K_C2C_ANGRIFF", -1, 500);
+			snd_SpeechQueued(rec->entity_index.u16, cut_AttackerAttackSampleBank, "_K_C2C_ANGRIFF", -1, 500);
 		}
 		else {
-			d3snd_QueueSound(rec->entity_index.u16, cut_DefenderAttackSampleBank, "_K_C2C_ANGRIFF", -1, 500);
+			snd_SpeechQueued(rec->entity_index.u16, cut_DefenderAttackSampleBank, "_K_C2C_ANGRIFF", -1, 500);
 		}
 	}
 	i = p[8];
@@ -8608,7 +8598,7 @@ void cmb_CombatLoop(int arg)
 		tp_cut_CombatAmbientTrack = msx_PlayAmbient("Athmos\\Kampfathmo_2.mp3", 0xb);
 	}
 	cut_TacticalCombatPaused = 0;
-	while (main_RunFrameLoop((int) cmb_CombatLoop, 0xfd6c6) != 0) {
+	while (MASTER((int) cmb_CombatLoop, 0xfd6c6) != 0) {
 		if (cut_CombatResolved != 0) {
 			break;
 		}

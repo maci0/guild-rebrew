@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1313 1060" width="1313" height="1060" role="img" aria-labelledby="t d" data-machine="ui-dialog-loop" data-key="be91c428425c" data-body="0 74 1313 986">
-<title id="t">Modal dialog run loop</title><desc id="d">Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame. The first call pushes the handler on main_FrameHandlerStack, later calls return 1 while the handler is on top. The dialog body reads d2_DialogButtonAction and d2_CurrentElementId, and ends the loop by writing d2_DialogCloseRequested. The next call pops the handler and returns 0, after which the dialog destroys its form.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1313 1060" width="1313" height="1060" role="img" aria-labelledby="t d" data-machine="ui-dialog-loop" data-key="bf9f60980370" data-body="0 74 1313 986">
+<title id="t">Modal dialog run loop</title><desc id="d">Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls MASTER(handler, flags) once per frame. The first call pushes the handler on main_FrameHandlerStack, later calls return 1 while the handler is on top. The dialog body reads d2_DialogButtonAction and d2_CurrentElementId, and ends the loop by writing d2_DialogCloseRequested. The next call pops the handler and returns 0, after which the dialog destroys its form.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -37,13 +37,13 @@
 <g class="fa-edge" data-i="1">
 <path class="fa-line" d="M1049.0,294.0 C1049.0,316.0 1049.0,335.5 1049.0,355.0 C1049.0,374.5 1049.0,394.0 1049.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1049.0,294.0 C1049.0,316.0 1049.0,335.5 1049.0,355.0 C1049.0,374.5 1049.0,394.0 1049.0,416.0"/></g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M1116.0,460.0 C1212.0,482.0 1212.0,493.0 1212.0,502.0 C1212.0,511.0 1212.0,518.0 1212.0,525.0 C1212.0,532.0 1212.0,539.0 1212.0,560.2 C1212.0,581.3 1212.0,616.7 1212.0,640.2 C1212.0,663.7 1212.0,675.3 1212.0,687.0 C1212.0,698.7 1212.0,710.3 1212.0,721.7 C1212.0,733.0 1212.0,744.0 1116.0,766.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1116.0,460.0 C1212.0,482.0 1212.0,493.0 1212.0,502.0 C1212.0,511.0 1212.0,518.0 1212.0,525.0 C1212.0,532.0 1212.0,539.0 1212.0,560.2 C1212.0,581.3 1212.0,616.7 1212.0,640.2 C1212.0,663.7 1212.0,675.3 1212.0,687.0 C1212.0,698.7 1212.0,710.3 1212.0,721.7 C1212.0,733.0 1212.0,744.0 1116.0,766.0"/></g>
+<path class="fa-line" d="M1116.0,460.0 C1212.0,482.0 1212.0,493.0 1212.0,502.0 C1212.0,511.0 1212.0,518.0 1212.0,525.0 C1212.0,532.0 1212.0,539.0 1212.0,560.2 C1212.0,581.3 1212.0,616.7 1212.0,640.2 C1212.0,663.7 1212.0,675.3 1212.0,687.0 C1212.0,698.7 1212.0,710.3 1212.0,721.7 C1212.0,733.0 1212.0,744.0 1095.0,766.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1116.0,460.0 C1212.0,482.0 1212.0,493.0 1212.0,502.0 C1212.0,511.0 1212.0,518.0 1212.0,525.0 C1212.0,532.0 1212.0,539.0 1212.0,560.2 C1212.0,581.3 1212.0,616.7 1212.0,640.2 C1212.0,663.7 1212.0,675.3 1212.0,687.0 C1212.0,698.7 1212.0,710.3 1212.0,721.7 C1212.0,733.0 1212.0,744.0 1095.0,766.0"/></g>
 <g class="fa-edge" data-i="3">
 <path class="fa-line" d="M1049.0,460.0 C1049.0,482.0 1049.0,498.0 1049.0,511.3 C1049.0,524.7 1049.0,535.3 1049.0,558.3 C1049.0,581.3 1049.0,616.7 1049.0,642.0 C1049.0,667.3 1049.0,682.7 1049.0,701.8 C1049.0,721.0 1049.0,744.0 1049.0,766.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1049.0,460.0 C1049.0,482.0 1049.0,498.0 1049.0,511.3 C1049.0,524.7 1049.0,535.3 1049.0,558.3 C1049.0,581.3 1049.0,616.7 1049.0,642.0 C1049.0,667.3 1049.0,682.7 1049.0,701.8 C1049.0,721.0 1049.0,744.0 1049.0,766.0"/></g>
 <g class="fa-edge" data-i="4">
 <path class="fa-line" d="M982.0,460.0 C982.0,482.0 982.0,492.5 982.0,501.2 C982.0,510.0 982.0,517.0 982.0,526.0 C982.0,535.0 982.0,546.0 817.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M982.0,460.0 C982.0,482.0 982.0,492.5 982.0,501.2 C982.0,510.0 982.0,517.0 982.0,526.0 C982.0,535.0 982.0,546.0 817.0,568.0"/></g>
 <g class="fa-edge" data-i="5">
-<path class="fa-line" d="M817.0,630.0 C950.0,652.0 950.0,663.0 950.0,672.5 C950.0,682.0 950.0,690.0 950.0,698.0 C950.0,706.0 950.0,714.0 950.0,723.5 C950.0,733.0 950.0,744.0 982.0,766.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M817.0,630.0 C950.0,652.0 950.0,663.0 950.0,672.5 C950.0,682.0 950.0,690.0 950.0,698.0 C950.0,706.0 950.0,714.0 950.0,723.5 C950.0,733.0 950.0,744.0 982.0,766.0"/></g>
+<path class="fa-line" d="M817.0,630.0 C950.0,652.0 950.0,663.0 950.0,672.5 C950.0,682.0 950.0,690.0 950.0,698.0 C950.0,706.0 950.0,714.0 950.0,723.5 C950.0,733.0 950.0,744.0 1004.0,766.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M817.0,630.0 C950.0,652.0 950.0,663.0 950.0,672.5 C950.0,682.0 950.0,690.0 950.0,698.0 C950.0,706.0 950.0,714.0 950.0,723.5 C950.0,733.0 950.0,744.0 1004.0,766.0"/></g>
 <g class="fa-edge" data-i="6">
 <path class="fa-line" d="M687.0,594.6 C677.0,594.6 674.0,596.8 674.0,599.0 C674.0,601.2 677.0,603.4 687.0,603.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M687.0,594.6 C677.0,594.6 674.0,596.8 674.0,599.0 C674.0,601.2 677.0,603.4 687.0,603.4"/></g>
 <g class="fa-edge" data-i="7">
@@ -134,8 +134,8 @@
 <text class="fa-child" x="817" y="613" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state" data-id="returned">
-<rect x="915" y="766" width="268" height="44" rx="22"/>
-<text x="1049" y="793" text-anchor="middle">main_RunFrameLoop returned 0</text>
+<rect x="958" y="766" width="182" height="44" rx="22"/>
+<text x="1049" y="793" text-anchor="middle">MASTER returned 0</text>
 </g>
 <g class="fa-state fa-final" data-id="closed">
 <rect x="970" y="918" width="158" height="44" rx="22"/>

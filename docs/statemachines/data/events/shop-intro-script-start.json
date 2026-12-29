@@ -210,7 +210,7 @@
       "calls": [
         "evt_RunScriptWithCommandline"
       ],
-      "doc": "The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting.",
+      "doc": "The greeting starts with two arguments: the owner's scene record and the function snd_IntroductionCallback.",
       "src": "init_StartPurchaseScript:83"
     }
   ],

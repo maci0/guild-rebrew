@@ -66,7 +66,7 @@ stateDiagram-v2
 | `has_callback` | input | bool | 1 |  | The caller passed a function that shows the content of an office building. |
 | `enable_first` | input | bool | 1 |  | Third argument. 0 leaves button 0 unclickable. |
 | `sel` | input | int | 0 | 0..6 | Which of the seven office building pictures the player clicked. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `office` | output | int | 0 |  | Office group passed to the callback: 8, 6, 4, 5, 1, 2, 3 for buttons 0..6. |
 
 ## Sources

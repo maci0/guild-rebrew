@@ -287,7 +287,7 @@ extern void cm_SendCopyEntityData(void*);
 void cm_RequestChangeBits(int, int, int, int, int);
 int gm_CompareGameTime(void* first_time, void* second_time);
 int he_OpenForm(char*, int, int, char*, int);
-void d3snd_QueueSound(int, int, char*, int, int);
+void snd_SpeechQueued(int, int, char*, int, int);
 void* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 extern int gm_GetSeason(int* p);
 extern int gm_GetElapsedMinutes(void* p, void* v);
@@ -1041,7 +1041,7 @@ void he_HandleDeathPactPrompt(char* u)
 		d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 		io_Text((char*) ((int) str_dollar_C));
 		io_Text((char*) (0x40fd), h->entity_index.u16, ((HE_ACTION_RECORD*) u)->f_b8);
-		d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_09", -1, 0);
+		snd_SpeechQueued(-7, 0, "_NACHRICHTEN_FRIEDHOF_09", -1, 0);
 		((HE_ACTION_RECORD*) u)->action_state = 1;
 		break;
 	case 1:
@@ -2160,7 +2160,7 @@ void he_RunMeisterpruefung(char* a)
 		d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
 		io_Text((char*) ((int) &str_dollar_C));
 		io_Text((char*) (0x411c), ((HE_ACTION_RECORD*) a)->f_b8);
-		d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_07", -1, 0);
+		snd_SpeechQueued(-7, 0, "_NACHRICHTEN_FRIEDHOF_07", -1, 0);
 		((HE_ACTION_RECORD*) a)->action_state = 1;
 	}
 }

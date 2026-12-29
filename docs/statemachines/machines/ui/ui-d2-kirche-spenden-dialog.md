@@ -83,7 +83,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `donate` | Donate button | d2_DialogButtonAction is not -1 and d2_CurrentElementId is the first item of text 0x1989. |
 | `cancel` | Cancel button | d2_CurrentElementId is the second item of text 0x1989. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 | `priest_found` | input | bool | 1 |  | gm_ff_Objekt(object_list_head, 2, 6, 0, 0xe8) returned an object. It receives the credits. |
 | `can_afford` | input | bool | 1 |  | gm_AccumulateTyped2 of the local slot is at least 1 percent of the summed gm_CalcPersonWealth of both players (each at least 1). |
 | `stock_ok` | input | bool | 1 |  | sv_CompareSpielerWaehrung accepts the amount chosen on the slider. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `donated` | output | bool | 0 |  | cm_RequestMoveCredits and the favor requests were sent. |
 
 ## Sources

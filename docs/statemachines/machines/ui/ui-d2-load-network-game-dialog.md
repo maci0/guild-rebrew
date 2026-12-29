@@ -61,7 +61,7 @@ stateDiagram-v2
 | `enter` | opt_LoadGameNetwork() | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `click-slot` | Left press on a used save slot | io_LeftButtonPressed and the current element, the hovered window or its parent belongs to one of the 16 items. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `in_world` | input | bool | 0 |  | gm_InWorldHud is nonzero, so loading replaces a running game. |
 | `confirm_yes` | input | bool | 1 |  | opt_MessageBox(txt_TextEntries[0x1cc9], 0x101) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `result` | output | int | 0 |  | Return value. 1 when a save was chosen. |
 
 ## Sources

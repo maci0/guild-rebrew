@@ -89,7 +89,7 @@
       "basis": "source"
     },
     {
-      "function": "msx_StopOutdoorTrackOnSeason",
+      "function": "snd_UpdateMsx",
       "module": "GOLDTL",
       "va": "0x004c2860",
       "basis": "source"

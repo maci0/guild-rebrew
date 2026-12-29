@@ -79,7 +79,7 @@
     {
       "id": "reapply",
       "label": "gm_UpdateWeatherAndSky(now, 0)",
-      "doc": "main_RunGameLoop when gm_ClientModeFlags has mask 2 (game loop start after a new game or load): effects are rebuilt from the stored roll."
+      "doc": "main_PlayGame when gm_ClientModeFlags has mask 2 (game loop start after a new game or load): effects are rebuilt from the stored roll."
     }
   ],
   "initial": "rain-weather",

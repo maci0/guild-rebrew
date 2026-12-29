@@ -119,7 +119,7 @@
     {
       "id": "round-update",
       "label": "plt_HandleGrowing()",
-      "doc": "Called once per round for every building of type 0x1e by gm_RunRoundUpdate."
+      "doc": "Called once per round for every building of type 0x1e by main_RundenEnde."
     }
   ],
   "initial": "free",

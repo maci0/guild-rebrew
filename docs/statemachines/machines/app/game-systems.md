@@ -188,7 +188,7 @@ stateDiagram-v2
 | `cut_MainPacht` | native disassembly | EXACT | GOLDTL `0x004e33a0` | [`cutscene.c`](../../../../src/Develop/DieGildeAddOn/cutscenes/cutscene.c) |
 | `ahm_ExAllocAlchemist` | C source | EXACT | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `plt_SetPlantMapSlot` | C source | EXACT | GOLDTL `0x004bcda0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
-| `msx_StopOutdoorTrackOnSeason` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `snd_UpdateMsx` | C source | EXACT | GOLDTL `0x004c2860` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 | `d3_BeginScenePass` | C source | EXACT | GOLDTL `0x00437160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `init_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00514a20` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
 | `prvc_HassErzeugen` | C source | EXACT | GOLD `0x004f6f10` | [`privilegien.c`](../../../../src/Develop/DieGildeAddOn/game/privilegien.c) |

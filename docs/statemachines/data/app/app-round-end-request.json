@@ -5,17 +5,17 @@
   "parent": "app-frame-loop",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "main_RoundEndRequested (0x774960) latches the end of the playable part of a round. The frame loop sets it when the clock reaches 23:00 offline, when the server announced the round end, or when the player ends the round with the End key or the HUD clock. While set, the world HUD loop is told to close. main_RunGameLoop clears it before the next world HUD loop.",
+  "summary": "main_RoundEndRequested (0x774960) latches the end of the playable part of a round. The frame loop sets it when the clock reaches 23:00 offline, when the server announced the round end, or when the player ends the round with the End key or the HUD clock. While set, the world HUD loop is told to close. main_PlayGame clears it before the next world HUD loop.",
   "sources": [
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source",
       "status": "RELOC"
     },
     {
-      "function": "main_RunGameLoop",
+      "function": "main_PlayGame",
       "module": "GOLDTL",
       "va": "0x005438c0",
       "basis": "native",
@@ -107,7 +107,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "gm_AdvanceGameClock timer callback paused."
+      "doc": "main_TimerEvent timer callback paused."
     },
     {
       "name": "close_world_hud",
@@ -130,7 +130,7 @@
     },
     {
       "id": "world-hud-start",
-      "label": "main_RunGameLoop starts the world HUD",
+      "label": "main_PlayGame starts the world HUD",
       "doc": "The session code starts the world HUD for a new round and clears an old request."
     }
   ],
@@ -146,7 +146,7 @@
       "id": "requested",
       "label": "Requested",
       "value": "1",
-      "doc": "The round is ending. The world HUD is closed so that main_RunGameLoop can show the summary."
+      "doc": "The round is ending. The world HUD is closed so that main_PlayGame can show the summary."
     }
   ],
   "transitions": [
@@ -163,8 +163,8 @@
         "sv_MessageBoxMaster",
         "main_ExitToFrameHandler"
       ],
-      "doc": "The day is over: the player sees message box txt_TextEntries[0x81] (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags |= 0x100000 and unwinds to main_RunGameLoop.",
-      "src": "main_RunFrameLoop:507"
+      "doc": "The day is over: the player sees message box txt_TextEntries[0x81] (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags |= 0x100000 and unwinds to main_PlayGame.",
+      "src": "MASTER:507"
     },
     {
       "from": "idle",
@@ -175,7 +175,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "The player ends the round by hand while controlling all characters; no message box is shown.",
-      "src": "main_RunFrameLoop:422"
+      "src": "MASTER:422"
     },
     {
       "from": "idle",
@@ -186,7 +186,7 @@
         "main_RunAdvanceGameDialog"
       ],
       "doc": "Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead.",
-      "src": "main_RunFrameLoop:419"
+      "src": "MASTER:419"
     },
     {
       "from": "requested",
@@ -197,7 +197,7 @@
         "close_world_hud = 1"
       ],
       "doc": "The world HUD loop is told to close so the round can end.",
-      "src": "main_RunFrameLoop:521"
+      "src": "MASTER:521"
     },
     {
       "from": "requested",
@@ -212,9 +212,9 @@
     }
   ],
   "notes": [
-    "The reset is read from the GoldTL bytes of main_RunGameLoop. The setters are in main_RunFrameLoop, which is RELOC.",
-    "One more writer: d2_ShowEndRoundDialog (GOLDTL 0x538480, RELOC) runs form \"Runde beenden\" and, when the player picks button 2, sets main_RoundEndRequested to 1 (write at 0x005384e5) and unwinds to main_RunGameLoop (d2_ShowEndRoundDialog:18). The source tree has no caller, and a byte scan of GoldTL finds no call, jump or pointer to 0x00538480 outside the function itself, so this writer is probably never reached.",
-    "The clock is resumed by main_RunGameLoop in its round end (tb_PauseFunction(gm_AdvanceGameClock, 0) at 0x5445b1), only on the offline path.",
-    "Direct writes in GoldTL: set to 1 at 0x00537c0f and 0x00537e2a (main_RunFrameLoop) and 0x005384e5 (d2_ShowEndRoundDialog), cleared at 0x00544403 (main_RunGameLoop)."
+    "The reset is read from the GoldTL bytes of main_PlayGame. The setters are in MASTER, which is RELOC.",
+    "One more writer: main_RundeBeenden (GOLDTL 0x538480, RELOC) runs form \"Runde beenden\" and, when the player picks button 2, sets main_RoundEndRequested to 1 (write at 0x005384e5) and unwinds to main_PlayGame (main_RundeBeenden:18). The source tree has no caller, and a byte scan of GoldTL finds no call, jump or pointer to 0x00538480 outside the function itself, so this writer is probably never reached.",
+    "The clock is resumed by main_PlayGame in its round end (tb_PauseFunction(main_TimerEvent, 0) at 0x5445b1), only on the offline path.",
+    "Direct writes in GoldTL: set to 1 at 0x00537c0f and 0x00537e2a (MASTER) and 0x005384e5 (main_RundeBeenden), cleared at 0x00544403 (main_PlayGame)."
   ]
 }

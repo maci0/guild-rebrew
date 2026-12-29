@@ -61,11 +61,11 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not in the menu |  | initial | The main menu is not on screen: the program is starting, in a game or ending. main_Menue is not running. |  |
-| Fade to black |  | normal | d2_StartScreenFade with texture BLACK, flags 1. main_RunFrameLoop(0, 0x24087) runs until bit 4 of the fade sprite's first byte is set. |  |
+| Fade to black |  | normal | d2_StartScreenFade with texture BLACK, flags 1. MASTER(0, 0x24087) runs until bit 4 of the fade sprite's first byte is set. |  |
 | Pick music |  | choice | Choose one of three menu tracks when music is enabled. |  |
 | Menu loop |  | normal | Each frame: d2_UpdateRadioGroup on the nine buttons, optional backdrop reload, click dispatch on d2_CurrentElementId when io_LeftButtonPressed is set, Escape test. |  |
-| Close requested |  | normal | d2_DialogCloseRequested is 1. The loop ends when main_RunFrameLoop returns 0. |  |
-| Wait for music stop |  | normal | The menu is closing and the game waits until its music has faded out. msx_StopTrackByHandle runs on the menu track with the overlay suppressed, then main_RunFrameLoop(0, main_LoopFlags) until byte +0x104 of the track is 0, then Sleep(1000). |  |
+| Close requested |  | normal | d2_DialogCloseRequested is 1. The loop ends when MASTER returns 0. |  |
+| Wait for music stop |  | normal | The menu is closing and the game waits until its music has faded out. msx_StopTrackByHandle runs on the menu track with the overlay suppressed, then MASTER(0, main_LoopFlags) until byte +0x104 of the track is 0, then Sleep(1000). |  |
 | Menu left |  | final | The player has left the main menu to start a game or to quit. msx_SetFadeMsTime(5000) is called and the function returns; the caller reads gm_ClientModeFlags and main_QuitRequested. |  |
 
 ## Transitions
@@ -78,22 +78,22 @@ stateDiagram-v2
 | 3 | Pick music | automatic | `musicEnabled && trackRoll == 1` | Menu loop | The menu appears with the track MauerUndTor. | `musicTrack = 2` | `msx_PlayTrackByName` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeMsTime` | `main_Menue:170` |
 | 4 | Pick music | automatic | `musicEnabled && trackRoll == 2` | Menu loop | The menu appears with the track KraeuterUndPhiolen. | `musicTrack = 3` | `msx_PlayTrackByName` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeMsTime` | `main_Menue:173` |
 | 5 | Pick music | automatic |  | Menu loop | Music is off, so the menu appears in silence. With or without music a fade in replaces the black cover. |  | `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeMsTime` | `main_Menue:177` |
-| 6 | Menu loop | click-new-game | `subOk` | Close requested | City choice confirmed: set mask 1 of the client mode flags and request the close. The menu stays hidden. | `menuVisible = 0`<br>`clientMode \|= 1`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `d2_StartSinglePlayerChooseCity` | `main_Menue:197` |
-| 7 | Menu loop | click-new-game |  | Menu loop | City choice cancelled: the menu is shown again. The backdrop was cleared and is not reloaded on this path. | `menuVisible = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `d2_StartSinglePlayerChooseCity` | `main_Menue:206` |
+| 6 | Menu loop | click-new-game | `subOk` | Close requested | City choice confirmed: set mask 1 of the client mode flags and request the close. The menu stays hidden. | `menuVisible = 0`<br>`clientMode \|= 1`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `main_ChooseGame` | `main_Menue:197` |
+| 7 | Menu loop | click-new-game |  | Menu loop | City choice cancelled: the menu is shown again. The backdrop was cleared and is not reloaded on this path. | `menuVisible = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `main_ChooseGame` | `main_Menue:206` |
 | 8 | Menu loop | click-tutorial | `subOk` | Close requested | Player count 1, player name "Tutorial". | `menuVisible = 0`<br>`clientMode = 0x89`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ChooseTutorial` `d2_InitDefaultMenueProfile` | `main_Menue:211` |
 | 9 | Menu loop | click-tutorial |  | Menu loop | Tutorial choice cancelled: show the menu again. | `menuVisible = 1` | `d2_SetSlotVisibility` `d2_ChooseTutorial` | `main_Menue:220` |
 | 10 | Menu loop | click-load-game | `subOk` | Close requested | A save was loaded: request the close. The menu window is made visible again first. | `menuVisible = 1`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `opt_LoadGame` | `main_Menue:257` |
 | 11 | Menu loop | click-load-game |  | Menu loop | The player backed out of the load dialog and sees the menu again. | `menuVisible = 1` | `d2_SetSlotVisibility` `opt_LoadGame` | `main_Menue:260` |
-| 12 | Menu loop | click-network | `subOk` | Close requested | A network game is ready, so the menu closes for good. | `menuVisible = 0`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ShowChooseNetworkDialog` | `main_Menue:264` |
-| 13 | Menu loop | click-network |  | Menu loop | Network dialog cancelled: the client mode flags are reset to 0. | `menuVisible = 1`<br>`clientMode = 0` | `d2_SetSlotVisibility` `d2_ShowChooseNetworkDialog` | `main_Menue:268` |
+| 12 | Menu loop | click-network | `subOk` | Close requested | A network game is ready, so the menu closes for good. | `menuVisible = 0`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `main_ChooseNetwork` | `main_Menue:264` |
+| 13 | Menu loop | click-network |  | Menu loop | Network dialog cancelled: the client mode flags are reset to 0. | `menuVisible = 1`<br>`clientMode = 0` | `d2_SetSlotVisibility` `main_ChooseNetwork` | `main_Menue:268` |
 | 14 | Menu loop | click-game-options |  | Menu loop | Open the game options dialog, then show the menu again. | `menuVisible = 1` | `d2_SetSlotVisibility` `opt_GameOptions` | `main_Menue:286` |
 | 15 | Menu loop | click-graphics-options | `!saveToolMode && gfxApplyPending` | Close requested | A pending graphics change closes the menu so the caller can apply it. | `menuVisible = 1`<br>`restoreBackdrop = 1`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `opt_GfxOptions` | `main_Menue:277` |
 | 16 | Menu loop | click-graphics-options | `!saveToolMode` | Menu loop | The flag is set here and cleared at the top of the next frame, which reloads backdrop 0x797. | `menuVisible = 1`<br>`restoreBackdrop = 0` | `d2_SetSlotVisibility` `opt_GfxOptions` `d2_SetBackdropResource` | `main_Menue:272` |
 | 17 | Menu loop | click-sound-options | `!saveToolMode` | Menu loop | Open the sound options dialog, then show the menu again. | `menuVisible = 1` | `d2_SetSlotVisibility` `opt_SfxOptions` | `main_Menue:281` |
 | 18 | Menu loop | click-credits |  | Menu loop | With music on, cd2 ZumGutenEnd plays during the credits (fade 1000) and the menu track restarts afterwards. | `menuVisible = 1` | `d2_SetSlotVisibility` `msx_SetFadeMsTime` `msx_PlayTrackByName` `d2_ShowCreditsScreen` `msx_PlayTrackByHandle` | `main_Menue:299` |
 | 19 | Menu loop | click-quit |  | Close requested | The player leaves the program, so both the menu and the outer game loop end. | `exitGameLoop = 1`<br>`quit = 1`<br>`closeRequested = 1` |  | `main_Menue:291` |
-| 20 | Menu loop | click-create-save-ini | `saveToolMode` | Menu loop | File selector for an INI under main_CitiesDataPath. A pick reads the city name from section A_ALLGEMEIN, key Stadtname, and runs main_LoadCitySelectionScene(name, 0). | `menuVisible = 1` | `d2_SetSlotVisibility` `opt_OpenFileSelector` `GetPrivateProfileStringA` `main_LoadCitySelectionScene` | `main_Menue:223` |
-| 21 | Menu loop | click-create-save-network | `saveToolMode` | Menu loop | Same with main_LoadCitySelectionScene(name, 1). | `menuVisible = 1` | `d2_SetSlotVisibility` `opt_OpenFileSelector` `GetPrivateProfileStringA` `main_LoadCitySelectionScene` | `main_Menue:239` |
+| 20 | Menu loop | click-create-save-ini | `saveToolMode` | Menu loop | File selector for an INI under main_CitiesDataPath. A pick reads the city name from section A_ALLGEMEIN, key Stadtname, and runs main_CreateCity(name, 0). | `menuVisible = 1` | `d2_SetSlotVisibility` `opt_OpenFileSelector` `GetPrivateProfileStringA` `main_CreateCity` | `main_Menue:223` |
+| 21 | Menu loop | click-create-save-network | `saveToolMode` | Menu loop | Same with main_CreateCity(name, 1). | `menuVisible = 1` | `d2_SetSlotVisibility` `opt_OpenFileSelector` `GetPrivateProfileStringA` `main_CreateCity` | `main_Menue:239` |
 | 22 | Menu loop | click-check-textfile | `saveToolMode` | Menu loop | The text file check runs over the open menu. |  | `d2_ShowAmountDialog` | `main_Menue:296` |
 | 23 | Menu loop | key-escape |  | Close requested | Escape requests quit without setting main_ExitGameLoopFlag. | `quit = 1`<br>`closeRequested = 1` |  | `main_Menue:313` |
 | 24 | Close requested | loop-end | `musicTrack != 0` | Wait for music stop | The menu screen is taken down and its music starts to fade. |  | `d2_ClearRadioGroup` `d2_DestroyForm` `d2_ClearScreen` `d3_SelectUniverse` `d3_KickScene` `msx_SetFadeMsTime` `msx_StopTrackByHandle` | `main_Menue:318` |
@@ -119,7 +119,7 @@ stateDiagram-v2
 | `click-create-save-network` | Click Create Save for Network (slot 5, save tool mode) | A developer builds a start save for network games from a city INI file. |
 | `click-check-textfile` | Click Check Textfile (slot 6, save tool mode) | A developer checks the text file. |
 | `key-escape` | Escape (scancode 1) | The player presses Escape in the menu. |
-| `loop-end` | main_RunFrameLoop returns 0 | The menu frame loop has handled the close request. |
+| `loop-end` | MASTER returns 0 | The menu frame loop has handled the close request. |
 | `music-stopped` | Music track byte +0x104 is 0 | The menu track has faded out completely. |
 
 ## Variables

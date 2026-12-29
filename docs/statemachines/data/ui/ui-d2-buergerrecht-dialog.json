@@ -200,8 +200,8 @@
   }
  ],
  "notes": [
-  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
   "The message time is game time plus 5 minutes while the tutorial is active, otherwise plus 1 to 3 hours (gm_AddTime(time, hours, minutes, seconds), d2_RunBuergerrechtDialog:92-97).",
-  "The loop is a do/while, so the button test runs once before the first main_RunFrameLoop call."
+  "The loop is a do/while, so the button test runs once before the first MASTER call."
  ]
 }

@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunKerkerplanDialog(obj) | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 

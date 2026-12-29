@@ -272,7 +272,7 @@
         "lc_BetriebOffen",
         "ob_UpdateInventory",
         "ob_TransportPreview",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "Each frame the panel checks whether the building is still open for trade, redraws carts and cargo, and shows what the pending cart loads would cost. Loop flags are 0x657c7.",
       "src": "0x005bb193"
@@ -430,7 +430,7 @@
         "sent = sent + cartsSelected"
       ],
       "calls": [
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "ob_AbortTransport",
         "ob_StartTransport",
         "d2_ShowStatusBanner",

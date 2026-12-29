@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Modal click menu at the Kerkermeister (jailer). While the local player's slot field +0x1b1 is above 0 it offers contact_BESTECHEN and opens the bribe dialog on a click. It ends when main_RunFrameLoop returns 0.",
+  "summary": "Modal click menu at the Kerkermeister (jailer). While the local player's slot field +0x1b1 is above 0 it offers contact_BESTECHEN and opens the bribe dialog on a click. It ends when MASTER returns 0.",
   "sources": [
     {
       "function": "d2_RunKerkermeisterMenu",
@@ -51,7 +51,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop reports that this room menu is over, for example because the player left the room."
     }
   ],
@@ -66,7 +66,7 @@
       "id": "menu",
       "label": "Menu loop",
       "machine": "ui-d2-kerkermeister-bribe-dialog",
-      "doc": "The player faces the Kerkermeister (jailer). While the player is held (+0x1b1 above 0) the bribe hotspot is offered, so a prisoner can try to buy his release. The first main_RunFrameLoop call happens before any text is registered."
+      "doc": "The player faces the Kerkermeister (jailer). While the player is held (+0x1b1 above 0) the bribe hotspot is offered, so a prisoner can try to buy his release. The first MASTER call happens before any text is registered."
     },
     {
       "id": "closed",

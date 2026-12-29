@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Efforts offered | The player clicks a burning building. | `spent = 0`<br>`out = 0` | `d2_LoadForm` `d2_SetOverlayAnimation` `main_RunFrameLoop` | `ob_GebaeudeBrandLoeschen:14` |
+| 0 | Not open | open |  | Efforts offered | The player clicks a burning building. | `spent = 0`<br>`out = 0` | `d2_LoadForm` `d2_SetOverlayAnimation` `MASTER` | `ob_GebaeudeBrandLoeschen:14` |
 | 1 | Efforts offered | click-effort | `!can_act` | Efforts offered | Not enough action points for this effort. |  |  | `ob_GebaeudeBrandLoeschen:55` |
 | 2 | Efforts offered | click-effort | `roll_ok` | Closed | The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes. | `spent += effort`<br>`out = 1` | `gm_ModifyHealth` `gm_RandomFloat01` `he_ff_Handlung` `cm_SendSetHE` `sv_MessageBox` | `ob_GebaeudeBrandLoeschen:68` |
 | 3 | Efforts offered | click-effort |  | Efforts offered | The attempt fails; text 0x17f8 says so and the player may try again. | `spent += effort` | `gm_ModifyHealth` `sv_MessageBox` | `ob_GebaeudeBrandLoeschen:84` |
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The scan listed this file for a state write; it is the Handlung field pending_command_id (ob_GebaeudeBrandLoeschen:74), not dialog state.
-- One frame is pumped with main_RunFrameLoop(0, 0x677c7) before the loop starts (ob_GebaeudeBrandLoeschen:24). GoldTL and GoldDETL only.
+- One frame is pumped with MASTER(0, 0x677c7) before the loop starts (ob_GebaeudeBrandLoeschen:24). GoldTL and GoldDETL only.

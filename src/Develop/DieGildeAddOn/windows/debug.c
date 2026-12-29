@@ -101,7 +101,7 @@ void d2_SetElementFont(int, int);
 void d3_EnumObjectsUniverse(char* scene, int node, int flags, void* callback, int context);
 int io_Text(char*, ...);
 void d3r_World(char*, char*, float*);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 int d2_UpdateWindowDrag(char*);
 void d2_CloseWindow(int);
 int d3sm_GetMemorySize(int);
@@ -187,14 +187,14 @@ void d2_ShowSmapDiagnostics(void)
 		}
 		io_Text("%s:$6T%s$A", d2_SmapDebugObjects[i], buf);
 	}
-	if (main_RunFrameLoop((void*) d2_ShowSmapDiagnostics, 0x657c7) != 0) {
+	if (MASTER((void*) d2_ShowSmapDiagnostics, 0x657c7) != 0) {
 		win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w];
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
 			d2_UpdateWindowDrag((char*) win);
-		} while (main_RunFrameLoop((void*) d2_ShowSmapDiagnostics, 0x657c7) != 0);
+		} while (MASTER((void*) d2_ShowSmapDiagnostics, 0x657c7) != 0);
 	}
 	d2_CloseWindow(w);
 }
@@ -211,7 +211,7 @@ void d2_ShowScriptMemory(void)
 
 	h = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[h].slot, 0x54);
-	while (main_RunFrameLoop((void*) d2_ShowScriptMemory, 0x657c7) != 0) {
+	while (MASTER((void*) d2_ShowScriptMemory, 0x657c7) != 0) {
 		w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[h];
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
@@ -247,7 +247,7 @@ void d2_ShowMemoryStats(void)
 
 	h = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[h].slot, 0x54);
-	while (main_RunFrameLoop((void*) d2_ShowMemoryStats, 0x657c7) != 0) {
+	while (MASTER((void*) d2_ShowMemoryStats, 0x657c7) != 0) {
 		w = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[h];
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
@@ -305,7 +305,7 @@ void d2_ShowLagerInventoryDebug(void)
 
 	window_id = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[window_id].slot, 0x54);
-	if (main_RunFrameLoop((void*) d2_ShowLagerInventoryDebug, 0x657c7) != 0) {
+	if (MASTER((void*) d2_ShowLagerInventoryDebug, 0x657c7) != 0) {
 		window = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[window_id];
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
@@ -352,7 +352,7 @@ void d2_ShowLagerInventoryDebug(void)
 				town_slot_start += 0x2a90;
 			} while ((int) town < ((int) &gm_TownBaseBlock.gm_TownTable + 0xbd0));
 			d2_UpdateWindowDrag((char*) window);
-		} while (main_RunFrameLoop((void*) d2_ShowLagerInventoryDebug, 0x657c7) != 0);
+		} while (MASTER((void*) d2_ShowLagerInventoryDebug, 0x657c7) != 0);
 	}
 	d2_CloseWindow(window_id);
 }
@@ -383,7 +383,7 @@ void d2_RunTheatreCutscenePicker(void)
 	item[1] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Brand]$N"));
 	item[3] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Sturm]$N"));
 	item[5] = d2_GetWindowListItem(item[7], 0, io_Text("%ia[Duell]$N"));
-	while (main_RunFrameLoop((void*) d2_RunTheatreCutscenePicker, 0x657c7)) {
+	while (MASTER((void*) d2_RunTheatreCutscenePicker, 0x657c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -609,7 +609,7 @@ void d2_RunTheatreCutscenePicker(void)
 void d2_RunScrollPerga(void)
 {
 	sv_OpenScrollPerga();
-	while (main_RunFrameLoop(d2_RunScrollPerga, 0x657c7) != 0) {
+	while (MASTER(d2_RunScrollPerga, 0x657c7) != 0) {
 		sv_UpdateScrollPerga();
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
@@ -654,7 +654,7 @@ void d2_ShowPlayerObjektCounts(void)
 
 	w = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w].slot, 0x54);
-	if (main_RunFrameLoop((void*) d2_ShowPlayerObjektCounts, 0x657c7) != 0) {
+	if (MASTER((void*) d2_ShowPlayerObjektCounts, 0x657c7) != 0) {
 		win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[w];
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
@@ -680,7 +680,7 @@ void d2_ShowPlayerObjektCounts(void)
 				}
 			}
 			d2_UpdateWindowDrag((char*) win);
-		} while (main_RunFrameLoop((void*) d2_ShowPlayerObjektCounts, 0x657c7) != 0);
+		} while (MASTER((void*) d2_ShowPlayerObjektCounts, 0x657c7) != 0);
 	}
 	d2_CloseWindow(w);
 }
@@ -728,7 +728,7 @@ void d2_RunCharacterDebugDialog(ENTITY_SLOT* e)
 	hMarriage = d2_GetWindowListItem(dialog, 0, io_Text("%it[Marriage]$A"));
 	hChild = d2_GetWindowListItem(dialog, 0, io_Text("%it[Get Child]$A"));
 	d2_CenterDialogWindows(dialog);
-	while (main_RunFrameLoop((void*) d2_RunCharacterDebugDialog, flags) != 0) {
+	while (MASTER((void*) d2_RunCharacterDebugDialog, flags) != 0) {
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == hKill) {
 				gm_ApplyEntityHealthDelta(e->entity_index.u16, -2000);
@@ -808,7 +808,7 @@ void d2_ShowCharacterActionDebug(void)
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win].slot, 0x54);
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[left].slot, 0x54);
 	d2_SetElementFont(((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[right].slot, 0x54);
-	if (main_RunFrameLoop((void*) d2_ShowCharacterActionDebug, 0x657c7)) {
+	if (MASTER((void*) d2_ShowCharacterActionDebug, 0x657c7)) {
 		rp = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[right];
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
@@ -874,7 +874,7 @@ void d2_ShowCharacterActionDebug(void)
 			}
 			d2_UpdateWindowDrag((char*) &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[left]);
 			d2_UpdateWindowDrag((char*) rp);
-		} while (main_RunFrameLoop((void*) d2_ShowCharacterActionDebug, 0x657c7));
+		} while (MASTER((void*) d2_ShowCharacterActionDebug, 0x657c7));
 	}
 	d2_CloseWindow(win);
 	d2_CloseWindow(left);
@@ -915,7 +915,7 @@ void d2_RunSceneChecker(void)
 	h5 = d2_GetWindowListItem(d, 0, io_Text("%ib[Theatre]$N", 2));
 	h6 = d2_GetWindowListItem(d, 0, io_Text("%ib[Show potions]$N", 2));
 	h7 = d2_GetWindowListItem(d, 0, io_Text("%ib[Show player]$N", 2));
-	while (main_RunFrameLoop(d2_RunSceneChecker, t) != 0) {
+	while (MASTER(d2_RunSceneChecker, t) != 0) {
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == h1) {
 #if !defined(REBREW_GOLDDETL)
@@ -1021,7 +1021,7 @@ void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 	d2_CenterForm(h, 3);
 	tb_TimerPaused = 1;
 	ch_UpdateCharactersEnabled = 0;
-	while (main_RunFrameLoop((void*) d2_ShowSupermap, 0x277c7) != 0) {
+	while (MASTER((void*) d2_ShowSupermap, 0x277c7) != 0) {
 		d2_SetForm(h, 1);
 		if (m != 0) {
 			if (frame % 8 == 0) {

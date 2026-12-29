@@ -63,7 +63,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `ui_flag_200` | input | bool | 0 |  | d2_SelectedEntityUiFlags & 0x200. |
-| `frame_loop_alive` | input | bool | 1 |  | main_RunFrameLoop(lc_KircheBeichtstuhlraum, 0x67fff) returns nonzero. |
+| `frame_loop_alive` | input | bool | 1 |  | MASTER(lc_KircheBeichtstuhlraum, 0x67fff) returns nonzero. |
 
 ## Sources
 

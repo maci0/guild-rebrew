@@ -4,7 +4,7 @@ Generated from [`data/loadsave/ls-save-game.json`](../../data/loadsave/ls-save-g
 
 [Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md)
 
-Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_LoadCitySelectionScene.
+Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_CreateCity.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ls-save-game)
 
@@ -179,8 +179,8 @@ stateDiagram-v2
 | 38 | Figures and animation queue | step |  | Mission jobs | The block is written and the next one follows. |  | `ls_SaveFiguresAndAnimQueue` | `ls_SaveGame:122` |
 | 39 | Mission jobs | step | `!ok` | Save failed | The mission goals cannot be written, so the game is not saved. gs_fio_SaveMissions reported a write error and the file is closed. | `ret = 0` | `gs_fio_SaveMissions` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:128` |
 | 40 | Mission jobs | step |  | Camera bookmarks | The block is written and the next one follows. |  | `gs_fio_SaveMissions` | `ls_SaveGame:128` |
-| 41 | Camera bookmarks | step | `!ok` | Save failed | The stored camera positions cannot be written, and even that makes the save fail. ls_SaveCameraBookmarks reported a write error and the file is closed. | `ret = 0` | `ls_SaveCameraBookmarks` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:134` |
-| 42 | Camera bookmarks | step |  | Production settings | The block is written and the next one follows. |  | `ls_SaveCameraBookmarks` | `ls_SaveGame:134` |
+| 41 | Camera bookmarks | step | `!ok` | Save failed | The stored camera positions cannot be written, and even that makes the save fail. htk_Save reported a write error and the file is closed. | `ret = 0` | `htk_Save` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:134` |
+| 42 | Camera bookmarks | step |  | Production settings | The block is written and the next one follows. |  | `htk_Save` | `ls_SaveGame:134` |
 | 43 | Production settings | step | `!ok` | Save failed | The production orders of the workshops cannot be written, so the game is not saved. ls_SaveProdSettings reported a write error and the file is closed. | `ret = 0` | `ls_SaveProdSettings` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:140` |
 | 44 | Production settings | step |  | Alchemy draw slots | The block is written and the next one follows. |  | `ls_SaveProdSettings` | `ls_SaveGame:140` |
 | 45 | Alchemy draw slots | step | `!ok` | Save failed | The alchemy slots cannot be written, so the game is not saved. ls_SaveAlchemyDrawSlots reported a write error and the file is closed. | `ret = 0` | `ls_SaveAlchemyDrawSlots` `vfs_fclose` `ls_RebindSavedSceneRefs` | `ls_SaveGame:146` |
@@ -194,7 +194,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ls_SaveGame(name, title, flags) | A save is requested by the save dialog, the autosave, the quicksave, main_LoadCitySelectionScene or opt_MakeNetworkSave. |
+| `call` | ls_SaveGame(name, title, flags) | A save is requested by the save dialog, the autosave, the quicksave, main_CreateCity or opt_MakeNetworkSave. |
 | `step` | Next block | The next writer function runs. |
 
 ## Variables
@@ -203,7 +203,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `open_ok` | input | bool | 1 |  | vfs_Tfopen(name, "wb") returned a stream. |
 | `ok` | input | bool | 1 |  | The writer called in the current step returned non zero. |
-| `flags` | input | int | 1 | 0..7 | Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_LoadCitySelectionScene), and opt_MakeNetworkSave passes 6 for the .SRV file and 5 for the .SAV file. |
+| `flags` | input | int | 1 | 0..7 | Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_CreateCity), and opt_MakeNetworkSave passes 6 for the .SRV file and 5 for the .SAV file. |
 | `ret` | output | int | 0 | 0 = failed, 1 = saved | Return value. |
 
 ## Sources

@@ -52,7 +52,7 @@
     {
       "id": "to-he-tick-ap-events",
       "label": "Event slot countdown for action points",
-      "doc": "A round ends and gm_RunRoundUpdate counts the action point events down: Event slot countdown for action points and money (he_ApEvents)."
+      "doc": "A round ends and main_RundenEnde counts the action point events down: Event slot countdown for action points and money (he_ApEvents)."
     },
     {
       "id": "done",
@@ -133,7 +133,7 @@
       "from": "idle",
       "to": "he-tick-ap-events",
       "event": "to-he-tick-ap-events",
-      "doc": "A round ends and gm_RunRoundUpdate counts the action point events down."
+      "doc": "A round ends and main_RundenEnde counts the action point events down."
     },
     {
       "from": "he-tick-ap-events",

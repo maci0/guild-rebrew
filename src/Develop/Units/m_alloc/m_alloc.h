@@ -131,7 +131,7 @@ void opt_CreateScreenshot(void);
 struct HP_PROD_ENTRY;
 void ls_FreeProdNodes(struct HP_PROD_ENTRY* p);
 int m_UnlinkAndFreeNode(char* a);
-int main_CreateGameWindowAndDevice(int topmost);
+int main_OpenGfxEngine(int topmost);
 int main_InitRuntime(void);
 int sfx_OpenDigOutput(int* out, int channels, int bits, int rate);
 int sfx_CloseDigOutput(int* waveDriver);

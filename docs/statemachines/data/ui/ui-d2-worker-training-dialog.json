@@ -184,7 +184,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection",
         "sv_MessageBox"
       ],
@@ -203,7 +203,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection"
       ],
       "doc": "Command 0x16 with kind byte 2 for each selected worker.",
@@ -249,7 +249,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection",
         "sv_MessageBox"
       ],
@@ -268,7 +268,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection"
       ],
       "doc": "Command 0x16 with kind byte 3 for each selected worker.",
@@ -313,7 +313,7 @@
       "calls": [
         "he_AssignActionSlot",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_ClearObjectSelection"
       ],
       "doc": "Command 0x6c per selected worker until the counter reaches 3, carrying the selected building id unless its first word is 0xfd. No limit message on this row unless the counter was already above 3.",

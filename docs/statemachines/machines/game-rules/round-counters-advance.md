@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `flag` | input | int | 3 | 0..3 | Argument. gm_RunRoundUpdate passes 3 (gm_RunRoundUpdate:123) and 2 (gm_RunRoundUpdate:161). Mask 1 enables the faith law step, so 3 runs it and 2 skips it. |
+| `flag` | input | int | 3 | 0..3 | Argument. main_RundenEnde passes 3 (main_RundenEnde:123) and 2 (main_RundenEnde:161). Mask 1 enables the faith law step, so 3 runs it and 2 skips it. |
 | `batch` | internal | int | 0 | 0..80 | g_6f1b98, commands queued since the last flush of the command queue. |
 
 ## Sources

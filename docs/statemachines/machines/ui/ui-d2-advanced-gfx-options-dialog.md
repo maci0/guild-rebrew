@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `accepted` | internal | bool | 0 |  | The player pressed OK, so the slider values are kept on close. |
 | `preview` | output | bool | 0 |  | d3_SetGammaParams was called with the slider values. |
 | `saved` | output | bool | 0 |  | The twelve values were stored and io_SaveIniSettings ran. |

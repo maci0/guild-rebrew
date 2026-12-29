@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 519 396" width="519" height="396" role="img" aria-labelledby="t d" data-machine="ch-create-at-scene-object" data-key="860787ab9911" data-body="0 74 519 322">
-<title id="t">Create character at scene object</title><desc id="d">ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 519 396" width="519" height="396" role="img" aria-labelledby="t d" data-machine="ch-create-at-scene-object" data-key="5a4f03f2f215" data-body="0 74 519 322">
+<title id="t">Create character at scene object</title><desc id="d">main_CreateCharacter spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

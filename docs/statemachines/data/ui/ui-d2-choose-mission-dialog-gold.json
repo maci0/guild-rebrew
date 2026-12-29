@@ -83,7 +83,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
     }
   ],

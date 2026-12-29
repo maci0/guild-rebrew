@@ -328,7 +328,7 @@
     "reason": "Applied after the options are accepted: derives the walk speed scale from the game speed, sets mouse sensitivity and the camera animation duration from the option values."
   },
   {
-    "functions": ["gm_ApplyHourlyEntityUpdates"],
+    "functions": ["main_CheckPlayer"],
     "verdict": "part-of",
     "machine": "round-update",
     "reason": "Hourly pass over the 768 persons: runs aging and training for those with a trade, takes health from debtors who cannot pay and counts down the hostage byte +0x1b1."
@@ -707,7 +707,7 @@
     "reason": "At game start queues two judge characters in one command batch, waits until the batch is done, stores them as gm_RichterKatholisch and gm_RichterEvangelisch and sets their faith bytes to 0 and 1 in a second waited batch."
   },
   {
-    "functions": ["gm_CreateSetupFamily"],
+    "functions": ["main_AllocHumanPlayer"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "New game setup: clears the mission jobs, creates the player character from the menu setup, his spouse and child in waited command batches, links the family, gives starting money and allocates the selected mission job."

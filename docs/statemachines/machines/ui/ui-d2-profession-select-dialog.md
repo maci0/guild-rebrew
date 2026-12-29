@@ -80,7 +80,7 @@ stateDiagram-v2
 | `enter` | d2_RunProfessionSelectDialog(actor) | The game opens this screen for the player. The call blocks until the screen is closed. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's usual way to back out of a dialog. |
 | `left-click` | Left button pressed on an element | io_LeftButtonPressed is set and d2_CurrentElementId is not -1. |
-| `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 
@@ -107,4 +107,4 @@ stateDiagram-v2
 
 - The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.
 - The setup loop creates 15 buttons (index 0 to 14), but the click loops test index 0 to 0xf and so accept one more id (0x5b1).
-- The right and left click tests run in the same frame after main_RunFrameLoop returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.
+- The right and left click tests run in the same frame after MASTER returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.

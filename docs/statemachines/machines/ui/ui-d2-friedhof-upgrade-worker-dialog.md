@@ -97,6 +97,6 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - A skill click for which d2_SendFriedhofUpgradeWorkerCmd returns 0 leaves the dialog open; that case has no transition because nothing changes.
 - The names of skills 1, 2 and 4 are not in this file. Which season number 2 is depends on gm_GetSeason. Loop flags 0x677c7.

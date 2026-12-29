@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-display-setup.json`](../../data/runtime/ru
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-main_CreateGameWindowAndDevice brings the game window to its final size, creates the Direct3D device for the configured resolution, starts the 3D engine, hides the cursor, sets up the mouse and opens the 2D interface layer. Each stage that fails ends the function with 0, and a failed device creation also tears down the allocator and the error handler.
+main_OpenGfxEngine brings the game window to its final size, creates the Direct3D device for the configured resolution, starts the 3D engine, hides the cursor, sets up the mouse and opens the 2D interface layer. Each stage that fails ends the function with 0, and a failed device creation also tears down the allocator and the error handler.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-display-setup)
 
@@ -56,22 +56,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No display yet | create |  | Window sized and centred | The player's saved settings are read and the window takes the configured resolution. | `ret = 0`<br>`mouse_mode = 0`<br>`screensaver_disabled = 0`<br>`runtime_torn_down = 0` | `io_LoadIniSettings` `SystemParametersInfoA` `AdjustWindowRectEx` `SetWindowPos` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:38` |
-| 1 | Window sized and centred | automatic | `!device_ok` | Setup failed | No Direct3D 8.1 device can be created, for example without a suitable graphics card. The failure text is reported and the base services are shut down at once. | `runtime_torn_down = 1` | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `err_Inform` `d3_ClearDisplayAdapterList` `m_done_debug` `err_Close` | `main_CreateGameWindowAndDevice:88` |
-| 2 | Window sized and centred | automatic |  | Direct3D device created | A device exists for the wanted mode and the adapter list is no longer needed. |  | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `d3_ClearDisplayAdapterList` | `main_CreateGameWindowAndDevice:94` |
-| 3 | Direct3D device created | automatic | `!d3_ok` | Setup failed | The 3D engine cannot start on the device. The function returns 0 without tearing anything down. |  | `d3_Init` | `main_CreateGameWindowAndDevice:96` |
-| 4 | Direct3D device created | automatic |  | 3D engine started | The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own. |  | `d3_Init` `d3_temp_init` `ShowCursor` | `main_CreateGameWindowAndDevice:98` |
-| 5 | 3D engine started | automatic | `windowed == 0 && !is_nt && screensaver_on` | Mouse set up | Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken. | `mouse_mode = 1`<br>`screensaver_disabled = 1` | `main_IsScreensaverActive` `main_SetScreensaverActive` `ctr_Init` `ctr_SetMouseSpeed` | `main_CreateGameWindowAndDevice:105` |
-| 6 | 3D engine started | automatic | `windowed == 0` | Mouse set up | Full screen: the mouse is opened with mode value 1 and sensitivity 0x50. | `mouse_mode = 1` | `ctr_Init` `ctr_SetMouseSpeed` | `main_CreateGameWindowAndDevice:108` |
-| 7 | 3D engine started | automatic |  | Mouse set up | Windowed: the mouse is opened with mode value 6, so other windows keep working. | `mouse_mode = 6` | `ctr_Init` | `main_CreateGameWindowAndDevice:112` |
-| 8 | Mouse set up | automatic | `!d2_ok` | Setup failed | The interface graphics cannot be opened. The function returns 0. |  | `opt_SetGameOptions` `opt_SetGfxOptions` `d2_Open` | `main_CreateGameWindowAndDevice:124` |
-| 9 | Mouse set up | automatic |  | Interface open | The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height. | `ret = 1` | `opt_SetGameOptions` `opt_SetGfxOptions` `d2_Open` `io_Open` `main_PumpWindowMessages` | `main_CreateGameWindowAndDevice:126` |
+| 0 | No display yet | create |  | Window sized and centred | The player's saved settings are read and the window takes the configured resolution. | `ret = 0`<br>`mouse_mode = 0`<br>`screensaver_disabled = 0`<br>`runtime_torn_down = 0` | `io_LoadIniSettings` `SystemParametersInfoA` `AdjustWindowRectEx` `SetWindowPos` `main_PumpWindowMessages` | `main_OpenGfxEngine:38` |
+| 1 | Window sized and centred | automatic | `!device_ok` | Setup failed | No Direct3D 8.1 device can be created, for example without a suitable graphics card. The failure text is reported and the base services are shut down at once. | `runtime_torn_down = 1` | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `err_Inform` `d3_ClearDisplayAdapterList` `m_done_debug` `err_Close` | `main_OpenGfxEngine:88` |
+| 2 | Window sized and centred | automatic |  | Direct3D device created | A device exists for the wanted mode and the adapter list is no longer needed. |  | `d3_EnumerateDisplayAdapters` `d3_CreateGraphicsDevice` `d3_ClearDisplayAdapterList` | `main_OpenGfxEngine:94` |
+| 3 | Direct3D device created | automatic | `!d3_ok` | Setup failed | The 3D engine cannot start on the device. The function returns 0 without tearing anything down. |  | `d3_Init` | `main_OpenGfxEngine:96` |
+| 4 | Direct3D device created | automatic |  | 3D engine started | The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own. |  | `d3_Init` `d3_temp_init` `ShowCursor` | `main_OpenGfxEngine:98` |
+| 5 | 3D engine started | automatic | `windowed == 0 && !is_nt && screensaver_on` | Mouse set up | Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken. | `mouse_mode = 1`<br>`screensaver_disabled = 1` | `main_IsScreensaverActive` `main_SetScreensaverActive` `ctr_Init` `ctr_SetMouseSpeed` | `main_OpenGfxEngine:105` |
+| 6 | 3D engine started | automatic | `windowed == 0` | Mouse set up | Full screen: the mouse is opened with mode value 1 and sensitivity 0x50. | `mouse_mode = 1` | `ctr_Init` `ctr_SetMouseSpeed` | `main_OpenGfxEngine:108` |
+| 7 | 3D engine started | automatic |  | Mouse set up | Windowed: the mouse is opened with mode value 6, so other windows keep working. | `mouse_mode = 6` | `ctr_Init` | `main_OpenGfxEngine:112` |
+| 8 | Mouse set up | automatic | `!d2_ok` | Setup failed | The interface graphics cannot be opened. The function returns 0. |  | `opt_SetGameOptions` `opt_SetGfxOptions` `d2_Open` | `main_OpenGfxEngine:124` |
+| 9 | Mouse set up | automatic |  | Interface open | The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height. | `ret = 1` | `opt_SetGameOptions` `opt_SetGfxOptions` `d2_Open` `io_Open` `main_PumpWindowMessages` | `main_OpenGfxEngine:126` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | main_CreateGameWindowAndDevice(windowed) | Client start, after the runtime services are up and the window exists. |
+| `create` | main_OpenGfxEngine(windowed) | Client start, after the runtime services are up and the window exists. |
 
 ## Variables
 
@@ -92,16 +92,16 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_CreateGameWindowAndDevice` | C source | EXACT | GOLDTL `0x00538850` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_OpenGfxEngine` | C source | EXACT | GOLDTL `0x00538850` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 
-- [GOLD resolution fallback](runtime-gold-resolution-fallback.md): GOLD edition only. main_CreateGameWindowAndDevice asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one if the display has it. Otherwise it falls back to another in a fixed order.
+- [GOLD resolution fallback](runtime-gold-resolution-fallback.md): GOLD edition only. main_OpenGfxEngine asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one if the display has it. Otherwise it falls back to another in a fixed order.
 
 ## Notes
 
-- The parameter is named topmost in the C source. A nonzero value selects HWND_TOP and 0 selects HWND_TOPMOST (main_CreateGameWindowAndDevice:56 to main_CreateGameWindowAndDevice:60), and `topmost == 1` is the windowed argument of the device calls, so this document calls it windowed.
-- Device settings filled before creation: 16 bit format value 0x10, texture format DXT1 (0x31545844), texture divider from the INI file, LOD mode 2 (main_CreateGameWindowAndDevice:63 to main_CreateGameWindowAndDevice:85).
-- The device failure path shuts down the allocator and the error handler but not the VFS or the timer (main_CreateGameWindowAndDevice:89 to main_CreateGameWindowAndDevice:91).
-- GOLD uses DirectDraw and main_CreateGameWindowAndDevice (0x00531cb0) for this step. Its resolution choice is the machine runtime-gold-resolution-fallback.
+- The parameter is named topmost in the C source. A nonzero value selects HWND_TOP and 0 selects HWND_TOPMOST (main_OpenGfxEngine:56 to main_OpenGfxEngine:60), and `topmost == 1` is the windowed argument of the device calls, so this document calls it windowed.
+- Device settings filled before creation: 16 bit format value 0x10, texture format DXT1 (0x31545844), texture divider from the INI file, LOD mode 2 (main_OpenGfxEngine:63 to main_OpenGfxEngine:85).
+- The device failure path shuts down the allocator and the error handler but not the VFS or the timer (main_OpenGfxEngine:89 to main_OpenGfxEngine:91).
+- GOLD uses DirectDraw and main_OpenGfxEngine (0x00531cb0) for this step. Its resolution choice is the machine runtime-gold-resolution-fallback.
 - The file sits under Units/m_alloc by address. It is client start code.

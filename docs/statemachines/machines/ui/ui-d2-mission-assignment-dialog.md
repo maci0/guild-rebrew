@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e. | `result = 0`<br>`close_requested = 0`<br>`voice_stopped = 0` | `gm_LookupMissionSpec` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_PlaySoundEffect` | `mis_PreviewMission:10` |
+| 0 | Not running | enter |  | Dialog loop | Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e. | `result = 0`<br>`close_requested = 0`<br>`voice_stopped = 0` | `gm_LookupMissionSpec` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `snd_Speech` | `mis_PreviewMission:10` |
 | 1 | Dialog loop | accept |  | Dialog loop | The player accepts the mission order. | `result = 1`<br>`close_requested = 1` |  | `mis_PreviewMission:26` |
 | 2 | Dialog loop | decline |  | Dialog loop | The player refuses the mission order. | `close_requested = 1` |  | `mis_PreviewMission:22` |
 | 3 | Dialog loop | frame | `close_requested` | Closed | The sheet is removed. If the spoken briefing is still playing it is faded out. | `voice_stopped = voice_playing` | `d2_DestroyForm` `sb_IsSamplePlaying` `sb_Stop` | `mis_PreviewMission:31` |
@@ -53,7 +53,7 @@ stateDiagram-v2
 | `enter` | mis_PreviewMission(key, context) | A mission is offered to the player and must be accepted or refused. |
 | `accept` | Button action 0 | The player presses the accept button and takes the mission. |
 | `decline` | Right button released or button action 1 | The player refuses with a right click or the decline button. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
+| `frame` | MASTER returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
 
 ## Variables
 

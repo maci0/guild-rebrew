@@ -181,7 +181,7 @@ stateDiagram-v2
 ## Notes
 
 - Read from GoldTL 0x005c3f10; the dispatch agrees with the C body.
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - Guards combine the conditions under which an option is added to the list (0x005c4160 to 0x005c4494) with the click test; the click handlers themselves only compare control ids.
 - The stranger view also needs prototype kind other than 1; the tech tree needs kinds other than 3 and 0x21; the 0x17a6 item needs kind other than 0x10. These prototype kinds are not modelled as variables.
 - A stranger gets the purchase request item (0x17ad) for a category 2 building only when its prototype kind is 0x10 (0x17aa is offered instead whenever a sale Handlung exists). The fire Handlung is looked up only when the local player is the user (+0x27), so the extinguish item never appears for an owner who is not the user (0x005c40b9).

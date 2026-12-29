@@ -58,7 +58,7 @@ stateDiagram-v2
 | `cancel` | Right button released, Escape, or button action 1 | The player backs out with a right click, Escape or the cancel button. |
 | `pick-free-game` | Button action 0 on the first entry | The player accepts with the first list entry selected, which stands for a game without a mission. |
 | `pick-mission` | Button action 0 on a mission entry | The player accepts with one of the assignment level entries selected. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
+| `frame` | MASTER returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
 
 ## Variables
 

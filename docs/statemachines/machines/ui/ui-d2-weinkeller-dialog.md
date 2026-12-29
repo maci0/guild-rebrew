@@ -33,7 +33,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Form open with slider |  | initial | Slider range 0 to stock plus player money, start value stock. Loop flags 0x677c7. |  |
-| Form destroyed |  | final | The money dialog of the Weinkeller (wine cellar) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The money dialog of the Weinkeller (wine cellar) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

@@ -123,7 +123,7 @@
         "gm_AddTime",
         "gm_ff_Objekt",
         "he_AssignActionSlot",
-        "d3snd_PlayWorkerOrderVoice"
+        "snd_WorkerComment"
       ],
       "doc": "The alchemist goes to the lab and starts to improve a recipe already known. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot.",
       "src": "he_StartAhmRefineRecipe:16"

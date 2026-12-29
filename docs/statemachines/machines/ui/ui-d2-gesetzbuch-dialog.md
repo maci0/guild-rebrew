@@ -83,7 +83,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The per book constants (d2_RunGesetzbuchDialog:18-41) are a lookup embedded in the function.
 - A law kind outside 0..3 opens no info box (switch without default, d2_RunGesetzbuchDialog:73).
 - Loop flags 0x677c7.

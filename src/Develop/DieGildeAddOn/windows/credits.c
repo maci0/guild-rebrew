@@ -29,7 +29,7 @@ typedef struct {
 
 extern char* d2_CurrentWindow;
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 int d2_CreateWindow(int, int, int, int, int);
 int io_Text(char*, ...);
 void d2_CloseWindow(int);
@@ -81,7 +81,7 @@ void d2_ShowCreditsScreen(void)
 		1
 	);
 	while ((*fade & 4) == 0) {
-		main_RunFrameLoop(0, 0x24087);
+		MASTER(0, 0x24087);
 	}
 	d2_ReleaseOverlaySprite(fade);
 	d2_StartScreenFade(
@@ -101,7 +101,7 @@ void d2_ShowCreditsScreen(void)
 	(*(GOLD_GUI_WINDOW**) &d2_CurrentWindow)->scroll = -(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 	i = 0;
 	d2_SuppressOverlay = 1;
-	while (main_RunFrameLoop(d2_ShowCreditsScreen, 0x24087)) {
+	while (MASTER(d2_ShowCreditsScreen, 0x24087)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) || io_LastKeyCode) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -134,7 +134,7 @@ void d2_ShowCreditsScreen(void)
 		1
 	);
 	while ((*fade & 4) == 0) {
-		main_RunFrameLoop(0, 0x24087);
+		MASTER(0, 0x24087);
 		(*(GOLD_GUI_WINDOW**) &d2_CurrentWindow) = &((GOLD_GUI_WINDOW*) d2_FramePool.d2_Windows)[win];
 		if (i % speed == 0) {
 			(*(GOLD_GUI_WINDOW**) &d2_CurrentWindow)->scroll++;
@@ -186,7 +186,7 @@ void d2_ShowCreditsScreen(void)
 		1
 	);
 	while ((*fade & 4) == 0) {
-		main_RunFrameLoop(0, 0x24087);
+		MASTER(0, 0x24087);
 	}
 	d2_ReleaseOverlaySprite(fade);
 	d2_StartScreenFade(
@@ -207,7 +207,7 @@ void d2_ShowCreditsScreen(void)
 		-(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight));
 	i = 0;
 	d2_SuppressOverlay = 1;
-	while (main_RunFrameLoop(d2_ShowCreditsScreen, 0x24087)) {
+	while (MASTER(d2_ShowCreditsScreen, 0x24087)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) || io_LastKeyCode) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -240,7 +240,7 @@ void d2_ShowCreditsScreen(void)
 		1
 	);
 	while ((*fade & 4) == 0) {
-		main_RunFrameLoop(0, 0x24087);
+		MASTER(0, 0x24087);
 		(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[win];
 		if (i % speed == 0) {
 			(*(int*) &(*(D2_WIN**) &d2_CurrentWindow)->pad3c[0x21c])++;
@@ -284,7 +284,7 @@ void d2_PauseGameLoop(void)
 	tb_TimerPaused = 1;
 	d2_ShowStatusBanner("Pause");
 	(*(unsigned char*) &gm_InWorldHud) = 0;
-	while (main_RunFrameLoop(0, flags) != 0) {
+	while (MASTER(0, flags) != 0) {
 		if (io_LastKeyCode == 0x39) {
 			break;
 		}
@@ -322,7 +322,7 @@ void d2_ShowTutorialOptionsDialog(void)
 		++i;
 	} while (i < 9);
 
-	while (main_RunFrameLoop(d2_ShowTutorialOptionsDialog, 0x677c7) != 0) {
+	while (MASTER(d2_ShowTutorialOptionsDialog, 0x677c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 			i = 0;
@@ -359,7 +359,7 @@ void d2_RunMessageFilterDialog(void)
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[b].value_1e0)) = 3;
 		d2_SetElementValue(b, d2_IsPrivilegeMessageEnabled(0x605 + i) == 0);
 	}
-	while (main_RunFrameLoop(d2_RunMessageFilterDialog, 0x677c7) != 0) {
+	while (MASTER(d2_RunMessageFilterDialog, 0x677c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 			(*(unsigned char*) &io_LastKeyCode) == 1) {
 			d2_DialogCloseRequested = 1;

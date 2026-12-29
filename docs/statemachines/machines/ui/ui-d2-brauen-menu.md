@@ -54,7 +54,7 @@ stateDiagram-v2
 | d2_OpenMeisterbriefDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | lc_HandleProduktion |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | ob_TransportNormal |  | normal | Nested call. The menu loop resumes when it returns. |  |
-| Loop ended |  | final | The player is out of the Brauerei (brewery) and its contacts can no longer be clicked. main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player is out of the Brauerei (brewery) and its contacts can no longer be clicked. MASTER returned 0. |  |
 
 ## Transitions
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `click-produktion` | Click contact_PRODUKTION_BRAUEN | The player clicks the room object registered under this contact name. |
 | `click-transport` | Click contact_TRANSPORT | The player clicks the room object registered under this contact name. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Variables
 

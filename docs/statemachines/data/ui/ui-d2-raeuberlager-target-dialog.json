@@ -95,7 +95,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set."
     }
   ],
@@ -228,7 +228,7 @@
       ],
       "src": "d2_RunRaeuberlagerTargetDialog:55",
       "calls": [
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "cm_SendCopyEntityData",
         "sv_ClearObjectSelection"
       ],

@@ -63,7 +63,7 @@ stateDiagram-v2
 | `click-beichtstuhl` | Click ob_KIRCHE_BEICHTSTUHLRAUM | The player clicks the confessional. |
 | `click-spende` | Click ob_SPENDENKAESTCHEN | The player clicks the donation box. |
 | `key-30` | Key scancode 0x30 with no click | io_LastKeyScancode is 0x30 and sv_ClickedObjekt is 0. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
 
 ## Variables
 

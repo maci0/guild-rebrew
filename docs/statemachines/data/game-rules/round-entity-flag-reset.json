@@ -5,11 +5,11 @@
   "parent": "round-update",
   "subsystem": "game-rules",
   "kind": "flags",
-  "summary": "At each round change gm_RunRoundUpdate masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change.",
+  "summary": "At each round change main_RundenEnde masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change.",
   "stateVar": "entity + 0x1c8, entity + 0x1cc",
   "sources": [
     {
-      "function": "gm_RunRoundUpdate",
+      "function": "main_RundenEnde",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
@@ -56,7 +56,7 @@
     },
     {
       "id": "round-change",
-      "label": "gm_RunRoundUpdate reset loop",
+      "label": "main_RundenEnde reset loop",
       "doc": "The round ends and the reset loop reaches this character."
     }
   ],
@@ -129,7 +129,7 @@
         "flags_1cc &= 0x3d31ffc7"
       ],
       "doc": "The round change clears every per round bit and keeps the permanent ones.",
-      "src": "gm_RunRoundUpdate:21"
+      "src": "main_RundenEnde:21"
     },
     {
       "from": "clear",
@@ -140,7 +140,7 @@
         "flags_1cc &= 0x3d31ffc7"
       ],
       "doc": "Nothing was latched; the masks still run.",
-      "src": "gm_RunRoundUpdate:23"
+      "src": "main_RundenEnde:23"
     }
   ],
   "notes": [

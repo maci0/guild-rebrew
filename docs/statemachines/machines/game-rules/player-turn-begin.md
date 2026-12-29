@@ -4,7 +4,7 @@ Generated from [`data/game-rules/player-turn-begin.json`](../../data/game-rules/
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md)
 
-gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data.
+main_RundenBeginnSpieler runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/player-turn-begin)
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | gm_BeginPlayerTurn() | A new round begins for the local player. |
+| `call` | main_RundenBeginnSpieler() | A new round begins for the local player. |
 | `fade-done` | fade sprite reports bit 4 | The screen fade has finished. |
 | `sync-done` | sv_WaitForNetworkSync returns | All network players are in step. |
 | `command-done` | sys message 0 processed | The host processed the round start message. |
@@ -119,19 +119,19 @@ stateDiagram-v2
 | `ev85` | input | bool | 0 |  | he_Event0x85Enabled (0x007747f0). |
 | `hints` | input | bool | 1 |  | io_OptHints, the game option that enables hint messages. |
 | `mission` | input | int | -1 | -1..5 | gm_SelectedMissionIndex (0x006a3440). -1 means no mission, 5 a mission without a mission action. |
-| `clock_paused` | output | bool | 0 |  | tb_PauseFunction(gm_AdvanceGameClock, 1) was called: the game clock stands still. |
+| `clock_paused` | output | bool | 0 |  | tb_PauseFunction(main_TimerEvent, 1) was called: the game clock stands still. |
 | `history_due` | output | bool | 0 |  | hst_DueHistoryScrollActive (0x01007cd0): a history scroll may be shown this round. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_BeginPlayerTurn` | native disassembly | EXACT | GOLDTL `0x00540020` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenBeginnSpieler` | native disassembly | EXACT | GOLDTL `0x00540020` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - Read from GoldTL 0x00540020 (4393 bytes). The call order above follows the listing.
 - Standing actions: one action each of type 0x66 (HE_SIM_UNFALL), 0x70 (HE_SIM_KRANKHEITEN) and 0x68 (HE_SIM_WIRTSHAUS) unless flag80 is set, 0x85 when ev85 is set, 0x7c, 0x93, and 0x84 when hints is set. Each is created with cm_SendCopyEntityData only if he_ff_Handlung(1, 0, type) finds none (0x0054021e to 0x005405c9). The other types lie beyond the end of he_ActionNames and have no name there.
 - With flag8 set the turn also sets visibility of the characters in building category 0x44 (0x00540a6e) and kills kind 0x0d entities without field +0x17c (0x005410e6).
-- The upkeep loops (0x00540b2c to 0x005410e6) were checked against the GoldTL listing: level weights 2, 4, 8 by prototype byte +0x247 classes 1, 2, 3 (0x00540bdf to 0x00540bf1), the mood roll gm_RandomMod(0x5a) (0x00540c30), the factor 0.005 at 0x00664138 with floor 32.0 at 0x00664154, the factor 0.75 at 0x00662a6c (0x00540c91), the budget split +0x39 = budget*2, *4, *8 divided by the weight sum and clamped to 0 (0x00540e37, 0x00540e87, 0x00540ecd), the caps 0xfa00, 0x1f400, 0x3e800 and for type 5 0x2ee00, 0x4e200, 0x9c400 (0x00540e59 to 0x00540f08), and the clear of bits 0x1800 of +0x1c8 in a separate pass over all 0x300 slots (0x00540f36 to 0x00540f65). All match gm_BeginPlayerTurn:328-456.
+- The upkeep loops (0x00540b2c to 0x005410e6) were checked against the GoldTL listing: level weights 2, 4, 8 by prototype byte +0x247 classes 1, 2, 3 (0x00540bdf to 0x00540bf1), the mood roll gm_RandomMod(0x5a) (0x00540c30), the factor 0.005 at 0x00664138 with floor 32.0 at 0x00664154, the factor 0.75 at 0x00662a6c (0x00540c91), the budget split +0x39 = budget*2, *4, *8 divided by the weight sum and clamped to 0 (0x00540e37, 0x00540e87, 0x00540ecd), the caps 0xfa00, 0x1f400, 0x3e800 and for type 5 0x2ee00, 0x4e200, 0x9c400 (0x00540e59 to 0x00540f08), and the clear of bits 0x1800 of +0x1c8 in a separate pass over all 0x300 slots (0x00540f36 to 0x00540f65). All match main_RundenBeginnSpieler:328-456.
 - Gold 0x00538740 was compared with GoldTL 0x00540020 instruction by instruction. Only three places differ: the screen size globals are read as 16-bit words, another lea sequence computes the d2 window stride (GoldTL 0x00540641), and the scroll dialog close test takes button value 0 (Gold test eax,eax at 0x00538f53) where GoldTL compares with 2 (0x0054082c). The turn logic is the same.

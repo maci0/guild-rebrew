@@ -68,12 +68,12 @@
     {
       "id": "connect-none",
       "label": "nt_InitTCP(0, 0)",
-      "doc": "The game starts without a server (main_RunGameLoop:93)."
+      "doc": "The game starts without a server (main_PlayGame:93)."
     },
     {
       "id": "connect-host",
       "label": "nt_InitTCP(host, port)",
-      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop:89)."
+      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_PlayGame:89)."
     },
     {
       "id": "peer-closed",
@@ -88,7 +88,7 @@
     {
       "id": "close",
       "label": "nt_Exit()",
-      "doc": "Called at game shutdown (gm_ShutdownGameRuntime:82) and by the command layer."
+      "doc": "Called at game shutdown (main_CloseGame:82) and by the command layer."
     }
   ],
   "initial": "offline",

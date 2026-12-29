@@ -159,7 +159,7 @@ int ls_SaveFiguresAndAnimQueue(void* stream);
 int ls_SaveMarketsAndSeasons(void* stream);
 int ls_SaveAvatarStatesThunk(void* stream);
 int gs_fio_SaveMissions(void* stream);
-int ls_SaveCameraBookmarks(void* stream);
+int htk_Save(void* stream);
 int ls_SaveProdSettings(void* stream);
 
 /* ADDRESS: GOLDDETL 0x005072b0 */
@@ -332,7 +332,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 																			return 0;
 																		}
 																		else {
-																			if (ls_SaveCameraBookmarks(stream) == 0) {
+																			if (htk_Save(stream) == 0) {
 																				vfs_fclose(stream);
 																				ls_RebindSavedSceneRefs();
 																				return 0;
@@ -2834,7 +2834,7 @@ int ls_LoadGame(char* savegamePath)
 		command_StatusBlock.cm_LoadBuf = 0;
 		return 0;
 	}
-	if (ls_FileVersion >= 0x10029 && ls_LoadCameraBookmarks(stream) == 0) {
+	if (ls_FileVersion >= 0x10029 && htk_Load(stream) == 0) {
 		vfs_fclose(stream);
 		m_free_debug(command_StatusBlock.cm_LoadBuf);
 		command_StatusBlock.cm_LoadBuf = 0;
@@ -3059,7 +3059,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectUniverse(1, 0);
 	d3_DeleteUniverse(0);
 	d3_SelectUniverse(0, 0);
-	d3_LoadScene(0, stream, (SCENE_PROGRESS) d2_UpdateSceneLoadProgress);
+	d3_LoadScene(0, stream, (SCENE_PROGRESS) main_HandleLoadingProgress);
 	d3_SelectUniverse(1, 0);
 	d3_SelectUniverse(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
@@ -3113,7 +3113,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectUniverse(1, 0);
 	d3_DeleteUniverse(0);
 	d3_SelectUniverse(0, 0);
-	d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress);
+	d3_LoadScene(0, stream, main_HandleLoadingProgress);
 	d3_SelectUniverse(1, 0);
 	d3_SelectUniverse(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */

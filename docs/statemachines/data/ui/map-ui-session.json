@@ -28,13 +28,13 @@
       "basis": "source"
     },
     {
-      "function": "d2_ShowServerBrowser",
+      "function": "main_SearchNetworkGame",
       "module": "GOLDTL",
       "va": "0x00539930",
       "basis": "native"
     },
     {
-      "function": "d2_ShowLoadingScreen",
+      "function": "main_LoadingFormAppears",
       "module": "GOLDTL",
       "va": "0x0053f4c0",
       "basis": "source"
@@ -46,7 +46,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_StartLocalSessionSetup",
+      "function": "main_NewNetworkGame",
       "module": "GOLDTL",
       "va": "0x00539490",
       "basis": "source"
@@ -162,7 +162,7 @@
     {
       "id": "ui-d2-active-history-mission-dialog",
       "label": "History mission end dialog",
-      "doc": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_RunGameLoop).",
+      "doc": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_PlayGame).",
       "machine": "ui-d2-active-history-mission-dialog"
     },
     {
@@ -180,7 +180,7 @@
     {
       "id": "ui-d2-mission-turn-end-dialogs",
       "label": "Mission turn end dialog routing",
-      "doc": "Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls mis_MissionComplete once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to mis_MissionCompleteSingleplayer.",
+      "doc": "Picks the dialog shown when a mission ends its turn. MASTER calls mis_MissionComplete once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to mis_MissionCompleteSingleplayer.",
       "machine": "ui-d2-mission-turn-end-dialogs"
     },
     {

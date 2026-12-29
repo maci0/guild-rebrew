@@ -62,7 +62,7 @@ stateDiagram-v2
 | d2_OpenSpionageTargetPicker |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_ShowWeinkellerDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_ShowGeliebteDialog |  | normal | Debug hotkey path. |  |
-| Loop ended |  | final | The player has left the menu of actions for the own character. main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player has left the menu of actions for the own character. MASTER returned 0. |  |
 
 ## Transitions
 
@@ -98,7 +98,7 @@ stateDiagram-v2
 | `click-selbstmord` | Click contact_SELBSTMORD | The player clicks the room object registered under this contact name. |
 | `key-x` | Key scancode 0x2d | A debug key is pressed. Scancode 0x2d is the X key on a PC keyboard. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Variables
 

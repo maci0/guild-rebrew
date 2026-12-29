@@ -54,7 +54,7 @@ stateDiagram-v2
 | d2_OpenMeisterbriefDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunPersonalbuchDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | ob_Lager |  | normal | Nested call. The menu loop resumes when it returns. |  |
-| Loop ended |  | final | The player has left the Friedhofskapelle (graveyard chapel). main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player has left the Friedhofskapelle (graveyard chapel). MASTER returned 0. |  |
 
 ## Transitions
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `click-gehilfenbuch` | Click ob_GEHILFENBUCH | The player clicks the room object registered under this contact name. |
 | `click-lager` | Click contact_LAGER | The player clicks the room object registered under this contact name. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Variables
 

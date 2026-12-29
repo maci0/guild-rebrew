@@ -741,7 +741,7 @@
   "size": 2621,
   "verdict": "twin",
   "twin": "GOLDTL 0x004c16c0",
-  "function": "gm_UpdateAmbientAudio",
+  "function": "snd_UpdateAmbientSfx",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -750,7 +750,7 @@
   "size": 526,
   "verdict": "twin",
   "twin": "GOLDTL 0x004c35f0",
-  "function": "d3snd_PlayWorkerOrderVoice",
+  "function": "snd_WorkerComment",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -759,7 +759,7 @@
   "size": 417,
   "verdict": "twin",
   "twin": "GOLDTL 0x004c3800",
-  "function": "d3snd_PlayShopFavorGreeting",
+  "function": "snd_IntroductionCallback",
   "reason": "Same instructions. GOLD reads +0x200 of the shop record where GOLDTL reads +0x204; otherwise only the addresses of globals differ."
  },
  {
@@ -1009,7 +1009,7 @@
   "size": 47,
   "verdict": "twin",
   "twin": "GOLDTL 0x00538220",
-  "function": "main_ShutdownEngine",
+  "function": "main_CloseProg",
   "reason": "Same calls and constants."
  },
  {
@@ -1018,7 +1018,7 @@
   "size": 2014,
   "verdict": "twin",
   "twin": "GOLDTL 0x0053c560",
-  "function": "d2_RunParentProfessionSelection",
+  "function": "main_ChooseCharacter",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1027,7 +1027,7 @@
   "size": 3727,
   "verdict": "twin",
   "twin": "GOLDTL 0x005438c0",
-  "function": "main_RunGameLoop",
+  "function": "main_PlayGame",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1784,7 +1784,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c80d0",
   "function": "d2_ClearPreviewTexture",
-  "reason": "Called at the same place by gm_InitGameSession in both editions."
+  "reason": "Called at the same place by main_InitGame in both editions."
  },
  {
   "module": "GOLD",
@@ -2968,7 +2968,7 @@
   "size": 526,
   "verdict": "twin",
   "twin": "GOLD 0x004c2d20",
-  "function": "d3snd_PlayWorkerOrderVoice",
+  "function": "snd_WorkerComment",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2977,7 +2977,7 @@
   "size": 417,
   "verdict": "twin",
   "twin": "GOLD 0x004c2f30",
-  "function": "d3snd_PlayShopFavorGreeting",
+  "function": "snd_IntroductionCallback",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {

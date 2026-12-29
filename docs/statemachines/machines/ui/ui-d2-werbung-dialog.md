@@ -36,7 +36,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Form open (text 0x1ce5) |  | initial | Shows the target and the step count from ob_calc_WerbungsDauer. Loop flags 0x657c7. |  |
 | Waiting for command status |  | normal | Busy loop: cm_StepCommandQueue until cm_GetCommandStatus is nonzero. |  |
-| Form destroyed |  | final | The question whether to start the Werbung (courtship) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The question whether to start the Werbung (courtship) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

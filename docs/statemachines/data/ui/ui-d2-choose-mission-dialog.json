@@ -200,8 +200,8 @@
   }
  ],
  "notes": [
-  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The loop passes main_LoopFlags unchanged to main_RunFrameLoop.",
+  "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
+  "The loop passes main_LoopFlags unchanged to MASTER.",
   "The file also holds 63138 bytes of layout padding data after the function; it is not code.",
   "mis_ChooseMissionContinueLevel registers this function's address as its frame loop key."
  ]

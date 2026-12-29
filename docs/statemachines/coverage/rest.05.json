@@ -318,7 +318,7 @@
     "functions": ["he_GetCreditsCosts"],
     "verdict": "part-of",
     "machine": "he-tick-ap-events",
-    "reason": "Sums the money changes of all live he_ApEvents slots for one subject; gm_BeginPlayerTurn reads it."
+    "reason": "Sums the money changes of all live he_ApEvents slots for one subject; main_RundenBeginnSpieler reads it."
   },
   {
     "functions": ["he_GetApCosts"],
@@ -632,24 +632,24 @@
     "reason": "Creates the 'Die Gilde' mutex and returns 1 when another instance already owns it (ERROR_ALREADY_EXISTS), -1 when the mutex cannot be created; WinMain exits on 1."
   },
   {
-    "functions": ["main_ClearStartupBuffer"],
+    "functions": ["hlp_Init"],
     "verdict": "stateless",
-    "reason": "Zeroes a fixed 0x4000 byte block during main_OpenEngine."
+    "reason": "Zeroes a fixed 0x4000 byte block during main_OpenGameEngine."
   },
   {
-    "functions": ["main_CreateWindow"],
+    "functions": ["main_OpenWindow"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Registers the 'Die Gilde' window class and creates the game window, full screen topmost or windowed and centered to the screen size, with the version string as title; returns 0 on failure."
   },
   {
-    "functions": ["main_DestroyGameWindow"],
+    "functions": ["main_CloseWindow"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
-    "reason": "Destroys the game window and unregisters its window class during main_ShutdownEngine."
+    "reason": "Destroys the game window and unregisters its window class during main_CloseProg."
   },
   {
-    "functions": ["main_FadeOutToBlack"],
+    "functions": ["main_LoadingFormDisappears"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Stops the loading screen timer, runs frame loops until a black fade completes (flag bit 4), then destroys the loading form and clears the backdrop and screen."
@@ -665,7 +665,7 @@
     "reason": "Empty function (one ret byte, EXACT in GoldTL)."
   },
   {
-    "functions": ["main_FormatGameVersion"],
+    "functions": ["main_BuildVersionString"],
     "verdict": "stateless",
     "reason": "Writes the version title 'Europa 1400 - Gold Edition - 2.06' (English language) or 'Die Gilde - Gold Edition - 2.06'; the parsed build date is unused."
   },
@@ -690,7 +690,7 @@
     "reason": "Returns the SPI_GETSCREENSAVEACTIVE setting from SystemParametersInfoA."
   },
   {
-    "functions": ["main_LoadCitySelectionScene"],
+    "functions": ["main_CreateCity"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Loads the chosen city map, sets the clock to day 0 6:00, saves it as gamedata/cities/<name>.CTY or .NET, clears all entities and scenes and loads the ChooseCity scene (Europa variant for language 1)."
@@ -707,13 +707,13 @@
     "reason": "Empty function (one ret byte, EXACT in GoldTL)."
   },
   {
-    "functions": ["main_PlayIntroMovies"],
+    "functions": ["main_ShowIntro"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Intro step of WinMain: plays jowood.mpg, 4head.mpg, intro.mpg and intro_addon.mpg one after another with short sleeps."
   },
   {
-    "functions": ["main_PlayOutroMovie"],
+    "functions": ["main_ShowOutro"],
     "verdict": "stateless",
     "reason": "Fades music and screen to black, suspends input, plays outro.mpg, then restores focus, input, ambient sound and the effect volume; the waits are local loops."
   },
@@ -750,13 +750,13 @@
     "reason": "Wrapper that calls SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE) with the given value."
   },
   {
-    "functions": ["main_ShutdownEngine"],
+    "functions": ["main_CloseProg"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Final shutdown step: stops game modules, subsystems and runtime services, destroys the window and re-enables the screensaver on non-NT systems when it was active before."
   },
   {
-    "functions": ["main_ShutdownGameModules"],
+    "functions": ["main_CloseGameEngine"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Shutdown step that saves settings and the message filter, then frees head icons, sample banks, scripts, sound and music drivers, text banks, entities, alchemy data, scene slots, characters and the command queue pool."
@@ -945,7 +945,7 @@
     "reason": "Frees the production settings list hp_ProdEntryList and sets it to 0."
   },
   {
-    "functions": ["ls_LoadCameraBookmarks"],
+    "functions": ["htk_Load"],
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the camera bookmark count and each bookmark's hotkey scancode, scene id and entity id."
@@ -1110,7 +1110,7 @@
     "reason": "Returns the first empty entry of the 16-slot sfx_pOutputDevs table, or -1."
   },
   {
-    "functions": ["msx_FindGroupByKey"],
+    "functions": ["snd_GetTrackByGebType"],
     "verdict": "lookup",
     "reason": "Maps a location key to the index of the msx_LocationTrackGroups entry whose id list contains it, or -1."
   },

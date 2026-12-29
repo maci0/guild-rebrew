@@ -152,7 +152,7 @@
       ],
       "calls": [
         "sv_ClearObjectSelection",
-        "d3snd_PlayObjectClickSound"
+        "snd_WorkerClick"
       ],
       "doc": "The player clicked one of his people, who is now selected. Done by sv_HandleObjects.",
       "src": "0x005308ee"
@@ -166,7 +166,7 @@
       ],
       "calls": [
         "sv_ClearObjectSelection",
-        "d3snd_PlayObjectClickSound"
+        "snd_WorkerClick"
       ],
       "doc": "Clicking another person replaces the selection.",
       "src": "0x005308ee"
@@ -198,7 +198,7 @@
       "to": "recounted",
       "event": "drag-end",
       "calls": [
-        "d3snd_PlaySelectedObjectClickSound",
+        "snd_WorkerGroupClick",
         "d3_ClearSelectionBox"
       ],
       "doc": "The button is released: a sound plays, the box disappears and the people it marked are counted.",
@@ -318,7 +318,7 @@
     "Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects).",
     "The left drag latch is state index 5 of the mouse state (symbol io_LeftButtonDoubleClicked); see app-io-mouse-left-click.",
     "With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 equal GoldTL 0x531620 instruction for instruction; only the call targets carry other names in the Gold symbol set (d3_ClearSelectionBox, d3sm_Screen2SuperMap) and the library routines sit at other addresses.",
-    "Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from main_RunFrameLoop, outside this slice.",
+    "Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from MASTER, outside this slice.",
     "The gate order loop walks the 32 entries of ch_ContextCharacters and uses each entry with byte +0x188 set, not only entities whose slot flag is selected.",
     "A display counter is added for a selected person only while its action record matches its owner (+0x2c) and the player is inside a building or has a building other than type 0x120 selected."
   ]

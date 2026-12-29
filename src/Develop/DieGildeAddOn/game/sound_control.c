@@ -102,7 +102,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 unsigned short gm_RandomMod(int);
 int sb_GetHandleFromVariation(int bank, char* sample_name, int priority);
 int sb_GetHandle(int bank, char* sample_name);
-int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation);
+int snd_GetSpeechHandle(int code, int bank, char* text, int variation);
 int snd_AddToQueue(char* voice, int queue_delay);
 int sb_LoadSampleBank(char*, int);
 double gm_RandomFloat01(void);
@@ -468,7 +468,7 @@ void d3snd_SetVoiceQueuePaused(int value)
 /* ADDRESS: GOLDTL 0x004c0b40 */
 /* ADDRESS: GOLDDETL 0x004ae660 */
 /* ADDRESS: GOLDDE 0x004c02e0 */
-void d3snd_UpdateVoiceQueue(void)
+void snd_QueueManager(void)
 {
 	struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue* current_voice_node;
 	struct D3SND_VOICE_NODE_d3snd_UpdateVoiceQueue* next_voice_node;
@@ -530,7 +530,7 @@ void d3snd_UpdateVoiceQueue(void)
 /* ADDRESS: GOLDDETL 0x004ae7f0 */
 /* ADDRESS: GOLDTL 0x004c0cd0 */
 /* ADDRESS: GOLDDE 0x004c0470 */
-void d3snd_UpdateRainSoundTier(void)
+void snd_UpdateWeatherSfx(void)
 {
 	float camera_height_above_terrain;
 	float tier_rain_intensity;
@@ -934,7 +934,7 @@ void d3snd_UpdateRainSoundTier(void)
 /* ADDRESS: GOLDTL 0x004c16c0 */
 /* ADDRESS: GOLDDETL 0x004af1e0 */
 /* ADDRESS: GOLDDE 0x004c0e60 */
-void gm_UpdateAmbientAudio(void)
+void snd_UpdateAmbientSfx(void)
 {
 	char buf[16];
 	int tickOrOffset;
@@ -1270,7 +1270,7 @@ label:
 /* ADDRESS: GOLDDETL 0x004afc20 */
 /* ADDRESS: GOLD 0x004c18a0 */
 /* ADDRESS: GOLDDE 0x004c18a0 */
-void msx_StartLocationTrack(void)
+void snd_TriggerLocationMsx(void)
 {
 	unsigned char* selected_building;
 	int building_category;
@@ -1319,7 +1319,7 @@ void msx_StartLocationTrack(void)
 			msx_LocationTrackGroups[previous_group_index].score -= 0x1e;
 		}
 	}
-	group_index = msx_FindGroupByKey(building_category);
+	group_index = snd_GetTrackByGebType(building_category);
 	if (group_index < 0) {
 		return;
 	}
@@ -1392,7 +1392,7 @@ void msx_StartLocationTrack(void)
 /* ADDRESS: GOLDDETL 0x004aff50 */
 /* ADDRESS: GOLD 0x004c1bd0 */
 /* ADDRESS: GOLDDE 0x004c1bd0 */
-void msx_SelectOutdoorTrack(void)
+void snd_TriggerSeasonMsx(void)
 {
 	char* dst;
 	int season;
@@ -1405,7 +1405,7 @@ void msx_SelectOutdoorTrack(void)
 		msx_LocationTrackGroups[slot].score -= 0x1e;
 		msx_LocationTrackGroups[slot].active = 0;
 	}
-	slot = msx_FindGroupByKey(0x2694);
+	slot = snd_GetTrackByGebType(0x2694);
 	if (slot < 0) {
 		return;
 	}
@@ -1529,7 +1529,7 @@ int msx_FindActiveGroup(void)
 /* ADDRESS: GOLDTL 0x004c2820 */
 /* ADDRESS: GOLDDETL 0x004b0340 */
 /* ADDRESS: GOLDDE 0x004c1fc0 */
-int msx_FindGroupByKey(int key)
+int snd_GetTrackByGebType(int key)
 {
 	int i;
 	int j;
@@ -1552,7 +1552,7 @@ int msx_FindGroupByKey(int key)
 /* ADDRESS: GOLDDETL 0x004b0380 */
 /* ADDRESS: GOLD 0x004c2000 */
 /* ADDRESS: GOLDDE 0x004c2000 */
-void msx_StopOutdoorTrackOnSeason(void)
+void snd_UpdateMsx(void)
 {
 	int now_ms;
 	unsigned short interrupt_roll;
@@ -1575,7 +1575,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 	}
 	if (msx_LastMusicSeason != gm_GetSeason((int*) &gm_ClockTimestampNow)) {
 		if (msx_LastMusicSeason != 0) {
-			group_index = msx_FindGroupByKey(0x2694);
+			group_index = snd_GetTrackByGebType(0x2694);
 			msx_LastMusicSeason = gm_GetSeason((int*) &gm_ClockTimestampNow);
 			if (group_index < 0) {
 				return;
@@ -1707,10 +1707,10 @@ noptr:
 	msx_LastLocationCheckTick = now_ms;
 play:
 	if (visited_building != 0) {
-		msx_StartLocationTrack();
+		snd_TriggerLocationMsx();
 	}
 	else {
-		msx_SelectOutdoorTrack();
+		snd_TriggerSeasonMsx();
 	}
 }
 
@@ -1795,7 +1795,7 @@ int d3snd_SelectVoiceCode(unsigned value, int mode)
 /* ADDRESS: GOLD 0x004c2510 */
 /* ADDRESS: GOLDDETL 0x004b0890 */
 /* ADDRESS: GOLDDE 0x004c2510 */
-int d3snd_PrepareVoiceSample(int speaker_code, int bank, char* sample_name, int variation)
+int snd_GetSpeechHandle(int speaker_code, int bank, char* sample_name, int variation)
 {
 	int result;
 	int speaker_code_local = speaker_code;
@@ -1892,7 +1892,7 @@ done:
 
 /* ADDRESS: GOLDDETL 0x004b0ae0 */
 /* ADDRESS: GOLDDE 0x004c2760 */
-int d3snd_PlaySoundEffect(int sound_code, int sample_bank, int sample_text, int variation)
+int snd_Speech(int sound_code, int sample_bank, int sample_text, int variation)
 {
 	int voice_handle;
 
@@ -1902,7 +1902,7 @@ int d3snd_PlaySoundEffect(int sound_code, int sample_bank, int sample_text, int 
 	if (d3snd_TrackedVoiceListHead != 0 && *(int*) (d3snd_TrackedVoiceListHead + 8) != 0) {
 		return 0;
 	}
-	voice_handle = d3snd_PrepareVoiceSample(sound_code, sample_bank, (char*) sample_text, variation);
+	voice_handle = snd_GetSpeechHandle(sound_code, sample_bank, (char*) sample_text, variation);
 	if (voice_handle != 0) {
 		sb_Play((char**) voice_handle, 0, 0);
 		sb_SetVolume((int*) voice_handle, (127.0f * d3snd_VoiceVolumeScale));
@@ -1913,14 +1913,14 @@ int d3snd_PlaySoundEffect(int sound_code, int sample_bank, int sample_text, int 
 /* ADDRESS: GOLDTL 0x004c30a0 */
 /* ADDRESS: GOLDDETL 0x004b0b50 */
 /* ADDRESS: GOLDDE 0x004c27d0 */
-int* d3snd_QueueSound(int code, int bank, int sample_name, int variation, int delay)
+int* snd_SpeechQueued(int code, int bank, int sample_name, int variation, int delay)
 {
 	int* voice;
 
 	if (d3snd_SoundEnabled == 0) {
 		return 0;
 	}
-	voice = (int*) d3snd_PrepareVoiceSample(code, bank, (char*) sample_name, variation);
+	voice = (int*) snd_GetSpeechHandle(code, bank, (char*) sample_name, variation);
 	if (voice != 0) {
 		sb_SetVolume(voice, (d3snd_VoiceVolumeScale * 127.0f));
 		snd_AddToQueue((char*) voice, delay);
@@ -2045,7 +2045,7 @@ void sb_LoadBuildingVoiceBanks(unsigned char* b)
 
 /* ADDRESS: GOLDDETL 0x004b0f80 */
 /* ADDRESS: GOLDDE 0x004c2c00 */
-void d3snd_FreeObjectSoundBanks(void)
+void snd_UnloadLocationBanks(void)
 {
 	if (d3snd_WorkerOrderSampleBank != 0) {
 		sb_UnloadSampleBank((char*) d3snd_WorkerOrderSampleBank);
@@ -2067,7 +2067,7 @@ void d3snd_FreeObjectSoundBanks(void)
 
 /* ADDRESS: GOLDDETL 0x004b0ff0 */
 /* ADDRESS: GOLDDE 0x004c2c70 */
-void d3snd_PlayObjectClickSound(unsigned short* e)
+void snd_WorkerClick(unsigned short* e)
 {
 	int r;
 
@@ -2076,11 +2076,11 @@ void d3snd_PlayObjectClickSound(unsigned short* e)
 		r = 0;
 	}
 	if (d3snd_ObjectClickSampleBank != 0 && r == 0) {
-		d3snd_PlaySoundEffect(*e, d3snd_ObjectClickSampleBank, (int) "_ARBEITER_KOMMENTARE_KLICK", -1);
+		snd_Speech(*e, d3snd_ObjectClickSampleBank, (int) "_ARBEITER_KOMMENTARE_KLICK", -1);
 		return;
 	}
 	if (d3snd_WorkerClickNoiseBank != 0 && r == 1) {
-		d3snd_PlaySoundEffect(*e, d3snd_WorkerClickNoiseBank, (int) "_ARBEITER_KOMMENTARE_KLICK", -1);
+		snd_Speech(*e, d3snd_WorkerClickNoiseBank, (int) "_ARBEITER_KOMMENTARE_KLICK", -1);
 	}
 }
 
@@ -2088,13 +2088,13 @@ void d3snd_PlayObjectClickSound(unsigned short* e)
 /* ADDRESS: GOLDTL 0x004c35b0 */
 /* ADDRESS: GOLDDETL 0x004b1060 */
 /* ADDRESS: GOLDDE 0x004c2ce0 */
-void d3snd_PlaySelectedObjectClickSound(void)
+void snd_WorkerGroupClick(void)
 {
 	int i;
 
 	for (i = 0; i < 768; i++) {
 		if (((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].selected != 0) {
-			d3snd_PlayObjectClickSound(
+			snd_WorkerClick(
 				(unsigned short*) ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i])
 			);
 			return;
@@ -2106,7 +2106,7 @@ void d3snd_PlaySelectedObjectClickSound(void)
 /* ADDRESS: GOLD 0x004c2d20 */
 /* ADDRESS: GOLDDE 0x004c2d20 */
 /* ADDRESS: GOLDDETL 0x004b10a0 */
-void d3snd_PlayWorkerOrderVoice(void)
+void snd_WorkerComment(void)
 {
 	int* context_character_slot;
 	int favor_sum_or_tier;
@@ -2167,30 +2167,15 @@ void d3snd_PlayWorkerOrderVoice(void)
 			return;
 		}
 		if (favor_sum_or_tier == 0) {
-			d3snd_PlaySoundEffect(
-				female_speaker_id,
-				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				(int) "SCHLECHTE_GUNST",
-				-1
-			);
+			snd_Speech(female_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, (int) "SCHLECHTE_GUNST", -1);
 			return;
 		}
 		if (favor_sum_or_tier == 1) {
-			d3snd_PlaySoundEffect(
-				female_speaker_id,
-				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				(int) "MITTLERE_GUNST",
-				-1
-			);
+			snd_Speech(female_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, (int) "MITTLERE_GUNST", -1);
 			return;
 		}
 		if (favor_sum_or_tier >= 2) {
-			d3snd_PlaySoundEffect(
-				female_speaker_id,
-				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				(int) "GUTE_GUNST",
-				-1
-			);
+			snd_Speech(female_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, (int) "GUTE_GUNST", -1);
 		}
 	}
 	else {
@@ -2200,30 +2185,15 @@ void d3snd_PlayWorkerOrderVoice(void)
 			favor_sum_or_tier = 1;
 		}
 		if (favor_sum_or_tier == 0) {
-			d3snd_PlaySoundEffect(
-				male_speaker_id,
-				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				(int) "SCHLECHTE_GUNST",
-				-1
-			);
+			snd_Speech(male_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, (int) "SCHLECHTE_GUNST", -1);
 			return;
 		}
 		if (favor_sum_or_tier == 1) {
-			d3snd_PlaySoundEffect(
-				male_speaker_id,
-				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				(int) "MITTLERE_GUNST",
-				-1
-			);
+			snd_Speech(male_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, (int) "MITTLERE_GUNST", -1);
 			return;
 		}
 		if (favor_sum_or_tier >= 2) {
-			d3snd_PlaySoundEffect(
-				male_speaker_id,
-				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				(int) "GUTE_GUNST",
-				-1
-			);
+			snd_Speech(male_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, (int) "GUTE_GUNST", -1);
 		}
 	}
 	return;
@@ -2233,7 +2203,7 @@ void d3snd_PlayWorkerOrderVoice(void)
 /* ADDRESS: GOLD 0x004c2f30 */
 /* ADDRESS: GOLDDE 0x004c2f30 */
 /* ADDRESS: GOLDDETL 0x004b12b0 */
-void d3snd_PlayShopFavorGreeting(void* arg)
+void snd_IntroductionCallback(void* arg)
 {
 	volatile int stock_has_no_entries; /* native rereads flag from its stack slot before each test */
 	unsigned char stock[0xb8];
@@ -2266,15 +2236,10 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 
 		if (favor_tier == 0) {
 			if (stock_has_no_entries) {
-				d3snd_PlaySoundEffect(
-					*(unsigned short*) obj,
-					d3snd_ShopGreetingSampleBank,
-					(int) "_SCHLECHTE_GUNST",
-					3
-				);
+				snd_Speech(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_SCHLECHTE_GUNST", 3);
 			}
 			else {
-				d3snd_PlaySoundEffect(
+				snd_Speech(
 					*(unsigned short*) obj,
 					d3snd_ShopGreetingSampleBank,
 					(int) "_SCHLECHTE_GUNST",
@@ -2284,10 +2249,10 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 		}
 		else if (favor_tier == 1) {
 			if (stock_has_no_entries) {
-				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", 3);
+				snd_Speech(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", 3);
 			}
 			else {
-				d3snd_PlaySoundEffect(
+				snd_Speech(
 					*(unsigned short*) obj,
 					d3snd_ShopGreetingSampleBank,
 					(int) "_MITTLERE_GUNST",
@@ -2297,15 +2262,10 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 		}
 		else if (favor_tier >= 2) {
 			if (stock_has_no_entries) {
-				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", 3);
+				snd_Speech(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", 3);
 			}
 			else {
-				d3snd_PlaySoundEffect(
-					*(unsigned short*) obj,
-					d3snd_ShopGreetingSampleBank,
-					(int) "_GUTE_GUNST",
-					greeting_variant
-				);
+				snd_Speech(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", greeting_variant);
 			}
 		}
 	}
@@ -2315,7 +2275,7 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 /* ADDRESS: GOLDTL 0x004c39b0 */
 /* ADDRESS: GOLDDETL 0x004b1460 */
 /* ADDRESS: GOLDDE 0x004c30e0 */
-void snd_PlayMarketAmbient(void)
+void snd_InitMarket(void)
 {
 	int h;
 	int t;
@@ -2337,7 +2297,7 @@ void snd_PlayMarketAmbient(void)
 /* ADDRESS: GOLDTL 0x004c3a10 */
 /* ADDRESS: GOLDDETL 0x004b14c0 */
 /* ADDRESS: GOLDDE 0x004c3140 */
-void snd_StopMarketAmbient(void)
+void snd_DestroyMarket(void)
 {
 	if (snd_MarketAmbientVoice != 0) {
 		d3snd_LockSample((int) snd_MarketAmbientVoice, 0);

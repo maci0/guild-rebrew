@@ -87,7 +87,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The player leaves the room or the game closes the screen, so the frame loop ends."
     }
   ],

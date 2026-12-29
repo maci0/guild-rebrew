@@ -663,7 +663,7 @@
     "reason": "Modal 3D picker: N/J or the arrow buttons cycle through 16 male or female models for the profession, rebuilding the preview character and head icon; Enter or OK returns 1, right click 0."
   },
   {
-    "functions": ["d2_ChooseHistory"],
+    "functions": ["main_ChooseNetMission"],
     "verdict": "part-of",
     "machine": "ui-d2-choose-mission-dialog-gold",
     "reason": "GOLDTL radio dialog on the Menu\\CHOOSEHISTORY form: preselects d2_HistorySelectedMission, stores the picked entry (-1 free game, 0 to 5 missions) in gm_SelectedMissionIndex and remembers it; no caller was found in the recovered C."
@@ -966,7 +966,7 @@
     "reason": "Loads the building list panel, fills d2_PlayerStatsBuildingCount with the local player's buildings and adds its scroll bar."
   },
   {
-    "functions": ["d2_CreateGebaeudeTooltip"],
+    "functions": ["hlp_Gebaeude"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-tooltip",
     "reason": "Builds the tooltip form for a building prototype with its name, level, picture, description, cost and upkeep."

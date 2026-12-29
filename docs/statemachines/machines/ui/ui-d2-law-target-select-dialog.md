@@ -72,7 +72,7 @@ stateDiagram-v2
 | `enter` | d2_RunLawTargetSelectDialog(rec, filter, titleText, cb) | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `pick-row` | Row button pressed | d2_DialogButtonAction is not -1 and d2_CurrentElementId equals a row button. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | `rec_valid` | input | bool | 1 |  | First argument is not null. |
 | `has_callback` | input | bool | 0 |  | Fourth argument cb is not null. |
 | `candidates` | input | int | 2 | 0..16 | Slots collected into the row array. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `scroll_buttons` | output | bool | 0 |  | d2_AddWindowScrollButtons was called because more than 2 candidates exist. |
 | `callbacks` | output | int | 0 |  | Number of cb(slot, rec) calls. |
 | `result_set` | output | bool | 0 |  | The return value holds a slot pointer instead of 0. |

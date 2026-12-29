@@ -95,7 +95,7 @@ int d2_CreateWindow(short a, short b, short c, int d, unsigned int e);
 int d2_CreateWindow(unsigned int a, unsigned int b, unsigned int c, int d, unsigned int e);
 #endif
 int io_Text(char*, ...);
-int main_RunFrameLoop(int handler_fn, unsigned int flags);
+int MASTER(int handler_fn, unsigned int flags);
 void d2_DestroyForm(int handle);
 int d2_GetControlValue(int handle);
 

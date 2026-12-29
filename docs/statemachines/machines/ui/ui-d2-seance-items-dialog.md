@@ -52,9 +52,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceItemsDialog:15` |
 | 1 | Formula playback | ritual-done |  | Outcome roll | The game checks which of the 15 special objects the player already owns and rolls for the spirit's appearance. |  | `amt_GetPlayerInventoryInfo` `gm_RandomMod` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceItemsDialog:33` |
-| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_Text` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:91` |
-| 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_Text` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:62` |
-| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_Text` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog:80` |
+| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_Text` `snd_Speech` | `d2_RunSeanceItemsDialog:91` |
+| 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet, the first untaken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_Text` `snd_Speech` | `d2_RunSeanceItemsDialog:62` |
+| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves money instead: (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_Text` `snd_Speech` | `d2_RunSeanceItemsDialog:80` |
 | 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceItemsDialog:95` |
 | 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_ExitScript` | `d2_RunSeanceItemsDialog:99` |
 | 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so nothing needs stopping. |  | `d2_DestroyForm` | `d2_RunSeanceItemsDialog:99` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `enter` | d2_RunSeanceItemsDialog(building, result) | The seance flow runs ritual 2, the request for an object. |
 | `ritual-done` | d2_RunSeance returns | The incantation has finished. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 

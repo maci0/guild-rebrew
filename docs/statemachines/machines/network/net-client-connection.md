@@ -63,11 +63,11 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `connect-none` | nt_InitTCP(0, 0) | The game starts without a server (main_RunGameLoop:93). |
-| `connect-host` | nt_InitTCP(host, port) | The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop:89). |
+| `connect-none` | nt_InitTCP(0, 0) | The game starts without a server (main_PlayGame:93). |
+| `connect-host` | nt_InitTCP(host, port) | The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_PlayGame:89). |
 | `peer-closed` | recv returned 0 | The server closed the connection. |
 | `socket-error` | recv or send failed | A winsock error other than WSAEWOULDBLOCK. |
-| `close` | nt_Exit() | Called at game shutdown (gm_ShutdownGameRuntime:82) and by the command layer. |
+| `close` | nt_Exit() | Called at game shutdown (main_CloseGame:82) and by the command layer. |
 
 ## Variables
 

@@ -56,7 +56,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 after it is set."
     },
     {
       "name": "donated",
@@ -89,7 +89,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
     }
   ],

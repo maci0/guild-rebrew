@@ -132,6 +132,22 @@ lookups. `sv_HandleRotation` keeps the mouse and camera transform calls,
 and `sv_HandleCursorAnis` keeps the `tp_TUER` and `contact_gate_` lookups.
 Keep renderer-specific declarations and Gold diagnostic literals.
 
+Match Base main lifecycle names by callback order, resource paths and native
+call targets. Gold retains `htk_` hotkeys and `hlp_` tooltips through their
+dispatch branches, save fields and form paths. Preserve the archive case
+in `htk_CheckForQJ`, `hlp_Gebaeude` and `hlp_Contact`.
+
+Use `MASTER` for the shared modal frame loop in `main/hud.c`. The Base
+`MASTER_` symbol, Gold callback registrations and the surviving diagnostic
+establish the name. The Gold DirectDraw selection frame and status text keep
+`sv_DrawSelFrame` and `sv_ShowStatusText`. T&L retains its separate draw
+providers. `main_ChooseProfession` retains its main source definition. German
+DirectDraw folds its linked body with the lobby chooser at `0x0058b880`.
+
+Base v1.01 `F3/f3_sound.c` names the `snd_` control routines. Match Gold
+queue, ambience, speech and shop calls before renaming. The shop callback
+keeps its edition-specific field offsets.
+
 For history callbacks, use the native table slot and token to map Base
 context checks to `hchk_` and commands to `hexc_`. Preserve attested
 spellings such as `hchk_RndNPCEinwohner` and `hexc_Glaubenwechsel`.

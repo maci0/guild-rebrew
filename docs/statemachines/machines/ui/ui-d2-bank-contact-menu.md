@@ -47,8 +47,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter | `frame_loop_alive` | Hotspot loop | The player enters the bank. The status texts are cleared, one frame runs, and then every pass registers the clickable counters again (exchange and loan always, Meisterbrief and wealth overview with UI flag 0x200). |  | `d2_ClearStatusTextSlots` `main_RunFrameLoop` `RegisterStatusText` | `d2_RunBankContactMenu:11` |
-| 1 | Not running | enter | `!frame_loop_alive` | Left | The frame loop ended before the first frame, so the bank view is left at once. |  | `d2_ClearStatusTextSlots` `main_RunFrameLoop` | `d2_RunBankContactMenu:12` |
+| 0 | Not running | enter | `frame_loop_alive` | Hotspot loop | The player enters the bank. The status texts are cleared, one frame runs, and then every pass registers the clickable counters again (exchange and loan always, Meisterbrief and wealth overview with UI flag 0x200). |  | `d2_ClearStatusTextSlots` `MASTER` `RegisterStatusText` | `d2_RunBankContactMenu:11` |
+| 1 | Not running | enter | `!frame_loop_alive` | Left | The frame loop ended before the first frame, so the bank view is left at once. |  | `d2_ClearStatusTextSlots` `MASTER` | `d2_RunBankContactMenu:12` |
 | 2 | Hotspot loop | click-meisterbrief | `ui_flag_200` | Hotspot loop | The player clicks the Meisterbrief (master's certificate) hotspot. Its purchase dialog opens. | `opened = 1` | `d2_OpenMeisterbriefDialog` | `d2_RunBankContactMenu:26` |
 | 3 | Hotspot loop | click-vermoegen | `ui_flag_200` | Hotspot loop | The player clicks the Vermoegensuebersicht (wealth overview) hotspot. A target selection for the wealth report opens. | `opened = 2` | `d2_SelectWealthOverviewTarget` | `d2_RunBankContactMenu:30` |
 | 4 | Hotspot loop | click-geldwechsel | `own_bank` | Hotspot loop | The player clicks money exchange in a bank they own. The owner's dialog for setting exchange terms opens. | `opened = 3` | `d2_RunGeldleiheWechselDialog` | `d2_RunBankContactMenu:36` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. |
 | `own_bank` | input | bool | 0 |  | The building owner slot is the local player. |
-| `frame_loop_alive` | input | bool | 1 |  | main_RunFrameLoop(d2_RunBankContactMenu, 0x67fff) returns nonzero. |
+| `frame_loop_alive` | input | bool | 1 |  | MASTER(d2_RunBankContactMenu, 0x67fff) returns nonzero. |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_OpenMeisterbriefDialog, 2 = d2_SelectWealthOverviewTarget, 3 = d2_RunGeldleiheWechselDialog, 4 = d2_RunKreditGeberDialog, 5 = d2_ShowMoneyExchangeDialog, 6 = d2_ShowLoanDialog | Which dialog the last hotspot click opened. |
 
 ## Sources
@@ -85,5 +85,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop has no right click handler of its own. It ends when main_RunFrameLoop returns 0.
+- The loop has no right click handler of its own. It ends when MASTER returns 0.
 - After the Meisterbrief or wealth handler returns, sv_ClickedObjekt is read again and can match the exchange or loan hotspot in the same frame (d2_RunBankContactMenu:28-34).

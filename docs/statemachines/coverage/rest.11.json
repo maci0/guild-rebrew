@@ -814,7 +814,7 @@
     "reason": "Finds a scene object by name, prepares a voice for the named sample and attaches it as a positional sound source with the given volume and range; returns the source."
   },
   {
-    "functions": ["d3snd_FreeObjectSoundBanks"],
+    "functions": ["snd_UnloadLocationBanks"],
     "verdict": "part-of",
     "machine": "ui-d2-enter-gebaeude-interior",
     "reason": "Releases the worker order, object click, worker click noise and shop greeting sample banks loaded for the building interior and clears their handles when the player leaves."
@@ -849,7 +849,7 @@
     "reason": "Scene visit callback for objects named sfx...: picks loop or repeat mode from the _l and _r markers, attaches the sample as a positional source with range from the object and starts it, and clears the object's pick mask."
   },
   {
-    "functions": ["d3snd_PlayObjectClickSound"],
+    "functions": ["snd_WorkerClick"],
     "verdict": "stateless",
     "reason": "Plays a random worker comment or worker click noise for a clicked character from the building's sample banks (always the comment for type 0x14)."
   },
@@ -859,17 +859,17 @@
     "reason": "Plays a voice once with volume and pan computed from an object's position, without keeping a sound source."
   },
   {
-    "functions": ["d3snd_PlaySelectedObjectClickSound"],
+    "functions": ["snd_WorkerGroupClick"],
     "verdict": "stateless",
     "reason": "Plays the click sound for the first selected entity in the entity table."
   },
   {
-    "functions": ["d3snd_PlayShopFavorGreeting"],
+    "functions": ["snd_IntroductionCallback"],
     "verdict": "stateless",
     "reason": "Plays the shop greeting matching the player's favor with the shopkeeper (bad, middle, good) and a fixed variant when the shop has no stock entries."
   },
   {
-    "functions": ["d3snd_PlaySoundEffect"],
+    "functions": ["snd_Speech"],
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Prepares and starts a voice sample at the voice volume unless sound is off or the head of the voice queue is already playing."
@@ -881,18 +881,18 @@
     "reason": "Starts or resumes a sound source's voice with the given loop count and repeat interval and resets its idle counter."
   },
   {
-    "functions": ["d3snd_PlayWorkerOrderVoice"],
+    "functions": ["snd_WorkerComment"],
     "verdict": "part-of",
     "machine": "ui-d2-enter-gebaeude-interior",
     "reason": "With a 40 percent chance loads the worker order bank if missing and plays a worker reply from the larger gender group of the selected context characters, the sample picked by their average favor with the player."
   },
   {
-    "functions": ["d3snd_PrepareVoiceSample"],
+    "functions": ["snd_GetSpeechHandle"],
     "verdict": "stateless",
     "reason": "Builds a sample name from the base name, a voice suffix chosen by speaker code (fixed suffixes for negative codes, gender and id for entities) and an optional variation number, and prepares that voice."
   },
   {
-    "functions": ["d3snd_QueueSound"],
+    "functions": ["snd_SpeechQueued"],
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Prepares a voice sample, sets its volume and appends it with a delay to the voice queue."
@@ -988,7 +988,7 @@
     "functions": ["main_ReleasePreloadedSampleBanks"],
     "verdict": "part-of",
     "machine": "app-engine-open",
-    "reason": "Releases every non-null sample bank in the 128 entry table that main_PreloadSound filled at engine open; called from main_ShutdownGameModules."
+    "reason": "Releases every non-null sample bank in the 128 entry table that main_PreloadSound filled at engine open; called from main_CloseGameEngine."
   },
   {
     "functions": ["CreateEmitter"],

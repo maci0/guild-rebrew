@@ -51,7 +51,7 @@ stateDiagram-v2
 | 0 No message box | `0` | initial | No message box is open and the lock byte is 0. |  |
 | Pick form |  | choice | Choose the form from the flag bits, first match wins. |  |
 | 1 Open, frame loop | `1` | normal | Each pass first runs d2_UpdateRadioGroup on the button group. |  |
-| Close requested |  | normal | d2_DialogCloseRequested is 1. The loop body can still run until main_RunFrameLoop returns 0. |  |
+| Close requested |  | normal | d2_DialogCloseRequested is 1. The loop body can still run until MASTER returns 0. |  |
 
 ## Transitions
 
@@ -82,10 +82,10 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `show` | d2_ShowMessageBox(text, flags) | Game code has a message or question for the player. |
-| `frame` | main_RunFrameLoop returns nonzero | One pass of the loop body. Set action, overBox, selIndex and elapsed first. |
+| `frame` | MASTER returns nonzero | One pass of the loop body. Set action, overBox, selIndex and elapsed first. |
 | `key-escape` | Escape (scancode 1) | The player dismisses the message with Escape. |
 | `right-click` | io_RightButtonReleased | The player dismisses the message with the right mouse button. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop of the box has handled the close request. |
+| `loop-end` | MASTER returns 0 | The frame loop of the box has handled the close request. |
 
 ## Variables
 
@@ -99,7 +99,7 @@ stateDiagram-v2
 | `locked` | internal | bool | 0 |  | d2_MessageBoxActiveLock. |
 | `form` | output | int | 0 | 0 = none, 1 = misc\Messagebox, 2 = misc\Messagebox_Autosize, 3 = misc\Messagebox_BIG, 4 = misc\Messagebox_VERY_BIG, 5 = misc\Messagebox_NONE_PERGA | Form loaded for this call. |
 | `gauge` | output | bool | 0 |  | The elapsed time gauge (0..500, resource 0x83) exists. |
-| `closeRequested` | output | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `closeRequested` | output | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `result` | output | int | 0 |  | Return value. |
 
 ## Sources

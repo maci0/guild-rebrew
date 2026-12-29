@@ -258,7 +258,7 @@
       "id": "c1f",
       "label": "0x1f cm_ExExitToMainFrame",
       "value": "0x1f",
-      "doc": "Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_RunGameLoop), so open dialogs and screens return to the running game without leaving it. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
+      "doc": "Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_PlayGame), so open dialogs and screens return to the running game without leaving it. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
     }
   ],
   "transitions": [

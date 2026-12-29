@@ -193,7 +193,7 @@
       ],
       "calls": [
         "gm_RandomMod",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "ch_ActionCallback",
         "ch_Action",
         "cut_rnd"
@@ -207,7 +207,7 @@
       "guard": "weapon < 3 && in_range && idle",
       "calls": [
         "gm_RandomMod",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "ch_ActionCallback",
         "ch_Action",
         "cut_rnd"

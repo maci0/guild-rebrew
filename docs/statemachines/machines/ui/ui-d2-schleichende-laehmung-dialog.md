@@ -67,7 +67,7 @@ stateDiagram-v2
 | 6 | Dialog loop | confirm | `can_pay && points_ok && no_assassin` | Waiting for command status | The player accepts and can afford it: the price is paid, the deed costs 16 action points, and the poisoning order is sent for the victim's location. Checks at 0x58a86f, 0x58a89b and 0x58a8ac. Adds the price to field +0x28 of the entity table entry, moves the money (0x58a8fd), lowers the action points by 0x10 (0x58a91d) and sends the message (0x58aa3c). The message target building is the victim's field +0x170, else +0x16c, else an amt_SelectBuilding result. | `sent = 1` | `sv_CompareSpielerWaehrung` `sv_CompareSpielerAps` `he_HasNoActiveAssassinAction` `gm_GetEntityTableEntry` `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `amt_SelectBuilding` `cm_SendCopyEntityData` | `0x0058a8ac` |
 | 7 | Dialog loop | confirm |  | Dialog loop | The player accepts but lacks money or action points, or an assassination is already running from this building. Nothing is paid or sent and the dialog stays open. Each failed check shows its own message box from inside the checker: sv_CompareSpielerWaehrung text 0x75, sv_CompareSpielerAps text 0x74, he_HasNoActiveAssassinAction the text at he_AssassinActionActiveMessage. |  | `sv_CompareSpielerWaehrung` `sv_CompareSpielerAps` `he_HasNoActiveAssassinAction` `sv_MessageBox` | `0x0058a86f` |
 | 8 | Dialog loop | cancel |  | Dialog loop | The player declines the offer. | `close_requested = 1` |  | `0x0058aa81` |
-| 9 | Waiting for command status | command-done |  | Dialog loop | The order is confirmed. Plays the comment sound KOMMENTARE at 0x58aa77 and sets d2_DialogCloseRequested at 0x58aa87. | `close_requested = 1` | `cm_GetCommandStatus` `d3snd_PlaySoundEffect` | `0x0058aa57` |
+| 9 | Waiting for command status | command-done |  | Dialog loop | The order is confirmed. Plays the comment sound KOMMENTARE at 0x58aa77 and sets d2_DialogCloseRequested at 0x58aa87. | `close_requested = 1` | `cm_GetCommandStatus` `snd_Speech` | `0x0058aa57` |
 | 10 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x0058aaa5` |
 | 11 | Dialog loop | frame |  | Dialog loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `0x0058aa9b` |
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | `confirm` | First button pressed | d2_DialogButtonAction is not -1 and the element at 0x67d370 is the first list item of text 0x402f. |
 | `cancel` | Second button pressed | The player presses the decline button. |
 | `command-done` | cm_GetCommandStatus is nonzero or the command id is -1 | The server answered the order. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 

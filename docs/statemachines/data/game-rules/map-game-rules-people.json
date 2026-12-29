@@ -56,7 +56,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_UpdateEntityAgingAndTraining",
+      "function": "main_CheckMeister",
       "module": "GOLDTL",
       "va": "0x00541ff0",
       "basis": "source"
@@ -206,7 +206,7 @@
     {
       "id": "meisterpruefung-trigger",
       "label": "Meisterpruefung trigger",
-      "doc": "In the hourly character update gm_UpdateEntityAgingAndTraining lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
+      "doc": "In the hourly character update main_CheckMeister lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
       "machine": "meisterpruefung-trigger"
     },
     {

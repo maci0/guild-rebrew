@@ -79,4 +79,4 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- f_1c8 bit 0x1000000 is also set by am_ExecChangeProfession; it appears to mark a character who has built this round. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
+- f_1c8 bit 0x1000000 is also set by am_ExecChangeProfession; it appears to mark a character who has built this round. main_RundenEnde clears it at every round change (see round-entity-flag-reset).

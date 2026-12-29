@@ -123,6 +123,6 @@ stateDiagram-v2
 ## Notes
 
 - The transitions were read from GoldTL 0x005e6e00 and agree with the C body.
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- Both loops pass 0x777c7 as loop flags to main_RunFrameLoop.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
+- Both loops pass 0x777c7 as loop flags to MASTER.
 - Every exit from the round loop returns 1, including a quit before the round is settled.

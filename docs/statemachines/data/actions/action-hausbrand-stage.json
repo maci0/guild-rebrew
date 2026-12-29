@@ -104,7 +104,7 @@
       "calls": [
         "sb_GetHandle",
         "d3snd_PlayOnce",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "he_MessageBoxQuickjump",
         "evt_OpenScript"
       ],

@@ -386,7 +386,7 @@ int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int io_Text(char*, ...);
 void d2_SetOverlayAnimation(int, int);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 
 #if defined(REBREW_GOLD)
 #endif
@@ -448,7 +448,7 @@ void obj_ShowObjFeedback(char* text)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(obj_ShowObjFeedback, 0x677c7) != 0);
+	} while (MASTER(obj_ShowObjFeedback, 0x677c7) != 0);
 	d2_DestroyForm(h);
 }
 

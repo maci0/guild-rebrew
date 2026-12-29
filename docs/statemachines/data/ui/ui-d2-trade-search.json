@@ -46,7 +46,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "good_count",
@@ -113,7 +113,7 @@
     {
       "id": "waiting",
       "label": "Wait for the command",
-      "doc": "Runs main_RunFrameLoop(0, 0x20007) until the command status is nonzero."
+      "doc": "Runs MASTER(0, 0x20007) until the command status is nonzero."
     },
     {
       "id": "closed",

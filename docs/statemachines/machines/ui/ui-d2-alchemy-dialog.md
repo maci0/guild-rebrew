@@ -75,7 +75,7 @@ stateDiagram-v2
 | `active_recipes` | input | int | 1 | 0..3 | Draw slots from ahm_GetDrawSlot(0..2) whose is_active field is nonzero. |
 | `radio_sel` | input | int | -1 | -1..2 | Selected index of the radio group, dword at 0x102cbc8 + group * 0x8c. |
 | `order_ok` | input | bool | 1 |  | d2_DispatchAlchemyOrder(building, slot, score) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `ok_enabled` | output | bool | 0 |  | Argument of d2_SetElementEnabled for the OK button. |
 | `ordered` | output | bool | 0 |  | The alchemist was given the selected recipe. |
 

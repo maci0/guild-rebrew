@@ -55,7 +55,7 @@ stateDiagram-v2
 | `enter` | mis_ShowContinueNoMission(flags) | The game shows the special mission notice. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
 | `button-2` | d2_DialogButtonAction == 2 | The player presses the single button of the notice (text 0x7d, 'Continue'). |
-| `frame` | main_RunFrameLoop returns | Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 
@@ -71,5 +71,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop tests main_RunFrameLoop before the first input check, so a 0 return on the first frame closes the dialog without reading input.
+- The loop tests MASTER before the first input check, so a 0 return on the first frame closes the dialog without reading input.
 - Addresses: GOLD 0x004b58b0, GOLDDE 0x004b58b0, GOLDTL 0x004b5a80 and GOLDDETL 0x004a3d10.

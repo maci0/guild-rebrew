@@ -38,15 +38,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `elapsed + dt + scaled >= interval && roll` | Gust played | A gust blows. In dry or light weather it is always light, with more rain a medium one may be picked, and above 650 (scaled) also the strong one. | `elapsed = 0`<br>`gust = scaled > 0x28a ? rnd % 3 : (scaled > 0xfa ? rnd % 2 : 0)` | `rand` `sb_PlayByName` | `d3snd_UpdateRainSoundTier:348` |
-| 1 | any state | tick | `elapsed + dt + scaled >= interval` | Waiting | The timer ran out but the roll failed, so it stays quiet and the wait starts again. | `elapsed = 0` | `rand` | `d3snd_UpdateRainSoundTier:347` |
-| 2 | any state | tick |  | Waiting | It is not yet time for a gust; the wait goes on. | `elapsed = elapsed + dt` |  | `d3snd_UpdateRainSoundTier:343` |
+| 0 | any state | tick | `elapsed + dt + scaled >= interval && roll` | Gust played | A gust blows. In dry or light weather it is always light, with more rain a medium one may be picked, and above 650 (scaled) also the strong one. | `elapsed = 0`<br>`gust = scaled > 0x28a ? rnd % 3 : (scaled > 0xfa ? rnd % 2 : 0)` | `rand` `sb_PlayByName` | `snd_UpdateWeatherSfx:348` |
+| 1 | any state | tick | `elapsed + dt + scaled >= interval` | Waiting | The timer ran out but the roll failed, so it stays quiet and the wait starts again. | `elapsed = 0` | `rand` | `snd_UpdateWeatherSfx:347` |
+| 2 | any state | tick |  | Waiting | It is not yet time for a gust; the wait goes on. | `elapsed = elapsed + dt` |  | `snd_UpdateWeatherSfx:343` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `tick` | rain sound update | One enabled call of d3snd_UpdateRainSoundTier in an unchanged season. |
+| `tick` | rain sound update | One enabled call of snd_UpdateWeatherSfx in an unchanged season. |
 
 ## Variables
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateRainSoundTier` | C source | EXACT | GOLDTL `0x004c0cd0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
+| `snd_UpdateWeatherSfx` | C source | EXACT | GOLDTL `0x004c0cd0` | [`sound_control.c`](../../../../src/Develop/DieGildeAddOn/game/sound_control.c) |
 
 ## Notes
 

@@ -46,9 +46,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | World HUD shown | to-town |  | Fading to black (to town view) | The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys. |  | `d2_StartScreenFade` `main_RunFrameLoop` | `opt_CreateOptionBackground:7` |
+| 0 | World HUD shown | to-town |  | Fading to black (to town view) | The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys. |  | `d2_StartScreenFade` `MASTER` | `opt_CreateOptionBackground:7` |
 | 1 | Fading to black (to town view) | fade-done |  | Options menu backdrop shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ClearScreen` `d2_SetBackdropResource` `d2_ReleaseOverlaySprite` `d2_UpdateHudVisibility` `d2_StartScreenFade` | `opt_CreateOptionBackground:19` |
-| 2 | Options menu backdrop shown | to-hud |  | Fading to black (to world HUD) | The options menu loop has ended. The screen fades to black again. |  | `d2_StartScreenFade` `main_RunFrameLoop` | `opt_ReleaseOptionBackground:5` |
+| 2 | Options menu backdrop shown | to-hud |  | Fading to black (to world HUD) | The options menu loop has ended. The screen fades to black again. |  | `d2_StartScreenFade` `MASTER` | `opt_ReleaseOptionBackground:5` |
 | 3 | Fading to black (to world HUD) | fade-done | `exit_game` | Game is exiting | The game is shutting down during the fade, so the HUD is not restored and six frames skip rendering. | `modal_count = 6` | `d2_ClearScreen` `d2_ReleaseOverlaySprite` | `opt_ReleaseOptionBackground:17` |
 | 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ClearScreen` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_MarkDialogFormControls` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` | `opt_ReleaseOptionBackground:27` |
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `to-town` | opt_CreateOptionBackground() | The in-game options menu opens: GOLD 0x005d78c0, which loads form menu\options, calls it first at 0x005d78e5. opt_GameOptions also calls it at 0x005d7060 after rebuilding the HUD controls when byte 0x6f25ac is set. |
-| `to-hud` | opt_ReleaseOptionBackground() | The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after main_RunFrameLoop at 0x005d7c62). |
+| `to-hud` | opt_ReleaseOptionBackground() | The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after MASTER at 0x005d7c62). |
 | `fade-done` | Overlay sprite flag 4 set | The black overlay has finished fading, so the screen content can be swapped or released. |
 
 ## Variables

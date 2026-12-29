@@ -131,7 +131,7 @@
       "basis": "native"
     },
     {
-      "function": "d2_UpdateSceneTooltip",
+      "function": "hlp_Check",
       "module": "GOLDTL",
       "va": "0x00590670",
       "basis": "native"
@@ -424,7 +424,7 @@
     {
       "id": "ui-d2-scene-tooltip",
       "label": "Scene and element tooltip",
-      "doc": "The single hover tooltip form. Called once per frame from main_RunFrameLoop. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person.",
+      "doc": "The single hover tooltip form. Called once per frame from MASTER. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person.",
       "machine": "ui-d2-scene-tooltip"
     },
     {

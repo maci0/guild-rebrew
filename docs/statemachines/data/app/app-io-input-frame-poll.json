@@ -57,7 +57,7 @@
       "status": "RELOC"
     },
     {
-      "function": "main_RunFrameLoop",
+      "function": "MASTER",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source",
@@ -104,7 +104,7 @@
   "events": [
     {
       "id": "frame-start",
-      "label": "main_RunFrameLoop begins",
+      "label": "MASTER begins",
       "doc": "A new frame begins and the frame loop starts reading the input devices."
     },
     {
@@ -175,7 +175,7 @@
         "ctr_Update"
       ],
       "doc": "A new frame begins and fixes the mouse state it will work with.",
-      "src": "main_RunFrameLoop:21"
+      "src": "MASTER:21"
     },
     {
       "from": "pop-snapshot",
@@ -192,7 +192,7 @@
       "to": "frame-body",
       "event": "step",
       "doc": "Input for this frame is complete.",
-      "src": "main_RunFrameLoop:22"
+      "src": "MASTER:22"
     },
     {
       "from": "frame-body",
@@ -202,7 +202,7 @@
         "ctr_GetMouse"
       ],
       "doc": "After drawing, the mouse device is read so the next frame has fresh data.",
-      "src": "main_RunFrameLoop:377"
+      "src": "MASTER:377"
     },
     {
       "from": "mouse-events",
@@ -279,8 +279,8 @@
       "actions": [
         "frames++"
       ],
-      "doc": "The poll is finished. main_RunFrameLoop then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used.",
-      "src": "main_RunFrameLoop:378"
+      "doc": "The poll is finished. MASTER then copies the menu mouse position d2_MouseX/Y from the polled state when the Windows cursor is used.",
+      "src": "MASTER:378"
     },
     {
       "from": "idle",

@@ -2,7 +2,7 @@
 
 Generated from [`data/ui/ui-d2-status-text-hotspot-cache.json`](../../data/ui/ui-d2-status-text-hotspot-cache.json). Do not edit.
 
-[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [Client program overview](../app/app-overview.md) / [Frame loop body (main_RunFrameLoop)](../app/app-frame-loop.md) / [Scene hover target and cursor (sv_HandleCursorAnis)](../app/app-sv-scene-hover.md)
+[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [Client program overview](../app/app-overview.md) / [Frame loop body (MASTER)](../app/app-frame-loop.md) / [Scene hover target and cursor (sv_HandleCursorAnis)](../app/app-sv-scene-hover.md)
 
 d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_HandleCursorAnis shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.
 

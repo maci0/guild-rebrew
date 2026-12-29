@@ -114,7 +114,7 @@
     "reason": "Grabpflege variant with the graveyard picker."
   },
   {
-    "functions": ["d2_StartLocalSessionSetup"],
+    "functions": ["main_NewNetworkGame"],
     "verdict": "machine",
     "machine": "ui-d2-new-game-city-entry"
   },
@@ -125,7 +125,7 @@
     "reason": "Raubzug variant of the launcher."
   },
   {
-    "functions": ["d2_StartSinglePlayerChooseCity"],
+    "functions": ["main_ChooseGame"],
     "verdict": "part-of",
     "machine": "ui-d2-new-game-city-entry",
     "reason": "Single player entry into the same city choice."
@@ -351,13 +351,13 @@
     "machine": "ui-d2-trade-route-stop-number"
   },
   {
-    "functions": ["d2_UpdateSceneLoadProgress"],
+    "functions": ["main_HandleLoadingProgress"],
     "verdict": "part-of",
     "machine": "ui-d2-progress-overlay",
     "reason": "Second progress reporter with a last percent cache; described in the notes."
   },
   {
-    "functions": ["d2_UpdateSceneTooltip"],
+    "functions": ["hlp_Check"],
     "verdict": "machine",
     "machine": "ui-d2-scene-tooltip",
     "reason": "Native evidence, GOLDTL 0x00590670."

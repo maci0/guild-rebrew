@@ -8,7 +8,7 @@
   "summary": "GoldTL only variant of the history wizard. The radio list selects a mission slot directly, then the player data wizard and the character creation dialogs run. Ends with a fade and a start script when accepted.",
   "sources": [
     {
-      "function": "d2_RunChooseHistoryMenu",
+      "function": "main_ChooseMissions",
       "module": "GOLDTL",
       "va": "0x0053e020",
       "status": "RELOC",
@@ -59,7 +59,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_RunChooseHistoryMenu()",
+      "label": "main_ChooseMissions()",
       "doc": "The game calls this function."
     },
     {
@@ -84,42 +84,42 @@
     },
     {
       "id": "player-ok",
-      "label": "d2_RunChoosePlayerDialog returns nonzero",
+      "label": "main_ChoosePlayerSlow returns nonzero",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "player-back",
-      "label": "d2_RunChoosePlayerDialog returns 0",
+      "label": "main_ChoosePlayerSlow returns 0",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "intro-parents",
-      "label": "d2_RunChooseCharacterIntroDialog returns 1",
+      "label": "main_ChooseStammbaum returns 1",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "intro-profession",
-      "label": "d2_RunChooseCharacterIntroDialog returns 0",
+      "label": "main_ChooseStammbaum returns 0",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "intro-back",
-      "label": "d2_RunChooseCharacterIntroDialog returns -1",
+      "label": "main_ChooseStammbaum returns -1",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "parents-done",
-      "label": "d2_RunParentProfessionSelection returns",
+      "label": "main_ChooseCharacter returns",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "profession-ok",
-      "label": "d2_ShowChooseProfessionDialog returns nonzero",
+      "label": "main_ChooseProfession returns nonzero",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     },
     {
       "id": "profession-back",
-      "label": "d2_ShowChooseProfessionDialog returns 0",
+      "label": "main_ChooseProfession returns 0",
       "doc": "The nested dialog ends with this result and control comes back to this dialog."
     }
   ],
@@ -184,7 +184,7 @@
         "d2_AddToRadioGroup"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunChooseHistoryMenu:18"
+      "src": "main_ChooseMissions:18"
     },
     {
       "from": "list",
@@ -198,31 +198,31 @@
         "d2_SetFormVisibility",
         "cut_PlayEventScript",
         "cut_WaitForScript",
-        "d2_RunChoosePlayerDialog"
+        "main_ChoosePlayerSlow"
       ],
       "doc": "Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6.",
-      "src": "d2_RunChooseHistoryMenu:57"
+      "src": "main_ChooseMissions:57"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunChooseHistoryMenu:52"
+      "src": "main_ChooseMissions:52"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "key-esc",
       "doc": "The player presses Esc to leave the dialog.",
-      "src": "d2_RunChooseHistoryMenu:52"
+      "src": "main_ChooseMissions:52"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunChooseHistoryMenu:52"
+      "src": "main_ChooseMissions:52"
     },
     {
       "from": "player",
@@ -234,17 +234,17 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player backed out of the player data; the list returns.",
-      "src": "d2_RunChooseHistoryMenu:87"
+      "src": "main_ChooseMissions:87"
     },
     {
       "from": "player",
       "to": "intro",
       "event": "player-ok",
       "calls": [
-        "d2_RunChooseCharacterIntroDialog"
+        "main_ChooseStammbaum"
       ],
       "doc": "The player data is complete.",
-      "src": "d2_RunChooseHistoryMenu:93"
+      "src": "main_ChooseMissions:93"
     },
     {
       "from": "intro",
@@ -252,20 +252,20 @@
       "event": "intro-parents",
       "calls": [
         "sv_AlertBox",
-        "d2_RunParentProfessionSelection"
+        "main_ChooseCharacter"
       ],
       "doc": "The player wants to choose parents.",
-      "src": "d2_RunChooseHistoryMenu:94"
+      "src": "main_ChooseMissions:94"
     },
     {
       "from": "intro",
       "to": "profession",
       "event": "intro-profession",
       "calls": [
-        "d2_ShowChooseProfessionDialog"
+        "main_ChooseProfession"
       ],
       "doc": "The player wants to pick a profession directly.",
-      "src": "d2_RunChooseHistoryMenu:102"
+      "src": "main_ChooseMissions:102"
     },
     {
       "from": "intro",
@@ -273,10 +273,10 @@
       "event": "intro-back",
       "calls": [
         "cut_PlayEventScript",
-        "d2_RunChoosePlayerDialog"
+        "main_ChoosePlayerSlow"
       ],
       "doc": "The player backed out of the creation mode, so the player data wizard reopens. retry_selection makes the next frame rerun the accept path.",
-      "src": "d2_RunChooseHistoryMenu:118"
+      "src": "main_ChooseMissions:118"
     },
     {
       "from": "parents",
@@ -287,7 +287,7 @@
         "ret = 1"
       ],
       "doc": "Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero.",
-      "src": "d2_RunChooseHistoryMenu:124"
+      "src": "main_ChooseMissions:124"
     },
     {
       "from": "profession",
@@ -302,7 +302,7 @@
         "gm_FindHeadIconIndex"
       ],
       "doc": "A profession was picked; the setup is complete.",
-      "src": "d2_RunChooseHistoryMenu:103"
+      "src": "main_ChooseMissions:103"
     },
     {
       "from": "profession",
@@ -311,17 +311,17 @@
       "calls": [
         "d3_SelectUniverse",
         "cut_PlayEventScript",
-        "d2_RunChoosePlayerDialog"
+        "main_ChoosePlayerSlow"
       ],
       "doc": "The player backed out of the profession choice.",
-      "src": "d2_RunChooseHistoryMenu:113"
+      "src": "main_ChooseMissions:113"
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "Only GoldTL has this function (0x0053e020).",
-    "The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (d2_RunChooseHistoryMenu:74).",
-    "Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:97-130).",
+    "The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (main_ChooseMissions:74).",
+    "Quirk kept from the code: when main_ChooseCharacter fails, accepted_selection stays nonzero and the menu still closes as accepted (main_ChooseMissions:97-130).",
     "Loop flags 0xc6."
   ]
 }

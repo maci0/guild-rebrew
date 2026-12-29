@@ -45,7 +45,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
-| Hotspot loop |  | normal | The player stands in the alchemist's building and can click its hotspots. The loop is main_RunFrameLoop(d2_RunAlchemistMenu, 0x67fff). |  |
+| Hotspot loop |  | normal | The player stands in the alchemist's building and can click its hotspots. The loop is MASTER(d2_RunAlchemistMenu, 0x67fff). |  |
 | Left |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `ui_flag_400` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x400. Registers contract, Lager, transport and alchemist contract hotspots. |
 | `cabinet_busy` | input | bool | 0 |  | Dword room+0x1c is nonzero: the room's Domizil cabinet is occupied, so every click leads to the cabinet dialog. |
 | `progress` | input | int | 0 | 0..4 | he_GetActionProgress result (0 to 4). Nonzero blocks the production dialog. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `opened` | output | int | 0 | 0 = none, 1 = ob_TransportNormal, 2 = ob_Lager, 3 = d2_RunDomizilKabinettDialog, 4 = lc_HandleProduktion, 5 = message box txt_TextEntries[0x41ac + progress], 6 = d2_ShowAlchemyFormulaBook, 7 = d2_RunAlchemistryWorkshopDialog, 8 = d2_RunAlchemyDialog | Which dialog the last hotspot click opened. |
 
 ## Sources

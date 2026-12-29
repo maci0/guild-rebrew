@@ -137,7 +137,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set."
     }
   ],
@@ -388,7 +388,7 @@
         "first_frame = 0"
       ],
       "src": "0x00594d37",
-      "doc": "On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first main_RunFrameLoop call."
+      "doc": "On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first MASTER call."
     },
     {
       "from": "none-selected",

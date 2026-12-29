@@ -122,7 +122,7 @@
       "calls": [
         "d2_LoadForm",
         "d2_SetOverlayAnimation",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The player clicks a burning building.",
       "src": "ob_GebaeudeBrandLoeschen:14"
@@ -194,8 +194,8 @@
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "The scan listed this file for a state write; it is the Handlung field pending_command_id (ob_GebaeudeBrandLoeschen:74), not dialog state.",
-    "One frame is pumped with main_RunFrameLoop(0, 0x677c7) before the loop starts (ob_GebaeudeBrandLoeschen:24). GoldTL and GoldDETL only."
+    "One frame is pumped with MASTER(0, 0x677c7) before the loop starts (ob_GebaeudeBrandLoeschen:24). GoldTL and GoldDETL only."
   ]
 }

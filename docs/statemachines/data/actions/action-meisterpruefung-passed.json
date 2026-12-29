@@ -210,7 +210,7 @@
       "event": "tick",
       "calls": [
         "sb_GetSampleBankHandle",
-        "d3snd_QueueSound"
+        "snd_SpeechQueued"
       ],
       "src": "he_RunMeisterBestanden:120",
       "doc": "The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature."

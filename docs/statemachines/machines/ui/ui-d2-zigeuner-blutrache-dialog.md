@@ -52,7 +52,7 @@ stateDiagram-v2
 | Form Locations\zigeuner\blutrache open |  | normal | Loop flags 0x677c7. The start button is enabled only with a victim and a nonzero cost. |  |
 | In d2_OpenTargetPicker |  | normal | Request kind 6, size 0x400, excluding the people already on the other four cards. |  |
 | Message 0x41b9 |  | normal | The player is told that the gypsies will spread the rumours. |  |
-| Form destroyed |  | final | The dialog for the Blutrache (blood feud) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The dialog for the Blutrache (blood feud) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

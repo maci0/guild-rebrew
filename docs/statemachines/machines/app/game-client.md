@@ -50,7 +50,7 @@ stateDiagram-v2
 | Program start |  | initial | Windows started the game. Settings are read, then window, sound, texts and 3D engine come up. | [Client program flow (WinMain)](app-winmain-program-flow.md) |
 | Main menu |  | normal | The player chooses between a new game, a savegame, a network game, options and leaving. | [New game, mission and network screens](../ui/map-ui-session.md) |
 | Network lobby |  | normal | The players of a network game meet, pick their dynasty data and report that they are ready. | [Multiplayer lobby overview](../lobby/lobby-overview.md) |
-| World setup |  | normal | The town, its people, buildings and goods are loaded or created behind the loading screen. | [Game session lifecycle (main_RunGameLoop)](app-game-session.md) |
+| World setup |  | normal | The town, its people, buildings and goods are loaded or created behind the loading screen. | [Game session lifecycle (main_PlayGame)](app-game-session.md) |
 | Playing a round |  | normal | One round of the game. The player walks through the town, trades, builds and plots while the clock runs. | [Round loop of a session](app-round-loop.md) |
 | Round end |  | normal | The round summary is shown. Elections, upkeep, ageing and all other effects of a finished round are applied. | [Round change update](../game-rules/round-update.md) |
 | Session teardown |  | normal | The world is removed from memory and the player returns to the menu. | [Game world tables lifecycle](../game-core/gm-world-tables-lifecycle.md) |
@@ -62,17 +62,17 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Program start | ready | `startup_ok` | Main menu | Everything is running, so the main menu appears. |  | `main_Menue` |  |
-| 1 | Program start | ready | `!startup_ok` | Start failed | A part of the program could not start. The game shuts down again. | `exit_code = 0` | `main_ShutdownEngine` |  |
+| 1 | Program start | ready | `!startup_ok` | Start failed | A part of the program could not start. The game shuts down again. | `exit_code = 0` | `main_CloseProg` |  |
 | 2 | Main menu | choose-game | `network_game` | Network lobby | A network game first gathers its players. |  |  |  |
-| 3 | Main menu | choose-game | `!network_game` | World setup | A local game goes straight to the loading screen. |  | `main_RunGameLoop` |  |
-| 4 | Main menu | quit |  | Program closed | The player leaves the game and the program shuts down. | `exit_code = 1` | `main_ShutdownEngine` |  |
+| 3 | Main menu | choose-game | `!network_game` | World setup | A local game goes straight to the loading screen. |  | `main_PlayGame` |  |
+| 4 | Main menu | quit |  | Program closed | The player leaves the game and the program shuts down. | `exit_code = 1` | `main_CloseProg` |  |
 | 5 | Network lobby | ready |  | World setup | All players are ready and the server starts the game. |  |  |  |
 | 6 | Network lobby | cancel |  | Main menu | The player gives up waiting or loses the connection and is back in the menu. |  |  |  |
-| 7 | World setup | ready | `world_ok` | Playing a round | The world is complete and the first round begins. | `rounds = 0` | `gm_BeginPlayerTurn` `d2_RunWorldHudLoop` |  |
-| 8 | World setup | ready | `!world_ok` | Start failed | The world could not be loaded. The game shuts its engine down. | `exit_code = 0` | `main_ShutdownEngine` |  |
-| 9 | Playing a round | end-round |  | Round end | The day is over. The world stops and the round is settled. | `rounds = rounds + 1` | `gm_RunRoundUpdate` |  |
-| 10 | Round end | ready | `!leave_game && rounds < 800` | Playing a round | The next round begins for the player. |  | `gm_BeginPlayerTurn` |  |
-| 11 | Round end | ready | `leave_game \|\| rounds >= 800` | Session teardown | The player left the game, or the last possible round is over. |  | `gm_ShutdownGameRuntime` |  |
+| 7 | World setup | ready | `world_ok` | Playing a round | The world is complete and the first round begins. | `rounds = 0` | `main_RundenBeginnSpieler` `d2_RunWorldHudLoop` |  |
+| 8 | World setup | ready | `!world_ok` | Start failed | The world could not be loaded. The game shuts its engine down. | `exit_code = 0` | `main_CloseProg` |  |
+| 9 | Playing a round | end-round |  | Round end | The day is over. The world stops and the round is settled. | `rounds = rounds + 1` | `main_RundenEnde` |  |
+| 10 | Round end | ready | `!leave_game && rounds < 800` | Playing a round | The next round begins for the player. |  | `main_RundenBeginnSpieler` |  |
+| 11 | Round end | ready | `leave_game \|\| rounds >= 800` | Session teardown | The player left the game, or the last possible round is over. |  | `main_CloseGame` |  |
 | 12 | Session teardown | ready |  | Main menu | The session is gone and the main menu is shown again. |  |  |  |
 
 ## Events
@@ -101,8 +101,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `WinMain` | native disassembly | EXACT | GOLDTL `0x00544c50` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
-| `main_RunGameLoop` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_PlayGame` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- This machine joins the main steps of WinMain, main_RunGameLoop and the round loop without the error paths between them. The linked machines contain every branch.
+- This machine joins the main steps of WinMain, main_PlayGame and the round loop without the error paths between them. The linked machines contain every branch.

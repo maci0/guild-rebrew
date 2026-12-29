@@ -2,7 +2,7 @@
 
 Generated from [`data/app/app-sv-scene-hover.json`](../../data/app/app-sv-scene-hover.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (MASTER)](app-frame-loop.md)
 
 Each frame the object under the mouse in the 3D view is found and classified by its kind byte (+0x4b): 1 Objekt (item or fitting), 2 Gebaeude (building), 3 character. The result fills the hover pointers used by click handling, the tooltip text and the cursor shape (d2_CursorStateId).
 

@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-kasse` | Click ob_ZUNFTKASSE (guild cash box) | The player clicks the room object or contact point ob_ZUNFTKASSE (guild cash box). |
 | `click-level3` | Click contact_ZUNFTLEVEL3 | The player clicks the room object or contact point contact_ZUNFTLEVEL3. Text id by player byte +0x169: 0x1e gives 0x167c, 0x1f and 0x21 give 0x166a, 0x20 gives 0x1674. Any other value leaves id 0 and the hotspot is not registered. |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |

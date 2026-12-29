@@ -21,7 +21,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 after it is set."
     },
     {
       "name": "applied",
@@ -49,7 +49,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
     }
   ],
@@ -139,7 +139,7 @@
     }
   ],
   "notes": [
-    "The loop calls main_RunFrameLoop first, so a close request made during the last frame is applied on the next loop pass only if the loop runs again. The apply step sits inside the loop body.",
+    "The loop calls MASTER first, so a close request made during the last frame is applied on the next loop pass only if the loop runs again. The apply step sits inside the loop body.",
     "Only GOLDTL and GOLDDETL addresses exist for this function."
   ]
 }

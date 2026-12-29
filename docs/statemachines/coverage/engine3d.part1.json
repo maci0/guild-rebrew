@@ -369,7 +369,7 @@
     "machine": "d3-selection-box"
   },
   {
-    "functions": ["d3_DrawDragSelectionBox", "d3_UpdateControllableBoxHighlights", "d3_UpdateSelectionBoxHighlights"],
+    "functions": ["sv_DrawSelFrame", "d3_UpdateControllableBoxHighlights", "d3_UpdateSelectionBoxHighlights"],
     "verdict": "part-of",
     "machine": "d3-selection-box"
   },

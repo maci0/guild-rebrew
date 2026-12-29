@@ -52,7 +52,7 @@
     {
       "id": "init",
       "label": "io_Open()",
-      "doc": "Display setup in main_CreateGameWindowAndDevice and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id."
+      "doc": "Display setup in main_OpenGfxEngine and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id."
     },
     {
       "id": "draw",

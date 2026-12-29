@@ -1278,7 +1278,7 @@ int d2_RunCouncilVoteDialog(ENTITY_SLOT* subjectEntity, ENTITY_SLOT* candidateA,
 		&aux
 	);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
-	while (main_RunFrameLoop((int) d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
+	while (MASTER((int) d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(w, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1367,7 +1367,7 @@ int cut_ShowSessionDialog(int officeKey, unsigned short* referenceId, int* entit
 	gauge = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(gauge, 0x5dc, 1);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
-	while (main_RunFrameLoop((int) d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
+	while (MASTER((int) d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(gauge, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -2754,7 +2754,7 @@ void cut_RoundProzess(char* participant, int* action)
 		*(int*) (participant + 0x94) = 0;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
+		while (MASTER((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2782,7 +2782,7 @@ void cut_RoundProzess(char* participant, int* action)
 		*(int*) (participant + 0x94) = 0;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
+		while (MASTER((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2817,7 +2817,7 @@ void cut_RoundProzess(char* participant, int* action)
 		*(int*) (participant + 0x94) = order[cut_rnd(3)];
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
+		while (MASTER((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2845,7 +2845,7 @@ void cut_RoundProzess(char* participant, int* action)
 		*(int*) (participant + 0x94) = 0;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
+		while (MASTER((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2874,7 +2874,7 @@ void cut_RoundProzess(char* participant, int* action)
 		*(int*) (participant + 0x94) = 0;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
+		while (MASTER((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2905,7 +2905,7 @@ void cut_RoundProzess(char* participant, int* action)
 		*(int*) (participant + 0x94) = 1;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
+		while (MASTER((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -2956,7 +2956,7 @@ void cut_RoundProzess(char* participant, int* action)
 		d2_MouseInputTables.d2_DialogButtonAction = -1;
 		timer = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 		d2_UpdateProgressBar(timer, 1500, 1);
-		while (main_RunFrameLoop((int) cut_RoundProzess, cut_EventLoopFlags)) {
+		while (MASTER((int) cut_RoundProzess, cut_EventLoopFlags)) {
 			if (!d2_UpdateProgressBar(timer, 0, 0)) {
 				d2_DialogCloseRequested = 1;
 			}
@@ -3162,7 +3162,7 @@ int cut_rnd(int);
 void sb_PlayByName(char*, char*, int, int, int, int, int);
 
 int ch_PlayAnimation(char*, char*, int);
-int d3snd_PlaySoundEffect(int, int, char*, int);
+int snd_Speech(int, int, char*, int);
 void d3_ScheduleActionTimer(char*, int, int);
 
 /* Resolves the shot of a duel action: the challenger's skill decides whether
@@ -3231,7 +3231,7 @@ void cut_ResolveDuelShot(char* task)
 			d2_SetForm(cut_DuelHudFormId, 0);
 			task = (char*) gm_NextCyclicShuffledIndex(6);
 			io_Text((char*) ((int) task + 0x1102), *(unsigned short*) foe);
-			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, "_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER", (int) task);
+			snd_Speech(*(unsigned short*) foe, 0, "_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER", (int) task);
 			{
 				float x;
 				float y;
@@ -3251,7 +3251,7 @@ void cut_ResolveDuelShot(char* task)
 			}
 			task = (char*) gm_NextCyclicShuffledIndex(9);
 			io_Text((char*) ((int) task + 0x1109), *(unsigned short*) foe);
-			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, "_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN", (int) task);
+			snd_Speech(*(unsigned short*) foe, 0, "_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN", (int) task);
 		}
 	}
 	else {
@@ -3289,7 +3289,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 			d2_SetForm(cut_DuelHudFormId, 0);
 			t = gm_NextCyclicShuffledIndex(7);
 			io_Text((char*) (t + 0x10fa), *(unsigned short*) e);
-			d3snd_PlaySoundEffect(*(unsigned short*) e, 0, "_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN", t);
+			snd_Speech(*(unsigned short*) e, 0, "_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN", t);
 			cut_WaitTicks(2);
 			io_Text((char*) ((int) "$N"));
 			o = (CH_ACTION_RECORD*) ch_ActionCallback(*(char**) (e + 0x184), (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
@@ -3329,7 +3329,7 @@ void cut_RunDuelTurn(char* e, char* foe)
 			io_Text((char*) (0x10e8), *(unsigned short*) e);
 			t = gm_NextCyclicShuffledIndex(8);
 			io_Text((char*) (t + 0x10e9));
-			d3snd_PlaySoundEffect(*(unsigned short*) e, 0, "_DUELL_INTRO_C2_AUSWAHL_LAESTERN", t);
+			snd_Speech(*(unsigned short*) e, 0, "_DUELL_INTRO_C2_AUSWAHL_LAESTERN", t);
 			io_Text((char*) ((int) "$N"));
 			ch_PlayAnimation(*(char**) (e + 0x184), "gestik/abfaellig", 1);
 			cut_WaitTicks(2);
@@ -3593,7 +3593,7 @@ void cut_MainDuell(char* event_slot)
 		io_Text((char*) (0x10dd));
 		cut_WaitTicks(4);
 		io_Text(str_dollar_C);
-		d3snd_PlaySoundEffect(-7, 0, "_DUELL_INTRO_BEGRUESSUNG_RUECKEN", -1);
+		snd_Speech(-7, 0, "_DUELL_INTRO_BEGRUESSUNG_RUECKEN", -1);
 
 		cut_RunTurnRound((unsigned char*) event_slot, 0);
 		e = (char*) gm_FindPlayerById(sB.idx);
@@ -3610,7 +3610,7 @@ void cut_MainDuell(char* event_slot)
 			d2_SetForm(cut_DuelHudFormId, 0);
 			io_Text((char*) (t + 0x10df));
 			io_Text("$A");
-			d3snd_PlaySoundEffect(sel0, bank, "_DUELL_INTRO_C2_SEKUNDANTEN", t);
+			snd_Speech(sel0, bank, "_DUELL_INTRO_C2_SEKUNDANTEN", t);
 			p = ch_ActionCallback((char*) sB.entity, (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
 			*(int*) (p + 0x17c) = (int) &sA;
 			*(int*) (p + 0x180) = (int) &sB;
@@ -3631,7 +3631,7 @@ void cut_MainDuell(char* event_slot)
 			t = gm_NextCyclicShuffledIndex(6);
 			d2_SetForm(cut_DuelHudFormId, 0);
 			io_Text((char*) (t + 0x10df));
-			d3snd_PlaySoundEffect(sel0, bank, "_DUELL_INTRO_C2_SEKUNDANTEN", t);
+			snd_Speech(sel0, bank, "_DUELL_INTRO_C2_SEKUNDANTEN", t);
 			p = ch_ActionCallback((char*) sA.entity, (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
 			*(int*) (p + 0x17c) = (int) &sB;
 			*(int*) (p + 0x180) = (int) &sA;
@@ -3665,7 +3665,7 @@ void cut_MainDuell(char* event_slot)
 				t = cut_rnd(9);
 				d2_SetForm(cut_DuelHudFormId, 0);
 				io_Text((char*) (t + 0x1113));
-				d3snd_PlaySoundEffect(-5, 0, "_DUELL_INTRO_C2_DOKTOR", t);
+				snd_Speech(-5, 0, "_DUELL_INTRO_C2_DOKTOR", t);
 				cut_WaitTicks(5);
 			}
 			d2_SetForm(cut_DuelHudFormId, 0);
@@ -3742,7 +3742,7 @@ void cut_MainDuell(char* event_slot)
 				n = *(unsigned short*) loser;
 				t = *(unsigned char*) (loser + 9);
 				io_Text((char*) (0x1123 + t), n);
-				d3snd_PlaySoundEffect(-8, 0, "_DUELL_INTRO_D2", *(unsigned char*) (loser + 9) + 1);
+				snd_Speech(-8, 0, "_DUELL_INTRO_D2", *(unsigned char*) (loser + 9) + 1);
 				if (amt_GetAmtByPlayer(loser, outR, outS) != 0) {
 					if (*(int*) (event_slot + 0xc) ==
 						((int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4))[gm_LocalPlayerSlot * 135]) {
@@ -3769,7 +3769,7 @@ void cut_MainDuell(char* event_slot)
 		}
 		else {
 			io_Text((char*) (0x1122), sB.id & 0xffff, sA.id & 0xffff);
-			d3snd_PlaySoundEffect(-8, 0, "_DUELL_INTRO_D2", 0);
+			snd_Speech(-8, 0, "_DUELL_INTRO_D2", 0);
 		}
 
 		cut_WaitTicks(5);
@@ -3931,7 +3931,7 @@ void d2_PromptDuellCheatDialog(char* state)
 	state[0x14] = ""[0];
 	w = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, cut_TurnDurationTicks * 75, 1);
-	while (main_RunFrameLoop((int) d2_PromptDuellCheatDialog, cut_EventLoopFlags) != 0) {
+	while (MASTER((int) d2_PromptDuellCheatDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(w, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -3986,7 +3986,7 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 	state[0x14] = ""[0];
 	w = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, cut_TurnDurationTicks * 75, 1);
-	while (main_RunFrameLoop((int) d2_PromptDuellChoiceDialog, cut_EventLoopFlags) != 0) {
+	while (MASTER((int) d2_PromptDuellChoiceDialog, cut_EventLoopFlags) != 0) {
 		cmb_UpdateHitInfos();
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b0) {
@@ -4640,7 +4640,7 @@ void cut_MainGeburt(char* event)
 			}
 			io_SetCurrentInput(w);
 		}
-		if (main_RunFrameLoop(0, cut_EventLoopFlags) == 0 || he_Event0x85Enabled != 0) {
+		if (MASTER(0, cut_EventLoopFlags) == 0 || he_Event0x85Enabled != 0) {
 			break;
 		}
 	}
@@ -4672,7 +4672,7 @@ int cut_ChkTod(char* event)
 }
 
 /* --- cut_MainTod.c --- */
-extern void main_RunGameLoop(int skipBuildingInit);
+extern void main_PlayGame(int skipBuildingInit);
 /* TOD cutscene setup handler, 0x4e2b70..0x4e301e (1199 bytes).  Registered
  * with id 8 through cut_RegisterEventCallbacks at 0x4e7299; frame is a 0x23EC-byte local
  * block (single `add esp,0x23EC; ret` exit at 0x4e3018/0x4e301e). */
@@ -4745,7 +4745,7 @@ void cut_MainTod(char* arg)
 		float f10;
 		start = gm_GameTicks;
 		while (*(volatile unsigned int*) &gm_GameTicks < (unsigned int) (start + 0x339) && state == 0) {
-			main_RunFrameLoop(0, cut_EventLoopFlags);
+			MASTER(0, cut_EventLoopFlags);
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				state = 1;
 			}
@@ -4821,7 +4821,7 @@ void cut_MainTod(char* arg)
 				io_sprintf(buf1, 0x1ab3, obj->entity_index.u16);
 			}
 			d2_ShowMessageBox(buf1, 0);
-			main_ExitToFrameHandler((int) main_RunGameLoop);
+			main_ExitToFrameHandler((int) main_PlayGame);
 		}
 		else {
 			gm_LiquidateEntityAssets(obj, buf2, 1);
@@ -4933,7 +4933,7 @@ void cut_MainPleite(char* arg)
 	if ((flags & 8) != 0) {
 		obj->health.c = 0;
 		main_ExitGameLoopFlag = 1;
-		main_ExitToFrameHandler((int) main_RunGameLoop);
+		main_ExitToFrameHandler((int) main_PlayGame);
 	}
 	else {
 		gm_LiquidateEntityAssets(obj, f.big, 0);
@@ -5390,7 +5390,7 @@ void cut_RoundPacht(char* a, int* b)
 	bar = d2_AddWindowValueGauge((CUT_WIN_WIDTH - 0x12c) / 2 - 8, 8, 0x12c, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(bar, 0x5dc, 1);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
-	while (main_RunFrameLoop((int) cut_RoundPacht, cut_EventLoopFlags) != 0) {
+	while (MASTER((int) cut_RoundPacht, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(bar, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -5480,7 +5480,7 @@ void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int d
 		0,                                                                                                             \
 		(int) d2_GoldUiDrawingSurface                                                                                  \
 	);                                                                                                                 \
-	main_RunFrameLoop(0, 0x86);                                                                                        \
+	MASTER(0, 0x86);                                                                                                   \
 	gfx_CopySurface(                                                                                                   \
 		0,                                                                                                             \
 		0,                                                                                                             \
@@ -5723,8 +5723,8 @@ int evt_StartGfxScript(const char* scriptPath, const char* args)
 /* ADDRESS: GOLDDE 0x004e2c70 */
 void cut_WaitForScript(int scriptId)
 {
-	if (cut_SkipMode == 0 && main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000) != 0) {
-		while (evt_FindById(scriptId) != 0 && main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000) != 0) {
+	if (cut_SkipMode == 0 && MASTER(0, cut_EventLoopFlags | 0x8000) != 0) {
+		while (evt_FindById(scriptId) != 0 && MASTER(0, cut_EventLoopFlags | 0x8000) != 0) {
 		}
 	}
 }
@@ -5738,7 +5738,7 @@ int cut_WaitForScriptOrInput(int id, void* cb, int* arg)
 	if (cut_SkipMode != 0) {
 		return 0;
 	}
-	if (main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000) == 0) {
+	if (MASTER(0, cut_EventLoopFlags | 0x8000) == 0) {
 		return 0;
 	}
 	do {
@@ -5751,7 +5751,7 @@ int cut_WaitForScriptOrInput(int id, void* cb, int* arg)
 			}
 			return 1;
 		}
-	} while (main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000) != 0);
+	} while (MASTER(0, cut_EventLoopFlags | 0x8000) != 0);
 	return 0;
 }
 
@@ -5761,8 +5761,8 @@ int cut_WaitForScriptOrInput(int id, void* cb, int* arg)
 /* ADDRESS: GOLDDE 0x004e2d40 */
 void cut_WaitForScriptExit(int script_id)
 {
-	if (cut_SkipMode == 0 && main_RunFrameLoop(0, 0x79706) != 0) {
-		while (evt_FindById(script_id) != 0 && main_RunFrameLoop(0, 0x79706) != 0) {
+	if (cut_SkipMode == 0 && MASTER(0, 0x79706) != 0) {
+		while (evt_FindById(script_id) != 0 && MASTER(0, 0x79706) != 0) {
 		}
 	}
 }
@@ -5832,7 +5832,7 @@ __inline static int any_pending(void)
 /* ADDRESS: GOLDDE 0x004e2e00 */
 void cut_WaitForPendingScripts(void)
 {
-	while (main_RunFrameLoop(0, 0x79706) != 0) {
+	while (MASTER(0, 0x79706) != 0) {
 		if (!any_pending()) {
 			return;
 		}
@@ -5945,7 +5945,7 @@ void cut_StartSceneCutscene(char* sceneName)
 			0,
 			CUT_BACK_SURFACE
 		);
-		main_RunFrameLoop(0, 0x86);
+		MASTER(0, 0x86);
 		gfx_CopySurface(
 			0,
 			0,
@@ -6005,7 +6005,7 @@ void cut_FadeToBlack(void)
 			1
 		);
 		while ((*cut_BlackFadeOverlay & 4) == 0) {
-			main_RunFrameLoop(0, cut_EventLoopFlags | 0x80);
+			MASTER(0, cut_EventLoopFlags | 0x80);
 		}
 	}
 }
@@ -6046,14 +6046,14 @@ void cut_CleanupCutscene(void)
 	if (evt_LastGfxScriptId != -1) {
 		for (w = evt_FindById(evt_LastGfxScriptId); w != 0 && (w[0x124] & 1) != 0;
 			 w = evt_FindById(evt_LastGfxScriptId)) {
-			main_RunFrameLoop(0, cut_EventLoopFlags | 0x80);
+			MASTER(0, cut_EventLoopFlags | 0x80);
 		}
 	}
 	cut_ExitPendingEvtScripts();
 	cut_WaitForPendingScripts();
 	if (cut_SceneScriptId != -1) {
 		for (w = evt_FindById(cut_SceneScriptId); w != 0 && (w[0x124] & 1) != 0; w = evt_FindById(cut_SceneScriptId)) {
-			main_RunFrameLoop(0, cut_EventLoopFlags | 0x80);
+			MASTER(0, cut_EventLoopFlags | 0x80);
 		}
 	}
 	if (*(int*) (((char*) d3_ActiveScene) + 0xb0) != 0) {
@@ -6163,11 +6163,11 @@ int d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d)
 	if (cut_SkipMode != 0) {
 		return 0;
 	}
-	return d3snd_PlaySoundEffect(a, b, c, d);
+	return snd_Speech(a, b, c, d);
 }
 
 /* --- d3snd_QueueSoundIfAllowed.c --- */
-int d3snd_QueueSound(void);
+int snd_SpeechQueued(void);
 
 /* ADDRESS: GOLD 0x004e32d0 */
 /* ADDRESS: GOLDTL 0x004e4b40 */
@@ -6178,7 +6178,7 @@ int d3snd_QueueSoundIfAllowed(int a, int b, char* c, int d, int e)
 	if (cut_SkipMode != 0) {
 		return 0;
 	}
-	return ((int (*)(int, int, char*, int, int)) d3snd_QueueSound)(a, b, c, d, e);
+	return ((int (*)(int, int, char*, int, int)) snd_SpeechQueued)(a, b, c, d, e);
 }
 
 /* --- d3_InitSkyLayer.c --- */
@@ -6275,7 +6275,7 @@ void cut_WaitTicks(int dur)
 	if (cut_SkipMode != 0) {
 		return;
 	}
-	if (main_RunFrameLoop((int) cut_WaitTicks, cut_EventLoopFlags | 0x8000) == 0) {
+	if (MASTER((int) cut_WaitTicks, cut_EventLoopFlags | 0x8000) == 0) {
 		return;
 	}
 	do {
@@ -6284,7 +6284,7 @@ void cut_WaitTicks(int dur)
 		}
 		cmb_UpdateHitInfos();
 		d2_AppendPendingPlayerNames((unsigned char*) (*(int*) &cut_ActiveCutscene));
-	} while (main_RunFrameLoop((int) cut_WaitTicks, cut_EventLoopFlags | 0x8000) != 0);
+	} while (MASTER((int) cut_WaitTicks, cut_EventLoopFlags | 0x8000) != 0);
 }
 
 /* --- cut_WaitForTimeoutOrInput.c --- */
@@ -6304,7 +6304,7 @@ int cut_WaitForTimeoutOrInput(int secs, int cb_arg, int arg)
 	if (cut_SkipMode != 0) {
 		return 0;
 	}
-	if (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0) {
+	if (MASTER((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0) {
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				if (cb != 0) {
@@ -6320,7 +6320,7 @@ int cut_WaitForTimeoutOrInput(int secs, int cb_arg, int arg)
 			}
 			cmb_UpdateHitInfos();
 			d2_AppendPendingPlayerNames((unsigned char*) (*(int*) &cut_ActiveCutscene));
-		} while (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0);
+		} while (MASTER((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0);
 	}
 	return res;
 }
@@ -6338,7 +6338,7 @@ void cut_WaitMilliseconds(int secs)
 	if (cut_SkipMode != 0) {
 		return;
 	}
-	if (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) == 0) {
+	if (MASTER((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) == 0) {
 		return;
 	}
 	end = secs * (1.0 / 14.0) + start;
@@ -6348,7 +6348,7 @@ void cut_WaitMilliseconds(int secs)
 		}
 		cmb_UpdateHitInfos();
 		d2_AppendPendingPlayerNames((unsigned char*) (*(int*) &cut_ActiveCutscene));
-	} while (main_RunFrameLoop((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0);
+	} while (MASTER((int) cut_WaitMilliseconds, cut_EventLoopFlags | 0x8000) != 0);
 }
 
 /* --- msx_StartMusicIfAllowed.c --- */
@@ -6708,7 +6708,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 								cm_StepCommandQueue();
 							}
 							d2_AppendPendingPlayerNames(cutscene);
-							main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
+							MASTER(0, cut_EventLoopFlags | 0x8000);
 						}
 						i++;
 						ids = next;
@@ -6739,7 +6739,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			while (cut_AreAllPlayersDone(cutscene) == 0) {
 				d2_AppendPendingPlayerNames(cutscene);
 				d2_ShowStatusBanner((int) txt_TextTable.txt_TextEntries[7347]);
-				main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
+				MASTER(0, cut_EventLoopFlags | 0x8000);
 			}
 		}
 		else if (kind == 0) {
@@ -6757,7 +6757,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			}
 			while (cut_AreAllPlayersDone(cutscene) == 0) {
 				d2_AppendPendingPlayerNames(cutscene);
-				main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
+				MASTER(0, cut_EventLoopFlags | 0x8000);
 				if (turn != -1 && (turn == 0 || ((rec35c*) cutscene_Workspace.cut_ParticipantSlots)[found].f8 == 1) &&
 					((rec35c*) cutscene_Workspace.cut_ParticipantSlots)[turn].f8 == 0) {
 					rec35c c1;
@@ -6777,7 +6777,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 						cm_StepCommandQueue();
 					}
 					d2_AppendPendingPlayerNames(cutscene);
-					main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
+					MASTER(0, cut_EventLoopFlags | 0x8000);
 				}
 				if (*(int*) (cutscene + 0xc) == *(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
 														 (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
@@ -6809,7 +6809,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 				}
 			}
 			d2_AppendPendingPlayerNames(cutscene);
-			main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
+			MASTER(0, cut_EventLoopFlags | 0x8000);
 		}
 	}
 	cut_DuelTurnCounter += 1;
@@ -6826,7 +6826,7 @@ void cut_PauseWorldAndCharacters(void)
 {
 	char** p;
 
-	tb_PauseFunction(gm_AdvanceGameClock, 1);
+	tb_PauseFunction(main_TimerEvent, 1);
 	for (p = ((char**) ch_Storage.ch_CharacterStock); (int) p < (int) (((char**) ch_Storage.ch_CharacterStock) + 0x300);
 		 p++) {
 		if (*p != 0 && (*(unsigned char*) (*p + 0x8c) & 4) == 0) {
@@ -6844,7 +6844,7 @@ void gm_PauseGameSimulation(void)
 {
 	int p;
 
-	tb_PauseFunction(gm_AdvanceGameClock, 1);
+	tb_PauseFunction(main_TimerEvent, 1);
 	for (p = (int) ch_Storage.ch_CharacterStock; p < ((int) ch_Storage.ch_CharacterStock + 0xc00); p += 4) {
 		int n;
 
@@ -6864,7 +6864,7 @@ void gm_ResumeGame(void)
 {
 	char** p;
 
-	tb_PauseFunction(gm_AdvanceGameClock, 0);
+	tb_PauseFunction(main_TimerEvent, 0);
 	for (p = ((char**) ch_Storage.ch_CharacterStock); (int) p < (int) (((char**) ch_Storage.ch_CharacterStock) + 0x300);
 		 p++) {
 		if (*p != 0 && (*(unsigned char*) (*p + 0x8c) & 4) != 0) {
@@ -6879,7 +6879,7 @@ void gm_ResumeGameSimulation(void)
 {
 	int p;
 
-	tb_PauseFunction(gm_AdvanceGameClock, 0);
+	tb_PauseFunction(main_TimerEvent, 0);
 	for (p = (int) ch_Storage.ch_CharacterStock; p < ((int) ch_Storage.ch_CharacterStock + 0xc00); p += 4) {
 		int n;
 
@@ -7091,7 +7091,7 @@ fill_tail:
 			1
 		);
 		while ((*cut_BlackFadeOverlay & 4) == 0) {
-			main_RunFrameLoop(0, flags);
+			MASTER(0, flags);
 		}
 		pos.x = hud_State.d3_SavedCameraPos[0];
 		pos.y = hud_State.d3_SavedCameraPos[1];
@@ -8071,7 +8071,7 @@ int d2_ShowMessageBox(char* text, unsigned int flags)
 			d2_CurrentWindowId
 		);
 	}
-	while (main_RunFrameLoop((int) d2_ShowMessageBox, mode) != 0) {
+	while (MASTER((int) d2_ShowMessageBox, mode) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);

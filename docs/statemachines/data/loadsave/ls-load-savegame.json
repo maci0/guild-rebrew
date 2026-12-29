@@ -962,11 +962,11 @@
         "ret = 0"
       ],
       "calls": [
-        "ls_LoadCameraBookmarks",
+        "htk_Load",
         "vfs_fclose",
         "m_free_debug"
       ],
-      "doc": "The stored camera positions cannot be read, and even that stops the loading. ls_LoadCameraBookmarks failed and the file is closed.",
+      "doc": "The stored camera positions cannot be read, and even that stops the loading. htk_Load failed and the file is closed.",
       "src": "ls_LoadGame:149"
     },
     {
@@ -974,7 +974,7 @@
       "to": "production",
       "event": "step",
       "calls": [
-        "ls_LoadCameraBookmarks"
+        "htk_Load"
       ],
       "doc": "The block was read and the next one follows.",
       "src": "ls_LoadGame:148"

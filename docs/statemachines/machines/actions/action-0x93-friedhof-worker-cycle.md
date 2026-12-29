@@ -4,7 +4,7 @@ Generated from [`data/actions/action-0x93-friedhof-worker-cycle.json`](../../dat
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
-Runs kind 0x93, registered by he_RegisterFriedhofHandlers and kept alive by gm_BeginPlayerTurn (which searches for it). It cycles through four phases forever. Phase 0 walks every building of type 0x1d and randomly sets the script flag on idle workers or spawns a kind 0x94 action for them, phase 1 randomly clears the flag again, phases 2 and 3 are 30 minute pauses.
+Runs kind 0x93, registered by he_RegisterFriedhofHandlers and kept alive by main_RundenBeginnSpieler (which searches for it). It cycles through four phases forever. Phase 0 walks every building of type 0x1d and randomly sets the script flag on idle workers or spawns a kind 0x94 action for them, phase 1 randomly clears the flag again, phases 2 and 3 are 30 minute pauses.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x93-friedhof-worker-cycle)
 

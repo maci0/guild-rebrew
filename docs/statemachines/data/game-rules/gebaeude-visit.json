@@ -62,7 +62,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_RunFrameLoop(gm_RunGebaeudeVisit, 0x67fff) returned nonzero."
+      "doc": "MASTER(gm_RunGebaeudeVisit, 0x67fff) returned nonzero."
     },
     {
       "name": "inside",
@@ -97,7 +97,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the visit loop ends."
     }
   ],
@@ -159,7 +159,7 @@
       ],
       "calls": [
         "d2_ResetUiInputAndBounds",
-        "main_RunFrameLoop",
+        "MASTER",
         "sv_DeselectAllObjects",
         "sv_ClearObjectSelection",
         "sb_PlayByName",
@@ -254,7 +254,7 @@
       "calls": [
         "sv_DeselectAllObjects",
         "sv_ClearObjectSelection",
-        "d3snd_FreeObjectSoundBanks",
+        "snd_UnloadLocationBanks",
         "d3_SelectUniverse",
         "init_PrepareCity",
         "sb_PlayByName"

@@ -126,7 +126,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7."
     }
   ],
@@ -339,7 +339,7 @@
     }
   ],
   "notes": [
-    "The loop is a while loop: main_RunFrameLoop runs before the first input check.",
+    "The loop is a while loop: MASTER runs before the first input check.",
     "The packet buffer ev also holds the 0x1705 message text, so packet fields the loop does not write keep whatever the stack held. The source comment records this as native behavior.",
     "No credit move is sent here. The price travels in the packet at +0x7c.",
     "Addresses: GOLD 0x005b3780, GOLDDE 0x005b3630, GOLDTL 0x005bf0d0 and GOLDDETL 0x005a1510."

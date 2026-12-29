@@ -92,7 +92,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "Returns 0 once d2_DialogCloseRequested is set."
     }
   ],

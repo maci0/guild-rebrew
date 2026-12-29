@@ -85,7 +85,7 @@ stateDiagram-v2
 | `candidate_valid` | input | bool | 1 |  | The card under the cursor has a record whose slot is not 0xffff. |
 | `refresh` | internal | bool | 1 |  | refreshGrid: the card grid must be rebuilt on the next frame. |
 | `has_selection` | internal | bool | 0 |  | hasSelection: a focus person is active. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 
 ## Sources
 

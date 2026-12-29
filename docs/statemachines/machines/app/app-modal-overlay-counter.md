@@ -2,7 +2,7 @@
 
 Generated from [`data/app/app-modal-overlay-counter.json`](../../data/app/app-modal-overlay-counter.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (MASTER)](app-frame-loop.md)
 
 d2_SceneOverlayModalCount (0x774670) blocks 3D rendering and the 2D present while it is positive. Each frame adds one when the handler result is 0 or the player is inside a building, and subtracts one at the end, so a frame that would show a half-built scene is skipped. Loaders set it higher to skip several frames.
 
@@ -43,19 +43,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame-begin | `minimized \|\| blocked \|\| count > 0` | Rendering blocked | This frame must not draw: the window is minimized, a loop is closing, the player is entering a building, or frames are still being skipped. | `count = minimized ? 1 : count`<br>`count += blocked ? 1 : 0`<br>`render = count == 0` |  | `main_RunFrameLoop:124` |
-| 1 | any state | frame-begin |  | Rendering allowed | Nothing blocks this frame; it is drawn. | `render = 1` |  | `main_RunFrameLoop:130` |
-| 2 | any state | frame-end |  | After frame end | End of frame: one skipped frame is used up. | `count = count > 0 ? count - 1 : 0` |  | `main_RunFrameLoop:554` |
-| 3 | After frame end | automatic | `count == 0` | Rendering allowed | No skipped frames remain; drawing resumes. |  |  | `main_RunFrameLoop:554` |
-| 4 | After frame end | automatic |  | Rendering blocked | More frames are still to be skipped. |  |  | `main_RunFrameLoop:554` |
-| 5 | any state | restore-building |  | Rendering blocked | A loaded game continues inside a building, and drawing is held back so the half-built room is not seen. main_RunGameLoop sets the counter to 2 before it loads the interior scene. | `count = 2` |  | `0x00543f53` |
+| 0 | any state | frame-begin | `minimized \|\| blocked \|\| count > 0` | Rendering blocked | This frame must not draw: the window is minimized, a loop is closing, the player is entering a building, or frames are still being skipped. | `count = minimized ? 1 : count`<br>`count += blocked ? 1 : 0`<br>`render = count == 0` |  | `MASTER:124` |
+| 1 | any state | frame-begin |  | Rendering allowed | Nothing blocks this frame; it is drawn. | `render = 1` |  | `MASTER:130` |
+| 2 | any state | frame-end |  | After frame end | End of frame: one skipped frame is used up. | `count = count > 0 ? count - 1 : 0` |  | `MASTER:554` |
+| 3 | After frame end | automatic | `count == 0` | Rendering allowed | No skipped frames remain; drawing resumes. |  |  | `MASTER:554` |
+| 4 | After frame end | automatic |  | Rendering blocked | More frames are still to be skipped. |  |  | `MASTER:554` |
+| 5 | any state | restore-building |  | Rendering blocked | A loaded game continues inside a building, and drawing is held back so the half-built room is not seen. main_PlayGame sets the counter to 2 before it loads the interior scene. | `count = 2` |  | `0x00543f53` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame-begin` | Frame start (main_RunFrameLoop:54,124) | A frame loop call starts and decides whether this frame may draw. |
-| `frame-end` | Frame end (main_RunFrameLoop:554) | The frame loop call ends and one skipped frame is used up. |
+| `frame-begin` | Frame start (MASTER:54,124) | A frame loop call starts and decides whether this frame may draw. |
+| `frame-end` | Frame end (MASTER:554) | The frame loop call ends and one skipped frame is used up. |
 | `restore-building` | Savegame re-enters a building | A loaded savegame puts the player back inside a building; the session code skips two frames while the interior loads. |
 
 ## Variables
@@ -71,8 +71,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunFrameLoop` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `main_RunGameLoop` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `MASTER` | C source | EXACT | GOLDTL `0x005373e0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
+| `main_PlayGame` | native disassembly | EXACT | GOLDTL `0x005438c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

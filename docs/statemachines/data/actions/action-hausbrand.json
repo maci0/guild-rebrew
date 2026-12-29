@@ -229,7 +229,7 @@
         "sb_GetHandle",
         "d3snd_AttachSoundH",
         "d3snd_PlayOnce",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "he_MessageBoxQuickjump",
         "d3_FindObject",
         "evt_OpenScript",
@@ -275,7 +275,7 @@
       "calls": [
         "gm_CalcWorkMinutesBetween",
         "gm_AdjustGebaeudeCondition",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "gm_AddTime",
         "gm_StartFilteredEntitySearch",
         "gm_FindNearestBuildingByKind",
@@ -299,7 +299,7 @@
       "calls": [
         "gm_CalcWorkMinutesBetween",
         "gm_AdjustGebaeudeCondition",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "gm_AddTime",
         "gm_LookupEntityRecordById",
         "d3_FindObject",
@@ -321,7 +321,7 @@
       "calls": [
         "gm_CalcWorkMinutesBetween",
         "gm_AdjustGebaeudeCondition",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "gm_AddTime",
         "gm_LookupEntityRecordById",
         "d3_FindObject",

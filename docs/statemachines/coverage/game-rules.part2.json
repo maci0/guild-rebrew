@@ -260,7 +260,7 @@
     "reason": "One time stock fill for buildings of type 0x1e to 0x20."
   },
   {
-    "functions": ["gm_InitGameSession"],
+    "functions": ["main_InitGame"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Sets up the session; the app slice machine already covers this step."
@@ -316,7 +316,7 @@
     "machine": "card-deck-slot"
   },
   {
-    "functions": ["gm_ResetDynastySlot"],
+    "functions": ["main_HotseatCleanUp"],
     "verdict": "part-of",
     "machine": "entity-kind-lifecycle"
   },
@@ -358,12 +358,12 @@
     "reason": "Empty function body, called once from the round update."
   },
   {
-    "functions": ["gm_RunRoundUpdate"],
+    "functions": ["main_RundenEnde"],
     "verdict": "machine",
     "machine": "round-update"
   },
   {
-    "functions": ["gm_ShutdownGameRuntime"],
+    "functions": ["main_CloseGame"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Tears the session down; the app slice machine already covers this step."
@@ -428,7 +428,7 @@
     "machine": "ambient-animal-slot"
   },
   {
-    "functions": ["gm_UpdateAmbientAudio"],
+    "functions": ["snd_UpdateAmbientSfx"],
     "verdict": "machine",
     "machine": "ambient-audio"
   },
@@ -481,7 +481,7 @@
     "reason": "Round step that moves the population figures toward their target."
   },
   {
-    "functions": ["gm_UpdateEntityAgingAndTraining"],
+    "functions": ["main_CheckMeister"],
     "verdict": "machine",
     "machine": "meisterpruefung-trigger"
   },
@@ -496,7 +496,7 @@
     "reason": "Recomputes +0x20 on every graveyard object without reading the old value: clears it and sets value 1 (bit 0) when a role 1 character of that object has bit 0 of +0x1b4 set."
   },
   {
-    "functions": ["gm_UpdateOwnerBuildings"],
+    "functions": ["main_CheckBetriebe"],
     "verdict": "machine",
     "machine": "owner-building-round-pass"
   },

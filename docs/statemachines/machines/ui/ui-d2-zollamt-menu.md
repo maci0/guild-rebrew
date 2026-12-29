@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-personal` | Click staff book (string 0x6aa34c) | The player clicks the room object or contact point staff book (string 0x6aa34c). |
 | `click-a` | Click hotspot at string 0x6ab3a0 | The player clicks the room object or contact point hotspot at string 0x6ab3a0. |
 | `click-b` | Click hotspot at string 0x6ab394 | The player clicks the room object or contact point hotspot at string 0x6ab394. |

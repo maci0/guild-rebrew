@@ -27,13 +27,13 @@
       "basis": "source"
     },
     {
-      "function": "d3snd_UpdateVoiceQueue",
+      "function": "snd_QueueManager",
       "module": "GOLDTL",
       "va": "0x004c0b40",
       "basis": "source"
     },
     {
-      "function": "d3snd_UpdateRainSoundTier",
+      "function": "snd_UpdateWeatherSfx",
       "module": "GOLDTL",
       "va": "0x004c0cd0",
       "basis": "source"

@@ -803,7 +803,7 @@ void* he_fn_Handlung(void);
 float gm_RandomFloat01(void);
 
 int he_OpenForm(void*, int, int, char*, int);
-int d3snd_PlaySoundEffect(int, int, char*, int);
+int snd_Speech(int, int, char*, int);
 
 int gm_CompareGameTime(void* first_time, void* second_time);
 int gm_ResolveDinnerParty(Party*, int);
@@ -859,7 +859,7 @@ int gm_IsEntityAtBuilding(void* a, void* b);
 void msg_PestEvent(char* a1, char* a2);
 int gm_FindBuildingOwner(int);
 int gm_AccumulateTyped2(int);
-void d3snd_QueueSound(int a, int b, char* name, int c, int d);
+void snd_SpeechQueued(int a, int b, char* name, int c, int d);
 int gm_CalculateGebaeudeValue(char*, int);
 int gm_GetEntityMood(char* e);
 void d3r_World(char*, char*, void*);
@@ -903,7 +903,7 @@ void amt_PurchaseOfficeApplication(int, int);
 int amt_SpawnOfficeCandidate(int);
 void d2_CleanupTutorialAction(void);
 void main_ExitToFrameHandler(void*);
-void main_RunGameLoop(int skipBuildingInit);
+void main_PlayGame(int skipBuildingInit);
 int d2_StepTutorialStateMachine(void);
 
 #if defined(REBREW_GOLD)
@@ -2096,7 +2096,7 @@ void he_RunSkillDuelEvent(char* action_record)
 		*(pos14_7f4c00*) (duel_action + 0x44) = gm_ClockTimestampNow;
 		*(pos14_7f4c00*) (duel_action + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime(duel_action + 0x52, 0x18, 0, 0);
-		d3snd_PlaySoundEffect(-7, 0, "_NACHRICHTEN_HS_20", 0);
+		snd_Speech(-7, 0, "_NACHRICHTEN_HS_20", 0);
 		(((HE_ACTION_RECORD*) duel_action)->action_state)++;
 		return;
 	case 1:
@@ -2446,7 +2446,7 @@ void he_RunFestMsg(char* action)
 		*(pos14_7f4c00*) (invitation_action + 0x44) = gm_ClockTimestampNow;
 		*(pos14_7f4c00*) (invitation_action + 0x52) = gm_ClockTimestampNow;
 		gm_AddTime(invitation_action + 0x52, 0x18, 0, 0);
-		d3snd_PlaySoundEffect(-7, 0, "_NACHRICHTEN_HS_28", 0);
+		snd_Speech(-7, 0, "_NACHRICHTEN_HS_28", 0);
 		(((HE_ACTION_RECORD*) invitation_action)->action_state)++;
 		return;
 	case 1:
@@ -6414,7 +6414,7 @@ open:
 	*(HePos14*) (dlg + 0x44) = *(HePos14*) &gm_ClockTimestampNow;
 	*(HePos14*) (dlg + 0x52) = *(HePos14*) &gm_ClockTimestampNow;
 	gm_AddTime((int*) (dlg + 0x52), 3, 0, 0);
-	d3snd_QueueSound(-7, 0, "_NACHRICHTEN_HS_34", 0, 0);
+	snd_SpeechQueued(-7, 0, "_NACHRICHTEN_HS_34", 0, 0);
 	((HE_ACTION_RECORD*) dlg)->action_state = ((HE_ACTION_RECORD*) dlg)->action_state + 1;
 }
 
@@ -7394,30 +7394,30 @@ void he_RunTitelVergabe(char* obj)
 				);
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {
-				d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftKurz", 0, 0x64);
-				d3snd_QueueSound(-8, 0, "_VERLEIHUNG_BUERGERRECHT", 0, 0xfa);
-				d3snd_QueueSound(
+				snd_SpeechQueued(-7, 0, "FanfarePositivHeldenhaftKurz", 0, 0x64);
+				snd_SpeechQueued(-8, 0, "_VERLEIHUNG_BUERGERRECHT", 0, 0xfa);
+				snd_SpeechQueued(
 					-8,
 					0,
 					(p->gender == 0) ? "_TITEL_MAENNLICH" : "_TITEL_WEIBLICH",
 					((HE_ACTION_RECORD*) obj)->f_ac.u8[0],
 					0x64
 				);
-				d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
+				snd_SpeechQueued(-7, 0, "MausclickLinks_s_01", -1, 0);
 			}
 			else {
 				if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] <= 3) {
-					d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftKurz", 0, 0x64);
+					snd_SpeechQueued(-7, 0, "FanfarePositivHeldenhaftKurz", 0, 0x64);
 				}
 				else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 6) {
-					d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftMittel", 0, 0x64);
+					snd_SpeechQueued(-7, 0, "FanfarePositivHeldenhaftMittel", 0, 0x64);
 				}
 				else {
-					d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftLang", 0, 0x64);
+					snd_SpeechQueued(-7, 0, "FanfarePositivHeldenhaftLang", 0, 0x64);
 				}
 				if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 7) {
-					d3snd_QueueSound(-8, 0, "_VERLEIHUNG_TITEL", 0, 0xfa);
-					d3snd_QueueSound(
+					snd_SpeechQueued(-8, 0, "_VERLEIHUNG_TITEL", 0, 0xfa);
+					snd_SpeechQueued(
 						-8,
 						0,
 						(p->gender == 0) ? "_TITEL_MAENNLICH" : "_TITEL_WEIBLICH",
@@ -7426,15 +7426,15 @@ void he_RunTitelVergabe(char* obj)
 					);
 				}
 				else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
-					d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_02", -1, 0x64);
+					snd_SpeechQueued(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_02", -1, 0x64);
 				}
 				else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
-					d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_03", -1, 0x64);
+					snd_SpeechQueued(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_03", -1, 0x64);
 				}
 				else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
-					d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_04", -1, 0x64);
+					snd_SpeechQueued(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_04", -1, 0x64);
 				}
-				d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
+				snd_SpeechQueued(-7, 0, "MausclickLinks_s_01", -1, 0);
 			}
 		}
 		else {
@@ -7479,11 +7479,11 @@ void he_RunTitelVergabe(char* obj)
 				io_Text((char*) (0x161b), p->entity_index);
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {
-				d3snd_QueueSound(-8, 0, "_VERLEIHUNG_BUERGERRECHT_KONKURENT", 0, 0x64);
+				snd_SpeechQueued(-8, 0, "_VERLEIHUNG_BUERGERRECHT_KONKURENT", 0, 0x64);
 			}
 			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 7) {
-				d3snd_QueueSound(-8, 0, "_VERLEIHUNG_TITEL_KONKURENT", 0, 0x64);
-				d3snd_QueueSound(
+				snd_SpeechQueued(-8, 0, "_VERLEIHUNG_TITEL_KONKURENT", 0, 0x64);
+				snd_SpeechQueued(
 					-8,
 					0,
 					(p->gender == 0) ? "_TITEL_MAENNLICH" : "_TITEL_WEIBLICH",
@@ -7492,13 +7492,13 @@ void he_RunTitelVergabe(char* obj)
 				);
 			}
 			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
-				d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_FB_HS_02", -1, 0x64);
+				snd_SpeechQueued(-7, 0, "_VERLEIHUNG_TITEL_FB_HS_02", -1, 0x64);
 			}
 			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
-				d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_FB_HS_03", -1, 0x64);
+				snd_SpeechQueued(-7, 0, "_VERLEIHUNG_TITEL_FB_HS_03", -1, 0x64);
 			}
 			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
-				d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_FB_HS_04", -1, 0x64);
+				snd_SpeechQueued(-7, 0, "_VERLEIHUNG_TITEL_FB_HS_04", -1, 0x64);
 			}
 		}
 
@@ -7889,17 +7889,17 @@ open:
 	io_Text((char*) (0x16c8));
 	v = p->base + (int) p->kind * 6 + 0x16c9;
 	io_Text((char*) (v));
-	d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftKurz", 0, 0x64);
-	d3snd_QueueSound(-8, 0, "_TALENT_MAIN", p->base + (int) p->kind * 6, 0xfa);
+	snd_SpeechQueued(-7, 0, "FanfarePositivHeldenhaftKurz", 0, 0x64);
+	snd_SpeechQueued(-8, 0, "_TALENT_MAIN", p->base + (int) p->kind * 6, 0xfa);
 	if (p->sub < 6) {
 		io_Text((char*) (p->sub + 0x16e6));
-		d3snd_QueueSound(-8, 0, "_TALENT_STUFE", p->sub - 1, 0x64);
+		snd_SpeechQueued(-8, 0, "_TALENT_STUFE", p->sub - 1, 0x64);
 	}
 	else {
 		io_Text((char*) ((int) p->kind + 0x16ec));
-		d3snd_QueueSound(-8, 0, "_TALENT_MAX", p->kind, 0x64);
+		snd_SpeechQueued(-8, 0, "_TALENT_MAX", p->kind, 0x64);
 	}
-	d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
+	snd_SpeechQueued(-7, 0, "MausclickLinks_s_01", -1, 0);
 	d2_SetForm(*(int*) (p->handle + 8), 2);
 	io_Text((char*) (0x16f1));
 	p->state = 1;
@@ -10753,7 +10753,7 @@ void he_UpdateTutorialEvent(char* o)
 			d2_ResetTutorialStep();
 			he_FreeHandlungsEinheit(o);
 			main_ExitGameLoopFlag = 1;
-			main_ExitToFrameHandler((void*) main_RunGameLoop);
+			main_ExitToFrameHandler((void*) main_PlayGame);
 			break;
 		case 1:
 			if (d2_StepTutorialStateMachine() != 0) {
@@ -10779,7 +10779,7 @@ void he_InitTitleAward(char* o)
 }
 
 #define he_OpenForm ((int (*)(char*, short, short, char*, int)) he_OpenForm)
-#define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
+#define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) snd_SpeechQueued)
 /* ADDRESS: GOLD 0x00552ef0 */
 /* ADDRESS: GOLDDE 0x00552ca0 */
 /* ADDRESS: GOLDTL 0x0055b020 */
@@ -10897,8 +10897,8 @@ void d2_ShowTitleAward(char* o)
 		if (sex == 1) {
 			code += 1;
 		}
-		d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftLang", 0, 100);
-		d3snd_QueueSound(-7, 0, buf, 0, 100);
+		snd_SpeechQueued(-7, 0, "FanfarePositivHeldenhaftLang", 0, 100);
+		snd_SpeechQueued(-7, 0, buf, 0, 100);
 		if (((HE_ACTION_RECORD*) o)->f_c0 == 0x25) {
 			kind = 0x42ab;
 			if (g[9] == 1) {
@@ -10926,8 +10926,8 @@ void d2_ShowTitleAward(char* o)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_01");
 			}
 		}
-		d3snd_QueueSound(-7, 0, buf, 0, 100);
-		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
+		snd_SpeechQueued(-7, 0, buf, 0, 100);
+		snd_SpeechQueued(-7, 0, "MausclickLinks_s_01", -1, 0);
 		if (g[9] == 0) {
 			end = TXT_OFFICE_NAMES;
 		}
@@ -10960,7 +10960,7 @@ void d2_ShowTitleAward(char* o)
 	io_Text((char*) (0x161c));
 	((HE_ACTION_RECORD*) o)->action_state = 1;
 }
-#undef d3snd_QueueSound
+#undef snd_SpeechQueued
 #undef he_OpenForm
 /* ADDRESS: GOLDTL 0x0055b3e0 */
 /* ADDRESS: GOLDDETL 0x00541690 */

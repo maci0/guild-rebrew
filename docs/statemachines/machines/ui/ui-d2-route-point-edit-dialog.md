@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | main_RunFrameLoop returns nonzero | One frame of the modal loop. |
-| `closed` | main_RunFrameLoop returns 0 | The frame loop ended because d2_DialogCloseRequested was set. |
+| `frame` | MASTER returns nonzero | One frame of the modal loop. |
+| `closed` | MASTER returns 0 | The frame loop ended because d2_DialogCloseRequested was set. |
 
 ## Variables
 

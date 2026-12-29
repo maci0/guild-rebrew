@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Points left | Before the form opens, the talent values in the global table at 0x7e1fd8 are zeroed, the two favoured talents (indexes in st[4] and st[5]) get 63 points each, and the result is written back. That written-back table is also the minimum the minus buttons compare with. | `pool = 126`<br>`accept_enabled = 0`<br>`ret = 0` | `d2_LoadForm` `d2_InitWindowBounds` `main_RunFrameLoop` | `0x0053b1b0` |
+| 0 | Not open | open |  | Points left | Before the form opens, the talent values in the global table at 0x7e1fd8 are zeroed, the two favoured talents (indexes in st[4] and st[5]) get 63 points each, and the result is written back. That written-back table is also the minimum the minus buttons compare with. | `pool = 126`<br>`accept_enabled = 0`<br>`ret = 0` | `d2_LoadForm` `d2_InitWindowBounds` `MASTER` | `0x0053b1b0` |
 | 1 | Points left | click-plus | `pool == 21 && row_value < 126` | Pool empty | The player spends the last points. | `pool = 0`<br>`accept_enabled = 1` |  | `0x0053b5eb` |
 | 2 | Points left | click-plus | `row_value < 126` | Points left | The player raises a talent by one step. | `pool -= 21` |  | `0x0053b5eb` |
 | 3 | Points left | click-minus | `row_value > row_min && pool < 126` | Points left | The player lowers a talent and gets the points back. | `pool += 21` |  | `0x0053b61d` |
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunChooseTalentDialog() | The game calls this function. |
+| `open` | main_ChooseCharacterTalentInfo() | The game calls this function. |
 | `click-plus` | Plus button (action 0x51a) | The player clicks this control of the dialog. |
 | `click-minus` | Minus button (action 0x519) | The player clicks this control of the dialog. |
 | `click-accept` | Accept (action 2) | The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build). |
@@ -85,12 +85,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseTalentDialog` | native disassembly | EXACT | GOLDTL `0x0053b1b0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_ChooseCharacterTalentInfo` | native disassembly | EXACT | GOLDTL `0x0053b1b0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - Read from GoldTL 0x0053b1b0; it agrees with the C body.
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - Natively the plus test is only pool > 0 (0x0053b5eb) and the minus test is value above the minimum table entry (0x0053b61d). The limits of 126 are enforced by disabling the buttons during redraw (0x0053b44c).
 - Enter (scancode 0x1c) also accepts, but only in a frame with a button action, and without testing the pool (0x0053b4eb).
 - Accept mapping, jump tables 0x0053b688 and 0x0053b69c: favoured talent 0 to 4 gives setup byte 0 = 0x1c, 0x31, 4, 0x37, 0x10 and setup byte 1 = 0x1c, 0x25, 4, 0, 0x49.

@@ -79,7 +79,7 @@ stateDiagram-v2
 | `picked` | input | bool | 1 |  | d2_OpenTargetPicker returned a person. |
 | `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, 4) returned nonzero. |
 | `worker_selected` | input | bool | 1 |  | An entity slot has byte +0x188 set. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `sent` | output | bool | 0 |  | The aging order (packet 0x89) was sent to the server. |
 | `msgbox` | output | int | 0 | 0 = none, 1 = dword 0x14b556c, no worker selected, 2 = text 0x40a7, confirmation | Which message box the player was shown. |
 

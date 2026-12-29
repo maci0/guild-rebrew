@@ -299,7 +299,7 @@
     "functions": ["gm_PauseGameSimulation"],
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots",
-    "reason": "Sets the pause flag of the gm_AdvanceGameClock timer slot and pauses the animation of every character not already paused."
+    "reason": "Sets the pause flag of the main_TimerEvent timer slot and pauses the animation of every character not already paused."
   },
   {
     "functions": ["gm_PickCardGameBet"],
@@ -484,7 +484,7 @@
     "functions": ["gm_ResumeGame"],
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots",
-    "reason": "Clears the pause flag of the gm_AdvanceGameClock timer slot and resumes every character animation paused by the game; cut_ExecuteCutscene calls it after a cutscene."
+    "reason": "Clears the pause flag of the main_TimerEvent timer slot and resumes every character animation paused by the game; cut_ExecuteCutscene calls it after a cutscene."
   },
   {
     "functions": ["gm_ResumeGameSimulation"],

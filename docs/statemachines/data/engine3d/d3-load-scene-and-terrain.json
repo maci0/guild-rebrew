@@ -121,7 +121,7 @@
         "d3_SelectUniverse",
         "d3_LoadScene"
       ],
-      "doc": "d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress).",
+      "doc": "d3_LoadScene(0, stream, main_HandleLoadingProgress).",
       "src": "d3_LoadSceneAndTerrain:7"
     },
     {

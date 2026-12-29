@@ -53,7 +53,7 @@ stateDiagram-v2
 | Import page shown | `1` | normal | Text 0x1c47. The Import button is disabled. |  |
 | Export page shown | `0` | normal | Text 0x1c48. The Export button is disabled. |  |
 | Returned from inside the loop |  | final | The slot group query returned 0. The function returns without destroying the form it just loaded. |  |
-| Form destroyed |  | final | The import and export dialog of the trade post is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The import and export dialog of the trade post is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

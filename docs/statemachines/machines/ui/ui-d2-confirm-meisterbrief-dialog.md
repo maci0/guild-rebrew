@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog function has not been called. Nothing of it is on screen. |  |
 | Build entries by mode |  | choice | The dialog text and its entries depend on the mode the dispatcher chose. |  |
-| Dialog loop |  | normal | Frame mask 0x677c7. The body runs once before the first main_RunFrameLoop call. |  |
+| Dialog loop |  | normal | Frame mask 0x677c7. The body runs once before the first MASTER call. |  |
 | Closed |  | final | d2_DestroyForm. |  |
 | Unknown mode |  | final | Form destroyed at once. |  |
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 | `right-click` | Right button released | The player backs out with a right click. |
 | `confirm` | First entry clicked | The player clicks the first answer, which agrees to the action and its price. |
 | `decline` | Second entry clicked | The player clicks the second answer, which refuses. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
+| `frame` | MASTER returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
 
 ## Variables
 

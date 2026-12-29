@@ -2,7 +2,7 @@
 
 Generated from [`data/app/app-sv-click-target.json`](../../data/app/app-sv-click-target.json). Do not edit.
 
-[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md)
+[Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (MASTER)](app-frame-loop.md)
 
 Runs once per frame when the loop allows clicks (flag 0x10). A left click inside the 3D view on the hovered object is turned into one of several reactions: fly the camera to a spot, select a character, focus a building or an item, or drop the selection. The same path is taken without a click when the player has just entered a building and its entrance object must be activated.
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | 1 | No click this frame | frame | `target == 0 && !guard_flag` | Selection reset | A click on nothing deselects everything. | `selected_persons = 0` | `sv_DeselectAllObjects` | `0x005309ed` |
 | 2 | No click this frame | frame | `target == 0` | No click this frame | A click on nothing while the selection guard is set is ignored. |  |  | `0x005309e1` |
 | 3 | No click this frame | frame | `target == 1` | Camera flies to the spot | The player clicked a place the camera can travel to. |  | `d3t_ZoomOnObject` | `0x00530840` |
-| 4 | No click this frame | frame | `target == 2 && controllable` | Character selected | The old selection is cleared and this person alone is selected. | `selected_persons = 1` | `gm_GetEntityUiFlags` `sv_ClearObjectSelection` `d3snd_PlayObjectClickSound` | `0x005308ee` |
+| 4 | No click this frame | frame | `target == 2 && controllable` | Character selected | The old selection is cleared and this person alone is selected. | `selected_persons = 1` | `gm_GetEntityUiFlags` `sv_ClearObjectSelection` `snd_WorkerClick` | `0x005308ee` |
 | 5 | No click this frame | frame | `target == 2` | Character clicked, not selected | A person the player cannot command was clicked; the old selection is cleared. Both character branches run only when byte +8 of the character slot is nonzero; a character with byte +8 equal to 0 leaves the selection unchanged (0x005308a6). | `selected_persons = 0` | `gm_GetEntityUiFlags` `sv_ClearObjectSelection` | `0x005308ca` |
 | 6 | No click this frame | frame | `target == 3` | Gebaeude focused | The player clicked a building, which becomes the selected building. |  |  | `0x00530992` |
 | 7 | No click this frame | frame | `target == 4` | Objekt focused | The player clicked an item, which becomes the selected item. |  | `sv_ClearObjectSelection` | `0x005309a7` |

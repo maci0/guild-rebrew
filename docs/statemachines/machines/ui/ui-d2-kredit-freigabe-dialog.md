@@ -60,14 +60,14 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `cancel` | Button action 1 | The player presses the cancel button of the form. |
 | `accept` | Button action 2 | FREIGABE_ACCEPT. GOLD uses action 0. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `wants_more` | input | bool | 0 |  | The chosen capital is above the amount the building holds now (have < r). |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `moved` | output | int | 0 | 0 = none, 1 = owner to building, 2 = building to owner | Direction of cm_RequestMoveCredits. |
 | `pending_shown` | output | bool | 0 |  | d2_PendingTradeCartCostDelta holds have minus the chosen amount while the dialog runs. |
 

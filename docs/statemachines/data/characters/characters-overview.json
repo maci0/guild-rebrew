@@ -44,7 +44,7 @@
       "basis": "native"
     },
     {
-      "function": "ch_CreateCharacterAtSceneObject",
+      "function": "main_CreateCharacter",
       "module": "GOLDTL",
       "va": "0x0053b090",
       "basis": "source"
@@ -205,7 +205,7 @@
     {
       "id": "ch-create-at-scene-object",
       "label": "Create character at scene object",
-      "doc": "ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
+      "doc": "main_CreateCharacter spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
       "machine": "ch-create-at-scene-object"
     },
     {

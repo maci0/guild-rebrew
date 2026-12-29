@@ -63,7 +63,7 @@ stateDiagram-v2
 | 3 | Resolved | hit-frame |  | Range check | A fighter strikes or shoots again, and the new blow is judged from the start. | `item_used = 0` | `cmb_GetPlayerWeapon` `gm_CalcEntityFlatDistance` | `cmb_AttackCallback:19` |
 | 4 | Range check | automatic | `in_range && damage > 0` | Damage and pain | In range with damage: the target gets a damage timer (variant 1 if it belongs to the defender entity, else 2). | `hit = 1` | `d3_ScheduleActionTimer` | `cmb_AttackCallback:42` |
 | 5 | Range check | automatic |  | Weapon sound | Out of range or no damage rolled: the blow is a miss. | `hit = 0` |  | `cmb_AttackCallback:26` |
-| 6 | Damage and pain | automatic |  | Weapon sound | One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays. |  | `cut_rnd` `d3snd_QueueSound` `sb_PlayByName` | `cmb_AttackCallback:47` |
+| 6 | Damage and pain | automatic |  | Weapon sound | One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays. |  | `cut_rnd` `snd_SpeechQueued` `sb_PlayByName` | `cmb_AttackCallback:47` |
 | 7 | Weapon sound | automatic | `!both_alive \|\| !in_range` | Resolved | A dead fighter or a blow out of range ends here without sound or reaction. | `reaction = 0` |  | `cmb_AttackCallback:65` |
 | 8 | Weapon sound | automatic |  | Target reaction | Hit sound "Treffer" or the miss sound "Daneben_s" of the sword or dagger bank; the pistol always plays "schuss_s". |  | `sb_PlayByName` | `cmb_AttackCallback:68` |
 | 9 | Target reaction | automatic | `defeated` | Resolved | The target is beaten; the defeat handler takes over. | `reaction = 5` | `cmb_PlayerDead` | `cmb_AttackCallback:99` |

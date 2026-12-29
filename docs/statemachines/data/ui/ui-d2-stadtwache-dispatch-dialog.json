@@ -87,7 +87,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "Returns 0 once d2_DialogCloseRequested is set."
     }
   ],
@@ -192,7 +192,7 @@
       "src": "d2_RunStadtwacheDispatchDialog:52",
       "calls": [
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "io_sprintf",
         "sv_MessageBox"
       ],

@@ -175,7 +175,7 @@ stateDiagram-v2
 | `click-fire` | Fire button (text 0x1a21) | The player clicks the offer to fire the named manager. |
 | `click-worker-row` | Worker row element | The player clicks one of the up to twelve worker places (selection elements, resource 0x5db). |
 | `click-dismiss` | Dismiss button (text 0x413f) | The player clicks the offer to dismiss the selected worker. |
-| `frame` | main_RunFrameLoop returns | One rendered frame has passed (mask 0x677c7). |
+| `frame` | MASTER returns | One rendered frame has passed (mask 0x677c7). |
 
 ## Variables
 
@@ -216,4 +216,4 @@ stateDiagram-v2
 - gm_FindBuildingOwner (GOLDTL 0x0050dc90, RELOC) returns the first entity record of the 768 slots whose byte +0x164 is nonzero, whose dword +0x16c is this building and whose kind byte +2 is 1, 2, 6 or 7 (6 and 7 are player characters). Byte +8 is the record's active/health byte (entity_record.h). The gauge row therefore shows an active person assigned to the workshop who is not the local player; calling that person the manager follows the hire and fire texts and is an interpretation.
 - gm_ApplyEntityHealthDelta(worker, -1000) brings the real health to zero or below, which creates action 0x72 (HE_KILL_PLAYER). A dismissed worker is therefore removed like a dead character.
 - GOLDDETL 0x0059b0b0 was read: its 1213 instructions equal GOLDTL after masking addresses (only trailing padding differs); the two label strings come from 0x1450b10 and 0x1450b34 as the C macros say.
-- ob_Personalbuch (GOLDTL 0x005b6300, 5499 bytes; the workshop book the ledger assigns to this machine) was compared with its C body: the 152 native calls come in the C call order apart from argument evaluation order, the duplicated main_RunFrameLoop loop test, the two sv_OpenBook calls merged into one (form Buch\Personalbuch_1 or Buch\Personalbuch_1_Diebesgilde), the two io_sprintf calls for texts 0x1a28 and 0x1a29 merged into one, and inline memset/strcpy; every native immediate other than stack offsets and branch targets also occurs in the C.
+- ob_Personalbuch (GOLDTL 0x005b6300, 5499 bytes; the workshop book the ledger assigns to this machine) was compared with its C body: the 152 native calls come in the C call order apart from argument evaluation order, the duplicated MASTER loop test, the two sv_OpenBook calls merged into one (form Buch\Personalbuch_1 or Buch\Personalbuch_1_Diebesgilde), the two io_sprintf calls for texts 0x1a28 and 0x1a29 merged into one, and inline memset/strcpy; every native immediate other than stack offsets and branch targets also occurs in the C.

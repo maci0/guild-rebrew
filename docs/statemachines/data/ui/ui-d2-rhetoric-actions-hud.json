@@ -70,7 +70,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop reports that the menu should end, for example after a right click or a scene change."
     }
   ],

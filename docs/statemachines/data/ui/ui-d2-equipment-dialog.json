@@ -276,7 +276,7 @@
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).",
     "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (ob_EquipPlayer:121-168).",
     "Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (ob_EquipPlayer:56-65).",

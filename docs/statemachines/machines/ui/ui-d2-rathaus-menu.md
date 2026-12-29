@@ -60,7 +60,7 @@ stateDiagram-v2
 | `click-tagesordnung` | Click contact_TAGESORDNUNG | The player clicks Tagesordnung (agenda). |
 | `click-amt-info` | Click contact_AMT_INFO | The player clicks Amt Info (office information). |
 | `key-14` | Key scancode 0x14 | io_LastKeyScancode is 0x14. Tested before the click, independent of sv_ClickedObjekt. |
-| `loop-end` | main_RunFrameLoop returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
+| `loop-end` | MASTER returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
 
 ## Variables
 

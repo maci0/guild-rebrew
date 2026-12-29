@@ -79,7 +79,7 @@ stateDiagram-v2
 | `set-empty` | plt_SetPlantMapSlot(id 0, mode 0) | A cell of the plant map is cleared, so nothing grows there any more. |
 | `set-mode` | plt_SetPlantMapSlot(mode != 0) | Rebuild the slot object as the _FALL model and let the command store the worker as owner. |
 | `release` | plt_ExecutePlantSlotCommand(mode 0, owner match) | The command names the worker that owns the slot. The normal model is restored and the owner cleared. |
-| `round-update` | plt_HandleGrowing() | Called once per round for every building of type 0x1e by gm_RunRoundUpdate. |
+| `round-update` | plt_HandleGrowing() | Called once per round for every building of type 0x1e by main_RundenEnde. |
 
 ## Variables
 

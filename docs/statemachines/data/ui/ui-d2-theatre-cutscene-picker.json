@@ -97,7 +97,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The test menu for cutscenes and city events is gone. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The test menu for cutscenes and city events is gone. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],

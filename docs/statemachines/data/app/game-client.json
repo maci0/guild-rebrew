@@ -15,7 +15,7 @@
       "status": "RELOC"
     },
     {
-      "function": "main_RunGameLoop",
+      "function": "main_PlayGame",
       "module": "GOLDTL",
       "va": "0x005438c0",
       "basis": "native",
@@ -172,7 +172,7 @@
         "exit_code = 0"
       ],
       "calls": [
-        "main_ShutdownEngine"
+        "main_CloseProg"
       ],
       "doc": "A part of the program could not start. The game shuts down again."
     },
@@ -189,7 +189,7 @@
       "event": "choose-game",
       "guard": "!network_game",
       "calls": [
-        "main_RunGameLoop"
+        "main_PlayGame"
       ],
       "doc": "A local game goes straight to the loading screen."
     },
@@ -201,7 +201,7 @@
         "exit_code = 1"
       ],
       "calls": [
-        "main_ShutdownEngine"
+        "main_CloseProg"
       ],
       "doc": "The player leaves the game and the program shuts down."
     },
@@ -226,7 +226,7 @@
         "rounds = 0"
       ],
       "calls": [
-        "gm_BeginPlayerTurn",
+        "main_RundenBeginnSpieler",
         "d2_RunWorldHudLoop"
       ],
       "doc": "The world is complete and the first round begins."
@@ -240,7 +240,7 @@
         "exit_code = 0"
       ],
       "calls": [
-        "main_ShutdownEngine"
+        "main_CloseProg"
       ],
       "doc": "The world could not be loaded. The game shuts its engine down."
     },
@@ -252,7 +252,7 @@
         "rounds = rounds + 1"
       ],
       "calls": [
-        "gm_RunRoundUpdate"
+        "main_RundenEnde"
       ],
       "doc": "The day is over. The world stops and the round is settled."
     },
@@ -262,7 +262,7 @@
       "event": "ready",
       "guard": "!leave_game && rounds < 800",
       "calls": [
-        "gm_BeginPlayerTurn"
+        "main_RundenBeginnSpieler"
       ],
       "doc": "The next round begins for the player."
     },
@@ -272,7 +272,7 @@
       "event": "ready",
       "guard": "leave_game || rounds >= 800",
       "calls": [
-        "gm_ShutdownGameRuntime"
+        "main_CloseGame"
       ],
       "doc": "The player left the game, or the last possible round is over."
     },
@@ -284,6 +284,6 @@
     }
   ],
   "notes": [
-    "This machine joins the main steps of WinMain, main_RunGameLoop and the round loop without the error paths between them. The linked machines contain every branch."
+    "This machine joins the main steps of WinMain, main_PlayGame and the round loop without the error paths between them. The linked machines contain every branch."
   ]
 }

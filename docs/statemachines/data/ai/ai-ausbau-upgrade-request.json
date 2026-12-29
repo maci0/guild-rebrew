@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_RunRoundUpdate",
+      "function": "main_RundenEnde",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
@@ -95,7 +95,7 @@
     },
     {
       "id": "round-change",
-      "label": "gm_RunRoundUpdate()",
+      "label": "main_RundenEnde()",
       "doc": "A new round (game year turn) begins."
     }
   ],
@@ -122,7 +122,7 @@
         "sent = 0"
       ],
       "doc": "The new round lifts the block; the master may spend again.",
-      "src": "gm_RunRoundUpdate:21"
+      "src": "main_RundenEnde:21"
     },
     {
       "from": "spent",
@@ -171,7 +171,7 @@
     }
   ],
   "notes": [
-    "f_1c8 bit 8 is cleared by gm_RunRoundUpdate at each round change (see round-entity-flag-reset).",
+    "f_1c8 bit 8 is cleared by main_RundenEnde at each round change (see round-entity-flag-reset).",
     "The random test skips when roll < chance, so a higher 'chance' argument makes the upgrade less likely."
   ]
 }

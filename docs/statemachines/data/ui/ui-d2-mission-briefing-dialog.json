@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "sb_IsSamplePlaying is true right after d3snd_PlaySoundEffect."
+      "doc": "sb_IsSamplePlaying is true right after snd_Speech."
     },
     {
       "name": "page",
@@ -78,7 +78,7 @@
     {
       "id": "p1",
       "label": "Page 1 shown",
-      "doc": "The player reads and hears part 1 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+      "doc": "The player reads and hears part 1 of the general mission introduction. Loops on MASTER(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
     },
     {
       "id": "p2-start",
@@ -89,7 +89,7 @@
     {
       "id": "p2",
       "label": "Page 2 shown",
-      "doc": "The player reads and hears part 2 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+      "doc": "The player reads and hears part 2 of the general mission introduction. Loops on MASTER(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
     },
     {
       "id": "p3-start",
@@ -100,7 +100,7 @@
     {
       "id": "p3",
       "label": "Page 3 shown",
-      "doc": "The player reads and hears part 3 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+      "doc": "The player reads and hears part 3 of the general mission introduction. Loops on MASTER(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
     },
     {
       "id": "p4-start",
@@ -154,7 +154,7 @@
       "src": "mis_ShowMissionOutro:18",
       "calls": [
         "sbs_IsInitialized",
-        "d3snd_PlaySoundEffect",
+        "snd_Speech",
         "sb_IsSamplePlaying"
       ],
       "doc": "Page 1 of the general mission introduction appears and its narration starts."
@@ -210,7 +210,7 @@
       "src": "mis_ShowMissionOutro:46",
       "calls": [
         "sbs_IsInitialized",
-        "d3snd_PlaySoundEffect",
+        "snd_Speech",
         "sb_IsSamplePlaying"
       ],
       "doc": "Page 2 of the general mission introduction appears and its narration starts."
@@ -266,7 +266,7 @@
       "src": "mis_ShowMissionOutro:74",
       "calls": [
         "sbs_IsInitialized",
-        "d3snd_PlaySoundEffect",
+        "snd_Speech",
         "sb_IsSamplePlaying"
       ],
       "doc": "Page 3 of the general mission introduction appears and its narration starts."
@@ -323,7 +323,7 @@
       "calls": [
         "sbs_IsInitialized",
         "sprintf",
-        "d3snd_PlaySoundEffect",
+        "snd_Speech",
         "sb_IsSamplePlaying"
       ],
       "doc": "The last page shows the goal of this mission and its own narration starts."
@@ -372,7 +372,7 @@
     }
   ],
   "notes": [
-    "The loops pass handler 0 to main_RunFrameLoop and ignore its return value, so d2_DialogCloseRequested and right clicks do not end this dialog.",
+    "The loops pass handler 0 to MASTER and ignore its return value, so d2_DialogCloseRequested and right clicks do not end this dialog.",
     "Addresses: GOLD 0x004b5460, GOLDDE 0x004b5460, GOLDTL 0x004b5630 and GOLDDETL 0x004a38c0."
   ]
 }

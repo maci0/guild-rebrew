@@ -89,7 +89,7 @@ stateDiagram-v2
 | 14 | Open, no worker selected | new-ware | `rows < 16` | Open, no worker selected | A ware the workshop can make shows up for the first time and gets its own row. | `rows++` |  | `0x00594b06` |
 | 15 | Open, workers selected | new-ware | `rows < 16` | Open, workers selected | A ware the workshop can make shows up for the first time and gets its own row. | `rows++` |  | `0x00594b06` |
 | 16 | Open, no worker selected | frame | `close_requested` | Closed | The player closed the dialog. The building remembers the list position for next time: building+0x59 = (window scroll + window offset) / row step. | `page_saved = 1` | `d2_SetForm` `d2_DestroyForm` `d2_RestoreHudAfterDialog` `d2_DispatchTutorialInput` | `0x00594dad` |
-| 17 | Open, no worker selected | frame | `first_frame` | Room lookups | On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first main_RunFrameLoop call. | `scroll_page = saved_page`<br>`first_frame = 0` |  | `0x00594d37` |
+| 17 | Open, no worker selected | frame | `first_frame` | Room lookups | On the first frame the ware list jumps back to where the player left it last time. Window offset = row step * saved page, once, before the first MASTER call. | `scroll_page = saved_page`<br>`first_frame = 0` |  | `0x00594d37` |
 | 18 | Open, no worker selected | frame |  | Room lookups | The dialog stays open and the next frame starts with the room check. |  |  | `0x00594d79` |
 | 19 | Open, workers selected | frame | `!rooms_ok` | Room lookups | The dialog stays open, but the building is about to fail its room check. | `first_frame = 0` |  | `0x00594d79` |
 | 20 | Open, workers selected | frame |  | Open, workers selected | The dialog stays open with the workers still picked. | `first_frame = 0` |  | `0x00594d79` |
@@ -105,7 +105,7 @@ stateDiagram-v2
 | `order-refused` | Order sub machine ends in refused | The order checks failed and the player was told why. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's usual way to back out of a dialog. |
 | `new-ware` | Query finds a ware not yet listed | gm_ff_Objekt(room+0x14, 1, 5) returns an item with quantity above 1 whose type is not in the row list. |
-| `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 

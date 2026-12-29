@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 776" width="968" height="776" role="img" aria-labelledby="t d" data-machine="music-location-track-start" data-key="60d065bfec09" data-body="0 74 968 702">
-<title id="t">Location track start</title><desc id="d">msx_StartLocationTrack starts the music of the building the player visits. It settles the score of the previously active track group, finds the group for the building category, and either resumes the group's remembered track or draws a new one from msx_LocationTrackTable by category, owner and season.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 776" width="968" height="776" role="img" aria-labelledby="t d" data-machine="music-location-track-start" data-key="82c8d37a4481" data-body="0 74 968 702">
+<title id="t">Location track start</title><desc id="d">snd_TriggerLocationMsx starts the music of the building the player visits. It settles the score of the previously active track group, finds the group for the building category, and either resumes the group's remembered track or draws a new one from msx_LocationTrackTable by category, owner and season.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

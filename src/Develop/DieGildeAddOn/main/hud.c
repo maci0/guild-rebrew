@@ -179,7 +179,7 @@ extern void d2_DrawBuildingUpgradeLabels();
 extern void cmb_ShowPannings();
 extern void d2_DrawCameraScrollArrows();
 extern void d2_DrawElapsedTimer();
-extern void d2_DrawHoverTooltip(void);
+extern void sv_ShowStatusText(void);
 extern void d2_DrawMouseTooltip();
 extern void d2_DrawStatusBannerText();
 extern void d2_DrawWordWrappedText(int, ...);
@@ -252,8 +252,8 @@ extern void sv_GameInterface(unsigned int);
 extern void d2_UpdateHoverSlotDialogs(void);
 extern void sv_HandleCitizenComments();
 extern void d2_UpdateQuickChatOverlay();
-extern void d2_UpdateSceneTooltip();
-extern void d3_DrawDragSelectionBox(void);
+extern void hlp_Check();
+extern void sv_DrawSelFrame(void);
 extern void d3_DrawSelectionBox();
 float d3_MouseDragRotation[3];
 char sv_EntityGreyTintFlags[768];
@@ -271,11 +271,11 @@ extern void d3q_MarkHidden(void*, char*, int);
 extern void d3_UpdateLightningAndThunder();
 extern void d3_UpdateSelectionBoxCharacters();
 extern void d3_UpdateSelectionBoxHighlights(void);
-extern void d3snd_PlayObjectClickSound(char*);
+extern void snd_WorkerClick(char*);
 extern void d3sndw_WaterUpdate();
-extern void d3snd_UpdateRainSoundTier();
+extern void snd_UpdateWeatherSfx();
 extern void d3snd_MotionUpdate();
-extern void d3snd_UpdateVoiceQueue();
+extern void snd_QueueManager();
 extern int evt_RunScriptWithCommandline(void*, ...);
 extern char* evt_FindById(int);
 extern char* evt_OpenScript(const char*);
@@ -291,7 +291,7 @@ extern void* gm_ff_Objekt(int, ...);
 extern float gm_RandomFloat01(void);
 extern unsigned short gm_RandomMod(int);
 extern void* gm_StartFilteredEntitySearch(int, ...);
-extern void gm_UpdateAmbientAudio();
+extern void snd_UpdateAmbientSfx();
 extern void gm_UpdateWeatherWave();
 extern void he_FreeHandlungsEinheit(char*);
 extern void he_UpdateRealTime();
@@ -302,14 +302,14 @@ extern void opt_MakeNetworkSave(char*, char*);
 extern int main_D2TickEnabled;
 extern void main_FrameLoopNoop();
 extern HWND main_GameWindow;
-extern void main_HandleHotkeyAction();
-extern void main_ProcessGameHotkeys();
+extern void htk_HandleSpecial();
+extern void htk_Handle();
 extern int main_PumpWindowMessages(void);
 extern void main_RunAdvanceGameDialog();
-extern void main_RunGameLoop(int skipBuildingInit);
+extern void main_PlayGame(int skipBuildingInit);
 extern int main_ScriptTickEnabled;
 extern void* memcpy(void*, const void*, unsigned int);
-extern void msx_StopOutdoorTrackOnSeason();
+extern void snd_UpdateMsx();
 extern void* sb_PlayByName(void*, const char*, int, int, int, int, int);
 extern void sb_SampleWatcher();
 extern int sprintf(char* buf, const char* fmt, ...);
@@ -736,7 +736,7 @@ int sv_MessageBox(char* text, int flags)
 		);
 	}
 #endif
-	while (main_RunFrameLoop((int) sv_MessageBox, wait) != 0) {
+	while (MASTER((int) sv_MessageBox, wait) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(dlg);
@@ -862,7 +862,7 @@ int sv_MessageBoxGreen(char* title, char* text, unsigned int flags)
 			d2_CurrentWindowId
 		);
 	}
-	while (main_RunFrameLoop((int) sv_MessageBoxGreen, mode) != 0) {
+	while (MASTER((int) sv_MessageBoxGreen, mode) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
@@ -1060,7 +1060,7 @@ int sv_MessageBoxMaster(int parent, int flags)
 			d2_CurrentWindowId
 		);
 	}
-	while (main_RunFrameLoop((int) sv_MessageBoxMaster, style) != 0) {
+	while (MASTER((int) sv_MessageBoxMaster, style) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(dlg);
@@ -1190,7 +1190,7 @@ int sv_MessageBoxMaster(int parent, int flags)
 			d2_CurrentWindowId
 		);
 	}
-	while (main_RunFrameLoop((int) sv_MessageBoxMaster, style) != 0) {
+	while (MASTER((int) sv_MessageBoxMaster, style) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
 			d2_BringFormToFront(dlg);
@@ -1248,7 +1248,7 @@ int sv_AlertBox(int a, char flags)
 	}
 	d2_CenterDialogWindows(h);
 	io_Text((char*) (a));
-	main_RunFrameLoop(0, hud_State.main_LoopFlags);
+	MASTER(0, hud_State.main_LoopFlags);
 	return h;
 }
 
@@ -3430,7 +3430,7 @@ void d2_RestoreHudPanels(void)
 		0,
 		1
 	);
-	main_RunFrameLoop(0, 0x1c6);
+	MASTER(0, 0x1c6);
 	d2_ReleaseOverlaySprite(sprite);
 	d2_CenterWindowAxes(d2_HudTopBarWindowId, 1);
 	gfx_CopySurface(
@@ -3858,7 +3858,7 @@ int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
 void d2_SetElementEnabled(int id, int flag);
 /* removed conflicting void d2_SetForm(int screen, int flag); */
 void d2_AddDisplayCounter(int key, int amt);
-void d3snd_PlayObjectClickSound(char* entity);
+void snd_WorkerClick(char* entity);
 int gm_MapEntityToCategorySlot(int key);
 /* removed conflicting: void gm_FormatEntityTitleAndName(int id, int a, int b, char* gear_icons); */
 
@@ -4100,7 +4100,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					((WorkerEntity*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))
 						[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].entity]
 							.selected = 1;
-					d3snd_PlayObjectClickSound((char*) &(
+					snd_WorkerClick((char*) &(
 						(WorkerEntity*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[((PlayerBarRow*) hud_State.d2_PlayerBarWorkerSlots)[i].entity]);
 				}
@@ -8676,7 +8676,7 @@ void sv_HandleObjects(void)
 					)[*(unsigned short*) sv_HoveredCharacter]
 												.unk_17c[8];
 					sv_SelectedPersonCount = 1;
-					d3snd_PlayObjectClickSound(sv_HoveredCharacter);
+					snd_WorkerClick(sv_HoveredCharacter);
 				}
 				ch_SelectedCharacter = *(int*) &(
 											(ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -9111,7 +9111,7 @@ void evt_WaitForScriptExit(int script_id)
 	fl = ((*(unsigned int*) &hud_State.main_LoopFlags) & 0xffffff3f) | 0x100200;
 	for (script = evt_FindById(script_id); script != 0 && (script[0x124] & evt_SCRIPT_RUNNING) != 0;
 		 script = evt_FindById(script_id)) {
-		main_RunFrameLoop(0, fl);
+		MASTER(0, fl);
 	}
 }
 
@@ -9396,7 +9396,7 @@ void sv_UpdateObjectSelection(void)
 		goto L684;
 	}
 	if (hud_State.d3_SelectionBoxActive != 0) {
-		d3snd_PlaySelectedObjectClickSound();
+		snd_WorkerGroupClick();
 		d3_ClearSelectionBox();
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x14)) != 0) {
 			goto L684;
@@ -11071,7 +11071,7 @@ extern int d2_LastTextMinY;
 
 /* ADDRESS: GOLD 0x0052e080 */
 /* ADDRESS: GOLDDE 0x0052e050 */
-void d2_DrawHoverTooltip(void)
+void sv_ShowStatusText(void)
 {
 	if (d2_mouse_TailRegistry.d2_HoverTextBuffer[0] && *(char*) &io_GameOptions.io_OptShowCursorTxt) {
 		d2_SelectFont(0x54);
@@ -12259,7 +12259,7 @@ void d3_UpdateControllableBoxHighlights(void)
 
 /* ADDRESS: GOLD 0x0052f2f0 */
 /* ADDRESS: GOLDDE 0x0052f2c0 */
-void d3_DrawDragSelectionBox(void)
+void sv_DrawSelFrame(void)
 {
 	if (hud_State.d3_SelectionBoxActive) {
 		dd_Line(
@@ -13068,7 +13068,7 @@ void sv_WaitForNetworkSync(int flags)
 		if (timeGetTime() > start + 0x5dc) {
 			d2_SetFormVisibility(h, 1);
 		}
-		main_RunFrameLoop(0, flags);
+		MASTER(0, flags);
 	}
 	d2_DestroyForm(h);
 }
@@ -13096,7 +13096,7 @@ void cm_SaveGameAndWait(int flags, char* name)
 	flags |= 0x300000;
 	while (cm_GetCommandStatus(cmd_slot) == 0) {
 		d2_ShowStatusBanner(name);
-		main_RunFrameLoop(0, flags);
+		MASTER(0, flags);
 	}
 	d2_ShowStatusBanner("");
 }
@@ -13121,7 +13121,7 @@ void cm_WaitNetworkSyncBanner(char* name)
 	s = cm_RequestSysMessage(0xe, buf);
 	while (cm_GetCommandStatus(s) == 0) {
 		d2_ShowStatusBanner(name);
-		main_RunFrameLoop(0, cut_EventLoopFlags | 0x210000);
+		MASTER(0, cut_EventLoopFlags | 0x210000);
 	}
 }
 
@@ -13823,7 +13823,7 @@ void d2_RunChatConsole(void)
 	d2_SetForm(dlg, 2);
 	edit = d2_GetWindowListItem(dlg, 2, io_Text((char*) (0x1cc3), ""));
 	d2_SetBildArgument(edit, 0x60);
-	while (main_RunFrameLoop((int) d2_RunChatConsole, 0x657c7)) {
+	while (MASTER((int) d2_RunChatConsole, 0x657c7)) {
 		d2_SetForm(dlg, 1);
 		io_Text((char*) ((int) "$C"));
 		io_Text((char*) ((int) hud_State.lb_QuickChatBuffer));
@@ -14262,7 +14262,7 @@ void main_RunAdvanceGameDialog(void)
 		h = d2_LoadForm(0, 0, "misc\\advancegame");
 		d2_CenterDialogWindows(h);
 		io_Text((char*) (0x82));
-		while (main_RunFrameLoop((int) main_RunAdvanceGameDialog, flags) != 0) {
+		while (MASTER((int) main_RunAdvanceGameDialog, flags) != 0) {
 			if (io_LastKeyCode != 0 || (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0 ||
 				(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
@@ -14355,7 +14355,7 @@ extern void d2_RenderAllElements(int);
 /* ADDRESS: GOLDTL 0x005373e0 */
 /* ADDRESS: GOLDDETL 0x0051ed60 */
 /* ADDRESS: GOLDDE 0x005309a0 */
-int main_RunFrameLoop(int handler_fn, unsigned int flags)
+int MASTER(int handler_fn, unsigned int flags)
 {
 	int result;
 	float master_volume_factor;
@@ -14543,14 +14543,14 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		d3_UpdateWeatherAndSkyBlend();
 	}
 	if (main_FrameSkipRenderFlag != 0) {
-		d3snd_UpdateRainSoundTier();
+		snd_UpdateWeatherSfx();
 	}
 	if (d3snd_SoundEnabled != 0) {
-		gm_UpdateAmbientAudio();
-		d3snd_UpdateVoiceQueue();
+		snd_UpdateAmbientSfx();
+		snd_QueueManager();
 	}
 	if (msx_MusicEnabled != 0 && (flags & 0x40000)) {
-		msx_StopOutdoorTrackOnSeason();
+		snd_UpdateMsx();
 	}
 	if (d2_SceneOverlayModalCount == 0) {
 		if (d3_CurrentFloor != 0 && update_weather != 0 && (flags & 0x40)) {
@@ -14568,7 +14568,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				else {
 					d3_UpdateSelectionBoxHighlights();
 				}
-				d3_DrawDragSelectionBox();
+				sv_DrawSelFrame();
 #else
 				if (alternate_selection_mode != 0) {
 					d3_UpdateSelectionBoxCharacters();
@@ -14623,7 +14623,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		}
 	}
 	if (flags & 0x400) {
-		d2_UpdateSceneTooltip();
+		hlp_Check();
 	}
 #if defined(REBREW_GOLD)
 	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80) && gfx_LockSurface((char*) d2_ScreenSurface) != 0) {
@@ -14670,7 +14670,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			if (render_hover_labels != 0 && (*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x28)) == 0 &&
 				d3_CameraPanActive == 0 && d3_ActiveCameraAnimation == 0 && hud_State.d3_SelectionBoxActive == 0 &&
 				d2_SuppressOverlay == 0 && tp_d2_ActiveHudSlot == 0) {
-				d2_DrawHoverTooltip();
+				sv_ShowStatusText();
 			}
 			d2_DrawStatusBannerText();
 			d2_UpdateMouseCursorOffset();
@@ -14777,7 +14777,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					}
 					else {
 						main_RoundEndRequested = 1;
-						main_ExitToFrameHandler(main_RunGameLoop);
+						main_ExitToFrameHandler(main_PlayGame);
 					}
 				}
 			}
@@ -14787,7 +14787,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					d2_PauseGameLoop();
 				}
 				if (gm_InWorldHud != 0 && !(flags & 0x300000)) {
-					main_HandleHotkeyAction();
+					htk_HandleSpecial();
 				}
 			}
 		}
@@ -14795,7 +14795,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	if (d2_HudThemeResourceId != -1 && (flags & 0x2000) && !(flags & 0x100000) &&
 		main_FrameLoopDepth == main_BaseFrameLoopDepth) {
 		if (gm_InWorldHud != 0) {
-			main_ProcessGameHotkeys();
+			htk_Handle();
 		}
 		if (gm_LocalPlayerSlot != 0xffff &&
 			(unsigned char) ((char*) spiel_ActorSlots.gm_EntitySlotTable)[gm_LocalPlayerSlot * 540 + 8] > 0) {
@@ -14868,10 +14868,10 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			 *roundEndRequested == 0)) {
 			if (!((gm_ClientModeFlags & 0x80))) {
 				main_RoundEndRequested = 1;
-				tb_PauseFunction((void*) gm_AdvanceGameClock, 1);
+				tb_PauseFunction((void*) main_TimerEvent, 1);
 				hud_State.main_LoopFlags |= 0x100000;
 				sv_MessageBoxMaster((int) txt_TextTable.txt_TextEntries[129], 0xc4);
-				main_ExitToFrameHandler(main_RunGameLoop);
+				main_ExitToFrameHandler(main_PlayGame);
 			}
 		}
 	}
@@ -14882,9 +14882,9 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	if (suppress_round_end == 0 && main_HudOverlayTriggered == 0 && gm_ActiveMissionEntityId != -1 &&
 		gm_InWorldHud != 0) {
 		main_HudOverlayTriggered = 1;
-		tb_PauseFunction((void*) gm_AdvanceGameClock, 1);
+		tb_PauseFunction((void*) main_TimerEvent, 1);
 		mis_MissionComplete(0x65fff);
-		tb_PauseFunction((void*) gm_AdvanceGameClock, 0);
+		tb_PauseFunction((void*) main_TimerEvent, 0);
 		main_HudOverlayTriggered = 0;
 	}
 	if (cm_SaveRequestTitle[0] != 0 && !(hud_State.main_LoopFlags & 0x200000)) {

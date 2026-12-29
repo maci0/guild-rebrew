@@ -1356,7 +1356,7 @@ int d2_ChooseTutorial(void)
 	result2 = d2_GetWindowListItem((int) menu, 2, (int) item);
 	d2_SetForm((int) menu, 2);
 
-	if (main_RunFrameLoop((int) d2_ChooseTutorial, 0x86) != 0) {
+	if (MASTER((int) d2_ChooseTutorial, 0x86) != 0) {
 		do {
 			n = k = 0;
 			for (; k < 5; k++) {
@@ -1408,7 +1408,7 @@ int d2_ChooseTutorial(void)
 					}
 				}
 			}
-		} while (main_RunFrameLoop((int) d2_ChooseTutorial, 0x86) != 0);
+		} while (MASTER((int) d2_ChooseTutorial, 0x86) != 0);
 	}
 	d2_DestroyForm((int) menu);
 	return flag;

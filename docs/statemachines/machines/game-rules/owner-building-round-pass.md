@@ -4,7 +4,7 @@ Generated from [`data/game-rules/owner-building-round-pass.json`](../../data/gam
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md) / [Round change update](round-update.md)
 
-Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
+Once per round the host runs main_CheckBetriebe for every living character. It resets his buildings' counters, lets the buildings decay, hands ownerless ones to the city, pays the workers' wages, shifts their mood, sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/owner-building-round-pass)
 
@@ -125,7 +125,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `owner` | gm_UpdateOwnerBuildings(slot) | The round update reaches a living character. |
+| `owner` | main_CheckBetriebe(slot) | The round update reaches a living character. |
 | `building` | Next building of the owner | The scan over the 256 building records finds one that belongs to him. |
 | `business` | Next business of the owner | The scan for buildings with workers (search type 6) finds one that belongs to him. |
 | `worker` | Next worker slot filled | One of the two groups of 12 worker slots holds a person. |
@@ -161,7 +161,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateOwnerBuildings` | native disassembly | EXACT | GOLDTL `0x005422c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_CheckBetriebe` | native disassembly | EXACT | GOLDTL `0x005422c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

@@ -1,4 +1,4 @@
-# Engine open sequence (main_OpenEngine)
+# Engine open sequence (main_OpenGameEngine)
 
 Generated from [`data/app/app-engine-open.json`](../../data/app/app-engine-open.json). Do not edit.
 
@@ -14,7 +14,7 @@ One pass that brings up the game subsystems behind the first loading form: text 
 
 Reviewed: a second reader compared every transition with the code.
 
-![Engine open sequence (main_OpenEngine)](../../svg/app/app-engine-open.svg)
+![Engine open sequence (main_OpenGameEngine)](../../svg/app/app-engine-open.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -62,26 +62,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Text engine | next | `compile_text` | Loading form | Developer path: the text definition is compiled from its source instead of being loaded. |  | `txt_OpenText` `txt_ResetHistoryTextBanks` | `main_OpenEngine:12` |
-| 1 | Text engine | next |  | Loading form | A failed load only reports "main_OpenEngine(): could not open txt-engine!". |  | `txt_LoadTextFileDefinition` `txt_ResetHistoryTextBanks` | `main_OpenEngine:16` |
-| 2 | Loading form | next |  | Network stub and game tables | The first loading picture appears with the version text at the bottom of the screen. |  | `d2_ClearScreen` `d2_LoadForm` `d2_PositionWindow` `d2_PositionControl` `io_Text` | `main_OpenEngine:22` |
-| 3 | Network stub and game tables | next |  | Sound | Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown. |  | `nt_InitTCP` `cm_ResetCommandQueue` `main_ClearStartupBuffer` `gm_InitGameData` `gm_ResetSlot170Table` `init_LoadCharacterNames` `ls_FreeProdSettings` `eval_ObjektPreis2Credits` | `main_OpenEngine:42` |
-| 4 | Sound | automatic | `sound_enabled && sb_init_failed` | Music | A failed sb_Init switches sound and music off but the remaining sound setup still runs. | `sound_on = 0`<br>`music_on = 0` | `sfx_Init` `sb_Init` `d3snd_Init` `d3sndw_Init` `sb_SetSampleBankRootPath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:59` |
-| 5 | Sound | automatic | `sound_enabled` | Music | Sound is enabled and the sound bank started, so effects and the system sample bank are loaded. | `sound_on = 1`<br>`music_on = music_enabled` | `sfx_Init` `sb_Init` `d3snd_Init` `d3sndw_Init` `sb_SetSampleBankRootPath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenEngine:57` |
-| 6 | Sound | automatic |  | Music | Sound is switched off in game.INI; no sound system is started. | `sound_on = 0`<br>`music_on = music_enabled` |  | `main_OpenEngine:57` |
-| 7 | Music | automatic | `music_on` | Timers, scenes, AI, alchemy, history | Music is enabled; the music drivers start and the track path is set. |  | `msx_Init` `msx_SetRootPath` `opt_SetSfxOptions` | `main_OpenEngine:71` |
-| 8 | Music | automatic |  | Timers, scenes, AI, alchemy, history | No music; only the stored volume settings are applied. |  | `opt_SetSfxOptions` | `main_OpenEngine:76` |
-| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `init_Open` `ch_Open` `d3_InitRenderVertexBuffers` `ai_Open` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenEngine:77` |
-| 10 | Fade to black | frame | `!fade_done` | Fade to black | The loading picture is still fading to black; another frame is drawn. |  | `main_RunFrameLoop` | `main_OpenEngine:100` |
-| 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_ReleaseOverlaySprite` | `main_OpenEngine:102` |
-| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_Open` `ecmd_sc_Open` `ecmd_d3_Open` `ecmd_ch_Open` `ecmd_sfx_Open` `opt_SetGameOptions` `main_PumpWindowMessages` | `main_OpenEngine:144` |
+| 0 | Text engine | next | `compile_text` | Loading form | Developer path: the text definition is compiled from its source instead of being loaded. |  | `txt_OpenText` `txt_ResetHistoryTextBanks` | `main_OpenGameEngine:12` |
+| 1 | Text engine | next |  | Loading form | A failed load only reports "main_OpenEngine(): could not open txt-engine!". |  | `txt_LoadTextFileDefinition` `txt_ResetHistoryTextBanks` | `main_OpenGameEngine:16` |
+| 2 | Loading form | next |  | Network stub and game tables | The first loading picture appears with the version text at the bottom of the screen. |  | `d2_ClearScreen` `d2_LoadForm` `d2_PositionWindow` `d2_PositionControl` `io_Text` | `main_OpenGameEngine:22` |
+| 3 | Network stub and game tables | next |  | Sound | Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown. |  | `nt_InitTCP` `cm_ResetCommandQueue` `hlp_Init` `gm_InitGameData` `gm_ResetSlot170Table` `init_LoadCharacterNames` `ls_FreeProdSettings` `eval_ObjektPreis2Credits` | `main_OpenGameEngine:42` |
+| 4 | Sound | automatic | `sound_enabled && sb_init_failed` | Music | A failed sb_Init switches sound and music off but the remaining sound setup still runs. | `sound_on = 0`<br>`music_on = 0` | `sfx_Init` `sb_Init` `d3snd_Init` `d3sndw_Init` `sb_SetSampleBankRootPath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenGameEngine:59` |
+| 5 | Sound | automatic | `sound_enabled` | Music | Sound is enabled and the sound bank started, so effects and the system sample bank are loaded. | `sound_on = 1`<br>`music_on = music_enabled` | `sfx_Init` `sb_Init` `d3snd_Init` `d3sndw_Init` `sb_SetSampleBankRootPath` `sb_LoadSampleBank` `main_PreloadSound` | `main_OpenGameEngine:57` |
+| 6 | Sound | automatic |  | Music | Sound is switched off in game.INI; no sound system is started. | `sound_on = 0`<br>`music_on = music_enabled` |  | `main_OpenGameEngine:57` |
+| 7 | Music | automatic | `music_on` | Timers, scenes, AI, alchemy, history | Music is enabled; the music drivers start and the track path is set. |  | `msx_Init` `msx_SetRootPath` `opt_SetSfxOptions` | `main_OpenGameEngine:71` |
+| 8 | Music | automatic |  | Timers, scenes, AI, alchemy, history | No music; only the stored volume settings are applied. |  | `opt_SetSfxOptions` | `main_OpenGameEngine:76` |
+| 9 | Timers, scenes, AI, alchemy, history | next |  | Fade to black | The last game data is prepared and the loading picture starts to fade to black. hmt_CreateBinaryFile first rebuilds the table of historical persons from historical.ini, but only when ahm_ReloadProtoFlag is set; the flag is then cleared. |  | `main_InitFrameProfile` `init_Open` `ch_Open` `d3_InitRenderVertexBuffers` `ai_Open` `ahm_ReloadAlchemyPrototypes` `hmt_CreateBinaryFile` `gm_LoadHistoricalTable` `cut_InitCombatActionWeights` `d2_DestroyForm` `d2_StartScreenFade` | `main_OpenGameEngine:77` |
+| 10 | Fade to black | frame | `!fade_done` | Fade to black | The loading picture is still fading to black; another frame is drawn. |  | `MASTER` | `main_OpenGameEngine:100` |
+| 11 | Fade to black | frame | `fade_done` | Script engine | The screen is black; the fade sprite is released. |  | `d2_ReleaseOverlaySprite` | `main_OpenGameEngine:102` |
+| 12 | Script engine | next |  | Return 1 | Script commands are registered and settings applied; the function reports success. | `result = 1` | `evt_Open` `ecmd_sc_Open` `ecmd_d3_Open` `ecmd_ch_Open` `ecmd_sfx_Open` `opt_SetGameOptions` `main_PumpWindowMessages` | `main_OpenGameEngine:144` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `next` | Phase done | The current start-up phase of the engine finished and the next begins. The player sees the loading screen. |
-| `frame` | main_RunFrameLoop(0, 0x24087) | One frame of the fade loop. |
+| `frame` | MASTER(0, 0x24087) | One frame of the fade loop. |
 
 ## Variables
 
@@ -100,11 +100,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_OpenEngine` | C source | EXACT | GOLDTL `0x00538d00` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_OpenGameEngine` | C source | EXACT | GOLDTL `0x00538d00` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 
-- [Frame rate sampling timer](app-frame-rate-timer.md): A timer callback, main_SampleFrameCounter, copies the frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. It is registered when the engine opens and removed at shutdown.
+- [Frame rate sampling timer](app-frame-rate-timer.md): A timer callback, main_SampleFrameCounter, copies the frames counted by MASTER into main_FrameRate and resets the counter. It is registered when the engine opens and removed at shutdown.
 
 ## Notes
 

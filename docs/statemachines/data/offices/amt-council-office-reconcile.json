@@ -5,7 +5,7 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "sequence",
-  "summary": "Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.",
+  "summary": "Runs once per round from main_RundenEnde. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.",
   "sources": [
     {
       "function": "amt_CalcEhrenamt",

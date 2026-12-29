@@ -99,7 +99,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7."
     }
   ],

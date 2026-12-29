@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-active-history-mission-dialog.json`](../../data/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md)
 
-Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_RunGameLoop). Each choice sends system message 10 and waits for the command.
+Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_PlayGame). Each choice sends system message 10 and waits for the command.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-active-history-mission-dialog)
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `changed` | internal | bool | 0 |  | A follow up mission job was allocated. |
 | `arena_done` | internal | bool | 0 |  | The player took the third choice, which ends the game loop. |
 | `outcome` | output | int | 0 | 0 = nothing, 1 = mis_ShowMission, 2 = main_ExitToGameLoop | What the game does after the choice dialog is gone. |

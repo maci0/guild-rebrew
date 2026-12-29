@@ -76,7 +76,7 @@ stateDiagram-v2
 | `cost` | input | int | 3200 | 0..320000 | Computed price. 0 when gm_SumStraftatSeverity is 0. |
 | `stock_ok` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, cost, town) returned nonzero. |
 | `foreign_owner` | input | bool | 1 |  | The church owner slot is valid and is not the local player. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `bought` | output | bool | 0 |  | Local flag changed. The indulgence was paid. |
 
 ## Sources

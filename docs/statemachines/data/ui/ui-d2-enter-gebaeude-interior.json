@@ -215,7 +215,7 @@
       "guard": "context == -1 || slot_dirty",
       "calls": [
         "sb_LoadBuildingVoiceBanks",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The building's voices are loaded and the scene must be read from disk first.",
       "src": "0x005a81b5"
@@ -398,7 +398,7 @@
       "calls": [
         "evt_ExitScript",
         "evt_WaitForScriptExit",
-        "d3snd_FreeObjectSoundBanks",
+        "snd_UnloadLocationBanks",
         "init_UnprepareLocation",
         "d3_DeflateUniverse",
         "d3_SelectUniverse",

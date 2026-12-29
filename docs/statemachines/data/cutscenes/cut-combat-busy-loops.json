@@ -133,7 +133,7 @@
       "to": "settling",
       "event": "frame",
       "calls": [
-        "main_RunFrameLoop",
+        "MASTER",
         "d3_UpdateCameraAtScreenEdges",
         "gm_LookupEntityRecordIn32SlotTable",
         "cmb_UpdateBombs",
@@ -159,7 +159,7 @@
         "left = left - 1"
       ],
       "calls": [
-        "main_RunFrameLoop",
+        "MASTER",
         "d3_UpdateCameraAtScreenEdges",
         "cut_UpdateCombatHoverTarget",
         "cmb_UpdateBombs",
@@ -179,6 +179,6 @@
   ],
   "notes": [
     "Neither loop has a caller: a byte scan of GoldTL finds no call, jump or pointer to 0x004d45c0 or 0x004d4640 outside the functions themselves (each only refers to itself), so both are probably unused.",
-    "The timed loop does not count frames: it stores cut_CurrentTick at entry and stops once cut_CurrentTick >= start + dur (cut_RunCombatTickLoop:5,12). The model counts one tick per frame. Ending sets d2_DialogCloseRequested, so the loop leaves on the next main_RunFrameLoop call."
+    "The timed loop does not count frames: it stores cut_CurrentTick at entry and stops once cut_CurrentTick >= start + dur (cut_RunCombatTickLoop:5,12). The model counts one tick per frame. Ending sets d2_DialogCloseRequested, so the loop leaves on the next MASTER call."
   ]
 }

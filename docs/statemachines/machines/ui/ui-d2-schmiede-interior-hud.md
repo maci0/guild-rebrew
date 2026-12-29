@@ -66,7 +66,7 @@ stateDiagram-v2
 | `click-gelage` | Click contact_GELAGE | The player clicks the Gelage (feast) hot spot. |
 | `click-strohpuppe` | Click ob_STROHPUPPE | The player clicks the Strohpuppe (straw dummy), a training object. |
 | `click-zielscheibe` | Click ob_ZIELSCHEIBE | The player clicks the Zielscheibe (target), a training object. |
-| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here. |
+| `loop-end` | MASTER returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside MASTER and is not visible here. |
 
 ## Variables
 

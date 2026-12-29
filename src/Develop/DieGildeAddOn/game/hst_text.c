@@ -410,7 +410,7 @@ int hst_ParseDate(int key, int flags, int* out, char* text);
 void d2_SetOverlayAnimation(int, int);
 int d2_SetForm(int k, int i);
 int io_Text(char*, ...);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 void cm_RequestSysMessage(int, int*);
 void cm_StepCommandQueue(void);
@@ -5352,7 +5352,7 @@ void hst_ShowDueTextScroll(void)
 				io_Text((char*) ((int) "$C$Z$[%s$]"), name);
 			}
 		}
-	} while (main_RunFrameLoop(hst_ShowDueTextScroll, 0x66087) != 0);
+	} while (MASTER(hst_ShowDueTextScroll, 0x66087) != 0);
 	sv_CloseScrollPerga();
 }
 
@@ -5629,7 +5629,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 				io_Text((char*) ((int) "$C$Z$[%s$]"), name);
 			}
 		}
-	} while (main_RunFrameLoop(d2_ShowHistoryScrollDialog, 0x66087) != 0);
+	} while (MASTER(d2_ShowHistoryScrollDialog, 0x66087) != 0);
 	sv_CloseScrollPerga();
 }
 #else
@@ -5852,7 +5852,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 					io_Text("$C$Z$[%s$]", name);
 				}
 			}
-		} while (main_RunFrameLoop((void*) d2_ShowHistoryScrollDialog, 0x66087) != 0);
+		} while (MASTER((void*) d2_ShowHistoryScrollDialog, 0x66087) != 0);
 		sv_CloseScrollPerga();
 	}
 }

@@ -172,7 +172,7 @@
         "d2_SetForm",
         "io_Text",
         "gm_AddTime",
-        "d3snd_QueueSound"
+        "snd_SpeechQueued"
       ],
       "doc": "Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34.",
       "src": "he_RunSchutzgeldMsg:98"

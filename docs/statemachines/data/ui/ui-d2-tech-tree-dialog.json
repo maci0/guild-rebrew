@@ -214,7 +214,7 @@
     {
       "id": "wait",
       "label": "Waiting for command status",
-      "doc": "Runs main_RunFrameLoop(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1."
+      "doc": "Runs MASTER(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1."
     },
     {
       "id": "object",
@@ -464,7 +464,7 @@
       "event": "wait-frame",
       "guard": "!acked",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "0x0059af64",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."

@@ -4,7 +4,7 @@ Generated from [`data/crafts/graveyard-round-update.json`](../../data/crafts/gra
 
 [Atlas](../../README.md) / [crafts](README.md) / [All systems of the game](../app/game-systems.md) / [Crafts overview](crafts-overview.md)
 
-gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings. It visits every valid grave plot, lets its condition decay, settles rent that is due, then tops up the graveyard's occupants and tells a human owner about renewed and neglected plots.
+gv_UpdateGraveyardPlots runs for a graveyard building from main_CheckBetriebe. It visits every valid grave plot, lets its condition decay, settles rent that is due, then tops up the graveyard's occupants and tells a human owner about renewed and neglected plots.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/graveyard-round-update)
 

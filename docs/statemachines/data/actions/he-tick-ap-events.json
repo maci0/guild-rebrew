@@ -5,7 +5,7 @@
   "parent": "actions-overview",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_DeleteApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.",
+  "summary": "Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. main_RundenEnde calls he_DeleteApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.",
   "stateVar": "he_ApEvents[i].countdown (+0)",
   "sources": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "round",
       "label": "he_DeleteApEvents()",
-      "doc": "One call from gm_RunRoundUpdate."
+      "doc": "One call from main_RundenEnde."
     }
   ],
   "initial": "active",

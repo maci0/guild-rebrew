@@ -119,7 +119,7 @@
   }
  ],
  "notes": [
-  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
   "Only the GOLD edition has this function (0x005c8440).",
   "Loop flags 0x657c7. Buttons are ignored; d2_DialogButtonAction is only reset to -1."
  ]

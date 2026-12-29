@@ -391,7 +391,7 @@
     "reason": "Primary source of ui-d2-privilegien-dialog."
   },
   {
-    "functions": ["d2_ShowServerBrowser"],
+    "functions": ["main_SearchNetworkGame"],
     "verdict": "machine",
     "machine": "ui-d2-server-browser",
     "reason": "Primary source of ui-d2-server-browser."

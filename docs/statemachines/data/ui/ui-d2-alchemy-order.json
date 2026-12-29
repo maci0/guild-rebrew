@@ -202,7 +202,7 @@
       "event": "frame",
       "guard": "status == 0",
       "calls": [
-        "main_RunFrameLoop",
+        "MASTER",
         "cm_GetCommandStatus"
       ],
       "doc": "The command has no answer yet.",

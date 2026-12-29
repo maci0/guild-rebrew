@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-prod` | Click contact_PRODUKTION_TISCHLER | The player clicks the room object or contact point contact_PRODUKTION_TISCHLER. |
 | `click-transport` | Click contact_TRANSPORT | The player clicks the room object or contact point contact_TRANSPORT. |
 | `click-personal` | Click ob_PERSONALBUCH (staff book) | The player clicks the room object or contact point ob_PERSONALBUCH (staff book). |

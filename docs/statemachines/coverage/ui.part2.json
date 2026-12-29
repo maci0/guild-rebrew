@@ -414,7 +414,7 @@
     "reason": "Fills a query record (flags 0x204, caps 6, person type mask and filter) and calls d2_ShowTabbedSelectionDialog. No branch and no retained state."
   },
   {
-    "functions": ["d2_OpenObjektUpgradeTooltip"],
+    "functions": ["hlp_ObjekteUpgrades"],
     "verdict": "stateless",
     "reason": "Builds the tooltip window for one upgrade object in a single pass (position clamp, text choice by selection and component kind). Returns the form id, keeps no state."
   },

@@ -60,7 +60,7 @@ stateDiagram-v2
 | 4 | Prechecks | automatic | `!action_free` | Rejected | Meant for a target that already pays protection money (a running action 0x62 with answer field +0xb8 at 1, text 0x1a89). The branch cannot fire: he_HasNoActiveAction0x62 runs the same search as the first check, and any action 0x62 whose +0xb0 is this target already ended the function there with text 0x1a91. | `msgbox = 3` | `he_HasNoActiveAction0x62` `io_sprintf` `sv_MessageBox` | `d2_RunRaeuberlagerTargetDialog:36` |
 | 5 | Prechecks | automatic |  | Dialog loop | All checks passed. The player sees a two entry dialog: demand the money, or cancel. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `io_Text` `d2_GetWindowListItem` | `d2_RunRaeuberlagerTargetDialog:39` |
 | 6 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `d2_RunRaeuberlagerTargetDialog:49` |
-| 7 | Dialog loop | click-item1 |  | Dialog loop | The player confirms. A worker voice acknowledges the order and the action request goes to the game. Packet: type 0x62, sender entity id of the local player, building id from d2_VisitedBuilding or d2_InteriorBuilding, time gm_GameTime, byte +0x36 = 2, target object+1, selected building id or -1, and the first context character whose byte +0x188 is set. | `sent = 1`<br>`close_requested = 1` | `d3snd_PlayWorkerOrderVoice` `cm_SendCopyEntityData` `sv_ClearObjectSelection` | `d2_RunRaeuberlagerTargetDialog:55` |
+| 7 | Dialog loop | click-item1 |  | Dialog loop | The player confirms. A worker voice acknowledges the order and the action request goes to the game. Packet: type 0x62, sender entity id of the local player, building id from d2_VisitedBuilding or d2_InteriorBuilding, time gm_GameTime, byte +0x36 = 2, target object+1, selected building id or -1, and the first context character whose byte +0x188 is set. | `sent = 1`<br>`close_requested = 1` | `snd_WorkerComment` `cm_SendCopyEntityData` `sv_ClearObjectSelection` | `d2_RunRaeuberlagerTargetDialog:55` |
 | 8 | Dialog loop | click-item2 |  | Dialog loop | The player picks the second entry, which cancels. Nothing is sent. | `close_requested = 1` |  | `d2_RunRaeuberlagerTargetDialog:91` |
 | 9 | Dialog loop | frame | `close_requested` | Closed | The dialog was confirmed or cancelled, so the form is removed. |  | `d2_DestroyForm` | `d2_RunRaeuberlagerTargetDialog:93` |
 | 10 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame. The dialog stays up. |  |  | `d2_RunRaeuberlagerTargetDialog:93` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's usual way to back out of a dialog. |
 | `click-item1` | First list item pressed | d2_DialogButtonAction is not -1 and d2_CurrentElementId is item1. |
 | `click-item2` | Second list item pressed | d2_DialogButtonAction is not -1 and d2_CurrentElementId is item2. |
-| `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 

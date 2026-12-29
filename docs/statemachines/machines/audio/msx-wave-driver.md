@@ -59,7 +59,7 @@ stateDiagram-v2
 | 7 | Slot free | release |  | Slot free | Releasing a driver that is not registered fails with -1. | `ret = -1` |  | `sfx_CloseDigOutput:22` |
 | 8 | Driver open | focus-lost | `ail_up` | Digital handle released | The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0. | `ret = 0` | `AIL_digital_handle_release` | `sfx_TempReleaseDigOutput:7` |
 | 9 | Digital handle released | focus-back | `ail_up && reacquired` | Driver open | The player is back in the game, so the sound card is taken back. |  | `AIL_digital_handle_reacquire` | `sfx_ReacquireDigOutput:4` |
-| 10 | Digital handle released | focus-back | `ail_up` | Digital handle released | The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling sfx_ReacquireDigOutput again, so the game retries until it succeeds. |  | `AIL_digital_handle_reacquire` `PostMessageA` | `sfx_ReacquireDigOutput:5` |
+| 10 | Digital handle released | focus-back | `ail_up` | Digital handle released | The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; WindowProc answers WM_PRIVATE_7E7 by calling sfx_ReacquireDigOutput again, so the game retries until it succeeds. |  | `AIL_digital_handle_reacquire` `PostMessageA` | `sfx_ReacquireDigOutput:5` |
 
 ## Events
 

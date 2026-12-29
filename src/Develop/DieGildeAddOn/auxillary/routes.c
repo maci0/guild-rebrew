@@ -591,7 +591,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsig
 	items[n] = t;
 	POINT_FIELD(t, value_05c, 0x4c) = 1;
 	POINT_FIELD(t, flags_1d0, 0x1c0) = 3;
-	while (main_RunFrameLoop((int) d2_ShowRoutingChooseGoodDialog, 0x657c7)) {
+	while (MASTER((int) d2_ShowRoutingChooseGoodDialog, 0x657c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -663,7 +663,7 @@ int d2_RunChooseRoutingGoodDialog(char* ctx, D2_ROUTE_NODE* list)
 	ROUTE_ENABLED(entry) = 1;
 	ROUTE_STYLE(entry) = 3;
 
-	while (main_RunFrameLoop((int) d2_RunChooseRoutingGoodDialog, 0x657c7) != 0) {
+	while (MASTER((int) d2_RunChooseRoutingGoodDialog, 0x657c7) != 0) {
 
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || result != 0 ||
 			(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == active)) {
@@ -800,7 +800,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 				}
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ChooseRoutingGood, 0x657c7));
+	} while (MASTER((int) d2_ChooseRoutingGood, 0x657c7));
 	d2_ClearRadioGroup(k);
 	d2_DestroyForm(g);
 	ctr_ClearMouseButtons();
@@ -982,7 +982,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 			POINT_FIELD(labels[i], flags_1d0, 0x1c0) = 3;
 		}
 	}
-	if (main_RunFrameLoop((int) d2_EditRoutePointDialog, 0x657c7) != 0) {
+	if (MASTER((int) d2_EditRoutePointDialog, 0x657c7) != 0) {
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 				(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == selA)) {
@@ -1108,7 +1108,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((int) d2_EditRoutePointDialog, 0x657c7) != 0);
+		} while (MASTER((int) d2_EditRoutePointDialog, 0x657c7) != 0);
 	}
 	if (route_point != 0) {
 		for (i = 0; i < 3; i++) {
@@ -1182,7 +1182,7 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 3],
 		(int) txt_TextTable.txt_TextEntries[d2_TEXT_ROUTE_GAUGE_STEPS + 4]
 	);
-	while (main_RunFrameLoop((int) d2_RunRoutingSettingsDialog, 0x657c7) != 0) {
+	while (MASTER((int) d2_RunRoutingSettingsDialog, 0x657c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 			(d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == ok)) {
 			d2_DialogCloseRequested = 1;
@@ -1409,7 +1409,7 @@ void d2_RunTradeRouteEditor(char* obj)
 	form0 = forms[0];
 	form1 = forms[1];
 	form2 = forms[2];
-	while (main_RunFrameLoop((int) d2_RunTradeRouteEditor, 0x657c7) != 0) {
+	while (MASTER((int) d2_RunTradeRouteEditor, 0x657c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}

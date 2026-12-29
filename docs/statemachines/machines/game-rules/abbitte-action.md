@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | The action has not been started. |  |
 | NPC or player |  | choice | AI persons act at once from the request data. The human player is asked through the interface. |  |
-| Modal dialog open |  | normal | The player sees the confirmation form. main_RunFrameLoop runs until d2_DialogCloseRequested is set. |  |
+| Modal dialog open |  | normal | The player sees the confirmation form. MASTER runs until d2_DialogCloseRequested is set. |  |
 | Dialog closing |  | choice | The player closed the form. The result is passed on. |  |
 | Returned |  | final | The action function has returned to the privilege handler. |  |
 

@@ -30,13 +30,13 @@
     "reason": "Rolls a random 0..2 for each pair of seance lines and fills the voice clip ids and line ids for both lines of the pair, advancing the base by 6 per pair."
   },
   {
-    "functions": ["d2_SaveBookmarkSlot"],
+    "functions": ["htk_SetGebKey"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
-    "reason": "Stores the visited, interior or selected building (or the market) and an optional sub entity in main_CameraBookmarks[index], which d2_FocusBookmarkSlot later reads, and shows a status banner."
+    "reason": "Stores the visited, interior or selected building (or the market) and an optional sub entity in main_CameraBookmarks[index], which htk_CheckForQJ later reads, and shows a status banner."
   },
   {
-    "functions": ["d2_SaveScreenshot"],
+    "functions": ["htk_GrabScreen"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
     "reason": "Clears the status banner, runs one frame, saves the screen to gilde%04i.bmp numbered by the post-incremented d2_ScreenshotIndex (GOLD copies the 16-bit surface into a 24-bit BMP) and shows the saved banner."
@@ -171,10 +171,10 @@
     "reason": "Gives the page forms n and n+1 of a book record their texture names and blanks the textures of all other pages, returning 0 when the record is missing or n is past the page count at 0x271."
   },
   {
-    "functions": ["d2_SetBookmarkSlotEntity"],
+    "functions": ["htk_CreateGebKey"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
-    "reason": "Stores entity e and its primary slot or query entry (or -1) in main_CameraBookmarks[idx]; d2_InitDefaultBookmarks fills the default camera bookmarks for the bookmark keys with it."
+    "reason": "Stores entity e and its primary slot or query entry (or -1) in main_CameraBookmarks[idx]; htk_SetPreSettings fills the default camera bookmarks for the bookmark keys with it."
   },
   {
     "functions": ["d2_SetChildControlHidden"],
@@ -285,7 +285,7 @@
     "reason": "Copies the text into d2_HoverTextBuffer, the text the hover tooltip draws."
   },
   {
-    "functions": ["d2_SetProgressPercent"],
+    "functions": ["main_UpdateLoadingForm"],
     "verdict": "machine",
     "machine": "ui-d2-loading-screen"
   },
@@ -427,19 +427,19 @@
     "reason": "Debug list of up to 0x3f entities per column with their active Handlung counts in two child windows, filled once; a click on an entry opens d2_RunCharacterDebugDialog for it, a right click closes."
   },
   {
-    "functions": ["d2_ShowChooseNetworkDialog"],
+    "functions": ["main_ChooseNetwork"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Network type menu (form Menu_CHOOSENETWORK): sets gm_ClientModeFlags to 5 for host or join and 4 for load, hides itself while the local setup, server browser or network load screen runs, and returns 1 when that screen started a game."
   },
   {
-    "functions": ["d2_ShowChoosePlayerDialog"],
+    "functions": ["main_ChoosePlayer"],
     "verdict": "part-of",
     "machine": "ui-d2-choose-player-dialog",
     "reason": "Single page player setup (form Menu\\CHOOSEPLAYER_NEW): eight coat of arms buttons with the taken one disabled, gender and faith choices and two name fields; OK copies the choices into d2_MenuPlayerSetup and the name buffers and returns 1. No caller is in the source."
   },
   {
-    "functions": ["d2_ShowChooseProfessionDialog"],
+    "functions": ["main_ChooseProfession"],
     "verdict": "part-of",
     "machine": "ui-d2-create-player-wizard",
     "reason": "Profession choice (form Menu\\CHOOSEPROFESSION): eleven profession buttons in a radio group; a click stores the profession's stat id in the player setup byte and returns 1."
@@ -462,7 +462,7 @@
     "machine": "ui-d2-combat-command-form"
   },
   {
-    "functions": ["d2_ShowContactTooltip"],
+    "functions": ["hlp_Contact"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-tooltip",
     "reason": "Looks up the HILFE_<NAME> help text for a contact hotspot and, when found, loads the contact tooltip form with its title and body, returning the form handle or -1."
@@ -485,10 +485,10 @@
     "reason": "Guest view of the Dunkle Ecke: polls up to three evidence offers of the tavern owner every frame, redraws the person cards and prices when an offer appears or vanishes, and a click buys one (trade request, evidence link and payment to the owner) if the player can afford it; the sold out message is unreachable because it tests j == 3."
   },
   {
-    "functions": ["d2_ShowEndRoundDialog"],
+    "functions": ["main_RundeBeenden"],
     "verdict": "part-of",
     "machine": "app-round-loop",
-    "reason": "End round confirmation (form Runde beenden): button 2 sets main_RoundEndRequested to 1 and unwinds to main_RunGameLoop, any other button just closes."
+    "reason": "End round confirmation (form Runde beenden): button 2 sets main_RoundEndRequested to 1 and unwinds to main_PlayGame, any other button just closes."
   },
   {
     "functions": ["d2_ShowExpelWorkersDialog"],
@@ -515,7 +515,7 @@
     "reason": "Building options panel (form gebaeude_optionen_pergament): closes when the building gets flag 0x400 or leaves the table, redraws when the flag word changes, disables entries for flags 0x04 and 0x40, and opens the tech tree, renovation, room upgrade or building upgrade dialog from its buttons."
   },
   {
-    "functions": ["d2_ShowGebaeudeRoundBalance"],
+    "functions": ["main_RundenEndeSpielerGebaeude"],
     "verdict": "part-of",
     "machine": "ui-dialog-loop",
     "reason": "Shows one building's round end balance (form Runden\\Spielerrunde_Ende_geb) with the nonzero lines from gm_CalcBuildingRoundBalance under the building name, until a right click. No caller is in the source."
@@ -605,7 +605,7 @@
     "reason": "Load game list (form menu\\loadgame_new) of up to 16 saves; a left click on a save (confirmed first while in the world HUD) stores its Gamedata\\Saves path in ls_NetworkSavePath, sets gm_ClientModeFlags to 10 and returns 1."
   },
   {
-    "functions": ["d2_ShowLoadingScreen"],
+    "functions": ["main_LoadingFormAppears"],
     "verdict": "machine",
     "machine": "ui-d2-loading-screen"
   },
@@ -657,7 +657,7 @@
     "reason": "Currency exchange at the bank (form geldleihe\\Wechsel): the player picks coins on the bank or the own side, then a different currency on the other side; the exchange charges the owner's fee percentage (at least one unit, none for the owner) and moves the money with four sell commands. Native 0x005a59d0 has the same texts and eight sell calls; the rest of the body was not compared."
   },
   {
-    "functions": ["d2_ShowNetworkLoadDialog"],
+    "functions": ["main_ContinueNetworkGame"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Network load submenu (form Menu_CHOOSENETWORK): the host button loads the network save header, the join button opens the server browser in load mode, and either returns 1 when it succeeds."
@@ -669,7 +669,7 @@
     "reason": "Network save slot list (form menu\\loadgame_new, gamedata\\network): a click on slots 2 to 15 edits the save name, asks before overwriting an existing file, and sends system message 0xf with slot and name when saving is allowed; always returns 0."
   },
   {
-    "functions": ["d2_ShowObjectTooltip"],
+    "functions": ["hlp_ObjekteHandelsgut"],
     "verdict": "part-of",
     "machine": "ui-d2-scene-tooltip",
     "reason": "Builds the goods tooltip form for an item (weapon or plain variant): name, icon, price or weapon value, production time at the current building, the up to four ingredients and the building types that make or use it, and returns the form handle; it keeps no state. Native not compared."

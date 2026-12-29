@@ -178741,11 +178741,11 @@ kind = "FUNCTION"
 ["GOLD.0x004c02e0"]
 size = 387
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_UpdateVoiceQueue"
-symbol = "_d3snd_UpdateVoiceQueue"
+name = "snd_QueueManager"
+symbol = "_snd_QueueManager"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c"
@@ -178840,11 +178840,11 @@ kind = "FUNCTION"
 ["GOLD.0x004c0470"]
 size = 2542
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_UpdateRainSoundTier"
-symbol = "_d3snd_UpdateRainSoundTier"
+name = "snd_UpdateWeatherSfx"
+symbol = "_snd_UpdateWeatherSfx"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c"
@@ -178964,11 +178964,11 @@ updated_by = "test"
 ["GOLD.0x004c0e60"]
 size = 2621
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "gm_UpdateAmbientAudio"
-symbol = "_gm_UpdateAmbientAudio"
+name = "snd_UpdateAmbientSfx"
+symbol = "_snd_UpdateAmbientSfx"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c"
@@ -179064,11 +179064,11 @@ kind = "FUNCTION"
 ["GOLD.0x004c18a0"]
 size = 808
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_StartLocationTrack"
-symbol = "_msx_StartLocationTrack"
+name = "snd_TriggerLocationMsx"
+symbol = "_snd_TriggerLocationMsx"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c"
@@ -179164,11 +179164,11 @@ kind = "FUNCTION"
 ["GOLD.0x004c1bd0"]
 size = 956
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_SelectOutdoorTrack"
-symbol = "_msx_SelectOutdoorTrack"
+name = "snd_TriggerSeasonMsx"
+symbol = "_snd_TriggerSeasonMsx"
 kind = "FUNCTION"
 similarity = 97.470489
 moved_from = "src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c"
@@ -179304,11 +179304,11 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004c1fc0"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_FindGroupByKey"
-symbol = "_msx_FindGroupByKey"
+name = "snd_GetTrackByGebType"
+symbol = "_snd_GetTrackByGebType"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_FindGroupByKey.c"
@@ -179403,11 +179403,11 @@ kind = "FUNCTION"
 ["GOLD.0x004c2000"]
 size = 1008
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_StopOutdoorTrackOnSeason"
-symbol = "_msx_StopOutdoorTrackOnSeason"
+name = "snd_UpdateMsx"
+symbol = "_snd_UpdateMsx"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c"
@@ -179831,11 +179831,11 @@ kind = "FUNCTION"
 ["GOLD.0x004c2510"]
 size = 590
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PrepareVoiceSample"
-symbol = "_d3snd_PrepareVoiceSample"
+name = "snd_GetSpeechHandle"
+symbol = "_snd_GetSpeechHandle"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c"
@@ -179937,12 +179937,12 @@ updated_by = "test"
 ["GOLD.0x004c2760"]
 size = 107
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PlaySoundEffect"
+symbol = "_snd_Speech"
 kind = "FUNCTION"
-name = "d3snd_PlaySoundEffect"
+name = "snd_Speech"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffect.c"
 
@@ -179983,11 +179983,11 @@ updated_by = "test"
 ["GOLD.0x004c27d0"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_QueueSound"
-symbol = "_d3snd_QueueSound"
+name = "snd_SpeechQueued"
+symbol = "_snd_SpeechQueued"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_QueueSound.c"
@@ -180215,12 +180215,12 @@ kind = "FUNCTION"
 ["GOLD.0x004c2c00"]
 size = 101
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_FreeObjectSoundBanks"
+symbol = "_snd_UnloadLocationBanks"
 kind = "FUNCTION"
-name = "d3snd_FreeObjectSoundBanks"
+name = "snd_UnloadLocationBanks"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_FreeObjectSoundBanks.c"
 
@@ -180249,12 +180249,12 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004c2c70"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PlayObjectClickSound"
+symbol = "_snd_WorkerClick"
 kind = "FUNCTION"
-name = "d3snd_PlayObjectClickSound"
+name = "snd_WorkerClick"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayObjectClickSound.c"
 
@@ -180283,12 +180283,12 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004c2ce0"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PlaySelectedObjectClickSound"
+symbol = "_snd_WorkerGroupClick"
 kind = "FUNCTION"
-name = "d3snd_PlaySelectedObjectClickSound"
+name = "snd_WorkerGroupClick"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlaySelectedObjectClickSound.c"
 
@@ -180317,11 +180317,11 @@ measured_at = "2026-12-26T17:04:29+00:00"
 ["GOLD.0x004c2d20"]
 size = 526
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlayWorkerOrderVoice"
-symbol = "_d3snd_PlayWorkerOrderVoice"
+name = "snd_WorkerComment"
+symbol = "_snd_WorkerComment"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayWorkerOrderVoice.c"
@@ -180417,12 +180417,12 @@ kind = "FUNCTION"
 ["GOLD.0x004c2f30"]
 size = 417
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlayShopFavorGreeting"
+name = "snd_IntroductionCallback"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayShopFavorGreeting"
+symbol = "_snd_IntroductionCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c"
 
@@ -180457,11 +180457,11 @@ updated_by = "test"
 ["GOLD.0x004c30e0"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "snd_PlayMarketAmbient"
-symbol = "_snd_PlayMarketAmbient"
+name = "snd_InitMarket"
+symbol = "_snd_InitMarket"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/sound/sound_control.c"
@@ -180556,12 +180556,12 @@ kind = "FUNCTION"
 ["GOLD.0x004c3140"]
 size = 56
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_snd_StopMarketAmbient"
+symbol = "_snd_DestroyMarket"
 kind = "FUNCTION"
-name = "snd_StopMarketAmbient"
+name = "snd_DestroyMarket"
 similarity = 100.0
 moved_from = "src/Develop/Units/sound/sound_control.c"
 
@@ -264375,11 +264375,11 @@ updated_by = "test"
 ["GOLD.0x0052e080"]
 size = 110
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:10:22+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_DrawHoverTooltip"
-symbol = "_d2_DrawHoverTooltip"
+name = "sv_ShowStatusText"
+symbol = "_sv_ShowStatusText"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_hud_overlay_gold.c"
@@ -266022,11 +266022,11 @@ updated_by = "test"
 ["GOLD.0x0052f2f0"]
 size = 124
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T16:17:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:10:22+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d3_DrawDragSelectionBox"
-symbol = "_d3_DrawDragSelectionBox"
+name = "sv_DrawSelFrame"
+symbol = "_sv_DrawSelFrame"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -267699,11 +267699,11 @@ updated_by = "verify"
 ["GOLD.0x005309d0"]
 size = 3100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:10:22+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "main_RunFrameLoop"
-symbol = "_main_RunFrameLoop"
+name = "MASTER"
+symbol = "_MASTER"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c"
@@ -267811,12 +267811,12 @@ updated_by = "test"
 ["GOLD.0x005315f0"]
 size = 166
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_AdvanceGameClock"
+symbol = "_main_TimerEvent"
 kind = "FUNCTION"
-name = "gm_AdvanceGameClock"
+name = "main_TimerEvent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -267845,12 +267845,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x005316a0"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_DestroyGameWindow"
+symbol = "_main_CloseWindow"
 kind = "FUNCTION"
-name = "main_DestroyGameWindow"
+name = "main_CloseWindow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -267985,11 +267985,11 @@ kind = "FUNCTION"
 ["GOLD.0x00531700"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_ShutdownGameModules"
-symbol = "_main_ShutdownGameModules"
+name = "main_CloseGameEngine"
+symbol = "_main_CloseGameEngine"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
@@ -268084,11 +268084,11 @@ kind = "FUNCTION"
 ["GOLD.0x00531780"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_ShutdownEngine"
-symbol = "_main_ShutdownEngine"
+name = "main_CloseProg"
+symbol = "_main_CloseProg"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
@@ -268148,12 +268148,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x005317b0"]
 size = 627
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_WindowProc"
+name = "WindowProc"
 kind = "FUNCTION"
-symbol = "_main_WindowProc@16"
+symbol = "_WindowProc@16"
 similarity = 95.823095
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -268182,12 +268182,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00531a30"]
 size = 371
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_FormatGameVersion"
+symbol = "_main_BuildVersionString"
 kind = "FUNCTION"
-name = "main_FormatGameVersion"
+name = "main_BuildVersionString"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -268513,11 +268513,11 @@ kind = "FUNCTION"
 ["GOLD.0x00531cb0"]
 size = 1287
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_CreateGameWindowAndDevice"
-symbol = "_main_CreateGameWindowAndDevice"
+name = "main_OpenGfxEngine"
+symbol = "_main_OpenGfxEngine"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
@@ -268596,12 +268596,12 @@ updated_by = "test"
 size = 913
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_OpenEngine"
+symbol = "_main_OpenGameEngine"
 kind = "FUNCTION"
-name = "main_OpenEngine"
+name = "main_OpenGameEngine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -268636,11 +268636,11 @@ updated_by = "test"
 ["GOLD.0x00532560"]
 size = 520
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_CreateWindow"
-symbol = "_main_CreateWindow"
+name = "main_OpenWindow"
+symbol = "_main_OpenWindow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
@@ -268736,11 +268736,11 @@ kind = "FUNCTION"
 ["GOLD.0x00532770"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_LoadCitySelectionScene"
-symbol = "_main_LoadCitySelectionScene"
+name = "main_CreateCity"
+symbol = "_main_CreateCity"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
@@ -268841,11 +268841,11 @@ kind = "FUNCTION"
 ["GOLD.0x00532850"]
 size = 257
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ChoosePlayerCount"
-symbol = "_d2_ChoosePlayerCount"
+name = "main_ChoosePlayerCount"
+symbol = "_main_ChoosePlayerCount"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
@@ -268947,12 +268947,12 @@ updated_by = "test"
 ["GOLD.0x00532960"]
 size = 370
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_StartLocalSessionSetup"
+symbol = "_main_NewNetworkGame"
 kind = "FUNCTION"
-name = "d2_StartLocalSessionSetup"
+name = "main_NewNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -268981,11 +268981,11 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00532ae0"]
 size = 436
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "ls_LoadNetworkSaveHeader"
-symbol = "_ls_LoadNetworkSaveHeader"
+name = "main_LoadNetworkGame"
+symbol = "_main_LoadNetworkGame"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
@@ -269087,12 +269087,12 @@ updated_by = "test"
 ["GOLD.0x00532ca0"]
 size = 354
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_PromptNetworkHost"
+symbol = "_main_JoinNetworkGame"
 kind = "FUNCTION"
-name = "d2_PromptNetworkHost"
+name = "main_JoinNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -269121,11 +269121,11 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00532e10"]
 size = 1739
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowServerBrowser"
-symbol = "_d2_ShowServerBrowser"
+name = "main_SearchNetworkGame"
+symbol = "_main_SearchNetworkGame"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
@@ -269227,12 +269227,12 @@ updated_by = "test"
 ["GOLD.0x005334e0"]
 size = 309
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowNetworkLoadDialog"
+symbol = "_main_ContinueNetworkGame"
 kind = "FUNCTION"
-name = "d2_ShowNetworkLoadDialog"
+name = "main_ContinueNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -269261,12 +269261,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00533620"]
 size = 396
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowChooseNetworkDialog"
+symbol = "_main_ChooseNetwork"
 kind = "FUNCTION"
-name = "d2_ShowChooseNetworkDialog"
+name = "main_ChooseNetwork"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -269641,11 +269641,11 @@ kind = "FUNCTION"
 ["GOLD.0x00534560"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "ch_CreateCharacterAtSceneObject"
-symbol = "_ch_CreateCharacterAtSceneObject"
+name = "main_CreateCharacter"
+symbol = "_main_CreateCharacter"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -269806,11 +269806,11 @@ kind = "FUNCTION"
 ["GOLD.0x00534680"]
 size = 1312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseTalentDialog"
-symbol = "_d2_RunChooseTalentDialog"
+name = "main_ChooseCharacterTalentInfo"
+symbol = "_main_ChooseCharacterTalentInfo"
 kind = "FUNCTION"
 similarity = 94.535519
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -270024,11 +270024,11 @@ updated_by = "test"
 ["GOLD.0x00535a60"]
 size = 2014
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunParentProfessionSelection"
-symbol = "_d2_RunParentProfessionSelection"
+name = "main_ChooseCharacter"
+symbol = "_main_ChooseCharacter"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -270124,11 +270124,11 @@ kind = "FUNCTION"
 ["GOLD.0x00536240"]
 size = 496
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowChooseProfessionDialog"
-symbol = "_d2_ShowChooseProfessionDialog"
+name = "main_ChooseProfession"
+symbol = "_main_ChooseProfession"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -270242,11 +270242,11 @@ updated_by = "test"
 ["GOLD.0x00536430"]
 size = 1956
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChoosePlayerDialog"
-symbol = "_d2_RunChoosePlayerDialog"
+name = "main_ChoosePlayerSlow"
+symbol = "_main_ChoosePlayerSlow"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -270348,11 +270348,11 @@ updated_by = "test"
 ["GOLD.0x00536be0"]
 size = 1015
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseHistoryDialog"
-symbol = "_d2_RunChooseHistoryDialog"
+name = "main_ChooseHistory"
+symbol = "_main_ChooseHistory"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -270453,11 +270453,11 @@ updated_by = "test"
 ["GOLD.0x00536fe0"]
 size = 249
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseCharacterIntroDialog"
-symbol = "_d2_RunChooseCharacterIntroDialog"
+name = "main_ChooseStammbaum"
+symbol = "_main_ChooseStammbaum"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -270665,11 +270665,11 @@ updated_by = "test"
 ["GOLD.0x005372a0"]
 size = 496
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseOpponentsDialog"
-symbol = "_d2_RunChooseOpponentsDialog"
+name = "main_ChooseDifficulty"
+symbol = "_main_ChooseDifficulty"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -270771,11 +270771,11 @@ updated_by = "test"
 ["GOLD.0x00537490"]
 size = 1790
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseCityDialog"
-symbol = "_d2_RunChooseCityDialog"
+name = "main_ChooseCity"
+symbol = "_main_ChooseCity"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -270877,12 +270877,12 @@ updated_by = "test"
 ["GOLD.0x00537b90"]
 size = 73
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_StartSinglePlayerChooseCity"
+symbol = "_main_ChooseGame"
 kind = "FUNCTION"
-name = "d2_StartSinglePlayerChooseCity"
+name = "main_ChooseGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -270911,11 +270911,11 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00537be0"]
 size = 366
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowLoadingScreen"
-symbol = "_d2_ShowLoadingScreen"
+name = "main_LoadingFormAppears"
+symbol = "_main_LoadingFormAppears"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
@@ -271023,12 +271023,12 @@ updated_by = "test"
 ["GOLD.0x00537d50"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_SetProgressPercent"
+symbol = "_main_UpdateLoadingForm"
 kind = "FUNCTION"
-name = "d2_SetProgressPercent"
+name = "main_UpdateLoadingForm"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -271057,12 +271057,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00537dc0"]
 size = 113
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_UpdateSceneLoadProgress"
+symbol = "_main_HandleLoadingProgress"
 kind = "FUNCTION"
-name = "d2_UpdateSceneLoadProgress"
+name = "main_HandleLoadingProgress"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -271091,11 +271091,11 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00537e40"]
 size = 143
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_FadeOutToBlack"
-symbol = "_main_FadeOutToBlack"
+name = "main_LoadingFormDisappears"
+symbol = "_main_LoadingFormDisappears"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
@@ -271270,12 +271270,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00538040"]
 size = 337
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_InitGameSession"
+symbol = "_main_InitGame"
 kind = "FUNCTION"
-name = "gm_InitGameSession"
+name = "main_InitGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -271304,12 +271304,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x005381a0"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_ShutdownGameRuntime"
+name = "main_CloseGame"
 kind = "FUNCTION"
-symbol = "_gm_ShutdownGameRuntime"
+symbol = "_main_CloseGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -271440,11 +271440,11 @@ kind = "FUNCTION"
 size = 4402
 status = "RELOC"
 note = "Goal72 inferred role: Client round/day transition setup and entity refresh. Counterpart GOLDTL.0x00540020 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_BeginPlayerTurn"
-symbol = "_gm_BeginPlayerTurn"
+name = "main_RundenBeginnSpieler"
+symbol = "_main_RundenBeginnSpieler"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
@@ -271628,12 +271628,12 @@ updated_by = "test"
 ["GOLD.0x00539880"]
 size = 581
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_ResetDynastySlot"
+symbol = "_main_HotseatCleanUp"
 kind = "FUNCTION"
-name = "gm_ResetDynastySlot"
+name = "main_HotseatCleanUp"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -271662,11 +271662,11 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x00539ad0"]
 size = 2521
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunRoundSummaryDialog"
-symbol = "_d2_RunRoundSummaryDialog"
+name = "main_RundenEndeSpieler"
+symbol = "_main_RundenEndeSpieler"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
@@ -271844,12 +271844,12 @@ updated_by = "test"
 ["GOLD.0x0053a4b0"]
 size = 499
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_UpdateEntityAgingAndTraining"
+symbol = "_main_CheckMeister"
 kind = "FUNCTION"
-name = "gm_UpdateEntityAgingAndTraining"
+name = "main_CheckMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -271878,12 +271878,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x0053a6b0"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_ApplyHourlyEntityUpdates"
+symbol = "_main_CheckPlayer"
 kind = "FUNCTION"
-name = "gm_ApplyHourlyEntityUpdates"
+name = "main_CheckPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -271912,11 +271912,11 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x0053a780"]
 size = 3510
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_UpdateOwnerBuildings"
-symbol = "_gm_UpdateOwnerBuildings"
+name = "main_CheckBetriebe"
+symbol = "_main_CheckBetriebe"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
@@ -272018,11 +272018,11 @@ updated_by = "test"
 ["GOLD.0x0053b540"]
 size = 1349
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_RunRoundUpdate"
-symbol = "_gm_RunRoundUpdate"
+name = "main_RundenEnde"
+symbol = "_main_RundenEnde"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
@@ -272246,12 +272246,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x0053baa0"]
 size = 725
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_CreateSetupFamily"
+symbol = "_main_AllocHumanPlayer"
 kind = "FUNCTION"
-name = "gm_CreateSetupFamily"
+name = "main_AllocHumanPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -272280,11 +272280,11 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x0053bd80"]
 size = 3727
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_RunGameLoop"
-symbol = "_main_RunGameLoop"
+name = "main_PlayGame"
+symbol = "_main_PlayGame"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
@@ -272386,12 +272386,12 @@ updated_by = "test"
 ["GOLD.0x0053cc10"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_PlayIntroMovies"
+symbol = "_main_ShowIntro"
 kind = "FUNCTION"
-name = "main_PlayIntroMovies"
+name = "main_ShowIntro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -272420,12 +272420,12 @@ measured_at = "2026-12-27T14:12:33+00:00"
 ["GOLD.0x0053cda0"]
 size = 423
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_PlayOutroMovie"
+name = "main_ShowOutro"
 kind = "FUNCTION"
-symbol = "_main_PlayOutroMovie"
+symbol = "_main_ShowOutro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -309948,12 +309948,12 @@ updated_by = "test"
 ["GOLD.0x005880b0"]
 size = 17
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_main_ClearStartupBuffer"
+symbol = "_hlp_Init"
 kind = "FUNCTION"
-name = "main_ClearStartupBuffer"
+name = "hlp_Init"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_ClearStartupBuffer.c"
 
@@ -309987,11 +309987,11 @@ updated_by = "test"
 ["GOLD.0x005880d0"]
 size = 863
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_UpdateSceneTooltip"
-symbol = "_d2_UpdateSceneTooltip"
+name = "hlp_Check"
+symbol = "_hlp_Check"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c"
@@ -310158,12 +310158,12 @@ updated_by = "test"
 ["GOLD.0x00588430"]
 size = 419
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_d2_CreateGebaeudeTooltip"
+symbol = "_hlp_Gebaeude"
 kind = "FUNCTION"
-name = "d2_CreateGebaeudeTooltip"
+name = "hlp_Gebaeude"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateGebaeudeTooltip.c"
 
@@ -310192,11 +310192,11 @@ measured_at = "2026-12-27T14:12:36+00:00"
 ["GOLD.0x005885e0"]
 size = 1596
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_ShowObjectTooltip"
-symbol = "_d2_ShowObjectTooltip"
+name = "hlp_ObjekteHandelsgut"
+symbol = "_hlp_ObjekteHandelsgut"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowObjectTooltip.c"
@@ -310298,11 +310298,11 @@ updated_by = "test"
 ["GOLD.0x00588c20"]
 size = 598
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_OpenObjektUpgradeTooltip"
-symbol = "_d2_OpenObjektUpgradeTooltip"
+name = "hlp_ObjekteUpgrades"
+symbol = "_hlp_ObjekteUpgrades"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenObjektUpgradeTooltip.c"
@@ -310404,12 +310404,12 @@ updated_by = "test"
 ["GOLD.0x00588e80"]
 size = 169
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_d2_ShowContactTooltip"
+symbol = "_hlp_Contact"
 kind = "FUNCTION"
-name = "d2_ShowContactTooltip"
+name = "hlp_Contact"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowContactTooltip.c"
 
@@ -310605,11 +310605,11 @@ kind = "FUNCTION"
 ["GOLD.0x005896e0"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_ResetBookmarkSlots"
-symbol = "_d2_ResetBookmarkSlots"
+name = "htk_Init"
+symbol = "_htk_Init"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
@@ -310704,12 +310704,12 @@ kind = "FUNCTION"
 ["GOLD.0x00589720"]
 size = 113
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_PruneBookmarkSlots"
+symbol = "_htk_ValidateGebKeys"
 kind = "FUNCTION"
-name = "d2_PruneBookmarkSlots"
+name = "htk_ValidateGebKeys"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
 
@@ -310738,12 +310738,12 @@ measured_at = "2026-12-27T14:12:36+00:00"
 ["GOLD.0x005897a0"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_FocusBookmarkSlot"
+symbol = "_htk_CheckForQJ"
 kind = "FUNCTION"
-name = "d2_FocusBookmarkSlot"
+name = "htk_CheckForQJ"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
 
@@ -310784,12 +310784,12 @@ updated_by = "test"
 ["GOLD.0x00589840"]
 size = 256
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_SaveBookmarkSlot"
+symbol = "_htk_SetGebKey"
 kind = "FUNCTION"
-name = "d2_SaveBookmarkSlot"
+name = "htk_SetGebKey"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
 
@@ -310818,11 +310818,11 @@ measured_at = "2026-12-27T14:12:36+00:00"
 ["GOLD.0x00589940"]
 size = 1066
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_RunGebHotkeysDialog"
-symbol = "_d2_RunGebHotkeysDialog"
+name = "htk_Show"
+symbol = "_htk_Show"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
@@ -310924,12 +310924,12 @@ updated_by = "test"
 ["GOLD.0x00589d70"]
 size = 142
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_ls_SaveCameraBookmarks"
+symbol = "_htk_Save"
 kind = "FUNCTION"
-name = "ls_SaveCameraBookmarks"
+name = "htk_Save"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
 
@@ -310958,12 +310958,12 @@ measured_at = "2026-12-27T14:12:36+00:00"
 ["GOLD.0x00589e00"]
 size = 136
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_ls_LoadCameraBookmarks"
+symbol = "_htk_Load"
 kind = "FUNCTION"
-name = "ls_LoadCameraBookmarks"
+name = "htk_Load"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
 
@@ -310992,11 +310992,11 @@ measured_at = "2026-12-27T14:12:36+00:00"
 ["GOLD.0x00589e90"]
 size = 198
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_SaveScreenshot"
-symbol = "_d2_SaveScreenshot"
+name = "htk_GrabScreen"
+symbol = "_htk_GrabScreen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
@@ -311174,12 +311174,12 @@ updated_by = "test"
 ["GOLD.0x00589f60"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_main_ProcessGameHotkeys"
+symbol = "_htk_Handle"
 kind = "FUNCTION"
-name = "main_ProcessGameHotkeys"
+name = "htk_Handle"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
@@ -311208,12 +311208,12 @@ measured_at = "2026-12-27T14:12:36+00:00"
 ["GOLD.0x00589fc0"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_main_HandleHotkeyAction"
+symbol = "_htk_HandleSpecial"
 kind = "FUNCTION"
-name = "main_HandleHotkeyAction"
+name = "htk_HandleSpecial"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
 
@@ -311242,12 +311242,12 @@ measured_at = "2026-12-27T14:12:36+00:00"
 ["GOLD.0x0058a0d0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_SetBookmarkSlotEntity"
+symbol = "_htk_CreateGebKey"
 kind = "FUNCTION"
-name = "d2_SetBookmarkSlotEntity"
+name = "htk_CreateGebKey"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
 
@@ -311276,12 +311276,12 @@ measured_at = "2026-12-27T14:12:36+00:00"
 ["GOLD.0x0058a120"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_InitDefaultBookmarks"
+symbol = "_htk_SetPreSettings"
 kind = "FUNCTION"
-name = "d2_InitDefaultBookmarks"
+name = "htk_SetPreSettings"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
 
@@ -447873,12 +447873,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c02e0"]
 size = 387
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_UpdateVoiceQueue"
+name = "snd_QueueManager"
 kind = "FUNCTION"
-symbol = "_d3snd_UpdateVoiceQueue"
+symbol = "_snd_QueueManager"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c"
 
@@ -447907,12 +447907,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c0470"]
 size = 2542
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_UpdateRainSoundTier"
+name = "snd_UpdateWeatherSfx"
 kind = "FUNCTION"
-symbol = "_d3snd_UpdateRainSoundTier"
+symbol = "_snd_UpdateWeatherSfx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c"
 
@@ -447941,12 +447941,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c0e60"]
 size = 2621
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "gm_UpdateAmbientAudio"
+name = "snd_UpdateAmbientSfx"
 kind = "FUNCTION"
-symbol = "_gm_UpdateAmbientAudio"
+symbol = "_snd_UpdateAmbientSfx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c"
 
@@ -447975,12 +447975,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c18a0"]
 size = 808
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_StartLocationTrack"
+name = "snd_TriggerLocationMsx"
 kind = "FUNCTION"
-symbol = "_msx_StartLocationTrack"
+symbol = "_snd_TriggerLocationMsx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c"
 
@@ -448009,12 +448009,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c1bd0"]
 size = 956
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_SelectOutdoorTrack"
+name = "snd_TriggerSeasonMsx"
 kind = "FUNCTION"
-symbol = "_msx_SelectOutdoorTrack"
+symbol = "_snd_TriggerSeasonMsx"
 similarity = 97.470489
 moved_from = "src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c"
 
@@ -448077,12 +448077,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c1fc0"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_FindGroupByKey"
+name = "snd_GetTrackByGebType"
 kind = "FUNCTION"
-symbol = "_msx_FindGroupByKey"
+symbol = "_snd_GetTrackByGebType"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_FindGroupByKey.c"
 
@@ -448111,12 +448111,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c2000"]
 size = 1008
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_StopOutdoorTrackOnSeason"
+name = "snd_UpdateMsx"
 kind = "FUNCTION"
-symbol = "_msx_StopOutdoorTrackOnSeason"
+symbol = "_snd_UpdateMsx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c"
 
@@ -448281,12 +448281,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c2510"]
 size = 590
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PrepareVoiceSample"
+name = "snd_GetSpeechHandle"
 kind = "FUNCTION"
-symbol = "_d3snd_PrepareVoiceSample"
+symbol = "_snd_GetSpeechHandle"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c"
 
@@ -448321,12 +448321,12 @@ updated_by = "test"
 ["GOLDDE.0x004c2760"]
 size = 107
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlaySoundEffect"
+name = "snd_Speech"
 kind = "FUNCTION"
-symbol = "_d3snd_PlaySoundEffect"
+symbol = "_snd_Speech"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffect.c"
 
@@ -448355,12 +448355,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c27d0"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_QueueSound"
+name = "snd_SpeechQueued"
 kind = "FUNCTION"
-symbol = "_d3snd_QueueSound"
+symbol = "_snd_SpeechQueued"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_QueueSound.c"
 
@@ -448457,12 +448457,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c2c00"]
 size = 101
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_FreeObjectSoundBanks"
+name = "snd_UnloadLocationBanks"
 kind = "FUNCTION"
-symbol = "_d3snd_FreeObjectSoundBanks"
+symbol = "_snd_UnloadLocationBanks"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_FreeObjectSoundBanks.c"
 
@@ -448491,12 +448491,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c2c70"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlayObjectClickSound"
+name = "snd_WorkerClick"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayObjectClickSound"
+symbol = "_snd_WorkerClick"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayObjectClickSound.c"
 
@@ -448525,12 +448525,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c2ce0"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlaySelectedObjectClickSound"
+name = "snd_WorkerGroupClick"
 kind = "FUNCTION"
-symbol = "_d3snd_PlaySelectedObjectClickSound"
+symbol = "_snd_WorkerGroupClick"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlaySelectedObjectClickSound.c"
 
@@ -448559,12 +448559,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c2d20"]
 size = 526
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlayWorkerOrderVoice"
+name = "snd_WorkerComment"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayWorkerOrderVoice"
+symbol = "_snd_WorkerComment"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayWorkerOrderVoice.c"
 
@@ -448593,12 +448593,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c2f30"]
 size = 417
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlayShopFavorGreeting"
+name = "snd_IntroductionCallback"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayShopFavorGreeting"
+symbol = "_snd_IntroductionCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c"
 
@@ -448633,12 +448633,12 @@ updated_by = "test"
 ["GOLDDE.0x004c30e0"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "snd_PlayMarketAmbient"
+name = "snd_InitMarket"
 kind = "FUNCTION"
-symbol = "_snd_PlayMarketAmbient"
+symbol = "_snd_InitMarket"
 similarity = 100.0
 moved_from = "src/Develop/Units/sound/sound_control.c"
 
@@ -448667,12 +448667,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x004c3140"]
 size = 56
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "snd_StopMarketAmbient"
+name = "snd_DestroyMarket"
 kind = "FUNCTION"
-symbol = "_snd_StopMarketAmbient"
+symbol = "_snd_DestroyMarket"
 similarity = 100.0
 moved_from = "src/Develop/Units/sound/sound_control.c"
 
@@ -491829,12 +491829,12 @@ updated_by = "test"
 ["GOLDDE.0x0052e050"]
 size = 110
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T13:46:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:10:22+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d2_DrawHoverTooltip"
+name = "sv_ShowStatusText"
 kind = "FUNCTION"
-symbol = "_d2_DrawHoverTooltip"
+symbol = "_sv_ShowStatusText"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_hud_overlay_gold.c"
 
@@ -492490,12 +492490,12 @@ updated_by = "test"
 ["GOLDDE.0x0052f2c0"]
 size = 124
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:10:22+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "d3_DrawDragSelectionBox"
+name = "sv_DrawSelFrame"
 kind = "FUNCTION"
-symbol = "_d3_DrawDragSelectionBox"
+symbol = "_sv_DrawSelFrame"
 similarity = 100.0
 
 ["GOLDDE.0x0052f2c0".verification]
@@ -493271,12 +493271,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x005309a0"]
 size = 3100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:42+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:10:22+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "main_RunFrameLoop"
+name = "MASTER"
 kind = "FUNCTION"
-symbol = "_main_RunFrameLoop"
+symbol = "_MASTER"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c"
 
@@ -493311,12 +493311,12 @@ updated_by = "test"
 ["GOLDDE.0x005315c0"]
 size = 166
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_AdvanceGameClock"
+name = "main_TimerEvent"
 kind = "FUNCTION"
-symbol = "_gm_AdvanceGameClock"
+symbol = "_main_TimerEvent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493345,12 +493345,12 @@ measured_at = "2026-12-27T14:14:30+00:00"
 ["GOLDDE.0x00531670"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_DestroyGameWindow"
+name = "main_CloseWindow"
 kind = "FUNCTION"
-symbol = "_main_DestroyGameWindow"
+symbol = "_main_CloseWindow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493419,12 +493419,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005316d0"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_ShutdownGameModules"
+name = "main_CloseGameEngine"
 kind = "FUNCTION"
-symbol = "_main_ShutdownGameModules"
+symbol = "_main_CloseGameEngine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493453,12 +493453,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00531750"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_ShutdownEngine"
+name = "main_CloseProg"
 kind = "FUNCTION"
-symbol = "_main_ShutdownEngine"
+symbol = "_main_CloseProg"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493487,12 +493487,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00531780"]
 size = 627
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_WindowProc"
+name = "WindowProc"
 kind = "FUNCTION"
-symbol = "_main_WindowProc@16"
+symbol = "_WindowProc@16"
 similarity = 94.348894
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493521,12 +493521,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00531a00"]
 size = 333
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_FormatGameVersion"
+name = "main_BuildVersionString"
 kind = "FUNCTION"
-symbol = "_main_FormatGameVersion"
+symbol = "_main_BuildVersionString"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493703,12 +493703,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00531c50"]
 size = 1287
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_CreateGameWindowAndDevice"
+name = "main_OpenGfxEngine"
 kind = "FUNCTION"
-symbol = "_main_CreateGameWindowAndDevice"
+symbol = "_main_OpenGfxEngine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493756,12 +493756,12 @@ updated_by = "test"
 size = 911
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_OpenEngine"
+name = "main_OpenGameEngine"
 kind = "FUNCTION"
-symbol = "_main_OpenEngine"
+symbol = "_main_OpenGameEngine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493796,12 +493796,12 @@ updated_by = "test"
 ["GOLDDE.0x005324f0"]
 size = 520
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_CreateWindow"
+name = "main_OpenWindow"
 kind = "FUNCTION"
-symbol = "_main_CreateWindow"
+symbol = "_main_OpenWindow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493836,12 +493836,12 @@ updated_by = "test"
 ["GOLDDE.0x00532700"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_LoadCitySelectionScene"
+name = "main_CreateCity"
 kind = "FUNCTION"
-symbol = "_main_LoadCitySelectionScene"
+symbol = "_main_CreateCity"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493870,12 +493870,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005327e0"]
 size = 257
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ChoosePlayerCount"
+name = "main_ChoosePlayerCount"
 kind = "FUNCTION"
-symbol = "_d2_ChoosePlayerCount"
+symbol = "_main_ChoosePlayerCount"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493904,12 +493904,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005328f0"]
 size = 370
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_StartLocalSessionSetup"
+name = "main_NewNetworkGame"
 kind = "FUNCTION"
-symbol = "_d2_StartLocalSessionSetup"
+symbol = "_main_NewNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493938,12 +493938,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00532a70"]
 size = 436
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "ls_LoadNetworkSaveHeader"
+name = "main_LoadNetworkGame"
 kind = "FUNCTION"
-symbol = "_ls_LoadNetworkSaveHeader"
+symbol = "_main_LoadNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -493972,12 +493972,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00532c30"]
 size = 354
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_PromptNetworkHost"
+name = "main_JoinNetworkGame"
 kind = "FUNCTION"
-symbol = "_d2_PromptNetworkHost"
+symbol = "_main_JoinNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -494006,12 +494006,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00532da0"]
 size = 1739
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowServerBrowser"
+name = "main_SearchNetworkGame"
 kind = "FUNCTION"
-symbol = "_d2_ShowServerBrowser"
+symbol = "_main_SearchNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -494046,12 +494046,12 @@ updated_by = "test"
 ["GOLDDE.0x00533470"]
 size = 309
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowNetworkLoadDialog"
+name = "main_ContinueNetworkGame"
 kind = "FUNCTION"
-symbol = "_d2_ShowNetworkLoadDialog"
+symbol = "_main_ContinueNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -494080,12 +494080,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005335b0"]
 size = 396
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowChooseNetworkDialog"
+name = "main_ChooseNetwork"
 kind = "FUNCTION"
-symbol = "_d2_ShowChooseNetworkDialog"
+symbol = "_main_ChooseNetwork"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -494257,12 +494257,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005344f0"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "ch_CreateCharacterAtSceneObject"
+name = "main_CreateCharacter"
 kind = "FUNCTION"
-symbol = "_ch_CreateCharacterAtSceneObject"
+symbol = "_main_CreateCharacter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494291,12 +494291,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00534610"]
 size = 1312
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseTalentDialog"
+name = "main_ChooseCharacterTalentInfo"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseTalentDialog"
+symbol = "_main_ChooseCharacterTalentInfo"
 similarity = 93.640054
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494371,12 +494371,12 @@ updated_by = "test"
 ["GOLDDE.0x005359f0"]
 size = 2014
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunParentProfessionSelection"
+name = "main_ChooseCharacter"
 kind = "FUNCTION"
-symbol = "_d2_RunParentProfessionSelection"
+symbol = "_main_ChooseCharacter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494411,12 +494411,12 @@ updated_by = "test"
 ["GOLDDE.0x005361d0"]
 size = 1956
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChoosePlayerDialog"
+name = "main_ChoosePlayerSlow"
 kind = "FUNCTION"
-symbol = "_d2_RunChoosePlayerDialog"
+symbol = "_main_ChoosePlayerSlow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494451,12 +494451,12 @@ updated_by = "test"
 ["GOLDDE.0x00536980"]
 size = 1015
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseHistoryDialog"
+name = "main_ChooseHistory"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseHistoryDialog"
+symbol = "_main_ChooseHistory"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494490,12 +494490,12 @@ updated_by = "test"
 ["GOLDDE.0x00536d80"]
 size = 249
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseCharacterIntroDialog"
+name = "main_ChooseStammbaum"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseCharacterIntroDialog"
+symbol = "_main_ChooseStammbaum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494564,12 +494564,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00537040"]
 size = 496
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseOpponentsDialog"
+name = "main_ChooseDifficulty"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseOpponentsDialog"
+symbol = "_main_ChooseDifficulty"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494598,12 +494598,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00537230"]
 size = 1790
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseCityDialog"
+name = "main_ChooseCity"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseCityDialog"
+symbol = "_main_ChooseCity"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494638,12 +494638,12 @@ updated_by = "test"
 ["GOLDDE.0x00537930"]
 size = 73
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_StartSinglePlayerChooseCity"
+name = "main_ChooseGame"
 kind = "FUNCTION"
-symbol = "_d2_StartSinglePlayerChooseCity"
+symbol = "_main_ChooseGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494672,12 +494672,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00537980"]
 size = 366
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowLoadingScreen"
+name = "main_LoadingFormAppears"
 kind = "FUNCTION"
-symbol = "_d2_ShowLoadingScreen"
+symbol = "_main_LoadingFormAppears"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494706,12 +494706,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00537af0"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_SetProgressPercent"
+name = "main_UpdateLoadingForm"
 kind = "FUNCTION"
-symbol = "_d2_SetProgressPercent"
+symbol = "_main_UpdateLoadingForm"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494740,12 +494740,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00537b60"]
 size = 113
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_UpdateSceneLoadProgress"
+name = "main_HandleLoadingProgress"
 kind = "FUNCTION"
-symbol = "_d2_UpdateSceneLoadProgress"
+symbol = "_main_HandleLoadingProgress"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -494774,12 +494774,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00537be0"]
 size = 143
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_FadeOutToBlack"
+name = "main_LoadingFormDisappears"
 kind = "FUNCTION"
-symbol = "_main_FadeOutToBlack"
+symbol = "_main_LoadingFormDisappears"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -494882,12 +494882,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00537de0"]
 size = 337
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_InitGameSession"
+name = "main_InitGame"
 kind = "FUNCTION"
-symbol = "_gm_InitGameSession"
+symbol = "_main_InitGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -494916,12 +494916,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00537f40"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_ShutdownGameRuntime"
+name = "main_CloseGame"
 kind = "FUNCTION"
-symbol = "_gm_ShutdownGameRuntime"
+symbol = "_main_CloseGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -494984,12 +494984,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x005384e0"]
 size = 4402
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_BeginPlayerTurn"
+name = "main_RundenBeginnSpieler"
 kind = "FUNCTION"
-symbol = "_gm_BeginPlayerTurn"
+symbol = "_main_RundenBeginnSpieler"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495024,12 +495024,12 @@ updated_by = "test"
 ["GOLDDE.0x00539620"]
 size = 581
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_ResetDynastySlot"
+name = "main_HotseatCleanUp"
 kind = "FUNCTION"
-symbol = "_gm_ResetDynastySlot"
+symbol = "_main_HotseatCleanUp"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495058,12 +495058,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00539870"]
 size = 2521
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunRoundSummaryDialog"
+name = "main_RundenEndeSpieler"
 kind = "FUNCTION"
-symbol = "_d2_RunRoundSummaryDialog"
+symbol = "_main_RundenEndeSpieler"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495098,12 +495098,12 @@ updated_by = "test"
 ["GOLDDE.0x0053a250"]
 size = 499
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_UpdateEntityAgingAndTraining"
+name = "main_CheckMeister"
 kind = "FUNCTION"
-symbol = "_gm_UpdateEntityAgingAndTraining"
+symbol = "_main_CheckMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495132,12 +495132,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0053a450"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_ApplyHourlyEntityUpdates"
+name = "main_CheckPlayer"
 kind = "FUNCTION"
-symbol = "_gm_ApplyHourlyEntityUpdates"
+symbol = "_main_CheckPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495166,12 +495166,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0053a520"]
 size = 3510
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_UpdateOwnerBuildings"
+name = "main_CheckBetriebe"
 kind = "FUNCTION"
-symbol = "_gm_UpdateOwnerBuildings"
+symbol = "_main_CheckBetriebe"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495206,12 +495206,12 @@ updated_by = "test"
 ["GOLDDE.0x0053b2e0"]
 size = 1349
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_RunRoundUpdate"
+name = "main_RundenEnde"
 kind = "FUNCTION"
-symbol = "_gm_RunRoundUpdate"
+symbol = "_main_RundenEnde"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495274,12 +495274,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0053b840"]
 size = 725
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_CreateSetupFamily"
+name = "main_AllocHumanPlayer"
 kind = "FUNCTION"
-symbol = "_gm_CreateSetupFamily"
+symbol = "_main_AllocHumanPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495308,12 +495308,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0053bb20"]
 size = 3727
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_RunGameLoop"
+name = "main_PlayGame"
 kind = "FUNCTION"
-symbol = "_main_RunGameLoop"
+symbol = "_main_PlayGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495348,12 +495348,12 @@ updated_by = "test"
 ["GOLDDE.0x0053c9b0"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_PlayIntroMovies"
+name = "main_ShowIntro"
 kind = "FUNCTION"
-symbol = "_main_PlayIntroMovies"
+symbol = "_main_ShowIntro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -495382,12 +495382,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0053cb40"]
 size = 423
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_PlayOutroMovie"
+name = "main_ShowOutro"
 kind = "FUNCTION"
-symbol = "_main_PlayOutroMovie"
+symbol = "_main_ShowOutro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -516567,12 +516567,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00587de0"]
 size = 17
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "main_ClearStartupBuffer"
+name = "hlp_Init"
 kind = "FUNCTION"
-symbol = "_main_ClearStartupBuffer"
+symbol = "_hlp_Init"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_ClearStartupBuffer.c"
 
@@ -516606,12 +516606,12 @@ updated_by = "test"
 ["GOLDDE.0x00587e00"]
 size = 863
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_UpdateSceneTooltip"
+name = "hlp_Check"
 kind = "FUNCTION"
-symbol = "_d2_UpdateSceneTooltip"
+symbol = "_hlp_Check"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c"
 
@@ -516646,12 +516646,12 @@ updated_by = "test"
 ["GOLDDE.0x00588160"]
 size = 419
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_CreateGebaeudeTooltip"
+name = "hlp_Gebaeude"
 kind = "FUNCTION"
-symbol = "_d2_CreateGebaeudeTooltip"
+symbol = "_hlp_Gebaeude"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateGebaeudeTooltip.c"
 
@@ -516680,12 +516680,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00588310"]
 size = 1596
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_ShowObjectTooltip"
+name = "hlp_ObjekteHandelsgut"
 kind = "FUNCTION"
-symbol = "_d2_ShowObjectTooltip"
+symbol = "_hlp_ObjekteHandelsgut"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowObjectTooltip.c"
 
@@ -516720,12 +516720,12 @@ updated_by = "test"
 ["GOLDDE.0x00588950"]
 size = 598
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_OpenObjektUpgradeTooltip"
+name = "hlp_ObjekteUpgrades"
 kind = "FUNCTION"
-symbol = "_d2_OpenObjektUpgradeTooltip"
+symbol = "_hlp_ObjekteUpgrades"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenObjektUpgradeTooltip.c"
 
@@ -516754,12 +516754,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00588bb0"]
 size = 169
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_ShowContactTooltip"
+name = "hlp_Contact"
 kind = "FUNCTION"
-symbol = "_d2_ShowContactTooltip"
+symbol = "_hlp_Contact"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowContactTooltip.c"
 
@@ -516890,12 +516890,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589410"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_ResetBookmarkSlots"
+name = "htk_Init"
 kind = "FUNCTION"
-symbol = "_d2_ResetBookmarkSlots"
+symbol = "_htk_Init"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
@@ -516924,12 +516924,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589450"]
 size = 113
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_PruneBookmarkSlots"
+name = "htk_ValidateGebKeys"
 kind = "FUNCTION"
-symbol = "_d2_PruneBookmarkSlots"
+symbol = "_htk_ValidateGebKeys"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
 
@@ -516958,12 +516958,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x005894d0"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_FocusBookmarkSlot"
+name = "htk_CheckForQJ"
 kind = "FUNCTION"
-symbol = "_d2_FocusBookmarkSlot"
+symbol = "_htk_CheckForQJ"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
 
@@ -516992,12 +516992,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589570"]
 size = 256
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_SaveBookmarkSlot"
+name = "htk_SetGebKey"
 kind = "FUNCTION"
-symbol = "_d2_SaveBookmarkSlot"
+symbol = "_htk_SetGebKey"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
 
@@ -517026,12 +517026,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589670"]
 size = 1066
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_RunGebHotkeysDialog"
+name = "htk_Show"
 kind = "FUNCTION"
-symbol = "_d2_RunGebHotkeysDialog"
+symbol = "_htk_Show"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
@@ -517060,12 +517060,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589aa0"]
 size = 142
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "ls_SaveCameraBookmarks"
+name = "htk_Save"
 kind = "FUNCTION"
-symbol = "_ls_SaveCameraBookmarks"
+symbol = "_htk_Save"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
 
@@ -517094,12 +517094,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589b30"]
 size = 136
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "ls_LoadCameraBookmarks"
+name = "htk_Load"
 kind = "FUNCTION"
-symbol = "_ls_LoadCameraBookmarks"
+symbol = "_htk_Load"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
 
@@ -517128,12 +517128,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589bc0"]
 size = 198
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_SaveScreenshot"
+name = "htk_GrabScreen"
 kind = "FUNCTION"
-symbol = "_d2_SaveScreenshot"
+symbol = "_htk_GrabScreen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
 
@@ -517162,12 +517162,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589c90"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "main_ProcessGameHotkeys"
+name = "htk_Handle"
 kind = "FUNCTION"
-symbol = "_main_ProcessGameHotkeys"
+symbol = "_htk_Handle"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
@@ -517196,12 +517196,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589cf0"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "main_HandleHotkeyAction"
+name = "htk_HandleSpecial"
 kind = "FUNCTION"
-symbol = "_main_HandleHotkeyAction"
+symbol = "_htk_HandleSpecial"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
 
@@ -517230,12 +517230,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589e00"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_SetBookmarkSlotEntity"
+name = "htk_CreateGebKey"
 kind = "FUNCTION"
-symbol = "_d2_SetBookmarkSlotEntity"
+symbol = "_htk_CreateGebKey"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
 
@@ -517264,12 +517264,12 @@ measured_at = "2026-12-27T14:14:32+00:00"
 ["GOLDDE.0x00589e50"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_InitDefaultBookmarks"
+name = "htk_SetPreSettings"
 kind = "FUNCTION"
-symbol = "_d2_InitDefaultBookmarks"
+symbol = "_htk_SetPreSettings"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
 
@@ -517583,12 +517583,12 @@ updated_by = "test"
 ["GOLDDE.0x0058b880"]
 size = 496
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowChooseProfessionDialog"
+name = "main_ChooseProfession"
 kind = "FUNCTION"
-symbol = "_d2_ShowChooseProfessionDialog"
+symbol = "_main_ChooseProfession"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -614248,12 +614248,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004ae660"]
 size = 387
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_UpdateVoiceQueue"
+name = "snd_QueueManager"
 kind = "FUNCTION"
-symbol = "_d3snd_UpdateVoiceQueue"
+symbol = "_snd_QueueManager"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c"
 
@@ -614282,12 +614282,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004ae7f0"]
 size = 2542
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_UpdateRainSoundTier"
+name = "snd_UpdateWeatherSfx"
 kind = "FUNCTION"
-symbol = "_d3snd_UpdateRainSoundTier"
+symbol = "_snd_UpdateWeatherSfx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c"
 
@@ -614346,12 +614346,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004af1e0"]
 size = 2621
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "gm_UpdateAmbientAudio"
+name = "snd_UpdateAmbientSfx"
 kind = "FUNCTION"
-symbol = "_gm_UpdateAmbientAudio"
+symbol = "_snd_UpdateAmbientSfx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c"
 
@@ -614392,12 +614392,12 @@ updated_by = "test"
 ["GOLDDETL.0x004afc20"]
 size = 808
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_StartLocationTrack"
+name = "snd_TriggerLocationMsx"
 kind = "FUNCTION"
-symbol = "_msx_StartLocationTrack"
+symbol = "_snd_TriggerLocationMsx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c"
 
@@ -614426,12 +614426,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004aff50"]
 size = 956
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_SelectOutdoorTrack"
+name = "snd_TriggerSeasonMsx"
 kind = "FUNCTION"
-symbol = "_msx_SelectOutdoorTrack"
+symbol = "_snd_TriggerSeasonMsx"
 similarity = 97.470489
 moved_from = "src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c"
 
@@ -614494,12 +614494,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004b0340"]
 size = 64
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_FindGroupByKey"
+name = "snd_GetTrackByGebType"
 kind = "FUNCTION"
-symbol = "_msx_FindGroupByKey"
+symbol = "_snd_GetTrackByGebType"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_FindGroupByKey.c"
 
@@ -614528,12 +614528,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004b0380"]
 size = 1008
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "msx_StopOutdoorTrackOnSeason"
+name = "snd_UpdateMsx"
 kind = "FUNCTION"
-symbol = "_msx_StopOutdoorTrackOnSeason"
+symbol = "_snd_UpdateMsx"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c"
 
@@ -614710,12 +614710,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004b0890"]
 size = 590
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PrepareVoiceSample"
+name = "snd_GetSpeechHandle"
 kind = "FUNCTION"
-symbol = "_d3snd_PrepareVoiceSample"
+symbol = "_snd_GetSpeechHandle"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c"
 
@@ -614750,12 +614750,12 @@ updated_by = "test"
 ["GOLDDETL.0x004b0ae0"]
 size = 107
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlaySoundEffect"
+name = "snd_Speech"
 kind = "FUNCTION"
-symbol = "_d3snd_PlaySoundEffect"
+symbol = "_snd_Speech"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffect.c"
 
@@ -614796,12 +614796,12 @@ updated_by = "test"
 ["GOLDDETL.0x004b0b50"]
 size = 89
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_QueueSound"
+name = "snd_SpeechQueued"
 kind = "FUNCTION"
-symbol = "_d3snd_QueueSound"
+symbol = "_snd_SpeechQueued"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_QueueSound.c"
 
@@ -614898,12 +614898,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004b0f80"]
 size = 101
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_FreeObjectSoundBanks"
+name = "snd_UnloadLocationBanks"
 kind = "FUNCTION"
-symbol = "_d3snd_FreeObjectSoundBanks"
+symbol = "_snd_UnloadLocationBanks"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_FreeObjectSoundBanks.c"
 
@@ -614932,12 +614932,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004b0ff0"]
 size = 100
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlayObjectClickSound"
+name = "snd_WorkerClick"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayObjectClickSound"
+symbol = "_snd_WorkerClick"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayObjectClickSound.c"
 
@@ -614966,12 +614966,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004b1060"]
 size = 50
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlaySelectedObjectClickSound"
+name = "snd_WorkerGroupClick"
 kind = "FUNCTION"
-symbol = "_d3snd_PlaySelectedObjectClickSound"
+symbol = "_snd_WorkerGroupClick"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlaySelectedObjectClickSound.c"
 
@@ -615000,12 +615000,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004b10a0"]
 size = 526
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlayWorkerOrderVoice"
+name = "snd_WorkerComment"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayWorkerOrderVoice"
+symbol = "_snd_WorkerComment"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayWorkerOrderVoice.c"
 
@@ -615040,12 +615040,12 @@ updated_by = "test"
 ["GOLDDETL.0x004b12b0"]
 size = 417
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "d3snd_PlayShopFavorGreeting"
+name = "snd_IntroductionCallback"
 kind = "FUNCTION"
-symbol = "_d3snd_PlayShopFavorGreeting"
+symbol = "_snd_IntroductionCallback"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c"
 
@@ -615086,12 +615086,12 @@ updated_by = "test"
 ["GOLDDETL.0x004b1460"]
 size = 91
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "snd_PlayMarketAmbient"
+name = "snd_InitMarket"
 kind = "FUNCTION"
-symbol = "_snd_PlayMarketAmbient"
+symbol = "_snd_InitMarket"
 similarity = 100.0
 moved_from = "src/Develop/Units/sound/sound_control.c"
 
@@ -615120,12 +615120,12 @@ measured_at = "2026-12-26T17:05:52+00:00"
 ["GOLDDETL.0x004b14c0"]
 size = 56
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-name = "snd_StopMarketAmbient"
+name = "snd_DestroyMarket"
 kind = "FUNCTION"
-symbol = "_snd_StopMarketAmbient"
+symbol = "_snd_DestroyMarket"
 similarity = 100.0
 moved_from = "src/Develop/Units/sound/sound_control.c"
 
@@ -661224,12 +661224,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051ed60"]
 size = 3071
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T20:13:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:10:22+00:00"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-name = "main_RunFrameLoop"
+name = "MASTER"
 kind = "FUNCTION"
-symbol = "_main_RunFrameLoop"
+symbol = "_MASTER"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c"
 
@@ -661288,12 +661288,12 @@ updated_by = "test"
 ["GOLDDETL.0x0051f960"]
 size = 166
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_AdvanceGameClock"
+name = "main_TimerEvent"
 kind = "FUNCTION"
-symbol = "_gm_AdvanceGameClock"
+symbol = "_main_TimerEvent"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661322,12 +661322,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051fa10"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_DestroyGameWindow"
+name = "main_CloseWindow"
 kind = "FUNCTION"
-symbol = "_main_DestroyGameWindow"
+symbol = "_main_CloseWindow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661402,12 +661402,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051fa70"]
 size = 122
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_ShutdownGameModules"
+name = "main_CloseGameEngine"
 kind = "FUNCTION"
-symbol = "_main_ShutdownGameModules"
+symbol = "_main_CloseGameEngine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661436,12 +661436,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051faf0"]
 size = 47
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_ShutdownEngine"
+name = "main_CloseProg"
 kind = "FUNCTION"
-symbol = "_main_ShutdownEngine"
+symbol = "_main_CloseProg"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661470,12 +661470,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051fb20"]
 size = 551
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_WindowProc"
+name = "WindowProc"
 kind = "FUNCTION"
-symbol = "_main_WindowProc@16"
+symbol = "_WindowProc@16"
 similarity = 93.175074
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661504,12 +661504,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x0051fd50"]
 size = 333
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_FormatGameVersion"
+name = "main_BuildVersionString"
 kind = "FUNCTION"
-symbol = "_main_FormatGameVersion"
+symbol = "_main_BuildVersionString"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661754,12 +661754,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00520050"]
 size = 1190
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_CreateGameWindowAndDevice"
+name = "main_OpenGfxEngine"
 kind = "FUNCTION"
-symbol = "_main_CreateGameWindowAndDevice"
+symbol = "_main_OpenGfxEngine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661807,12 +661807,12 @@ updated_by = "test"
 size = 905
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_OpenEngine"
+name = "main_OpenGameEngine"
 kind = "FUNCTION"
-symbol = "_main_OpenEngine"
+symbol = "_main_OpenGameEngine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661847,12 +661847,12 @@ updated_by = "test"
 ["GOLDDETL.0x00520890"]
 size = 520
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_CreateWindow"
+name = "main_OpenWindow"
 kind = "FUNCTION"
-symbol = "_main_CreateWindow"
+symbol = "_main_OpenWindow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661881,12 +661881,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00520aa0"]
 size = 221
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_LoadCitySelectionScene"
+name = "main_CreateCity"
 kind = "FUNCTION"
-symbol = "_main_LoadCitySelectionScene"
+symbol = "_main_CreateCity"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661915,12 +661915,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00520b80"]
 size = 258
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ChoosePlayerCount"
+name = "main_ChoosePlayerCount"
 kind = "FUNCTION"
-symbol = "_d2_ChoosePlayerCount"
+symbol = "_main_ChoosePlayerCount"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661949,12 +661949,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00520c90"]
 size = 367
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_StartLocalSessionSetup"
+name = "main_NewNetworkGame"
 kind = "FUNCTION"
-symbol = "_d2_StartLocalSessionSetup"
+symbol = "_main_NewNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -661983,12 +661983,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00520e00"]
 size = 436
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "ls_LoadNetworkSaveHeader"
+name = "main_LoadNetworkGame"
 kind = "FUNCTION"
-symbol = "_ls_LoadNetworkSaveHeader"
+symbol = "_main_LoadNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -662029,12 +662029,12 @@ updated_by = "test"
 ["GOLDDETL.0x00520fc0"]
 size = 354
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_PromptNetworkHost"
+name = "main_JoinNetworkGame"
 kind = "FUNCTION"
-symbol = "_d2_PromptNetworkHost"
+symbol = "_main_JoinNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -662063,12 +662063,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00521130"]
 size = 1771
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowServerBrowser"
+name = "main_SearchNetworkGame"
 kind = "FUNCTION"
-symbol = "_d2_ShowServerBrowser"
+symbol = "_main_SearchNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -662109,12 +662109,12 @@ updated_by = "test"
 ["GOLDDETL.0x00521820"]
 size = 309
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowNetworkLoadDialog"
+name = "main_ContinueNetworkGame"
 kind = "FUNCTION"
-symbol = "_d2_ShowNetworkLoadDialog"
+symbol = "_main_ContinueNetworkGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -662143,12 +662143,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00521960"]
 size = 396
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowChooseNetworkDialog"
+name = "main_ChooseNetwork"
 kind = "FUNCTION"
-symbol = "_d2_ShowChooseNetworkDialog"
+symbol = "_main_ChooseNetwork"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -662326,12 +662326,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00522890"]
 size = 273
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "ch_CreateCharacterAtSceneObject"
+name = "main_CreateCharacter"
 kind = "FUNCTION"
-symbol = "_ch_CreateCharacterAtSceneObject"
+symbol = "_main_CreateCharacter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662360,12 +662360,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x005229b0"]
 size = 1280
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseTalentDialog"
+name = "main_ChooseCharacterTalentInfo"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseTalentDialog"
+symbol = "_main_ChooseCharacterTalentInfo"
 similarity = 95.211267
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662464,12 +662464,12 @@ updated_by = "test"
 ["GOLDDETL.0x00523d60"]
 size = 2012
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunParentProfessionSelection"
+name = "main_ChooseCharacter"
 kind = "FUNCTION"
-symbol = "_d2_RunParentProfessionSelection"
+symbol = "_main_ChooseCharacter"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662504,12 +662504,12 @@ updated_by = "test"
 ["GOLDDETL.0x00524540"]
 size = 493
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowChooseProfessionDialog"
+name = "main_ChooseProfession"
 kind = "FUNCTION"
-symbol = "_d2_ShowChooseProfessionDialog"
+symbol = "_main_ChooseProfession"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662538,12 +662538,12 @@ measured_at = "2026-12-27T14:09:49+00:00"
 ["GOLDDETL.0x00524730"]
 size = 1936
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChoosePlayerDialog"
+name = "main_ChoosePlayerSlow"
 kind = "FUNCTION"
-symbol = "_d2_RunChoosePlayerDialog"
+symbol = "_main_ChoosePlayerSlow"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662578,12 +662578,12 @@ updated_by = "test"
 ["GOLDDETL.0x00524ec0"]
 size = 1016
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseHistoryDialog"
+name = "main_ChooseHistory"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseHistoryDialog"
+symbol = "_main_ChooseHistory"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662652,12 +662652,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x005253c0"]
 size = 250
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseCharacterIntroDialog"
+name = "main_ChooseStammbaum"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseCharacterIntroDialog"
+symbol = "_main_ChooseStammbaum"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662720,12 +662720,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00525680"]
 size = 497
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseOpponentsDialog"
+name = "main_ChooseDifficulty"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseOpponentsDialog"
+symbol = "_main_ChooseDifficulty"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662754,12 +662754,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00525880"]
 size = 1778
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunChooseCityDialog"
+name = "main_ChooseCity"
 kind = "FUNCTION"
-symbol = "_d2_RunChooseCityDialog"
+symbol = "_main_ChooseCity"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662800,12 +662800,12 @@ updated_by = "test"
 ["GOLDDETL.0x00525f80"]
 size = 73
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_StartSinglePlayerChooseCity"
+name = "main_ChooseGame"
 kind = "FUNCTION"
-symbol = "_d2_StartSinglePlayerChooseCity"
+symbol = "_main_ChooseGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662834,12 +662834,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00525fd0"]
 size = 355
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_ShowLoadingScreen"
+name = "main_LoadingFormAppears"
 kind = "FUNCTION"
-symbol = "_d2_ShowLoadingScreen"
+symbol = "_main_LoadingFormAppears"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662868,12 +662868,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00526140"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_SetProgressPercent"
+name = "main_UpdateLoadingForm"
 kind = "FUNCTION"
-symbol = "_d2_SetProgressPercent"
+symbol = "_main_UpdateLoadingForm"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662902,12 +662902,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x005261b0"]
 size = 113
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_UpdateSceneLoadProgress"
+name = "main_HandleLoadingProgress"
 kind = "FUNCTION"
-symbol = "_d2_UpdateSceneLoadProgress"
+symbol = "_main_HandleLoadingProgress"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -662936,12 +662936,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00526230"]
 size = 140
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_FadeOutToBlack"
+name = "main_LoadingFormDisappears"
 kind = "FUNCTION"
-symbol = "_main_FadeOutToBlack"
+symbol = "_main_LoadingFormDisappears"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663038,12 +663038,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00526430"]
 size = 337
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_InitGameSession"
+name = "main_InitGame"
 kind = "FUNCTION"
-symbol = "_gm_InitGameSession"
+symbol = "_main_InitGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663072,12 +663072,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00526590"]
 size = 509
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_ShutdownGameRuntime"
+name = "main_CloseGame"
 kind = "FUNCTION"
-symbol = "_gm_ShutdownGameRuntime"
+symbol = "_main_CloseGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663140,12 +663140,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00526b30"]
 size = 4393
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_BeginPlayerTurn"
+name = "main_RundenBeginnSpieler"
 kind = "FUNCTION"
-symbol = "_gm_BeginPlayerTurn"
+symbol = "_main_RundenBeginnSpieler"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663186,12 +663186,12 @@ updated_by = "test"
 ["GOLDDETL.0x00527c60"]
 size = 581
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_ResetDynastySlot"
+name = "main_HotseatCleanUp"
 kind = "FUNCTION"
-symbol = "_gm_ResetDynastySlot"
+symbol = "_main_HotseatCleanUp"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663220,12 +663220,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00527eb0"]
 size = 2511
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "d2_RunRoundSummaryDialog"
+name = "main_RundenEndeSpieler"
 kind = "FUNCTION"
-symbol = "_d2_RunRoundSummaryDialog"
+symbol = "_main_RundenEndeSpieler"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663260,12 +663260,12 @@ updated_by = "test"
 ["GOLDDETL.0x00528880"]
 size = 499
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_UpdateEntityAgingAndTraining"
+name = "main_CheckMeister"
 kind = "FUNCTION"
-symbol = "_gm_UpdateEntityAgingAndTraining"
+symbol = "_main_CheckMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663294,12 +663294,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00528a80"]
 size = 202
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_ApplyHourlyEntityUpdates"
+name = "main_CheckPlayer"
 kind = "FUNCTION"
-symbol = "_gm_ApplyHourlyEntityUpdates"
+symbol = "_main_CheckPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663328,12 +663328,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x00528b50"]
 size = 3510
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_UpdateOwnerBuildings"
+name = "main_CheckBetriebe"
 kind = "FUNCTION"
-symbol = "_gm_UpdateOwnerBuildings"
+symbol = "_main_CheckBetriebe"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663368,12 +663368,12 @@ updated_by = "test"
 ["GOLDDETL.0x00529910"]
 size = 1349
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_RunRoundUpdate"
+name = "main_RundenEnde"
 kind = "FUNCTION"
-symbol = "_gm_RunRoundUpdate"
+symbol = "_main_RundenEnde"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663508,12 +663508,12 @@ kind = "FUNCTION"
 ["GOLDDETL.0x00529e70"]
 size = 725
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_CreateSetupFamily"
+name = "main_AllocHumanPlayer"
 kind = "FUNCTION"
-symbol = "_gm_CreateSetupFamily"
+symbol = "_main_AllocHumanPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663542,12 +663542,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x0052a150"]
 size = 3724
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_RunGameLoop"
+name = "main_PlayGame"
 kind = "FUNCTION"
-symbol = "_main_RunGameLoop"
+symbol = "_main_PlayGame"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663588,12 +663588,12 @@ updated_by = "test"
 ["GOLDDETL.0x0052afe0"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_PlayIntroMovies"
+name = "main_ShowIntro"
 kind = "FUNCTION"
-symbol = "_main_PlayIntroMovies"
+symbol = "_main_ShowIntro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -663622,12 +663622,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 ["GOLDDETL.0x0052b170"]
 size = 420
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_PlayOutroMovie"
+name = "main_ShowOutro"
 kind = "FUNCTION"
-symbol = "_main_PlayOutroMovie"
+symbol = "_main_ShowOutro"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -685524,12 +685524,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x00576300"]
 size = 17
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "main_ClearStartupBuffer"
+name = "hlp_Init"
 kind = "FUNCTION"
-symbol = "_main_ClearStartupBuffer"
+symbol = "_hlp_Init"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_ClearStartupBuffer.c"
 
@@ -685569,12 +685569,12 @@ updated_by = "verify"
 ["GOLDDETL.0x00576320"]
 size = 862
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_UpdateSceneTooltip"
+name = "hlp_Check"
 kind = "FUNCTION"
-symbol = "_d2_UpdateSceneTooltip"
+symbol = "_hlp_Check"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c"
 
@@ -685615,12 +685615,12 @@ updated_by = "test"
 ["GOLDDETL.0x00576680"]
 size = 419
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_CreateGebaeudeTooltip"
+name = "hlp_Gebaeude"
 kind = "FUNCTION"
-symbol = "_d2_CreateGebaeudeTooltip"
+symbol = "_hlp_Gebaeude"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateGebaeudeTooltip.c"
 
@@ -685649,12 +685649,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x00576830"]
 size = 1550
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_ShowObjectTooltip"
+name = "hlp_ObjekteHandelsgut"
 kind = "FUNCTION"
-symbol = "_d2_ShowObjectTooltip"
+symbol = "_hlp_ObjekteHandelsgut"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowObjectTooltip.c"
 
@@ -685689,12 +685689,12 @@ updated_by = "test"
 ["GOLDDETL.0x00576e40"]
 size = 587
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_OpenObjektUpgradeTooltip"
+name = "hlp_ObjekteUpgrades"
 kind = "FUNCTION"
-symbol = "_d2_OpenObjektUpgradeTooltip"
+symbol = "_hlp_ObjekteUpgrades"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_OpenObjektUpgradeTooltip.c"
 
@@ -685723,12 +685723,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x00577090"]
 size = 169
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-name = "d2_ShowContactTooltip"
+name = "hlp_Contact"
 kind = "FUNCTION"
-symbol = "_d2_ShowContactTooltip"
+symbol = "_hlp_Contact"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ShowContactTooltip.c"
 
@@ -685859,12 +685859,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x005778f0"]
 size = 63
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_ResetBookmarkSlots"
+name = "htk_Init"
 kind = "FUNCTION"
-symbol = "_d2_ResetBookmarkSlots"
+symbol = "_htk_Init"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
@@ -685893,12 +685893,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x00577930"]
 size = 113
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:13+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_PruneBookmarkSlots"
+name = "htk_ValidateGebKeys"
 kind = "FUNCTION"
-symbol = "_d2_PruneBookmarkSlots"
+symbol = "_htk_ValidateGebKeys"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
 
@@ -685927,12 +685927,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x005779b0"]
 size = 151
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_FocusBookmarkSlot"
+name = "htk_CheckForQJ"
 kind = "FUNCTION"
-symbol = "_d2_FocusBookmarkSlot"
+symbol = "_htk_CheckForQJ"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
 
@@ -685961,12 +685961,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x00577a50"]
 size = 256
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:25+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_SaveBookmarkSlot"
+name = "htk_SetGebKey"
 kind = "FUNCTION"
-symbol = "_d2_SaveBookmarkSlot"
+symbol = "_htk_SetGebKey"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
 
@@ -685995,12 +685995,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x00577b50"]
 size = 1073
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_RunGebHotkeysDialog"
+name = "htk_Show"
 kind = "FUNCTION"
-symbol = "_d2_RunGebHotkeysDialog"
+symbol = "_htk_Show"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
@@ -686047,12 +686047,12 @@ updated_by = "test"
 ["GOLDDETL.0x00577f90"]
 size = 142
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "ls_SaveCameraBookmarks"
+name = "htk_Save"
 kind = "FUNCTION"
-symbol = "_ls_SaveCameraBookmarks"
+symbol = "_htk_Save"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
 
@@ -686081,12 +686081,12 @@ measured_at = "2026-12-27T14:09:56+00:00"
 ["GOLDDETL.0x00578020"]
 size = 136
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:37+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "ls_LoadCameraBookmarks"
+name = "htk_Load"
 kind = "FUNCTION"
-symbol = "_ls_LoadCameraBookmarks"
+symbol = "_htk_Load"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
 
@@ -686115,12 +686115,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x005780b0"]
 size = 111
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_SaveScreenshot"
+name = "htk_GrabScreen"
 kind = "FUNCTION"
-symbol = "_d2_SaveScreenshot"
+symbol = "_htk_GrabScreen"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
 
@@ -686149,12 +686149,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x00578120"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "main_ProcessGameHotkeys"
+name = "htk_Handle"
 kind = "FUNCTION"
-symbol = "_main_ProcessGameHotkeys"
+symbol = "_htk_Handle"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
@@ -686183,12 +686183,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x00578180"]
 size = 264
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:08:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "main_HandleHotkeyAction"
+name = "htk_HandleSpecial"
 kind = "FUNCTION"
-symbol = "_main_HandleHotkeyAction"
+symbol = "_htk_HandleSpecial"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
 
@@ -686217,12 +686217,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x00578290"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_SetBookmarkSlotEntity"
+name = "htk_CreateGebKey"
 kind = "FUNCTION"
-symbol = "_d2_SetBookmarkSlotEntity"
+symbol = "_htk_CreateGebKey"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
 
@@ -686251,12 +686251,12 @@ measured_at = "2026-12-27T14:09:57+00:00"
 ["GOLDDETL.0x005782e0"]
 size = 184
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T19:09:08+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-name = "d2_InitDefaultBookmarks"
+name = "htk_SetPreSettings"
 kind = "FUNCTION"
-symbol = "_d2_InitDefaultBookmarks"
+symbol = "_htk_SetPreSettings"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
 
@@ -857928,12 +857928,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c0b40"]
 size = 387
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_UpdateVoiceQueue"
+symbol = "_snd_QueueManager"
 kind = "FUNCTION"
-name = "d3snd_UpdateVoiceQueue"
+name = "snd_QueueManager"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c"
 
 ["GOLDTL.0x004c0b40".verification]
@@ -857975,11 +857975,11 @@ updated_by = "verify"
 ["GOLDTL.0x004c0cd0"]
 size = 2542
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_UpdateRainSoundTier"
-name = "d3snd_UpdateRainSoundTier"
+symbol = "_snd_UpdateWeatherSfx"
+name = "snd_UpdateWeatherSfx"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c"
 
@@ -858046,11 +858046,11 @@ updated_by = "verify"
 ["GOLDTL.0x004c16c0"]
 size = 2621
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_gm_UpdateAmbientAudio"
-name = "gm_UpdateAmbientAudio"
+symbol = "_snd_UpdateAmbientSfx"
+name = "snd_UpdateAmbientSfx"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c"
 
@@ -858205,12 +858205,12 @@ measured_at = "2026-10-23T10:33:58+00:00"
 ["GOLDTL.0x004c2100"]
 size = 808
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_msx_StartLocationTrack"
+symbol = "_snd_TriggerLocationMsx"
 kind = "FUNCTION"
-name = "msx_StartLocationTrack"
+name = "snd_TriggerLocationMsx"
 moved_from = "src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c"
 
 ["GOLDTL.0x004c2100".verification]
@@ -858240,11 +858240,11 @@ updated_by = "verify"
 ["GOLDTL.0x004c2430"]
 size = 956
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_msx_SelectOutdoorTrack"
-name = "msx_SelectOutdoorTrack"
+symbol = "_snd_TriggerSeasonMsx"
+name = "snd_TriggerSeasonMsx"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c"
 
@@ -858340,12 +858340,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c2820"]
 size = 64
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_msx_FindGroupByKey"
+symbol = "_snd_GetTrackByGebType"
 kind = "FUNCTION"
-name = "msx_FindGroupByKey"
+name = "snd_GetTrackByGebType"
 moved_from = "src/Develop/DieGildeAddOn/game/msx_FindGroupByKey.c"
 
 ["GOLDTL.0x004c2820".verification]
@@ -858375,11 +858375,11 @@ updated_by = "verify"
 ["GOLDTL.0x004c2860"]
 size = 1008
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_msx_StopOutdoorTrackOnSeason"
-name = "msx_StopOutdoorTrackOnSeason"
+symbol = "_snd_UpdateMsx"
+name = "snd_UpdateMsx"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c"
 
@@ -858677,11 +858677,11 @@ measured_at = "2026-12-27T10:36:17+00:00"
 ["GOLDTL.0x004c2de0"]
 size = 590
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PrepareVoiceSample"
-name = "d3snd_PrepareVoiceSample"
+symbol = "_snd_GetSpeechHandle"
+name = "snd_GetSpeechHandle"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c"
 
@@ -858724,12 +858724,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c3030"]
 size = 107
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PlaySoundEffect"
+symbol = "_snd_Speech"
 kind = "FUNCTION"
-name = "d3snd_PlaySoundEffect"
+name = "snd_Speech"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffect.c"
 
 ["GOLDTL.0x004c3030".verification]
@@ -858771,12 +858771,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c30a0"]
 size = 89
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_QueueSound"
+symbol = "_snd_SpeechQueued"
 kind = "FUNCTION"
-name = "d3snd_QueueSound"
+name = "snd_SpeechQueued"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_QueueSound.c"
 
 ["GOLDTL.0x004c30a0".verification]
@@ -858876,12 +858876,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c34d0"]
 size = 101
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_FreeObjectSoundBanks"
+symbol = "_snd_UnloadLocationBanks"
 kind = "FUNCTION"
-name = "d3snd_FreeObjectSoundBanks"
+name = "snd_UnloadLocationBanks"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_FreeObjectSoundBanks.c"
 
 ["GOLDTL.0x004c34d0".verification]
@@ -858911,12 +858911,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c3540"]
 size = 100
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PlayObjectClickSound"
+symbol = "_snd_WorkerClick"
 kind = "FUNCTION"
-name = "d3snd_PlayObjectClickSound"
+name = "snd_WorkerClick"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayObjectClickSound.c"
 
 ["GOLDTL.0x004c3540".verification]
@@ -858946,12 +858946,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c35b0"]
 size = 50
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PlaySelectedObjectClickSound"
+symbol = "_snd_WorkerGroupClick"
 kind = "FUNCTION"
-name = "d3snd_PlaySelectedObjectClickSound"
+name = "snd_WorkerGroupClick"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlaySelectedObjectClickSound.c"
 
 ["GOLDTL.0x004c35b0".verification]
@@ -858982,11 +858982,11 @@ updated_by = "verify"
 size = 526
 status = "EXACT"
 note = "Incorrect legacy source binding retired; actual native routine remains unreversed. Native has no packet arguments: it aggregates city/vote records and selects localized announcement messages. It neither consumes a production command nor updates inventories. Historical comparison is retained, not a current source claim. Native Kuna receipt: .scratch/goal34/tl-4c35f0-kuna.c"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PlayWorkerOrderVoice"
-name = "d3snd_PlayWorkerOrderVoice"
+symbol = "_snd_WorkerComment"
+name = "snd_WorkerComment"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayWorkerOrderVoice.c"
 
@@ -859059,11 +859059,11 @@ updated_by = "verify"
 ["GOLDTL.0x004c3800"]
 size = 417
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_d3snd_PlayShopFavorGreeting"
-name = "d3snd_PlayShopFavorGreeting"
+symbol = "_snd_IntroductionCallback"
+name = "snd_IntroductionCallback"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c"
 
@@ -859154,12 +859154,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c39b0"]
 size = 91
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_snd_PlayMarketAmbient"
+symbol = "_snd_InitMarket"
 kind = "FUNCTION"
-name = "snd_PlayMarketAmbient"
+name = "snd_InitMarket"
 moved_from = "src/Develop/Units/sound/sound_control.c"
 
 ["GOLDTL.0x004c39b0".verification]
@@ -859189,12 +859189,12 @@ updated_by = "verify"
 ["GOLDTL.0x004c3a10"]
 size = 56
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:57+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:11:12+00:00"
 file = "src/Develop/DieGildeAddOn/game/sound_control.c"
-symbol = "_snd_StopMarketAmbient"
+symbol = "_snd_DestroyMarket"
 kind = "FUNCTION"
-name = "snd_StopMarketAmbient"
+name = "snd_DestroyMarket"
 moved_from = "src/Develop/Units/sound/sound_control.c"
 
 ["GOLDTL.0x004c3a10".verification]
@@ -921422,11 +921422,11 @@ measured_at = "2026-12-27T14:07:03+00:00"
 size = 3071
 status = "EXACT"
 note = "Goal63 native mapping. Role mapping only; original identifier unresolved. UI master registration/dispatch routine. Generic MASTER diagnostic alone does not establish a unique original identifier. Evidence: 0x537542 -> 0x6a33f4: MASTER(): Function already registrated!. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
-name = "main_RunFrameLoop"
+updated_by = "rename"
+updated_at = "2026-12-29T04:10:22+00:00"
+name = "MASTER"
 file = "src/Develop/DieGildeAddOn/main/hud.c"
-symbol = "_main_RunFrameLoop"
+symbol = "_MASTER"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c"
 
@@ -921576,12 +921576,12 @@ updated_by = "verify"
 ["GOLDTL.0x00538060"]
 size = 166
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_AdvanceGameClock"
+symbol = "_main_TimerEvent"
 kind = "FUNCTION"
-name = "gm_AdvanceGameClock"
+name = "main_TimerEvent"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x00538060".verification]
@@ -921652,12 +921652,12 @@ updated_by = "verify"
 ["GOLDTL.0x00538140"]
 size = 31
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_DestroyGameWindow"
+symbol = "_main_CloseWindow"
 kind = "FUNCTION"
-name = "main_DestroyGameWindow"
+name = "main_CloseWindow"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x00538140".verification]
@@ -921728,12 +921728,12 @@ updated_by = "verify"
 ["GOLDTL.0x005381a0"]
 size = 122
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_ShutdownGameModules"
+symbol = "_main_CloseGameEngine"
 kind = "FUNCTION"
-name = "main_ShutdownGameModules"
+name = "main_CloseGameEngine"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x005381a0".verification]
@@ -921764,12 +921764,12 @@ updated_by = "verify"
 size = 47
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_ShutdownEngine"
-symbol = "_main_ShutdownEngine"
+name = "main_CloseProg"
+symbol = "_main_CloseProg"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 [["GOLDTL.0x00538220".status_history]]
@@ -921812,12 +921812,12 @@ measured_at = "2026-12-27T14:07:03+00:00"
 size = 551
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_WindowProc"
-symbol = "_main_WindowProc@16"
+name = "WindowProc"
+symbol = "_WindowProc@16"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 [["GOLDTL.0x00538250".status_history]]
@@ -921865,12 +921865,12 @@ measured_at = "2026-12-27T14:07:03+00:00"
 ["GOLDTL.0x00538480"]
 size = 118
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowEndRoundDialog"
+symbol = "_main_RundeBeenden"
 kind = "FUNCTION"
-name = "d2_ShowEndRoundDialog"
+name = "main_RundeBeenden"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x00538480".verification]
@@ -921900,12 +921900,12 @@ updated_by = "verify"
 ["GOLDTL.0x00538500"]
 size = 371
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_FormatGameVersion"
+symbol = "_main_BuildVersionString"
 kind = "FUNCTION"
-name = "main_FormatGameVersion"
+name = "main_BuildVersionString"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x00538500".verification]
@@ -922250,11 +922250,11 @@ updated_by = "verify"
 ["GOLDTL.0x00538850"]
 size = 1190
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_CreateGameWindowAndDevice"
-name = "main_CreateGameWindowAndDevice"
+symbol = "_main_OpenGfxEngine"
+name = "main_OpenGfxEngine"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -922316,12 +922316,12 @@ updated_by = "verify"
 size = 907
 status = "EXACT"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_OpenEngine"
+symbol = "_main_OpenGameEngine"
 kind = "FUNCTION"
-name = "main_OpenEngine"
+name = "main_OpenGameEngine"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x00538d00".verification]
@@ -922351,12 +922351,12 @@ updated_by = "verify"
 ["GOLDTL.0x00539090"]
 size = 520
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_CreateWindow"
+symbol = "_main_OpenWindow"
 kind = "FUNCTION"
-name = "main_CreateWindow"
+name = "main_OpenWindow"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x00539090".verification]
@@ -922386,12 +922386,12 @@ updated_by = "verify"
 ["GOLDTL.0x005392a0"]
 size = 221
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_LoadCitySelectionScene"
+symbol = "_main_CreateCity"
 kind = "FUNCTION"
-name = "main_LoadCitySelectionScene"
+name = "main_CreateCity"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x005392a0".verification]
@@ -922433,12 +922433,12 @@ updated_by = "verify"
 ["GOLDTL.0x00539380"]
 size = 258
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ChoosePlayerCount"
+symbol = "_main_ChoosePlayerCount"
 kind = "FUNCTION"
-name = "d2_ChoosePlayerCount"
+name = "main_ChoosePlayerCount"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x00539380".verification]
@@ -922468,12 +922468,12 @@ updated_by = "verify"
 ["GOLDTL.0x00539490"]
 size = 367
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_StartLocalSessionSetup"
+symbol = "_main_NewNetworkGame"
 kind = "FUNCTION"
-name = "d2_StartLocalSessionSetup"
+name = "main_NewNetworkGame"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x00539490".verification]
@@ -922515,11 +922515,11 @@ updated_by = "verify"
 ["GOLDTL.0x00539600"]
 size = 436
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_ls_LoadNetworkSaveHeader"
-name = "ls_LoadNetworkSaveHeader"
+symbol = "_main_LoadNetworkGame"
+name = "main_LoadNetworkGame"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -922568,12 +922568,12 @@ updated_by = "verify"
 ["GOLDTL.0x005397c0"]
 size = 354
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_PromptNetworkHost"
+symbol = "_main_JoinNetworkGame"
 kind = "FUNCTION"
-name = "d2_PromptNetworkHost"
+name = "main_JoinNetworkGame"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x005397c0".verification]
@@ -922603,11 +922603,11 @@ updated_by = "verify"
 ["GOLDTL.0x00539930"]
 size = 1771
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowServerBrowser"
-name = "d2_ShowServerBrowser"
+symbol = "_main_SearchNetworkGame"
+name = "main_SearchNetworkGame"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
@@ -922650,12 +922650,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053a020"]
 size = 309
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowNetworkLoadDialog"
+symbol = "_main_ContinueNetworkGame"
 kind = "FUNCTION"
-name = "d2_ShowNetworkLoadDialog"
+name = "main_ContinueNetworkGame"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x0053a020".verification]
@@ -922685,12 +922685,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053a160"]
 size = 396
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T19:59:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowChooseNetworkDialog"
+symbol = "_main_ChooseNetwork"
 kind = "FUNCTION"
-name = "d2_ShowChooseNetworkDialog"
+name = "main_ChooseNetwork"
 moved_from = "src/Develop/DieGildeAddOn/main/main_init.c"
 
 ["GOLDTL.0x0053a160".verification]
@@ -922891,12 +922891,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053b090"]
 size = 273
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_ch_CreateCharacterAtSceneObject"
+symbol = "_main_CreateCharacter"
 kind = "FUNCTION"
-name = "ch_CreateCharacterAtSceneObject"
+name = "main_CreateCharacter"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053b090".verification]
@@ -922926,11 +922926,11 @@ updated_by = "verify"
 ["GOLDTL.0x0053b1b0"]
 size = 1280
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunChooseTalentDialog"
-name = "d2_RunChooseTalentDialog"
+symbol = "_main_ChooseCharacterTalentInfo"
+name = "main_ChooseCharacterTalentInfo"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -923044,11 +923044,11 @@ updated_by = "verify"
 ["GOLDTL.0x0053c560"]
 size = 2012
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunParentProfessionSelection"
-name = "d2_RunParentProfessionSelection"
+symbol = "_main_ChooseCharacter"
+name = "main_ChooseCharacter"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -923091,12 +923091,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053cd40"]
 size = 493
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowChooseProfessionDialog"
+symbol = "_main_ChooseProfession"
 kind = "FUNCTION"
-name = "d2_ShowChooseProfessionDialog"
+name = "main_ChooseProfession"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053cd40".verification]
@@ -923161,11 +923161,11 @@ updated_by = "verify"
 ["GOLDTL.0x0053d020"]
 size = 1124
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowChoosePlayerDialog"
-name = "d2_ShowChoosePlayerDialog"
+symbol = "_main_ChoosePlayer"
+name = "main_ChoosePlayer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -923214,11 +923214,11 @@ updated_by = "verify"
 ["GOLDTL.0x0053d490"]
 size = 1936
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunChoosePlayerDialog"
-name = "d2_RunChoosePlayerDialog"
+symbol = "_main_ChoosePlayerSlow"
+name = "main_ChoosePlayerSlow"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -923261,11 +923261,11 @@ updated_by = "verify"
 ["GOLDTL.0x0053dc20"]
 size = 1016
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunChooseHistoryDialog"
-name = "d2_RunChooseHistoryDialog"
+symbol = "_main_ChooseHistory"
+name = "main_ChooseHistory"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -923308,11 +923308,11 @@ updated_by = "verify"
 ["GOLDTL.0x0053e020"]
 size = 1009
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunChooseHistoryMenu"
-name = "d2_RunChooseHistoryMenu"
+symbol = "_main_ChooseMissions"
+name = "main_ChooseMissions"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -923361,12 +923361,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053e420"]
 size = 569
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ChooseHistory"
+symbol = "_main_ChooseNetMission"
 kind = "FUNCTION"
-name = "d2_ChooseHistory"
+name = "main_ChooseNetMission"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053e420".verification]
@@ -923466,12 +923466,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053e8a0"]
 size = 250
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunChooseCharacterIntroDialog"
+symbol = "_main_ChooseStammbaum"
 kind = "FUNCTION"
-name = "d2_RunChooseCharacterIntroDialog"
+name = "main_ChooseStammbaum"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053e8a0".verification]
@@ -923536,12 +923536,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053eb60"]
 size = 497
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunChooseOpponentsDialog"
+symbol = "_main_ChooseDifficulty"
 kind = "FUNCTION"
-name = "d2_RunChooseOpponentsDialog"
+name = "main_ChooseDifficulty"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053eb60".verification]
@@ -923571,11 +923571,11 @@ updated_by = "verify"
 ["GOLDTL.0x0053ed60"]
 size = 1778
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunChooseCityDialog"
-name = "d2_RunChooseCityDialog"
+symbol = "_main_ChooseCity"
+name = "main_ChooseCity"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
@@ -923624,12 +923624,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053f460"]
 size = 73
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_StartSinglePlayerChooseCity"
+symbol = "_main_ChooseGame"
 kind = "FUNCTION"
-name = "d2_StartSinglePlayerChooseCity"
+name = "main_ChooseGame"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053f460".verification]
@@ -923711,12 +923711,12 @@ measured_at = "2026-12-27T14:07:19+00:00"
 ["GOLDTL.0x0053f4c0"]
 size = 355
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowLoadingScreen"
+symbol = "_main_LoadingFormAppears"
 kind = "FUNCTION"
-name = "d2_ShowLoadingScreen"
+name = "main_LoadingFormAppears"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053f4c0".verification]
@@ -923746,12 +923746,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053f630"]
 size = 108
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_SetProgressPercent"
+symbol = "_main_UpdateLoadingForm"
 kind = "FUNCTION"
-name = "d2_SetProgressPercent"
+name = "main_UpdateLoadingForm"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053f630".verification]
@@ -923781,12 +923781,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053f6a0"]
 size = 113
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:00:59+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_UpdateSceneLoadProgress"
+symbol = "_main_HandleLoadingProgress"
 kind = "FUNCTION"
-name = "d2_UpdateSceneLoadProgress"
+name = "main_HandleLoadingProgress"
 moved_from = "src/Develop/DieGildeAddOn/main/main_chargen.c"
 
 ["GOLDTL.0x0053f6a0".verification]
@@ -923816,12 +923816,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053f720"]
 size = 140
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_FadeOutToBlack"
+symbol = "_main_LoadingFormDisappears"
 kind = "FUNCTION"
-name = "main_FadeOutToBlack"
+name = "main_LoadingFormDisappears"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 ["GOLDTL.0x0053f720".verification]
@@ -923921,12 +923921,12 @@ updated_by = "verify"
 ["GOLDTL.0x0053f920"]
 size = 337
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_InitGameSession"
+symbol = "_main_InitGame"
 kind = "FUNCTION"
-name = "gm_InitGameSession"
+name = "main_InitGame"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 ["GOLDTL.0x0053f920".verification]
@@ -923956,11 +923956,11 @@ updated_by = "verify"
 ["GOLDTL.0x0053fa80"]
 size = 509
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "gm_ShutdownGameRuntime"
-symbol = "_gm_ShutdownGameRuntime"
+name = "main_CloseGame"
+symbol = "_main_CloseGame"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -924076,11 +924076,11 @@ updated_by = "verify"
 size = 4393
 status = "EXACT"
 note = "Goal72 inferred role: Client round/day transition setup and entity refresh. Counterpart GOLD.0x00538740 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
-name = "gm_BeginPlayerTurn"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
+name = "main_RundenBeginnSpieler"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_BeginPlayerTurn"
+symbol = "_main_RundenBeginnSpieler"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -924153,12 +924153,12 @@ updated_by = "verify"
 ["GOLDTL.0x00541150"]
 size = 629
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_ShowGebaeudeRoundBalance"
+symbol = "_main_RundenEndeSpielerGebaeude"
 kind = "FUNCTION"
-name = "d2_ShowGebaeudeRoundBalance"
+name = "main_RundenEndeSpielerGebaeude"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 ["GOLDTL.0x00541150".verification]
@@ -924188,12 +924188,12 @@ updated_by = "verify"
 ["GOLDTL.0x005413d0"]
 size = 581
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_ResetDynastySlot"
+symbol = "_main_HotseatCleanUp"
 kind = "FUNCTION"
-name = "gm_ResetDynastySlot"
+name = "main_HotseatCleanUp"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 ["GOLDTL.0x005413d0".verification]
@@ -924223,11 +924223,11 @@ updated_by = "verify"
 ["GOLDTL.0x00541620"]
 size = 2511
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_d2_RunRoundSummaryDialog"
-name = "d2_RunRoundSummaryDialog"
+symbol = "_main_RundenEndeSpieler"
+name = "main_RundenEndeSpieler"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -924270,12 +924270,12 @@ updated_by = "verify"
 ["GOLDTL.0x00541ff0"]
 size = 499
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_UpdateEntityAgingAndTraining"
+symbol = "_main_CheckMeister"
 kind = "FUNCTION"
-name = "gm_UpdateEntityAgingAndTraining"
+name = "main_CheckMeister"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 ["GOLDTL.0x00541ff0".verification]
@@ -924305,12 +924305,12 @@ updated_by = "verify"
 ["GOLDTL.0x005421f0"]
 size = 202
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_ApplyHourlyEntityUpdates"
+symbol = "_main_CheckPlayer"
 kind = "FUNCTION"
-name = "gm_ApplyHourlyEntityUpdates"
+name = "main_CheckPlayer"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 ["GOLDTL.0x005421f0".verification]
@@ -924340,11 +924340,11 @@ updated_by = "verify"
 ["GOLDTL.0x005422c0"]
 size = 3510
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_UpdateOwnerBuildings"
-name = "gm_UpdateOwnerBuildings"
+symbol = "_main_CheckBetriebe"
+name = "main_CheckBetriebe"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -924387,11 +924387,11 @@ updated_by = "verify"
 ["GOLDTL.0x00543080"]
 size = 1349
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_RunRoundUpdate"
-name = "gm_RunRoundUpdate"
+symbol = "_main_RundenEnde"
+name = "main_RundenEnde"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -924474,12 +924474,12 @@ updated_by = "test"
 ["GOLDTL.0x005435e0"]
 size = 725
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_gm_CreateSetupFamily"
+symbol = "_main_AllocHumanPlayer"
 kind = "FUNCTION"
-name = "gm_CreateSetupFamily"
+name = "main_AllocHumanPlayer"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 ["GOLDTL.0x005435e0".verification]
@@ -924533,11 +924533,11 @@ updated_by = "verify"
 ["GOLDTL.0x005438c0"]
 size = 3724
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:50+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_RunGameLoop"
-name = "main_RunGameLoop"
+symbol = "_main_PlayGame"
+name = "main_PlayGame"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
@@ -924586,12 +924586,12 @@ updated_by = "verify"
 ["GOLDTL.0x00544750"]
 size = 390
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-symbol = "_main_PlayIntroMovies"
+symbol = "_main_ShowIntro"
 kind = "FUNCTION"
-name = "main_PlayIntroMovies"
+name = "main_ShowIntro"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 ["GOLDTL.0x00544750".verification]
@@ -924622,12 +924622,12 @@ updated_by = "verify"
 size = 420
 status = "EXACT"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "rehome"
-updated_at = "2026-12-26T20:01:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/main/main.c"
-name = "main_PlayOutroMovie"
-symbol = "_main_PlayOutroMovie"
+name = "main_ShowOutro"
+symbol = "_main_ShowOutro"
 moved_from = "src/Develop/DieGildeAddOn/main/main_loop.c"
 
 [["GOLDTL.0x005448e0".status_history]]
@@ -953815,12 +953815,12 @@ updated_by = "verify"
 ["GOLDTL.0x00590650"]
 size = 17
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_main_ClearStartupBuffer"
+symbol = "_hlp_Init"
 kind = "FUNCTION"
-name = "main_ClearStartupBuffer"
+name = "hlp_Init"
 moved_from = "src/Develop/DieGildeAddOn/game/main_ClearStartupBuffer.c"
 
 ["GOLDTL.0x00590650".verification]
@@ -953856,11 +953856,11 @@ updated_by = "verify"
 ["GOLDTL.0x00590670"]
 size = 862
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_d2_UpdateSceneTooltip"
-name = "d2_UpdateSceneTooltip"
+symbol = "_hlp_Check"
+name = "hlp_Check"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c"
 
@@ -953903,12 +953903,12 @@ updated_by = "verify"
 ["GOLDTL.0x005909d0"]
 size = 419
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_d2_CreateGebaeudeTooltip"
+symbol = "_hlp_Gebaeude"
 kind = "FUNCTION"
-name = "d2_CreateGebaeudeTooltip"
+name = "hlp_Gebaeude"
 moved_from = "src/Develop/Units/d2.v1/d2_CreateGebaeudeTooltip.c"
 
 ["GOLDTL.0x005909d0".verification]
@@ -953938,11 +953938,11 @@ updated_by = "verify"
 ["GOLDTL.0x00590b80"]
 size = 1550
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_d2_ShowObjectTooltip"
-name = "d2_ShowObjectTooltip"
+symbol = "_hlp_ObjekteHandelsgut"
+name = "hlp_ObjekteHandelsgut"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowObjectTooltip.c"
 
@@ -953985,12 +953985,12 @@ updated_by = "verify"
 ["GOLDTL.0x00591190"]
 size = 587
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_d2_OpenObjektUpgradeTooltip"
+symbol = "_hlp_ObjekteUpgrades"
 kind = "FUNCTION"
-name = "d2_OpenObjektUpgradeTooltip"
+name = "hlp_ObjekteUpgrades"
 moved_from = "src/Develop/Units/d2.v1/d2_OpenObjektUpgradeTooltip.c"
 
 ["GOLDTL.0x00591190".verification]
@@ -954032,12 +954032,12 @@ updated_by = "verify"
 ["GOLDTL.0x005913e0"]
 size = 169
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/tooltip.c"
-symbol = "_d2_ShowContactTooltip"
+symbol = "_hlp_Contact"
 kind = "FUNCTION"
-name = "d2_ShowContactTooltip"
+name = "hlp_Contact"
 moved_from = "src/Develop/Units/d2.v1/d2_ShowContactTooltip.c"
 
 ["GOLDTL.0x005913e0".verification]
@@ -954171,12 +954171,12 @@ measured_at = "2026-12-27T14:07:19+00:00"
 ["GOLDTL.0x00591c40"]
 size = 63
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_ResetBookmarkSlots"
+symbol = "_htk_Init"
 kind = "FUNCTION"
-name = "d2_ResetBookmarkSlots"
+name = "htk_Init"
 moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
 ["GOLDTL.0x00591c40".verification]
@@ -954206,12 +954206,12 @@ updated_by = "verify"
 ["GOLDTL.0x00591c80"]
 size = 113
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_PruneBookmarkSlots"
+symbol = "_htk_ValidateGebKeys"
 kind = "FUNCTION"
-name = "d2_PruneBookmarkSlots"
+name = "htk_ValidateGebKeys"
 moved_from = "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c"
 
 ["GOLDTL.0x00591c80".verification]
@@ -954241,12 +954241,12 @@ updated_by = "verify"
 ["GOLDTL.0x00591d00"]
 size = 151
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_FocusBookmarkSlot"
+symbol = "_htk_CheckForQJ"
 kind = "FUNCTION"
-name = "d2_FocusBookmarkSlot"
+name = "htk_CheckForQJ"
 moved_from = "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c"
 
 ["GOLDTL.0x00591d00".verification]
@@ -954276,12 +954276,12 @@ updated_by = "verify"
 ["GOLDTL.0x00591da0"]
 size = 256
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_SaveBookmarkSlot"
+symbol = "_htk_SetGebKey"
 kind = "FUNCTION"
-name = "d2_SaveBookmarkSlot"
+name = "htk_SetGebKey"
 moved_from = "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c"
 
 ["GOLDTL.0x00591da0".verification]
@@ -954311,11 +954311,11 @@ updated_by = "verify"
 ["GOLDTL.0x00591ea0"]
 size = 1073
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_RunGebHotkeysDialog"
-name = "d2_RunGebHotkeysDialog"
+symbol = "_htk_Show"
+name = "htk_Show"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 
@@ -954358,12 +954358,12 @@ updated_by = "verify"
 ["GOLDTL.0x005922e0"]
 size = 142
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_ls_SaveCameraBookmarks"
+symbol = "_htk_Save"
 kind = "FUNCTION"
-name = "ls_SaveCameraBookmarks"
+name = "htk_Save"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c"
 
 ["GOLDTL.0x005922e0".verification]
@@ -954393,12 +954393,12 @@ updated_by = "verify"
 ["GOLDTL.0x00592370"]
 size = 136
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_ls_LoadCameraBookmarks"
+symbol = "_htk_Load"
 kind = "FUNCTION"
-name = "ls_LoadCameraBookmarks"
+name = "htk_Load"
 moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
 
 ["GOLDTL.0x00592370".verification]
@@ -954428,12 +954428,12 @@ updated_by = "verify"
 ["GOLDTL.0x00592400"]
 size = 111
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_SaveScreenshot"
+symbol = "_htk_GrabScreen"
 kind = "FUNCTION"
-name = "d2_SaveScreenshot"
+name = "htk_GrabScreen"
 moved_from = "src/Develop/Units/d2.v1/d2_SaveScreenshot.c"
 
 ["GOLDTL.0x00592400".verification]
@@ -954463,12 +954463,12 @@ updated_by = "verify"
 ["GOLDTL.0x00592470"]
 size = 86
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_main_ProcessGameHotkeys"
+symbol = "_htk_Handle"
 kind = "FUNCTION"
-name = "main_ProcessGameHotkeys"
+name = "htk_Handle"
 moved_from = "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c"
 
 ["GOLDTL.0x00592470".verification]
@@ -954498,12 +954498,12 @@ updated_by = "verify"
 ["GOLDTL.0x005924d0"]
 size = 264
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_main_HandleHotkeyAction"
+symbol = "_htk_HandleSpecial"
 kind = "FUNCTION"
-name = "main_HandleHotkeyAction"
+name = "htk_HandleSpecial"
 moved_from = "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c"
 
 ["GOLDTL.0x005924d0".verification]
@@ -954533,12 +954533,12 @@ updated_by = "verify"
 ["GOLDTL.0x005925e0"]
 size = 79
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_SetBookmarkSlotEntity"
+symbol = "_htk_CreateGebKey"
 kind = "FUNCTION"
-name = "d2_SetBookmarkSlotEntity"
+name = "htk_CreateGebKey"
 moved_from = "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c"
 
 ["GOLDTL.0x005925e0".verification]
@@ -954568,12 +954568,12 @@ updated_by = "verify"
 ["GOLDTL.0x00592630"]
 size = 184
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T04:09:49+00:00"
 file = "src/Develop/DieGildeAddOn/windows/hotkeys.c"
-symbol = "_d2_InitDefaultBookmarks"
+symbol = "_htk_SetPreSettings"
 kind = "FUNCTION"
-name = "d2_InitDefaultBookmarks"
+name = "htk_SetPreSettings"
 moved_from = "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c"
 
 ["GOLDTL.0x00592630".verification]

@@ -68,4 +68,4 @@ stateDiagram-v2
 
 - GOLDTL 0x005b5290. The loop flags 0x277c7, the modulo 8 test at 0x005b5302, the cell type compares and the counter increment at 0x005b5460 were read from the native code and agree with the C.
 - The meaning of the cell types is not named in the code.
-- d2_ShowSupermap (0x005b5290) is referenced only by itself (its own address passed to main_RunFrameLoop at 0x005b52c4 and 0x005b547c); GoldTL has no other call, jump or data reference, so the dialog is probably unused in the shipped game.
+- d2_ShowSupermap (0x005b5290) is referenced only by itself (its own address passed to MASTER at 0x005b52c4 and 0x005b547c); GoldTL has no other call, jump or data reference, so the dialog is probably unused in the shipped game.

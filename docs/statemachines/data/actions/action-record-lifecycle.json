@@ -217,12 +217,12 @@
     {
       "id": "frame",
       "label": "he_UpdateRealTime()",
-      "doc": "One pass of main_RunFrameLoop over the active list."
+      "doc": "One pass of MASTER over the active list."
     },
     {
       "id": "round-update",
       "label": "he_UpdateAtRoundsEnd()",
-      "doc": "gm_RunRoundUpdate steps the records with flag 0x10."
+      "doc": "main_RundenEnde steps the records with flag 0x10."
     },
     {
       "id": "set-he",

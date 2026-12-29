@@ -1,6 +1,6 @@
 {
   "id": "ls-load-network-save-header",
-  "title": "ls_LoadNetworkSaveHeader: host picks a saved network game",
+  "title": "main_LoadNetworkGame: host picks a saved network game",
   "level": 2,
   "parent": "loadsave-overview",
   "subsystem": "loadsave",
@@ -9,7 +9,7 @@
   "stateVar": "result of opt_LoadGameNetwork; nt_PublishedSessionSlot",
   "sources": [
     {
-      "function": "ls_LoadNetworkSaveHeader",
+      "function": "main_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00539600",
       "basis": "source"
@@ -64,7 +64,7 @@
   "events": [
     {
       "id": "call",
-      "label": "ls_LoadNetworkSaveHeader()",
+      "label": "main_LoadNetworkGame()",
       "doc": "The host chooses to continue a saved network game in the menu."
     }
   ],
@@ -115,7 +115,7 @@
         "opt_LoadGameNetwork"
       ],
       "doc": "The host wants to continue a saved network game and sees the list of saves.",
-      "src": "ls_LoadNetworkSaveHeader:9"
+      "src": "main_LoadNetworkGame:9"
     },
     {
       "from": "dialog",
@@ -125,7 +125,7 @@
         "ret = 0"
       ],
       "doc": "The player closed the list without choosing a save.",
-      "src": "ls_LoadNetworkSaveHeader:64"
+      "src": "main_LoadNetworkGame:64"
     },
     {
       "from": "dialog",
@@ -134,7 +134,7 @@
         "vfs_Tfopen"
       ],
       "doc": "The player chose a save, whose header is read next.",
-      "src": "ls_LoadNetworkSaveHeader:10"
+      "src": "main_LoadNetworkGame:10"
     },
     {
       "from": "open",
@@ -144,7 +144,7 @@
         "ret = 0"
       ],
       "doc": "The chosen file cannot be opened.",
-      "src": "ls_LoadNetworkSaveHeader:64"
+      "src": "main_LoadNetworkGame:64"
     },
     {
       "from": "open",
@@ -156,7 +156,7 @@
         "ls_LoadHeader"
       ],
       "doc": "The header is read and the session record is filled from it.",
-      "src": "ls_LoadNetworkSaveHeader:13"
+      "src": "main_LoadNetworkGame:13"
     },
     {
       "from": "names",
@@ -169,7 +169,7 @@
         "vfs_fclose"
       ],
       "doc": "A current save also restores the player's family name, faith (+0x63) and coat of arms (+0x64).",
-      "src": "ls_LoadNetworkSaveHeader:50"
+      "src": "main_LoadNetworkGame:50"
     },
     {
       "from": "names",
@@ -181,7 +181,7 @@
         "vfs_fclose"
       ],
       "doc": "An older save restores the first name, profession (+0x60) and gender (+0x6c) only. The family name, faith and coat of arms stay 0: the memset of 0x30 bytes at lb_SavedPlayerConfig (GOLDTL 0x9bada0) also clears lb_SavedPlayerLastName and the four lb_NetSession* dwords at 0x9badb0 to 0x9badcf.",
-      "src": "ls_LoadNetworkSaveHeader:60"
+      "src": "main_LoadNetworkGame:60"
     }
   ],
   "notes": [

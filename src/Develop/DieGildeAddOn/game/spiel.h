@@ -283,8 +283,8 @@ void d2_SelectWealthOverviewTarget(void);
 #endif
 
 #ifndef REBREW_SERVER
-void d2_SetBookmarkSlotEntity(int idx, char* e);
-void d3snd_PlayShopFavorGreeting(void* arg);
+void htk_CreateGebKey(int idx, char* e);
+void snd_IntroductionCallback(void* arg);
 #endif
 
 #ifndef REBREW_SERVER

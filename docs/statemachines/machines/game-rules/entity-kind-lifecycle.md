@@ -86,9 +86,9 @@ stateDiagram-v2
 | 14 | 3 or 9 Adult citizen or replaced record | inherit | `got_buildings` | 4 Immigrant | Same rule for kinds 3 and 9: inherited buildings make the heir kind 4. | `kind = 4` | `cm_RequestMoveCredits` `cm_RequestChangeAttribute` | `0x00509c4d` |
 | 15 | 8 Child of a family | succeed |  | 9 Replaced record | Succession: the heir's data moves into the dead player's slot (which keeps id, kind and slot index, so the player goes on as the heir). The old heir slot gets the deceased's data, kind 9, and is killed. | `kind = 9` | `gm_LookupEntityRecordById` `mis_Invalidate` `gm_AssignBuildingOwner` `gm_CalcPersonWealth` `he_FreeActionsByKind` `he_ClearEntityActions` `amt_GarbageAmt` `gm_KillSpieler` | `0x00509891` |
 | 16 | 6 or 7 Human player | succeed |  | 6 or 7 Human player | Seen from the player slot: it now holds the heir, with 4 action points, cleared per round flags and the deceased's wealth figure and kind 9 objects (heirlooms). |  | `gm_CalcPersonWealth` `gm_AddObjekt` | `0x005099b0` |
-| 17 | 6 or 7 Human player | dynasty-lost | `kind == 6 && !alive && players_left` | 5 Computer dynasty | A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here. | `kind = 5` | `he_FreeHandlungsEinheit` `cut_FreeCutscene` | `gm_ResetDynastySlot:61` |
-| 18 | 6 or 7 Human player | dynasty-lost | `!players_left` | Game over | No living human player is left, so the game ends. | `game_over = 1` |  | `gm_ResetDynastySlot:38` |
-| 19 | 6 or 7 Human player | dynasty-lost |  | 6 or 7 Human player | The slot is alive or is of kind 7; nothing changes. |  |  | `gm_ResetDynastySlot:41` |
+| 17 | 6 or 7 Human player | dynasty-lost | `kind == 6 && !alive && players_left` | 5 Computer dynasty | A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here. | `kind = 5` | `he_FreeHandlungsEinheit` `cut_FreeCutscene` | `main_HotseatCleanUp:61` |
+| 18 | 6 or 7 Human player | dynasty-lost | `!players_left` | Game over | No living human player is left, so the game ends. | `game_over = 1` |  | `main_HotseatCleanUp:38` |
+| 19 | 6 or 7 Human player | dynasty-lost |  | 6 or 7 Human player | The slot is alive or is of kind 7; nothing changes. |  |  | `main_HotseatCleanUp:41` |
 
 ## Events
 
@@ -99,7 +99,7 @@ stateDiagram-v2
 | `round` | Round change | sim_UpdateHealth in the round update. |
 | `inherit` | gm_TransferEntityBuildings(dead, heir) | A character died and this record is the heir. |
 | `succeed` | gm_TransferDynastyEstate(dead, heir) | This record is the heir that takes over the identity of a dead player character. |
-| `dynasty-lost` | gm_ResetDynastySlot(slot) | The round summary found this player slot dead. |
+| `dynasty-lost` | main_HotseatCleanUp(slot) | The round summary found this player slot dead. |
 
 ## Variables
 
@@ -122,7 +122,7 @@ stateDiagram-v2
 | `sim_UpdateHealth` | native disassembly | EXACT | GOLDTL `0x004ff0f0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `gm_TransferEntityBuildings` | native disassembly | EXACT | GOLDTL `0x005099e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_TransferDynastyEstate` | native disassembly | EXACT | GOLDTL `0x00509620` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_ResetDynastySlot` | C source | EXACT | GOLDTL `0x005413d0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_HotseatCleanUp` | C source | EXACT | GOLDTL `0x005413d0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `gm_UpdateEntityPregnancy` | C source | EXACT | GOLDTL `0x004ff490` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `ai_IsSimulated` | C source | EXACT | GOLDTL `0x0047d220` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `gm_AllocClientSpieler` | native disassembly | EXACT | GOLD `0x00507690` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
@@ -137,5 +137,5 @@ stateDiagram-v2
 - The create event relies on the Gold edition body of gm_AllocClientSpieler (0x00507690): at 0x00507772 the kind argument is written to byte +2 of the new record. The rest of that function is documented in character-entity-create and was not re-read here. GoldTL allocates through cm_RequestAllocSpieler with the kind as first argument.
 - Kind names follow the maintainer's reading of the native code: 0 worker, 1 master or foreman, 2 house owner outside the dynasties (inference), 3 adult citizen, 4 immigrant, 5 computer dynasty, 6 local human player, 7 another human player, 8 child of a family, 0x0A the town, 0x0B cart escort fighter, 0x0C the two judges and 0x0D hired agent (both seen in running games), 0x0E the dark corner's rogue, 0x0F dead, 0x10 hired person, 0x11 agent, 0x12 newborn, 0x13 council applicant, 0x14 churchyard helper (seen in running games). Kind 9 is the replaced record of this machine. ai_IsSimulated counts 2, 3, 4 and 5 as AI driven.
 - gm_TransferEntityBuildings also returns category 2 buildings to the city, moves the treasury, and writes the news texts 0x1c4a to 0x1c4e. When the city inherits a workshop, action 0x1b (HE_GEB_VERKAUFEN) offers it for sale and employees get action 0x31 (HE_ENTLASSEN).
-- In gm_ResetDynastySlot the second inner loop compares against the kill list instead of the keep list (kill[i] == u->kind under the keep loop bound), so action_state = -1 is applied to kinds 0x5d (HE_NACHWUCHS) and 0x11 (HE_MESSAGEBOX) only if they survived the first loop, which they do not. This is as written in the source.
+- In main_HotseatCleanUp the second inner loop compares against the kill list instead of the keep list (kill[i] == u->kind under the keep loop bound), so action_state = -1 is applied to kinds 0x5d (HE_NACHWUCHS) and 0x11 (HE_MESSAGEBOX) only if they survived the first loop, which they do not. This is as written in the source.
 - gm_TransferDynastyEstate returns -1 without changes when the deceased record is missing (GoldTL 0x0050963b) and -2 when the heir is missing (0x005096cd); by then the deceased's mission entry was reset, his category 2 buildings went to the city and nothing else changed. sim_UpdateHealth ends with gm_MaintainNpcPopulation (0x004ff1fa).

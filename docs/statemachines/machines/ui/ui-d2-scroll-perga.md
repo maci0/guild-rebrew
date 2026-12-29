@@ -52,7 +52,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunScrollPerga() | The game shows a scrolling parchment text, set up in sv_OpenScrollPerga and not visible here. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 

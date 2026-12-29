@@ -250,7 +250,7 @@
         "d2_CenterDialogWindows",
         "io_Text",
         "sb_PlayByName",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "gm_AddTime"
       ],
       "doc": "Template by +0xf0 bits: 2 quickjump (with 1: big), 1 big, 0x20 history, 4 cutscene, 0x40 help, else plain. Writes the text at +0x7c, plays NeueMessage_s_01 unless gm_InWorldHud is 2, bit 8 highlights the control, bit 0x10 queues the voice whose name is the second string stored after the text at +0x7c. Timeout: 24 hours for a cutscene, else 8 hours, doubled when the word at +0x56 is below 6.",

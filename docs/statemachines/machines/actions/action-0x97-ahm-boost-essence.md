@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to strengthen one essence. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_ConsumeEssenceCapacity` `gm_AddTime` `gm_ff_Objekt` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmBoostEssence:14` |
+| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to strengthen one essence. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_ConsumeEssenceCapacity` `gm_AddTime` `gm_ff_Objekt` `he_AssignActionSlot` `snd_WorkerComment` | `he_StartAhmBoostEssence:14` |
 | 1 | Being created | create |  | Freed | The alchemist is missing or there is nothing to gain, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_ConsumeEssenceCapacity` `he_FreeHandlungsEinheit` | `he_StartAhmBoostEssence:25` |
 | 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared. The order is abandoned. |  |  | `he_RunAhmBoostEssence:14` |
 | 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost. |  |  | `he_RunAhmBoostEssence:14` |

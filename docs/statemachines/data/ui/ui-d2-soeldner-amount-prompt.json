@@ -37,7 +37,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "ret",
@@ -129,7 +129,7 @@
         "gm_AccumulateTyped2",
         "d2_SetElementValue",
         "d2_CenterDialogWindows",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32.",
       "src": "d2_PromptSoeldnerAmountDialog:18"

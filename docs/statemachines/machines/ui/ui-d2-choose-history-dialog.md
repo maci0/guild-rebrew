@@ -78,18 +78,18 @@ stateDiagram-v2
 | 2 | Speed options | click-cancel |  | Return value? | The player presses the cancel button. |  |  | `0x0053ddd1` |
 | 3 | Speed options | key-esc |  | Return value? | The player presses Esc to leave the dialog. |  |  | `0x0053dd9f` |
 | 4 | Speed options | right-click |  | Return value? | The player right clicks, which dismisses the dialog. |  |  | `0x0053dd9f` |
-| 5 | Mission dialog | mission-set |  | Player data wizard | The mission value goes to g_7e242c. Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6. |  | `cut_PlayEventScript` `cut_WaitForScript` `d2_RunChoosePlayerDialog` | `0x0053de80` |
+| 5 | Mission dialog | mission-set |  | Player data wizard | The mission value goes to g_7e242c. Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6. |  | `cut_PlayEventScript` `cut_WaitForScript` `main_ChoosePlayerSlow` | `0x0053de80` |
 | 6 | Mission dialog | mission-back |  | Speed options | The player backed out of the mission list. |  | `d2_SetFormVisibility` | `0x0053de7a` |
-| 7 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. | `again = 1` | `d2_RunChooseCharacterIntroDialog` | `0x0053def0` |
+| 7 | Player data wizard | player-ok |  | Creation mode dialog | The player data is complete. | `again = 1` | `main_ChooseStammbaum` | `0x0053def0` |
 | 8 | Player data wizard | player-back |  | Mission dialog | Script Startmenu/A_Stadtwahl.esc plays and retry is set, so the next frame runs the accept path again without input. | `again = 0` | `cut_PlayEventScript` `cut_WaitForScript` `hst_SetHistoryScrollModeFlag` `mis_ChooseMissionLevel` | `0x0053dec7` |
-| 9 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `sv_AlertBox` `d2_RunParentProfessionSelection` | `0x0053defd` |
-| 10 | Creation mode dialog | intro-profession |  | Profession dialog | The player wants to pick a profession directly. |  | `d2_ShowChooseProfessionDialog` | `0x0053df33` |
+| 9 | Creation mode dialog | intro-parents |  | Parent profession selection | The player wants to choose parents. |  | `sv_AlertBox` `main_ChooseCharacter` | `0x0053defd` |
+| 10 | Creation mode dialog | intro-profession |  | Profession dialog | The player wants to pick a profession directly. |  | `main_ChooseProfession` | `0x0053df33` |
 | 11 | Creation mode dialog | intro-back |  | Speed options, resume pending | The player steps back from the creation mode question. | `again = 0` |  | `0x0053dfac` |
 | 12 | Parent profession selection | parents-ok |  | Returned nonzero | Parents and profession are chosen; the setup is complete. | `ret = 1` |  | `0x0053df85` |
 | 13 | Parent profession selection | parents-back |  | Speed options, resume pending | again keeps the nonzero player result. |  | `d3_SelectUniverse` | `0x0053df25` |
 | 14 | Profession dialog | profession-ok |  | Returned nonzero | The player chose a profession and the new character is complete. The profession stat record is copied to the menu player setup and the head icon is set to patrizier_MANN2 + 0x639. | `ret = 1` | `gm_GetStatRecord` `gm_FindHeadIconIndex` | `0x0053df4a` |
 | 15 | Profession dialog | profession-back |  | Mission dialog | The player backed out of the profession choice, so the wizard starts over at the mission choice. Sets retry like player-back. | `again = 0` | `d3_SelectUniverse` `hst_SetHistoryScrollModeFlag` `mis_ChooseMissionLevel` | `0x0053df96` |
-| 16 | Speed options, resume pending | frame |  | Player data wizard | In the next frame the wizard reopens the player data dialog on its own, whatever the player did; the mission value is kept and no script plays. again then takes the new player result. |  | `d2_SetFormVisibility` `d2_RunChoosePlayerDialog` | `0x0053ddbc` |
+| 16 | Speed options, resume pending | frame |  | Player data wizard | In the next frame the wizard reopens the player data dialog on its own, whatever the player did; the mission value is kept and no script plays. again then takes the new player result. |  | `d2_SetFormVisibility` `main_ChoosePlayerSlow` | `0x0053ddbc` |
 | 17 | Return value? | automatic | `again` | Returned nonzero | A complete player record exists, so the wizard reports success. | `ret = 1` |  | `0x0053dfea` |
 | 18 | Return value? | automatic |  | Returned 0 | Nothing was completed, so the wizard reports a cancel. | `ret = 0` |  | `0x0053e004` |
 
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunChooseHistoryDialog() | The game calls this function. |
+| `open` | main_ChooseHistory() | The game calls this function. |
 | `accept` | Accept (action 2) or Enter (0x1c) | d2_DialogButtonAction is -1 when idle, 2 for the accept button (0 in the GOLD build) and 1 for the cancel button. |
 | `click-cancel` | Cancel (action 1) | The player presses the cancel button. d2_DialogButtonAction is 1. |
 | `key-esc` | Esc (scancode 1) | The player presses Esc. |
@@ -105,30 +105,30 @@ stateDiagram-v2
 | `frame` | Next frame | One more pass of the frame loop without player input. |
 | `mission-set` | mis_ChooseMissionLevel returns a value other than 0xff | The nested dialog ends with this result and control comes back to this dialog. |
 | `mission-back` | mis_ChooseMissionLevel returns 0xff | The nested dialog ends with this result and control comes back to this dialog. |
-| `player-ok` | d2_RunChoosePlayerDialog returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
-| `player-back` | d2_RunChoosePlayerDialog returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
-| `intro-parents` | d2_RunChooseCharacterIntroDialog returns 1 | The nested dialog ends with this result and control comes back to this dialog. |
-| `intro-profession` | d2_RunChooseCharacterIntroDialog returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
-| `intro-back` | d2_RunChooseCharacterIntroDialog returns -1 | The nested dialog ends with this result and control comes back to this dialog. |
-| `parents-ok` | d2_RunParentProfessionSelection returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
-| `parents-back` | d2_RunParentProfessionSelection returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
-| `profession-ok` | d2_ShowChooseProfessionDialog returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
-| `profession-back` | d2_ShowChooseProfessionDialog returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
+| `player-ok` | main_ChoosePlayerSlow returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
+| `player-back` | main_ChoosePlayerSlow returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
+| `intro-parents` | main_ChooseStammbaum returns 1 | The nested dialog ends with this result and control comes back to this dialog. |
+| `intro-profession` | main_ChooseStammbaum returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
+| `intro-back` | main_ChooseStammbaum returns -1 | The nested dialog ends with this result and control comes back to this dialog. |
+| `parents-ok` | main_ChooseCharacter returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
+| `parents-back` | main_ChooseCharacter returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
+| `profession-ok` | main_ChooseProfession returns nonzero | The nested dialog ends with this result and control comes back to this dialog. |
+| `profession-back` | main_ChooseProfession returns 0 | The nested dialog ends with this result and control comes back to this dialog. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `option` | input | int | 0 | 0..2 | Radio item under d2_CurrentElementId: first, middle (absent when main_GetLanguage() is nonzero) or last. |
-| `again` | internal | bool | 0 |  | Local again: last d2_RunChoosePlayerDialog result, cleared when the profession or intro dialog is left backwards. |
+| `again` | internal | bool | 0 |  | Local again: last main_ChoosePlayerSlow result, cleared when the profession or intro dialog is left backwards. |
 | `scroll_mode` | output | int | 0 |  | Argument of hst_SetHistoryScrollModeFlag, copied to d2_HistorySpeedMode. |
-| `ret` | output | int | 0 |  | Return value: the last d2_RunChoosePlayerDialog result kept in again. Nonzero also sets mask 8 in gm_ClientModeFlags; zero clears the whole flag word. |
+| `ret` | output | int | 0 |  | Return value: the last main_ChoosePlayerSlow result kept in again. Nonzero also sets mask 8 in gm_ClientModeFlags; zero clears the whole flag word. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseHistoryDialog` | native disassembly | EXACT | GOLDTL `0x0053dc20` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_ChooseHistory` | native disassembly | EXACT | GOLDTL `0x0053dc20` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Sub-machines
 
@@ -139,8 +139,8 @@ stateDiagram-v2
 ## Notes
 
 - The transitions were read from GoldTL 0x0053dc20 and agree with the C body unless a note says otherwise.
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- After a failed parent selection the local again keeps the nonzero player result (0x0053df2d jumps past the clear at 0x0053dfac), but the resume frame reopens the player dialog, which overwrites again (0x0053deb1). How a nested dialog reacts to a close request set in the resume frame (Esc or right click) was not traced in main_RunFrameLoop.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
+- After a failed parent selection the local again keeps the nonzero player result (0x0053df2d jumps past the clear at 0x0053dfac), but the resume frame reopens the player dialog, which overwrites again (0x0053deb1). How a nested dialog reacts to a close request set in the resume frame (Esc or right click) was not traced in MASTER.
 - The retry paths read d2_CurrentElementId again before the mission dialog opens, so the control clicked last sets the speed flag.
 - GOLD and GoldDETL share the structure. GOLD uses accept action 0 and a byte sized scroll mode global.
 - Loop flags 0xc6.

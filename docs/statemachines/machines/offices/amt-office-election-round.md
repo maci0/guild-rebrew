@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | amt_ProcessOfficeElections() | Called from main_RunGameLoop when the game is not a network client or the host flag is set, and from d2_SendTutorialTownMsgA0. |
+| `start` | amt_ProcessOfficeElections() | Called from main_PlayGame when the game is not a network client or the host flag is set, and from d2_SendTutorialTownMsgA0. |
 | `scan-slot` | Scan one slot of the group | The next office of the group is inspected for a motion or applicants. |
 | `end-group` | All slots of the group scanned | All offices of the group were inspected and the group is judged. |
 | `resolved` | amt_ResolveOfficeApplications() returned | The AI votes for the group are finished and their commands were executed. |

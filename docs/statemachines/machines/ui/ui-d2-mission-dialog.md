@@ -82,7 +82,7 @@ stateDiagram-v2
 | `press-next` | 0x1b98 'Accept new assignment' pressed | The player presses the follow-up mission button. It only exists while the finished mission's level allows another one. d2_CurrentElementId equals b_ok. |
 | `press-back` | 0x1b99 'Continue without assignment' pressed | The player presses the button that returns to the running game. d2_CurrentElementId equals b_back. |
 | `press-quit` | 0x1b9a 'End Game' pressed | The player presses the button that ends the game. d2_CurrentElementId equals b_quit. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
+| `frame` | MASTER returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
 
 ## Variables
 
@@ -108,4 +108,4 @@ stateDiagram-v2
 - When no job is found the code still calls mis_ShowMissionOutro with a null spec.
 - b_ok starts at -1 and is only assigned when level is 0 to 3, so the next mission button cannot match otherwise.
 - Addresses: GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080, 711 bytes each.
-- The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside main_RunFrameLoop that this file does not show.
+- The exit condition of MASTER is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside MASTER that this file does not show.

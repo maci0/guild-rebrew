@@ -58,7 +58,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "sent",
@@ -142,7 +142,7 @@
       "to": "closed",
       "guard": "flag_0x10",
       "calls": [
-        "d3snd_PlaySoundEffect",
+        "snd_Speech",
         "sv_MessageBoxGreen"
       ],
       "doc": "The player already has a curse running. A sound plays and a green message box refuses the request.",
@@ -195,7 +195,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "cm_SendCopyEntityData",
         "io_sprintf",
-        "d3snd_PlaySoundEffect",
+        "snd_Speech",
         "sv_MessageBox"
       ],
       "doc": "The player confirms and the currency check passes. The player gets mask 0x10, a foreign building is paid max(level, 1) * 32000, the curse is sent and the fortune teller speaks it.",

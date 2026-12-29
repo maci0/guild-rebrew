@@ -106,7 +106,7 @@
       "id": "t3",
       "label": "3 set game time",
       "value": "3",
-      "doc": "Pauses the gm_AdvanceGameClock callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback."
+      "doc": "Pauses the main_TimerEvent callback if it was running, stores the 14 byte time stamp at 0x7f4c00, copies it to 0x7e1f70, then resumes the callback."
     },
     {
       "id": "t4",

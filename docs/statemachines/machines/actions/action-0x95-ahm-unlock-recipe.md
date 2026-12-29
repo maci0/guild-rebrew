@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to research a recipe nobody in the house knows yet. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `ahm_CalcUnlockDuration` `gm_AddTime` `gm_ff_Objekt` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmUnlockRecipe:18` |
+| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to research a recipe nobody in the house knows yet. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `ahm_CalcUnlockDuration` `gm_AddTime` `gm_ff_Objekt` `he_AssignActionSlot` `snd_WorkerComment` | `he_StartAhmUnlockRecipe:18` |
 | 1 | Being created | create |  | Freed | The alchemist is missing, or the lab has no free recipe slot or no unknown recipe left, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `he_FreeHandlungsEinheit` | `he_StartAhmUnlockRecipe:29` |
 | 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession. The order is abandoned. |  |  | `he_RunAhmUnlockRecipe:12` |
 | 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession before the result was applied. The work is lost. |  |  | `he_RunAhmUnlockRecipe:12` |

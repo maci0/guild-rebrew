@@ -62,7 +62,7 @@ stateDiagram-v2
 | 6 | Dialog loop | confirm | `target_valid && !can_pay` | Dialog loop | The player cannot afford the price. sv_CompareSpielerWaehrung shows text 0x75 ("You do not have sufficient %w!") with the currency item and returns 0; nothing is sent and the dialog stays open. |  | `sv_CompareSpielerWaehrung` `sv_MessageBox` | `0x005bf8bc` |
 | 7 | Dialog loop | confirm | `!target_valid` | Dialog loop | The target person no longer exists, so the dialog is closed instead. | `close_requested = 1` |  | `0x005bf7bf` |
 | 8 | Dialog loop | cancel |  | Dialog loop | The player aborts without hiring a spy. | `close_requested = 1` |  | `0x005bf991` |
-| 9 | Dialog loop | frame | `close_requested \|\| !target_valid` | Closed | The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005bf9ba` |
+| 9 | Dialog loop | frame | `close_requested \|\| !target_valid` | Closed | The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next MASTER call returns 0. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005bf9ba` |
 | 10 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `0x005bf9a9` |
 
 ## Events
@@ -73,7 +73,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
 | `confirm` | Button sel[0] pressed | The player presses the first button of the row to order the spying. |
 | `cancel` | Button sel[1] pressed | The player presses the second button of the row to abort. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
+| `frame` | MASTER returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
 
 ## Variables
 

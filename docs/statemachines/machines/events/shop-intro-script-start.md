@@ -66,7 +66,7 @@ stateDiagram-v2
 | 6 | Find the script file | automatic |  | Load the script | The script file is there and gets loaded. |  | `evt_LoadScript` | `init_StartPurchaseScript:74` |
 | 7 | Load the script | automatic | `!load_ok` | Script did not load | Loading failed, so the greeting id is marked empty. | `shop_script = 0` |  | `init_StartPurchaseScript:94` |
 | 8 | Load the script | automatic | `old_script` | Greeting script running | The owner was still playing another script. That one is ended first, then the greeting starts. | `shop_script = 1` | `evt_FindById` `evt_ExitScript` `evt_RunScriptWithCommandline` | `init_StartPurchaseScript:80` |
-| 9 | Load the script | automatic |  | Greeting script running | The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting. | `shop_script = 1` | `evt_RunScriptWithCommandline` | `init_StartPurchaseScript:83` |
+| 9 | Load the script | automatic |  | Greeting script running | The greeting starts with two arguments: the owner's scene record and the function snd_IntroductionCallback. | `shop_script = 1` | `evt_RunScriptWithCommandline` | `init_StartPurchaseScript:83` |
 
 ## Events
 

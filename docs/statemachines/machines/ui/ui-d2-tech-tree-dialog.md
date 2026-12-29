@@ -71,7 +71,7 @@ stateDiagram-v2
 | Yes/no box: buy for money |  | normal | Text 0x1a for a private building, 0x1c for a city building. Price is eval_ObjektPreis2Credits(type, 100) * (difficulty * 0.25 + 0.5). |  |
 | Yes/no box: buy for action points |  | normal | The player is asked whether to buy the upgrade for action points. |  |
 | Message 0x74: not enough action points |  | normal | The player is told how many action points are missing for this upgrade. |  |
-| Waiting for command status |  | normal | Runs main_RunFrameLoop(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1. |  |
+| Waiting for command status |  | normal | Runs MASTER(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1. |  |
 | In d2_EnterBuildingObjekt |  | normal | The player clicked a built upgrade and visits that object. d2_EnterBuildingObjekt is called with "ob_" plus the upper case prototype name. |  |
 | Diagram closed |  | final | d2_CloseDependencyDiagram, d2_HudTreasuryCitySlot = 0 and, for the visited building, tutorial input 0x11 with phase 1. |  |
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 | 18 | Yes/no box: buy for action points | answer | `apCost > points` | Message 0x74: not enough action points | The player agreed but lacks the action points. | `textId = 0x74` | `sv_MessageBox` | `0x0059af08` |
 | 19 | Yes/no box: buy for action points | answer |  | Waiting for command status | The player agreed; the action points are spent and the upgrade order is sent. | `bought++`<br>`points -= apCost` | `cm_SendLogAction` `cm_RequestModifyHealth` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x0059af30` |
 | 20 | Message 0x74: not enough action points | answer |  | Diagram techtree\TechTree open | The player closes the notice. |  |  | `0x0059af08` |
-| 21 | Waiting for command status | wait-frame | `!acked` | Waiting for command status | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `main_RunFrameLoop` | `0x0059af64` |
+| 21 | Waiting for command status | wait-frame | `!acked` | Waiting for command status | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `MASTER` | `0x0059af64` |
 | 22 | Waiting for command status | wait-frame | `acked` | Diagram techtree\TechTree open | The server confirmed the upgrade and the tree is redrawn. |  | `d2_UpdateDependencyDiagram` | `0x0059af4e` |
 
 ## Events

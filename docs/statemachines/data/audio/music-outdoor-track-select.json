@@ -5,10 +5,10 @@
   "parent": "music-scheduler",
   "subsystem": "audio",
   "kind": "dispatcher",
-  "summary": "msx_SelectOutdoorTrack starts the outdoor music. It resumes the remembered outdoor track when the outdoor group (id 0x2694) still has a name. Otherwise it draws a track for the current season and repeats the draw while the result equals the last outdoor track.",
+  "summary": "snd_TriggerSeasonMsx starts the outdoor music. It resumes the remembered outdoor track when the outdoor group (id 0x2694) still has a name. Otherwise it draws a track for the current season and repeats the draw while the result equals the last outdoor track.",
   "sources": [
     {
-      "function": "msx_SelectOutdoorTrack",
+      "function": "snd_TriggerSeasonMsx",
       "module": "GOLDTL",
       "va": "0x004c2430",
       "basis": "source"
@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "msx_FindGroupByKey(0x2694) found the outdoor group."
+      "doc": "snd_GetTrackByGebType(0x2694) found the outdoor group."
     },
     {
       "name": "has_name",
@@ -105,7 +105,7 @@
   "events": [
     {
       "id": "call",
-      "label": "msx_SelectOutdoorTrack()",
+      "label": "snd_TriggerSeasonMsx()",
       "doc": "The scheduler wants outdoor music because the player is not inside a building."
     },
     {
@@ -193,13 +193,13 @@
         "started = 0"
       ],
       "doc": "The active group, if any, loses 0x1e score and its active flag first.",
-      "src": "msx_SelectOutdoorTrack:9"
+      "src": "snd_TriggerSeasonMsx:9"
     },
     {
       "from": "find",
       "to": "none",
       "guard": "!group",
-      "src": "msx_SelectOutdoorTrack:16",
+      "src": "snd_TriggerSeasonMsx:16",
       "doc": "No outdoor group exists in the table. The function gives up without starting music."
     },
     {
@@ -214,19 +214,19 @@
         "msx_PlayTrackByName"
       ],
       "doc": "The outdoor piece starts. The outdoor group becomes active and its score rises by 30, so the next change of place is more likely to interrupt it.",
-      "src": "msx_SelectOutdoorTrack:20"
+      "src": "snd_TriggerSeasonMsx:20"
     },
     {
       "from": "find",
       "to": "season",
-      "src": "msx_SelectOutdoorTrack:28",
+      "src": "snd_TriggerSeasonMsx:28",
       "doc": "No remembered piece: go on to the seasonal draw."
     },
     {
       "from": "season",
       "to": "s0",
       "guard": "season == 0",
-      "src": "msx_SelectOutdoorTrack:29",
+      "src": "snd_TriggerSeasonMsx:29",
       "doc": "The calendar season is spring."
     },
     {
@@ -236,7 +236,7 @@
       "actions": [
         "track = 1"
       ],
-      "src": "msx_SelectOutdoorTrack:31",
+      "src": "snd_TriggerSeasonMsx:31",
       "doc": "The first roll picked the season's featured piece, the herbal piece KraeuterUndPhiolen (chance 4 in 11)."
     },
     {
@@ -246,7 +246,7 @@
       "actions": [
         "track = 2"
       ],
-      "src": "msx_SelectOutdoorTrack:35",
+      "src": "snd_TriggerSeasonMsx:35",
       "doc": "The second roll came up 0 (30 in 117): Burgfraeulein is chosen."
     },
     {
@@ -256,7 +256,7 @@
       "actions": [
         "track = 3"
       ],
-      "src": "msx_SelectOutdoorTrack:38",
+      "src": "snd_TriggerSeasonMsx:38",
       "doc": "The second roll came up 1 (29 in 117): ImFruehling is chosen."
     },
     {
@@ -265,14 +265,14 @@
       "actions": [
         "track = 4"
       ],
-      "src": "msx_SelectOutdoorTrack:41",
+      "src": "snd_TriggerSeasonMsx:41",
       "doc": "The second roll came up 2 or 3 (58 in 117): Crescendo is chosen."
     },
     {
       "from": "season",
       "to": "s1",
       "guard": "season == 1",
-      "src": "msx_SelectOutdoorTrack:46",
+      "src": "snd_TriggerSeasonMsx:46",
       "doc": "The calendar season is summer."
     },
     {
@@ -282,7 +282,7 @@
       "actions": [
         "track = 5"
       ],
-      "src": "msx_SelectOutdoorTrack:48",
+      "src": "snd_TriggerSeasonMsx:48",
       "doc": "The first roll picked the season's featured piece, Heldenglanz (chance 3 in 11)."
     },
     {
@@ -292,7 +292,7 @@
       "actions": [
         "track = 2"
       ],
-      "src": "msx_SelectOutdoorTrack:52",
+      "src": "snd_TriggerSeasonMsx:52",
       "doc": "The second roll came up 0 (30 in 117): Burgfraeulein is chosen."
     },
     {
@@ -302,7 +302,7 @@
       "actions": [
         "track = 6"
       ],
-      "src": "msx_SelectOutdoorTrack:55",
+      "src": "snd_TriggerSeasonMsx:55",
       "doc": "The second roll came up 1 (29 in 117): ZurSommerzeit is chosen."
     },
     {
@@ -311,14 +311,14 @@
       "actions": [
         "track = 7"
       ],
-      "src": "msx_SelectOutdoorTrack:58",
+      "src": "snd_TriggerSeasonMsx:58",
       "doc": "The second roll came up 2 or 3 (58 in 117): MitFlinkemStich is chosen."
     },
     {
       "from": "season",
       "to": "s2",
       "guard": "season == 2",
-      "src": "msx_SelectOutdoorTrack:63",
+      "src": "snd_TriggerSeasonMsx:63",
       "doc": "The calendar season is autumn."
     },
     {
@@ -328,7 +328,7 @@
       "actions": [
         "track = 8"
       ],
-      "src": "msx_SelectOutdoorTrack:65",
+      "src": "snd_TriggerSeasonMsx:65",
       "doc": "The first roll picked the season's featured piece, DerStolzenTraum (chance 3 in 11)."
     },
     {
@@ -338,7 +338,7 @@
       "actions": [
         "track = 9"
       ],
-      "src": "msx_SelectOutdoorTrack:69",
+      "src": "snd_TriggerSeasonMsx:69",
       "doc": "The second roll came up 0 (30 in 117): AufDenStrassen is chosen."
     },
     {
@@ -348,7 +348,7 @@
       "actions": [
         "track = 10"
       ],
-      "src": "msx_SelectOutdoorTrack:72",
+      "src": "snd_TriggerSeasonMsx:72",
       "doc": "The second roll came up 1 (29 in 117): ImHerbst is chosen."
     },
     {
@@ -357,14 +357,14 @@
       "actions": [
         "track = 11"
       ],
-      "src": "msx_SelectOutdoorTrack:75",
+      "src": "snd_TriggerSeasonMsx:75",
       "doc": "The second roll came up 2 or 3 (58 in 117): BurgUndFeste is chosen."
     },
     {
       "from": "season",
       "to": "s3",
       "guard": "season == 3",
-      "src": "msx_SelectOutdoorTrack:80",
+      "src": "snd_TriggerSeasonMsx:80",
       "doc": "The calendar season is winter."
     },
     {
@@ -374,7 +374,7 @@
       "actions": [
         "track = 12"
       ],
-      "src": "msx_SelectOutdoorTrack:82",
+      "src": "snd_TriggerSeasonMsx:82",
       "doc": "The first roll picked the season's featured piece, SchmerzlichErinnerung (chance 4 in 11)."
     },
     {
@@ -384,7 +384,7 @@
       "actions": [
         "track = 9"
       ],
-      "src": "msx_SelectOutdoorTrack:86",
+      "src": "snd_TriggerSeasonMsx:86",
       "doc": "The second roll came up 0 (30 in 117): AufDenStrassen is chosen."
     },
     {
@@ -394,7 +394,7 @@
       "actions": [
         "track = 13"
       ],
-      "src": "msx_SelectOutdoorTrack:89",
+      "src": "snd_TriggerSeasonMsx:89",
       "doc": "The second roll came up 1 (29 in 117): InkalterNovembernacht is chosen."
     },
     {
@@ -403,14 +403,14 @@
       "actions": [
         "track = 14"
       ],
-      "src": "msx_SelectOutdoorTrack:92",
+      "src": "snd_TriggerSeasonMsx:92",
       "doc": "The second roll came up 2 or 3 (58 in 117): ImmerKalt is chosen."
     },
     {
       "from": "check",
       "to": "reroll",
       "guard": "same_as_last",
-      "src": "msx_SelectOutdoorTrack:103",
+      "src": "snd_TriggerSeasonMsx:103",
       "doc": "The draw produced the same piece that played last, so it is thrown away and drawn again."
     },
     {
@@ -423,13 +423,13 @@
         "msx_PlayTrackByName"
       ],
       "doc": "The drawn seasonal piece starts as the new outdoor music. The name was written into the outdoor group's name field, so a later call resumes it until the season changes or the piece ends within 20 s of its length. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1.",
-      "src": "msx_SelectOutdoorTrack:107"
+      "src": "snd_TriggerSeasonMsx:107"
     },
     {
       "from": "reroll",
       "to": "season",
       "event": "reroll",
-      "src": "msx_SelectOutdoorTrack:27",
+      "src": "snd_TriggerSeasonMsx:27",
       "doc": "A fresh pair of random numbers is drawn for the season."
     }
   ],

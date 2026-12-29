@@ -65,7 +65,7 @@ stateDiagram-v2
 | 5 | Confirm hiring | answered | `!confirmed` | Nobody hired | The player answered no, so nobody is hired and nothing is charged. |  |  | `d2_DispatchAlchemyOrder:23` |
 | 6 | Confirm hiring | answered | `command_valid` | Waiting for the command | The player answered yes and the hiring command was queued. |  | `ahm_DispatchAlchemistCommand` | `d2_DispatchAlchemyOrder:24` |
 | 7 | Confirm hiring | answered |  | Nobody hired | The command could not be queued (id -1). The status of id -1 is then read once; the model assumes it is not 1. |  |  | `d2_DispatchAlchemyOrder:28` |
-| 8 | Waiting for the command | frame | `status == 0` | Waiting for the command | The command has no answer yet. |  | `main_RunFrameLoop` `cm_GetCommandStatus` | `d2_DispatchAlchemyOrder:26` |
+| 8 | Waiting for the command | frame | `status == 0` | Waiting for the command | The command has no answer yet. |  | `MASTER` `cm_GetCommandStatus` | `d2_DispatchAlchemyOrder:26` |
 | 9 | Waiting for the command | frame | `status == 1` | Alchemist hired | The command was accepted. The player pays the fee. | `ret = 1` | `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `d2_DispatchAlchemyOrder:29` |
 | 10 | Waiting for the command | frame |  | Nobody hired | The game refused the hiring. Nobody is hired and the player keeps the money. |  |  | `d2_DispatchAlchemyOrder:41` |
 

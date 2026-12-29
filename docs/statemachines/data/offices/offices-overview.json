@@ -271,7 +271,7 @@
     {
       "id": "amt-council-office-reconcile",
       "label": "Round update of the council offices",
-      "doc": "Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range.",
+      "doc": "Runs once per round from main_RundenEnde. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range.",
       "machine": "amt-council-office-reconcile"
     },
     {

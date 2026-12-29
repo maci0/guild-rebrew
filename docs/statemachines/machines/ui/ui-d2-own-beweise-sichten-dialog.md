@@ -63,7 +63,7 @@ stateDiagram-v2
 | `enter` | d2_RunOwnBeweiseSichtenDialog(unused) | The game calls the function and the screen or dialog opens. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 | `press` | Element pressed | The player presses a control in the list. d2_DialogButtonAction is not -1 and no right click happened in this frame. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
+| `frame` | MASTER returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
 
 ## Variables
 
@@ -83,4 +83,4 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_DialogButtonAction is not reset inside the loop by this function. Whether main_RunFrameLoop resets it each frame is not shown in this file.
+- d2_DialogButtonAction is not reset inside the loop by this function. Whether MASTER resets it each frame is not shown in this file.

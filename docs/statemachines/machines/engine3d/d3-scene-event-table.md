@@ -81,5 +81,5 @@ stateDiagram-v2
 - d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.
 - The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.
 - Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit:86, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit:266) and in cut_CleanupCutscene:21, slot 6 (+0x318) every 500 ticks in sv_HandleScripts:39.
-- d3e_EventHandlerResolver is set to evt_DefaultGetHandlerFunc in main_OpenEngine.
+- d3e_EventHandlerResolver is set to evt_DefaultGetHandlerFunc in main_OpenGameEngine.
 - The object table is freed in d3_DisposeObject, see d3-object-dispose.

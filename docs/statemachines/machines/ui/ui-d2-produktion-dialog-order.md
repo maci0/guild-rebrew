@@ -55,8 +55,8 @@ stateDiagram-v2
 | Search running action |  | choice | Does the workshop already run a production job for this ware that the workers can join? |  |
 | Tutorial event 0x20 |  | choice | During the tutorial the game may forbid starting this production. |  |
 | Send request |  | choice | The request to start a new production job goes to the game. |  |
-| Waiting for the request result |  | normal | The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero. |  |
-| Workers assigned |  | final | The picked workers have their new job. d3snd_PlayWorkerOrderVoice, then he_AssignActionSlot for each selected worker, which is then deselected. Field +0x70 of a non null action record is set to 1 if it was 0. |  |
+| Waiting for the request result |  | normal | The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop MASTER(0, 0x20007) until cm_GetCommandStatus is nonzero. |  |
+| Workers assigned |  | final | The picked workers have their new job. snd_WorkerComment, then he_AssignActionSlot for each selected worker, which is then deselected. Field +0x70 of a non null action record is set to 1 if it was 0. |  |
 | Refused |  | final | The order was refused and a message box told the player why. The selection is kept. |  |
 
 ## Transitions
@@ -69,13 +69,13 @@ stateDiagram-v2
 | 3 | Storage room check | automatic |  | Ingredient check | There is room for the product, so the ingredients are checked next. |  |  | `0x005947ca` |
 | 4 | Ingredient check | automatic | `!materials_ok` | Refused | An ingredient is missing or too scarce. The player sees the missing materials message. | `msgbox = 3` | `gm_ff_Objekt` `sv_MessageBox` | `0x00594856` |
 | 5 | Ingredient check | automatic |  | Search running action | All ingredients are in stock. |  | `he_ff_Handlung` `he_fn_Handlung` | `0x00594870` |
-| 6 | Search running action | automatic | `action_exists` | Workers assigned | A job for this ware already runs, so the picked workers join it. | `assigned = 1` | `d3snd_PlayWorkerOrderVoice` `he_AssignActionSlot` | `0x00594893` |
+| 6 | Search running action | automatic | `action_exists` | Workers assigned | A job for this ware already runs, so the picked workers join it. | `assigned = 1` | `snd_WorkerComment` `he_AssignActionSlot` | `0x00594893` |
 | 7 | Search running action | automatic |  | Tutorial event 0x20 | No job for this ware runs yet. The tutorial is asked whether a new one may start. |  | `d2_DispatchTutorialEvent` | `0x005948af` |
-| 8 | Tutorial event 0x20 | automatic | `!tutorial_ok` | Workers assigned | The tutorial does not allow a new job. The assign step still runs, with no job to assign. No request is sent. The workers are passed a null action record. | `assigned = 1` | `d3snd_PlayWorkerOrderVoice` `he_AssignActionSlot` | `0x005948ba` |
+| 8 | Tutorial event 0x20 | automatic | `!tutorial_ok` | Workers assigned | The tutorial does not allow a new job. The assign step still runs, with no job to assign. No request is sent. The workers are passed a null action record. | `assigned = 1` | `snd_WorkerComment` `he_AssignActionSlot` | `0x005948ba` |
 | 9 | Tutorial event 0x20 | automatic |  | Send request | A new production job for this ware is requested from the game. Request: type byte 4, owner entity id (building owner, or the local player when building+0x27 is 0xffff), building id, game time, byte +0x36 = 1, ware id at +0x58, -1 at +0x5c, building id at +0x68, store object id at +0x6c. | `request_sent = 1` | `cm_SendCopyEntityData` | `0x00594985` |
-| 10 | Send request | automatic | `send_ok` | Waiting for the request result | The request is on its way. The dialog keeps drawing frames until the answer arrives. |  | `cm_GetCommandStatus` `main_RunFrameLoop` | `0x00594995` |
-| 11 | Send request | automatic |  | Workers assigned | The request could not be queued, so there is nothing to wait for. A handle of -1 skips the wait and goes straight to cm_GetCommandResult. | `assigned = 1` | `cm_GetCommandResult` `d2_DispatchTutorialInput` `d3snd_PlayWorkerOrderVoice` `he_AssignActionSlot` | `0x00594992` |
-| 12 | Waiting for the request result | command-done |  | Workers assigned | The new job exists. The picked workers join it and the tutorial is told the order was given. | `assigned = 1` | `cm_GetCommandResult` `d2_DispatchTutorialInput` `d3snd_PlayWorkerOrderVoice` `he_AssignActionSlot` | `0x005949b2` |
+| 10 | Send request | automatic | `send_ok` | Waiting for the request result | The request is on its way. The dialog keeps drawing frames until the answer arrives. |  | `cm_GetCommandStatus` `MASTER` | `0x00594995` |
+| 11 | Send request | automatic |  | Workers assigned | The request could not be queued, so there is nothing to wait for. A handle of -1 skips the wait and goes straight to cm_GetCommandResult. | `assigned = 1` | `cm_GetCommandResult` `d2_DispatchTutorialInput` `snd_WorkerComment` `he_AssignActionSlot` | `0x00594992` |
+| 12 | Waiting for the request result | command-done |  | Workers assigned | The new job exists. The picked workers join it and the tutorial is told the order was given. | `assigned = 1` | `cm_GetCommandResult` `d2_DispatchTutorialInput` `snd_WorkerComment` `he_AssignActionSlot` | `0x005949b2` |
 
 ## Events
 

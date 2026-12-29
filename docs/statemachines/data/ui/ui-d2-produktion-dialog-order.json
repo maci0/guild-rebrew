@@ -138,13 +138,13 @@
     {
       "id": "wait-command",
       "label": "Waiting for the request result",
-      "doc": "The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero."
+      "doc": "The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop MASTER(0, 0x20007) until cm_GetCommandStatus is nonzero."
     },
     {
       "id": "assigned",
       "label": "Workers assigned",
       "kind": "final",
-      "doc": "The picked workers have their new job. d3snd_PlayWorkerOrderVoice, then he_AssignActionSlot for each selected worker, which is then deselected. Field +0x70 of a non null action record is set to 1 if it was 0."
+      "doc": "The picked workers have their new job. snd_WorkerComment, then he_AssignActionSlot for each selected worker, which is then deselected. Field +0x70 of a non null action record is set to 1 if it was 0."
     },
     {
       "id": "refused",
@@ -234,7 +234,7 @@
       ],
       "src": "0x00594893",
       "calls": [
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "he_AssignActionSlot"
       ],
       "doc": "A job for this ware already runs, so the picked workers join it."
@@ -257,7 +257,7 @@
       ],
       "src": "0x005948ba",
       "calls": [
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "he_AssignActionSlot"
       ],
       "doc": "The tutorial does not allow a new job. The assign step still runs, with no job to assign. No request is sent. The workers are passed a null action record."
@@ -281,7 +281,7 @@
       "src": "0x00594995",
       "calls": [
         "cm_GetCommandStatus",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The request is on its way. The dialog keeps drawing frames until the answer arrives."
     },
@@ -295,7 +295,7 @@
       "calls": [
         "cm_GetCommandResult",
         "d2_DispatchTutorialInput",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "he_AssignActionSlot"
       ],
       "doc": "The request could not be queued, so there is nothing to wait for. A handle of -1 skips the wait and goes straight to cm_GetCommandResult."
@@ -311,7 +311,7 @@
       "calls": [
         "cm_GetCommandResult",
         "d2_DispatchTutorialInput",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "he_AssignActionSlot"
       ],
       "doc": "The new job exists. The picked workers join it and the tutorial is told the order was given."

@@ -306,7 +306,7 @@
         "d2_SetForm",
         "io_Text",
         "gm_AddTime",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "Popup with template \"Berufe\\Messagebox_Meisterpruefung\", message class 0x5ec, text 0x1770 (variant 0). +0x44 = now, +0x52 = now + 24 hours, sound _NACHRICHTEN_HS_28, action_state++.",
       "src": "0x0054c232"

@@ -30,7 +30,7 @@ char d3_ReloadObjectResourcesCallback(char* object, SCENE_PROGRESS_CONTEXT* cont
 char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
 #endif
 
-void d2_UpdateSceneLoadProgress(int mode, int done, int total);
+void main_HandleLoadingProgress(int mode, int done, int total);
 int d3_LoadSceneAndTerrain(void* stream);
 int ecmd_LoadScene(char** filename);
 

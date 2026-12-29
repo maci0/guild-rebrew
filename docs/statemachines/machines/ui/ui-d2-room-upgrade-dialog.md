@@ -66,7 +66,7 @@ stateDiagram-v2
 | `press-room` | Room row button pressed | The player clicks a room's picture button in the list: d2_CurrentElementId equals the button id of a row. |
 | `press-close` | Button action 1 | The player presses the dialog's close control. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
-| `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7. |
+| `frame` | MASTER returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7. |
 
 ## Variables
 

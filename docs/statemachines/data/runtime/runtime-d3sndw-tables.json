@@ -29,7 +29,7 @@
       "init": 48,
       "min": 0,
       "max": 65535,
-      "doc": "Requested number of slots. The engine start passes 0x30 (GOLD.main_OpenEngine:64)."
+      "doc": "Requested number of slots. The engine start passes 0x30 (GOLD.main_OpenGameEngine:64)."
     },
     {
       "name": "fail_alloc",

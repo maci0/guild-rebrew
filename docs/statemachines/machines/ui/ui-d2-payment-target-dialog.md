@@ -69,7 +69,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player dismisses the parchment without paying. |
 | `accept` | Accept button | The player confirms the amount shown in the amount control. |
 | `cancel` | Cancel button | The player clicks the cancel line (text 0x174e). |
-| `frame` | main_RunFrameLoop returns | One rendered frame has passed. |
+| `frame` | MASTER returns | One rendered frame has passed. |
 
 ## Variables
 

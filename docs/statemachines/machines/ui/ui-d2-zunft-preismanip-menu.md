@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-level1` | Click contact_ZUNFTLEVEL1 | The player clicks the room object or contact point contact_ZUNFTLEVEL1. |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |
 

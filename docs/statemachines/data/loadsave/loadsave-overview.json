@@ -14,7 +14,7 @@
       "basis": "source"
     },
     {
-      "function": "ls_LoadNetworkSaveHeader",
+      "function": "main_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00539600",
       "basis": "source"
@@ -59,8 +59,8 @@
     },
     {
       "id": "to-ls-load-network-save-header",
-      "label": "ls_LoadNetworkSaveHeader: host picks a",
-      "doc": "The host picks a saved network game: ls_LoadNetworkSaveHeader: host picks a saved network game."
+      "label": "main_LoadNetworkGame: host picks a",
+      "doc": "The host picks a saved network game: main_LoadNetworkGame: host picks a saved network game."
     },
     {
       "id": "to-ls-load-savegame",
@@ -108,7 +108,7 @@
     },
     {
       "id": "ls-load-network-save-header",
-      "label": "ls_LoadNetworkSaveHeader: host picks a",
+      "label": "main_LoadNetworkGame: host picks a",
       "doc": "Runs the load network game dialog and reads the chosen save's header to set up the session the host is about to publish: player count, names, save name and session settings.",
       "machine": "ls-load-network-save-header"
     },
@@ -166,7 +166,7 @@
       "from": "ls-load-network-save-header",
       "to": "idle",
       "event": "done",
-      "doc": "ls_LoadNetworkSaveHeader: host picks a has finished its step and control returns to the caller."
+      "doc": "main_LoadNetworkGame: host picks a has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

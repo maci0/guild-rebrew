@@ -54,7 +54,7 @@ stateDiagram-v2
 | `enter` | lc_KircheAltarRaum(building, msg) | The game calls this function to open the screen. |
 | `click-top5` | Click contact_TOP5 | The player clicks the contact_TOP5 hotspot at the altar. |
 | `click-ablass` | Click contact_ABLASS | The player clicks the contact_ABLASS (indulgence) hotspot at the altar. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
 
 ## Variables
 

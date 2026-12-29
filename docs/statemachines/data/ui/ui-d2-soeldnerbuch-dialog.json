@@ -197,7 +197,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
     }
   ],

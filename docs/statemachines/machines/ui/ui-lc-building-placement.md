@@ -70,7 +70,7 @@ stateDiagram-v2
 | City scroll map |  | choice | d2_RunCityScrollMapDialog shows the town map with the pennant sites. On the first frame it always opens because the scancode was preset to 0x32. |  |
 | Placing ghost |  | normal | The ghost follows the mouse over the terrain; near a free site it snaps onto it facing the site's direction, shows no banner and is green, otherwise it shows the banner text at txt_TextEntries[0x17f1] and is red. On the first pass it also gets transparency key 0xdd. |  |
 | Cost confirmation |  | choice | A message box shows the building name, its cost for the local player and a prototype value at +0x243; closing is requested either way. |  |
-| Closing |  | choice | main_RunFrameLoop has returned 0. The ghost and the pennants are destroyed on both paths; with a result the ghost goes after the variant path is copied (0x00599318). |  |
+| Closing |  | choice | MASTER has returned 0. The ghost and the pennants are destroyed on both paths; with a result the ghost goes after the variant path is copied (0x00599318). |  |
 | Site chosen |  | final | Returns the site object; name_aus holds the variant path picked at the start. |  |
 | Cancelled |  | final | Returns 0 without building. Covers the refused duplicate warning, a missing site prefix, a refused cost and closing the map or right-clicking. |  |
 | No free site |  | final | No unused construction site exists for this building; the message box text at txt_TextEntries[0x17f0] is shown and 0 is returned. |  |
@@ -92,8 +92,8 @@ stateDiagram-v2
 | 9 | City scroll map | automatic | `map_pick` | Placing ghost | The camera flies to the site picked on the map and the ghost is set down there. | `first_map = 0` | `d2_RunCityScrollMapDialog` `d3_AnimateCameraToObject` `d3_SetObjectGroundPosition` | `0x00598f2a` |
 | 10 | City scroll map | automatic | `!map_pick && first_map` | Closing | Closing the map the first time without a pick ends placement after this frame. | `first_map = 0`<br>`close_req = 1`<br>`result = 0` | `d2_RunCityScrollMapDialog` | `0x00598f57` |
 | 11 | City scroll map | automatic | `!map_pick && !first_map` | Placing ghost | Closing a later map leaves the ghost where it was. |  | `d2_RunCityScrollMapDialog` | `0x00598f61` |
-| 12 | Placing ghost | frame | `near_site` | Placing ghost | The ghost is on or next to a free site: it snaps to it, takes its rotation and is green. | `colour = 1` | `d3_FindNearestSceneObject` `d3r_World` `d3_SetObjectPosition` `d3_ComputeObjectYawToTarget` `d3_SetObjectAngle` `d2_ShowStatusBanner` `d3t_HighlightObjectTreeColored` `sv_HandleScrolling` `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `d3t_DropObject` `vMatCalculateRotation` `main_RunFrameLoop` | `0x00598f85` |
-| 13 | Placing ghost | frame | `!near_site` | Placing ghost | No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1]. | `colour = 2` | `d3_FindNearestSceneObject` `d2_ShowStatusBanner` `d3t_HighlightObjectTreeColored` `sv_HandleScrolling` `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `d3_SetObjectPosition` `d3t_DropObject` `vMatCalculateRotation` `main_RunFrameLoop` | `0x00598ff5` |
+| 12 | Placing ghost | frame | `near_site` | Placing ghost | The ghost is on or next to a free site: it snaps to it, takes its rotation and is green. | `colour = 1` | `d3_FindNearestSceneObject` `d3r_World` `d3_SetObjectPosition` `d3_ComputeObjectYawToTarget` `d3_SetObjectAngle` `d2_ShowStatusBanner` `d3t_HighlightObjectTreeColored` `sv_HandleScrolling` `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `d3t_DropObject` `vMatCalculateRotation` `MASTER` | `0x00598f85` |
+| 13 | Placing ghost | frame | `!near_site` | Placing ghost | No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1]. | `colour = 2` | `d3_FindNearestSceneObject` `d2_ShowStatusBanner` `d3t_HighlightObjectTreeColored` `sv_HandleScrolling` `d3sm_Screen2SuperMap` `d3sm_SuperMap23D` `d3_SetObjectPosition` `d3t_DropObject` `vMatCalculateRotation` `MASTER` | `0x00598ff5` |
 | 14 | Placing ghost | map-button |  | City scroll map | The player opens the city scroll map to jump to another site. |  |  | `0x00598ee5` |
 | 15 | Placing ghost | right-release |  | Closing | Right click gives up placement. | `close_req = 1`<br>`result = 0` |  | `0x0059902d` |
 | 16 | Placing ghost | left-click | `near_site` | Cost confirmation | The player clicks while the ghost sits on a site and is asked to pay the cost. |  | `gm_CalcBuildingCost` `io_sprintf` `sv_MessageBox` | `0x00599194` |
@@ -127,7 +127,7 @@ stateDiagram-v2
 | `confirm_cost` | input | bool | 1 |  | The player answers yes to text 0x17ef, which shows the cost from gm_CalcBuildingCost. |
 | `colour` | internal | int | 0 | 0 = not yet tinted, 1 = green, on a site, 2 = red, no site | Frame slot iRot: the tint last applied to the ghost, so the colour is only changed when it differs. |
 | `first_map` | internal | bool | 1 |  | Frame slot iFlag44: the city map has not been closed yet. Closing it the first time without a pick ends placement. |
-| `close_req` | internal | bool | 0 |  | d2_DialogCloseRequested: main_RunFrameLoop returns 0 at the end of the frame and the loop ends. |
+| `close_req` | internal | bool | 0 |  | d2_DialogCloseRequested: MASTER returns 0 at the end of the frame and the loop ends. |
 | `result` | output | bool | 0 |  | Frame slot iErgebnis is the chosen site object (returned and name_aus gets the variant path) or 0 (the ghost is destroyed and name_aus is emptied). |
 
 ## Sources
@@ -141,7 +141,7 @@ stateDiagram-v2
 - The flow of lc_GebaeudeAusrichten was read from GOLDTL 0x005988b0 to 0x0059934d. GOLDDETL 0x0057e060 was disassembled too: its 789 instructions equal the GOLDTL ones after masking addresses (only trailing padding differs), and the same strings are pushed.
 - The variant returned in name_aus is drawn once before the loop (frame slot 0x28, 0x00598b47), while the ghost model is drawn separately (0x00598d7d), so the model shown during placement can differ from the one returned.
 - The ghost load block runs only once: the reload flag (frame slot 0x58) is cleared at 0x00598ee1 and never set again, so its destroy-and-reload branch for an existing ghost is unreachable.
-- Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.
+- Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before MASTER (handler 0x005988b0, flags 0x657c7) returns 0.
 - io_LastKeyScancode (0x014cf950) is set to 0 at the start of each input drain (ctr_GetKeys, 0x004124b3), so no key stays set across drains and the city map does not reopen every frame.
 - The placing states of ui-d2-stadt-bauen-dialog and ui-d2-building-menu both link here; the parent is the first of the two.
 - Each frame the ghost follows the mouse only when sv_HandleScrolling returns 0 (0x005990ea); while the camera controller handles the input the raycast and repositioning are skipped.

@@ -75,4 +75,4 @@ stateDiagram-v2
 ## Notes
 
 - Addresses: GOLD 0x0049fb80, GOLDDE 0x0049fb80, GOLDTL 0x0049f5c0 and GOLDDETL 0x0048dff0.
-- f_1c8 bit 0x2000000 lasts for one round: gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
+- f_1c8 bit 0x2000000 lasts for one round: main_RundenEnde clears it at every round change (see round-entity-flag-reset).

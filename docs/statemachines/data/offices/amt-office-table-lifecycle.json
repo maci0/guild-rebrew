@@ -78,7 +78,7 @@
     {
       "id": "reset-table",
       "label": "amt_Open()",
-      "doc": "Called from init_Manual, main_RunGameLoop and the server start."
+      "doc": "Called from init_Manual, main_PlayGame and the server start."
     },
     {
       "id": "populate",

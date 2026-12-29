@@ -181,8 +181,8 @@ typedef struct {
 int d2_LoadForm(int, int, char*);
 int d2_SetForm(int, int);
 int io_Text(char*, ...);
-int d3snd_PlaySoundEffect(int, int, char*, int);
-int main_RunFrameLoop(void*, int);
+int snd_Speech(int, int, char*, int);
+int MASTER(void*, int);
 int sb_IsSamplePlaying(int);
 void sb_Stop(int, int);
 int d2_CreateRadioGroup(int n, ...);
@@ -199,7 +199,7 @@ char* gm_AddObjekt(void);
 double gm_GetCityStatsSummary(float*);
 char* gm_LookupEntityRecordById(int id);
 void main_ExitToFrameHandler(void* handler_fn);
-void main_RunGameLoop(int skipBuildingInit);
+void main_PlayGame(int skipBuildingInit);
 #if defined(REBREW_GOLD)
 extern unsigned char gm_PlayerCount;
 #endif
@@ -209,7 +209,7 @@ void cm_StepCommandQueue(void);
 int d2_DispatchMissionBriefing(void);
 int d2_DispatchMissionDialog(void);
 void mis_ShowSlaveCooperative(int);
-void main_PlayOutroMovie(void);
+void main_ShowOutro(void);
 /* SIZE 0x24 */
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 rec24* mis_CreateMission(int entityId, int missionId);
@@ -505,8 +505,8 @@ int mis_PreviewMission(int mission, int flags)
 	io_Text("$N");
 	io_Text((char*) (0x7e));
 	sprintf(text, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (spec + 0xc));
-	voice = d3snd_PlaySoundEffect(-7, 0, text, -1);
-	while (main_RunFrameLoop(mis_PreviewMission, flags) != 0) {
+	voice = snd_Speech(-7, 0, text, -1);
+	while (MASTER(mis_PreviewMission, flags) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 			d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
@@ -554,7 +554,7 @@ int mis_ChooseMission(int missionKey)
 		MISSION_OBJECT(k) = it;
 		d2_AddToRadioGroup(lst, k);
 	}
-	while (main_RunFrameLoop(mis_ChooseMission, 0x1c6) != 0) {
+	while (MASTER(mis_ChooseMission, 0x1c6) != 0) {
 		d2_UpdateRadioGroup(lst);
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1 ||
 			d2_MouseInputTables.d2_DialogButtonAction == 1) {
@@ -627,7 +627,7 @@ int mis_ChooseMissionLevel(void)
 	back_control_or_frame_result = io_Text((char*) 0x7e);
 	back_control_or_frame_result = d2_GetWindowListItem(dialog, 0, back_control_or_frame_result);
 	d2_AddToRadioGroup(label_index_or_radio_group, back_control_or_frame_result);
-	back_control_or_frame_result = main_RunFrameLoop(mis_ChooseMissionLevel, hud_State.main_LoopFlags);
+	back_control_or_frame_result = MASTER(mis_ChooseMissionLevel, hud_State.main_LoopFlags);
 	while (back_control_or_frame_result != 0) {
 		d2_UpdateRadioGroup(label_index_or_radio_group);
 		if ((((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) || (io_LastKeyCode == 1)) ||
@@ -668,7 +668,7 @@ int mis_ChooseMissionLevel(void)
 			d2_DialogCloseRequested = 1;
 		}
 	next_frame:
-		back_control_or_frame_result = main_RunFrameLoop(mis_ChooseMissionLevel, hud_State.main_LoopFlags);
+		back_control_or_frame_result = MASTER(mis_ChooseMissionLevel, hud_State.main_LoopFlags);
 	}
 	d2_ClearRadioGroup(label_index_or_radio_group);
 	d2_DestroyForm(dialog);
@@ -711,7 +711,7 @@ int mis_ChooseMissionLevel(void)
 	lst = d2_CreateRadioGroup(6, b0, b1, b2, b3, b4, b5);
 	d2_SelectRadioGroup(lst, 0);
 	d2_AddToRadioGroup(lst, d2_GetWindowListItem(h, 0, io_Text((char*) (0x7e))));
-	while (main_RunFrameLoop(mis_ChooseMissionLevel, hud_State.main_LoopFlags) != 0) {
+	while (MASTER(mis_ChooseMissionLevel, hud_State.main_LoopFlags) != 0) {
 		d2_UpdateRadioGroup(lst);
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1 ||
 			d2_MouseInputTables.d2_DialogButtonAction == 1) {
@@ -815,7 +815,7 @@ int mis_ChooseMissionContinueLevel(int n)
 		sel = 0;
 	}
 	d2_SelectRadioGroup(list, sel);
-	if (main_RunFrameLoop(mis_ChooseMissionLevel, hud_State.main_LoopFlags) != 0) {
+	if (MASTER(mis_ChooseMissionLevel, hud_State.main_LoopFlags) != 0) {
 		do {
 			d2_UpdateRadioGroup(list);
 			if (d2_MouseInputTables.d2_DialogButtonAction == DIALOG_ACTION_CONFIRM) {
@@ -852,7 +852,7 @@ int mis_ChooseMissionContinueLevel(int n)
 					}
 				}
 			}
-		} while (main_RunFrameLoop(mis_ChooseMissionLevel, hud_State.main_LoopFlags) != 0);
+		} while (MASTER(mis_ChooseMissionLevel, hud_State.main_LoopFlags) != 0);
 	}
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(dlg);
@@ -1572,8 +1572,8 @@ void mis_ShowMission(int mission, int flags)
 	io_Text("$N");
 	io_Text((char*) (0x7d));
 	sprintf(text, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (spec + 0xc));
-	voice = d3snd_PlaySoundEffect(-7, 0, text, -1);
-	while (main_RunFrameLoop(mis_ShowMission, flags) != 0) {
+	voice = snd_Speech(-7, 0, text, -1);
+	while (MASTER(mis_ShowMission, flags) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1610,10 +1610,10 @@ void mis_ShowMissionOutro(int mission, unsigned loopFlags)
 	io_Text((char*) ((int) str_dollar_C));
 	tab = d2_GetWindowListItem(obj, 2, io_Text((char*) (0x7d)));
 	if (sbs_IsInitialized()) {
-		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 0);
+		node = snd_Speech(-8, 0, "AUFTRAEGE_ALLGEMEIN", 0);
 		if (sb_IsSamplePlaying(node)) {
 			do {
-				main_RunFrameLoop(0, loopFlags | 0x80);
+				MASTER(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_IsSamplePlaying(node)) {
 						sb_Stop(node, 1);
@@ -1628,7 +1628,7 @@ void mis_ShowMissionOutro(int mission, unsigned loopFlags)
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
-				main_RunFrameLoop(0, loopFlags | 0x80);
+				MASTER(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
@@ -1638,10 +1638,10 @@ void mis_ShowMissionOutro(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 1);
 	io_Text((char*) (0x1b9c));
 	if (sbs_IsInitialized()) {
-		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 1);
+		node = snd_Speech(-8, 0, "AUFTRAEGE_ALLGEMEIN", 1);
 		if (sb_IsSamplePlaying(node)) {
 			do {
-				main_RunFrameLoop(0, loopFlags | 0x80);
+				MASTER(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_IsSamplePlaying(node)) {
 						sb_Stop(node, 1);
@@ -1656,7 +1656,7 @@ void mis_ShowMissionOutro(int mission, unsigned loopFlags)
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
-				main_RunFrameLoop(0, loopFlags | 0x80);
+				MASTER(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
@@ -1666,10 +1666,10 @@ void mis_ShowMissionOutro(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 1);
 	io_Text((char*) (0x1b9d));
 	if (sbs_IsInitialized()) {
-		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 2);
+		node = snd_Speech(-8, 0, "AUFTRAEGE_ALLGEMEIN", 2);
 		if (sb_IsSamplePlaying(node)) {
 			do {
-				main_RunFrameLoop(0, loopFlags | 0x80);
+				MASTER(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_IsSamplePlaying(node)) {
 						sb_Stop(node, 1);
@@ -1684,7 +1684,7 @@ void mis_ShowMissionOutro(int mission, unsigned loopFlags)
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
-				main_RunFrameLoop(0, loopFlags | 0x80);
+				MASTER(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
@@ -1697,9 +1697,9 @@ void mis_ShowMissionOutro(int mission, unsigned loopFlags)
 	io_Text((char*) (*(int*) (mission + 8) + 2));
 	if (sbs_IsInitialized()) {
 		sprintf(buf, "_AUFTRAEGE_ERFOLG_HS_%.2d", *(unsigned*) (mission + 0x10));
-		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
+		node = snd_Speech(-7, 0, buf, -1);
 		if (sb_IsSamplePlaying(node)) {
-			while (main_RunFrameLoop(0, loopFlags | 0x80),
+			while (MASTER(0, loopFlags | 0x80),
 				   d2_MouseInputTables.d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
 				if (!sb_IsSamplePlaying(node)) {
 					d2_DestroyForm(obj);
@@ -1716,7 +1716,7 @@ void mis_ShowMissionOutro(int mission, unsigned loopFlags)
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
-				main_RunFrameLoop(0, loopFlags | 0x80);
+				MASTER(0, loopFlags | 0x80);
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
@@ -1740,7 +1740,7 @@ void mis_ShowContinueNoMission(int flags)
 	d2_SetForm(form, 2);
 	io_Text((char*) (0x7d));
 	flags |= 0x80;
-	while (main_RunFrameLoop(mis_ShowContinueNoMission, flags) != 0) {
+	while (MASTER(mis_ShowContinueNoMission, flags) != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
@@ -1759,7 +1759,7 @@ void mis_ShowContinueNoMission(int flags)
 void main_ExitToGameLoop(void* unused)
 {
 	main_ExitGameLoopFlag = 1;
-	main_ExitToFrameHandler(main_RunGameLoop);
+	main_ExitToFrameHandler(main_PlayGame);
 }
 
 /* Mission announcement dialog for the special\mission sequence: opens the
@@ -1844,7 +1844,7 @@ void mis_ShowMasterCooperative(int mode)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) mis_ShowMasterCooperative, flags | 0x80) != 0);
+	} while (MASTER((void*) mis_ShowMasterCooperative, flags | 0x80) != 0);
 	d2_DestroyForm(dlg);
 	if (changed) {
 		mis_ShowMission(*obj, flags);
@@ -1939,7 +1939,7 @@ void mis_ShowMasterNoncooperative(int flags)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop(mis_ShowMasterNoncooperative, mode) != 0);
+	} while (MASTER(mis_ShowMasterNoncooperative, mode) != 0);
 	d2_DestroyForm(dlg);
 	if (done) {
 		p = mis_GetRandMission(ent->entity_id, level, 1);
@@ -2005,7 +2005,7 @@ void mis_ShowSlaveCooperative(int flags)
 			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (!main_RunFrameLoop((void*) mis_ShowSlaveCooperative, v | 0x80)) {
+		if (!MASTER((void*) mis_ShowSlaveCooperative, v | 0x80)) {
 			break;
 		}
 	}
@@ -2044,7 +2044,7 @@ void mis_ShowSlaveNoncooperative(int arg)
 			mode = (main_ExitGameLoopFlag != 0) + 1;
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(mis_ShowSlaveNoncooperative, arg | 0x80) != 0);
+	} while (MASTER(mis_ShowSlaveNoncooperative, arg | 0x80) != 0);
 	d2_DestroyForm(h);
 	if (mode == 2) {
 		main_ExitToGameLoop((void*) arg);
@@ -2093,7 +2093,7 @@ int mis_MissionCompleteSingleplayer(int flags)
 	}
 	flags = (flags & ~9) | 0x100;
 	mis_ShowMissionOutro((int) s, flags);
-	main_PlayOutroMovie();
+	main_ShowOutro();
 	r = mis_ChooseMissionContinueLevel(level);
 	if (r == 0) {
 		gm_SelectedMissionIndex = -1;

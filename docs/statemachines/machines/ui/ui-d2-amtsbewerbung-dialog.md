@@ -75,7 +75,7 @@ stateDiagram-v2
 | `cmd_status` | input | int | 1 | 0..2 | cm_GetCommandStatus of the application command. |
 | `prev` | internal | int | -1 |  | Applicant count of the last redraw. |
 | `form_loaded` | internal | bool | 0 |  | The dialog form exists (handle not -1). It is created on the first frame with an office record. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `apply_enabled` | output | bool | 0 |  | d2_SetElementEnabled state of the apply button. |
 | `res` | output | bool | 0 |  | Return value: 1 when the player's application was accepted by the server. |
 

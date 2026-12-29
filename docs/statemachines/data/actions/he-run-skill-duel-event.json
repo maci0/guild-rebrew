@@ -250,7 +250,7 @@
         "d2_SetForm",
         "io_Text",
         "gm_AddTime",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "The deciding player is asked. Popup with text 0x1763, deadline 24 hours, sound _NACHRICHTEN_HS_20.",
       "src": "he_RunSkillDuelEvent:40"

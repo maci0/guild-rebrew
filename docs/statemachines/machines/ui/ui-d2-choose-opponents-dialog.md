@@ -41,16 +41,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Gauges shown | The game calls the function, which starts this dialog. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_SetElementValue` `d2_SetValueGaugeStepLabels` | `d2_RunChooseOpponentsDialog:11` |
-| 1 | Gauges shown | click-ok |  | Values stored | The player confirms the opponent settings. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `d2_RunChooseOpponentsDialog:40` |
-| 2 | Gauges shown | key-esc |  | Values stored | The player presses Esc to leave the dialog. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `d2_RunChooseOpponentsDialog:39` |
-| 3 | Gauges shown | right-click |  | Values stored | The player right clicks, which dismisses the dialog. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `d2_RunChooseOpponentsDialog:39` |
+| 0 | Not open | open |  | Gauges shown | The game calls the function, which starts this dialog. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_SetElementValue` `d2_SetValueGaugeStepLabels` | `main_ChooseDifficulty:11` |
+| 1 | Gauges shown | click-ok |  | Values stored | The player confirms the opponent settings. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `main_ChooseDifficulty:40` |
+| 2 | Gauges shown | key-esc |  | Values stored | The player presses Esc to leave the dialog. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `main_ChooseDifficulty:39` |
+| 3 | Gauges shown | right-click |  | Values stored | The player right clicks, which dismisses the dialog. | `stored = n` | `d2_GetControlValue` `d2_DestroyForm` | `main_ChooseDifficulty:39` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunChooseOpponentsDialog(n) | The game calls this function. |
+| `open` | main_ChooseDifficulty(n) | The game calls this function. |
 | `click-ok` | OK list item (text 0x7d) | The player presses the OK entry. |
 | `key-esc` | Esc (scancode 1) | The player presses Esc. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
@@ -66,10 +66,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseOpponentsDialog` | C source | EXACT | GOLDTL `0x0053eb60` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_ChooseDifficulty` | C source | EXACT | GOLDTL `0x0053eb60` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- There is no cancel path: every exit stores the values (d2_RunChooseOpponentsDialog:44-46).
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
+- There is no cancel path: every exit stores the values (main_ChooseDifficulty:44-46).
 - GOLD uses accept action 0; this machine follows the GoldTL and GoldDETL body.

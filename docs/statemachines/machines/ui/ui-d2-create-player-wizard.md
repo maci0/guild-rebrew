@@ -42,8 +42,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not called | open |  | Player data wizard | Copies the record's names into the name globals and sets the city name to "Eurer Stadt". The wizard reloads both names from the [Network] section of the game ini at its start (0x0053d4a0), so the record's names are not what it shows. |  | `d2_RunChoosePlayerDialog` | `d2_RunCreatePlayerWizard:3` |
-| 1 | Player data wizard | player-closed |  | Profession dialog | The player data is entered and the profession choice follows. The result of the wizard is ignored. |  | `d2_ShowChooseProfessionDialog` | `d2_RunCreatePlayerWizard:7` |
+| 0 | Not called | open |  | Player data wizard | Copies the record's names into the name globals and sets the city name to "Eurer Stadt". The wizard reloads both names from the [Network] section of the game ini at its start (0x0053d4a0), so the record's names are not what it shows. |  | `main_ChoosePlayerSlow` | `d2_RunCreatePlayerWizard:3` |
+| 1 | Player data wizard | player-closed |  | Profession dialog | The player data is entered and the profession choice follows. The result of the wizard is ignored. |  | `main_ChooseProfession` | `d2_RunCreatePlayerWizard:7` |
 | 2 | Profession dialog | profession-closed |  | Returned 1 | The result is ignored; the record is always updated. Besides the copied fields the short at record +0xa is set to 0x12 (18); its meaning is not established here. | `ret = 1` |  | `d2_RunCreatePlayerWizard:8` |
 
 ## Events
@@ -51,8 +51,8 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `open` | d2_RunCreatePlayerWizard(p, s) | The game calls this function. |
-| `player-closed` | d2_RunChoosePlayerDialog returns | The nested dialog ends with this result and control comes back to this dialog. |
-| `profession-closed` | d2_ShowChooseProfessionDialog returns | The nested dialog ends with this result and control comes back to this dialog. |
+| `player-closed` | main_ChoosePlayerSlow returns | The nested dialog ends with this result and control comes back to this dialog. |
+| `profession-closed` | main_ChooseProfession returns | The nested dialog ends with this result and control comes back to this dialog. |
 
 ## Variables
 

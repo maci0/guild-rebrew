@@ -52,9 +52,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceDialog:14` |
 | 1 | Formula playback | ritual-done |  | Outcome roll | The game looks for the player's most wanted crime target and rolls for the spirit's appearance; a higher seance bonus makes success more likely. |  | `gm_FindMostWantedCrimeTarget` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceDialog:16` |
-| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_Text` `d3snd_QueueSound` | `d2_RunSeanceDialog:63` |
-| 3 | Outcome roll | automatic | `target_found` | Result shown | The spirit links up to 4 pieces of evidence against the target to the player. gm_IncreaseEntityStat(local slot, 1). | `outcome = 0` | `cm_RequestLinkEvidence` `gm_IncreaseEntityStat` `io_Text` `d3snd_QueueSound` | `d2_RunSeanceDialog:36` |
-| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but there is nobody to accuse, so it leaves money instead: (gm_RandomMod(0x200) + 0x200) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_Text` `d3snd_QueueSound` | `d2_RunSeanceDialog:52` |
+| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_Text` `snd_SpeechQueued` | `d2_RunSeanceDialog:63` |
+| 3 | Outcome roll | automatic | `target_found` | Result shown | The spirit links up to 4 pieces of evidence against the target to the player. gm_IncreaseEntityStat(local slot, 1). | `outcome = 0` | `cm_RequestLinkEvidence` `gm_IncreaseEntityStat` `io_Text` `snd_SpeechQueued` | `d2_RunSeanceDialog:36` |
+| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but there is nobody to accuse, so it leaves money instead: (gm_RandomMod(0x200) + 0x200) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_Text` `snd_SpeechQueued` | `d2_RunSeanceDialog:52` |
 | 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceDialog:67` |
 | 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_ExitScript` | `d2_RunSeanceDialog:71` |
 | 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so nothing needs stopping. |  | `d2_DestroyForm` | `d2_RunSeanceDialog:71` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `enter` | d2_RunSeanceDialog(building, result) | The seance flow runs ritual 1, the request for evidence. |
 | `ritual-done` | d2_RunSeance returns | The incantation has finished. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 

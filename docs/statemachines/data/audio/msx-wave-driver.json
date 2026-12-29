@@ -274,7 +274,7 @@
         "AIL_digital_handle_reacquire",
         "PostMessageA"
       ],
-      "doc": "The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling sfx_ReacquireDigOutput again, so the game retries until it succeeds.",
+      "doc": "The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; WindowProc answers WM_PRIVATE_7E7 by calling sfx_ReacquireDigOutput again, so the game retries until it succeeds.",
       "src": "sfx_ReacquireDigOutput:5"
     }
   ],

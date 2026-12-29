@@ -55,7 +55,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-soeldner` | Click ob_SOELDNERBUCH (mercenary book) | The player clicks the room object or contact point ob_SOELDNERBUCH (mercenary book). |
 | `click-waffen` | Click ub_STAENDER_WAFFEN (weapon rack) | The player clicks the room object or contact point ub_STAENDER_WAFFEN (weapon rack). |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |

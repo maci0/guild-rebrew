@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Modal click menu inside a Raeuber (robber) building. Each frame it registers the status texts allowed by d2_SelectedEntityUiFlags bits 0x200 and 0x400, updates the interior state and routes a click to one of ten actions. It ends when main_RunFrameLoop returns 0.",
+  "summary": "Modal click menu inside a Raeuber (robber) building. Each frame it registers the status texts allowed by d2_SelectedEntityUiFlags bits 0x200 and 0x400, updates the interior state and routes a click to one of ten actions. It ends when MASTER returns 0.",
   "sources": [
     {
       "function": "d2_RunRaeuberInteriorHud",
@@ -133,7 +133,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The player leaves the room or the game closes the screen, so the frame loop ends."
     }
   ],

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1519 401" width="1519" height="401" role="img" aria-labelledby="t d" data-machine="ui-d2-kerker-zelle-menu" data-key="a077fc9a8107" data-body="0 74 1519 327">
-<title id="t">Kerker cell menu loop</title><desc id="d">Modal click menu inside a Kerker (dungeon) cell. On entry it spawns or moves the prisoner character, then each frame registers the clickable status texts and routes a click to the kidnap, ransom or escape dialog. It ends when main_RunFrameLoop returns 0 and then destroys the character it spawned.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1519 401" width="1519" height="401" role="img" aria-labelledby="t d" data-machine="ui-d2-kerker-zelle-menu" data-key="434e87343e0d" data-body="0 74 1519 327">
+<title id="t">Kerker cell menu loop</title><desc id="d">Modal click menu inside a Kerker (dungeon) cell. On entry it spawns or moves the prisoner character, then each frame registers the clickable status texts and routes a click to the kidnap, ransom or escape dialog. It ends when MASTER returns 0 and then destroys the character it spawned.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

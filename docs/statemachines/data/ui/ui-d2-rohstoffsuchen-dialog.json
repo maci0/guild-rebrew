@@ -117,7 +117,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7 in the dialog loop, 0x20007 while waiting for the command."
     }
   ],
@@ -148,7 +148,7 @@
     {
       "id": "wait-command",
       "label": "Wait for command status",
-      "doc": "The dialog is frozen until the server acknowledges the order. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero."
+      "doc": "The dialog is frozen until the server acknowledges the order. Inner loop MASTER(0, 0x20007) until cm_GetCommandStatus is nonzero."
     },
     {
       "id": "closed",
@@ -301,7 +301,7 @@
       "src": "0x0058db45",
       "calls": [
         "cm_GetCommandStatus",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The acknowledgement is still missing, so the game keeps running frames without dialog input."
     },

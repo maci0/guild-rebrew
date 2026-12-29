@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-mission-turn-end-dialogs.json`](../../data/ui/ui-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md)
 
-Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls mis_MissionComplete once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to mis_MissionCompleteSingleplayer. In a network game the mission holder gets the mission dialog, every other player a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then get the follow up dialog.
+Picks the dialog shown when a mission ends its turn. MASTER calls mis_MissionComplete once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to mis_MissionCompleteSingleplayer. In a network game the mission holder gets the mission dialog, every other player a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then get the follow up dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-mission-turn-end-dialogs)
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `turn-end` | mis_MissionComplete() | Frame loop check while a mission is pending in the world HUD. |
-| `frame` | main_RunFrameLoop tick | One frame of the wait dialog's loop. |
+| `frame` | MASTER tick | One frame of the wait dialog's loop. |
 | `close` | Dialog closed | The frame loop returns 0 because the form was closed. |
 
 ## Variables
@@ -101,6 +101,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The frame loop condition is main_RunFrameLoop:525: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
+- The frame loop condition is MASTER:525: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
 - mis_ShowSlaveCooperative clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (mis_ShowSlaveCooperative:16), and adds 0x80 for its own frame loop (mis_ShowSlaveCooperative:31).
 - For mission index 5 d2_DispatchMissionBriefing calls mis_ShowSlaveCooperative in every client (GOLD 0x004b5f10, GOLDDE 0x004b5f10, GOLDTL 0x004b60e0 and GOLDDETL 0x004a4370).

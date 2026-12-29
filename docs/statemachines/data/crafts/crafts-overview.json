@@ -116,7 +116,7 @@
     {
       "id": "graveyard-round-update",
       "label": "Graveyard plot upkeep pass",
-      "doc": "gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings.",
+      "doc": "gv_UpdateGraveyardPlots runs for a graveyard building from main_CheckBetriebe.",
       "machine": "graveyard-round-update"
     },
     {

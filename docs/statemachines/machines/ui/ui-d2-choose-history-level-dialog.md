@@ -77,7 +77,7 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - No right click, Esc or cancel handling exists in this loop.
 - The frame loop key is the address of mis_ChooseMissionLevel, not of this function (mis_ChooseMissionContinueLevel:51,88).
 - The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled.

@@ -80,7 +80,7 @@ stateDiagram-v2
 | ob_TransportNormal |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_RunGraveyardDialog |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | d2_OpenFriedhofFogDialog |  | normal | The fog of horror dialog is open; from this menu only the debug key reaches it. |  |
-| Loop ended |  | final | The player has left the Friedhof (graveyard) and its menu. main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player has left the Friedhof (graveyard) and its menu. MASTER returned 0. |  |
 
 ## Transitions
 
@@ -137,7 +137,7 @@ stateDiagram-v2
 | `key-u` | Key scancode 0x16 | Debug shortcut, read only in a frame without a clicked object. |
 | `key-w` | Key scancode 0x11 | Debug shortcut, read only in a frame without a clicked object. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Variables
 

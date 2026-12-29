@@ -52,11 +52,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Player flag check | The player asks the Zigeuner (fortune teller) for a Blutrache curse. |  |  | `0x005e5a69` |
-| 1 | Player flag check | automatic | `flag_0x10` | Closed | The player already has a curse running. A sound plays and a green message box refuses the request. |  | `d3snd_PlaySoundEffect` `sv_MessageBoxGreen` | `0x005e5a71` |
+| 1 | Player flag check | automatic | `flag_0x10` | Closed | The player already has a curse running. A sound plays and a green message box refuses the request. |  | `snd_Speech` `sv_MessageBoxGreen` | `0x005e5a71` |
 | 2 | Player flag check | automatic |  | Target picker | No curse is running. The target picker opens. |  | `d2_OpenTargetPicker` | `0x005e5afa` |
 | 3 | Target picker | automatic | `!picked` | Closed | The player left the picker without a target. The camera returns to normal and nothing is ordered. |  | `sv_ZoomOut` | `0x005e5b06` |
 | 4 | Target picker | automatic |  | Curse level dialog open | A target was picked. The dialog appears with a six step gauge for the strength of the curse. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_SetValueGaugeStepLabels` `d2_CreateButtonRow` | `0x005e5b20` |
-| 5 | Curse level dialog open | ok | `stock_ok` | Curse level dialog open | The player confirms and the currency check passes. The player gets mask 0x10, a foreign building is paid max(level, 1) * 32000, the curse is sent and the fortune teller speaks it. | `price = foreign ? max(level, 1) * 32000 : 0`<br>`sent = 1`<br>`close_requested = 1` | `sv_CompareSpielerWaehrung` `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` `io_sprintf` `d3snd_PlaySoundEffect` `sv_MessageBox` | `0x005e5cf8` |
+| 5 | Curse level dialog open | ok | `stock_ok` | Curse level dialog open | The player confirms and the currency check passes. The player gets mask 0x10, a foreign building is paid max(level, 1) * 32000, the curse is sent and the fortune teller speaks it. | `price = foreign ? max(level, 1) * 32000 : 0`<br>`sent = 1`<br>`close_requested = 1` | `sv_CompareSpielerWaehrung` `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` `io_sprintf` `snd_Speech` `sv_MessageBox` | `0x005e5cf8` |
 | 6 | Curse level dialog open | ok | `!stock_ok` | Curse level dialog open | The player holds fewer currency units than the level. sv_CompareSpielerWaehrung shows text 0x75 (not enough money) and the dialog stays open with nothing ordered. |  | `sv_CompareSpielerWaehrung` `sv_MessageBox` | `0x005e5cf8` |
 | 7 | Curse level dialog open | cancel |  | Curse level dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `0x005e5e5d` |
 | 8 | Curse level dialog open | right-click |  | Curse level dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `0x005e5ca9` |
@@ -80,7 +80,7 @@ stateDiagram-v2
 | `level` | input | int | 0 | 0..5 | Gauge value after clamping to gm_GetBuildingSlotCapacity(building) - 1. |
 | `stock_ok` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, level, town) returned nonzero: the player holds at least level units of the town currency. It compares the level (0 to 5), not the price, so any balance of 5 or more passes. |
 | `foreign` | input | bool | 1 |  | The building owner slot is not the local player. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `sent` | output | bool | 0 |  | The curse order (packet 0x9d, Zigeuner service) was sent to the server. |
 | `price` | output | int | 0 |  | Money the player paid the foreign fortune teller for the curse. |
 

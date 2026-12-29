@@ -118,7 +118,7 @@
     {
       "id": "start",
       "label": "amt_ProcessOfficeElections()",
-      "doc": "Called from main_RunGameLoop when the game is not a network client or the host flag is set, and from d2_SendTutorialTownMsgA0."
+      "doc": "Called from main_PlayGame when the game is not a network client or the host flag is set, and from d2_SendTutorialTownMsgA0."
     },
     {
       "id": "scan-slot",

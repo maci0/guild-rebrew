@@ -277,7 +277,7 @@
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "io_Text",
-        "d3snd_QueueSound"
+        "snd_SpeechQueued"
       ],
       "doc": "Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09.",
       "src": "he_HandleDeathPactPrompt:34"

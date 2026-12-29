@@ -171,7 +171,7 @@
         "he_OpenForm",
         "gm_LookupEntityRecordById",
         "sb_GetSampleBankHandle",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "io_Text"
       ],
       "doc": "Sound bank by gender and job range (BERUF_TRAINING_SPIELER_MAENNLICH / WEIBLICH, ADDON_ prefix for job index above 12).",

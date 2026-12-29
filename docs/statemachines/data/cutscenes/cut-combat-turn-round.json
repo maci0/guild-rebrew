@@ -344,7 +344,7 @@
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
         "d2_AppendPendingPlayerNames",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "0x004e54e8",
       "doc": "The host has sent the answers of the computer characters. Other machines skip this part."
@@ -410,7 +410,7 @@
         "cm_RequestSendCutInfo",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "0x004e578d",
       "doc": "The own answer goes out to all machines."
@@ -444,7 +444,7 @@
         "cut_AreAllPlayersDone",
         "d2_AppendPendingPlayerNames",
         "d2_ShowStatusBanner",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "0x004e55f4",
       "doc": "Answers are still missing: the player sees the waiting banner and the names of those who have not decided yet."

@@ -401,10 +401,10 @@
     "reason": "Returns the pixel-weighted average palette color of an 8-bit bitmap."
   },
   {
-    "functions": ["snd_PlayMarketAmbient", "snd_StopMarketAmbient"],
+    "functions": ["snd_InitMarket", "snd_DestroyMarket"],
     "verdict": "part-of",
     "machine": "ui-d2-world-hud-loop",
-    "reason": "snd_PlayMarketAmbient attaches the market place ambience to the market entity once (snd_MarketAmbientVoice 0 to handle) and snd_StopMarketAmbient stops and clears it; the world HUD loop calls both."
+    "reason": "snd_InitMarket attaches the market place ambience to the market entity once (snd_MarketAmbientVoice 0 to handle) and snd_DestroyMarket stops and clears it; the world HUD loop calls both."
   },
   {
     "functions": ["bmp_Save24Bit"],
@@ -473,7 +473,7 @@
     "reason": "Writes the 32 preset character slots (id and state byte) for the save, reached through ls_SaveAvatarStatesThunk."
   },
   {
-    "functions": ["ls_SaveCameraBookmarks"],
+    "functions": ["htk_Save"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the 11 camera bookmarks (hotkey, scene table id, entity id)."

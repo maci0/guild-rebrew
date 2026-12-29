@@ -74,7 +74,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `confirm` | Button action 2 | MEISTER_CONFIRM_ACTION. GOLD uses action 0. |
 | `cancel` | Button action 1 | The player presses the decline button. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `grade_ok` | input | bool | 1 |  | gm_CalcActionCompletionTime(local slot) is at least 1.0. |
 | `rank` | input | int | 3 | 1..8 | gm_GetOppositeStatIndex(occupation_code) + 1. 7 and above means no further title. |
 | `points_ok` | input | bool | 1 |  | The player has at least 4 action points (slot field +0x194). |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `page` | output | int | 0 | 0 = none, 1 = offer, text 0x15bf, 2 = exam already running, text 0x15bd, 3 = top rank reached, text 0x15be, 4 = progress gauge, text 0x15bc | Page chosen on entry. |
 | `sent` | output | bool | 0 |  | Action 0x26 (HE_MEISTER_BESTANDEN, the diploma) was sent. |
 | `warned` | output | bool | 0 |  | Message box with text 0x74 was shown because action points are missing. |

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-raeuber-interior-hud.json`](../../data/ui/ui-d2-r
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal click menu inside a Raeuber (robber) building. Each frame it registers the status texts allowed by d2_SelectedEntityUiFlags bits 0x200 and 0x400, updates the interior state and routes a click to one of ten actions. It ends when main_RunFrameLoop returns 0.
+Modal click menu inside a Raeuber (robber) building. Each frame it registers the status texts allowed by d2_SelectedEntityUiFlags bits 0x200 and 0x400, updates the interior state and routes a click to one of ten actions. It ends when MASTER returns 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-raeuber-interior-hud)
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `click-schutzgeld` | Click contact_SCHUTZGELD_ERPRESSEN | The player clicks Schutzgeld erpressen (extort protection money). |
 | `click-ausspionieren` | Click contact_GEBAEUDE_AUSSPIONIEREN | The player clicks Gebaeude ausspionieren (spy on a building). |
 | `click-raubueberfall` | Click contact_RAUBUEBERFALL | The player clicks Raubueberfall (robbery raid). |
-| `loop-end` | main_RunFrameLoop returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
+| `loop-end` | MASTER returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
 
 ## Variables
 

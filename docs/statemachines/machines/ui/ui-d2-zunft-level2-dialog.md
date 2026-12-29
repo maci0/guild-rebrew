@@ -39,7 +39,7 @@ stateDiagram-v2
 | Price check |  | initial | The guild master wants to stir up unrest against a competitor and must be able to pay for it. |  |
 | Returned 0: cannot pay |  | final | The player cannot afford the price, so the offer is not shown. |  |
 | Form LOCATIONS ZUNFTHAUS LEVEL2 open |  | normal | Texts 0x165f and 0x1660. Loop flags 0x677c7. |  |
-| Form destroyed |  | final | The Zunft (guild) dialog for causing an Aufruhr (unrest) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The Zunft (guild) dialog for causing an Aufruhr (unrest) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

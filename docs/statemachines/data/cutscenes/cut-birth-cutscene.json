@@ -70,7 +70,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "main_RunFrameLoop returned 0 or he_Event0x85Enabled is set."
+      "doc": "MASTER returned 0 or he_Event0x85Enabled is set."
     },
     {
       "name": "ret",
@@ -255,7 +255,7 @@
       "calls": [
         "d2_GetControlValue",
         "io_SetCurrentInput",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "src": "cut_MainGeburt:72",
       "doc": "The name is empty or not yet confirmed; the edit field is selected again and the next frame runs."

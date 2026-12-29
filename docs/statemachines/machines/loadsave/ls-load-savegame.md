@@ -231,8 +231,8 @@ stateDiagram-v2
 | 54 | Mission jobs | step | `!ok` | Load failed after rebuild | The mission goals cannot be read, so the game does not load, although the scene was already rebuilt. gs_fio_LoadMissions failed and the file is closed. | `ret = 0` | `gs_fio_LoadMissions` `vfs_fclose` `m_free_debug` | `ls_LoadGame:143` |
 | 55 | Mission jobs | step |  | Camera bookmarks | The block was read and the next one follows. |  | `gs_fio_LoadMissions` | `ls_LoadGame:142` |
 | 56 | Camera bookmarks | step | `version < 0x10029` | Production settings | The file is older than version 0x10029 and does not contain this block. |  |  | `ls_LoadGame:148` |
-| 57 | Camera bookmarks | step | `!ok` | Load failed after rebuild | The stored camera positions cannot be read, and even that stops the loading. ls_LoadCameraBookmarks failed and the file is closed. | `ret = 0` | `ls_LoadCameraBookmarks` `vfs_fclose` `m_free_debug` | `ls_LoadGame:149` |
-| 58 | Camera bookmarks | step |  | Production settings | The block was read and the next one follows. |  | `ls_LoadCameraBookmarks` | `ls_LoadGame:148` |
+| 57 | Camera bookmarks | step | `!ok` | Load failed after rebuild | The stored camera positions cannot be read, and even that stops the loading. htk_Load failed and the file is closed. | `ret = 0` | `htk_Load` `vfs_fclose` `m_free_debug` | `ls_LoadGame:149` |
+| 58 | Camera bookmarks | step |  | Production settings | The block was read and the next one follows. |  | `htk_Load` | `ls_LoadGame:148` |
 | 59 | Production settings | step | `version < 0x10047` | Alchemy draw slots | The file is older than version 0x10047 and does not contain this block. |  |  | `ls_LoadGame:154` |
 | 60 | Production settings | step | `!ok` | Load failed after rebuild | The production orders of the workshops cannot be read, so the game does not load. ls_LoadProdSettings failed and the file is closed. | `ret = 0` | `ls_LoadProdSettings` `vfs_fclose` `m_free_debug` | `ls_LoadGame:155` |
 | 61 | Production settings | step |  | Alchemy draw slots | The block was read and the next one follows. |  | `ls_LoadProdSettings` | `ls_LoadGame:154` |

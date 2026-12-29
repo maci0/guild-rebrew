@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-any` | Click either hotspot | The player clicks either hotspot: the target board object ob_ZIELSCHEIBE or the contact point contact_NACHT. |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |
 

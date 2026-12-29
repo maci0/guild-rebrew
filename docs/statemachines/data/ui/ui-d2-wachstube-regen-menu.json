@@ -34,7 +34,7 @@
   "events": [
     {
       "id": "exit",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends (the player leaves the room or a close was requested)."
     },
     {

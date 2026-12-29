@@ -475,8 +475,6 @@ Game functions cited as the source of a machine.
 | `ch_Create` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
 | `ch_Create` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
 | `ch_CreateByHandle` | [Character slot table (ch_CharacterStock)](machines/characters/ch-character-slot-lifecycle.md) | source | EXACT |
-| `ch_CreateCharacterAtSceneObject` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
-| `ch_CreateCharacterAtSceneObject` | [Create character at scene object](machines/characters/ch-create-at-scene-object.md) | source | EXACT |
 | `ch_CreateMesh` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | EXACT |
 | `ch_CreateMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | EXACT |
 | `ch_DeclareFunction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
@@ -914,8 +912,6 @@ Game functions cited as the source of a machine.
 | `d2_CheckTutCh3Msg26Node1d0Gate` | [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md) | source | EXACT |
 | `d2_CheckTutorialCueClicked` | [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md) | source | EXACT |
 | `d2_ChooseNewLoan` | [Money lender offer cache](machines/game-rules/bank-loan-offer-cache.md) | source | EXACT |
-| `d2_ChoosePlayerCount` | [Modal dialog run loop](machines/ui/ui-dialog-loop.md) | source | EXACT |
-| `d2_ChoosePlayerCount` | [Player count dialog](machines/ui/ui-d2-choose-player-count.md) | source | EXACT |
 | `d2_ClearBackdropResource` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | source | EXACT |
 | `d2_ClearGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | EXACT |
 | `d2_ClearHoverTooltipSlot` | [Speech label above a person](machines/ui/ui-d2-person-speech-label.md) | source | EXACT |
@@ -1111,16 +1107,9 @@ Game functions cited as the source of a machine.
 | `d2_RunCharacterActionsHud` | [Residence rooms](machines/ui/map-ui-residence.md) | source | EXACT |
 | `d2_RunCharacterDebugDialog` | [Character debug dialog](machines/ui/ui-d2-character-debug-dialog.md) | source | EXACT |
 | `d2_RunChatConsole` | [Chat console](machines/ui/ui-d2-chat-console.md) | source | EXACT |
-| `d2_RunChooseCharacterIntroDialog` | [Character creation mode dialog](machines/ui/ui-d2-choose-character-intro-dialog.md) | source | EXACT |
-| `d2_RunChooseCityDialog` | [New game: choose city](machines/ui/ui-d2-choose-city-dialog.md) | native | EXACT |
-| `d2_RunChooseHistoryDialog` | [New game: history wizard](machines/ui/ui-d2-choose-history-dialog.md) | native | EXACT |
-| `d2_RunChooseHistoryMenu` | [Mission start menu](machines/ui/ui-d2-choose-history-menu.md) | source | EXACT |
 | `d2_RunChooseIntroMenu` | [New game: difficulty menu](machines/ui/ui-d2-choose-intro-menu.md) | source | EXACT |
 | `d2_RunChooseMissionWarning` | [Mission pick with multiplayer warning](machines/ui/ui-d2-choose-mission-warning.md) | source | EXACT |
-| `d2_RunChooseOpponentsDialog` | [New game: opponent starting bonus](machines/ui/ui-d2-choose-opponents-dialog.md) | source | EXACT |
-| `d2_RunChoosePlayerDialog` | [New game: player data wizard](machines/ui/ui-d2-choose-player-dialog.md) | native | EXACT |
 | `d2_RunChooseRoutingGoodDialog` | [Trade route: choose good](machines/ui/ui-d2-choose-routing-good-dialog.md) | source | EXACT |
-| `d2_RunChooseTalentDialog` | [New game: distribute talent points](machines/ui/ui-d2-choose-talent-dialog.md) | native | EXACT |
 | `d2_RunCityScrollMapDialog` | [City scroll map dialog](machines/ui/ui-d2-city-scroll-map-dialog.md) | source | EXACT |
 | `d2_RunCompareDialog` | [Player ranking dialog](machines/ui/ui-d2-compare-dialog.md) | source | RELOC |
 | `d2_RunContactMenu` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | EXACT |
@@ -1214,7 +1203,6 @@ Game functions cited as the source of a machine.
 | `d2_RunOfficeListDialog` | [Office list dialog](machines/ui/ui-d2-office-list-dialog.md) | native | EXACT |
 | `d2_RunOfficeListDialog` | [Office list row status icons](machines/ui/ui-d2-office-list-dialog-row-status.md) | native | EXACT |
 | `d2_RunOwnBeweiseSichtenDialog` | [Own Beweise sichten dialog](machines/ui/ui-d2-own-beweise-sichten-dialog.md) | source | EXACT |
-| `d2_RunParentProfessionSelection` | [Parent profession selection scene](machines/ui/ui-d2-parent-profession-selection.md) | native | EXACT |
 | `d2_RunPaymentTargetDialog` | [Payment to a person dialog](machines/ui/ui-d2-payment-target-dialog.md) | native | EXACT |
 | `d2_RunPersonalbuchDialog` | [Personalbuch dialog](machines/ui/ui-d2-personalbuch-dialog.md) | native | EXACT |
 | `d2_RunPersonalbuchDialog` | [Personalbuch worker row state](machines/ui/ui-d2-personalbuch-dialog-row-state.md) | native | EXACT |
@@ -1238,7 +1226,6 @@ Game functions cited as the source of a machine.
 | `d2_RunRightClickDismissLoop` | [Right click dismiss loop](machines/ui/ui-d2-right-click-dismiss-loop.md) | source | EXACT |
 | `d2_RunRohstoffsuchenDialog` | [Handel suchen (raw material search) dialog](machines/ui/ui-d2-trade-search.md) | source | EXACT |
 | `d2_RunRohstoffsuchenDialog` | [Rohstoffsuchen dialog](machines/ui/ui-d2-rohstoffsuchen-dialog.md) | native | EXACT |
-| `d2_RunRoundSummaryDialog` | [Round summary scroll](machines/ui/ui-d2-round-summary-dialog.md) | native | EXACT |
 | `d2_RunRoutingSettingsDialog` | [Route settings dialog](machines/ui/ui-d2-routing-settings-dialog.md) | source | EXACT |
 | `d2_RunSabotageActionsHud` | [Sabotage actions menu loop](machines/ui/ui-d2-sabotage-actions-hud.md) | source | EXACT |
 | `d2_RunSabotageDialog` | [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) | source | EXACT |
@@ -1337,7 +1324,6 @@ Game functions cited as the source of a machine.
 | `d2_SetMouseCursor` | [Mouse overlay animation slot](machines/ui/ui-d2-overlay-animation.md) | source | EXACT |
 | `d2_SetOverlayAnimation` | [Mouse overlay animation slot](machines/ui/ui-d2-overlay-animation.md) | source | EXACT |
 | `d2_SetOverlayAnimation` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `d2_SetProgressPercent` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `d2_Show` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | EXACT |
 | `d2_Show` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `d2_ShowBecircenDialog` | [Becircen action](machines/game-rules/becircen-action.md) | source | EXACT |
@@ -1352,13 +1338,9 @@ Game functions cited as the source of a machine.
 | `d2_ShowExpelWorkerDialog` | [Arbeiter ausweisen (expel a worker) privilege dialog](machines/ui/ui-d2-expel-worker-dialog.md) | source | EXACT |
 | `d2_ShowFriedhofGehilfenDialog` | [Friedhof Gehilfe (graveyard helper) hire dialog](machines/ui/ui-d2-friedhof-gehilfen-dialog.md) | source | EXACT |
 | `d2_ShowGesetzDialog` | [Gesetz (law change) dialog](machines/ui/ui-d2-gesetz-dialog.md) | source | EXACT |
-| `d2_ShowLoadingScreen` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
-| `d2_ShowLoadingScreen` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
 | `d2_ShowLoanDialog` | [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md) | native | EXACT |
 | `d2_ShowMessageBox` | [Message box dialog](machines/ui/ui-message-box.md) | source | EXACT |
 | `d2_ShowPrivilegien` | [Privilegien (office privileges) list](machines/ui/ui-d2-privilegien-dialog.md) | source | EXACT |
-| `d2_ShowServerBrowser` | [LAN server browser (multiplayer join)](machines/ui/ui-d2-server-browser.md) | native | EXACT |
-| `d2_ShowServerBrowser` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | EXACT |
 | `d2_ShowStatusBanner` | [Status banner text](machines/ui/ui-d2-status-banner.md) | source | EXACT |
 | `d2_ShowStatusBanner` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
 | `d2_ShowSupermap` | [Supermap debug view](machines/ui/ui-d2-supermap-dialog.md) | source | EXACT |
@@ -1376,14 +1358,10 @@ Game functions cited as the source of a machine.
 | `d2_StartEntfuehrungDialog` | [Kidnapping action start](machines/ui/ui-d2-entfuehrung-start.md) | source | EXACT |
 | `d2_StartEntfuehrungDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | EXACT |
 | `d2_StartGrabpflege` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | EXACT |
-| `d2_StartLocalSessionSetup` | [Host a network game](machines/ui/ui-d2-host-network-game.md) | source | EXACT |
-| `d2_StartLocalSessionSetup` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
-| `d2_StartLocalSessionSetup` | [New game: city choice entry points](machines/ui/ui-d2-new-game-city-entry.md) | source | EXACT |
 | `d2_StartRaubzugTargetSelect` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | EXACT |
 | `d2_StartScreenFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_StartScreenFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_StartScreenFade` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
-| `d2_StartSinglePlayerChooseCity` | [New game: city choice entry points](machines/ui/ui-d2-new-game-city-entry.md) | source | EXACT |
 | `d2_StartThievesGuildSpyPicker` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | EXACT |
 | `d2_StartTutorial` | [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md) | source | EXACT |
 | `d2_StartZollkasseTargetSelect` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | EXACT |
@@ -1456,9 +1434,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateRentGraveOptions` | [Grave choice dialog](machines/ui/ui-d2-rent-grave-dialog.md) | source | EXACT |
 | `d2_UpdateRouteMapControlStates` | [Building marker in the trade route editor](machines/ui/ui-d2-trade-route-map-marker.md) | source | EXACT |
 | `d2_UpdateRoutePointImage` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | EXACT |
-| `d2_UpdateSceneLoadProgress` | [Loading progress overlay](machines/ui/ui-d2-progress-overlay.md) | source | EXACT |
-| `d2_UpdateSceneTooltip` | [Scene and element tooltip](machines/ui/ui-d2-scene-tooltip.md) | native | EXACT |
-| `d2_UpdateSceneTooltip` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `d2_UpdateScreenFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | EXACT |
 | `d2_UpdateSelectedControl` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | EXACT |
 | `d2_UpdateSelectedControl` | [Text caret element](machines/ui/ui-text-caret-element.md) | source | EXACT |
@@ -1531,7 +1506,6 @@ Game functions cited as the source of a machine.
 | `d3_Draw` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | EXACT |
 | `d3_Draw` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | EXACT |
 | `d3_Draw` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | EXACT |
-| `d3_DrawDragSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | RELOC |
 | `d3_DrawPolys` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | RELOC |
 | `d3_EndScenePass` | [Direct3D scene pass bracket](machines/engine3d/d3-scene-pass.md) | source | EXACT |
 | `d3_EnsureTextureSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
@@ -1775,11 +1749,6 @@ Game functions cited as the source of a machine.
 | `d3snd_PlayAmbientVoice` | [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md) | source | EXACT |
 | `d3snd_PlayAmbientVoice` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3snd_StopAllAmbientVoices` | [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md) | source | EXACT |
-| `d3snd_UpdateRainSoundTier` | [Rain sound intensity tiers](machines/engine3d/d3snd-rain-sound-tier.md) | source | EXACT |
-| `d3snd_UpdateRainSoundTier` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
-| `d3snd_UpdateRainSoundTier` | [Wind gust timer](machines/engine3d/d3snd-wind-gust-timer.md) | source | EXACT |
-| `d3snd_UpdateVoiceQueue` | [Queued voice playback](machines/engine3d/d3snd-voice-queue.md) | source | EXACT |
-| `d3snd_UpdateVoiceQueue` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
 | `d3sndw_Exit` | [Water sound slot tables](machines/runtime/runtime-d3sndw-tables.md) | source | EXACT |
 | `d3sndw_GetHandleForWaterSound` | [Ambient voice slot choice](machines/engine3d/d3snd-ambient-voice-slot.md) | source | EXACT |
 | `d3sndw_Init` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
@@ -1940,8 +1909,6 @@ Game functions cited as the source of a machine.
 | `gm_AddTime` | [World records overview](machines/game-core/game-core-overview.md) | source | EXACT |
 | `gm_AdjustProductionShare` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `gm_AdjustProductionShare` | [Production share adjust](machines/game-rules/production-share-adjust.md) | source | EXACT |
-| `gm_AdvanceGameClock` | [Game clock advance](machines/game-rules/game-clock-advance.md) | source | EXACT |
-| `gm_AdvanceGameClock` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_AdvanceHistoricalEntry` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
 | `gm_AdvanceHistoricalEntry` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
 | `gm_AdvanceRulerHistoricalEntry` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
@@ -1989,10 +1956,6 @@ Game functions cited as the source of a machine.
 | `gm_AssignBuildingOwner` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_AssignBuildingOwner` | [gm_AssignBuildingOwner steps](machines/game-core/gm-assign-building-owner.md) | source | EXACT |
 | `gm_AssignBuildingOwner` | [gm_AssignBuildingOwner steps](machines/game-core/gm-assign-building-owner.md) | source | EXACT |
-| `gm_BeginPlayerTurn` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
-| `gm_BeginPlayerTurn` | [Player turn begin sequence](machines/game-rules/player-turn-begin.md) | native | EXACT |
-| `gm_BeginPlayerTurn` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | EXACT |
-| `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | EXACT |
 | `gm_CalcProzessBasePenalty` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | source | EXACT |
 | `gm_CalcTrialTortureRounds` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
@@ -2111,7 +2074,6 @@ Game functions cited as the source of a machine.
 | `gm_ResetAllEntities` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_ResetCardGameRound` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_ResetCardGameRound` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | EXACT |
-| `gm_ResetDynastySlot` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `gm_ResetHistoricalCursors` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
 | `gm_ResolveCardGameWinner` | [Tavern card game session](machines/game-rules/card-game-session.md) | native | EXACT |
 | `gm_ResolveHeadSetIcons` | [Head set portrait icon cache](machines/game-core/gm-head-set-icon-cache.md) | source | EXACT |
@@ -2124,16 +2086,6 @@ Game functions cited as the source of a machine.
 | `gm_RunGebaeudeVisit` | [Room menus, room types below 0x100](machines/game-rules/gebaeude-room-menus-low.md) | source | EXACT |
 | `gm_RunIntimidationAction` | [Intimidation action](machines/game-rules/intimidation-action.md) | source | EXACT |
 | `gm_RunIntimidationAction` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Meister requests a capacity upgrade (Ausbau)](machines/ai/ai-ausbau-upgrade-request.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Resource Meister setup latch](machines/ai/ai-run-resource-master-setup-latch.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
-| `gm_RunRoundUpdate` | [Verhoer (interrogation) action](machines/game-rules/verhoer-action.md) | source | EXACT |
 | `gm_SearchStruct` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
 | `gm_SendPlayerMorningEvents` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `gm_SetBuildingWorkerLimits` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | EXACT |
@@ -2162,9 +2114,6 @@ Game functions cited as the source of a machine.
 | `gm_UpdateAllTitles` | [Title rank advance](machines/game-rules/title-rank-advance.md) | source | EXACT |
 | `gm_UpdateAllTownSeasonPrices` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
 | `gm_UpdateAllTownSeasonPrices` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | source | EXACT |
-| `gm_UpdateAmbientAudio` | [Interior ambience track](machines/game-rules/interior-ambient-track.md) | source | EXACT |
-| `gm_UpdateAmbientAudio` | [Outdoor ambient sound](machines/game-rules/ambient-audio.md) | source | EXACT |
-| `gm_UpdateAmbientAudio` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
 | `gm_UpdateBuildingSmokeEffect` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `gm_UpdateBuildingSmokeEffect` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | EXACT |
 | `gm_UpdateBuildingSubsidies` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
@@ -2173,16 +2122,11 @@ Game functions cited as the source of a machine.
 | `gm_UpdateDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | native | EXACT |
 | `gm_UpdateEconomyStats` | [City population drift](machines/game-rules/city-population.md) | source | EXACT |
 | `gm_UpdateEconomyStats` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
-| `gm_UpdateEntityAgingAndTraining` | [Meisterpruefung (master exam) trigger](machines/game-rules/meisterpruefung-trigger.md) | source | EXACT |
-| `gm_UpdateEntityAgingAndTraining` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
 | `gm_UpdateEntityPregnancy` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `gm_UpdateEntityPregnancy` | [Pregnancy and birth](machines/game-rules/pregnancy-cycle.md) | source | EXACT |
 | `gm_UpdateMarketStockSlots` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | native | EXACT |
 | `gm_UpdateMarketStockSlots` | [Foreign town goods availability](machines/game-rules/market-foreign-slot.md) | native | EXACT |
 | `gm_UpdateMarketStockSlots` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | native | EXACT |
-| `gm_UpdateOwnerBuildings` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | native | EXACT |
-| `gm_UpdateOwnerBuildings` | [Round change update](machines/game-rules/round-update.md) | native | EXACT |
-| `gm_UpdateOwnerBuildings` | [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md) | native | EXACT |
 | `gm_UpdateTownSeasonPrices` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | native | EXACT |
 | `gm_UpdateWeatherAndSky` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | EXACT |
 | `gm_UpdateWeatherAndSky` | [Daily weather roll](machines/game-rules/weather-day.md) | source | EXACT |
@@ -2712,6 +2656,8 @@ Game functions cited as the source of a machine.
 | `hexc_Vermoegen` | [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md) | source | EXACT |
 | `hexc_VermoegenSteuer` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `hexc_Wirbelsturm` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `hlp_Check` | [Scene and element tooltip](machines/ui/ui-d2-scene-tooltip.md) | native | EXACT |
+| `hlp_Check` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `hp_LookupProdEntry` | [Workshop production share update](machines/runtime/runtime-hp-prod-share-normalize.md) | source | EXACT |
 | `hp_UpdateProdSetting` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
 | `hp_UpdateProdSetting` | [Workshop production share update](machines/runtime/runtime-hp-prod-share-normalize.md) | source | EXACT |
@@ -2727,6 +2673,9 @@ Game functions cited as the source of a machine.
 | `hst_SendPlayerRoundNotice` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
 | `hst_SetHistoryScrollModeFlag` | [Town chronicle reader](machines/events/history-text-reader.md) | source | EXACT |
 | `hst_TriggerDueEvent` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | EXACT |
+| `htk_Handle` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | EXACT |
+| `htk_HandleSpecial` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | EXACT |
+| `htk_HandleSpecial` | [Game speed level keys (htk_HandleSpecial)](machines/app/app-game-speed-hotkeys.md) | source | EXACT |
 | `Init` | [Game server overview](machines/server/server-overview.md) | source | EXACT |
 | `Init` | [Server thread lifecycle (Init, Exit)](machines/server/server-thread-lifecycle.md) | source | EXACT |
 | `init_AllocGebaeude` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | EXACT |
@@ -2851,8 +2800,6 @@ Game functions cited as the source of a machine.
 | `ls_LoadHeader` | [ls_LoadHeader](machines/loadsave/ls-load-savegame-header.md) | source | EXACT |
 | `ls_LoadHeader` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_LoadHighOfficeTargets` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | EXACT |
-| `ls_LoadNetworkSaveHeader` | [ls_LoadNetworkSaveHeader: host picks a saved network game](machines/loadsave/ls-load-network-save-header.md) | source | EXACT |
-| `ls_LoadNetworkSaveHeader` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `ls_RecvGame` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
 | `ls_RecvGame` | [ls_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |
 | `ls_RecvGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
@@ -2877,55 +2824,95 @@ Game functions cited as the source of a machine.
 | `m_pool_free` | [Fixed size pool lifecycle](machines/runtime/runtime-m-pool-block-lifecycle.md) | source | EXACT |
 | `m_pool_free_all` | [Fixed size pool lifecycle](machines/runtime/runtime-m-pool-block-lifecycle.md) | source | EXACT |
 | `m_print_statistics` | [Tracked allocator lifecycle](machines/runtime/runtime-m-alloc-heap-lifecycle.md) | source | EXACT |
+| `main_CheckBetriebe` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | native | EXACT |
+| `main_CheckBetriebe` | [Round change update](machines/game-rules/round-update.md) | native | EXACT |
+| `main_CheckBetriebe` | [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md) | native | EXACT |
+| `main_CheckMeister` | [Meisterpruefung (master exam) trigger](machines/game-rules/meisterpruefung-trigger.md) | source | EXACT |
+| `main_CheckMeister` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | EXACT |
+| `main_ChooseCharacter` | [Parent profession selection scene](machines/ui/ui-d2-parent-profession-selection.md) | native | EXACT |
+| `main_ChooseCharacterTalentInfo` | [New game: distribute talent points](machines/ui/ui-d2-choose-talent-dialog.md) | native | EXACT |
+| `main_ChooseCity` | [New game: choose city](machines/ui/ui-d2-choose-city-dialog.md) | native | EXACT |
+| `main_ChooseDifficulty` | [New game: opponent starting bonus](machines/ui/ui-d2-choose-opponents-dialog.md) | source | EXACT |
+| `main_ChooseGame` | [New game: city choice entry points](machines/ui/ui-d2-new-game-city-entry.md) | source | EXACT |
+| `main_ChooseHistory` | [New game: history wizard](machines/ui/ui-d2-choose-history-dialog.md) | native | EXACT |
+| `main_ChooseMissions` | [Mission start menu](machines/ui/ui-d2-choose-history-menu.md) | source | EXACT |
+| `main_ChoosePlayerCount` | [Modal dialog run loop](machines/ui/ui-dialog-loop.md) | source | EXACT |
+| `main_ChoosePlayerCount` | [Player count dialog](machines/ui/ui-d2-choose-player-count.md) | source | EXACT |
+| `main_ChoosePlayerSlow` | [New game: player data wizard](machines/ui/ui-d2-choose-player-dialog.md) | native | EXACT |
+| `main_ChooseStammbaum` | [Character creation mode dialog](machines/ui/ui-d2-choose-character-intro-dialog.md) | source | EXACT |
 | `main_CloseFrameRateTimer` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | EXACT |
-| `main_CreateGameWindowAndDevice` | [Game window and display device setup](machines/runtime/runtime-display-setup.md) | source | EXACT |
-| `main_CreateGameWindowAndDevice` | [GOLD resolution fallback](machines/runtime/runtime-gold-resolution-fallback.md) | native | EXACT |
-| `main_CreateGameWindowAndDevice` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
+| `main_CreateCharacter` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
+| `main_CreateCharacter` | [Create character at scene object](machines/characters/ch-create-at-scene-object.md) | source | EXACT |
 | `main_ExitToFrameHandler` | [Frame handler stack and loop unwinding](machines/app/app-frame-handler-stack.md) | source | EXACT |
 | `main_ExitToGameLoop` | [Frame handler stack and loop unwinding](machines/app/app-frame-handler-stack.md) | source | EXACT |
-| `main_FadeOutToBlack` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
-| `main_HandleHotkeyAction` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | EXACT |
-| `main_HandleHotkeyAction` | [Game speed level keys (main_HandleHotkeyAction)](machines/app/app-game-speed-hotkeys.md) | source | EXACT |
+| `main_HandleLoadingProgress` | [Loading progress overlay](machines/ui/ui-d2-progress-overlay.md) | source | EXACT |
+| `main_HotseatCleanUp` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `main_InitComMovieState` | [Client program flow (WinMain)](machines/app/app-winmain-program-flow.md) | source | EXACT |
 | `main_InitFrameProfile` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | EXACT |
 | `main_InitFrameRateTimer` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | RELOC |
 | `main_InitRuntime` | [Engine runtime bring-up and teardown](machines/runtime/runtime-engine-lifecycle.md) | source | EXACT |
 | `main_InitRuntime` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
+| `main_LoadingFormAppears` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
+| `main_LoadingFormAppears` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
+| `main_LoadingFormDisappears` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `main_LoadMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
+| `main_LoadNetworkGame` | [main_LoadNetworkGame: host picks a saved network game](machines/loadsave/ls-load-network-save-header.md) | source | EXACT |
+| `main_LoadNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `main_Menue` | [Main menu screen](machines/ui/ui-main-menu.md) | source | EXACT |
-| `main_OpenEngine` | [Engine open sequence (main_OpenEngine)](machines/app/app-engine-open.md) | source | EXACT |
-| `main_ProcessGameHotkeys` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | EXACT |
+| `main_NewNetworkGame` | [Host a network game](machines/ui/ui-d2-host-network-game.md) | source | EXACT |
+| `main_NewNetworkGame` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | EXACT |
+| `main_NewNetworkGame` | [New game: city choice entry points](machines/ui/ui-d2-new-game-city-entry.md) | source | EXACT |
+| `main_OpenGameEngine` | [Engine open sequence (main_OpenGameEngine)](machines/app/app-engine-open.md) | source | EXACT |
+| `main_OpenGfxEngine` | [Game window and display device setup](machines/runtime/runtime-display-setup.md) | source | EXACT |
+| `main_OpenGfxEngine` | [GOLD resolution fallback](machines/runtime/runtime-gold-resolution-fallback.md) | native | EXACT |
+| `main_OpenGfxEngine` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | EXACT |
+| `main_PlayGame` | [Game session lifecycle (main_PlayGame)](machines/app/app-game-session.md) | native | EXACT |
+| `main_PlayGame` | [Host server DLL handle](machines/app/app-server-dll.md) | native | EXACT |
+| `main_PlayGame` | [Round end request flag](machines/app/app-round-end-request.md) | native | EXACT |
+| `main_PlayGame` | [Round loop of a session](machines/app/app-round-loop.md) | native | EXACT |
+| `main_PlayGame` | [Scene overlay modal counter](machines/app/app-modal-overlay-counter.md) | native | EXACT |
+| `main_PlayGame` | [The game from start to exit](machines/app/game-client.md) | native | EXACT |
+| `main_PlayGame` | [Town chronicle reader](machines/events/history-text-reader.md) | native | EXACT |
 | `main_RunAdvanceGameDialog` | [Fast-forward dialog (main_RunAdvanceGameDialog)](machines/app/app-advance-game-dialog.md) | source | EXACT |
 | `main_RundenBeginn` | [Round loop of a session](machines/app/app-round-loop.md) | source | EXACT |
-| `main_RunFrameLoop` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
-| `main_RunFrameLoop` | [Deferred save requests in the frame loop](machines/app/app-pending-save.md) | source | EXACT |
-| `main_RunFrameLoop` | [Fast-forward dialog (main_RunAdvanceGameDialog)](machines/app/app-advance-game-dialog.md) | source | EXACT |
-| `main_RunFrameLoop` | [Frame handler stack and loop unwinding](machines/app/app-frame-handler-stack.md) | source | EXACT |
-| `main_RunFrameLoop` | [Frame loop body (main_RunFrameLoop)](machines/app/app-frame-loop.md) | source | EXACT |
-| `main_RunFrameLoop` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | EXACT |
-| `main_RunFrameLoop` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | EXACT |
-| `main_RunFrameLoop` | [Modal dialog run loop](machines/ui/ui-dialog-loop.md) | source | EXACT |
-| `main_RunFrameLoop` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
-| `main_RunFrameLoop` | [Round end request flag](machines/app/app-round-end-request.md) | source | EXACT |
-| `main_RunFrameLoop` | [Scene overlay modal counter](machines/app/app-modal-overlay-counter.md) | source | EXACT |
-| `main_RunFrameLoop` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
-| `main_RunFrameLoop` | [World HUD button dispatch](machines/app/app-hud-button-dispatch.md) | source | EXACT |
-| `main_RunGameLoop` | [Game session lifecycle (main_RunGameLoop)](machines/app/app-game-session.md) | native | EXACT |
-| `main_RunGameLoop` | [Host server DLL handle](machines/app/app-server-dll.md) | native | EXACT |
-| `main_RunGameLoop` | [Round end request flag](machines/app/app-round-end-request.md) | native | EXACT |
-| `main_RunGameLoop` | [Round loop of a session](machines/app/app-round-loop.md) | native | EXACT |
-| `main_RunGameLoop` | [Scene overlay modal counter](machines/app/app-modal-overlay-counter.md) | native | EXACT |
-| `main_RunGameLoop` | [The game from start to exit](machines/app/game-client.md) | native | EXACT |
-| `main_RunGameLoop` | [Town chronicle reader](machines/events/history-text-reader.md) | native | EXACT |
+| `main_RundenBeginnSpieler` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | EXACT |
+| `main_RundenBeginnSpieler` | [Player turn begin sequence](machines/game-rules/player-turn-begin.md) | native | EXACT |
+| `main_RundenBeginnSpieler` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | EXACT |
+| `main_RundenBeginnSpieler` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | EXACT |
+| `main_RundenEnde` | [Meister requests a capacity upgrade (Ausbau)](machines/ai/ai-ausbau-upgrade-request.md) | source | EXACT |
+| `main_RundenEnde` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | EXACT |
+| `main_RundenEnde` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | EXACT |
+| `main_RundenEnde` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
+| `main_RundenEnde` | [Resource Meister setup latch](machines/ai/ai-run-resource-master-setup-latch.md) | source | EXACT |
+| `main_RundenEnde` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
+| `main_RundenEnde` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
+| `main_RundenEnde` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
+| `main_RundenEnde` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
+| `main_RundenEnde` | [Verhoer (interrogation) action](machines/game-rules/verhoer-action.md) | source | EXACT |
+| `main_RundenEndeSpieler` | [Round summary scroll](machines/ui/ui-d2-round-summary-dialog.md) | native | EXACT |
 | `main_RunRainierProtectionCheck` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
 | `main_RunRainierProtectionCheck` | [math64.dll copy protection probe](machines/app/app-rainier-protection-check.md) | source | EXACT |
 | `main_SampleFrameCounter` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | EXACT |
+| `main_SearchNetworkGame` | [LAN server browser (multiplayer join)](machines/ui/ui-d2-server-browser.md) | native | EXACT |
+| `main_SearchNetworkGame` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | EXACT |
 | `main_ShutdownClientSubsystems` | [Engine runtime bring-up and teardown](machines/runtime/runtime-engine-lifecycle.md) | source | EXACT |
-| `main_WindowProc` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
-| `main_WindowProc` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
-| `main_WindowProc` | [Main window message dispatch (main_WindowProc)](machines/app/app-window-messages.md) | source | EXACT |
-| `main_WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
+| `main_TimerEvent` | [Game clock advance](machines/game-rules/game-clock-advance.md) | source | EXACT |
+| `main_TimerEvent` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
+| `main_UpdateLoadingForm` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | EXACT |
 | `MakeAnimCacheSpace` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | EXACT |
+| `MASTER` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
+| `MASTER` | [Deferred save requests in the frame loop](machines/app/app-pending-save.md) | source | EXACT |
+| `MASTER` | [Fast-forward dialog (main_RunAdvanceGameDialog)](machines/app/app-advance-game-dialog.md) | source | EXACT |
+| `MASTER` | [Frame handler stack and loop unwinding](machines/app/app-frame-handler-stack.md) | source | EXACT |
+| `MASTER` | [Frame loop body (MASTER)](machines/app/app-frame-loop.md) | source | EXACT |
+| `MASTER` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | EXACT |
+| `MASTER` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | EXACT |
+| `MASTER` | [Modal dialog run loop](machines/ui/ui-dialog-loop.md) | source | EXACT |
+| `MASTER` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | EXACT |
+| `MASTER` | [Round end request flag](machines/app/app-round-end-request.md) | source | EXACT |
+| `MASTER` | [Scene overlay modal counter](machines/app/app-modal-overlay-counter.md) | source | EXACT |
+| `MASTER` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | EXACT |
+| `MASTER` | [World HUD button dispatch](machines/app/app-hud-button-dispatch.md) | source | EXACT |
 | `mDDEnumCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
 | `mis_CheckSuccess` | [Mission condition check](machines/game-rules/mission-condition-check.md) | source | EXACT |
 | `mis_CheckSuccess` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
@@ -2967,21 +2954,11 @@ Game functions cited as the source of a machine.
 | `msx_PositionTracker` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | native | EXACT |
 | `msx_PositionTracker` | [Music track fade ramp](machines/audio/music-track-fade.md) | native | EXACT |
 | `msx_RestoreMusicVolume` | [Music override for cutscenes](machines/audio/music-override.md) | source | EXACT |
-| `msx_SelectOutdoorTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
-| `msx_SelectOutdoorTrack` | [Outdoor track selection by season](machines/audio/music-outdoor-track-select.md) | source | EXACT |
-| `msx_SelectOutdoorTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
 | `msx_SetFadeMsTime` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
 | `msx_SetMasterVolume` | [Music master volume fade](machines/audio/music-master-fade.md) | source | EXACT |
 | `msx_SetTrackVolumeByHandle` | [Music track fade ramp](machines/audio/music-track-fade.md) | source | EXACT |
-| `msx_StartLocationTrack` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
-| `msx_StartLocationTrack` | [Location track start](machines/audio/music-location-track-start.md) | source | EXACT |
-| `msx_StartLocationTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
 | `msx_StopActiveSample` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | EXACT |
 | `msx_StopAmbient` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
-| `msx_StopOutdoorTrackOnSeason` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
-| `msx_StopOutdoorTrackOnSeason` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
-| `msx_StopOutdoorTrackOnSeason` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
-| `msx_StopOutdoorTrackOnSeason` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
 | `msx_StopTrackByHandle` | [Music track channel (msx_trackCache slot)](machines/audio/music-track-channel.md) | source | EXACT |
 | `msx_ThreadFunc` | [Music drivers and update thread](machines/audio/music-driver-lifecycle.md) | source | EXACT |
 | `nt_ClearTraffic` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | EXACT |
@@ -3338,6 +3315,24 @@ Game functions cited as the source of a machine.
 | `sim_UpdateHealth` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | EXACT |
 | `sim_UpdateHealth` | [Round change update](machines/game-rules/round-update.md) | native | EXACT |
 | `sim_UpdateTileStats` | [Round change update](machines/game-rules/round-update.md) | source | EXACT |
+| `snd_QueueManager` | [Queued voice playback](machines/engine3d/d3snd-voice-queue.md) | source | EXACT |
+| `snd_QueueManager` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
+| `snd_TriggerLocationMsx` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
+| `snd_TriggerLocationMsx` | [Location track start](machines/audio/music-location-track-start.md) | source | EXACT |
+| `snd_TriggerLocationMsx` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
+| `snd_TriggerSeasonMsx` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
+| `snd_TriggerSeasonMsx` | [Outdoor track selection by season](machines/audio/music-outdoor-track-select.md) | source | EXACT |
+| `snd_TriggerSeasonMsx` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
+| `snd_UpdateAmbientSfx` | [Interior ambience track](machines/game-rules/interior-ambient-track.md) | source | EXACT |
+| `snd_UpdateAmbientSfx` | [Outdoor ambient sound](machines/game-rules/ambient-audio.md) | source | EXACT |
+| `snd_UpdateAmbientSfx` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | EXACT |
+| `snd_UpdateMsx` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
+| `snd_UpdateMsx` | [Background music scheduler](machines/audio/music-scheduler.md) | source | EXACT |
+| `snd_UpdateMsx` | [Sound and music overview](machines/audio/audio-overview.md) | source | EXACT |
+| `snd_UpdateMsx` | [Track group active flag and score](machines/audio/music-group-score.md) | source | EXACT |
+| `snd_UpdateWeatherSfx` | [Rain sound intensity tiers](machines/engine3d/d3snd-rain-sound-tier.md) | source | EXACT |
+| `snd_UpdateWeatherSfx` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | EXACT |
+| `snd_UpdateWeatherSfx` | [Wind gust timer](machines/engine3d/d3snd-wind-gust-timer.md) | source | EXACT |
 | `srv_AcceptConnections` | [Connection slot: from connect to game start](machines/lobby/lb-connection-lobby-state.md) | source | EXACT |
 | `srv_AcceptConnections` | [Game server overview](machines/server/server-overview.md) | source | EXACT |
 | `srv_AcceptConnections` | [Host selection](machines/server/server-host-selection.md) | source | EXACT |
@@ -3381,6 +3376,8 @@ Game functions cited as the source of a machine.
 | `sv_ClearObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | source | EXACT |
 | `sv_CloseBook` | [3D book open and close (GOLD body)](machines/ui/ui-d2-book-lifecycle.md) | source | EXACT |
 | `sv_CloseInfoForm` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | EXACT |
+| `sv_DrawSelFrame` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | RELOC |
+| `sv_DrawSelFrame` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | RELOC |
 | `sv_GameInterface` | [Right click and Enter handling in the world and building views](machines/ui/ui-d2-building-view-right-click.md) | native | EXACT |
 | `sv_GameInterface` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | EXACT |
 | `sv_HandleCitizenComments` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | EXACT |
@@ -3473,6 +3470,10 @@ Game functions cited as the source of a machine.
 | `vfs_Tfopen` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | native | EXACT |
 | `VideoWindowProc` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
 | `VideoWindowProc` | [Video window message dispatch](machines/ui/ui-video-window-proc.md) | source | EXACT |
+| `WindowProc` | [Client program overview](machines/app/app-overview.md) | source | EXACT |
+| `WindowProc` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | EXACT |
+| `WindowProc` | [Main window message dispatch (WindowProc)](machines/app/app-window-messages.md) | source | EXACT |
+| `WindowProc` | [Window focus and device recovery](machines/app/app-window-activation.md) | source | EXACT |
 | `WinMain` | [All systems of the game](machines/app/game-systems.md) | native | EXACT |
 | `WinMain` | [Client program flow (WinMain)](machines/app/app-winmain-program-flow.md) | native | EXACT |
 | `WinMain` | [Client program overview](machines/app/app-overview.md) | native | EXACT |

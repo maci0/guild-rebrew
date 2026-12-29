@@ -54,7 +54,7 @@ stateDiagram-v2
 | `enter` | d2_RunKontorTradeHud(a) | The game calls this function to open the screen. |
 | `click-ferneinkauf` | Click FERNEINKAUF | The player clicks the FERNEINKAUF hotspot. |
 | `click-verkauf` | Click VERKAUF | The player clicks the VERKAUF hotspot. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that this room menu is over, for example because the player left the room. |
 
 ## Variables
 

@@ -75,7 +75,7 @@
     },
     {
       "id": "leave",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
     }
   ],
@@ -121,7 +121,7 @@
       "id": "left",
       "label": "Loop ended",
       "kind": "final",
-      "doc": "The player has left the Kabinett (cabinet) of the Domizil (residence). main_RunFrameLoop returned 0."
+      "doc": "The player has left the Kabinett (cabinet) of the Domizil (residence). MASTER returned 0."
     }
   ],
   "transitions": [

@@ -52,50 +52,50 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Never shown | show | `load_ok` | Loading screen shown | The screen is cleared, one of two loading pictures (0x78e or 0x791, chosen at random) becomes the backdrop, the network or single player loading form is placed near the bottom with an empty bar, and the loading timer starts. | `form_id = 1`<br>`bar = 0` | `d2_ClearScreen` `d2_SetBackdropResource` `d3_SetViewVolume` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_RenderAndPresentFrame` `tb_OpenFunction` | `d2_ShowLoadingScreen:30` |
-| 1 | Never shown | show | `!load_ok` | Load failed | The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts. | `form_id = -1` | `d2_ClearScreen` `d2_SetBackdropResource` `d3_SetViewVolume` `d2_LoadForm` `d2_SetForm` `d2_AddWindowValueGauge` `d2_RenderAndPresentFrame` `tb_OpenFunction` | `d2_ShowLoadingScreen:30` |
-| 2 | Form destroyed, handle kept | show | `load_ok` | Loading screen shown | The next session load builds a fresh loading screen and overwrites the stale handle. | `form_id = 1`<br>`bar = 0` | `d2_ClearScreen` `d2_SetBackdropResource` `d3_SetViewVolume` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_RenderAndPresentFrame` `tb_OpenFunction` | `d2_ShowLoadingScreen:30` |
-| 3 | Form destroyed, handle kept | show | `!load_ok` | Load failed | The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts. | `form_id = -1` | `d2_ClearScreen` `d2_SetBackdropResource` `d3_SetViewVolume` `d2_LoadForm` `d2_SetForm` `d2_AddWindowValueGauge` `d2_RenderAndPresentFrame` `tb_OpenFunction` | `d2_ShowLoadingScreen:30` |
-| 4 | Loading screen shown | progress |  | Loading screen shown | The bar is set to the reported percentage and a frame is presented so the player sees it move during the blocking load. | `bar = pct * 582 / 100` | `d2_SetElementValue` `d2_RenderAndPresentFrame` | `d2_SetProgressPercent:5` |
-| 5 | Never shown | progress |  | Never shown | Before any loading screen the handle is 0, which passes the -1 test, so the update goes to form 0. | `bar = pct * 582 / 100` | `d2_SetElementValue` `d2_RenderAndPresentFrame` | `d2_SetProgressPercent:5` |
-| 6 | Load failed | progress |  | Load failed | With the -1 handle of a failed load the report is dropped. |  |  | `d2_SetProgressPercent:5` |
-| 7 | Form destroyed, handle kept | progress |  | Form destroyed, handle kept | The stale handle passes the -1 test, so the update is applied to whatever the handle now refers to. |  | `d2_SetElementValue` `d2_RenderAndPresentFrame` | `d2_SetProgressPercent:5` |
+| 0 | Never shown | show | `load_ok` | Loading screen shown | The screen is cleared, one of two loading pictures (0x78e or 0x791, chosen at random) becomes the backdrop, the network or single player loading form is placed near the bottom with an empty bar, and the loading timer starts. | `form_id = 1`<br>`bar = 0` | `d2_ClearScreen` `d2_SetBackdropResource` `d3_SetViewVolume` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_RenderAndPresentFrame` `tb_OpenFunction` | `main_LoadingFormAppears:30` |
+| 1 | Never shown | show | `!load_ok` | Load failed | The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts. | `form_id = -1` | `d2_ClearScreen` `d2_SetBackdropResource` `d3_SetViewVolume` `d2_LoadForm` `d2_SetForm` `d2_AddWindowValueGauge` `d2_RenderAndPresentFrame` `tb_OpenFunction` | `main_LoadingFormAppears:30` |
+| 2 | Form destroyed, handle kept | show | `load_ok` | Loading screen shown | The next session load builds a fresh loading screen and overwrites the stale handle. | `form_id = 1`<br>`bar = 0` | `d2_ClearScreen` `d2_SetBackdropResource` `d3_SetViewVolume` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_RenderAndPresentFrame` `tb_OpenFunction` | `main_LoadingFormAppears:30` |
+| 3 | Form destroyed, handle kept | show | `!load_ok` | Load failed | The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts. | `form_id = -1` | `d2_ClearScreen` `d2_SetBackdropResource` `d3_SetViewVolume` `d2_LoadForm` `d2_SetForm` `d2_AddWindowValueGauge` `d2_RenderAndPresentFrame` `tb_OpenFunction` | `main_LoadingFormAppears:30` |
+| 4 | Loading screen shown | progress |  | Loading screen shown | The bar is set to the reported percentage and a frame is presented so the player sees it move during the blocking load. | `bar = pct * 582 / 100` | `d2_SetElementValue` `d2_RenderAndPresentFrame` | `main_UpdateLoadingForm:5` |
+| 5 | Never shown | progress |  | Never shown | Before any loading screen the handle is 0, which passes the -1 test, so the update goes to form 0. | `bar = pct * 582 / 100` | `d2_SetElementValue` `d2_RenderAndPresentFrame` | `main_UpdateLoadingForm:5` |
+| 6 | Load failed | progress |  | Load failed | With the -1 handle of a failed load the report is dropped. |  |  | `main_UpdateLoadingForm:5` |
+| 7 | Form destroyed, handle kept | progress |  | Form destroyed, handle kept | The stale handle passes the -1 test, so the update is applied to whatever the handle now refers to. |  | `d2_SetElementValue` `d2_RenderAndPresentFrame` | `main_UpdateLoadingForm:5` |
 | 8 | Loading screen shown | status |  | Loading screen shown | The status window is cleared and the network load message is written into it. |  | `d2_SetForm` `io_Text` `d2_RenderAndPresentFrame` | `init_UpdateNetworkInit:3` |
 | 9 | any state | status |  | same state | init_UpdateNetworkInit does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form). |  | `d2_SetForm` `io_Text` `d2_RenderAndPresentFrame` | `init_UpdateNetworkInit:3` |
-| 10 | Loading screen shown | fade-out |  | Form destroyed, handle kept | The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again. | `form_id = 2` | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_FadeOutToBlack:23` |
-| 11 | Load failed | fade-out |  | Load failed | After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1. |  | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_FadeOutToBlack:23` |
-| 12 | Form destroyed, handle kept | fade-out |  | Form destroyed, handle kept | A second fade without a new loading screen destroys the stale handle again; nothing resets it. |  | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_FadeOutToBlack:23` |
+| 10 | Loading screen shown | fade-out |  | Form destroyed, handle kept | The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again. | `form_id = 2` | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_LoadingFormDisappears:23` |
+| 11 | Load failed | fade-out |  | Load failed | After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1. |  | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_LoadingFormDisappears:23` |
+| 12 | Form destroyed, handle kept | fade-out |  | Form destroyed, handle kept | A second fade without a new loading screen destroys the stale handle again; nothing resets it. |  | `tb_CloseFunction` `d2_StartScreenFade` `d2_DestroyForm` `d2_ClearBackdropResource` `gfx_Clear` | `main_LoadingFormDisappears:23` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `show` | d2_ShowLoadingScreen() | A game session starts loading (from main_RunGameLoop and the network start and load paths). |
-| `progress` | d2_SetProgressPercent(a, pct) | A loading step reports how far it is. |
+| `show` | main_LoadingFormAppears() | A game session starts loading (from main_PlayGame and the network start and load paths). |
+| `progress` | main_UpdateLoadingForm(a, pct) | A loading step reports how far it is. |
 | `status` | init_UpdateNetworkInit(text) | A network load step writes its status text into window 2 of the form. |
-| `fade-out` | main_FadeOutToBlack() | Loading is finished and the screen fades to black before the world appears. |
+| `fade-out` | main_LoadingFormDisappears() | Loading is finished and the screen fades to black before the world appears. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `form_id` | internal | int | 0 |  | d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only d2_ShowLoadingScreen stores to it (GOLDTL 0x0053f577). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored. |
+| `form_id` | internal | int | 0 |  | d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only main_LoadingFormAppears stores to it (GOLDTL 0x0053f577). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored. |
 | `load_ok` | input | bool | 1 |  | 1 when d2_LoadForm returns a form handle, 0 when it returns -1. |
 | `network` | input | bool | 0 |  | Mask 4 of gm_ClientModeFlags: 1 for a network session (form Misc Loading_net), 0 for a single player session (Loading_game). |
-| `pct` | input | int | 0 | 0..100 | Progress percentage passed to d2_SetProgressPercent. |
+| `pct` | input | int | 0 | 0..100 | Progress percentage passed to main_UpdateLoadingForm. |
 | `bar` | output | int | 0 |  | Value of the progress bar, 0 to 0x246 (582) pixels: pct * 0x246 / 100. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowLoadingScreen` | C source | EXACT | GOLDTL `0x0053f4c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
-| `d2_SetProgressPercent` | C source | EXACT | GOLDTL `0x0053f630` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_LoadingFormAppears` | C source | EXACT | GOLDTL `0x0053f4c0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_UpdateLoadingForm` | C source | EXACT | GOLDTL `0x0053f630` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `init_UpdateNetworkInit` | C source | EXACT | GOLDTL `0x00514570` | [`scene.c`](../../../../src/Develop/DieGildeAddOn/init/scene.c) |
-| `main_FadeOutToBlack` | C source | EXACT | GOLDTL `0x0053f720` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_LoadingFormDisappears` | C source | EXACT | GOLDTL `0x0053f720` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- d2_LoadingScreenFormId (GOLDTL 0x007e1d40) lies past the raw data of .data, so it starts at 0; the -1 test in d2_SetProgressPercent therefore only skips a failed d2_LoadForm.
+- d2_LoadingScreenFormId (GOLDTL 0x007e1d40) lies past the raw data of .data, so it starts at 0; the -1 test in main_UpdateLoadingForm therefore only skips a failed d2_LoadForm.
 - init_UpdateNetworkInit does not test the handle at all.
 - GOLD maps the same flow to d2_GoldLoadingScreenFormId (0x75df00) and replaces the timer callback with a no-op.

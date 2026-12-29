@@ -4,7 +4,7 @@ Generated from [`data/actions/he-tick-ap-events.json`](../../data/actions/he-tic
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md)
 
-Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_DeleteApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.
+Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. main_RundenEnde calls he_DeleteApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-tick-ap-events)
 
@@ -45,7 +45,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `round` | he_DeleteApEvents() | One call from gm_RunRoundUpdate. |
+| `round` | he_DeleteApEvents() | One call from main_RundenEnde. |
 
 ## Variables
 

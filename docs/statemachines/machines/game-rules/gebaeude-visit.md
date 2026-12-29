@@ -52,14 +52,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | In the city | visit |  | May the player enter? | The player tries to enter a building. |  |  | `gm_RunGebaeudeVisit:1` |
 | 1 | May the player enter? | automatic | `!can_enter` | In the city | Entry is refused and the player stays in the city. | `inside = 0`<br>returns `0` |  | `gm_RunGebaeudeVisit:15` |
-| 2 | May the player enter? | automatic |  | Find the current room | The requested room type is stored in building +0x29, the camera position is saved, selections are cleared (and d2_VisitedBuilding when the room argument is 0) and a door sound plays: one voice for an own building, another for a foreign business. | `door_sound = own_building ? 1 : 2` | `d2_ResetUiInputAndBounds` `main_RunFrameLoop` `sv_DeselectAllObjects` `sv_ClearObjectSelection` `sb_PlayByName` `gm_ff_Objekt` `sb_LoadBuildingVoiceBanks` | `gm_RunGebaeudeVisit:37` |
+| 2 | May the player enter? | automatic |  | Find the current room | The requested room type is stored in building +0x29, the camera position is saved, selections are cleared (and d2_VisitedBuilding when the room argument is 0) and a door sound plays: one voice for an own building, another for a foreign business. | `door_sound = own_building ? 1 : 2` | `d2_ResetUiInputAndBounds` `MASTER` `sv_DeselectAllObjects` `sv_ClearObjectSelection` `sb_PlayByName` `gm_ff_Objekt` `sb_LoadBuildingVoiceBanks` | `gm_RunGebaeudeVisit:37` |
 | 3 | Find the current room | automatic | `room_found && scene_ready` | Room menu running | The room's scene context byte is 0xfe, so the menu starts without any scene setup; d2_VisitedBuilding keeps its value. |  | `gm_ff_Objekt` `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:52` |
 | 4 | Find the current room | automatic | `room_found` | Room menu running | The room becomes current: its object scene is loaded only when the context byte is 0xff or the per context flag at VISIT_FLAGS is set, otherwise the loaded scene is reused. The universe is rebuilt for the room's context, d2_VisitedBuilding is set, the camera is placed, and in a foreign building of category 1 or 8 the visitor camera spot is used when it is defined. Then the menu starts. | `inside = 1` | `gm_ff_Objekt` `init_LoadObjektScene` `d3_DeflateUniverse` `d3_SelectUniverse` `d3_InflateUniverse` `init_AnimationPreload` `init_PrepareLocation` `init_Location` `d2_DispatchTutorialInput` | `gm_RunGebaeudeVisit:54` |
 | 5 | Find the current room | automatic |  | Between rooms | No room of the wanted type exists; the loop idles for a frame. |  |  | `gm_RunGebaeudeVisit:50` |
 | 6 | Room menu running | menu-returns | `visited_cleared` | Between rooms | The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close. | `inside = 0` | `evt_ExitScript` `init_UnprepareLocation` `d3_DeflateUniverse` | `gm_RunGebaeudeVisit:277` |
 | 7 | Room menu running | menu-returns |  | Between rooms | The player went to another room: lc_ZimmerWechseln stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up. |  | `lc_ZimmerWechseln` `evt_ExitScript` `init_UnprepareLocation` | `gm_RunGebaeudeVisit:274` |
 | 8 | Between rooms | frame | `loop_alive` | Find the current room | The visit continues with the next room. |  |  | `gm_RunGebaeudeVisit:281` |
-| 9 | Between rooms | frame |  | In the city | The visit ends: the city scene and the saved camera are restored and the leaving sound plays. | `inside = 0`<br>`door_sound = 3` | `sv_DeselectAllObjects` `sv_ClearObjectSelection` `d3snd_FreeObjectSoundBanks` `d3_SelectUniverse` `init_PrepareCity` `sb_PlayByName` | `gm_RunGebaeudeVisit:301` |
+| 9 | Between rooms | frame |  | In the city | The visit ends: the city scene and the saved camera are restored and the leaving sound plays. | `inside = 0`<br>`door_sound = 3` | `sv_DeselectAllObjects` `sv_ClearObjectSelection` `snd_UnloadLocationBanks` `d3_SelectUniverse` `init_PrepareCity` `sb_PlayByName` | `gm_RunGebaeudeVisit:301` |
 
 ## Events
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `visit` | gm_RunGebaeudeVisit(building, room) | The player clicks a building entrance in the city view. |
 | `menu-returns` | Room menu returns | The room HUD ended: the player chose another room or the exit. |
-| `frame` | main_RunFrameLoop returns | One pass of the visit loop ends. |
+| `frame` | MASTER returns | One pass of the visit loop ends. |
 
 ## Variables
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 | `room_found` | input | bool | 1 |  | The building has a room object of the type stored at building +0x29. |
 | `scene_ready` | input | bool | 0 |  | The room's byte in init_SceneContextIndices is 0xfe. Then the whole scene setup of gm_RunGebaeudeVisit:52-118 is skipped, including the write of d2_VisitedBuilding and the camera placement; what 0xfe stands for is not established. |
 | `visited_cleared` | input | bool | 0 |  | The room menu cleared d2_VisitedBuilding, which means the player walked out. |
-| `loop_alive` | input | bool | 1 |  | main_RunFrameLoop(gm_RunGebaeudeVisit, 0x67fff) returned nonzero. |
+| `loop_alive` | input | bool | 1 |  | MASTER(gm_RunGebaeudeVisit, 0x67fff) returned nonzero. |
 | `inside` | output | bool | 0 |  | d2_VisitedBuilding points at the building. |
 | `door_sound` | output | int | 0 | 1 = EigenesGebaeudeBetreten_s, 2 = FremdesGeschaeftBetreten_s, 3 = GebaeudeVerlassen_s | Door voice played. |
 

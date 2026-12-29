@@ -47,7 +47,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop reports that this room menu is over, for example because the player left the room."
     }
   ],

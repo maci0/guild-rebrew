@@ -73,7 +73,7 @@ stateDiagram-v2
 | `name-cancelled` | opt_EnterSaveGameName returns 0 | The player aborted the name entry. |
 | `overwrite-yes` | opt_MessageBox returns nonzero | The player agrees to overwrite the existing save in this slot. |
 | `overwrite-no` | opt_MessageBox returns 0 | The player declines to overwrite the existing save. |
-| `frame` | main_RunFrameLoop returns | Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 

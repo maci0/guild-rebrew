@@ -62,11 +62,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `sv_HandleLoadingProgress` | C source | EXACT | GOLDTL `0x00526bf0` | [`hud.c`](../../../../src/Develop/DieGildeAddOn/main/hud.c) |
-| `d2_UpdateSceneLoadProgress` | C source | EXACT | GOLDTL `0x0053f6a0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_HandleLoadingProgress` | C source | EXACT | GOLDTL `0x0053f6a0` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - GOLD keeps a copy of the screen and blits it back instead of clearing through Direct3D, has no fade, and neither hides nor restores the HUD or the dialog controls (no d2_UpdateHudVisibility or d2_MarkDialogFormControls calls, sv_HandleLoadingProgress:7-61); on finish it redraws the HUD theme resource and the town view. The gauge values are the same.
-- d2_UpdateSceneLoadProgress is a second, simpler reporter for d2_SetProgressPercent: mode 0 maps a * 70 / (b * 2) + 10, mode 1 maps the same plus 0x2d and skips the call when the percent did not change (d2_SceneLoadProgressLastPct).
+- main_HandleLoadingProgress is a second, simpler reporter for main_UpdateLoadingForm: mode 0 maps a * 70 / (b * 2) + 10, mode 1 maps the same plus 0x2d and skips the call when the percent did not change (d2_SceneLoadProgressLastPct).
 - If the gauge cannot be created the call only counts the step.
 - A first call with phase 1 and cur >= max - 1 creates the gauge and removes it again in the same call, so the overlay ends where it began.

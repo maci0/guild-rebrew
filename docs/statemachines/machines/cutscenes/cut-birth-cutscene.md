@@ -63,7 +63,7 @@ stateDiagram-v2
 | 6 | Birth accepted | play | `both_found` | Birth scene | The accepted birth is shown: the child's kind byte is set to 8 and the scene starts. |  | `cm_RequestChangeAttribute` `sb_LoadLocalizedSampleBankIfAllowed` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `cut_PlayEventScript` | `cut_MainGeburt:21` |
 | 7 | Birth scene | automatic | `!skipped` | Naming form | The birth sound _GEBURT variant 0 to 7 is picked from byte 9 of parent and child plus a random bit, then cut_rnd(4) + 2 cries _GEBURT_GESCHREI are queued with random variant and delay, and the naming form opens after the 7000 wait. |  | `d3snd_QueueSoundIfAllowed` `cut_rnd` `gm_RandomMod` `cut_WaitForTimeoutOrInput` `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_GetWindowListItem` `d2_SetBildArgument` `io_SetCurrentInput` | `cut_MainGeburt:34` |
 | 8 | Birth scene | automatic | `skipped` | Naming form | A right click during a wait skips the rest of the sounds and opens the naming form at once. |  | `cut_WaitForTimeoutOrInput` `d2_LoadForm` `d2_CenterDialogWindows` `io_Text` `d2_GetWindowListItem` `d2_SetBildArgument` `io_SetCurrentInput` | `cut_MainGeburt:53` |
-| 9 | Naming form | automatic | `!confirmed && !loop_ended` | Naming form | The name is empty or not yet confirmed; the edit field is selected again and the next frame runs. |  | `d2_GetControlValue` `io_SetCurrentInput` `main_RunFrameLoop` | `cut_MainGeburt:72` |
+| 9 | Naming form | automatic | `!confirmed && !loop_ended` | Naming form | The name is empty or not yet confirmed; the edit field is selected again and the next frame runs. |  | `d2_GetControlValue` `io_SetCurrentInput` `MASTER` | `cut_MainGeburt:72` |
 | 10 | Naming form | automatic | `confirmed \|\| loop_ended` | Cutscene finished | The 16 byte name buffer is sent as a field change of the child (cm_AppendPacketFieldDelta(1, 0x10, 0x30, buf), the name at +0x30) and the cutscene is torn down. |  | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_DestroyForm` `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3snd_StopTrackedVoices` `cut_UnloadSampleBank` `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `cut_MainGeburt:78` |
 
 ## Events
@@ -82,7 +82,7 @@ stateDiagram-v2
 | `parent_kind` | input | int | 6 |  | Kind byte (+2) of the parent; 6 and 7 get the birth message. |
 | `skipped` | input | bool | 0 |  | A wait in the scene part returned nonzero (right click with no callback). |
 | `confirmed` | input | bool | 0 |  | Enter (scancode 0x1c) was pressed or the name control lost the selection, and the name field is not empty. |
-| `loop_ended` | input | bool | 0 |  | main_RunFrameLoop returned 0 or he_Event0x85Enabled is set. |
+| `loop_ended` | input | bool | 0 |  | MASTER returned 0 or he_Event0x85Enabled is set. |
 | `ret` | output | int | 0 |  | Result of cut_ChkGeburt: 1 when the birth stands, 0 otherwise. |
 
 ## Sources

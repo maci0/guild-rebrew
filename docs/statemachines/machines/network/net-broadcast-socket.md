@@ -53,9 +53,9 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | bc_Init(0x3039) | Called when the client started the local server (main_RunGameLoop:86). |
+| `init` | bc_Init(0x3039) | Called when the client started the local server (main_PlayGame:86). |
 | `send` | bc_Send(buf, len) | he_RunBroadcast sends a header record and one record per ranked dynasty (he_RunBroadcast:33). |
-| `close` | bc_Exit() | Called at game shutdown (gm_ShutdownGameRuntime:81). |
+| `close` | bc_Exit() | Called at game shutdown (main_CloseGame:81). |
 
 ## Variables
 

@@ -52,13 +52,13 @@ stateDiagram-v2
 | In d2_ShowBuildingMenu |  | normal | The player is choosing a building to construct. | [Building menu (construct a new building)](ui-d2-building-menu.md) |
 | In d2_EnterGebaeudeInterior |  | normal | Building interior screen. |  |
 | In gm_RunGebaeudeVisit |  | normal | Visit of a building without an own interior HUD. |  |
-| Teardown |  | final | Stops ambience, clears tooltip, banner and selection, resets cursor state, restores the saved mouse bounds and calls main_RunFrameLoop(0, 0x67fff). |  |
+| Teardown |  | final | Stops ambience, clears tooltip, banner and selection, resets cursor state, restores the saved mouse bounds and calls MASTER(0, 0x67fff). |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Setup | call |  | Town view frame loop | The player arrives in the town view. Ambient sound starts and the game clock runs. | `inHud = 1` | `gm_GetSeason` `init_PrepareCity` `d3fl_CalcDivision` `ob_ChooseWappenInGame` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `d3_SnapCameraToEntity` `snd_PlayMarketAmbient` `tb_PauseFunction` | `d2_RunWorldHudLoop:16` |
+| 0 | Setup | call |  | Town view frame loop | The player arrives in the town view. Ambient sound starts and the game clock runs. | `inHud = 1` | `gm_GetSeason` `init_PrepareCity` `d3fl_CalcDivision` `ob_ChooseWappenInGame` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `d3_SnapCameraToEntity` `snd_InitMarket` `tb_PauseFunction` | `d2_RunWorldHudLoop:16` |
 | 1 | Town view frame loop | build-btn |  | In d2_ShowBuildingMenu | The player presses the build button in the info panel. |  | `d2_ShowBuildingMenu` | `d2_RunWorldHudLoop:135` |
 | 2 | In d2_ShowBuildingMenu | returned |  | Town view frame loop | The player has closed the build menu and is back in the town view. |  |  | `d2_RunWorldHudLoop:136` |
 | 3 | Town view frame loop | enter-click | `uiFlag1 && !locked && hasInterior && tutorialOk` | In d2_EnterGebaeudeInterior | The player clicks the selected building to go inside, and it has an interior the player may enter. |  | `d2_DispatchTutorialEvent` `d2_EnterGebaeudeInterior` | `d2_RunWorldHudLoop:148` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 | 11 | Town view frame loop | dbl-click |  | Town view frame loop | Needs the right button up and no active camera animation. |  | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:130` |
 | 12 | In d2_EnterGebaeudeInterior | returned |  | Town view frame loop | The player has left the building interior. |  |  | `d2_RunWorldHudLoop:192` |
 | 13 | In gm_RunGebaeudeVisit | returned |  | Town view frame loop | The building visit has ended. |  |  | `d2_RunWorldHudLoop:192` |
-| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_StopMarketAmbient` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_DeselectAllObjects` `ctr_SetMouse` `main_RunFrameLoop` | `d2_RunWorldHudLoop:194` |
+| 14 | Town view frame loop | exit |  | Teardown | The town view frame loop reports that it is finished; this function does not show why. | `inHud = 0` | `snd_DestroyMarket` `d2_SetMouseTooltip` `d2_ShowStatusBanner` `sv_DeselectAllObjects` `ctr_SetMouse` `MASTER` | `d2_RunWorldHudLoop:194` |
 
 ## Events
 
@@ -85,7 +85,7 @@ stateDiagram-v2
 | `request-entry` | d2_InsideBuildingActive set by other code | Code outside this loop marks a building as entered. |
 | `dbl-click` | Double click on a hovered building | The player double clicks a building. |
 | `returned` | Nested screen returns | The nested screen has closed. |
-| `exit` | main_RunFrameLoop returns 0 | The town view frame loop ends. |
+| `exit` | MASTER returns 0 | The town view frame loop ends. |
 
 ## Variables
 

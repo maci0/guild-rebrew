@@ -252,7 +252,7 @@
       "to": "sound",
       "calls": [
         "cut_rnd",
-        "d3snd_QueueSound",
+        "snd_SpeechQueued",
         "sb_PlayByName"
       ],
       "doc": "One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays.",

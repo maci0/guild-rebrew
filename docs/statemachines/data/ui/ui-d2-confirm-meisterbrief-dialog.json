@@ -71,7 +71,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
     }
   ],
@@ -91,7 +91,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "Frame mask 0x677c7. The body runs once before the first main_RunFrameLoop call."
+      "doc": "Frame mask 0x677c7. The body runs once before the first MASTER call."
     },
     {
       "id": "closed",

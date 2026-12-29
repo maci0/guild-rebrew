@@ -57,7 +57,7 @@ stateDiagram-v2
 | Open: talent at maximum |  | normal | Text 0x16b2, talent value >= 0xfc. |  |
 | Open: training affordable |  | normal | Text 0x16b1 without privilege, 0x16b0 with privilege. |  |
 | Open: not enough action points |  | normal | Text 0x16b4. |  |
-| Form destroyed |  | final | The Talente (talents) sheet is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The Talente (talents) sheet is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

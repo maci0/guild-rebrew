@@ -67,7 +67,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
 | `accept` | Button of a row pressed | The player presses the button of one pamphlet. d2_DialogButtonAction and the current element id are not -1 and the id matches a stored row handle. |
 | `command-done` | cm_GetCommandStatus is nonzero or the command id is -1 | The server answered the request to end the pamphlet campaign. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 

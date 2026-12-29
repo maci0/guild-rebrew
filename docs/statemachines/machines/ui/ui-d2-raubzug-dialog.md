@@ -52,7 +52,7 @@ stateDiagram-v2
 | 1 | Prechecks | automatic | `!valid_target` | Closed | The target does not exist or has no owner, so there is nothing to raid and no dialog appears. |  |  | `d2_OpenRaubzugDialog:12` |
 | 2 | Prechecks | automatic | `!action_free` | Closed | The building is already under a protection money action (0x62) with the answer field set. A message box says so and no dialog opens. | `msgbox = 1` | `io_sprintf` `sv_MessageBox` | `d2_OpenRaubzugDialog:15` |
 | 3 | Prechecks | automatic |  | Dialog open | The target can be raided. The two button scroll appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenRaubzugDialog:20` |
-| 4 | Dialog open | confirm | `selected_count != 0` | Dialog open | The player confirms with characters selected. The raid order is sent, the player loses 1 action point and a worker voice acknowledges. | `sent = 1`<br>`close_requested = 1` | `cm_SendCopyEntityData` `gm_ModifyHealth` `d3snd_PlayWorkerOrderVoice` | `d2_OpenRaubzugDialog:50` |
+| 4 | Dialog open | confirm | `selected_count != 0` | Dialog open | The player confirms with characters selected. The raid order is sent, the player loses 1 action point and a worker voice acknowledges. | `sent = 1`<br>`close_requested = 1` | `cm_SendCopyEntityData` `gm_ModifyHealth` `snd_WorkerComment` | `d2_OpenRaubzugDialog:50` |
 | 5 | Dialog open | confirm |  | Dialog open | The player confirms without any character selected. A message box says nobody is selected and the dialog closes. | `msgbox = 2`<br>`close_requested = 1` | `sv_MessageBox` | `d2_OpenRaubzugDialog:59` |
 | 6 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenRaubzugDialog:64` |
 | 7 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenRaubzugDialog:29` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 | `valid_target` | input | bool | 1 |  | The target record exists and its owner slot is not 0xffff. |
 | `action_free` | input | bool | 1 |  | he_HasNoActiveAction0x62(target) returned nonzero: no protection money action on the target has its answer field +0xb8 at 1. |
 | `selected_count` | input | int | 1 | 0..8 | Selected entity slots, counted over all 768. The packet has room for 8 ids and the loop has no cap (see notes). |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `sent` | output | bool | 0 |  | Packet 0x75 was sent and the player lost 1 action point. |
 | `msgbox` | output | int | 0 | 0 = none, 1 = text 0x1a92, target under protection money, 2 = txt_TextEntries[0x1a79], nobody selected | Which message box the player was shown instead of, or after, the order. |
 

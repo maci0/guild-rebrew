@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunStadtkasseMenu(building) | The player stands at the Stadtkasse (town treasury) chest. |
 | `click-stadtkasse` | Click ob_STADTKASSE | The player clicks the Stadtkasse chest. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop ends because the player left the spot or the scene changed. |
+| `loop-end` | MASTER returns 0 | The frame loop ends because the player left the spot or the scene changed. |
 
 ## Variables
 

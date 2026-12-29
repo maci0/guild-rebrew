@@ -38,7 +38,7 @@ stateDiagram-v2
 | Count office slots |  | initial | The player asks to see the agenda of the next council meeting. |  |
 | Returned: no slots |  | final | This office level has no seats, so there is no agenda. |  |
 | Form special\tagesordnung open |  | normal | The player reads the agenda: window 2 lists the dismissal votes (text 0x139f per vote), window 3 the vacancies or the special office holders; both windows have scroll buttons. Loop flags 0x657c7. The loop is registered under ob_Tagesordnung_Overwiev. |  |
-| Form destroyed |  | final | The Tagesordnung (council agenda) is put away and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The Tagesordnung (council agenda) is put away and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

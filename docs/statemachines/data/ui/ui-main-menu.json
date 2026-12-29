@@ -192,7 +192,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The menu frame loop has handled the close request."
     },
     {
@@ -211,7 +211,7 @@
     {
       "id": "fade-out",
       "label": "Fade to black",
-      "doc": "d2_StartScreenFade with texture BLACK, flags 1. main_RunFrameLoop(0, 0x24087) runs until bit 4 of the fade sprite's first byte is set."
+      "doc": "d2_StartScreenFade with texture BLACK, flags 1. MASTER(0, 0x24087) runs until bit 4 of the fade sprite's first byte is set."
     },
     {
       "id": "music-pick",
@@ -227,12 +227,12 @@
     {
       "id": "closing",
       "label": "Close requested",
-      "doc": "d2_DialogCloseRequested is 1. The loop ends when main_RunFrameLoop returns 0."
+      "doc": "d2_DialogCloseRequested is 1. The loop ends when MASTER returns 0."
     },
     {
       "id": "music-fade",
       "label": "Wait for music stop",
-      "doc": "The menu is closing and the game waits until its music has faded out. msx_StopTrackByHandle runs on the menu track with the overlay suppressed, then main_RunFrameLoop(0, main_LoopFlags) until byte +0x104 of the track is 0, then Sleep(1000)."
+      "doc": "The menu is closing and the game waits until its music has faded out. msx_StopTrackByHandle runs on the menu track with the overlay suppressed, then MASTER(0, main_LoopFlags) until byte +0x104 of the track is 0, then Sleep(1000)."
     },
     {
       "id": "left",
@@ -352,7 +352,7 @@
         "d2_SetSlotVisibility",
         "d2_ClearBackdropResource",
         "gm_ResetHistoricalCursors",
-        "d2_StartSinglePlayerChooseCity"
+        "main_ChooseGame"
       ],
       "src": "main_Menue:197",
       "doc": "City choice confirmed: set mask 1 of the client mode flags and request the close. The menu stays hidden."
@@ -368,7 +368,7 @@
         "d2_SetSlotVisibility",
         "d2_ClearBackdropResource",
         "gm_ResetHistoricalCursors",
-        "d2_StartSinglePlayerChooseCity"
+        "main_ChooseGame"
       ],
       "doc": "City choice cancelled: the menu is shown again. The backdrop was cleared and is not reloaded on this path.",
       "src": "main_Menue:206"
@@ -446,7 +446,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_ShowChooseNetworkDialog"
+        "main_ChooseNetwork"
       ],
       "src": "main_Menue:264",
       "doc": "A network game is ready, so the menu closes for good."
@@ -461,7 +461,7 @@
       ],
       "calls": [
         "d2_SetSlotVisibility",
-        "d2_ShowChooseNetworkDialog"
+        "main_ChooseNetwork"
       ],
       "doc": "Network dialog cancelled: the client mode flags are reset to 0.",
       "src": "main_Menue:268"
@@ -570,9 +570,9 @@
         "d2_SetSlotVisibility",
         "opt_OpenFileSelector",
         "GetPrivateProfileStringA",
-        "main_LoadCitySelectionScene"
+        "main_CreateCity"
       ],
-      "doc": "File selector for an INI under main_CitiesDataPath. A pick reads the city name from section A_ALLGEMEIN, key Stadtname, and runs main_LoadCitySelectionScene(name, 0).",
+      "doc": "File selector for an INI under main_CitiesDataPath. A pick reads the city name from section A_ALLGEMEIN, key Stadtname, and runs main_CreateCity(name, 0).",
       "src": "main_Menue:223"
     },
     {
@@ -587,9 +587,9 @@
         "d2_SetSlotVisibility",
         "opt_OpenFileSelector",
         "GetPrivateProfileStringA",
-        "main_LoadCitySelectionScene"
+        "main_CreateCity"
       ],
-      "doc": "Same with main_LoadCitySelectionScene(name, 1).",
+      "doc": "Same with main_CreateCity(name, 1).",
       "src": "main_Menue:239"
     },
     {

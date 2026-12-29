@@ -182,7 +182,7 @@ int d2_LoadForm(D2_COORD, D2_COORD, char*);
 int io_Text(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int gm_AccumulateTyped2(void*);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 int sv_MessageBox(int, int);
 int d2_GetControlValue(int);
 
@@ -216,7 +216,7 @@ int d2_PromptSoeldnerAmountDialog(void)
 	}
 	d2_SetElementValue(ctl, 0xa, v / 32, 0xa);
 	d2_CenterDialogWindows(dlg);
-	if (main_RunFrameLoop((void*) d2_PromptSoeldnerAmountDialog, timer) != 0) {
+	if (MASTER((void*) d2_PromptSoeldnerAmountDialog, timer) != 0) {
 		do {
 			if (d2_MouseInputTables.d2_DialogButtonAction != ACCEPT_ACTION) {
 				if (d2_MouseInputTables.d2_DialogButtonAction == 1 || io_LastKeyCode == 1) {
@@ -232,7 +232,7 @@ int d2_PromptSoeldnerAmountDialog(void)
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-		} while (main_RunFrameLoop((void*) d2_PromptSoeldnerAmountDialog, timer) != 0);
+		} while (MASTER((void*) d2_PromptSoeldnerAmountDialog, timer) != 0);
 	}
 	d2_DestroyForm(dlg);
 	return r;
@@ -894,7 +894,7 @@ void ob_Personalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 	d2_InitWorkerOverlaySlots((char*) fenster, (char*) gebaeude);
 	d2_SetOverlayAnimation(0, 0);
 
-	while (main_RunFrameLoop((void*) ob_Personalbuch, 0x677c7)) {
+	while (MASTER((void*) ob_Personalbuch, 0x677c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 && d2_CanCloseWindowDuringTutorial() == 1) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1453,7 +1453,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 	anzahl = i;
 
 	d2_SetOverlayAnimation(0, 0);
-	while (main_RunFrameLoop((void*) d2_RunSoeldnerbuchDialog, 0x677c7)) {
+	while (MASTER((void*) d2_RunSoeldnerbuchDialog, 0x677c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1759,7 +1759,7 @@ int ob_PersonalbuchBonus(void)
 	d2_SetElementValue(control_id, 0xa, dialog_value, 0xa);
 	d2_CenterDialogWindows(form_id);
 
-	if (main_RunFrameLoop((void*) ob_PersonalbuchBonus, loop_argument) == 0) {
+	if (MASTER((void*) ob_PersonalbuchBonus, loop_argument) == 0) {
 		goto done;
 	}
 
@@ -1792,7 +1792,7 @@ int ob_PersonalbuchBonus(void)
 		if (*&(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			*&d2_DialogCloseRequested = loop_argument;
 		}
-		if (!main_RunFrameLoop((void*) ob_PersonalbuchBonus, saved_loop_flags)) {
+		if (!MASTER((void*) ob_PersonalbuchBonus, saved_loop_flags)) {
 			break;
 		}
 	}
@@ -1965,7 +1965,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 	GUI(i).width = 0x64;
 	d2_InitWorkerOverlaySlots((char*) fenster, (char*) gebaeude);
 	d2_SetOverlayAnimation(0, 0);
-	while (main_RunFrameLoop((void*) d2_RunPersonalbuchDialog, 0x677c7)) {
+	while (MASTER((void*) d2_RunPersonalbuchDialog, 0x677c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -2383,7 +2383,7 @@ void ob_HandelTransportKarrenBauen(int sourceObj)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) ob_HandelTransportKarrenBauen, 0x677c7) != 0);
+	} while (MASTER((void*) ob_HandelTransportKarrenBauen, 0x677c7) != 0);
 	d2_DestroyForm(form_id);
 	d2_ClearRadioGroup(groupId);
 }
@@ -3002,7 +3002,7 @@ float eval_ObjektPreis2Credits(int, char);
 int gm_eval_SlotVoll(int, int, int);
 
 #ifdef REBREW_GOLD
-void d3snd_PlayWorkerOrderVoice(void);
+void snd_WorkerComment(void);
 #endif
 
 /* One 0xf0-byte inventory entity slot. Only the eight bytes at +0x0c..+0x18
@@ -4718,7 +4718,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 											goto l_5bd135;
 										}
 									}
-									d3snd_PlayWorkerOrderVoice();
+									snd_WorkerComment();
 								l_5bd135:
 									ob_AbortTransport((char*) entity_slots[v1c].entity_ptr);
 									v10 += ob_StartTransport(
@@ -4750,7 +4750,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 											goto l_5bd207;
 										}
 									}
-									d3snd_PlayWorkerOrderVoice();
+									snd_WorkerComment();
 								l_5bd207:
 									ob_AbortTransport((char*) entity_slots[j].entity_ptr);
 									v10 += ob_StartTransport(
@@ -4914,7 +4914,7 @@ int ob_Transport(int buildingArg, int modeFlags)
 				else {
 					*(int*) ((int) &d2_PendingTradeCartCostDelta) = 0;
 				}
-			} while (main_RunFrameLoop((void*) ob_Transport, 0x657c7) != 0);
+			} while (MASTER((void*) ob_Transport, 0x657c7) != 0);
 			d2_CloseInventoryPanel();
 			ResetDisplayCounters();
 			d2_DestroyForm(PANEL_FORM_ID);
@@ -5197,7 +5197,7 @@ int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int
 	}
 	d2_InitLandkarteDialog(&ctx);
 	d2_BuildCityScrollMap(&ctx);
-	while (main_RunFrameLoop((void*) d2_RunCityScrollMapDialog, 0x677c7) != 0) {
+	while (MASTER((void*) d2_RunCityScrollMapDialog, 0x677c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -5336,7 +5336,7 @@ int ob_LagerNeuerSlot(unsigned short* room, unsigned char* building, int slotCou
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		r = main_RunFrameLoop(ob_LagerNeuerSlot, 0x677c7);
+		r = MASTER(ob_LagerNeuerSlot, 0x677c7);
 	} while (r != 0);
 	d2_DestroyForm(dlg);
 	return handled;
@@ -5714,7 +5714,7 @@ void ob_Lager(unsigned char* buildingRecord, int ownerEntityId)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) && d2_CanCloseWindowDuringTutorial() == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) ob_Lager, 0x657c7));
+	} while (MASTER((void*) ob_Lager, 0x657c7));
 	sv_ZoomOut();
 	d2_DestroyForm(dialogId);
 	d2_DispatchTutorialInput(0x1d, (int) buildingRecord, 1, 0);
@@ -5990,7 +5990,7 @@ void ob_TalentTrainieren(int unused1, int unused2, int broadcastSlot)
 		else if (d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) ob_TalentTrainieren, 0x677c7) != 0);
+	} while (MASTER((void*) ob_TalentTrainieren, 0x677c7) != 0);
 	sv_ZoomOut();
 	d2_DestroyForm(h);
 }
@@ -6120,7 +6120,7 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	ids[4] = 2;
 	ids[5] = 0x18;
 	d2_DrawLawCandidateStatus(ids);
-	while (main_RunFrameLoop((void*) d2_RunSabotageDialog, 0x677c7) != 0) {
+	while (MASTER((void*) d2_RunSabotageDialog, 0x677c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 			d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
@@ -6239,7 +6239,7 @@ int d2_RunSpionageDialog(char* rec)
 		(int) txt_TextTable.txt_TextEntries[0x42b9],
 		(int) txt_TextTable.txt_TextEntries[0x42ba]
 	);
-	while (main_RunFrameLoop((void*) d2_RunSpionageDialog, 0x677c7) != 0) {
+	while (MASTER((void*) d2_RunSpionageDialog, 0x677c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || *(unsigned short*) rec == 0xffff) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -6396,7 +6396,7 @@ int d2_RunBeatupDialog(unsigned short* entity)
 	t[4] = 3;
 	t[5] = 0x15;
 	d2_DrawLawCandidateStatus(t);
-	while (main_RunFrameLoop((void*) d2_RunBeatupDialog, 0x677c7)) {
+	while (MASTER((void*) d2_RunBeatupDialog, 0x677c7)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) ||
 			*&d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
@@ -6509,7 +6509,7 @@ void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(d2_ShowBeweiseDetails, 0x657c7) != 0);
+	} while (MASTER(d2_ShowBeweiseDetails, 0x657c7) != 0);
 	d2_DestroyForm(h);
 }
 
@@ -6632,7 +6632,7 @@ void d2_RunOwnBeweiseSichtenDialog(char* unused)
 				);
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_RunOwnBeweiseSichtenDialog, 0x657c7) != 0);
+	} while (MASTER((void*) d2_RunOwnBeweiseSichtenDialog, 0x657c7) != 0);
 	d2_DestroyForm(dlg);
 	sv_ZoomOut();
 }
@@ -6776,7 +6776,7 @@ int d2_RunPaymentTargetDialog(char* entity)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_RunPaymentTargetDialog, 0x677c7));
+	} while (MASTER((void*) d2_RunPaymentTargetDialog, 0x677c7));
 	d2_DestroyForm(dlg);
 	return result;
 }
@@ -6927,7 +6927,7 @@ int d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((void*) d2_RunStraftatAccuseDialog, 0x677c7) != 0);
+		} while (MASTER((void*) d2_RunStraftatAccuseDialog, 0x677c7) != 0);
 		d2_DestroyForm(dlg);
 		return result;
 	}
@@ -7056,7 +7056,7 @@ void d2_ShowAnschwaerzenDialog(int selected_obj)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_ShowAnschwaerzenDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_ShowAnschwaerzenDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	sv_ZoomOut();
 }
@@ -7168,7 +7168,7 @@ int d2_RunAction0x35Dialog(unsigned short* obj)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_RunAction0x35Dialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_RunAction0x35Dialog, 0x677c7) != 0);
 	d2_DestroyForm(d);
 	return res;
 }
@@ -7320,7 +7320,7 @@ void ob_PamphletBrett(void)
 						*(pos14_7f4c00*) ((char*) o + 0x52) = *(pos14_7f4c00*) &gm_ClockTimestampNow;
 						r = cm_SendSetHE(-1, (char*) o);
 						while (r != -1 && cm_GetCommandStatus(r) == 0) {
-							main_RunFrameLoop(0, 0x677c7);
+							MASTER(0, 0x677c7);
 						}
 						if (cm_GetCommandStatus(r) == 1) {
 							gm_ModifyHealth(
@@ -7334,7 +7334,7 @@ void ob_PamphletBrett(void)
 				}
 			}
 		}
-	} while (main_RunFrameLoop((void*) ob_PamphletBrett, 0x677c7) != 0);
+	} while (MASTER((void*) ob_PamphletBrett, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	sv_ZoomOut();
 }
@@ -7380,7 +7380,7 @@ void ob_Tribuene(void)
 				if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 					d2_DialogCloseRequested = 1;
 				}
-			} while (main_RunFrameLoop((void*) ob_Tribuene, 0x677c7) != 0);
+			} while (MASTER((void*) ob_Tribuene, 0x677c7) != 0);
 			d2_DestroyForm(h);
 			sv_ZoomOut();
 			return;
@@ -7394,7 +7394,7 @@ void ob_Tribuene(void)
 				if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 					d2_DialogCloseRequested = 1;
 				}
-			} while (main_RunFrameLoop((void*) ob_Tribuene, 0x677c7) != 0);
+			} while (MASTER((void*) ob_Tribuene, 0x677c7) != 0);
 			d2_DestroyForm(h);
 			sv_ZoomOut();
 			return;
@@ -7423,7 +7423,7 @@ void ob_Tribuene(void)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((void*) ob_Tribuene, 0x677c7) != 0);
+		} while (MASTER((void*) ob_Tribuene, 0x677c7) != 0);
 		if (r == 0) {
 			d2_DestroyForm(h);
 			sv_ZoomOut();
@@ -7451,7 +7451,7 @@ void ob_Tribuene(void)
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-		} while (main_RunFrameLoop((void*) ob_Tribuene, 0x677c7) != 0);
+		} while (MASTER((void*) ob_Tribuene, 0x677c7) != 0);
 		d2_SetForm(h, 3);
 		io_Text(str_dollar_C);
 		d2_SetForm(h, 1);
@@ -7473,7 +7473,7 @@ void ob_Tribuene(void)
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-		} while (main_RunFrameLoop((void*) ob_Tribuene, 0x677c7) != 0);
+		} while (MASTER((void*) ob_Tribuene, 0x677c7) != 0);
 		d2_DestroyForm(h);
 		sv_ZoomOut();
 		return;
@@ -7483,7 +7483,7 @@ void ob_Tribuene(void)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) ob_Tribuene, 0x677c7) != 0);
+	} while (MASTER((void*) ob_Tribuene, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	sv_ZoomOut();
 }
@@ -7519,7 +7519,7 @@ int gm_fn_Objekt();
 void sv_SetStandardCamera(void);
 void sv_DeselectAllObjects(void);
 
-int main_RunFrameLoop();
+int MASTER();
 
 /* ADDRESS: GOLDTL 0x005c18e0 */
 /* ADDRESS: GOLDDETL 0x005a3d20 */
@@ -7601,7 +7601,7 @@ void ob_Fest(int venue_record, int invitation_record)
 						}
 					}
 				}
-			} while (main_RunFrameLoop((void*) ob_Fest, 0x677c7) != 0);
+			} while (MASTER((void*) ob_Fest, 0x677c7) != 0);
 			if (result == 0) {
 				goto done;
 			}
@@ -7633,7 +7633,7 @@ void ob_Fest(int venue_record, int invitation_record)
 							}
 						}
 					}
-				} while (main_RunFrameLoop((void*) ob_Fest, 0x677c7) != 0);
+				} while (MASTER((void*) ob_Fest, 0x677c7) != 0);
 			}
 			else {
 				unsigned char none = 5;
@@ -7789,7 +7789,7 @@ void ob_Fest(int venue_record, int invitation_record)
 						}
 					}
 				}
-			} while (main_RunFrameLoop((void*) ob_Fest, 0x677c7) != 0);
+			} while (MASTER((void*) ob_Fest, 0x677c7) != 0);
 			if (result == 0) {
 				goto done;
 			}
@@ -7835,7 +7835,7 @@ void ob_Fest(int venue_record, int invitation_record)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) ob_Fest, 0x677c7) != 0);
+	} while (MASTER((void*) ob_Fest, 0x677c7) != 0);
 done:
 	d2_DestroyForm(form);
 	sv_ZoomOut();
@@ -7897,7 +7897,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 	);
 	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
-	main_RunFrameLoop(0, 0x677c7);
+	MASTER(0, 0x677c7);
 	do {
 		ret = gm_SearchTable67(id);
 		if ((e->state_flags.u16 & 0x400) || ret == 0) {
@@ -7921,7 +7921,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 		else if (d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) d2_ShowSellGebaeudeDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_ShowSellGebaeudeDialog, 0x677c7) != 0);
 	d2_DestroyForm(win);
 }
 #else
@@ -7984,7 +7984,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 	);
 	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
-	main_RunFrameLoop(0, 0x677c7);
+	MASTER(0, 0x677c7);
 	do {
 		ret = gm_SearchTable67(id);
 		if ((e->state_flags.u16 & 0x400) || ret == 0) {
@@ -8008,7 +8008,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 		else if (d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) d2_ShowSellGebaeudeDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_ShowSellGebaeudeDialog, 0x677c7) != 0);
 	d2_DestroyForm(win);
 }
 #endif
@@ -8071,7 +8071,7 @@ void ob_GebaeudeRenovieren(unsigned char* eArg)
 	h2 = d2_GetWindowListItem(win, 2, h + 2);
 	h3 = d2_GetWindowListItem(win, 2, h + 3);
 	d2_SetOverlayAnimation(0, 0);
-	main_RunFrameLoop(0, 0x677c7);
+	MASTER(0, 0x677c7);
 	do {
 		p = (int) gm_SearchTable67(id);
 		if ((*(const unsigned short*) (eArg + 0x5a) & 0x0400u) != 0 || p == 0) {
@@ -8156,7 +8156,7 @@ void ob_GebaeudeRenovieren(unsigned char* eArg)
 				}
 			}
 		}
-	} while (main_RunFrameLoop((void*) ob_GebaeudeRenovieren, 0x677c7) != 0);
+	} while (MASTER((void*) ob_GebaeudeRenovieren, 0x677c7) != 0);
 	d2_DestroyForm(win);
 }
 
@@ -8185,7 +8185,7 @@ void d2_ShowGebaeudeSaleDialog(char* e)
 	d2_SetForm(win, 2);
 	saved = d2_GetWindowListItem(win, 2, io_Text((char*) (0x17cc), e, u->f_b0));
 	d2_SetOverlayAnimation(0, 0);
-	main_RunFrameLoop((void*) 0, 0x677c7);
+	MASTER((void*) 0, 0x677c7);
 	do {
 		r = (int) gm_SearchTable67(id);
 		if ((((BUILDING_RECORD*) e)->state_flags.u16 & 0x0400) || r == 0) {
@@ -8204,7 +8204,7 @@ void d2_ShowGebaeudeSaleDialog(char* e)
 		else if (d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) d2_ShowGebaeudeSaleDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_ShowGebaeudeSaleDialog, 0x677c7) != 0);
 	d2_DestroyForm(win);
 }
 
@@ -8435,7 +8435,7 @@ void ob_GebaeudeRaumErweitern(unsigned char* productionBuilding)
 			(int) (unsigned char) *(base + 0x21) - active_upgrade_count - installed_room_count,
 			0x17d4
 		);
-	} while (main_RunFrameLoop((void*) ob_GebaeudeRaumErweitern, 0x657c7) != 0);
+	} while (MASTER((void*) ob_GebaeudeRaumErweitern, 0x657c7) != 0);
 	d2_DestroyForm(form_id);
 }
 
@@ -8634,7 +8634,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 /* --- d2_RunSellGebaeudeDialog.c --- */
 /* Dialog message loop for 0x6ac5d8: validates the click id through
    gm_CanBuildBuildingType, shows the dialog, then forwards the 0x39 packet to
-   cm_SendCopyEntityData while main_RunFrameLoop keeps the loop alive. */
+   cm_SendCopyEntityData while MASTER keeps the loop alive. */
 
 /* ADDRESS: GOLDTL 0x005c35d0 */
 /* ADDRESS: GOLD 0x005b7cd0 */
@@ -8667,7 +8667,7 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 	y = ((double) w * 0.5);
 	d2_SetElementValue(ctl, y, x, w);
 	d2_SetOverlayAnimation(0, 0);
-	main_RunFrameLoop(0, 0x677c7);
+	MASTER(0, 0x677c7);
 	do {
 		x = (int) gm_SearchTable67(id);
 		if ((e->state_flags.u16 & 0x400) != 0 || x == 0) {
@@ -8701,7 +8701,7 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 		else if (d2_MouseInputTables.d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) d2_RunSellGebaeudeDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_RunSellGebaeudeDialog, 0x677c7) != 0);
 	d2_DestroyForm((int) dlg);
 }
 
@@ -8826,7 +8826,7 @@ void ob_GebaeudeAuswirkungen(BUILDING_RECORD* building)
 				d2_SetElementValue(elems[i], 0, type, effect_value_1, effect_value_0);
 			}
 		}
-		if (main_RunFrameLoop((void*) ob_GebaeudeAuswirkungen, 0x677c7) == 0) {
+		if (MASTER((void*) ob_GebaeudeAuswirkungen, 0x677c7) == 0) {
 			d2_DestroyForm(window);
 			return;
 		}
@@ -8861,7 +8861,7 @@ void ob_GebaeudeBrandLoeschen(BUILDING_RECORD* e)
 	h2 = d2_GetWindowListItem(win, 2, base + 1);
 	h3 = d2_GetWindowListItem(win, 2, base + 2);
 	d2_SetOverlayAnimation(0, 0);
-	main_RunFrameLoop(0, 0x677c7);
+	MASTER(0, 0x677c7);
 	do {
 		cur = (int) gm_SearchTable67(id);
 		if ((e->state_flags.u16 & 0x0400) || cur == 0) {
@@ -8930,7 +8930,7 @@ void ob_GebaeudeBrandLoeschen(BUILDING_RECORD* e)
 			d2_DialogCloseRequested = n;
 		}
 	next:
-		if (main_RunFrameLoop((void*) ob_GebaeudeBrandLoeschen, 0x677c7) == 0) {
+		if (MASTER((void*) ob_GebaeudeBrandLoeschen, 0x677c7) == 0) {
 			break;
 		}
 	} while (1);
@@ -9377,7 +9377,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 				changed = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_RunGebaeudeOptionenDialog, 0x657c7) != 0);
+	} while (MASTER((void*) d2_RunGebaeudeOptionenDialog, 0x657c7) != 0);
 
 	if (v.h38 != -1) {
 		s = (char*) d2_GetControlValue(v.h38);
@@ -9509,7 +9509,7 @@ void d2_ShowGebaeudeOptions(unsigned char* p)
 				redraw = 1;
 			}
 		}
-	} while (main_RunFrameLoop(d2_ShowGebaeudeOptions, 0x677c7) != 0);
+	} while (MASTER(d2_ShowGebaeudeOptions, 0x677c7) != 0);
 	d2_DestroyForm(d);
 	d2_HudTreasuryCitySlot = 0;
 }
@@ -9562,7 +9562,7 @@ void d2_PopulateDealSummaryList(int win, int sub, int idx, int unused)
 void d2_CenterDialogWindows(int obj);
 
 int d2_GetControlValue(int key);
-int main_RunFrameLoop(void* handler_fn, int flags);
+int MASTER(void* handler_fn, int flags);
 void d2_DestroyForm(int obj);
 
 /* ADDRESS: GOLDTL 0x005c4dc0 */
@@ -9596,7 +9596,7 @@ void d2_ShowApPanel(void)
 				}
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_ShowApPanel, 0x657c7) != 0);
+	} while (MASTER((void*) d2_ShowApPanel, 0x657c7) != 0);
 	d2_DestroyForm(dlg);
 }
 #endif
@@ -9964,7 +9964,7 @@ void ob_HandleBepflanzung(char* building)
 			);
 			tmp = cm_GetCommandStatus(plant_lookup_command_id);
 			while (!tmp) {
-				main_RunFrameLoop(0, 0x677c7);
+				MASTER(0, 0x677c7);
 				tmp = cm_GetCommandStatus(plant_lookup_command_id);
 			}
 			tmp = cm_GetCommandResult(plant_lookup_command_id);
@@ -10054,7 +10054,7 @@ void ob_HandleBepflanzung(char* building)
 			}
 			previous_plant_index = selected_plant_index;
 		}
-		if (!main_RunFrameLoop((void*) ob_HandleBepflanzung, 0x677cf)) {
+		if (!MASTER((void*) ob_HandleBepflanzung, 0x677cf)) {
 			if (preview_object) {
 				d3_KillObject((D3_OBJECT*) preview_object);
 			}
@@ -10127,7 +10127,7 @@ void d2_HandleErnten(char* building, int plant_table)
 						(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_id);
 					*(int*) (msg + 0x58) = *(int*) (building + 1);
 					cm_SendCopyEntityData(msg);
-					d3snd_PlayWorkerOrderVoice();
+					snd_WorkerComment();
 				}
 			}
 			return;
@@ -10234,7 +10234,7 @@ void ob_Gelage(char* a)
 				  gm_ActiveTownIndex
 			  );
 	d2_SetElementValue(sl, 0x64, v, 0x64);
-	if (main_RunFrameLoop((void*) ob_Gelage, 0x677c7) != 0) {
+	if (MASTER((void*) ob_Gelage, 0x677c7) != 0) {
 		do {
 			if (d2_MouseInputTables.d2_DialogButtonAction == ACCEPT_ACTION) {
 				if (btn2 != -1 && d2_CurrentElementId == btn2) {
@@ -10264,7 +10264,7 @@ void ob_Gelage(char* a)
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-		} while (main_RunFrameLoop((void*) ob_Gelage, 0x677c7) != 0);
+		} while (MASTER((void*) ob_Gelage, 0x677c7) != 0);
 	}
 	sv_ZoomOut();
 	d2_DestroyForm(dlg);
@@ -10899,7 +10899,7 @@ int ob_UseInventory(unsigned short* item)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop(ob_UseInventory, 0x677c7) != 0);
+		} while (MASTER(ob_UseInventory, 0x677c7) != 0);
 		d2_DestroyForm(dlg);
 		if (buy == 0) {
 			return 0;
@@ -10928,7 +10928,7 @@ int d2_TutorialAllowsFlag(int);
 
 void d2_SetOverlayAnimation(int, int);
 
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 
 int d2_GetControlValue(int);
 
@@ -10958,7 +10958,7 @@ void ob_PlayerInventory(void)
 	d2_SetForm(dlg, 0);
 	d2_SetOverlayAnimation(0, 0);
 	ob_OpenInventory(d2_CurrentWindowId, 0, 0, gm_LocalPlayerSlot, 0x1f3b);
-	if (main_RunFrameLoop((void*) ob_PlayerInventory, 0x657c7) != 0) {
+	if (MASTER((void*) ob_PlayerInventory, 0x657c7) != 0) {
 		do {
 			ob_UpdateInventory();
 			if (d2_MouseInputTables.d2_DialogButtonAction != -1 || CountDisplayCounters() != 0) {
@@ -10991,7 +10991,7 @@ void ob_PlayerInventory(void)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((void*) ob_PlayerInventory, 0x657c7) != 0);
+		} while (MASTER((void*) ob_PlayerInventory, 0x657c7) != 0);
 	}
 	d2_CloseInventoryPanel();
 	d2_DestroyForm(dlg);
@@ -11000,7 +11000,7 @@ void ob_PlayerInventory(void)
 #else
 int d2_TutorialAllowsFlag(int);
 void d2_SetOverlayAnimation(int, int);
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 int d2_GetControlValue(int);
 
 /* ADDRESS: GOLD 0x005bad60 */
@@ -11026,7 +11026,7 @@ void ob_PlayerInventory(void)
 	d2_SetForm(dlg, 0);
 	d2_SetOverlayAnimation(0, 0);
 	ob_OpenInventory(d2_CurrentWindowId, 0, 0, gm_LocalPlayerSlot, 0x1f3b);
-	if (main_RunFrameLoop((void*) ob_PlayerInventory, 0x657c7) != 0) {
+	if (MASTER((void*) ob_PlayerInventory, 0x657c7) != 0) {
 		do {
 			ob_UpdateInventory();
 			if (d2_MouseInputTables.d2_DialogButtonAction != -1 || CountDisplayCounters() != 0) {
@@ -11059,7 +11059,7 @@ void ob_PlayerInventory(void)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((void*) ob_PlayerInventory, 0x657c7) != 0);
+		} while (MASTER((void*) ob_PlayerInventory, 0x657c7) != 0);
 	}
 	d2_CloseInventoryPanel();
 	d2_DestroyForm(dlg);
@@ -11349,7 +11349,7 @@ void d2_InitPlayerBar(unsigned char*, int);
 int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_SetOverlayAnimation(int, int);
 
-int main_RunFrameLoop(void*, int);
+int MASTER(void*, int);
 
 void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 {
@@ -11426,7 +11426,7 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 					sv_MessageBox((int) txt_TextTable.txt_TextEntries[6729], 0);
 				}
 				else {
-					d3snd_PlayWorkerOrderVoice();
+					snd_WorkerComment();
 					if (n > 3) {
 						io_sprintf(buf, 0x1a4a, 3);
 						sv_MessageBox((int) buf, 0);
@@ -11438,7 +11438,7 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) d2_ShowTrainingDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_ShowTrainingDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
 	sv_ZoomOut();
@@ -11486,7 +11486,7 @@ void d2_RunDiebesgildeTrainierenDialog(int building)
 			}
 			ResetDisplayCounters();
 		}
-	} while (main_RunFrameLoop((void*) d2_RunDiebesgildeTrainierenDialog, 0x677c7) != 0);
+	} while (MASTER((void*) d2_RunDiebesgildeTrainierenDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	sv_ZoomOut();
 }
@@ -11823,7 +11823,7 @@ refresh_equipment_grid:
 			} while ((int) training_row_cursor < (int) inventory_Context.d2_TrainingRows + 0x810);
 		}
 	}
-	record_index_or_result = main_RunFrameLoop((void*) ob_EquipPlayer, frame_loop_flags);
+	record_index_or_result = MASTER((void*) ob_EquipPlayer, frame_loop_flags);
 	if (record_index_or_result != 0) {
 		goto refresh_equipment_grid;
 	}
@@ -12106,7 +12106,7 @@ void ob_HandleTraining(unsigned char* obj)
 						sv_MessageBox((int) txt_TextTable.txt_TextEntries[6729], sum);
 					}
 					else {
-						d3snd_PlayWorkerOrderVoice();
+						snd_WorkerComment();
 						sv_ClearObjectSelection();
 						if (sum > 3) {
 							io_sprintf(buf, 0x1a4a, 3);
@@ -12145,7 +12145,7 @@ void ob_HandleTraining(unsigned char* obj)
 				}
 			}
 		}
-		if (main_RunFrameLoop((void*) ob_HandleTraining, 0x677c7) == 0) {
+		if (MASTER((void*) ob_HandleTraining, 0x677c7) == 0) {
 			d2_RestoreHudAfterDialog();
 			d2_DestroyForm(dlg);
 			sv_ZoomOut();
@@ -12165,7 +12165,7 @@ retry:
 	if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 		d2_DialogCloseRequested = 1;
 	}
-	if (main_RunFrameLoop((void*) d2_RunRightClickDismissLoop, 0x677c7) != 0) {
+	if (MASTER((void*) d2_RunRightClickDismissLoop, 0x677c7) != 0) {
 		goto retry;
 	}
 }
@@ -12321,7 +12321,7 @@ void ob_ChooseWappenInGame(void)
 				cm_RequestSysMessage(0xd, ev);
 			}
 		}
-	} while (main_RunFrameLoop(ob_ChooseWappenInGame, 0x677c7) != 0);
+	} while (MASTER(ob_ChooseWappenInGame, 0x677c7) != 0);
 	d2_ClearRadioGroup(grp);
 	d2_DestroyForm(d);
 }
@@ -12705,12 +12705,12 @@ void ob_PlayerStatsGebaeudeDetails(unsigned char* a)
 	else if (st[20] < 0) {
 		io_Text((char*) (0xb1), st[20] + st[18]);
 	}
-	if (main_RunFrameLoop((void*) ob_PlayerStatsGebaeudeDetails, 0x677c7) != 0) {
+	if (MASTER((void*) ob_PlayerStatsGebaeudeDetails, 0x677c7) != 0) {
 		do {
 			if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-		} while (main_RunFrameLoop((void*) ob_PlayerStatsGebaeudeDetails, 0x677c7) != 0);
+		} while (MASTER((void*) ob_PlayerStatsGebaeudeDetails, 0x677c7) != 0);
 	}
 	d2_DestroyForm(dlg);
 }
@@ -13096,7 +13096,7 @@ void ob_PlayerStats(void)
 				}
 			}
 		}
-	} while (main_RunFrameLoop((void*) ob_PlayerStats, 0x657c7) != 0);
+	} while (MASTER((void*) ob_PlayerStats, 0x657c7) != 0);
 	d2_PlayerStatsActiveTab =
 		*(int*) (radio_off + (unsigned long) ((List8c_102cbc8(*)[])((char*) d2_FramePool.d2_RadioGroups + 0x8)));
 	d2_ClearRadioGroup(radio_grp);

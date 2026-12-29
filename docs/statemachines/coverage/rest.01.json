@@ -30,7 +30,7 @@
     "functions": ["cm_ExExitToFrameLoop"],
     "verdict": "part-of",
     "machine": "app-frame-handler-stack",
-    "reason": "GOLD handler that leaves the current frame handler for main_RunGameLoop and reports status 1."
+    "reason": "GOLD handler that leaves the current frame handler for main_PlayGame and reports status 1."
   },
   {
     "functions": ["cm_ExReplaceCharacterModel"],
@@ -395,7 +395,7 @@
     "functions": ["ShowPersonTooltip"],
     "verdict": "part-of",
     "machine": "ui-d2-right-click-dismiss-loop",
-    "reason": "Builds the person tooltip form (name, portrait, age, profession, titles, wealth, partner, faith, up to five children) and runs main_RunFrameLoop with mask 0x677c7 until it returns 0, then destroys the form."
+    "reason": "Builds the person tooltip form (name, portrait, age, profession, titles, wealth, partner, faith, up to five children) and runs MASTER with mask 0x677c7 until it returns 0, then destroys the form."
   },
   {
     "functions": ["SitDown"],
@@ -412,7 +412,7 @@
   {
     "functions": ["SpeechQueued"],
     "verdict": "stateless",
-    "reason": "Script command that queues a speech sample with d3snd_QueueSound when the script belongs to the active context."
+    "reason": "Script command that queues a speech sample with snd_SpeechQueued when the script belongs to the active context."
   },
   {
     "functions": ["StopCharacter"],

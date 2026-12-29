@@ -66,7 +66,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `click-freigabe` | Bottom button pressed | d2_DialogButtonAction is 2 (0 in GOLD) and d2_CurrentElementId is the button row created with d2_KreditButtonText. |
 | `click-row` | Borrower row pressed | d2_DialogButtonAction is 2 (0 in GOLD) and d2_CurrentElementId is one of the listed row items. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `borrowers` | input | int | 2 | 0..16 | Distinct borrowers found through he_GetActiveKrediteByLender. |
 | `rows` | internal | int | 0 |  | Rows currently listed (count). |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_RunKreditFreigabeDialog, 2 = d2_RunBorrowerKrediteDialog | Last sub dialog started. |
 
 ## Sources
@@ -90,5 +90,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLD accepts button action 0 instead of 2 (KREDIT_ACCEPT) and uses d2_DrawPanelFrame, d2_GetFormWindow and d2_CreateWindowScrollbar. Addresses: GOLD 0x0059bc20, GOLDDE 0x0059bad0, GOLDTL 0x005a4e00 and GOLDDETL 0x00589b10.
-- The loop calls main_RunFrameLoop before the first rebuild, so the list appears after the first frame.
+- The loop calls MASTER before the first rebuild, so the list appears after the first frame.
 - In the dirty state the rebuild and the button test run in the same frame, so a button press is tested against the fresh rows.

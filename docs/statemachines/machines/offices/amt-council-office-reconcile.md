@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-council-office-reconcile.json`](../../data/off
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.
+Runs once per round from main_RundenEnde. It checks the seven council offices (roles 0x1c to 0x22) and removes a holder who died, no longer carries the office or changed to a profession outside its range. Then the guild master offices and the richest citizen offices are filled again.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-council-office-reconcile)
 

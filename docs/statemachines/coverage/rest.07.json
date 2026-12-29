@@ -21,7 +21,7 @@
     "reason": "Draws the hover text buffer in a 160 by 96 box offset from the mouse when the buffer is non-empty and the hover text switch is on."
   },
   {
-    "functions": ["d2_DrawHoverTooltip"],
+    "functions": ["sv_ShowStatusText"],
     "verdict": "stateless",
     "reason": "GOLD variant of the hover text draw: renders the buffer near the cursor with font 0x54 and marks the tooltip rectangle dirty."
   },
@@ -330,7 +330,7 @@
     "reason": "GOLD: copies every noted rectangle of the current page from the clean drawing surface to the screen and empties that page's list."
   },
   {
-    "functions": ["d2_FocusBookmarkSlot"],
+    "functions": ["htk_CheckForQJ"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
     "reason": "For a key pressed without Shift, prunes stale camera bookmarks and enters the building (and object) stored in the matching one of 11 bookmark slots."
@@ -529,7 +529,7 @@
     "reason": "Clears the six combat unit card records and builds one card window per controllable fighter (frame, portrait, weapon icon with ammo label, name text, skill bar), storing the element ids that the combat HUD refresh later compares and replaces."
   },
   {
-    "functions": ["d2_InitDefaultBookmarks"],
+    "functions": ["htk_SetPreSettings"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "At game start fills the camera bookmark slots: slot 0 the market, then the first category 0xf building, the player's home, and every non category 2 building the player owns."
@@ -777,13 +777,13 @@
     "reason": "Converts an object's grid position to city map screen coordinates (scale 5.33, stretched by up to 51 pixels toward the edges) and stores them at +0x10/+0x14."
   },
   {
-    "functions": ["d2_PromptNetworkHost"],
+    "functions": ["main_JoinNetworkGame"],
     "verdict": "part-of",
     "machine": "ui-d2-server-browser",
     "reason": "Modal host address prompt: preloads Network/Host from the ini (default 127.0.0.1), closes on right click or Escape, and on OK or Enter stores the typed host in nt_IniHostName and the ini and returns 1."
   },
   {
-    "functions": ["d2_PruneBookmarkSlots"],
+    "functions": ["htk_ValidateGebKeys"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
     "reason": "Clears every camera bookmark whose building is gone, whose object is gone, or that the local player may no longer see (UI flag bit 1)."
@@ -814,7 +814,7 @@
     "functions": ["d2_RebuildQuadVertexBuffer"],
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc:53)."
+    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (WindowProc:53)."
   },
   {
     "functions": [
@@ -837,7 +837,7 @@
     "functions": ["d2_ReleaseQuadVertexBufferThunk"],
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc:51)."
+    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (WindowProc:51)."
   },
   {
     "functions": ["d2_ReleaseRenderToSurface"],
@@ -922,7 +922,7 @@
     "functions": ["d2_ResetDrawState"],
     "verdict": "part-of",
     "machine": "ui-d2-quad-queue",
-    "reason": "Called once per frame from main_RunFrameLoop:372; resets d2_DrawDepthIndex to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
+    "reason": "Called once per frame from MASTER:372; resets d2_DrawDepthIndex to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
   },
   {
     "functions": ["d2_ResetFormBackground"],
@@ -940,7 +940,7 @@
     "functions": ["d2_ResetRenderToSurface"],
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (main_WindowProc:54)."
+    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (WindowProc:54)."
   },
   {
     "functions": ["d2_ResetRouteRadioGroup"],

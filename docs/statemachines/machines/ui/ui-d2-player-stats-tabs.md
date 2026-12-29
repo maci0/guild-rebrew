@@ -110,7 +110,7 @@ stateDiagram-v2
 | `tutorial_allows` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x800) returned nonzero. |
 | `meister_ok` | input | bool | 1 |  | ob_PlayerStatsMeisterOpen returned a form id other than -1. Otherwise the masters radio button is disabled. |
 | `saved_tab` | internal | int | 0 | 0 = Geld, 1 = Gebaeude, 2 = Meister | d2_PlayerStatsActiveTab: the tab the player had open when the panel was last closed. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 
 ## Sources
 

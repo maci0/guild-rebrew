@@ -68,7 +68,7 @@ stateDiagram-v2
 | `enter` | d2_RunKerkermeisterBribeDialog(building) | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. |
 | `confirm` | Button ctl2 pressed | d2_DialogButtonAction is not -1 and d2_CurrentElementId is the second list item. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 

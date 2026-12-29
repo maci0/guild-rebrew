@@ -104,7 +104,7 @@ Machine: [Combat end cutscene (result pages and spoils)](machines/ui/ui-d2-comba
 
 The outdoor music track is stopped when the season changes, except when spring ends. The code treats a stored season of 0 as "not known yet" and only records the new season, but 0 is spring.
 
-Machine: [Background music scheduler](machines/audio/music-scheduler.md) · Evidence: `msx_StopOutdoorTrackOnSeason:23`, `gm_GetSeason` · Basis: byte-verified C source
+Machine: [Background music scheduler](machines/audio/music-scheduler.md) · Evidence: `snd_UpdateMsx:23`, `gm_GetSeason` · Basis: byte-verified C source
 
 ### Half of the won carts never arrive
 
@@ -218,7 +218,7 @@ Machine: [Straftat (crime) record state](machines/commands/cm-straftat-record-st
 
 Dog barks and the first bird call roll against the same probability in the season table. They use separate timers.
 
-Machine: [Outdoor ambient sound](machines/game-rules/ambient-audio.md) · Evidence: `GOLDTL 0x004c16c0`, `GOLDTL 0x004c1c20`, `gm_UpdateAmbientAudio:39`, `gm_UpdateAmbientAudio:189` · Basis: byte-verified C source
+Machine: [Outdoor ambient sound](machines/game-rules/ambient-audio.md) · Evidence: `GOLDTL 0x004c16c0`, `GOLDTL 0x004c1c20`, `snd_UpdateAmbientSfx:39`, `snd_UpdateAmbientSfx:189` · Basis: byte-verified C source
 
 ### A threat starts even after a missing person cancels it
 
@@ -392,7 +392,7 @@ Machine: [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transp
 
 The round update initializes the mask once before visiting type-3 NPCs. Each NPC can add flags to the mask, and the next NPC starts with all the flags already set.
 
-Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x00495890`, `ai_RollNpcActionFlags:6`, `ai_RollNpcActionFlags:11`, `gm_RunRoundUpdate:138` · Basis: byte-verified C source
+Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x00495890`, `ai_RollNpcActionFlags:6`, `ai_RollNpcActionFlags:11`, `main_RundenEnde:138` · Basis: byte-verified C source
 
 ### An existing church service can suppress later services
 
@@ -524,7 +524,7 @@ Machine: [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) · E
 
 With a sound driver present, the séance takes the voiced path. If effects are disabled, the sound queue returns null and the first wait for playback keeps pumping frames without advancing the incantation.
 
-Machine: [Seance formula playback](machines/ui/ui-d2-seance.md) · Evidence: `GOLDTL 0x0058e220`, `GOLDTL 0x00423460`, `d2_RunSeance:43`, `d2_RunSeance:52`, `d3snd_QueueSound:5` · Basis: byte-verified C source
+Machine: [Seance formula playback](machines/ui/ui-d2-seance.md) · Evidence: `GOLDTL 0x0058e220`, `GOLDTL 0x00423460`, `d2_RunSeance:43`, `d2_RunSeance:52`, `snd_SpeechQueued:5` · Basis: byte-verified C source
 
 ### Without a sound driver the wedding waits for input
 
@@ -790,7 +790,7 @@ Machine: [Execute the stored method and book its effects](machines/ai/ai-run-sel
 
 The round host has a scroll and fanfare behind a one-byte flag. The shipped executable directly references the flag only to clear it at session initialization and to read it before showing the scroll.
 
-Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x0053f959`, `GOLDTL 0x005434ae`, `GOLDTL 0x00774965`, `gm_RunRoundUpdate:169` · Basis: read in the shipped program's code
+Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x0053f959`, `GOLDTL 0x005434ae`, `GOLDTL 0x00774965`, `main_RundenEnde:169` · Basis: read in the shipped program's code
 
 ### The script print commands return without printing
 

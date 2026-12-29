@@ -8,7 +8,7 @@
   "summary": "End of round balance sheet for the local player. With pending cutscenes ready it fades to black, builds the scroll with income, costs, loans, office income and taxes, and waits for the accept button or the Enter key. It always folds the round counters into the totals afterwards and starts the debt cutscene when gm_CheckAndCollectEntityDebt reports one.",
   "sources": [
     {
-      "function": "d2_RunRoundSummaryDialog",
+      "function": "main_RundenEndeSpieler",
       "module": "GOLDTL",
       "va": "0x00541620",
       "status": "RELOC",
@@ -70,13 +70,13 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "gm_ResetDynastySlot(local slot) ran."
+      "doc": "main_HotseatCleanUp(local slot) ran."
     }
   ],
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunRoundSummaryDialog()",
+      "label": "main_RundenEndeSpieler()",
       "doc": "The round change calls the summary for the local player."
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask main_LoopFlags during the fade, 0x24087 in the scroll loop."
     }
   ],
@@ -182,7 +182,7 @@
       "event": "frame",
       "src": "0x00541681",
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The screen is still getting darker, so the summary waits."
     },
@@ -300,7 +300,7 @@
       ],
       "src": "0x00541fc4",
       "calls": [
-        "gm_ResetDynastySlot"
+        "main_HotseatCleanUp"
       ],
       "doc": "The cutscene flagged the player's dynasty slot for a reset, so it is reset. The code does not say more about the flag's meaning. d2_RoundSummaryPendingFlag is cleared afterwards."
     },
@@ -315,7 +315,7 @@
     "Control flow was read from the GOLDTL listing of 0x00541620: entry and fade loop (0x00541620 to 0x00541720), scroll loop and everything after it (0x00541e48 to 0x00541fee).",
     "Unverified remainder: the report building block 0x005417a4 to 0x00541db4 (line items, loan and tax sums) was compared with the C body by call order only, not instruction by instruction. It contains no loop exit and no input handling, but the sums passed to gm_CheckAndCollectEntityDebt come from it.",
     "The fade loop tests the sprite once before the first frame (0x00541677). The model needs one frame event for a fade that is already done.",
-    "If the first main_RunFrameLoop call of the scroll loop returns 0 the scroll is destroyed without an input check.",
+    "If the first MASTER call of the scroll loop returns 0 the scroll is destroyed without an input check.",
     "Editions: GOLDDETL 0x00527eb0 has the same instruction sequence as GOLDTL apart from absolute addresses. GOLD 0x00539ad0 has the same calls and branches in the same order. It ends the scroll loop when d2_DialogButtonAction (0xf8a668) is 0 (0x0053a324 to 0x0053a335) where GOLDTL tests for 2 (0x00541e6a), uses window stride 0x3c4 (0x0053a2d4 to 0x0053a2f7) against 0x3cc, and formats the tax line with the string at 0x6253b8 (0x0053a109)."
   ]
 }

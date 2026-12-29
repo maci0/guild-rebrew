@@ -72,7 +72,7 @@ stateDiagram-v2
 | `button-no` | Button action 1 | The player presses the rejecting button. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `timeout` | gm_GameTicks passes start + 0x1f4 | Only acts with flag 4. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `locked` | input | bool | 0 |  | d2_RunMsgBoxActiveLock is already set by an outer call. |
 | `flags` | input | int | 0 | 0..255 | Second argument. 2 autosize, 0x10 big, 0x20 very big, 8 wait mask 0x717c6, 0x80 gauge, 4 timeout, 0x40 bring to front each frame. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `layout` | output | int | 0 | 0 = none, 1 = misc\Messagebox, 2 = misc\Messagebox_Autosize, 3 = misc\Messagebox_BIG, 4 = misc\Messagebox_VERY_BIG | Form loaded. |
 | `result` | output | int | 0 |  | Return value n. |
 

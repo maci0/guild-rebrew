@@ -5,10 +5,10 @@
   "parent": "app-game-session",
   "subsystem": "app",
   "kind": "lifecycle",
-  "summary": "Lifetime of nt_ServerDllHandle (0x7e2500) inside main_RunGameLoop. A hosting client loads Server\\Server.dll (path from game.INI [Network] Server), calls its exported Init with the local session info, and frees it on any failure or when the network lobby is cancelled.",
+  "summary": "Lifetime of nt_ServerDllHandle (0x7e2500) inside main_PlayGame. A hosting client loads Server\\Server.dll (path from game.INI [Network] Server), calls its exported Init with the local session info, and frees it on any failure or when the network lobby is cancelled.",
   "sources": [
     {
-      "function": "main_RunGameLoop",
+      "function": "main_PlayGame",
       "module": "GOLDTL",
       "va": "0x005438c0",
       "basis": "native",
@@ -80,7 +80,7 @@
       "id": "unloaded",
       "label": "Not loaded",
       "value": "0",
-      "doc": "No game server runs inside this program. main_RunGameLoop zeroes the handle on entry."
+      "doc": "No game server runs inside this program. main_PlayGame zeroes the handle on entry."
     },
     {
       "id": "loaded",
@@ -124,7 +124,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "io_Text",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The server DLL was found and loaded; a small wait box is shown.",
       "src": "0x0054396f"
@@ -208,7 +208,7 @@
     }
   ],
   "notes": [
-    "Read from the GoldTL bytes of main_RunGameLoop.",
-    "No FreeLibrary call for a running server exists in main_RunGameLoop after the lobby. Where the handle is released at session end is outside this function."
+    "Read from the GoldTL bytes of main_PlayGame.",
+    "No FreeLibrary call for a running server exists in main_PlayGame after the lobby. Where the handle is released at session end is outside this function."
   ]
 }

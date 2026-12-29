@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunPersonDialog(w) | The player asks for the info sheet of a person. |
 | `right-click` | Right mouse button released | The player dismisses the sheet. |
-| `frame` | main_RunFrameLoop returns | One rendered frame has passed. |
+| `frame` | MASTER returns | One rendered frame has passed. |
 
 ## Variables
 

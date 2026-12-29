@@ -59,7 +59,7 @@
     {
       "id": "to-hud",
       "label": "opt_ReleaseOptionBackground()",
-      "doc": "The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after main_RunFrameLoop at 0x005d7c62)."
+      "doc": "The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after MASTER at 0x005d7c62)."
     },
     {
       "id": "fade-done",
@@ -103,7 +103,7 @@
       "event": "to-town",
       "calls": [
         "d2_StartScreenFade",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys.",
       "src": "opt_CreateOptionBackground:7"
@@ -133,7 +133,7 @@
       "event": "to-hud",
       "calls": [
         "d2_StartScreenFade",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The options menu loop has ended. The screen fades to black again.",
       "src": "opt_ReleaseOptionBackground:5"

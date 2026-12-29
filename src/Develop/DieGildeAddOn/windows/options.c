@@ -418,7 +418,7 @@ extern int d2_GroundplanDirtyFlag;
 void* d2_StartScreenFade();
 void cm_StepCommandQueue(void);
 void cm_SaveGameAndWait(int, char*);
-void main_RunGameLoop(int skipBuildingInit);
+void main_PlayGame(int skipBuildingInit);
 void main_ExitToFrameHandler(int);
 int cm_SendQuitGameCommand(void);
 
@@ -575,7 +575,7 @@ int opt_OpenFileSelector(int wait, int mode, int title, char* dir, char* ext, ch
 	itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);
 	d2_SetElementFont(field, 0x54);
-	while (main_RunFrameLoop((int) opt_OpenFileSelector, wait) != 0) {
+	while (MASTER((int) opt_OpenFileSelector, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -654,7 +654,7 @@ int opt_OpenFileSelector(int wait, int mode, int title, int dir, int ext, char* 
 	itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);
 	d2_SetElementFont(field, 0x54);
-	while (main_RunFrameLoop((int) opt_OpenFileSelector, wait) != 0) {
+	while (MASTER((int) opt_OpenFileSelector, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -735,7 +735,7 @@ int opt_MessageBox(int arg, unsigned int flags)
 			d2_AddToRadioGroup(ctx, ids[i]);
 		}
 	}
-	while (main_RunFrameLoop((int) opt_MessageBox, wflags)) {
+	while (MASTER((int) opt_MessageBox, wflags)) {
 		d2_UpdateRadioGroup(ctx);
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
@@ -749,7 +749,7 @@ int opt_MessageBox(int arg, unsigned int flags)
 			d2_AddToRadioGroup(ctx, ids[i]);
 		}
 	}
-	while (main_RunFrameLoop((int) opt_MessageBox, wflags)) {
+	while (MASTER((int) opt_MessageBox, wflags)) {
 		d2_UpdateRadioGroup(ctx);
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
@@ -1157,7 +1157,7 @@ int opt_LoadGame(void)
 	d2_CreateWindowScrollbar(0x214, 0x168, d2_CurrentWindowId, d2_GetFormWindow(h, 1), 0x82, &b, &c, &a);
 	opt_CreateSlotList(h, 1, items, buf, "gamedata/saves", 0);
 #if defined(REBREW_GOLD)
-	while (main_RunFrameLoop((int) opt_LoadGame, style) != 0) {
+	while (MASTER((int) opt_LoadGame, style) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1190,7 +1190,7 @@ int opt_LoadGame(void)
 		}
 	}
 #else
-	while (main_RunFrameLoop((int) opt_LoadGame, style) != 0) {
+	while (MASTER((int) opt_LoadGame, style) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1260,7 +1260,7 @@ int opt_LoadGameNetwork(void)
 		&count_label_id
 	);
 	opt_CreateSlotList(h, 1, items, buf, "gamedata/network", 1);
-	while (main_RunFrameLoop((int) opt_LoadGameNetwork, style) != 0) {
+	while (MASTER((int) opt_LoadGameNetwork, style) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1327,7 +1327,7 @@ int opt_EnterSaveGameName(int input_x, int input_y, char* text)
 	}
 #endif
 	d2_SetBildArgument(input_control, 0x1f);
-	while (main_RunFrameLoop((int) opt_EnterSaveGameName, hud_State.main_LoopFlags) != 0) {
+	while (MASTER((int) opt_EnterSaveGameName, hud_State.main_LoopFlags) != 0) {
 		if ((*(unsigned char*) &io_LastKeyCode) == 0x1c) {
 			strcpy(text, ((char* (*)(int) ) d2_GetControlValue)(input_control));
 			d2_DialogCloseRequested = 1;
@@ -1386,7 +1386,7 @@ int opt_SaveGame(void* src_ptr)
 	d2_SetElementEnabled(slots[0].h, 0);
 	d2_SetElementEnabled(slots[1].h, 0);
 	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
-	while (main_RunFrameLoop((int) opt_SaveGame, wait) != 0) {
+	while (MASTER((int) opt_SaveGame, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -1523,7 +1523,7 @@ int opt_SaveGameNetwork(const char* preview)
 	opt_CreateSlotList(form_id, 1, slots, recs, "gamedata/network", 1);
 	d2_SetElementEnabled(slots[0].h, 0);
 	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
-	while (main_RunFrameLoop((int) opt_SaveGameNetwork, wait) != 0) {
+	while (MASTER((int) opt_SaveGameNetwork, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -2151,7 +2151,7 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 	d2_SetElementValue(a[3], 0, 100, (int) (io_GameOptions.io_OptGfxOffsetMaster * 100.0f));
 	d2_SetElementValue(b[3], 0, 150, (int) (io_GameOptions.io_OptGfxScaleMaster * 100.0f));
 	d2_SetElementValue(c[3], 0, 150, (int) (io_GameOptions.io_OptGfxGammaMaster * 100.0f));
-	while (main_RunFrameLoop((int) d2_RunAdvancedGfxOptionsDialog, flags)) {
+	while (MASTER((int) d2_RunAdvancedGfxOptionsDialog, flags)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) || io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -2388,7 +2388,7 @@ void opt_GfxOptions(void)
 #endif
 	accept_button_id = button_ids[0];
 	cancel_button_id = button_ids[1];
-	if (main_RunFrameLoop((int) opt_GfxOptions, frame_flags_or_resolution)) {
+	if (MASTER((int) opt_GfxOptions, frame_flags_or_resolution)) {
 		do {
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 			if ((*(unsigned int*) &(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) ||
@@ -2420,7 +2420,7 @@ void opt_GfxOptions(void)
 				}
 #endif
 			}
-		} while (main_RunFrameLoop((int) opt_GfxOptions, frame_flags_or_resolution));
+		} while (MASTER((int) opt_GfxOptions, frame_flags_or_resolution));
 		if (apply_settings) {
 			*(unsigned char*) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) = d2_GetControlValue(detail_control);
 			*(unsigned char*) ((int) (*(char (*)[1]) & io_GameOptions.d3_GfxDetails) + 0x1) =
@@ -2525,7 +2525,7 @@ void opt_SfxOptions(void)
 	);
 	ok = btn[0];
 	cancel = btn[1];
-	while (main_RunFrameLoop((int) opt_SfxOptions, wait) != 0) {
+	while (MASTER((int) opt_SfxOptions, wait) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 || io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -2720,7 +2720,7 @@ void opt_GameOptions(void)
 	);
 	accept_button_id = button_ids[0];
 	cancel_button_id = button_ids[1];
-	if (main_RunFrameLoop((int) opt_GameOptions, frame_flags_or_panel_mode)) {
+	if (MASTER((int) opt_GameOptions, frame_flags_or_panel_mode)) {
 		do {
 			if ((*(unsigned int*) &(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) ||
 				(*(unsigned char*) &io_LastKeyCode == 1)) {
@@ -2736,7 +2736,7 @@ void opt_GameOptions(void)
 					*(unsigned int*) &d2_DialogCloseRequested = 1;
 				}
 			}
-		} while (main_RunFrameLoop((int) opt_GameOptions, frame_flags_or_panel_mode));
+		} while (MASTER((int) opt_GameOptions, frame_flags_or_panel_mode));
 		if (apply_settings) {
 			gameOptions.gameSpeed = d2_GetControlValue(game_speed_control);
 			io_GameOptions.io_OptCameraSpeed = d2_GetControlValue(camera_speed_control);
@@ -2799,7 +2799,7 @@ void opt_CreateOptionBackground(void)
 		1
 	);
 	while ((*(unsigned char*) node & 4) == 0) {
-		main_RunFrameLoop(0, flags);
+		MASTER(0, flags);
 	}
 	d2_BoundsBlock.d2_DirtyMinX = 0;
 	d2_BoundsBlock.d2_DirtyMaxX = (int) d2_ViewportWidth;
@@ -2839,7 +2839,7 @@ void opt_ReleaseOptionBackground(void)
 		1
 	);
 	while (!(*fade & 4)) {
-		main_RunFrameLoop(0, 0x24087);
+		MASTER(0, 0x24087);
 	}
 	if (main_ExitGameLoopFlag != 0) {
 		d2_ClearScreen();
@@ -3200,7 +3200,7 @@ void opt_MakeQuicksave(void)
 	}
 	else if (!(gm_ClientModeFlags & 0x80)) {
 		d2_ShowStatusBanner("Quicksave");
-		main_RunFrameLoop(0, 0x657c7);
+		MASTER(0, 0x657c7);
 		opt_CreateScreenshot();
 		ls_SaveSlotIndex = 1;
 		ls_SaveGame("Gamedata\\Saves\\Quicksave.SAV", "Quicksave", 1);
@@ -3335,8 +3335,8 @@ void opt_InGameOptions(void)
 	msx_SetAmbientMasterVolume(0);
 	ambient_was_enabled = d3snd_AmbientEnabled;
 	d3snd_AmbientEnabled = 0;
-	snd_StopMarketAmbient();
-	while (main_RunFrameLoop((int) opt_InGameOptions, 0x24087)) {
+	snd_DestroyMarket();
+	while (MASTER((int) opt_InGameOptions, 0x24087)) {
 		d2_UpdateRadioGroup(radio_group_id);
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) || *(unsigned char*) &io_LastKeyCode == 1) {
 			d2_DialogCloseRequested = 1;
@@ -3349,7 +3349,7 @@ void opt_InGameOptions(void)
 					if (opt_LoadGame()) {
 						main_QuitAppFlag = 1;
 						main_ExitGameLoopFlag = 1;
-						main_ExitToFrameHandler((int) main_RunGameLoop);
+						main_ExitToFrameHandler((int) main_PlayGame);
 					}
 					else {
 						d2_SetFormVisibility(dialog, 1);
@@ -3377,7 +3377,7 @@ void opt_InGameOptions(void)
 							cm_StepCommandQueue();
 						}
 						main_ExitGameLoopFlag = 1;
-						main_ExitToFrameHandler((int) main_RunGameLoop);
+						main_ExitToFrameHandler((int) main_PlayGame);
 					}
 					else {
 						d2_SetFormVisibility(dialog, 1);
@@ -3419,7 +3419,7 @@ void opt_InGameOptions(void)
 	);
 #endif
 	d3snd_AmbientEnabled = ambient_was_enabled;
-	snd_PlayMarketAmbient();
+	snd_InitMarket();
 	if ((*(signed char*) &gm_ClientModeFlags & 0x80) && !main_ExitGameLoopFlag) {
 		d2_ResumeTutorialUpdates();
 	}
@@ -3442,7 +3442,7 @@ void opt_MenuOptions(void)
 	b2 = d2_AddMenuOptionButton(2, (int) txt_TextTable.txt_TextEntries[7263], d2_CurrentWindowId);
 	b3 = d2_AddMenuOptionButton(3, (int) txt_TextTable.txt_TextEntries[7264], d2_CurrentWindowId);
 	p = d2_CreateRadioGroup(3, b1, b2, b3);
-	while (main_RunFrameLoop((int) opt_MenuOptions, 0x24087) != 0) {
+	while (MASTER((int) opt_MenuOptions, 0x24087) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
 			(*(unsigned char*) &io_LastKeyCode) == 1) {
 			d2_DialogCloseRequested = 1;

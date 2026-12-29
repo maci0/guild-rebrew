@@ -114,7 +114,7 @@
       ],
       "calls": [
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice"
+        "snd_WorkerComment"
       ],
       "doc": "The player clicks a harvestable plant with workers selected. One message per selected worker is sent.",
       "src": "d2_HandleErnten:14"

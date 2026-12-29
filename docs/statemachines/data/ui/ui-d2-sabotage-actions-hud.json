@@ -59,7 +59,7 @@
     },
     {
       "id": "loop-end",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop reports that the menu should end, for example after a right click or a scene change."
     }
   ],
@@ -73,7 +73,7 @@
     {
       "id": "menu",
       "label": "Menu loop",
-      "doc": "The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first main_RunFrameLoop call happens before any text is registered."
+      "doc": "The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first MASTER call happens before any text is registered."
     },
     {
       "id": "closed",

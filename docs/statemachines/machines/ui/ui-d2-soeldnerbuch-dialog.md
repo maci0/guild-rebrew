@@ -115,7 +115,7 @@ stateDiagram-v2
 | `click-page-forward` | Page button, action 0x767 | The player clicks the book's page forward button; d2_HandleBookPageButton sees d2_DialogButtonAction 0x767. |
 | `click-page-back` | Page button, action 0x768 | The player clicks the book's page back button; d2_HandleBookPageButton sees d2_DialogButtonAction 0x768. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
+| `frame` | MASTER returns | One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested. |
 
 ## Variables
 

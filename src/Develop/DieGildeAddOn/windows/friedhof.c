@@ -485,7 +485,7 @@ void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #endif
-void d3snd_QueueSound(int, int, char*, int, int);
+void snd_SpeechQueued(int, int, char*, int, int);
 int d2_RunCityScrollMapDialog(int, int*, int, int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 
@@ -504,7 +504,7 @@ void cm_RequestMoveCredits(int, int, unsigned char, int);
 void evt_ExitScript(char*);
 void amt_GetPlayerInventoryInfo(ENTITY_RECORD*, int, struct offer*, struct level*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-int d3snd_PlaySoundEffect(int, int, char*, int);
+int snd_Speech(int, int, char*, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 void gm_ModifyHealth(int, int);
 int gm_SameEntityId(void);
@@ -1113,7 +1113,7 @@ void d2_RunGraveyardPickerDialog(
 		if (refresh & 1) {
 			d2_PopulateHireCandidateRows((unsigned int) graveyard, (unsigned int*) &st, cur, mode);
 		}
-	} while (main_RunFrameLoop((int) d2_RunGraveyardPickerDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunGraveyardPickerDialog, 0x677c7) != 0);
 	d2_DestroyForm(st.handle);
 }
 
@@ -1327,7 +1327,7 @@ int d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ShowGraveyardConfirm, 0x677c7) != 0);
+	} while (MASTER((int) d2_ShowGraveyardConfirm, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	return r;
 }
@@ -1424,7 +1424,7 @@ int d2_RunFriedhofDialog(char* entity, int unlockedCount, unsigned char unused, 
 						cost
 					);
 					while (h != -1 && (s = cm_GetCommandStatus(h)) == 0) {
-						main_RunFrameLoop(s, 0x20007);
+						MASTER(s, 0x20007);
 					}
 					hud_State.main_LoopFlags = 0x677c7;
 					if (cm_GetCommandStatus(h) == 2) {
@@ -1441,7 +1441,7 @@ int d2_RunFriedhofDialog(char* entity, int unlockedCount, unsigned char unused, 
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunFriedhofDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunFriedhofDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	return r;
 }
@@ -1499,7 +1499,7 @@ int d2_RunRentGraveDialog(char* p, int unlockedCount, int unused)
 				d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, unlockedCount, unused, ids, &sel));
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunRentGraveDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunRentGraveDialog, 0x677c7) != 0);
 	d2_DestroyForm(d);
 	return res;
 }
@@ -1546,7 +1546,7 @@ void d2_RunRentAGraveMenu(char* input, Req* s)
 				d2_SetFormVisibility(s->x0, 1);
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunRentAGraveMenu, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunRentAGraveMenu, 0x677c7) != 0);
 }
 
 /* ADDRESS: GOLDDETL 0x00572a60 */
@@ -1618,7 +1618,7 @@ int d2_ConfirmRentAGrave(char* who, int k)
 						x
 					);
 					while (id != -1 && cm_GetCommandStatus(id) == 0) {
-						main_RunFrameLoop(0, 0x20007);
+						MASTER(0, 0x20007);
 					}
 					hud_State.main_LoopFlags = 0x677c7;
 					if (cm_GetCommandStatus(id) == 2) {
@@ -1640,7 +1640,7 @@ int d2_ConfirmRentAGrave(char* who, int k)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ConfirmRentAGrave, 0x677c7) != 0);
+	} while (MASTER((int) d2_ConfirmRentAGrave, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	return r;
 }
@@ -1696,7 +1696,7 @@ void d2_OpenRentAGraveDialog(unsigned char* buildingArg)
 				}
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_OpenRentAGraveDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_OpenRentAGraveDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 }
 
@@ -1769,7 +1769,7 @@ int d2_ConfirmGrabpflege(char* who, char* request)
 					m.field = hh->entity_id;
 					id = cm_SendCopyEntityData(&m);
 					while (id != -1 && cm_GetCommandStatus(id) == 0) {
-						main_RunFrameLoop(0, 0x20007);
+						MASTER(0, 0x20007);
 					}
 					r = 1;
 					d2_DialogCloseRequested = 1;
@@ -1779,7 +1779,7 @@ int d2_ConfirmGrabpflege(char* who, char* request)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ConfirmGrabpflege, 0x677c7) != 0);
+	} while (MASTER((int) d2_ConfirmGrabpflege, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
@@ -1835,7 +1835,7 @@ int d2_ShowFriedhofGehilfenDialog(int building, Req_d2_ShowFriedhofGehilfenDialo
 				else {
 					h = gv_SendAllocGraveyardWorker((char*) building, *request->x0, request->x8, request->x10, 0x1c);
 					while (h != -1 && (status = cm_GetCommandStatus(h)) == 0) {
-						main_RunFrameLoop(status, 0x20007);
+						MASTER(status, 0x20007);
 					}
 					p = cm_GetCommandResult(h);
 					if (p != 0) {
@@ -1851,7 +1851,7 @@ int d2_ShowFriedhofGehilfenDialog(int building, Req_d2_ShowFriedhofGehilfenDialo
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ShowFriedhofGehilfenDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_ShowFriedhofGehilfenDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	return result;
 }
@@ -1957,7 +1957,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid((int) gebaeude, storage);
 	d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
-	while (main_RunFrameLoop((int) d2_RunRohstoffsuchenDialog, 0x677c7)) {
+	while (MASTER((int) d2_RunRohstoffsuchenDialog, 0x677c7)) {
 		d2_SyncWareProduktionSlotGrid((int) gebaeude, storage);
 		d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
 		memset(counts, 0, sizeof(counts));
@@ -2048,7 +2048,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 							if (cm_GetCommandStatus(h)) {
 								break;
 							}
-							main_RunFrameLoop(0, 0x20007);
+							MASTER(0, 0x20007);
 						}
 					}
 					hud_State.main_LoopFlags = 0x677c7;
@@ -2094,7 +2094,7 @@ void d2_OpenFriedhofFogDialog(int building)
 
 	io_sprintf(text, 0x40c8, 0x40b6);
 	if (he_ff_Handlung(2, 0, 0x90, 3, *(int*) (building + 1))) {
-		d3snd_QueueSound(0xffffffff, 0, (char*) "_NACHRICHTEN_FRIEDHOF_14", 0, 100);
+		snd_SpeechQueued(0xffffffff, 0, (char*) "_NACHRICHTEN_FRIEDHOF_14", 0, 100);
 		sv_MessageBox(text, 0);
 		return;
 	}
@@ -2222,7 +2222,7 @@ void d2_OpenFriedhofFogDialog(int building)
 				goto request_dialog_close;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_OpenFriedhofFogDialog, 0x677c7));
+	} while (MASTER((int) d2_OpenFriedhofFogDialog, 0x677c7));
 	d2_DestroyForm(dialogId);
 	sv_ZoomOut();
 }
@@ -2311,7 +2311,7 @@ int d2_OpenSeanceDialog(int unused, char* s, struct result* out)
 				}
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_OpenSeanceDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_OpenSeanceDialog, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	return r;
 }
@@ -2367,16 +2367,16 @@ char* d2_RunSeance(char* unused, char* scriptSubjectArg)
 		for (; i < 8; i++) {
 			k = snd[i] - 0x40d7;
 			sprintf(name, "_SEANCE_FORMEL_PART_%i_0%i", k / 6 + 1, k % 6);
-			wait[i] = ((int (*)(int, int, char*, int, int)) d3snd_QueueSound)(-7, 0, name, -1, 0x64);
+			wait[i] = ((int (*)(int, int, char*, int, int)) snd_SpeechQueued)(-7, 0, name, -1, 0x64);
 		}
 		for (j = 0; j < 8; j++) {
 			while (sb_IsSamplePlaying(wait[j]) == 0) {
-				main_RunFrameLoop(0, 0x743c7);
+				MASTER(0, 0x743c7);
 			}
 			d2_SetForm(w, 0);
 			io_Text((char*) (snd[j]));
 			while (sb_IsSamplePlaying(wait[j]) != 0) {
-				main_RunFrameLoop(0, 0x743c7);
+				MASTER(0, 0x743c7);
 			}
 		}
 	}
@@ -2404,7 +2404,7 @@ char* d2_RunSeance(char* unused, char* scriptSubjectArg)
 					i++;
 				}
 			}
-		} while (main_RunFrameLoop((int) d2_RunSeance, 0x743c7) != 0);
+		} while (MASTER((int) d2_RunSeance, 0x743c7) != 0);
 	}
 	d2_DestroyForm(w);
 	return (char*) h;
@@ -2477,7 +2477,7 @@ void d2_RunSeanceDialog(char* e, char* res)
 			1
 		);
 		io_Text((char*) (0x40ef), 0x40cc, *p);
-		d3snd_QueueSound(t, 0, "GEIST_KOMMT", gm_RandomMod(8), 0xfa);
+		snd_SpeechQueued(t, 0, "GEIST_KOMMT", gm_RandomMod(8), 0xfa);
 	}
 	else if (b == 1) {
 		v = (gm_RandomMod(0x200) + 0x200) << 5;
@@ -2488,17 +2488,17 @@ void d2_RunSeanceDialog(char* e, char* res)
 			v
 		);
 		io_Text((char*) (0x40f0), 0x40cc, v);
-		d3snd_QueueSound(t, 0, "GEIST_KOMMT", gm_RandomMod(8), 0xfa);
+		snd_SpeechQueued(t, 0, "GEIST_KOMMT", gm_RandomMod(8), 0xfa);
 	}
 	else {
 		io_Text((char*) (0x40d3), 0x40cc);
-		d3snd_QueueSound(t, 0, "GEIST_KOMMT_NICHT", gm_RandomMod(8), 0xfa);
+		snd_SpeechQueued(t, 0, "GEIST_KOMMT_NICHT", gm_RandomMod(8), 0xfa);
 	}
 	do {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_RunSeanceDialog, 0x777c7) != 0);
+	} while (MASTER((int) d2_RunSeanceDialog, 0x777c7) != 0);
 	d2_DestroyForm(h);
 	if (m != 0) {
 		evt_ExitScript(m);
@@ -2572,18 +2572,18 @@ void d2_RunSeanceTreasureDialog(char* e, char* res)
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	d2_SetForm(h, 1);
 	if (mode == 0) {
-		d3snd_QueueSound(t, 0, "GEIST_KOMMT", gm_RandomMod(8), 0xfa);
+		snd_SpeechQueued(t, 0, "GEIST_KOMMT", gm_RandomMod(8), 0xfa);
 		io_Text((char*) (0x40f1), 0x40cc, amt);
 	}
 	else {
-		d3snd_QueueSound(t, 0, "GEIST_KOMMT_NICHT", gm_RandomMod(8), 0xfa);
+		snd_SpeechQueued(t, 0, "GEIST_KOMMT_NICHT", gm_RandomMod(8), 0xfa);
 		io_Text((char*) (0x40d3), 0x40cc);
 	}
 	do {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_RunSeanceTreasureDialog, 0x777c7) != 0);
+	} while (MASTER((int) d2_RunSeanceTreasureDialog, 0x777c7) != 0);
 	d2_DestroyForm(h);
 	if (m != 0) {
 		evt_ExitScript(m);
@@ -2668,7 +2668,7 @@ void d2_RunSeanceItemsDialog(char* e, char* res)
 			2
 		);
 		io_Text((char*) (0x40f2), 0x40cc, id * 2 + 0x9a8);
-		d3snd_PlaySoundEffect(t, 0, "GEIST_KOMMT", gm_RandomMod(8));
+		snd_Speech(t, 0, "GEIST_KOMMT", gm_RandomMod(8));
 	}
 	else if (mode == 1) {
 		v = (gm_RandomMod(0x400) + 1000) << 5;
@@ -2679,17 +2679,17 @@ void d2_RunSeanceItemsDialog(char* e, char* res)
 			v
 		);
 		io_Text((char*) (0x40f3), 0x40cc, v);
-		d3snd_PlaySoundEffect(t, 0, "GEIST_KOMMT", gm_RandomMod(8));
+		snd_Speech(t, 0, "GEIST_KOMMT", gm_RandomMod(8));
 	}
 	else {
 		io_Text((char*) (0x40d3), 0x40cc);
-		d3snd_PlaySoundEffect(t, 0, "GEIST_KOMMT_NICHT", gm_RandomMod(8));
+		snd_Speech(t, 0, "GEIST_KOMMT_NICHT", gm_RandomMod(8));
 	}
 	do {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((int) d2_RunSeanceItemsDialog, 0x777c7) != 0);
+	} while (MASTER((int) d2_RunSeanceItemsDialog, 0x777c7) != 0);
 	d2_DestroyForm(h);
 	if (m != 0) {
 		evt_ExitScript(m);
@@ -2724,7 +2724,7 @@ int d2_RunSeanceMenu(int entity, char* s, int resultOut)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunSeanceMenu, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunSeanceMenu, 0x677c7) != 0);
 	return r;
 }
 
@@ -2838,7 +2838,7 @@ void d2_RunFriedhofActions(int arg)
 	insuranceAction = 0;
 	transportAction = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop((int) d2_RunFriedhofActions, 0x67fff) != 0) {
+	while (MASTER((int) d2_RunFriedhofActions, 0x67fff) != 0) {
 		((void (*)(int)) d3_TriggerFriedhofChatScript)(arg);
 		if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
 			ageAction = RegisterStatusText("contact_ALTERN_LASSEN", (int) txt_TextTable.txt_TextEntries[16544], 0x2f);
@@ -3039,7 +3039,7 @@ void d2_ShowHauntingDialog(char* subject)
 					}
 					id = cm_SendCopyEntityData(req);
 					while (id != -1 && cm_GetCommandStatus(id) == 0) {
-						main_RunFrameLoop(0, 0x20007);
+						MASTER(0, 0x20007);
 					}
 					hud_State.main_LoopFlags = 0x677c7;
 					d2_DialogCloseRequested = 1;
@@ -3050,7 +3050,7 @@ void d2_ShowHauntingDialog(char* subject)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_ShowHauntingDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_ShowHauntingDialog, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
@@ -3167,7 +3167,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 						}
 						r = cm_SendCopyEntityData((char*) &msg);
 						while (r != -1 && cm_GetCommandStatus(r) == 0) {
-							main_RunFrameLoop(0, 0x20007);
+							MASTER(0, 0x20007);
 						}
 						hud_State.main_LoopFlags = 0x677c7;
 						io_sprintf(text, 0x40a7, *(unsigned short*) found->data);
@@ -3180,7 +3180,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunAlternLassenDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunAlternLassenDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
@@ -3345,7 +3345,7 @@ void d2_RunDeathPactDialog(char* gebaeude)
 				d2_DialogCloseRequested = one;
 			}
 		}
-	} while (main_RunFrameLoop((int) d2_RunDeathPactDialog, 0x677c7) != 0);
+	} while (MASTER((int) d2_RunDeathPactDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
@@ -3370,7 +3370,7 @@ void d2_RunFriedhofKapelleMenu(char* e)
 	r4 = 0;
 	r5 = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop((int) d2_RunFriedhofKapelleMenu, 0x67fff) != 0) {
+	while (MASTER((int) d2_RunFriedhofKapelleMenu, 0x67fff) != 0) {
 		((void (*)(char*)) d3_TriggerFriedhofChatScript)(e);
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			r1 = RegisterStatusText(
@@ -3415,7 +3415,7 @@ void d2_RunFriedhofSeanceMenu(int a)
 {
 	int v;
 
-	while (main_RunFrameLoop((int) d2_RunFriedhofSeanceMenu, 0x67fff)) {
+	while (MASTER((int) d2_RunFriedhofSeanceMenu, 0x67fff)) {
 		v = RegisterStatusText("contact_SEANCE", (int) txt_TextTable.txt_TextEntries[16745], 0x16);
 		if (*(int*) &sv_ClickedObjekt != 0 && *(int*) &sv_ClickedObjekt == v) {
 			d2_RunSeanceAction((char*) a);
@@ -3499,7 +3499,7 @@ void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 	b2 = d2_GetWindowListItem(h, 3, s + 1);
 	b4 = d2_GetWindowListItem(h, 3, s + 2);
 	d2_InitPlayerBar(who, 0);
-	while (main_RunFrameLoop((int) d2_RunFriedhofUpgradeWorkerDialog, 0x677c7) != 0) {
+	while (MASTER((int) d2_RunFriedhofUpgradeWorkerDialog, 0x677c7) != 0) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -3566,7 +3566,7 @@ void d2_RunFriedhofInteriorHud(int a)
 	x = 0;
 	y = 0;
 	d2_ClearStatusTextSlots();
-	while (main_RunFrameLoop((int) d2_RunFriedhofInteriorHud, 0x67fff) != 0) {
+	while (MASTER((int) d2_RunFriedhofInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			x = RegisterStatusText("contact_GEHILFEN_VERBESSERN", (int) txt_TextTable.txt_TextEntries[16695], 0x28);
 			y = RegisterStatusText("contact_NEBEL_DES_GRAUENS", (int) txt_TextTable.txt_TextEntries[16564], 0x13);

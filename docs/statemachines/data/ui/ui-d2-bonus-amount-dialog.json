@@ -126,7 +126,7 @@
         "d2_LoadForm",
         "d2_SetElementValue",
         "d2_CenterDialogWindows",
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The player has enough money, so the slider box appears.",
       "src": "ob_PersonalbuchBonus:14"
@@ -184,8 +184,8 @@
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "GOLD tests the accept action against 0 instead of 2 (ob_PersonalbuchBonus:34).",
-    "If the first main_RunFrameLoop call returns 0 the form is destroyed at once and 0 is returned (ob_PersonalbuchBonus:25)."
+    "If the first MASTER call returns 0 the form is destroyed at once and 0 is returned (ob_PersonalbuchBonus:25)."
   ]
 }

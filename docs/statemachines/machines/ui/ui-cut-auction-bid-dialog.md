@@ -71,7 +71,7 @@ stateDiagram-v2
 | `accept` | Accept button | Button action 2 in GOLDTL and GOLDDETL, 0 in GOLD. |
 | `other-button` | Any other button action | The player clicked some control that is neither accept nor the number control. It does not decide the bid. |
 | `timeout` | d2_UpdateProgressBar returns 0 | The countdown gauge has run out before the player accepted a bid. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
+| `frame` | MASTER returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
 
 ## Variables
 

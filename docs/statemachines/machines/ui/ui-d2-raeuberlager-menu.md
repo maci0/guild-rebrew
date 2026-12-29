@@ -75,7 +75,7 @@ stateDiagram-v2
 | `click-personalbuch` | Click ob_PERSONALBUCH | The player clicks the Personalbuch (staff book) object. |
 | `click-info` | Click ob_INFORMATIONSPERGAMENT | The player clicks the Informationspergament (information parchment). |
 | `click-meisterbrief` | Click ob_MEISTERBRIEF | The player clicks the Meisterbrief (master certificate) on the wall. |
-| `loop-end` | main_RunFrameLoop returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
+| `loop-end` | MASTER returns 0 | The player leaves the room or the game closes the screen, so the frame loop ends. |
 
 ## Variables
 

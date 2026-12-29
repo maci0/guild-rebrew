@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The covert action menu is not shown. |  |
-| Menu loop |  | normal | The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first main_RunFrameLoop call happens before any text is registered. |  |
+| Menu loop |  | normal | The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first MASTER call happens before any text is registered. |  |
 | Closed |  | final | The action menu is gone, because the player left it or the frame loop was told to end. |  |
 
 ## Transitions
@@ -60,7 +60,7 @@ stateDiagram-v2
 | `click-verpruegeln` | Click contact_VERPRUEGELN | The player clicks the Verpruegeln (beat up) entry. |
 | `click-nacht-und-nebel` | Click contact_BEI_NACHT_UND_NEBEL | The player clicks the Bei Nacht und Nebel entry. |
 | `click-bestechung` | Click contact_BESTECHUNG | The player clicks the Bestechung (bribery) entry. |
-| `loop-end` | main_RunFrameLoop returns 0 | The frame loop reports that the menu should end, for example after a right click or a scene change. |
+| `loop-end` | MASTER returns 0 | The frame loop reports that the menu should end, for example after a right click or a scene change. |
 
 ## Variables
 

@@ -88,7 +88,7 @@ void he_StartAhmUnlockRecipe(char* u)
 				h->entity_index.u16,
 				u
 			);
-			d3snd_PlayWorkerOrderVoice();
+			snd_WorkerComment();
 			return;
 		}
 	}
@@ -173,7 +173,7 @@ void he_StartAhmRefineRecipe(char* u)
 					h->entity_index.u16,
 					(unsigned char*) u
 				);
-				d3snd_PlayWorkerOrderVoice();
+				snd_WorkerComment();
 				return;
 			}
 		}
@@ -262,7 +262,7 @@ void he_StartAhmBoostEssence(char* u)
 				h->entity_index.u16,
 				(unsigned char*) u
 			);
-			d3snd_PlayWorkerOrderVoice();
+			snd_WorkerComment();
 			return;
 		}
 	}

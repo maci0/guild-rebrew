@@ -173,7 +173,7 @@
     "category": "bug",
     "machine": "music-scheduler",
     "text": "The outdoor music track is stopped when the season changes, except when spring ends. The code treats a stored season of 0 as \"not known yet\" and only records the new season, but 0 is spring.",
-    "evidence": ["msx_StopOutdoorTrackOnSeason:23", "gm_GetSeason"],
+    "evidence": ["snd_UpdateMsx:23", "gm_GetSeason"],
     "basis": "source"
   },
   {
@@ -542,7 +542,7 @@
     "category": "bug",
     "machine": "ambient-audio",
     "text": "Dog barks and the first bird call roll against the same probability in the season table. They use separate timers.",
-    "evidence": ["GOLDTL 0x004c16c0", "GOLDTL 0x004c1c20", "gm_UpdateAmbientAudio:39", "gm_UpdateAmbientAudio:189"],
+    "evidence": ["GOLDTL 0x004c16c0", "GOLDTL 0x004c1c20", "snd_UpdateAmbientSfx:39", "snd_UpdateAmbientSfx:189"],
     "basis": "source"
   },
   {
@@ -1084,7 +1084,7 @@
     "category": "bug",
     "machine": "round-update",
     "text": "The round update initializes the mask once before visiting type-3 NPCs. Each NPC can add flags to the mask, and the next NPC starts with all the flags already set.",
-    "evidence": ["GOLDTL 0x00495890", "ai_RollNpcActionFlags:6", "ai_RollNpcActionFlags:11", "gm_RunRoundUpdate:138"],
+    "evidence": ["GOLDTL 0x00495890", "ai_RollNpcActionFlags:6", "ai_RollNpcActionFlags:11", "main_RundenEnde:138"],
     "basis": "source"
   },
   {
@@ -1374,7 +1374,7 @@
     "category": "bug",
     "machine": "ui-d2-seance",
     "text": "With a sound driver present, the séance takes the voiced path. If effects are disabled, the sound queue returns null and the first wait for playback keeps pumping frames without advancing the incantation.",
-    "evidence": ["GOLDTL 0x0058e220", "GOLDTL 0x00423460", "d2_RunSeance:43", "d2_RunSeance:52", "d3snd_QueueSound:5"],
+    "evidence": ["GOLDTL 0x0058e220", "GOLDTL 0x00423460", "d2_RunSeance:43", "d2_RunSeance:52", "snd_SpeechQueued:5"],
     "basis": "source"
   },
   {
@@ -1716,7 +1716,7 @@
     "category": "dead",
     "machine": "round-update",
     "text": "The round host has a scroll and fanfare behind a one-byte flag. The shipped executable directly references the flag only to clear it at session initialization and to read it before showing the scroll.",
-    "evidence": ["GOLDTL 0x0053f959", "GOLDTL 0x005434ae", "GOLDTL 0x00774965", "gm_RunRoundUpdate:169"],
+    "evidence": ["GOLDTL 0x0053f959", "GOLDTL 0x005434ae", "GOLDTL 0x00774965", "main_RundenEnde:169"],
     "basis": "native"
   },
   {

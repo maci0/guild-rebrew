@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-wuerfel` | Click contact_WUERFELSPIEL (dice game) | The player clicks the room object or contact point contact_WUERFELSPIEL (dice game). |
 | `click-stammtisch` | Click contact_STAMMTISCH (regulars table) | The player clicks the room object or contact point contact_STAMMTISCH (regulars table). |
 | `click-ecke` | Click ob_DUNKLE_ECKE (dark corner) | The player clicks the room object or contact point ob_DUNKLE_ECKE (dark corner). |
@@ -93,7 +93,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Wirtshaus dice partner chance](ui-d2-wirtshaus-dice-partner-chance.md): When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). gm_BeginPlayerTurn resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.
+- [Wirtshaus dice partner chance](ui-d2-wirtshaus-dice-partner-chance.md): When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). main_RundenBeginnSpieler resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.
 
 ## Notes
 

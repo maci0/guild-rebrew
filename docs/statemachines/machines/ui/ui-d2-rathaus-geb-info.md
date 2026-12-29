@@ -72,7 +72,7 @@ stateDiagram-v2
 | `refresh` | internal | bool | 1 |  | Local flag. 1 forces a rebuild of the rows on the next frame. |
 | `own_building` | input | bool | 0 |  | The clicked row's owner slot is the local player. |
 | `stock_ok` | input | bool | 1 |  | sv_CompareSpielerWaehrung(player, price, town) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `entered` | output | bool | 0 |  | d2_EnterBuildingObjekt was called for a row. |
 
 ## Sources

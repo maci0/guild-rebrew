@@ -62,7 +62,7 @@ stateDiagram-v2
 | ob_HandleTraining |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | ob_HandleTraining |  | normal | Nested call. The menu loop resumes when it returns. |  |
 | ob_HandleBepflanzung |  | normal | Bepflanzung (planting) handling for the hut's wood lot. |  |
-| Loop ended |  | final | The player has left the hut of the Holzfaeller (woodcutter). main_RunFrameLoop returned 0. |  |
+| Loop ended |  | final | The player has left the hut of the Holzfaeller (woodcutter). MASTER returned 0. |  |
 
 ## Transitions
 
@@ -98,7 +98,7 @@ stateDiagram-v2
 | `click-strohpuppe` | Click ob_STROHPUPPE | The player clicks the room object registered under this contact name. |
 | `click-planting` | Click the planting button of the info panel | The player clicks this control of the dialog. |
 | `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
-| `leave` | main_RunFrameLoop returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
+| `leave` | MASTER returns 0 | The frame loop ends, for example when the player leaves the building or a close is requested. |
 
 ## Variables
 

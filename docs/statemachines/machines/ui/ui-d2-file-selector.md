@@ -72,7 +72,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `pick_mode` | input | bool | 0 |  | Mode bit 0 of the caller: 1 means a click on a file picks it at once, 0 means the player may type a name and press OK. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `field_set` | output | bool | 0 |  | The name field was filled from a clicked row. |
 | `result` | output | bool | 0 |  | Return value. 1 when a path was written to out. |
 
@@ -84,5 +84,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop tests main_RunFrameLoop before the body, so inputs are read one frame after they occur.
+- The loop tests MASTER before the body, so inputs are read one frame after they occur.
 - GOLD (0x005d3600, GOLD.opt_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm.

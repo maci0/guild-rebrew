@@ -74,7 +74,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
     }
   ],
@@ -203,6 +203,6 @@
     }
   ],
   "notes": [
-    "d2_DialogButtonAction is not reset inside the loop by this function. Whether main_RunFrameLoop resets it each frame is not shown in this file."
+    "d2_DialogButtonAction is not reset inside the loop by this function. Whether MASTER resets it each frame is not shown in this file."
   ]
 }

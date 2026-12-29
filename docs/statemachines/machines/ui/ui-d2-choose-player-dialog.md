@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunChoosePlayerDialog(flags, a1) | The game calls this function. |
+| `open` | main_ChoosePlayerSlow(flags, a1) | The game calls this function. |
 | `key-enter` | Enter (scancode 0x1c) | The player presses Enter. |
 | `click-first` | First button of the current row | The player clicks this control of the dialog. |
 | `click-second` | Second button of the current row | The player clicks this control of the dialog. |
@@ -112,14 +112,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChoosePlayerDialog` | native disassembly | EXACT | GOLDTL `0x0053d490` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_ChoosePlayerSlow` | native disassembly | EXACT | GOLDTL `0x0053d490` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - Read from GoldTL 0x0053d490.
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - On exit the five values are written back to the Network section of the game ini (keys Name, Familienname, Wappen, Geschlecht, Glauben).
 - A redraw flag is set on every step change; the redraw shows list items 0 to step and hides the rest.
-- Callers: d2_RunChooseHistoryDialog and d2_RunChooseHistoryMenu, both with a1 = 0.
+- Callers: main_ChooseHistory and main_ChooseMissions, both with a1 = 0.
 - In step 4, Enter sets the step to 5 and a coat of arms click then increments it (0x0053da26, 0x0053da92). Both in one frame give step 6, which has no handler and no redraw; only a back input (to step 5) leaves it. The machine does not model step 6.
 - Step 5 commits in the frame after step 4 was left, so a back input in that frame returns to step 4 first (0x0053d84d runs before the step handlers).

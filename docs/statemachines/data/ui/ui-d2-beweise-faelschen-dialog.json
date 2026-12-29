@@ -58,7 +58,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "sent",
@@ -117,7 +117,7 @@
     {
       "id": "waiting",
       "label": "Wait for the command",
-      "doc": "The order to forge evidence was sent. main_RunFrameLoop(0, 0x20007) keeps the screen running until the game answers with a nonzero status."
+      "doc": "The order to forge evidence was sent. MASTER(0, 0x20007) keeps the screen running until the game answers with a nonzero status."
     },
     {
       "id": "closed",
@@ -186,7 +186,7 @@
         "close_requested = 1"
       ],
       "calls": [
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "The server processed the order. A sound confirms it and the dialog closes.",
       "src": "d2_RunBeweiseFaelschenDialog:159"

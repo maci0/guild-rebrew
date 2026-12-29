@@ -4,7 +4,7 @@ Generated from [`data/game-rules/round-entity-flag-reset.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md) / [Round change update](round-update.md)
 
-At each round change gm_RunRoundUpdate masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change.
+At each round change main_RundenEnde masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/round-entity-flag-reset)
 
@@ -44,8 +44,8 @@ stateDiagram-v2
 | 1 | Some latch set | use-verhoer |  | Some latch set | Another latch was already set; the Verhoer bit is added. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer:39` |
 | 2 | Latches clear | use-slot-upgrade |  | Some latch set | An AI dynasty bought building slots and may not do so again this round. | `flags_1c8 \|= 8` |  | `ai_MeisterLagerBauen:96` |
 | 3 | Some latch set | use-slot-upgrade |  | Some latch set | Another latch was already set; the slot upgrade bit is added. | `flags_1c8 \|= 8` |  | `ai_MeisterLagerBauen:96` |
-| 4 | Some latch set | round-change |  | Latches clear | The round change clears every per round bit and keeps the permanent ones. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate:21` |
-| 5 | Latches clear | round-change |  | Latches clear | Nothing was latched; the masks still run. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate:23` |
+| 4 | Some latch set | round-change |  | Latches clear | The round change clears every per round bit and keeps the permanent ones. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `main_RundenEnde:21` |
+| 5 | Latches clear | round-change |  | Latches clear | Nothing was latched; the masks still run. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `main_RundenEnde:23` |
 
 ## Events
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `use-verhoer` | Verhoer ordered | gm_HandleVerhoer requests mask 0x40000 of +0x1cc after an office holder ordered a Verhoer (interrogation). |
 | `use-slot-upgrade` | AI slot upgrade bought | ai_MeisterLagerBauen sets mask 8 of +0x1c8 after an AI dynasty paid for more building slots. |
-| `round-change` | gm_RunRoundUpdate reset loop | The round ends and the reset loop reaches this character. |
+| `round-change` | main_RundenEnde reset loop | The round ends and the reset loop reaches this character. |
 
 ## Variables
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenEnde` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `gm_HandleVerhoer` | C source | EXACT | GOLDTL `0x005dafd0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `ai_MeisterLagerBauen` | C source | EXACT | GOLDTL `0x00487970` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 

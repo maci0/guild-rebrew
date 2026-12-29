@@ -2122,7 +2122,7 @@ void prv_Panel(char* x, int mode, int y)
 	d2_SetForm(h, 1);
 	io_Text(x);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
-	while (main_RunFrameLoop((int) prv_Panel, y)) {
+	while (MASTER((int) prv_Panel, y)) {
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}

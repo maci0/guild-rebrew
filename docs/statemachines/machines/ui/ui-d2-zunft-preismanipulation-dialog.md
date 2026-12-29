@@ -48,7 +48,7 @@ stateDiagram-v2
 | sv_CompareSpielerAps(player, 3) shown |  | final | Any check result other than 1 and -1. |  |
 | Returned without a form |  | final | The manipulation is not possible and no dialog is shown. |  |
 | Form open |  | normal | Text 0x1643, description 0x1644 with goods text 0x1649 + cur. Loop flags 0x677c7. |  |
-| Form destroyed |  | final | The Zunft (guild) dialog for Preismanipulation (price manipulation) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
+| Form destroyed |  | final | The Zunft (guild) dialog for Preismanipulation (price manipulation) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
 

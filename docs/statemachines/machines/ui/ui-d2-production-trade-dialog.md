@@ -61,7 +61,7 @@ stateDiagram-v2
 | Room lookups |  | choice | Every frame starts by checking that the building still has the rooms the dialog works with. |  |
 | Open, no worker selected |  | normal | The dialog is on screen with no worker picked. Clicking a ware picks its workers. Frame mask 0x677c7. Each frame refreshes stock and capacity per row, the row count label, the stock rows and the worker grids. |  |
 | Open, workers selected |  | normal | One or more workers are picked. The next ware the player clicks becomes their job. |  |
-| Waiting for the request result |  | normal | The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero, then cm_GetCommandResult gives the action record. |  |
+| Waiting for the request result |  | normal | The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop MASTER(0, 0x20007) until cm_GetCommandStatus is nonzero, then cm_GetCommandResult gives the action record. |  |
 | Closed |  | final | The dialog is gone and the normal HUD is back. Returns 0. |  |
 | Aborted |  | final | The dialog broke off in the middle of a frame because the building is no longer complete. Returns 0 from inside the loop. The form is not destroyed on this path. |  |
 | Rejected |  | final | The dialog never appeared because a precondition failed. Owner blocked. No form was loaded. |  |
@@ -78,8 +78,8 @@ stateDiagram-v2
 | 5 | Open, no worker selected | select-worker |  | Open, workers selected | The player picked a worker portrait. From now on a ware click means an order. |  |  | `0x0059bbdf` |
 | 6 | Open, no worker selected | press-ware | `rows > 0 && workers_on_ware` | Open, workers selected | With nobody picked, clicking a ware picks every worker already on it, a shortcut to move a whole team. Sets byte +0x188 of each matching entity record to 1. |  |  | `0x0059bc70` |
 | 7 | Open, no worker selected | press-ware |  | Open, no worker selected | The player clicked a ware nobody works on. Nothing is picked. |  |  | `0x0059bc1f` |
-| 8 | Open, workers selected | press-ware | `rows > 0 && action_exists` | Open, no worker selected | A job for this ware already runs, so every selected worker is assigned to that action and deselected. A worker voice acknowledges the order. Field +0x70 of the action is set to 1 if it was 0. | `assigned++` | `d3snd_PlayWorkerOrderVoice` `he_ff_Handlung` `he_fn_Handlung` `he_AssignActionSlot` | `0x0059bcbd` |
-| 9 | Open, workers selected | press-ware | `rows > 0` | Waiting for the request result | No job for this ware runs yet, so the game is asked to create one before the workers can join it. Request: type byte 3, owner entity id, building id, game time, byte +0x36 = 1, ware id at +0x58, building id at +0x64, ids of the 0xfe and 0x2a objects at +0x68 and +0x6c. | `request_sent = 1` | `d3snd_PlayWorkerOrderVoice` `he_ff_Handlung` `cm_SendCopyEntityData` `cm_GetCommandStatus` | `0x0059bd74` |
+| 8 | Open, workers selected | press-ware | `rows > 0 && action_exists` | Open, no worker selected | A job for this ware already runs, so every selected worker is assigned to that action and deselected. A worker voice acknowledges the order. Field +0x70 of the action is set to 1 if it was 0. | `assigned++` | `snd_WorkerComment` `he_ff_Handlung` `he_fn_Handlung` `he_AssignActionSlot` | `0x0059bcbd` |
+| 9 | Open, workers selected | press-ware | `rows > 0` | Waiting for the request result | No job for this ware runs yet, so the game is asked to create one before the workers can join it. Request: type byte 3, owner entity id, building id, game time, byte +0x36 = 1, ware id at +0x58, building id at +0x64, ids of the 0xfe and 0x2a objects at +0x68 and +0x6c. | `request_sent = 1` | `snd_WorkerComment` `he_ff_Handlung` `cm_SendCopyEntityData` `cm_GetCommandStatus` | `0x0059bd74` |
 | 10 | Waiting for the request result | command-done |  | Open, no worker selected | The new job exists. The picked workers join it and the selection is cleared. | `assigned++` | `cm_GetCommandResult` `he_AssignActionSlot` | `0x0059bda1` |
 | 11 | Open, workers selected | right-click |  | Open, no worker selected | The first right click only drops the worker selection. The dialog stays open. Clears byte +0x188 of every listed worker. |  |  | `0x0059be67` |
 | 12 | Open, no worker selected | right-click |  | Open, no worker selected | With nobody picked, the right click closes the dialog and ends the camera and UI mode. | `close_requested = 1` | `sv_ZoomOut` | `0x0059be72` |
@@ -100,7 +100,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's usual way to back out of a dialog. |
 | `new-ware` | Query finds a ware not yet listed | gm_ff_Objekt(room+0x14, 1, 4, 0x17) returns an item with quantity above 1 whose type is not in the row list. |
 | `command-done` | cm_GetCommandStatus returns nonzero | The game answers the request that was sent, so its result can be read. |
-| `frame` | main_RunFrameLoop returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
+| `frame` | MASTER returns | One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables
 

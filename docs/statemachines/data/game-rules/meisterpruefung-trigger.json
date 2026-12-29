@@ -5,10 +5,10 @@
   "parent": "map-game-rules-people",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "In the hourly character update gm_UpdateEntityAgingAndTraining lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
+  "summary": "In the hourly character update main_CheckMeister lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
   "sources": [
     {
-      "function": "gm_UpdateEntityAgingAndTraining",
+      "function": "main_CheckMeister",
       "module": "GOLDTL",
       "va": "0x00541ff0",
       "basis": "source"
@@ -74,8 +74,8 @@
   "events": [
     {
       "id": "hour",
-      "label": "gm_UpdateEntityAgingAndTraining(index)",
-      "doc": "Called per character from gm_ApplyHourlyEntityUpdates."
+      "label": "main_CheckMeister(index)",
+      "doc": "Called per character from main_CheckPlayer."
     }
   ],
   "initial": "idle",
@@ -106,21 +106,21 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The hourly update reaches the character. For most kinds field +0x174 is set to 1 first; its meaning is not established.",
-      "src": "gm_UpdateEntityAgingAndTraining:1"
+      "src": "main_CheckMeister:1"
     },
     {
       "from": "started",
       "to": "check",
       "event": "hour",
       "doc": "An hour has passed, and it is checked again whether the craftsman can take an exam.",
-      "src": "gm_UpdateEntityAgingAndTraining:1"
+      "src": "main_CheckMeister:1"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "kind == 6 || kind == 7 || kind >= 10",
       "doc": "Dynasty characters (kind 6 and 7) are not promoted here and only get field +0x174 set; kinds 10 and above are skipped.",
-      "src": "gm_UpdateEntityAgingAndTraining:60",
+      "src": "main_CheckMeister:60",
       "calls": [
         "cm_RequestChangeAttribute"
       ]
@@ -134,7 +134,7 @@
         "gm_CalcActionCompletionTime"
       ],
       "doc": "No trade, an exam already under way, the top grade reached, training not finished or no action points.",
-      "src": "gm_UpdateEntityAgingAndTraining:35"
+      "src": "main_CheckMeister:35"
     },
     {
       "from": "check",
@@ -148,7 +148,7 @@
         "gm_ModifyHealth"
       ],
       "doc": "The exam action for the next grade is started.",
-      "src": "gm_UpdateEntityAgingAndTraining:40"
+      "src": "main_CheckMeister:40"
     }
   ],
   "notes": [

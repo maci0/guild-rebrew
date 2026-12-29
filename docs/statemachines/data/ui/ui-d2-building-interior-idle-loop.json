@@ -61,12 +61,12 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns nonzero",
+      "label": "MASTER returns nonzero",
       "doc": "One frame passed and the interior stays open."
     },
     {
       "id": "leave",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "A close was requested, for example by a right click handled in the shared building UI code."
     }
   ],
@@ -105,7 +105,7 @@
         "frames++"
       ],
       "calls": [
-        "main_RunFrameLoop"
+        "MASTER"
       ],
       "doc": "The shared frame loop draws the scene and handles input.",
       "src": "d2_RunIdleBuildingInterior0x4d:4"

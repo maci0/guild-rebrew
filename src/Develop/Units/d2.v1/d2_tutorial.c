@@ -215,7 +215,7 @@ struct tutor {
 int sb_IsSamplePlaying(int);
 void sb_Stop(int, int);
 void d2_SetOverlayAnimation(int, int);
-int d3snd_PlaySoundEffect(int, int, int, int);
+int snd_Speech(int, int, int, int);
 void d2_ShowStatusBanner(char*);
 void d2_HighlightSelectedControl(int);
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -465,7 +465,7 @@ int d2_StepTutorialStateMachine(void)
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
+			d2_TutorialState[5] = snd_Speech(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
 		}
 		d2_TutorialState[0xb] = 1;
 		d2_ShowTutorialPage();
@@ -497,7 +497,7 @@ int d2_StepTutorialStateMachine(void)
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
+			d2_TutorialState[5] = snd_Speech(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
 		}
 		d2_TutorialState[0xb] = 1;
 		d2_ShowTutorialPage();
@@ -1786,7 +1786,7 @@ int d2_ShowTutorialPage(void)
 			((struct page_fsm*) d2_TutorialState)->sound = 0;
 		}
 		((struct page_fsm*) d2_TutorialState)->sound =
-			d3snd_PlaySoundEffect(-7, 0, ((struct page_fsm*) d2_TutorialState)->page->voice, -1);
+			snd_Speech(-7, 0, ((struct page_fsm*) d2_TutorialState)->page->voice, -1);
 	}
 	return 0;
 }
@@ -1848,7 +1848,7 @@ void d2_ShowTutorialInlineForm(void)
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x18), -1);
+			d2_TutorialState[5] = snd_Speech(-7, 0, *(int*) (d2_TutorialState[6] + 0x18), -1);
 		}
 	}
 }
@@ -1883,7 +1883,7 @@ void d2_ShowTutorialStepMessage(void)
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x20), -1);
+			d2_TutorialState[5] = snd_Speech(-7, 0, *(int*) (d2_TutorialState[6] + 0x20), -1);
 		}
 	}
 }
@@ -2057,7 +2057,7 @@ int d2_ShowTutorialStep(void)
 				}
 				((struct tutor*) d2_TutorialState)->sound = 0;
 			}
-			((struct tutor*) d2_TutorialState)->sound = d3snd_PlaySoundEffect(
+			((struct tutor*) d2_TutorialState)->sound = snd_Speech(
 				-7,
 				0,
 				((struct tutor*) d2_TutorialState)->lesson->steps[((struct tutor*) d2_TutorialState)->index].sound,

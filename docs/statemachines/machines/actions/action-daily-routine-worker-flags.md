@@ -69,7 +69,7 @@ stateDiagram-v2
 | `evening` | State 1 pass reaches this worker | The evening pass of the daily routine examines this worker. |
 | `politician-clear` | gm_SimulatePoliticians clears 0x1000 | cm_RequestChangeBits(id, 0x1c8, 4, 0, 0x1000) at 0x00559bb7. |
 | `politician-set` | gm_SimulatePoliticians sets 0x1000 | cm_RequestChangeBits(id, 0x1c8, 4, 0x1000, 0) at 0x00559bf6. |
-| `new-turn` | gm_BeginPlayerTurn | +0x1c8 &= 0xffffe7ff for every slot. |
+| `new-turn` | main_RundenBeginnSpieler | +0x1c8 &= 0xffffe7ff for every slot. |
 
 ## Variables
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunSimPersonal` | native disassembly | EXACT | GOLDTL `0x00567590` | [`he_actions.c`](../../../../src/Develop/DieGildeAddOn/game/he_actions.c) |
-| `gm_BeginPlayerTurn` | native disassembly | EXACT | GOLDTL `0x00540020` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenBeginnSpieler` | native disassembly | EXACT | GOLDTL `0x00540020` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 | `gm_SimulatePoliticians` | native disassembly | EXACT | GOLDTL `0x00559aa0` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 
 ## Notes
@@ -91,4 +91,4 @@ stateDiagram-v2
 - cm_RequestChangeBits(id, 0x1c8, 4, a, b) sets mask a and clears mask b. cm_RequestChangeBits:5-9 (RELOC) puts a at +0x1c and b at +0x20 of a cmdt_CHANGE_BITS (0x19) packet, and the client executor at dispatch table entry 0x19, GOLDTL 0x004c8cb0 (cm_ExModifyEntityFieldBits, RELOC), first ANDs the field with ~b and then ORs in a (0x004c8d12 to 0x004c8d22 for size 4). The server's cm_ExChangeBits (cm_ExChangeBits:1) does the same. Clearing comes first, so a bit in both masks ends set.
 - The local copy of the flag word keeps 0x1000 after the evening pass until the change-bits command is applied.
 - Other bits of +0x1c8 belong to other features and are not modelled.
-- gm_BeginPlayerTurn and gm_SimulatePoliticians were checked in the GoldTL disassembly only at the instructions cited. The conditions under which gm_SimulatePoliticians sets or clears the bit are not modelled; the second call (set) has no counterpart at gm_SimulatePoliticians:48, which shows only the clear.
+- main_RundenBeginnSpieler and gm_SimulatePoliticians were checked in the GoldTL disassembly only at the instructions cited. The conditions under which gm_SimulatePoliticians sets or clears the bit are not modelled; the second call (set) has no counterpart at gm_SimulatePoliticians:48, which shows only the clear.

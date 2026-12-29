@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset-table` | amt_Open() | Called from init_Manual, main_RunGameLoop and the server start. |
+| `reset-table` | amt_Open() | Called from init_Manual, main_PlayGame and the server start. |
 | `populate` | init_Stadtaemter() | New game only, from init_Besitz. |
 | `load` | amt_fio_LoadAemter(file, version) | A savegame is being loaded and its office section is read. |
 | `save` | amt_fio_SaveAemter(file) | The game is being saved and the office table is written to the savegame. |

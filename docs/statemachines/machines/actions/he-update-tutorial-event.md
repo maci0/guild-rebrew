@@ -60,7 +60,7 @@ stateDiagram-v2
 | 6 | 1 Run tutorial steps | step | `!tutorial_done` | 1 Run tutorial steps | The tutorial lesson is still in progress. |  | `d2_StepTutorialStateMachine` | `he_UpdateTutorialEvent:13` |
 | 7 | 1 Run tutorial steps | step |  | 2 Clean up and exit | The tutorial step machine reports that the last lesson is done. |  | `d2_StepTutorialStateMachine` | `he_UpdateTutorialEvent:14` |
 | 8 | 2 Clean up and exit | step | `!in_hud` | 2 Clean up and exit | The player is not in the world view, so the exit waits. |  |  | `he_UpdateTutorialEvent:3` |
-| 9 | 2 Clean up and exit | step |  | Freed | The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_RunGameLoop. |  | `d2_CleanupTutorialAction` `d2_ResetTutorialStep` `he_FreeHandlungsEinheit` `main_ExitToFrameHandler` | `he_UpdateTutorialEvent:8` |
+| 9 | 2 Clean up and exit | step |  | Freed | The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_PlayGame. |  | `d2_CleanupTutorialAction` `d2_ResetTutorialStep` `he_FreeHandlungsEinheit` `main_ExitToFrameHandler` | `he_UpdateTutorialEvent:8` |
 
 ## Events
 

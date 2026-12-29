@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 632" width="880" height="632" role="img" aria-labelledby="t d" data-machine="ui-d2-server-browser" data-key="197f639c394a" data-body="0 74 880 558">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 632" width="880" height="632" role="img" aria-labelledby="t d" data-machine="ui-d2-server-browser" data-key="e807f15e0346" data-body="0 74 880 558">
 <title id="t">LAN server browser (multiplayer join)</title><desc id="d">Multiplayer screen that lists games announced on the local network. The list is refreshed at entry, every 1500 game ticks and on demand. Join stores the chosen host in the ini file and returns 1; the third button asks for a host address by hand.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -111,7 +111,7 @@
 </g>
 <g class="fa-state" data-id="host-prompt">
 <rect x="429" y="293.3333333333333" width="362" height="44" rx="22"/>
-<text x="610" y="320.3333333333333" text-anchor="middle">In d2_PromptNetworkHost (browser hidden)</text>
+<text x="610" y="320.3333333333333" text-anchor="middle">In main_JoinNetworkGame (browser hidden)</text>
 </g>
 <g class="fa-state fa-final" data-id="closed">
 <rect x="56" y="490" width="158" height="44" rx="22"/>

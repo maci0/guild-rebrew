@@ -106,7 +106,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
     }
   ],
@@ -279,7 +279,7 @@
       "src": "0x0058aa57",
       "calls": [
         "cm_GetCommandStatus",
-        "d3snd_PlaySoundEffect"
+        "snd_Speech"
       ],
       "doc": "The order is confirmed. Plays the comment sound KOMMENTARE at 0x58aa77 and sets d2_DialogCloseRequested at 0x58aa87."
     },

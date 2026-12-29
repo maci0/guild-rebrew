@@ -81,7 +81,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `flag8` | input | bool | 0 |  | The local player's entity flags have mask 8 set. |
 | `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, cost) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `kind` | output | int | 0 | 0 = none, 1 = level 1, 2 = level 2, 3 = level 3 | out->kind: the seance level the player picked, read by the caller that starts the seance. |
 | `cost` | output | int | 0 |  | out->cost: action points the chosen seance costs, 4, 6 or 8. |
 | `result` | output | bool | 0 |  | Return value: 1 when the player picked a seance level, 0 when they backed out. |

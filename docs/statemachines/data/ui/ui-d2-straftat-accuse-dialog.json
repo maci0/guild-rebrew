@@ -130,7 +130,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The dialog for accusing someone of a Straftat (crime) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The dialog for accusing someone of a Straftat (crime) is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],

@@ -51,7 +51,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "progress_shown",
@@ -219,7 +219,7 @@
       "to": "closed",
       "guard": "!has_owner",
       "calls": [
-        "main_RunFrameLoop",
+        "MASTER",
         "d2_DestroyForm"
       ],
       "doc": "The alchemist is gone after the refresh. The dialog closes on its own after one more frame.",

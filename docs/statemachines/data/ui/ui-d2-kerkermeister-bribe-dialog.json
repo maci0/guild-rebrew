@@ -82,7 +82,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. Returns 0 once d2_DialogCloseRequested is set."
     }
   ],

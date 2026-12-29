@@ -2007,7 +2007,7 @@ void d2_CenterDialogWindows(int h);
 void d2_SetOverlayAnimation(int a, int b);
 void d2_SetForm(int h, int b);
 int io_Text(char*, ...);
-int main_RunFrameLoop(void* handler_fn, int flags);
+int MASTER(void* handler_fn, int flags);
 void d2_DestroyForm(int h);
 
 /* ADDRESS: GOLDDETL 0x004e8000 */
@@ -2032,7 +2032,7 @@ void sim_ViewTaxes(void)
 		if ((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20))) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) sim_ViewTaxes, 0x677c7));
+	} while (MASTER((void*) sim_ViewTaxes, 0x677c7));
 	d2_DestroyForm(h);
 }
 

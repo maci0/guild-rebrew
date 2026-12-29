@@ -69,7 +69,7 @@ stateDiagram-v2
 | `click-meisterbrief` | Click ob_MEISTERBRIEF | The player clicks the Meisterbrief (master craftsman certificate). |
 | `click-rohstoffe` | Click contact_ROHSTOFFE_SUCHEN_SCHNEIDER | The player clicks the hot spot for searching raw materials. |
 | `click-plausch` | Click contact_PLAUSCH | The player clicks the Plausch (chat) hot spot. |
-| `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside main_RunFrameLoop and is not visible here. |
+| `loop-end` | MASTER returns 0 | The shared frame loop returns 0, which ends the menu. The cause is decided inside MASTER and is not visible here. |
 
 ## Variables
 

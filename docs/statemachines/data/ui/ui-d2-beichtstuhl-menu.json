@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_RunFrameLoop(lc_KircheBeichtstuhlraum, 0x67fff) returns nonzero."
+      "doc": "MASTER(lc_KircheBeichtstuhlraum, 0x67fff) returns nonzero."
     }
   ],
   "events": [

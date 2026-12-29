@@ -100,7 +100,7 @@
     "reason": "Predicate: returns 1 when the step id is 0x1a and its second field is nonzero. Changes no state."
   },
   {
-    "functions": ["d2_ChoosePlayerCount"],
+    "functions": ["main_ChoosePlayerCount"],
     "verdict": "machine",
     "machine": "ui-d2-choose-player-count",
     "reason": "Primary source of ui-d2-choose-player-count."

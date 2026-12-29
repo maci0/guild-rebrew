@@ -63,7 +63,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | run |  | AI or player? | An office holder invokes the interrogation privilege. | `ret = 0` |  | `gm_HandleVerhoer:1` |
 | 1 | Returned | run |  | AI or player? | The interrogation privilege is invoked again. | `ret = 0` |  | `gm_HandleVerhoer:1` |
-| 2 | any state | round-update |  | Idle | A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again. | `used = 0` |  | `gm_RunRoundUpdate:23` |
+| 2 | any state | round-update |  | Idle | A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again. | `used = 0` |  | `main_RundenEnde:23` |
 | 3 | AI or player? | automatic | `!is_player && used` | Returned | The AI person already interrogated someone this round; the request is refused. | `ret = 0x20`<br>returns `0x20` |  | `gm_HandleVerhoer:16` |
 | 4 | AI or player? | automatic | `!is_player && x194 < 8` | Returned | The AI person has fewer than 8 points and cannot afford it. | `ret = 0x20`<br>returns `0x20` |  | `gm_HandleVerhoer:19` |
 | 5 | AI or player? | automatic | `!is_player && !target_ok` | Returned | The AI target does not exist or holds no office; 0x60 reports a bad target. | `ret = 0x60`<br>returns `0x60` | `gm_LookupEntityRecordById` | `gm_HandleVerhoer:23` |
@@ -90,7 +90,7 @@ stateDiagram-v2
 | `click-ok` | Confirm button | The player confirms the interrogation. |
 | `click-cancel` | Cancel button | The player backs out of the confirmation. |
 | `right-click` | Right mouse button released | The usual shortcut that closes a dialog. |
-| `round-update` | gm_RunRoundUpdate() | The yearly round update clears the once per round flag. |
+| `round-update` | main_RundenEnde() | The yearly round update clears the once per round flag. |
 
 ## Variables
 
@@ -111,7 +111,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_HandleVerhoer` | C source | EXACT | GOLDTL `0x005dafd0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
-| `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenEnde` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

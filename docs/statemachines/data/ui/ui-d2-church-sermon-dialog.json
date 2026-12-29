@@ -224,7 +224,7 @@
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute"
       ],
-      "doc": "Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with main_RunFrameLoop(0, 0x677c7).",
+      "doc": "Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with MASTER(0, 0x677c7).",
       "src": "lc_KirchePredigtInit:175"
     },
     {
@@ -337,7 +337,7 @@
     }
   ],
   "notes": [
-    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.",
     "The refresh has no branch for a prepared object without a target (lc_KirchePredigtInit:93-104), so state 2 is not left by the refresh when the target fields are cleared elsewhere; the withdraw click sets state 1 itself.",
     "A redraw flag rebuilds the two text windows after each state change or refresh.",
     "GOLD uses an absolute form address and other helper names. Loop flags 0x677c7."

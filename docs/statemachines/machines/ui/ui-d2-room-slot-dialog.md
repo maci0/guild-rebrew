@@ -67,7 +67,7 @@ stateDiagram-v2
 | `press-b` | Second purchase button pressed | The player accepts the second slot offer. |
 | `press-close` | Other button with action 1 | The player presses the dialog's own close control: d2_DialogButtonAction equals 1 on neither purchase button. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the general cancel gesture of the 2D UI. |
-| `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7. |
+| `frame` | MASTER returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7. |
 
 ## Variables
 

@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_CreateWindow() result."
+      "doc": "main_OpenWindow() result."
     },
     {
       "name": "runtime_ok",
@@ -56,14 +56,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_CreateGameWindowAndDevice() result."
+      "doc": "main_OpenGfxEngine() result."
     },
     {
       "name": "engine_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "main_OpenEngine() result."
+      "doc": "main_OpenGameEngine() result."
     },
     {
       "name": "auto_start",
@@ -105,7 +105,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "main_QuitAppFlag (0x774958) when main_RunGameLoop returns. Despite its name it does not quit: nonzero runs another session, for a game loaded from the pause menu."
+      "doc": "main_QuitAppFlag (0x774958) when main_PlayGame returns. Despite its name it does not quit: nonzero runs another session, for a game loaded from the pause menu."
     },
     {
       "name": "mode",
@@ -151,7 +151,7 @@
     },
     {
       "id": "create-window",
-      "label": "main_CreateWindow",
+      "label": "main_OpenWindow",
       "doc": "Creates the main window, windowed or fullscreen as chosen by Bildmodus or the command line. Nothing is drawn yet."
     },
     {
@@ -162,16 +162,16 @@
     {
       "id": "intro",
       "label": "Intro movies",
-      "doc": "The intro movies play before the menu, only when show_intro is set. main_PlayIntroMovies calls main_InitComMovieState, which runs CoInitialize and resets the movie state word to 0x29a."
+      "doc": "The intro movies play before the menu, only when show_intro is set. main_ShowIntro calls main_InitComMovieState, which runs CoInitialize and resets the movie state word to 0x29a."
     },
     {
       "id": "create-device",
-      "label": "main_CreateGameWindowAndDevice",
+      "label": "main_OpenGfxEngine",
       "doc": "Creates the Direct3D device in the configured resolution. From here on the game can draw."
     },
     {
       "id": "open-engine",
-      "label": "main_OpenEngine",
+      "label": "main_OpenGameEngine",
       "machine": "app-engine-open",
       "doc": "Loads texts, game tables, sound and scripts behind the first loading picture."
     },
@@ -189,7 +189,7 @@
     {
       "id": "gfx-restart",
       "label": "Recreate device after graphics change",
-      "doc": "The player changed the graphics settings, so the window and 3D device are rebuilt. Calls main_ShutdownSubsystems, main_PumpWindowMessages and main_CreateGameWindowAndDevice, then clears main_PendingGfxApply."
+      "doc": "The player changed the graphics settings, so the window and 3D device are rebuilt. Calls main_ShutdownSubsystems, main_PumpWindowMessages and main_OpenGfxEngine, then clears main_PendingGfxApply."
     },
     {
       "id": "session-gate",
@@ -202,9 +202,9 @@
     },
     {
       "id": "game-session",
-      "label": "Game session (main_RunGameLoop)",
+      "label": "Game session (main_PlayGame)",
       "machine": "app-game-session",
-      "doc": "The player is in a game. The state lasts until main_RunGameLoop returns to WinMain."
+      "doc": "The player is in a game. The state lasts until main_PlayGame returns to WinMain."
     },
     {
       "id": "after-session",
@@ -214,7 +214,7 @@
     },
     {
       "id": "shutdown",
-      "label": "main_ShutdownEngine",
+      "label": "main_CloseProg",
       "doc": "After shutdown the screensaver is switched back on if main_ScreensaverWasActive (0x774974) is set."
     },
     {
@@ -225,7 +225,7 @@
     },
     {
       "id": "exit-fail",
-      "label": "Return 0 after main_ShutdownEngine",
+      "label": "Return 0 after main_CloseProg",
       "kind": "final",
       "doc": "The program ends early because the window, runtime, device or engine could not be set up."
     },
@@ -274,7 +274,7 @@
         "exit_code = 0"
       ],
       "calls": [
-        "main_ShutdownEngine"
+        "main_CloseProg"
       ],
       "doc": "The window could not be created; the engine is shut down and the program ends.",
       "src": "0x00545106"
@@ -295,7 +295,7 @@
         "exit_code = 0"
       ],
       "calls": [
-        "main_ShutdownEngine"
+        "main_CloseProg"
       ],
       "doc": "The runtime did not start; the program ends.",
       "src": "0x00545123"
@@ -306,7 +306,7 @@
       "event": "next",
       "guard": "show_intro",
       "calls": [
-        "main_PlayIntroMovies",
+        "main_ShowIntro",
         "main_InitComMovieState"
       ],
       "doc": "The intro movies are enabled in game.INI, so they play before the 3D device is created.",
@@ -335,7 +335,7 @@
         "exit_code = 0"
       ],
       "calls": [
-        "main_ShutdownEngine"
+        "main_CloseProg"
       ],
       "doc": "No usable 3D device; the program ends.",
       "src": "0x00545152"
@@ -356,9 +356,9 @@
         "exit_code = 0"
       ],
       "calls": [
-        "main_ShutdownEngine"
+        "main_CloseProg"
       ],
-      "doc": "Engine open reported failure; the program ends. The current body of main_OpenEngine never returns 0.",
+      "doc": "Engine open reported failure; the program ends. The current body of main_OpenGameEngine never returns 0.",
       "src": "0x0054516f"
     },
     {
@@ -412,7 +412,7 @@
       "calls": [
         "main_ShutdownSubsystems",
         "main_PumpWindowMessages",
-        "main_CreateGameWindowAndDevice"
+        "main_OpenGfxEngine"
       ],
       "doc": "The player changed graphics options in the menu, so the device must be rebuilt before anything else.",
       "src": "0x005451b0"
@@ -437,7 +437,7 @@
         "exit_code = 0"
       ],
       "calls": [
-        "main_ShutdownEngine"
+        "main_CloseProg"
       ],
       "doc": "The device could not be recreated with the new graphics settings; the program ends.",
       "src": "0x005451c5"
@@ -457,7 +457,7 @@
       "to": "game-session",
       "guard": "mode != 0 && !quit_requested",
       "calls": [
-        "main_RunGameLoop"
+        "main_PlayGame"
       ],
       "doc": "A game mode was chosen, so the session starts.",
       "src": "0x00545316"
@@ -474,9 +474,9 @@
       "event": "next",
       "guard": "quit_app",
       "calls": [
-        "main_RunGameLoop"
+        "main_PlayGame"
       ],
-      "doc": "The player loaded another game from the pause menu, so the next session starts without the main menu. main_RunGameLoop(0) is called again while main_QuitAppFlag is nonzero.",
+      "doc": "The player loaded another game from the pause menu, so the next session starts without the main menu. main_PlayGame(0) is called again while main_QuitAppFlag is nonzero.",
       "src": "0x00545327"
     },
     {
@@ -510,7 +510,7 @@
         "exit_code = 1"
       ],
       "calls": [
-        "main_ShutdownEngine",
+        "main_CloseProg",
         "main_SetScreensaverActive"
       ],
       "doc": "All subsystems are shut down and the screensaver setting is restored before the process returns 1.",
@@ -522,6 +522,6 @@
     "The C source sets main_QuitAppFlag to 1 only inside the session condition. The native code stores 1 at 0x5452ff before testing gm_ClientModeFlags, which is what the session-gate entry models.",
     "GoldDETL (0x52b320) uses different addresses for two setup record bytes (0x64e85c and 0x78a76e), as recorded in WinMain.",
     "Global 0x7747ec is a quick start switch: skipping the menu with a fixed dynasty and mode 9 is verified, and a byte scan of GoldTL finds only its two reads in WinMain and no write.",
-    "main_InitComMovieState is reached through main_PlayIntroMovies and main_PlayOutroMovie. The reconstructed sources contain no reader of the 0x29a movie state word."
+    "main_InitComMovieState is reached through main_ShowIntro and main_ShowOutro. The reconstructed sources contain no reader of the 0x29a movie state word."
   ]
 }

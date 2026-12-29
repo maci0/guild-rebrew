@@ -68,7 +68,7 @@
     "reason": "Block reader for the crime records step. Resets unused records."
   },
   {
-    "functions": ["ls_LoadNetworkSaveHeader"],
+    "functions": ["main_LoadNetworkGame"],
     "verdict": "machine",
     "machine": "ls-load-network-save-header"
   },

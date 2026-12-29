@@ -74,7 +74,7 @@ stateDiagram-v2
 | `btn-potions` | Button ib_Show_potions | The developer presses Show potions. The handler it starts is named d2_ShowPlayerObjektCounts, a per player object count view. |
 | `btn-player` | Button ib_Show_player | The developer presses Show player, which shows character action debug data. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the standard way to dismiss a dialog. |
-| `frame` | main_RunFrameLoop returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
+| `frame` | MASTER returns | One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog. |
 
 ## Variables
 

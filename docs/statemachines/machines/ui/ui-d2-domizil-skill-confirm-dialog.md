@@ -71,6 +71,6 @@ stateDiagram-v2
 
 ## Notes
 
-- A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
+- A close is requested by setting d2_DialogCloseRequested. The next MASTER call then returns 0 and the loop ends.
 - The guard on yes models the disabled button (d2_RunDomizilSkillConfirmDialog:33); the click handler itself does not test it.
 - Why kind 3 can never be confirmed is not visible here. Loop flags 0x677c7.

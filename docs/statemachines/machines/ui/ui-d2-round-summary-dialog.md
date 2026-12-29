@@ -65,7 +65,7 @@ stateDiagram-v2
 | 1 | Start | automatic | `cutscenes_ready` | Fade to black | The end of round presentation is active, so the screen starts fading to black. |  | `d2_StartScreenFade` | `0x0054164c` |
 | 2 | Start | automatic |  | Camera and income | The end of round presentation is not active, so there is no fade. |  |  | `0x0054164c` |
 | 3 | Fade to black | frame | `fade_done` | Camera and income | The screen is black and the summary can be built. |  |  | `0x00541690` |
-| 4 | Fade to black | frame |  | Fade to black | The screen is still getting darker, so the summary waits. |  | `main_RunFrameLoop` | `0x00541681` |
+| 4 | Fade to black | frame |  | Fade to black | The screen is still getting darker, so the summary waits. |  | `MASTER` | `0x00541681` |
 | 5 | Camera and income | automatic | `!cutscenes_ready` | Fold counters | Without the presentation the scroll is skipped. Only the bookkeeping happens. |  | `gm_GetEntityTableEntry` `d3_SetObjectPosition` `d3_SetObjectAngle` | `0x00541714` |
 | 6 | Camera and income | automatic |  | Scroll open | The balance scroll is filled line by line and shown to the player. Releases the first fade sprite, starts the fade with mode 10 and builds all report lines before the loop. | `shown = 1` | `gm_GetEntityTableEntry` `d3_SetObjectPosition` `d3_SetObjectAngle` `d2_SetOverlayAnimation` `d2_DestroyHudOverlay` `d2_UpdateViewportCenter` `sv_OpenScrollPerga` `d2_CenterDialogWindows` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `d2_SetForm` `io_Text` `gm_PackGameTime` `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_CalcBuildingRoundBalance` `gm_FindNextFilteredEntity` `he_GetActiveKrediteByLender` `amt_ProcessPrivilegeIncome` `sim_BillPlayerTaxes` `he_GetActiveKrediteByBorrower` `gm_AccumulateTyped2` `d2_ToggleActionPopupBar` `gfx_Clear` `d2_SetBackdropResource` `d2_AddWindowScrollButtons` `sb_PlayByName` | `0x00541e57` |
 | 7 | Scroll open | accept |  | Scroll open | The player has read the summary and confirms it. | `close_requested = 1` |  | `0x00541e7b` |
@@ -73,16 +73,16 @@ stateDiagram-v2
 | 9 | Scroll open | frame |  | Scroll open | The player is still reading. The scroll animation is advanced. |  | `sv_UpdateScrollPerga` | `0x00541e95` |
 | 10 | Fold counters | automatic | `debt_due` | Debt cutscene | The costs of the round could not be covered, so the debt cutscene is started. | `debt_cutscene = 1` | `gm_CheckAndCollectEntityDebt` `d2_ReleaseOverlaySprite` `cut_ExecuteCutscene` | `0x00541f3f` |
 | 11 | Fold counters | automatic |  | Done | The costs of the round were covered. Nothing else happens. |  | `gm_CheckAndCollectEntityDebt` | `0x00541f3f` |
-| 12 | Debt cutscene | automatic | `pending_flag` | Done | The cutscene flagged the player's dynasty slot for a reset, so it is reset. The code does not say more about the flag's meaning. d2_RoundSummaryPendingFlag is cleared afterwards. | `dynasty_reset = 1` | `gm_ResetDynastySlot` | `0x00541fc4` |
+| 12 | Debt cutscene | automatic | `pending_flag` | Done | The cutscene flagged the player's dynasty slot for a reset, so it is reset. The code does not say more about the flag's meaning. d2_RoundSummaryPendingFlag is cleared afterwards. | `dynasty_reset = 1` | `main_HotseatCleanUp` | `0x00541fc4` |
 | 13 | Debt cutscene | automatic |  | Done | The cutscene ended without the reset flag. |  |  | `0x00541fdb` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunRoundSummaryDialog() | The round change calls the summary for the local player. |
+| `enter` | main_RundenEndeSpieler() | The round change calls the summary for the local player. |
 | `accept` | Accept button or Enter | The player confirms the scroll with its button or the Enter key. d2_DialogButtonAction equals 2 or io_LastKeyScancode equals 0x1c. |
-| `frame` | main_RunFrameLoop returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask main_LoopFlags during the fade, 0x24087 in the scroll loop. |
+| `frame` | MASTER returns | One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask main_LoopFlags during the fade, 0x24087 in the scroll loop. |
 
 ## Variables
 
@@ -95,18 +95,18 @@ stateDiagram-v2
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested (0x774654). |
 | `shown` | output | bool | 0 |  | gm_RoundSummaryShown was set to 1. |
 | `debt_cutscene` | output | bool | 0 |  | cut_ExecuteCutscene ran with the debt request. |
-| `dynasty_reset` | output | bool | 0 |  | gm_ResetDynastySlot(local slot) ran. |
+| `dynasty_reset` | output | bool | 0 |  | main_HotseatCleanUp(local slot) ran. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRoundSummaryDialog` | native disassembly | EXACT | GOLDTL `0x00541620` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenEndeSpieler` | native disassembly | EXACT | GOLDTL `0x00541620` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
 - Control flow was read from the GOLDTL listing of 0x00541620: entry and fade loop (0x00541620 to 0x00541720), scroll loop and everything after it (0x00541e48 to 0x00541fee).
 - Unverified remainder: the report building block 0x005417a4 to 0x00541db4 (line items, loan and tax sums) was compared with the C body by call order only, not instruction by instruction. It contains no loop exit and no input handling, but the sums passed to gm_CheckAndCollectEntityDebt come from it.
 - The fade loop tests the sprite once before the first frame (0x00541677). The model needs one frame event for a fade that is already done.
-- If the first main_RunFrameLoop call of the scroll loop returns 0 the scroll is destroyed without an input check.
+- If the first MASTER call of the scroll loop returns 0 the scroll is destroyed without an input check.
 - Editions: GOLDDETL 0x00527eb0 has the same instruction sequence as GOLDTL apart from absolute addresses. GOLD 0x00539ad0 has the same calls and branches in the same order. It ends the scroll loop when d2_DialogButtonAction (0xf8a668) is 0 (0x0053a324 to 0x0053a335) where GOLDTL tests for 2 (0x00541e6a), uses window stride 0x3c4 (0x0053a2d4 to 0x0053a2f7) against 0x3cc, and formats the tax line with the string at 0x6253b8 (0x0053a109).

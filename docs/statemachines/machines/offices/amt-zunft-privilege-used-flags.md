@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | any state | use-tier1 |  | At least one privilege used | Price manipulation is marked as used for this character. | `bits \|= 0x4000000` | `cm_RequestChangeBits` | `amt_ExecUseEhrenamtLevel1:111` |
 | 1 | any state | use-tier2 |  | At least one privilege used | The unrest privilege is marked as used for this character. | `bits \|= 0x8000000` | `cm_RequestChangeBits` | `amt_ExecUseEhrenamtLevel2:54` |
 | 2 | any state | use-tier3 |  | At least one privilege used | The office intrigue is marked as used, even when the attempt failed. | `bits \|= 0x10000000` | `cm_RequestChangeBits` | `amt_ExecUseEhrenamtLevel3:43` |
-| 3 | any state | round-change |  | No privilege used | The round change ANDs +0x1c8 of every character with 0xe0874703, which clears all three marks, so each privilege can be used once per round (round-entity-flag-reset). | `bits = 0` |  | `gm_RunRoundUpdate:21` |
+| 3 | any state | round-change |  | No privilege used | The round change ANDs +0x1c8 of every character with 0xe0874703, which clears all three marks, so each privilege can be used once per round (round-entity-flag-reset). | `bits = 0` |  | `main_RundenEnde:21` |
 
 ## Events
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 | `use-tier1` | amt_ExecUseEhrenamtLevel1() succeeds | Price manipulation changed at least one market price. |
 | `use-tier2` | amt_ExecUseEhrenamtLevel2() succeeds | The unrest was paid and carried out. |
 | `use-tier3` | amt_ExecUseEhrenamtLevel3() runs | The office intrigue was attempted, with or without success. |
-| `round-change` | gm_RunRoundUpdate() | The round change masks the flag words of all 768 characters. |
+| `round-change` | main_RundenEnde() | The round change masks the flag words of all 768 characters. |
 
 ## Variables
 
@@ -67,9 +67,9 @@ stateDiagram-v2
 | `amt_ExecUseEhrenamtLevel2` | C source | EXACT | GOLDTL `0x004eb780` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ExecUseEhrenamtLevel3` | C source | EXACT | GOLDTL `0x004eba60` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_PossblUseEhrenamtLevel1` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenEnde` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- The bits are cleared at every round change: gm_RunRoundUpdate ANDs +0x1c8 of all characters with 0xe0874703 (gm_RunRoundUpdate:21, GoldTL 0x005430c3), a mask without 0x4000000, 0x8000000 and 0x10000000. The source search missed it because the mask is written as the kept bits.
+- The bits are cleared at every round change: main_RundenEnde ANDs +0x1c8 of all characters with 0xe0874703 (main_RundenEnde:21, GoldTL 0x005430c3), a mask without 0x4000000, 0x8000000 and 0x10000000. The source search missed it because the mask is written as the kept bits.
 - Other bits of +0x1c8 belong to other features (0x40000 marriage, 0x400 duel, 0x4000 citizenship) and are not part of this machine.

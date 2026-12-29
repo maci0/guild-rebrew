@@ -62,7 +62,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `new-day` | gm_UpdateWeatherAndSky(now, 1) | The day change system message (cm_ExSysMessage case 0) after seeding the random generator from the message: a new weather day is rolled. |
-| `reapply` | gm_UpdateWeatherAndSky(now, 0) | main_RunGameLoop when gm_ClientModeFlags has mask 2 (game loop start after a new game or load): effects are rebuilt from the stored roll. |
+| `reapply` | gm_UpdateWeatherAndSky(now, 0) | main_PlayGame when gm_ClientModeFlags has mask 2 (game loop start after a new game or load): effects are rebuilt from the stored roll. |
 
 ## Variables
 

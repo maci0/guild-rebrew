@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
+| `exit` | MASTER returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
 | `click-lager` | Click contact_LAGER (storage) | The player clicks the room object or contact point contact_LAGER (storage). |
 | `click-gelage` | Click contact_GELAGE (feast) | The player clicks the room object or contact point contact_GELAGE (feast). |
 | `click-abbau` | Click contact_ABBAU (mining) | The player clicks the room object or contact point contact_ABBAU (mining). |

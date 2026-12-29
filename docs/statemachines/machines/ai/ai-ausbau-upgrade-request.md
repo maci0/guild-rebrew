@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Spent this round | round-change |  | May spend | The new round lifts the block; the master may spend again. | `spent = 0`<br>`sent = 0` |  | `gm_RunRoundUpdate:21` |
+| 0 | Spent this round | round-change |  | May spend | The new round lifts the block; the master may spend again. | `spent = 0`<br>`sent = 0` |  | `main_RundenEnde:21` |
 | 1 | Spent this round | visit | `spent` | Spent this round | The master already spent; no further upgrade. | `sent = 0` |  | `ai_RequestAusbauUpgrade:8` |
 | 2 | May spend | visit | `!store \|\| roll < chance \|\| upgrade_running \|\| level >= 3 \|\| budget < 0x9600` | May spend | No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600). | `sent = 0` | `gm_RandomMod` `he_ff_Handlung` | `ai_RequestAusbauUpgrade:5` |
 | 3 | May spend | visit |  | Spent this round | The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget. | `sent = 1`<br>`spent = 1` | `gm_RandomMod` `he_ff_Handlung` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `cm_SendTraceEnd` | `ai_RequestAusbauUpgrade:23` |
@@ -48,7 +48,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `visit` | ai_RequestAusbauUpgrade(store, meister, chance) | Called in every upkeep pass. |
-| `round-change` | gm_RunRoundUpdate() | A new round (game year turn) begins. |
+| `round-change` | main_RundenEnde() | A new round (game year turn) begins. |
 
 ## Variables
 
@@ -68,9 +68,9 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_RequestAusbauUpgrade` | C source | EXACT | GOLDTL `0x00487c00` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_RundenEnde` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 
-- f_1c8 bit 8 is cleared by gm_RunRoundUpdate at each round change (see round-entity-flag-reset).
+- f_1c8 bit 8 is cleared by main_RundenEnde at each round change (see round-entity-flag-reset).
 - The random test skips when roll < chance, so a higher 'chance' argument makes the upgrade less likely.

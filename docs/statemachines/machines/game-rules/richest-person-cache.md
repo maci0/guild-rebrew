@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `query` | sim_eval_ReichsterEinwohner(&id, &value) | Called at the start of a player turn (gm_BeginPlayerTurn:65), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by lr_CalcCost. |
+| `query` | sim_eval_ReichsterEinwohner(&id, &value) | Called at the start of a player turn (main_RundenBeginnSpieler:65), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by lr_CalcCost. |
 
 ## Variables
 

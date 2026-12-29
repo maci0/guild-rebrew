@@ -80,7 +80,7 @@ stateDiagram-v2
 | `has_owner` | input | bool | 1 |  | The building owner slot at +0x27 is not 0xffff. |
 | `straftaten` | input | int | 1 | 0.. | gm_CountStraftatenForEntity for the local player. |
 | `blocker_ok` | input | bool | 1 |  | sv_CompareSpielerAps(player, penance value) returned nonzero. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 once it is set. |
 | `confessed` | output | bool | 0 |  | Action points were spent and Straftaten were cleared. |
 
 ## Sources

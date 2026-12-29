@@ -187,7 +187,7 @@ stateDiagram-v2
 | 0x1c cmdt_SET_HE | `0x1c` | normal | Creates a Handlung, the record of an ongoing action or event (a trial, a journey, a job). The server numbers it. Client handler: cm_ExCreateEvent. Server handler: cm_ExSetHE. |  |
 | 0x1d cm_ExSetHE | `0x1d` | normal | Client only: updates an existing Handlung record found by id: three 14 byte headers, the action state and the 0xa0 byte payload. An unknown id fails. Client handler: cm_ExSetHE. Server handler: cm_ChainNoop. |  |
 | 0x1e cm_ExAdvanceGameTick | `0x1e` | normal | Client only: sets the game time to the timestamp in the packet when that is later than the current time, then runs the due actions, the population step and the AI turns, so every machine steps the world at the same command. Client handler: cm_ExAdvanceGameTick. Server handler: cm_ChainNoop. |  |
-| 0x1f cm_ExExitToMainFrame | `0x1f` | normal | Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_RunGameLoop), so open dialogs and screens return to the running game without leaving it. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop. |  |
+| 0x1f cm_ExExitToMainFrame | `0x1f` | normal | Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_PlayGame), so open dialogs and screens return to the running game without leaving it. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop. |  |
 
 ## Transitions
 

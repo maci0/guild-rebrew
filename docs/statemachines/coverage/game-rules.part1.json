@@ -39,7 +39,7 @@
     "reason": "Writes the stage slot that ain_WSExecCommand validated."
   },
   {
-    "functions": ["gm_AdvanceGameClock"],
+    "functions": ["main_TimerEvent"],
     "verdict": "machine",
     "machine": "game-clock-advance"
   },
@@ -70,7 +70,7 @@
     "machine": "faith-law-tick"
   },
   {
-    "functions": ["gm_BeginPlayerTurn"],
+    "functions": ["main_RundenBeginnSpieler"],
     "verdict": "machine",
     "machine": "player-turn-begin",
     "reason": "Primary source of player-turn-begin. Also a source of action-daily-routine-worker-flags."

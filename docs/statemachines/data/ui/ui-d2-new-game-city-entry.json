@@ -8,13 +8,13 @@
   "summary": "The two main menu entries that lead into the city choice. The local session entry first asks for the number of players and then publishes a session on 127.0.0.1. The single player entry sets one player and goes straight to the city choice. Backing out repaints the menu backdrop.",
   "sources": [
     {
-      "function": "d2_StartLocalSessionSetup",
+      "function": "main_NewNetworkGame",
       "module": "GOLDTL",
       "va": "0x00539490",
       "basis": "source"
     },
     {
-      "function": "d2_StartSinglePlayerChooseCity",
+      "function": "main_ChooseGame",
       "module": "GOLDTL",
       "va": "0x0053f460",
       "basis": "source"
@@ -32,23 +32,23 @@
   "events": [
     {
       "id": "start-local-session",
-      "label": "d2_StartLocalSessionSetup()",
+      "label": "main_NewNetworkGame()",
       "doc": "The player picks the local multiplayer entry."
     },
     {
       "id": "start-single-player",
-      "label": "d2_StartSinglePlayerChooseCity()",
+      "label": "main_ChooseGame()",
       "doc": "The player picks the single player entry."
     },
     {
       "id": "count-chosen",
       "label": "player count accepted",
-      "doc": "d2_ChoosePlayerCount returned nonzero."
+      "doc": "main_ChoosePlayerCount returned nonzero."
     },
     {
       "id": "city-chosen",
       "label": "city accepted",
-      "doc": "d2_RunChooseCityDialog returned nonzero."
+      "doc": "main_ChooseCity returned nonzero."
     },
     {
       "id": "back",
@@ -93,10 +93,10 @@
       "to": "player-count",
       "event": "start-local-session",
       "calls": [
-        "d2_ChoosePlayerCount"
+        "main_ChoosePlayerCount"
       ],
       "doc": "The player count dialog opens.",
-      "src": "d2_StartLocalSessionSetup:3"
+      "src": "main_NewNetworkGame:3"
     },
     {
       "from": "player-count",
@@ -104,10 +104,10 @@
       "event": "count-chosen",
       "calls": [
         "d2_ClearBackdropResource",
-        "d2_RunChooseCityDialog"
+        "main_ChooseCity"
       ],
       "doc": "The menu backdrop is released and the city choice opens.",
-      "src": "d2_StartLocalSessionSetup:4"
+      "src": "main_NewNetworkGame:4"
     },
     {
       "from": "player-count",
@@ -121,7 +121,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
-      "src": "d2_StartLocalSessionSetup:36"
+      "src": "main_NewNetworkGame:36"
     },
     {
       "from": "city-local",
@@ -134,7 +134,7 @@
         "d3_SetViewVolume"
       ],
       "doc": "The network save path is built from the city and player name, the host is set to 127.0.0.1, mask 0x10 of gm_ClientModeFlags is set, the session record is published with slot state 0x3f and the 3D viewport is set.",
-      "src": "d2_StartLocalSessionSetup:6"
+      "src": "main_NewNetworkGame:6"
     },
     {
       "from": "city-local",
@@ -148,7 +148,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
-      "src": "d2_StartLocalSessionSetup:36"
+      "src": "main_NewNetworkGame:36"
     },
     {
       "from": "menu",
@@ -156,10 +156,10 @@
       "event": "start-single-player",
       "calls": [
         "d2_SetOverlayAnimation",
-        "d2_RunChooseCityDialog"
+        "main_ChooseCity"
       ],
       "doc": "Client mode flags are cleared, the mouse overlay is removed and the player count is set to 1.",
-      "src": "d2_StartSinglePlayerChooseCity:5"
+      "src": "main_ChooseGame:5"
     },
     {
       "from": "city-single",
@@ -169,7 +169,7 @@
         "ret = 1"
       ],
       "doc": "The city dialog's nonzero result is passed on to the caller unchanged (the model uses 1).",
-      "src": "d2_StartSinglePlayerChooseCity:13"
+      "src": "main_ChooseGame:13"
     },
     {
       "from": "city-single",
@@ -183,11 +183,11 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
-      "src": "d2_StartSinglePlayerChooseCity:10"
+      "src": "main_ChooseGame:10"
     }
   ],
   "notes": [
-    "d2_StartLocalSessionSetup: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90.",
-    "d2_ChoosePlayerCount (GOLDTL 0x00539380, RELOC in all editions) loads form Menu\\CHOOSE_PLAYERCOUNT, sets a value control to the range 2..8 starting at the stored gm_PlayerCount (raised to 2 when lower), and runs its own loop with flags 0x24087. Button action 1 or a right click cancels and returns 0; the accept action (2, in GOLD 0) stores the control value in gm_PlayerCount and returns 1."
+    "main_NewNetworkGame: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90.",
+    "main_ChoosePlayerCount (GOLDTL 0x00539380, RELOC in all editions) loads form Menu\\CHOOSE_PLAYERCOUNT, sets a value control to the range 2..8 starting at the stored gm_PlayerCount (raised to 2 when lower), and runs its own loop with flags 0x24087. Button action 1 or a right click cancels and returns 0; the accept action (2, in GOLD 0) stores the control value in gm_PlayerCount and returns 1."
   ]
 }

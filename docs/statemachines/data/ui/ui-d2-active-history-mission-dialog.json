@@ -5,7 +5,7 @@
   "parent": "map-ui-session",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_RunGameLoop). Each choice sends system message 10 and waits for the command.",
+  "summary": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_PlayGame). Each choice sends system message 10 and waits for the command.",
   "sources": [
     {
       "function": "mis_ShowMasterCooperative",
@@ -21,7 +21,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+      "doc": "d2_DialogCloseRequested. MASTER returns 0 once it is set."
     },
     {
       "name": "changed",

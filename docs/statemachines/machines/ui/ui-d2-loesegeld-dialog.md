@@ -76,7 +76,7 @@ stateDiagram-v2
 | `demand` | First button | d2_CurrentElementId is list item v of text 0x19c4. |
 | `release` | Second button | List item v + 1. |
 | `keep` | Third button | List item v + 2. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
+| `frame` | MASTER returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `ransom_pending` | input | bool | 0 |  | An action of type 0x3e already targets this prisoner. |
 | `kidnap_action` | input | bool | 1 |  | An action of type 0x3d targets this prisoner. |
 | `cls` | input | int | 2 | 0..5 | Prisoner field +0x1b1. Sets the ransom weight. |
-| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
+| `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. MASTER returns 0 after it is set. |
 | `weight_permille` | output | int | 0 |  | Share of the capped wealth asked as ransom, in thousandths. |
 | `msgbox` | output | int | 0 | 0 = none, 1 = txt_TextEntries[0x19c8] prisoner missing, 2 = 0x19c9 ransom already demanded, 3 = txt_TextEntries[0x19ca] no kidnap action, 4 = 0x19c5 ransom demanded, 5 = 0x19c6 released, 6 = 0x19c7 kept | Text id of the last message box. |
 | `outcome` | output | int | 0 | 0 = none, 1 = ransom action 0x3e sent, 2 = prisoner released | Command sent. |

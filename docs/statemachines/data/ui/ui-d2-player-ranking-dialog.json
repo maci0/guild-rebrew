@@ -67,7 +67,7 @@
     },
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns",
+      "label": "MASTER returns",
       "doc": "One rendered frame has passed."
     }
   ],

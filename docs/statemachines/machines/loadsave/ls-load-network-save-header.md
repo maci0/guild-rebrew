@@ -1,4 +1,4 @@
-# ls_LoadNetworkSaveHeader: host picks a saved network game
+# main_LoadNetworkGame: host picks a saved network game
 
 Generated from [`data/loadsave/ls-load-network-save-header.json`](../../data/loadsave/ls-load-network-save-header.json). Do not edit.
 
@@ -14,7 +14,7 @@ Runs the load network game dialog and reads the chosen save's header to set up t
 
 Reviewed: a second reader compared every transition with the code.
 
-![ls_LoadNetworkSaveHeader: host picks a saved network game](../../svg/loadsave/ls-load-network-save-header.svg)
+![main_LoadNetworkGame: host picks a saved network game](../../svg/loadsave/ls-load-network-save-header.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -51,19 +51,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Menu | call |  | Load dialog | The host wants to continue a saved network game and sees the list of saves. |  | `opt_LoadGameNetwork` | `ls_LoadNetworkSaveHeader:9` |
-| 1 | Load dialog | automatic | `!picked` | Nothing chosen | The player closed the list without choosing a save. | `ret = 0` |  | `ls_LoadNetworkSaveHeader:64` |
-| 2 | Load dialog | automatic |  | Open save | The player chose a save, whose header is read next. |  | `vfs_Tfopen` | `ls_LoadNetworkSaveHeader:10` |
-| 3 | Open save | automatic | `!open_ok` | Nothing chosen | The chosen file cannot be opened. | `ret = 0` |  | `ls_LoadNetworkSaveHeader:64` |
-| 4 | Open save | automatic |  | Old or new header | The header is read and the session record is filled from it. | `slot_state = 0x7f` | `ls_LoadHeader` | `ls_LoadNetworkSaveHeader:13` |
-| 5 | Old or new header | automatic | `version >= 0x10054` | Session prepared | A current save also restores the player's family name, faith (+0x63) and coat of arms (+0x64). | `ret = 1` | `vfs_fclose` | `ls_LoadNetworkSaveHeader:50` |
-| 6 | Old or new header | automatic |  | Session prepared | An older save restores the first name, profession (+0x60) and gender (+0x6c) only. The family name, faith and coat of arms stay 0: the memset of 0x30 bytes at lb_SavedPlayerConfig (GOLDTL 0x9bada0) also clears lb_SavedPlayerLastName and the four lb_NetSession* dwords at 0x9badb0 to 0x9badcf. | `ret = 1` | `vfs_fclose` | `ls_LoadNetworkSaveHeader:60` |
+| 0 | Menu | call |  | Load dialog | The host wants to continue a saved network game and sees the list of saves. |  | `opt_LoadGameNetwork` | `main_LoadNetworkGame:9` |
+| 1 | Load dialog | automatic | `!picked` | Nothing chosen | The player closed the list without choosing a save. | `ret = 0` |  | `main_LoadNetworkGame:64` |
+| 2 | Load dialog | automatic |  | Open save | The player chose a save, whose header is read next. |  | `vfs_Tfopen` | `main_LoadNetworkGame:10` |
+| 3 | Open save | automatic | `!open_ok` | Nothing chosen | The chosen file cannot be opened. | `ret = 0` |  | `main_LoadNetworkGame:64` |
+| 4 | Open save | automatic |  | Old or new header | The header is read and the session record is filled from it. | `slot_state = 0x7f` | `ls_LoadHeader` | `main_LoadNetworkGame:13` |
+| 5 | Old or new header | automatic | `version >= 0x10054` | Session prepared | A current save also restores the player's family name, faith (+0x63) and coat of arms (+0x64). | `ret = 1` | `vfs_fclose` | `main_LoadNetworkGame:50` |
+| 6 | Old or new header | automatic |  | Session prepared | An older save restores the first name, profession (+0x60) and gender (+0x6c) only. The family name, faith and coat of arms stay 0: the memset of 0x30 bytes at lb_SavedPlayerConfig (GOLDTL 0x9bada0) also clears lb_SavedPlayerLastName and the four lb_NetSession* dwords at 0x9badb0 to 0x9badcf. | `ret = 1` | `vfs_fclose` | `main_LoadNetworkGame:60` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ls_LoadNetworkSaveHeader() | The host chooses to continue a saved network game in the menu. |
+| `call` | main_LoadNetworkGame() | The host chooses to continue a saved network game in the menu. |
 
 ## Variables
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_LoadNetworkSaveHeader` | C source | EXACT | GOLDTL `0x00539600` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
+| `main_LoadNetworkGame` | C source | EXACT | GOLDTL `0x00539600` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes
 

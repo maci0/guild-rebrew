@@ -50,7 +50,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not started |  | initial | The game process has just begun. No logging, tracked memory, data files or game clock exist yet. |  |
-| Error handler started |  | normal | err_Init(main_ShutdownEngine, main_NoopCrashCallback, main_GameWindow, 0x10). | [Log and error handler lifecycle](runtime-err-handler-lifecycle.md) |
+| Error handler started |  | normal | err_Init(main_CloseProg, main_NoopCrashCallback, main_GameWindow, 0x10). | [Log and error handler lifecycle](runtime-err-handler-lifecycle.md) |
 | Allocator ready |  | normal | The game can now request memory, and each block is recorded. m_init(0xbb80): 48000 tracked block slots. | [Tracked allocator lifecycle](runtime-m-alloc-heap-lifecycle.md) |
 | Error context stack allocated |  | normal | The game can now note what it is doing, so an error report can say where it happened. tr_startup(0x80): 128 frames of 0x84 bytes. | [Error context stack](runtime-err-context-stack.md) |
 | VFS mounted |  | normal | The Screenshots directory is created first, then vfs_Init(main_GfxPath, 0) scans the data tree. | [Virtual file system lifecycle](runtime-vfs-lifecycle.md) |
@@ -109,5 +109,5 @@ stateDiagram-v2
 ## Notes
 
 - main_InitRuntime ignores the return values of tr_startup, vfs_Init and tb_Open.
-- main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_done_debug and err_Close only (main_CreateGameWindowAndDevice:90). See runtime-display-setup.
+- main_OpenGfxEngine runs a partial teardown of its own when the Direct3D device cannot be created: m_done_debug and err_Close only (main_OpenGfxEngine:90). See runtime-display-setup.
 - The files main_InitRuntime and main_ShutdownClientSubsystems sit under Units/m_alloc and Units/vfs because of their address, they are client start code.

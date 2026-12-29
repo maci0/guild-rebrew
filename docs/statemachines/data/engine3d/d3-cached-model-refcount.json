@@ -60,7 +60,7 @@
     {
       "id": "acquire",
       "label": "d3_PreloadStockObject(base, alt)",
-      "doc": "A caller (for example gm_InitGameSession, cmb_Init, the animal model queue) asks for a model by name."
+      "doc": "A caller (for example main_InitGame, cmb_Init, the animal model queue) asks for a model by name."
     },
     {
       "id": "release",

@@ -53,7 +53,7 @@
     {
       "id": "init",
       "label": "bc_Init(0x3039)",
-      "doc": "Called when the client started the local server (main_RunGameLoop:86)."
+      "doc": "Called when the client started the local server (main_PlayGame:86)."
     },
     {
       "id": "send",
@@ -63,7 +63,7 @@
     {
       "id": "close",
       "label": "bc_Exit()",
-      "doc": "Called at game shutdown (gm_ShutdownGameRuntime:81)."
+      "doc": "Called at game shutdown (main_CloseGame:81)."
     }
   ],
   "initial": "closed",

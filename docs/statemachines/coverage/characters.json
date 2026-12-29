@@ -30,7 +30,7 @@
     "machine": "ch-stand-up-animation"
   },
   {
-    "functions": ["ch_CreateCharacterAtSceneObject"],
+    "functions": ["main_CreateCharacter"],
     "verdict": "machine",
     "machine": "ch-create-at-scene-object"
   },

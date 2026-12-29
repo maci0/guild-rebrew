@@ -75,12 +75,12 @@
   "events": [
     {
       "id": "frame",
-      "label": "main_RunFrameLoop returns nonzero",
+      "label": "MASTER returns nonzero",
       "doc": "One frame of the modal loop."
     },
     {
       "id": "closed",
-      "label": "main_RunFrameLoop returns 0",
+      "label": "MASTER returns 0",
       "doc": "The frame loop ended because d2_DialogCloseRequested was set."
     }
   ],

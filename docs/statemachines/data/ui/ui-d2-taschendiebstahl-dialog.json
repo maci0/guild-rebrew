@@ -102,7 +102,7 @@
     {
       "id": "closed",
       "label": "Form destroyed",
-      "doc": "The attack order dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "doc": "The attack order dialog is gone and the player is back in the game. MASTER returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
       "kind": "final"
     }
   ],
@@ -166,7 +166,7 @@
         "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "sv_MessageBox"
       ],
       "src": "d2_RunTaschendiebstahlDialog:90",
@@ -185,7 +185,7 @@
         "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendCopyEntityData",
-        "d3snd_PlayWorkerOrderVoice",
+        "snd_WorkerComment",
         "d2_DestroyForm"
       ],
       "src": "d2_RunTaschendiebstahlDialog:77",
