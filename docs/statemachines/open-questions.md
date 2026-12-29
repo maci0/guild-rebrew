@@ -2102,6 +2102,7 @@ instruction, and edition differences.
 - ai_CollectGoodsResources:53 prices an armor request with ai_WeaponGoodsIds[j], the weapon id at the same index, not with the armor id.
 - The function does not reset ai_ResourceCount and does not check the 0x80 row limit of ai_ResourceRequests.
 - Callers confirmed natively: ai_CalcMeisterWache 0x00480370 (after zeroing both counters at 0x00480364 and 0x0048036a, followed by ai_PlanMeisterSupplies, ai_ArmMeisterWorkers, ai_MeisterCollectTrans and ai_MeisterTrade at 0x00480395), ai_CalcMeisterDiebe 0x0048144b and ai_CalcMeisterRaeuber 0x00482407. Only these call sites were read; the rest of the three callers is not covered here.
+- Both DirectDraw editions now verify ai_CalcMeisterDiebe and ai_CalcMeisterRaeuber as RELOC. Restoring the original office header at the thief routine boundary and sequencing the robber grid setup reproduce the native object code.
 - ai_PlanMeisterSupplies rewrites entries of ai_WeaponGoodsIds (ai_PlanMeisterSupplies:32), so the lists are not constant. That function is outside this assignment.
 
 ### [All systems of the game](machines/app/game-systems.md)

@@ -2561,6 +2561,9 @@ void ai_SendAction0x8f(char* e);
 void ai_RepairMeisterObjects(ENTITY_SLOT* e);
 #endif
 /* ================================================================ */
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/aemter.h"
+#endif
 /* [9] ai_CalcMeisterDiebe.c (0x004813b0) */
 /* ================================================================ */
 typedef struct AI_THIEF_ACTION_MSG {
@@ -3249,9 +3252,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 			);
 			fmax = 0.0f;
 #if defined(REBREW_GOLD)
-			coord_x = coord_y = 8;
-			j = 8;
-			p = (char*) ai_CRIME_GRID_BASE + 2;
+			coord_x = (coord_y = 8, p = (char*) ai_CRIME_GRID_BASE + 2, coord_y);
 #else
 			coord_y = 8;
 			j = 8;
