@@ -5355,6 +5355,7 @@ instruction, and edition differences.
 
 ### [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md)
 
+- Save preparation and rebinding read the selector byte at offset 1 of each 10-byte command status slot. The selector determines how they convert the result between a pointer and an ID.
 - The counters written after the header are, in order: gm_NextEntityId, he_NextEventSerial, gm_GameTime (14 bytes), gm_ActiveTownIndex, the id of gm_CityEntity, gm_NextNonHumanFamilyId, gm_CurrentHumanFamilyCount, gm_ActiveCharacterCount, g_773d7c, ai_NextTurnEntityIndex (24 bytes), cut_NextCutsceneId, cm_LastCrimeId (ls_SaveGame:14). Their vfs_fwrite results are not checked.
 - Only the writer call order in ls_SaveGame is modelled. Inside ls_SaveFiguresAndAnimQueue, a failed figure-pointer check triggers a breakpoint in both DirectDraw editions (GOLD 0x0051b1dd and GOLDDE 0x0051b1ad). Execution can resume in the writer.
 - Block meanings come from the writer names and ls_RecvGame's log texts for the matching loaders.

@@ -198951,8 +198951,11 @@ size = 4
 name = "ls_SavedSceneRefs"
 storage_kind = "alias"
 backing = "cm_CommandStatusQueue"
-type = "int[32768]"
-size = 131072
+type = "char"
+size = 1
+note = "Selector byte at offset 1 of the first packed command status slot. Save and rebind walk the queue in 10-byte steps and use the selector to interpret the result field."
+updated_by = "data"
+updated_at = "2026-12-29T12:30:44+00:00"
 
 ["GOLD.0x00f81300"]
 name = "rd_SupermapScenePtr"
@@ -205253,8 +205256,11 @@ type = "char[]"
 name = "ls_SavedSceneRefs"
 storage_kind = "alias"
 backing = "cm_CommandStatusQueue"
-type = "int[32768]"
-size = 131072
+type = "char"
+size = 1
+note = "Selector byte at offset 1 of the first packed command status slot. Save and rebind walk the queue in 10-byte steps and use the selector to interpret the result field."
+updated_by = "data"
+updated_at = "2026-12-29T12:30:50+00:00"
 
 ["GOLDTL.0x010069a4"]
 name = "gm_FirstMissionEntityId"
@@ -211286,8 +211292,11 @@ size = 4
 name = "ls_SavedSceneRefs"
 storage_kind = "alias"
 backing = "cm_CommandStatusQueue"
-type = "int[32768]"
-size = 131072
+type = "char"
+size = 1
+note = "Selector byte at offset 1 of the first packed command status slot. Save and rebind walk the queue in 10-byte steps and use the selector to interpret the result field."
+updated_by = "data"
+updated_at = "2026-12-29T12:30:47+00:00"
 
 ["GOLDDE.0x00f81300"]
 name = "rd_SupermapScenePtr"
@@ -217246,8 +217255,11 @@ type = "char[]"
 name = "ls_SavedSceneRefs"
 storage_kind = "alias"
 backing = "cm_CommandStatusQueue"
-type = "int[32768]"
-size = 131072
+type = "char"
+size = 1
+note = "Selector byte at offset 1 of the first packed command status slot. Save and rebind walk the queue in 10-byte steps and use the selector to interpret the result field."
+updated_by = "data"
+updated_at = "2026-12-29T12:30:53+00:00"
 
 ["GOLDDETL.0x00fae4e4"]
 name = "gm_FirstMissionEntityId"
