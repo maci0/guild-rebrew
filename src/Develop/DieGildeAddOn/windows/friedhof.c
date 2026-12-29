@@ -2750,10 +2750,10 @@ void d2_RunSeanceAction(char* e)
 	if (rec != 0) {
 		Dialog_58ee70 dlg;
 		dlg.rec = (char*) rec;
-		dlg.rec_id = rec->f_0;
+		dlg.rec_id = rec->slot_type;
 		v = gm_GetEntitySlotIndex(*(int*) (e + 0x65), rec);
 		dlg.rec_state = v;
-		io_sprintf(text, 0x4107, he_GraveSlotTextIds[rec->f_0]);
+		io_sprintf(text, 0x4107, he_GraveSlotTextIds[rec->slot_type]);
 		if (!d2_CreateRentAGraveDialog((int*) &dlg, (int) txt_TextTable.txt_TextEntries[16588])) {
 			sv_ZoomOut();
 			return;

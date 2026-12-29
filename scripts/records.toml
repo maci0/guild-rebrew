@@ -682,6 +682,14 @@ producer_functions = [
     "gv_LookupWorkerSlot",
 ]
 
+[records.gv_slot_entry.field_names]
+"0x0" = "slot_type"
+"0x4" = "renter_entity_id"
+"0x8" = "family_id"
+"0xa" = "lease_expiry_year"
+"0xc" = "care_level"
+"0x10" = "burial_entries"
+
 [records.gv_slot_entry.field_records]
 
 [records.weapon_spec]
@@ -699,6 +707,16 @@ producer_functions = [
     "cmb_GetWeaponDesc",
     "cmb_GetPlayerWeapon",
 ]
+
+[records.weapon_spec.field_names]
+"0x0" = "item_id"
+"0x4" = "hit_chance_percent"
+"0x5" = "min_damage"
+"0x6" = "max_damage"
+"0x9" = "move_speed_rating"
+"0xc" = "attack_range"
+"0x54" = "title_text_id"
+"0x58" = "weapon_class"
 
 [records.weapon_spec.field_records]
 
@@ -743,6 +761,15 @@ producer_functions = [
     "plt_FindRecordById",
     "plt_FindCoveringPlant",
 ]
+
+[records.plant_record.field_names]
+"0x0" = "plant_id"
+"0x8" = "grid_x"
+"0x9" = "grid_y"
+"0xa" = "plant_type_id"
+"0xd" = "growth_stage"
+"0x10" = "harvester_action_serial"
+"0x14" = "scene_object"
 
 [records.plant_record.field_records]
 
@@ -2038,6 +2065,12 @@ producer_functions = ["lr_GetEntry"]
 tables = []
 seed_locals = []
 
+[records.bard_event.field_names]
+"0x0" = "category"
+"0x4" = "target_id"
+"0x8" = "style_variant"
+"0xc" = "text_id"
+
 [records.cutscene_record]
 struct_name = "CUTSCENE_RECORD"
 header = "src/Develop/DieGildeAddOn/game/cutscene_record.h"
@@ -2047,6 +2080,12 @@ producer_functions = ["cut_FindCutsceneById"]
 tables = ["cut_Cutscenes"]
 seed_locals = []
 
+[records.cutscene_record.field_names]
+"0x0" = "cutscene_id"
+"0xc" = "state"
+"0x28" = "ready"
+"0x30" = "participant_count"
+
 [records.cut_entity_slot]
 struct_name = "CUT_ENTITY_SLOT"
 header = "src/Develop/DieGildeAddOn/game/cut_entity_slot.h"
@@ -2055,6 +2094,12 @@ stride = 0x2c
 producer_functions = ["gm_FindOrCreateEntitySlot"]
 tables = []
 seed_locals = []
+
+[records.cut_entity_slot.field_names]
+"0x0" = "entity_id"
+"0x4" = "order_type"
+"0x10" = "target_or_x"
+"0x14" = "target_y"
 
 [records.d3_texture_tl]
 existing_header = true
@@ -2625,6 +2670,11 @@ tables = ["gm_SpecialObjectOffers"]
 header = "src/Develop/DieGildeAddOn/game/offer.h"
 struct = "Offer"
 
+[records.special_object_offer.field_names]
+"0x4" = "reuseDelay"
+"0xc" = "aiWeight"
+"0x10" = "flags"
+
 [records.plant_info]
 struct_name = "PLANT_INFO_VIEW"
 header = "src/Develop/DieGildeAddOn/game/plant_info.h"
@@ -2658,6 +2708,14 @@ tables = ["gm_PresetCharacterSlots"]
 [[records.preset_character.name_sources]]
 header = "src/Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
 struct = "GM_PRESET_CHARACTER_SLOT"
+
+[records.preset_character.field_names]
+"0x0" = "key"
+"0x24" = "modifiers_0_3"
+"0x28" = "modifier_4"
+"0xd4" = "occupation_code"
+"0xd5" = "gender"
+"0xd6" = "side"
 
 [records.hp_prod_node]
 struct_name = "HP_PROD_NODE"

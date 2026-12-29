@@ -3180,7 +3180,7 @@ int hexc_Nachfrage(int unused1, int unused2, char* argumentText)
 						continue;
 					}
 					p = cmb_GetWeaponDesc(((MARKET_STOCK_SLOT*) row)->objekt_id);
-					if (p == 0 || p->f_0 == 0) {
+					if (p == 0 || p->item_id == 0) {
 						continue;
 					}
 					f = factor + 1.0f;

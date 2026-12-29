@@ -708,7 +708,7 @@ char* cmb_GetPlayerWeaponObject(void* entity)
 		 p = (unsigned short*) gm_fn_Objekt()) {
 		r = (WEAPON_SPEC*) cmb_GetWeaponDesc(*p);
 		if (r != 0) {
-			if ((r->f_58 == 1 || r->f_58 == 2) && *(int*) ((char*) p + 0x20) <= 0) {
+			if ((r->weapon_class == 1 || r->weapon_class == 2) && *(int*) ((char*) p + 0x20) <= 0) {
 				return 0;
 			}
 			return (char*) p;
@@ -769,7 +769,7 @@ char cmb_CheckWeaponUse(ENTITY_SLOT* entity)
 				if (*(char*) &((ENTITY_RECORD_VIEW*) p)->entity_type == 6 ||
 					*(char*) &((ENTITY_RECORD_VIEW*) p)->entity_type == 7) {
 					q = cmb_GetPlayerWeapon(entity);
-					r = q->f_0;
+					r = q->item_id;
 					if (r != 0) {
 						io_sprintf(buf, 0x1bca, r * 2 + 0x9a8, entity->entity_index.u16, entity->home_building.s32);
 						he_PostEntityMessage(*&((ENTITY_RECORD_VIEW*) p)->entity_id, -1, buf, 0, 0x5f2, 0);
@@ -1269,8 +1269,10 @@ int cmb_UpdateBombs(void)
 							dist = sqrt(v[2] * v[2] + v[1] * v[1] + v[0] * v[0]);
 							if (dist < 170.0f) {
 								d =
-									((double) (cut_rnd((unsigned char) r->f_6.c - (unsigned char) r->f_5.c) +
-											   (unsigned char) r->f_5.c) *
+									((double) (cut_rnd(
+												   (unsigned char) r->max_damage.c - (unsigned char) r->min_damage.c
+											   ) +
+											   (unsigned char) r->min_damage.c) *
 									 (*(float*) (e + 0x1c) * 0.01));
 								t = ((double) d * (1.0 - dist * (1.0f / 170.0f)));
 								*(int*) (*q + 0x24) -= t;
@@ -1834,13 +1836,13 @@ void d2_ShowCombatSlotStatus(int slotId, char* entity)
 	if (rec == 0) {
 		return;
 	}
-	switch (rec->f_4) {
+	switch (rec->order_type) {
 	case 1:
 		io_sprintf(buf, 0x1174, *(int*) (gear + 0x54), *(unsigned short*) entity);
 		d2_ShowStatusBanner(buf);
 		return;
 	case 2:
-		opponent = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(rec->f_10);
+		opponent = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(rec->target_or_x);
 		sceneObj = *(int*) (opponent->character_instance.s32 + 0x34);
 		if (d3sm_3D2SuperMap((float*) top, (float*) (sceneObj + 0x4c), &col, &row, (float*) &height)) {
 			d3t_HighlightObjectColored((char*) sceneObj, 0xff, 0, 0);
@@ -2822,7 +2824,7 @@ int cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
 	if (x == 0) {
 		goto plain;
 	}
-	v = x->f_0;
+	v = x->item_id;
 	if (v == 0x154 || v == 0x156 || v == 0x158 || v == 0x16e || v == 0x172 || v == 0) {
 	plain:
 		m.f0 = *(int*) (e + 4);
@@ -3253,13 +3255,13 @@ found:
 	cmb_SetPlayerEquipment(rec);
 	gear = (WEAPON_SPEC*) cmb_GetPlayerWeapon(src);
 	obj = *(char**) ((char*) cut_combat_Globals.gm_SmallEntityTable + i * 0x21c + 0x184);
-	*(float*) (obj + 0x1a0) = ((double) gear->f_9 * (2.0 / 7.0));
+	*(float*) (obj + 0x1a0) = ((double) gear->move_speed_rating * (2.0 / 7.0));
 	obj = *(char**) ((char*) cut_combat_Globals.gm_SmallEntityTable + i * 0x21c + 0x184);
 	nameBuf = *(int*) (obj + 0x34);
 	sprintf((char*) nameBuf, "cmb_%i", *(int*) ((char*) cut_combat_Globals.gm_SmallEntityTable + i * 0x21c + 4));
 	activeItem = cmb_GetPlayerWeaponObject(src);
 	if (activeItem != 0) {
-		if (gear->f_58 == 2) {
+		if (gear->weapon_class == 2) {
 			*(int*) (activeItem + 0x20) = 6;
 		}
 		else {
@@ -5255,13 +5257,13 @@ void cmb_AttackCallback(int action_context)
 	attacker_weapon = (WEAPON_SPEC*) cmb_GetPlayerWeapon(attacker);
 	ch_GetSupermap((char*) *(int*) ((char*) target + 0x184));
 	if (!attacker_weapon ||
-		attacker_weapon->f_c <
+		attacker_weapon->attack_range <
 			gm_CalcEntityFlatDistance(attacker, (char*) *(unsigned int*) (*(int*) ((char*) target + 0x184) + 0x34))) {
 		hit_timer = 0;
 		weapon_in_range = 0;
 	}
 	if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive &&
-		(attacker_weapon->f_58 == 1 || attacker_weapon->f_58 == 2)) {
+		(attacker_weapon->weapon_class == 1 || attacker_weapon->weapon_class == 2)) {
 		active_item = (int) cmb_GetPlayerWeaponObject(attacker);
 		if (active_item) {
 			int cleared_item_state;
@@ -5300,7 +5302,7 @@ void cmb_AttackCallback(int action_context)
 	if (!weapon_in_range) {
 		return;
 	}
-	if (attacker_weapon->f_0 == 0x156 || attacker_weapon->f_0 == 0x158) {
+	if (attacker_weapon->item_id == 0x156 || attacker_weapon->item_id == 0x158) {
 		if (hit_timer) {
 			sb_PlayByName(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
 		}
@@ -5308,7 +5310,9 @@ void cmb_AttackCallback(int action_context)
 			sb_PlayByName(*(char**) cut_SwordSampleBank, "Daneben_s", 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
-	else if (attacker_weapon->f_0 == 0x154 || attacker_weapon->f_0 == 0x16e || attacker_weapon->f_0 == 0x172) {
+	else if (
+		attacker_weapon->item_id == 0x154 || attacker_weapon->item_id == 0x16e || attacker_weapon->item_id == 0x172
+	) {
 		if (hit_timer) {
 			sb_PlayByName(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
 		}
@@ -5316,16 +5320,16 @@ void cmb_AttackCallback(int action_context)
 			sb_PlayByName(*(char**) cut_DaggerSampleBank, "Daneben_s", 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
-	else if (attacker_weapon->f_0 == 0x15e) {
+	else if (attacker_weapon->item_id == 0x15e) {
 		sb_PlayByName(*(char**) cut_PistolSampleBank, "schuss_s", 1, 0x3f, 0x7f, 0, 0);
 	}
 	else {
-		if (attacker_weapon->f_0 == 0x160) {
+		if (attacker_weapon->item_id == 0x160) {
 			if (!hit_timer) {
 				goto draw;
 			}
 		}
-		else if (attacker_weapon->f_0) {
+		else if (attacker_weapon->item_id) {
 			goto draw;
 		}
 		sb_PlayByName(0, "Treffer", 1, 0x3f, 0x7f, 0, 0);
@@ -5348,9 +5352,9 @@ draw:
 			ch_Abort((char*) *(int*) ((char*) target + 0x184));
 			ch_PlayAnimationSpeed(*(unsigned int*) ((char*) target + 0x184), animations[cut_rnd(2)], 1, 1.4f);
 		}
-		if (attacker_weapon->f_0 == 0x16e) {
+		if (attacker_weapon->item_id == 0x16e) {
 			*((char*) target + 8) = 4;
-			io_sprintf(message, 0x1188, target_weapon->f_54, *target);
+			io_sprintf(message, 0x1188, target_weapon->title_text_id, *target);
 			d2_ShowStatusBanner(message);
 			return;
 		}
@@ -5359,7 +5363,7 @@ draw:
 		animation_action = *(int*) (*(int*) ((char*) target + 0x184) + 0x128);
 		if (!animation_action || *(char*) (animation_action + 9) == ';') {
 			ch_Abort((char*) *(int*) ((char*) target + 0x184));
-			if (attacker_weapon->f_0 != 0x15e && attacker_weapon->f_0 != 0x160) {
+			if (attacker_weapon->item_id != 0x15e && attacker_weapon->item_id != 0x160) {
 				ch_PlayAnimationSpeed(*(unsigned int*) ((char*) target + 0x184), "kampf/stich_abwehr", 1, 1.4f);
 				return;
 			}
@@ -5385,7 +5389,7 @@ void cmb_AttackBombCallback(char* action_context)
 	d3_SpawnBombObject(*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c);
 	sb_PlayByName((void*) cut_BombSampleBank, "ZuendschnurBrennt_l_01", 3, 0x3f, 0x7f, 0, 0);
 	if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive) {
-		if (rec->f_58 == 1 || rec->f_58 == 2) {
+		if (rec->weapon_class == 1 || rec->weapon_class == 2) {
 			e = cmb_GetPlayerWeaponObject(obj);
 			if (e != 0) {
 				int v = -1;
@@ -7332,8 +7336,8 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			return;
 		}
 		slotPtr = (CUT_ENTITY_SLOT*) gm_FindOrCreateEntitySlot((int) ctx, found);
-		slotPtr->f_0 = ((ENTITY_SLOT*) found)->entity_id.s32;
-		slotPtr->f_4 = 5;
+		slotPtr->entity_id = ((ENTITY_SLOT*) found)->entity_id.s32;
+		slotPtr->order_type = 5;
 		return;
 	}
 	rec = ctx;
@@ -7355,9 +7359,9 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 				if (targetPtr == 0) {
 					continue;
 				}
-				tmp.f_0 = ((ENTITY_SLOT*) s)->entity_id.s32;
-				tmp.f_4 = 2;
-				tmp.f_10 = *(int*) (targetPtr + 4);
+				tmp.entity_id = ((ENTITY_SLOT*) s)->entity_id.s32;
+				tmp.order_type = 2;
+				tmp.target_or_x = *(int*) (targetPtr + 4);
 				cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &tmp);
 			}
 			else {
@@ -7372,10 +7376,10 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 				if (status != 0) {
 					continue;
 				}
-				tmp.f_0 = ((ENTITY_SLOT*) s)->entity_id.s32;
-				tmp.f_10 = ctx;
-				tmp.f_4 = 3;
-				tmp.f_14 = map_y;
+				tmp.entity_id = ((ENTITY_SLOT*) s)->entity_id.s32;
+				tmp.target_or_x = ctx;
+				tmp.order_type = 3;
+				tmp.target_y = map_y;
 				cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &tmp);
 			}
 		}
@@ -7420,10 +7424,10 @@ void cmb_ActAttack(int* p)
 		ent->f_24 = p[10];
 	}
 	if (r != 0) {
-		if (r->f_0 == 0x174) {
+		if (r->item_id == 0x174) {
 			goto block_174;
 		}
-		if (r->f_0 == 0x176) {
+		if (r->item_id == 0x176) {
 			goto check_174;
 		}
 	}
@@ -7453,7 +7457,7 @@ make_task:
 		ch_PlayAnimation(rec->character_instance.p, "kampf/schlagen1", 1);
 	}
 	else {
-		if (r->f_0 == 0) {
+		if (r->item_id == 0) {
 			if (i != 0) {
 				task = (CH_ACTION_RECORD*)
 					ch_ActionCallback(rec->character_instance.p, (int (*)(void)) cmb_AttackCallback, 8, 0x2e, 1);
@@ -7477,14 +7481,14 @@ make_task:
 		task->f_184 = ext;
 		task->f_188 = *(int*) (save + 4);
 		strcpy(((char*) task) + 0xf0, ((char*) r) + 0x11);
-		if ((r->f_0 == 0x16e || r->f_0 == 0x172) && i != 0) {
+		if ((r->item_id == 0x16e || r->item_id == 0x172) && i != 0) {
 			p[0] = -1;
 			p[1] = 0;
 		}
 	}
 	ch_Action(rec->character_instance.p, 0x3b, cut_rnd(0x1e) + 0x8c);
 check_174:
-	if (r->f_0 != 0x174) {
+	if (r->item_id != 0x174) {
 		goto check_pot_throw;
 	}
 block_174:
@@ -7517,7 +7521,7 @@ block_174:
 		p[1] = 0;
 	}
 check_pot_throw:
-	if (r->f_0 != 0x176) {
+	if (r->item_id != 0x176) {
 		return;
 	}
 	if (*((char*) p + 0x1d) == 0) {
@@ -7787,11 +7791,13 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actor, int target)
 		ev.busy = 1;
 	}
 	weapon = (WEAPON_SPEC*) cmb_GetPlayerWeapon((void*) actor);
-	if ((weapon->f_58 != 1 && weapon->f_58 != 2) || (item = (int) cmb_GetPlayerWeaponObject((void*) actor)) == 0 ||
-		*(int*) (item + 0x20) > 0) {
-		if ((weapon->f_0 != 0x154 && weapon->f_0 != 0x156 && weapon->f_0 != 0x158 && weapon->f_0 != 0x16e &&
-			 weapon->f_0 != 0x172 && weapon->f_0 != 0 && weapon->f_0 != 0x176) ||
-			!(gm_CalcEntityFlatDistance((char*) actor, *(char**) (*(int*) (target + 0x184) + 0x34)) > weapon->f_c)) {
+	if ((weapon->weapon_class != 1 && weapon->weapon_class != 2) ||
+		(item = (int) cmb_GetPlayerWeaponObject((void*) actor)) == 0 || *(int*) (item + 0x20) > 0) {
+		if ((weapon->item_id != 0x154 && weapon->item_id != 0x156 && weapon->item_id != 0x158 &&
+			 weapon->item_id != 0x16e && weapon->item_id != 0x172 && weapon->item_id != 0 &&
+			 weapon->item_id != 0x176) ||
+			!(gm_CalcEntityFlatDistance((char*) actor, *(char**) (*(int*) (target + 0x184) + 0x34)) >
+			  weapon->attack_range)) {
 			if (*(int*) (*(int*) (actor + 0x184) + 0x128) == 0) {
 				int roll;
 				int building;
@@ -7800,7 +7806,7 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actor, int target)
 
 				roll = gm_RandomMod(0xff);
 				building = *(int*) (actor + 0x16c);
-				chance = (weapon->f_4 * 0.01) * *(unsigned char*) (actor + 0x83);
+				chance = (weapon->hit_chance_percent * 0.01) * *(unsigned char*) (actor + 0x83);
 				if (roll > 0xff - chance) {
 					hit = 1;
 				}
@@ -7808,7 +7814,8 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actor, int target)
 					hit = 0;
 				}
 				if (hit) {
-					ev.amount = (unsigned int) (cut_rnd(weapon->f_6.u8 - weapon->f_5.u8) + weapon->f_5.u8) *
+					ev.amount = (unsigned int) (cut_rnd(weapon->max_damage.u8 - weapon->min_damage.u8) +
+												weapon->min_damage.u8) *
 								*(float*) (target + 0x1c) * 0.01;
 				}
 				else {
@@ -7819,7 +7826,7 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actor, int target)
 				}
 				ev.done = 1;
 				ev.hit = hit;
-				if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive && weapon->f_58 == 0) {
+				if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive && weapon->weapon_class == 0) {
 					int found;
 					int count;
 					int slot;
@@ -7998,7 +8005,7 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 						break;
 					}
 				}
-				if (waffe->f_58 == 1 || waffe->f_58 == 2) {
+				if (waffe->weapon_class == 1 || waffe->weapon_class == 2) {
 					anzahl = (int) cmb_GetPlayerWeaponObject(ziel_objekt);
 					if (anzahl && *(int*) (anzahl + 0x20) <= 0) {
 						nachricht.f[0] = *(int*) (ziel_objekt + 4);
@@ -8008,37 +8015,40 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 					}
 				}
 				bereit = 1;
-				if (waffe->f_0 != 0x174) {
-					if (waffe->f_0 == 0x176) {
+				if (waffe->item_id != 0x174) {
+					if (waffe->item_id == 0x176) {
 						if (ziel) {
 							int objekt = ENTITY_OBJECT(ziel);
 
-							if (gm_CalcEntityFlatDistance(ziel_objekt, (char*) objekt) > waffe->f_c) {
+							if (gm_CalcEntityFlatDistance(ziel_objekt, (char*) objekt) > waffe->attack_range) {
 								bereit = 0;
 							}
 							if (!aufgabe->c0c &&
-								gm_CalcEntityFlatDistance(ziel_objekt, (char*) objekt) < waffe->f_c * 0.1) {
+								gm_CalcEntityFlatDistance(ziel_objekt, (char*) objekt) < waffe->attack_range * 0.1) {
 								bereit = 0;
 							}
 						}
 						else {
-							if (gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) > waffe->f_c) {
+							if (gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) >
+								waffe->attack_range) {
 								bereit = 0;
 							}
-							if (!aufgabe->c0c &&
-								gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) < waffe->f_c * 0.1) {
+							if (!aufgabe->c0c && gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) <
+													 waffe->attack_range * 0.1) {
 								bereit = 0;
 							}
 						}
 					}
 					else {
 						if (ziel) {
-							if (gm_CalcEntityFlatDistance(ziel_objekt, (char*) ENTITY_OBJECT(ziel)) > waffe->f_c) {
+							if (gm_CalcEntityFlatDistance(ziel_objekt, (char*) ENTITY_OBJECT(ziel)) >
+								waffe->attack_range) {
 								bereit = 0;
 							}
 						}
 						else {
-							if (gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) > waffe->f_c) {
+							if (gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) >
+								waffe->attack_range) {
 								bereit = 0;
 							}
 						}
@@ -8075,7 +8085,7 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 					if (bereit) {
 						int treffer;
 
-						if (waffe->f_58 == 2) {
+						if (waffe->weapon_class == 2) {
 							treffer = 1;
 						}
 						else {
@@ -8084,11 +8094,11 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 							int chance;
 
 							if (trupp == (int) cut_CombatAttackerEntity) {
-								chance = ((waffe->f_4 * 0.01) * *((unsigned char*) ziel_objekt + 0x83)) *
+								chance = ((waffe->hit_chance_percent * 0.01) * *((unsigned char*) ziel_objekt + 0x83)) *
 										 cut_CombatDamageScale;
 							}
 							else {
-								chance = (waffe->f_4 * 0.01) * *((unsigned char*) ziel_objekt + 0x83);
+								chance = (waffe->hit_chance_percent * 0.01) * *((unsigned char*) ziel_objekt + 0x83);
 							}
 							if (wurf > 0xff - chance) {
 								treffer = 1;
@@ -8099,11 +8109,13 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 						}
 						if (treffer) {
 							if (ziel) {
-								aufgabe->f24 = (cut_rnd(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) *
-											   ((ENTITY_SLOT*) ziel)->scale.f32 * 0.01;
+								aufgabe->f24 =
+									(cut_rnd(waffe->max_damage.u8 - waffe->min_damage.u8) + waffe->min_damage.u8) *
+									((ENTITY_SLOT*) ziel)->scale.f32 * 0.01;
 							}
 							else {
-								aufgabe->f24 = (cut_rnd(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) * 9.0;
+								aufgabe->f24 =
+									(cut_rnd(waffe->max_damage.u8 - waffe->min_damage.u8) + waffe->min_damage.u8) * 9.0;
 							}
 						}
 						else {
@@ -8114,8 +8126,8 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 							ob_PotionActive((void*) *(int*) (ziel_objekt + 0x16c), 0x2b9)) {
 							aufgabe->f24 = aufgabe->f24 * 1.25f;
 						}
-						if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive && waffe->f_58 == 0 &&
-							ziel) {
+						if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive &&
+							waffe->weapon_class == 0 && ziel) {
 							char* kampf = (char*) cut_ActiveBattleContext;
 							int anzahl = *((unsigned char*) kampf + 0x30);
 							char* gegner = 0;
@@ -8144,7 +8156,7 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 						}
 					}
 				}
-				if (waffe->f_58 == 0) {
+				if (waffe->weapon_class == 0) {
 					if (!aufgabe->c1d && *(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 && !aufgabe->c1c) {
 						if (!d3sm_3D2SuperMap(
 								(float*) szenen_basis,
@@ -8166,7 +8178,7 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 						);
 					}
 				}
-				else if (waffe->f_58 == 1 || waffe->f_0 == 0x176) {
+				else if (waffe->weapon_class == 1 || waffe->item_id == 0x176) {
 					if (!aufgabe->c1d && *(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 && !aufgabe->c1c) {
 						int spalte;
 						int zeile;
@@ -8195,7 +8207,7 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 								ziel_objekt,
 								aufgabe->f14,
 								aufgabe->f18,
-								(waffe->f_c / *(float*) (szenen_basis + 0x10)) * 0.9,
+								(waffe->attack_range / *(float*) (szenen_basis + 0x10)) * 0.9,
 								(unsigned int*) &begehbare_spalte,
 								(unsigned int*) &begehbare_zeile
 							)) {
@@ -8209,7 +8221,7 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 					}
 				}
 				if (aufgabe->c1d && *(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0) {
-					if (waffe->f_58 == 2 && aufgabe->f20) {
+					if (waffe->weapon_class == 2 && aufgabe->f20) {
 						cm_RequestChangeBits(*(int*) (ziel_objekt + 4), 0x1c8, 4, 0x20000000, 0);
 						cm_SendCutCommand55(ziel_objekt, 2, aufgabe);
 						nachricht.f[0] = *(int*) (ziel_objekt + 4);
@@ -8245,7 +8257,7 @@ void cmb_ExecuteCommandsMaster(char* kontext)
 						aufgabe->timer = cm_SendCutCommand55(ziel_objekt, 2, aufgabe);
 					}
 				}
-				if ((waffe->f_0 == 0x16e || waffe->f_0 == 0x172) && aufgabe->f20) {
+				if ((waffe->item_id == 0x16e || waffe->item_id == 0x172) && aufgabe->f20) {
 					if (!d3sm_3D2SuperMap(
 							(float*) szenen_basis,
 							(float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c),

@@ -6486,7 +6486,7 @@ void he_AllocErnten(char* obj)
 		recordKey = e->plant_map.s32;
 		t = plt_FindPlantById((void*) recordKey, ((HE_ACTION_RECORD*) obj)->f_b8);
 		pal = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b0);
-		if (t != 0 && t->f_10 == -1) {
+		if (t != 0 && t->harvester_action_serial == -1) {
 			if (pal != 0) {
 				if (pal->task_state != 0x28) {
 					v = (int) gm_ff_Objekt(e->object_list_head.s32, 1, 0, 0xfd);
@@ -6494,13 +6494,13 @@ void he_AllocErnten(char* obj)
 						 he_AssignActionSlot)((char*) e, v, pal->entity_index.u16, (int) obj);
 					((HE_ACTION_RECORD*) obj)->f_c0 = cm_SendChainRecordLookup(
 						((HE_ACTION_RECORD*) obj)->f_ac.s32,
-						t->f_8.c,
-						t->f_9.c,
-						t->f_a.u16,
+						t->grid_x.c,
+						t->grid_y.c,
+						t->plant_type_id.u16,
 						1,
 						((HE_ACTION_RECORD*) obj)->serial
 					);
-					*(unsigned short*) (obj + 0xbc) = t->f_a.u16;
+					*(unsigned short*) (obj + 0xbc) = t->plant_type_id.u16;
 					((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
 					return;
 				}
@@ -6551,9 +6551,10 @@ void he_RunErnten(char* harvest_action)
 		worker = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) harvest_action)->f_b0);
 		if (harvest_plant != 0) {
 			if (worker != 0) {
-				if (harvest_plant->f_10 == -1 || harvest_plant->f_10 == ((HE_ACTION_RECORD*) harvest_action)->serial) {
+				if (harvest_plant->harvester_action_serial == -1 ||
+					harvest_plant->harvester_action_serial == ((HE_ACTION_RECORD*) harvest_action)->serial) {
 					worker_script_target = worker->character_instance.p;
-					plantInfo = plt_GetInfo(harvest_plant->f_a.u16);
+					plantInfo = plt_GetInfo(harvest_plant->plant_type_id.u16);
 					switch (((HE_ACTION_RECORD*) harvest_action)->action_state) {
 					case 0:
 						if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) harvest_action)->f_c0)) {
@@ -6576,8 +6577,8 @@ void he_RunErnten(char* harvest_action)
 										(char*) script,
 										3,
 										spname,
-										harvest_plant->f_14,
-										(int) harvest_plant->f_d.c /
+										harvest_plant->scene_object,
+										(int) harvest_plant->growth_stage.c /
 											(int) ((PLANT_INFO_VIEW*) plantInfo)->growth_stage_divisor.u8
 									);
 									script->owner = (int) worker_script_target;
@@ -6597,14 +6598,15 @@ void he_RunErnten(char* harvest_action)
 					case 1:
 						((HE_ACTION_RECORD*) harvest_action)->f_c0 = -1;
 						{
-							unsigned short type = harvest_plant->f_a.u16;
+							unsigned short type = harvest_plant->plant_type_id.u16;
 							char* def = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[type]);
 
 							*(pos14_7f4c00*) (harvest_action + 0x52) = gm_ClockTimestampNow;
 							gm_AddTime(
 								harvest_action + 0x52,
 								0,
-								((double) (harvest_plant->f_d.c * ((OBJECT_PROTOTYPE*) def)->value_022) * 0.25),
+								((double) (harvest_plant->growth_stage.c * ((OBJECT_PROTOTYPE*) def)->value_022) *
+								 0.25),
 								0
 							);
 						}
@@ -6632,8 +6634,8 @@ void he_RunErnten(char* harvest_action)
 										(char*) script,
 										3,
 										spname,
-										harvest_plant->f_14,
-										(int) harvest_plant->f_d.c /
+										harvest_plant->scene_object,
+										(int) harvest_plant->growth_stage.c /
 											(int) ((PLANT_INFO_VIEW*) plantInfo)->growth_stage_divisor.u8
 									);
 									script->owner = (int) worker_script_target;
@@ -6655,8 +6657,8 @@ void he_RunErnten(char* harvest_action)
 
 						cm_SendChainRecordLookup(
 							((HE_ACTION_RECORD*) harvest_action)->f_ac.s32,
-							harvest_plant->f_8.c,
-							harvest_plant->f_9.c,
+							harvest_plant->grid_x.c,
+							harvest_plant->grid_y.c,
 							0,
 							0,
 							-1
@@ -6666,8 +6668,8 @@ void he_RunErnten(char* harvest_action)
 							cm_SendSellObjekt(
 								rec->entity_id.s32,
 								-1,
-								harvest_plant->f_a.u16,
-								1 << (harvest_plant->f_d.u8 - 1),
+								harvest_plant->plant_type_id.u16,
+								1 << (harvest_plant->growth_stage.u8 - 1),
 								gm_ActiveTownIndex,
 								0
 							);
@@ -6676,15 +6678,16 @@ void he_RunErnten(char* harvest_action)
 						p = plant_map + 0xd;
 						for (;;) {
 							if (*p != -1 && *(int*) (p - 0xd) != ((HE_ACTION_RECORD*) harvest_action)->f_b8 &&
-								*p >= harvest_plant->f_d.c && harvest_plant->f_a.s16 == *(short*) (p - 3)) {
-								if (harvest_plant->f_8.u8 < (unsigned char) p[-5] + 2 +
-																((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 &&
-									(int) harvest_plant->f_8.u8 >
+								*p >= harvest_plant->growth_stage.c &&
+								harvest_plant->plant_type_id.s16 == *(short*) (p - 3)) {
+								if (harvest_plant->grid_x.u8 < (unsigned char) p[-5] + 2 +
+																   ((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 &&
+									(int) harvest_plant->grid_x.u8 >
 										((unsigned char) p[-5] - ((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 -
 										 2) &&
-									harvest_plant->f_9.u8 < (unsigned char) p[-4] + 2 +
-																((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 &&
-									(int) harvest_plant->f_9.u8 >
+									harvest_plant->grid_y.u8 < (unsigned char) p[-4] + 2 +
+																   ((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 &&
+									(int) harvest_plant->grid_y.u8 >
 										((unsigned char) p[-4] - ((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 -
 										 2)) {
 									rec2 = plant_map + k * 0x18;
@@ -6727,9 +6730,9 @@ void he_RunErnten(char* harvest_action)
 					case -2:
 						cm_SendChainRecordLookup(
 							((HE_ACTION_RECORD*) harvest_action)->f_ac.s32,
-							harvest_plant->f_8.c,
-							harvest_plant->f_9.c,
-							harvest_plant->f_a.u16,
+							harvest_plant->grid_x.c,
+							harvest_plant->grid_y.c,
+							harvest_plant->plant_type_id.u16,
 							0,
 							((HE_ACTION_RECORD*) harvest_action)->serial
 						);

@@ -8035,14 +8035,14 @@ void he_RunBarde(char* obj)
 			if (e == 0 || e->f_0 != 0x68427244) {
 				((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
 				x = lr_GetEntry(((HE_ACTION_RECORD*) obj)->f_ac.u16);
-				sprintf(buf, "%i", x->f_8);
+				sprintf(buf, "%i", x->style_variant);
 				t = *(int*) &d3_CurrentContextIndex;
 				d3_SelectUniverse(0, 1);
 				q = evt_OpenScript("SpecialEvents\\barde\\barde_create.esc");
 				if (q != 0) {
 					q->f_0 = 0x68427244;
 					((HE_ACTION_RECORD*) obj)->f_b4.s32 = q->id;
-					evt_RunScriptWithCommandline((char*) q, 1, x->f_8);
+					evt_RunScriptWithCommandline((char*) q, 1, x->style_variant);
 					q->context = 0;
 				}
 				d3_SelectUniverse(t, 1);
@@ -9071,9 +9071,9 @@ void he_AllocSmokeEffect(char* o)
 	gm_FindById((void**) (&e), 0, 0, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 	if (e != 0 && e->scene_object.s32 != 0) {
 		t = ob_ObjectIsPotion(*(unsigned short*) (o + 0xc2));
-		if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->f_4 != 0) {
+		if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->reuseDelay != 0) {
 			*(pos14_7f4c00*) (o + 0xb4) = gm_ClockTimestampNow;
-			gm_AddTime((pos14_7f4c00*) (o + 0xb4), 0, ((SPECIAL_OBJECT_OFFER*) t)->f_4, 0);
+			gm_AddTime((pos14_7f4c00*) (o + 0xb4), 0, ((SPECIAL_OBJECT_OFFER*) t)->reuseDelay, 0);
 			((HE_ACTION_RECORD*) o)->f_b0 = 0;
 			((HE_ACTION_RECORD*) o)->action_state = 0;
 			return;
@@ -9181,9 +9181,9 @@ void he_AllocPotionUnkendunk(char* o)
 
 	*(pos14_7f4c00*) (o + 0x52) = gm_ClockTimestampNow;
 	t = ob_ObjectIsPotion(0x178);
-	if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->f_4 != 0) {
+	if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->reuseDelay != 0) {
 		*(pos14_7f4c00*) (o + 0xb0) = gm_ClockTimestampNow;
-		gm_AddTime((pos14_7f4c00*) (o + 0xb0), 0, ((SPECIAL_OBJECT_OFFER*) t)->f_4, 0);
+		gm_AddTime((pos14_7f4c00*) (o + 0xb0), 0, ((SPECIAL_OBJECT_OFFER*) t)->reuseDelay, 0);
 		return;
 	}
 	he_FreeHandlungsEinheit(o);

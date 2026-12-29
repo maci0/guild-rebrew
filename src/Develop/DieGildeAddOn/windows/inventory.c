@@ -7398,7 +7398,7 @@ void ob_Tribuene(void)
 			return;
 		}
 		msx_SetFadeMsTime(0x3e8);
-		io_Text((char*) (0x1e2a), (int) rec->f_c + 1, e2);
+		io_Text((char*) (0x1e2a), (int) rec->text_id + 1, e2);
 		sprintf(buf, "Gedichte_Announcement\\%s.mp3", ((char*) rec) + 0xe);
 		r = 0;
 		do {
@@ -7435,14 +7435,14 @@ void ob_Tribuene(void)
 		d2_SetOverlayAnimation(0, 0);
 		d2_MouseInputTables.d2_DialogButtonAction = -1;
 		d2_SetForm(h, 1);
-		io_Text((char*) ((int) rec->f_c));
+		io_Text((char*) ((int) rec->text_id));
 		d2_SetForm(h, 2);
 		idx = d2_CurrentWindowId;
 		d2_SetForm(h, 3);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, idx, 0x767);
 		*(int*) (((char*) d2_FramePool.d2_Windows + 0x274) + idx * BARD_WINDOW_STRIDE) = 0x30;
 		d2_SetForm(h, 2);
-		io_Text((char*) ((int) rec->f_c + 2));
+		io_Text((char*) ((int) rec->text_id + 2));
 		d2_MouseInputTables.d2_DialogButtonAction = -1;
 		sprintf(buf, "gedichte\\%s.mp3", ((char*) rec) + 0xe);
 		do {
@@ -7458,11 +7458,11 @@ void ob_Tribuene(void)
 		d2_SetForm(h, 2);
 		io_Text(str_dollar_C);
 		*(int*) (((char*) d2_FramePool.d2_Windows + 0x258) + d2_CurrentWindowId * BARD_WINDOW_STRIDE) = 0;
-		if (rec->f_0 == 0) {
-			io_Text((char*) (0x1e5e), (int) rec->f_4 + 0x16b7);
+		if (rec->category == 0) {
+			io_Text((char*) (0x1e5e), (int) rec->target_id + 0x16b7);
 		}
-		else if (rec->f_0 == 1) {
-			io_Text((char*) (0x1e5d), (int) rec->f_4 + 0x1ee);
+		else if (rec->category == 1) {
+			io_Text((char*) (0x1e5d), (int) rec->target_id + 0x1ee);
 		}
 		else {
 			io_Text((char*) (0x1e5f));
@@ -10104,7 +10104,7 @@ void d2_HandleErnten(char* building, int plant_table)
 		if (entry == 0) {
 			return;
 		}
-		if ((entry->f_d.c > 1 || gm_AllEntitiesControllable != 0) &&
+		if ((entry->growth_stage.c > 1 || gm_AllEntitiesControllable != 0) &&
 			(*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0xc)) != 0) {
 			for (i = 0; i < 768; i++) {
 				if ((*(char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].selected)) {
@@ -10120,7 +10120,7 @@ void d2_HandleErnten(char* building, int plant_table)
 					msg[0x36] = 1;
 					((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (building + 1);
 					*(pos14_7f4c00*) (msg + 0x28) = *(pos14_7f4c00*) &gm_ClockTimestampNow;
-					*(int*) (msg + 0x64) = entry->f_0;
+					*(int*) (msg + 0x64) = entry->plant_id;
 					*(int*) (msg + 0x5c) =
 						(*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_id);
 					*(int*) (msg + 0x58) = *(int*) (building + 1);
@@ -10134,13 +10134,13 @@ void d2_HandleErnten(char* building, int plant_table)
 	if (entry == 0) {
 		return;
 	}
-	if (entry->f_d.c > 1) {
+	if (entry->growth_stage.c > 1) {
 		char text[0xf8];
 
 		sprintf(
 			text,
 			txt_TextTable.txt_TextEntries[143],
-			((OBJEKT_NAME_ENTRY*) &txt_TextTable.txt_TextEntries[TXT_OBJEKT_NAMES])[entry->f_a.u16].name
+			((OBJEKT_NAME_ENTRY*) &txt_TextTable.txt_TextEntries[TXT_OBJEKT_NAMES])[entry->plant_type_id.u16].name
 		);
 		d2_SetMouseTooltip(text);
 	}

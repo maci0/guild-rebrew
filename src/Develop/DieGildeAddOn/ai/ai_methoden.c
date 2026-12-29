@@ -4106,12 +4106,12 @@ int am_ExecUseObjAPS(char* ctx, int* arg)
 			if (q.effect_direction == 1) {
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_APS].saved_effects[0].value =
 					ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_APS].effects[0].value *
-					((SPECIAL_OBJECT_OFFER*) rec)->f_c;
+					((SPECIAL_OBJECT_OFFER*) rec)->aiWeight;
 				return 0x1d;
 			}
 			if (q.effect_direction == -1) {
 				t = ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_APS].effects[0].value *
-					((SPECIAL_OBJECT_OFFER*) rec)->f_c;
+					((SPECIAL_OBJECT_OFFER*) rec)->aiWeight;
 				ai_method_Tables.am_Methods[am_METHOD_USE_OBJECT_APS].saved_effects[0].value = -(t * 0.5f);
 			}
 			return 0x1d;

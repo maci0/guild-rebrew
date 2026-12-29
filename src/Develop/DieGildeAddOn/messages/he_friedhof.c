@@ -1417,7 +1417,7 @@ void he_RunGrabpflege(char* action)
 	}
 	if (place->status == 0) {
 		v = gm_time_DeltaTime(&place->posBC, &gm_ClockTimestampNow);
-		f = (float) v * (4 - slot->f_0) * 0.1f;
+		f = (float) v * (4 - slot->slot_type) * 0.1f;
 		if ((entity->role_id.c == 0x1b || entity->role_id.c == 0x1c) && (entity->f_1b4.u8 & 1)) {
 			f *= 0.25f;
 		}
@@ -1430,7 +1430,7 @@ void he_RunGrabpflege(char* action)
 		if (place->xb8 <= 0) {
 			place->status = -1;
 		}
-		if ((int) (slot->f_c) + (int) place->add >= 0xff) {
+		if ((int) (slot->care_level) + (int) place->add >= 0xff) {
 			place->status = -1;
 		}
 	}

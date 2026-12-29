@@ -6,10 +6,10 @@
 /* SIZE 0x1c */
 typedef struct SPECIAL_OBJECT_OFFER {
 	unsigned char pad_0[0x4];  /* +0x000 */
-	int f_4;                   /* +0x004 */
+	int reuseDelay;            /* +0x004 */
 	unsigned char pad_8[0x4];  /* +0x008 */
-	float f_c;                 /* +0x00c */
-	int f_10;                  /* +0x010 */
+	float aiWeight;            /* +0x00c */
+	int flags;                 /* +0x010 */
 	unsigned char pad_14[0x8]; /* +0x014 */
 } SPECIAL_OBJECT_OFFER;
 #pragma pack(pop)

@@ -570,14 +570,14 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 			grade--;
 		} while (grade > *graveSlot);
 		if (targetSlot != 0) {
-			out = gv_CalcGraveUpgradePrice((int) actorEntity, *graveSlot, targetSlot->f_0, &busy);
+			out = gv_CalcGraveUpgradePrice((int) actorEntity, *graveSlot, targetSlot->slot_type, &busy);
 			treasury = gm_GetSeasonTreasury((int) actorEntity, gm_ActiveTownIndex);
 			if ((int) ((float) treasury * 0.22f) <= out) {
 				return 0;
 			}
 			out1[4] = 5;
 			*(int*) ((char*) out1 + 0xc) = *(int*) (rec + 1);
-			out1[1] = targetSlot->f_0;
+			out1[1] = targetSlot->slot_type;
 			out1[2] = out;
 			out2[1] = *graveSlot;
 			out2[4] = gm_GetEntitySlotIndex(*(int*) (rec + 0x65), graveSlot);
@@ -589,14 +589,14 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 		targetSlot = gv_FindSlotEntryFiltered(0, (char*) graveSlot, 0, (int) gv_eval_SlotFrei, 0xff);
 		if (targetSlot != 0) {
 			int price, dummy;
-			price = gv_CalcGravePrice((int) actorEntity, 0xff, targetSlot->f_0, 1, &dummy);
+			price = gv_CalcGravePrice((int) actorEntity, 0xff, targetSlot->slot_type, 1, &dummy);
 			treasury = gm_GetSeasonTreasury((int) actorEntity, gm_ActiveTownIndex);
 			if ((int) ((float) treasury * 0.22f) < price) {
 				return 0;
 			}
 			out1[4] = 4;
 			*(int*) ((char*) out1 + 0xc) = *(int*) ((char*) graveSlot + 1);
-			out1[1] = targetSlot->f_0;
+			out1[1] = targetSlot->slot_type;
 			out1[2] = price;
 			return 0x3e;
 		}

@@ -14514,7 +14514,7 @@ int cm_ExCutsceneReady(int* a, unsigned char* result)
 	}
 	rec = cut_FindCutsceneById(*(int*) ((char*) a + 0x10));
 	if (rec != 0) {
-		rec->f_28 = 1;
+		rec->ready = 1;
 	}
 	for (i = 0; i < 16; i++) {
 		e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) ((char*) a + 0x14 + i * 4));
@@ -15173,7 +15173,7 @@ int cm_ExSetCutsceneState(char* request, char* result)
 	if (cutscene_record == 0) {
 		return 1;
 	}
-	cutscene_record->f_c = *(int*) (request + 0x14);
+	cutscene_record->state = *(int*) (request + 0x14);
 	if (result != 0) {
 		*result = 1;
 	}

@@ -631,16 +631,16 @@ void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job)
 /* ADDRESS: GOLDDE 0x004ef6b0 */
 int gm_GetEntitySlotIndex(int owner, void* item)
 {
-	if (((GV_SLOT_ENTRY*) item)->f_0 == 0) {
+	if (((GV_SLOT_ENTRY*) item)->slot_type == 0) {
 		return (GV_SLOT_ENTRY*) item - *(GV_SLOT_ENTRY**) (owner + 8);
 	}
-	if (((GV_SLOT_ENTRY*) item)->f_0 == 1) {
+	if (((GV_SLOT_ENTRY*) item)->slot_type == 1) {
 		return (GV_SLOT_ENTRY*) item - *(GV_SLOT_ENTRY**) (owner + 0xc);
 	}
-	if (((GV_SLOT_ENTRY*) item)->f_0 == 2) {
+	if (((GV_SLOT_ENTRY*) item)->slot_type == 2) {
 		return (GV_SLOT_ENTRY*) item - *(GV_SLOT_ENTRY**) (owner + 0x10);
 	}
-	if (((GV_SLOT_ENTRY*) item)->f_0 == 3) {
+	if (((GV_SLOT_ENTRY*) item)->slot_type == 3) {
 		return (GV_SLOT_ENTRY*) item - *(GV_SLOT_ENTRY**) (owner + 0x14);
 	}
 	return -1;
@@ -991,39 +991,39 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 		if (hit == 0) {
 			return i;
 		}
-		*(int*) hit->f_10 = gm_NextEntityId;
+		*(int*) hit->burial_entries = gm_NextEntityId;
 		gm_NextEntityId = gm_NextEntityId + 1;
-		hit->f_4 = *(int*) hit->f_10;
-		hit->f_8.u16 = 0x7fff;
-		hit->f_a.u16 = ((*(int*) (&gm_ClockTimestampNow)) + 5);
-		hit->f_c = 0xff;
+		hit->renter_entity_id = *(int*) hit->burial_entries;
+		hit->family_id.u16 = 0x7fff;
+		hit->lease_expiry_year.u16 = ((*(int*) (&gm_ClockTimestampNow)) + 5);
+		hit->care_level = 0xff;
 		for (j = 0; j < 5; j++) {
-			*(hit->f_10 + j + 0x24) = ((float) (gm_RandomMod(8) & 0xffff) * 21.0f + 42.0f);
+			*(hit->burial_entries + j + 0x24) = ((float) (gm_RandomMod(8) & 0xffff) * 21.0f + 42.0f);
 		}
-		*(int*) (hit->f_10 + 0x2c) = (gm_RandomMod(9) & 0xffff) + 1;
-		*(int*) (hit->f_10 + 0x30) = (gm_RandomMod(2) & 0xffff) + 1;
-		*(int*) (hit->f_10 + 0x34) = (gm_RandomMod(0x5e) & 0xffff) + 1;
-		*(int*) (hit->f_10 + 0x40) = (*(int*) (&gm_ClockTimestampNow)) - (gm_RandomMod(4) & 0xffff) - 1;
-		*(int*) (hit->f_10 + 0x38) = gm_RandomMod(2) & 0xffff;
-		strncpy(hit->f_10 + 0x14, txt_TextTable.txt_TextEntries[1006 + (gm_RandomMod(0x95) & 0xffff)], 0xf);
-		tbl = sim_GetCharacterInfoDirect(*(int*) (hit->f_10 + 0x38), *(int*) (hit->f_10 + 0x34));
-		*(int*) (hit->f_10 + 0x3c) = 0xff;
+		*(int*) (hit->burial_entries + 0x2c) = (gm_RandomMod(9) & 0xffff) + 1;
+		*(int*) (hit->burial_entries + 0x30) = (gm_RandomMod(2) & 0xffff) + 1;
+		*(int*) (hit->burial_entries + 0x34) = (gm_RandomMod(0x5e) & 0xffff) + 1;
+		*(int*) (hit->burial_entries + 0x40) = (*(int*) (&gm_ClockTimestampNow)) - (gm_RandomMod(4) & 0xffff) - 1;
+		*(int*) (hit->burial_entries + 0x38) = gm_RandomMod(2) & 0xffff;
+		strncpy(hit->burial_entries + 0x14, txt_TextTable.txt_TextEntries[1006 + (gm_RandomMod(0x95) & 0xffff)], 0xf);
+		tbl = sim_GetCharacterInfoDirect(*(int*) (hit->burial_entries + 0x38), *(int*) (hit->burial_entries + 0x34));
+		*(int*) (hit->burial_entries + 0x3c) = 0xff;
 		idx = gm_RandomMod(4) & 0xffff;
 		j = 4;
 		while (j != 0) {
 			if (*(int*) (tbl + idx * 4 + 0x34) != 0xff) {
-				*(int*) (hit->f_10 + 0x3c) = *(int*) (tbl + idx * 4 + 0x34) + 0x639;
+				*(int*) (hit->burial_entries + 0x3c) = *(int*) (tbl + idx * 4 + 0x34) + 0x639;
 				break;
 			}
 			j--;
 			idx = (idx + 1) % 4;
 		}
-		if (*(int*) (hit->f_10 + 0x38) == 0) {
-			strncpy(hit->f_10 + 4, txt_TextTable.txt_TextEntries[679 + (gm_RandomMod(0xbf) & 0xffff)], 0xf);
+		if (*(int*) (hit->burial_entries + 0x38) == 0) {
+			strncpy(hit->burial_entries + 4, txt_TextTable.txt_TextEntries[679 + (gm_RandomMod(0xbf) & 0xffff)], 0xf);
 		}
 		else {
 			strncpy(
-				hit->f_10 + 4,
+				hit->burial_entries + 4,
 				txt_TextTable.txt_TextEntries[TXT_FEMALE_NAMES + (gm_RandomMod(0x70) & 0xffff)],
 				0xf
 			);
@@ -1669,10 +1669,10 @@ int gv_BuryInGrave(char* e)
 	}
 	r = q;
 	slot = gv_GetSlotEntry(ent, slot_index = *(int*) (e + 0xc), e[0x10]);
-	if (slot == 0 || slot->f_8.s16 != r->max_hp.s16) {
+	if (slot == 0 || slot->family_id.s16 != r->max_hp.s16) {
 		return -7;
 	}
-	base = (int*) slot->f_10;
+	base = (int*) slot->burial_entries;
 	n = gm_PowerOfTwoMasks[slot_index];
 	best = base;
 	i = 0;
@@ -1768,12 +1768,12 @@ int gv_RentGravePlot(char* req)
 	if (slot == 0) {
 		return -7;
 	}
-	slot->f_4 = entity2->entity_id.s32;
-	slot->f_8.u16 = entity2->max_hp.u16;
-	slot->f_a.u16 = *(unsigned short*) (req + 0x11) + (unsigned short) gm_ClockTimestampNow.a;
-	slot->f_c = 0xff;
+	slot->renter_entity_id = entity2->entity_id.s32;
+	slot->family_id.u16 = entity2->max_hp.u16;
+	slot->lease_expiry_year.u16 = *(unsigned short*) (req + 0x11) + (unsigned short) gm_ClockTimestampNow.a;
+	slot->care_level = 0xff;
 	for (j = 0; j < gm_PowerOfTwoMasks[*(int*) (req + 0xc)]; j++) {
-		*(int*) (slot->f_10 + j * 0x44) = -1;
+		*(int*) (slot->burial_entries + j * 0x44) = -1;
 	}
 	if (*(int*) (req + 0x13) > 0) {
 		gm_SubObjectNoKill(

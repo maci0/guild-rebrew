@@ -1157,8 +1157,8 @@ native_size = 4
 extent = "allocation"
 evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files Rebound 2026-12-25: only comments changed. Rebound 2026-12-25: only comments changed. Rebound 2026-12-30 after renaming g_<hex> storage members and globals; layout unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "45f42e10ebebf55712a7b45bc2385ad9e0164575c0e83a3987eb9b99eb51eabd"
-headers_hash = "25c2c00423a8339f6b09e76b5b32b12ed58793989b8c139a9d568bebc1353e32"
+source_hash = "e75fd10bb77826d9ab8e41162aa0d611707c87cfdefb70a3244503f38b323d23"
+headers_hash = "6e6f9d57c520b29aa43461d3523605855324fc50c71073b2ecac83f4f07afcdb"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1172,8 +1172,8 @@ native_size = 4
 extent = "allocation"
 evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files Rebound 2026-12-25: only comments changed. Rebound 2026-12-25: only comments changed. Rebound 2026-12-30 after renaming g_<hex> storage members and globals; layout unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "45f42e10ebebf55712a7b45bc2385ad9e0164575c0e83a3987eb9b99eb51eabd"
-headers_hash = "25c2c00423a8339f6b09e76b5b32b12ed58793989b8c139a9d568bebc1353e32"
+source_hash = "e75fd10bb77826d9ab8e41162aa0d611707c87cfdefb70a3244503f38b323d23"
+headers_hash = "6e6f9d57c520b29aa43461d3523605855324fc50c71073b2ecac83f4f07afcdb"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 

@@ -5,19 +5,19 @@
 #pragma pack(push, 1)
 /* SIZE 0x14 */
 typedef struct GV_SLOT_ENTRY {
-	int f_0; /* +0x000 */
-	int f_4; /* +0x004 */
-	union {  /* +0x008 */
+	int slot_type;        /* +0x000 */
+	int renter_entity_id; /* +0x004 */
+	union {               /* +0x008 */
 		short s16;
 		unsigned short u16;
-	} f_8;
+	} family_id;
 	union { /* +0x00a */
 		short s16;
 		unsigned short u16;
-	} f_a;
-	unsigned char f_c;        /* +0x00c */
+	} lease_expiry_year;
+	unsigned char care_level; /* +0x00c */
 	unsigned char pad_d[0x3]; /* +0x00d */
-	char* f_10;               /* +0x010 */
+	char* burial_entries;     /* +0x010 */
 } GV_SLOT_ENTRY;
 #pragma pack(pop)
 

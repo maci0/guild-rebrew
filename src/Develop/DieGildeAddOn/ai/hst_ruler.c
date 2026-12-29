@@ -274,7 +274,7 @@ unsigned short lr_GetRandomLabel(int id)
 	p = (BARD_EVENT*) lr_GetEntry(id);
 	if (p != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-		if (p->f_8 == 0) {
+		if (p->style_variant == 0) {
 			variantId = (unsigned short) gm_RandomMod(10);
 		}
 		else {
@@ -294,7 +294,7 @@ unsigned short lr_ResolveRandomLabel(unsigned short bardEventId, unsigned short 
 	poemVariantIndex = poemVariant >= 9 ? 9 : poemVariant;
 	bardEvent = ((BARD_EVENT * (*)(unsigned short) ) lr_GetEntry)(bardEventId);
 	if (bardEvent != 0) {
-		if (bardEvent->f_8 == 0) {
+		if (bardEvent->style_variant == 0) {
 			return poemVariantIndex + 0x1e2b;
 		}
 		return poemVariantIndex + 0x1e35;
@@ -355,19 +355,19 @@ void lr_Exec(unsigned char* entity, int cost, int event_id)
 	if (p == 0) {
 		return;
 	}
-	if (p->f_0 == 0 && p->f_4 <= 4) {
+	if (p->category == 0 && p->target_id <= 4) {
 		c = (unsigned short) gm_RandomMod(8) + 8;
-		c = (c < 252.0f - entity[p->f_4 + 0x80] ? c : 252.0f - entity[p->f_4 + 0x80]);
+		c = (c < 252.0f - entity[p->target_id + 0x80] ? c : 252.0f - entity[p->target_id + 0x80]);
 		cm_BeginPacketFieldDelta((char*) entity, ((ENTITY_SLOT*) entity)->entity_id.s32);
-		cm_AppendPacketFieldValue(1, 1, p->f_4 + 0x80, &c);
+		cm_AppendPacketFieldValue(1, 1, p->target_id + 0x80, &c);
 		cm_RequestChangeAttribute();
 		return;
 	}
-	if (p->f_0 == 1) {
+	if (p->category == 1) {
 		for (i = 0; i < 768; i++) {
 			rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);
 			if (rec->entity_id.s32 != ((ENTITY_SLOT*) entity)->entity_id.s32 &&
-				gm_MapEntityStatRange(rec->occupation_code.u8) == p->f_4) {
+				gm_MapEntityStatRange(rec->occupation_code.u8) == p->target_id) {
 				cm_RequestCopyEntityData(
 					((ENTITY_SLOT*) entity)->entity_id.s32,
 					rec->entity_id.s32,

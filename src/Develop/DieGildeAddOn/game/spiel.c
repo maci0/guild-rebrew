@@ -11872,10 +11872,10 @@ unsigned short gm_AllocClientSpieler(
 		if (ent != 0) {
 			rnd = gm_RandomMod(8) & 0xffff;
 			D(slot, 0x54) = 0x59a;
-			D(slot, 0x1f0) = ((PRESET_CHARACTER_VIEW*) ent)->f_0;
-			B(slot, 0x164) = ((PRESET_CHARACTER_VIEW*) ent)->f_d4;
-			B(slot, 9) = ((PRESET_CHARACTER_VIEW*) ent)->f_d5;
-			B(slot, 0xc) = ((PRESET_CHARACTER_VIEW*) ent)->f_d6;
+			D(slot, 0x1f0) = ((PRESET_CHARACTER_VIEW*) ent)->key;
+			B(slot, 0x164) = ((PRESET_CHARACTER_VIEW*) ent)->occupation_code;
+			B(slot, 9) = ((PRESET_CHARACTER_VIEW*) ent)->gender;
+			B(slot, 0xc) = ((PRESET_CHARACTER_VIEW*) ent)->side;
 			strcpy(slot + 0x30, ent + 4);
 			strcpy(slot + 0x40, ent + 0x14);
 			strcpy(S(slot)->icon, ent + 0xd7);
