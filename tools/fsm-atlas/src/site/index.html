@@ -21,9 +21,9 @@
         <span><b>The Guild</b><i>State Machine Atlas</i></span>
       </a>
       <div class="search">
-        <input id="q" type="search" placeholder="Search the atlas" aria-label="Search machines and functions" autocomplete="off" spellcheck="false" />
-        <kbd>/</kbd>
-        <ul id="results" class="results" hidden></ul>
+        <input id="q" type="search" role="combobox" placeholder="Search machines or functions" aria-label="Search machines and functions" aria-autocomplete="list" aria-controls="results" aria-expanded="false" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" />
+        <kbd aria-hidden="true">/</kbd>
+        <ul id="results" class="results" role="listbox" aria-label="Matching machines" hidden></ul>
       </div>
       <nav class="nav" aria-label="Sections">
         <a href="#/" data-nav="home">Atlas</a>
@@ -34,7 +34,7 @@
         <a href="#/curiosities" data-nav="curiosities">Curiosities</a>
         <a href="#/glossary" data-nav="glossary">Glossary</a>
         <a href="https://github.com/maci0/guild-rebrew/tree/main/docs/statemachines" rel="noopener">Docs</a>
-        <button id="menu" class="menu" type="button" aria-label="Toggle machine tree" aria-expanded="false">Tree</button>
+        <button id="menu" class="menu" type="button" aria-label="Toggle machine tree" aria-controls="side" aria-expanded="false">Tree</button>
       </nav>
     </header>
     <div class="frame">
