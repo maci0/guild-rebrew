@@ -1400552,7 +1400552,7 @@ source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "The German GildeGold.exe body at 0x004a16f0 equals Gold 0x004a16f0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4a1714, 0x4a1799, 0x4a1839, 0x4a18d7, 0x4a195e, 0x4a19fd, 0x4a1a85, 0x4a1b23, 0x4a1bdb, 0x4a1c7c, 0x4a1d1d, 0x4a1dbe, 0x4a1e76, 0x4a1f09, 0x4a1fa7, 0x4a2045, 0x4a20f1, 0x4a2176, 0x4a2216, 0x4a229d, 0x4a2325, 0x4a23dd, 0x4a247e, 0x4a2511, 0x4a25af, 0x4a2644, 0x4a26ca, 0x4a274f, 0x4a27ee, 0x4a2873, 0x4a28fb, 0x4a2981, 0x4a2a09, 0x4a2a91, 0x4a2b24, 0x4a2bb9, 0x4a2c4c, 0x4a2cd3, 0x4a2d74, 0x4a2e09, 0x4a2e9e, 0x4a2f33, 0x4a2fd2, 0x4a3073, 0x4a3108, 0x4a319b, 0x4a3247, 0x4a32e8, 0x4a3370, 0x4a33f8, 0x4a347f, 0x4a3512, 0x4a35b3, 0x4a365f, 0x4a36ff, 0x4a3784, 0x4a3825, 0x4a38c6, 0x4a3967, 0x4a3a11. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLDTL]
-source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
+source_hash = "d49a08ac297679460ce4da102cc512cb08376e705dee685d5e7ae6b51377572a"
 evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction. Reviewed 2026-12-16. Inferred original inline fill at 0x496ea7 through 0x496ec7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLD]
@@ -1400564,7 +1400564,7 @@ source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
 evidence = "The German GildeGold.exe body at 0x00497490 equals Gold 0x00497480 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4974df. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLDDETL]
-source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
+source_hash = "d49a08ac297679460ce4da102cc512cb08376e705dee685d5e7ae6b51377572a"
 evidence = "Reviewed 2026-12-16. Inferred original inline fill at 0x485947 through 0x485967. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLDTL]
@@ -1400584,7 +1400584,7 @@ source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x48725b, 0x487286, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLDTL]
-source_hash = "4b9704881f065a811d9319bc090671dd4b03f3622bf617b97de912cbfabf763d"
+source_hash = "fdccff3f59e2c5b39bb3cf53e9de2214b9bee043d7744bc9d7636cab75364474"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x54d591, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLD]
@@ -1400596,7 +1400596,7 @@ source_hash = "4b9704881f065a811d9319bc090671dd4b03f3622bf617b97de912cbfabf763d"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5453c1, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLDDETL]
-source_hash = "4b9704881f065a811d9319bc090671dd4b03f3622bf617b97de912cbfabf763d"
+source_hash = "fdccff3f59e2c5b39bb3cf53e9de2214b9bee043d7744bc9d7636cab75364474"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x533a31, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunSimWirtshaus.GOLD]
@@ -1400672,7 +1400672,7 @@ source_hash = "0c22d26db733612e941e17fa0354114e60e9cbdcc7ea875ccf87ea187ede78b9"
 evidence = "The German GildeGold.exe body at 0x005a0f10 equals Gold 0x005a1060 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a0f98. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/options.c".opt_CreateScreenshot.GOLDTL]
-source_hash = "8a37cacd480ef2eaafe17ce19f64a1b2a839a7b6931eec0af5ced813799a8458"
+source_hash = "2b6941048ffe01647696f56a0ad5ee53ba5655b3eccc03b9b58e2af2f767a1d1"
 evidence = "This edition does not compile the assembly: both fills are in the REBREW_GOLD branch of the shared definition. The native T&L body has no block fill and its branch is C only."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/options.c".opt_CreateScreenshot.GOLD]
@@ -1400684,7 +1400684,7 @@ source_hash = "8a37cacd480ef2eaafe17ce19f64a1b2a839a7b6931eec0af5ced813799a8458"
 evidence = "Inference: original inline assembly fill macro at the native sites 0x5d7238 and 0x5d72ab. Fixed EBX count, LEA ECX,[EDI+EDI*2]; AND ECX,3 alignment and three REP STOS passes (byte, dword, byte), the same core as in the other reviewed definitions; no MSVC 6 memset spelling emits it (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/options.c".opt_CreateScreenshot.GOLDDETL]
-source_hash = "8a37cacd480ef2eaafe17ce19f64a1b2a839a7b6931eec0af5ced813799a8458"
+source_hash = "2b6941048ffe01647696f56a0ad5ee53ba5655b3eccc03b9b58e2af2f767a1d1"
 evidence = "This edition does not compile the assembly: both fills are in the REBREW_GOLD branch of the shared definition. The native T&L body has no block fill and its branch is C only."
 
 [source.definitions."src/Develop/Units/sfx/sfx.c".sfx_OpenDigOutput.GOLD]
@@ -1400807,38 +1400807,6 @@ evidence = "Reviewed native operand homing and fixed EBX count, LEA ECX,[EDI+EDI
 source_hash = "bed6556f7b736bb2cad344fcd296f19aa27baabb87af106a1f93accb3cae9c91"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x5dc69a, 0x5dc740, 0x5dc797, 0x5dc83d, matching the documented original-assembly family (725 native sites; see existing receipts). Only this block is assembly; the rest of the definition is C."
 
-[source.definitions."src/Develop/Units/a_util/a_util.c".vfs_CopyBytes.GOLD]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/a_util/a_util.c".vfs_CopyBytes.GOLDDE]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/a_util/a_util.c".vfs_CopyBytes.GOLDDETL]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/a_util/a_util.c".vfs_CopyBytes.GOLDTL]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401ab0, 0x401ad9, 0x401aff, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/a_util/a_util.c".vfs_FillBytes.GOLD]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/a_util/a_util.c".vfs_FillBytes.GOLDDE]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/a_util/a_util.c".vfs_FillBytes.GOLDDETL]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/a_util/a_util.c".vfs_FillBytes.GOLDTL]
-source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
-evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40199f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/bmp/bmp.c".vfs_CopyBytes.GOLD]
 source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1400892,11 +1400860,11 @@ source_hash = "d17845d4b9e21a7e09e9c18f9cdab441e3f3830b6d3784feef94c336543a6235"
 evidence = "German GildeGold.exe body at 0x004e4060 (Gold 0x004e4060, paired by link order); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e4100. The reviewed GOLDDETL evidence for this definition applies. Rechecked 2026-12-22 after a rebrew-sr declaration swap and a reorder of three independent global loads and stores: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-23 after declaration and cast cleanup: no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d2.v1/d2.c".d2_TextOut.GOLDTL]
-source_hash = "6be49b33d501c58da7f819bcf385c21fa9f83e89b6654cbb12a1252b38bb9cce"
+source_hash = "7cb7b66ec09646e4ae38b304172a01b90a12043a04f87e0f97420bba47eecb21"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46ca72, 0x46cc0e, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d2.v1/d2.c".d2_TextOut.GOLDDETL]
-source_hash = "6be49b33d501c58da7f819bcf385c21fa9f83e89b6654cbb12a1252b38bb9cce"
+source_hash = "7cb7b66ec09646e4ae38b304172a01b90a12043a04f87e0f97420bba47eecb21"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4600f2, 0x46028e, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d2.v1/d2.c".d2_TextOut.GOLD]
@@ -1400908,11 +1400876,11 @@ source_hash = "6be49b33d501c58da7f819bcf385c21fa9f83e89b6654cbb12a1252b38bb9cce"
 evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4700a8, 0x470250, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/he_actions.c".he_TransportStadtStadt.GOLDTL]
-source_hash = "6c0cb520f401c8f12c786a8e041c015f6a14c01c241f9c2a0a0798110bea33a9"
+source_hash = "f061bbbad04600a67a373fa1e45dfdacadd96ba9429e1dcbae5dc198de1b0f21"
 evidence = "The native GOLDTL body at 0x0055df80 has one int 3 (byte 0xCC) in the branch taken when no transporter is found, followed by the repeated gm_QueryEntities call and the epilogue; the function compares RELOC 1304/1304 with this single __asm int 3 block, and MSVC 6 C has no construct that emits a bare breakpoint. No other assembly is present."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/he_actions.c".he_TransportStadtStadt.GOLDDETL]
-source_hash = "6c0cb520f401c8f12c786a8e041c015f6a14c01c241f9c2a0a0798110bea33a9"
+source_hash = "f061bbbad04600a67a373fa1e45dfdacadd96ba9429e1dcbae5dc198de1b0f21"
 evidence = "The native GOLDDETL body at 0x00544190 has one int 3 (byte 0xCC) at 0x00544685, in the branch taken when no transporter is found; its 417 instructions have the same offsets and mnemonics as GOLDTL 0x0055df80. MSVC 6 C has no construct that emits a bare 0xCC."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/he_actions.c".he_TransportStadtStadt.GOLD]
@@ -1400935,14 +1400903,6 @@ evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2];
 source_hash = "98dd387ee4e337618bf4291b19baaec96281016649d9dad99d1bd9496cd3a66c"
 evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43ae81, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_EmitVertex.GOLD]
-source_hash = "e0e7d30d5f8bf611857bbad7f806db940809bb2cf2b17e2362ff1b6e181611fc"
-evidence = "The native body has six equal copies of the plain vertex output, the first at 0x43aa6b: each reloads its pointers from the stack into edi, esi and edx and moves the fields through eax. The compiler emits no such reload in inlined C (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
-
-[source.definitions."src/Develop/Units/d3/d3_core.c".d3_EmitVertex.GOLDDE]
-source_hash = "e0e7d30d5f8bf611857bbad7f806db940809bb2cf2b17e2362ff1b6e181611fc"
-evidence = "The native body has six equal copies of the plain vertex output, the first at 0x43aa6b: each reloads its pointers from the stack into edi, esi and edx and moves the fields through eax. The compiler emits no such reload in inlined C (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
-
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3a_UpdateDummies.GOLD]
 source_hash = "7b11c80a651c9d01824c2ce9adf62e7a6b2f03477fbe97d7a45020a173738133"
 evidence = "Native 0x00431b36 to 0x00431b56: destination and byte count 0x290 are first stored in the frame, then lea ecx,[edi+edi*2]; and ecx,3; rep stosb; rep stosd; rep stosb. Same block as GOLDTL 0x00431716 to 0x00431736; no memset spelling of MSVC 6 emits it."
@@ -1400952,19 +1400912,19 @@ source_hash = "7b11c80a651c9d01824c2ce9adf62e7a6b2f03477fbe97d7a45020a173738133"
 evidence = "Native 0x00431b36 to 0x00431b56: destination and byte count 0x290 are first stored in the frame, then lea ecx,[edi+edi*2]; and ecx,3; rep stosb; rep stosd; rep stosb. Same block as GOLDTL 0x00431716 to 0x00431736; no memset spelling of MSVC 6 emits it."
 
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateObject.GOLDTL]
-source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
+source_hash = "8c9108735557df0e06c5a992eba6e3a79236f8a29dde2dddc7bd858005e589f1"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433a9a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateObject.GOLDDETL]
-source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
+source_hash = "8c9108735557df0e06c5a992eba6e3a79236f8a29dde2dddc7bd858005e589f1"
 evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x42d05a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateObject.GOLD]
-source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
+source_hash = "8c9108735557df0e06c5a992eba6e3a79236f8a29dde2dddc7bd858005e589f1"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433e33, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateObject.GOLDDE]
-source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
+source_hash = "8c9108735557df0e06c5a992eba6e3a79236f8a29dde2dddc7bd858005e589f1"
 evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433e33, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3a_CreateMorph.GOLD]
@@ -1400984,7 +1400944,7 @@ source_hash = "b5f9b257c811090890c7c533dffd3a3997ba882b573431d3269c85901b3d34e4"
 evidence = "Native GOLDDE 0x4f91b1: LEA ECX,[EDI+EDI*2]; AND ECX,3, then three REP MOVS passes with the count in EBX and frame-homed operands. MSVC6 memcpy never emits this (docs/handwritten-asm.md); same block as the reviewed GOLD definition."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_UpdateDisasterState.GOLDTL]
-source_hash = "504d7f1f5841248aa8fdf5ac4de21299389bbc437a901db8b818f26962770f5c"
+source_hash = "6134be8b73498fed9c024f294e0254bb5d5545484990f73fb24d06bdc761d915"
 evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x004fbc41..0x004fbc62: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence. Rechecked 2026-12-22 after sweep round 7 (a rebrew-sr store reorder in C): no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_UpdateDisasterState.GOLD]
@@ -1400996,7 +1400956,7 @@ source_hash = "504d7f1f5841248aa8fdf5ac4de21299389bbc437a901db8b818f26962770f5c"
 evidence = "Original fixed-EBX inline copy core at GOLDDE native 0x004f96c1..0x004f96e2: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/sim.c".gm_UpdateDisasterState.GOLDDETL]
-source_hash = "504d7f1f5841248aa8fdf5ac4de21299389bbc437a901db8b818f26962770f5c"
+source_hash = "6134be8b73498fed9c024f294e0254bb5d5545484990f73fb24d06bdc761d915"
 evidence = "Original fixed-EBX inline copy core at GOLDDETL native 0x004e7891..0x004e78b2: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/sim.c".sim_ExSimDesaster.GOLD]
@@ -1401008,7 +1400968,7 @@ source_hash = "662bdd29497a44ba23f8d9f357c78ae2d7fc99e502eb5d1eb93b8c750294b1a5"
 evidence = "The German GildeGold.exe body at 0x004f9710 equals Gold 0x004f9710 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4f9779. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter1.GOLDTL]
-source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
+source_hash = "4148a285c3d1b321fa265c6936e4400e3d4e1d37b6f32d7bcc7fbe7ddabc0c40"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter1.GOLD]
@@ -1401020,11 +1400980,11 @@ source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
 evidence = "The German GildeGold.exe body at 0x00578570 equals Gold 0x00578830 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5785a8, 0x578651, 0x578715, 0x5787f6, 0x5788d4, 0x5789ac, 0x578a5f, 0x578b2b, 0x578bf7, 0x578cc3, 0x578da4. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter1.GOLDDETL]
-source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
+source_hash = "4148a285c3d1b321fa265c6936e4400e3d4e1d37b6f32d7bcc7fbe7ddabc0c40"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter2.GOLDTL]
-source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
+source_hash = "e0143aaeaee3be81f63bc1278f6bd3f757a169b9fba400ce7f08082885969e89"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x58171e to 0x581d7e retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter2.GOLD]
@@ -1401036,7 +1400996,7 @@ source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
 evidence = "The German GildeGold.exe body at 0x00578e40 equals Gold 0x00579100 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x578e76, 0x578f22, 0x578fee, 0x5790be, 0x57918e, 0x57925e, 0x579332, 0x579406, 0x5794d6. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_CreateTutorialChapter2.GOLDDETL]
-source_hash = "373d9c48fd83f25bea8b7e49013e3771bb92c51cad7c5372afd005241c6703f6"
+source_hash = "e0143aaeaee3be81f63bc1278f6bd3f757a169b9fba400ce7f08082885969e89"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x56748e to 0x567aee retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch1_2.c".d2_InitTutorialMainIntro.GOLD]
@@ -1401052,11 +1401012,11 @@ source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_CreateTutorialChapter4.GOLDDETL]
-source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
+source_hash = "f7216219ce66b370835eccdf2f88fda934ced8a4aee84d200b8542f6b07b40a9"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_CreateTutorialChapter4.GOLDTL]
-source_hash = "66588520e99199d960a9a22698c4eeecd520afd3d135fd6696944b440a4af734"
+source_hash = "f7216219ce66b370835eccdf2f88fda934ced8a4aee84d200b8542f6b07b40a9"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
 
 [source.definitions."src/Develop/Units/d2.v1/d2_tutorial_ch4_5.c".d2_CreateTutorialChapter4.GOLDDE]
@@ -1401072,7 +1401032,7 @@ source_hash = "cd9a4e98ec7412621e327b965e81b9097f4bc9491c5d1264d0568472cf67034d"
 evidence = "The German GildeGold.exe body at 0x0057b750 equals Gold 0x0057ba10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x57b792. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/cut_combat.c".cut_SpawnBombThrow.GOLD]
-source_hash = "278e622c9585a771a6f0b6133a27affb078b9891254365b2982d2e88f6d8c66c"
+source_hash = "2e50aa85251644db33320bc6bbb8a6c70b57c4786b44d01bc91fe962116454cc"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ce6df, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/cut_combat.c".cut_SpawnBombThrow.GOLDDE]
@@ -1401220,7 +1401180,7 @@ source_hash = "36e1d23dbaa778b50dd62cca7f3ac547e98eab6ce73d7c9281e7188bb14e18ee"
 evidence = "The German GildeGold.exe body at 0x004b1fa0 equals Gold 0x004b1fa0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b1fda. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_text.c".hst_ParseContext.GOLDTL]
-source_hash = "47f38e9ff54fdb59c2596e07a939cb436d087b642a43bd1d58a7541499a15b54"
+source_hash = "b5ea33bcdb583f1069955be8707eea0e58d769be882745cb46cda6ce3975b2b4"
 evidence = "GOLDTL 0x430776..0x43079a homes the count in EBX and uses LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVS. This is the reviewed fixed-EBX copy core documented with copy_43fa10 (r3-02). The named context table changes only C operands outside that core. The later formatting change leaves the reviewed instruction block intact. The slice07 restructure (block order, text copy, goto found) changes only C outside the __asm fill block; its instructions are unchanged. The xf-headers change passes the named string externs to the three sprintf calls outside the __asm fill block; its instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_text.c".hst_ParseContext.GOLDDE]
@@ -1401268,11 +1401228,11 @@ source_hash = "2531e6beb60843445f5aed3b9263ed60bac517f2a1bc92841981af105443538f"
 evidence = "Same core as the reviewed Gold evidence for this definition: the German GildeGold.exe parents 0x4b2ed0 at 0x4b3011, 0x4b3059, 0x4b30a1, 0x4b3130, 0x4b3259 use LEA ECX,[EDI+EDI*2]; AND ECX,3 and three REP passes with the count in EBX, which MSVC 6 memset/memcpy never emits."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_text.c".hst_ParseDate.GOLDDETL]
-source_hash = "37ecbc5d7527b6a24d25d66e7acf927329820d7695835658c8d453c792d487a0"
+source_hash = "447fe5a6fa81c10accd7d32ec9d89dd7131e46bba5f3afdb57d5b37d00fb7e4e"
 evidence = "Shared definition with GOLDTL. German inline cores in the function body: text copy 0x4a1587, cache fill 0x4a167a, cache copy 0x4a16ae: fixed-EBX inline core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD or MOVSB/MOVSD, operands homed from locals), the documented original-assembly family (see vfs_AddFile, d3_LoadFloorPatch). Checked with rebrew binary asm show 2026-12-01; lane 180 receipt .scratch/fleet/180/ns1/023.asm. The cache operand is an edition macro: German immediate 0xfaf6e0 (native 0x4a167a/0x4a16ae), TL offset g_1007ba0. Reviewed again 2026-12-05 against the same three native cores; inline assembly blocks unchanged. Only the text-table declaration and edition address macro were reconciled with the canonical allocation. Receipt .scratch/readability-route-text-views/assembly-review.json. The later formatting change leaves the reviewed instruction block intact. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rehashed 2026-12-21 after a formatting-only change."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_text.c".hst_ParseDate.GOLDTL]
-source_hash = "37ecbc5d7527b6a24d25d66e7acf927329820d7695835658c8d453c792d487a0"
+source_hash = "447fe5a6fa81c10accd7d32ec9d89dd7131e46bba5f3afdb57d5b37d00fb7e4e"
 evidence = "TL inline cores in the function body: text copy 0x4b3267, cache fill 0x4b335a, cache copy 0x4b338e: fixed-EBX inline core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD or MOVSB/MOVSD, operands homed from locals), the documented original-assembly family (see vfs_AddFile, d3_LoadFloorPatch). Checked with rebrew binary asm show 2026-12-01; lane 180 receipt .scratch/fleet/180/ns1/023.asm. The cache operand is an edition macro that expands to the unchanged offset g_1007ba0 here (German 0xfaf6e0). Replaces the generic pending-decompilation blocker that alone quieted W020. Reviewed again 2026-12-05 against the same three native cores; inline assembly blocks unchanged. Only the text-table declaration and edition address macro were reconciled with the canonical allocation. Receipt .scratch/readability-route-text-views/assembly-review.json. The later formatting change leaves the reviewed instruction block intact. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed. Rehashed 2026-12-21 after a formatting-only change."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_text.c".hst_ParseDate.GOLD]
@@ -1401352,11 +1401312,11 @@ source_hash = "018c83df04650da4921e565f2630371e2c6d33930153b151ff0325199a6f2b7f"
 evidence = "Inference: very likely original inline assembly in native GOLD parent fcn_004af2f0 at 0x4af1b0, core at 0x4af22a. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_text.c".hchk_Geld.GOLDTL]
-source_hash = "018c83df04650da4921e565f2630371e2c6d33930153b151ff0325199a6f2b7f"
+source_hash = "87136d10359fb2801f44829b8b5a5a46a97b40538183abf50f35c4ade56016c2"
 evidence = "Inference: very likely original inline assembly in native GOLDTL parent fcn_004af2f0 at 0x4af2f0, core at 0x4af36a. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_text.c".hchk_Geld.GOLDDETL]
-source_hash = "018c83df04650da4921e565f2630371e2c6d33930153b151ff0325199a6f2b7f"
+source_hash = "87136d10359fb2801f44829b8b5a5a46a97b40538183abf50f35c4ade56016c2"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly in native GOLDTL parent fcn_004af2f0 at 0x4af2f0, core at 0x4af36a. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_text.c".hchk_Geld.GOLDDE]
@@ -1401459,6 +1401419,14 @@ evidence = "The German base v1.01 gilde.dbg names DrawPolys_D3D. At 0x005a55f9 i
 source_hash = "741019903947b6314e75b4c2c61bbb39c1a076cdb7375b37e4e53d75076b77b0"
 evidence = "The German base v1.01 gilde.dbg names DrawPolys_D3D. At 0x005a55f9 its clipped vertex copy uses the same 11-instruction sequence as the routine at 0x0043ae81 in both Gold DirectDraw clients, including LEA scaling, masked byte count, and three REP MOVS instructions. The Gold diagnostic cites d3_engine.c."
 
+[source.definitions."src/Develop/Units/d3/d3_engine.c".d3_EmitVertex.GOLD]
+source_hash = "e0e7d30d5f8bf611857bbad7f806db940809bb2cf2b17e2362ff1b6e181611fc"
+evidence = "The native body has six equal copies of the plain vertex output, the first at 0x43aa6b: each reloads its pointers from the stack into edi, esi and edx and moves the fields through eax. The compiler emits no such reload in inlined C (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
+
+[source.definitions."src/Develop/Units/d3/d3_engine.c".d3_EmitVertex.GOLDDE]
+source_hash = "e0e7d30d5f8bf611857bbad7f806db940809bb2cf2b17e2362ff1b6e181611fc"
+evidence = "The native body has six equal copies of the plain vertex output, the first at 0x43aa6b: each reloads its pointers from the stack into edi, esi and edx and moves the fields through eax. The compiler emits no such reload in inlined C (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
+
 [source.definitions."src/Develop/Units/script/commands_d3.c".CreateEmitter.GOLDTL]
 source_hash = "b6b70ebde01e405396ad75183c6df72c5884c768b13a3cca7c89bf4c3df861e7"
 evidence = "Inference: very likely original inline assembly in native GOLDTL parent fcn_0040fea0 at 0x40fea0, core at 0x40feb7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/."
@@ -1401538,22 +1401506,6 @@ evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (
 [source.definitions."src/Develop/Units/character/character.c".ch_TrackEnemy.GOLDTL]
 source_hash = "58330633447c957bae465ce9900ab1e9f2c2f58918915ecde7bc3fda0793b69e"
 evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x409268, inside the function. No C statement of MSVC 6 emits it. Reviewed after the character unit move on 2026-12-28. The original native INT3 instructions at 0x00409268 remain in their assertion branches and the source assembly blocks are unchanged."
-
-[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLD]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLDDE]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLDDETL]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_CopyBytes.GOLDTL]
-source_hash = "99fbf81bd38dd2e6a24ad731bb1ec12a7a2e7c8fd62e08533e1abc8025c2cf2e"
-evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x401ab0, 0x401ad9, 0x401aff, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/basic_io/basic_io.c".vfs_FillBytes.GOLD]
 source_hash = "9a82be35ae4cc22e1a2d1ace5e69cceb318b966bef1fd051a6b1ec15e476cd9a"
