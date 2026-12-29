@@ -1,7 +1,11 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Units/units_storage.h"
+#ifdef REBREW_GOLD
+#define D2_STORAGE_SKIP_SHP_BLIT_DATA
+#endif
 #include "Units/d2.v1/d2_storage.h"
+#undef D2_STORAGE_SKIP_SHP_BLIT_DATA
 #include "DieGildeAddOn/windows/windows_storage.h"
 #include "DieGildeAddOn/game/game_storage.h"
 #include "DieGildeAddOn/ai/ai_storage.h"

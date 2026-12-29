@@ -7780,6 +7780,7 @@ instruction, and edition differences.
 
 ### [Profession select dialog](machines/ui/ui-d2-profession-select-dialog.md)
 
+- The profession dialog verifies as RELOC in both DirectDraw editions. Excluding unused sprite blitter declarations restores the native order of the stack reloads.
 - The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.
 - The setup loop creates 15 buttons (index 0 to 14), but the click loops test index 0 to 0xf and so accept one more id (0x5b1).
 - The right and left click tests run in the same frame after MASTER returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.
@@ -8166,6 +8167,7 @@ instruction, and edition differences.
 
 ### [Stammbaum dialog](machines/ui/ui-d2-stammbaum-dialog.md)
 
+- The person sheet d2_ShowSpielerInfoDialog verifies as RELOC in both DirectDraw editions.
 - Read from the GOLDTL listing and decompile of 0x005d0660 to 0x005d1785; the C body was used for names only.
 - The person shown never changes inside this function. A click on a relative opens d2_ShowSpielerInfoDialog for that relative; it does not move the tree.
 - In mode 0xa (bit 8) the dialog ends only through d2_DialogCloseRequested. MASTER (RELOC, MASTER:87) treats it as a count of nested dialog loops to end: each loop call with a nonzero value decrements it and returns 0. d2_ShowSpielerInfoDialog (0x005d1790, RELOC) sets 1 on a right click, which ends only the sheet, and 2 after the player confirms text 0x1f51 and cm_SendChangePlayerIdentity is sent (d2_ShowSpielerInfoDialog:354-361), which ends the sheet and then the tree.

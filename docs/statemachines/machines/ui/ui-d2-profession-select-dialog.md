@@ -105,6 +105,7 @@ stateDiagram-v2
 
 ## Notes
 
+- The profession dialog verifies as RELOC in both DirectDraw editions. Excluding unused sprite blitter declarations restores the native order of the stack reloads.
 - The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.
 - The setup loop creates 15 buttons (index 0 to 14), but the click loops test index 0 to 0xf and so accept one more id (0x5b1).
 - The right and left click tests run in the same frame after MASTER returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table.

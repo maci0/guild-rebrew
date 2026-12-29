@@ -826,7 +826,7 @@
   {
     "functions": ["d2_CollectHostilePersonList"],
     "verdict": "lookup",
-    "reason": "Counts or lists, sorted by lowest favour, persons with favour 33 or less or of the same dynasty as the source."
+    "reason": "Counts or lists, sorted by lowest favour, persons with favour 33 or less or of the same dynasty as the source. Verifies as linked EXACT in both DirectDraw editions."
   },
   {
     "functions": ["d2_CollectOfficePeers"],
