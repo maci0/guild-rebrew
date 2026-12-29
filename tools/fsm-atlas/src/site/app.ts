@@ -6,6 +6,7 @@ import { Sim, type Step } from "../sim";
 import { type Child, KIND_COLORS, LEVELS, REPO, h, plural } from "./dom";
 import { type GraphEntry, functionEntry, renderGraphView } from "./graph-view";
 import { recordRecentMachine, setupPalette } from "./palette";
+import { lifecyclePreview } from "./preview";
 
 type Entry = {
   id: string;
@@ -35,6 +36,8 @@ const main = document.getElementById("main") as HTMLElement;
 const side = document.getElementById("side") as HTMLElement;
 const q = document.getElementById("q") as HTMLInputElement;
 const results = document.getElementById("results") as HTMLUListElement;
+const menu = document.getElementById("menu") as HTMLButtonElement;
+const compact = matchMedia("(max-width: 860px)");
 
 let index: Entry[] = [];
 const byId = new Map<string, Entry>();
@@ -76,6 +79,13 @@ const childrenOf = (id: string): Entry[] => kids.get(id) ?? [];
 
 // ---------- sidebar tree ----------
 
+function setTreeOpen(open: boolean): void {
+  const expanded = compact.matches && open;
+  side.classList.toggle("open", expanded);
+  side.inert = compact.matches && !expanded;
+  menu.setAttribute("aria-expanded", String(expanded));
+}
+
 function treeNode(e: Entry, slice: string): HTMLElement {
   const ch = childrenOf(e.id).filter((c) => c.subsystem === slice);
   const row = h("a", { class: `row${ch.length ? "" : " leaf"}`, href: `#/m/${e.id}`, "data-id": e.id, title: e.summary }, e.title.replaceAll("_", "_\u200b"));
@@ -111,11 +121,15 @@ function renderSide(): void {
 }
 
 function markSide(id: string | null, slice: string | null): void {
-  for (const el of side.querySelectorAll(".row.on")) el.classList.remove("on");
+  for (const el of side.querySelectorAll(".row.on")) {
+    el.classList.remove("on");
+    el.removeAttribute("aria-current");
+  }
   const sel = id ? `.row[data-id="${CSS.escape(id)}"]` : slice ? `.row[data-slice="${CSS.escape(slice)}"]` : null;
   const row = sel ? side.querySelector(sel) : null;
   if (!row) return;
   row.classList.add("on");
+  row.setAttribute("aria-current", "page");
   for (let p = row.parentElement; p && p !== side; p = p.parentElement) if (p instanceof HTMLDetailsElement) p.open = true;
   row.scrollIntoView({ block: "nearest" });
 }
@@ -123,14 +137,18 @@ function markSide(id: string | null, slice: string | null): void {
 // ---------- search ----------
 
 function search(text: string): Entry[] {
-  const terms = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const query = text.trim().toLowerCase();
+  const terms = query.split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
   const scored: [number, Entry][] = [];
   for (const e of index) {
     const title = e.title.toLowerCase();
-    const hay = `${title} ${e.id} ${e.subsystem} ${e.functions.join(" ").toLowerCase()} ${e.summary.toLowerCase()}`;
+    const functions = e.functions.map((name) => name.toLowerCase());
+    const hay = `${title} ${e.id} ${e.subsystem} ${functions.join(" ")} ${e.summary.toLowerCase()}`;
     if (!terms.every((t) => hay.includes(t))) continue;
     let score = e.level;
+    if (title === query || e.id === query) score -= 40;
+    if (functions.includes(query)) score -= 30;
     for (const t of terms) if (title.includes(t) || e.id.includes(t)) score -= 10;
     scored.push([score, e]);
   }
@@ -139,41 +157,59 @@ function search(text: string): Entry[] {
 
 function setupSearch(): void {
   let active = -1;
+  const close = (): void => {
+    results.hidden = true;
+    q.setAttribute("aria-expanded", "false");
+    q.removeAttribute("aria-activedescendant");
+  };
   const show = (): void => {
-    const found = search(q.value);
+    const query = q.value.trim().toLowerCase();
+    const found = search(query);
     active = -1;
+    q.removeAttribute("aria-activedescendant");
     results.replaceChildren(
-      ...found.map((e) => h("li", {}, h("a", { href: `#/m/${e.id}` }, e.title, h("small", {}, `${e.subsystem} · ${e.kind} · ${e.states} states`)))),
+      ...found.map((e, i) => {
+        const match = e.functions.find((name) => name.toLowerCase() === query);
+        return h("li", { role: "presentation" }, h("a", { href: `#/m/${e.id}`, role: "option", id: `search-result-${i}`, tabindex: "-1", "aria-selected": "false" }, e.title, h("small", {}, `${e.subsystem} · ${plural(e.states, "state")}`, match ? h("code", {}, match) : null)));
+      }),
     );
-    if (q.value && !found.length) results.replaceChildren(h("li", {}, h("a", {}, "No machine matches.", h("small", {}, "Try a function name such as he_RunPruegel."))));
-    results.hidden = !q.value;
+    if (query && !found.length) results.replaceChildren(h("li", { class: "search-empty", role: "presentation" }, h("span", { role: "status" }, "No machines found. Try a title or a function name.")));
+    results.hidden = !query;
+    q.setAttribute("aria-expanded", String(!results.hidden));
   };
   q.addEventListener("input", show);
   q.addEventListener("focus", show);
   q.addEventListener("keydown", (ev) => {
     const links = [...results.querySelectorAll("a[href]")] as HTMLAnchorElement[];
-    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    if ((ev.key === "ArrowDown" || ev.key === "ArrowUp") && links.length) {
       ev.preventDefault();
-      active = (active + (ev.key === "ArrowDown" ? 1 : -1) + links.length) % Math.max(links.length, 1);
-      links.forEach((l, i) => {
+      if (results.hidden) show();
+      const visible = [...results.querySelectorAll<HTMLAnchorElement>("a[href]")];
+      const direction = ev.key === "ArrowDown" ? 1 : -1;
+      active = active < 0 ? (direction > 0 ? 0 : visible.length - 1) : (active + direction + visible.length) % visible.length;
+      visible.forEach((l, i) => {
         l.classList.toggle("on", i === active);
+        l.setAttribute("aria-selected", String(i === active));
       });
-      links[active]?.scrollIntoView({ block: "nearest" });
-    } else if (ev.key === "Enter" && links.length) {
+      q.setAttribute("aria-activedescendant", visible[active].id);
+      visible[active].scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "Enter" && links.length && !results.hidden) {
       location.hash = links[Math.max(active, 0)].getAttribute("href") as string;
-      results.hidden = true;
-      q.blur();
+      close();
+      main.focus({ preventScroll: true });
     } else if (ev.key === "Escape") {
-      results.hidden = true;
-      q.blur();
+      close();
     }
   });
+  q.addEventListener("blur", (ev) => {
+    if (ev.relatedTarget instanceof Node && !results.contains(ev.relatedTarget)) close();
+  });
   document.addEventListener("click", (ev) => {
-    if (!(ev.target as HTMLElement).closest(".search") || (ev.target as HTMLElement).closest("a")) results.hidden = true;
+    if (!(ev.target as HTMLElement).closest(".search") || (ev.target as HTMLElement).closest("a")) close();
   });
   document.addEventListener("keydown", (ev) => {
-    const t = ev.target as HTMLElement;
-    if (ev.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) {
+    const target = ev.target instanceof Element ? ev.target : null;
+    if (ev.key === "/" && !ev.ctrlKey && !ev.altKey && !ev.metaKey && !target?.closest('input, select, textarea, [contenteditable]:not([contenteditable="false"])')) {
       ev.preventDefault();
       q.focus();
     }
@@ -220,7 +256,13 @@ function page(...content: Child[]): void {
 // ---------- home ----------
 
 async function viewHome(): Promise<void> {
-  const cov = await loadCoverage();
+  const hash = location.hash;
+  const client = byId.get("game-client");
+  const [cov, preview] = await Promise.all([
+    loadCoverage(),
+    client ? getJson<Machine>(`data/m/${client.id}.json`).catch(() => null) : null,
+  ]);
+  if (location.hash !== hash) return;
   const num = (n: number): string => n.toLocaleString("en-US");
   const total = (f: (e: Entry) => number): number => index.reduce((a, e) => a + f(e), 0);
   const stat = (n: string, label: string): HTMLElement => h("div", { class: "stat" }, h("b", {}, n), h("span", {}, label));
@@ -230,16 +272,22 @@ async function viewHome(): Promise<void> {
   page(
     h(
       "section",
-      { class: "hero atlas-cover" },
-      h("h1", {}, "State Machine Atlas"),
-      h("p", {}, "Explore and run the recovered game logic of Europa 1400: The Guild Gold."),
+      { class: "atlas-intro" },
       h(
         "div",
-        { class: "controls" },
-        surprise ? h("a", { class: "btn primary", href: `#/m/${surprise.id}` }, "Surprise me") : null,
-        h("a", { class: "btn", href: "#/graph" }, "Explore knowledge graph"),
-        h("a", { class: "btn", href: "#/curiosities" }, "Browse curiosities"),
+        { class: "atlas-intro-copy" },
+        h("p", { class: "atlas-edition" }, "Europa 1400 · The Guild Gold"),
+        h("h1", {}, "State Machine Atlas"),
+        h("p", { class: "atlas-deck" }, "Run the recovered game logic, follow its transitions, and trace each state back to the source."),
+        h(
+          "div",
+          { class: "controls" },
+          h("button", { class: "btn primary", type: "button", onclick: () => q.focus() }, "Find a machine"),
+          h("a", { class: "btn", href: "#/graph" }, "Knowledge graph"),
+          surprise ? h("a", { class: "btn", href: `#/m/${surprise.id}` }, "Surprise me") : null,
+        ),
       ),
+      preview ? lifecyclePreview(preview) : null,
     ),
     h(
       "div",
@@ -247,19 +295,9 @@ async function viewHome(): Promise<void> {
       stat(num(index.length), "machines"),
       stat(num(total((e) => e.states)), "states"),
       stat(num(total((e) => e.transitions)), "transitions"),
-      stat(pct(cov.pct), "of the code ruled on"),
+      h("a", { class: "stat", href: "#/coverage" }, h("b", {}, pct(cov.pct)), h("span", {}, "functions ruled on")),
     ),
-    h("div", { class: "section-h" }, h("h2", {}, "How to use it")),
-    h(
-      "div",
-      { class: "howto" },
-      h("div", {}, "Pick a machine from the tree, a slice card or the search box (press /)."),
-      h("div", {}, "Fire events in the simulator panel. Green arcs can be taken now; red dashed arcs are blocked by a guard."),
-      h("div", {}, "Edit any input, internal or output variable, jump to any state, or open a state's sub-machine to go a level deeper."),
-    ),
-    top.length ? h("div", { class: "section-h" }, h("h2", {}, "Start at the top")) : null,
-    top.length ? machineList(top) : null,
-    h("div", { class: "section-h" }, h("h2", {}, "Slices"), kindLegend()),
+    h("div", { class: "section-h" }, h("h2", {}, "Subsystems"), kindLegend()),
     h(
       "div",
       { class: "cards" },
@@ -276,6 +314,8 @@ async function viewHome(): Promise<void> {
         );
       }),
     ),
+    top.length ? h("div", { class: "section-h" }, h("h2", {}, "System overviews")) : null,
+    top.length ? machineList(top) : null,
   );
 }
 
@@ -1168,9 +1208,10 @@ async function route(): Promise<void> {
   const [path, qs = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const [kind, arg] = path.split("/");
   const pages: Record<string, () => Promise<void>> = { coverage: viewCoverage, functions: viewFunctions, questions: viewQuestions, curiosities: viewCuriosities, glossary: viewGlossary };
-  side.classList.remove("open");
-  document.getElementById("menu")?.setAttribute("aria-expanded", "false");
+  setTreeOpen(false);
   results.hidden = true;
+  q.setAttribute("aria-expanded", "false");
+  q.removeAttribute("aria-activedescendant");
   for (const a of document.querySelectorAll(".nav a[data-nav]")) a.classList.toggle("on", a.getAttribute("data-nav") === (kind === "graph" || kind in pages ? kind : kind ? "" : "home"));
   document.querySelector(".nav a.on")?.scrollIntoView({ block: "nearest", inline: "center" });
   try {
@@ -1211,14 +1252,10 @@ async function boot(): Promise<void> {
   for (const list of kids.values()) list.sort((a, b) => a.level - b.level || a.title.localeCompare(b.title));
   renderSide();
   setupSearch();
-  const menu = document.getElementById("menu") as HTMLButtonElement;
-  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(side.classList.toggle("open"))));
   setupPalette({
     entries: () => index,
     loadCuriosities: () => getJson<Curiosity[]>("data/curiosities.json"),
-    toggleTree: () => {
-      menu.setAttribute("aria-expanded", String(side.classList.toggle("open")));
-    },
+    toggleTree: () => setTreeOpen(!side.classList.contains("open")),
     copyLink: () => {
       navigator.clipboard?.writeText(location.href).then(
         () => toast("Link copied"),
@@ -1229,9 +1266,18 @@ async function boot(): Promise<void> {
       location.hash = hash;
     },
   });
-  main.addEventListener("click", () => {
-    side.classList.remove("open");
-    menu.setAttribute("aria-expanded", "false");
+  document.querySelector(".skip")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    main.focus();
+  });
+  compact.addEventListener("change", () => setTreeOpen(false));
+  menu.addEventListener("click", () => setTreeOpen(!side.classList.contains("open")));
+  main.addEventListener("click", () => setTreeOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !event.defaultPrevented && side.classList.contains("open")) {
+      setTreeOpen(false);
+      menu.focus();
+    }
   });
   window.addEventListener("hashchange", route);
   await route();
