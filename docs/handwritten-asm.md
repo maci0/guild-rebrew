@@ -115,6 +115,8 @@ debug catalog supplies the function name.
 
 Gold T&L `main_ReturnFromDebugBreak` executes `INT3` then `RET` at `0x00525e80`. Both DirectDraw editions use reachable `INT3` guards in `he_OpenForm`, `he_CloseForm`, and `ai_MeisterTradeFernEinkauf`. With MSVC 6.0 SP5 Processor Pack `/O2 /Gd /Oi`, `__debugbreak()` emits an external jump and `DebugBreak()` emits an import jump. Inline assembly emits the native breakpoint instruction.
 
+Both DirectDraw editions also trigger `INT3` when `ls_SaveFiguresAndAnimQueue` encounters an invalid figure pointer and when `he_TransportStadtStadt` fails to find the transporter in transit. The latter retries the lookup if execution resumes.
+
 ## ls_AssignSavegameSlot (plain C, checked)
 
 Gold `0x5d3b50`, GoldDE `0x5d3a00`, GoldTL `0x5e0090`, GoldDETL `0x5c15f0`: ordinary compiler code, no asm evidence. Now matched in plain C across all 4 client targets (`EXACT` 161B GoldTL, `RELOC` 161B Gold/GoldDE/GoldDETL). No asm added.

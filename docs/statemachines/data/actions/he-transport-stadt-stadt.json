@@ -160,7 +160,7 @@
         "he_ApplyTransportSpeedModifiers",
         "vCmp"
       ],
-      "doc": "The transporter is still on the road, busy with a character action, or cannot be found, so the transport keeps waiting. A found transporter gets its speed modifiers applied again.",
+      "doc": "The transport keeps waiting while the transporter is on the road, busy, or missing. A found transporter gets its speed modifiers again. If the lookup returns null, both DirectDraw editions trigger a breakpoint before retrying gm_ff_Objekt (GOLD 0x005562a5 and GOLDDE 0x00556055).",
       "src": "0x0055e246"
     }
   ],

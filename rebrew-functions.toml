@@ -1400144,8 +1400144,8 @@ source_hash = "014e2c16382142bbd2e0da8476616a3dd1fd6f27b05162029c25ef21c677c8df"
 evidence = "Inference: very likely original inline assembly. The native 565 and 555 branches each run pushaw (66 60), 16-bit and/shr channel masks into stack byte slots and popaw (66 61) inside a normal compiler frame; MSVC 6 emits pushaw/popaw only for inline pusha/popa. Evidence: docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/loadsave.c".ls_SaveFiguresAndAnimQueue.GOLD]
-source_hash = "6771d2deb2be683b43c8d1fcd565b6a8146eff9b765253ed3a373556e1185449"
-evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd after the m_is_tracked check; C has no construct that emits it Rehashed 2026-12-21 after a formatting-only change."
+source_hash = "557dac4d5cf2814cefba23d50d6bf58b62217a15e9874cfe68bfbcf6bacb1871"
+evidence = "Native Europa1400Gold.exe executes INT3 at 0x0051b1dd when the queued figure's pointer validation fails. Execution can resume in the same function. The pinned MSVC 6.0 SP5 Processor Pack emits an external transfer for __debugbreak and an import transfer for DebugBreak under /O2 /Gd /Oi (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/loadsave.c".ls_SaveFiguresAndAnimQueue.GOLDDE]
 source_hash = "557dac4d5cf2814cefba23d50d6bf58b62217a15e9874cfe68bfbcf6bacb1871"
@@ -1400887,12 +1400887,12 @@ source_hash = "f061bbbad04600a67a373fa1e45dfdacadd96ba9429e1dcbae5dc198de1b0f21"
 evidence = "The native GOLDDETL body at 0x00544190 has one int 3 (byte 0xCC) at 0x00544685, in the branch taken when no transporter is found; its 417 instructions have the same offsets and mnemonics as GOLDTL 0x0055df80. MSVC 6 C has no construct that emits a bare 0xCC."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/he_actions.c".he_TransportStadtStadt.GOLD]
-source_hash = "6c0cb520f401c8f12c786a8e041c015f6a14c01c241f9c2a0a0798110bea33a9"
-evidence = "The native GOLD body at 0x00555db0 has one int 3 (byte 0xCC) in the branch taken when no transporter is found, followed by the repeated gm_QueryEntities call and the epilogue; the function compares RELOC 1304/1304 with this single __asm int 3 block, and MSVC 6 C has no construct that emits a bare breakpoint. No other assembly is present."
+source_hash = "f061bbbad04600a67a373fa1e45dfdacadd96ba9429e1dcbae5dc198de1b0f21"
+evidence = "Native Europa1400Gold.exe executes INT3 at 0x005562a5 when the transporter search returns null, before calling gm_ff_Objekt again. Execution can resume in the same function. The pinned MSVC 6.0 SP5 Processor Pack emits an external transfer for __debugbreak and an import transfer for DebugBreak under /O2 /Gd /Oi (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/he_actions.c".he_TransportStadtStadt.GOLDDE]
-source_hash = "6c0cb520f401c8f12c786a8e041c015f6a14c01c241f9c2a0a0798110bea33a9"
-evidence = "The native GOLDDE body at 0x00555b60 has one int 3 (byte 0xCC) at 0x00556055, in the branch taken when no transporter is found; its 417 instructions have the same offsets and mnemonics as GOLD 0x00555db0. MSVC 6 C has no construct that emits a bare 0xCC."
+source_hash = "f061bbbad04600a67a373fa1e45dfdacadd96ba9429e1dcbae5dc198de1b0f21"
+evidence = "Native GildeGold.exe executes INT3 at 0x00556055 when the transporter search returns null, before calling gm_ff_Objekt again. Execution can resume in the same function. The pinned MSVC 6.0 SP5 Processor Pack emits an external transfer for __debugbreak and an import transfer for DebugBreak under /O2 /Gd /Oi (docs/handwritten-asm.md, int 3 checks)."
 
 [source.definitions."src/Develop/Units/d3/d3_core.c".d3_CreateFloor.GOLDTL]
 source_hash = "c7b1c94b6b5f1466e7f195b044e1896d1e920e942ffdae2fb5b5956362974508"
