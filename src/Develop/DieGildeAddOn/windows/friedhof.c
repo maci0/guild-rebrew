@@ -3001,7 +3001,7 @@ void d2_ShowHauntingDialog(char* subject)
 					}
 					req[4] = 0x88;
 					req[0x36] = 2;
-					((HE_MESSAGE_88*) req)->f_64 = n;
+					((HE_MESSAGE_88*) req)->health_cost = n;
 					((HE_MESSAGE_HEADER*) req)->owner_entity_id.s32 =
 						*&((ENTITY_RECORD*) ((((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)) -
 											 4))[*(unsigned short*) (subject + 0x27)]
@@ -3011,14 +3011,16 @@ void d2_ShowHauntingDialog(char* subject)
 					((HE_MESSAGE_HEADER*) req)->game_time_hour.s32 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 					((HE_MESSAGE_HEADER*) req)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 					((HE_MESSAGE_HEADER*) req)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
-					((HE_MESSAGE_88*) req)->f_5c = ((ENTITY_SLOT*) v)->entity_id.s32;
-					((HE_MESSAGE_88*) req)->f_60 = hh->entity_id.s32;
+					((HE_MESSAGE_88*) req)->victim_entity_id = ((ENTITY_SLOT*) v)->entity_id.s32;
+					((HE_MESSAGE_88*) req)->actor_entity_id = hh->entity_id.s32;
 					((HE_MESSAGE_HEADER*) req)->actor_entity_id = hh->entity_id.s32;
 					if (((ENTITY_SLOT*) v)->current_building.s32 != 0) {
-						((HE_MESSAGE_88*) req)->f_58 = *(int*) (((ENTITY_SLOT*) v)->current_building.s32 + 1);
+						((HE_MESSAGE_88*) req)->destination_building_id =
+							*(int*) (((ENTITY_SLOT*) v)->current_building.s32 + 1);
 					}
 					else if (((ENTITY_SLOT*) v)->home_building.s32 != 0) {
-						((HE_MESSAGE_88*) req)->f_58 = *(int*) (((ENTITY_SLOT*) v)->home_building.s32 + 1);
+						((HE_MESSAGE_88*) req)->destination_building_id =
+							*(int*) (((ENTITY_SLOT*) v)->home_building.s32 + 1);
 					}
 					else {
 						F8 f;
@@ -3035,7 +3037,7 @@ void d2_ShowHauntingDialog(char* subject)
 							100.0f,
 							&flag
 						);
-						((HE_MESSAGE_88*) req)->f_58 = flag;
+						((HE_MESSAGE_88*) req)->destination_building_id = flag;
 					}
 					id = cm_SendCopyEntityData(req);
 					while (id != -1 && cm_GetCommandStatus(id) == 0) {

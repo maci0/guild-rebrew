@@ -401,9 +401,9 @@ void misc_Theatre(void)
 			if (k == item[9]) {
 				m[8] = 5;
 				m[0x26] = 0x20;
-				m_record->f_14 = -1;
+				m_record->building_entity_id = -1;
 				m[0x30] = 2;
-				m_record->f_c =
+				m_record->sender_entity_id =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				*(int*) (m + 0x34) = ((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[5].entity_id;
 				*(int*) (m + 0x38) =
@@ -450,9 +450,9 @@ void misc_Theatre(void)
 				r = gm_StartFilteredEntitySearch(1, 5, 7);
 				m[8] = 6;
 				m[0x26] = 0x20;
-				m_record->f_14 = r->entity_id.s32;
+				m_record->building_entity_id = r->entity_id.s32;
 				m[0x30] = 2;
-				m_record->f_c =
+				m_record->sender_entity_id =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				*(int*) (m + 0x34) =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
@@ -465,9 +465,9 @@ void misc_Theatre(void)
 			else if (k == item[8]) {
 				m[8] = 9;
 				m[0x26] = 0x20;
-				m_record->f_14 = -1;
+				m_record->building_entity_id = -1;
 				m[0x30] = 1;
-				m_record->f_c =
+				m_record->sender_entity_id =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				*(int*) (m + 0x34) =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
@@ -476,12 +476,12 @@ void misc_Theatre(void)
 			else if (k == item[4]) {
 				m[8] = 8;
 				m[0x30] = 1;
-				m_record->f_c =
+				m_record->sender_entity_id =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				*(int*) (m + 0x34) =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				m[0x26] = 0x20;
-				m_record->f_14 = -1;
+				m_record->building_entity_id = -1;
 				cut_ExecuteCutscene(m);
 				main_ExitGameLoopFlag = 0;
 			}
@@ -489,7 +489,7 @@ void misc_Theatre(void)
 				memset(m, 0, sizeof(m));
 				m[8] = 7;
 				m[0x30] = 2;
-				m_record->f_c =
+				m_record->sender_entity_id =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				*(int*) (m + 0x34) =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
@@ -497,7 +497,7 @@ void misc_Theatre(void)
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				*(pos14_7f4c00*) &m[0x18] = *&gm_ClockTimestampNow;
 				m[0x26] = 0x20;
-				m_record->f_14 = -1;
+				m_record->building_entity_id = -1;
 				cut_ExecuteCutscene(m);
 				main_ExitGameLoopFlag = 0;
 			}
@@ -518,10 +518,10 @@ void misc_Theatre(void)
 				if (r != 0) {
 					m[8] = 0xa;
 					m[0x26] = 0x22;
-					m_record->f_14 = -1;
+					m_record->building_entity_id = -1;
 					m[0x30] = i;
 					*(int*) (m + 0x80) = 0x3e80;
-					m_record->f_c =
+					m_record->sender_entity_id =
 						((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 					*(int*) (m + 0x7c) = r->entity_id.s32;
 					*(pos14_7f4c00*) &m[0x18] = *&gm_ClockTimestampNow;
@@ -584,9 +584,9 @@ void misc_Theatre(void)
 				memset(m, 0, sizeof(m));
 				m[8] = 4;
 				m[0x26] = 0x22;
-				m_record->f_14 = -1;
+				m_record->building_entity_id = -1;
 				m[0x30] = 2;
-				m_record->f_c =
+				m_record->sender_entity_id =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				((CM_CUTSCENE_PACKET_04*) m)->actor_entity_id =
 					((EntityStruct*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
@@ -1113,13 +1113,13 @@ void d2_BroadcastCutscene0xa2(char* p)
 	memset(msg, 0, sizeof(msg));
 	msg[8] = 3;
 	msg[0x26] = 0xa2;
-	((CM_CUTSCENE_PACKET_03*) msg)->f_14 = -1;
+	((CM_CUTSCENE_PACKET_03*) msg)->building_entity_id = -1;
 	msg[0x30] = 2;
-	((CM_CUTSCENE_PACKET_03*) msg)->f_c =
+	((CM_CUTSCENE_PACKET_03*) msg)->sender_entity_id =
 		((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
-	((CM_CUTSCENE_PACKET_03*) msg)->f_34 =
+	((CM_CUTSCENE_PACKET_03*) msg)->actor_entity_id =
 		((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[e->slot_index.u16].entity_id;
-	((CM_CUTSCENE_PACKET_03*) msg)->f_38 = ((ENTITY_SLOT*) par)->entity_id.s32;
+	((CM_CUTSCENE_PACKET_03*) msg)->target_entity_id = ((ENTITY_SLOT*) par)->entity_id.s32;
 	msg[0x7c] = 9;
 	for (i = 0; i < 16; i++) {
 		((int*) (msg + 0xc0))[i] = -1;
@@ -1140,7 +1140,7 @@ void d2_BroadcastCutscene0xa2(char* p)
 	else {
 		gm_EquipDuelist(msg, p[0x28]);
 	}
-	((CM_CUTSCENE_PACKET_03*) msg)->f_10c = e->entity_id.s32;
+	((CM_CUTSCENE_PACKET_03*) msg)->target_building_id = e->entity_id.s32;
 	n = 0;
 	for (i = 0; i < HOUSES; i++) {
 		if (n >= 4) {
@@ -1154,7 +1154,7 @@ void d2_BroadcastCutscene0xa2(char* p)
 			n++;
 		}
 	}
-	((CM_CUTSCENE_PACKET_03*) msg)->f_18 = (*(int*) &gm_ClockTimestampNow);
+	((CM_CUTSCENE_PACKET_03*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
 	((CM_CUTSCENE_PACKET_03*) msg)->game_time_hour = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
 	((CM_CUTSCENE_PACKET_03*) msg)->game_time_slice_dword = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 	((CM_CUTSCENE_PACKET_03*) msg)->game_time_tail_word = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));

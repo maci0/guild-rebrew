@@ -12730,12 +12730,12 @@ void d2_ChooseNewLoan(char* p)
 			((HE_MESSAGE_HEADER*) ev)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 			((HE_MESSAGE_HEADER*) ev)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 			ev[0x36] = 0x12;
-			((HE_MESSAGE_23*) ev)->f_58 = *(int*) (p + 1);
-			((HE_MESSAGE_23*) ev)->f_5c =
+			((HE_MESSAGE_23*) ev)->lender_building_id = *(int*) (p + 1);
+			((HE_MESSAGE_23*) ev)->borrower_entity_id =
 				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c);
-			((HE_MESSAGE_23*) ev)->f_60 = list[i].n;
-			((HE_MESSAGE_23*) ev)->f_64 = list[i].x;
-			((HE_MESSAGE_23*) ev)->f_6c = list[i].y;
+			((HE_MESSAGE_23*) ev)->principal_amount = list[i].n;
+			((HE_MESSAGE_23*) ev)->term_days = list[i].x;
+			((HE_MESSAGE_23*) ev)->interest_rate_percent = list[i].y;
 			cm_RequestTransferCurrencyNoKill(
 				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c),
 				*(int*) (p + 1),
@@ -12825,12 +12825,12 @@ void d2_ChooseNewLoan(char* p)
 			((HE_MESSAGE_HEADER*) ev)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 			((HE_MESSAGE_HEADER*) ev)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 			ev[0x36] = 0x12;
-			((HE_MESSAGE_23*) ev)->f_58 = *(int*) (p + 1);
-			((HE_MESSAGE_23*) ev)->f_5c =
+			((HE_MESSAGE_23*) ev)->lender_building_id = *(int*) (p + 1);
+			((HE_MESSAGE_23*) ev)->borrower_entity_id =
 				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
-			((HE_MESSAGE_23*) ev)->f_60 = list[i].n;
-			((HE_MESSAGE_23*) ev)->f_64 = list[i].x;
-			((HE_MESSAGE_23*) ev)->f_6c = list[i].y;
+			((HE_MESSAGE_23*) ev)->principal_amount = list[i].n;
+			((HE_MESSAGE_23*) ev)->term_days = list[i].x;
+			((HE_MESSAGE_23*) ev)->interest_rate_percent = list[i].y;
 			cm_RequestTransferCurrencyNoKill(
 				((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id,
 				*(int*) (p + 1),

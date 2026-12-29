@@ -7152,12 +7152,12 @@ int d2_RunAction0x35Dialog(unsigned short* obj)
 					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
 				((HE_MESSAGE_HEADER*) ev)->target_entity_id.s32 =
 					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
-				((HE_MESSAGE_35*) ev)->f_58 = (*(int*) &gm_ClockTimestampNow);
-				((HE_MESSAGE_35*) ev)->f_5c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
-				((HE_MESSAGE_35*) ev)->f_60 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
-				((HE_MESSAGE_35*) ev)->f_64 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
+				((HE_MESSAGE_35*) ev)->game_time = (*(int*) &gm_ClockTimestampNow);
+				((HE_MESSAGE_35*) ev)->game_time_hour = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+				((HE_MESSAGE_35*) ev)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+				((HE_MESSAGE_35*) ev)->game_time_tail = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 				ev[0x6d] = gm_RandomMod(0x1d);
-				((HE_MESSAGE_35*) ev)->f_68 = *(int*) (obj + 2);
+				((HE_MESSAGE_35*) ev)->target_entity_id = *(int*) (obj + 2);
 				cm_SendCopyEntityData(ev);
 				res = 1;
 				d2_DialogCloseRequested = 1;

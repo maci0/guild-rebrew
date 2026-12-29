@@ -572,16 +572,16 @@ int ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
-	((HE_MESSAGE_99*) msg)->f_60 = p->entity_id.s32;
-	((HE_MESSAGE_99*) msg)->f_64 = -1;
-	((HE_MESSAGE_99*) msg)->f_5c = *(int*) (ctx + 0xc);
-	((HE_MESSAGE_99*) msg)->f_68 = 4;
-	((HE_MESSAGE_99*) msg)->f_6c = 0;
+	((HE_MESSAGE_99*) msg)->target_entity_id = p->entity_id.s32;
+	((HE_MESSAGE_99*) msg)->assassin_entity_id = -1;
+	((HE_MESSAGE_99*) msg)->home_building_id = *(int*) (ctx + 0xc);
+	((HE_MESSAGE_99*) msg)->mission_mode = 4;
+	((HE_MESSAGE_99*) msg)->mission_param = 0;
 	if (p->current_building.p != 0) {
-		((HE_MESSAGE_99*) msg)->f_58 = *(int*) (p->current_building.p + 1);
+		((HE_MESSAGE_99*) msg)->destination_building_id = *(int*) (p->current_building.p + 1);
 	}
 	else if (p->home_building.p != 0) {
-		((HE_MESSAGE_99*) msg)->f_58 = *(int*) (p->home_building.p + 1);
+		((HE_MESSAGE_99*) msg)->destination_building_id = *(int*) (p->home_building.p + 1);
 	}
 	else {
 		found = -1;
@@ -589,7 +589,7 @@ int ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
 			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
-		((HE_MESSAGE_99*) msg)->f_58 = found;
+		((HE_MESSAGE_99*) msg)->destination_building_id = found;
 	}
 	cm_SendCopyEntityData(msg);
 	return 1;
@@ -620,16 +620,16 @@ int ai_RunSecretRoomMode1(char* entity, char* request, char* params)
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
-	((HE_MESSAGE_99*) msg)->f_60 = p->entity_id.s32;
-	((HE_MESSAGE_99*) msg)->f_5c = *(int*) (request + 0xc);
-	((HE_MESSAGE_99*) msg)->f_64 = -1;
-	((HE_MESSAGE_99*) msg)->f_68 = 1;
-	((HE_MESSAGE_99*) msg)->f_6c = *(int*) (params + 0x10);
+	((HE_MESSAGE_99*) msg)->target_entity_id = p->entity_id.s32;
+	((HE_MESSAGE_99*) msg)->home_building_id = *(int*) (request + 0xc);
+	((HE_MESSAGE_99*) msg)->assassin_entity_id = -1;
+	((HE_MESSAGE_99*) msg)->mission_mode = 1;
+	((HE_MESSAGE_99*) msg)->mission_param = *(int*) (params + 0x10);
 	if (p->current_building.p != 0) {
-		((HE_MESSAGE_99*) msg)->f_58 = *(int*) (p->current_building.p + 1);
+		((HE_MESSAGE_99*) msg)->destination_building_id = *(int*) (p->current_building.p + 1);
 	}
 	else if (p->home_building.p != 0) {
-		((HE_MESSAGE_99*) msg)->f_58 = *(int*) (p->home_building.p + 1);
+		((HE_MESSAGE_99*) msg)->destination_building_id = *(int*) (p->home_building.p + 1);
 	}
 	else {
 		found = -1;
@@ -637,7 +637,7 @@ int ai_RunSecretRoomMode1(char* entity, char* request, char* params)
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
 			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
-		((HE_MESSAGE_99*) msg)->f_58 = found;
+		((HE_MESSAGE_99*) msg)->destination_building_id = found;
 	}
 	cm_SendCopyEntityData(msg);
 	return 1;
@@ -669,16 +669,16 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params)
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
-	((HE_MESSAGE_99*) msg)->f_60 = p->entity_id.s32;
-	((HE_MESSAGE_99*) msg)->f_5c = *(int*) (request + 0xc);
-	((HE_MESSAGE_99*) msg)->f_64 = -1;
-	((HE_MESSAGE_99*) msg)->f_68 = 2;
-	((HE_MESSAGE_99*) msg)->f_6c = *(int*) (params + 0x10);
+	((HE_MESSAGE_99*) msg)->target_entity_id = p->entity_id.s32;
+	((HE_MESSAGE_99*) msg)->home_building_id = *(int*) (request + 0xc);
+	((HE_MESSAGE_99*) msg)->assassin_entity_id = -1;
+	((HE_MESSAGE_99*) msg)->mission_mode = 2;
+	((HE_MESSAGE_99*) msg)->mission_param = *(int*) (params + 0x10);
 	if (p->current_building.p != 0) {
-		((HE_MESSAGE_99*) msg)->f_58 = *(int*) (p->current_building.p + 1);
+		((HE_MESSAGE_99*) msg)->destination_building_id = *(int*) (p->current_building.p + 1);
 	}
 	else if (p->home_building.p != 0) {
-		((HE_MESSAGE_99*) msg)->f_58 = *(int*) (p->home_building.p + 1);
+		((HE_MESSAGE_99*) msg)->destination_building_id = *(int*) (p->home_building.p + 1);
 	}
 	else {
 		found = -1;
@@ -686,7 +686,7 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params)
 		f.b = 0;
 		((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
 			 amt_SelectBuilding)((char*) p, 0, f, 0, 100.0f, &found);
-		((HE_MESSAGE_99*) msg)->f_58 = found;
+		((HE_MESSAGE_99*) msg)->destination_building_id = found;
 	}
 	cm_SendCopyEntityData(msg);
 	return 1;
@@ -712,17 +712,17 @@ int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x36] = 2;
-	((HE_MESSAGE_99*) msg)->f_5c = *(int*) (request + 0xc);
-	((HE_MESSAGE_99*) msg)->f_60 = -1;
-	((HE_MESSAGE_99*) msg)->f_64 = -1;
-	((HE_MESSAGE_99*) msg)->f_68 = 3;
-	((HE_MESSAGE_99*) msg)->f_6c = *(int*) (params + 0x10);
+	((HE_MESSAGE_99*) msg)->home_building_id = *(int*) (request + 0xc);
+	((HE_MESSAGE_99*) msg)->target_entity_id = -1;
+	((HE_MESSAGE_99*) msg)->assassin_entity_id = -1;
+	((HE_MESSAGE_99*) msg)->mission_mode = 3;
+	((HE_MESSAGE_99*) msg)->mission_param = *(int*) (params + 0x10);
 	found = -1;
 	filter.mask = 0x7b4c4a0;
 	filter.b = 0;
 	((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
 		 amt_SelectBuilding)(entity, 0, filter, 0, 100.0f, &found);
-	((HE_MESSAGE_99*) msg)->f_58 = found;
+	((HE_MESSAGE_99*) msg)->destination_building_id = found;
 	cm_SendCopyEntityData(msg);
 	return 1;
 }

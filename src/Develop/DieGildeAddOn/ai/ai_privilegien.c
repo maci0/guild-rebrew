@@ -1506,12 +1506,12 @@ int aip_ExecPamphlet(char* actor, int unused, char* x)
 	msg[0x36] = 2;
 	((HE_MESSAGE_HEADER*) msg)->owner_entity_id.s32 = *(int*) (actor + 4);
 	((HE_MESSAGE_HEADER*) msg)->target_entity_id.s32 = *(int*) (actor + 4);
-	((HE_MESSAGE_35*) msg)->f_58 = (*(int*) &gm_ClockTimestampNow);
-	((HE_MESSAGE_35*) msg)->f_5c = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
-	((HE_MESSAGE_35*) msg)->f_60 = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
-	((HE_MESSAGE_35*) msg)->f_64 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
+	((HE_MESSAGE_35*) msg)->game_time = (*(int*) &gm_ClockTimestampNow);
+	((HE_MESSAGE_35*) msg)->game_time_hour = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4));
+	((HE_MESSAGE_35*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
+	((HE_MESSAGE_35*) msg)->game_time_tail = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 	msg[0x6d] = gm_RandomMod(0x1d);
-	((HE_MESSAGE_35*) msg)->f_68 = target->entity_id.s32;
+	((HE_MESSAGE_35*) msg)->target_entity_id = target->entity_id.s32;
 	cm_SendLogAction("aip_ExecPamphlet");
 	cm_SendCopyEntityData(msg);
 	cm_SendTraceEnd("aip_ExecPamphlet");

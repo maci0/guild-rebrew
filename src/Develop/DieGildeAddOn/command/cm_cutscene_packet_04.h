@@ -8,8 +8,8 @@ typedef struct CM_CUTSCENE_PACKET_04 {
 	unsigned char pad_0[0xc];   /* +0x000 */
 	int sender_entity_id;       /* +0x00c */
 	unsigned char pad_10[0x4];  /* +0x010 */
-	int f_14;                   /* +0x014 */
-	int f_18;                   /* +0x018 */
+	int building_entity_id;     /* +0x014 */
+	int game_time;              /* +0x018 */
 	int game_time_hour;         /* +0x01c */
 	int game_time_slice_dword;  /* +0x020 */
 	short game_time_tail_word;  /* +0x024 */

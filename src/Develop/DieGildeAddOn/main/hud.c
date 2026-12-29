@@ -13436,7 +13436,7 @@ void d2_DispatchDebugHotkey(void)
 		memset(slot_buf, 0, sizeof(slot_buf));
 		slot_buf[8] = 4;
 		slot_buf[0x26] = 0x22;
-		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_14 = -1;
+		((CM_CUTSCENE_PACKET_04*) slot_buf)->building_entity_id = -1;
 		slot_buf[0x30] = 2;
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->sender_entity_id =
 			((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
@@ -13591,14 +13591,14 @@ void d2_DispatchDebugHotkey(void)
 				break;
 			}
 		}
-		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_c =
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->sender_entity_id =
 			((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_id;
-		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_34 = ((CM_CUTSCENE_PACKET_06*) slot_buf)->f_c;
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->actor_entity_id = ((CM_CUTSCENE_PACKET_06*) slot_buf)->sender_entity_id;
 		slot_buf[8] = 6;
 		slot_buf[0x26] = 0x20;
-		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_14 = -1;
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->building_entity_id = -1;
 		slot_buf[0x30] = 2;
-		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_38 =
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->target_entity_id =
 			((HOTKEY_SLOT*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[n].entity_id;
 		*(pos14_7f4c00*) (slot_buf + 0x18) = gm_ClockTimestampNow;
 		gm_AddTime((pos14_7f4c00*) (slot_buf + 0x18), 0, 0x1e, 0);

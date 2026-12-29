@@ -3092,23 +3092,23 @@ void he_RunWerbung(char* action_record)
 				/* clang-format on */
 #endif
 			}
-			((CM_CUTSCENE_PACKET_06*) nachricht)->f_34 = werber->entity_id.s32;
-			((CM_CUTSCENE_PACKET_06*) nachricht)->f_38 = zielperson->entity_id.s32;
+			((CM_CUTSCENE_PACKET_06*) nachricht)->actor_entity_id = werber->entity_id.s32;
+			((CM_CUTSCENE_PACKET_06*) nachricht)->target_entity_id = zielperson->entity_id.s32;
 			nachricht[8] = 6;
 			nachricht[0x26] = 0xb2;
-			msg_record->f_14 = -1;
+			msg_record->building_entity_id = -1;
 			nachricht[0x30] = 2;
-			msg_record->f_c =
+			msg_record->sender_entity_id =
 				*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) + gm_LocalPlayerSlot * 0x21c);
 			*(pos14_7f4c00*) (nachricht + 0x18) = gm_ClockTimestampNow;
 			gm_AddTime((pos14_7f4c00*) (nachricht + 0x18), 2, 0, 0);
-			((CM_CUTSCENE_PACKET_06*) nachricht)->f_1e = 0;
-			if (msg_record->f_1c.u16 > 0x16) {
-				msg_record->f_18 = msg_record->f_18 + 1;
-				msg_record->f_1c.u16 = 0xb;
+			((CM_CUTSCENE_PACKET_06*) nachricht)->game_time_minute = 0;
+			if (msg_record->game_time_hour.u16 > 0x16) {
+				msg_record->game_time = msg_record->game_time + 1;
+				msg_record->game_time_hour.u16 = 0xb;
 			}
-			else if (msg_record->f_1c.u16 < 7) {
-				msg_record->f_1c.u16 = 0xb;
+			else if (msg_record->game_time_hour.u16 < 7) {
+				msg_record->game_time_hour.u16 = 0xb;
 			}
 			action_record[0xbb] = 1;
 			*(pos14_7f4c00*) (action_record + 0x52) = *(pos14_7f4c00*) (nachricht + 0x18);
@@ -4351,7 +4351,7 @@ void he_RunDuellCutscene(Order_54fd60* o)
 				memset(msg, 0, sizeof(msg));
 				msg[8] = 4;
 				msg[0x26] = 0xa2;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
+				((CM_CUTSCENE_PACKET_04*) msg)->building_entity_id = -1;
 				msg[0x30] = 2;
 				((CM_CUTSCENE_PACKET_04*) msg)->sender_entity_id =
 					*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4) +
@@ -5235,12 +5235,12 @@ void he_RunNachwuchs(char* action)
 
 				rec_id = rec->entity_id.s32;
 				memset((char*) msg, 0, sizeof(msg));
-				((CM_CUTSCENE_PACKET_07*) msg)->f_c = entry->entity_id.s32;
-				((CM_CUTSCENE_PACKET_07*) msg)->f_34 = entry->entity_id.s32;
-				((CM_CUTSCENE_PACKET_07*) msg)->f_38 = rec_id;
+				((CM_CUTSCENE_PACKET_07*) msg)->sender_entity_id = entry->entity_id.s32;
+				((CM_CUTSCENE_PACKET_07*) msg)->actor_entity_id = entry->entity_id.s32;
+				((CM_CUTSCENE_PACKET_07*) msg)->target_entity_id = rec_id;
 				((CM_CUTSCENE_PACKET_07*) msg)->pad_0[8] = 7;
 				((CM_CUTSCENE_PACKET_07*) msg)->pad_26[0] = 0x20;
-				((CM_CUTSCENE_PACKET_07*) msg)->f_14 = -1;
+				((CM_CUTSCENE_PACKET_07*) msg)->building_entity_id = -1;
 				((CM_CUTSCENE_PACKET_07*) msg)->pad_26[10] = 2;
 				*(pos14_7f4c00*) (msg + 0x18) = gm_ClockTimestampNow;
 				gm_AddTime((char*) msg + 0x18, 0, 0x1e, 0);
@@ -6909,14 +6909,14 @@ void he_RunUmlandPatrol(char* obj)
 					memset(msg, 0, sizeof(msg));
 					msg[8] = 3;
 					msg[0x26] = 0xa2;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_14 = -1;
+					((CM_CUTSCENE_PACKET_03*) msg)->building_entity_id = -1;
 					0x30 [msg] = 2;
 					msg[0x7c] = 4;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_c =
+					((CM_CUTSCENE_PACKET_03*) msg)->sender_entity_id =
 						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + gm_LocalPlayerSlot * 0x21c + 4);
-					((CM_CUTSCENE_PACKET_03*) msg)->f_34 =
+					((CM_CUTSCENE_PACKET_03*) msg)->actor_entity_id =
 						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + h_obj * 0x21c + 4);
-					((CM_CUTSCENE_PACKET_03*) msg)->f_38 =
+					((CM_CUTSCENE_PACKET_03*) msg)->target_entity_id =
 						*(int*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) + h_found * 0x21c + 4);
 					for (i = 0; i < 0x10; i++) {
 						*(int*) (msg + 0xc0 + i * 4) = -1;
@@ -6940,10 +6940,10 @@ void he_RunUmlandPatrol(char* obj)
 							j++;
 						}
 					}
-					((CM_CUTSCENE_PACKET_03*) msg)->f_100 = -1;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_104 = -1;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_108 = -1;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_10c = ((HE_ACTION_RECORD*) obj)->f_cc.s32;
+					((CM_CUTSCENE_PACKET_03*) msg)->cart_object_id_0 = -1;
+					((CM_CUTSCENE_PACKET_03*) msg)->cart_object_id_1 = -1;
+					((CM_CUTSCENE_PACKET_03*) msg)->cart_object_id_2 = -1;
+					((CM_CUTSCENE_PACKET_03*) msg)->target_building_id = ((HE_ACTION_RECORD*) obj)->f_cc.s32;
 					*(pos14_7f4c00*) (msg + 0x18) = gm_ClockTimestampNow;
 					gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0, 0x1e, 0);
 					((HE_ACTION_RECORD*) obj)->f_d8 = cm_EnqueueStagedPacket(msg);

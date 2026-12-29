@@ -6947,11 +6947,11 @@ int am_ExecKreditNehmen(char* actor, char* action, char* terms)
 			((HE_MESSAGE_HEADER*) msg)->game_time_slice = (*(int*) ((char*) &gm_ClockTimestampNow + 0x8));
 			((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = (*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 			msg[0x36] = 0x12;
-			((HE_MESSAGE_23*) msg)->f_58 = p1->entity_id.s32;
-			((HE_MESSAGE_23*) msg)->f_5c = *(int*) (actor + 4);
-			((HE_MESSAGE_23*) msg)->f_60 = credit_terms->principal_amount;
-			((HE_MESSAGE_23*) msg)->f_64 = credit_terms->term_days;
-			((HE_MESSAGE_23*) msg)->f_6c = credit_terms->interest_rate_percent;
+			((HE_MESSAGE_23*) msg)->lender_building_id = p1->entity_id.s32;
+			((HE_MESSAGE_23*) msg)->borrower_entity_id = *(int*) (actor + 4);
+			((HE_MESSAGE_23*) msg)->principal_amount = credit_terms->principal_amount;
+			((HE_MESSAGE_23*) msg)->term_days = credit_terms->term_days;
+			((HE_MESSAGE_23*) msg)->interest_rate_percent = credit_terms->interest_rate_percent;
 			v = credit_terms->principal_amount;
 			cm_SendLogAction((int) "AI Kredit");
 			cm_RequestMoveCredits(

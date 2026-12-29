@@ -789,17 +789,18 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 							(*(short*) ((char*) &gm_ClockTimestampNow + 0xc));
 						msg[4] = 0x99;
 						msg[0x36] = 2;
-						((HE_MESSAGE_99*) msg)->f_60 = ((ENTITY_SLOT*) sel)->entity_id.s32;
-						((HE_MESSAGE_99*) msg)->f_64 = -1;
-						((HE_MESSAGE_99*) msg)->f_68 = 4;
-						((HE_MESSAGE_99*) msg)->f_5c = id;
+						((HE_MESSAGE_99*) msg)->target_entity_id = ((ENTITY_SLOT*) sel)->entity_id.s32;
+						((HE_MESSAGE_99*) msg)->assassin_entity_id = -1;
+						((HE_MESSAGE_99*) msg)->mission_mode = 4;
+						((HE_MESSAGE_99*) msg)->home_building_id = id;
 						current = ((ENTITY_SLOT*) sel)->current_building.p;
-						((HE_MESSAGE_99*) msg)->f_6c = 0;
+						((HE_MESSAGE_99*) msg)->mission_param = 0;
 						if (current != 0) {
-							((HE_MESSAGE_99*) msg)->f_58 = *(int*) (current + 1);
+							((HE_MESSAGE_99*) msg)->destination_building_id = *(int*) (current + 1);
 						}
 						else if (((ENTITY_SLOT*) sel)->home_building.p != 0) {
-							((HE_MESSAGE_99*) msg)->f_58 = *(int*) (((ENTITY_SLOT*) sel)->home_building.p + 1);
+							((HE_MESSAGE_99*) msg)->destination_building_id =
+								*(int*) (((ENTITY_SLOT*) sel)->home_building.p + 1);
 						}
 						else {
 							int tmp = -1;
@@ -816,7 +817,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 								100.0f,
 								&tmp
 							);
-							((HE_MESSAGE_99*) msg)->f_58 = tmp;
+							((HE_MESSAGE_99*) msg)->destination_building_id = tmp;
 						}
 						id = cm_SendCopyEntityData(msg);
 					}

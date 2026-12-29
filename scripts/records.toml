@@ -2179,6 +2179,17 @@ include = "Develop/DieGildeAddOn/command/cm_cutscene_header.h"
 stride = 0x34
 seed_locals = ["he_RunCourtship:msg", "d2_RunTheatreCutscenePicker:m"]
 
+[records.cm_cutscene_header.field_names]
+"0x8" = "cutscene_type"
+"0xc" = "sender_entity_id"
+"0x14" = "building_entity_id"
+"0x18" = "game_time"
+"0x1c" = "game_time_hour"
+"0x20" = "game_time_slice_dword"
+"0x24" = "game_time_tail_word"
+"0x26" = "flags"
+"0x30" = "participant_count"
+
 [records.cm_cut_command55]
 struct_name = "CM_CUT_COMMAND55"
 header = "src/Develop/DieGildeAddOn/command/command_packets.h"

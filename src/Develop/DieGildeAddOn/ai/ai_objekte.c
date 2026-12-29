@@ -1224,9 +1224,9 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 	((HE_MESSAGE_HEADER*) event)->target_entity_id.s32 = ((HE_MESSAGE_HEADER*) event)->owner_entity_id.s32 =
 		*(int*) (actor + 4);
 	amt_SetMessageTime(event);
-	((HE_MESSAGE_0D*) event)->f_58 = *(int*) (actor + 4);
-	((HE_MESSAGE_0D*) event)->f_5c = *(int*) (building_spec + 4);
-	((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(actor, *(int*) (building_spec + 4));
+	((HE_MESSAGE_0D*) event)->actor_entity_id = *(int*) (actor + 4);
+	((HE_MESSAGE_0D*) event)->building_type_id = *(int*) (building_spec + 4);
+	((HE_MESSAGE_0D*) event)->building_cost = gm_CalcBuildingCost(actor, *(int*) (building_spec + 4));
 	d3_GetObjectWorldPosition(event + 0x80, site_object);
 	d3_ComputeObjectYawToTarget((float*) (event + 0x90), site_object);
 	cm_SendCopyEntityData((int) event);
