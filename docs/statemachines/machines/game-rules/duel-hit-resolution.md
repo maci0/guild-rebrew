@@ -66,12 +66,12 @@ stateDiagram-v2
 | 6 | Damage and pain | automatic |  | Weapon sound | One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays. |  | `cut_rnd` `snd_SpeechQueued` `sb_PlayByName` | `cmb_AttackCallback:47` |
 | 7 | Weapon sound | automatic | `!both_alive \|\| !in_range` | Resolved | A dead fighter or a blow out of range ends here without sound or reaction. | `reaction = 0` |  | `cmb_AttackCallback:65` |
 | 8 | Weapon sound | automatic |  | Target reaction | Hit sound "Treffer" or the miss sound "Daneben_s" of the sword or dagger bank; the pistol always plays "schuss_s". |  | `sb_PlayByName` | `cmb_AttackCallback:68` |
-| 9 | Target reaction | automatic | `defeated` | Resolved | The target is beaten; the defeat handler takes over. | `reaction = 5` | `cmb_PlayerDead` | `cmb_AttackCallback:99` |
-| 10 | Target reaction | automatic | `hit && weapon == 0x16e` | Resolved | Weapon 0x16e knocks the target out. Blood sprays and a free target first clutches its arm or belly as on a plain hit, then its alive byte becomes 4 and a status banner (text 0x1188) names the victim. | `reaction = 4` | `d3t_PartCreateBlut` `ch_Abort` `ch_PlayAnimationSpeed` `d2_ShowStatusBanner` | `cmb_AttackCallback:117` |
-| 11 | Target reaction | automatic | `hit` | Resolved | Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen). | `reaction = target_free ? 1 : 0` | `d3t_PartCreateBlut` `ch_Abort` `ch_PlayAnimationSpeed` | `cmb_AttackCallback:114` |
-| 12 | Target reaction | automatic | `target_free && weapon != 0x15e && weapon != 0x160` | Resolved | A missed melee blow is parried (kampf_stich_abwehr). | `reaction = 2` | `ch_PlayAnimationSpeed` | `cmb_AttackCallback:127` |
-| 13 | Target reaction | automatic | `target_free` | Resolved | A missed shot makes the target dodge sideways (kampf_ausweichen_seite). | `reaction = 3` | `ch_PlayAnimationSpeed` | `cmb_AttackCallback:131` |
-| 14 | Target reaction | automatic |  | Resolved | The target is busy with another action and shows no reaction. | `reaction = 0` |  | `cmb_AttackCallback:125` |
+| 9 | Target reaction | automatic | `defeated` | Resolved | The target is beaten; the defeat handler takes over. | `reaction = 5` | `cmb_PlayerDead` | `cmb_AttackCallback:101` |
+| 10 | Target reaction | automatic | `hit && weapon == 0x16e` | Resolved | Weapon 0x16e knocks the target out. Blood sprays and a free target first clutches its arm or belly as on a plain hit, then its alive byte becomes 4 and a status banner (text 0x1188) names the victim. | `reaction = 4` | `d3t_PartCreateBlut` `ch_Abort` `ch_PlayAnimationSpeed` `d2_ShowStatusBanner` | `cmb_AttackCallback:119` |
+| 11 | Target reaction | automatic | `hit` | Resolved | Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen). | `reaction = target_free ? 1 : 0` | `d3t_PartCreateBlut` `ch_Abort` `ch_PlayAnimationSpeed` | `cmb_AttackCallback:116` |
+| 12 | Target reaction | automatic | `target_free && weapon != 0x15e && weapon != 0x160` | Resolved | A missed melee blow is parried (kampf_stich_abwehr). | `reaction = 2` | `ch_PlayAnimationSpeed` | `cmb_AttackCallback:129` |
+| 13 | Target reaction | automatic | `target_free` | Resolved | A missed shot makes the target dodge sideways (kampf_ausweichen_seite). | `reaction = 3` | `ch_PlayAnimationSpeed` | `cmb_AttackCallback:133` |
+| 14 | Target reaction | automatic |  | Resolved | The target is busy with another action and shows no reaction. | `reaction = 0` |  | `cmb_AttackCallback:127` |
 
 ## Events
 

@@ -91,7 +91,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "cmb_AttackCallback:117",
+      "src": "cmb_AttackCallback:119",
       "doc": "The weapon wounds the fighter and its effect begins. A message tells the player."
     },
     {
@@ -142,7 +142,7 @@
       "actions": [
         "status = 4"
       ],
-      "src": "cmb_AttackCallback:117",
+      "src": "cmb_AttackCallback:119",
       "doc": "A second hit changes nothing while the first is fresh."
     },
     {
@@ -152,7 +152,7 @@
       "actions": [
         "status = 4"
       ],
-      "src": "cmb_AttackCallback:117",
+      "src": "cmb_AttackCallback:119",
       "doc": "A second hit starts the effect again."
     }
   ],
