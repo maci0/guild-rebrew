@@ -13364,7 +13364,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 			0
 		);
 	}
-	(*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].ptr_16c) = 0;
+	(*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].home_building) = 0;
 	(*(char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_type) = 0xd;
 	if (request[0x21] != 0) {
 		gm_AllocObjekt(

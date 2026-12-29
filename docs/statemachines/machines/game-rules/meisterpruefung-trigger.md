@@ -43,9 +43,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | hour |  | Ready for the exam? | The hourly update reaches the character. For most kinds field +0x174 is set to 1 first; its meaning is not established. |  | `cm_RequestChangeAttribute` | `main_CheckMeister:1` |
 | 1 | Exam started | hour |  | Ready for the exam? | An hour has passed, and it is checked again whether the craftsman can take an exam. |  |  | `main_CheckMeister:1` |
-| 2 | Ready for the exam? | automatic | `kind == 6 \|\| kind == 7 \|\| kind >= 10` | Idle | Dynasty characters (kind 6 and 7) are not promoted here and only get field +0x174 set; kinds 10 and above are skipped. |  | `cm_RequestChangeAttribute` | `main_CheckMeister:60` |
-| 3 | Ready for the exam? | automatic | `!has_trade \|\| exam_running \|\| grade == 0 \|\| grade >= 6 \|\| !trained \|\| ap < 0` | Idle | No trade, an exam already under way, the top grade reached, training not finished or no action points. |  | `he_ff_Handlung` `gm_CalcActionCompletionTime` | `main_CheckMeister:35` |
-| 4 | Ready for the exam? | automatic |  | Exam started | The exam action for the next grade is started. | `ap -= 4`<br>`exams++` | `cm_SendCopyEntityData` `gm_ModifyHealth` | `main_CheckMeister:40` |
+| 2 | Ready for the exam? | automatic | `kind == 6 \|\| kind == 7 \|\| kind >= 10` | Idle | Dynasty characters (kind 6 and 7) are not promoted here and only get field +0x174 set; kinds 10 and above are skipped. |  | `cm_RequestChangeAttribute` | `main_CheckMeister:61` |
+| 3 | Ready for the exam? | automatic | `!has_trade \|\| exam_running \|\| grade == 0 \|\| grade >= 6 \|\| !trained \|\| ap < 0` | Idle | No trade, an exam already under way, the top grade reached, training not finished or no action points. |  | `he_ff_Handlung` `gm_CalcActionCompletionTime` | `main_CheckMeister:36` |
+| 4 | Ready for the exam? | automatic |  | Exam started | The exam action for the next grade is started. | `ap -= 4`<br>`exams++` | `cm_SendCopyEntityData` `gm_ModifyHealth` | `main_CheckMeister:41` |
 
 ## Events
 

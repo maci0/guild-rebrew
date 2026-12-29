@@ -7931,7 +7931,8 @@ void main_CheckMeister(int index)
 
 		e = ((Entity*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index]);
 		one = 1;
-		if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index].ptr_16c) != 0 ||
+		if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index].home_building) !=
+				0 ||
 			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index].entity_type) == 5 ||
 			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index].entity_type) == 1 ||
 			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index].entity_type) == 2 ||
@@ -7949,7 +7950,7 @@ void main_CheckMeister(int index)
 			grade = gm_CalcActionCompletionTime(index, info);
 			e->busy--;
 			if (busy == 0 && step != 0 && step < 6 && grade >= 1.0 &&
-				(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index].value_194) >= 0) {
+				(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index].action_points) >= 0) {
 				memset(&msg, 0, sizeof(msg));
 				msg.x64 = 0;
 				msg.x5c = 0;

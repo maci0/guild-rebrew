@@ -534,7 +534,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Raises skill 1 of that worker by a second rand(10) + 5 roll unless 0xfc - skill is below the first roll, in which case by 0xfc - skill.",
-      "src": "rndm_ExMeisterTalentPlus:45"
+      "src": "rndm_ExMeisterTalentPlus:46"
     },
     {
       "from": "route",

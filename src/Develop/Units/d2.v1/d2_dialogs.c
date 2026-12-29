@@ -11340,7 +11340,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 						if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[r].entity_index !=
 								0xffff &&
 							(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[r]
-								  .ptr_16c) == rec &&
+								  .home_building) == rec &&
 							((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[r].entity_type == 0) {
 							ent = (ENTITY_SLOT*) ((ENTITY_RECORD*) &(
 								(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
@@ -11768,9 +11768,9 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		for (i = 0; i < 768; i++) {
 			best = &((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i];
 			if (best->entity_index != 0xffff) {
-				if (best->unk_024 < -0x14) {
+				if (best->health_bonus < -0x14) {
 					if (gm_RandomMod(2) != 0) {
-						a = abs(best->unk_024 / 2);
+						a = abs(best->health_bonus / 2);
 						cm_BeginPacketFieldDelta((char*) best, best->entity_id);
 						cm_AppendPacketFieldDelta(4, 1, 0x24, (unsigned int*) &a);
 						cm_RequestChangeAttribute();

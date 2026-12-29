@@ -1136,11 +1136,12 @@ done:
 		if (((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].health > 0 &&
 			((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].entity_index != 0xffff &&
 			((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].entity_type != 0xa &&
-			(int) ((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].ptr_16c == bld->x16c &&
+			(int) ((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].home_building == bld->x16c &&
 			((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].active != 0 &&
-			((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].ptr_184 != 0 &&
-			*(int*) ((char*) ((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].ptr_184 + 0x2c) ==
-				*(int*) ((char*) ((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].ptr_16c + 1) &&
+			((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].character_instance != 0 &&
+			*(int*) ((char*) ((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].character_instance +
+					 0x2c) ==
+				*(int*) ((char*) ((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].home_building + 1) &&
 			(((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].assigned_action == 0 ||
 			 (*(unsigned char*) ((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].assigned_action !=
 				  0x14 &&

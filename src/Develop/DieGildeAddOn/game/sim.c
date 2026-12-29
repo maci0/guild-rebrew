@@ -2535,23 +2535,29 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 	int amount;
 
 	eligible = 0;
-	out->a = (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].class_166);
+	out->a = (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].office_type);
 	out->b = (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].grade);
-	if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].flags_1cc) & 0x1000) {
+	if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_flags) & 0x1000) {
 		title_code = 0x26;
 	}
-	else if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].flags_1cc) & 0x2000) {
+	else if (
+		(*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_flags) & 0x2000
+	) {
 		title_code = 0x27;
 	}
-	else if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].flags_1cc) & 0x800) {
+	else if (
+		(*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_flags) & 0x800
+	) {
 		title_code = 0x25;
 	}
-	else if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].flags_1cc) & 0x400) {
+	else if (
+		(*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_flags) & 0x400
+	) {
 		title_code = 0x24;
 	}
 	else {
 		title_code =
-			((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].flags_1cc) & 0x200)
+			((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_flags) & 0x200)
 				? 0x23
 				: 0;
 	}
@@ -2562,9 +2568,9 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 	if ((((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_index) != 0xffff &&
 		(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_type) < 0xa &&
 		(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].health) > 0 &&
-		((((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].class_166) != 0 ||
+		((((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].office_type) != 0 ||
 		 (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].grade) != 0 ||
-		 ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].flags_1cc) & 0xe00) !=
+		 ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].entity_flags) & 0xe00) !=
 			 0)) {
 		gm_GetLawEntry(0xf, &pay_law);
 		pay_multiplier = amt_OfficePayLawMultipliers[pay_law.value];
@@ -2574,7 +2580,7 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 		);
 		out->vb = ((role_template.base_pay_units << 5) * pay_multiplier);
 		amt_GetAmtProtByAmtType(
-			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].class_166),
+			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[id].office_type),
 			&role_template
 		);
 		out->va = ((role_template.base_pay_units << 5) * pay_multiplier);

@@ -4832,13 +4832,15 @@ int gm_FreeGebaeude(unsigned char* o)
 		break;
 	}
 	for (i = 0; i < 768; i++) {
-		if ((*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_170) ==
-			o) {
-			(*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_170) = 0;
+		if ((*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+				  .current_building) == o) {
+			(*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+				  .current_building) = 0;
 		}
-		if ((*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_16c) ==
-			o) {
-			(*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_16c) = 0;
+		if ((*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+				  .home_building) == o) {
+			(*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+				  .home_building) = 0;
 		}
 	}
 	if (*(char**) (o + 0x5d) != 0) {

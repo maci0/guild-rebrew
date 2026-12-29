@@ -1078,7 +1078,7 @@ int ob_act_Schleifstein(char* cmd, char* arg)
 		ok = 1;
 	}
 	for (i = 0; i < 768; i++) {
-		if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_16c) == obj) {
+		if ((*(int*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home_building) == obj) {
 			val = (*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].level_1c5) % 2 +
 				  (*&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].level_1c5) / 2;
 			cm_BeginPacketFieldDelta(
@@ -1406,7 +1406,7 @@ unsigned int ob_act_BriefAusRom(ENTITY_RECORD_VIEW* actor, unsigned int* request
 				if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].entity_index !=
 						0xffff &&
 					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].entity_type < 10 &&
-					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].class_166 != 0) {
+					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].office_type != 0) {
 					peers[0] = &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx];
 					break;
 				}
@@ -1422,7 +1422,7 @@ unsigned int ob_act_BriefAusRom(ENTITY_RECORD_VIEW* actor, unsigned int* request
 				if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].entity_index !=
 						0xffff &&
 					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].entity_type < 10 &&
-					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].class_166 != 0) {
+					((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].office_type != 0) {
 					peers[1] = &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx];
 					break;
 				}
@@ -1437,7 +1437,7 @@ unsigned int ob_act_BriefAusRom(ENTITY_RECORD_VIEW* actor, unsigned int* request
 				slotIdx != peers[0]->entity_index && slotIdx != peers[1]->entity_index &&
 				((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].entity_index != 0xffff &&
 				((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].entity_type < 10 &&
-				((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].class_166 != 0) {
+				((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx].office_type != 0) {
 				peers[2] = &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[slotIdx];
 				break;
 			}
@@ -1920,7 +1920,7 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 	n = 3;
 	do {
 		if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[start].entity_index != 0xffff &&
-			((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[start].class_166 &&
+			((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[start].office_type &&
 			((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[start]) != obj &&
 			((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[start]) != e) {
 			n--;

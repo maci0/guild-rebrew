@@ -566,8 +566,8 @@ int prvc_Scheidung(unsigned char* entity, int* request)
 	}
 	for (i = 0; i < 768; i++) {
 		if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_index != 0xffff &&
-			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].class_166 != 0x12 ||
-			 ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].class_166 <= 0x15)) {
+			(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].office_type != 0x12 ||
+			 ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].office_type <= 0x15)) {
 			break;
 		}
 	}

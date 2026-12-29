@@ -147,12 +147,12 @@ int ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 		return 0;
 	}
 	p = ((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx]);
-	v = *(int*) &((ENTITY_RECORD_VIEW*) p)->ptr_170;
+	v = *(int*) &((ENTITY_RECORD_VIEW*) p)->current_building;
 	if (v != 0) {
 		b2->b = *(int*) (v + 1);
 	}
 	else {
-		v = *(int*) &((ENTITY_RECORD_VIEW*) p)->ptr_16c;
+		v = *(int*) &((ENTITY_RECORD_VIEW*) p)->home_building;
 		if (v != 0) {
 			b2->b = *(int*) (v + 1);
 		}
@@ -477,13 +477,13 @@ int ai_RunGraveyardOwner(char* e, Msg* m, Msg* out)
 		if (home != 0) {
 			switch (m->d) {
 			case 0:
-				return ai_SendHeimsuchung(e, home, m, out);
+				return ai_SendHeimsuchung(e, home, (int) m, (char*) out);
 			case 1:
-				return ai_SendNecromancerFog(e, home, m, out);
+				return ai_SendNecromancerFog(e, home, (int) m, (char*) out);
 			case 2:
-				return ai_SendHauchDesVerfalls(e, home, m, out);
+				return ai_SendHauchDesVerfalls(e, home, (int) m, (char*) out);
 			case 3:
-				return ai_RunDeathPact(e, home, m, out);
+				return ai_RunDeathPact(e, home, (int) m, (char*) out);
 			}
 		}
 	}

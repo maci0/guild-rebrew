@@ -7645,7 +7645,8 @@ int am_PssblZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 	}
 	count = 0;
 	for (i = 0; i < 768; i++) {
-		if ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_16c) == target) {
+		if ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home_building) ==
+			target) {
 			count++;
 		}
 	}

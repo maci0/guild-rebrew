@@ -303,8 +303,10 @@ void ch_RefreshContextCharacters(void)
 		if (n >= 31) {
 			break;
 		}
-		if ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_184) != 0 &&
-			*(int*) ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_184) +
+		if ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].character_instance) !=
+				0 &&
+			*(int*) ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+						   .character_instance) +
 					 0x88) == self) {
 			((Ent21c**) hud_State.ch_ContextCharacters)[n] =
 				((Ent21c*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);

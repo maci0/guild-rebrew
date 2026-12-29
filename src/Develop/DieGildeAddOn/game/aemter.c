@@ -3841,9 +3841,9 @@ void amt_SyncAllOfficeSlots(void)
 	}
 	for (i = 0; i < 768; i++) {
 #if defined(REBREW_GOLD)
-		if (((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].class_168 != 0) {
+		if (((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[i].applied_office_type != 0) {
 #else
-		if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].class_168 != 0) {
+		if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].applied_office_type != 0) {
 #endif
 			int v = 0;
 
@@ -4945,7 +4945,7 @@ int amt_ExecUseEhrenamtLevel2(char* e, int* msg)
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (e + 4), ((char) gm_ActiveTownIndex), msg[2]);
 	for (i = 0, cnt = 0; i < 0x300; i++) {
 		if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_index != 0xffff &&
-			(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_16c) ==
+			(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home_building) ==
 				(char*) h &&
 			h->slot_index.u16 != i) {
 			cm_RequestCopyEntityData(
@@ -4961,7 +4961,7 @@ int amt_ExecUseEhrenamtLevel2(char* e, int* msg)
 		amount = (int) ((float) msg[2] / cnt) + 0x20;
 		for (i = 0; i < 0x300; i++) {
 			if (((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_index != 0xffff &&
-				(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_16c) ==
+				(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home_building) ==
 					(char*) h &&
 				h->slot_index.u16 != i) {
 				cm_RequestTransferCurrencyNoKill(

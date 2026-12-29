@@ -358,7 +358,7 @@
       "to": "rejected",
       "guard": "members == 0",
       "returns": "0",
-      "src": "am_PssblZunftAufruhr:39",
+      "src": "am_PssblZunftAufruhr:40",
       "doc": "Nobody belongs to the target, so a riot would hit no one."
     },
     {
@@ -369,7 +369,7 @@
         "ret = 0x37"
       ],
       "doc": "The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}.",
-      "src": "am_PssblZunftAufruhr:42"
+      "src": "am_PssblZunftAufruhr:43"
     },
     {
       "from": "r-type",

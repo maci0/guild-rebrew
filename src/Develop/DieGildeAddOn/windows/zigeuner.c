@@ -271,7 +271,7 @@ void d2_SelectPlauschTarget(void)
 	Req* p;
 	int n;
 
-	if ((*(int*) &((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc) &
+	if ((*(int*) &((ENTITY_RECORD_VIEW*) spiel_ActorSlots.gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags) &
 		0x20000) {
 		sv_MessageBox((int) txt_TextTable.txt_TextEntries[16936], 4);
 		return;

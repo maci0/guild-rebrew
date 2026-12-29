@@ -3564,11 +3564,11 @@ typedef struct {
 	unsigned short entity_index; /* +0x00 */
 	int entity_id;               /* +0x04 */
 	char pad08[0x164];
-	char* ptr_16c; /* +0x16c */
+	char* home_building; /* +0x16c */
 	char pad170[0xc];
 	unsigned char* assigned_action; /* +0x17c */
 	char pad180[4];
-	char* ptr_184; /* +0x184 */
+	char* character_instance; /* +0x184 */
 	char pad188[0x94];
 } SLOT_VIEW;
 
@@ -3609,7 +3609,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		return;
 	}
 	if (activeRec == 0) {
-		activeRec = (BUILDING_RECORD*) slot->ptr_16c;
+		activeRec = (BUILDING_RECORD*) slot->home_building;
 	}
 	if (sceneObj != 0) {
 		rec = (ACTION_CONTEXT_REC*) (gm_QueryBaseRegistry.lpGebaeudePROT + (unsigned int) activeRec->type.u8 * 0x24d);
@@ -3623,15 +3623,15 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		tick = (*(int*) ((char*) &gm_ClockTimestampNow + 0x4)) & 0xffff;
 		if ((((float) (int) tick < gm_BuildingCloseHours[cls] && gm_BuildingOpenHours[cls] <= (float) (int) tick) ||
 			 rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d) &&
-			contextIdx >= 0 && slot->ptr_184 != 0 &&
+			contextIdx >= 0 && slot->character_instance != 0 &&
 			(int) (d3_SceneCtxData.d3_Universes + contextIdx * ch_UNIVERSE_STRIDE) !=
-				((ACTION_CONTEXT_REC*) slot->ptr_184)->field88) {
+				((ACTION_CONTEXT_REC*) slot->character_instance)->field88) {
 			rec = (ACTION_CONTEXT_REC*)
-				ch_Action(slot->ptr_184, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
+				ch_Action(slot->character_instance, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
-			rec = (ACTION_CONTEXT_REC*) ch_Action(slot->ptr_184, 0x39, contextIdx);
+			rec = (ACTION_CONTEXT_REC*) ch_Action(slot->character_instance, 0x39, contextIdx);
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
-			obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
+			obj = ((ACTION_CONTEXT_REC*) slot->character_instance)->object;
 			if (obj != -1) {
 				script = (char*) evt_FindById(obj);
 				if (script != 0) {
@@ -3657,8 +3657,8 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			gm_CountBuildingWorkers((char*) old);
 			break;
 		case 40:
-			if (slot->ptr_184 != 0) {
-				obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
+			if (slot->character_instance != 0) {
+				obj = ((ACTION_CONTEXT_REC*) slot->character_instance)->object;
 				if (obj != -1) {
 					evt_ExitScript(evt_FindById(obj));
 				}
@@ -3727,8 +3727,8 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		}
 		/* NOLINTEND(bugprone-branch-clone) */
 	}
-	else if (slot->ptr_184 != 0 && ((ACTION_CONTEXT_REC*) slot->ptr_184)->object != -1) {
-		obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
+	else if (slot->character_instance != 0 && ((ACTION_CONTEXT_REC*) slot->character_instance)->object != -1) {
+		obj = ((ACTION_CONTEXT_REC*) slot->character_instance)->object;
 		script = (char*) evt_FindById(obj);
 		if (script != 0 && (strstr(script, "pause") != 0 || strstr(script, "Pause") != 0)) {
 			evt_ExitScript(script);

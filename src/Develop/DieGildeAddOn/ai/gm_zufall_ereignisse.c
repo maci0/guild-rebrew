@@ -2493,7 +2493,8 @@ int rndm_ExMeisterTalentPlus(int* request)
 	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
 		if ((*(char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].entity_type) == 1 &&
-			(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_16c) == chosen) {
+			(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].home_building) ==
+				chosen) {
 			rec = (ENTITY_SLOT*) ((Ent_gm_BoostRandomBuildingLevel*) &(
 				(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 			)[i]);

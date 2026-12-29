@@ -6276,7 +6276,7 @@ int d2_RunSpionageDialog(char* rec)
 					ea = *(int*) &(
 							  (ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[gm_LocalPlayerSlot]
-							  .ptr_170;
+							  .current_building;
 					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
 					*(int*) (pkt + 0x90) = n;
 					cm_SendLogAction((int) "spionage");
@@ -6735,7 +6735,7 @@ int d2_RunPaymentTargetDialog(char* entity)
 						((*(int*) &(
 							   (ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 						  )[gm_LocalPlayerSlot]
-							   .flags_1cc &
+							   .entity_flags &
 						  0x800)
 							 ? 6.0f
 							 : 4.0f) *
@@ -9541,7 +9541,7 @@ void d2_PopulateDealSummaryList(int win, int sub, int idx, int unused)
 		sizeof(inventory_Context.d2_DealSummaryButtons)
 	);
 	gm_BuildDealSummary(idx, buf);
-	io_Text((char*) (0x1efa), ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].value_194);
+	io_Text((char*) (0x1efa), ((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[idx].action_points);
 	k = 0;
 	while (*(int*) (buf + 0x35 + k * 0x1e) != 0 && k < 256) {
 		r = buf + 0x35 + k * 0x1e;

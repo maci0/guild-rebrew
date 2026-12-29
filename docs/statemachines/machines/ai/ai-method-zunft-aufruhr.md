@@ -90,8 +90,8 @@ stateDiagram-v2
 | 13 | Target found? | automatic |  | Target record resolved? | A target id was found and is now resolved to its record. |  | `amt_SelectBuilding` `gm_RandomMod` | `am_PssblZunftAufruhr:26` |
 | 14 | Target record resolved? | automatic | `!target_resolved` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_FindById` | `am_PssblZunftAufruhr:30` |
 | 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_FindById` | `am_PssblZunftAufruhr:30` |
-| 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `am_PssblZunftAufruhr:39` |
-| 17 | Any entity belongs to the target? | automatic |  | Selected (returns 0x37) | The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}. | `cost = max(wealth / 100, 160)`<br>`ret = 0x37` |  | `am_PssblZunftAufruhr:42` |
+| 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `am_PssblZunftAufruhr:40` |
+| 17 | Any entity belongs to the target? | automatic |  | Selected (returns 0x37) | The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}. | `cost = max(wealth / 100, 160)`<br>`ret = 0x37` |  | `am_PssblZunftAufruhr:43` |
 | 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `amt_ExecUseEhrenamtLevel2` | `am_ExecZunftAufruhr:6` |
 | 19 | Record type 4? | automatic |  | Run failed (returns 0) | The stored request is not a riot target, so nothing is done. | returns `0` |  | `am_ExecZunftAufruhr:12` |
 

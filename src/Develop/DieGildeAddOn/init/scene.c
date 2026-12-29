@@ -5154,13 +5154,16 @@ void init_AnimationPreload(unsigned char* home)
 	s = &ch_BuildingMotionSets[k];
 	ch_CollectContextCharacters(home);
 	for (i = 0; i < 768; i++) {
-		if ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_184) != 0 &&
-			((*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_16c) ==
-				 home ||
-			 *(int*) ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_184) +
+		if ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].character_instance) !=
+				0 &&
+			((*(unsigned char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+				   .home_building) == home ||
+			 *(int*) ((*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+							.character_instance) +
 					  0x2c) == *(int*) (home + 1))) {
 			ch_AniPreload(
-				(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i].ptr_184),
+				(*(char**) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]
+					  .character_instance),
 				0x10,
 				s->names[0],
 				s->names[1],

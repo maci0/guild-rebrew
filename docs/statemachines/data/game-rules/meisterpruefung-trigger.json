@@ -120,7 +120,7 @@
       "to": "idle",
       "guard": "kind == 6 || kind == 7 || kind >= 10",
       "doc": "Dynasty characters (kind 6 and 7) are not promoted here and only get field +0x174 set; kinds 10 and above are skipped.",
-      "src": "main_CheckMeister:60",
+      "src": "main_CheckMeister:61",
       "calls": [
         "cm_RequestChangeAttribute"
       ]
@@ -134,7 +134,7 @@
         "gm_CalcActionCompletionTime"
       ],
       "doc": "No trade, an exam already under way, the top grade reached, training not finished or no action points.",
-      "src": "main_CheckMeister:35"
+      "src": "main_CheckMeister:36"
     },
     {
       "from": "check",
@@ -148,7 +148,7 @@
         "gm_ModifyHealth"
       ],
       "doc": "The exam action for the next grade is started.",
-      "src": "main_CheckMeister:40"
+      "src": "main_CheckMeister:41"
     }
   ],
   "notes": [
