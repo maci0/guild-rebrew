@@ -600,7 +600,7 @@
   {
     "functions": ["lc_GetGebaeudeBauklasse"],
     "verdict": "lookup",
-    "reason": "Returns the Bauplatz (building site) name prefix of the first of 15 lc_BauplatzPrefixes entries whose 12 building type ids contain key."
+    "reason": "Returns the Bauplatz (building site) name prefix of the first of 15 lc_Bauklasse entries whose 12 building type ids contain key."
   },
   {
     "functions": ["lc_GetGebaeudeBauplatz"],
@@ -1321,7 +1321,7 @@
     "functions": ["sb_FreeMem"],
     "verdict": "part-of",
     "machine": "voice-start",
-    "reason": "Frees the loaded payload of the oldest unused bank samples and lowers MemUsed until the requested bytes fit under sb_MaxSampleMemory, returning -1 when nothing more can be evicted."
+    "reason": "Frees the loaded payload of the oldest unused bank samples and lowers MemUsed until the requested bytes fit under sb_Mem, returning -1 when nothing more can be evicted."
   },
   {
     "functions": ["sb_GetSampleBankHandle"],

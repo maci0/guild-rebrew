@@ -19,7 +19,7 @@ typedef struct {
 	short pad;
 } BuildingHours;
 
-extern BuildingHours gm_BuildingHoursTable[19];
+extern BuildingHours lc_OeffnungsZeiten[19];
 
 typedef struct {
 	float height;

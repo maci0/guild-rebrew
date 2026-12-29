@@ -58,7 +58,7 @@ int sb_StopAllFadeDuration = 3000;
 
 char* sbs_BankManager = 0;
 int sbs_BankCount = 0;
-int sb_MaxSampleMemory = 0;
+int sb_Mem = 0;
 int MemUsed = 0;
 char* sb_BankListHead = 0;
 int sb_WaveDriver = 0;
@@ -91,9 +91,9 @@ int sb_Init(int id, int count, int channels, int bits, int rate)
 	if (sfx_OpenDigOutput(&sb_WaveDriver, channels, bits, rate) != 0) {
 		goto fail;
 	}
-	sb_MaxSampleMemory = id;
+	sb_Mem = id;
 	if (id == 0) {
-		sb_MaxSampleMemory = 0x1fffcc;
+		sb_Mem = 0x1fffcc;
 	}
 	sb_VoiceCount = count;
 	sb_Voices = m_alloc(count * 0x30, "sb_Init");
@@ -602,7 +602,7 @@ int sb_FreeMem(int required_bytes)
 {
 	SB_BANK_SAMPLE_SLOT* sample_slot;
 
-	while (sb_MaxSampleMemory - MemUsed < required_bytes) {
+	while (sb_Mem - MemUsed < required_bytes) {
 		sample_slot = (SB_BANK_SAMPLE_SLOT*) sb_GetLruEntry();
 		if (sample_slot != 0) {
 			if (sample_slot->loaded_payload == 0) {
@@ -619,7 +619,7 @@ int sb_FreeMem(int required_bytes)
 			m_free_debug(sample_slot->loaded_payload);
 			sample_slot->loaded_payload = 0;
 		}
-		else if (sb_MaxSampleMemory - MemUsed < required_bytes) {
+		else if (sb_Mem - MemUsed < required_bytes) {
 			return -1;
 		}
 	}
@@ -710,7 +710,7 @@ int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 			if (fseek(bank_file, sample_slot->bank_file_offset, 0) == 0) {
 				if (sample_slot->sample_type == 1) {
 					if (fread(&single_sample_header, sizeof(single_sample_header), 1, bank_file) == 1) {
-						if (sb_MaxSampleMemory - MemUsed <
+						if (sb_Mem - MemUsed <
 							single_sample_header.sample_size_or_entries.s32 + (int) sizeof(SB_SAMPLE_BLOCK_HEADER)) {
 							sb_FreeMem(
 								single_sample_header.sample_size_or_entries.s32 + (int) sizeof(SB_SAMPLE_BLOCK_HEADER)
@@ -758,7 +758,7 @@ int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 					sample_slot->sample_type == 2 &&
 					fread(&variation_group_header, sizeof(variation_group_header), 1, bank_file) == 1
 				) {
-					if (sb_MaxSampleMemory - MemUsed <
+					if (sb_Mem - MemUsed <
 						variation_group_header.sample_data_or_group_size.s32 + (int) sizeof(SB_SAMPLE_BLOCK_HEADER)) {
 						result = sb_FreeMem(
 							variation_group_header.sample_data_or_group_size.s32 + (int) sizeof(SB_SAMPLE_BLOCK_HEADER)

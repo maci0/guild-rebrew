@@ -179,7 +179,7 @@ extern int msx_TrackFadeDuration;
 extern char msx_TrackLogBuffer[];
 extern char msx_VolumeLogBuffer[];
 extern int* sfx_pOutputDevs[16];
-extern int sb_MaxSampleMemory;
+extern int sb_Mem;
 extern char sb_rootPath[];
 extern int sb_SampleFadeDuration;
 extern int sb_StopAllFadeDuration;

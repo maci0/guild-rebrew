@@ -36,7 +36,7 @@
     "functions": ["lc_CheckOeffnungszeiten", "lc_BetriebOffen"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
-    "reason": "Holds the opening-hours test against gm_BuildingHoursTable and lc_CheckOeffnungszeiten, the entry guard that refuses locked or closed foreign buildings and shows the closed-hours message."
+    "reason": "Holds the opening-hours test against lc_OeffnungsZeiten and lc_CheckOeffnungszeiten, the entry guard that refuses locked or closed foreign buildings and shows the closed-hours message."
   },
   {
     "functions": ["gm_IsLocalSimEntity"],

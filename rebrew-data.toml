@@ -31817,7 +31817,7 @@ updated_at = "2026-12-25T08:03:35+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_tables.c"
 
 ["GOLDTL.0x006aa0b0"]
-name = "gm_BuildingHoursTable"
+name = "lc_OeffnungsZeiten"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 kind = "DATA"
 type = "BuildingHours[19]"
@@ -31825,7 +31825,7 @@ size = 152
 section = ".data"
 storage_kind = "object"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T02:46:14+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_tables.c"
 status = "EXACT"
 
@@ -31838,15 +31838,15 @@ built_va = "0x6aa0b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLD.0x0062afa0"]
-name = "gm_BuildingHoursTable"
+name = "lc_OeffnungsZeiten"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 kind = "DATA"
 type = "BuildingHours[19]"
 size = 152
 section = ".data"
 storage_kind = "object"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:34:22+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_tables.c"
 
 ["GOLD.0x0062afa0".verification]
@@ -31858,15 +31858,15 @@ built_va = "0x5ddad8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDDETL.0x00654258"]
-name = "gm_BuildingHoursTable"
+name = "lc_OeffnungsZeiten"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 kind = "DATA"
 type = "BuildingHours[19]"
 size = 152
 section = ".data"
 storage_kind = "object"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:34:22+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_tables.c"
 
 ["GOLDTL.0x006960a8"]
@@ -90535,11 +90535,11 @@ definition_hash = "0970443df6e62b9d5a16bebd21935a3a2557e8f8f703548ba532bae596bdc
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0062aae8"]
 type = "Entry[15]"
-name = "lc_BauplatzPrefixes"
+name = "lc_Bauklasse"
 size = 1200
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:29:02+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -92328,21 +92328,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00633190"]
 type = "int"
-name = "sb_MaxSampleMemory"
+name = "sb_Mem"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T02:46:14+00:00"
+status = "EXACT"
 
 ["GOLD.0x00633190".verification]
-status = "DISPLACED"
 writer = "verify"
-input_hash = "c9ce3cf55a0cc90bee4e62dd6003980904aaeeabd4ebef15cdbafec937611e9a"
+status = "EXACT"
+input_hash = "ab51e68a3719064e704e5194c5aa465c5dc6faaf47efa33d99f1973c55995261"
 definition_hash = "688b2adb4af4b8c1ce88f81b8d8f04388bcf011a89d1ffa0e2d3385a99623ba7"
-built_va = "0x769aa8"
+built_va = "0x633190"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-29T02:46:14+00:00"
 ["GOLD.0x006332b0"]
 type = "int"
 name = "sb_VoicesFadingOut"
@@ -114808,11 +114808,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006a9bf8"]
 type = "Entry[15]"
-name = "lc_BauplatzPrefixes"
+name = "lc_Bauklasse"
 size = 1200
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T02:46:14+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 status = "EXACT"
@@ -117167,11 +117167,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7d70"]
 type = "int"
-name = "sb_MaxSampleMemory"
+name = "sb_Mem"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T02:46:14+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b7d70".verification]
@@ -134605,11 +134605,11 @@ storage_kind = "object"
 
 ["GOLDDETL.0x00653da0"]
 type = "Entry[15]"
-name = "lc_BauplatzPrefixes"
+name = "lc_Bauklasse"
 size = 1200
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:29:02+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -135627,11 +135627,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00661090"]
 type = "int"
-name = "sb_MaxSampleMemory"
+name = "sb_Mem"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:38:24+00:00"
 
 ["GOLDDETL.0x006610a8"]
 type = "char[256]"
@@ -184189,12 +184189,12 @@ storage_kind = "object"
 file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x0062aae8"]
-name = "lc_BauplatzPrefixes"
+name = "lc_Bauklasse"
 type = "Entry[15]"
 size = 1200
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:29:02+00:00"
 file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c"
 
@@ -184209,14 +184209,14 @@ file = "src/Develop/DieGildeAddOn/windows/produktion.c"
 moved_from = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDDE.0x0062afa0"]
-name = "gm_BuildingHoursTable"
+name = "lc_OeffnungsZeiten"
 type = "BuildingHours[19]"
 size = 152
 section = ".data"
 kind = "DATA"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:34:22+00:00"
 
 ["GOLDDE.0x0062b228"]
 name = "str_ob_PERSONALBUCH"
@@ -185920,12 +185920,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00633190"]
-name = "sb_MaxSampleMemory"
+name = "sb_Mem"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T02:38:24+00:00"
 
 ["GOLDDE.0x00633194"]
 name = "MemUsed"
@@ -196972,10 +196972,21 @@ updated_at = "2026-12-24T22:59:56+00:00"
 
 ["GOLD.0x006331a8"]
 name = "sb_rootPath"
-type = "char[]"
-updated_by = "rename"
-updated_at = "2026-12-28T08:58:54+00:00"
+type = "char[256]"
+updated_by = "verify"
+updated_at = "2026-12-29T02:47:08+00:00"
+size = 256
+section = ".data"
+status = "EXACT"
 
+["GOLD.0x006331a8".verification]
+writer = "verify"
+status = "EXACT"
+input_hash = "43d8a16da0a829a7a233a56b2e8d11353c79e6726a24c9b15a9f7519ecef3737"
+definition_hash = "c2e05df2dcbbdf41be6ce7d832f05b7b8bdae2431351b227e2f0e56140fc0d54"
+built_va = "0x6331a8"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T02:47:08+00:00"
 ["GOLD.0x00633414"]
 name = "d3d_D3D"
 type = "void*"
@@ -209262,10 +209273,21 @@ updated_at = "2026-12-24T23:00:01+00:00"
 
 ["GOLDDE.0x006331a8"]
 name = "sb_rootPath"
-type = "char[]"
-updated_by = "rename"
-updated_at = "2026-12-28T08:58:54+00:00"
+type = "char[256]"
+updated_by = "verify"
+updated_at = "2026-12-29T02:47:08+00:00"
+size = 256
+section = ".data"
+status = "EXACT"
 
+["GOLDDE.0x006331a8".verification]
+writer = "verify"
+status = "EXACT"
+input_hash = "ed02f5f0bd47fa6910f4d9db97ced775428b47bbbb98acc053a476cb92fb434b"
+definition_hash = "e22c432d07c3813be47638573094c77b160ac17a8f0f66b6454a9afb1f8b3546"
+built_va = "0x6331a8"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T02:47:08+00:00"
 ["GOLDDE.0x00633414"]
 name = "d3d_D3D"
 type = "void*"

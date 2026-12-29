@@ -5590,7 +5590,7 @@
 <rect x="634" y="1246" width="9" height="9" rx="1.5" fill="#3fbf68"><title>txt_GetCitySelectInfo</title></rect>
 <rect x="645" y="1246" width="9" height="9" rx="1.5" fill="#3fbf68"><title>ch_BuildingMotionSets</title></rect>
 <rect x="656" y="1246" width="9" height="9" rx="1.5" fill="#3fbf68"><title>g_AmbushLocationNames</title></rect>
-<rect x="667" y="1246" width="9" height="9" rx="1.5" fill="#3fbf68"><title>gm_BuildingHoursTable</title></rect>
+<rect x="667" y="1246" width="9" height="9" rx="1.5" fill="#3fbf68"><title>lc_OeffnungsZeiten</title></rect>
 <rect x="678" y="1246" width="9" height="9" rx="1.5" fill="#3fbf68"><title>gm_MissionSpecs</title></rect>
 <rect x="689" y="1246" width="9" height="9" rx="1.5" fill="#3fbf68"><title>he_ActionNames</title></rect>
 <rect x="700" y="1246" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>CheckGameDisc</title></rect>

@@ -623,7 +623,7 @@
       "d3_CameraPosPresets",
       "g_AmbushLocationNames",
       "gm_BuildingCloseHours",
-      "gm_BuildingHoursTable",
+      "lc_OeffnungsZeiten",
       "gm_BuildingOpenHours",
       "gm_CategoryStatTemplates",
       "gm_CharacterStatRecords",

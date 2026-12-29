@@ -4,7 +4,7 @@ Generated from [`data/audio/sb-sample-bank.json`](../../data/audio/sb-sample-ban
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md)
 
-One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads its header and sample slots once and counts further loads of the same path as references; sb_UnloadSampleBank drops one reference and frees the bank with the last one. sb_LoadEntry reads each sample's sound data on demand, and sb_FreeMem evicts it oldest first when sb_MaxSampleMemory would be exceeded.
+One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads its header and sample slots once and counts further loads of the same path as references; sb_UnloadSampleBank drops one reference and frees the bank with the last one. sb_LoadEntry reads each sample's sound data on demand, and sb_FreeMem evicts it oldest first when sb_Mem would be exceeded.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/sb-sample-bank)
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `release` | sb_UnloadSampleBank(bank) | Game code no longer needs a bank it loaded, for example when a cutscene or combat scene is cleaned up. |
 | `release-all` | sb_UnloadAll() | The sound system shuts down (sb_Exit) and every bank goes regardless of its references. |
 | `load-entry` | sb_LoadEntry(bank, sample) | A voice is about to play a sample whose sound data is not in memory yet. |
-| `evict` | sb_FreeMem(bytes) | Loading sound data would exceed sb_MaxSampleMemory, so the least recently played loaded sample is dropped. |
+| `evict` | sb_FreeMem(bytes) | Loading sound data would exceed sb_Mem, so the least recently played loaded sample is dropped. |
 
 ## Variables
 
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 - The model follows one bank. sb_GetLruEntry picks the loaded sample with the lowest last_play_tick across all banks, so an eviction may hit another bank than the one being loaded.
 - sb_GetLruEntry tests (voice->playback_flags | 0x10) != 0 (sb_GetLruEntry:51), which is always true: once any voice points at the chosen sample the search gives up and returns 0 without trying the next oldest sample, and the following voice->sample = 0 (sb_GetLruEntry:55) is never reached. The C is RELOC in all three editions, so the native code does the same.
-- sb_LoadEntry allocates the sound data even when sb_FreeMem fails (sb_LoadEntry:25 for single samples, sb_LoadEntry:72 for variation groups), so MemUsed can exceed sb_MaxSampleMemory. For a variation group the -1 from sb_FreeMem becomes the return value although the data was loaded (sb_LoadEntry:73), so sb_Play fails and that first play is silent; the next start finds the data in memory.
+- sb_LoadEntry allocates the sound data even when sb_FreeMem fails (sb_LoadEntry:25 for single samples, sb_LoadEntry:72 for variation groups), so MemUsed can exceed sb_Mem. For a variation group the -1 from sb_FreeMem becomes the return value although the data was loaded (sb_LoadEntry:73), so sb_Play fails and that first play is silent; the next start finds the data in memory.
 - sb_GetSampleBankByFilename matches with strstr on the stored full path, so a short name that is part of another loaded bank's path returns that bank and raises its count.
 - sb_UnloadSampleBank returns -1 when MemUsed is 0 or the handle is 0; with a loaded bank MemUsed includes its record, so this only catches null handles.
 - GOLD keeps the loader as sb_LoadSampleBank (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40.

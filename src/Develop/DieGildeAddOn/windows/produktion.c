@@ -1862,7 +1862,7 @@ void d2_RunZollamtMenu(char* building);
 void d2_RunRazziaWacheMenu(int building);
 void d2_RunWachhofRegenMenu(int building);
 
-Entry lc_BauplatzPrefixes[15] = {
+Entry lc_Bauklasse[15] = {
 	{"bk_BRUNNEN", {8, 9, 10}},
 	{"bk_GEFAENGNIS", {17, 18, 19}},
 	{"bk_HANDWERK", {11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28}},
@@ -1883,7 +1883,7 @@ int d2_BuildMenuSelectedCategory = 6;
 /* ADDRESS: GOLDTL 0x006aa0b0 */
 /* ADDRESS: GOLD 0x0062afa0 */
 /* ADDRESS: GOLDDETL 0x00654258 */
-BuildingHours gm_BuildingHoursTable[19] = {
+BuildingHours lc_OeffnungsZeiten[19] = {
 	{5, 9, 20, 0},  {6, 7, 22, 0},  {8, 9, 20, 0},  {9, 9, 20, 0},   {14, 9, 20, 0}, {15, 6, 22, 0}, {18, 9, 20, 0},
 	{19, 9, 20, 0}, {20, 9, 20, 0}, {21, 9, 20, 0}, {22, 12, 23, 0}, {23, 7, 22, 0}, {24, 7, 22, 0}, {25, 7, 22, 0},
 	{26, 7, 22, 0}, {32, 9, 20, 0}, {31, 9, 20, 0}, {29, 9, 20, 0},  {0, 0, 0, 0},
@@ -4396,9 +4396,9 @@ int lc_GetGebaeudeBauklasse(int key, char* out)
 	int* p;
 
 	for (i = 0; i < 15; i++) {
-		for (j = 0, p = lc_BauplatzPrefixes[i].ids; j < 12; j++, p++) {
+		for (j = 0, p = lc_Bauklasse[i].ids; j < 12; j++, p++) {
 			if (*p == key) {
-				strcpy(out, lc_BauplatzPrefixes[i].name);
+				strcpy(out, lc_Bauklasse[i].name);
 				return 1;
 			}
 		}
@@ -14660,18 +14660,18 @@ int lc_BetriebOffen(unsigned char* p, int* lo, int* hi)
 	int i;
 
 	t = &((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*p];
-	for (i = 0; gm_BuildingHoursTable[i].key != 0; i++) {
-		if (t->category == gm_BuildingHoursTable[i].key) {
+	for (i = 0; lc_OeffnungsZeiten[i].key != 0; i++) {
+		if (t->category == lc_OeffnungsZeiten[i].key) {
 			if (lo != 0) {
-				*lo = gm_BuildingHoursTable[i].lo;
+				*lo = lc_OeffnungsZeiten[i].lo;
 			}
 			if (hi != 0) {
-				*hi = gm_BuildingHoursTable[i].hi;
+				*hi = lc_OeffnungsZeiten[i].hi;
 			}
 			if ((*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) >=
-					(unsigned short) gm_BuildingHoursTable[i].lo &&
+					(unsigned short) lc_OeffnungsZeiten[i].lo &&
 				(*(unsigned short*) ((char*) &gm_ClockTimestampNow + 0x4)) <
-					(unsigned short) gm_BuildingHoursTable[i].hi) {
+					(unsigned short) lc_OeffnungsZeiten[i].hi) {
 				return 1;
 			}
 			return 0;
