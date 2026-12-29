@@ -393,13 +393,13 @@ void ch_InflateCharacter(char* character)
 	}
 }
 #elif !defined(REBREW_GOLDDETL)
-/* Prevent MSVC 6 from eliminating calls to this empty stub in later callers. */
+/* MSVC 6 drops the unused read but retains calls to the stub. */
 /* ADDRESS: GOLDTL 0x00402aa0 */
 void ch_InflateCharacter(char* character)
 {
-#ifndef NOASM
-	__asm { L_noop: }
-#endif
+	int timer = ch_Timer;
+
+	(void) timer;
 }
 #endif
 

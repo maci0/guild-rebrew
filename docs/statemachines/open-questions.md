@@ -2733,6 +2733,7 @@ instruction, and edition differences.
 
 ### [Walk on path action, variant 58](machines/characters/ch-walk-on-path-58.md)
 
+- In English Gold T&L, ch_InflateCharacter returns immediately. The rebuilt executable retains all six native calls to it.
 - Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPathRC agrees with it on every branch used here.
 - Nothing in this function writes a non-zero waypoint into the buffer at +0xf4, and the reconstructed C has no other writer. With an all-zero buffer the entry goes from walking to holding and stays there until cancelled. Whether another function fills the buffer is unverified.
 - No writer of the block time stamp (+0x154) for kind 58 was found. ch_GetNewPath only accepts kind 0x2d.
