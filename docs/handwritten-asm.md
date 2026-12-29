@@ -74,6 +74,8 @@ DirectDraw history parsing and context selection use the same fill and copy prel
 
 DirectDraw event, disaster, scene, and sound handlers also retain this prelude. The disaster handlers use it to copy records, while the reviewed event and scene handlers use it to clear temporary storage.
 
+Native scene-context, AI planning, and dialog routines contain 214 verified fill and copy sequences across 27 client bindings. Each DirectDraw `am_Open1` contains 60 sequences, as does the English T&L build.
+
 ## d3_FloatToInt
 
 - 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3fl_Draw` Gold `0x4439e0` x30, `d3fl_CalcLight` GoldTL `0x43ef20` x13, `AdvanceRandomLight` Gold `0x451f00` x7).

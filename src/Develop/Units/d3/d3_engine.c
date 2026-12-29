@@ -44,7 +44,9 @@
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_floor_spec.h"
 #include "Develop/Units/d3/d3_floor.h"
+#if !defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
+#endif
 /* clang-format on */
 
 int d3_ActiveScene = (int) ((char (*)[992])(&d3_SceneCtxData.d3_Universes));

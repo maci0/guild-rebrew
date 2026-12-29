@@ -740,7 +740,7 @@
   {
     "functions": ["d3_CloneObject"],
     "verdict": "stateless",
-    "reason": "Allocates a copy of a scene object named with a trailing underscore, copying transform, light info, body and flags, adding draw data and model parts, and placing it at the source pose."
+    "reason": "Clones a scene object with a trailing underscore in its name. Copies its transform, light info, body and flags, adds draw data and model parts, and places it at the source pose. Both DirectDraw object bodies match after masking relocations."
   },
   {
     "functions": ["CreateLightCacheHelper"],
