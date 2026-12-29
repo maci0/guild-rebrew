@@ -109,7 +109,7 @@
     {
       "id": "start",
       "label": "Mode check",
-      "doc": "The game looks at what the player chose in the menu: new city, savegame or network game. For mode bit 0x01 with argument 0, srv_InitBuildingTypeTable first resets the table of public offices. nt_ServerDllHandle is zeroed.",
+      "doc": "The game looks at what the player chose in the menu: new city, savegame or network game. For mode bit 0x01 with argument 0, amt_Open first resets the table of public offices. nt_ServerDllHandle is zeroed.",
       "kind": "choice"
     },
     {

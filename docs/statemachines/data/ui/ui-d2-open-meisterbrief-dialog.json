@@ -226,7 +226,7 @@
         "mode = 0x50"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "doc": "A request for this building is already queued, so the player only sees the pending notice.",
@@ -236,7 +236,7 @@
       "from": "queued-check",
       "to": "route",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "doc": "No request is queued. The mode from the previous step stands.",

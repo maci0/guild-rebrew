@@ -118,7 +118,7 @@
         "he_PostEntityMessage",
         "gm_StartFilteredEntitySearch",
         "cm_RequestChangeBits",
-        "gm_IsLocalSimEntity",
+        "ai_IsNPCActive",
         "cm_SendSellObjekt"
       ],
       "doc": "Time is up. An owner of kind 6 gets the message \"the effect of ... has ended\" (text 0x1bc9), object 0x178 (Stink Bomb) also clears mask 0x20 of the 2-byte field +0x5a of its target building, and the object is sold off (removed) only when the owner is simulated on this machine and is not of kind 7.",

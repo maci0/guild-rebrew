@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "srv_GetEntityOfficeSlot finds an office slot for each of the two."
+      "doc": "amt_GetAmtByPlayer finds an office slot for each of the two."
     },
     {
       "name": "same_group_level",

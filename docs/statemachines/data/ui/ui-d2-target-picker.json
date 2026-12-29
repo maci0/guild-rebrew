@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_HasOccupiedOfficeType7() returned nonzero. Polled every frame."
+      "doc": "amt_EhrenamtExists() returned nonzero. Polled every frame."
     },
     {
       "name": "sub_result",

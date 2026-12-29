@@ -22,7 +22,7 @@
       "init": 1,
       "min": 0,
       "max": 6,
-      "doc": "amt_FindOfficeSlotsByKind(a0, 6, rec)."
+      "doc": "amt_GetAmtGroupByClass(a0, 6, rec)."
     },
     {
       "name": "level",

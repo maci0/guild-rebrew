@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Row not computed | compute |  | Pick icon | While the list is rebuilt, the game checks whether the local player is already acting against this person. | `text4 = 0` | `he_StartHandlungSearch` `he_fn_Handlung` | `0x005cb10a` |
+| 0 | Row not computed | compute |  | Pick icon | While the list is rebuilt, the game checks whether the local player is already acting against this person. | `text4 = 0` | `he_ff_Handlung` `he_fn_Handlung` | `0x005cb10a` |
 | 1 | Pick icon | automatic | `action_45` | 0x6cb blackmail running | The player already has that action running against the person, and the card says so. | `text4 = 0x6cb` |  | `0x005cb10a` |
 | 2 | Pick icon | automatic | `value < 100` | 0x6d2 below 100 | No action is running and the person's value is below 100, the lowest grade. | `text4 = 0x6d2` | `sim_GetPlayerHealth` | `0x005cb161` |
 | 3 | Pick icon | automatic | `value < 350` | 0x6d1 below 350 | No action is running and the person's value is below 350. | `text4 = 0x6d1` |  | `0x005cb17c` |

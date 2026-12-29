@@ -149,7 +149,7 @@
       "calls": [
         "gm_GetSeason",
         "sv_MeisterAktiv",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The owner clicks the improve helpers contact.",
       "src": "d2_RunFriedhofUpgradeWorkerDialog:15"

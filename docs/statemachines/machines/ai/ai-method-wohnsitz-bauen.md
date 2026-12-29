@@ -115,7 +115,7 @@ stateDiagram-v2
 | 5 | Selected (returns 0x11 or 0x33) | run |  | Upgrade or new construction? | The decision loop executes the stored method for the entity. |  |  | `am_ExecWohnsitzBauen:5` |
 | 6 | Caller and request fit? | automatic | `kind3 \|\| (phase == 0 && req_type != 0) \|\| (phase == 1 && req_type != 5 && req_type != 4)` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00497ec0` |
 | 7 | Caller and request fit? | automatic |  | Nothing under construction? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00497ec0` |
-| 8 | Nothing under construction? | automatic | `build_active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` | `0x00497ec0` |
+| 8 | Nothing under construction? | automatic | `build_active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_ff_Handlung` | `0x00497ec0` |
 | 9 | Nothing under construction? | automatic |  | Owns a residence-class building? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00497ec0` |
 | 10 | Owns a residence-class building? | automatic | `!owns_residence` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00497ec0` |
 | 11 | Owns a residence-class building? | automatic |  | Own decision or request? | The spending limit is set to 66% of the actor's treasury in the active town. |  | `gm_GetSeasonTreasury` | `0x00497ec0` |

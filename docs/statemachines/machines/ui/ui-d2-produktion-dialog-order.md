@@ -68,7 +68,7 @@ stateDiagram-v2
 | 2 | Storage room check | automatic | `!slot_free` | Refused | The store cannot take this ware, which is of kind 0x25 or 0x17 and has its own message. What those two kinds are is not established here. | `msgbox = 2` | `sv_MessageBox` | `0x005947f4` |
 | 3 | Storage room check | automatic |  | Ingredient check | There is room for the product, so the ingredients are checked next. |  |  | `0x005947ca` |
 | 4 | Ingredient check | automatic | `!materials_ok` | Refused | An ingredient is missing or too scarce. The player sees the missing materials message. | `msgbox = 3` | `gm_ff_Objekt` `sv_MessageBox` | `0x00594856` |
-| 5 | Ingredient check | automatic |  | Search running action | All ingredients are in stock. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x00594870` |
+| 5 | Ingredient check | automatic |  | Search running action | All ingredients are in stock. |  | `he_ff_Handlung` `he_fn_Handlung` | `0x00594870` |
 | 6 | Search running action | automatic | `action_exists` | Workers assigned | A job for this ware already runs, so the picked workers join it. | `assigned = 1` | `d3snd_PlayWorkerOrderVoice` `he_AssignActionSlot` | `0x00594893` |
 | 7 | Search running action | automatic |  | Tutorial event 0x20 | No job for this ware runs yet. The tutorial is asked whether a new one may start. |  | `d2_DispatchTutorialEvent` | `0x005948af` |
 | 8 | Tutorial event 0x20 | automatic | `!tutorial_ok` | Workers assigned | The tutorial does not allow a new job. The assign step still runs, with no job to assign. No request is sent. The workers are passed a null action record. | `assigned = 1` | `d3snd_PlayWorkerOrderVoice` `he_AssignActionSlot` | `0x005948ba` |
@@ -91,7 +91,7 @@ stateDiagram-v2
 | `slot_free` | input | bool | 1 |  | gm_eval_SlotVoll(store, ware, batch size) is nonzero. |
 | `ware_kind_special` | input | bool | 0 |  | First byte of the ware prototype is 0x25 or 0x17. Selects the second refusal text. |
 | `materials_ok` | input | bool | 1 |  | For each of up to four ingredient ids (prototype +0x2e, stops at 0, skips 0xffff) the store holds at least the needed amount (prototype +0x26). |
-| `action_exists` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 4, 3, building id) finds a type 4 action whose ware (+0xac) is this row's ware. |
+| `action_exists` | input | bool | 0 |  | he_ff_Handlung(2, 0, 4, 3, building id) finds a type 4 action whose ware (+0xac) is this row's ware. |
 | `tutorial_ok` | input | bool | 1 |  | d2_DispatchTutorialEvent(0x20, building, 0, ware) == 1. |
 | `send_ok` | input | bool | 1 |  | cm_SendCopyEntityData did not return -1. |
 | `msgbox` | output | int | 0 | 0 = none, 1 = text at 0x14a561c, 2 = text at 0x14a5618, 3 = text at 0x14a5620 | Refusal message box. |

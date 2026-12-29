@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot filled the slot pointer at +0x74."
+      "doc": "he_OpenForm filled the slot pointer at +0x74."
     },
     {
       "name": "deadline_passed",
@@ -235,7 +235,7 @@
       "event": "step",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunSkillDuelEvent:31",
@@ -246,7 +246,7 @@
       "to": "s1",
       "event": "step",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
         "io_Text",
         "gm_AddTime",

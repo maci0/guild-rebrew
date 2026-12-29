@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "ai_CollectEligibleEntities gathers up to 'count' persons that an action of the given kind may target. The current feud target is taken first if it passes the filter, without the favor window and office level tests. The rest are found by probing the 768 entity slots from a random start with a random step, at most 768 probes per person. A person must pass gm_MatchesTargetFilter, lie inside the favor window if one is given, and have an office level (amt_GetRoleLevel of byte +0x166) within 'range' of the searcher's.",
+  "summary": "ai_CollectEligibleEntities gathers up to 'count' persons that an action of the given kind may target. The current feud target is taken first if it passes the filter, without the favor window and office level tests. The rest are found by probing the 768 entity slots from a random start with a random step, at most 768 probes per person. A person must pass gm_MatchesTargetFilter, lie inside the favor window if one is given, and have an office level (amt_GetLevelOfAmt of byte +0x166) within 'range' of the searcher's.",
   "sources": [
     {
       "function": "ai_CollectEligibleEntities",
@@ -94,7 +94,7 @@
       ],
       "calls": [
         "gm_MatchesTargetFilter",
-        "amt_GetRoleLevel"
+        "amt_GetLevelOfAmt"
       ],
       "doc": "The rival of the current feud is always the first choice.",
       "src": "ai_CollectEligibleEntities:28"
@@ -156,7 +156,7 @@
       "calls": [
         "gm_MatchesTargetFilter",
         "gm_CalcEntityFavor",
-        "amt_GetRoleLevel"
+        "amt_GetLevelOfAmt"
       ],
       "returns": "have",
       "doc": "The last wanted person was found.",
@@ -172,7 +172,7 @@
       "calls": [
         "gm_MatchesTargetFilter",
         "gm_CalcEntityFavor",
-        "amt_GetRoleLevel"
+        "amt_GetLevelOfAmt"
       ],
       "doc": "A person was found and more are wanted.",
       "src": "ai_CollectEligibleEntities:77"

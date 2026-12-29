@@ -605,7 +605,7 @@ void cut_MainSitzung(char* event)
 
 	for (gruppen_index = 0; gruppen_index < 6; gruppen_index++) {
 		amts_gruppe = gruppen_ordnung[gruppen_index];
-		slot_zahl = amt_FindOfficeSlotsByKind(amts_gruppe, 6, slots);
+		slot_zahl = amt_GetAmtGroupByClass(amts_gruppe, 6, slots);
 		for (i = 0, teilnehmer_zahl = 0; i < slot_zahl; i++) {
 			person = gm_LookupEntityRecordById(slots[i].mplayerid);
 			if (person != 0 && person->verhindert == 0) {
@@ -1505,7 +1505,7 @@ void cut_AISitzung(char* obj, int* request)
 /* --- cut_ChkProzess.c --- */
 
 struct unit;
-struct unit* he_StartHandlungSearch(int, ...);
+struct unit* he_ff_Handlung(int, ...);
 struct unit* he_fn_Handlung(void);
 void he_SendCmdMessage(int*, char*, char*, char*);
 
@@ -1534,7 +1534,7 @@ int cut_ChkProzess(char* cmd)
 		if (a->f_1b1.c != 0) {
 			bad = a;
 			error = 7;
-			unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
+			unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
 			while (unit != 0) {
 				if (unit->f_ac.s32 == a->entity_id.s32) {
 					error = 6;
@@ -1554,7 +1554,7 @@ int cut_ChkProzess(char* cmd)
 			if (a->f_1b1.c != 0) {
 				bad = a;
 				error = 7;
-				unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
+				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
 				while (unit != 0) {
 					if (unit->f_ac.s32 == a->entity_id.s32) {
 						error = 6;
@@ -1574,7 +1574,7 @@ int cut_ChkProzess(char* cmd)
 			if (c->f_1b1.c != 0) {
 				bad = c;
 				error = 7;
-				unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
+				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
 				while (unit != 0) {
 					if (unit->f_ac.s32 == c->entity_id.s32) {
 						error = 6;
@@ -1594,7 +1594,7 @@ int cut_ChkProzess(char* cmd)
 			if (d->f_1b1.c != 0) {
 				bad = d;
 				error = 7;
-				unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
+				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
 				while (unit != 0) {
 					if (unit->f_ac.s32 == d->entity_id.s32) {
 						error = 6;
@@ -1614,7 +1614,7 @@ int cut_ChkProzess(char* cmd)
 			if (e->f_1b1.c != 0) {
 				bad = e;
 				error = 7;
-				unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
+				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
 				while (unit != 0) {
 					if (unit->f_ac.s32 == e->entity_id.s32) {
 						error = 6;
@@ -1634,7 +1634,7 @@ int cut_ChkProzess(char* cmd)
 			if (f->f_1b1.c != 0) {
 				bad = f;
 				error = 7;
-				unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
+				unit = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x3d);
 				while (unit != 0) {
 					if (unit->f_ac.s32 == f->entity_id.s32) {
 						error = 6;
@@ -3401,7 +3401,7 @@ void cut_HandleDuellOfficeLoss(char* duel)
 			losing_entity = first_entity;
 		}
 		if (((ENTITY_SLOT*) losing_entity)->f_166.u8 != 0) {
-			if (srv_GetEntityOfficeSlot((unsigned char*) losing_entity, office_role, office_slot) != 0) {
+			if (amt_GetAmtByPlayer((unsigned char*) losing_entity, office_role, office_slot) != 0) {
 #if defined(REBREW_GOLD)
 				if (*(int*) (duel + 0xc) == *(int*) ((int) ((char*) spiel_ActorSlots.gm_EntitySlotTable) + 4 +
 													 gm_LocalPlayerSlot * (int) sizeof(ENTITY_SLOT))) {
@@ -3743,7 +3743,7 @@ void cut_MainDuell(char* event_slot)
 				t = *(unsigned char*) (loser + 9);
 				io_Text((char*) (0x1123 + t), n);
 				d3snd_PlaySoundEffect(-8, 0, "_DUELL_INTRO_D2", *(unsigned char*) (loser + 9) + 1);
-				if (srv_GetEntityOfficeSlot(loser, outR, outS) != 0) {
+				if (amt_GetAmtByPlayer(loser, outR, outS) != 0) {
 					if (*(int*) (event_slot + 0xc) ==
 						((int*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4))[gm_LocalPlayerSlot * 135]) {
 						amt_RequestSetAmtInst(outS[0], 0, 0, 4, 0xff);

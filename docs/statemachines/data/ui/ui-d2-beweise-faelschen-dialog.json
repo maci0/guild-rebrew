@@ -149,7 +149,7 @@
       "from": "pick",
       "to": "open",
       "calls": [
-        "amt_GetRoleLevel",
+        "amt_GetLevelOfAmt",
         "d2_LoadForm",
         "d2_AddWindowValueGauge",
         "d2_GetWindowListItem"

@@ -4,7 +4,7 @@ Generated from [`data/actions/action-meisterpruefung-notice-prompt.json`](../../
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_State.he_ActionSlots)](action-record-lifecycle.md)
 
-Asks a player whether to take the offer made by an action of kind 0x7f (machine action-0x7f-offer): money in exchange for health. Runs action kind 126 (0x7e), which has no name in he_ActionNames. It opens the popup Berufe\Messagebox_Meisterpruefung with text 0x10b9 (city name and house) and waits up to the deadline at +0x52 (creation + 2 hours). Accept looks up the kind 0x7f record by its serial with he_StartHandlungSearch(2, 2, house, 1, f_b0) and sets its f_b0 to 1. What the offer is about in the game is unknown. The Meisterpruefung (master's exam) in the function and popup names does not fit: kinds 0x24 to 0x26 run that exam.
+Asks a player whether to take the offer made by an action of kind 0x7f (machine action-0x7f-offer): money in exchange for health. Runs action kind 126 (0x7e), which has no name in he_ActionNames. It opens the popup Berufe\Messagebox_Meisterpruefung with text 0x10b9 (city name and house) and waits up to the deadline at +0x52 (creation + 2 hours). Accept looks up the kind 0x7f record by its serial with he_ff_Handlung(2, 2, house, 1, f_b0) and sets its f_b0 to 1. What the offer is about in the game is unknown. The Meisterpruefung (master's exam) in the function and popup names does not fit: kinds 0x24 to 0x26 run that exam.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-meisterpruefung-notice-prompt)
 
@@ -50,15 +50,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:12` |
-| 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is shown the offer. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` | `he_RunMeisterpruefungNoticePrompt:23` |
+| 0 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:12` |
+| 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is shown the offer. |  | `he_OpenForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` | `he_RunMeisterpruefungNoticePrompt:23` |
 | 2 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer within two hours. The popup closes and the offer counts as not accepted. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:26` |
 | 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The popup window disappeared without an answer, so the action goes back and opens it again. |  |  | `he_RunMeisterpruefungNoticePrompt:32` |
 | 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungNoticePrompt:35` |
-| 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player accepts. The kind 0x7f record that asked is marked as accepted (f_b0 = 1) and pays out when it comes due. | `accepted = 1` | `he_StartHandlungSearch` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:39` |
-| 6 | 1 Wait for answer | tick | `button == 1` | Freed | The player declines and the popup closes. The kind 0x7f record stays unmarked. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:48` |
-| 7 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterpruefungNoticePrompt:52` |
-| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:59` |
+| 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player accepts. The kind 0x7f record that asked is marked as accepted (f_b0 = 1) and pays out when it comes due. | `accepted = 1` | `he_ff_Handlung` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:39` |
+| 6 | 1 Wait for answer | tick | `button == 1` | Freed | The player declines and the popup closes. The kind 0x7f record stays unmarked. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:47` |
+| 7 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterpruefungNoticePrompt:51` |
+| 8 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungNoticePrompt:58` |
 | 9 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungNoticePrompt:5` |
 | 10 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungNoticePrompt:5` |
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `popup_ok` | input | bool | 1 |  | d2_CreateActionPopupSlot left a popup slot at +0x74. |
+| `popup_ok` | input | bool | 1 |  | he_OpenForm left a popup slot at +0x74. |
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 accepts, 1 declines. |
@@ -90,5 +90,5 @@ stateDiagram-v2
 ## Notes
 
 - In GOLD the accept value is 0 instead of 2 (compile time constant in the source). GOLD 0x005522e0 is 355 bytes, GOLDTL and GOLDDETL 358.
-- The accept branch writes through the he_StartHandlungSearch result without a null check. he_RunAction0x7f creates this prompt and stores its own serial in f_b0, so the search returns that kind 0x7f record.
+- The accept branch writes through the he_ff_Handlung result without a null check. he_RunAction0x7f creates this prompt and stores its own serial in f_b0, so the search returns that kind 0x7f record.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.

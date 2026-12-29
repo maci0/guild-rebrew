@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | dispatch |  | End running cart actions | The player sends a cart from one building to another. | `ret = 0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ob_StartTransport:9` |
+| 0 | Idle | dispatch |  | End running cart actions | The player sends a cart from one building to another. | `ret = 0` | `he_ff_Handlung` `he_fn_Handlung` | `ob_StartTransport:9` |
 | 1 | End running cart actions | automatic | `!allowed` | Not allowed, returns 0 | The tutorial script refuses the destination. |  |  | `ob_StartTransport:13` |
 | 2 | End running cart actions | automatic |  | Transport action requested | The trip is allowed, so the cart gets its transport order. |  | `gm_AddTime` `cm_SendCopyEntityData` | `ob_StartTransport:27` |
 | 3 | Transport action requested | automatic | `escorts != 0` | Escort fee charged | The cart has escorts, which cost money by cart value and number of guards. | `ret = fee` | `gm_CalcEntityInventoryStats` `gm_CalcEscortCost` `cm_RequestTransferCurrencyNoKill` | `ob_StartTransport:31` |

@@ -95,7 +95,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | May open? | The player opens the options of a building. | `renamed = 0` |  | `0x005c3f80` |
 | 1 | May open? | automatic | `in_change \|\| !tutorial_ok` | Not opened | The building cannot be handled now. The tutorial flag is 0x100 for own buildings and 0x4000 for others. |  | `d2_TutorialAllowsFlag` | `0x005c3f9a` |
-| 2 | May open? | automatic |  | Option list | The panel opens. For a foreign building on sale the sale Handlung (type 0x1b) is looked up. | `renamed = owns` | `gm_GetBuildingTypeCategory` `d2_LoadForm` `gm_CalculateGebaeudeValue` `he_StartHandlungSearch` | `0x005c3ffd` |
+| 2 | May open? | automatic |  | Option list | The panel opens. For a foreign building on sale the sale Handlung (type 0x1b) is looked up. | `renamed = owns` | `gm_GetBuildingTypeCategory` `d2_LoadForm` `gm_CalculateGebaeudeValue` `he_ff_Handlung` | `0x005c3ffd` |
 | 3 | Option list | click-tech | `(owns \|\| runs) && !locked` | d2_RunTechTreeDialog | The owner opens the tech tree. Not offered for prototype kinds 3 and 0x21. |  | `d2_SetFormVisibility` `d2_RunTechTreeDialog` | `0x005c454c` |
 | 4 | Option list | click-sell | `(owns \|\| runs) && mode != 2 && !for_sale && !locked && !net_lock` | d2_ShowSellGebaeudeDialog | The owner wants to sell the building. |  | `d2_SetFormVisibility` `d2_ShowSellGebaeudeDialog` | `0x005c457b` |
 | 5 | Option list | click-renovate | `(owns \|\| runs) && !locked && !net_lock` | ob_GebaeudeRenovieren | The owner wants to repair the building. |  | `d2_SetFormVisibility` `ob_GebaeudeRenovieren` | `0x005c4598` |

@@ -120,7 +120,7 @@
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
         "cm_SendSetHE"
@@ -140,7 +140,7 @@
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
         "ob_calc_WerbungsDauer",

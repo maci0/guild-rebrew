@@ -213,7 +213,7 @@
     {
       "id": "ui-d2-zunft-level2-start",
       "label": "Guild level 2 action start",
-      "doc": "Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
+      "doc": "Entry point of a Zunft (guild) action that needs a target building. amt_PossblUseEhrenamtLevel2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
       "machine": "ui-d2-zunft-level2-start"
     },
     {
@@ -267,7 +267,7 @@
     {
       "id": "ui-d2-zunft-level2-menu",
       "label": "Zunft level 2 menu",
-      "doc": "Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.",
+      "doc": "Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_PossblUseEhrenamtLevel2 accepts the local player.",
       "machine": "ui-d2-zunft-level2-menu"
     },
     {
@@ -279,7 +279,7 @@
     {
       "id": "ui-d2-zunft-preismanip-menu",
       "label": "Zunft price manipulation menu",
-      "doc": "Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.",
+      "doc": "Frame loop that offers contact_ZUNFTLEVEL1 while amt_PossblUseEhrenamtLevel1 accepts the local player and opens the price manipulation dialog.",
       "machine": "ui-d2-zunft-preismanip-menu"
     }
   ],

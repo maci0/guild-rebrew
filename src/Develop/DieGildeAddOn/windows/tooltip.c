@@ -76,7 +76,7 @@ int txt_FindEntryIndex(char*);
 int d2_BuildPersonStatusDesc(struct sel*);
 float gm_GetEntityAge(unsigned short);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void io_sprintf(char*, char*, ...);
 int main_RunFrameLoop(void*, int);
@@ -654,7 +654,7 @@ int d2_CreatePersonTooltip(ENTITY_SLOT* entity)
 			io_Text((char*) (0x30), target->entity_index.u16);
 		}
 		else {
-			for (action = he_StartHandlungSearch(1, 0, 0x41); action != 0; action = he_fn_Handlung()) {
+			for (action = he_ff_Handlung(1, 0, 0x41); action != 0; action = he_fn_Handlung()) {
 				if (action->f_ac.s32 == entity->entity_id.s32) {
 					break;
 				}
@@ -745,7 +745,7 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 		io_Text((char*) (0x30), q->entity_index.u16);
 	}
 	else {
-		for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
+		for (e = he_ff_Handlung(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 			if (e->f_ac.s32 == w->entity_id.s32) {
 				break;
 			}
@@ -883,7 +883,7 @@ int d2_ShowPersonTooltip(ENTITY_SLOT* w)
 			io_Text((char*) (0x30), q->entity_index.u16);
 		}
 		else {
-			for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
+			for (e = he_ff_Handlung(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 				if (e->f_ac.s32 == w->entity_id.s32) {
 					break;
 				}
@@ -975,7 +975,7 @@ void d2_RunPersonDialog(ENTITY_SLOT* w)
 		io_Text((char*) (0x30), q->entity_index.u16);
 	}
 	else {
-		for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
+		for (e = he_ff_Handlung(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 			if (e->f_ac.s32 == w->entity_id.s32) {
 				break;
 			}

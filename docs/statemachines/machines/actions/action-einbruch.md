@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | -1 Abort, thieves go home | Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second. | `result = 4` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_AllocEinbruch:15` |
-| 1 | Record allocated | create | `!duplicate` | 0 Send thieves | The burglary is on and the thieves leave in a moment. due_time = now + 1 second. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` | `he_AllocEinbruch:20` |
+| 0 | Record allocated | create | `duplicate` | -1 Abort, thieves go home | Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second. | `result = 4` | `he_ff_Handlung` `he_fn_Handlung` `gm_AddTime` | `he_AllocEinbruch:15` |
+| 1 | Record allocated | create | `!duplicate` | 0 Send thieves | The burglary is on and the thieves leave in a moment. due_time = now + 1 second. |  | `he_ff_Handlung` `he_fn_Handlung` `gm_AddTime` | `he_AllocEinbruch:20` |
 | 2 | 0 Send thieves | tick | `!target_found` | -1 Abort, thieves go home | The target building no longer exists before the thieves set out, so the burglary is called off. | `result = 4` |  | `0x0056a046` |
 | 3 | 0 Send thieves | tick | `target_found` | 1 Thieves walking to target | The thieves drop what they are doing and walk to the target building. For each actor id != -1 that resolves: he_AssignActionSlot(target, 0, thief, record), cancel its character actions, ch_StartMovement to the target with tag "Einbruch" (burglary). due_time = now + 4 minutes. | `thieves_assigned = 1` | `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `0x0056a0e7` |
 | 4 | 1 Thieves walking to target | tick | `!target_found` | -1 Abort, thieves go home | The target building disappeared while the thieves were on their way, so the burglary is called off. | `result = 4` |  | `0x0056a112` |
@@ -113,7 +113,7 @@ stateDiagram-v2
 | `patrol_near` | input | bool | 0 |  | he_DetectNearbyPatrolAction found a patrol action within radius 5000.0 of the target. |
 | `crime_cmd_done` | input | bool | 1 |  | +0xb4 is -1 or cm_GetCommandStatus(+0xb4) != 0. +0xb4 holds the gm_TryRecordCrime command id. |
 | `crime_recorded` | input | bool | 1 |  | +0xb4 != -1: gm_TryRecordCrime returned a command id. |
-| `patrol_found` | input | bool | 1 |  | he_StartHandlungSearch(1, 1, +0xb8) still finds the patrol action. |
+| `patrol_found` | input | bool | 1 |  | he_ff_Handlung(1, 1, +0xb8) still finds the patrol action. |
 | `patrol_bound` | input | bool | 1 |  | Field +0xd4 of the patrol action equals this record's serial: the patrol is still dealing with this burglary. |
 | `boss_found` | input | bool | 1 |  | The home building (+0xb0) exists and the entity that owns it was found. That entity is the burglars' employer. |
 | `roll_success` | input | bool | 1 |  | gm_RandomFloat01() < chance - tech * 0.01 * 0.35, with chance = max(0.001, field +0x37 of the type 0xca object linked to this target * 0.01) and tech = gm_GetBuildingTechEffect(target, 7, 1). |

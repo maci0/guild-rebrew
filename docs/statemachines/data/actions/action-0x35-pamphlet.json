@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "he_StartPamphlet",
+      "function": "he_AllocPamphlet",
       "module": "GOLDTL",
       "va": "0x0054c240",
       "basis": "source"
@@ -97,7 +97,7 @@
   "events": [
     {
       "id": "create",
-      "label": "he_StartPamphlet",
+      "label": "he_AllocPamphlet",
       "doc": "Create handler, run once by he_AllocHandlungsEinheit."
     },
     {
@@ -149,7 +149,7 @@
       "to": "created",
       "event": "create",
       "guard": "replica",
-      "src": "he_StartPamphlet:7",
+      "src": "he_AllocPamphlet:7",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -160,7 +160,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet:15",
+      "src": "he_AllocPamphlet:15",
       "doc": "The person the pamphlet should attack no longer exists, so the campaign is cancelled at once."
     },
     {
@@ -172,7 +172,7 @@
         "cm_SendSetHE",
         "msg_PamphletFault"
       ],
-      "src": "he_StartPamphlet:26",
+      "src": "he_AllocPamphlet:26",
       "doc": "Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told."
     },
     {
@@ -190,7 +190,7 @@
         "msg_PamphletSchutzkreutz"
       ],
       "doc": "The owner still pays 1 action point and crime 3 is recorded.",
-      "src": "he_StartPamphlet:76"
+      "src": "he_AllocPamphlet:76"
     },
     {
       "from": "created",
@@ -205,7 +205,7 @@
         "msg_PamphletTarget",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet:85",
+      "src": "he_AllocPamphlet:85",
       "doc": "The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started."
     },
     {

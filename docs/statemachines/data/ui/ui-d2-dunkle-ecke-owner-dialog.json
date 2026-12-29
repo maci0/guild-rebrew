@@ -92,7 +92,7 @@
     "gm_GetStraftatEvidenceOffer",
     "d2_BuildPersonStatusDesc",
     "d2_DrawPersonCard",
-    "he_StartHandlungSearch"
+    "he_ff_Handlung"
    ],
    "doc": "The tavern owner looks at the offers.",
    "src": "d2_RunDunkleEckeOwnerDialog:30"

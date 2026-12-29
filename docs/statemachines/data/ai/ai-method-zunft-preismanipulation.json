@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Computer player method 0x36: a guild master manipulates prices (Preismanipulation). The pick callback rates up to seven trades by workshop levels in town and by the price ratio of their goods, takes the trade with the lowest score as target and decides the direction (-1 or +1). The run callback forwards the order to gm_ExecZunftPreismanipulation.",
+  "summary": "Computer player method 0x36: a guild master manipulates prices (Preismanipulation). The pick callback rates up to seven trades by workshop levels in town and by the price ratio of their goods, takes the trade with the lowest score as target and decides the direction (-1 or +1). The run callback forwards the order to amt_ExecUseEhrenamtLevel1.",
   "sources": [
     {
       "function": "am_PssblZunftPreismanipulation",
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckZunftPreismanipulation(actor) == 1."
+      "doc": "amt_PossblUseEhrenamtLevel1(actor) == 1."
     },
     {
       "name": "pair_found",
@@ -271,7 +271,7 @@
       "to": "rejected",
       "guard": "parent != 0 || mode != 0 || !allowed",
       "calls": [
-        "gm_CheckZunftPreismanipulation"
+        "amt_PossblUseEhrenamtLevel1"
       ],
       "returns": "0",
       "src": "0x0049f6d0",
@@ -281,7 +281,7 @@
       "from": "c-pre",
       "to": "c-pair",
       "calls": [
-        "gm_CheckZunftPreismanipulation"
+        "amt_PossblUseEhrenamtLevel1"
       ],
       "src": "0x0049f6d0",
       "doc": "This test is passed and the evaluation moves on to the next question."
@@ -421,7 +421,7 @@
         "run_ret = 0x36"
       ],
       "calls": [
-        "gm_ExecZunftPreismanipulation"
+        "amt_ExecUseEhrenamtLevel1"
       ],
       "returns": "0x36",
       "doc": "The order {3, guild slot, direction} is executed by the guild code.",

@@ -202,7 +202,7 @@
       "calls": [
         "d3_FindObject",
         "he_CharacterBehavior",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_CalcEntityInventoryStats",
         "gm_ff_Objekt",

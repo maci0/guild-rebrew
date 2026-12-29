@@ -57,25 +57,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Validate request | The result fields of the request are cleared and the request is checked. | `goods_changed = 0`<br>`marked = 0` |  | `gm_ExecZunftPreismanipulation:24` |
-| 1 | Validate request | automatic | `request_kind != 3` | Nothing done | The request is not a price manipulation request. |  |  | `gm_ExecZunftPreismanipulation:26` |
-| 2 | Validate request | automatic | `direction != 1 && direction != -1` | Nothing done | The request names neither a price rise nor a price cut. |  |  | `gm_ExecZunftPreismanipulation:29` |
-| 3 | Validate request | automatic | `guild < 1 \|\| guild > 7` | Nothing done | The guild number is out of range. |  |  | `gm_ExecZunftPreismanipulation:32` |
-| 4 | Validate request | automatic | `!category_known` | Nothing done | The guild has no building category. |  |  | `gm_ExecZunftPreismanipulation:36` |
-| 5 | Validate request | automatic |  | Find building and products | The request is valid. The town's buildings of the guild's trade are searched. |  | `gm_MapZunftToBuildingCategory` `gm_StartFilteredEntitySearch` | `gm_ExecZunftPreismanipulation:39` |
-| 6 | Find building and products | automatic | `!building_found` | Nothing done | The town has no such building, so the guild has no goods to manipulate. |  |  | `gm_ExecZunftPreismanipulation:51` |
-| 7 | Find building and products | automatic | `!recipe_found` | Nothing done | The building type produces nothing according to the recipe table. |  |  | `gm_ExecZunftPreismanipulation:63` |
-| 8 | Find building and products | automatic | `products == 0` | Nothing done | The recipe row lists no products. |  |  | `gm_ExecZunftPreismanipulation:77` |
-| 9 | Find building and products | automatic |  | Change market prices | The products are shuffled and the first one or two are picked. The factor is 1.2 + (random + 1) * skill * 0.4 for a rise, or 1.0 minus (0.2 + (random + 1) * skill * 0.3) for a cut, with skill number 2 of the actor. |  | `gm_GenerateShuffledIndices` `gm_GetEntitySkill` `gm_RandomFloat01` | `gm_ExecZunftPreismanipulation:80` |
-| 10 | Change market prices | automatic | `!market_has_first` | Nothing done | The market does not trade the first product. Nothing changes and the privilege stays unused. |  |  | `gm_ExecZunftPreismanipulation:97` |
-| 11 | Change market prices | automatic | `market_has_second && products > 1` | Prices changed | Both goods get the new price factor. The privilege is marked used, the actor loses 3 action points, players get text 0x1655 (rise) or 0x1659 (cut) and the acting local player sees it as a message box. | `goods_changed = 2`<br>`marked = 1` | `cm_SendMarktSlotDelta` `cm_RequestChangeBits` `gm_ModifyHealth` `he_PostEntityMessage` `sv_MessageBox` | `gm_ExecZunftPreismanipulation:104` |
-| 12 | Change market prices | automatic |  | Prices changed | Only the first product gets the new price factor. The same mark, action point cost and news follow. | `goods_changed = 1`<br>`marked = 1` | `cm_SendMarktSlotDelta` `cm_RequestChangeBits` `gm_ModifyHealth` `he_PostEntityMessage` `sv_MessageBox` | `gm_ExecZunftPreismanipulation:101` |
+| 0 | Idle | exec |  | Validate request | The result fields of the request are cleared and the request is checked. | `goods_changed = 0`<br>`marked = 0` |  | `amt_ExecUseEhrenamtLevel1:24` |
+| 1 | Validate request | automatic | `request_kind != 3` | Nothing done | The request is not a price manipulation request. |  |  | `amt_ExecUseEhrenamtLevel1:26` |
+| 2 | Validate request | automatic | `direction != 1 && direction != -1` | Nothing done | The request names neither a price rise nor a price cut. |  |  | `amt_ExecUseEhrenamtLevel1:29` |
+| 3 | Validate request | automatic | `guild < 1 \|\| guild > 7` | Nothing done | The guild number is out of range. |  |  | `amt_ExecUseEhrenamtLevel1:32` |
+| 4 | Validate request | automatic | `!category_known` | Nothing done | The guild has no building category. |  |  | `amt_ExecUseEhrenamtLevel1:36` |
+| 5 | Validate request | automatic |  | Find building and products | The request is valid. The town's buildings of the guild's trade are searched. |  | `gm_MapZunftToBuildingCategory` `gm_StartFilteredEntitySearch` | `amt_ExecUseEhrenamtLevel1:39` |
+| 6 | Find building and products | automatic | `!building_found` | Nothing done | The town has no such building, so the guild has no goods to manipulate. |  |  | `amt_ExecUseEhrenamtLevel1:51` |
+| 7 | Find building and products | automatic | `!recipe_found` | Nothing done | The building type produces nothing according to the recipe table. |  |  | `amt_ExecUseEhrenamtLevel1:63` |
+| 8 | Find building and products | automatic | `products == 0` | Nothing done | The recipe row lists no products. |  |  | `amt_ExecUseEhrenamtLevel1:77` |
+| 9 | Find building and products | automatic |  | Change market prices | The products are shuffled and the first one or two are picked. The factor is 1.2 + (random + 1) * skill * 0.4 for a rise, or 1.0 minus (0.2 + (random + 1) * skill * 0.3) for a cut, with skill number 2 of the actor. |  | `gm_GenerateShuffledIndices` `gm_GetEntitySkill` `gm_RandomFloat01` | `amt_ExecUseEhrenamtLevel1:80` |
+| 10 | Change market prices | automatic | `!market_has_first` | Nothing done | The market does not trade the first product. Nothing changes and the privilege stays unused. |  |  | `amt_ExecUseEhrenamtLevel1:97` |
+| 11 | Change market prices | automatic | `market_has_second && products > 1` | Prices changed | Both goods get the new price factor. The privilege is marked used, the actor loses 3 action points, players get text 0x1655 (rise) or 0x1659 (cut) and the acting local player sees it as a message box. | `goods_changed = 2`<br>`marked = 1` | `cm_SendMarktSlotDelta` `cm_RequestChangeBits` `gm_ModifyHealth` `he_PostEntityMessage` `sv_MessageBox` | `amt_ExecUseEhrenamtLevel1:104` |
+| 12 | Change market prices | automatic |  | Prices changed | Only the first product gets the new price factor. The same mark, action point cost and news follow. | `goods_changed = 1`<br>`marked = 1` | `cm_SendMarktSlotDelta` `cm_RequestChangeBits` `gm_ModifyHealth` `he_PostEntityMessage` `sv_MessageBox` | `amt_ExecUseEhrenamtLevel1:101` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exec` | gm_ExecZunftPreismanipulation(actor, packet) | The dialog or the AI action starts the manipulation with a filled request. |
+| `exec` | amt_ExecUseEhrenamtLevel1(actor, packet) | The dialog or the AI action starts the manipulation with a filled request. |
 
 ## Variables
 
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ExecZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb3e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecUseEhrenamtLevel1` | C source | EXACT | GOLDTL `0x004eb3e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

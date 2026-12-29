@@ -576,7 +576,7 @@ char* sim_CreateCitizen(char, unsigned int, int, unsigned char, unsigned char, u
 ushort* sim_StartEntityQueryByType(uchar*);
 int* cmb_GetPlayerWeapon(int);
 int sim_SetResidence(char*, char*);
-int ahm_ResetEntityState(char*);
+int ai_InitMeister(char*);
 extern int gm_eval_SlotVoll(char*, int, int);
 int amt_ValidateCommand(char*);
 int gm_ChangePlayerIdentityImpl(int, int);
@@ -729,7 +729,7 @@ void cut_CancelActorActions(void*);
 int sim_ExSimDesaster(void*);
 int cm_ChkCutsceneReady();
 #endif
-void amt_ReleaseEntityOffices(int, int);
+void amt_GarbageInJail(int, int);
 
 #if !defined(REBREW_SERVER)
 int amt_ExSwapAemter(unsigned char*);
@@ -841,7 +841,7 @@ void gm_AssignBuildingOwner(char*, uint, uint);
 int sim_GetGBSpec(int, int*);
 void gm_AllocBuildingDefaults(uchar*);
 void gm_ObjectsAvailble(int);
-int amt_ApplyOfficeAssignment(char*);
+int amt_ExSetAmtInst(char*);
 int cm_ChkCutsceneReady(char*);
 int amt_SwapOfficeHolders(int*);
 unsigned int AssignProductionSlot(void*);
@@ -859,7 +859,7 @@ void ahm_ClampFloatValue(void*, void*);
 int gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
 void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
 char* he_AllocHandlungsEinheit(CM_EVENT_REQUEST*);
-HE_ACTION* he_StartHandlungSearch(int, ...);
+HE_ACTION* he_ff_Handlung(int, ...);
 extern unsigned char gm_PlayerCount;
 extern signed char gm_SelectedMissionIndex;
 int tb_FunctionPaused(void* fn);
@@ -10174,7 +10174,7 @@ int cm_ExSetHE(char* cmd, char* result)
 		result[1] = 4;
 		*(int*) (result + 6) = 0;
 	}
-	p = (char*) he_StartHandlungSearch(1, 1, *(int*) (cmd + 0x10));
+	p = (char*) he_ff_Handlung(1, 1, *(int*) (cmd + 0x10));
 	if (p == 0) {
 		sprintf(buf, "cm_ExSetHE(): He not found. id:%i name:%s", *(int*) (cmd + 0x10), cmd + 0x3f);
 		return 1;
@@ -10216,7 +10216,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 			}
 		}
 		if (ai_TickEnabled != 0) {
-			ai_UpdateAllEntityDrives();
+			ai_BeduerfnisUpdate();
 		}
 		memset(&ai_Storage.ai_MeisterDebugState, 0, sizeof(ai_Storage.ai_MeisterDebugState));
 		if (ai_TickEnabled != 0) {
@@ -10227,7 +10227,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 					ai_CalcMeister((char*) slot);
 				}
 			}
-			ai_StepEntityTurns();
+			ai_UpdateNPCS();
 		}
 		ob_UpdatePotions();
 		gm_UpdateGraveyardFlags();
@@ -10619,7 +10619,7 @@ int cm_ExAddStraftat(char* src, char* out)
 				area.c = *(unsigned int*) (*(char**) (p + 0x61) + 0x54);
 			}
 		}
-		for (ent = (Straftat*) he_StartHandlungSearch(1, 0, 0x18); ent != 0; ent = (Straftat*) he_fn_Handlung()) {
+		for (ent = (Straftat*) he_ff_Handlung(1, 0, 0x18); ent != 0; ent = (Straftat*) he_fn_Handlung()) {
 			if (*(int*) ((char*) ent + 0xc4) != gesetz_Storage.cm_CrimeRecords[idx].target_id) {
 				continue;
 			}
@@ -12725,7 +12725,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	}
 	*(int*) ((char*) citizen_entity + 0x174) = 0;
 	citizen_entity->f_1c8.u32 = citizen_entity->f_1c8.u32 & 0xffffdfff;
-	ahm_ResetEntityState((char*) citizen_entity);
+	ai_InitMeister((char*) citizen_entity);
 	*(CM_WORKPLACE_COORDS*) ((char*) citizen_entity + 0x1b4) = *(CM_WORKPLACE_COORDS*) ((int) building_entity + 0x99);
 	if (cmd->worker_kind != '\0') {
 		citizen_entity->ai_spending_budget = *(int*) ((int) building_entity + 0x39);
@@ -13085,7 +13085,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	}
 	*(int*) (citizen_entity + 0x174) = 0;
 	*(uint*) (citizen_entity + 0x1c8) = *(uint*) (citizen_entity + 0x1c8) & 0xffffdfff;
-	ahm_ResetEntityState(citizen_entity);
+	ai_InitMeister(citizen_entity);
 	*(coords_16*) (citizen_entity + 0x1b4) = *(coords_16*) ((int) building_entity + 0x99);
 	if (*(char*) (cmd + 0x1e) != '\0') {
 		*(int*) (citizen_entity + 0x1b8) = *(int*) ((int) building_entity + 0x39);
@@ -13136,7 +13136,7 @@ int cm_ExAmtsbewerbung(char* command, char* result)
 int cm_ClientExExecuteOffice(char* a, char* b)
 {
 	int r;
-	r = amt_ApplyOfficeAssignment((char*) (a + 0x10));
+	r = amt_ExSetAmtInst((char*) (a + 0x10));
 	if (b != 0) {
 		b[1] = 0;
 		b[0] = ((r == 0) + 1);
@@ -13226,7 +13226,7 @@ int cm_ExExecuteOffice(void* cmd, char* result)
 
 	(void) result;
 
-	assignResult = amt_ApplyOfficeAssignment((char*) ((int) cmd + 0x10));
+	assignResult = amt_ExSetAmtInst((char*) ((int) cmd + 0x10));
 	return assignResult == 0;
 }
 #endif
@@ -14613,7 +14613,7 @@ int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* command, char* result)
 	if (entity_slot->entity_index.u16 == gm_LocalPlayerSlot && gm_InWorldHud != 0 && entity_slot->f_1b1.u8 > 0) {
 		main_ExitToFrameHandler((int) d2_RunWorldHudLoop);
 	}
-	amt_ReleaseEntityOffices((int) (char*) entity_slot, command->vacate_offices);
+	amt_GarbageInJail((int) (char*) entity_slot, command->vacate_offices);
 	if (result != 0) {
 		result[0] = 1;
 	}
@@ -14645,7 +14645,7 @@ int cm_ExModifyStamina(int cmd)
 		stamina = 0;
 	}
 	*(char*) (entity + 0x1b1) = (char) stamina;
-	amt_ReleaseEntityOffices(entity, *(int*) (cmd + 0x18));
+	amt_GarbageInJail(entity, *(int*) (cmd + 0x18));
 	return 0;
 }
 

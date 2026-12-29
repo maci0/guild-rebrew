@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-method-zunft-aufruhr.json`](../../data/ai/ai-method-
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to gm_ExecZunftAufruhr.
+Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to amt_ExecUseEhrenamtLevel2.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-method-zunft-aufruhr)
 
@@ -82,8 +82,8 @@ stateDiagram-v2
 | 5 | Selected (returns 0x37) | run |  | Record type 4? | The decision loop executes the stored method for the entity. |  |  | `am_ExecZunftAufruhr:1` |
 | 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblZunftAufruhr:10` |
 | 7 | Top-level call? | automatic |  | Guild rank allows it? | The call is top-level, so the actor checks its guild rank. |  |  | `am_PssblZunftAufruhr:10` |
-| 8 | Guild rank allows it? | automatic | `!tier2_ok` | Rejected (returns 0) | The actor's guild rank is too low. | returns `0` | `amt_CanUpgradeBuildingTier2` | `am_PssblZunftAufruhr:16` |
-| 9 | Guild rank allows it? | automatic |  | Cost within 22% of treasury? | The rank is sufficient. Next is the price. |  | `amt_CanUpgradeBuildingTier2` | `am_PssblZunftAufruhr:16` |
+| 8 | Guild rank allows it? | automatic | `!tier2_ok` | Rejected (returns 0) | The actor's guild rank is too low. | returns `0` | `amt_PossblUseEhrenamtLevel2` | `am_PssblZunftAufruhr:16` |
+| 9 | Guild rank allows it? | automatic |  | Cost within 22% of treasury? | The rank is sufficient. Next is the price. |  | `amt_PossblUseEhrenamtLevel2` | `am_PssblZunftAufruhr:16` |
 | 10 | Cost within 22% of treasury? | automatic | `max(wealth / 100, 160) > treasury * 22 / 100` | Rejected (returns 0) | The riot would cost more than the actor is willing to spend. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblZunftAufruhr:20` |
 | 11 | Cost within 22% of treasury? | automatic |  | Target found? | The actor can afford it and looks for a target. |  | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblZunftAufruhr:20` |
 | 12 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `amt_SelectBuilding` `gm_RandomMod` | `am_PssblZunftAufruhr:26` |
@@ -92,7 +92,7 @@ stateDiagram-v2
 | 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_ResolveEntityById` | `am_PssblZunftAufruhr:30` |
 | 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `am_PssblZunftAufruhr:39` |
 | 17 | Any entity belongs to the target? | automatic |  | Selected (returns 0x37) | The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}. | `cost = max(wealth / 100, 160)`<br>`ret = 0x37` |  | `am_PssblZunftAufruhr:42` |
-| 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `gm_ExecZunftAufruhr` | `am_ExecZunftAufruhr:6` |
+| 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `amt_ExecUseEhrenamtLevel2` | `am_ExecZunftAufruhr:6` |
 | 19 | Record type 4? | automatic |  | Run failed (returns 0) | The stored request is not a riot target, so nothing is done. | returns `0` |  | `am_ExecZunftAufruhr:12` |
 
 ## Events
@@ -108,7 +108,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `a1` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `tier2_ok` | input | bool | 1 |  | amt_CanUpgradeBuildingTier2(entity) == 1: the actor byte +0x169 is 0x1e..0x21, the matching guild building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 2 or more, the actor has no mask 0x8000000 at +0x1c8, and its value at +0x194 is at least 5. The results 0, -1 and -2 all reject. |
+| `tier2_ok` | input | bool | 1 |  | amt_PossblUseEhrenamtLevel2(entity) == 1: the actor byte +0x169 is 0x1e..0x21, the matching guild building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 2 or more, the actor has no mask 0x8000000 at +0x1c8, and its value at +0x194 is at least 5. The results 0, -1 and -2 all reject. |
 | `wealth` | input | int | 20000 |  | gm_CalcPersonWealth(entity). |
 | `treasury` | input | int | 5000 |  | gm_GetSeasonTreasury(entity, active town). |
 | `target_found` | input | bool | 1 |  | amt_SelectBuilding(kind 6, filter 0x807d4190/1, range 0..gm_RandomMod(0x20)+0x20) finds an entity. |

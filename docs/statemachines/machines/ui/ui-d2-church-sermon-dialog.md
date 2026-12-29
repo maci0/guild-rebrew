@@ -73,7 +73,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Own church? | The game calls the function, which starts this dialog. |  |  | `lc_KirchePredigtInit:25` |
 | 1 | Own church? | automatic | `!is_owner` | Returned at once | The church belongs to someone else. |  |  | `lc_KirchePredigtInit:25` |
-| 2 | Own church? | automatic |  | Sermon object state? | A missing sermon object (entity kind 0x1b5 in the building inventory) is allocated first and a missing Handlung of type 0x2b is requested; both waits pump the command queue. |  | `gm_ff_Objekt` `cm_RequestAllocThemaPredigt` `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_LoadForm` | `lc_KirchePredigtInit:34` |
+| 2 | Own church? | automatic |  | Sermon object state? | A missing sermon object (entity kind 0x1b5 in the building inventory) is allocated first and a missing Handlung of type 0x2b is requested; both waits pump the command queue. |  | `gm_ff_Objekt` `cm_RequestAllocThemaPredigt` `he_ff_Handlung` `cm_SendCopyEntityData` `d2_LoadForm` | `lc_KirchePredigtInit:34` |
 | 3 | Sermon object state? | automatic | `!prepared` | 0 Not prepared | No Predigt (sermon) is prepared yet, so the dialog offers to prepare one. |  |  | `lc_KirchePredigtInit:64` |
 | 4 | Sermon object state? | automatic | `has_target` | 2 Target chosen | A sermon against a person is already planned. |  | `gm_LookupEntityRecordById` | `lc_KirchePredigtInit:68` |
 | 5 | Sermon object state? | automatic |  | 1 Prepared, no target | A sermon is prepared but has no target. |  |  | `lc_KirchePredigtInit:73` |

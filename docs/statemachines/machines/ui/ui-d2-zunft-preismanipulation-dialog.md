@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-zunft-preismanipulation-dialog.json`](../../data/
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call gm_ExecZunftPreismanipulation with kind 3, the selected index plus 1 and direction 1 or -1.
+Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call amt_ExecUseEhrenamtLevel1 with kind 3, the selected index plus 1 and direction 1 or -1.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-zunft-preismanipulation-dialog)
 
@@ -60,8 +60,8 @@ stateDiagram-v2
 | 3 | Eligibility check | call |  | Form open | The player may manipulate a price and sees the seven goods. | `cur = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_CreateButtonRow` | `d2_RunZunftPreismanipulationDialog:25` |
 | 4 | Form open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZunftPreismanipulationDialog:63` |
 | 5 | Form open | btn-cancel |  | Form destroyed | The player cancels, so no price is changed. |  | `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZunftPreismanipulationDialog:68` |
-| 6 | Form open | btn-up |  | Form destroyed | The player manipulates the price of the selected good in the positive direction. | `dir = 1`<br>`good = cur + 1` | `gm_ExecZunftPreismanipulation` `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZunftPreismanipulationDialog:71` |
-| 7 | Form open | btn-down |  | Form destroyed | The player manipulates the price of the selected good in the negative direction. | `dir = -1`<br>`good = cur + 1` | `gm_ExecZunftPreismanipulation` `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZunftPreismanipulationDialog:79` |
+| 6 | Form open | btn-up |  | Form destroyed | The player manipulates the price of the selected good in the positive direction. | `dir = 1`<br>`good = cur + 1` | `amt_ExecUseEhrenamtLevel1` `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZunftPreismanipulationDialog:71` |
+| 7 | Form open | btn-down |  | Form destroyed | The player manipulates the price of the selected good in the negative direction. | `dir = -1`<br>`good = cur + 1` | `amt_ExecUseEhrenamtLevel1` `d2_DestroyForm` `sv_ZoomOut` | `d2_RunZunftPreismanipulationDialog:79` |
 | 8 | Form open | icon | `clicked != cur` | Form open | The player selects a different good and its description is shown. | `cur = clicked` | `io_Text` | `d2_RunZunftPreismanipulationDialog:89` |
 
 ## Events
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `check` | input | int | 1 | -1..1 | gm_CheckZunftPreismanipulation(player). |
+| `check` | input | int | 1 | -1..1 | amt_PossblUseEhrenamtLevel1(player). |
 | `cur` | internal | int | 0 | 0..6 | Selected icon 0 to 6. |
 | `clicked` | input | int | 1 | 0..6 | Index of the icon being clicked. |
 | `dir` | output | int | 0 |  | Direction passed: 1 or -1. |

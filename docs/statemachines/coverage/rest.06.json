@@ -918,7 +918,7 @@
     "reason": "Counts the entries of a 16-row list whose first word is not -1."
   },
   {
-    "functions": ["d2_CreateActionPopupSlot"],
+    "functions": ["he_OpenForm"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
     "reason": "Claims a free HUD action popup slot (evicting the oldest when full), adds its button and loads its hidden form, linking it to the entity at +0x74."

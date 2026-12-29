@@ -31,7 +31,7 @@
     ],
     "verdict": "machine",
     "machine": "server-main-thread-phases",
-    "reason": "Primary source of all 20 server machines: thread lifecycle, phases, lobby loop, accept, slot flags, framing, queues, savegame upload and relay, game loop, command queue. srv_LogWinsockError is a pure error code to log text mapping. The stat formatters, srv_InitBuildingTypeTable and the office favor functions keep no state between calls. Also a source of cm-command-dispatch (cm_ProcessCommandQueue), lb-server-lobby-command-dispatch and amt-office-table-lifecycle."
+    "reason": "Primary source of all 20 server machines: thread lifecycle, phases, lobby loop, accept, slot flags, framing, queues, savegame upload and relay, game loop, command queue. srv_LogWinsockError is a pure error code to log text mapping. The stat formatters, amt_Open and the office favor functions keep no state between calls. Also a source of cm-command-dispatch (cm_ProcessCommandQueue), lb-server-lobby-command-dispatch and amt-office-table-lifecycle."
   },
   {
     "functions": [

@@ -1464,7 +1464,7 @@ typedef struct Time14 {
 	int sec;
 } Time14;
 #pragma pack(pop)
-int he_StartHandlungSearch(int, int, int);
+int he_ff_Handlung(int, int, int);
 void gm_AddTime(Time14* t, int hours, int minutes, int seconds);
 
 /* ADDRESS: GOLD 0x004f9220 */
@@ -1488,17 +1488,17 @@ void gm_UpdateDisasterState(void)
 	phase = *(int*) ((char*) &(*(Rec24_99f5a0*) (&sim_Globals.gm_DisasterState)) + 0x1c);
 	if (phase > 0) {
 		if (phase == 1) {
-			if (he_StartHandlungSearch(1, 0, 0x59)) {
+			if (he_ff_Handlung(1, 0, 0x59)) {
 				return;
 			}
 		}
 		else if (phase == 2) {
-			if (he_StartHandlungSearch(1, 0, 0x4e)) {
+			if (he_ff_Handlung(1, 0, 0x4e)) {
 				return;
 			}
 		}
 		else if (phase == 3) {
-			if (he_StartHandlungSearch(1, 0, 0x50)) {
+			if (he_ff_Handlung(1, 0, 0x50)) {
 				return;
 			}
 		}
@@ -2370,7 +2370,7 @@ int sim_BillKirchenzehnt(unsigned short id, unsigned char* s, unsigned char flag
 int sim_NPCIsChild(unsigned short id);
 /* clang-format off */
 /* clang-format on */
-int amt_CheckZunftTaxLaw(int k);
+int amt_ZunftExists(int k);
 /* clang-format off */
 /* clang-format on */
 
@@ -2392,8 +2392,8 @@ int sim_BillPlayerTaxes(unsigned short id, int* out, int flag)
 	if (sim_NPCIsChild(id) != 0) {
 		return 0;
 	}
-	if (amt_CheckZunftTaxLaw(gm_MapEntityStatRange(*(unsigned char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
-																	  offset + 0x164))) != 0) {
+	if (amt_ZunftExists(gm_MapEntityStatRange(*(unsigned char*) (((char*) spiel_ActorSlots.gm_EntitySlotTable) +
+																 offset + 0x164))) != 0) {
 		sim_BillGildenSteuer(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
 	}
 	else {
@@ -4972,7 +4972,7 @@ int gm_IsEntityOrphaned(unsigned char* p)
 
 /* --- gm_MaintainNpcPopulation.c --- */
 int gm_GetRangeStatId(int, int);
-int gm_IsNpcEntityState(char*);
+int ai_IsSimulated(char*);
 
 /* ADDRESS: GOLDTL 0x004ff8f0 */
 /* ADDRESS: GOLDDETL 0x004eb300 */
@@ -5068,7 +5068,7 @@ void gm_MaintainNpcPopulation(void)
 			count++;
 			goto cont3;
 		}
-		if (gm_IsNpcEntityState((char*) e)) {
+		if (ai_IsSimulated((char*) e)) {
 			count++;
 			if (*(int*) (e + 0x1f0)) {
 				top++;

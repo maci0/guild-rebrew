@@ -42,7 +42,7 @@ void he_RunAssassinAction(char* e);
 #if defined(REBREW_GOLDDETL)
 void he_FreeActionHandlerThunk(void);
 #endif
-char* he_StartHandlungSearch(int, ...);
+char* he_ff_Handlung(int, ...);
 char* he_fn_Handlung(void);
 void io_sprintf(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
@@ -106,7 +106,7 @@ void he_StartAssassinAction(char* u)
 	if (u[0x78] & 4) {
 		return;
 	}
-	for (o = he_StartHandlungSearch(1, 0, 0x99); o != 0; o = he_fn_Handlung()) {
+	for (o = he_ff_Handlung(1, 0, 0x99); o != 0; o = he_fn_Handlung()) {
 		if (o != u && ((HE_ACTION_RECORD*) o)->house == ((HE_ACTION_RECORD*) u)->house) {
 			io_sprintf(text, 0x3ff7, ((HE_ACTION_RECORD*) u)->house);
 			he_PostEntityMessage(
@@ -353,7 +353,7 @@ void he_RunAssassinAction(char* e)
 			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(4, e);
 			break;
 		}
-		r = he_StartHandlungSearch(2, 0, 0x18, 1, ((HE_ACTION_RECORD*) e)->f_c4.s32);
+		r = he_ff_Handlung(2, 0, 0x18, 1, ((HE_ACTION_RECORD*) e)->f_c4.s32);
 		c = he_RunSpyKillerCheck((ENTITY_SLOT*) q, e, r);
 		if (c == 0) {
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 6, 0);
@@ -465,7 +465,7 @@ int he_HasActiveAction0x99(int k)
 {
 	HE_ACTION_RECORD* r;
 
-	for (r = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x99); r != 0; r = (HE_ACTION_RECORD*) he_fn_Handlung()) {
+	for (r = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x99); r != 0; r = (HE_ACTION_RECORD*) he_fn_Handlung()) {
 		if (r->f_b0 == k) {
 			return 1;
 		}
@@ -563,7 +563,7 @@ int he_HasNoActiveAction0x9a(int a, ENTITY_SLOT* b)
 {
 	HE_ACTION_RECORD* r;
 
-	for (r = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x9a); r != 0; r = (HE_ACTION_RECORD*) he_fn_Handlung()) {
+	for (r = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x9a); r != 0; r = (HE_ACTION_RECORD*) he_fn_Handlung()) {
 		if (r->f_ac.s32 == a && r->f_b0 == b->entity_id.s32) {
 			return 0;
 		}
@@ -577,7 +577,7 @@ int he_HasNoActiveAction0x9b(char* b)
 {
 	HE_ACTION_RECORD* r;
 
-	for (r = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x9b); r != 0; r = (HE_ACTION_RECORD*) he_fn_Handlung()) {
+	for (r = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x9b); r != 0; r = (HE_ACTION_RECORD*) he_fn_Handlung()) {
 		if (r->f_ac.s32 == *(int*) (b + 4)) {
 			return 0;
 		}
@@ -662,8 +662,8 @@ char* he_FindNearestAction0x18(ENTITY_SLOT* who, ENTITY_SLOT* self, int skip)
 	p[1] = t;
 	t = *(float*) (m + 0x54);
 	p[2] = t;
-	he_StartHandlungSearch(1, 0, 0x18);
-	e = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x18);
+	he_ff_Handlung(1, 0, 0x18);
+	e = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x18);
 	while (e != 0) {
 		if (e->action_state != -1 && e->action_state != -2 && skip != e->serial && e->f_c4.s32 == who->entity_id.s32) {
 			gm_ResolveEntityById((void**) (&r), 0, 0, e->f_b4.s32);

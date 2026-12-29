@@ -146,9 +146,9 @@
       "to": "s1",
       "event": "tick",
       "guard": "lookups_ok && owner_is_player",
-      "doc": "d2_CreateActionPopupSlot(action, 0, 0, \"misc\\EventMessagebox_NULL\", 0x5ec), d2_SetForm, io_Text(0x17e8, bidder, building, offer), action_state++ (0x5647f3).",
+      "doc": "he_OpenForm(action, 0, 0, \"misc\\EventMessagebox_NULL\", 0x5ec), d2_SetForm, io_Text(0x17e8, bidder, building, offer), action_state++ (0x5647f3).",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
         "io_Text"
       ],

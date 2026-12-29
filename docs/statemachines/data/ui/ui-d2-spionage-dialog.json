@@ -30,7 +30,7 @@
       "init": 0,
       "min": 0,
       "max": 8,
-      "doc": "Number of the player's type 0x18 actions found by he_StartHandlungSearch(2, 2, slot, 0, 0x18) and he_fn_Handlung."
+      "doc": "Number of the player's type 0x18 actions found by he_ff_Handlung(2, 2, slot, 0, 0x18) and he_fn_Handlung."
     },
     {
       "name": "cancel_yes",
@@ -164,7 +164,7 @@
       ],
       "src": "0x005bf5a3",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The request starts and the running spy missions are searched."
     },

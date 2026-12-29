@@ -128,7 +128,7 @@
         "sent = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_LoadForm",
         "d2_AddElementToWindow",
         "d2_SyncWareProduktionSlotGrid",

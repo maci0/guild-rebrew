@@ -221,7 +221,7 @@
       "calls": [
         "amt_RequestSetAmtInst"
       ],
-      "doc": "Status 1 system command without a character empties the title slot. amt_ApplyOfficeAssignment clears the title bit of the old holder.",
+      "doc": "Status 1 system command without a character empties the title slot. amt_ExSetAmtInst clears the title bit of the old holder.",
       "src": "amt_VacateSpecialOffice:13"
     },
     {

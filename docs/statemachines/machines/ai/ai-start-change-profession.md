@@ -86,8 +86,8 @@ stateDiagram-v2
 | 8 | Table entry found? | automatic |  | Treasury / 32 >= 5000? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblChangeProfession:22` |
 | 9 | Treasury / 32 >= 5000? | automatic | `treasury / 0x20 < 5000` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` | `am_PssblChangeProfession:26` |
 | 10 | Treasury / 32 >= 5000? | automatic |  | No pending action 0x24? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetSeasonTreasury` | `am_PssblChangeProfession:26` |
-| 11 | No pending action 0x24? | automatic | `action_pending` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `am_PssblChangeProfession:31` |
-| 12 | No pending action 0x24? | automatic |  | Free profession slot? | This test is passed and the evaluation moves on to the next question. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `am_PssblChangeProfession:31` |
+| 11 | No pending action 0x24? | automatic | `action_pending` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_ff_Handlung` `he_fn_Handlung` | `am_PssblChangeProfession:31` |
+| 12 | No pending action 0x24? | automatic |  | Free profession slot? | This test is passed and the evaluation moves on to the next question. |  | `he_ff_Handlung` `he_fn_Handlung` | `am_PssblChangeProfession:31` |
 | 13 | Free profession slot? | automatic | `!slot_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `am_PssblChangeProfession:95` |
 | 14 | Free profession slot? | automatic |  | Building type known? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetOppositeStatIndex` `gm_MapBuildingCatToGuildSlot` `gm_RandomMod` | `am_PssblChangeProfession:95` |
 | 15 | Building type known? | automatic | `building_type == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetRangeStatId` `gm_JobToBuildingType` | `am_PssblChangeProfession:64` |
@@ -128,4 +128,4 @@ stateDiagram-v2
 
 - The first and third arguments are only forwarded to amt_PssblGebaeudeBauen.
 - The scan flagged a state write in this file; it is the local command record, not persistent state.
-- This machine calls entity kind 5 a dynasty because it owns a table entry with 16 profession slots and children records. The kind name is not in the code; gm_IsNpcEntityState lists kinds 2, 3, 4 and 5 as computer-run.
+- This machine calls entity kind 5 a dynasty because it owns a table entry with 16 profession slots and children records. The kind name is not in the code; ai_IsSimulated lists kinds 2, 3, 4 and 5 as computer-run.

@@ -63,8 +63,8 @@ stateDiagram-v2
 | 1 | 1 Speak diploma | tick | `!local_ready` | 1 Speak diploma | Only the owning player sees the diploma, and only in the world view. Until then nothing happens. |  |  | `he_RunMeisterBestanden:18` |
 | 2 | 2 Wait for close | tick | `!local_ready` | 2 Wait for close | Only the owning player sees the diploma, and only in the world view. Until then nothing happens. |  |  | `he_RunMeisterBestanden:18` |
 | 3 | -1 / -2 Cancelled | tick | `!local_ready` | -1 / -2 Cancelled | The gates run before the state switch. |  |  | `he_RunMeisterBestanden:18` |
-| 4 | 0 Open diploma | tick | `!popup_ok` | Freed | No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_RunMeisterBestanden:38` |
-| 5 | 0 Open diploma | tick | `popup_ok` | 1 Speak diploma | Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared. | `level_set = 1` | `d2_CreateActionPopupSlot` `d2_SetForm` `d2_CenterDialogWindows` `io_Text` `cm_RequestSetEntityLevel` `io_sprintf` `he_PostEntityMessage` | `he_RunMeisterBestanden:75` |
+| 4 | 0 Open diploma | tick | `!popup_ok` | Freed | No popup could be opened, so the diploma is not shown, the new job level is not set and the action ends. |  | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunMeisterBestanden:38` |
+| 5 | 0 Open diploma | tick | `popup_ok` | 1 Speak diploma | Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared. | `level_set = 1` | `he_OpenForm` `d2_SetForm` `d2_CenterDialogWindows` `io_Text` `cm_RequestSetEntityLevel` `io_sprintf` `he_PostEntityMessage` | `he_RunMeisterBestanden:75` |
 | 6 | 1 Speak diploma | tick |  | 2 Wait for close | The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature. |  | `sb_GetSampleBankHandle` `d3snd_QueueSound` | `he_RunMeisterBestanden:120` |
 | 7 | 2 Wait for close | tick | `!slot_alive` | 0 Open diploma | Popup slot lost: state written to 0, the diploma opens again. |  |  | `he_RunMeisterBestanden:134` |
 | 8 | 2 Wait for close | tick | `!prompt_active && !(modal && hud_is_slot)` | 2 Wait for close | Another popup has the input and no menu forces this one shut, so the diploma stays open. |  |  | `he_RunMeisterBestanden:137` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `popup_ok` | input | bool | 1 |  | d2_CreateActionPopupSlot left a popup slot at +0x74. |
+| `popup_ok` | input | bool | 1 |  | he_OpenForm left a popup slot at +0x74. |
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 and 1 both close the diploma; 1 also clears d2_UiActionModalActive. |

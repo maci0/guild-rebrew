@@ -426,7 +426,7 @@
       "event": "tick",
       "guard": "!cmd_pending && arrest_valid",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_GetCommandResult",
         "cm_RequestLinkEvidence",
         "gm_AddTime"
@@ -459,7 +459,7 @@
       "event": "tick",
       "guard": "patrol_holds == 2",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The patrol action that held the thug no longer exists, so the action is aborted and the thug removed.",
       "src": "he_RunPruegel:132"

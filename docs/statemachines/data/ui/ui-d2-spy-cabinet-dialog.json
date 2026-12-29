@@ -30,7 +30,7 @@
       "init": 0,
       "min": 0,
       "max": 5,
-      "doc": "amt_GetRoleLevel(target byte +0x166) / 3."
+      "doc": "amt_GetLevelOfAmt(target byte +0x166) / 3."
     },
     {
       "name": "gauge",
@@ -171,7 +171,7 @@
       ],
       "src": "0x0058a2fb",
       "calls": [
-        "amt_GetRoleLevel",
+        "amt_GetLevelOfAmt",
         "d2_LoadForm",
         "d2_SetOverlayAnimation",
         "d2_CenterDialogWindows",

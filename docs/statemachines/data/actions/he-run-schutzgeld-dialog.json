@@ -27,14 +27,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The demanding action (he_StartHandlungSearch on f_ac) and its target building (f_b0 of that action) both still exist."
+      "doc": "The demanding action (he_ff_Handlung on f_ac) and its target building (f_b0 of that action) both still exist."
     },
     {
       "name": "popup_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot filled the slot pointer at +0x74."
+      "doc": "he_OpenForm filled the slot pointer at +0x74."
     },
     {
       "name": "deadline_passed",
@@ -157,7 +157,7 @@
       "event": "step",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "No popup slot could be created.",
@@ -168,7 +168,7 @@
       "to": "s1",
       "event": "step",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
         "io_Text",
         "gm_AddTime",

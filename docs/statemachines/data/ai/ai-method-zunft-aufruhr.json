@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to gm_ExecZunftAufruhr.",
+  "summary": "Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to amt_ExecUseEhrenamtLevel2.",
   "sources": [
     {
       "function": "am_PssblZunftAufruhr",
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_CanUpgradeBuildingTier2(entity) == 1: the actor byte +0x169 is 0x1e..0x21, the matching guild building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 2 or more, the actor has no mask 0x8000000 at +0x1c8, and its value at +0x194 is at least 5. The results 0, -1 and -2 all reject."
+      "doc": "amt_PossblUseEhrenamtLevel2(entity) == 1: the actor byte +0x169 is 0x1e..0x21, the matching guild building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 2 or more, the actor has no mask 0x8000000 at +0x1c8, and its value at +0x194 is at least 5. The results 0, -1 and -2 all reject."
     },
     {
       "name": "wealth",
@@ -274,7 +274,7 @@
       "to": "rejected",
       "guard": "!tier2_ok",
       "calls": [
-        "amt_CanUpgradeBuildingTier2"
+        "amt_PossblUseEhrenamtLevel2"
       ],
       "returns": "0",
       "src": "am_PssblZunftAufruhr:16",
@@ -284,7 +284,7 @@
       "from": "c-rank",
       "to": "c-cost",
       "calls": [
-        "amt_CanUpgradeBuildingTier2"
+        "amt_PossblUseEhrenamtLevel2"
       ],
       "src": "am_PssblZunftAufruhr:16",
       "doc": "The rank is sufficient. Next is the price."
@@ -379,7 +379,7 @@
         "run_ret = 0x37"
       ],
       "calls": [
-        "gm_ExecZunftAufruhr"
+        "amt_ExecUseEhrenamtLevel2"
       ],
       "returns": "0x37",
       "doc": "Message {2, target id, cost}.",

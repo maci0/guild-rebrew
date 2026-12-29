@@ -133,9 +133,9 @@
       ],
       "src": "d2_RunOfficeFeudDialog:26",
       "calls": [
-        "amt_HandleOfficeAction"
+        "amt_ExecUseEhrenamtLevel3"
       ],
-      "doc": "The player confirms and tries to win the favour of the chosen office group. Office action 4 is sent with the caller's argument, the same code as in the discord dialog (request x0 = 4 on the local player's entity slot). For this guild master amt_HandleOfficeAction rolls for success (random value above 0.3) and then raises the relation to the holders. The player loses 8 health either way. Close code 2 also closes the chamber menu."
+      "doc": "The player confirms and tries to win the favour of the chosen office group. Office action 4 is sent with the caller's argument, the same code as in the discord dialog (request x0 = 4 on the local player's entity slot). For this guild master amt_ExecUseEhrenamtLevel3 rolls for success (random value above 0.3) and then raises the relation to the holders. The player loses 8 health either way. Close code 2 also closes the chamber menu."
     },
     {
       "from": "open",
@@ -171,6 +171,6 @@
     "GOLD differs through the REBREW_GOLD macros in the same file: accept code 0 instead of 2, and it reads the characters through g_slot_table instead of gm_EntitySlotTable.",
     "The right click test runs first, so the accept value overwrites a right click in the same frame.",
     "Addresses: GOLD 0x005a17c0, GOLDDE 0x005a1670, GOLDTL 0x005aaae0 and GOLDDETL 0x0058f5f0.",
-    "Only the guild master of grade 0x20 reaches this dialog. For that grade amt_HandleOfficeAction raises relations, see machine amt-zunft-office-action. The name feud is misleading."
+    "Only the guild master of grade 0x20 reaches this dialog. For that grade amt_ExecUseEhrenamtLevel3 raises relations, see machine amt-zunft-office-action. The name feud is misleading."
   ]
 }

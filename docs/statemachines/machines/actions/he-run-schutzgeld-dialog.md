@@ -54,8 +54,8 @@ stateDiagram-v2
 | 0 | any state | cancel |  | -1/-2 Cancel requested | Code outside the handler requests a stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSchutzgeldMsg:15` |
 | 1 | -1/-2 Cancel requested | step |  | Freed | The demand was withdrawn while the owner had not answered: the message box disappears and the dialog action ends. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunSchutzgeldMsg:15` |
 | 2 | 0 Open popup | step | `!demand_ok` | Freed | The demanding action or its building is gone. |  | `he_FreeHandlungsEinheit` | `he_RunSchutzgeldMsg:15` |
-| 3 | 0 Open popup | step | `!popup_ok` | Freed | No popup slot could be created. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_RunSchutzgeldMsg:81` |
-| 4 | 0 Open popup | step |  | 1 Wait for answer | Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_Text` `gm_AddTime` `d3snd_QueueSound` | `he_RunSchutzgeldMsg:98` |
+| 3 | 0 Open popup | step | `!popup_ok` | Freed | No popup slot could be created. |  | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunSchutzgeldMsg:81` |
+| 4 | 0 Open popup | step |  | 1 Wait for answer | Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34. |  | `he_OpenForm` `d2_SetForm` `io_Text` `gm_AddTime` `d3snd_QueueSound` | `he_RunSchutzgeldMsg:98` |
 | 5 | 1 Wait for answer | step | `!demand_ok` | Freed | The collector's demand or the building vanished while the player was reading: the box closes without an answer. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunSchutzgeldMsg:15` |
 | 6 | 1 Wait for answer | step | `deadline_passed` | Freed | No answer within three hours. Nothing is written to the demand. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunSchutzgeldMsg:34` |
 | 7 | 1 Wait for answer | step | `!prompt_active \|\| button == -1` | 1 Wait for answer | The owner has not answered the demand yet, or another popup has the input. |  |  | `he_RunSchutzgeldMsg:39` |
@@ -74,8 +74,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `demand_ok` | input | bool | 1 |  | The demanding action (he_StartHandlungSearch on f_ac) and its target building (f_b0 of that action) both still exist. |
-| `popup_ok` | input | bool | 1 |  | d2_CreateActionPopupSlot filled the slot pointer at +0x74. |
+| `demand_ok` | input | bool | 1 |  | The demanding action (he_ff_Handlung on f_ac) and its target building (f_b0 of that action) both still exist. |
+| `popup_ok` | input | bool | 1 |  | he_OpenForm filled the slot pointer at +0x74. |
 | `deadline_passed` | input | bool | 0 |  | gm_CompareGameTime(now, due at +0x52) > 0. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the id of this popup. |
 | `button` | input | int | -1 | 1 = refuse, 2 = pay, -1 = none yet | d2_DialogButtonAction. |

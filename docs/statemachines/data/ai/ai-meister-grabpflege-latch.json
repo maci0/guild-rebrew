@@ -131,7 +131,7 @@
       "to": "latched",
       "guard": "care_active",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "Grave care is already under way on this graveyard.",
       "src": "0x004831f0"

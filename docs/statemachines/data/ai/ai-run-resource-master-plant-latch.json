@@ -9,7 +9,7 @@
   "stateVar": "meister->f_1b4 & 0x20",
   "sources": [
     {
-      "function": "ai_RunResourceMaster",
+      "function": "ai_CalcMeisterMine",
       "module": "GOLDTL",
       "va": "0x0047f6b0",
       "status": "RELOC",
@@ -81,7 +81,7 @@
   "events": [
     {
       "id": "pass",
-      "label": "ai_RunResourceMaster pass",
+      "label": "ai_CalcMeisterMine pass",
       "doc": "One planning pass of the Meister."
     }
   ],

@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 3, 3, building id) finds a type 3 action for the row's ware."
+      "doc": "he_ff_Handlung(2, 0, 3, 3, building id) finds a type 3 action for the row's ware."
     },
     {
       "name": "rows",
@@ -260,7 +260,7 @@
       "src": "0x0059bcbd",
       "calls": [
         "d3snd_PlayWorkerOrderVoice",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "he_AssignActionSlot"
       ],
@@ -277,7 +277,7 @@
       "src": "0x0059bd74",
       "calls": [
         "d3snd_PlayWorkerOrderVoice",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendCopyEntityData",
         "cm_GetCommandStatus"
       ],

@@ -50,8 +50,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Open popup | tick | `!popup_ok` | Freed | The player cannot be asked about the grave lease, so the offer is dropped and the lease is neither renewed nor ended here. No popup slot is available. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefung:47` |
-| 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | Popup filled with text 0x411c and f_b8, sound _NACHRICHTEN_FRIEDHOF_07. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_QueueSound` | `he_RunMeisterpruefung:55` |
+| 0 | 0 Open popup | tick | `!popup_ok` | Freed | The player cannot be asked about the grave lease, so the offer is dropped and the lease is neither renewed nor ended here. No popup slot is available. |  | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefung:47` |
+| 1 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | Popup filled with text 0x411c and f_b8, sound _NACHRICHTEN_FRIEDHOF_07. |  | `he_OpenForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_QueueSound` | `he_RunMeisterpruefung:55` |
 | 2 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer in time. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot and the graveyard owner is told. | `result = 2` | `he_RemoveAction0x92Favor` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefung:16` |
 | 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The grave lease popup disappeared without an answer (slot pointer at +0x74 is 0), so it is reopened and the player is asked again. |  |  | `he_RunMeisterpruefung:19` |
 | 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | Not the active prompt or no button yet. |  |  | `he_RunMeisterpruefung:22` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `popup_ok` | input | bool | 1 |  | d2_CreateActionPopupSlot left a popup slot at +0x74. |
+| `popup_ok` | input | bool | 1 |  | he_OpenForm left a popup slot at +0x74. |
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 renews the lease, 1 gives the plot back. |

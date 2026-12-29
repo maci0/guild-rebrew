@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, kind, 3, building+1) found a record."
+      "doc": "he_ff_Handlung(2, 0, kind, 3, building+1) found a record."
     },
     {
       "name": "kind",
@@ -104,7 +104,7 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetElapsedMinutes"
       ],
       "doc": "The building is renovated (work mask 4) and its Handlung record was found: add the marker and write the progress.",
@@ -121,7 +121,7 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetElapsedMinutes"
       ],
       "doc": "The building is built (work mask 1) and its Handlung record was found: add the marker and write the progress.",
@@ -138,7 +138,7 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetElapsedMinutes"
       ],
       "doc": "The building is upgraded (work mask 0x40) and its Handlung record was found: add the marker and write the progress.",
@@ -155,7 +155,7 @@
       "calls": [
         "d2_SetForm",
         "d2_AddElementToWindow",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetElapsedMinutes"
       ],
       "doc": "The building is getting a room upgrade (work mask 0x80) and its Handlung record was found: add the marker and write the progress.",

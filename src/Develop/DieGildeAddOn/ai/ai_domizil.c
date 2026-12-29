@@ -92,7 +92,7 @@ typedef struct Req {
 } Req;
 
 void* gm_StartFilteredEntitySearch(int a, int b, int c, int d, int id);
-int he_StartHandlungSearch(int, ...);
+int he_ff_Handlung(int, ...);
 int gm_CalcBuildingCost(char*, int);
 int gm_SumQueryEntryValues(int, unsigned char);
 int amt_PssblGebaeudeBauen(int, char*, int, void*, void*, int);
@@ -195,8 +195,7 @@ int ai_StartDomizil(
 	char* entity = actor_or_home;
 
 	if (gm_CheckDomizilActionState((ENTITY_RECORD*) actor_or_home, (int*) &actor_or_home) && action_phase == 0 &&
-		(action_code == 0x40 || action_code == 0) &&
-		he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entity) == 0) {
+		(action_code == 0x40 || action_code == 0) && he_ff_Handlung(2, 0, 0xd, 2, *(unsigned short*) entity) == 0) {
 		if (actor_or_home != 0) {
 			if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) actor_or_home].level <
 					3 &&
@@ -400,7 +399,7 @@ int ai_SetupSecretRoomMode1(char* e, char* action, char* target)
 		return 0;
 	}
 	t = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[(unsigned short) idx]);
-	n = amt_GetRoleLevel(t->role_flags[1]) / 3 + 2;
+	n = amt_GetLevelOfAmt(t->role_flags[1]) / 3 + 2;
 	thr[0] = n + 3;
 	thr[1] = n + 5;
 	thr[2] = n + 8;
@@ -447,7 +446,7 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 			(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 		)[(unsigned short) idx]);
 	}
-	n = amt_GetRoleLevel(target->role_flags[1]) / 3 + 2;
+	n = amt_GetLevelOfAmt(target->role_flags[1]) / 3 + 2;
 	thr[0] = (float) n;
 	thr[1] = ((float) n * 1.5f);
 	thr[2] = ((float) n * 2);
@@ -864,7 +863,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 	e = ent;
 	if (ai_CheckSculptureEligibility(ent, (unsigned short**) &ent) != 0) {
 		if (opt == 0 && (action == 0x43 || action == 0)) {
-			if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) e) == 0) {
+			if (he_ff_Handlung(2, 0, 0xd, 2, *(unsigned short*) e) == 0) {
 				if (ent != 0) {
 					c = *(unsigned char*) ent;
 					if (((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[c].level < 3 &&

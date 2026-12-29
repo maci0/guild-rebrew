@@ -188,7 +188,7 @@ void he_RunDuellChallenge(void* o);
 #endif
 
 #ifndef REBREW_SERVER
-void he_StartPamphlet(unsigned char* action);
+void he_AllocPamphlet(unsigned char* action);
 #endif
 int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3);
 

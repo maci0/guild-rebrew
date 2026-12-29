@@ -336,8 +336,8 @@
       "actions": [
         "applied = 0"
       ],
-      "doc": "The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role.",
-      "src": "amt_ApplyOfficeAssignment:81"
+      "doc": "The applicant got the office, so the application is settled. amt_ExSetAmtInst clears +0x168 when it equals the new role.",
+      "src": "amt_ExSetAmtInst:81"
     },
     {
       "from": "registered",
@@ -346,8 +346,8 @@
       "actions": [
         "applied = 0"
       ],
-      "doc": "The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots.",
-      "src": "amt_ReleaseEntityOffices:21"
+      "doc": "The application is dropped without an appointment. Done by amt_GarbageAmt, amt_GarbageInJail or the attribute change sent by amt_SyncAllOfficeSlots.",
+      "src": "amt_GarbageInJail:21"
     }
   ],
   "notes": [

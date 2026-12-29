@@ -140,7 +140,7 @@
         "label = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "returns": "0",

@@ -3,7 +3,7 @@
     "functions": ["msg_RevengePeace"],
     "verdict": "part-of",
     "machine": "ai-entity-feud",
-    "reason": "Posts the feud-ended message (text 0x132f with random gendered phrasing) to a player-kind recipient (state 6 or 7) when ai_UpdateEntityFeud ends a feud."
+    "reason": "Posts the feud-ended message (text 0x132f with random gendered phrasing) to a player-kind recipient (state 6 or 7) when ai_CalcMainTarget ends a feud."
   },
   {
     "functions": ["he_NotifyFriedhof12"],
@@ -27,13 +27,13 @@
     "functions": ["msg_PamphletFault"],
     "verdict": "part-of",
     "machine": "he-start-pamphlet",
-    "reason": "Posts text 0x20bd to the pamphlet target if it is a player-kind entity (state 6 or 7) when he_StartPamphlet starts the action."
+    "reason": "Posts text 0x20bd to the pamphlet target if it is a player-kind entity (state 6 or 7) when he_AllocPamphlet starts the action."
   },
   {
     "functions": ["msg_AntragAbsetzen"],
     "verdict": "part-of",
     "machine": "amt-office-assignment-apply",
-    "reason": "Posts text 0x20bb naming the setter to a player-kind recipient when amt_ApplyOfficeAssignment applies an office change."
+    "reason": "Posts text 0x20bb naming the setter to a player-kind recipient when amt_ExSetAmtInst applies an office change."
   },
   {
     "functions": ["msg_PestEvent"],
@@ -149,7 +149,7 @@
     "reason": "Registers handlers for the core work actions (kinds 3, 4, 5, 8 to 0xe, 0x4c, 0x4d) and job metadata for Abbau, Produktion and Suchen."
   },
   {
-    "functions": ["he_RegisterEventHandlers"],
+    "functions": ["he_Open1"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Registers create and run handlers for the event kinds 34 to 165 (elections, sermons, trials, duels, festivals, plague, reaper and others) plus job metadata for a few."

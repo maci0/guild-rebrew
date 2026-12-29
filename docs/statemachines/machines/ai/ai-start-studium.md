@@ -64,7 +64,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x3b) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblStudium:1` |
 | 3 | Top-level call? | automatic | `selection_mode != 0 \|\| parent_method != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblStudium:18` |
 | 4 | Top-level call? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblStudium:18` |
-| 5 | Partner record allows it? | automatic | `partner_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `am_PssblStudium:27` |
+| 5 | Partner record allows it? | automatic | `partner_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `ai_IsSimulated` | `am_PssblStudium:27` |
 | 6 | Partner record allows it? | automatic |  | Student found? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblStudium:27` |
 | 7 | Student found? | automatic | `!student_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` | `am_PssblStudium:44` |
 | 8 | Student found? | automatic |  | Rate the three offers | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcStudiumOffers` `gm_GetStatRecord` `gm_RandomMod` | `am_PssblStudium:47` |
@@ -85,7 +85,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `selection_mode` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `parent_method` | input | int | 0 |  | First argument. Must be 0. |
-| `partner_blocks` | input | bool | 0 |  | Actor is not kind 5 and the record at +0x5c is in state 5, 6 or 7, or has gender byte 0 and gm_IsNpcEntityState != 0. |
+| `partner_blocks` | input | bool | 0 |  | Actor is not kind 5 and the record at +0x5c is in state 5, 6 or 7, or has gender byte 0 and ai_IsSimulated != 0. |
 | `student_found` | input | bool | 1 |  | A child at +0x68 is alive, has an occupation code and lacks flag 0x10000 at +0x1c8. |
 | `rnd2` | input | int | 0 | 0..1 | gm_RandomMod(2): nonzero picks the offer with the highest ratio, zero the lowest. |
 | `tuition` | input | int | 500 |  | Tuition cost of the chosen offer. |

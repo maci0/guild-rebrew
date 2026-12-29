@@ -53,7 +53,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Being created | create | `replica` | 0 Pulsing | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_StartAction0x90:7` |
-| 1 | Being created | create | `other_active` | -1 Finished or cancelled | The building is already under such an aura. The new one is refused before it costs anything. |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_StartAction0x90:13` |
+| 1 | Being created | create | `other_active` | -1 Finished or cancelled | The building is already under such an aura. The new one is refused before it costs anything. |  | `he_ff_Handlung` `cm_SendSetHE` | `he_StartAction0x90:13` |
 | 2 | Being created | create |  | 0 Pulsing | Levels +0xb0 and +0xb4 are clamped to 2. Cost in action points = (f_b4 + 2) * (f_b0 + 2). First pulse in 5 minutes. | `pulses = 0` | `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90:39` |
 | 3 | 0 Pulsing | tick | `replica` | 0 Pulsing | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_RunAction0x90:9` |
 | 4 | 0 Pulsing | tick | `!building_found` | -1 Finished or cancelled | The target building was torn down. The aura ends early. |  | `cm_SendSetHE` | `he_RunAction0x90:16` |

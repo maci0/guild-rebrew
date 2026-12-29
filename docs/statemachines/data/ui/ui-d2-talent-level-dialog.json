@@ -163,7 +163,7 @@
         "freed = 1"
       ],
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "No popup slot could be created (all 16 in use), so the notice is dropped.",
@@ -174,7 +174,7 @@
       "to": "s1",
       "event": "tick",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "io_Text",

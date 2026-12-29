@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `slots` | input | int | 1 | 0..6 | amt_FindOfficeSlotsByKind(a0, 6, rec). |
+| `slots` | input | int | 1 | 0..6 | amt_GetAmtGroupByClass(a0, 6, rec). |
 | `level` | input | int | 0 | 0..9 | First argument a0, the office level. |
 | `page` | output | int | 0 |  | 1 when the vacancy list was written, 2 when the special office list was written. |
 

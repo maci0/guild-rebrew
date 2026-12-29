@@ -179,7 +179,7 @@
       "event": "start",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "io_sprintf",
         "he_PostEntityMessage",
         "cm_SendSetHE",

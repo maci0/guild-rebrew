@@ -21,7 +21,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_UpdateEntityTurn",
+      "function": "ai_CalcNPC",
       "module": "GOLDTL",
       "va": "0x0047d810",
       "basis": "source"
@@ -33,14 +33,14 @@
       "basis": "source"
     },
     {
-      "function": "ai_UpdateEntityDrives",
+      "function": "ai_CalcBeduerfnisByTime",
       "module": "GOLDTL",
       "va": "0x0047cf60",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "ai_StepEntityTurns",
+      "function": "ai_UpdateNPCS",
       "module": "GOLDTL",
       "va": "0x0047da10",
       "status": "RELOC",

@@ -246,7 +246,7 @@
     "category": "dead",
     "machine": "ai-entity-turn-scheduler",
     "text": "After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The loop already takes the cursor modulo 768, so that block never runs.",
-    "evidence": ["ai_StepEntityTurns:65", "ai_StepEntityTurns:68"],
+    "evidence": ["ai_UpdateNPCS:65", "ai_UpdateNPCS:68"],
     "basis": "source"
   },
   {
@@ -1275,8 +1275,8 @@
     "text": "The office salary total stores the selected law's floating-point multiplier in an integer before multiplying any salaries. A multiplier below one becomes zero, while 1.05 and 1.1 both become one.",
     "evidence": [
       "GOLDTL 0x004ec710",
-      "amt_CalcTotalOfficeSalaries:4",
-      "amt_CalcTotalOfficeSalaries:9",
+      "amt_GetAmtCost:4",
+      "amt_GetAmtCost:9",
       "amt_OfficePayLawMultipliers:1"
     ],
     "basis": "source"
@@ -1286,7 +1286,7 @@
     "category": "odd",
     "machine": "ai-start-upgrade-zunft",
     "text": "When an upgrade is missing a ware, the planner asks for that ware as a subgoal if the market price is at least the money already in the hall. If the price is lower, it takes the separate funding path instead.",
-    "evidence": ["GOLDTL 0x004a04b0", "ai_StartUpgradeZunft:46", "ai_StartUpgradeZunft:95", "ai_StartUpgradeZunft:114"],
+    "evidence": ["GOLDTL 0x004a04b0", "am_PssblUpgradeZunft:46", "am_PssblUpgradeZunft:95", "am_PssblUpgradeZunft:114"],
     "basis": "source"
   },
   {
@@ -1551,7 +1551,7 @@
       "GOLDTL 0x005455b0",
       "GOLDTL 0x00545670",
       "d2_EvictOldestActionPopupSlot:13-22",
-      "d2_CreateActionPopupSlot:20"
+      "he_OpenForm:20"
     ],
     "basis": "source"
   },
@@ -1751,7 +1751,7 @@
       "GOLDTL 0x00545670",
       "GOLDTL 0x0055b020",
       "amt_AssignSpecialOffices:73",
-      "d2_CreateActionPopupSlot:7",
+      "he_OpenForm:7",
       "d2_ShowTitleAward:73"
     ],
     "basis": "source"

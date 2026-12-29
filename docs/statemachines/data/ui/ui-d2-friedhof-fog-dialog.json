@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 0x90, 3, building id) found an action."
+      "doc": "he_ff_Handlung(2, 0, 0x90, 3, building id) found an action."
     },
     {
       "name": "target_picked",

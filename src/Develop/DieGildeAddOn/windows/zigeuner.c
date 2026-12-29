@@ -489,7 +489,8 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 					((D2_CONTROL_TL*) d2_GuiElementTable)[items[i].control].value_060 = 1;
 #endif
 				}
-				cost += (items[i].entity && i) ? (amt_GetRoleLevel((unsigned char) items[i].entity[0x166]) / 3 + 2) : 0;
+				cost +=
+					(items[i].entity && i) ? (amt_GetLevelOfAmt((unsigned char) items[i].entity[0x166]) / 3 + 2) : 0;
 			}
 			d2_SetForm(window, 2);
 			io_Text((char*) ((int) str_dollar_C), cost);

@@ -31,7 +31,7 @@ typedef struct {
 typedef int (*GM_PRIVILEGE_FN)();
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int entityId);
-HE_ACTION_RECORD* he_StartHandlungSearch(int mode, int ownerId, int actionType);
+HE_ACTION_RECORD* he_ff_Handlung(int mode, int ownerId, int actionType);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int d2_RunProfessionSelectDialog(void*, void*);
 int d2_ShowAbsetzenDialog(char*, int*);
@@ -206,7 +206,7 @@ int prvc_Werbung(int entity, int* command)
 			r = ob_Werbung(entity, command) | 2;
 		}
 		else if (*command == 1 && *(char*) (entity + 2) == 6) {
-			for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
+			for (e = he_ff_Handlung(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 				if (e->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c +
 											(int) ((char (*)[])((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x4)))) {
 					p = gm_LookupEntityRecordById(e->f_b0);
@@ -311,7 +311,7 @@ int prvc_AnklageErheben(void* entity, void* request)
 	if (*((char*) entity + 0x166) == 0xd) {
 		return 1;
 	}
-	p = he_StartHandlungSearch(1, 0, 0x2c);
+	p = he_ff_Handlung(1, 0, 0x2c);
 	while (p != 0) {
 		if (p->f_ac.s32 == *(int*) ((char*) entity + 4)) {
 			return 1;

@@ -97,7 +97,7 @@
         "d2_CreateChildWindow",
         "d2_AddElementToWindow",
         "d2_AddWindowImage",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "First refresh with a running production: build the panel and add the progress overlay.",
       "src": "0x00594e84"

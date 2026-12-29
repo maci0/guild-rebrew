@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `office7_occupied` | input | bool | 1 |  | amt_HasOccupiedOfficeType7() returned nonzero. Polled every frame. |
+| `office7_occupied` | input | bool | 1 |  | amt_EhrenamtExists() returned nonzero. Polled every frame. |
 | `sub_result` | input | int | 1 |  | Value returned by the sub dialog. Nonzero is the picked record. |
 | `has_callback` | input | bool | 0 |  | The callback argument is not null. |
 | `keep_open` | input | bool | 0 |  | Query byte +0x14 has mask 4 set: the caller wants the overview to stay open after a pick. |

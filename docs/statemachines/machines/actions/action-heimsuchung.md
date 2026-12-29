@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | -1 / -2 Ending | Duplicate haunting: cm_SendSetHE(-1) and message 0x5fa with text 0x4096 to the house. |  | `he_StartHandlungSearch` `cm_SendSetHE` `io_sprintf` `he_PostEntityMessage` | `he_StartAction0x88:12` |
+| 0 | Created | start | `duplicate` | -1 / -2 Ending | Duplicate haunting: cm_SendSetHE(-1) and message 0x5fa with text 0x4096 to the house. |  | `he_ff_Handlung` `cm_SendSetHE` `io_sprintf` `he_PostEntityMessage` | `he_StartAction0x88:12` |
 | 1 | Created | start | `!duplicate && !haunter_found` | -1 / -2 Ending | No haunting character was chosen, so the haunting ends before it begins. +0xb4 is -1: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_StartAction0x88:29` |
 | 2 | Created | start | `!duplicate && haunter_found` | 0 Depart | First call at now + 1 minute, cm_SendSetHE(0), and the house entity pays action points: gm_ModifyHealth(house entity, -(+0xb8)). |  | `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88:32` |
 | 3 | any state | tick | `!haunter_found` | Freed | Checked first on every call, in every state. |  | `gm_LookupEntityRecordById` `he_FreeHandlungsEinheit` | `he_RunHeimsuchung:10` |

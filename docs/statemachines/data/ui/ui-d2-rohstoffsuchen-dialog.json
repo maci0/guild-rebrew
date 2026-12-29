@@ -195,7 +195,7 @@
       "to": "open",
       "src": "0x0058d713",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "d2_LoadForm",
         "d2_CenterDialogWindows",

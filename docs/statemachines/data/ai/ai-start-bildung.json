@@ -246,7 +246,7 @@
       "to": "rejected",
       "guard": "training",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "returns": "0",
       "doc": "The actor is already in training (action 0x60).",
@@ -258,7 +258,7 @@
       "guard": "req_type == 0xe",
       "calls": [
         "prv_EvalPriv",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The incoming record already names a talent, so only that talent is priced.",
       "src": "0x00495b57"
@@ -269,7 +269,7 @@
       "calls": [
         "sim_GetAverageTalent",
         "prv_EvalPriv",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "All five talents are priced against the action points.",
       "src": "0x00495c68"

@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The slot pointer at +0x74 is set after d2_CreateActionPopupSlot."
+      "doc": "The slot pointer at +0x74 is set after he_OpenForm."
     },
     {
       "name": "popup_lost",
@@ -217,7 +217,7 @@
       "event": "step",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "src": "0x00555046",
@@ -232,7 +232,7 @@
         "applied = 1"
       ],
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "cm_BeginPacketFieldDelta",
@@ -249,7 +249,7 @@
       "to": "s1",
       "event": "step",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "io_Text",

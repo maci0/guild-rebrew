@@ -105,7 +105,7 @@
       "event": "poll",
       "guard": "for_local_player && due && !popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "No popup slot was free. The award is dropped without being shown.",
@@ -117,7 +117,7 @@
       "event": "poll",
       "guard": "for_local_player && due && is_self",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "d3snd_QueueSound",
@@ -132,7 +132,7 @@
       "event": "poll",
       "guard": "for_local_player && due",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "io_Text"

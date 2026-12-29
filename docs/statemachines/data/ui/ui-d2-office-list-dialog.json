@@ -26,9 +26,9 @@
       "max": 9,
       "values": {
         "0": "slots with kind byte 5, 6 or 7",
-        "1": "amt_FindOfficeSlotsByKind(kind, 6)",
-        "7": "amt_CollectOfficeGroup7(0, 6)",
-        "8": "amt_FindOfficeSlotsByKind(8, 5)",
+        "1": "amt_GetAmtGroupByClass(kind, 6)",
+        "7": "amt_GetEhrenaemter(0, 6)",
+        "8": "amt_GetAmtGroupByClass(8, 5)",
         "9": "invalid"
       },
       "doc": "First argument. Selects the row source."

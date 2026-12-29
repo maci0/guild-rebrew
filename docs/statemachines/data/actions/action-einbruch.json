@@ -75,7 +75,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_StartHandlungSearch(1, 1, +0xb8) still finds the patrol action."
+      "doc": "he_ff_Handlung(1, 1, +0xb8) still finds the patrol action."
     },
     {
       "name": "patrol_bound",
@@ -217,7 +217,7 @@
       ],
       "doc": "Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second.",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime"
       ],
@@ -230,7 +230,7 @@
       "guard": "!duplicate",
       "doc": "The burglary is on and the thieves leave in a moment. due_time = now + 1 second.",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime"
       ],

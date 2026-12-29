@@ -27,7 +27,7 @@
       "basis": "source"
     },
     {
-      "function": "ai_StartPamphlete",
+      "function": "am_PssblPamphlet",
       "module": "GOLDTL",
       "va": "0x0049cb20",
       "basis": "source"
@@ -69,7 +69,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "gm_RandomMod(4) drawn by ai_StartPamphlete.",
+      "doc": "gm_RandomMod(4) drawn by am_PssblPamphlet.",
       "min": 0,
       "max": 3
     },
@@ -106,7 +106,7 @@
     },
     {
       "id": "plan-pamphlet",
-      "label": "ai_StartPamphlete()",
+      "label": "am_PssblPamphlet()",
       "doc": "The selector asks whether pamphlets can be planned."
     },
     {
@@ -184,7 +184,7 @@
         "gm_RandomMod"
       ],
       "doc": "A recent pamphleteer goes on only when the roll is 0 (1 in 4).",
-      "src": "ai_StartPamphlete:13"
+      "src": "am_PssblPamphlet:13"
     },
     {
       "from": "*",

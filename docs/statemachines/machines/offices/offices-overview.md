@@ -149,16 +149,16 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gs_RemoveStraftat` | C source | EXACT | GOLDTL `0x004f5940` | [`gesetz.c`](../../../../src/Develop/DieGildeAddOn/game/gesetz.c) |
 | `amt_ProcessOfficeElections` | C source | EXACT | GOLDTL `0x004e9ee0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_PossblUseEhrenamtLevel1` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SpawnHistoricalOfficeHolders` | C source | EXACT | GOLDTL `0x004ad1c0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 | `amt_RequestBewerbung` | C source | EXACT | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ApplyOfficeAssignment` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExSetAmtInst` | C source | EXACT | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_RequestSetAmtInst` | C source | EXACT | GOLDTL `0x004e8240` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_HandleOfficeSupport` | C source | EXACT | GOLDTL `0x005dac90` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `amt_RequestSwapAemter` | C source | EXACT | GOLDTL `0x004e8760` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_fio_LoadAemter` | C source | EXACT | GOLDTL `0x004ec520` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_FindOfficeWantingApplicants` | C source | EXACT | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_UpdateAllOffices` | C source | EXACT | GOLDTL `0x004eafe0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_CalcEhrenamt` | C source | EXACT | GOLDTL `0x004eafe0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gs_StartCourtTrial` | C source | EXACT | GOLDTL `0x005d9ca0` | [`d2_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_dialogs.c) |
 | `amt_NominateSpecialOfficeCandidates` | C source | EXACT | GOLDTL `0x004ad2e0` | [`hst_ruler.c`](../../../../src/Develop/DieGildeAddOn/ai/hst_ruler.c) |
 

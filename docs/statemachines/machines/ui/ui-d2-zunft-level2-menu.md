@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-zunft-level2-menu.json`](../../data/ui/ui-d2-zunf
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Public places and guild houses](map-ui-places.md)
 
-Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.
+Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_PossblUseEhrenamtLevel2 accepts the local player.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-zunft-level2-menu)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `canTier2` | input | bool | 1 |  | amt_CanUpgradeBuildingTier2(local player record) != 0. |
+| `canTier2` | input | bool | 1 |  | amt_PossblUseEhrenamtLevel2(local player record) != 0. |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

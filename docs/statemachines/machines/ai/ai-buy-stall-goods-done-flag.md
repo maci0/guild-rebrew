@@ -68,5 +68,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The same bit is set by ai_CalcMeisterBank:150, ai_MeisterCollectTrans:151,185,247, ai_RequestAusbauUpgrade:44 and ai_MeisterLagerBauen:97, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:122,155,218, ai_RequestAusbauUpgrade:8 and ai_MeisterLagerBauen:17. ai_ManageMeisterWorkers:99 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
+- The same bit is set by ai_CalcMeisterBank:150, ai_MeisterCollectTrans:151,185,247, ai_RequestAusbauUpgrade:44 and ai_MeisterLagerBauen:96, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:122,155,218, ai_RequestAusbauUpgrade:8 and ai_MeisterLagerBauen:17. ai_ManageMeisterWorkers:99 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
 - gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round.

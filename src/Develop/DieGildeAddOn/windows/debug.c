@@ -115,7 +115,7 @@ void cut_ExecuteCutscene(void*);
 void gm_AddTime(void*, int, int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 int gm_RandomMod(unsigned short);
-int he_StartHandlungSearch(int, int, int);
+int he_ff_Handlung(int, int, int);
 int he_fn_Handlung(void);
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
@@ -626,10 +626,10 @@ int he_CountActiveHandlungen(int* filter)
 
 	n = 0;
 	if (filter != 0) {
-		ok = he_StartHandlungSearch(1, 2, *(unsigned short*) filter);
+		ok = he_ff_Handlung(1, 2, *(unsigned short*) filter);
 	}
 	else {
-		ok = he_StartHandlungSearch(1, 2, 0xffff);
+		ok = he_ff_Handlung(1, 2, 0xffff);
 	}
 	if (ok != 0) {
 		do {

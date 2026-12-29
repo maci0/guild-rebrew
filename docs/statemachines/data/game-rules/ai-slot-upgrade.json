@@ -140,9 +140,9 @@
       "to": "idle",
       "guard": "(room_x <= 0 && room_y <= 0) || budget < 24000",
       "doc": "The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it.",
-      "src": "ai_MeisterLagerBauen:37",
+      "src": "ai_MeisterLagerBauen:36",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ]
     },
@@ -164,7 +164,7 @@
         "cm_SendTraceEnd"
       ],
       "doc": "The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set.",
-      "src": "ai_MeisterLagerBauen:97"
+      "src": "ai_MeisterLagerBauen:96"
     }
   ],
   "notes": [

@@ -93,7 +93,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 4 && in_open_hours && !held",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetSeason",
         "d2_AddElementToWindow"
       ],
@@ -106,7 +106,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 4",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_AddElementToWindow"
       ],
       "doc": "The order exists but work is stopped, because the workshop is closed for the night or the order is held.",
@@ -118,7 +118,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 3",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_AddElementToWindow"
       ],
       "doc": "A type 3 action is tied to this good.",
@@ -137,7 +137,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 4 && in_open_hours && !held",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetSeason",
         "d2_AddElementToWindow"
       ],
@@ -150,7 +150,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 4",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_AddElementToWindow"
       ],
       "doc": "The order exists but work is stopped, because the workshop is closed for the night or the order is held. The old icon is removed first.",
@@ -162,7 +162,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 3",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_AddElementToWindow"
       ],
       "doc": "A type 3 action is tied to this good. The old icon is removed first.",
@@ -181,7 +181,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 4 && in_open_hours && !held",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetSeason",
         "d2_AddElementToWindow"
       ],
@@ -194,7 +194,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 4",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_AddElementToWindow"
       ],
       "doc": "The order exists but work is stopped, because the workshop is closed for the night or the order is held. The icon is already right and is kept.",
@@ -206,7 +206,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 3",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_AddElementToWindow"
       ],
       "doc": "A type 3 action is tied to this good. The old icon is removed first.",
@@ -225,7 +225,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 4 && in_open_hours && !held",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetSeason",
         "d2_AddElementToWindow"
       ],
@@ -238,7 +238,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 4",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_AddElementToWindow"
       ],
       "doc": "The order exists but work is stopped, because the workshop is closed for the night or the order is held. The old icon is removed first.",
@@ -250,7 +250,7 @@
       "event": "refresh",
       "guard": "has_action && action_kind == 3",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_AddElementToWindow"
       ],
       "doc": "A type 3 action is tied to this good. The icon is already right and is kept.",

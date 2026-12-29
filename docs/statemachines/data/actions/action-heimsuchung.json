@@ -166,7 +166,7 @@
       "event": "start",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE",
         "io_sprintf",
         "he_PostEntityMessage"

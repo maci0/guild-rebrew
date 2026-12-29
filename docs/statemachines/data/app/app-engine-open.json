@@ -272,7 +272,7 @@
         "init_Open",
         "ch_Open",
         "d3_InitRenderVertexBuffers",
-        "ai_InitContextAndGoodsLists",
+        "ai_Open",
         "ahm_ReloadAlchemyPrototypes",
         "hmt_CreateBinaryFile",
         "gm_LoadHistoricalTable",

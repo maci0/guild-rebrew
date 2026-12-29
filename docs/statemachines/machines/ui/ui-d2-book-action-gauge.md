@@ -45,13 +45,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge:16` |
+| 0 | Empty | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name. |  | `he_ff_Handlung` `d2_SetLabelText` | `d2_PopulateBookActionGauge:16` |
 | 1 | Empty | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `io_SpielerName` `d2_SetLabelText` | `d2_PopulateBookActionGauge:28` |
 | 2 | Empty | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge:36` |
-| 3 | Assigned | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge:16` |
+| 3 | Assigned | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name. |  | `he_ff_Handlung` `d2_SetLabelText` | `d2_PopulateBookActionGauge:16` |
 | 4 | Assigned | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `io_SpielerName` `d2_SetLabelText` | `d2_PopulateBookActionGauge:28` |
 | 5 | Assigned | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge:36` |
-| 6 | Busy | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge:16` |
+| 6 | Busy | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name. |  | `he_ff_Handlung` `d2_SetLabelText` | `d2_PopulateBookActionGauge:16` |
 | 7 | Busy | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `io_SpielerName` `d2_SetLabelText` | `d2_PopulateBookActionGauge:28` |
 | 8 | Busy | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge:36` |
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `action_running` | input | bool | 0 |  | The first action that he_StartHandlungSearch(2, 0, type, 3, building id) returns has field +0xb0 + index * 4 nonzero. Later actions of the same type are not examined (no he_fn_Handlung loop). |
+| `action_running` | input | bool | 0 |  | The first action that he_ff_Handlung(2, 0, type, 3, building id) returns has field +0xb0 + index * 4 nonzero. Later actions of the same type are not examined (no he_fn_Handlung loop). |
 | `has_person` | input | bool | 0 |  | g->obj is not null and its byte +8 is nonzero. |
 
 ## Sources

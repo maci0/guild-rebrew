@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | -1 / -2 Ended | Another level training of this house exists: cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocBerufsausbildung:10` |
+| 0 | Created | start | `duplicate` | -1 / -2 Ended | Another level training of this house exists: cm_SendSetHE(-1). |  | `he_ff_Handlung` `cm_SendSetHE` | `he_AllocBerufsausbildung:10` |
 | 1 | Created | start | `!duplicate` | 0 Training sessions | The character starts a new job level training; the session counter begins at zero. | `sessions = 0` | `cm_SendSetHE` | `he_AllocBerufsausbildung:15` |
 | 2 | 0 Training sessions | tick | `suspended \|\| cmd_pending` | 0 Training sessions | Gate: suspended or command not finished. |  |  | `he_RunBerufsausbildung:15` |
 | 3 | 1 Apply level | tick | `suspended \|\| cmd_pending` | 1 Apply level | Gate: suspended or command not finished. |  |  | `he_RunBerufsausbildung:15` |

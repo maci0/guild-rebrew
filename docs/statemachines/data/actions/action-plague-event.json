@@ -189,7 +189,7 @@
       "event": "start",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE"
       ],
       "doc": "Only one plague at a time: cm_SendSetHE(-1).",

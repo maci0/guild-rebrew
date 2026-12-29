@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `duplicate \|\| building_occupied` | -1 Written directly | The victim or the hideout is already part of another kidnapping, or the hideout already holds someone. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_AllocEntfuehren:14` |
-| 1 | Record filled, action_state 0 | create | `victim_flag_1b1` | -1 Written directly | The victim is already blocked (held captive or jailed; entity byte +0x1b1 counts the blocked hours) and cannot be kidnapped. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_AllocEntfuehren:18` |
-| 2 | Record filled, action_state 0 | create |  | 0 Armed | Victim and hideout are free, so the kidnapping may proceed. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_AllocEntfuehren:21` |
+| 0 | Record filled, action_state 0 | create | `duplicate \|\| building_occupied` | -1 Written directly | The victim or the hideout is already part of another kidnapping, or the hideout already holds someone. | `requested_state = -1` | `he_ff_Handlung` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_AllocEntfuehren:14` |
+| 1 | Record filled, action_state 0 | create | `victim_flag_1b1` | -1 Written directly | The victim is already blocked (held captive or jailed; entity byte +0x1b1 counts the blocked hours) and cannot be kidnapped. | `requested_state = -1` | `he_ff_Handlung` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_AllocEntfuehren:18` |
+| 2 | Record filled, action_state 0 | create |  | 0 Armed | Victim and hideout are free, so the kidnapping may proceed. | `requested_state = 0` | `he_ff_Handlung` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_AllocEntfuehren:21` |
 
 ## Events
 

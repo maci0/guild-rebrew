@@ -384,7 +384,7 @@ int aig_eval_Umsatzsteuer(char* entity, int unused, int* outResult)
 		guildItem = (int) gm_GetGuildHall(1);
 		guildItem = (int) gm_ff_Objekt(*(int*) ((char*) guildItem + 0x5d), 2, 6, 0, 0x115);
 		treasuryStock = gm_SumQueryEntryValues(*(int*) ((char*) guildItem + 0x14), ((char) gm_ActiveTownIndex));
-		if (treasuryStock < 3 * (int) ((float) amt_CalcTotalOfficeSalaries() * 0.25f)) {
+		if (treasuryStock < 3 * (int) ((float) amt_GetAmtCost() * 0.25f)) {
 			targetVal = targetVal + 1 + (gm_RandomMod(3) & 0xffff);
 		}
 		if (law.value - 3 > targetVal) {
@@ -451,7 +451,7 @@ int aig_eval_Gildensteuer(char* actor, int unused, int* outValue)
 			owner = (int) gm_GetGuildHall(1);
 			p = gm_ff_Objekt(((BUILDING_RECORD*) owner)->object_list_head.s32, 2, 6, 0, 0x115);
 			cur = gm_SumQueryEntryValues(p->children, ((char) gm_ActiveTownIndex));
-			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
+			if (cur < amt_GetAmtCost() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);
 			}
 			if (lawInfo.value - 3 > r) {
@@ -604,7 +604,7 @@ int aig_eval_Amtseinkommen(char* entity, char* unused, int* out)
 	p = gm_GetGuildHall(1);
 	p = gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 	v = gm_SumQueryEntryValues(*(int*) (p + 0x14), ((char) gm_ActiveTownIndex));
-	t = amt_CalcTotalOfficeSalaries();
+	t = amt_GetAmtCost();
 	if (v < t * 3) {
 		lvl = 4;
 	}

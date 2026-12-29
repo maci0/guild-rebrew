@@ -234,7 +234,7 @@
       "id": "c5b",
       "label": "0x5b cmdt_MODIFY_STAMINA",
       "value": "0x5b",
-      "doc": "Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled. Client handler: cm_ExBlockCharacter. Server handler: cm_ExModifyStamina."
+      "doc": "Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_GarbageInJail with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled. Client handler: cm_ExBlockCharacter. Server handler: cm_ExModifyStamina."
     },
     {
       "id": "c5c",
@@ -1053,7 +1053,7 @@
       "calls": [
         "cm_ExBlockCharacter"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_GarbageInJail with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
       "src": "0x0068ab4c"
     },
     {
@@ -1064,7 +1064,7 @@
       "calls": [
         "cm_ExModifyStamina"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStamina), filling in ids or random seeds where clients must agree, and relays it only if that worked. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStamina), filling in ids or random seeds where clients must agree, and relays it only if that worked. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_GarbageInJail with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
       "src": "SERVER.cm_CommandDispatchTable:93"
     },
     {

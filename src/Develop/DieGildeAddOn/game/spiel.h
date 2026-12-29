@@ -147,7 +147,7 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params);
 
 #ifndef REBREW_SERVER
 struct AI_TURN_ENTITY;
-void ai_UpdateEntityTurn(struct AI_TURN_ENTITY* entity);
+void ai_CalcNPC(struct AI_TURN_ENTITY* entity);
 #endif
 
 #ifndef REBREW_SERVER
@@ -241,7 +241,7 @@ int am_PssblDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
 void ai_StartGrabpflege(char* obj);
 int am_PssblUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut);
 int am_PssblZunftAufruhr(int a1, char* e, int a3, char* out);
-void ai_UpdateEntityDrives(char* e);
+void ai_CalcBeduerfnisByTime(char* e);
 int aip_ExecPamphlet(char* actor, int unused, char* x);
 #endif
 

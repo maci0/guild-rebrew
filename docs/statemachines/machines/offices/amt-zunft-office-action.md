@@ -64,26 +64,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Route by guild office | The success roll is made first, before the request is checked. | `ret = 0`<br>`effect = 0` | `gm_RandomFloat01` | `amt_HandleOfficeAction:19` |
-| 1 | Route by guild office | automatic | `office == 0x1e` | Guild 0x1e: dismissal | The actor is master of guild office 0x1e. |  |  | `amt_HandleOfficeAction:22` |
-| 2 | Route by guild office | automatic | `office == 0x1f \|\| office == 0x21` | Guilds 0x1f and 0x21: sow discord | The actor is master of guild office 0x1f or 0x21. |  |  | `amt_HandleOfficeAction:83` |
-| 3 | Route by guild office | automatic | `office == 0x20` | Guild 0x20: win favour | The actor is master of guild office 0x20. |  |  | `amt_HandleOfficeAction:84` |
-| 4 | Route by guild office | automatic |  | Request not accepted | The actor holds no guild master office, so he has no intrigue. |  |  | `amt_HandleOfficeAction:85` |
-| 5 | Guild 0x1e: dismissal | automatic | `target_kind != 1 \|\| !target_valid` | Request not accepted | The dismissal needs a living office holder other than the actor as target. |  |  | `amt_HandleOfficeAction:23` |
-| 6 | Guild 0x1e: dismissal | automatic | `roll_success` | Intrigue succeeded | A status 4 command removes the target from his office and closes the seat. A player target gets text 0x1684, other players 0x1682, the acting player 0x1680. | `ret = 1`<br>`effect = 1`<br>returns `1` | `amt_RequestSetAmtInst` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_HandleOfficeAction:40` |
-| 7 | Guild 0x1e: dismissal | automatic |  | Intrigue failed | The target keeps his office. A player target gets text 0x1685, other players 0x1683, the acting player 0x1681. | `ret = -1`<br>returns `-1` | `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_HandleOfficeAction:62` |
-| 8 | Guild 0x20: win favour | automatic | `target_kind != 4 \|\| !target_valid` | Request not accepted | The intrigue needs an office group 1 to 6 as target. |  |  | `amt_HandleOfficeAction:87` |
-| 9 | Guild 0x20: win favour | automatic | `roll_success` | Intrigue succeeded | The relation between the actor and every other holder of the group rises by ((random + 1) * skill 4 * 15 + 5) * 2.55. Players get text 0x167a, the acting player 0x1678. | `ret = 1`<br>`effect = 2`<br>returns `1` | `amt_FindOfficeSlotsByKind` `gm_GetEntitySkill` `cm_RequestCopyEntityData` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_HandleOfficeAction:95` |
-| 10 | Guild 0x20: win favour | automatic |  | Intrigue failed | Nothing changes in the group. Players get text 0x167b, the acting player 0x1679. | `ret = -1`<br>returns `-1` | `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_HandleOfficeAction:122` |
-| 11 | Guilds 0x1f and 0x21: sow discord | automatic | `target_kind != 4 \|\| !target_valid` | Request not accepted | The intrigue needs an office group 1 to 6 as target. |  |  | `amt_HandleOfficeAction:137` |
-| 12 | Guilds 0x1f and 0x21: sow discord | automatic | `roll_success` | Intrigue succeeded | For every pair of holders in the group, leaving out the actor, the relation drops by the same formula in both directions. Holders who are players get text 0x1672, other players 0x1670, the acting player 0x166e. | `ret = 1`<br>`effect = 3`<br>returns `1` | `amt_FindOfficeSlotsByKind` `gm_GetEntitySkill` `cm_RequestCopyEntityData` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_HandleOfficeAction:145` |
-| 13 | Guilds 0x1f and 0x21: sow discord | automatic |  | Intrigue failed | The holders' relations stay as they were. Holders who are players get text 0x1673, other players 0x1671, the acting player 0x166f. | `ret = -1`<br>returns `-1` | `amt_FindOfficeSlotsByKind` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_HandleOfficeAction:192` |
+| 0 | Idle | exec |  | Route by guild office | The success roll is made first, before the request is checked. | `ret = 0`<br>`effect = 0` | `gm_RandomFloat01` | `amt_ExecUseEhrenamtLevel3:19` |
+| 1 | Route by guild office | automatic | `office == 0x1e` | Guild 0x1e: dismissal | The actor is master of guild office 0x1e. |  |  | `amt_ExecUseEhrenamtLevel3:22` |
+| 2 | Route by guild office | automatic | `office == 0x1f \|\| office == 0x21` | Guilds 0x1f and 0x21: sow discord | The actor is master of guild office 0x1f or 0x21. |  |  | `amt_ExecUseEhrenamtLevel3:83` |
+| 3 | Route by guild office | automatic | `office == 0x20` | Guild 0x20: win favour | The actor is master of guild office 0x20. |  |  | `amt_ExecUseEhrenamtLevel3:84` |
+| 4 | Route by guild office | automatic |  | Request not accepted | The actor holds no guild master office, so he has no intrigue. |  |  | `amt_ExecUseEhrenamtLevel3:85` |
+| 5 | Guild 0x1e: dismissal | automatic | `target_kind != 1 \|\| !target_valid` | Request not accepted | The dismissal needs a living office holder other than the actor as target. |  |  | `amt_ExecUseEhrenamtLevel3:23` |
+| 6 | Guild 0x1e: dismissal | automatic | `roll_success` | Intrigue succeeded | A status 4 command removes the target from his office and closes the seat. A player target gets text 0x1684, other players 0x1682, the acting player 0x1680. | `ret = 1`<br>`effect = 1`<br>returns `1` | `amt_RequestSetAmtInst` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_ExecUseEhrenamtLevel3:40` |
+| 7 | Guild 0x1e: dismissal | automatic |  | Intrigue failed | The target keeps his office. A player target gets text 0x1685, other players 0x1683, the acting player 0x1681. | `ret = -1`<br>returns `-1` | `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_ExecUseEhrenamtLevel3:62` |
+| 8 | Guild 0x20: win favour | automatic | `target_kind != 4 \|\| !target_valid` | Request not accepted | The intrigue needs an office group 1 to 6 as target. |  |  | `amt_ExecUseEhrenamtLevel3:87` |
+| 9 | Guild 0x20: win favour | automatic | `roll_success` | Intrigue succeeded | The relation between the actor and every other holder of the group rises by ((random + 1) * skill 4 * 15 + 5) * 2.55. Players get text 0x167a, the acting player 0x1678. | `ret = 1`<br>`effect = 2`<br>returns `1` | `amt_GetAmtGroupByClass` `gm_GetEntitySkill` `cm_RequestCopyEntityData` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_ExecUseEhrenamtLevel3:95` |
+| 10 | Guild 0x20: win favour | automatic |  | Intrigue failed | Nothing changes in the group. Players get text 0x167b, the acting player 0x1679. | `ret = -1`<br>returns `-1` | `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_ExecUseEhrenamtLevel3:122` |
+| 11 | Guilds 0x1f and 0x21: sow discord | automatic | `target_kind != 4 \|\| !target_valid` | Request not accepted | The intrigue needs an office group 1 to 6 as target. |  |  | `amt_ExecUseEhrenamtLevel3:137` |
+| 12 | Guilds 0x1f and 0x21: sow discord | automatic | `roll_success` | Intrigue succeeded | For every pair of holders in the group, leaving out the actor, the relation drops by the same formula in both directions. Holders who are players get text 0x1672, other players 0x1670, the acting player 0x166e. | `ret = 1`<br>`effect = 3`<br>returns `1` | `amt_GetAmtGroupByClass` `gm_GetEntitySkill` `cm_RequestCopyEntityData` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_ExecUseEhrenamtLevel3:145` |
+| 13 | Guilds 0x1f and 0x21: sow discord | automatic |  | Intrigue failed | The holders' relations stay as they were. Holders who are players get text 0x1673, other players 0x1671, the acting player 0x166f. | `ret = -1`<br>returns `-1` | `amt_GetAmtGroupByClass` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` `sv_MessageBox` | `amt_ExecUseEhrenamtLevel3:192` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `exec` | amt_HandleOfficeAction(actor, target) | One of the three office intrigue dialogs or the AI method am_ExecZunftLevel3 starts the intrigue. |
+| `exec` | amt_ExecUseEhrenamtLevel3(actor, target) | One of the three office intrigue dialogs or the AI method am_ExecZunftLevel3 starts the intrigue. |
 
 ## Variables
 
@@ -100,12 +100,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_HandleOfficeAction` | C source | EXACT | GOLDTL `0x004eba60` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_HandleOfficeAction` | C source | EXACT | GOLD `0x004e9ce0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecUseEhrenamtLevel3` | C source | EXACT | GOLDTL `0x004eba60` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecUseEhrenamtLevel3` | C source | EXACT | GOLD `0x004e9ce0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 
-- amt_HandleOfficeAction (GOLD 0x004e9ce0) is the Gold body of the same handler. d2_RunOfficeDismissalDialog, d2_RunOfficeFeudDialog and d2_RunOfficeDiscordDialog call the GoldTL or the Gold function through a macro.
+- amt_ExecUseEhrenamtLevel3 (GOLD 0x004e9ce0) is the Gold body of the same handler. d2_RunOfficeDismissalDialog, d2_RunOfficeFeudDialog and d2_RunOfficeDiscordDialog call the GoldTL or the Gold function through a macro.
 - The council office selects the dialog (d2_RunHighOfficePrivilegeDialog:22-40): 0x1e opens dismissal, 0x1f and 0x21 discord, 0x20 favour. This machine's names dismissal, favour and discord describe the code effect.
 - Every accepted attempt costs 8 action points and sets bit 0x10000000 at +0x1c8 before the outcome is reported.
 - The group name in the texts is text id 0x1663 + group number.

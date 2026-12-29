@@ -177,7 +177,7 @@
         "cm_FindFreeCrimeSlot",
         "mis_Notify",
         "gm_AddNeighborhoodLawEffect",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gs_AddBeweis",
         "msg_Beweise"
       ],

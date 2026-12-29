@@ -90,7 +90,7 @@
       "to": "s1",
       "event": "tick",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
         "io_Text"
       ],

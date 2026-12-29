@@ -70,7 +70,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 6, 3, building id) found a running type 6 action for this building."
+      "doc": "he_ff_Handlung(2, 0, 6, 3, building id) found a running type 6 action for this building."
     },
     {
       "name": "dismiss_yes",
@@ -336,7 +336,7 @@
       ],
       "src": "0x005b844b",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_SetForm",
         "io_Text"
       ],
@@ -352,7 +352,7 @@
       ],
       "src": "0x005b850a",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_CheckEntityType",
         "cm_SendCopyEntityData",
         "d2_SetForm",

@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch finds a running action 0xd for the entity."
+      "doc": "he_ff_Handlung finds a running action 0xd for the entity."
     },
     {
       "name": "owns_residence",
@@ -235,7 +235,7 @@
       "to": "rejected",
       "guard": "kind3 || (phase == 0 && msg_kind != 0) || (phase == 1 && msg_kind != 4 && msg_kind != 5) || action_0xd || !owns_residence",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "src": "0x004979d1",
       "doc": "Entities of kind 3, a message of the wrong kind for the phase, a running action 0xd or no residence end the evaluation with 0."
@@ -263,7 +263,7 @@
       "to": "c-price",
       "guard": "offer_found",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "src": "0x00497c40",
@@ -323,7 +323,7 @@
         "run_ret = 0x10"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_BuyBuilding"
       ],
       "src": "am_ExecWohnsitzKaufen:15",

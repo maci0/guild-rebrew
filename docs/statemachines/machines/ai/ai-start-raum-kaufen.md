@@ -94,7 +94,7 @@ stateDiagram-v2
 | 16 | Budget covers price? | automatic |  | Rooms below limit? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:37` |
 | 17 | Rooms below limit? | automatic | `rooms >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ff_Objekt` `gm_fn_Objekt` | `am_PssblRaumKaufen:49` |
 | 18 | Rooms below limit? | automatic |  | Rooms plus pending below limit? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblRaumKaufen:49` |
-| 19 | Rooms plus pending below limit? | automatic | `rooms + pending >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `am_PssblRaumKaufen:57` |
+| 19 | Rooms plus pending below limit? | automatic | `rooms + pending >= limit` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_ff_Handlung` `he_fn_Handlung` | `am_PssblRaumKaufen:57` |
 | 20 | Rooms plus pending below limit? | automatic |  | Selected (returns 0xe) | There is still space for one more room, so the purchase is offered. | `ret = 0xe` |  | `am_PssblRaumKaufen:57` |
 
 ## Events

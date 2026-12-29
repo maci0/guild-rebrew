@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Possible now? | The owner clicks the improve helpers contact. | `skill = 0` | `gm_GetSeason` `sv_MeisterAktiv` `he_StartHandlungSearch` | `d2_RunFriedhofUpgradeWorkerDialog:15` |
+| 0 | Not open | open |  | Possible now? | The owner clicks the improve helpers contact. | `skill = 0` | `gm_GetSeason` `sv_MeisterAktiv` `he_ff_Handlung` | `d2_RunFriedhofUpgradeWorkerDialog:15` |
 | 1 | Possible now? | automatic | `owner_blocked` | Not opened | The building's master runs the business, so the function returns at once: no message box and no end of the camera mode. |  |  | `d2_RunFriedhofUpgradeWorkerDialog:16` |
 | 2 | Possible now? | automatic | `!season_ok \|\| running` | Not opened | Wrong season (message 0x413b, skipped when gm_AllEntitiesControllable is set) or an upgrade action 0x8f already runs for this building (message 0x413c). The message is shown and the camera mode ends. |  | `sv_MessageBox` `sv_ZoomOut` | `d2_RunFriedhofUpgradeWorkerDialog:19` |
 | 3 | Possible now? | automatic |  | Skill choice shown | Owner, season and running action allow it, so the player can pick a helper and a skill to improve. |  | `d2_LoadForm` `d2_InitPlayerBar` | `d2_RunFriedhofUpgradeWorkerDialog:31` |

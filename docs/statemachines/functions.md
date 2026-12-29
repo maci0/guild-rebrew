@@ -37,24 +37,43 @@ Game functions cited as the source of a machine.
 | `ahm_RequestApplyColorComponent` | [Alchemy essence setter](machines/crafts/alchemy-essence-component.md) | source | EXACT |
 | `ahm_RequestSetMatchingSlotValue` | [Alchemy recipe slot](machines/crafts/alchemy-recipe-slot.md) | source | EXACT |
 | `ahm_ResetAlchemyState` | [Alchemist candidate draw](machines/crafts/alchemy-candidate-deal.md) | source | EXACT |
-| `ahm_ResetEntityState` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
 | `ahm_SetMatchingSlotValue` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
 | `ahm_SetMatchingSlotValue` | [Alchemy recipe slot](machines/crafts/alchemy-recipe-slot.md) | source | EXACT |
 | `ahm_ShufflePlayerPrototypes` | [Alchemist candidate draw](machines/crafts/alchemy-candidate-deal.md) | source | EXACT |
 | `ahm_SlotClearMatch` | [Alchemy command dispatcher](machines/crafts/alchemy-command-dispatch.md) | source | EXACT |
 | `ahm_SlotClearMatch` | [Alchemy recipe slot](machines/crafts/alchemy-recipe-slot.md) | source | EXACT |
 | `ahm_UnlockSlotRecipe` | [Alchemy recipe slot](machines/crafts/alchemy-recipe-slot.md) | source | EXACT |
+| `ai_BeduerfnisUpdate` | [AI entity drive selection](machines/ai/ai-entity-drives.md) | source | EXACT |
 | `ai_CalcAngriff` | [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md) | native | EXACT |
+| `ai_CalcBeduerfnisByTime` | [AI entity drive selection](machines/ai/ai-entity-drives.md) | source | EXACT |
+| `ai_CalcBeduerfnisByTime` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
+| `ai_CalcMainTarget` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | native | EXACT |
 | `ai_CalcMeister` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_CalcMeister` | [Meister production planning pass](machines/ai/ai-master-production.md) | source | EXACT |
 | `ai_CalcMeisterDiebe` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | EXACT |
-| `ai_CalcMeisterLager` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
+| `ai_CalcMeisterFern` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
+| `ai_CalcMeisterHandwerk` | [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md) | native | EXACT |
+| `ai_CalcMeisterHandwerk` | [Meister production pass, ordinary workshop (ai_CalcMeisterHandwerk)](machines/ai/ai-meister-building-update.md) | native | EXACT |
+| `ai_CalcMeisterKraut` | [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md) | native | EXACT |
+| `ai_CalcMeisterKraut` | [Meister production pass, categories 0xe, 8 and 0x20 (ai_CalcMeisterKraut)](machines/ai/ai-meister-start-production.md) | native | EXACT |
+| `ai_CalcMeisterMine` | [Field planting latch](machines/ai/ai-run-resource-master-plant-latch.md) | native | EXACT |
+| `ai_CalcMeisterMine` | [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md) | native | EXACT |
+| `ai_CalcMeisterMine` | [Goods plan flag 0x10: fetch job](machines/ai/ai-run-resource-master-flag-fetch.md) | native | EXACT |
+| `ai_CalcMeisterMine` | [Goods plan flag 8: produce now](machines/ai/ai-master-production-flag-produce.md) | native | EXACT |
+| `ai_CalcMeisterMine` | [Meister production planning pass](machines/ai/ai-master-production.md) | native | EXACT |
+| `ai_CalcMeisterMine` | [Raw material Meister production pass](machines/ai/ai-run-resource-master.md) | native | EXACT |
+| `ai_CalcMeisterMine` | [Resource Meister setup latch](machines/ai/ai-run-resource-master-setup-latch.md) | native | EXACT |
+| `ai_CalcMeisterMine` | [Task and worker count for dispatch](machines/ai/ai-master-production-task-count.md) | native | EXACT |
 | `ai_CalcMeisterRaeuber` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | source | EXACT |
 | `ai_CalcMeisterWache` | [Computer players overview](machines/ai/ai-overview.md) | native | EXACT |
 | `ai_CalcMeisterWache` | [Duty choice of the guard master (Wache)](machines/ai/ai-wache-duty.md) | native | EXACT |
 | `ai_CalcMeisterWache` | [Meister production planning pass](machines/ai/ai-master-production.md) | native | EXACT |
 | `ai_CalcMeisterWache` | [Upkeep pass of a service master (Wache, Diebe, Raeuber)](machines/ai/ai-meister-upkeep.md) | native | EXACT |
 | `ai_CalcMeisterWache` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | EXACT |
+| `ai_CalcNPC` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
+| `ai_CalcNPC` | [AI entity decision turn](machines/ai/ai-entity-turn.md) | source | EXACT |
+| `ai_CalcNPC` | [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) | source | EXACT |
+| `ai_CalcNPC` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `ai_CancelBlockedActions` | [Meister action dispatch (ai_DispatchMeisterAction)](machines/ai/ai-meister-action-dispatch.md) | source | EXACT |
 | `ai_ChooseProzessSentence` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `ai_ClearWorkerAiFlag` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
@@ -74,15 +93,18 @@ Game functions cited as the source of a machine.
 | `ai_CollectMatchingBuildings` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | source | EXACT |
 | `ai_DispatchDunkleEcke` | [Run: Dunkle Ecke (shady corner dealings)](machines/ai/ai-run-dunkle-ecke.md) | source | EXACT |
 | `ai_DispatchMeisterAction` | [Meister action dispatch (ai_DispatchMeisterAction)](machines/ai/ai-meister-action-dispatch.md) | native | EXACT |
+| `ai_eval_CurrentTransporterCount` | [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) | source | EXACT |
+| `ai_eval_CurrentTransporterCount` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | EXACT |
 | `ai_EvaluateCardGameFold` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | source | EXACT |
 | `ai_ExecuteAmtAction` | [AI office action dispatch (ai_ExecuteAmtAction)](machines/ai/ai-amt-action-dispatch.md) | source | EXACT |
 | `ai_FireCannonVolley` | [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) | native | EXACT |
 | `ai_FlagWorkerTrainingNeeded` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | EXACT |
 | `ai_GetMaxActiveTradeActions` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | EXACT |
-| `ai_InitContextAndGoodsLists` | [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) | source | EXACT |
-| `ai_IsEntityTurnActive` | [AI entity decision turn](machines/ai/ai-entity-turn.md) | source | EXACT |
+| `ai_InitMeister` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
 | `ai_IsMethodActive` | [Active method stack](machines/ai/ai-active-method-stack.md) | source | EXACT |
 | `ai_IsMethodActive` | [Prerequisite method selection (ai_SelectBestMethod)](machines/ai/ai-sub-method-selection.md) | source | EXACT |
+| `ai_IsNPC` | [AI entity decision turn](machines/ai/ai-entity-turn.md) | source | EXACT |
+| `ai_IsSimulated` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `ai_ManageMeisterWorkers` | [Meister promotes and hires workers](machines/ai/ai-meister-worker-hiring.md) | source | EXACT |
 | `ai_MatchesBuildingFilter` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | native | EXACT |
 | `ai_MeisterCollectTrans` | [Meister cart check latch (f_1b4 bit 0x80)](machines/ai/ai-meister-collect-trans-latch.md) | source | EXACT |
@@ -111,6 +133,7 @@ Game functions cited as the source of a machine.
 | `ai_MeisterUpgrades` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | EXACT |
 | `ai_MeisterUpgrades` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | EXACT |
 | `ai_MeisterUpgrades` | [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md) | source | EXACT |
+| `ai_Open` | [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) | source | EXACT |
 | `ai_PickWorkersForTraining` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | EXACT |
 | `ai_PlanGoodIngredients` | [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md) | native | EXACT |
 | `ai_PlanGoodIngredients` | [Goods plan flag 8: produce now](machines/ai/ai-master-production-flag-produce.md) | native | EXACT |
@@ -143,14 +166,6 @@ Game functions cited as the source of a machine.
 | `ai_RunEhrerbietung` | [Run routines without branches](machines/ai/ai-run-unconditional-methods.md) | source | EXACT |
 | `ai_RunGraveyardOwner` | [Run: graveyard owner powers](machines/ai/ai-run-graveyard-owner.md) | source | EXACT |
 | `ai_RunHandleGrave` | [Run: handle a family grave](machines/ai/ai-run-handle-grave.md) | source | EXACT |
-| `ai_RunResourceMaster` | [Field planting latch](machines/ai/ai-run-resource-master-plant-latch.md) | native | EXACT |
-| `ai_RunResourceMaster` | [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md) | native | EXACT |
-| `ai_RunResourceMaster` | [Goods plan flag 0x10: fetch job](machines/ai/ai-run-resource-master-flag-fetch.md) | native | EXACT |
-| `ai_RunResourceMaster` | [Goods plan flag 8: produce now](machines/ai/ai-master-production-flag-produce.md) | native | EXACT |
-| `ai_RunResourceMaster` | [Meister production planning pass](machines/ai/ai-master-production.md) | native | EXACT |
-| `ai_RunResourceMaster` | [Raw material Meister production pass](machines/ai/ai-run-resource-master.md) | native | EXACT |
-| `ai_RunResourceMaster` | [Resource Meister setup latch](machines/ai/ai-run-resource-master-setup-latch.md) | native | EXACT |
-| `ai_RunResourceMaster` | [Task and worker count for dispatch](machines/ai/ai-master-production-task-count.md) | native | EXACT |
 | `ai_RunSculpture` | [Run: build or upgrade Domizil and Sculpture](machines/ai/ai-run-domizil-sculpture.md) | source | EXACT |
 | `ai_RunSecretRoom` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
 | `ai_RunSecretRoomDomizilAttack` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | EXACT |
@@ -178,8 +193,6 @@ Game functions cited as the source of a machine.
 | `ai_ShouldConfessTrialTorture` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `ai_ShouldSpareTrialTorture` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | EXACT |
 | `ai_StartAlchemistryItems` | [AI method 0x48 Alchemistry Items (pick)](machines/ai/ai-start-alchemistry-items.md) | source | EXACT |
-| `ai_StartAmtsbewerbung` | [AI method 0xa Amtsbewerbung (pick)](machines/ai/ai-start-amtsbewerbung.md) | source | EXACT |
-| `ai_StartBetriebBauen` | [AI method 0x13 Betrieb bauen (pick)](machines/ai/ai-start-betrieb-bauen.md) | native | EXACT |
 | `ai_StartBlutrache` | [AI method 0x44 Blutrache (pick)](machines/ai/ai-start-blutrache.md) | source | EXACT |
 | `ai_StartCannonTower` | [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md) | source | EXACT |
 | `ai_StartDomizil` | [AI method 0x40 Domizil (pick)](machines/ai/ai-start-domizil.md) | native | EXACT |
@@ -187,30 +200,12 @@ Game functions cited as the source of a machine.
 | `ai_StartGrabpflege` | [Meister grave care trigger (Grabpflege)](machines/ai/ai-meister-grabpflege-latch.md) | native | EXACT |
 | `ai_StartGraveyardOwner` | [AI method 0x3d Graveyard Owner (pick)](machines/ai/ai-start-graveyard-owner.md) | source | EXACT |
 | `ai_StartHandleGrave` | [AI method 0x3e Handle Grave (pick)](machines/ai/ai-start-handle-grave.md) | source | EXACT |
-| `ai_StartMeisterProduction` | [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md) | native | EXACT |
-| `ai_StartMeisterProduction` | [Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)](machines/ai/ai-meister-start-production.md) | native | EXACT |
-| `ai_StartPamphlete` | [AI method 0x29 Pamphlete (pick)](machines/ai/ai-start-pamphlete.md) | source | EXACT |
-| `ai_StartPamphlete` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
-| `ai_StartSabotieren` | [AI method 0x17 Sabotieren (pick)](machines/ai/ai-start-sabotieren.md) | source | EXACT |
 | `ai_StartSculpture` | [AI method 0x43 Sculpture (pick)](machines/ai/ai-start-sculpture.md) | native | EXACT |
 | `ai_StartSecretRoom` | [AI method 0x41 Secret Room (pick)](machines/ai/ai-start-secret-room.md) | source | EXACT |
 | `ai_StartTheater` | [AI method 0x46 Theater (pick)](machines/ai/ai-start-theater.md) | source | EXACT |
-| `ai_StartUpgradeZunft` | [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) | source | EXACT |
-| `ai_StartUseObjectAps` | [AI method 0x1d UseObject (APS)](machines/ai/ai-method-use-object-aps.md) | source | EXACT |
-| `ai_StartUseObjectGemeinheit` | [AI method 0x21 UseObject (Gemeinheit) (pick)](machines/ai/ai-start-use-object-gemeinheit.md) | native | EXACT |
 | `ai_StartVerfluchen` | [AI method 0x45 Verfluchen](machines/ai/ai-method-verfluchen.md) | source | EXACT |
-| `ai_StepEntityTurns` | [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) | source | EXACT |
-| `ai_StepEntityTurns` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
-| `ai_UpdateAllEntityDrives` | [AI entity drive selection](machines/ai/ai-entity-drives.md) | source | EXACT |
-| `ai_UpdateEntityDrives` | [AI entity drive selection](machines/ai/ai-entity-drives.md) | source | EXACT |
-| `ai_UpdateEntityDrives` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
-| `ai_UpdateEntityFeud` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | native | EXACT |
-| `ai_UpdateEntityTurn` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | EXACT |
-| `ai_UpdateEntityTurn` | [AI entity decision turn](machines/ai/ai-entity-turn.md) | source | EXACT |
-| `ai_UpdateEntityTurn` | [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) | source | EXACT |
-| `ai_UpdateEntityTurn` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
-| `ai_UpdateMeisterBuilding` | [Meister product reset latch (bit 0x100)](machines/ai/ai-meister-building-update-hour-latch.md) | native | EXACT |
-| `ai_UpdateMeisterBuilding` | [Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](machines/ai/ai-meister-building-update.md) | native | EXACT |
+| `ai_UpdateNPCS` | [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) | source | EXACT |
+| `ai_UpdateNPCS` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
 | `aig_eval_Gildensteuer` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
 | `aig_eval_Umsatzsteuer` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | EXACT |
 | `aig_eval_Umsatzsteuer` | [Computer players overview](machines/ai/ai-overview.md) | source | EXACT |
@@ -280,6 +275,7 @@ Game functions cited as the source of a machine.
 | `am_ExecZunftLevel3` | [AI method 0x38 Zunft Level 3](machines/ai/ai-method-zunft-level3.md) | source | EXACT |
 | `am_ExecZunftPreismanipulation` | [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md) | source | EXACT |
 | `am_PssblAblassKaufen` | [AI method 0x26 Ablass Kaufen (pick)](machines/ai/ai-start-ablass-kaufen.md) | source | EXACT |
+| `am_PssblAmtsbewerbung` | [AI method 0xa Amtsbewerbung (pick)](machines/ai/ai-start-amtsbewerbung.md) | source | EXACT |
 | `am_PssblAnschwaerzen` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
 | `am_PssblApsSparen` | [AI method 0x1a ApsSparen (pick)](machines/ai/ai-start-aps-sparen.md) | source | EXACT |
 | `am_PssblBaumeister` | [AI method 0x2f Baumeister (pick)](machines/ai/ai-start-baumeister.md) | source | EXACT |
@@ -287,6 +283,7 @@ Game functions cited as the source of a machine.
 | `am_PssblBerufsausbildung` | [AI method 0x3a Berufsausbildung (pick)](machines/ai/ai-start-berufsausbildung.md) | source | EXACT |
 | `am_PssblBestechung` | [AI method 0x9 Bestechung (pick)](machines/ai/ai-start-bestechung.md) | source | EXACT |
 | `am_PssblBestechung` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
+| `am_PssblBetriebBauen` | [AI method 0x13 Betrieb bauen (pick)](machines/ai/ai-start-betrieb-bauen.md) | native | EXACT |
 | `am_PssblBildung` | [AI method 4 Bildung (pick)](machines/ai/ai-start-bildung.md) | source | EXACT |
 | `am_PssblBildungBeruf` | [AI method 5 Bildung (Beruf) (pick)](machines/ai/ai-start-bildung-beruf.md) | native | EXACT |
 | `am_PssblBuergermeister` | [AI method 0x2e Buergermeister (pick)](machines/ai/ai-start-buergermeister.md) | source | EXACT |
@@ -304,16 +301,22 @@ Game functions cited as the source of a machine.
 | `am_PssblKreditNehmen` | [AI method 0x33 Kredit Nehmen (pick)](machines/ai/ai-start-kredit-nehmen.md) | source | EXACT |
 | `am_PssblObjektKaufen` | [AI method 0xb Objekt kaufen (pick)](machines/ai/ai-start-buy-objekt.md) | native | EXACT |
 | `am_PssblObjektKaufenMarkt` | [AI method 0xc Objekt Kaufen (Markt) (pick)](machines/ai/ai-start-objekt-kaufen.md) | source | EXACT |
+| `am_PssblPamphlet` | [AI method 0x29 Pamphlete (pick)](machines/ai/ai-start-pamphlete.md) | source | EXACT |
+| `am_PssblPamphlet` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | EXACT |
 | `am_PssblRaumKaufen` | [AI method 0xe Raum kaufen (pick)](machines/ai/ai-start-raum-kaufen.md) | source | EXACT |
+| `am_PssblSabotieren` | [AI method 0x17 Sabotieren (pick)](machines/ai/ai-start-sabotieren.md) | source | EXACT |
 | `am_PssblSpionage` | [AI method 0x25 Spionage (pick)](machines/ai/ai-start-spionage.md) | source | EXACT |
 | `am_PssblStammtisch` | [AI method 0x35 Stammtisch (pick)](machines/ai/ai-start-stammtisch.md) | source | EXACT |
 | `am_PssblStudium` | [AI method 0x3b Studium (pick)](machines/ai/ai-start-studium.md) | source | EXACT |
 | `am_PssblUpgradeBetriebCredits` | [AI method 0x15 Betrieb upgraden (Credits) (pick)](machines/ai/ai-start-betrieb-upgraden.md) | source | EXACT |
 | `am_PssblUpgradeWohnsitzCredits` | [AI method 0x12 Wohnsitz upgraden (Credits)](machines/ai/ai-method-wohnsitz-upgraden.md) | source | EXACT |
+| `am_PssblUpgradeZunft` | [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) | source | EXACT |
 | `am_PssblUseAmt` | [AI method 0x27 UseAmt (pick)](machines/ai/ai-start-use-amt.md) | source | EXACT |
 | `am_PssblUseObjAnsehen` | [AI method 0x1c UseObject (Ansehen) (pick)](machines/ai/ai-start-use-object-ansehen.md) | source | EXACT |
+| `am_PssblUseObjAPS` | [AI method 0x1d UseObject (APS)](machines/ai/ai-method-use-object-aps.md) | source | EXACT |
 | `am_PssblUseObjBildung` | [AI method 0x1e UseObject (Bildung) (pick)](machines/ai/ai-start-education-object.md) | source | EXACT |
 | `am_PssblUseObjDynastie` | [AI method 0x20 UseObject (Dynastie) (pick)](machines/ai/ai-start-use-dynasty-object.md) | source | EXACT |
+| `am_PssblUseObjGemeinheit` | [AI method 0x21 UseObject (Gemeinheit) (pick)](machines/ai/ai-start-use-object-gemeinheit.md) | native | EXACT |
 | `am_PssblUseObjMilitary` | [AI method 0x1b UseObject (Military) (pick)](machines/ai/ai-start-use-object-military.md) | source | EXACT |
 | `am_PssblUseObjSicherheit` | [AI method 0x22 UseObject (Sicherheit) (pick)](machines/ai/ai-start-use-object-sicherheit.md) | source | EXACT |
 | `am_PssblUseObjUnversehrtheit` | [AI method 0x1f UseObject (Unversehrtheit)](machines/ai/ai-method-use-object-unversehrtheit.md) | source | EXACT |
@@ -324,34 +327,37 @@ Game functions cited as the source of a machine.
 | `am_PssblZunftAufruhr` | [AI method 0x37 Zunft Aufruhr](machines/ai/ai-method-zunft-aufruhr.md) | source | EXACT |
 | `am_PssblZunftLevel3` | [AI method 0x38 Zunft Level 3](machines/ai/ai-method-zunft-level3.md) | source | EXACT |
 | `am_PssblZunftPreismanipulation` | [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md) | native | EXACT |
-| `amt_ApplyOfficeAssignment` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
-| `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
-| `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
-| `amt_ApplyOfficeAssignment` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
-| `amt_ApplyOfficeAssignment` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
-| `amt_ApplyOfficeAssignment` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
-| `amt_ApplyOfficeAssignment` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
-| `amt_ApplyOfficeAssignment` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ApplyOfficeSupportEffect` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_ApplyOfficeSupportEffect` | [Office support privilege](machines/offices/amt-office-support-privilege.md) | source | EXACT |
 | `amt_AssignSpecialOffices` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_calc_zuenfte` | [Guild master selection (amt_calc_zuenfte)](machines/offices/amt-zunft-master-selection.md) | source | EXACT |
+| `amt_CalcEhrenamt` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
+| `amt_CalcEhrenamt` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
+| `amt_CalcEhrenamt` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
 | `amt_CalcOfficeFavor` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
-| `amt_CanUpgradeBuildingTier2` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
-| `amt_CheckZunftTaxLaw` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
 | `amt_ChkAmtsbewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ChkSetAmtInst` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
 | `amt_ChkSetAmtInst` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
-| `amt_ClearEntityOffices` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
-| `amt_ClearEntityOffices` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
-| `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
-| `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
-| `amt_CollectOfficeGroup7` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
 | `amt_EvalDesireStd` | [Method selection for one entity](machines/ai/ai-method-selection.md) | source | EXACT |
 | `amt_ExecBewerbung` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | native | EXACT |
 | `amt_ExecBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | native | EXACT |
 | `amt_ExecBewerbung` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | native | EXACT |
 | `amt_ExecBewerbung` | [Office slot status](machines/offices/amt-office-slot-status.md) | native | EXACT |
+| `amt_ExecUseEhrenamtLevel1` | [Guild price manipulation](machines/offices/amt-zunft-preismanipulation.md) | source | EXACT |
+| `amt_ExecUseEhrenamtLevel1` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
+| `amt_ExecUseEhrenamtLevel2` | [Guild unrest (Aufruhr)](machines/offices/amt-zunft-aufruhr.md) | source | EXACT |
+| `amt_ExecUseEhrenamtLevel2` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
+| `amt_ExecUseEhrenamtLevel3` | [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md) | source | EXACT |
+| `amt_ExecUseEhrenamtLevel3` | [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md) | source | EXACT |
+| `amt_ExecUseEhrenamtLevel3` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
+| `amt_ExSetAmtInst` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
+| `amt_ExSetAmtInst` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
+| `amt_ExSetAmtInst` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | EXACT |
+| `amt_ExSetAmtInst` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
+| `amt_ExSetAmtInst` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
+| `amt_ExSetAmtInst` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
+| `amt_ExSetAmtInst` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
+| `amt_ExSetAmtInst` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ExSwapAemter` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_ExSwapAemter` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_FillOffice0x1c0x1dFromRichest` | [Council offices 0x1c and 0x1d by wealth](machines/offices/amt-council-richest-fill.md) | source | EXACT |
@@ -363,15 +369,21 @@ Game functions cited as the source of a machine.
 | `amt_fio_LoadAemter` | [Office table lifecycle (reset, populate, save, load)](machines/offices/amt-office-table-lifecycle.md) | source | EXACT |
 | `amt_fio_LoadAemter` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_fio_SaveAemter` | [Office table lifecycle (reset, populate, save, load)](machines/offices/amt-office-table-lifecycle.md) | source | EXACT |
+| `amt_GarbageAmt` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
+| `amt_GarbageAmt` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
+| `amt_GarbageAmt` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
+| `amt_GarbageAmt` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
+| `amt_GarbageInJail` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
+| `amt_GarbageInJail` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
+| `amt_GarbageInJail` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
+| `amt_GarbageInJail` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_GenTargets4Plr` | [Candidate persons for AI actions](machines/ai/ai-action-candidates.md) | native | EXACT |
 | `amt_GenTargets4Plr` | [Candidate ring start and step](machines/ai/ai-candidate-ring.md) | native | EXACT |
+| `amt_GetEhrenaemter` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
 | `amt_GetOfficeGroupHumanFlags` | [Daily office election round](machines/offices/amt-office-election-round.md) | native | EXACT |
 | `amt_GetOfficeOverlord` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_GetRankLimits` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | EXACT |
 | `amt_GetSpecialOfficeId` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
-| `amt_HandleOfficeAction` | [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md) | source | EXACT |
-| `amt_HandleOfficeAction` | [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md) | source | EXACT |
-| `amt_HandleOfficeAction` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `amt_HandleOfficeSupport` | [Office support privilege](machines/offices/amt-office-support-privilege.md) | source | EXACT |
 | `amt_HandleOfficeSupport` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_InitRulerEntity` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | EXACT |
@@ -381,16 +393,17 @@ Game functions cited as the source of a machine.
 | `amt_NominateSpecialOfficeCandidates` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_NominateSpecialOfficeCandidates` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_NominateSpecialOfficeCandidates` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
+| `amt_Open` | [Office table lifecycle (reset, populate, save, load)](machines/offices/amt-office-table-lifecycle.md) | source | EXACT |
+| `amt_PossblUseEhrenamtLevel1` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
+| `amt_PossblUseEhrenamtLevel1` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
+| `amt_PossblUseEhrenamtLevel1` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
+| `amt_PossblUseEhrenamtLevel2` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_PossblUseEhrenamtLevel3` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
 | `amt_ProcessOfficeElections` | [Daily office election round](machines/offices/amt-office-election-round.md) | source | EXACT |
 | `amt_ProcessOfficeElections` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
 | `amt_ProcessPrivilegeIncome` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
 | `amt_PurchaseOfficeApplication` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | EXACT |
 | `amt_RankAvailableOffices` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
-| `amt_ReleaseEntityOffices` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | EXACT |
-| `amt_ReleaseEntityOffices` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | EXACT |
-| `amt_ReleaseEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
-| `amt_ReleaseEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | EXACT |
 | `amt_RequestBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_RequestBewerbung` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_RequestBewerbung` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
@@ -418,13 +431,11 @@ Game functions cited as the source of a machine.
 | `amt_SwapOfficeHolders` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_SyncAllOfficeSlots` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | native | EXACT |
 | `amt_SyncAllOfficeSlots` | [Office slot status](machines/offices/amt-office-slot-status.md) | native | EXACT |
-| `amt_UpdateAllOffices` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
-| `amt_UpdateAllOffices` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
-| `amt_UpdateAllOffices` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
 | `amt_VacateOfficeSlot` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
 | `amt_VacateSpecialOffice` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
 | `amt_ValidateAndAssignOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | EXACT |
 | `amt_ValidateCommand` | [Office command round trip](machines/offices/amt-office-command.md) | source | EXACT |
+| `amt_ZunftExists` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | EXACT |
 | `AnalyzeInstruction` | [Unhandled exception crash dump](machines/runtime/runtime-err-crash-dump.md) | source | EXACT |
 | `anm_CreateAnimal` | [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) | source | EXACT |
 | `anm_QueueAnimalModel` | [Queued animal models](machines/engine3d/anm-queued-animal-models.md) | source | EXACT |
@@ -1988,9 +1999,6 @@ Game functions cited as the source of a machine.
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Heir takes over (gm_ChangePlayerIdentityImpl)](machines/game-core/gm-change-player-identity.md) | source | EXACT |
 | `gm_ChangePlayerIdentityImpl` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
-| `gm_CheckZunftPreismanipulation` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | EXACT |
-| `gm_CheckZunftPreismanipulation` | [Offices and court overview](machines/offices/offices-overview.md) | source | EXACT |
-| `gm_CheckZunftPreismanipulation` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `gm_CleanupAllEntities` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
 | `gm_CleanupObjectEntities` | [Game world tables lifecycle](machines/game-core/gm-world-tables-lifecycle.md) | source | EXACT |
 | `gm_CleanupObjectEntities` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
@@ -2011,10 +2019,6 @@ Game functions cited as the source of a machine.
 | `gm_DrawCard` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | EXACT |
 | `gm_EnableDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
 | `gm_EvaluateCardGameBoard` | [Card game AI hand rating](machines/game-rules/card-game-ai-hand-rating.md) | native | EXACT |
-| `gm_ExecZunftAufruhr` | [Guild unrest (Aufruhr)](machines/offices/amt-zunft-aufruhr.md) | source | EXACT |
-| `gm_ExecZunftAufruhr` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
-| `gm_ExecZunftPreismanipulation` | [Guild price manipulation](machines/offices/amt-zunft-preismanipulation.md) | source | EXACT |
-| `gm_ExecZunftPreismanipulation` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | EXACT |
 | `gm_ff_Objekt` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | EXACT |
 | `gm_ff_Objekt` | [gm_ff_Objekt filter tag dispatcher](machines/game-core/gm-objekt-query-filter-args.md) | source | EXACT |
 | `gm_ff_Objekt` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | EXACT |
@@ -2078,7 +2082,6 @@ Game functions cited as the source of a machine.
 | `gm_InitDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | EXACT |
 | `gm_InitObjektHersteller` | [gm_Open load sequence](machines/game-core/gm-open-load-sequence.md) | source | EXACT |
 | `gm_InitWeatherWave` | [Daily weather roll](machines/game-rules/weather-day.md) | source | EXACT |
-| `gm_IsNpcEntityState` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | EXACT |
 | `gm_KillAllSpieler` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | source | EXACT |
@@ -2292,6 +2295,8 @@ Game functions cited as the source of a machine.
 | `he_AllocMessageBox` | [Event message box action](machines/actions/he-run-event-messagebox.md) | source | EXACT |
 | `he_AllocNeueVorkommenSuchen` | [Neue Vorkommen suchen (search for new deposits) action](machines/actions/action-resource-suchen.md) | source | EXACT |
 | `he_AllocObjektBauen` | [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) | source | EXACT |
+| `he_AllocPamphlet` | [Action 0x35 (HE_PAMPHLET) smear campaign](machines/actions/action-0x35-pamphlet.md) | source | EXACT |
+| `he_AllocPamphlet` | [Pamphlet: create decision (kind 0x35)](machines/actions/he-start-pamphlet.md) | source | EXACT |
 | `he_AllocProduktion` | [Produktion (workshop production) action](machines/actions/action-produktion.md) | source | EXACT |
 | `he_AllocProzess` | [Action 0x2c (HE_PROZESS) court trial filing](machines/actions/action-0x2c-prozess.md) | source | EXACT |
 | `he_AllocProzess` | [Court trial: create decision (kind 0x2c)](machines/actions/he-start-court-trial.md) | source | EXACT |
@@ -2367,8 +2372,6 @@ Game functions cited as the source of a machine.
 | `he_ChargeOrCurseZigeuner` | [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](machines/actions/action-zigeuner-event-dispatch.md) | source | EXACT |
 | `he_CheckForNewGfxInfo` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
 | `he_ClearEntityActions` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | EXACT |
-| `he_CountActiveTradeActions` | [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) | source | EXACT |
-| `he_CountActiveTradeActions` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | EXACT |
 | `he_CreateGfxInfo` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | EXACT |
 | `he_DeclineDeathPactPayment` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | source | EXACT |
 | `he_DeclineDeathPactPayment` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | EXACT |
@@ -2377,6 +2380,7 @@ Game functions cited as the source of a machine.
 | `he_DeleteApEvents` | [Event slot countdown for action points and money (he_ApEvents)](machines/actions/he-tick-ap-events.md) | source | EXACT |
 | `he_DispatchEntityInteractReturn` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | EXACT |
 | `he_DispatchZigeunerEvent` | [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](machines/actions/action-zigeuner-event-dispatch.md) | source | EXACT |
+| `he_ff_Handlung` | [Handlung search: filtered iterator over the action slots](machines/actions/he-start-handlung-search.md) | source | EXACT |
 | `he_fn_Handlung` | [Handlung search: filtered iterator over the action slots](machines/actions/he-start-handlung-search.md) | native | EXACT |
 | `he_FreeActionsByKind` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
 | `he_FreeHandlungsEinheit` | [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | EXACT |
@@ -2622,7 +2626,6 @@ Game functions cited as the source of a machine.
 | `he_StartGebaeudeKaufangebot` | [Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](machines/actions/action-gebaeude-kaufangebot.md) | source | EXACT |
 | `he_StartGetier` | [Getier fangen (catch small animals) action](machines/actions/action-getier.md) | source | EXACT |
 | `he_StartGrabpflege` | [Grabpflege (grave care) action](machines/actions/action-grabpflege.md) | source | EXACT |
-| `he_StartHandlungSearch` | [Handlung search: filtered iterator over the action slots](machines/actions/he-start-handlung-search.md) | source | EXACT |
 | `he_StartHauchDesVerfalls` | [Hauch des Verfalls (breath of decay) action](machines/actions/action-hauch-des-verfalls.md) | source | EXACT |
 | `he_StartHauchDesVerfalls` | [Hauch des Verfalls: create decision (kind 0x89)](machines/actions/he-start-hauch-des-verfalls.md) | source | EXACT |
 | `he_StartHireWorkerJob` | [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) | source | EXACT |
@@ -2634,8 +2637,6 @@ Game functions cited as the source of a machine.
 | `he_StartNecromancerFog` | [Necromancer fog effect keeper](machines/actions/he-update-necromancer-fog.md) | source | EXACT |
 | `he_StartNightWatchmanAnnouncements` | [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) | source | EXACT |
 | `he_StartPacht` | [Pacht (lease auction) announcement action](machines/actions/action-pacht.md) | source | EXACT |
-| `he_StartPamphlet` | [Action 0x35 (HE_PAMPHLET) smear campaign](machines/actions/action-0x35-pamphlet.md) | source | EXACT |
-| `he_StartPamphlet` | [Pamphlet: create decision (kind 0x35)](machines/actions/he-start-pamphlet.md) | source | EXACT |
 | `he_StartPeriodicApDrain` | [Pranger (pillory), kind 0x5c (HE_PRANGER): daily loss of action points](machines/actions/action-periodic-ap-drain.md) | source | EXACT |
 | `he_StartPeriodicStipend` | [Geldstrafe (fine), kind 0x5b (HE_GELDSTRAFE): daily payments](machines/actions/action-periodic-stipend.md) | source | EXACT |
 | `he_StartRandomEvent` | [Action 0x42 (HE_RANDOM_EVENT) delayed entity message](machines/actions/action-0x42-random-event.md) | source | EXACT |
@@ -3347,7 +3348,6 @@ Game functions cited as the source of a machine.
 | `srv_CleanupSockets` | [ServerMainThread phases](machines/server/server-main-thread-phases.md) | source | EXACT |
 | `srv_CreateListenSocket` | [srv_Init and listen socket setup](machines/server/server-startup-init.md) | source | EXACT |
 | `srv_Init` | [srv_Init and listen socket setup](machines/server/server-startup-init.md) | source | EXACT |
-| `srv_InitBuildingTypeTable` | [Office table lifecycle (reset, populate, save, load)](machines/offices/amt-office-table-lifecycle.md) | source | EXACT |
 | `srv_LoadBuf` | [Connection slot: from connect to game start](machines/lobby/lb-connection-lobby-state.md) | source | EXACT |
 | `srv_LoadBuf` | [Host selection](machines/server/server-host-selection.md) | source | EXACT |
 | `srv_LoadBuf` | [Network overview](machines/network/network-overview.md) | source | EXACT |

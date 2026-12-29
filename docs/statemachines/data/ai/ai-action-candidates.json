@@ -39,7 +39,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Role level of the office from amt_GetRoleLevel.",
+      "doc": "Role level of the office from amt_GetLevelOfAmt.",
       "min": 0,
       "max": 8
     },
@@ -183,8 +183,8 @@
         "count = min(32, found)"
       ],
       "calls": [
-        "amt_CollectOfficeSlotsByGroup",
-        "amt_GetRoleLevel",
+        "amt_GetUsedAmtGroupByClass",
+        "amt_GetLevelOfAmt",
         "gm_CalcEntityFavor"
       ],
       "doc": "The character holds no office.",
@@ -198,9 +198,9 @@
         "phase_flags = 0x10"
       ],
       "calls": [
-        "amt_GetRoleLevel",
+        "amt_GetLevelOfAmt",
         "amt_GetAmtProtByAmtType",
-        "amt_CollectOfficeSlotsByGroup"
+        "amt_GetUsedAmtGroupByClass"
       ],
       "doc": "The character holds an office; its group and level decide whom it deals with.",
       "src": "0x004a3764"
@@ -213,7 +213,7 @@
         "phase_flags = 1"
       ],
       "calls": [
-        "amt_CollectOfficeSlotsByGroup"
+        "amt_GetUsedAmtGroupByClass"
       ],
       "doc": "After the colleagues come the related groups.",
       "src": "0x004a38c9"
@@ -227,8 +227,8 @@
         "phase_flags = 0x40"
       ],
       "calls": [
-        "amt_CollectOfficeSlotsByGroup",
-        "amt_GetRoleLevel"
+        "amt_GetUsedAmtGroupByClass",
+        "amt_GetLevelOfAmt"
       ],
       "doc": "Level 3 and 6 offices also watch the next office level up.",
       "src": "0x004a39f5"
@@ -242,8 +242,8 @@
         "phase_flags = 0x80"
       ],
       "calls": [
-        "amt_CollectOfficeSlotsByGroup",
-        "amt_GetRoleLevel"
+        "amt_GetUsedAmtGroupByClass",
+        "amt_GetLevelOfAmt"
       ],
       "doc": "Level 4 and 7 offices watch the next level down in up to three groups.",
       "src": "0x004a3b9b"

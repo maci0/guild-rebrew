@@ -152,7 +152,7 @@ unsigned int vfs_fread(char* buf, unsigned int size, unsigned int count, void* f
 void ahm_ShufflePlayerPrototypes(void);
 int ahm_FindObjektByObName(char* name);
 int gm_FindObjektPrototypeByName(char* name);
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
 int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
@@ -564,7 +564,7 @@ int he_GetActionProgress(char* e, int* owner, float* frac, int want_idle)
 {
 	HE_ACTION_RECORD* p;
 
-	for (p = he_StartHandlungSearch(1, 3, *(int*) (e + 1)); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 3, *(int*) (e + 1)); p != 0; p = he_fn_Handlung()) {
 		switch (p->kind.u8) {
 		case 149:
 			*frac = ((float) p->f_b8 - p->f_b4.s32) / p->f_b8;
@@ -600,7 +600,7 @@ void he_CancelErforschenActions(char* object)
 {
 	HE_ACTION_RECORD* p;
 
-	for (p = he_StartHandlungSearch(1, 3, *(int*) (object + 1)); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 3, *(int*) (object + 1)); p != 0; p = he_fn_Handlung()) {
 		if (p->kind.u8 >= 0x95 && p->kind.u8 <= 0x97) {
 			*(pos14_7f4c00*) &p->due_year = gm_ClockTimestampNow;
 			cm_SendSetHE(-2, (unsigned char*) p);

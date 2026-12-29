@@ -8297,17 +8297,17 @@
   {
     "va": 4636240,
     "size": 158,
-    "name": "fcn.0046be50"
+    "name": "ai_Open"
   },
   {
     "va": 4636400,
     "size": 38,
-    "name": "fcn.0046bef0"
+    "name": "ai_BeduerfnisUpdate"
   },
   {
     "va": 4636448,
     "size": 580,
-    "name": "fcn.0046bf20"
+    "name": "ai_CalcBeduerfnisByTime"
   },
   {
     "va": 4637040,
@@ -8317,52 +8317,52 @@
   {
     "va": 4637088,
     "size": 58,
-    "name": "fcn.0046c1a0"
+    "name": "ai_eval_CurrentTransporterCount"
   },
   {
     "va": 4637152,
     "size": 32,
-    "name": "fcn.0046c1e0"
+    "name": "ai_IsSimulated"
   },
   {
     "va": 4637184,
     "size": 96,
-    "name": "fcn.0046c200"
+    "name": "ai_IsNPC"
   },
   {
     "va": 4637280,
     "size": 1392,
-    "name": "fcn.0046c260"
+    "name": "ai_CalcMainTarget"
   },
   {
     "va": 4638672,
     "size": 497,
-    "name": "fcn.0046c7d0"
+    "name": "ai_CalcNPC"
   },
   {
     "va": 4639184,
     "size": 656,
-    "name": "fcn.0046c9d0"
+    "name": "ai_UpdateNPCS"
   },
   {
     "va": 4639840,
     "size": 80,
-    "name": "fcn.0046cc60"
+    "name": "ai_IsNPCActive"
   },
   {
     "va": 4639920,
     "size": 112,
-    "name": "fcn.0046ccb0"
+    "name": "ai_IsDummyNPCActive"
   },
   {
     "va": 4640032,
     "size": 144,
-    "name": "fcn.0046cd20"
+    "name": "ai_IsMeister"
   },
   {
     "va": 4640176,
     "size": 66,
-    "name": "fcn.0046cdb0"
+    "name": "ai_InitMeister"
   },
   {
     "va": 4640256,
@@ -8382,17 +8382,17 @@
   {
     "va": 4641312,
     "size": 2384,
-    "name": "fcn.0046d220"
+    "name": "ai_CalcMeisterHandwerk"
   },
   {
     "va": 4643696,
     "size": 2800,
-    "name": "fcn.0046db70"
+    "name": "ai_CalcMeisterKraut"
   },
   {
     "va": 4646496,
     "size": 3200,
-    "name": "fcn.0046e660"
+    "name": "ai_CalcMeisterMine"
   },
   {
     "va": 4649696,
@@ -8422,7 +8422,7 @@
   {
     "va": 4660944,
     "size": 715,
-    "name": "fcn.00471ed0"
+    "name": "ai_CalcMeisterFern"
   },
   {
     "va": 4661664,
@@ -9257,7 +9257,7 @@
   {
     "va": 4741376,
     "size": 416,
-    "name": "fcn.00485900"
+    "name": "am_PssblAmtsbewerbung"
   },
   {
     "va": 4741792,
@@ -9340,7 +9340,7 @@
   {
     "va": 4747488,
     "size": 1568,
-    "name": "fcn.004870e0"
+    "name": "am_PssblBetriebBauen"
   },
   {
     "va": 4749056,
@@ -9370,7 +9370,7 @@
   {
     "va": 4750032,
     "size": 1060,
-    "name": "fcn.00487ad0",
+    "name": "am_PssblSabotieren",
     "extent_history": [
       {
         "old_size": 280,
@@ -9477,7 +9477,7 @@
   {
     "va": 4755408,
     "size": 542,
-    "name": "fcn.00488fd0",
+    "name": "am_PssblUseObjAPS",
     "extent_history": [
       {
         "old_size": 745,
@@ -9544,7 +9544,7 @@
   {
     "va": 4758576,
     "size": 1164,
-    "name": "fcn.00489c30",
+    "name": "am_PssblUseObjGemeinheit",
     "extent_history": [
       {
         "old_size": 1168,
@@ -9681,7 +9681,7 @@
   {
     "va": 4765024,
     "size": 400,
-    "name": "fcn.0048b560"
+    "name": "am_PssblPamphlet"
   },
   {
     "va": 4765424,
@@ -9927,7 +9927,7 @@
   {
     "va": 4779744,
     "size": 996,
-    "name": "fcn.0048eee0"
+    "name": "am_PssblUpgradeZunft"
   },
   {
     "va": 4780752,
@@ -15006,7 +15006,7 @@
   {
     "va": 5062304,
     "size": 372,
-    "name": "fcn.004d3ea0"
+    "name": "amt_Open"
   },
   {
     "va": 5062688,
@@ -15016,12 +15016,12 @@
   {
     "va": 5063168,
     "size": 128,
-    "name": "fcn.004d4200"
+    "name": "amt_GetAmtByPlayer"
   },
   {
     "va": 5063296,
     "size": 208,
-    "name": "fcn.004d4280"
+    "name": "amt_AmtPossible"
   },
   {
     "va": 5063504,
@@ -15066,7 +15066,7 @@
   {
     "va": 5065072,
     "size": 928,
-    "name": "fcn.004d4970"
+    "name": "amt_ExSetAmtInst"
   },
   {
     "va": 5066000,
@@ -15091,12 +15091,12 @@
   {
     "va": 5066576,
     "size": 151,
-    "name": "fcn.004d4f50"
+    "name": "amt_GarbageAmt"
   },
   {
     "va": 5066736,
     "size": 157,
-    "name": "fcn.004d4ff0"
+    "name": "amt_GarbageInJail"
   },
   {
     "va": 5066896,
@@ -15121,17 +15121,17 @@
   {
     "va": 5067152,
     "size": 128,
-    "name": "fcn.004d5190"
+    "name": "amt_GetAmtGroupByClass"
   },
   {
     "va": 5067280,
     "size": 176,
-    "name": "fcn.004d5210"
+    "name": "amt_GetUsedAmtGroupByClass"
   },
   {
     "va": 5067456,
     "size": 88,
-    "name": "fcn.004d52c0"
+    "name": "amt_GetEhrenaemter"
   },
   {
     "va": 5067552,
@@ -15191,7 +15191,7 @@
   {
     "va": 5070352,
     "size": 31,
-    "name": "fcn.004d5e10"
+    "name": "amt_GetLevelOfAmt"
   },
   {
     "va": 5070384,
@@ -15221,17 +15221,17 @@
   {
     "va": 5073072,
     "size": 80,
-    "name": "fcn.004d68b0"
+    "name": "amt_EhrenamtExists"
   },
   {
     "va": 5073152,
     "size": 176,
-    "name": "fcn.004d6900"
+    "name": "amt_NotifyGotEhrenamt"
   },
   {
     "va": 5073328,
     "size": 179,
-    "name": "fcn.004d69b0"
+    "name": "amt_NotifyLostEhrenamt"
   },
   {
     "va": 5073520,
@@ -15251,7 +15251,7 @@
   {
     "va": 5076016,
     "size": 416,
-    "name": "fcn.004d7430",
+    "name": "amt_CalcEhrenamt",
     "extent_history": [
       {
         "old_size": 576,
@@ -15265,7 +15265,7 @@
   {
     "va": 5076432,
     "size": 148,
-    "name": "fcn.004d75d0",
+    "name": "amt_ZunftExists",
     "extent_history": [
       {
         "old_size": null,
@@ -15279,12 +15279,12 @@
   {
     "va": 5076592,
     "size": 64,
-    "name": "fcn.004d7670"
+    "name": "amt_PossblUseEhrenamtLevel1"
   },
   {
     "va": 5076656,
     "size": 192,
-    "name": "fcn.004d76b0"
+    "name": "amt_PossblUseEhrenamtLevel2"
   },
   {
     "va": 5076848,
@@ -15294,22 +15294,22 @@
   {
     "va": 5077040,
     "size": 928,
-    "name": "fcn.004d7830"
+    "name": "amt_ExecUseEhrenamtLevel1"
   },
   {
     "va": 5077968,
     "size": 736,
-    "name": "fcn.004d7bd0"
+    "name": "amt_ExecUseEhrenamtLevel2"
   },
   {
     "va": 5078704,
     "size": 2160,
-    "name": "fcn.004d7eb0"
+    "name": "amt_ExecUseEhrenamtLevel3"
   },
   {
     "va": 5080864,
     "size": 108,
-    "name": "fcn.004d8720"
+    "name": "amt_ChangeGunstInKammer"
   },
   {
     "va": 5080976,
@@ -15334,12 +15334,12 @@
   {
     "va": 5081952,
     "size": 108,
-    "name": "fcn.004d8b60"
+    "name": "amt_GetAmtCost"
   },
   {
     "va": 5082064,
     "size": 80,
-    "name": "fcn.004d8bd0"
+    "name": "amt_HackAmt"
   },
   {
     "va": 5082144,
@@ -20038,7 +20038,7 @@
   {
     "va": 5422368,
     "size": 272,
-    "name": "fcn.0052bd20"
+    "name": "he_OpenForm"
   },
   {
     "va": 5422640,
@@ -20103,7 +20103,7 @@
   {
     "va": 5425696,
     "size": 224,
-    "name": "fcn.0052ca20"
+    "name": "he_ff_Handlung"
   },
   {
     "va": 5425920,
@@ -20401,7 +20401,7 @@
   {
     "va": 5449440,
     "size": 691,
-    "name": "fcn.005326e0",
+    "name": "he_AllocPamphlet",
     "extent_history": [
       {
         "old_size": null,
@@ -21115,7 +21115,7 @@
   {
     "va": 5510800,
     "size": 2128,
-    "name": "fcn.00541690"
+    "name": "he_Open1"
   },
   {
     "va": 5512928,

@@ -51,7 +51,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No tutorial popup | open | `!has_tutor` | No tutorial popup | The tutorial is not running, so there is nothing to attach a popup to. | `ret = -4` |  | `d2_OpenTutorialMainDialog:8` |
-| 1 | No tutorial popup | open |  | Create the popup | The tutorial asks for its explanation popup. |  | `d2_CreateActionPopupSlot` | `d2_OpenTutorialMainDialog:13` |
+| 1 | No tutorial popup | open |  | Create the popup | The tutorial asks for its explanation popup. |  | `he_OpenForm` | `d2_OpenTutorialMainDialog:13` |
 | 2 | Create the popup | automatic | `!popup_created` | No tutorial popup | The popup could not be created. The script gets -1. | `ret = -1` |  | `d2_OpenTutorialMainDialog:16` |
 | 3 | Create the popup | automatic |  | Popup shown, waiting | The popup is centered on screen and the continue button is added and remembered. | `ret = 0` | `d2_CenterForm` `d2_CenterDialogWindows` `d2_InitWindowBounds` `d2_GetWindowListItem` | `d2_OpenTutorialMainDialog:25` |
 | 4 | Popup shown, waiting | open |  | Popup shown, waiting | A popup is already shown. A second one is refused. | `ret = -4` |  | `d2_OpenTutorialMainDialog:11` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_tutor` | input | bool | 1 |  | d2_TutorialState[7], the tutorial's popup owner object, is not null. |
-| `popup_created` | input | bool | 1 |  | d2_CreateActionPopupSlot filled the owner's popup field +0x74. |
+| `popup_created` | input | bool | 1 |  | he_OpenForm filled the owner's popup field +0x74. |
 | `tutorial_hud` | input | bool | 1 |  | The active HUD slot exists and its first byte is 0x87, the tutorial HUD id. |
 | `voice_active` | input | bool | 0 |  | d2_TutorialState[5] holds a voice handle. |
 | `ret` | output | int | 0 | 0 = opened, or still waiting, 1 = player continued, -4 = wrong state for this call, -1 = popup could not be created | Return value of the last call. |

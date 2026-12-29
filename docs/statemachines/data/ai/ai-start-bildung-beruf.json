@@ -264,7 +264,7 @@
       "to": "rejected",
       "guard": "training",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_GetStatRecord"
       ],
       "returns": "0",
@@ -279,7 +279,7 @@
         "sim_GetAverageTalent",
         "prv_EvalPriv",
         "gm_GetStatRecord",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The two talents with the highest weight in the profession record are found and all talents are priced.",
       "src": "0x0049612f"

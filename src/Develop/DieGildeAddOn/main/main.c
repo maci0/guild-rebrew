@@ -518,7 +518,7 @@ void txt_CompileTextResources(char*, int);
 int txt_LoadTextDefinitionList(char*);
 void d3snd_Init(int);
 void d3t_Open(void);
-void ai_InitGoodsAndContext(void);
+void ai_Open(void);
 int evt_DefaultGetHandlerFunc(void);
 int d2_AddElementToWindow(short, short, int, int);
 int d2_CreateChildWindow(short, short, short, short, int, int);
@@ -531,7 +531,7 @@ int txt_LoadTextFileDefinition(char*);
 void d2_PositionWindow(int, int);
 void d3snd_Init(int);
 void d3_InitRenderVertexBuffers(void);
-void ai_InitContextAndGoodsLists(void);
+void ai_Open(void);
 void evt_DefaultGetHandlerFunc(void);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
@@ -632,7 +632,7 @@ int gm_GetSeason(int*);
 void sv_WaitForNetworkSync(int);
 void sv_CloseScrollPerga(void);
 void* cm_RequestSysMessage(int, void*);
-HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* he_ff_Handlung(int, ...);
 void cm_SendCopyEntityData(void*);
 void cm_SendLogAction(int);
 void cm_SendTraceEnd(int);
@@ -648,10 +648,10 @@ void d2_UpdateHudVisibility(int);
 void d2_RestoreHudPanels(void);
 int gm_AccumulateTyped2(void*);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
-int ai_IsEntityTurnActive(void*);
+int ai_IsNPC(void*);
 int gm_GetEntityMood(void*);
 int gm_CalculateGebaeudeValue(void*, int);
-int gm_CanEvaluateMaster(void*);
+int ai_IsMeister(void*);
 void ch_Abort(void*);
 void amt_NotifyLowRankEligibility(void*);
 void msx_FadeMasterVolumeIfTrackActive(float, int);
@@ -688,7 +688,7 @@ int d3snd_QueueSound(int, int, char*, int, int);
 void cut_ResetEventSlots(int*);
 char cut_RunPendingCutscenes(int);
 int stt_DumpPlayer(void*);
-int amt_UpdateAllOffices(void);
+int amt_CalcEhrenamt(void);
 int gm_UpdateAllTitles(void);
 void gm_UpdateEconomyStats(void);
 void sim_GetDesasterInfo(void*);
@@ -713,7 +713,7 @@ void* cm_GetCommandResult(int);
 int cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
 void sim_GetCharacterInfo(int);
 void* mis_CreateMission(int, int, ...);
-void srv_InitBuildingTypeTable(void);
+void amt_Open(void);
 void bc_Init(int);
 int d2_RunNetLobbySetup(void);
 void d2_ShowLoadingScreen(void);
@@ -1660,7 +1660,7 @@ int main_OpenEngine(void)
 	init_Open();
 	ch_Open();
 	d3t_Open();
-	ai_InitGoodsAndContext();
+	ai_Open();
 	ahm_ReloadAlchemyPrototypes(ahm_ReloadProtoParam_2);
 	if (ahm_ReloadProtoFlag != 0) {
 		hmt_CreateBinaryFile();
@@ -1817,7 +1817,7 @@ int main_OpenEngine(void)
 	init_Open();
 	ch_Open();
 	d3_InitRenderVertexBuffers();
-	ai_InitContextAndGoodsLists();
+	ai_Open();
 	ahm_ReloadAlchemyPrototypes(ahm_ReloadProtoParam);
 	if (ahm_ReloadProtoFlag != 0) {
 		hmt_CreateBinaryFile();
@@ -6645,7 +6645,7 @@ void main_RundenBeginn(void)
 			goto next;
 		}
 		if (*&nt_ClientSocket != -1) {
-			if (gm_IsLocalSimEntity(slot) == 0) {
+			if (ai_IsNPCActive(slot) == 0) {
 				goto next;
 			}
 			if (*&nt_ClientSocket != -1 && *(unsigned char*) slot2 == 7) {
@@ -6866,7 +6866,7 @@ void gm_BeginPlayerTurn(void)
 	tb_PauseFunction((TIMER_CALLBACK) ((void*) gm_AdvanceGameClock), 1);
 
 	if ((gm_ClientModeFlags & 0x80) == 0) {
-		if (he_StartHandlungSearch(1, 0, 0x66) == 0) {
+		if (he_ff_Handlung(1, 0, 0x66) == 0) {
 			Ev ereignisse[2];
 
 			memset(ereignisse, 0, sizeof(ereignisse));
@@ -6880,7 +6880,7 @@ void gm_BeginPlayerTurn(void)
 			ereignisse[0].wd = gm_ClockTimestampNow.d;
 			cm_SendCopyEntityData(&ereignisse[0]);
 		}
-		if (he_StartHandlungSearch(1, 0, 0x70) == 0) {
+		if (he_ff_Handlung(1, 0, 0x70) == 0) {
 			Ev ereignisse[2];
 
 			memset(ereignisse, 0, sizeof(ereignisse));
@@ -6894,7 +6894,7 @@ void gm_BeginPlayerTurn(void)
 			ereignisse[0].wd = gm_ClockTimestampNow.d;
 			cm_SendCopyEntityData(&ereignisse[0]);
 		}
-		if (he_StartHandlungSearch(1, 0, 0x68) == 0) {
+		if (he_ff_Handlung(1, 0, 0x68) == 0) {
 			Ev ereignisse[2];
 
 			memset(ereignisse, 0, sizeof(ereignisse));
@@ -6910,7 +6910,7 @@ void gm_BeginPlayerTurn(void)
 		}
 	}
 	if (he_Event0x85Enabled != 0) {
-		if (he_StartHandlungSearch(1, 0, 0x85) == 0) {
+		if (he_ff_Handlung(1, 0, 0x85) == 0) {
 			Ev ereignisse[2];
 
 			memset(ereignisse, 0, sizeof(ereignisse));
@@ -6925,7 +6925,7 @@ void gm_BeginPlayerTurn(void)
 			cm_SendCopyEntityData(&ereignisse[0]);
 		}
 	}
-	if (he_StartHandlungSearch(1, 0, 0x7c) == 0) {
+	if (he_ff_Handlung(1, 0, 0x7c) == 0) {
 		Ev ereignisse[2];
 
 		memset(ereignisse, 0, sizeof(ereignisse));
@@ -6939,7 +6939,7 @@ void gm_BeginPlayerTurn(void)
 		ereignisse[0].wd = gm_ClockTimestampNow.d;
 		cm_SendCopyEntityData(&ereignisse[0]);
 	}
-	if (he_StartHandlungSearch(1, 0, 0x93) == 0) {
+	if (he_ff_Handlung(1, 0, 0x93) == 0) {
 		Ev ereignisse[2];
 
 		memset(ereignisse, 0, sizeof(ereignisse));
@@ -6953,7 +6953,7 @@ void gm_BeginPlayerTurn(void)
 		ereignisse[0].wd = gm_ClockTimestampNow.d;
 		cm_SendCopyEntityData(&ereignisse[0]);
 	}
-	if (he_StartHandlungSearch(1, 0, 0x84) == 0 && io_GameOptions.io_OptHints != 0) {
+	if (he_ff_Handlung(1, 0, 0x84) == 0 && io_GameOptions.io_OptHints != 0) {
 		Ev ereignisse[2];
 
 		memset(ereignisse, 0, sizeof(ereignisse));
@@ -7070,7 +7070,7 @@ void gm_BeginPlayerTurn(void)
 		d2_SetFormVisibility(d2_InfoPanelFormId, 1);
 	}
 	if (gm_SelectedMissionIndex != 5 && gm_SelectedMissionIndex > -1) {
-		if (he_StartHandlungSearch(2, 0, 0x4c, 2, (*(int*) &gm_LocalPlayerSlot) & 0xffff) == 0) {
+		if (he_ff_Handlung(2, 0, 0x4c, 2, (*(int*) &gm_LocalPlayerSlot) & 0xffff) == 0) {
 			Ev ereignisse[2];
 
 			memset(ereignisse, 0, sizeof(ereignisse));
@@ -7100,7 +7100,7 @@ void gm_BeginPlayerTurn(void)
 			do {
 				entity_id_feld = *(int*) ((char*) objekt + 0x3b);
 				p = gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) objekt + 0x1c));
-				if (p != 0 && (s = SLOTPTR(*(unsigned short*) (p + 0x27))) != 0 && gm_IsLocalSimEntity(s) != 0) {
+				if (p != 0 && (s = SLOTPTR(*(unsigned short*) (p + 0x27))) != 0 && ai_IsNPCActive(s) != 0) {
 					ch_SetVisible((void*) entity_id_feld, 1);
 				}
 				else {
@@ -7140,7 +7140,7 @@ void gm_BeginPlayerTurn(void)
 						anzahl += 8;
 					}
 				}
-				if (ai_IsEntityTurnActive(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
+				if (ai_IsNPC(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
 					if (gm_GetEntityMood(objekt) < (gm_RandomMod(0x5a) & 0x1ffff)) {
 						ENTITY_TABLE_ENTRY* entity_id_feld;
 						float kosten;
@@ -7240,7 +7240,7 @@ void gm_BeginPlayerTurn(void)
 			continue;
 		}
 		((int*) (SLOTPTR(i) + 0x1c8))[0] &= 0xffffe7ff;
-		if (gm_CanEvaluateMaster(SLOTPTR(i)) != 0) {
+		if (ai_IsMeister(SLOTPTR(i)) != 0) {
 			*(int*) (SLOTPTR(i) + 0x1b8) = *(int*) (*(int*) (SLOTPTR(i) + 0x16c) + 0x39);
 		}
 	}
@@ -7937,7 +7937,7 @@ void gm_UpdateEntityAgingAndTraining(int index)
 			step = gm_GetOppositeStatIndex(
 				(((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[index].stat_category)
 			);
-			busy = (int) he_StartHandlungSearch(2, 2, e->slot, 0, 0x24);
+			busy = (int) he_ff_Handlung(2, 2, e->slot, 0, 0x24);
 			e->busy++;
 			grade = gm_CalcActionCompletionTime(index, info);
 			e->busy--;
@@ -8665,7 +8665,7 @@ void gm_RunRoundUpdate(void)
 		cm_StepCommandQueue();
 		Sleep(100);
 		gm_CollectAllTaxes();
-		amt_UpdateAllOffices();
+		amt_CalcEhrenamt();
 		cm_StepCommandQueue();
 		Sleep(100);
 		he_RunDailyActionMaintenance();
@@ -8936,7 +8936,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	_dummy_reg_67 = 0;
 
 	if (((gm_ClientModeFlags & 1)) && ((!skipBuildingInit))) {
-		srv_InitBuildingTypeTable();
+		amt_Open();
 	}
 	d2_NewGameSlots.nt_ServerDllHandle = 0;
 	if (gm_ClientModeFlags & 4) {

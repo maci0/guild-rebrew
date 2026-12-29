@@ -187,7 +187,7 @@
       "guard": "!eligible || phase != 0 || (action != 0x43 && action != 0) || build_active",
       "calls": [
         "ai_CheckSculptureEligibility",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "returns": "0",
       "src": "0x0048e850",

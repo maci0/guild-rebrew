@@ -134,9 +134,9 @@ stateDiagram-v2
 | 29 | 6 Walking home | tick | `!saboteur_found` | -1 / -2 Cleanup | The saboteur character no longer exists on the way home, so the action goes straight to cleanup. |  |  | `0x005620c2` |
 | 30 | 6 Walking home | tick | `saboteur_moving` | 6 Walking home | Still walking home: check again in 4 minutes. |  | `gm_AddTime` | `0x0056211d` |
 | 31 | 6 Walking home | tick |  | -1 / -2 Cleanup | The saboteur is home again and his job is done. state = -1. |  |  | `0x005620de` |
-| 32 | 7 Caught, crime being recorded | tick | `!target_found \|\| !patrol_action_found \|\| !patrol_holds \|\| !crime_cmd_valid` | -1 / -2 Cleanup | Target gone, the patrol's action (+0xcc) gone, its +0xd4 no longer names this action's serial, or no crime command id. |  | `gm_StartFilteredEntitySearch` `he_StartHandlungSearch` | `0x005616e0` |
+| 32 | 7 Caught, crime being recorded | tick | `!target_found \|\| !patrol_action_found \|\| !patrol_holds \|\| !crime_cmd_valid` | -1 / -2 Cleanup | Target gone, the patrol's action (+0xcc) gone, its +0xd4 no longer names this action's serial, or no crime command id. |  | `gm_StartFilteredEntitySearch` `he_ff_Handlung` | `0x005616e0` |
 | 33 | 7 Caught, crime being recorded | tick |  | 8 Held by patrol | Links the recorded crime to the patrol as evidence (cm_RequestLinkEvidence) when both results exist. Next run in 10 minutes. |  | `gm_LookupEntityRecordById` `cm_GetCommandResult` `cm_RequestLinkEvidence` `gm_AddTime` | `0x0056173f` |
-| 34 | 8 Held by patrol | tick | `!patrol_action_found` | -1 / -2 Cleanup | The patrol's action no longer exists, so nobody holds the saboteur and the sabotage is ended. |  | `he_StartHandlungSearch` | `0x0056177a` |
+| 34 | 8 Held by patrol | tick | `!patrol_action_found` | -1 / -2 Cleanup | The patrol's action no longer exists, so nobody holds the saboteur and the sabotage is ended. |  | `he_ff_Handlung` | `0x0056177a` |
 | 35 | 8 Held by patrol | tick | `patrol_holds` | 8 Held by patrol | The patrol action still names this action in +0xd4: wait 6 more minutes. |  | `gm_AddTime` | `0x0056179f` |
 | 36 | 8 Held by patrol | tick |  | 6 Walking home | Released by the patrol: walks the saboteur home (+0x10), next check in 4 minutes. |  | `ch_StartMovement` `gm_AddTime` | `0x00561805` |
 | 37 | -1 / -2 Cleanup | tick |  | Freed | Removes the saboteur character (cm_RequestKillSpieler(id, 1)) if +0xc4 is not -1 and frees the record. |  | `cm_RequestKillSpieler` `he_FreeHandlungsEinheit` | `0x00562145` |
@@ -169,7 +169,7 @@ stateDiagram-v2
 | `saboteur_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xc4) found the saboteur. |
 | `saboteur_moving` | input | bool | 0 |  | The saboteur's character instance has +0x128 nonzero. |
 | `patrol_near` | input | bool | 0 |  | he_DetectNearbyPatrolAction found a patrol within 4000.0 of the target. |
-| `patrol_action_found` | input | bool | 1 |  | he_StartHandlungSearch(1, 1, +0xcc) found the patrol's action. |
+| `patrol_action_found` | input | bool | 1 |  | he_ff_Handlung(1, 1, +0xcc) found the patrol's action. |
 | `patrol_holds` | input | bool | 1 |  | The patrol action's +0xd4 equals this action's serial. |
 | `crime_cmd_valid` | input | bool | 1 |  | +0xc8 (result of gm_TryRecordCrime) is not -1. |
 | `due` | input | bool | 1 |  | The time at +0x52 has passed. Only state 4 tests it itself. |

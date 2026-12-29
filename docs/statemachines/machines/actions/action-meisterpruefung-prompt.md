@@ -52,7 +52,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Open popup | tick | `!started` | 0 Open popup | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterpruefungPrompt:6` |
 | 1 | 1 Wait for answer | tick | `!started` | 1 Wait for answer | It is too early for this action; it does nothing until its time has come. |  |  | `he_RunMeisterpruefungPrompt:6` |
-| 2 | 0 Open popup | tick |  | 1 Wait for answer | The player is shown the request to donate 3 percent of the house's wealth. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `d2_SetForm` `io_Text` | `he_RunMeisterpruefungPrompt:18` |
+| 2 | 0 Open popup | tick |  | 1 Wait for answer | The player is shown the request to donate 3 percent of the house's wealth. |  | `gm_CalcPersonWealth` `he_OpenForm` `d2_SetForm` `io_Text` | `he_RunMeisterpruefungPrompt:18` |
 | 3 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The popup window disappeared without an answer, so the action goes back and opens it again. |  |  | `he_RunMeisterpruefungPrompt:22` |
 | 4 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungPrompt:25` |
 | 5 | 1 Wait for answer | tick | `button == 2` | Freed | The player pays 3 percent of the house wealth, computed again now (it can differ from the sum in the popup), to the city, and the office holders think better of the house. | `paid = 1`<br>`favor_delta = 8` | `gm_CalcPersonWealth` `cm_RequestMoveCredits` `gm_AdjustOfficeHoldersFavor` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungPrompt:29` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 ## Notes
 
-- State 0 does not check that d2_CreateActionPopupSlot produced a slot before it reads +0x74.
+- State 0 does not check that he_OpenForm produced a slot before it reads +0x74.
 - There is no deadline: the prompt waits until a button is pressed.
 - GOLDTL and GOLDDETL (0x00536bd0, 406 bytes) accept on 2. GOLD (0x005487c0) pays when d2_DialogButtonAction is 0 (test at 0x00548832); decline is 1 in all editions. The popup buttons are %ia (accept) and %in (decline) text buttons built by d2_TextOut, which sets flag 0x10 on the %in button. d2_HitTestGui (RELOC in all three editions) returns for such a button (flags & 0x10) >> 4 in GOLD, so 0 for accept and 1 for decline, and 1 for decline or 2 otherwise in GOLDTL and GOLDDETL; d2_ProcessMouseInput copies that into d2_DialogButtonAction (GOLD 0x0047858f). So the GOLD popup does give its accept button the id 0.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.

@@ -133,9 +133,9 @@
       ],
       "src": "d2_RunOfficeDismissalDialog:28",
       "calls": [
-        "amt_HandleOfficeAction"
+        "amt_ExecUseEhrenamtLevel3"
       ],
-      "doc": "The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_HandleOfficeAction (request x0 = 1 on the local player's entity slot), which rolls for success (random value above 0.3). The player loses 8 health either way. The caller only learns that the player confirmed, and close code 3 closes the dialogs below this one too."
+      "doc": "The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_ExecUseEhrenamtLevel3 (request x0 = 1 on the local player's entity slot), which rolls for success (random value above 0.3). The player loses 8 health either way. The caller only learns that the player confirmed, and close code 3 closes the dialogs below this one too."
     },
     {
       "from": "open",

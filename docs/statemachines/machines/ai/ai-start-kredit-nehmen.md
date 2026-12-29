@@ -78,7 +78,7 @@ stateDiagram-v2
 | 4 | Not kind 3? | automatic |  | Parent id allowed? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblKreditNehmen:20` |
 | 5 | Parent id allowed? | automatic | `code != 0x33 && code != 0x13 && code != 0x10 && code != 0x11` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `am_PssblKreditNehmen:23` |
 | 6 | Parent id allowed? | automatic |  | Roll against active loans? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblKreditNehmen:23` |
-| 7 | Roll against active loans? | automatic | `rnd10 < active_loans + 1` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_RandomMod` | `am_PssblKreditNehmen:32` |
+| 7 | Roll against active loans? | automatic | `rnd10 < active_loans + 1` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_ff_Handlung` `he_fn_Handlung` `gm_RandomMod` | `am_PssblKreditNehmen:32` |
 | 8 | Roll against active loans? | automatic |  | Top-level or shortfall? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblKreditNehmen:35` |
 | 9 | Top-level or shortfall? | automatic | `code == 0x33` | Building below budget threshold? | The actor decides on its own and looks for a workshop that needs money. |  |  | `am_PssblKreditNehmen:36` |
 | 10 | Top-level or shortfall? | automatic | `out1_kind != 0x12` | Rejected (returns 0) | The caller did not pass a money shortfall record (type 0x12). | returns `0` |  | `am_PssblKreditNehmen:106` |

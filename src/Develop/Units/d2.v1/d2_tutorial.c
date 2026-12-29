@@ -230,7 +230,7 @@ void sv_NextBookPage(int);
 void sv_PrevBookPage(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 int amt_SelectOfficeCandidates(EntityStruct* slot, int mode, int* out);
-void d2_CreateActionPopupSlot(int, int, int, char*, int);
+void he_OpenForm(int, int, int, char*, int);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
@@ -1625,7 +1625,7 @@ void d2_RunTutorialOfficeStep(int action)
 	int value[3];
 
 	if (action == 0) {
-		amt_TriggerOfficeActionByType(1);
+		amt_HackAmt(1);
 		return;
 	}
 	if (action != 1) {
@@ -1699,7 +1699,7 @@ int d2_OpenTutorialMainDialog(void)
 	if (*(int*) (o + 0x74) != 0) {
 		return -4;
 	}
-	d2_CreateActionPopupSlot(o, 0, 0, "tutorial\\main", 0x5ec);
+	he_OpenForm(o, 0, 0, "tutorial\\main", 0x5ec);
 	v = *(int*) (d2_TutorialState[7] + 0x74);
 	if (v == 0) {
 		return -1;

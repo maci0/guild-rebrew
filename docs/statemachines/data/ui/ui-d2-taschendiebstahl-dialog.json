@@ -20,7 +20,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch found an action 0x49 of this building whose field +0xac is the target id."
+      "doc": "he_ff_Handlung found an action 0x49 of this building whose field +0xac is the target id."
     },
     {
       "name": "selected",
@@ -131,7 +131,7 @@
         "closeCode = 2"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "he_AssignActionSlot",
         "d2_DestroyForm"
@@ -145,7 +145,7 @@
       "event": "pick-yes",
       "guard": "selected == 0",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "sv_MessageBox"
       ],
@@ -163,7 +163,7 @@
         "closeCode = 2"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendCopyEntityData",
         "d3snd_PlayWorkerOrderVoice",
@@ -182,7 +182,7 @@
         "closeCode = 2"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendCopyEntityData",
         "d3snd_PlayWorkerOrderVoice",

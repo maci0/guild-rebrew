@@ -178,7 +178,7 @@
       "event": "tick",
       "guard": "victim_is_player",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "io_Text"
       ],
       "doc": "The human victim gets the popup Diebesgilde_Loesegeld_Msg with text 0x19cb naming the amount.",
@@ -304,7 +304,7 @@
         "freed = 1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendSetHE",
         "he_FreeHandlungsEinheit"
@@ -320,7 +320,7 @@
         "freed = 1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "he_FreeHandlungsEinheit"
       ],

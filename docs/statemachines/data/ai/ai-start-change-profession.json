@@ -271,7 +271,7 @@
       "to": "rejected",
       "guard": "action_pending",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "returns": "0",
@@ -282,7 +282,7 @@
       "from": "c-pending",
       "to": "c-slot",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "src": "am_PssblChangeProfession:31",
@@ -381,6 +381,6 @@
   "notes": [
     "The first and third arguments are only forwarded to amt_PssblGebaeudeBauen.",
     "The scan flagged a state write in this file; it is the local command record, not persistent state.",
-    "This machine calls entity kind 5 a dynasty because it owns a table entry with 16 profession slots and children records. The kind name is not in the code; gm_IsNpcEntityState lists kinds 2, 3, 4 and 5 as computer-run."
+    "This machine calls entity kind 5 a dynasty because it owns a table entry with 16 profession slots and children records. The kind name is not in the code; ai_IsSimulated lists kinds 2, 3, 4 and 5 as computer-run."
   ]
 }

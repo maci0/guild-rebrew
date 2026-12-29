@@ -23,7 +23,7 @@
     "reason": "Returns 1 when the entity's scene object is within 750 units of the building's door dummy and idle, or already linked to that building id."
   },
   {
-    "functions": ["gm_IsPersonKind01InLocalTown"],
+    "functions": ["ai_IsDummyNPCActive"],
     "verdict": "stateless",
     "reason": "Returns whether a kind 0 or 1 entity, or the owner of its home building, hashes by id modulo player count to this client's shard in a network game."
   },
@@ -39,7 +39,7 @@
     "reason": "Holds the opening-hours test against lc_OeffnungsZeiten and lc_CheckOeffnungszeiten, the entry guard that refuses locked or closed foreign buildings and shows the closed-hours message."
   },
   {
-    "functions": ["gm_IsLocalSimEntity"],
+    "functions": ["ai_IsNPCActive"],
     "verdict": "part-of",
     "machine": "ai-entity-turn-scheduler",
     "reason": "Lets this client simulate an entity only when offline, the entity is a player or hashes to the local shard, and flags 0x3000 at +0x1cc are clear."

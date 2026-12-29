@@ -74,7 +74,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot produced a popup slot (+0x74 nonzero)."
+      "doc": "he_OpenForm produced a popup slot (+0x74 nonzero)."
     },
     {
       "name": "popup_lost",
@@ -262,7 +262,7 @@
         "result = 4"
       ],
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "src": "he_HandleDeathPactPrompt:26",
@@ -273,7 +273,7 @@
       "to": "s1",
       "event": "tick",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_CenterDialogWindows",
         "d2_SetForm",
         "io_Text",

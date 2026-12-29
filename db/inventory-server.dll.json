@@ -860,7 +860,7 @@
   {
     "va": 268480576,
     "size": 372,
-    "name": "fcn.1000b040"
+    "name": "amt_Open"
   },
   {
     "va": 268480960,
@@ -889,7 +889,7 @@
   {
     "va": 268481744,
     "size": 836,
-    "name": "fcn.1000b4d0",
+    "name": "amt_ExSetAmtInst",
     "extent_history": [
       {
         "old_size": 848,
@@ -936,12 +936,12 @@
   {
     "va": 268482960,
     "size": 157,
-    "name": "fcn.1000b990"
+    "name": "amt_GarbageAmt"
   },
   {
     "va": 268483120,
     "size": 179,
-    "name": "fcn.1000ba30"
+    "name": "amt_GarbageInJail"
   },
   {
     "va": 268483299,
@@ -956,7 +956,7 @@
   {
     "va": 268483920,
     "size": 66,
-    "name": "fcn.1000bd50"
+    "name": "ai_InitMeister"
   },
   {
     "va": 268484000,

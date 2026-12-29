@@ -141,7 +141,7 @@ void gv_FreeFieldAllocs(int* fields);
 void he_CancelEntityActions0x23(unsigned short*);
 void he_ClearEntityActions(void* entity);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void hp_AddProdSetting(char* building);
 void hp_RemoveProdEntry(int building_key);
@@ -238,7 +238,7 @@ double gm_RandomFloat01(void);
 char gm_RandomStatModifier(char);
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 #endif
-void ahm_ResetEntityState(char*);
+void ai_InitMeister(char*);
 void InitNewDynastyEntity(int, void*, unsigned short, void*);
 
 struct traits5 {
@@ -7064,7 +7064,7 @@ void gm_CleanupPlayerActions(unsigned short* e)
 		he_ClearEntityActions(e);
 		he_CancelEntityActions0x23(e);
 		gm_PlayerActionCleanupNoop(e);
-		amt_ClearEntityOffices((char*) e);
+		amt_GarbageAmt((char*) e);
 	}
 }
 #endif /* !REBREW_SERVER */
@@ -7092,7 +7092,7 @@ void gm_RemoveEntityLink(int entity)
 void gm_InitEntityIfValid(short* entity)
 {
 	if (entity != 0 && *(unsigned short*) entity != 0xffff) {
-		amt_ClearEntityOffices((char*) entity);
+		amt_GarbageAmt((char*) entity);
 	}
 }
 #endif
@@ -8807,8 +8807,7 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 	skill_value = entity_view->level[skill_index] * 0.003968254f;
 	if (skill_index != 1) {
 		bonus = 0.0f;
-		for (modifier = he_StartHandlungSearch(2, 2, entity_view->id, 0, 0x82); modifier != 0;
-			 modifier = he_fn_Handlung()) {
+		for (modifier = he_ff_Handlung(2, 2, entity_view->id, 0, 0x82); modifier != 0; modifier = he_fn_Handlung()) {
 			if (modifier->f_ac.u8[0] == skill_index) {
 				bonus += *(float*) &modifier->f_b0;
 			}
@@ -10361,7 +10360,7 @@ int gm_TransferDynastyEstate(int sourceId, int targetId)
 	if (p->max_hp != q->max_hp) {
 		q->max_hp = p->max_hp;
 	}
-	amt_ClearEntityOffices((char*) p);
+	amt_GarbageAmt((char*) p);
 
 	memcpy(&rec_a, q, 0x21c);
 	rec_a.entity_id = p->entity_id;
@@ -10984,7 +10983,7 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 	if (*(unsigned short*) (from_ent + 0x50) != *(unsigned short*) (to_ent + 0x50)) {
 		*(unsigned short*) (to_ent + 0x50) = *(unsigned short*) (from_ent + 0x50);
 	}
-	amt_ClearEntityOffices(from_ent);
+	amt_GarbageAmt(from_ent);
 
 	memcpy(rec_a, to_ent, 0x21c);
 	*(int*) (rec_a + 4) = *(int*) (from_ent + 4);
@@ -11691,7 +11690,7 @@ draw_tail:
 		*(float*) (slot + 0x1c) = decay;
 	}
 	memset(slot + 0x1b4, 0, 0x10);
-	ahm_ResetEntityState(slot);
+	ai_InitMeister(slot);
 	if (slot[2] == 3 || slot[2] == 4 || slot[2] == 2 || slot[2] == 0x13) {
 		rnd = gm_RandomMod(3) & 0xffff;
 		/* through a pointer local: the reference loads, forms the address
@@ -12248,7 +12247,7 @@ unsigned short gm_AllocClientSpieler(
 	}
 	ch_AssignHeadIcon(slot);
 	memset(slot + 0x1b4, 0, 0x10);
-	ahm_ResetEntityState(slot);
+	ai_InitMeister(slot);
 	if (B(slot, 2) == 3 || B(slot, 2) == 4 || B(slot, 2) == 2 || B(slot, 2) == 0x13) {
 		rnd = gm_RandomMod(3) & 0xffff;
 		p = slot + 0x82 + rnd;
@@ -14545,7 +14544,7 @@ int he_GetActiveKrediteByBorrower(int id, char* owner, char** out)
 	int count;
 
 	count = 0;
-	action = (char*) he_StartHandlungSearch(1, count, 0x23);
+	action = (char*) he_ff_Handlung(1, count, 0x23);
 	while (action != 0) {
 		if (count >= 9) {
 			break;
@@ -14571,7 +14570,7 @@ int he_GetActiveKrediteByLender(int key, char* obj, unsigned int id, char** out)
 	int count;
 
 	count = 0;
-	action = (char*) he_StartHandlungSearch(1, count, 0x23);
+	action = (char*) he_ff_Handlung(1, count, 0x23);
 	while (action != 0) {
 		if (count >= 9) {
 			break;
@@ -16138,7 +16137,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id
 				) != 0) {
 				st = 1;
-				for (q = he_StartHandlungSearch(2, 0, 0xc, 3, *(int*) (a + 1)); q != 0; q = he_fn_Handlung()) {
+				for (q = he_ff_Handlung(2, 0, 0xc, 3, *(int*) (a + 1)); q != 0; q = he_fn_Handlung()) {
 					if (q->f_b4.s32 == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id) {
 						goto set_st3;
 					}
@@ -16229,7 +16228,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					st = 2;
 				}
 				if (st == 2) {
-					for (q = he_StartHandlungSearch(2, 0, 2, 3, *(int*) (a + 1)); q != 0; q = he_fn_Handlung()) {
+					for (q = he_ff_Handlung(2, 0, 2, 3, *(int*) (a + 1)); q != 0; q = he_fn_Handlung()) {
 						if (q->f_b0 == b->entity_id.s32 &&
 							q->f_ac.u16 == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id) {
 							goto set_st3;
@@ -16438,7 +16437,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 						0,
 						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id
 					) != 0) {
-					for (q = he_StartHandlungSearch(2, 0, 0xc, 3, *(int*) (a + 1)); q != 0; q = he_fn_Handlung()) {
+					for (q = he_ff_Handlung(2, 0, 0xc, 3, *(int*) (a + 1)); q != 0; q = he_fn_Handlung()) {
 						if (q->f_b4.s32 == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id) {
 							ia = 1;
 							break;
@@ -16447,7 +16446,7 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 				}
 			}
 			else {
-				for (q = he_StartHandlungSearch(2, 0, 2, 3, *(int*) (a + 1)); q != 0; q = he_fn_Handlung()) {
+				for (q = he_ff_Handlung(2, 0, 2, 3, *(int*) (a + 1)); q != 0; q = he_fn_Handlung()) {
 					if (q->f_b0 == b->entity_id.s32 &&
 						q->f_ac.u16 == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id) {
 						ia = 1;

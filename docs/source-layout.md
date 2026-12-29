@@ -464,7 +464,7 @@ string attests the folder name `ai`:
 - It stands before `auxillary/plant.c`. The folders follow each other in
   alphabetical order, so its folder sorts before `auxillary`, as `ai` does.
 - `ai_` is attested by messages such as `ai_CalcAngriff(): Meister %s ...`.
-- `ahm_ResetEntityState` stands inside the run in the clients (GOLDTL 0x47ddf0).
+- `ai_InitMeister` stands inside the run in the clients (GOLDTL 0x47ddf0).
   In `server.dll`, which links by file name, it stands between `aemter.c` and
   `alchemistry_logic.c` (0x1000bd50), so its file name sorts between the two.
 - Caveat: no string gives a path or a file name, and the run also holds 211

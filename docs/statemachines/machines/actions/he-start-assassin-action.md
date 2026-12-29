@@ -45,8 +45,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAssassinAction:6` |
-| 1 | Record filled, action_state 0 | create | `house_has_assassin` | Cancel sent and freed | Each house may have only one assassin contract at a time; the extra one is refused with a message. | `requested_state = -1`<br>`freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_StartAssassinAction:10` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested: assassin ordered | The contract is accepted and the game asks for the assassin character to be created. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction:26` |
+| 1 | Record filled, action_state 0 | create | `house_has_assassin` | Cancel sent and freed | Each house may have only one assassin contract at a time; the extra one is refused with a message. | `requested_state = -1`<br>`freed = 1` | `he_ff_Handlung` `he_fn_Handlung` `io_sprintf` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_StartAssassinAction:10` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested: assassin ordered | The contract is accepted and the game asks for the assassin character to be created. | `requested_state = 0` | `he_ff_Handlung` `he_fn_Handlung` `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction:26` |
 
 ## Events
 

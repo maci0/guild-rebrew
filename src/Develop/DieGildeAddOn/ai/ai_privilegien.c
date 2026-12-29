@@ -174,7 +174,7 @@ int amt_SelectBuilding(
 	int* resultId
 );
 char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int id);
-HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c);
+HE_ACTION_RECORD* he_ff_Handlung(int a, int b, int c);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int he_HasNoActiveEvent04b(char* e, ENTITY_RECORD* t);
 float gm_RandomFloat01(void);
@@ -245,7 +245,7 @@ int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order
 	if (amt_GetAmtProtByAmtType(role_kind, &info) == 0) {
 		return 0;
 	}
-	n = amt_FindOfficeSlotsByKind(info.id, 6, recs);
+	n = amt_GetAmtGroupByClass(info.id, 6, recs);
 	for (i = 0, cnt = 0; i < n; i++) {
 		if (recs[i].status == 2) {
 			cnt++;
@@ -594,7 +594,7 @@ int ai_PreparePrivWerbung(int unused1, char* actor, int ctx, int unused4, char* 
 
 	if ((*(int*) &gm_ClockTimestampNow) % 4 == (*(int*) (actor + 4) & 3) &&
 		!gm_LookupEntityRecordById(*(int*) (actor + 0x5c))) {
-		for (p = he_StartHandlungSearch(1, 0, 0x41); p; p = he_fn_Handlung()) {
+		for (p = he_ff_Handlung(1, 0, 0x41); p; p = he_fn_Handlung()) {
 			if (p->f_b0 == *(int*) (actor + 4) || p->f_ac.s32 == *(int*) (actor + 4)) {
 				return 0;
 			}
@@ -825,7 +825,7 @@ int ai_CheckAction035Predicate(char* unused, char* entity, char* ctx, char* unus
 	else {
 		return 0;
 	}
-	office_slot_count = amt_FindOfficeSlotsByKind(4, 6, office_slots);
+	office_slot_count = amt_GetAmtGroupByClass(4, 6, office_slots);
 	for (office_slot_index = 0; office_slot_index < office_slot_count; office_slot_index++) {
 		candidate_entities[office_slot_index] = gm_LookupEntityRecordById(office_slots[office_slot_index].mplayerid);
 	}
@@ -882,7 +882,7 @@ int ai_SelectAction037Target(char* unused1, char* e, char* context, char* unused
 	else {
 		return 0;
 	}
-	n = amt_FindOfficeSlotsByKind(5, 6, recs);
+	n = amt_GetAmtGroupByClass(5, 6, recs);
 	for (i = 0; i < n; i++) {
 		cands[i] = gm_LookupEntityRecordById(recs[i].mplayerid);
 	}
@@ -929,7 +929,7 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 	memset(&c, 0, sizeof(c));
 	c.found = 0;
 	if (*(int*) (actorEntity + 0x1c8) & 0x100) {
-		e = he_StartHandlungSearch(1, 0, 0x45);
+		e = he_ff_Handlung(1, 0, 0x45);
 		while (e != 0) {
 			if (e->f_ac.s32 == *(int*) (actorEntity + 4)) {
 				c.found = (int) gm_LookupEntityRecordById(e->f_b0);
@@ -1102,7 +1102,7 @@ int ai_ExecuteAmtAction(char* entity, char* cmd, char* params)
 	memset(&query, 0, sizeof(query));
 	query.p = 0;
 	if ((*(int*) (entity + 0x1c8) & 0x100) && *(int*) (cmd + 8) == 4) {
-		for (r = he_StartHandlungSearch(1, 0, 0x45); r != 0; r = he_fn_Handlung()) {
+		for (r = he_ff_Handlung(1, 0, 0x45); r != 0; r = he_fn_Handlung()) {
 			if (r->f_ac.s32 == *(int*) (entity + 4)) {
 				break;
 			}
@@ -1177,7 +1177,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 	n2 = 0;
 	rec.ptr = 0;
 	if (*(int*) (entity + 0x1c8) & 0x100) {
-		q = he_StartHandlungSearch(1, 0, 0x45);
+		q = he_ff_Handlung(1, 0, 0x45);
 		while (q) {
 			if (q->f_ac.s32 == *(int*) (entity + 4)) {
 				rec.ptr = gm_LookupEntityRecordById(q->f_b0);
@@ -1293,7 +1293,7 @@ int aimp_ExecActivePrivs(unsigned short* actor, char* request, char* context)
 	memset(privilege_query, 0, sizeof(privilege_query));
 	*(int*) (privilege_query + 0x21c) = 0;
 	if ((*(int*) ((char*) actor + 0x1c8) & 0x100) && *(int*) (request + 8) == 4) {
-		matching_action = he_StartHandlungSearch(1, 0, 0x45);
+		matching_action = he_ff_Handlung(1, 0, 0x45);
 		while (matching_action != 0) {
 			if (matching_action->f_ac.s32 == *(int*) ((char*) actor + 4)) {
 				*(int*) (privilege_query + 0x21c) = (int) gm_LookupEntityRecordById(matching_action->f_b0);
@@ -1650,7 +1650,7 @@ int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* ca
 	for (i = 0; i < 4; i++) {
 		candidate = gm_LookupEntityRecordById(candidateIds[i]);
 		candidates[i] = candidate;
-		if (candidate != 0 && amt_GetOfficeAffinity((unsigned char*) candidate, info.kind, &bonus) != 0) {
+		if (candidate != 0 && amt_AmtPossible((unsigned char*) candidate, info.kind, &bonus) != 0) {
 			score[i] = gm_CalcEntityFavor(((ENTITY_SLOT*) candidate)->entity_index.u16, *referenceId, 1) + bonus;
 			if (ob_PotionActive(candidate, 0x2be) != 0) {
 				score[i] += 0.2f;
@@ -1712,7 +1712,7 @@ int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* first_out, 
 			room = gm_ff_Objekt(building->object_list_head.s32, 1, 0, 0x120);
 			if (room && gm_ff_Objekt(room->children, 1, 0, 0x12c) &&
 				!((HE_ACTION_RECORD * (*)(int, int, int, int, int) )
-					  he_StartHandlungSearch)(2, 0, 0x74, 3, building->entity_id.s32)) {
+					  he_ff_Handlung)(2, 0, 0x74, 3, building->entity_id.s32)) {
 				first_out->type = 4;
 				first_out->object = building->entity_id.s32;
 				second_out->type = 1;

@@ -51,9 +51,9 @@ game behaviour.
 | [loadsave](machines/loadsave/README.md) | 12 | 140 | 248 | 1 | 53 | 100.0% | 50 | 0 | 0 | 0 | 3 | 0 |
 | [lobby](machines/lobby/README.md) | 12 | 74 | 123 | 0 | 30 | 100.0% | 30 | 0 | 0 | 0 | 0 | 0 |
 | [network](machines/network/README.md) | 9 | 41 | 95 | 2 | 14 | 100.0% | 11 | 3 | 0 | 0 | 0 | 0 |
-| [offices](machines/offices/README.md) | 32 | 187 | 365 | 9 | 109 | 100.0% | 93 | 10 | 0 | 3 | 3 | 0 |
+| [offices](machines/offices/README.md) | 32 | 187 | 365 | 9 | 110 | 100.0% | 93 | 10 | 0 | 3 | 4 | 0 |
 | [plants](machines/plants/README.md) | 5 | 24 | 45 | 1 | 73 | 100.0% | 18 | 43 | 0 | 1 | 11 | 0 |
 | [runtime](machines/runtime/README.md) | 43 | 198 | 580 | 14 | 804 | 100.0% | 260 | 293 | 0 | 7 | 244 | 0 |
 | [server](machines/server/README.md) | 21 | 126 | 234 | 0 | 21 | 100.0% | 21 | 0 | 0 | 0 | 0 | 0 |
-| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | 105 | 1047 | 100.0% | 404 | 391 | 0 | 27 | 225 | 0 |
+| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | 105 | 1046 | 100.0% | 404 | 390 | 0 | 27 | 225 | 0 |
 | unassigned | 0 | 0 | 0 | 0 | 1474 | 100.0% | 495 | 780 | 0 | 23 | 176 | 0 |

@@ -8,7 +8,7 @@
   "summary": "Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay a repair or an extension first; when they fall short the master donates from his treasury above a reserve of 80000. For a furnishing the test is reversed: the purchase is delegated when the price reaches the fund value, and the master donates when it is lower.",
   "sources": [
     {
-      "function": "ai_StartUpgradeZunft",
+      "function": "am_PssblUpgradeZunft",
       "module": "GOLDTL",
       "va": "0x004a04b0",
       "status": "RELOC",
@@ -166,13 +166,13 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartUpgradeZunft. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUpgradeZunft. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     }
   ],
   "events": [
     {
       "id": "start",
-      "label": "ai_StartUpgradeZunft()",
+      "label": "am_PssblUpgradeZunft()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     }
   ],
@@ -238,7 +238,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUpgradeZunft:1",
+      "src": "am_PssblUpgradeZunft:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -248,7 +248,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUpgradeZunft:1",
+      "src": "am_PssblUpgradeZunft:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -258,7 +258,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUpgradeZunft:1",
+      "src": "am_PssblUpgradeZunft:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -266,13 +266,13 @@
       "to": "rejected",
       "guard": "item_id != 0 || order1_kind != 0 || container_id != 0",
       "returns": "0",
-      "src": "ai_StartUpgradeZunft:25",
+      "src": "am_PssblUpgradeZunft:25",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-hall",
-      "src": "ai_StartUpgradeZunft:25",
+      "src": "am_PssblUpgradeZunft:25",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -283,7 +283,7 @@
         "gm_StartFilteredEntitySearch"
       ],
       "returns": "0",
-      "src": "ai_StartUpgradeZunft:45",
+      "src": "am_PssblUpgradeZunft:45",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -293,7 +293,7 @@
         "gm_ff_Objekt",
         "gm_SumQueryEntryValues"
       ],
-      "src": "ai_StartUpgradeZunft:49",
+      "src": "am_PssblUpgradeZunft:49",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -308,7 +308,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The repair method accepts the job, paid from the guild fund.",
-      "src": "ai_StartUpgradeZunft:67"
+      "src": "am_PssblUpgradeZunft:67"
     },
     {
       "from": "c-repair",
@@ -321,7 +321,7 @@
         "amt_CalcBuildingRepairCost"
       ],
       "doc": "The guild fund cannot pay the repair, so the master considers donating the amount.",
-      "src": "ai_StartUpgradeZunft:74"
+      "src": "am_PssblUpgradeZunft:74"
     },
     {
       "from": "c-repair",
@@ -330,14 +330,14 @@
         "amt_GetUpgrade"
       ],
       "doc": "No repair is needed, or it could not be arranged. The master looks at the furnishings.",
-      "src": "ai_StartUpgradeZunft:94"
+      "src": "am_PssblUpgradeZunft:94"
     },
     {
       "from": "c-upgrade",
       "to": "c-extend",
       "guard": "!upgrade_found",
       "doc": "Nothing is missing, so the master considers enlarging the guild house.",
-      "src": "ai_StartUpgradeZunft:126"
+      "src": "am_PssblUpgradeZunft:126"
     },
     {
       "from": "c-upgrade",
@@ -349,8 +349,8 @@
       "calls": [
         "gm_GetSeasonPrice"
       ],
-      "doc": "The code donates when the item price is below the fund value (comparison t >= price at ai_StartUpgradeZunft:115 fails). This is the branch as matched; the intent looks inverted.",
-      "src": "ai_StartUpgradeZunft:124"
+      "doc": "The code donates when the item price is below the fund value (comparison t >= price at am_PssblUpgradeZunft:115 fails). This is the branch as matched; the intent looks inverted.",
+      "src": "am_PssblUpgradeZunft:124"
     },
     {
       "from": "c-upgrade",
@@ -364,14 +364,14 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A purchase method takes the request for the missing furnishing.",
-      "src": "ai_StartUpgradeZunft:116"
+      "src": "am_PssblUpgradeZunft:116"
     },
     {
       "from": "c-upgrade",
       "to": "rejected",
       "returns": "0",
       "doc": "No method can buy the furnishing now.",
-      "src": "ai_StartUpgradeZunft:118"
+      "src": "am_PssblUpgradeZunft:118"
     },
     {
       "from": "c-extend",
@@ -379,7 +379,7 @@
       "guard": "flags_45",
       "returns": "0",
       "doc": "A bit of mask 0x45 is set in the building's state flags at +0x5a (meaning of these bits not established).",
-      "src": "ai_StartUpgradeZunft:129"
+      "src": "am_PssblUpgradeZunft:129"
     },
     {
       "from": "c-extend",
@@ -387,7 +387,7 @@
       "guard": "at_max_level",
       "returns": "0",
       "doc": "The guild house is already at its largest size.",
-      "src": "ai_StartUpgradeZunft:132"
+      "src": "am_PssblUpgradeZunft:132"
     },
     {
       "from": "c-extend",
@@ -402,7 +402,7 @@
       ],
       "returns": "0x39",
       "doc": "The guild fund covers the extension, so it is ordered.",
-      "src": "ai_StartUpgradeZunft:137"
+      "src": "am_PssblUpgradeZunft:137"
     },
     {
       "from": "c-extend",
@@ -413,7 +413,7 @@
       ],
       "returns": "0",
       "doc": "The master keeps a personal reserve of 80000 and will not donate below it.",
-      "src": "ai_StartUpgradeZunft:148"
+      "src": "am_PssblUpgradeZunft:148"
     },
     {
       "from": "c-extend",
@@ -421,7 +421,7 @@
       "guard": "(treasury - 80000) / 2 < extend_price + 0x20",
       "returns": "0",
       "doc": "Half of what exceeds the reserve does not cover the extension.",
-      "src": "ai_StartUpgradeZunft:151"
+      "src": "am_PssblUpgradeZunft:151"
     },
     {
       "from": "c-extend",
@@ -433,7 +433,7 @@
       ],
       "returns": "0x39",
       "doc": "The master donates the extension price to the guild fund.",
-      "src": "ai_StartUpgradeZunft:153"
+      "src": "am_PssblUpgradeZunft:153"
     },
     {
       "from": "c-donate",
@@ -444,7 +444,7 @@
       ],
       "returns": "0",
       "doc": "The master's treasury is below his reserve.",
-      "src": "ai_StartUpgradeZunft:80"
+      "src": "am_PssblUpgradeZunft:80"
     },
     {
       "from": "c-donate",
@@ -452,7 +452,7 @@
       "guard": "(treasury - 80000) / 4 < need + 0x20",
       "returns": "0",
       "doc": "A quarter of the surplus does not cover the amount.",
-      "src": "ai_StartUpgradeZunft:84"
+      "src": "am_PssblUpgradeZunft:84"
     },
     {
       "from": "c-donate",
@@ -464,12 +464,12 @@
       ],
       "returns": "0x39",
       "doc": "The master donates the missing amount to the guild fund (order {type 1, fund object}, {type 0x12, amount}).",
-      "src": "ai_StartUpgradeZunft:86"
+      "src": "am_PssblUpgradeZunft:86"
     }
   ],
   "notes": [
     "The C body is the evidence used here.",
-    "The range test at ai_StartUpgradeZunft:30 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.",
+    "The range test at am_PssblUpgradeZunft:30 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.",
     "On the donation path reached from the repair branch the d field of order1 is 1; from the furnishing branch it is also 1 (flag)."
   ]
 }

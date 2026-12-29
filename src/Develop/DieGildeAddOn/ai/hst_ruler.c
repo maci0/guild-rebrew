@@ -929,8 +929,8 @@ float amt_ScoreOfficeCandidate(
 	}
 	w = (subjectEntity[0xd] + 1) * 0.1f;
 	w = w + w;
-	r1 = (float) amt_GetRoleLevel(subjectEntity[0x166]) / amt_GetRoleLevel(0x1b);
-	r2 = (float) amt_GetRoleLevel(subjectEntity[0x167]) / amt_GetRoleLevel(0x1b);
+	r1 = (float) amt_GetLevelOfAmt(subjectEntity[0x166]) / amt_GetLevelOfAmt(0x1b);
+	r2 = (float) amt_GetLevelOfAmt(subjectEntity[0x167]) / amt_GetLevelOfAmt(0x1b);
 	s1 = 0.0f;
 	if (subjectEntity[0x166] != 0) {
 		s1 = amt_GetOfficeAffinityScore(subjectEntity, amt_GetAmtClassByType(subjectEntity[0x166]));

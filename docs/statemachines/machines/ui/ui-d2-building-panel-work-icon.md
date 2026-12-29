@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 No marker | refresh | `f4 && handlung` | Marker element exists | The building is renovated (work mask 4) and its Handlung record was found: add the marker and write the progress. | `kind = 0x1c` | `d2_SetForm` `d2_AddElementToWindow` `he_StartHandlungSearch` `gm_GetElapsedMinutes` | `0x0052ec14` |
-| 1 | -1 No marker | refresh | `!f4 && f1 && handlung` | Marker element exists | The building is built (work mask 1) and its Handlung record was found: add the marker and write the progress. | `kind = 0xd` | `d2_SetForm` `d2_AddElementToWindow` `he_StartHandlungSearch` `gm_GetElapsedMinutes` | `0x0052ecc1` |
-| 2 | -1 No marker | refresh | `!f4 && !f1 && f40 && handlung` | Marker element exists | The building is upgraded (work mask 0x40) and its Handlung record was found: add the marker and write the progress. | `kind = 0x1e` | `d2_SetForm` `d2_AddElementToWindow` `he_StartHandlungSearch` `gm_GetElapsedMinutes` | `0x0052edad` |
-| 3 | -1 No marker | refresh | `!f4 && !f1 && !f40 && f80 && handlung` | Marker element exists | The building is getting a room upgrade (work mask 0x80) and its Handlung record was found: add the marker and write the progress. | `kind = 0x1f` | `d2_SetForm` `d2_AddElementToWindow` `he_StartHandlungSearch` `gm_GetElapsedMinutes` | `0x0052ee78` |
+| 0 | -1 No marker | refresh | `f4 && handlung` | Marker element exists | The building is renovated (work mask 4) and its Handlung record was found: add the marker and write the progress. | `kind = 0x1c` | `d2_SetForm` `d2_AddElementToWindow` `he_ff_Handlung` `gm_GetElapsedMinutes` | `0x0052ec14` |
+| 1 | -1 No marker | refresh | `!f4 && f1 && handlung` | Marker element exists | The building is built (work mask 1) and its Handlung record was found: add the marker and write the progress. | `kind = 0xd` | `d2_SetForm` `d2_AddElementToWindow` `he_ff_Handlung` `gm_GetElapsedMinutes` | `0x0052ecc1` |
+| 2 | -1 No marker | refresh | `!f4 && !f1 && f40 && handlung` | Marker element exists | The building is upgraded (work mask 0x40) and its Handlung record was found: add the marker and write the progress. | `kind = 0x1e` | `d2_SetForm` `d2_AddElementToWindow` `he_ff_Handlung` `gm_GetElapsedMinutes` | `0x0052edad` |
+| 3 | -1 No marker | refresh | `!f4 && !f1 && !f40 && f80 && handlung` | Marker element exists | The building is getting a room upgrade (work mask 0x80) and its Handlung record was found: add the marker and write the progress. | `kind = 0x1f` | `d2_SetForm` `d2_AddElementToWindow` `he_ff_Handlung` `gm_GetElapsedMinutes` | `0x0052ee78` |
 | 4 | Marker element exists | refresh | `!f4 && !f1 && !f40 && !f80` | -1 No marker | No work is going on any more (no work flag is set): destroy the marker. | `kind = 0` | `d2_DestroyElement` | `0x0052ee9e` |
 | 5 | Marker element exists | cleared |  | -1 No marker | The slot icons are destroyed by another branch or together with the panel. | `kind = 0` | `d2_DestroyElement` | `0x0052f6e9` |
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | `f1` | input | bool | 0 |  | Mask 1 of the word at building+0x5a: the building is built. Handlung kind 0xd, HE_GEBAEUDE_BAUEN (construct the building). |
 | `f40` | input | bool | 0 |  | Mask 0x40 of the word at building+0x5a: the building is upgraded. Handlung kind 0x1e, HE_GEB_UPGRADEN (upgrade the building). |
 | `f80` | input | bool | 0 |  | Mask 0x80 of the word at building+0x5a: the building is getting a room upgrade. Handlung kind 0x1f, HE_GEB_RAUM_UPGRADEN (upgrade a room). |
-| `handlung` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, kind, 3, building+1) found a record. |
+| `handlung` | input | bool | 0 |  | he_ff_Handlung(2, 0, kind, 3, building+1) found a record. |
 | `kind` | output | int | 0 | 0 = none, 13 = 0xd construction, 28 = 0x1c renovation, 30 = 0x1e building upgrade, 31 = 0x1f room upgrade | Handlung kind whose progress the building icon shows. |
 
 ## Sources

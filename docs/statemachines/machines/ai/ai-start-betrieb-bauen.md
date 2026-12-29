@@ -102,7 +102,7 @@ stateDiagram-v2
 | 18 | Site for a new workshop? | automatic | `site_ok && price <= funds` | Selected (returns 0x13, 0x11 or 0x33) | The new workshop is affordable. The build order and the site record are returned. | `plan = 3`<br>`ret = 0x13`<br>returns `0x13` | `amt_PssblGebaeudeBauen` `gm_CalcBuildingCost` | `0x00498ac4` |
 | 19 | Site for a new workshop? | automatic | `site_ok && (price - funds) * 4 < price` | Ask for a loan | Less than a quarter is missing. The loan request here is made with parent id 0, not 0x13. | `plan = 3`<br>`shortfall = price - funds` | `amt_PssblGebaeudeBauen` `gm_CalcBuildingCost` | `0x00498afa` |
 | 20 | Site for a new workshop? | automatic | `site_ok` | Rejected (returns 0) | The new workshop is too expensive. | returns `0` | `amt_PssblGebaeudeBauen` `gm_CalcBuildingCost` | `0x00498ae2` |
-| 21 | Site for a new workshop? | automatic |  | Workshop for sale? | No building site is free, so the actor searches the buildings of its trade that are offered for sale (action 0x1b). |  | `gm_MapEntityStatRange` `gm_MapZunftToBuildingCategory` `gm_StartFilteredEntitySearch` `he_StartHandlungSearch` `amt_PssblGebaeudeBauen` `gm_GetOppositeStatIndex` `he_fn_Handlung` `gm_FindNextFilteredEntity` | `0x00498b09` |
+| 21 | Site for a new workshop? | automatic |  | Workshop for sale? | No building site is free, so the actor searches the buildings of its trade that are offered for sale (action 0x1b). |  | `gm_MapEntityStatRange` `gm_MapZunftToBuildingCategory` `gm_StartFilteredEntitySearch` `he_ff_Handlung` `amt_PssblGebaeudeBauen` `gm_GetOppositeStatIndex` `he_fn_Handlung` `gm_FindNextFilteredEntity` | `0x00498b09` |
 | 22 | Workshop for sale? | automatic | `!sale_found` | Rejected (returns 0) | Nothing suitable is for sale. | returns `0` |  | `0x00498c05` |
 | 23 | Workshop for sale? | automatic | `sale_price <= funds` | Selected (returns 0x13, 0x11 or 0x33) | The character can pay the asking price and will buy the workshop. out1 = {type 4, building id, 1}, out2 = {type 8, serial of the sale action}. | `plan = 4`<br>`ret = 0x13`<br>returns `0x13` |  | `0x00498bd8` |
 | 24 | Workshop for sale? | automatic | `sale_loan_ok` | Ask for a loan | The missing share is small enough. The tolerated gap shrinks when the asking price is above the building's value. | `plan = 4`<br>`shortfall = sale_price - funds` | `gm_CalculateGebaeudeValue` | `0x00498c3d` |
@@ -114,7 +114,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `start` | ai_StartBetriebBauen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
+| `start` | am_PssblBetriebBauen() | ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method. |
 
 ## Variables
 
@@ -145,17 +145,17 @@ stateDiagram-v2
 | `loan_ret` | input | int | 51 |  | Return value of am_PssblKreditNehmen. |
 | `shortfall` | output | int | 0 |  | Amount written to the loan request (type 0x12). |
 | `plan` | output | int | 0 | 0 = nothing, 1 = home first, 2 = enlarge workshop, 3 = new workshop, 4 = buy workshop for sale | What the callback settled on. |
-| `ret` | output | int | 0 |  | Return value of ai_StartBetriebBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
+| `ret` | output | int | 0 |  | Return value of am_PssblBetriebBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBetriebBauen` | native disassembly | EXACT | GOLDTL `0x00498670` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
+| `am_PssblBetriebBauen` | native disassembly | EXACT | GOLDTL `0x00498670` | [`ai_methoden.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_methoden.c) |
 
 ## Notes
 
-- Transitions were read from the GOLDTL disassembly at 0x00498670; ai_StartBetriebBauen agrees with it.
+- Transitions were read from the GOLDTL disassembly at 0x00498670; am_PssblBetriebBauen agrees with it.
 - The home-first branch passes two cleared records to am_PssblWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).
 - The guild slot comes from gm_MapBuildingCatToGuildSlot(prototype category) (spiel.c, GOLDTL 0x00507910), the skill value from gm_CheckStatLevel and gm_GetOppositeStatIndex. Guild slot 7 is building category 7, which in A_Geb.dat holds only the church buildings: types 20 Kirche "Church", 21 Dom "Abbey" and 22 Kathedrale "Cathedral" (Text_D_Gebaeude.res 0x5a6, 0x5b4, 0x5c2). A church is not enlarged in place: its next type is built as a new building.
 - The run callback of method 0x13 is outside this slice part.

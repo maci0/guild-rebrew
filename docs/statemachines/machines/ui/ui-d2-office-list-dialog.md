@@ -101,7 +101,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `office_kind` | input | int | 1 | 0 = slots with kind byte 5, 6 or 7, 1 = amt_FindOfficeSlotsByKind(kind, 6), 7 = amt_CollectOfficeGroup7(0, 6), 8 = amt_FindOfficeSlotsByKind(8, 5), 9 = invalid | First argument. Selects the row source. |
+| `office_kind` | input | int | 1 | 0 = slots with kind byte 5, 6 or 7, 1 = amt_GetAmtGroupByClass(kind, 6), 7 = amt_GetEhrenaemter(0, 6), 8 = amt_GetAmtGroupByClass(8, 5), 9 = invalid | First argument. Selects the row source. |
 | `count` | input | int | 3 | 0..8 | Rows found by the rebuild. |
 | `row_has_ent` | input | bool | 1 |  | The row under the cursor has a person record pointer. |
 | `row_valid` | input | bool | 1 |  | The first word of that person record is not 0xffff. |

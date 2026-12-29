@@ -350,7 +350,7 @@
     "reason": "Clock carry (gm_AddTime, sim_AdvanceGameClock). Also primary source of sim-create-citizen, sim-find-and-match-parents, sim-service-building-cursor, gm-head-icon-table and gm-spieler-reserved-flag, and of the move-in transitions of gm-spieler-residence-link. sim_LookForResidence, sim_UpdateSimStats, sim_IsUnrelated and the directory walkers keep no state between calls. Also a source of server-game-loop-tick, which calls sim_AdvanceGameClock and sim_SetSyncParams. Also part of meisterpruefung-trigger through gm_CalcActionCompletionTime, its training-progress guard. The health getters, gm_CompareGameTime and gm_GetElapsedMinutes keep no state."
   },
   {
-    "functions": ["gm_CanEvaluateMaster"],
+    "functions": ["ai_IsMeister"],
     "verdict": "stateless",
     "reason": "One predicate over a character slot (role 1 or 2, has occupation and home building, owner not role 7, shard test in network games). Reads only, nothing persists and nothing is dispatched."
   }

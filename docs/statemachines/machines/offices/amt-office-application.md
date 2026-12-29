@@ -68,8 +68,8 @@ stateDiagram-v2
 | 10 | Check on execution | automatic | `alt_named` | No application | An alternate seat was named but one of the two seats no longer passes its test, so the whole application is refused, with no fallback to the seat still open. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
 | 11 | Check on execution | automatic | `primary_b ? seat_b_open : seat_a_open` | Applicant registered | No alternate seat: primary seat must have holder -1, status 3 and count below 4. | `applied = 1`<br>`seats_counted = 1`<br>`reply = 1` |  | `0x004e8179` |
 | 12 | Check on execution | automatic |  | No application | The seat is no longer vacant and open, so the application is refused. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
-| 13 | Applicant registered | appointed |  | No application | The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role. | `applied = 0` |  | `amt_ApplyOfficeAssignment:81` |
-| 14 | Applicant registered | dropped |  | No application | The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots. | `applied = 0` |  | `amt_ReleaseEntityOffices:21` |
+| 13 | Applicant registered | appointed |  | No application | The applicant got the office, so the application is settled. amt_ExSetAmtInst clears +0x168 when it equals the new role. | `applied = 0` |  | `amt_ExSetAmtInst:81` |
+| 14 | Applicant registered | dropped |  | No application | The application is dropped without an appointment. Done by amt_GarbageAmt, amt_GarbageInJail or the attribute change sent by amt_SyncAllOfficeSlots. | `applied = 0` |  | `amt_GarbageInJail:21` |
 
 ## Events
 

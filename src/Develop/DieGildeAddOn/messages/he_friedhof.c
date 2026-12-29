@@ -266,7 +266,7 @@ void he_RunAction0x93(char* e);
 void he_ResetActionEndTime(char*);
 #endif
 void cm_RequestChangeFloat(int, int, float);
-void* he_StartHandlungSearch(int, ...);
+void* he_ff_Handlung(int, ...);
 void* he_fn_Handlung(void);
 void he_FreeHandlungsEinheit(char*);
 void gm_AddTime(void*, int, int, int);
@@ -286,7 +286,7 @@ extern int gm_AmountToUnits(int, unsigned char);
 extern void cm_SendCopyEntityData(void*);
 void cm_RequestChangeBits(int, int, int, int, int);
 int gm_CompareGameTime(void* first_time, void* second_time);
-int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+int he_OpenForm(char*, int, int, char*, int);
 void d3snd_QueueSound(int, int, char*, int, int);
 void* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 extern int gm_GetSeason(int* p);
@@ -419,7 +419,7 @@ void he_StartAction0x88(char* u)
 	if (u[0x78] & 4) {
 		return;
 	}
-	for (o = he_StartHandlungSearch(1, 0, 0x88); o != 0; o = he_fn_Handlung()) {
+	for (o = he_ff_Handlung(1, 0, 0x88); o != 0; o = he_fn_Handlung()) {
 		if (((char*) o) != u && o->house == ((HE_ACTION_RECORD*) u)->house &&
 			o->f_b0 == ((HE_ACTION_RECORD*) u)->f_b0) {
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
@@ -580,7 +580,7 @@ void he_StartHauchDesVerfalls(char* e)
 		return;
 	}
 	p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
-	for (o = he_StartHandlungSearch(1, 0, 0x89); o != 0; o = he_fn_Handlung()) {
+	for (o = he_ff_Handlung(1, 0, 0x89); o != 0; o = he_fn_Handlung()) {
 		if (((char*) o) != e && o->house == ((HE_ACTION_RECORD*) e)->house &&
 			o->f_b0 == ((HE_ACTION_RECORD*) e)->f_b0) {
 			if (p != 0) {
@@ -1031,7 +1031,7 @@ void he_HandleDeathPactPrompt(char* u)
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		if (*(char**) (u + 0x74) == 0) {
-			d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
+			he_OpenForm(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		}
 		if (*(char**) (u + 0x74) == 0) {
 			he_FreeHandlungsEinheit(u);
@@ -1089,7 +1089,7 @@ int he_HasNoActiveAction0x88(ENTITY_SLOT* a, char* b)
 {
 	HE_ACTION_RECORD* u;
 
-	for (u = he_StartHandlungSearch(1, 0, 0x88); u != 0; u = he_fn_Handlung()) {
+	for (u = he_ff_Handlung(1, 0, 0x88); u != 0; u = he_fn_Handlung()) {
 		if (*(int*) (b + 4) == u->house && u->f_b0 == a->entity_id.s32) {
 			return 0;
 		}
@@ -1664,7 +1664,7 @@ void he_StartAction0x90(char* u)
 		return;
 	}
 	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
-	for (o = he_StartHandlungSearch(2, 0, 0x90, 3, ((HE_ACTION_RECORD*) u)->f_10); o != 0; o = he_fn_Handlung()) {
+	for (o = he_ff_Handlung(2, 0, 0x90, 3, ((HE_ACTION_RECORD*) u)->f_10); o != 0; o = he_fn_Handlung()) {
 		if (o != u) {
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			return;
@@ -1980,7 +1980,7 @@ void he_UpdateNecromancerFog(char* u)
 	EVT_SCRIPT_RECORD* o;
 	int saved;
 
-	q = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
+	q = he_ff_Handlung(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_10);
 	if (e == 0 || e->scene_object.p == 0 || q == 0 || q->action_state == -2 || q->action_state == -1) {
 		o = evt_FindById(((HE_ACTION_RECORD*) u)->f_b0);
@@ -2150,7 +2150,7 @@ void he_RunMeisterpruefung(char* a)
 		return;
 	case 0:
 		if (*(int*) (a + 0x74) == 0) {
-			d2_CreateActionPopupSlot(a, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
+			he_OpenForm(a, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		}
 		if (*(int*) (a + 0x74) == 0) {
 			he_FreeHandlungsEinheit(a);
@@ -2399,7 +2399,7 @@ int he_HasActiveGrabpflege(char* p, int a, int b)
 {
 	HE_ACTION_RECORD* r;
 
-	for (r = he_StartHandlungSearch(2, 3, *(int*) (p + 1), 0, 0x8d); r != 0; r = he_fn_Handlung()) {
+	for (r = he_ff_Handlung(2, 3, *(int*) (p + 1), 0, 0x8d); r != 0; r = he_fn_Handlung()) {
 		if (r->f_b0 == a && r->f_b4.u8 == b) {
 			return 1;
 		}

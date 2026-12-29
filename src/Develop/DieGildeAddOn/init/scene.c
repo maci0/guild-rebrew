@@ -544,7 +544,7 @@ void d3_RegisterObject(char* o);
 void d3_SetObjectPosition(char* o, float* pos);
 void d3_SetObjectAngle(char* o, float* rot);
 char init_LoadStadtScene(const char*);
-void srv_InitBuildingTypeTable(void);
+void amt_Open(void);
 void init_AllocGebaeude(int sceneObject);
 void cm_RequestAllocRaum(int, int, int, int);
 void gm_AssignBuildingOwner(void*, int, int);
@@ -2038,7 +2038,7 @@ void amt_CalcOfficeHolderAges(int n, int* dst, int* src)
 	j = gm_RandomMod(15);
 	for (i = 0; i < n; i++) {
 		amt_GetAmtInstById(src[i], buf);
-		dst[i] = t[j] - amt_GetRoleLevel((unsigned char) buf[8]) / 2;
+		dst[i] = t[j] - amt_GetLevelOfAmt((unsigned char) buf[8]) / 2;
 		j = (j + 1) % 15;
 	}
 }
@@ -2119,7 +2119,7 @@ int init_Stadtaemter(void)
 		if (found >= 0xc) {
 			break;
 		}
-		if (gm_IsNpcEntityState(p) != 0) {
+		if (ai_IsSimulated(p) != 0) {
 			if (((ENTITY_SLOT*) p)->entity_state.u8 != 5) {
 				office_holder_slots[found] = (int) p;
 				found++;
@@ -3320,7 +3320,7 @@ int init_Manual(char* map)
 	if (init_LoadStadtScene(map) == 0) {
 		return 1;
 	}
-	srv_InitBuildingTypeTable();
+	amt_Open();
 	cm_InitCrimeRecords();
 #if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 	/* The German build removes no language folder from the city scene. */

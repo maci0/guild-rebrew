@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 2, local slot, 0, 0x26) found a passed exam whose diploma is still on its way."
+      "doc": "he_ff_Handlung(2, 2, local slot, 0, 0x26) found a passed exam whose diploma is still on its way."
     },
     {
       "name": "grade_ok",
@@ -150,7 +150,7 @@
         "d2_LoadForm",
         "d2_CenterDialogWindows",
         "gm_CalcActionCompletionTime",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The player asks about the Meisterpruefung (master examination) at home."
     },

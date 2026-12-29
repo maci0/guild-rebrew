@@ -191,7 +191,7 @@
       "event": "create",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_FreeHandlungsEinheit"
       ],
       "src": "he_AllocBefoerdern:8",

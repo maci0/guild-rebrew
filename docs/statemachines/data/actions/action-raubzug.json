@@ -290,7 +290,7 @@
       "event": "tick",
       "guard": "!cmd_pending && arrest_valid",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_GetCommandResult",
         "cm_RequestLinkEvidence",
         "gm_AddTime"
@@ -312,7 +312,7 @@
       "event": "tick",
       "guard": "patrol_holds == 2",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The patrol action that held the raiders no longer exists, so the raid is aborted.",
       "src": "0x0056f360"

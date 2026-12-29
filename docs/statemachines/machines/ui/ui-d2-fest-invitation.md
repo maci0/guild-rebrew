@@ -60,8 +60,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Look for a planned feast | call | `planned` | Feast summary | A feast is already planned, so the player only sees who is invited and what was ordered. |  | `he_StartHandlungSearch` `gm_LookupEntityRecordById` `gm_ResolveDinnerParty` | `0x005c2264` |
-| 1 | Look for a planned feast | call |  | Choose first feast option | No feast is planned yet, so planning starts with the first choice. |  | `he_StartHandlungSearch` `gm_ff_Objekt` `d2_LoadForm` | `0x005c19eb` |
+| 0 | Look for a planned feast | call | `planned` | Feast summary | A feast is already planned, so the player only sees who is invited and what was ordered. |  | `he_ff_Handlung` `gm_LookupEntityRecordById` `gm_ResolveDinnerParty` | `0x005c2264` |
+| 1 | Look for a planned feast | call |  | Choose first feast option | No feast is planned yet, so planning starts with the first choice. |  | `he_ff_Handlung` `gm_ff_Objekt` `d2_LoadForm` | `0x005c19eb` |
 | 2 | Choose first feast option | rmb |  | Dialog closed | The player right clicks and gives up planning the feast. |  | `d2_DestroyForm` `sv_ZoomOut` | `0x005c1adc` |
 | 3 | Choose first feast option | pick-option | `hasExtra` | Choose second feast option | The first choice is stored on the invitation record and the second list is offered. | `opt1 = choice` | `cm_RequestChangeAttribute` | `0x005c1b31` |
 | 4 | Choose first feast option | pick-option |  | Guest list | The first choice is stored. The residence lacks the object for the second list, so the second option is fixed to its last value (5) and the guest list opens. | `opt1 = choice`<br>`opt2 = 5` | `cm_RequestChangeAttribute` `d2_DestroyForm` `d2_LoadForm` | `0x005c1cff` |

@@ -95,7 +95,7 @@ stateDiagram-v2
 | `talent` | input | int | 0 | 0..7 | Third argument, talent index 0 to 4. |
 | `value` | input | int | 0 | 0..255 | Talent byte at player +0x80 + talent. |
 | `privilege` | input | bool | 0 |  | prv_EvalPriv(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19. |
-| `training` | input | bool | 0 |  | he_StartHandlungSearch(2, 2, local slot, 0, 0x60) found a running training action. |
+| `training` | input | bool | 0 |  | he_ff_Handlung(2, 2, local slot, 0, 0x60) found a running training action. |
 | `points` | input | int | 12 | 0..30 | Action points at player +0x194. |
 | `dragging` | input | bool | 0 |  | tp_d2_SelectedControl is nonzero: the player holds a control, so a right click does not close the sheet. |
 | `cost` | output | int | 0 |  | Action point cost shown and charged. |

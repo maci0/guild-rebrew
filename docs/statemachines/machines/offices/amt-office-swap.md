@@ -75,7 +75,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `args_ok` | input | bool | 1 |  | Initiator and both holders are given. |
-| `both_hold_office` | input | bool | 1 |  | srv_GetEntityOfficeSlot finds an office slot for each of the two. |
+| `both_hold_office` | input | bool | 1 |  | amt_GetAmtByPlayer finds an office slot for each of the two. |
 | `same_group_level` | input | bool | 1 |  | The role templates of the two offices have the same group (+4) and level (+8). |
 | `points` | input | int | 10 | 0..20 | Action points of the initiator, dword at +0x194. |
 | `holders_alive` | input | bool | 1 |  | At execution both slots are found among slots 0 to 29 and their holders exist. |

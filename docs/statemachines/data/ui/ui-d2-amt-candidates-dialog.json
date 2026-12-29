@@ -32,7 +32,7 @@
       "init": 1,
       "min": 0,
       "max": 8,
-      "doc": "Slots returned by amt_FindOfficeSlotsByKind or amt_CollectOfficeGroup7."
+      "doc": "Slots returned by amt_GetAmtGroupByClass or amt_GetEhrenaemter."
     },
     {
       "name": "candidate_valid",
@@ -164,9 +164,9 @@
       ],
       "calls": [
         "d2_ClearWindowChildren",
-        "amt_FindOfficeSlotsByKind",
-        "amt_CollectOfficeGroup7",
-        "he_StartHandlungSearch",
+        "amt_GetAmtGroupByClass",
+        "amt_GetEhrenaemter",
+        "he_ff_Handlung",
         "sim_GetPlayerHealth",
         "d2_DrawOfficeCandidateGrid",
         "d2_DrawPersonCardGrid"

@@ -81,7 +81,7 @@ int gm_CalcOwnerAndStockValue(void*, int);
 #if !defined(REBREW_GOLDDETL)
 int gm_CalculateGebaeudeValue(int, int);
 #endif
-int gm_CanEvaluateMaster(void* e);
+int ai_IsMeister(void* e);
 #if !defined(REBREW_GOLDDETL)
 int gm_CheckBuildingCategoryForItem(void*, int);
 #endif
@@ -139,13 +139,13 @@ void gv_AssignGraveyardField(void* o);
 unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
 #endif
 #if !defined(REBREW_GOLDDETL)
-int he_CountActiveTradeActions(void);
+int ai_eval_CurrentTransporterCount(void);
 #endif
 int he_HasNoActiveAction0x62(void* b);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
 #endif
-void* he_StartHandlungSearch(int n, ...);
+void* he_ff_Handlung(int n, ...);
 void* he_fn_Handlung(void);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 float hp_GetProdSellPriceFactor(void* a);
@@ -202,15 +202,15 @@ struct WORKER_RECOVERY_UNIT;
 void ai_CalcMeister(char* ent);
 void ai_PlanResourceRestock(int building, char* pkt);
 void ai_ClearUnusedPlannedStorage(OBJECT_INSTANCE* x);
-void ai_UpdateMeisterBuilding(Master47de* master);
-void ai_StartMeisterProduction(Master47de* master);
-void ai_RunResourceMaster(ENTITY_SLOT* meister);
+void ai_CalcMeisterHandwerk(Master47de* master);
+void ai_CalcMeisterKraut(Master47de* master);
+void ai_CalcMeisterMine(ENTITY_SLOT* meister);
 void ai_CalcMeisterWache(Master47de* master);
 int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits);
 void ai_CalcMeisterDiebe(ENTITY_SLOT* meister);
 void ai_CalcMeisterRaeuber(Master47de* master);
 void ai_CalcMeisterBank(Master47de* master);
-void ai_CalcMeisterLager(char* meister);
+void ai_CalcMeisterFern(char* meister);
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void ai_StartGrabpflege(char* obj);
 #endif
@@ -271,7 +271,7 @@ void ai_CalcMeister(char* ent)
 		 (*(GAME_TIMESTAMP*) &gm_ClockTimestampNow).minute < 30)) {
 		return;
 	}
-	if (gm_CanEvaluateMaster((char*) m) == 0) {
+	if (ai_IsMeister((char*) m) == 0) {
 		return;
 	}
 	if (!(m->flags & 1)) {
@@ -305,7 +305,7 @@ void ai_CalcMeister(char* ent)
 	if (gm_GetBuildingTypeCategory(m->bld->office) == 1 || gm_GetBuildingTypeCategory(m->bld->office) == 4) {
 		k = ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[m->bld->office].category;
 		if (k == 0xe || k == 8 || k == 0x20) {
-			ai_StartMeisterProduction(m);
+			ai_CalcMeisterKraut(m);
 		}
 		else if (k == 0x1d) {
 			ai_PlanMasterProduction(m);
@@ -314,11 +314,11 @@ void ai_CalcMeister(char* ent)
 			ai_RunWorkshopMaster(m);
 		}
 		else {
-			ai_UpdateMeisterBuilding(m);
+			ai_CalcMeisterHandwerk(m);
 		}
 	}
 	else if (gm_GetBuildingTypeCategory(m->bld->office) == 2) {
-		ai_RunResourceMaster((ENTITY_SLOT*) m);
+		ai_CalcMeisterMine((ENTITY_SLOT*) m);
 	}
 	else {
 		k = ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[m->bld->office].category;
@@ -335,7 +335,7 @@ void ai_CalcMeister(char* ent)
 			ai_CalcMeisterBank(m);
 		}
 		else if (k == 9) {
-			ai_CalcMeisterLager((char*) m);
+			ai_CalcMeisterFern((char*) m);
 		}
 	}
 }
@@ -419,7 +419,7 @@ void ai_ClearUnusedPlannedStorage(OBJECT_INSTANCE* x)
 }
 
 /* ================================================================ */
-/* [4] ai_UpdateMeisterBuilding.c (0x0047e270) */
+/* [4] ai_CalcMeisterHandwerk.c (0x0047e270) */
 /* ================================================================ */
 /*
  * Production start for one building: probes the two crafting slots, resolves the goods record, then
@@ -459,7 +459,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x0047e270 */
 /* ADDRESS: GOLDDETL 0x0046d220 */
 /* ADDRESS: GOLDDE 0x0047edb0 */
-void ai_UpdateMeisterBuilding(Master47de* master)
+void ai_CalcMeisterHandwerk(Master47de* master)
 {
 	Bld* bld;
 	char name[0x100];
@@ -780,7 +780,7 @@ done:
 }
 
 /* ================================================================ */
-/* [5] ai_StartMeisterProduction.c (0x0047ebc0) */
+/* [5] ai_CalcMeisterKraut.c (0x0047ebc0) */
 /* ================================================================ */
 /*
  * AI master variant of the production start: probes both crafting slots,
@@ -824,7 +824,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x0047ebc0 */
 /* ADDRESS: GOLDDETL 0x0046db70 */
 /* ADDRESS: GOLDDE 0x0047f700 */
-void ai_StartMeisterProduction(Master47de* master)
+void ai_CalcMeisterKraut(Master47de* master)
 {
 	Bld47ebc0* bld;
 	int prod;
@@ -1228,7 +1228,7 @@ done:
 }
 
 /* ================================================================ */
-/* [6] ai_RunResourceMaster.c (0x0047f6b0) */
+/* [6] ai_CalcMeisterMine.c (0x0047f6b0) */
 /* ================================================================ */
 /* AI: production pass of a Meister in a raw material building (type category 2). */
 
@@ -1292,7 +1292,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x0047f6b0 */
 /* ADDRESS: GOLDDETL 0x0046e660 */
 /* ADDRESS: GOLDDE 0x004801f0 */
-void ai_RunResourceMaster(ENTITY_SLOT* meister)
+void ai_CalcMeisterMine(ENTITY_SLOT* meister)
 {
 	OBJECT_INSTANCE* prod;
 	OBJECT_INSTANCE* craft;
@@ -1400,7 +1400,7 @@ void ai_RunResourceMaster(ENTITY_SLOT* meister)
 	}
 
 	action_found = 0;
-	action = he_StartHandlungSearch(2, 0, 9, 3, ((BUILDING_RECORD*) meister->home_building.p)->entity_id.s32);
+	action = he_ff_Handlung(2, 0, 9, 3, ((BUILDING_RECORD*) meister->home_building.p)->entity_id.s32);
 	if (action != 0) {
 		if (meister->f_17c.p != action) {
 			he_AssignActionSlot(
@@ -2400,14 +2400,14 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 				break;
 			}
 			if (free_hits >= 3) {
-				for (t = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
+				for (t = he_ff_Handlung(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 					 t = he_fn_Handlung()) {
 					if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 						break;
 					}
 				}
 				if (t == 0) {
-					for (t = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
+					for (t = he_ff_Handlung(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 						 t = he_fn_Handlung()) {
 						if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 							break;
@@ -2415,7 +2415,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 					}
 				}
 				if (t == 0) {
-					for (t = he_StartHandlungSearch(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
+					for (t = he_ff_Handlung(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 						 t = he_fn_Handlung()) {
 						if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 							break;
@@ -2477,21 +2477,20 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 			return 0;
 		}
 	}
-	for (t = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
-		 t = he_fn_Handlung()) {
+	for (t = he_ff_Handlung(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0; t = he_fn_Handlung()) {
 		if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 			break;
 		}
 	}
 	if (t == 0) {
-		for (t = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
+		for (t = he_ff_Handlung(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 			 t = he_fn_Handlung()) {
 			if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 				break;
 			}
 		}
 		if (t == 0) {
-			for (t = he_StartHandlungSearch(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
+			for (t = he_ff_Handlung(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 				 t = he_fn_Handlung()) {
 				if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 					break;
@@ -2791,12 +2790,12 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 				}
 				if (objekt &&
 					(objekt->f_37 >= 0x5f || !((float) objekt->f_37 < gm_RandomMod(20) + objekt->f_36.u8 * 2.0f))) {
-					handlung = he_StartHandlungSearch(2, 0, 0x40, 3, HOME->entity_id.s32);
+					handlung = he_ff_Handlung(2, 0, 0x40, 3, HOME->entity_id.s32);
 					while (handlung && handlung->f_ac.s32 != ziel->entity_id.s32) {
 						handlung = he_fn_Handlung();
 					}
 					if (!handlung) {
-						handlung = he_StartHandlungSearch(2, 0, 0x3f, 3, HOME->entity_id.s32);
+						handlung = he_ff_Handlung(2, 0, 0x3f, 3, HOME->entity_id.s32);
 						while (handlung && handlung->f_ac.s32 != ziel->entity_id.s32) {
 							handlung = he_fn_Handlung();
 						}
@@ -2850,12 +2849,12 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 					}
 					return;
 				}
-				handlung = he_StartHandlungSearch(2, 0, 0x40, 3, HOME->entity_id.s32);
+				handlung = he_ff_Handlung(2, 0, 0x40, 3, HOME->entity_id.s32);
 				while (handlung && handlung->f_ac.s32 != ziel->entity_id.s32) {
 					handlung = he_fn_Handlung();
 				}
 				if (!handlung) {
-					handlung = he_StartHandlungSearch(2, 0, 0x3f, 3, HOME->entity_id.s32);
+					handlung = he_ff_Handlung(2, 0, 0x3f, 3, HOME->entity_id.s32);
 					while (handlung && handlung->f_ac.s32 != ziel->entity_id.s32) {
 						handlung = he_fn_Handlung();
 					}
@@ -2977,7 +2976,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 				}
 			}
 			if (gm_ff_Objekt(HOME->object_list_head.s32, 1, 0, 0x65) && ziel && HOME->f_65.s32 == -1) {
-				if (he_StartHandlungSearch(2, 0, 0x3c, 3, HOME->entity_id.s32)) {
+				if (he_ff_Handlung(2, 0, 0x3c, 3, HOME->entity_id.s32)) {
 					return;
 				}
 				sprintf(
@@ -3480,7 +3479,7 @@ void ai_CalcMeisterBank(Master47de* master)
 		return;
 	}
 	n = 0;
-	if (he_StartHandlungSearch(2, 0, 0x23, 3, ((BUILDING_RECORD*) e->home_building.p)->entity_id.s32)) {
+	if (he_ff_Handlung(2, 0, 0x23, 3, ((BUILDING_RECORD*) e->home_building.p)->entity_id.s32)) {
 		do {
 			n++;
 		} while (he_fn_Handlung());
@@ -3613,7 +3612,7 @@ stock_done:
 }
 
 /* ================================================================ */
-/* [12] ai_CalcMeisterLager.c (0x00482f20) */
+/* [12] ai_CalcMeisterFern.c (0x00482f20) */
 /* ================================================================ */
 #if defined(REBREW_GOLD)
 #define MEISTER_ID(master) (((ENTITY_SLOT*) (master))->entity_id.u32)
@@ -3658,7 +3657,7 @@ int ai_GetMaxActiveTradeActions(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 unsigned char* gv_FindLowestCostSlot(void* e, unsigned char lim);
-int he_CountActiveTradeActions(void);
+int ai_eval_CurrentTransporterCount(void);
 void he_MessageBoxQuickjump(int a, int b, void* text, int c, int d, int e, int f, int g, int h);
 float hp_GetProdSellPriceFactor(void* a);
 void io_sprintf(void* out, int id, ...);
@@ -3669,7 +3668,7 @@ void ai_TryHireWorker(ENTITY_SLOT* e);
 #endif
 /* ADDRESS: GOLDDETL 0x00471ed0 */
 /* ADDRESS: GOLDDE 0x00483a60 */
-void ai_CalcMeisterLager(char* meister)
+void ai_CalcMeisterFern(char* meister)
 {
 	int flag;
 	char* warehouse;
@@ -3718,7 +3717,7 @@ void ai_CalcMeisterLager(char* meister)
 			if (((OBJECT_INSTANCE*) cart)->f_1c.s32 != *(int*) (*(char**) (meister + 0x16c) + 1)) {
 				continue;
 			}
-			for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (*(char**) (meister + 0x16c) + 1)); e != 0;
+			for (e = he_ff_Handlung(2, 0, 0xb, 3, *(int*) (*(char**) (meister + 0x16c) + 1)); e != 0;
 				 e = he_fn_Handlung()) {
 				if (((HE_ACTION_RECORD*) e)->f_ac.s32 == ((OBJECT_INSTANCE*) cart)->entity_id.s32) {
 					break;
@@ -3817,7 +3816,7 @@ void ai_StartGrabpflege(char* obj)
 		return;
 	}
 	((ENTITY_SLOT*) obj)->f_1b4.s32 |= 0x800;
-	if (he_StartHandlungSearch(2, 0, 0x8d, 3, *(int*) ((char*) ((ENTITY_SLOT*) obj)->home_building.s32 + 1)) != 0) {
+	if (he_ff_Handlung(2, 0, 0x8d, 3, *(int*) ((char*) ((ENTITY_SLOT*) obj)->home_building.s32 + 1)) != 0) {
 		return;
 	}
 	e = (char*) gv_FindLowestCostSlot((char*) ((ENTITY_SLOT*) obj)->home_building.s32, (gm_RandomMod(0x40) + 0x80));
@@ -4915,7 +4914,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 			gm_eval_SlotVoll(craft, ai_MeisterReqTables.ai_ResourceRequests[i].goods_id, 0xf4240);
 	}
 
-	for (action = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (entity->home_building.p + 1)); action != 0;
+	for (action = he_ff_Handlung(2, 0, 0xb, 3, *(int*) (entity->home_building.p + 1)); action != 0;
 		 action = he_fn_Handlung()) {
 		actor = gm_FindRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (actor == 0) {
@@ -4967,7 +4966,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	kind =
 		((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 8 || kind == 0xe) {
-		for (action = he_StartHandlungSearch(2, 0, 0x14, 3, *(int*) (entity->home_building.p + 1)); action != 0;
+		for (action = he_ff_Handlung(2, 0, 0x14, 3, *(int*) (entity->home_building.p + 1)); action != 0;
 			 action = he_fn_Handlung()) {
 			for (i = 0; i < ai_SupplyReqLen; i++) {
 				if (ai_MeisterReqTables.ai_ResourceRequests[i].goods_id != (int) *(unsigned short*) (action + 0xae)) {
@@ -4983,7 +4982,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	kind =
 		((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 8) {
-		for (action = he_StartHandlungSearch(2, 0, 0x15, 3, *(int*) (entity->home_building.p + 1)); action != 0;
+		for (action = he_ff_Handlung(2, 0, 0x15, 3, *(int*) (entity->home_building.p + 1)); action != 0;
 			 action = he_fn_Handlung()) {
 			for (i = 0; i < ai_SupplyReqLen; i++) {
 				if (ai_MeisterReqTables.ai_ResourceRequests[i].goods_id != (int) *(unsigned short*) (action + 0xae)) {
@@ -4999,7 +4998,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	kind =
 		((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0x1d || kind == 0x1f) {
-		for (action = he_StartHandlungSearch(2, 0, 0x8c, 3, *(int*) (entity->home_building.p + 1)); action != 0;
+		for (action = he_ff_Handlung(2, 0, 0x8c, 3, *(int*) (entity->home_building.p + 1)); action != 0;
 			 action = he_fn_Handlung()) {
 			for (i = 0; i < ai_SupplyReqLen; i++) {
 				if (ai_MeisterReqTables.ai_ResourceRequests[i].goods_id !=
@@ -5124,7 +5123,7 @@ void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 			ai_SupplyReqLen++;
 		}
 	}
-	for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (a->home_building.p + 1)); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(2, 0, 0xb, 3, *(int*) (a->home_building.p + 1)); e != 0; e = he_fn_Handlung()) {
 		r = gm_FindRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (r == 0) {
 			continue;
@@ -5436,7 +5435,7 @@ void ai_BuildFernTradeLists(void* actorArg, char* buildingPtr, int skipSell)
 			ai_MeisterReqTables.ai_ResourceRequests[i].margin = -1000000.0f;
 		}
 	}
-	rec = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (actor->home_building.p + 1));
+	rec = he_ff_Handlung(2, 0, 0xb, 3, *(int*) (actor->home_building.p + 1));
 	while (rec) {
 		recs2 = gm_FindRecordById(*(int*) (rec + 0xac));
 		if (recs2) {
@@ -6126,7 +6125,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		}
 		n++;
 	}
-	slot = he_StartHandlungSearch(2, 0, 6, 3, *(int*) (meister->home_building.p + 1));
+	slot = he_ff_Handlung(2, 0, 6, 3, *(int*) (meister->home_building.p + 1));
 	if (slot != 0) {
 		sp = slot + 0xb0;
 		for (i = 0xc; i != 0; i--) {
@@ -6472,8 +6471,7 @@ void ai_MeisterLagerBauen(char* building, ENTITY_SLOT* owner, int chance)
 	}
 	x = *(unsigned char*) (building + 0x1c);
 	y = *(unsigned char*) (building + 0x1d);
-	for (it = he_StartHandlungSearch(2, 0, 0x12, 3, *(int*) (owner->home_building.p + 1)); it != 0;
-		 it = he_fn_Handlung()) {
+	for (it = he_ff_Handlung(2, 0, 0x12, 3, *(int*) (owner->home_building.p + 1)); it != 0; it = he_fn_Handlung()) {
 		x += it->f_b0;
 		y += it->f_b4.s32;
 	}
@@ -6569,7 +6567,7 @@ void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 	if ((gm_RandomMod(100) & 0xffff) < chance) {
 		return;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x13, 3, *(int*) (entity->home_building.p + 1)) != 0) {
+	if (he_ff_Handlung(2, 0, 0x13, 3, *(int*) (entity->home_building.p + 1)) != 0) {
 		return;
 	}
 	if (*(int*) (slot + 0xe) >= 3) {
@@ -6675,7 +6673,7 @@ void ai_CancelBlockedActions(ENTITY_SLOT* workshop_entity, int action_kind)
 	int plan_index;
 	int entity_slot_index;
 
-	for (blocked_action = he_StartHandlungSearch(2, 0, action_kind, 3, *(int*) (workshop_entity->home_building.p + 1));
+	for (blocked_action = he_ff_Handlung(2, 0, action_kind, 3, *(int*) (workshop_entity->home_building.p + 1));
 		 blocked_action != 0;
 		 blocked_action = he_fn_Handlung()) {
 		found = 0;
@@ -6801,7 +6799,7 @@ void ai_DispatchMeisterAction(int* actionCtx_)
 			extra = actionCtx[8];
 		}
 		n += extra;
-		for (rec = he_StartHandlungSearch(2, 0, 0x28, 3, *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1)); rec != 0;
+		for (rec = he_ff_Handlung(2, 0, 0x28, 3, *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1)); rec != 0;
 			 rec = he_fn_Handlung()) {
 			v = (int) plt_FindPlantById((char*) base, *(int*) (rec + 0xb8));
 			if (v != 0 && *(unsigned short*) (v + 0xa) == *(int*) actionCtx[2]) {
@@ -6967,7 +6965,7 @@ void ai_DispatchMeisterAction(int* actionCtx_)
 		actionCtx[7]++;
 		return;
 	}
-	rec = he_StartHandlungSearch(2, 0, actionCtx[0], 3, *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1));
+	rec = he_ff_Handlung(2, 0, actionCtx[0], 3, *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1));
 	while (rec != 0) {
 		if ((actionCtx[0] == 4 && *(unsigned short*) (rec + 0xac) == *(int*) actionCtx[2]) ||
 			(actionCtx[0] == 8 && *(unsigned short*) (rec + 0xac) == *(int*) actionCtx[2]) ||
@@ -7615,14 +7613,14 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 				if (object_type_id == 0x136) {
 					n136++;
 				}
-				u = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (e->home_building.p + 1));
+				u = he_ff_Handlung(2, 0, 0xb, 3, *(int*) (e->home_building.p + 1));
 				while (u != 0) {
 					if (u->f_ac.s32 == *(int*) (slot + 2)) {
 						goto next;
 					}
 					u = he_fn_Handlung();
 				}
-				u = he_StartHandlungSearch(2, 0, 0xf, 2, *(unsigned short*) (e->home_building.p + 0x27));
+				u = he_ff_Handlung(2, 0, 0xf, 2, *(unsigned short*) (e->home_building.p + 0x27));
 				while (u != 0) {
 					if (u->f_ac.s32 == *(int*) (slot + 2)) {
 						goto next;
@@ -7844,7 +7842,7 @@ void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 	BUILDING_RECORD* o;
 	OBJECT_INSTANCE* q;
 
-	if (gm_CanEvaluateMaster((char*) e) == 0) {
+	if (ai_IsMeister((char*) e) == 0) {
 		return;
 	}
 	if ((e->f_1b4.u8 & 1) == 0) {
@@ -8194,7 +8192,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 			}
 
 			/* 0x06b5-0x06e4: is the cart already in use? */
-			handlung = he_StartHandlungSearch(2, 0, 0xb, 3, HOME->entity_id.s32);
+			handlung = he_ff_Handlung(2, 0, 0xb, 3, HOME->entity_id.s32);
 			while (handlung && handlung->f_ac.s32 != objekt_b->entity_id.s32) {
 				handlung = he_fn_Handlung();
 			}
@@ -8203,7 +8201,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				anzahl = 0;
 				n = 0;
 				memset(&m, 0, sizeof(m));
-				if (he_CountActiveTradeActions() > ai_GetMaxActiveTradeActions()) {
+				if (ai_eval_CurrentTransporterCount() > ai_GetMaxActiveTradeActions()) {
 					*(unsigned char*) ((char*) &m + 0x9d) = 1;
 				}
 				for (i = 0; i < 3; i++) {
@@ -8830,7 +8828,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 			}
 
 			/* is the cart already in use? */
-			handlung = he_StartHandlungSearch(2, 0, 0xb, 3, HOME->entity_id.s32);
+			handlung = he_ff_Handlung(2, 0, 0xb, 3, HOME->entity_id.s32);
 			while (handlung && handlung->f_ac.s32 != objekt_b->entity_id.s32) {
 				handlung = he_fn_Handlung();
 			}
@@ -8839,7 +8837,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				anzahl = 0;
 				n = 0;
 				memset(&m, 0, sizeof(m));
-				if (he_CountActiveTradeActions() > ai_GetMaxActiveTradeActions()) {
+				if (ai_eval_CurrentTransporterCount() > ai_GetMaxActiveTradeActions()) {
 					*(unsigned char*) ((char*) &m + 0x9d) = 1;
 				}
 				for (i = 0; i < 3; i++) {
@@ -9392,7 +9390,7 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 			continue;
 		}
 		memset(&m, 0, 0xf8);
-		if (he_CountActiveTradeActions() > ai_GetMaxActiveTradeActions()) {
+		if (ai_eval_CurrentTransporterCount() > ai_GetMaxActiveTradeActions()) {
 			m.skip = 1;
 		}
 		for (i = 0; i < 3; i++) {
@@ -9715,7 +9713,7 @@ int ai_MeisterTradeFernEinkaufByRecipe(void* oArg, void* reqArg)
 			}
 			else {
 				memset(&m, 0, sizeof(m));
-				if (he_CountActiveTradeActions() > ai_GetMaxActiveTradeActions()) {
+				if (ai_eval_CurrentTransporterCount() > ai_GetMaxActiveTradeActions()) {
 					m.skip = 1;
 				}
 				for (j = 0; j < 3; j++) {

@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `pass` | ai_RunResourceMaster pass | One planning pass of the Meister. |
+| `pass` | ai_CalcMeisterMine pass | One planning pass of the Meister. |
 
 ## Variables
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunResourceMaster` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterMine` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 

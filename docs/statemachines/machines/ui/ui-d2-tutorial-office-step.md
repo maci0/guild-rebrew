@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | action0 |  | Office action type 1 triggered | The tutorial script wants the office event to start now. |  | `amt_TriggerOfficeActionByType` | `d2_RunTutorialOfficeStep:8` |
+| 0 | any state | action0 |  | Office action type 1 triggered | The tutorial script wants the office event to start now. |  | `amt_HackAmt` | `d2_RunTutorialOfficeStep:8` |
 | 1 | any state | action1 | `haveType5 && candidates > 0` | Applied for office | The tutorial script asks for an application: the first character slot in state 5 (a computer-controlled dynasty member) applies for the first office amt_SelectOfficeCandidates offers it. | `applied = 1` | `amt_SelectOfficeCandidates` `amt_RequestBewerbung` | `d2_RunTutorialOfficeStep:20` |
 | 2 | any state | action1 |  | Nothing applied | The tutorial asked for an application but no character is in state 5 or nothing is open to it. |  |  | `d2_RunTutorialOfficeStep:15` |
 

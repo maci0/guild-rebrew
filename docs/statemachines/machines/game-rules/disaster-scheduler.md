@@ -94,7 +94,7 @@ stateDiagram-v2
 | `meter` | internal | int | 0 | 0..100000 | State float [5], scaled by 100 here: the accumulated disaster pressure. |
 | `threshold` | internal | int | 1000 | 0..1000 | State float [6], scaled by 100: 10.0 minus 2.5 per difficulty step below 4. |
 | `gain` | input | int | 125 | 100..150 | This round: rand01 * [4] + [3], scaled by 100. With the init values 0.5 and 1.0 it is between 100 and 150. |
-| `running` | input | bool | 0 |  | he_StartHandlungSearch(1, 0, kind) finds an action of the started disaster kind still active. |
+| `running` | input | bool | 0 |  | he_ff_Handlung(1, 0, kind) finds an action of the started disaster kind still active. |
 | `pick` | input | int | 0 | 1..3 | Kind chosen from the 16 entry weight table: 1 plague, 2 fire, 3 storm. |
 | `last` | internal | int | 0 | 0..4 | State int [8]: kind of the last disaster, 0 before the first. |
 | `count` | output | int | 0 |  | State int [1]: number of disasters started. |

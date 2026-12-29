@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 | Idle | hour |  | Ready for the exam? | The hourly update reaches the character. For most kinds field +0x174 is set to 1 first; its meaning is not established. |  | `cm_RequestChangeAttribute` | `gm_UpdateEntityAgingAndTraining:1` |
 | 1 | Exam started | hour |  | Ready for the exam? | An hour has passed, and it is checked again whether the craftsman can take an exam. |  |  | `gm_UpdateEntityAgingAndTraining:1` |
 | 2 | Ready for the exam? | automatic | `kind == 6 \|\| kind == 7 \|\| kind >= 10` | Idle | Dynasty characters (kind 6 and 7) are not promoted here and only get field +0x174 set; kinds 10 and above are skipped. |  | `cm_RequestChangeAttribute` | `gm_UpdateEntityAgingAndTraining:60` |
-| 3 | Ready for the exam? | automatic | `!has_trade \|\| exam_running \|\| grade == 0 \|\| grade >= 6 \|\| !trained \|\| ap < 0` | Idle | No trade, an exam already under way, the top grade reached, training not finished or no action points. |  | `he_StartHandlungSearch` `gm_CalcActionCompletionTime` | `gm_UpdateEntityAgingAndTraining:35` |
+| 3 | Ready for the exam? | automatic | `!has_trade \|\| exam_running \|\| grade == 0 \|\| grade >= 6 \|\| !trained \|\| ap < 0` | Idle | No trade, an exam already under way, the top grade reached, training not finished or no action points. |  | `he_ff_Handlung` `gm_CalcActionCompletionTime` | `gm_UpdateEntityAgingAndTraining:35` |
 | 4 | Ready for the exam? | automatic |  | Exam started | The exam action for the next grade is started. | `ap -= 4`<br>`exams++` | `cm_SendCopyEntityData` `gm_ModifyHealth` | `gm_UpdateEntityAgingAndTraining:40` |
 
 ## Events
@@ -60,7 +60,7 @@ stateDiagram-v2
 | `kind` | input | int | 5 | 0..20 | Character kind byte. |
 | `has_trade` | input | bool | 1 |  | stat_category is not 0: the character has a trade. |
 | `grade` | input | int | 1 | 0..6 | gm_GetOppositeStatIndex of the trade level; must be 1 to 5 for a further exam. |
-| `exam_running` | input | bool | 0 |  | he_StartHandlungSearch finds an action of kind 0x24 for this character. |
+| `exam_running` | input | bool | 0 |  | he_ff_Handlung finds an action of kind 0x24 for this character. |
 | `trained` | input | bool | 0 |  | gm_CalcActionCompletionTime returned at least 1.0: the training for the next grade is complete. |
 | `ap` | internal | int | 4 | -8..16 | Action points of the character (+0x194); must not be negative. |
 | `exams` | output | int | 0 |  | Exams started. |

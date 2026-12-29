@@ -347,7 +347,7 @@
         "gm_GetBuildingTypeCategory",
         "d2_LoadForm",
         "gm_CalculateGebaeudeValue",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The panel opens. For a foreign building on sale the sale Handlung (type 0x1b) is looked up.",
       "src": "0x005c3ffd"

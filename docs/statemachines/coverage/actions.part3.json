@@ -406,7 +406,7 @@
     "reason": "Create handler of kind 0xb, called once by he_AllocHandlungsEinheit. Frees the record when another kind 0xb record for the same target building has the same f_ac, or when the f_ac record is gone; otherwise stamps, f_e8 = -1, due + gm_AddTime(0,1,0), then either delays by gm_AddTime(1,0x1e,0) (byte +0xf1 set) or sends a kind 0xf request and keeps its id in f_ec. Byte +0xf0 = 4 when the f_b4 entity exists, else 0. action_state stays 0."
   },
   {
-    "functions": ["he_StartHandlungSearch"],
+    "functions": ["he_ff_Handlung"],
     "verdict": "machine",
     "machine": "he-start-handlung-search"
   },
@@ -495,7 +495,7 @@
     "reason": "Create handler of kind 0x91, called once by he_AllocHandlungsEinheit. action_state = 0."
   },
   {
-    "functions": ["he_StartPamphlet"],
+    "functions": ["he_AllocPamphlet"],
     "verdict": "machine",
     "machine": "he-start-pamphlet",
     "reason": "Create handler of kind 0x35; its outcome is the first state of he_RunPamphlet (RUN:he_RunPamphlet). Also a source of action-0x35-pamphlet."

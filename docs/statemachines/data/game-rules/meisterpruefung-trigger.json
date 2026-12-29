@@ -45,7 +45,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch finds an action of kind 0x24 for this character."
+      "doc": "he_ff_Handlung finds an action of kind 0x24 for this character."
     },
     {
       "name": "trained",
@@ -130,7 +130,7 @@
       "to": "idle",
       "guard": "!has_trade || exam_running || grade == 0 || grade >= 6 || !trained || ap < 0",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_CalcActionCompletionTime"
       ],
       "doc": "No trade, an exam already under way, the top grade reached, training not finished or no action points.",

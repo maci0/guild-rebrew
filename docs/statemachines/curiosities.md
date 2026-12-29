@@ -464,7 +464,7 @@ Machine: [Worker training and regeneration dialog](machines/ui/ui-d2-worker-trai
 
 The office salary total stores the selected law's floating-point multiplier in an integer before multiplying any salaries. A multiplier below one becomes zero, while 1.05 and 1.1 both become one.
 
-Machine: [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) · Evidence: `GOLDTL 0x004ec710`, `amt_CalcTotalOfficeSalaries:4`, `amt_CalcTotalOfficeSalaries:9`, `amt_OfficePayLawMultipliers:1` · Basis: byte-verified C source
+Machine: [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) · Evidence: `GOLDTL 0x004ec710`, `amt_GetAmtCost:4`, `amt_GetAmtCost:9`, `amt_OfficePayLawMultipliers:1` · Basis: byte-verified C source
 
 ### Unpausing restores ambient volume without master scaling
 
@@ -626,7 +626,7 @@ Machine: [Neue Vorkommen suchen (search for new deposits) action](machines/actio
 
 The office allocator sends the appointment separately from the award announcement. The announcement requests an action with flag 1, but the popup allocator requires bit 8 and the title handler frees an announcement that has no popup.
 
-Machine: [Title award popup](machines/ui/ui-d2-title-award-popup.md) · Evidence: `GOLDTL 0x004ad6a0`, `GOLDTL 0x00545670`, `GOLDTL 0x0055b020`, `amt_AssignSpecialOffices:73`, `d2_CreateActionPopupSlot:7`, `d2_ShowTitleAward:73` · Basis: byte-verified C source
+Machine: [Title award popup](machines/ui/ui-d2-title-award-popup.md) · Evidence: `GOLDTL 0x004ad6a0`, `GOLDTL 0x00545670`, `GOLDTL 0x0055b020`, `amt_AssignSpecialOffices:73`, `he_OpenForm:7`, `d2_ShowTitleAward:73` · Basis: byte-verified C source
 
 ### Room controls can keep an earlier set of rights
 
@@ -760,7 +760,7 @@ Machine: [Scene editor free camera input](machines/engine3d/d3-free-camera-input
 
 After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The loop already takes the cursor modulo 768, so that block never runs.
 
-Machine: [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) · Evidence: `ai_StepEntityTurns:65`, `ai_StepEntityTurns:68` · Basis: byte-verified C source
+Machine: [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) · Evidence: `ai_UpdateNPCS:65`, `ai_UpdateNPCS:68` · Basis: byte-verified C source
 
 ### A quick start switch nobody can flip
 
@@ -1134,7 +1134,7 @@ Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Ev
 
 When an upgrade is missing a ware, the planner asks for that ware as a subgoal if the market price is at least the money already in the hall. If the price is lower, it takes the separate funding path instead.
 
-Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `ai_StartUpgradeZunft:46`, `ai_StartUpgradeZunft:95`, `ai_StartUpgradeZunft:114` · Basis: byte-verified C source
+Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `am_PssblUpgradeZunft:46`, `am_PssblUpgradeZunft:95`, `am_PssblUpgradeZunft:114` · Basis: byte-verified C source
 
 ### Building types can reuse another type's scene slot
 
@@ -1176,7 +1176,7 @@ Machine: [Night watchman announcements (action 0x73)](machines/actions/action-ni
 
 When the bar is full, its allocator closes and frees the oldest popup that started before the current time. If every popup started at the current time, the new message is left without a popup.
 
-Machine: [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x005455b0`, `GOLDTL 0x00545670`, `d2_EvictOldestActionPopupSlot:13-22`, `d2_CreateActionPopupSlot:20` · Basis: byte-verified C source
+Machine: [Action record lifecycle (he_State.he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x005455b0`, `GOLDTL 0x00545670`, `d2_EvictOldestActionPopupSlot:13-22`, `he_OpenForm:20` · Basis: byte-verified C source
 
 ### Binding room equipment clears two effect flags locally
 

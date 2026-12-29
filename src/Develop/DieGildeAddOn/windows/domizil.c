@@ -390,7 +390,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 		return;
 	}
 	total += gm_CalcPersonWealth(selectedEntity->slot);
-	n = amt_GetRoleLevel(selectedEntity->role) / 3 + 2;
+	n = amt_GetLevelOfAmt(selectedEntity->role) / 3 + 2;
 	amt[0] = (float) n;
 	amt[1] = (1.5f * (float) n);
 	amt[2] = ((float) n + (float) n);
@@ -571,7 +571,7 @@ void d2_RunSpyCabinetDialog(int building)
 		sv_ZoomOut();
 		return;
 	}
-	n = amt_GetRoleLevel(((ENTITY_SLOT*) targetEntity)->f_166.u8) / 3 + 2;
+	n = amt_GetLevelOfAmt(((ENTITY_SLOT*) targetEntity)->f_166.u8) / 3 + 2;
 	ids[0] = n + 3;
 	ids[1] = n + 5;
 	ids[2] = n + 8;

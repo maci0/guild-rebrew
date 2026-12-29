@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | -1 Cancelled | A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocUni:11` |
+| 0 | Record allocated | create | `duplicate` | -1 Cancelled | A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1). |  | `he_ff_Handlung` `cm_SendSetHE` | `he_AllocUni:11` |
 | 1 | Record allocated | create |  | 0 Daily skill gain | First record of this kind for the house: the five day run starts with a cleared counter. | `rounds = 0` |  | `he_AllocUni:15` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists, was replaced or is dead. The framework marks the record so the handler removes it on this dispatch. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeHandlungsEinheit` | `he_RunUni:9` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `replica` | input | bool | 0 |  | flags & 4 (action+0x78): this peer holds a copy of the record and does not drive it. |
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
-| `duplicate` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 0x5f, 2, house) finds another kind 0x5f record of the same house. |
+| `duplicate` | input | bool | 0 |  | he_ff_Handlung(2, 0, 0x5f, 2, house) finds another kind 0x5f record of the same house. |
 | `payer_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the person who pays for the study. |
 | `rounds` | internal | int | 0 | 0..5 | Byte at +0xba: finished rounds. |
 | `closing_message` | output | bool | 0 |  | Text 0x1a9f was posted and the payer's table entry counter f_64 was incremented. |

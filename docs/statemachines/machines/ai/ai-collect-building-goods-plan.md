@@ -68,8 +68,8 @@ stateDiagram-v2
 | 5 | Ingredient requests built | automatic |  | Special goods tagged | Other buildings have no special goods, so no class flag is set. |  |  | `ai_CollectBuildingGoodsPlan:191` |
 | 6 | Special goods tagged | step |  | Requests linked to plans | Each request is matched by goods id against the plan rows. |  |  | `ai_CollectBuildingGoodsPlan:195` |
 | 7 | Requests linked to plans | step |  | Stock and capacity read | Stock is read from the craft store. A request whose storage slot exists but is empty asks the game to clear that slot. |  | `gm_ff_Objekt` `gm_GetMsgField` `gm_eval_SlotVoll` `cm_RequestClearLagerslot` | `ai_CollectBuildingGoodsPlan:201` |
-| 8 | Stock and capacity read | step |  | Goods on the way added | For each kind 0x0b action of the building the carrier's cargo is added, except goods listed at +0xd0 of the action. The three ordered goods at +0xd6 with amounts at +0xdc are added too. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_FindRecordById` `gm_CalcEntityInventoryStats` | `ai_CollectBuildingGoodsPlan:241` |
-| 9 | Goods on the way added | step |  | Running jobs added | Running actions of kind 0x14 (categories 8 and 0x0e), 0x15 (category 8) and 0x8c (categories 0x1d and 0x1f) each add (1 + tech effect 0x0b / 100) * 7.5 to the allocated amount of their good. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_GetBuildingTechEffect` | `ai_CollectBuildingGoodsPlan:291` |
+| 8 | Stock and capacity read | step |  | Goods on the way added | For each kind 0x0b action of the building the carrier's cargo is added, except goods listed at +0xd0 of the action. The three ordered goods at +0xd6 with amounts at +0xdc are added too. |  | `he_ff_Handlung` `he_fn_Handlung` `gm_FindRecordById` `gm_CalcEntityInventoryStats` | `ai_CollectBuildingGoodsPlan:241` |
+| 9 | Goods on the way added | step |  | Running jobs added | Running actions of kind 0x14 (categories 8 and 0x0e), 0x15 (category 8) and 0x8c (categories 0x1d and 0x1f) each add (1 + tech effect 0x0b / 100) * 7.5 to the allocated amount of their good. |  | `he_ff_Handlung` `he_fn_Handlung` `gm_GetBuildingTechEffect` | `ai_CollectBuildingGoodsPlan:291` |
 | 10 | Running jobs added | step |  | Ranked by profit | The master learns which good earns most. ai_CalcProductionGoodProfit prices every plan row, and the rows are sorted by descending slope (+0x34). |  | `ai_CalcProductionGoodProfit` | `ai_CollectBuildingGoodsPlan:339` |
 | 11 | Ranked by profit | step |  | Tables from last call | After the sort the request links are rebuilt, linked rows get flag 0x40 on both sides and every plan row stores its rank in plan_index. | `ranked = 1` |  | `ai_CollectBuildingGoodsPlan:354` |
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Goods plan class flags](ai-collect-building-goods-plan-class-flags.md): Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. Every table build resets and sets them again; ai_RunResourceMaster and ai_PlanGoodIngredients also set them.
+- [Goods plan class flags](ai-collect-building-goods-plan-class-flags.md): Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. Every table build resets and sets them again; ai_CalcMeisterMine and ai_PlanGoodIngredients also set them.
 
 ## Notes
 

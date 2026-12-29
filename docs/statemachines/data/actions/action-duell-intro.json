@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_StartHandlungSearch(1, 1, +0xac) found the kind 0x47 record and both of its duelists exist."
+      "doc": "he_ff_Handlung(1, 1, +0xac) found the kind 0x47 record and both of its duelists exist."
     },
     {
       "name": "duel_found",
@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot left a slot pointer at +0x74."
+      "doc": "he_OpenForm left a slot pointer at +0x74."
     },
     {
       "name": "deadline_passed",
@@ -173,7 +173,7 @@
       "guard": "duel_valid && popup_created",
       "doc": "The challenged player sees who demands the duel and has two hours to answer. Popup built: voice sample NeueMessage_s_01 unless gm_InWorldHud == 2, text 0x1d6c, portrait tile of the challenger, text 0x1d6b. Start time = now, due_time = now + 2 hours, action_state++.",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "sb_PlayByName",
         "d2_SetForm",
         "io_Text",
@@ -190,7 +190,7 @@
       "guard": "duel_valid && !popup_created",
       "doc": "No popup slot: the record is freed without telling the kind 0x47 record, which then runs into its own 24 hour timeout.",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunDuellIntro:89"

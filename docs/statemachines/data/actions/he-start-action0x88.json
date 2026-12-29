@@ -100,7 +100,7 @@
         "requested_state = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendSetHE",
         "io_sprintf",
@@ -118,7 +118,7 @@
         "requested_state = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
         "cm_SendSetHE"
@@ -134,7 +134,7 @@
         "requested_state = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
         "cm_SendSetHE",

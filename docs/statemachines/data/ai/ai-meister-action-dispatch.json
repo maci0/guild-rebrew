@@ -174,7 +174,7 @@
         "calls++"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "plt_FindPlantById",
         "cm_SendCopyEntityData"
       ],
@@ -268,7 +268,7 @@
         "calls++"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "cm_SendCopyEntityData"
       ],
@@ -297,7 +297,7 @@
       "to": "withdrawn",
       "event": "cancel",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "he_AssignActionSlot"
       ],
@@ -310,6 +310,6 @@
     "Read from the C body only: the message field offsets. The quota formula (ctx[6] / ctx[5], plus ctx[6] % ctx[5] when ctx[5] > 1 and ctx[7] == 0) and the worker filter (same home building, alive byte +0x165, no current job +0x17c, located in the home building) were checked natively in the 0x14 and attach paths (0x00488272-0x004882c3, 0x004887ae-0x00488885). The attach path for kinds 3, 4 and 8 omits the location test (+0x184), so workers away from the building are attached too.",
     "In ai_CancelBlockedActions the C sets 'found' when the plan flag is NOT set (ai_CancelBlockedActions:15). The function is RELOC in GOLDTL and GOLDDETL. The in game meaning of plan bits 8 and 0x10 is described in the ai-master-production machines.",
     "The job names come from the handlers of the action kinds, documented in the actions slice.",
-    "Callers by source search: ai_PlanMasterProduction, ai_RunResourceMaster, ai_RunWorkshopMaster, ai_StartMeisterProduction, ai_UpdateMeisterBuilding."
+    "Callers by source search: ai_PlanMasterProduction, ai_CalcMeisterMine, ai_RunWorkshopMaster, ai_CalcMeisterKraut, ai_CalcMeisterHandwerk."
   ]
 }

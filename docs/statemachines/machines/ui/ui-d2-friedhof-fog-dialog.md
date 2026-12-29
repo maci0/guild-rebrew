@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `already_running` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 0x90, 3, building id) found an action. |
+| `already_running` | input | bool | 0 |  | he_ff_Handlung(2, 0, 0x90, 3, building id) found an action. |
 | `target_picked` | input | bool | 1 |  | d2_RunCityScrollMapDialog returned a building record. |
 | `gauge1` | input | int | 0 | 0..2 | Radius of the fog, 0 to 2, chosen on the first gauge; sent as +0x5c of the 0x90 request (d2_OpenFriedhofFogDialog:136). |
 | `gauge2` | input | int | 0 | 0..2 | Intensity of the fog, 0 to 2, chosen on the second gauge; sent as +0x60 of the 0x90 request (d2_OpenFriedhofFogDialog:137). |

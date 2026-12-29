@@ -32933,7 +32933,7 @@
   {
     "va": 4705936,
     "size": 158,
-    "name": "fcn.0047ce90",
+    "name": "ai_Open",
     "extent_history": [
       {
         "old_size": null,
@@ -32961,7 +32961,7 @@
   {
     "va": 4706096,
     "size": 38,
-    "name": "fcn.0047cf30",
+    "name": "ai_BeduerfnisUpdate",
     "extent_history": [
       {
         "old_size": 38,
@@ -32982,7 +32982,7 @@
   {
     "va": 4706144,
     "size": 580,
-    "name": "fcn.0047cf60",
+    "name": "ai_CalcBeduerfnisByTime",
     "extent_history": [
       {
         "old_size": 580,
@@ -33017,7 +33017,7 @@
   {
     "va": 4706784,
     "size": 58,
-    "name": "fcn.0047d1e0",
+    "name": "ai_eval_CurrentTransporterCount",
     "extent_history": [
       {
         "old_size": 58,
@@ -33038,12 +33038,12 @@
   {
     "va": 4706848,
     "size": 32,
-    "name": "fcn.0047d220"
+    "name": "ai_IsSimulated"
   },
   {
     "va": 4706880,
     "size": 86,
-    "name": "fcn.0047d240",
+    "name": "ai_IsNPC",
     "extent_history": [
       {
         "old_size": 96,
@@ -33071,7 +33071,7 @@
   {
     "va": 4706976,
     "size": 1382,
-    "name": "fcn.0047d2a0",
+    "name": "ai_CalcMainTarget",
     "extent_history": [
       {
         "old_size": 1392,
@@ -33099,7 +33099,7 @@
   {
     "va": 4708368,
     "size": 497,
-    "name": "fcn.0047d810",
+    "name": "ai_CalcNPC",
     "extent_history": [
       {
         "old_size": 497,
@@ -33120,12 +33120,12 @@
   {
     "va": 4708880,
     "size": 656,
-    "name": "fcn.0047da10"
+    "name": "ai_UpdateNPCS"
   },
   {
     "va": 4709536,
     "size": 66,
-    "name": "fcn.0047dca0",
+    "name": "ai_IsNPCActive",
     "extent_history": [
       {
         "old_size": 80,
@@ -33139,7 +33139,7 @@
   {
     "va": 4709616,
     "size": 106,
-    "name": "fcn.0047dcf0",
+    "name": "ai_IsDummyNPCActive",
     "extent_history": [
       {
         "old_size": 112,
@@ -33153,7 +33153,7 @@
   {
     "va": 4709728,
     "size": 137,
-    "name": "fcn.0047dd60",
+    "name": "ai_IsMeister",
     "extent_history": [
       {
         "old_size": 144,
@@ -33167,7 +33167,7 @@
   {
     "va": 4709872,
     "size": 66,
-    "name": "fcn.0047ddf0",
+    "name": "ai_InitMeister",
     "extent_history": [
       {
         "old_size": 66,
@@ -33265,7 +33265,7 @@
   {
     "va": 4711024,
     "size": 2372,
-    "name": "fcn.0047e270",
+    "name": "ai_CalcMeisterHandwerk",
     "extent_history": [
       {
         "old_size": 2384,
@@ -33293,7 +33293,7 @@
   {
     "va": 4713408,
     "size": 2788,
-    "name": "fcn.0047ebc0",
+    "name": "ai_CalcMeisterKraut",
     "extent_history": [
       {
         "old_size": 2800,
@@ -33307,7 +33307,7 @@
   {
     "va": 4716208,
     "size": 3193,
-    "name": "fcn.0047f6b0",
+    "name": "ai_CalcMeisterMine",
     "extent_history": [
       {
         "old_size": 3200,
@@ -33468,7 +33468,7 @@
   {
     "va": 4730656,
     "size": 715,
-    "name": "fcn.00482f20",
+    "name": "ai_CalcMeisterFern",
     "extent_history": [
       {
         "old_size": 720,
@@ -36501,7 +36501,7 @@
   {
     "va": 4812384,
     "size": 406,
-    "name": "fcn.00496e60",
+    "name": "am_PssblAmtsbewerbung",
     "extent_history": [
       {
         "old_size": 416,
@@ -36837,7 +36837,7 @@
   {
     "va": 4818544,
     "size": 1558,
-    "name": "fcn.00498670",
+    "name": "am_PssblBetriebBauen",
     "extent_history": [
       {
         "old_size": 1568,
@@ -37005,7 +37005,7 @@
   {
     "va": 4821136,
     "size": 1060,
-    "name": "fcn.00499090",
+    "name": "am_PssblSabotieren",
     "extent_history": [
       {
         "old_size": 1072,
@@ -37292,7 +37292,7 @@
   {
     "va": 4826512,
     "size": 542,
-    "name": "fcn.0049a590",
+    "name": "am_PssblUseObjAPS",
     "extent_history": [
       {
         "old_size": 752,
@@ -37439,7 +37439,7 @@
   {
     "va": 4829680,
     "size": 1164,
-    "name": "fcn.0049b1f0",
+    "name": "am_PssblUseObjGemeinheit",
     "extent_history": [
       {
         "old_size": 1168,
@@ -37859,7 +37859,7 @@
   {
     "va": 4836128,
     "size": 390,
-    "name": "fcn.0049cb20",
+    "name": "am_PssblPamphlet",
     "extent_history": [
       {
         "old_size": 400,
@@ -38692,7 +38692,7 @@
   {
     "va": 4850864,
     "size": 996,
-    "name": "fcn.004a04b0",
+    "name": "am_PssblUpgradeZunft",
     "extent_history": [
       {
         "old_size": 1008,
@@ -56860,7 +56860,7 @@
   {
     "va": 5142544,
     "size": 372,
-    "name": "fcn.004e7810",
+    "name": "amt_Open",
     "extent_history": [
       {
         "old_size": 372,
@@ -56909,7 +56909,7 @@
   {
     "va": 5143408,
     "size": 121,
-    "name": "fcn.004e7b70",
+    "name": "amt_GetAmtByPlayer",
     "extent_history": [
       {
         "old_size": 128,
@@ -56937,7 +56937,7 @@
   {
     "va": 5143664,
     "size": 193,
-    "name": "fcn.004e7c70",
+    "name": "amt_AmtPossible",
     "extent_history": [
       {
         "old_size": 208,
@@ -57112,7 +57112,7 @@
   {
     "va": 5145440,
     "size": 916,
-    "name": "fcn.004e8360",
+    "name": "amt_ExSetAmtInst",
     "extent_history": [
       {
         "old_size": 928,
@@ -57196,7 +57196,7 @@
   {
     "va": 5146944,
     "size": 151,
-    "name": "fcn.004e8940",
+    "name": "amt_GarbageAmt",
     "extent_history": [
       {
         "old_size": 151,
@@ -57217,7 +57217,7 @@
   {
     "va": 5147104,
     "size": 157,
-    "name": "fcn.004e89e0",
+    "name": "amt_GarbageInJail",
     "extent_history": [
       {
         "old_size": 157,
@@ -57294,7 +57294,7 @@
   {
     "va": 5147520,
     "size": 114,
-    "name": "fcn.004e8b80",
+    "name": "amt_GetAmtGroupByClass",
     "extent_history": [
       {
         "old_size": 128,
@@ -57308,7 +57308,7 @@
   {
     "va": 5147648,
     "size": 173,
-    "name": "fcn.004e8c00",
+    "name": "amt_GetUsedAmtGroupByClass",
     "extent_history": [
       {
         "old_size": 176,
@@ -57336,7 +57336,7 @@
   {
     "va": 5147824,
     "size": 88,
-    "name": "fcn.004e8cb0",
+    "name": "amt_GetEhrenaemter",
     "extent_history": [
       {
         "old_size": 88,
@@ -57628,7 +57628,7 @@
   {
     "va": 5151168,
     "size": 31,
-    "name": "fcn.004e99c0",
+    "name": "amt_GetLevelOfAmt",
     "extent_history": [
       {
         "old_size": 31,
@@ -57754,7 +57754,7 @@
   {
     "va": 5153888,
     "size": 79,
-    "name": "fcn.004ea460",
+    "name": "amt_EhrenamtExists",
     "extent_history": [
       {
         "old_size": 80,
@@ -57768,12 +57768,12 @@
   {
     "va": 5153968,
     "size": 176,
-    "name": "fcn.004ea4b0"
+    "name": "amt_NotifyGotEhrenamt"
   },
   {
     "va": 5154144,
     "size": 179,
-    "name": "fcn.004ea560",
+    "name": "amt_NotifyLostEhrenamt",
     "extent_history": [
       {
         "old_size": 179,
@@ -57864,7 +57864,7 @@
   {
     "va": 5156832,
     "size": 404,
-    "name": "fcn.004eafe0",
+    "name": "amt_CalcEhrenamt",
     "extent_history": [
       {
         "old_size": 576,
@@ -57899,7 +57899,7 @@
   {
     "va": 5157248,
     "size": 148,
-    "name": "fcn.004eb180",
+    "name": "amt_ZunftExists",
     "extent_history": [
       {
         "old_size": null,
@@ -57920,7 +57920,7 @@
   {
     "va": 5157408,
     "size": 56,
-    "name": "fcn.004eb220",
+    "name": "amt_PossblUseEhrenamtLevel1",
     "extent_history": [
       {
         "old_size": 64,
@@ -57934,7 +57934,7 @@
   {
     "va": 5157472,
     "size": 188,
-    "name": "fcn.004eb260",
+    "name": "amt_PossblUseEhrenamtLevel2",
     "extent_history": [
       {
         "old_size": 192,
@@ -57990,12 +57990,12 @@
   {
     "va": 5157856,
     "size": 928,
-    "name": "fcn.004eb3e0"
+    "name": "amt_ExecUseEhrenamtLevel1"
   },
   {
     "va": 5158784,
     "size": 730,
-    "name": "fcn.004eb780",
+    "name": "amt_ExecUseEhrenamtLevel2",
     "extent_history": [
       {
         "old_size": 736,
@@ -58009,7 +58009,7 @@
   {
     "va": 5159520,
     "size": 2148,
-    "name": "fcn.004eba60",
+    "name": "amt_ExecUseEhrenamtLevel3",
     "extent_history": [
       {
         "old_size": 2160,
@@ -58023,7 +58023,7 @@
   {
     "va": 5161680,
     "size": 108,
-    "name": "fcn.004ec2d0",
+    "name": "amt_ChangeGunstInKammer",
     "extent_history": [
       {
         "old_size": 108,
@@ -58121,7 +58121,7 @@
   {
     "va": 5162768,
     "size": 108,
-    "name": "fcn.004ec710",
+    "name": "amt_GetAmtCost",
     "extent_history": [
       {
         "old_size": 108,
@@ -58142,7 +58142,7 @@
   {
     "va": 5162880,
     "size": 65,
-    "name": "fcn.004ec780",
+    "name": "amt_HackAmt",
     "extent_history": [
       {
         "old_size": 80,
@@ -75902,7 +75902,7 @@
   {
     "va": 5527152,
     "size": 269,
-    "name": "fcn.00545670",
+    "name": "he_OpenForm",
     "extent_history": [
       {
         "old_size": 272,
@@ -76182,7 +76182,7 @@
   {
     "va": 5530528,
     "size": 224,
-    "name": "fcn.005463a0",
+    "name": "he_ff_Handlung",
     "extent_history": [
       {
         "old_size": 486,
@@ -77550,7 +77550,7 @@
   {
     "va": 5554752,
     "size": 691,
-    "name": "fcn.0054c240",
+    "name": "he_AllocPamphlet",
     "extent_history": [
       {
         "old_size": null,
@@ -80259,7 +80259,7 @@
   {
     "va": 5616608,
     "size": 2115,
-    "name": "fcn.0055b3e0",
+    "name": "he_Open1",
     "extent_history": [
       {
         "old_size": 2128,

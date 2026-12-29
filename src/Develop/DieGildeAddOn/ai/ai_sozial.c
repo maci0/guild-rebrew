@@ -111,7 +111,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 		return 0;
 	}
 	revenge_target = ((char*) spiel_ActorSlots.gm_EntitySlotTable) + target_entity_id * 0x21c;
-	health_costs.total_health_cost = amt_GetRoleLevel((unsigned char) revenge_target[0x166]) / 3 + 2;
+	health_costs.total_health_cost = amt_GetLevelOfAmt((unsigned char) revenge_target[0x166]) / 3 + 2;
 	if (health_costs.total_health_cost + 2 > *(int*) (actor + 0x194)) {
 		return 0;
 	}
@@ -131,7 +131,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 	selected_participant_count = 0;
 	for (; i < eligible_entity_count; i++) {
 		health_costs.participant_health_cost =
-			amt_GetRoleLevel(
+			amt_GetLevelOfAmt(
 				(unsigned char) ((char*) spiel_ActorSlots.gm_EntitySlotTable)[eligible_entity_ids[i] * 0x21c + 0x166]
 			) / 3 +
 			2;

@@ -124314,11 +124314,11 @@ updated_by = "test"
 ["GOLD.0x0047d9d0"]
 size = 158
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_InitGoodsAndContext"
-symbol = "_ai_InitGoodsAndContext"
+name = "ai_Open"
+symbol = "_ai_Open"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_InitGoodsAndContext.c"
@@ -124437,12 +124437,12 @@ kind = "FUNCTION"
 ["GOLD.0x0047da70"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ai_UpdateAllEntityDrives"
+symbol = "_ai_BeduerfnisUpdate"
 kind = "FUNCTION"
-name = "ai_UpdateAllEntityDrives"
+name = "ai_BeduerfnisUpdate"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateAllEntityDrives.c"
 
@@ -124471,11 +124471,11 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x0047daa0"]
 size = 580
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityDrives"
-symbol = "_ai_UpdateEntityDrives"
+name = "ai_CalcBeduerfnisByTime"
+symbol = "_ai_CalcBeduerfnisByTime"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c"
@@ -124623,11 +124623,11 @@ updated_by = "verify"
 ["GOLD.0x0047dd20"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "he_CountActiveTradeActions"
-symbol = "_he_CountActiveTradeActions"
+name = "ai_eval_CurrentTransporterCount"
+symbol = "_ai_eval_CurrentTransporterCount"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c"
@@ -124722,12 +124722,12 @@ kind = "FUNCTION"
 ["GOLD.0x0047dd60"]
 size = 32
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_gm_IsNpcEntityState"
+symbol = "_ai_IsSimulated"
 kind = "FUNCTION"
-name = "gm_IsNpcEntityState"
+name = "ai_IsSimulated"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 
@@ -124756,10 +124756,10 @@ measured_at = "2026-12-26T17:04:28+00:00"
 ["GOLD.0x0047dd80"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
-symbol = "_ai_IsEntityTurnActive"
-name = "ai_IsEntityTurnActive"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
+symbol = "_ai_IsNPC"
+name = "ai_IsNPC"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
 similarity = 100.0
@@ -124920,11 +124920,11 @@ kind = "FUNCTION"
 ["GOLD.0x0047dde0"]
 size = 1382
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityFeud"
-symbol = "_ai_UpdateEntityFeud"
+name = "ai_CalcMainTarget"
+symbol = "_ai_CalcMainTarget"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c"
@@ -125025,11 +125025,11 @@ updated_by = "test"
 ["GOLD.0x0047e350"]
 size = 497
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityTurn"
-symbol = "_ai_UpdateEntityTurn"
+name = "ai_CalcNPC"
+symbol = "_ai_CalcNPC"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c"
@@ -125137,11 +125137,11 @@ updated_by = "test"
 ["GOLD.0x0047e550"]
 size = 656
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_StepEntityTurns"
-symbol = "_ai_StepEntityTurns"
+name = "ai_UpdateNPCS"
+symbol = "_ai_UpdateNPCS"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c"
@@ -125236,11 +125236,11 @@ kind = "FUNCTION"
 ["GOLD.0x0047e7e0"]
 size = 66
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsLocalSimEntity"
-symbol = "_gm_IsLocalSimEntity"
+name = "ai_IsNPCActive"
+symbol = "_ai_IsNPCActive"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsLocalSimEntity.c"
@@ -125348,10 +125348,10 @@ kind = "FUNCTION"
 size = 106
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:46:14+00:00"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsPersonKind01InLocalTown"
-symbol = "_gm_IsPersonKind01InLocalTown"
+name = "ai_IsDummyNPCActive"
+symbol = "_ai_IsDummyNPCActive"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityHomeInLocalShard.c"
@@ -125458,11 +125458,11 @@ kind = "FUNCTION"
 ["GOLD.0x0047e8a0"]
 size = 137
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_CanEvaluateMaster"
-symbol = "_gm_CanEvaluateMaster"
+name = "ai_IsMeister"
+symbol = "_ai_IsMeister"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanEvaluateMaster.c"
@@ -125557,12 +125557,12 @@ kind = "FUNCTION"
 ["GOLD.0x0047e930"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ahm_ResetEntityState"
+symbol = "_ai_InitMeister"
 kind = "FUNCTION"
-name = "ahm_ResetEntityState"
+name = "ai_InitMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
@@ -125889,11 +125889,11 @@ kind = "FUNCTION"
 ["GOLD.0x0047eda0"]
 size = 2372
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_UpdateMeisterBuilding"
-symbol = "_ai_UpdateMeisterBuilding"
+name = "ai_CalcMeisterHandwerk"
+symbol = "_ai_CalcMeisterHandwerk"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
@@ -126006,11 +126006,11 @@ updated_by = "test"
 ["GOLD.0x0047f6f0"]
 size = 2788
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_StartMeisterProduction"
-symbol = "_ai_StartMeisterProduction"
+name = "ai_CalcMeisterKraut"
+symbol = "_ai_CalcMeisterKraut"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
@@ -126124,11 +126124,11 @@ updated_by = "test"
 ["GOLD.0x004801e0"]
 size = 3190
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_RunResourceMaster"
-symbol = "_ai_RunResourceMaster"
+name = "ai_CalcMeisterMine"
+symbol = "_ai_CalcMeisterMine"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
@@ -126775,11 +126775,11 @@ updated_by = "test"
 ["GOLD.0x00483a50"]
 size = 715
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-27T14:28:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_CalcMeisterLager"
-symbol = "_ai_CalcMeisterLager"
+name = "ai_CalcMeisterFern"
+symbol = "_ai_CalcMeisterFern"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c"
@@ -139298,11 +139298,11 @@ kind = "FUNCTION"
 ["GOLD.0x00497480"]
 size = 406
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:43+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartAmtsbewerbung"
-symbol = "_ai_StartAmtsbewerbung"
+name = "am_PssblAmtsbewerbung"
+symbol = "_am_PssblAmtsbewerbung"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c"
@@ -140350,11 +140350,11 @@ kind = "FUNCTION"
 ["GOLD.0x00498c60"]
 size = 1558
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:06:57+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartBetriebBauen"
-symbol = "_ai_StartBetriebBauen"
+name = "am_PssblBetriebBauen"
+symbol = "_am_PssblBetriebBauen"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c"
@@ -140821,11 +140821,11 @@ kind = "FUNCTION"
 ["GOLD.0x00499650"]
 size = 1060
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartSabotieren"
-symbol = "_ai_StartSabotieren"
+name = "am_PssblSabotieren"
+symbol = "_am_PssblSabotieren"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c"
@@ -141742,11 +141742,11 @@ kind = "FUNCTION"
 ["GOLD.0x0049ab50"]
 size = 542
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUseObjectAps"
-symbol = "_ai_StartUseObjectAps"
+name = "am_PssblUseObjAPS"
+symbol = "_am_PssblUseObjAPS"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c"
@@ -142521,11 +142521,11 @@ kind = "FUNCTION"
 ["GOLD.0x0049b7b0"]
 size = 1164
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUseObjectGemeinheit"
-symbol = "_ai_StartUseObjectGemeinheit"
+name = "am_PssblUseObjGemeinheit"
+symbol = "_am_PssblUseObjGemeinheit"
 kind = "FUNCTION"
 similarity = 96.894409
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c"
@@ -144440,11 +144440,11 @@ measured_at = "2026-12-27T14:12:25+00:00"
 ["GOLD.0x0049d0e0"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartPamphlete"
-symbol = "_ai_StartPamphlete"
+name = "am_PssblPamphlet"
+symbol = "_am_PssblPamphlet"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c"
@@ -147821,11 +147821,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a0a70"]
 size = 996
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUpgradeZunft"
-symbol = "_ai_StartUpgradeZunft"
+name = "am_PssblUpgradeZunft"
+symbol = "_am_PssblUpgradeZunft"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUpgradeZunft.c"
@@ -210961,11 +210961,11 @@ measured_at = "2026-12-27T14:12:27+00:00"
 ["GOLD.0x004e5cd0"]
 size = 372
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:04+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_InitBuildingTypeTable"
-symbol = "_srv_InitBuildingTypeTable"
+name = "amt_Open"
+symbol = "_amt_Open"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
@@ -211181,11 +211181,11 @@ updated_by = "test"
 size = 121
 status = "RELOC"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_GetEntityOfficeSlot"
-symbol = "_srv_GetEntityOfficeSlot"
+name = "amt_GetAmtByPlayer"
+symbol = "_amt_GetAmtByPlayer"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
@@ -211289,11 +211289,11 @@ kind = "FUNCTION"
 size = 193
 status = "RELOC"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetOfficeAffinity"
-symbol = "_amt_GetOfficeAffinity"
+name = "amt_AmtPossible"
+symbol = "_amt_AmtPossible"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
@@ -212078,11 +212078,11 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e67a0"]
 size = 916
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T18:36:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ApplyOfficeAssignment"
-symbol = "_amt_ApplyOfficeAssignment"
+name = "amt_ExSetAmtInst"
+symbol = "_amt_ExSetAmtInst"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -212381,10 +212381,10 @@ kind = "FUNCTION"
 size = 151
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-17T02:42:59+00:00"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ClearEntityOffices"
-symbol = "_amt_ClearEntityOffices"
+name = "amt_GarbageAmt"
+symbol = "_amt_GarbageAmt"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -212562,10 +212562,10 @@ kind = "FUNCTION"
 size = 157
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-17T02:43:59+00:00"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ReleaseEntityOffices"
-name = "amt_ReleaseEntityOffices"
+symbol = "_amt_GarbageInJail"
+name = "amt_GarbageInJail"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -212857,12 +212857,12 @@ updated_by = "test"
 ["GOLD.0x004e6fc0"]
 size = 114
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_FindOfficeSlotsByKind"
+symbol = "_amt_GetAmtGroupByClass"
 kind = "FUNCTION"
-name = "amt_FindOfficeSlotsByKind"
+name = "amt_GetAmtGroupByClass"
 similarity = 100.0
 
 ["GOLD.0x004e6fc0".verification]
@@ -212890,11 +212890,11 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e7040"]
 size = 173
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CollectOfficeSlotsByGroup"
-symbol = "_amt_CollectOfficeSlotsByGroup"
+name = "amt_GetUsedAmtGroupByClass"
+symbol = "_amt_GetUsedAmtGroupByClass"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -212989,12 +212989,12 @@ kind = "FUNCTION"
 ["GOLD.0x004e70f0"]
 size = 88
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CollectOfficeGroup7"
+symbol = "_amt_GetEhrenaemter"
 kind = "FUNCTION"
-name = "amt_CollectOfficeGroup7"
+name = "amt_GetEhrenaemter"
 similarity = 100.0
 
 ["GOLD.0x004e70f0".verification]
@@ -213821,11 +213821,11 @@ kind = "FUNCTION"
 ["GOLD.0x004e7c40"]
 size = 31
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetRoleLevel"
-symbol = "_amt_GetRoleLevel"
+name = "amt_GetLevelOfAmt"
+symbol = "_amt_GetLevelOfAmt"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -214402,12 +214402,12 @@ updated_by = "test"
 ["GOLD.0x004e86e0"]
 size = 79
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_HasOccupiedOfficeType7"
+symbol = "_amt_EhrenamtExists"
 kind = "FUNCTION"
-name = "amt_HasOccupiedOfficeType7"
+name = "amt_EhrenamtExists"
 similarity = 100.0
 
 ["GOLD.0x004e86e0".verification]
@@ -214435,12 +214435,12 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e8730"]
 size = 176
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_NotifyOfficeAppointed"
+symbol = "_amt_NotifyGotEhrenamt"
 kind = "FUNCTION"
-name = "amt_NotifyOfficeAppointed"
+name = "amt_NotifyGotEhrenamt"
 similarity = 100.0
 
 ["GOLD.0x004e8730".verification]
@@ -214468,12 +214468,12 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004e87e0"]
 size = 179
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_NotifyOfficeLost"
+symbol = "_amt_NotifyLostEhrenamt"
 kind = "FUNCTION"
-name = "amt_NotifyOfficeLost"
+name = "amt_NotifyLostEhrenamt"
 similarity = 100.0
 
 ["GOLD.0x004e87e0".verification]
@@ -214762,11 +214762,11 @@ updated_by = "test"
 ["GOLD.0x004e9260"]
 size = 404
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-01T11:02:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_UpdateAllOffices"
-symbol = "_amt_UpdateAllOffices"
+name = "amt_CalcEhrenamt"
+symbol = "_amt_CalcEhrenamt"
 kind = "FUNCTION"
 similarity = 88.549618
 
@@ -214867,11 +214867,11 @@ updated_by = "test"
 ["GOLD.0x004e9400"]
 size = 148
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-01T11:09:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CheckZunftTaxLaw"
-symbol = "_amt_CheckZunftTaxLaw"
+name = "amt_ZunftExists"
+symbol = "_amt_ZunftExists"
 kind = "FUNCTION"
 similarity = 80.0
 
@@ -214936,11 +214936,11 @@ updated_by = "test"
 ["GOLD.0x004e94a0"]
 size = 56
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_CheckZunftPreismanipulation"
-symbol = "_gm_CheckZunftPreismanipulation"
+name = "amt_PossblUseEhrenamtLevel1"
+symbol = "_amt_PossblUseEhrenamtLevel1"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -215046,12 +215046,12 @@ kind = "FUNCTION"
 ["GOLD.0x004e94e0"]
 size = 188
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CanUpgradeBuildingTier2"
+symbol = "_amt_PossblUseEhrenamtLevel2"
 kind = "FUNCTION"
-name = "amt_CanUpgradeBuildingTier2"
+name = "amt_PossblUseEhrenamtLevel2"
 similarity = 87.5
 
 ["GOLD.0x004e94e0".verification]
@@ -215136,11 +215136,11 @@ updated_by = "test"
 ["GOLD.0x004e9660"]
 size = 928
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:20:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_ExecZunftPreismanipulation"
-symbol = "_gm_ExecZunftPreismanipulation"
+name = "amt_ExecUseEhrenamtLevel1"
+symbol = "_amt_ExecUseEhrenamtLevel1"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -215235,11 +215235,11 @@ kind = "FUNCTION"
 ["GOLD.0x004e9a00"]
 size = 730
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_ExecZunftAufruhr"
-symbol = "_gm_ExecZunftAufruhr"
+name = "amt_ExecUseEhrenamtLevel2"
+symbol = "_amt_ExecUseEhrenamtLevel2"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyZunftUprising.c"
@@ -215341,11 +215341,11 @@ updated_by = "test"
 ["GOLD.0x004e9ce0"]
 size = 2148
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:41+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_HandleOfficeAction"
-symbol = "_amt_HandleOfficeAction"
+name = "amt_ExecUseEhrenamtLevel3"
+symbol = "_amt_ExecUseEhrenamtLevel3"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c"
@@ -215447,12 +215447,12 @@ updated_by = "test"
 ["GOLD.0x004ea550"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:08:11+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_AdjustOfficeHoldersFavor"
+symbol = "_amt_ChangeGunstInKammer"
 kind = "FUNCTION"
-name = "amt_AdjustOfficeHoldersFavor"
+name = "amt_ChangeGunstInKammer"
 similarity = 100.0
 
 ["GOLD.0x004ea550".verification]
@@ -215649,12 +215649,12 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004ea990"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:36:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CalcTotalOfficeSalaries"
+symbol = "_amt_GetAmtCost"
 kind = "FUNCTION"
-name = "amt_CalcTotalOfficeSalaries"
+name = "amt_GetAmtCost"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
 
@@ -215683,12 +215683,12 @@ measured_at = "2026-12-26T17:04:30+00:00"
 ["GOLD.0x004eaa00"]
 size = 65
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:36:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_TriggerOfficeActionByType"
+symbol = "_amt_HackAmt"
 kind = "FUNCTION"
-name = "amt_TriggerOfficeActionByType"
+name = "amt_HackAmt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
 
@@ -273085,10 +273085,10 @@ kind = "FUNCTION"
 ["GOLD.0x0053d950"]
 size = 270
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
-symbol = "_d2_CreateActionPopupSlot"
-name = "d2_CreateActionPopupSlot"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
+symbol = "_he_OpenForm"
+name = "he_OpenForm"
 kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
 similarity = 100.0
@@ -274112,12 +274112,12 @@ updated_by = "test"
 ["GOLD.0x0053e660"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
-symbol = "_he_StartHandlungSearch"
+symbol = "_he_ff_Handlung"
 kind = "FUNCTION"
-name = "he_StartHandlungSearch"
+name = "he_ff_Handlung"
 similarity = 88.333333
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandlungSearch.c"
 
@@ -277725,12 +277725,12 @@ kind = "FUNCTION"
 ["GOLD.0x005442c0"]
 size = 691
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartPamphlet"
+name = "he_AllocPamphlet"
 kind = "FUNCTION"
-symbol = "_he_StartPamphlet"
+symbol = "_he_AllocPamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c"
 
@@ -285587,11 +285587,11 @@ kind = "FUNCTION"
 ["GOLD.0x005532b0"]
 size = 2115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RegisterEventHandlers"
-symbol = "_he_RegisterEventHandlers"
+name = "he_Open1"
+symbol = "_he_Open1"
 kind = "FUNCTION"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RegisterEventHandlers.c"
@@ -424702,12 +424702,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0047d9e0"]
 size = 158
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_InitGoodsAndContext"
+name = "ai_Open"
 kind = "FUNCTION"
-symbol = "_ai_InitGoodsAndContext"
+symbol = "_ai_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_InitGoodsAndContext.c"
 
@@ -424736,12 +424736,12 @@ measured_at = "2026-12-26T17:05:11+00:00"
 ["GOLDDE.0x0047da80"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateAllEntityDrives"
+name = "ai_BeduerfnisUpdate"
 kind = "FUNCTION"
-symbol = "_ai_UpdateAllEntityDrives"
+symbol = "_ai_BeduerfnisUpdate"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateAllEntityDrives.c"
 
@@ -424770,12 +424770,12 @@ measured_at = "2026-12-26T17:05:11+00:00"
 ["GOLDDE.0x0047dab0"]
 size = 580
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityDrives"
+name = "ai_CalcBeduerfnisByTime"
 kind = "FUNCTION"
-symbol = "_ai_UpdateEntityDrives"
+symbol = "_ai_CalcBeduerfnisByTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c"
 
@@ -424838,12 +424838,12 @@ measured_at = "2026-12-26T17:05:11+00:00"
 ["GOLDDE.0x0047dd30"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "he_CountActiveTradeActions"
+name = "ai_eval_CurrentTransporterCount"
 kind = "FUNCTION"
-symbol = "_he_CountActiveTradeActions"
+symbol = "_ai_eval_CurrentTransporterCount"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c"
 
@@ -424872,12 +424872,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x0047dd70"]
 size = 32
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsNpcEntityState"
+name = "ai_IsSimulated"
 kind = "FUNCTION"
-symbol = "_gm_IsNpcEntityState"
+symbol = "_ai_IsSimulated"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 
@@ -424906,12 +424906,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x0047dd90"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_IsEntityTurnActive"
+name = "ai_IsNPC"
 kind = "FUNCTION"
-symbol = "_ai_IsEntityTurnActive"
+symbol = "_ai_IsNPC"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 
@@ -424940,12 +424940,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x0047ddf0"]
 size = 1382
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityFeud"
+name = "ai_CalcMainTarget"
 kind = "FUNCTION"
-symbol = "_ai_UpdateEntityFeud"
+symbol = "_ai_CalcMainTarget"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c"
 
@@ -424979,12 +424979,12 @@ updated_by = "test"
 ["GOLDDE.0x0047e360"]
 size = 497
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityTurn"
+name = "ai_CalcNPC"
 kind = "FUNCTION"
-symbol = "_ai_UpdateEntityTurn"
+symbol = "_ai_CalcNPC"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c"
 
@@ -425013,12 +425013,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x0047e560"]
 size = 656
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_StepEntityTurns"
+name = "ai_UpdateNPCS"
 kind = "FUNCTION"
-symbol = "_ai_StepEntityTurns"
+symbol = "_ai_UpdateNPCS"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c"
 
@@ -425047,12 +425047,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x0047e7f0"]
 size = 66
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsLocalSimEntity"
+name = "ai_IsNPCActive"
 kind = "FUNCTION"
-symbol = "_gm_IsLocalSimEntity"
+symbol = "_ai_IsNPCActive"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsLocalSimEntity.c"
 
@@ -425082,11 +425082,11 @@ measured_at = "2026-12-26T17:05:12+00:00"
 size = 106
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:46:14+00:00"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsPersonKind01InLocalTown"
+name = "ai_IsDummyNPCActive"
 kind = "FUNCTION"
-symbol = "_gm_IsPersonKind01InLocalTown"
+symbol = "_ai_IsDummyNPCActive"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityHomeInLocalShard.c"
 
@@ -425115,12 +425115,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x0047e8b0"]
 size = 137
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_CanEvaluateMaster"
+name = "ai_IsMeister"
 kind = "FUNCTION"
-symbol = "_gm_CanEvaluateMaster"
+symbol = "_ai_IsMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanEvaluateMaster.c"
 
@@ -425149,12 +425149,12 @@ measured_at = "2026-12-26T17:05:12+00:00"
 ["GOLDDE.0x0047e940"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:23+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ahm_ResetEntityState"
+name = "ai_InitMeister"
 kind = "FUNCTION"
-symbol = "_ahm_ResetEntityState"
+symbol = "_ai_InitMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
@@ -425285,12 +425285,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x0047edb0"]
 size = 2372
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_UpdateMeisterBuilding"
+name = "ai_CalcMeisterHandwerk"
 kind = "FUNCTION"
-symbol = "_ai_UpdateMeisterBuilding"
+symbol = "_ai_CalcMeisterHandwerk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -425324,12 +425324,12 @@ updated_by = "test"
 ["GOLDDE.0x0047f700"]
 size = 2788
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_StartMeisterProduction"
+name = "ai_CalcMeisterKraut"
 kind = "FUNCTION"
-symbol = "_ai_StartMeisterProduction"
+symbol = "_ai_CalcMeisterKraut"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -425364,12 +425364,12 @@ updated_by = "test"
 ["GOLDDE.0x004801f0"]
 size = 3190
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_RunResourceMaster"
+name = "ai_CalcMeisterMine"
 kind = "FUNCTION"
-symbol = "_ai_RunResourceMaster"
+symbol = "_ai_CalcMeisterMine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -425601,12 +425601,12 @@ measured_at = "2026-12-27T14:28:47+00:00"
 ["GOLDDE.0x00483a60"]
 size = 715
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-27T14:28:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_CalcMeisterLager"
+name = "ai_CalcMeisterFern"
 kind = "FUNCTION"
-symbol = "_ai_CalcMeisterLager"
+symbol = "_ai_CalcMeisterFern"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c"
 
@@ -430771,12 +430771,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00497490"]
 size = 406
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:43+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartAmtsbewerbung"
+name = "am_PssblAmtsbewerbung"
 kind = "FUNCTION"
-symbol = "_ai_StartAmtsbewerbung"
+symbol = "_am_PssblAmtsbewerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c"
 
@@ -431225,12 +431225,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00498c70"]
 size = 1558
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:06:57+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartBetriebBauen"
+name = "am_PssblBetriebBauen"
 kind = "FUNCTION"
-symbol = "_ai_StartBetriebBauen"
+symbol = "_am_PssblBetriebBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c"
 
@@ -431429,12 +431429,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x00499660"]
 size = 1060
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartSabotieren"
+name = "am_PssblSabotieren"
 kind = "FUNCTION"
-symbol = "_ai_StartSabotieren"
+symbol = "_am_PssblSabotieren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c"
 
@@ -431884,12 +431884,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049ab60"]
 size = 542
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUseObjectAps"
+name = "am_PssblUseObjAPS"
 kind = "FUNCTION"
-symbol = "_ai_StartUseObjectAps"
+symbol = "_am_PssblUseObjAPS"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c"
 
@@ -432156,12 +432156,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049b7c0"]
 size = 1164
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUseObjectGemeinheit"
+name = "am_PssblUseObjGemeinheit"
 kind = "FUNCTION"
-symbol = "_ai_StartUseObjectGemeinheit"
+symbol = "_am_PssblUseObjGemeinheit"
 similarity = 97.045101
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c"
 
@@ -432910,12 +432910,12 @@ measured_at = "2026-12-27T14:14:25+00:00"
 ["GOLDDE.0x0049d0f0"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartPamphlete"
+name = "am_PssblPamphlet"
 kind = "FUNCTION"
-symbol = "_ai_StartPamphlete"
+symbol = "_am_PssblPamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c"
 
@@ -434345,12 +434345,12 @@ measured_at = "2026-12-27T14:14:26+00:00"
 ["GOLDDE.0x004a0a70"]
 size = 996
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUpgradeZunft"
+name = "am_PssblUpgradeZunft"
 kind = "FUNCTION"
-symbol = "_ai_StartUpgradeZunft"
+symbol = "_am_PssblUpgradeZunft"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUpgradeZunft.c"
 
@@ -465144,12 +465144,12 @@ measured_at = "2026-12-27T14:14:28+00:00"
 ["GOLDDE.0x004e5cd0"]
 size = 372
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:04+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_InitBuildingTypeTable"
+name = "amt_Open"
 kind = "FUNCTION"
-symbol = "_srv_InitBuildingTypeTable"
+symbol = "_amt_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -465212,12 +465212,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6030"]
 size = 121
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_GetEntityOfficeSlot"
+name = "amt_GetAmtByPlayer"
 kind = "FUNCTION"
-symbol = "_srv_GetEntityOfficeSlot"
+symbol = "_amt_GetAmtByPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -465246,12 +465246,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e60b0"]
 size = 193
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetOfficeAffinity"
+name = "amt_AmtPossible"
 kind = "FUNCTION"
-symbol = "_amt_GetOfficeAffinity"
+symbol = "_amt_AmtPossible"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -465551,12 +465551,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e67a0"]
 size = 916
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ApplyOfficeAssignment"
+name = "amt_ExSetAmtInst"
 kind = "FUNCTION"
-symbol = "_amt_ApplyOfficeAssignment"
+symbol = "_amt_ExSetAmtInst"
 similarity = 100.0
 
 ["GOLDDE.0x004e67a0".verification]
@@ -465716,12 +465716,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6d80"]
 size = 151
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ClearEntityOffices"
+name = "amt_GarbageAmt"
 kind = "FUNCTION"
-symbol = "_amt_ClearEntityOffices"
+symbol = "_amt_GarbageAmt"
 similarity = 100.0
 
 ["GOLDDE.0x004e6d80".verification]
@@ -465749,12 +465749,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6e20"]
 size = 157
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ReleaseEntityOffices"
+name = "amt_GarbageInJail"
 kind = "FUNCTION"
-symbol = "_amt_ReleaseEntityOffices"
+symbol = "_amt_GarbageInJail"
 similarity = 100.0
 
 ["GOLDDE.0x004e6e20".verification]
@@ -465914,12 +465914,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e6fc0"]
 size = 114
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_FindOfficeSlotsByKind"
+name = "amt_GetAmtGroupByClass"
 kind = "FUNCTION"
-symbol = "_amt_FindOfficeSlotsByKind"
+symbol = "_amt_GetAmtGroupByClass"
 similarity = 100.0
 
 ["GOLDDE.0x004e6fc0".verification]
@@ -465947,12 +465947,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e7040"]
 size = 173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CollectOfficeSlotsByGroup"
+name = "amt_GetUsedAmtGroupByClass"
 kind = "FUNCTION"
-symbol = "_amt_CollectOfficeSlotsByGroup"
+symbol = "_amt_GetUsedAmtGroupByClass"
 similarity = 100.0
 
 ["GOLDDE.0x004e7040".verification]
@@ -465980,12 +465980,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e70f0"]
 size = 88
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CollectOfficeGroup7"
+name = "amt_GetEhrenaemter"
 kind = "FUNCTION"
-symbol = "_amt_CollectOfficeGroup7"
+symbol = "_amt_GetEhrenaemter"
 similarity = 100.0
 
 ["GOLDDE.0x004e70f0".verification]
@@ -466389,12 +466389,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e7c40"]
 size = 31
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetRoleLevel"
+name = "amt_GetLevelOfAmt"
 kind = "FUNCTION"
-symbol = "_amt_GetRoleLevel"
+symbol = "_amt_GetLevelOfAmt"
 similarity = 100.0
 
 ["GOLDDE.0x004e7c40".verification]
@@ -466604,12 +466604,12 @@ updated_by = "test"
 ["GOLDDE.0x004e86e0"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_HasOccupiedOfficeType7"
+name = "amt_EhrenamtExists"
 kind = "FUNCTION"
-symbol = "_amt_HasOccupiedOfficeType7"
+symbol = "_amt_EhrenamtExists"
 similarity = 100.0
 
 ["GOLDDE.0x004e86e0".verification]
@@ -466637,12 +466637,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e8730"]
 size = 176
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_NotifyOfficeAppointed"
+name = "amt_NotifyGotEhrenamt"
 kind = "FUNCTION"
-symbol = "_amt_NotifyOfficeAppointed"
+symbol = "_amt_NotifyGotEhrenamt"
 similarity = 100.0
 
 ["GOLDDE.0x004e8730".verification]
@@ -466670,12 +466670,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e87e0"]
 size = 179
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_NotifyOfficeLost"
+name = "amt_NotifyLostEhrenamt"
 kind = "FUNCTION"
-symbol = "_amt_NotifyOfficeLost"
+symbol = "_amt_NotifyLostEhrenamt"
 similarity = 100.0
 
 ["GOLDDE.0x004e87e0".verification]
@@ -466808,12 +466808,12 @@ updated_by = "test"
 ["GOLDDE.0x004e9260"]
 size = 404
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_UpdateAllOffices"
+name = "amt_CalcEhrenamt"
 kind = "FUNCTION"
-symbol = "_amt_UpdateAllOffices"
+symbol = "_amt_CalcEhrenamt"
 similarity = 88.549618
 
 ["GOLDDE.0x004e9260".verification]
@@ -466841,12 +466841,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e9400"]
 size = 148
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CheckZunftTaxLaw"
+name = "amt_ZunftExists"
 kind = "FUNCTION"
-symbol = "_amt_CheckZunftTaxLaw"
+symbol = "_amt_ZunftExists"
 similarity = 80.0
 
 ["GOLDDE.0x004e9400".verification]
@@ -466874,12 +466874,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e94a0"]
 size = 56
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_CheckZunftPreismanipulation"
+name = "amt_PossblUseEhrenamtLevel1"
 kind = "FUNCTION"
-symbol = "_gm_CheckZunftPreismanipulation"
+symbol = "_amt_PossblUseEhrenamtLevel1"
 similarity = 100.0
 
 ["GOLDDE.0x004e94a0".verification]
@@ -466907,12 +466907,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e94e0"]
 size = 188
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CanUpgradeBuildingTier2"
+name = "amt_PossblUseEhrenamtLevel2"
 kind = "FUNCTION"
-symbol = "_amt_CanUpgradeBuildingTier2"
+symbol = "_amt_PossblUseEhrenamtLevel2"
 similarity = 87.5
 
 ["GOLDDE.0x004e94e0".verification]
@@ -466973,12 +466973,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e9660"]
 size = 928
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_ExecZunftPreismanipulation"
+name = "amt_ExecUseEhrenamtLevel1"
 kind = "FUNCTION"
-symbol = "_gm_ExecZunftPreismanipulation"
+symbol = "_amt_ExecUseEhrenamtLevel1"
 similarity = 100.0
 
 ["GOLDDE.0x004e9660".verification]
@@ -467006,12 +467006,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e9a00"]
 size = 730
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_ExecZunftAufruhr"
+name = "amt_ExecUseEhrenamtLevel2"
 kind = "FUNCTION"
-symbol = "_gm_ExecZunftAufruhr"
+symbol = "_amt_ExecUseEhrenamtLevel2"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyZunftUprising.c"
 
@@ -467040,12 +467040,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004e9ce0"]
 size = 2148
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:49+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_HandleOfficeAction"
+name = "amt_ExecUseEhrenamtLevel3"
 kind = "FUNCTION"
-symbol = "_amt_HandleOfficeAction"
+symbol = "_amt_ExecUseEhrenamtLevel3"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c"
 
@@ -467074,12 +467074,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004ea550"]
 size = 108
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_AdjustOfficeHoldersFavor"
+name = "amt_ChangeGunstInKammer"
 kind = "FUNCTION"
-symbol = "_amt_AdjustOfficeHoldersFavor"
+symbol = "_amt_ChangeGunstInKammer"
 similarity = 100.0
 
 ["GOLDDE.0x004ea550".verification]
@@ -467240,12 +467240,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004ea990"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:36:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CalcTotalOfficeSalaries"
+name = "amt_GetAmtCost"
 kind = "FUNCTION"
-symbol = "_amt_CalcTotalOfficeSalaries"
+symbol = "_amt_GetAmtCost"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
 
@@ -467274,12 +467274,12 @@ measured_at = "2026-12-26T17:05:13+00:00"
 ["GOLDDE.0x004eaa00"]
 size = 65
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:36:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_TriggerOfficeActionByType"
+name = "amt_HackAmt"
 kind = "FUNCTION"
-symbol = "_amt_TriggerOfficeActionByType"
+symbol = "_amt_HackAmt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
 
@@ -495695,12 +495695,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x0053d6f0"]
 size = 270
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
-name = "d2_CreateActionPopupSlot"
+name = "he_OpenForm"
 kind = "FUNCTION"
-symbol = "_d2_CreateActionPopupSlot"
+symbol = "_he_OpenForm"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateActionPopupSlot.c"
 
@@ -496155,12 +496155,12 @@ updated_by = "test"
 ["GOLDDE.0x0053e400"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
-name = "he_StartHandlungSearch"
+name = "he_ff_Handlung"
 kind = "FUNCTION"
-symbol = "_he_StartHandlungSearch"
+symbol = "_he_ff_Handlung"
 similarity = 86.885245
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandlungSearch.c"
 
@@ -498071,12 +498071,12 @@ updated_by = "test"
 ["GOLDDE.0x00544070"]
 size = 691
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartPamphlet"
+name = "he_AllocPamphlet"
 kind = "FUNCTION"
-symbol = "_he_StartPamphlet"
+symbol = "_he_AllocPamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c"
 
@@ -502295,12 +502295,12 @@ measured_at = "2026-12-27T14:14:31+00:00"
 ["GOLDDE.0x00553060"]
 size = 2115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RegisterEventHandlers"
+name = "he_Open1"
 kind = "FUNCTION"
-symbol = "_he_RegisterEventHandlers"
+symbol = "_he_Open1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RegisterEventHandlers.c"
 
@@ -590282,12 +590282,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x0046be50"]
 size = 158
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_InitContextAndGoodsLists"
+name = "ai_Open"
 kind = "FUNCTION"
-symbol = "_ai_InitContextAndGoodsLists"
+symbol = "_ai_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_InitContextAndGoodsLists.c"
 
@@ -590316,12 +590316,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046bef0"]
 size = 38
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateAllEntityDrives"
+name = "ai_BeduerfnisUpdate"
 kind = "FUNCTION"
-symbol = "_ai_UpdateAllEntityDrives"
+symbol = "_ai_BeduerfnisUpdate"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateAllEntityDrives.c"
 
@@ -590350,12 +590350,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046bf20"]
 size = 580
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityDrives"
+name = "ai_CalcBeduerfnisByTime"
 kind = "FUNCTION"
-symbol = "_ai_UpdateEntityDrives"
+symbol = "_ai_CalcBeduerfnisByTime"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c"
 
@@ -590424,12 +590424,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046c1a0"]
 size = 58
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "he_CountActiveTradeActions"
+name = "ai_eval_CurrentTransporterCount"
 kind = "FUNCTION"
-symbol = "_he_CountActiveTradeActions"
+symbol = "_ai_eval_CurrentTransporterCount"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c"
 
@@ -590458,12 +590458,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046c1e0"]
 size = 32
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsNpcEntityState"
+name = "ai_IsSimulated"
 kind = "FUNCTION"
-symbol = "_gm_IsNpcEntityState"
+symbol = "_ai_IsSimulated"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 
@@ -590492,12 +590492,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046c200"]
 size = 86
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_IsEntityTurnActive"
+name = "ai_IsNPC"
 kind = "FUNCTION"
-symbol = "_ai_IsEntityTurnActive"
+symbol = "_ai_IsNPC"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 
@@ -590538,12 +590538,12 @@ updated_by = "test"
 ["GOLDDETL.0x0046c260"]
 size = 1382
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityFeud"
+name = "ai_CalcMainTarget"
 kind = "FUNCTION"
-symbol = "_ai_UpdateEntityFeud"
+symbol = "_ai_CalcMainTarget"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c"
 
@@ -590577,12 +590577,12 @@ updated_by = "test"
 ["GOLDDETL.0x0046c7d0"]
 size = 497
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_UpdateEntityTurn"
+name = "ai_CalcNPC"
 kind = "FUNCTION"
-symbol = "_ai_UpdateEntityTurn"
+symbol = "_ai_CalcNPC"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c"
 
@@ -590623,12 +590623,12 @@ updated_by = "test"
 ["GOLDDETL.0x0046c9d0"]
 size = 656
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_StepEntityTurns"
+name = "ai_UpdateNPCS"
 kind = "FUNCTION"
-symbol = "_ai_StepEntityTurns"
+symbol = "_ai_UpdateNPCS"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c"
 
@@ -590657,12 +590657,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046cc60"]
 size = 66
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsLocalSimEntity"
+name = "ai_IsNPCActive"
 kind = "FUNCTION"
-symbol = "_gm_IsLocalSimEntity"
+symbol = "_ai_IsNPCActive"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsLocalSimEntity.c"
 
@@ -590692,11 +590692,11 @@ measured_at = "2026-12-26T17:05:51+00:00"
 size = 106
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-26T04:46:14+00:00"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_IsPersonKind01InLocalTown"
+name = "ai_IsDummyNPCActive"
 kind = "FUNCTION"
-symbol = "_gm_IsPersonKind01InLocalTown"
+symbol = "_ai_IsDummyNPCActive"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityHomeInLocalShard.c"
 
@@ -590725,12 +590725,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046cd20"]
 size = 137
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "gm_CanEvaluateMaster"
+name = "ai_IsMeister"
 kind = "FUNCTION"
-symbol = "_gm_CanEvaluateMaster"
+symbol = "_ai_IsMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanEvaluateMaster.c"
 
@@ -590759,12 +590759,12 @@ measured_at = "2026-12-26T17:05:51+00:00"
 ["GOLDDETL.0x0046cdb0"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ahm_ResetEntityState"
+name = "ai_InitMeister"
 kind = "FUNCTION"
-symbol = "_ahm_ResetEntityState"
+symbol = "_ai_InitMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
@@ -590895,12 +590895,12 @@ measured_at = "2026-12-27T14:28:05+00:00"
 ["GOLDDETL.0x0046d220"]
 size = 2372
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_UpdateMeisterBuilding"
+name = "ai_CalcMeisterHandwerk"
 kind = "FUNCTION"
-symbol = "_ai_UpdateMeisterBuilding"
+symbol = "_ai_CalcMeisterHandwerk"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -590934,12 +590934,12 @@ updated_by = "test"
 ["GOLDDETL.0x0046db70"]
 size = 2788
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_StartMeisterProduction"
+name = "ai_CalcMeisterKraut"
 kind = "FUNCTION"
-symbol = "_ai_StartMeisterProduction"
+symbol = "_ai_CalcMeisterKraut"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -590974,12 +590974,12 @@ updated_by = "test"
 ["GOLDDETL.0x0046e660"]
 size = 3193
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_RunResourceMaster"
+name = "ai_CalcMeisterMine"
 kind = "FUNCTION"
-symbol = "_ai_RunResourceMaster"
+symbol = "_ai_CalcMeisterMine"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -591217,12 +591217,12 @@ updated_by = "test"
 ["GOLDDETL.0x00471ed0"]
 size = 715
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-name = "ai_CalcMeisterLager"
+name = "ai_CalcMeisterFern"
 kind = "FUNCTION"
-symbol = "_ai_CalcMeisterLager"
+symbol = "_ai_CalcMeisterFern"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c"
 
@@ -596638,12 +596638,12 @@ measured_at = "2026-12-27T14:09:33+00:00"
 ["GOLDDETL.0x00485900"]
 size = 406
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:43+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartAmtsbewerbung"
+name = "am_PssblAmtsbewerbung"
 kind = "FUNCTION"
-symbol = "_ai_StartAmtsbewerbung"
+symbol = "_am_PssblAmtsbewerbung"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c"
 
@@ -597128,12 +597128,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x004870e0"]
 size = 1558
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:06:57+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartBetriebBauen"
+name = "am_PssblBetriebBauen"
 kind = "FUNCTION"
-symbol = "_ai_StartBetriebBauen"
+symbol = "_am_PssblBetriebBauen"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c"
 
@@ -597344,12 +597344,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x00487ad0"]
 size = 1060
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartSabotieren"
+name = "am_PssblSabotieren"
 kind = "FUNCTION"
-symbol = "_ai_StartSabotieren"
+symbol = "_am_PssblSabotieren"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c"
 
@@ -597811,12 +597811,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x00488fd0"]
 size = 542
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUseObjectAps"
+name = "am_PssblUseObjAPS"
 kind = "FUNCTION"
-symbol = "_ai_StartUseObjectAps"
+symbol = "_am_PssblUseObjAPS"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c"
 
@@ -598095,12 +598095,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x00489c30"]
 size = 1164
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUseObjectGemeinheit"
+name = "am_PssblUseObjGemeinheit"
 kind = "FUNCTION"
-symbol = "_ai_StartUseObjectGemeinheit"
+symbol = "_am_PssblUseObjGemeinheit"
 similarity = 96.296296
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c"
 
@@ -598867,12 +598867,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048b560"]
 size = 390
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartPamphlete"
+name = "am_PssblPamphlet"
 kind = "FUNCTION"
-symbol = "_ai_StartPamphlete"
+symbol = "_am_PssblPamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c"
 
@@ -600356,12 +600356,12 @@ measured_at = "2026-12-27T14:09:34+00:00"
 ["GOLDDETL.0x0048eee0"]
 size = 996
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-name = "ai_StartUpgradeZunft"
+name = "am_PssblUpgradeZunft"
 kind = "FUNCTION"
-symbol = "_ai_StartUpgradeZunft"
+symbol = "_am_PssblUpgradeZunft"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUpgradeZunft.c"
 
@@ -631998,12 +631998,12 @@ measured_at = "2026-12-27T14:09:39+00:00"
 ["GOLDDETL.0x004d3ea0"]
 size = 372
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:04+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_InitBuildingTypeTable"
+name = "amt_Open"
 kind = "FUNCTION"
-symbol = "_srv_InitBuildingTypeTable"
+symbol = "_amt_Open"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -632072,12 +632072,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d4200"]
 size = 121
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_GetEntityOfficeSlot"
+name = "amt_GetAmtByPlayer"
 kind = "FUNCTION"
-symbol = "_srv_GetEntityOfficeSlot"
+symbol = "_amt_GetAmtByPlayer"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -632106,12 +632106,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4280"]
 size = 193
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T20:39:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetOfficeAffinity"
+name = "amt_AmtPossible"
 kind = "FUNCTION"
-symbol = "_amt_GetOfficeAffinity"
+symbol = "_amt_AmtPossible"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -632417,12 +632417,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4970"]
 size = 916
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T17:26:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ApplyOfficeAssignment"
+name = "amt_ExSetAmtInst"
 kind = "FUNCTION"
-symbol = "_amt_ApplyOfficeAssignment"
+symbol = "_amt_ExSetAmtInst"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4970".verification]
@@ -632588,12 +632588,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d4f50"]
 size = 151
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:26:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ClearEntityOffices"
+name = "amt_GarbageAmt"
 kind = "FUNCTION"
-symbol = "_amt_ClearEntityOffices"
+symbol = "_amt_GarbageAmt"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4f50".verification]
@@ -632627,12 +632627,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d4ff0"]
 size = 157
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T10:28:31+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ReleaseEntityOffices"
+name = "amt_GarbageInJail"
 kind = "FUNCTION"
-symbol = "_amt_ReleaseEntityOffices"
+symbol = "_amt_GarbageInJail"
 similarity = 100.0
 
 ["GOLDDETL.0x004d4ff0".verification]
@@ -632804,12 +632804,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d5190"]
 size = 114
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_FindOfficeSlotsByKind"
+name = "amt_GetAmtGroupByClass"
 kind = "FUNCTION"
-symbol = "_amt_FindOfficeSlotsByKind"
+symbol = "_amt_GetAmtGroupByClass"
 similarity = 100.0
 
 ["GOLDDETL.0x004d5190".verification]
@@ -632837,12 +632837,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d5210"]
 size = 173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CollectOfficeSlotsByGroup"
+name = "amt_GetUsedAmtGroupByClass"
 kind = "FUNCTION"
-symbol = "_amt_CollectOfficeSlotsByGroup"
+symbol = "_amt_GetUsedAmtGroupByClass"
 similarity = 100.0
 
 ["GOLDDETL.0x004d5210".verification]
@@ -632870,12 +632870,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d52c0"]
 size = 88
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CollectOfficeGroup7"
+name = "amt_GetEhrenaemter"
 kind = "FUNCTION"
-symbol = "_amt_CollectOfficeGroup7"
+symbol = "_amt_GetEhrenaemter"
 similarity = 100.0
 
 ["GOLDDETL.0x004d52c0".verification]
@@ -633292,12 +633292,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d5e10"]
 size = 31
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetRoleLevel"
+name = "amt_GetLevelOfAmt"
 kind = "FUNCTION"
-symbol = "_amt_GetRoleLevel"
+symbol = "_amt_GetLevelOfAmt"
 similarity = 100.0
 
 ["GOLDDETL.0x004d5e10".verification]
@@ -633507,12 +633507,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d68b0"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_HasOccupiedOfficeType7"
+name = "amt_EhrenamtExists"
 kind = "FUNCTION"
-symbol = "_amt_HasOccupiedOfficeType7"
+symbol = "_amt_EhrenamtExists"
 similarity = 100.0
 
 ["GOLDDETL.0x004d68b0".verification]
@@ -633540,12 +633540,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d6900"]
 size = 176
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_NotifyOfficeAppointed"
+name = "amt_NotifyGotEhrenamt"
 kind = "FUNCTION"
-symbol = "_amt_NotifyOfficeAppointed"
+symbol = "_amt_NotifyGotEhrenamt"
 similarity = 100.0
 
 ["GOLDDETL.0x004d6900".verification]
@@ -633573,12 +633573,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d69b0"]
 size = 179
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_NotifyOfficeLost"
+name = "amt_NotifyLostEhrenamt"
 kind = "FUNCTION"
-symbol = "_amt_NotifyOfficeLost"
+symbol = "_amt_NotifyLostEhrenamt"
 similarity = 100.0
 
 ["GOLDDETL.0x004d69b0".verification]
@@ -633723,12 +633723,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d7430"]
 size = 404
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_UpdateAllOffices"
+name = "amt_CalcEhrenamt"
 kind = "FUNCTION"
-symbol = "_amt_UpdateAllOffices"
+symbol = "_amt_CalcEhrenamt"
 similarity = 90.90909
 
 ["GOLDDETL.0x004d7430".verification]
@@ -633756,12 +633756,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d75d0"]
 size = 148
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CheckZunftTaxLaw"
+name = "amt_ZunftExists"
 kind = "FUNCTION"
-symbol = "_amt_CheckZunftTaxLaw"
+symbol = "_amt_ZunftExists"
 similarity = 83.168316
 
 ["GOLDDETL.0x004d75d0".verification]
@@ -633789,12 +633789,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d7670"]
 size = 56
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_CheckZunftPreismanipulation"
+name = "amt_PossblUseEhrenamtLevel1"
 kind = "FUNCTION"
-symbol = "_gm_CheckZunftPreismanipulation"
+symbol = "_amt_PossblUseEhrenamtLevel1"
 similarity = 100.0
 
 ["GOLDDETL.0x004d7670".verification]
@@ -633822,12 +633822,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d76b0"]
 size = 188
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CanUpgradeBuildingTier2"
+name = "amt_PossblUseEhrenamtLevel2"
 kind = "FUNCTION"
-symbol = "_amt_CanUpgradeBuildingTier2"
+symbol = "_amt_PossblUseEhrenamtLevel2"
 similarity = 87.5
 
 ["GOLDDETL.0x004d76b0".verification]
@@ -633888,12 +633888,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d7830"]
 size = 928
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-28T21:53:04+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_ExecZunftPreismanipulation"
+name = "amt_ExecUseEhrenamtLevel1"
 kind = "FUNCTION"
-symbol = "_gm_ExecZunftPreismanipulation"
+symbol = "_amt_ExecUseEhrenamtLevel1"
 similarity = 100.0
 
 ["GOLDDETL.0x004d7830".verification]
@@ -633927,12 +633927,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d7bd0"]
 size = 730
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "gm_ExecZunftAufruhr"
+name = "amt_ExecUseEhrenamtLevel2"
 kind = "FUNCTION"
-symbol = "_gm_ExecZunftAufruhr"
+symbol = "_amt_ExecUseEhrenamtLevel2"
 similarity = 100.0
 
 ["GOLDDETL.0x004d7bd0".verification]
@@ -633960,12 +633960,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d7eb0"]
 size = 2148
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T17:45:34+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_HandleOfficeAction"
+name = "amt_ExecUseEhrenamtLevel3"
 kind = "FUNCTION"
-symbol = "_amt_HandleOfficeAction"
+symbol = "_amt_ExecUseEhrenamtLevel3"
 similarity = 100.0
 
 ["GOLDDETL.0x004d7eb0".verification]
@@ -633999,12 +633999,12 @@ updated_by = "test"
 ["GOLDDETL.0x004d8720"]
 size = 108
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_AdjustOfficeHoldersFavor"
+name = "amt_ChangeGunstInKammer"
 kind = "FUNCTION"
-symbol = "_amt_AdjustOfficeHoldersFavor"
+symbol = "_amt_ChangeGunstInKammer"
 similarity = 100.0
 
 ["GOLDDETL.0x004d8720".verification]
@@ -634165,12 +634165,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d8b60"]
 size = 108
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:36:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_CalcTotalOfficeSalaries"
+name = "amt_GetAmtCost"
 kind = "FUNCTION"
-symbol = "_amt_CalcTotalOfficeSalaries"
+symbol = "_amt_GetAmtCost"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
 
@@ -634199,12 +634199,12 @@ measured_at = "2026-12-26T17:05:53+00:00"
 ["GOLDDETL.0x004d8bd0"]
 size = 65
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-24T23:36:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_TriggerOfficeActionByType"
+name = "amt_HackAmt"
 kind = "FUNCTION"
-symbol = "_amt_TriggerOfficeActionByType"
+symbol = "_amt_HackAmt"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
 
@@ -663936,12 +663936,12 @@ measured_at = "2026-12-27T14:09:50+00:00"
 size = 269
 status = "RELOC"
 blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
-name = "d2_CreateActionPopupSlot"
+name = "he_OpenForm"
 kind = "FUNCTION"
-symbol = "_d2_CreateActionPopupSlot"
+symbol = "_he_OpenForm"
 similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_CreateActionPopupSlot.c"
 
@@ -664409,12 +664409,12 @@ updated_by = "test"
 ["GOLDDETL.0x0052ca20"]
 size = 224
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
-name = "he_StartHandlungSearch"
+name = "he_ff_Handlung"
 kind = "FUNCTION"
-symbol = "_he_StartHandlungSearch"
+symbol = "_he_ff_Handlung"
 similarity = 88.333333
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandlungSearch.c"
 
@@ -666445,12 +666445,12 @@ updated_by = "test"
 ["GOLDDETL.0x005326e0"]
 size = 691
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_StartPamphlet"
+name = "he_AllocPamphlet"
 kind = "FUNCTION"
-symbol = "_he_StartPamphlet"
+symbol = "_he_AllocPamphlet"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c"
 
@@ -670792,12 +670792,12 @@ updated_by = "test"
 ["GOLDDETL.0x00541690"]
 size = 2115
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-name = "he_RegisterEventHandlers"
+name = "he_Open1"
 kind = "FUNCTION"
-symbol = "_he_RegisterEventHandlers"
+symbol = "_he_Open1"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RegisterEventHandlers.c"
 
@@ -826891,11 +826891,11 @@ updated_by = "verify"
 ["GOLDTL.0x0047ce90"]
 size = 158
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ai_InitContextAndGoodsLists"
-symbol = "_ai_InitContextAndGoodsLists"
+name = "ai_Open"
+symbol = "_ai_Open"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_InitContextAndGoodsLists.c"
 
@@ -826962,12 +826962,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047cf30"]
 size = 38
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ai_UpdateAllEntityDrives"
+symbol = "_ai_BeduerfnisUpdate"
 kind = "FUNCTION"
-name = "ai_UpdateAllEntityDrives"
+name = "ai_BeduerfnisUpdate"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateAllEntityDrives.c"
 
 ["GOLDTL.0x0047cf30".verification]
@@ -826997,11 +826997,11 @@ updated_by = "verify"
 ["GOLDTL.0x0047cf60"]
 size = 580
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ai_UpdateEntityDrives"
-name = "ai_UpdateEntityDrives"
+symbol = "_ai_CalcBeduerfnisByTime"
+name = "ai_CalcBeduerfnisByTime"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c"
 
@@ -827079,12 +827079,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047d1e0"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_he_CountActiveTradeActions"
+symbol = "_ai_eval_CurrentTransporterCount"
 kind = "FUNCTION"
-name = "he_CountActiveTradeActions"
+name = "ai_eval_CurrentTransporterCount"
 moved_from = "src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c"
 
 ["GOLDTL.0x0047d1e0".verification]
@@ -827114,12 +827114,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047d220"]
 size = 32
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_gm_IsNpcEntityState"
+symbol = "_ai_IsSimulated"
 kind = "FUNCTION"
-name = "gm_IsNpcEntityState"
+name = "ai_IsSimulated"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 
@@ -827148,11 +827148,11 @@ measured_at = "2026-12-27T09:46:06+00:00"
 ["GOLDTL.0x0047d240"]
 size = 86
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ai_IsEntityTurnActive"
-name = "ai_IsEntityTurnActive"
+symbol = "_ai_IsNPC"
+name = "ai_IsNPC"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 
@@ -827201,11 +827201,11 @@ updated_by = "verify"
 ["GOLDTL.0x0047d2a0"]
 size = 1382
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ai_UpdateEntityFeud"
-name = "ai_UpdateEntityFeud"
+symbol = "_ai_CalcMainTarget"
+name = "ai_CalcMainTarget"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c"
 
@@ -827248,11 +827248,11 @@ updated_by = "verify"
 ["GOLDTL.0x0047d810"]
 size = 497
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ai_UpdateEntityTurn"
-name = "ai_UpdateEntityTurn"
+symbol = "_ai_CalcNPC"
+name = "ai_CalcNPC"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c"
 
@@ -827319,12 +827319,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047da10"]
 size = 656
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ai_StepEntityTurns"
+symbol = "_ai_UpdateNPCS"
 kind = "FUNCTION"
-name = "ai_StepEntityTurns"
+name = "ai_UpdateNPCS"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c"
 
 ["GOLDTL.0x0047da10".verification]
@@ -827354,12 +827354,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047dca0"]
 size = 66
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_gm_IsLocalSimEntity"
+symbol = "_ai_IsNPCActive"
 kind = "FUNCTION"
-name = "gm_IsLocalSimEntity"
+name = "ai_IsNPCActive"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsLocalSimEntity.c"
 
 ["GOLDTL.0x0047dca0".verification]
@@ -827389,12 +827389,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047dcf0"]
 size = 106
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_gm_IsPersonKind01InLocalTown"
+symbol = "_ai_IsDummyNPCActive"
 kind = "FUNCTION"
-name = "gm_IsPersonKind01InLocalTown"
+name = "ai_IsDummyNPCActive"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_IsEntityHomeInLocalShard.c"
 
 ["GOLDTL.0x0047dcf0".verification]
@@ -827424,12 +827424,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047dd60"]
 size = 137
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_gm_CanEvaluateMaster"
+symbol = "_ai_IsMeister"
 kind = "FUNCTION"
-name = "gm_CanEvaluateMaster"
+name = "ai_IsMeister"
 moved_from = "src/Develop/DieGildeAddOn/game/gm_CanEvaluateMaster.c"
 
 ["GOLDTL.0x0047dd60".verification]
@@ -827459,12 +827459,12 @@ updated_by = "verify"
 ["GOLDTL.0x0047ddf0"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ahm_ResetEntityState"
+symbol = "_ai_InitMeister"
 kind = "FUNCTION"
-name = "ahm_ResetEntityState"
+name = "ai_InitMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
@@ -827662,11 +827662,11 @@ updated_by = "verify"
 ["GOLDTL.0x0047e270"]
 size = 2372
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-symbol = "_ai_UpdateMeisterBuilding"
-name = "ai_UpdateMeisterBuilding"
+symbol = "_ai_CalcMeisterHandwerk"
+name = "ai_CalcMeisterHandwerk"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -827709,11 +827709,11 @@ updated_by = "verify"
 ["GOLDTL.0x0047ebc0"]
 size = 2788
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-symbol = "_ai_StartMeisterProduction"
-name = "ai_StartMeisterProduction"
+symbol = "_ai_CalcMeisterKraut"
+name = "ai_CalcMeisterKraut"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -827756,11 +827756,11 @@ updated_by = "verify"
 ["GOLDTL.0x0047f6b0"]
 size = 3193
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:12:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-symbol = "_ai_RunResourceMaster"
-name = "ai_RunResourceMaster"
+symbol = "_ai_CalcMeisterMine"
+name = "ai_CalcMeisterMine"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/ai/ai_meister_core.c"
 
@@ -828048,12 +828048,12 @@ updated_by = "verify"
 ["GOLDTL.0x00482f20"]
 size = 715
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-26T20:14:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_meister.c"
-symbol = "_ai_CalcMeisterLager"
+symbol = "_ai_CalcMeisterFern"
 kind = "FUNCTION"
-name = "ai_CalcMeisterLager"
+name = "ai_CalcMeisterFern"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c"
 
 ["GOLDTL.0x00482f20".verification]
@@ -835218,11 +835218,11 @@ updated_by = "verify"
 ["GOLDTL.0x00496e60"]
 size = 406
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:43+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_StartAmtsbewerbung"
-name = "ai_StartAmtsbewerbung"
+symbol = "_am_PssblAmtsbewerbung"
+name = "am_PssblAmtsbewerbung"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c"
 
@@ -835913,11 +835913,11 @@ measured_at = "2026-12-27T14:07:18+00:00"
 ["GOLDTL.0x00498670"]
 size = 1558
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:06:57+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_StartBetriebBauen"
-name = "ai_StartBetriebBauen"
+symbol = "_am_PssblBetriebBauen"
+name = "am_PssblBetriebBauen"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c"
 
@@ -836261,11 +836261,11 @@ updated_by = "verify"
 ["GOLDTL.0x00499090"]
 size = 1060
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_StartSabotieren"
-name = "ai_StartSabotieren"
+symbol = "_am_PssblSabotieren"
+name = "am_PssblSabotieren"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c"
 
@@ -836899,12 +836899,12 @@ updated_by = "verify"
 ["GOLDTL.0x0049a590"]
 size = 542
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_StartUseObjectAps"
+symbol = "_am_PssblUseObjAPS"
 kind = "FUNCTION"
-name = "ai_StartUseObjectAps"
+name = "am_PssblUseObjAPS"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c"
 
 ["GOLDTL.0x0049a590".verification]
@@ -837257,11 +837257,11 @@ updated_by = "verify"
 ["GOLDTL.0x0049b1f0"]
 size = 1164
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_StartUseObjectGemeinheit"
-name = "ai_StartUseObjectGemeinheit"
+symbol = "_am_PssblUseObjGemeinheit"
+name = "am_PssblUseObjGemeinheit"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c"
 
@@ -838159,11 +838159,11 @@ kind = "FUNCTION"
 ["GOLDTL.0x0049cb20"]
 size = 390
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_StartPamphlete"
-name = "ai_StartPamphlete"
+symbol = "_am_PssblPamphlet"
+name = "am_PssblPamphlet"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c"
 
@@ -840006,11 +840006,11 @@ updated_by = "verify"
 ["GOLDTL.0x004a04b0"]
 size = 996
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai_methoden.c"
-symbol = "_ai_StartUpgradeZunft"
-name = "ai_StartUpgradeZunft"
+symbol = "_am_PssblUpgradeZunft"
+name = "am_PssblUpgradeZunft"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/ai_StartUpgradeZunft.c"
 
@@ -880853,11 +880853,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e7810"]
 size = 372
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:04+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_InitBuildingTypeTable"
-symbol = "_srv_InitBuildingTypeTable"
+name = "amt_Open"
+symbol = "_amt_Open"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 similarity = 100.0
@@ -881021,11 +881021,11 @@ updated_by = "verify"
 size = 121
 status = "EXACT"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_GetEntityOfficeSlot"
-symbol = "_srv_GetEntityOfficeSlot"
+name = "amt_GetAmtByPlayer"
+symbol = "_amt_GetAmtByPlayer"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 similarity = 100.0
@@ -881275,11 +881275,11 @@ kind = "FUNCTION"
 size = 193
 status = "EXACT"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_GetOfficeAffinity"
-symbol = "_amt_GetOfficeAffinity"
+name = "amt_AmtPossible"
+symbol = "_amt_AmtPossible"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 similarity = 100.0
@@ -881764,11 +881764,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e8360"]
 size = 916
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ApplyOfficeAssignment"
-name = "amt_ApplyOfficeAssignment"
+symbol = "_amt_ExSetAmtInst"
+name = "amt_ExSetAmtInst"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -881982,12 +881982,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8940"]
 size = 151
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ClearEntityOffices"
+symbol = "_amt_GarbageAmt"
 kind = "FUNCTION"
-name = "amt_ClearEntityOffices"
+name = "amt_GarbageAmt"
 similarity = 100.0
 
 ["GOLDTL.0x004e8940".verification]
@@ -882034,11 +882034,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e89e0"]
 size = 157
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ReleaseEntityOffices"
-name = "amt_ReleaseEntityOffices"
+symbol = "_amt_GarbageInJail"
+name = "amt_GarbageInJail"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -882270,12 +882270,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8b80"]
 size = 114
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_FindOfficeSlotsByKind"
+symbol = "_amt_GetAmtGroupByClass"
 kind = "FUNCTION"
-name = "amt_FindOfficeSlotsByKind"
+name = "amt_GetAmtGroupByClass"
 similarity = 100.0
 
 ["GOLDTL.0x004e8b80".verification]
@@ -882310,11 +882310,11 @@ updated_by = "verify"
 ["GOLDTL.0x004e8c00"]
 size = 173
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CollectOfficeSlotsByGroup"
-name = "amt_CollectOfficeSlotsByGroup"
+symbol = "_amt_GetUsedAmtGroupByClass"
+name = "amt_GetUsedAmtGroupByClass"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -882356,12 +882356,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e8cb0"]
 size = 88
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CollectOfficeGroup7"
+symbol = "_amt_GetEhrenaemter"
 kind = "FUNCTION"
-name = "amt_CollectOfficeGroup7"
+name = "amt_GetEhrenaemter"
 similarity = 100.0
 
 ["GOLDTL.0x004e8cb0".verification]
@@ -883094,12 +883094,12 @@ updated_by = "verify"
 ["GOLDTL.0x004e99c0"]
 size = 31
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_GetRoleLevel"
+symbol = "_amt_GetLevelOfAmt"
 kind = "FUNCTION"
-name = "amt_GetRoleLevel"
+name = "amt_GetLevelOfAmt"
 similarity = 100.0
 
 ["GOLDTL.0x004e99c0".verification]
@@ -883394,12 +883394,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ea460"]
 size = 79
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_HasOccupiedOfficeType7"
+symbol = "_amt_EhrenamtExists"
 kind = "FUNCTION"
-name = "amt_HasOccupiedOfficeType7"
+name = "amt_EhrenamtExists"
 similarity = 100.0
 
 ["GOLDTL.0x004ea460".verification]
@@ -883434,12 +883434,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ea4b0"]
 size = 176
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_NotifyOfficeAppointed"
+symbol = "_amt_NotifyGotEhrenamt"
 kind = "FUNCTION"
-name = "amt_NotifyOfficeAppointed"
+name = "amt_NotifyGotEhrenamt"
 similarity = 100.0
 
 ["GOLDTL.0x004ea4b0".verification]
@@ -883474,12 +883474,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ea560"]
 size = 179
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_NotifyOfficeLost"
+symbol = "_amt_NotifyLostEhrenamt"
 kind = "FUNCTION"
-name = "amt_NotifyOfficeLost"
+name = "amt_NotifyLostEhrenamt"
 similarity = 100.0
 
 ["GOLDTL.0x004ea560".verification]
@@ -883683,11 +883683,11 @@ updated_by = "verify"
 ["GOLDTL.0x004eafe0"]
 size = 404
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_UpdateAllOffices"
-name = "amt_UpdateAllOffices"
+symbol = "_amt_CalcEhrenamt"
+name = "amt_CalcEhrenamt"
 kind = "FUNCTION"
 similarity = 91.269841
 
@@ -883765,11 +883765,11 @@ updated_by = "verify"
 ["GOLDTL.0x004eb180"]
 size = 148
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CheckZunftTaxLaw"
-name = "amt_CheckZunftTaxLaw"
+symbol = "_amt_ZunftExists"
+name = "amt_ZunftExists"
 kind = "FUNCTION"
 similarity = 83.168316
 
@@ -883817,12 +883817,12 @@ updated_by = "verify"
 ["GOLDTL.0x004eb220"]
 size = 56
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:06:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_gm_CheckZunftPreismanipulation"
+symbol = "_amt_PossblUseEhrenamtLevel1"
 kind = "FUNCTION"
-name = "gm_CheckZunftPreismanipulation"
+name = "amt_PossblUseEhrenamtLevel1"
 similarity = 100.0
 
 ["GOLDTL.0x004eb220".verification]
@@ -883850,12 +883850,12 @@ measured_at = "2026-12-27T09:46:06+00:00"
 ["GOLDTL.0x004eb260"]
 size = 188
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CanUpgradeBuildingTier2"
+symbol = "_amt_PossblUseEhrenamtLevel2"
 kind = "FUNCTION"
-name = "amt_CanUpgradeBuildingTier2"
+name = "amt_PossblUseEhrenamtLevel2"
 similarity = 90.32258
 
 ["GOLDTL.0x004eb260".verification]
@@ -883978,11 +883978,11 @@ updated_by = "verify"
 ["GOLDTL.0x004eb3e0"]
 size = 928
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_gm_ExecZunftPreismanipulation"
-name = "gm_ExecZunftPreismanipulation"
+symbol = "_amt_ExecUseEhrenamtLevel1"
+name = "amt_ExecUseEhrenamtLevel1"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -884036,12 +884036,12 @@ updated_by = "verify"
 ["GOLDTL.0x004eb780"]
 size = 730
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_gm_ExecZunftAufruhr"
+symbol = "_amt_ExecUseEhrenamtLevel2"
 kind = "FUNCTION"
-name = "gm_ExecZunftAufruhr"
+name = "amt_ExecUseEhrenamtLevel2"
 similarity = 100.0
 
 ["GOLDTL.0x004eb780".verification]
@@ -884076,11 +884076,11 @@ updated_by = "verify"
 ["GOLDTL.0x004eba60"]
 size = 2148
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_HandleOfficeAction"
-name = "amt_HandleOfficeAction"
+symbol = "_amt_ExecUseEhrenamtLevel3"
+name = "amt_ExecUseEhrenamtLevel3"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -884134,12 +884134,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ec2d0"]
 size = 108
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_AdjustOfficeHoldersFavor"
+symbol = "_amt_ChangeGunstInKammer"
 kind = "FUNCTION"
-name = "amt_AdjustOfficeHoldersFavor"
+name = "amt_ChangeGunstInKammer"
 similarity = 100.0
 
 ["GOLDTL.0x004ec2d0".verification]
@@ -884371,12 +884371,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ec710"]
 size = 108
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_CalcTotalOfficeSalaries"
+symbol = "_amt_GetAmtCost"
 kind = "FUNCTION"
-name = "amt_CalcTotalOfficeSalaries"
+name = "amt_GetAmtCost"
 moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
 similarity = 100.0
 
@@ -884412,12 +884412,12 @@ updated_by = "verify"
 ["GOLDTL.0x004ec780"]
 size = 65
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:25:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_TriggerOfficeActionByType"
+symbol = "_amt_HackAmt"
 kind = "FUNCTION"
-name = "amt_TriggerOfficeActionByType"
+name = "amt_HackAmt"
 moved_from = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
 similarity = 100.0
 
@@ -925297,11 +925297,11 @@ updated_by = "verify"
 size = 269
 status = "EXACT"
 blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
-symbol = "_d2_CreateActionPopupSlot"
-name = "d2_CreateActionPopupSlot"
+symbol = "_he_OpenForm"
+name = "he_OpenForm"
 kind = "FUNCTION"
 moved_from = "src/Develop/Units/d2.v1/d2_CreateActionPopupSlot.c"
 
@@ -925867,12 +925867,12 @@ updated_by = "verify"
 ["GOLDTL.0x005463a0"]
 size = 224
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he.c"
-symbol = "_he_StartHandlungSearch"
+symbol = "_he_ff_Handlung"
 kind = "FUNCTION"
-name = "he_StartHandlungSearch"
+name = "he_ff_Handlung"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartHandlungSearch.c"
 
 ["GOLDTL.0x005463a0".verification]
@@ -928729,11 +928729,11 @@ updated_by = "verify"
 ["GOLDTL.0x0054c240"]
 size = 691
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_StartPamphlet"
-name = "he_StartPamphlet"
+symbol = "_he_AllocPamphlet"
+name = "he_AllocPamphlet"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c"
 
@@ -934227,11 +934227,11 @@ updated_by = "verify"
 ["GOLDTL.0x0055b3e0"]
 size = 2115
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T15:26:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:01:05+00:00"
 file = "src/Develop/DieGildeAddOn/messages/he_events.c"
-symbol = "_he_RegisterEventHandlers"
-name = "he_RegisterEventHandlers"
+symbol = "_he_Open1"
+name = "he_Open1"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RegisterEventHandlers.c"
 
@@ -1120327,11 +1120327,11 @@ updated_by = "verify"
 size = 372
 status = "EXACT"
 note = "prove: Function returns void and no --watch-va was given — there is nothing to compare (EAX is undefined at exit for void functions). Pass --watch-va for each global the function writes."
-updated_by = "rehome"
-updated_at = "2026-12-24T20:40:16+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:05+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_InitBuildingTypeTable"
-symbol = "_srv_InitBuildingTypeTable"
+name = "amt_Open"
+symbol = "_amt_Open"
 kind = "FUNCTION"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
@@ -1125386,12 +1125386,12 @@ size = 836
 status = "EXACT"
 note = "Iterates through a fixed validation table at g_office_table looking for a matching command_type. Once found, verifies conditions including checking if entity_ids in the payload actually map to existing objects using gm_LookupEntityRecordById. Returns 1 if valid, 0 if invalid."
 analysis = "Iterates through a fixed validation table at g_office_table looking for a matching command_type. Once found, verifies conditions including checking if entity_ids in the payload actually map to existing objects using gm_LookupEntityRecordById. Returns 1 if valid, 0 if invalid."
-updated_by = "verify"
-updated_at = "2026-12-24T10:24:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ApplyOfficeAssignment"
+symbol = "_amt_ExSetAmtInst"
 kind = "FUNCTION"
-name = "amt_ApplyOfficeAssignment"
+name = "amt_ExSetAmtInst"
 
 ["SERVER.0x1000b4d0".verification]
 source_hash = "47216a5f80aafee36e9c3f41e50abbc0515c00d079fd76204805150ac4ebf640"
@@ -1130490,12 +1130490,12 @@ updated_by = "verify"
 ["SERVER.0x1000b990"]
 size = 157
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T10:24:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ClearEntityOffices"
+symbol = "_amt_GarbageAmt"
 kind = "FUNCTION"
-name = "amt_ClearEntityOffices"
+name = "amt_GarbageAmt"
 
 ["SERVER.0x1000b990".verification]
 source_hash = "47216a5f80aafee36e9c3f41e50abbc0515c00d079fd76204805150ac4ebf640"
@@ -1131768,12 +1131768,12 @@ size = 179
 status = "EXACT"
 note = "Iterates through the command execution tracker table at g_office_secondary_id_base to detach or update a specific entity's links and pending sequence numbers. Used when an entity changes state abruptly or is being removed."
 analysis = "Iterates through the command execution tracker table at g_office_secondary_id_base to detach or update a specific entity's links and pending sequence numbers. Used when an entity changes state abruptly or is being removed."
-updated_by = "verify"
-updated_at = "2026-12-24T10:24:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ReleaseEntityOffices"
+symbol = "_amt_GarbageInJail"
 kind = "FUNCTION"
-name = "amt_ReleaseEntityOffices"
+name = "amt_GarbageInJail"
 
 ["SERVER.0x1000ba30".verification]
 source_hash = "47216a5f80aafee36e9c3f41e50abbc0515c00d079fd76204805150ac4ebf640"
@@ -1134321,12 +1134321,12 @@ updated_by = "verify"
 ["SERVER.0x1000bd50"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-symbol = "_ahm_ResetEntityState"
+symbol = "_ai_InitMeister"
 kind = "FUNCTION"
-name = "ahm_ResetEntityState"
+name = "ai_InitMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
@@ -1380138,12 +1380138,12 @@ updated_by = "verify"
 ["SERVERDE.0x1000a470"]
 size = 372
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:51+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:04:04+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "srv_InitBuildingTypeTable"
+name = "amt_Open"
 kind = "FUNCTION"
-symbol = "_srv_InitBuildingTypeTable"
+symbol = "_amt_Open"
 moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["SERVERDE.0x1000a470".verification]
@@ -1380391,11 +1380391,11 @@ updated_by = "verify"
 ["SERVERDE.0x1000a900"]
 size = 824
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ApplyOfficeAssignment"
-name = "amt_ApplyOfficeAssignment"
+symbol = "_amt_ExSetAmtInst"
+name = "amt_ExSetAmtInst"
 kind = "FUNCTION"
 
 ["SERVERDE.0x1000a900".verification]
@@ -1380623,11 +1380623,11 @@ updated_by = "verify"
 ["SERVERDE.0x1000adb0"]
 size = 151
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-symbol = "_amt_ClearEntityOffices"
-name = "amt_ClearEntityOffices"
+symbol = "_amt_GarbageAmt"
+name = "amt_GarbageAmt"
 kind = "FUNCTION"
 
 ["SERVERDE.0x1000adb0".verification]
@@ -1380681,12 +1380681,12 @@ updated_by = "verify"
 ["SERVERDE.0x1000ae50"]
 size = 157
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-26T17:03:52+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:20+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "amt_ReleaseEntityOffices"
+name = "amt_GarbageInJail"
 kind = "FUNCTION"
-symbol = "_amt_ReleaseEntityOffices"
+symbol = "_amt_GarbageInJail"
 
 ["SERVERDE.0x1000ae50".verification]
 source_hash = "47216a5f80aafee36e9c3f41e50abbc0515c00d079fd76204805150ac4ebf640"
@@ -1380797,12 +1380797,12 @@ updated_by = "verify"
 ["SERVERDE.0x1000b030"]
 size = 66
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T03:03:19+00:00"
 file = "src/Develop/DieGildeAddOn/ai/ai.c"
-name = "ahm_ResetEntityState"
+name = "ai_InitMeister"
 kind = "FUNCTION"
-symbol = "_ahm_ResetEntityState"
+symbol = "_ai_InitMeister"
 similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
@@ -1397471,44 +1397471,44 @@ source_hash = "85f414f33dcf002705e58bffa8941ae5b03d8c107e25f2c078e3f1d693b5985f"
 evidence = "The German GildeGold.exe body at 0x00422a20 equals Gold 0x00422a20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x422b04. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_SelectOfficeCandidates.GOLD]
-source_hash = "21a967df25dc34bcdf83a06ae51e5c8218d447180f0c15bd66035958ef51afc8"
+source_hash = "6b9858bc15741cc01d9c06480225f5a96b9de371336f0f3a1718ba5a78770f86"
 evidence = "Native GOLD 0x4e717e through 0x4e7197 uses the fixed EBX count, LEA alignment and three REP STOS passes documented in docs/assembly-audit.md. Formatting leaves the assembly block unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_SelectOfficeCandidates.GOLDDE]
-source_hash = "21a967df25dc34bcdf83a06ae51e5c8218d447180f0c15bd66035958ef51afc8"
+source_hash = "6b9858bc15741cc01d9c06480225f5a96b9de371336f0f3a1718ba5a78770f86"
 evidence = "The German GildeGold.exe body at 0x004e7150 equals Gold 0x004e7150 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e717e. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLD]
-source_hash = "23fbc20d70a78c5bc3869b4866186e4ef6793465d749c3cd32130707c40e2716"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4e5ce7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDDE]
-source_hash = "23fbc20d70a78c5bc3869b4866186e4ef6793465d749c3cd32130707c40e2716"
-evidence = "The German GildeGold.exe body at 0x004e5cd0 equals Gold 0x004e5cd0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e5ce7. The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDDETL]
-source_hash = "23fbc20d70a78c5bc3869b4866186e4ef6793465d749c3cd32130707c40e2716"
-evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDTL]
-source_hash = "23fbc20d70a78c5bc3869b4866186e4ef6793465d749c3cd32130707c40e2716"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.SERVER]
-source_hash = "23fbc20d70a78c5bc3869b4866186e4ef6793465d749c3cd32130707c40e2716"
-evidence = "Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.SERVERDE]
-source_hash = "23fbc20d70a78c5bc3869b4866186e4ef6793465d749c3cd32130707c40e2716"
-evidence = "Shared definition with SERVER. Its SERVERDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the SERVER evidence describes. SERVER evidence: Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_RankAvailableOffices.GOLD]
-source_hash = "f228341fdab9a61a908cd13a2da4f0c653bb3981645f4293d70dfefc37f28fac"
+source_hash = "49edc57984e11bc2171387844a51c9301a7e2d2b699c53598f16c3d2d8191862"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4e7351, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_RankAvailableOffices.GOLDDE]
-source_hash = "f228341fdab9a61a908cd13a2da4f0c653bb3981645f4293d70dfefc37f28fac"
+source_hash = "49edc57984e11bc2171387844a51c9301a7e2d2b699c53598f16c3d2d8191862"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4e7351, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_Open.GOLD]
+source_hash = "1eae6a61b44760b3282df66416095f4a9523107f7157044f6b23463a7ca2db09"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4e5ce7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_Open.GOLDDE]
+source_hash = "1eae6a61b44760b3282df66416095f4a9523107f7157044f6b23463a7ca2db09"
+evidence = "The German GildeGold.exe body at 0x004e5cd0 equals Gold 0x004e5cd0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e5ce7. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_Open.GOLDDETL]
+source_hash = "1eae6a61b44760b3282df66416095f4a9523107f7157044f6b23463a7ca2db09"
+evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_Open.GOLDTL]
+source_hash = "1eae6a61b44760b3282df66416095f4a9523107f7157044f6b23463a7ca2db09"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_Open.SERVER]
+source_hash = "1eae6a61b44760b3282df66416095f4a9523107f7157044f6b23463a7ca2db09"
+evidence = "Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_Open.SERVERDE]
+source_hash = "1eae6a61b44760b3282df66416095f4a9523107f7157044f6b23463a7ca2db09"
+evidence = "Shared definition with SERVER. Its SERVERDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the SERVER evidence describes. SERVER evidence: Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
 
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_fwrite.GOLDTL]
 source_hash = "a90fd99941754ba7270226eba98d4ecc8f98f243471dc9c52c4bcf9acec6afde"
@@ -1398255,38 +1398255,6 @@ evidence = "Inline assembly row loops at native GOLDTL 0x478f02-0x478f43 and 0x4
 source_hash = "abdd316e4e47e4421d8ee14793c806e0d248c92887dfc79f1e79d155d1097a43"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x493fa4, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartAmtsbewerbung.GOLDTL]
-source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
-evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction. Reviewed 2026-12-16. Inferred original inline fill at 0x496ea7 through 0x496ec7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
-
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartAmtsbewerbung.GOLD]
-source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
-evidence = "Native Gold 0x00497480 carries the rep stosb / rep stosd / rep stosb alignment-split fill at 0x004974d9-0x004974e7, the same core this __asm block reproduces for GOLDTL 0x496ea7-0x496ec7 Reviewed 2026-12-16. Inferred original inline fill at 0x4974c7 through 0x4974e7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
-
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartAmtsbewerbung.GOLDDE]
-source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
-evidence = "The German GildeGold.exe body at 0x00497490 equals Gold 0x00497480 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4974df. The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartAmtsbewerbung.GOLDDETL]
-source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
-evidence = "Reviewed 2026-12-16. Inferred original inline fill at 0x485947 through 0x485967. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
-
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartBetriebBauen.GOLDTL]
-source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
-evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4987eb, 0x498816, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartBetriebBauen.GOLD]
-source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x498ddb, 0x498e06, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartBetriebBauen.GOLDDE]
-source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
-evidence = "Native GOLDDE 0x498deb and 0x498e16: LEA ECX,[EDI+EDI*2]; AND ECX,3, then three REP STOS passes with the count in EBX and frame-homed operands. MSVC6 memset never emits this (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartBetriebBauen.GOLDDETL]
-source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
-evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x48725b, 0x487286, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_Open1.GOLDTL]
 source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt. Rechecked 2026-12-06: all 60 source assembly blocks are unchanged after the declaration cleanup, both native first cores retain the documented structure, and the full object body and relocations are unchanged."
@@ -1398298,6 +1398266,38 @@ evidence = "Inference: very likely original inline assembly, not a claim of reco
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_Open1.GOLDDE]
 source_hash = "378f155815149800495e2c93b5b1abb463e03a3c4e7e70d23ce67bb2c7636d01"
 evidence = "The German GildeGold.exe body at 0x004a16f0 equals Gold 0x004a16f0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4a1714, 0x4a1799, 0x4a1839, 0x4a18d7, 0x4a195e, 0x4a19fd, 0x4a1a85, 0x4a1b23, 0x4a1bdb, 0x4a1c7c, 0x4a1d1d, 0x4a1dbe, 0x4a1e76, 0x4a1f09, 0x4a1fa7, 0x4a2045, 0x4a20f1, 0x4a2176, 0x4a2216, 0x4a229d, 0x4a2325, 0x4a23dd, 0x4a247e, 0x4a2511, 0x4a25af, 0x4a2644, 0x4a26ca, 0x4a274f, 0x4a27ee, 0x4a2873, 0x4a28fb, 0x4a2981, 0x4a2a09, 0x4a2a91, 0x4a2b24, 0x4a2bb9, 0x4a2c4c, 0x4a2cd3, 0x4a2d74, 0x4a2e09, 0x4a2e9e, 0x4a2f33, 0x4a2fd2, 0x4a3073, 0x4a3108, 0x4a319b, 0x4a3247, 0x4a32e8, 0x4a3370, 0x4a33f8, 0x4a347f, 0x4a3512, 0x4a35b3, 0x4a365f, 0x4a36ff, 0x4a3784, 0x4a3825, 0x4a38c6, 0x4a3967, 0x4a3a11. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLDTL]
+source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
+evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction. Reviewed 2026-12-16. Inferred original inline fill at 0x496ea7 through 0x496ec7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLD]
+source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
+evidence = "Native Gold 0x00497480 carries the rep stosb / rep stosd / rep stosb alignment-split fill at 0x004974d9-0x004974e7, the same core this __asm block reproduces for GOLDTL 0x496ea7-0x496ec7 Reviewed 2026-12-16. Inferred original inline fill at 0x4974c7 through 0x4974e7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLDDE]
+source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
+evidence = "The German GildeGold.exe body at 0x00497490 equals Gold 0x00497480 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4974df. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblAmtsbewerbung.GOLDDETL]
+source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
+evidence = "Reviewed 2026-12-16. Inferred original inline fill at 0x485947 through 0x485967. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLDTL]
+source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
+evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4987eb, 0x498816, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLD]
+source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x498ddb, 0x498e06, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLDDE]
+source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
+evidence = "Native GOLDDE 0x498deb and 0x498e16: LEA ECX,[EDI+EDI*2]; AND ECX,3, then three REP STOS passes with the count in EBX and frame-homed operands. MSVC6 memset never emits this (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".am_PssblBetriebBauen.GOLDDETL]
+source_hash = "c17bfac6de394ef119792df67ac067212035c74d5db8aec9d914c3821d3ca766"
+evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x48725b, 0x487286, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/messages/he_events.c".he_RunWerbung.GOLDTL]
 source_hash = "4b9704881f065a811d9319bc090671dd4b03f3622bf617b97de912cbfabf763d"
@@ -1398487,14 +1398487,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "1d72f07ff516711e51caa10d8aa304a5bc9603b4099a723560c920b6eeeb083a"
 evidence = "The German GildeGold.exe body at 0x00511400 equals Gold 0x00511430 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5114d7. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".d2_CreateActionPopupSlot.GOLD]
-source_hash = "ff5457e979479ce74e24e1626176379c0fb416edcb36fe75d730eca776fd5cbd"
-evidence = "The native GOLD body contains the breakpoint instruction int 3 (0xcc) at 0x53da4e, 0x53da58, inside the function. No C statement of MSVC 6 emits it."
-
-[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".d2_CreateActionPopupSlot.GOLDDE]
-source_hash = "ff5457e979479ce74e24e1626176379c0fb416edcb36fe75d730eca776fd5cbd"
-evidence = "The native GOLDDE body contains the breakpoint instruction int 3 (0xcc) at 0x53d7ee, 0x53d7f8, inside the function. No C statement of MSVC 6 emits it."
-
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_CloseForm.GOLD]
 source_hash = "7e2bc8a3b42cbffb63266a833aee35cb99c60f18303b680bfbc4e54b28dc6fd8"
 evidence = "The native GOLD body contains the breakpoint instruction int 3 (0xcc) at 0x53daa1, 0x53db2f, inside the function. No C statement of MSVC 6 emits it."
@@ -1398502,6 +1398494,14 @@ evidence = "The native GOLD body contains the breakpoint instruction int 3 (0xcc
 [source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_CloseForm.GOLDDE]
 source_hash = "7e2bc8a3b42cbffb63266a833aee35cb99c60f18303b680bfbc4e54b28dc6fd8"
 evidence = "The native GOLDDE body contains the breakpoint instruction int 3 (0xcc) at 0x53d841, 0x53d8cf, inside the function. No C statement of MSVC 6 emits it."
+
+[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_OpenForm.GOLD]
+source_hash = "ff5457e979479ce74e24e1626176379c0fb416edcb36fe75d730eca776fd5cbd"
+evidence = "The native GOLD body contains the breakpoint instruction int 3 (0xcc) at 0x53da4e, 0x53da58, inside the function. No C statement of MSVC 6 emits it."
+
+[source.definitions."src/Develop/DieGildeAddOn/messages/he.c".he_OpenForm.GOLDDE]
+source_hash = "ff5457e979479ce74e24e1626176379c0fb416edcb36fe75d730eca776fd5cbd"
+evidence = "The native GOLDDE body contains the breakpoint instruction int 3 (0xcc) at 0x53d7ee, 0x53d7f8, inside the function. No C statement of MSVC 6 emits it."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/zigeuner.c".d2_SelectPlauschTarget.GOLD]
 source_hash = "2458a5503a46a5319e1e0f87f8f5fdf67d4c99f806cb0c9c2faf378eb5c87ae0"

@@ -61,7 +61,7 @@ typedef struct Msg {
 /* SIZE 0x21c */
 unsigned short gm_RandomMod(int n);
 int gm_ff_Objekt(int, int, int, int, int);
-int he_StartHandlungSearch(int, int, int, int, int);
+int he_ff_Handlung(int, int, int, int, int);
 int amt_SelectPlayerCsh(char* e, int a, int* p, float lo, float hi, unsigned short* out);
 int amt_SelectBuilding(
 	unsigned short* entity,
@@ -139,7 +139,7 @@ int ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 	if (h == 0) {
 		return 0;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x88, 3, q->entity_id.s32) != 0) {
+	if (he_ff_Handlung(2, 0, 0x88, 3, q->entity_id.s32) != 0) {
 		return 0;
 	}
 	t = 0xf00500;
@@ -222,7 +222,7 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 	if (!gm_ff_Objekt(building->object_list_head.s32, 2, 0, 0x211, 6)) {
 		return 0;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x90, 3, building->entity_id.s32)) {
+	if (he_ff_Handlung(2, 0, 0x90, 3, building->entity_id.s32)) {
 		return 0;
 	}
 	target_entity_id = -1;
@@ -288,7 +288,7 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 	if (h == 0) {
 		return 0;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x89, 3, q->entity_id.s32) != 0) {
+	if (he_ff_Handlung(2, 0, 0x89, 3, q->entity_id.s32) != 0) {
 		return 0;
 	}
 	t = 0xf00500;
@@ -376,7 +376,7 @@ int ai_PlanDeathPact(int unused, char* actor, char* req, char* out)
 	if (!worker) {
 		return 0;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x8a, 3, ((BUILDING_RECORD*) actor)->entity_id.s32)) {
+	if (he_ff_Handlung(2, 0, 0x8a, 3, ((BUILDING_RECORD*) actor)->entity_id.s32)) {
 		return 0;
 	}
 	*(int*) (out + 4) = *(int*) (worker + 4);
@@ -527,7 +527,7 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 			if (rec[2] == 5) {
 				return 0;
 			}
-			if (rec[9] == 0 && gm_IsNpcEntityState(rec) != 0) {
+			if (rec[9] == 0 && ai_IsSimulated(rec) != 0) {
 				return 0;
 			}
 		}

@@ -9,28 +9,28 @@
   "stateVar": "entity dword +0x1c8, bits 0x4000000, 0x8000000, 0x10000000",
   "sources": [
     {
-      "function": "gm_ExecZunftPreismanipulation",
+      "function": "amt_ExecUseEhrenamtLevel1",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eb3e0",
       "status": "RELOC"
     },
     {
-      "function": "gm_ExecZunftAufruhr",
+      "function": "amt_ExecUseEhrenamtLevel2",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eb780",
       "status": "RELOC"
     },
     {
-      "function": "amt_HandleOfficeAction",
+      "function": "amt_ExecUseEhrenamtLevel3",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eba60",
       "status": "RELOC"
     },
     {
-      "function": "gm_CheckZunftPreismanipulation",
+      "function": "amt_PossblUseEhrenamtLevel1",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eb220",
@@ -55,17 +55,17 @@
   "events": [
     {
       "id": "use-tier1",
-      "label": "gm_ExecZunftPreismanipulation() succeeds",
+      "label": "amt_ExecUseEhrenamtLevel1() succeeds",
       "doc": "Price manipulation changed at least one market price."
     },
     {
       "id": "use-tier2",
-      "label": "gm_ExecZunftAufruhr() succeeds",
+      "label": "amt_ExecUseEhrenamtLevel2() succeeds",
       "doc": "The unrest was paid and carried out."
     },
     {
       "id": "use-tier3",
-      "label": "amt_HandleOfficeAction() runs",
+      "label": "amt_ExecUseEhrenamtLevel3() runs",
       "doc": "The office intrigue was attempted, with or without success."
     },
     {
@@ -100,7 +100,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "Price manipulation is marked as used for this character.",
-      "src": "gm_ExecZunftPreismanipulation:111"
+      "src": "amt_ExecUseEhrenamtLevel1:111"
     },
     {
       "from": "*",
@@ -113,7 +113,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The unrest privilege is marked as used for this character.",
-      "src": "gm_ExecZunftAufruhr:54"
+      "src": "amt_ExecUseEhrenamtLevel2:54"
     },
     {
       "from": "*",
@@ -126,7 +126,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The office intrigue is marked as used, even when the attempt failed.",
-      "src": "amt_HandleOfficeAction:43"
+      "src": "amt_ExecUseEhrenamtLevel3:43"
     },
     {
       "from": "*",

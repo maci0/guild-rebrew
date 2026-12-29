@@ -147,7 +147,7 @@
         "groups_done++"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_LookupEntityRecordById",
         "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
@@ -168,7 +168,7 @@
         "groups_done++"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_LookupEntityRecordById",
         "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
@@ -189,7 +189,7 @@
         "groups_done++"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_LookupEntityRecordById",
         "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
@@ -210,7 +210,7 @@
         "groups_done++"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_LookupEntityRecordById",
         "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
@@ -231,7 +231,7 @@
         "groups_done++"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_LookupEntityRecordById",
         "amt_GetAmtProtByAmtType",
         "gm_RandomMod",
@@ -252,7 +252,7 @@
         "groups_done++"
       ],
       "calls": [
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "gm_LookupEntityRecordById",
         "amt_GetAmtProtByAmtType",
         "gm_RandomMod",

@@ -144,7 +144,7 @@ int gm_ConvertUnitsToAmount(int a, unsigned char k);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void* gm_LookupEntityRecordById(int id);
 int amt_GetAmtProtByAmtType(int kind, int* out);
-int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
+int amt_GetAmtGroupByClass(int kind, int max, void* out);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned int amt_SelectPlayer(
 	unsigned short* actor,
@@ -159,7 +159,7 @@ void cm_RequestChangeAttribute(void);
 int cut_rnd(int);
 int ob_PotionActive(char* entity, int objId);
 
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int, int, int);
 unsigned char gm_GetRangeStatId(int, int);
 void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
 float gm_GetTileDistance(int x0, int y0, int x1, int y1);
@@ -848,7 +848,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		if (amt_GetAmtProtByAmtType(*(unsigned char*) (actorEntity + 0x166), rec) == 0) {
 			return 0;
 		}
-		count = amt_FindOfficeSlotsByKind(rec[1], 6, slots);
+		count = amt_GetAmtGroupByClass(rec[1], 6, slots);
 		if (count == 0) {
 			return 0;
 		}
@@ -1473,8 +1473,7 @@ void ai_ScheduleLevelTraining(void)
 				}
 				else if (
 					candidate->health.u8 > 0 && (float) (candidate->profession_type + 3) >= candidate->rotation.f32 &&
-					!candidate->occupation_code.u8 &&
-					!he_StartHandlungSearch(2, 2, candidate->entity_index.u16, 0, 0x5e)
+					!candidate->occupation_code.u8 && !he_ff_Handlung(2, 2, candidate->entity_index.u16, 0, 0x5e)
 				) {
 					candidates[candidate_count] = candidate;
 					candidate_count++;

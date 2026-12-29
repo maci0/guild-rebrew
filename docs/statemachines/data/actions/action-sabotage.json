@@ -76,7 +76,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_StartHandlungSearch(1, 1, +0xcc) found the patrol's action."
+      "doc": "he_ff_Handlung(1, 1, +0xcc) found the patrol's action."
     },
     {
       "name": "patrol_holds",
@@ -632,7 +632,7 @@
       "guard": "!target_found || !patrol_action_found || !patrol_holds || !crime_cmd_valid",
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "Target gone, the patrol's action (+0xcc) gone, its +0xd4 no longer names this action's serial, or no crime command id.",
       "src": "0x005616e0"
@@ -656,7 +656,7 @@
       "event": "tick",
       "guard": "!patrol_action_found",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The patrol's action no longer exists, so nobody holds the saboteur and the sabotage is ended.",
       "src": "0x0056177a"

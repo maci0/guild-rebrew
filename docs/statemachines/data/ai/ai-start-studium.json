@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Actor is not kind 5 and the record at +0x5c is in state 5, 6 or 7, or has gender byte 0 and gm_IsNpcEntityState != 0."
+      "doc": "Actor is not kind 5 and the record at +0x5c is in state 5, 6 or 7, or has gender byte 0 and ai_IsSimulated != 0."
     },
     {
       "name": "student_found",
@@ -189,7 +189,7 @@
       "guard": "partner_blocks",
       "calls": [
         "gm_LookupEntityRecordById",
-        "gm_IsNpcEntityState"
+        "ai_IsSimulated"
       ],
       "returns": "0",
       "src": "am_PssblStudium:27",

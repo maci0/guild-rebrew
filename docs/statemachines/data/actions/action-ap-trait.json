@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 0x5f, 2, house) finds another kind 0x5f record of the same house."
+      "doc": "he_ff_Handlung(2, 0, 0x5f, 2, house) finds another kind 0x5f record of the same house."
     },
     {
       "name": "payer_found",
@@ -136,7 +136,7 @@
       "event": "create",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE"
       ],
       "doc": "A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1).",

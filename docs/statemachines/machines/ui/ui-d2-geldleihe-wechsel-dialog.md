@@ -69,7 +69,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Transfer running? | The desk opens with up to four town rows. Text 0x190a appears when the lender holds no money. | `started = 0` | `d2_LoadForm` `d2_CreateButtonRow` `gm_SumContainerCredits` `d2_PopulateGeldleiheRows` | `d2_RunGeldleiheWechselDialog:36` |
-| 1 | Transfer running? | automatic | `transfer_running` | Transfer under way | A transfer from this lender is already on its way. |  | `he_StartHandlungSearch` | `d2_RunGeldleiheWechselDialog:99` |
+| 1 | Transfer running? | automatic | `transfer_running` | Transfer under way | A transfer from this lender is already on its way. |  | `he_ff_Handlung` | `d2_RunGeldleiheWechselDialog:99` |
 | 2 | Transfer running? | automatic |  | No item picked | No transfer runs, so a new one can be set up. |  |  | `d2_RunGeldleiheWechselDialog:121` |
 | 3 | No item picked | pick-item |  | Item picked | The player ticks the money to send. |  | `d2_PopulateInventoryGrid` `d2_SetElementEnabled` | `d2_RunGeldleiheWechselDialog:117` |
 | 4 | Item picked | unpick-item |  | No item picked | The player unticks the money. |  | `d2_SetElementEnabled` | `d2_RunGeldleiheWechselDialog:153` |

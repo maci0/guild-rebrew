@@ -152,7 +152,7 @@
       "to": "c-type",
       "event": "open",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "doc": "A character wants to court someone.",

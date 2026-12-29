@@ -1,10 +1,10 @@
 /* clang-format off */
 #define am_CalcZunftLevel3ForSchmiedTischler ai_SelectZunftPrivilegeGroup_in_header
-#define ai_StartSabotieren ai_StartSabotieren_in_header
-#define ai_StartUseObjectAps ai_StartUseObjectAps_in_header
-#define ai_StartUseObjectGemeinheit ai_StartUseObjectGemeinheit_in_header
-#define ai_StartPamphlete ai_StartPamphlete_in_header
-#define ai_StartUpgradeZunft ai_StartUpgradeZunft_in_header
+#define am_PssblSabotieren ai_StartSabotieren_in_header
+#define am_PssblUseObjAPS ai_StartUseObjectAps_in_header
+#define am_PssblUseObjGemeinheit ai_StartUseObjectGemeinheit_in_header
+#define am_PssblPamphlet ai_StartPamphlete_in_header
+#define am_PssblUpgradeZunft ai_StartUpgradeZunft_in_header
 #include <stdlib.h>
 #include "DieGildeAddOn/game/game_storage.h"
 #include "DieGildeAddOn/ai/ai_storage.h"
@@ -40,11 +40,11 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
 #undef am_CalcZunftLevel3ForSchmiedTischler
-#undef ai_StartSabotieren
-#undef ai_StartUseObjectAps
-#undef ai_StartUseObjectGemeinheit
-#undef ai_StartPamphlete
-#undef ai_StartUpgradeZunft
+#undef am_PssblSabotieren
+#undef am_PssblUseObjAPS
+#undef am_PssblUseObjGemeinheit
+#undef am_PssblPamphlet
+#undef am_PssblUpgradeZunft
 /* clang-format on */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -613,7 +613,7 @@ typedef struct STUDIUM_STAT_VALUES {
 unsigned short gm_RandomMod(int n);
 int prv_EvalPriv(int, void*, void*);
 void* gm_ff_Objekt(int, int, int, int);
-int he_StartHandlungSearch(int, int, int, int, int);
+int he_ff_Handlung(int, int, int, int, int);
 extern void cm_SendCopyEntityData(void*);
 AI_STAT_RECORD gm_GetStatRecord(int id);
 extern char* ai_FeudTargetEntity;
@@ -679,13 +679,13 @@ extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 int gm_GetRangeStatId(int, int);
 void cm_RequestRegularsTableAction(Small3i* actor);
 int amt_CalcPriceInfo(Calc*);
-int amt_CanUpgradeBuildingTier2(char* e);
-void gm_ExecZunftAufruhr(int, int*);
-int amt_CollectOfficeSlotsByGroup(int k, int max, void* out);
+int amt_PossblUseEhrenamtLevel2(char* e);
+void amt_ExecUseEhrenamtLevel2(int, int*);
+int amt_GetUsedAmtGroupByClass(int k, int max, void* out);
 int amt_PossblUseEhrenamtLevel3(char* e);
-void amt_HandleOfficeAction(int, int*);
+void amt_ExecUseEhrenamtLevel3(int, int*);
 void gm_CalcStudiumOffers(char* actor_entity, STUDIUM_OFFER* offers);
-int ai_StartBetriebBauen();
+int am_PssblBetriebBauen();
 int am_PssblVerpruegeln();
 int am_PssblBuergermeisterKerker();
 int am_PssblBaumeister();
@@ -902,7 +902,7 @@ int am_PssblBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		}
 		return r;
 	}
-	if (he_StartHandlungSearch(2, 2, *(unsigned short*) actorEntity, 0, 0x60) != 0) {
+	if (he_ff_Handlung(2, 2, *(unsigned short*) actorEntity, 0, 0x60) != 0) {
 		return 0;
 	}
 	if (*out1 == 0x0e) {
@@ -1148,7 +1148,7 @@ int am_PssblBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 		}
 		return r;
 	}
-	r = he_StartHandlungSearch(2, 2, *(unsigned short*) obj, 0, 0x60);
+	r = he_ff_Handlung(2, 2, *(unsigned short*) obj, 0, 0x60);
 	if (r != 0) {
 		return 0;
 	}
@@ -1341,7 +1341,7 @@ int am_EvalDesireBestechung(
 	if (actor->kind166 != 0xd) {
 		v = gm_RichterKatholisch != 0 ? *(int*) (gm_RichterKatholisch + 4) : -1;
 		w = gm_RichterEvangelisch != 0 ? *(int*) (gm_RichterEvangelisch + 4) : -1;
-		for (entry = (Entry*) ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x2c); entry != 0;
+		for (entry = (Entry*) ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x2c); entry != 0;
 			 entry = (Entry*) he_fn_Handlung()) {
 			if (entry->id != actor->id4) {
 				continue;
@@ -1657,7 +1657,7 @@ int am_EvalDesireAmtsbewerbung(
 /* ADDRESS: GOLD 0x00497480 */
 /* ADDRESS: GOLDDETL 0x00485900 */
 /* ADDRESS: GOLDDE 0x00497490 */
-int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
+int am_PssblAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
 {
 	struct {
 		OFFICE_PICK office_candidates[2];
@@ -2048,7 +2048,7 @@ int am_PssblRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* 
 	if (i >= limit->x21) {
 		return 0;
 	}
-	ent = (unsigned short*) he_StartHandlungSearch(2, 0, 0x1f, 3, building->entity_id.s32);
+	ent = (unsigned short*) he_ff_Handlung(2, 0, 0x1f, 3, building->entity_id.s32);
 	while (ent != 0) {
 		i++;
 		ent = (unsigned short*) he_fn_Handlung();
@@ -2214,7 +2214,7 @@ int am_PssblWohnsitzKaufen(int unusedParam, char* entityRec, int phaseFlag, char
 			return 0;
 		}
 	}
-	if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entityRec) != 0) {
+	if (he_ff_Handlung(2, 0, 0xd, 2, *(unsigned short*) entityRec) != 0) {
 		return 0;
 	}
 	e = (unsigned char*) ((char*) spiel_BuildingStateData.lpGebaeudeINST);
@@ -2267,7 +2267,7 @@ found:
 				(e[0x5a] & 2) != 0 &&
 				((*e == 4 && q[0] != 0) || (*e == 5 && q[1] != 0) || (*e == 6 && q[2] != 0) ||
 				 (*e == 7 && q[3] != 0))) {
-				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_StartHandlungSearch)(1, 0, 0x1b); t != 0;
+				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_ff_Handlung)(1, 0, 0x1b); t != 0;
 					 t = he_fn_Handlung()) {
 					if (t->f_ac.s32 == *(int*) (e + 1)) {
 						B = t->f_b0;
@@ -2311,7 +2311,7 @@ found:
 		while (*(unsigned char*) decisionMsg == 5 && e != 0) {
 			if (((BUILDING_PROTOTYPE*) ((char*) gm_QueryBaseRegistry.lpGebaeudePROT))[*e].category ==
 				*(int*) (decisionMsg + 4)) {
-				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_StartHandlungSearch)(1, 0, 0x1b); t != 0;
+				for (t = ((HE_ACTION_RECORD * (*)(int, ...)) he_ff_Handlung)(1, 0, 0x1b); t != 0;
 					 t = he_fn_Handlung()) {
 					if (t->f_ac.s32 == *(int*) (e + 1)) {
 						{
@@ -2360,7 +2360,7 @@ int am_ExecWohnsitzKaufen(int actor, char* request)
 	if (*(unsigned char*) request != 4) {
 		return 0;
 	}
-	t = ((HE_ACTION_RECORD * (*)(int, ...)) he_StartHandlungSearch)(1, 0, 0x1b);
+	t = ((HE_ACTION_RECORD * (*)(int, ...)) he_ff_Handlung)(1, 0, 0x1b);
 	while (t != 0 && t->f_ac.s32 != *(int*) (request + 4)) {
 		t = he_fn_Handlung();
 	}
@@ -2405,7 +2405,7 @@ int am_PssblWohnsitzBauen(int context, short* entity, int phaseFlag, Cmd* reques
 			}
 		}
 	}
-	if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entity) != 0) {
+	if (he_ff_Handlung(2, 0, 0xd, 2, *(unsigned short*) entity) != 0) {
 		return 0;
 	}
 	p = (int) spiel_BuildingStateData.lpGebaeudeINST;
@@ -2667,7 +2667,7 @@ int ai_RunWohnsitzUpgraden(void)
 /* ADDRESS: GOLDDETL 0x004870e0 */
 /* ADDRESS: GOLDDE 0x00498c70 */
 /* ADDRESS: GOLD 0x00498c60 */
-int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd* out2)
+int am_PssblBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd* out2)
 {
 	Cmd o1;
 	Cmd o2;
@@ -2928,7 +2928,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 		while (c1.kind == 0 && p != 0) {
 			if ((int) ((BUILDING_PROTOTYPE*) gm_QueryBaseRegistry.lpGebaeudePROT)[(int) *p].level <= limit &&
 				(p[0x5a] & 2) != 0) {
-				e = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x1b);
+				e = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x1b);
 				while (e != 0) {
 					if (e->f_ac.s32 == *(int*) (p + 1)) {
 						price = e->f_b0;
@@ -2980,7 +2980,7 @@ int am_ExecBetriebBauen(char* actor, char* building_spec, char* target_arg)
 	char* owner_building;
 
 	if (*building_spec == 4 && *target_arg == 8) {
-		owner_building = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 1, *(int*) (target_arg + 4));
+		owner_building = ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 1, *(int*) (target_arg + 4));
 		if (owner_building == 0) {
 			return 0;
 		}
@@ -3158,7 +3158,7 @@ int am_EvalDesireSabotage(
 /* ADDRESS: GOLDTL 0x00499090 */
 /* ADDRESS: GOLDDETL 0x00487ad0 */
 /* ADDRESS: GOLDDE 0x00499660 */
-int ai_StartSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* out1, Msg_ai_StartSabotieren* out2)
+int am_PssblSabotieren(int who, char* entity, int busy, Msg_ai_StartSabotieren* out1, Msg_ai_StartSabotieren* out2)
 {
 	int targetRec;
 	int sabotage_cost;
@@ -4009,13 +4009,7 @@ int am_ExecUseObjAnsehen(char* e, int* p, int* q)
 /* ADDRESS: GOLD 0x0049ab50 */
 /* ADDRESS: GOLDDETL 0x00488fd0 */
 /* ADDRESS: GOLDDE 0x0049ab60 */
-int ai_StartUseObjectAps(
-	int kind,
-	char* actor,
-	int busy,
-	Msg_ai_StartUseObjectAps* out1,
-	Msg_ai_StartUseObjectAps* out2
-)
+int am_PssblUseObjAPS(int kind, char* actor, int busy, Msg_ai_StartUseObjectAps* out1, Msg_ai_StartUseObjectAps* out2)
 {
 	int action = kind;
 	Counts_ai_StartUseObjectAps cnt;
@@ -4383,7 +4377,7 @@ int am_PssblUseObjDynastie(int kind, char* e, int busy, Msg* out1, Msg* out2)
 		n = 3;
 	}
 	else if (*(int*) (e + 0x5c) == -1) {
-		o = ((void* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x41);
+		o = ((void* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x41);
 		while (o != 0) {
 			if (*(int*) ((char*) o + 0xac) == *(int*) (e + 4)) {
 				rec = gm_LookupEntityRecordById(*(int*) ((char*) o + 0xb0));
@@ -4534,7 +4528,7 @@ int am_ExecUseObjDynastie(char* entity, int* itemReq, int* targetReq)
 /* ADDRESS: GOLD 0x0049b7b0 */
 /* ADDRESS: GOLDDETL 0x00489c30 */
 /* ADDRESS: GOLDDE 0x0049b7c0 */
-int ai_StartUseObjectGemeinheit(
+int am_PssblUseObjGemeinheit(
 	int kind,
 	char* e,
 	int busy,
@@ -5095,7 +5089,7 @@ int am_PssblSpionage(int code, short* target, int zero, char* out1, char* out2)
 	if ((float) thr * 0.22f < (float) score) {
 		return 0;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x18, 2, *(unsigned short*) target) != 0) {
+	if (he_ff_Handlung(2, 0, 0x18, 2, *(unsigned short*) target) != 0) {
 		return 0;
 	}
 	*out1 = 7;
@@ -5534,7 +5528,7 @@ int am_EvalDesirePamphlet(
 /* ADDRESS: GOLDTL 0x0049cb20 */
 /* ADDRESS: GOLDDETL 0x0048b560 */
 /* ADDRESS: GOLDDE 0x0049d0f0 */
-int ai_StartPamphlete(int unused_method, char* e, int busy, Msg_ai_StartPamphlete* out1, Msg_ai_StartPamphlete* out2)
+int am_PssblPamphlet(int unused_method, char* e, int busy, Msg_ai_StartPamphlete* out1, Msg_ai_StartPamphlete* out2)
 {
 	Msg_ai_StartPamphlete a;
 	Msg_ai_StartPamphlete b;
@@ -6802,7 +6796,7 @@ int am_PssblKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 		return 0;
 	}
 	active_action_count = 0;
-	if (he_StartHandlungSearch(2, 0, 0x23, 2, *(unsigned short*) target) != 0) {
+	if (he_ff_Handlung(2, 0, 0x23, 2, *(unsigned short*) target) != 0) {
 		do {
 			active_action_count++;
 		} while (he_fn_Handlung() != 0);
@@ -7063,7 +7057,7 @@ unsigned int am_PssblChangeProfession(int context, char* actor, int phaseFlag, i
 	if (season_treasury / 0x20 < 5000) {
 		return 0;
 	}
-	pending_action_or_site_result = ((int (*)(int, int, int)) he_StartHandlungSearch)(1, 0, 0x24);
+	pending_action_or_site_result = ((int (*)(int, int, int)) he_ff_Handlung)(1, 0, 0x24);
 	while (pending_action_or_site_result != 0) {
 		if (*(int*) (pending_action_or_site_result + 0xac) == *(int*) (actor + 4)) {
 			return 0;
@@ -7342,7 +7336,7 @@ unsigned int am_PssblZunftPreismanipulation(
 	if (parent_method != 0 || selection_mode != 0) {
 		return 0;
 	}
-	if (gm_CheckZunftPreismanipulation((char*) actorEntity) != 1) {
+	if (amt_PossblUseEhrenamtLevel1((char*) actorEntity) != 1) {
 		return 0;
 	}
 	clear_byte_count = sizeof(matched);
@@ -7561,7 +7555,7 @@ unsigned int am_PssblZunftPreismanipulation(
 
 /* ADDRESS: GOLDTL 0x0049fa80 */
 /* Zunft Preismanipulation run callback: forwards {3, e+4, e+0x10, ., .} to
- * gm_ExecZunftPreismanipulation when the record is kind 0x15. */
+ * amt_ExecUseEhrenamtLevel1 when the record is kind 0x15. */
 /* ADDRESS: GOLD 0x004a0040 */
 /* ADDRESS: GOLDDETL 0x0048e4b0 */
 /* ADDRESS: GOLDDE 0x004a0040 */
@@ -7573,7 +7567,7 @@ int am_ExecZunftPreismanipulation(int actor, char* e)
 		m[1] = *(int*) (e + 4);
 		m[0] = 3;
 		m[2] = *(int*) (e + 0x10);
-		gm_ExecZunftPreismanipulation((char*) actor, m);
+		amt_ExecUseEhrenamtLevel1((char*) actor, m);
 		return 0x36;
 	}
 	return 0;
@@ -7596,7 +7590,7 @@ int am_PssblZunftAufruhr(int hasTarget, char* e, int phaseFlag, char* out)
 	if (hasTarget != 0) {
 		return 0;
 	}
-	if (amt_CanUpgradeBuildingTier2(e) != 1) {
+	if (amt_PossblUseEhrenamtLevel2(e) != 1) {
 		return 0;
 	}
 	v = (int) MAX(gm_CalcPersonWealth(*(unsigned short*) e) * 0.01f, 160.0f);
@@ -7640,7 +7634,7 @@ int am_ExecZunftAufruhr(int a, char* e)
 		msg[0] = 2;
 		msg[1] = *(int*) (e + 4);
 		msg[2] = *(int*) (e + 0x10);
-		gm_ExecZunftAufruhr(a, msg);
+		amt_ExecUseEhrenamtLevel2(a, msg);
 		return 0x37;
 	}
 	return 0;
@@ -7667,7 +7661,7 @@ ENTITY_RECORD* am_CalcZunftLevel3ForParfuemer(ENTITY_RECORD* subject)
 		for (i = 0; i < 768; i++) {
 			candidate = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[i]);
 			if (candidate->role_flags[1] != 0 &&
-				srv_GetEntityOfficeSlot((unsigned char*) candidate, &roleTmpl, &rivalTmpl) != 0 && roleTmpl.x8 <= 1) {
+				amt_GetAmtByPlayer((unsigned char*) candidate, &roleTmpl, &rivalTmpl) != 0 && roleTmpl.x8 <= 1) {
 				if (best == 0) {
 					best = candidate;
 					bestFavor = gm_CalcEntityFavor(subject->entity_index, candidate->entity_index, 1);
@@ -7784,7 +7778,7 @@ int am_CalcZunftLevel3ForSteinmetz(char* e)
 		ord[b] = t;
 	}
 	for (i = 0; i < 5; i++) {
-		n = amt_CollectOfficeSlotsByGroup(ord[i], 6, list);
+		n = amt_GetUsedAmtGroupByClass(ord[i], 6, list);
 		if (n >= 3) {
 			sum = 0;
 			for (j = 0; j < n; j++) {
@@ -7865,7 +7859,7 @@ int am_CalcZunftLevel3ForSchmiedTischler(ZUNFT_GROUP_ENTITY* entity)
 	for (i = 0; i < 5; i++) {
 		favor_sample_count = 0;
 		favor_sum = 0;
-		office_slot_count = amt_CollectOfficeSlotsByGroup(office_group_order[i], 6, list);
+		office_slot_count = amt_GetUsedAmtGroupByClass(office_group_order[i], 6, list);
 		if (office_slot_count >= 3) {
 			for (j = 0; j < office_slot_count - 1; j++) {
 				if (list[j].id != entity->h && list[j].id != -1) {
@@ -7955,7 +7949,7 @@ int am_ExecZunftLevel3(int a, char* e)
 	msg[0] = *(int*) (e + 0x10);
 	msg[1] = *(int*) (e + 4);
 	msg[2] = 0;
-	amt_HandleOfficeAction(a, msg);
+	amt_ExecUseEhrenamtLevel3(a, msg);
 	return 0x38;
 }
 
@@ -8009,7 +8003,7 @@ int amt_EvalDesireUpgradeZunft(
 /* ADDRESS: GOLD 0x004a0a70 */
 /* ADDRESS: GOLDDETL 0x0048eee0 */
 /* ADDRESS: GOLDDE 0x004a0a70 */
-int ai_StartUpgradeZunft(
+int am_PssblUpgradeZunft(
 	int container_id,
 	char* entity,
 	int item_id,
@@ -8254,7 +8248,7 @@ int am_EvalDesireBerufsausbildung(
 			if (other[2] == 5) {
 				return 0;
 			}
-			if (other[9] == 0 && gm_IsNpcEntityState(other) != 0) {
+			if (other[9] == 0 && ai_IsSimulated(other) != 0) {
 				return 0;
 			}
 		}
@@ -8263,7 +8257,7 @@ int am_EvalDesireBerufsausbildung(
 	for (i = 0; i < 5; i++) {
 		unit = (Unit*) gm_LookupEntityRecordById(((int*) (actor + 0x68))[i]);
 		if (unit != 0 && unit->hp > 0 && unit->level + 4 >= unit->need && unit->locked == 0 &&
-			he_StartHandlungSearch(2, 2, unit->id, 0, 0x5e) == 0) {
+			he_ff_Handlung(2, 2, unit->id, 0, 0x5e) == 0) {
 			if (best == 0 || unit->level > best->level) {
 				best = unit;
 			}
@@ -8309,7 +8303,7 @@ int am_PssblBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 				return 0;
 			}
 			if (q[9] == 0) {
-				if (gm_IsNpcEntityState(q) != 0) {
+				if (ai_IsSimulated(q) != 0) {
 					return 0;
 				}
 			}
@@ -8326,7 +8320,7 @@ int am_PssblBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 		}
 		if ((float) (*(unsigned short*) (q + 0xa) + 4) >= *(float*) (q + 0x20)) {
 			if (*(unsigned char*) (q + 0x164) == 0) {
-				if (he_StartHandlungSearch(2, 2, *(unsigned short*) q, 0, 0x5e) == 0) {
+				if (he_ff_Handlung(2, 2, *(unsigned short*) q, 0, 0x5e) == 0) {
 					if (best == 0 || *(unsigned short*) (q + 0xa) > *(unsigned short*) (best + 0xa)) {
 						best = q;
 					}
@@ -8422,7 +8416,7 @@ int am_PssblStudium(
 			if (p->entity_state.u8 == 5 || p->entity_state.u8 == 6 || p->entity_state.u8 == 7) {
 				return 0;
 			}
-			if (p->gender.u8 == 0 && gm_IsNpcEntityState((unsigned char*) p) != 0) {
+			if (p->gender.u8 == 0 && ai_IsSimulated((unsigned char*) p) != 0) {
 				return 0;
 			}
 		}
@@ -9035,7 +9029,7 @@ int am_Open1(char* e)
 	d.type = 0xa;
 	strcpy(d.name, "Amtsbewerbung");
 	d.score = am_EvalDesireAmtsbewerbung;
-	d.start = ai_StartAmtsbewerbung;
+	d.start = am_PssblAmtsbewerbung;
 	d.run = am_ExecAmtsbewerbung;
 	d.flags = 0x1b;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -9451,7 +9445,7 @@ int am_Open1(char* e)
 	d.type = 0x13;
 	strcpy(d.name, "Betrieb bauen");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartBetriebBauen;
+	d.start = am_PssblBetriebBauen;
 	d.run = am_ExecBetriebBauen;
 	d.flags = 0x3;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -9659,7 +9653,7 @@ int am_Open1(char* e)
 	d.type = 0x17;
 	strcpy(d.name, "Sabotieren");
 	d.score = am_EvalDesireSabotage;
-	d.start = ai_StartSabotieren;
+	d.start = am_PssblSabotieren;
 	d.run = am_ExecSabotieren;
 	d.flags = 0x1c3;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -9971,7 +9965,7 @@ int am_Open1(char* e)
 	d.type = 0x1d;
 	strcpy(d.name, "UseObject (APS)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseObjectAps;
+	d.start = am_PssblUseObjAPS;
 	d.run = am_ExecUseObjAPS;
 	d.flags = 0x39;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -10179,7 +10173,7 @@ int am_Open1(char* e)
 	d.type = 0x21;
 	strcpy(d.name, "UseObject (Gemeinheit)");
 	d.score = amt_EvalDesireStd;
-	d.start = ai_StartUseObjectGemeinheit;
+	d.start = am_PssblUseObjGemeinheit;
 	d.run = am_ExecUseObjGemeinheit;
 	d.flags = 0xc9;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -10647,7 +10641,7 @@ int am_Open1(char* e)
 	d.type = 0x29;
 	strcpy(d.name, "Pamphlete");
 	d.score = am_EvalDesirePamphlet;
-	d.start = ai_StartPamphlete;
+	d.start = am_PssblPamphlet;
 	d.run = am_ExecPamphlet;
 	d.flags = 0x5d;
 	if (am_RegisterMethod(&d, e) == 0) {
@@ -11531,7 +11525,7 @@ int am_Open1(char* e)
 	d.type = 0x39;
 	strcpy(d.name, "Upgrade Zunft");
 	d.score = amt_EvalDesireUpgradeZunft;
-	d.start = ai_StartUpgradeZunft;
+	d.start = am_PssblUpgradeZunft;
 	d.run = am_ExecUpgradeZunft;
 	d.flags = 0x1b;
 	if (am_RegisterMethod(&d, e) == 0) {

@@ -123,7 +123,7 @@
       "event": "create",
       "guard": "other_active",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE"
       ],
       "src": "he_StartAction0x90:13",

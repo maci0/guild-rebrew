@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-method-zunft-level3.json`](../../data/ai/ai-method-z
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_HandleOfficeAction.
+Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_ExecUseEhrenamtLevel3.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-method-zunft-level3)
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 | 15 | Picker returned a target? | automatic | `picker_ret == 0` | Rejected (returns 0) | The picker found nobody to act on. | returns `0` |  | `am_PssblZunftLevel3:37` |
 | 16 | Picker returned a target? | automatic |  | Selected (returns 0x38) | The picker found a target: the action is stored with mode 4. | `out_type = 0x16`<br>`out_mode = 4`<br>`ret = 0x38`<br>returns `0x38` |  | `am_PssblZunftLevel3:39` |
 | 17 | Record type 7 or 0x16? | automatic | `rec_type != 7 && rec_type != 0x16` | Run failed (returns 0) | The stored request is not a guild office action, so nothing is done. | returns `0` |  | `am_ExecZunftLevel3:6` |
-| 18 | Record type 7 or 0x16? | automatic |  | Executed | Message {out+0x10, out+4, 0}. | `run_ret = 0x38`<br>returns `0x38` | `amt_HandleOfficeAction` | `am_ExecZunftLevel3:8` |
+| 18 | Record type 7 or 0x16? | automatic |  | Executed | Message {out+0x10, out+4, 0}. | `run_ret = 0x38`<br>returns `0x38` | `amt_ExecUseEhrenamtLevel3` | `am_ExecZunftLevel3:8` |
 
 ## Events
 

@@ -64,7 +64,7 @@ stateDiagram-v2
 | 6 | Target found? | automatic |  | Price within 22% of treasury? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSpionage:17` |
 | 7 | Price within 22% of treasury? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` | `am_PssblSpionage:26` |
 | 8 | Price within 22% of treasury? | automatic |  | No spying action active? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblSpionage:26` |
-| 9 | No spying action active? | automatic | `active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` | `am_PssblSpionage:29` |
+| 9 | No spying action active? | automatic | `active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_ff_Handlung` | `am_PssblSpionage:29` |
 | 10 | No spying action active? | automatic |  | Selected (returns 0x25) | The character will have the rival spied on. out1 = {type 7, target id, 1, +0x10 price}, out2 is zeroed. | `ret = 0x25` |  | `am_PssblSpionage:32` |
 
 ## Events

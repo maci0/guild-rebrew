@@ -260,7 +260,7 @@
       "event": "create",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_FreeHandlungsEinheit"
       ],
       "doc": "Another kind 0x72 record already targets this entity.",

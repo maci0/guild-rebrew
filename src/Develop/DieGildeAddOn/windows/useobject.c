@@ -413,7 +413,7 @@ int d2_OpenEntityPicker(void* unused, void* buf);
 void cm_RequestCopyEntityData(int, int, int, int);
 void gm_GenerateShuffledIndices(int, int*);
 unsigned int gm_RandomMod(int);
-char* he_StartHandlungSearch(int, int, int);
+char* he_ff_Handlung(int, int, int);
 char* he_fn_Handlung(void);
 void msg_PamphletSchutzkreutz(char*, char*);
 int gm_ff_Objekt(int container_id, int arg_count, ...);
@@ -1644,7 +1644,7 @@ int ob_act_Schutzkreuz(char* e)
 {
 	char* p;
 
-	for (p = he_StartHandlungSearch(1, 0, 0x35); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 0, 0x35); p != 0; p = he_fn_Handlung()) {
 		if (*(int*) (e + 4) == ((HE_ACTION_RECORD*) p)->f_bc) {
 			msg_PamphletSchutzkreutz(
 				e,

@@ -127,7 +127,7 @@ unsigned short gm_RandomMod(int n);
 void io_sprintf(char*, int, ...);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
-int amt_FindOfficeSlotsByKind(int, int, void*);
+int amt_GetAmtGroupByClass(int, int, void*);
 void* gm_StartFilteredEntitySearch(int, int, int);
 void* gm_FindNextFilteredEntity(void);
 int ob_PotionActive(void*, int);
@@ -152,7 +152,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 unsigned char* gm_AddObjekt(void);
 void gm_ModifyHealth(int, int);
 int gm_ConvertUnitsToAmount(int a, char b);
-void* he_StartHandlungSearch(int, int, int);
+void* he_ff_Handlung(int, int, int);
 void* he_fn_Handlung(void);
 char* gm_FindRecordById(int);
 int gm_CheckEntityType(char*);
@@ -463,7 +463,7 @@ int rndm_ExBestechung(int* request)
 	if (r == 0 || r >= 7) {
 		return 0x400;
 	}
-	n = amt_FindOfficeSlotsByKind(r, 6, msg);
+	n = amt_GetAmtGroupByClass(r, 6, msg);
 	if (n == 0) {
 		return 0x400;
 	}
@@ -1663,7 +1663,7 @@ int rndm_ExFernUnwetter(int* msg)
 	if (ob_PotionActive((char*) p, 0x290) != 0) {
 		return 0x400;
 	}
-	for (e = he_StartHandlungSearch(1, 0, 0xf); e != 0 && n < 8; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0xf); e != 0 && n < 8; e = he_fn_Handlung()) {
 		r = gm_FindRecordById(*(int*) (e + 0xac));
 		if (r != 0 && *(int*) (r + 0xa) == p->entity_index.u16) {
 			gm_ResolveEntityById((void**) (&a), 0, 0, *(int*) (e + 0xb4));
@@ -1737,7 +1737,7 @@ int rndm_ExFernBrichtZusammen(int* msg)
 	if (ob_PotionActive((char*) victim, 0x290) != 0) {
 		return 0x400;
 	}
-	for (task = he_StartHandlungSearch(1, 0, 0xf); task != 0 && n < 8; task = he_fn_Handlung()) {
+	for (task = he_ff_Handlung(1, 0, 0xf); task != 0 && n < 8; task = he_fn_Handlung()) {
 		item = (char*) gm_FindRecordById(*(int*) (task + 0xac));
 		if (item != 0 && *(int*) (item + 0xa) == victim->entity_index.u16) {
 			gm_ResolveEntityById((void**) (&a), 0, 0, *(int*) (task + 0xb4));
@@ -1823,7 +1823,7 @@ int rndm_ExFernBauern(char* request)
 		return 1;
 	}
 
-	it = he_StartHandlungSearch(1, 0, 0xf);
+	it = he_ff_Handlung(1, 0, 0xf);
 	while (it != 0) {
 		if (n >= 8) {
 			break;
@@ -1905,7 +1905,7 @@ int rndm_ExFernAchsenbruch(Cmd* cmd)
 	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
-	for (o = he_StartHandlungSearch(1, 0, 0xf); o != 0; o = he_fn_Handlung()) {
+	for (o = he_ff_Handlung(1, 0, 0xf); o != 0; o = he_fn_Handlung()) {
 		if (n >= 8) {
 			break;
 		}
@@ -1976,7 +1976,7 @@ int rndm_ExUmlandRadbruch(int* request)
 	if (ob_PotionActive(e, 0x290) != 0) {
 		return 0x400;
 	}
-	for (s = he_StartHandlungSearch(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
+	for (s = he_ff_Handlung(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
 		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == e->entity_index.u16) {
 			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
@@ -2029,7 +2029,7 @@ int rndm_ExUmlandGuteWege(int* request)
 	if (entity == 0) {
 		return 1;
 	}
-	for (action = he_StartHandlungSearch(1, 0, 0xf); action != 0 && count < 8; action = he_fn_Handlung()) {
+	for (action = he_ff_Handlung(1, 0, 0xf); action != 0 && count < 8; action = he_fn_Handlung()) {
 		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (action + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == entity->entity_index.u16) {
 			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (action + 0xb4));
@@ -2102,7 +2102,7 @@ int rndm_ExFernVerfahren(int* msg)
 	if (ob_PotionActive(e, 0x290)) {
 		return 0x400;
 	}
-	for (s = he_StartHandlungSearch(1, 0, 0xf); s != 0 && count < 8; s = he_fn_Handlung()) {
+	for (s = he_ff_Handlung(1, 0, 0xf); s != 0 && count < 8; s = he_fn_Handlung()) {
 		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == *e) {
 			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
@@ -2182,7 +2182,7 @@ int rndm_ExFernWinde(int* msg)
 	if (e == 0) {
 		return 1;
 	}
-	for (s = he_StartHandlungSearch(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
+	for (s = he_ff_Handlung(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
 		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == e->entity_index.u16) {
 			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));

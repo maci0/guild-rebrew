@@ -295,7 +295,7 @@ extern void gm_UpdateAmbientAudio();
 extern void gm_UpdateWeatherWave();
 extern void he_FreeHandlungsEinheit(char*);
 extern void he_UpdateRealTime();
-extern char* he_StartHandlungSearch(int, ...);
+extern char* he_ff_Handlung(int, ...);
 extern int init_GetGebaeudeUniverse(unsigned char*);
 extern float d3_CameraReservedHeight;
 extern void opt_MakeNetworkSave(char*, char*);
@@ -7511,7 +7511,7 @@ typedef D2_CONTROL_GOLD D2_CONTROL_TL;
 /* removed conflicting void d2_SetForm(int h, int mode); */
 int io_Text(char*, ...);
 void io_SpielerNameMitUmbruch(int entityIndex, int name_variant, int format, char* out);
-/* removed conflicting: char* he_StartHandlungSearch(int a, int b, int c, int d, int e); */
+/* removed conflicting: char* he_ff_Handlung(int a, int b, int c, int d, int e); */
 int gm_GetElapsedMinutes(void* a, void* b);
 void gm_AddTime(void* p, int a, int b, int c);
 /* removed conflicting: int d2_AddElementToWindow(short x, short y, int kind, int owner); */
@@ -7578,7 +7578,7 @@ void sv_UpdateInfoForm(void)
 		d2_SetElementValue(d2_CurrentValueBar, 0, 100, pct);
 		flags = *(unsigned short*) (hud_State.d2_SelectedBuilding + 0x5a);
 		if (flags & 4) {
-			e = he_StartHandlungSearch(2, 0, 0x1c, 3, *(int*) (hud_State.d2_SelectedBuilding + 1));
+			e = he_ff_Handlung(2, 0, 0x1c, 3, *(int*) (hud_State.d2_SelectedBuilding + 1));
 			if (e == 0) {
 				return;
 			}
@@ -7597,7 +7597,7 @@ void sv_UpdateInfoForm(void)
 			}
 		}
 		else if (flags & 1) {
-			e = he_StartHandlungSearch(2, 0, 0xd, 3, *(int*) (hud_State.d2_SelectedBuilding + 1));
+			e = he_ff_Handlung(2, 0, 0xd, 3, *(int*) (hud_State.d2_SelectedBuilding + 1));
 			ratio = 0.05f;
 			if (e != 0) {
 				ratio = *(int*) (e + 0x70) >= 4 ? (float) *(int*) (e + 0xc8) / (float) *(int*) (e + 0xc4) : ratio;
@@ -7616,7 +7616,7 @@ void sv_UpdateInfoForm(void)
 			((D2_CONTROL_TL*) (d2_GuiElementTable))[*buildingIconId].SELECTION_PROGRESS.real = ratio;
 		}
 		else if (flags & 0x40) {
-			e = he_StartHandlungSearch(2, 0, 0x1e, 3, *(int*) (hud_State.d2_SelectedBuilding + 1));
+			e = he_ff_Handlung(2, 0, 0x1e, 3, *(int*) (hud_State.d2_SelectedBuilding + 1));
 			if (e == 0) {
 				return;
 			}
@@ -7635,7 +7635,7 @@ void sv_UpdateInfoForm(void)
 			}
 		}
 		else if (flags & 0x80) {
-			e = he_StartHandlungSearch(2, 0, 0x1f, 3, *(int*) (hud_State.d2_SelectedBuilding + 1));
+			e = he_ff_Handlung(2, 0, 0x1f, 3, *(int*) (hud_State.d2_SelectedBuilding + 1));
 			if (e == 0) {
 				return;
 			}
@@ -10018,7 +10018,7 @@ void sv_HandleCitizenComments(void)
 		id = obj;
 	}
 	if ((short) gm_RandomMod(2) == 0) {
-		if (he_StartHandlungSearch(1, 0, 0x52) != 0) {
+		if (he_ff_Handlung(1, 0, 0x52) != 0) {
 			idx = 5;
 		}
 	}

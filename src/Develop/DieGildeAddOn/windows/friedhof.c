@@ -476,7 +476,7 @@ int evt_OpenScript(char*);
 void evt_RunScriptWithCommandline(int, int, char*);
 int gm_ff_Objekt(int, int, ...);
 int sv_MeisterAktiv(int);
-int he_StartHandlungSearch(int, int, int, int, int);
+int he_ff_Handlung(int, int, int, int, int);
 int he_fn_Handlung(void);
 void lc_InitSlotInfo(void);
 void d2_SetControlText(int, int);
@@ -1905,7 +1905,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		return;
 	}
 	memset(counts, 0, sizeof(counts));
-	h = he_StartHandlungSearch(2, 0, 0x8c, 3, *(unsigned int*) (gebaeude + 1));
+	h = he_ff_Handlung(2, 0, 0x8c, 3, *(unsigned int*) (gebaeude + 1));
 	while (h) {
 		int action = *(unsigned short*) (h + 0xac);
 		j = 0;
@@ -1961,7 +1961,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		d2_SyncWareProduktionSlotGrid((int) gebaeude, storage);
 		d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
 		memset(counts, 0, sizeof(counts));
-		h = he_StartHandlungSearch(2, 0, 0x8c, 3, *(unsigned int*) (gebaeude + 1));
+		h = he_ff_Handlung(2, 0, 0x8c, 3, *(unsigned int*) (gebaeude + 1));
 		while (h) {
 			int action = *(unsigned short*) (h + 0xac);
 			j = 0;
@@ -2093,7 +2093,7 @@ void d2_OpenFriedhofFogDialog(int building)
 	char* fill;
 
 	io_sprintf(text, 0x40c8, 0x40b6);
-	if (he_StartHandlungSearch(2, 0, 0x90, 3, *(int*) (building + 1))) {
+	if (he_ff_Handlung(2, 0, 0x90, 3, *(int*) (building + 1))) {
 		d3snd_QueueSound(0xffffffff, 0, (char*) "_NACHRICHTEN_FRIEDHOF_14", 0, 100);
 		sv_MessageBox(text, 0);
 		return;
@@ -3480,7 +3480,7 @@ void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 		sv_ZoomOut();
 		return;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x8f, 3, *(int*) (who + 1)) != 0) {
+	if (he_ff_Handlung(2, 0, 0x8f, 3, *(int*) (who + 1)) != 0) {
 		io_sprintf(buf, 0x413c);
 		sv_MessageBox(buf, 4);
 		sv_ZoomOut();

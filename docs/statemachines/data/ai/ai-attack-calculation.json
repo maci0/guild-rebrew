@@ -186,7 +186,7 @@
       ],
       "calls": [
         "gm_ff_Objekt",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendCopyEntityData"
       ],
       "returns": "1",
@@ -203,7 +203,7 @@
         "ret = 1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "returns": "1",
@@ -220,7 +220,7 @@
         "ret = 1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "returns": "1",

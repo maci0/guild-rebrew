@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not called | open |  | Player character? | A character wants to court someone. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x005d3147` |
+| 0 | Not called | open |  | Player character? | A character wants to court someone. |  | `he_ff_Handlung` `he_fn_Handlung` | `0x005d3147` |
 | 1 | Player character? | automatic | `!is_player` | Non player request | The suitor is not a player character. |  |  | `0x005d31bb` |
 | 2 | Player character? | automatic |  | Mode? | The suitor is a player character. |  |  | `0x005d3285` |
 | 3 | Non player request | automatic | `mode != 1 \|\| !target_ok` | Returned 0x20 | The suitor already courts someone or the chosen person is gone. | `ret = 0x20` |  | `0x005d31cc` |

@@ -93,7 +93,7 @@
     "functions": ["ai_SelectPamphletTarget"],
     "verdict": "part-of",
     "machine": "ai-start-pamphlete",
-    "reason": "Target picker of ai_StartPamphlete: needs level 1 at +0x194, takes one ranked candidate, and rejects it when it already has an action 0x88 from the actor or more than three counted actions, with a 25 percent per action veto roll."
+    "reason": "Target picker of am_PssblPamphlet: needs level 1 at +0x194, takes one ranked candidate, and rejects it when it already has an action 0x88 from the actor or more than three counted actions, with a 25 percent per action veto roll."
   },
   {
     "functions": ["ai_SelectRandomTorture"],

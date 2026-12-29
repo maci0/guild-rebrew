@@ -381,7 +381,7 @@
     "reason": "Duplicate check over active kind 0x8d records."
   },
   {
-    "functions": ["he_CountActiveTradeActions"],
+    "functions": ["ai_eval_CurrentTransporterCount"],
     "verdict": "part-of",
     "machine": "action-handelsroute-trade",
     "reason": "Reader that counts kind 0xb records with +0xf1 == 0."

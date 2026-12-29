@@ -137,7 +137,7 @@
         "d2_SetLabelText",
         "d2_SetElementValue",
         "d2_PositionControl",
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "Refresh prices, amount range, progress and positions. Create any element still missing.",
       "src": "d2_UpdateProduktionSlotTile:58"

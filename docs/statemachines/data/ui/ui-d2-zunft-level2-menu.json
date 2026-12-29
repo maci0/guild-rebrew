@@ -5,7 +5,7 @@
   "parent": "map-ui-places",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.",
+  "summary": "Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_PossblUseEhrenamtLevel2 accepts the local player.",
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_CanUpgradeBuildingTier2(local player record) != 0."
+      "doc": "amt_PossblUseEhrenamtLevel2(local player record) != 0."
     },
     {
       "name": "opened",

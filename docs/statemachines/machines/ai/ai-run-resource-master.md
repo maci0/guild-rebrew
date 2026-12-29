@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-resource-master.json`](../../data/ai/ai-run-reso
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md)
 
-ai_RunResourceMaster is the pass for a Meister in a building of type category 2 (raw material producers). It chooses the most profitable good that can be made, handles crops (object kind 0x17) through the store and through planting in category 0xb buildings, dispatches actions 8, 3, 4 and 0x28 and ends with the trade pass.
+ai_CalcMeisterMine is the pass for a Meister in a building of type category 2 (raw material producers). It chooses the most profitable good that can be made, handles crops (object kind 0x17) through the store and through planting in category 0xb buildings, dispatches actions 8, 3, 4 and 0x28 and ends with the trade pass.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-resource-master)
 
@@ -93,7 +93,7 @@ stateDiagram-v2
 | 3 | Plan built, intermediates marked | step | `latch_10 \|\| category_b` | One time setup checked | The setup already ran, or the building is category 0xb where it never runs. | `wish_allowed = 1` |  | `0x0047f950` |
 | 4 | Plan built, intermediates marked | step | `setup_item == 2` | One time setup checked | The setup finds the entry it looks for and sends a kind 9 message naming the building, the production list and the third store. The latch is set. | `latch_10 = 1`<br>`setup_message = 1`<br>`wish_allowed = 1` | `gm_ff_Objekt` `gm_fn_Objekt` `cm_SendCopyEntityData` | `0x0047f938` |
 | 5 | Plan built, intermediates marked | step |  | One time setup checked | The setup finds no matching entry. The latch is set without a message, and the owner wish is ignored in this pass. | `latch_10 = 1`<br>`wish_allowed = 0` | `gm_ff_Objekt` `gm_fn_Objekt` | `0x0047f890` |
-| 6 | One time setup checked | step |  | Human owner | If the building already has a kind 9 action, the Meister is assigned to it unless he holds it already, and he will not be counted as a free worker. |  | `he_StartHandlungSearch` `he_AssignActionSlot` | `0x0047f96e` |
+| 6 | One time setup checked | step |  | Human owner | If the building already has a kind 9 action, the Meister is assigned to it unless he holds it already, and he will not be counted as a free worker. |  | `he_ff_Handlung` `he_AssignActionSlot` | `0x0047f96e` |
 | 7 | Human owner | automatic | `human_owner && wish_allowed` | Check the owner's wish | The owner slot has kind 6, so the wished good is looked up in all 0x20 table rows. |  | `hp_PickWeightedProdItem` | `0x0047f9c3` |
 | 8 | Human owner | automatic | `human_owner` | Ranked scan | The owner slot has kind 6 and hp_PickWeightedProdItem is called, but the setup left native register esi at 0, so the wish is ignored and the Meister decides alone. |  | `hp_PickWeightedProdItem` | `0x0047f9cd` |
 | 9 | Human owner | automatic |  | Ranked scan | No human owner, so the Meister decides alone. |  |  | `0x0047f9c0` |
@@ -121,7 +121,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_RunResourceMaster(meister) | ai_CalcMeister evaluates a raw material Meister. |
+| `call` | ai_CalcMeisterMine(meister) | ai_CalcMeister evaluates a raw material Meister. |
 | `step` | next phase | The function moves on to its next phase. |
 
 ## Variables
@@ -159,7 +159,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunResourceMaster` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterMine` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Sub-machines
 

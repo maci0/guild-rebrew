@@ -201,7 +201,7 @@ struct req {
 
 typedef void (*handler)(char*);
 
-char* he_StartHandlungSearch(int, ...);
+char* he_ff_Handlung(int, ...);
 char* he_fn_Handlung(void);
 int gm_SearchTable67(int);
 void gm_AddTime(void*, int, int, int);
@@ -226,7 +226,7 @@ int cm_SendProdObjekt(int objekt, int ware, int menge);
 unsigned short gm_RandomMod(int);
 OBJECT_INSTANCE* gm_fn_Objekt(void);
 void gm_CollectTradeItemsByKind(int);
-void d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void he_OpenForm(char*, int, int, char*, int);
 void d2_SetForm(int, int);
 int io_Text(char*, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int);
@@ -364,7 +364,7 @@ void he_CancelEntityActions0x23(char* a)
 {
 	char* u;
 
-	for (u = he_StartHandlungSearch(1, 0, 0x23); u != 0; u = he_fn_Handlung()) {
+	for (u = he_ff_Handlung(1, 0, 0x23); u != 0; u = he_fn_Handlung()) {
 		if ((u[0x78] & 3) && ((HE_ACTION_RECORD*) u)->f_b0 == *(int*) (a + 4)) {
 			he_AbortActionIfFlag2(u);
 		}
@@ -956,8 +956,7 @@ void he_RunProduktion(char* action)
 					}
 				}
 				if (((HE_ACTION_RECORD*) action)->f_c8.s32) {
-					nachricht =
-						(struct unit*) he_StartHandlungSearch(2, 0, 0x11, 3, ((HE_ACTION_RECORD*) action)->serial);
+					nachricht = (struct unit*) he_ff_Handlung(2, 0, 0x11, 3, ((HE_ACTION_RECORD*) action)->serial);
 					if (nachricht != 0) {
 						he_FreeHandlungsEinheit(nachricht);
 					}
@@ -1377,7 +1376,7 @@ void he_RunNeueVorkommenSuchen(char* e)
 	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		id = ((HE_ACTION_RECORD*) e)->f_ac.s32;
-		d2_CreateActionPopupSlot(e, 0, 0, "Misc\\EventMessagebox", 0x5f2);
+		he_OpenForm(e, 0, 0, "Misc\\EventMessagebox", 0x5f2);
 		d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
 		io_Text("HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!", id * 2 + 0x9a8);
 		((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
@@ -1407,7 +1406,7 @@ void he_AllocAiWatchTransport(char* c)
 	char* p44;
 	char* p52;
 
-	x = (HE_ACTION_RECORD*) he_StartHandlungSearch(2, 0, 0xb, 3, ((HE_ACTION_RECORD*) c)->f_10);
+	x = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 0xb, 3, ((HE_ACTION_RECORD*) c)->f_10);
 	if (x != 0) {
 		do {
 			if (x->f_ac.s32 == ((HE_ACTION_RECORD*) c)->f_ac.s32 && x->serial != ((HE_ACTION_RECORD*) c)->serial) {
@@ -1501,7 +1500,7 @@ void he_RunAiWatchTransport(char* a)
 	if (pktA == 0 || pktB == 0) {
 		goto freeact;
 	}
-	ent = he_StartHandlungSearch(2, 0, 0xf, 2, ((HE_ACTION_RECORD*) a)->house);
+	ent = he_ff_Handlung(2, 0, 0xf, 2, ((HE_ACTION_RECORD*) a)->house);
 	for (;;) {
 		if (ent == 0) {
 			break;
@@ -1846,7 +1845,7 @@ void he_AllocGebaeudeBauen(char* u)
 	int n;
 	int i;
 
-	for (e = he_StartHandlungSearch(1, 0, 0xd); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0xd); e != 0; e = he_fn_Handlung()) {
 		if (e != u && ((HE_ACTION_RECORD*) e)->action_state < 5) {
 			he_FreeHandlungsEinheit(u);
 			return;

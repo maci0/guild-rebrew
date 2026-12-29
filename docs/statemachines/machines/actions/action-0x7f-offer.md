@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `accepted` | input | bool | 0 |  | f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt:43 on the record found by house and serial. |
+| `accepted` | input | bool | 0 |  | f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt:42 on the record found by house and serial. |
 | `paid` | output | bool | 0 |  | 1 after the reward was credited to the entity at +0xac with cm_RequestTransferCurrencyNoKill(+0xac, -1, town, amount) and named in message 0x10ba. |
 | `declined_msg` | output | bool | 0 |  | 1 after message 0x10bb. |
 
@@ -77,5 +77,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Only he_RunMeisterpruefungNoticePrompt:42-43 of he_RunMeisterpruefungNoticePrompt (the write of +0xb0) were read for this machine.
+- Only he_RunMeisterpruefungNoticePrompt:41-42 of he_RunMeisterpruefungNoticePrompt (the write of +0xb0) were read for this machine.
 - Kind 0x7e is the question box for a waiting 0x7f record; its "yes" sets +0xb0 of that record. The 0x7e handlers carry Meisterpruefung (master craftsman exam) names, but kinds 0x24 to 0x26 run that exam. No original name of the offer was found; the texts here are 0x10ba and 0x10bb.

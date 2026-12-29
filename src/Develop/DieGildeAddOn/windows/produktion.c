@@ -147,7 +147,7 @@
 #define NODE_FLAG_BIT 0x02
 #define OBJECT_ENTITY_OFF 0x200
 #define OBJECT_PARENT_OFF 0x1f8
-#define OFFICE_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
+#define OFFICE_EXECUTE(e, r) amt_ExecUseEhrenamtLevel3(e, (unsigned int*) (r))
 #define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) spiel_ActorSlots.gm_EntitySlotTable)[i].entity_id.s32)
 #define RESET_SELECTED_CONTROL d2_ResetSelectedControl
 #define SCENE_CONTEXT_STRIDE 0x3e0
@@ -246,7 +246,7 @@
 #define NODE_FLAG_BIT 0x80
 #define OBJECT_ENTITY_OFF 0x204
 #define OBJECT_PARENT_OFF 0x1fc
-#define OFFICE_EXECUTE(e, r) amt_HandleOfficeAction(e, (Req_d2_RunOfficeDismissalDialog*) (r))
+#define OFFICE_EXECUTE(e, r) amt_ExecUseEhrenamtLevel3(e, (Req_d2_RunOfficeDismissalDialog*) (r))
 #define RANSOM_ENTITY_ID(i) (*(int*) (((char*) ((char*) &spiel_ActorSlots.gm_EntitySlotTable + 0x4)) + (i) * 0x21c))
 #define RESET_SELECTED_CONTROL d2_ClearSelectedControl
 #define SCENE_CONTEXT_STRIDE 0x3dc
@@ -1563,7 +1563,7 @@ int sv_MeisterAktiv(int);
 void d2_InitPlayerBar(char*, int);
 void lc_InitSlotInfo(void);
 int gm_ff_Objekt(int, int, ...);
-int he_StartHandlungSearch(int, ...);
+int he_ff_Handlung(int, ...);
 int he_fn_Handlung(void);
 int cm_SendCopyEntityData(void*);
 int cm_GetCommandResult(int);
@@ -1789,13 +1789,13 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD*, int);
 int amt_RankAvailableOffices(ENTITY_RECORD*, int, Ent_d2_ShowOfficeApplicationDialog*, int*);
 int amt_SelectOfficeCandidates(ENTITY_RECORD*, int, Ent_d2_ShowOfficeApplicationDialog*);
 void d2_ClampAmountToRange(int, int, int, int*);
-void gm_ExecZunftAufruhr(ZUNFT_ENTITY_VIEW*, ZUNFT_LEVEL2_REQUEST*);
-int amt_CanUpgradeBuildingTier2(ZUNFT_UPGRADE_ENTITY_VIEW* e);
+void amt_ExecUseEhrenamtLevel2(ZUNFT_ENTITY_VIEW*, ZUNFT_LEVEL2_REQUEST*);
+int amt_PossblUseEhrenamtLevel2(ZUNFT_UPGRADE_ENTITY_VIEW* e);
 
 #if !defined(REBREW_GOLD)
-void amt_HandleOfficeAction(char*, Req_d2_RunOfficeDismissalDialog*);
+void amt_ExecUseEhrenamtLevel3(char*, Req_d2_RunOfficeDismissalDialog*);
 #else
-unsigned int amt_HandleOfficeAction(char*, unsigned int*);
+unsigned int amt_ExecUseEhrenamtLevel3(char*, unsigned int*);
 #endif
 int amt_PossblUseEhrenamtLevel3(char*);
 
@@ -2151,7 +2151,7 @@ unsigned int lc_HandleProduktion(unsigned char* building)
 									int found;
 
 									ok = 0;
-									found = he_StartHandlungSearch(2, ok, 4, 3, *(int*) (building + 1));
+									found = he_ff_Handlung(2, ok, 4, 3, *(int*) (building + 1));
 									do {
 										if (found == ok) {
 											break;
@@ -2576,10 +2576,10 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg,
 			 .overlay_sprite_resource_id) = status + 0x750;
 
 		if (i == 0) {
-			row = (HE_ACTION_RECORD*) he_StartHandlungSearch(2, 0, 9, 3, *(int*) (obj + 1));
+			row = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 9, 3, *(int*) (obj + 1));
 		}
 		else {
-			row = (HE_ACTION_RECORD*) he_StartHandlungSearch(2, 0, 8, 3, *(int*) (obj + 1));
+			row = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 8, 3, *(int*) (obj + 1));
 			while (row != 0) {
 				if (row->f_ac.u16 ==
 					(*(Panel_d2_UpdateProduktionPanels(*)[16]) produktion_Storage.d2_ProductionPanels)[i].product_id) {
@@ -2827,7 +2827,7 @@ void lc_DrawProdSlotInfo(int windowId, int formId, int rowCount, int filterId, i
 		(((D2_SYNC_CTL*) d2_GuiElementTable)[(produktion_Storage.d2_ProductionPanels[i].element_ids[2])]
 			 .overlay_sprite_resource_id) = status + 0x750;
 
-		found = (HE_ACTION_RECORD*) he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (ent + 1));
+		found = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 4, 3, *(unsigned int*) (ent + 1));
 		while (found != 0) {
 			if (found->f_ac.u16 == produktion_Storage.d2_ProductionPanels[i].product_id) {
 				break;
@@ -2835,7 +2835,7 @@ void lc_DrawProdSlotInfo(int windowId, int formId, int rowCount, int filterId, i
 			found = (HE_ACTION_RECORD*) he_fn_Handlung();
 		}
 		if (found == 0) {
-			found = (HE_ACTION_RECORD*) he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (ent + 1));
+			found = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 3, 3, *(unsigned int*) (ent + 1));
 			while (found != 0) {
 				if (found->f_ac.u16 == produktion_Storage.d2_ProductionPanels[i].product_id) {
 					break;
@@ -3863,7 +3863,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 			D2_CTL_FONT(r->text2) = 0x54;
 			D2_CTL_V070(r->text2) = 1;
 		}
-		obj = (HE_ACTION_RECORD*) he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (p + 1));
+		obj = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 4, 3, *(unsigned int*) (p + 1));
 		while (obj != 0) {
 			if (obj->f_ac.u16 == r->item_type_id) {
 				break;
@@ -3871,7 +3871,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 			obj = (HE_ACTION_RECORD*) he_fn_Handlung();
 		}
 		if (obj == 0) {
-			obj = (HE_ACTION_RECORD*) he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (p + 1));
+			obj = (HE_ACTION_RECORD*) he_ff_Handlung(2, 0, 3, 3, *(unsigned int*) (p + 1));
 			while (obj != 0) {
 				if (obj->f_ac.u16 == r->item_type_id) {
 					break;
@@ -5970,7 +5970,7 @@ void lc_PlayerInJail(void)
 	char* e;
 	char* d;
 
-	for (p = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x3d); p != 0; p = (char*) he_fn_Handlung()) {
+	for (p = ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x3d); p != 0; p = (char*) he_fn_Handlung()) {
 		if (((HE_ACTION_RECORD*) p)->f_ac.s32 ==
 			(&((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot])->entity_id) {
 			for (e = ((char* (*)(int, int, int) ) gm_StartFilteredEntitySearch)(1, 5, 4); e != 0;
@@ -6421,7 +6421,7 @@ int d2_ShowProductionDialog(char* building)
 							else {
 								if (i == 0) {
 									d3snd_PlayWorkerOrderVoice();
-									p = (char*) (he_StartHandlungSearch(2, 0, 9, 3, *(int*) (building + 1)));
+									p = (char*) (he_ff_Handlung(2, 0, 9, 3, *(int*) (building + 1)));
 									if (p == 0) {
 										memset(&msg, 0, 0xf8);
 										msg.type = 9;
@@ -6452,7 +6452,7 @@ int d2_ShowProductionDialog(char* building)
 								}
 								else {
 									d3snd_PlayWorkerOrderVoice();
-									p = (char*) (he_StartHandlungSearch(2, 0, 8, 3, *(int*) (building + 1)));
+									p = (char*) (he_ff_Handlung(2, 0, 8, 3, *(int*) (building + 1)));
 									while (p != 0) {
 										if (*(unsigned short*) (p + 0xac) == *(int*) e) {
 											break;
@@ -6752,7 +6752,7 @@ int d2_RunProductionTradeDialog(char* building)
 						}
 						else {
 							d3snd_PlayWorkerOrderVoice();
-							found = he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (building + 1));
+							found = he_ff_Handlung(2, 0, 3, 3, *(unsigned int*) (building + 1));
 							while (found) {
 								if (*(unsigned short*) (found + 0xac) ==
 									(unsigned int) produktion_Storage.d2_ProductionPanels[k].product_id) {
@@ -7034,7 +7034,7 @@ int d2_RunMetalProduktionDialog(char* building)
 						} while ((int) p < PROD_WORKER_END);
 					}
 					else {
-						found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (building + 1));
+						found = he_ff_Handlung(2, 0, 4, 3, *(unsigned int*) (building + 1));
 						ep = &((Slot*) produktion_Storage.d2_WareProdSlots)[k].x0;
 						while (found) {
 							if (*(unsigned short*) (found + 0xac) == *ep) {
@@ -7504,7 +7504,7 @@ int d2_ConfirmUeberfall(char* name)
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
-				for (p = ((char* (*)(int, int, int, int, int, int, int) ) he_StartHandlungSearch)(
+				for (p = ((char* (*)(int, int, int, int, int, int, int) ) he_ff_Handlung)(
 						 3,
 						 0,
 						 0x48,
@@ -7603,7 +7603,7 @@ int d2_RunTaschendiebstahlDialog(int unused, char* param)
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
-				dlg2 = he_StartHandlungSearch(
+				dlg2 = he_ff_Handlung(
 					3,
 					0,
 					0x49,
@@ -7736,7 +7736,7 @@ int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 	if (object == 0) {
 		return 0;
 	}
-	event = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x62);
+	event = ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x62);
 	while (event != 0) {
 		if (((HE_ACTION_RECORD*) event)->f_b0 == *(int*) (object + 1)) {
 			io_sprintf(buf, (int) (char*) 0x1a91, *(unsigned short*) (object + 0x27), object);
@@ -7889,7 +7889,7 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 			other = (int) gm_fn_Objekt();
 		}
 	}
-	other = (int) he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x40);
+	other = (int) he_ff_Handlung(2, 2, gm_LocalPlayerSlot, 0, 0x40);
 	while (other != 0) {
 		for (index = 0; index < count; index++) {
 			if (*(int*) (other + 0xac) == *(int*) (list[index] + 0x2a)) {
@@ -8601,7 +8601,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 		return;
 	}
 	memset(ids + 3, 0, sizeof(int) * 3);
-	entity = (HE_ACTION_RECORD*) (he_StartHandlungSearch(i, 0, 0x14, 3, *(int*) (targetBuilding + 1)));
+	entity = (HE_ACTION_RECORD*) (he_ff_Handlung(i, 0, 0x14, 3, *(int*) (targetBuilding + 1)));
 	if (entity != 0) {
 		do {
 			j = 0;
@@ -8664,7 +8664,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* searchMsg
 			d2_SyncWareProduktionSlotGrid(targetBuilding, (char*) ids[6]);
 			d2_RefreshWorkshopInventoryGrids(dlg, 1, 0, (unsigned int) targetBuilding);
 			memset(ids + 3, 0, 3 * sizeof(int));
-			entity = (HE_ACTION_RECORD*) (he_StartHandlungSearch(2, 0, 0x14, 3, *(int*) (targetBuilding + 1)));
+			entity = (HE_ACTION_RECORD*) (he_ff_Handlung(2, 0, 0x14, 3, *(int*) (targetBuilding + 1)));
 			while (entity) {
 				for (j = 0; j < 3; j++) {
 					if (*(unsigned short*) ((char*) entity + 0xae) == ids[j]) {
@@ -8783,7 +8783,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	for (i = 3; i < 6; i++) {
 		ids[i] = 0;
 	}
-	h = (int) ((HE_ACTION_HANDEL_SUCHEN * (*)(int, ...)) he_StartHandlungSearch)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
+	h = (int) ((HE_ACTION_HANDEL_SUCHEN * (*)(int, ...)) he_ff_Handlung)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
 	while (h) {
 		i = 0;
 		do {
@@ -8828,8 +8828,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 		for (i = 3; i < 6; i++) {
 			ids[i] = 0;
 		}
-		h = (int) ((HE_ACTION_HANDEL_SUCHEN * (*)(int, ...))
-					   he_StartHandlungSearch)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
+		h = (int) ((HE_ACTION_HANDEL_SUCHEN * (*)(int, ...)) he_ff_Handlung)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
 		while (h) {
 			i = 0;
 			do {
@@ -8947,7 +8946,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 	for (i = 3; i < 6; i++) {
 		ids[i] = 0;
 	}
-	h = ((int (*)(int, ...)) he_StartHandlungSearch)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
+	h = ((int (*)(int, ...)) he_ff_Handlung)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
 	while (h) {
 		i = 0;
 		do {
@@ -8992,7 +8991,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int searchMsg)
 		for (i = 3; i < 6; i++) {
 			ids[i] = 0;
 		}
-		h = ((int (*)(int, ...)) he_StartHandlungSearch)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
+		h = ((int (*)(int, ...)) he_ff_Handlung)(2, 0, 0x15, 3, *(int*) (gebaeude + 1));
 		while (h) {
 			i = 0;
 			do {
@@ -9511,7 +9510,7 @@ void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
 	for (;;) {
 		relationship_is_active =
-			gm_LookupEntityRecordById(partner_entity_id) && he_StartHandlungSearch(1, 1, relationship_action_id);
+			gm_LookupEntityRecordById(partner_entity_id) && he_ff_Handlung(1, 1, relationship_action_id);
 		if (relationship_is_active && ((HE_ACTION_RECORD*) active_action)->f_bc < gm_ClockTimestampNow.a) {
 			d2_SetElementEnabled(id_b, 1);
 		}
@@ -9631,7 +9630,7 @@ void d2_ShowGeliebteDialog(char* building)
 		n = 0;
 		memset(ids, 0xff, sizeof(ids));
 		memset(acts, 0xff, sizeof(acts));
-		for (ent = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x6f); ent != 0 && n < 4;
+		for (ent = ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x6f); ent != 0 && n < 4;
 			 ent = (char*) he_fn_Handlung()) {
 			if (*(int*) (ent + 0xac) ==
 				(*(D2_RESIDENCE_ENTITY(*)[1])((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].f4) {
@@ -9712,7 +9711,7 @@ void d2_ShowGeliebteDialog(char* building)
 				for (i = 0; i < 4; i++) {
 					if (d2_CurrentElementId == buttons[i]) {
 						ent = (char*) gm_LookupEntityRecordById(ids[i]);
-						act = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 1, acts[i]);
+						act = ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 1, acts[i]);
 						d2_SetFormVisibility(dlg, 0);
 						d2_RunGeliebteDetailDialog(
 							(int) &(
@@ -9782,7 +9781,7 @@ void d2_RunMeisterpruefungDialog(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_ResetUiInputAndBounds();
 	grade = gm_CalcActionCompletionTime(gm_LocalPlayerSlot, info);
-	r = (int) he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x26);
+	r = (int) he_ff_Handlung(2, 2, gm_LocalPlayerSlot, 0, 0x26);
 	if (r == 0 && grade >= 1.0 && n <= 6) {
 		base = slot->gender.c != 0 ? 0x18f : 0x130;
 		gm_MapEntityStatRange(slot->occupation_code.u8);
@@ -11601,7 +11600,7 @@ void d2_OpenStammtischDialog(char* building, char* room)
 	char* table;
 
 	table = (char*) (gm_ff_Objekt(*(int*) (room + 0x14), 1, 0, 0x12d));
-	if (table != 0 && he_StartHandlungSearch(2, 0, 0x2a, 3, *(int*) (building + 1)) != 0) {
+	if (table != 0 && he_ff_Handlung(2, 0, 0x2a, 3, *(int*) (building + 1)) != 0) {
 		if (((ENTITY_RECORD*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot].entity_index ==
 			*(unsigned short*) (building + 0x27)) {
 			d2_RunStammtischDialog((int) building, (int*) table);
@@ -11704,7 +11703,7 @@ void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 			changed = 0;
 			found = 0;
 			y = -1;
-			for (e = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x74); e != 0;
+			for (e = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x74); e != 0;
 				 e = (HE_ACTION_RECORD*) he_fn_Handlung()) {
 				if (e->f_b0 == *(int*) (building + 1)) {
 					found = 1;
@@ -14265,7 +14264,7 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 		}
 	}
 	while (main_RunFrameLoop((int) d2_RunGeldleiheWechselDialog, 0x677c7) != 0) {
-		cur = he_StartHandlungSearch(1, 0, 0x27);
+		cur = he_ff_Handlung(1, 0, 0x27);
 		if (cur != 0) {
 			do {
 				if (*(int*) (cur + 0xac) == ((BUILDING_RECORD*) obj)->entity_id.s32) {
@@ -15513,7 +15512,7 @@ void d2_OpenRathausGebInfo(void)
 			n = 0;
 			for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = (BUILDING_RECORD*) gm_FindNextFilteredEntity()) {
 				if (e->state_flags.c[0] & 2) {
-					for (r = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x1b); r != 0;
+					for (r = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x1b); r != 0;
 						 r = (HE_ACTION_RECORD*) he_fn_Handlung()) {
 						if (r->f_ac.s32 == e->entity_id.s32) {
 							rows[n].rel = (char*) r;
@@ -16289,7 +16288,7 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 				req.kind = 2;
 				req.who = *(int*) (target + 1);
 				req.cost = cost;
-				gm_ExecZunftAufruhr(
+				amt_ExecUseEhrenamtLevel2(
 					((ZUNFT_ENTITY_VIEW*) &(
 						(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 					)[gm_LocalPlayerSlot]),
@@ -16316,7 +16315,7 @@ void d2_StartZunftLevel2Action(void)
 	int flen;
 	int r;
 
-	r = amt_CanUpgradeBuildingTier2(
+	r = amt_PossblUseEhrenamtLevel2(
 		&((ZUNFT_UPGRADE_ENTITY_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot]
 	);
 	if (r != 1) {
@@ -16400,7 +16399,7 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 	int j;
 	int n;
 	int h;
-	n = gm_CheckZunftPreismanipulation(
+	n = amt_PossblUseEhrenamtLevel1(
 		(char*) ((unsigned long) &ENTITY_RECORD_TABLE[(unsigned int) *&gm_LocalPlayerSlot])
 	);
 	if (n != 1) {
@@ -16462,14 +16461,14 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 				pb[0] = 3;
 				pb[1] = cur + 1;
 				pb[2] = 1;
-				gm_ExecZunftPreismanipulation((char*) &ENTITY_RECORD_TABLE[(unsigned int) n], pb);
+				amt_ExecUseEhrenamtLevel1((char*) &ENTITY_RECORD_TABLE[(unsigned int) n], pb);
 				*&d2_DialogCloseRequested = 1;
 			}
 			else if (n == sel[1]) {
 				pa[0] = 3;
 				pa[1] = cur + 1;
 				pa[2] = -1;
-				gm_ExecZunftPreismanipulation((char*) &ENTITY_RECORD_TABLE[(unsigned int) *&gm_LocalPlayerSlot], pa);
+				amt_ExecUseEhrenamtLevel1((char*) &ENTITY_RECORD_TABLE[(unsigned int) *&gm_LocalPlayerSlot], pa);
 				*&d2_DialogCloseRequested = 1;
 			}
 			else {
@@ -16682,7 +16681,7 @@ void d2_RunZunftLevel2Menu(int a)
 	x = 0;
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((int) d2_RunZunftLevel2Menu, 0x67fff) != 0) {
-		if (amt_CanUpgradeBuildingTier2((ZUNFT_UPGRADE_ENTITY_VIEW*) ((char*) &(
+		if (amt_PossblUseEhrenamtLevel2((ZUNFT_UPGRADE_ENTITY_VIEW*) ((char*) &(
 				(ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable)
 			)[gm_LocalPlayerSlot])) != 0) {
 			x = RegisterStatusText("contact_ZUNFTLEVEL2", (int) txt_TextTable.txt_TextEntries[5725], 0x16);
@@ -16745,7 +16744,7 @@ void d2_RunZunftPreismanipMenu(int a)
 	x = 0;
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((int) d2_RunZunftPreismanipMenu, 0x67fff) != 0) {
-		if (gm_CheckZunftPreismanipulation(
+		if (amt_PossblUseEhrenamtLevel1(
 				((char*) &((ENTITY_RECORD_VIEW*) ((char*) spiel_ActorSlots.gm_EntitySlotTable))[gm_LocalPlayerSlot])
 			) != 0) {
 			x = RegisterStatusText("contact_ZUNFTLEVEL1", (int) txt_TextTable.txt_TextEntries[5697], 0x16);
@@ -17482,7 +17481,7 @@ void lc_KirchePredigtInit(char* building)
 			cm_ExecCommand();
 		}
 	}
-	unit = (char*) he_StartHandlungSearch(2, 0, 0x2b, 3, (((BUILDING_RECORD*) building)->entity_id.s32));
+	unit = (char*) he_ff_Handlung(2, 0, 0x2b, 3, (((BUILDING_RECORD*) building)->entity_id.s32));
 	if (unit == 0) {
 		pkt.b4 = 0x2b;
 		pkt.pos = gm_ClockTimestampNow;
@@ -17900,7 +17899,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 		sv_ZoomOut();
 		return;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x39, 2, gm_LocalPlayerSlot) != 0) {
+	if (he_ff_Handlung(2, 0, 0x39, 2, gm_LocalPlayerSlot) != 0) {
 		io_sprintf(buf, 0x19b6, *(unsigned short*) obj);
 		sv_MessageBox((int) buf, 0);
 		sv_ZoomOut();
@@ -18146,7 +18145,7 @@ int d2_ShowThievesGuildSpyDialog(void* sourceEntity, char* obj)
 					item = (int) gm_fn_Objekt();
 				}
 			}
-			for (item = he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x40); item; item = he_fn_Handlung()) {
+			for (item = he_ff_Handlung(2, 2, gm_LocalPlayerSlot, 0, 0x40); item; item = he_fn_Handlung()) {
 				for (k = 0; k < n; k++) {
 					if (*((int*) (item + 0xac)) == *((int*) (msg.objs[k] + 0x2a))) {
 						break;
@@ -18411,7 +18410,7 @@ int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 		}
 		if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
-				for (p = ((char* (*)(int, int, int, int, int, int, int) ) he_StartHandlungSearch)(
+				for (p = ((char* (*)(int, int, int, int, int, int, int) ) he_ff_Handlung)(
 						 3,
 						 0,
 						 0x49,
@@ -18936,13 +18935,13 @@ void d2_StartEntfuehrungDialog(char* building)
 	if (sv_MeisterAktiv((int) building) != 0) {
 		return;
 	}
-	for (p = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x3c); p != 0; p = (char*) he_fn_Handlung()) {
+	for (p = ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x3c); p != 0; p = (char*) he_fn_Handlung()) {
 		if (((HE_ACTION_RECORD*) p)->f_b4.s32 == *(int*) (building + 1)) {
 			sv_MessageBox((int) txt_TextTable.txt_TextEntries[6587], 0);
 			return;
 		}
 	}
-	for (p = ((char* (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x3d); p != 0; p = (char*) he_fn_Handlung()) {
+	for (p = ((char* (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x3d); p != 0; p = (char*) he_fn_Handlung()) {
 		if (((HE_ACTION_RECORD*) p)->f_b0 == *(int*) (building + 1)) {
 			q = (char*) (gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_ac.s32));
 			if (q != 0 && (unsigned char) q[0x1b1] > 0) {
@@ -18998,7 +18997,7 @@ void d2_RunLoesegeldDialog(char* rec)
 		sv_MessageBox((int) txt_TextTable.txt_TextEntries[6600], 0);
 		return;
 	}
-	act = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x3e);
+	act = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x3e);
 	while (act != 0) {
 		if (act->f_ac.s32 == ent->entity_id.s32) {
 			io_sprintf(text, 0x19c9, ent->entity_index.u16);
@@ -19007,7 +19006,7 @@ void d2_RunLoesegeldDialog(char* rec)
 		}
 		act = (HE_ACTION_RECORD*) he_fn_Handlung();
 	}
-	act = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x3d);
+	act = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x3d);
 	while (act != 0) {
 		if (act->f_ac.s32 == ent->entity_id.s32) {
 			break;
@@ -19143,7 +19142,7 @@ void d2_AttemptThiefRescue(char* rec)
 				ch_StartMovement(ent->entity_id.s32, a, b, 0, 0, "L\xf6segeld");
 			}
 		}
-		act = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_StartHandlungSearch)(1, 0, 0x3d);
+		act = ((HE_ACTION_RECORD * (*)(int, int, int) ) he_ff_Handlung)(1, 0, 0x3d);
 		while (act != 0) {
 			if (act->f_b0 == *(int*) (rec + 1) && ent->entity_id.s32 == act->f_ac.s32) {
 				break;

@@ -30,7 +30,7 @@ int ProcessSendData(void);
 int srv_SendPlayerData(unsigned int*);
 int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
 int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt);
-void srv_InitBuildingTypeTable(void);
+void amt_Open(void);
 
 char s_This_is_Gilde_talking__can_you_h[] = "This is Gilde talking, can you hear me?";
 
@@ -753,7 +753,7 @@ int srv_Init(void)
 		goto srv_done;
 	}
 	gm_KillAllSpieler();
-	srv_InitBuildingTypeTable();
+	amt_Open();
 	srv_ListenSocket = srv_CreateListenSocket(*(int*) &srv_ListenPort);
 	if (srv_ListenSocket == -1) {
 		err_DoLog(

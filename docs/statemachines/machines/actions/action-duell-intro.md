@@ -56,8 +56,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Open popup | The prompt starts its life with a 2 hour deadline, measured from creation until the popup is opened. |  | `gm_AddTime` | `he_InitDuellIntro:4` |
 | 1 | 0 Open popup | tick | `!duel_valid` | Record freed | The duel is off because the request or a duelist is gone, so the player is not asked. Closes the popup if one exists. If the kind 0x47 record was found: its due_time = now and cm_SendSetHE(-1) for it. Then he_FreeHandlungsEinheit. | `answer = duel_found ? 3 : 0` | `he_CloseForm` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_RunDuellIntro:80` |
-| 2 | 0 Open popup | tick | `duel_valid && popup_created` | 1 Waiting for button | The challenged player sees who demands the duel and has two hours to answer. Popup built: voice sample NeueMessage_s_01 unless gm_InWorldHud == 2, text 0x1d6c, portrait tile of the challenger, text 0x1d6b. Start time = now, due_time = now + 2 hours, action_state++. |  | `d2_CreateActionPopupSlot` `sb_PlayByName` `d2_SetForm` `io_Text` `d2_BuildPersonStatusDesc` `d2_DrawPersonTile` `gm_AddTime` | `he_RunDuellIntro:72` |
-| 3 | 0 Open popup | tick | `duel_valid && !popup_created` | Record freed | No popup slot: the record is freed without telling the kind 0x47 record, which then runs into its own 24 hour timeout. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_RunDuellIntro:89` |
+| 2 | 0 Open popup | tick | `duel_valid && popup_created` | 1 Waiting for button | The challenged player sees who demands the duel and has two hours to answer. Popup built: voice sample NeueMessage_s_01 unless gm_InWorldHud == 2, text 0x1d6c, portrait tile of the challenger, text 0x1d6b. Start time = now, due_time = now + 2 hours, action_state++. |  | `he_OpenForm` `sb_PlayByName` `d2_SetForm` `io_Text` `d2_BuildPersonStatusDesc` `d2_DrawPersonTile` `gm_AddTime` | `he_RunDuellIntro:72` |
+| 3 | 0 Open popup | tick | `duel_valid && !popup_created` | Record freed | No popup slot: the record is freed without telling the kind 0x47 record, which then runs into its own 24 hour timeout. |  | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunDuellIntro:89` |
 | 4 | 1 Waiting for button | tick | `!duel_valid` | Record freed | The duel request or one of the duelists vanished while the popup was open. The popup closes and the request, if it still exists, is ended. | `answer = duel_found ? 3 : 0` | `he_CloseForm` `cm_SendSetHE` `he_FreeHandlungsEinheit` | `he_RunDuellIntro:80` |
 | 5 | 1 Waiting for button | tick | `deadline_passed` | Record freed | The player let the two hours pass, which counts as a refusal. he_DeclineDuell runs and the popup closes. | `answer = 2` | `he_DeclineDuell` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunDuellIntro:20` |
 | 6 | 1 Waiting for button | tick | `!prompt_active \|\| button == -1` | 1 Waiting for button | The player has not answered yet, or another prompt currently has the input focus. Keep waiting. |  |  | `he_RunDuellIntro:26` |
@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `duel_valid` | input | bool | 1 |  | he_StartHandlungSearch(1, 1, +0xac) found the kind 0x47 record and both of its duelists exist. |
+| `duel_valid` | input | bool | 1 |  | he_ff_Handlung(1, 1, +0xac) found the kind 0x47 record and both of its duelists exist. |
 | `duel_found` | input | bool | 1 |  | The kind 0x47 record itself was found (needed to send it -1 on abort). |
-| `popup_created` | input | bool | 1 |  | d2_CreateActionPopupSlot left a slot pointer at +0x74. |
+| `popup_created` | input | bool | 1 |  | he_OpenForm left a slot pointer at +0x74. |
 | `deadline_passed` | input | bool | 0 |  | gm_CompareGameTime(gm_GameTime, +0x52) > 0: more than 2 hours since the popup opened. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals this popup's dialog id (slot + 8). |
 | `button` | input | int | -1 | 0 = other, 1 = decline, 2 = accept, -1 = none | d2_DialogButtonAction. The accept button is 2 in GoldTL and GoldDETL, 0 in Gold. |

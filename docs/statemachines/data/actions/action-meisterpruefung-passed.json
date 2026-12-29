@@ -27,7 +27,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+      "doc": "he_OpenForm left a popup slot at +0x74."
     },
     {
       "name": "slot_alive",
@@ -178,7 +178,7 @@
       "event": "tick",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterBestanden:38",
@@ -193,7 +193,7 @@
         "level_set = 1"
       ],
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "d2_SetForm",
         "d2_CenterDialogWindows",
         "io_Text",

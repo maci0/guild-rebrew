@@ -198,7 +198,7 @@
       "to": "rejected",
       "guard": "active",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "returns": "0",
       "src": "am_PssblSpionage:29",

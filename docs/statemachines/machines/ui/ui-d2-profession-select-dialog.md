@@ -63,7 +63,7 @@ stateDiagram-v2
 | 1 | Type check | automatic | `!type_is_6` | Rejected | The character is not of the required type, so no dialog appears. |  |  | `d2_RunProfessionSelectDialog:161` |
 | 2 | Type check | automatic |  | Dialog loop | The dialog appears with one button per profession slot. The tutorial is told that dialog 9 opened. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `gm_CheckStatLevel` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` | `d2_RunProfessionSelectDialog:24` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. The profession stays as it is. | `close_requested = 1` |  | `d2_RunProfessionSelectDialog:97` |
-| 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is already changing profession, so the click is refused. Message box type 4 with text 0x15bd names the current profession. |  | `he_StartHandlungSearch` `io_sprintf` `sv_MessageBox` | `d2_RunProfessionSelectDialog:101` |
+| 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is already changing profession, so the click is refused. Message box type 4 with text 0x15bd names the current profession. |  | `he_ff_Handlung` `io_sprintf` `sv_MessageBox` | `d2_RunProfessionSelectDialog:101` |
 | 5 | Dialog loop | left-click |  | Evaluate click | The player clicked something in the dialog. The buttons are hidden while the click is worked out. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:122` |
 | 6 | Evaluate click | automatic | `!is_button` | Dialog loop | The click was not on a profession button. Nothing happens. |  | `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:128` |
 | 7 | Evaluate click | automatic | `is_current \|\| !can_pay` | Dialog loop | The player clicked the profession the character already has, or cannot afford the action points. Nothing happens. |  | `gm_CheckStatLevel` `sv_CompareSpielerAps` `d2_SetFormControlsEnabled` | `d2_RunProfessionSelectDialog:132` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `type_is_6` | input | bool | 1 |  | Byte actor+2 equals 6. |
-| `busy` | input | bool | 0 |  | he_StartHandlungSearch(2, 2, local slot, 0, 0x26) found a running action. |
+| `busy` | input | bool | 0 |  | he_ff_Handlung(2, 2, local slot, 0, 0x26) found a running action. |
 | `is_button` | input | bool | 1 |  | d2_DialogButtonAction is one of 0x5a2 to 0x5b1 (loop index 0 to 0xf). |
 | `slot_has_prof` | input | bool | 1 |  | gm_CheckStatLevel(actor, index + 1) is nonzero for the clicked button. Cost is 4 if set, 8 if not. |
 | `is_current` | input | bool | 0 |  | The clicked profession equals byte actor+0x164 (the current profession). |

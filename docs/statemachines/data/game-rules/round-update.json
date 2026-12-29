@@ -362,7 +362,7 @@
       "calls": [
         "gm_UpdateBuildingSubsidies",
         "gm_CollectAllTaxes",
-        "amt_UpdateAllOffices",
+        "amt_CalcEhrenamt",
         "he_RunDailyActionMaintenance",
         "gm_UpdateAllTitles",
         "ai_RollNpcActionFlags",

@@ -66,7 +66,7 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Eligible, top-level, nothing under construction? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x0048d6c0` |
 | 1 | Rejected (returns 0) | start |  | Eligible, top-level, nothing under construction? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x0048d6c0` |
 | 2 | Selected (returns 0x40) | start |  | Eligible, top-level, nothing under construction? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x0048d6c0` |
-| 3 | Eligible, top-level, nothing under construction? | automatic | `!eligible \|\| phase != 0 \|\| (action != 0x40 && action != 0) \|\| build_active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckDomizilActionState` `he_StartHandlungSearch` | `0x0048d6c0` |
+| 3 | Eligible, top-level, nothing under construction? | automatic | `!eligible \|\| phase != 0 \|\| (action != 0x40 && action != 0) \|\| build_active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckDomizilActionState` `he_ff_Handlung` | `0x0048d6c0` |
 | 4 | Eligible, top-level, nothing under construction? | automatic |  | Building exists? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0048d6c0` |
 | 5 | Building exists? | automatic | `has_building && upgradable` | Upgrade: site and funds? | The building can grow one level. The upgrade costs 30% of the next type's value. |  | `gm_GetTypeProductValue` `amt_PssblGebaeudeBauen` | `0x0048d6c0` |
 | 6 | Building exists? | automatic | `has_building` | Rejected (returns 0) | The building is already at level 3, or it is burning or under construction. | returns `0` |  | `0x0048d6c0` |
@@ -112,5 +112,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-78 shows the same control flow.
-- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:38,64 pass 0x40 as the caller id, and am_PssblKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.
+- The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-77 shows the same control flow.
+- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:37,63 pass 0x40 as the caller id, and am_PssblKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.

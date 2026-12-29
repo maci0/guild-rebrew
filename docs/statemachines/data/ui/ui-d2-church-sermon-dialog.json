@@ -182,7 +182,7 @@
       "calls": [
         "gm_ff_Objekt",
         "cm_RequestAllocThemaPredigt",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendCopyEntityData",
         "d2_LoadForm"
       ],

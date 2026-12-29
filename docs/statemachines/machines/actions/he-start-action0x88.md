@@ -46,9 +46,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAction0x88:6` |
-| 1 | Record filled, action_state 0 | create | `duplicate` | -1 Cancel requested | The house is already haunting this target, so the second cast is refused and the acting house gets text 0x4096. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `io_sprintf` `he_PostEntityMessage` | `he_StartAction0x88:10` |
-| 2 | Record filled, action_state 0 | create | `f_b4_missing` | -1 Cancel requested | The request carries no f_b4 reference (what it identifies is unknown), so the cast is cancelled. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x88:28` |
-| 3 | Record filled, action_state 0 | create |  | 0 Requested | The haunting begins: the caster pays f_b8 action points and the first step is due in a minute. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88:32` |
+| 1 | Record filled, action_state 0 | create | `duplicate` | -1 Cancel requested | The house is already haunting this target, so the second cast is refused and the acting house gets text 0x4096. | `requested_state = -1` | `he_ff_Handlung` `he_fn_Handlung` `cm_SendSetHE` `io_sprintf` `he_PostEntityMessage` | `he_StartAction0x88:10` |
+| 2 | Record filled, action_state 0 | create | `f_b4_missing` | -1 Cancel requested | The request carries no f_b4 reference (what it identifies is unknown), so the cast is cancelled. | `requested_state = -1` | `he_ff_Handlung` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x88:28` |
+| 3 | Record filled, action_state 0 | create |  | 0 Requested | The haunting begins: the caster pays f_b8 action points and the first step is due in a minute. | `requested_state = 0` | `he_ff_Handlung` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88:32` |
 
 ## Events
 

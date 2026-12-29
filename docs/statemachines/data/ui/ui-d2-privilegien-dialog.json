@@ -205,7 +205,7 @@
     "mode = 2"
    ],
    "calls": [
-    "he_StartHandlungSearch",
+    "he_ff_Handlung",
     "prv_EvalPriv"
    ],
    "doc": "The influence over the other office holder has ended, so the list falls back to the player's own privileges.",
@@ -216,7 +216,7 @@
    "to": "own",
    "event": "tick",
    "calls": [
-    "he_StartHandlungSearch",
+    "he_ff_Handlung",
     "prv_EvalPriv"
    ],
    "doc": "The list is checked again and redrawn if any privilege became available or unavailable.",
@@ -227,7 +227,7 @@
    "to": "other",
    "event": "tick",
    "calls": [
-    "he_StartHandlungSearch",
+    "he_ff_Handlung",
     "prv_EvalPriv"
    ],
    "doc": "The list is checked again and redrawn if any privilege changed.",

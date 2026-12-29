@@ -73,7 +73,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `suspended` | Created | The record is created on hold, so the plague is not set up. What sets the hold flag was not traced. |  |  | `he_AllocEvtPest:5` |
-| 1 | Created | start | `duplicate` | -1 / -2 Ended | Only one plague at a time: cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocEvtPest:11` |
+| 1 | Created | start | `duplicate` | -1 / -2 Ended | Only one plague at a time: cm_SendSetHE(-1). |  | `he_ff_Handlung` `cm_SendSetHE` | `he_AllocEvtPest:11` |
 | 2 | Created | start |  | 5 Outbreak pending | No other plague is active, so this one will break out at its start time. State 5, due time = start time (+0x44). |  | `cm_SendSetHE` | `he_AllocEvtPest:15` |
 | 3 | 5 Outbreak pending | tick | `suspended \|\| cmd_pending` | 5 Outbreak pending | Gate: suspended or command not finished. |  |  | `he_RunEvtPest:37` |
 | 4 | 0 Collect spawned characters | tick | `suspended \|\| cmd_pending` | 0 Collect spawned characters | Gate: suspended or command not finished. |  |  | `he_RunEvtPest:37` |

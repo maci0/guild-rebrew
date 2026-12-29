@@ -273,7 +273,7 @@
       "calls": [
         "gm_RandomMod",
         "gm_AddTime",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_ResolveEntityById",
         "gm_ff_Objekt",
@@ -293,7 +293,7 @@
       "calls": [
         "gm_RandomMod",
         "gm_AddTime",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_ResolveEntityById",
         "gm_ff_Objekt",

@@ -53,7 +53,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Target picker | The target list opens first. | `sent_level = -1`<br>`close_requested = 0`<br>`price = 0` | `d2_OpenTargetPicker` | `0x0058a29c` |
 | 1 | Target picker | automatic | `!target_picked` | No target | The player left the list without a choice. |  | `sv_ZoomOut` | `0x0058a2b3` |
-| 2 | Target picker | automatic |  | Dialog loop | A target was chosen; the dialog shows the intensity gauge and the price. | `price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))` | `amt_GetRoleLevel` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `d2_ShowTxt` `d2_AddWindowValueGauge` `d2_SetValueGaugeStepLabels` `io_Text` `d2_GetWindowListItem` | `0x0058a2fb` |
+| 2 | Target picker | automatic |  | Dialog loop | A target was chosen; the dialog shows the intensity gauge and the price. | `price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))` | `amt_GetLevelOfAmt` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `d2_ShowTxt` `d2_AddWindowValueGauge` `d2_SetValueGaugeStepLabels` `io_Text` `d2_GetWindowListItem` | `0x0058a2fb` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent to the game. | `close_requested = 1` |  | `0x0058a469` |
 | 4 | Dialog loop | confirm | `can_pay && no_assassin` | Dialog loop | The player pays the price and the spy order is sent; the game waits for the server's answer and plays a comment sound. gm_ModifyHealth(local entity id, -price) at 0x0058a4ec. Packet kind 0x99, code 2, owner = id of the building owner slot, target and +0x5c = building id, +0x60 = picked person id, +0x64 = -1, +0x68 = 1, +0x6c = gauge, +0x58 = id of the person's current building (+0x170), else home building (+0x16c), else the result of amt_SelectBuilding. After the send at 0x0058a620 it pumps main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero (skipped when the send returns -1), then plays sound -7 from KOMMENTARE in both cases. | `price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))`<br>`sent_level = gauge`<br>`close_requested = 1` | `sv_CompareSpielerAps` `he_HasNoActiveAssassinAction` `gm_ModifyHealth` `amt_SelectBuilding` `cm_SendCopyEntityData` `cm_GetCommandStatus` `main_RunFrameLoop` `d3snd_PlaySoundEffect` | `0x0058a4a7` |
 | 5 | Dialog loop | confirm |  | Dialog loop | The player cannot pay or the check he_HasNoActiveAssassinAction fails for this building; this function refuses the order without a message and the dialog stays open. | `price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))` |  | `0x0058a4b2` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `target_picked` | input | bool | 1 |  | d2_OpenTargetPicker(filter, text 0x3ffc, 0, 0) returned a person. Filter words: [0]=1, [1]=0x400, [4]=6, [7..14]=-1. |
-| `role_third` | input | int | 0 | 0..5 | amt_GetRoleLevel(target byte +0x166) / 3. |
+| `role_third` | input | int | 0 | 0..5 | amt_GetLevelOfAmt(target byte +0x166) / 3. |
 | `gauge` | input | int | 0 | 0..2 | Gauge control value, selects the price tier. |
 | `can_pay` | input | bool | 1 |  | sv_CompareSpielerAps(local slot, price) returned 1. |
 | `no_assassin` | input | bool | 1 |  | he_HasNoActiveAssassinAction(building) is nonzero. |

@@ -250,7 +250,7 @@
       "to": "rejected",
       "guard": "courting && !partner_ok",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "returns": "0",
@@ -266,7 +266,7 @@
         "object = 0x167"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_LookupEntityRecordById"
       ],
@@ -281,7 +281,7 @@
         "object = 0x170"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "doc": "The actor is single and not courting, so the partner search object is the candidate.",

@@ -8,7 +8,7 @@
   "summary": "Computer player method 0x1d: use an object that gives action points (APS). The pick callback checks objects 0x173 and 0x15b, buys a missing one through a sub-method, or selects an owned one. The run callback uses the object and stores g_1009638 * def.f_c in g_1009658 when the result-text flag is 1.",
   "sources": [
     {
-      "function": "ai_StartUseObjectAps",
+      "function": "am_PssblUseObjAPS",
       "module": "GOLDTL",
       "va": "0x0049a590",
       "status": "RELOC",
@@ -120,7 +120,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of ai_StartUseObjectAps. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+      "doc": "Return value of am_PssblUseObjAPS. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
     },
     {
       "name": "run_ret",
@@ -133,7 +133,7 @@
   "events": [
     {
       "id": "start",
-      "label": "ai_StartUseObjectAps()",
+      "label": "am_PssblUseObjAPS()",
       "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
     },
     {
@@ -221,7 +221,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps:1",
+      "src": "am_PssblUseObjAPS:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -232,7 +232,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps:1",
+      "src": "am_PssblUseObjAPS:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -243,7 +243,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps:1",
+      "src": "am_PssblUseObjAPS:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -254,7 +254,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps:1",
+      "src": "am_PssblUseObjAPS:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -265,7 +265,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps:1",
+      "src": "am_PssblUseObjAPS:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -280,13 +280,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectAps:20",
+      "src": "am_PssblUseObjAPS:14",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-slots",
-      "src": "ai_StartUseObjectAps:20",
+      "src": "am_PssblUseObjAPS:14",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -297,7 +297,7 @@
         "amt_GetPlayerInventoryInfo"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps:25",
+      "src": "am_PssblUseObjAPS:19",
       "doc": "The inventory is full without one of the two objects, or both are blocked, so the method is refused."
     },
     {
@@ -306,7 +306,7 @@
       "calls": [
         "amt_GetPlayerInventoryInfo"
       ],
-      "src": "ai_StartUseObjectAps:26",
+      "src": "am_PssblUseObjAPS:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -316,7 +316,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectAps:27",
+      "src": "am_PssblUseObjAPS:21",
       "doc": "The actor owns none and has a free slot, so it plans to buy one."
     },
     {
@@ -326,14 +326,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectAps:46",
+      "src": "am_PssblUseObjAPS:40",
       "doc": "The actor owns a usable object and picks one at random."
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartUseObjectAps:71",
+      "src": "am_PssblUseObjAPS:65",
       "doc": "Neither a usable object nor a free slot."
     },
     {
@@ -346,7 +346,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartUseObjectAps:38",
+      "src": "am_PssblUseObjAPS:32",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -356,7 +356,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps:43",
+      "src": "am_PssblUseObjAPS:37",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     },
     {
@@ -368,7 +368,7 @@
       ],
       "returns": "0x1d",
       "doc": "Object 0x15b is used directly.",
-      "src": "ai_StartUseObjectAps:67"
+      "src": "am_PssblUseObjAPS:61"
     },
     {
       "from": "c-use",
@@ -381,7 +381,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Object 0x173 goes through a sub-method with request code 4.",
-      "src": "ai_StartUseObjectAps:58"
+      "src": "am_PssblUseObjAPS:52"
     },
     {
       "from": "c-use",
@@ -390,7 +390,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps:63",
+      "src": "am_PssblUseObjAPS:57",
       "doc": "No method takes the use request for object 0x173."
     },
     {
@@ -483,7 +483,7 @@
     }
   ],
   "notes": [
-    "ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. am_ExecUseObjAPS: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. am_ExecUseObjAPS lives in am_PssblUseObjBildung.",
+    "am_PssblUseObjAPS: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. am_ExecUseObjAPS: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. am_ExecUseObjAPS lives in am_PssblUseObjBildung.",
     "The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (am_ExecUseObjAPS:31)."
   ]
 }

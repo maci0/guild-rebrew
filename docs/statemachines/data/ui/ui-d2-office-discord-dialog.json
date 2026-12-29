@@ -133,9 +133,9 @@
       ],
       "src": "d2_RunOfficeDiscordDialog:26",
       "calls": [
-        "amt_HandleOfficeAction"
+        "amt_ExecUseEhrenamtLevel3"
       ],
-      "doc": "The player confirms and tries to set the holders of the chosen office group against each other. Office action 4 goes to amt_HandleOfficeAction (request x0 = 4 on the local player's entity slot), which rolls for success (random value above 0.3); if it works, the holders like each other less. The player loses 8 health either way. Close code 2 also closes the chamber menu."
+      "doc": "The player confirms and tries to set the holders of the chosen office group against each other. Office action 4 goes to amt_ExecUseEhrenamtLevel3 (request x0 = 4 on the local player's entity slot), which rolls for success (random value above 0.3); if it works, the holders like each other less. The player loses 8 health either way. Close code 2 also closes the chamber menu."
     },
     {
       "from": "open",

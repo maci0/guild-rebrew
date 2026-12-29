@@ -46,12 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing to decide | decide |  | List people to act on | The character's turn reaches the decision part; the list of possible target persons is rebuilt. | `executed = 0` | `amt_GenTargets4Plr` | `ai_UpdateEntityTurn:75` |
-| 1 | List people to act on | step | `busy` | Nothing to decide | A busy or jailed character cannot start anything this turn. |  |  | `ai_UpdateEntityTurn:77` |
-| 2 | List people to act on | step |  | Score and plan all methods | The character is free and looks for the most rewarding action. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn:77` |
-| 3 | Score and plan all methods | step | `pick == 0` | Nothing to decide | No method could produce a plan; the turn ends without an action. |  |  | `ai_UpdateEntityTurn:77` |
-| 4 | Score and plan all methods | step | `!changed` | Nothing to decide | The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed again. |  |  | `ai_UpdateEntityTurn:78` |
-| 5 | Score and plan all methods | step |  | Execute the stored method | A new plan exists and is carried out now. |  | `am_ExecMethod` | `ai_UpdateEntityTurn:80` |
+| 0 | Nothing to decide | decide |  | List people to act on | The character's turn reaches the decision part; the list of possible target persons is rebuilt. | `executed = 0` | `amt_GenTargets4Plr` | `ai_CalcNPC:75` |
+| 1 | List people to act on | step | `busy` | Nothing to decide | A busy or jailed character cannot start anything this turn. |  |  | `ai_CalcNPC:77` |
+| 2 | List people to act on | step |  | Score and plan all methods | The character is free and looks for the most rewarding action. |  | `ai_SelectEntityMethod` | `ai_CalcNPC:77` |
+| 3 | Score and plan all methods | step | `pick == 0` | Nothing to decide | No method could produce a plan; the turn ends without an action. |  |  | `ai_CalcNPC:77` |
+| 4 | Score and plan all methods | step | `!changed` | Nothing to decide | The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed again. |  |  | `ai_CalcNPC:78` |
+| 5 | Score and plan all methods | step |  | Execute the stored method | A new plan exists and is carried out now. |  | `am_ExecMethod` | `ai_CalcNPC:80` |
 | 6 | Execute the stored method | step | `run_ok` | Nothing to decide | The action was sent to the game. The character's drives are relieved by half of the goal and executed methods' effects, drive 0xd rises by 500 or 250, and a watched entity's feud counter grows by 2 or 1. | `executed = pick` |  | `am_ExecMethod:53` |
 | 7 | Execute the stored method | step |  | Nothing to decide | The stored method has no run routine or the run routine returned 0. No request is sent, but a watched entity's feud counter (+0x215) grows by 3. | `executed = 0` |  | `am_ExecMethod:62` |
 
@@ -59,8 +59,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `decide` | ai_UpdateEntityTurn decision block | A living character has its turn and its feud target is up to date. |
-| `step` | next phase | ai_UpdateEntityTurn proceeds to its next call. |
+| `decide` | ai_CalcNPC decision block | A living character has its turn and its feud target is up to date. |
+| `step` | next phase | ai_CalcNPC proceeds to its next call. |
 
 ## Variables
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateEntityTurn` | C source | EXACT | GOLDTL `0x0047d810` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_CalcNPC` | C source | EXACT | GOLDTL `0x0047d810` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `ai_SelectEntityMethod` | C source | EXACT | GOLDTL `0x00495180` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 | `am_ExecMethod` | C source | EXACT | GOLDTL `0x00495690` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 
@@ -117,9 +117,9 @@ stateDiagram-v2
 - [AI method 0x33 Kredit Nehmen (pick)](ai-start-kredit-nehmen.md): Pick callback of computer player method 0x33: take a loan (Kredit nehmen). At top level it looks for an own workshop whose AI budget is below a threshold that shrinks during the day. As a sub-method of 0x13, 0x10 or 0x11 it covers a stated shortfall. Both paths pick a lender building of category 5 and the best scored offer.
 - [AI method 0x34 Change Profession (pick)](ai-start-change-profession.md): Pick callback of computer player method 0x34: a dynasty (entity kind 5) takes up a new profession by building its first workshop. It probes the 16 guild slots from a random start for a profession the dynasty lacks and that has fewer than 1..4 buildings in town, then prepares a build site.
 - [AI method 0x35 Stammtisch (pick)](ai-start-stammtisch.md): Pick callback of computer player method 0x35: the regulars' table (Stammtisch) in a tavern (building type 0x37 with object 0x12d). An entity seated at one of up to four sampled tables may leave ('leav') or stay ('noop') depending on its mean favor towards the other members. An entity not seated may join ('join') a table with a free seat.
-- [AI method 0x36 Zunft Preismanipulation](ai-method-zunft-preismanipulation.md): Computer player method 0x36: a guild master manipulates prices (Preismanipulation). The pick callback rates up to seven trades by workshop levels in town and by the price ratio of their goods, takes the trade with the lowest score as target and decides the direction (-1 or +1). The run callback forwards the order to gm_ExecZunftPreismanipulation.
-- [AI method 0x37 Zunft Aufruhr](ai-method-zunft-aufruhr.md): Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to gm_ExecZunftAufruhr.
-- [AI method 0x38 Zunft Level 3](ai-method-zunft-level3.md): Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_HandleOfficeAction.
+- [AI method 0x36 Zunft Preismanipulation](ai-method-zunft-preismanipulation.md): Computer player method 0x36: a guild master manipulates prices (Preismanipulation). The pick callback rates up to seven trades by workshop levels in town and by the price ratio of their goods, takes the trade with the lowest score as target and decides the direction (-1 or +1). The run callback forwards the order to amt_ExecUseEhrenamtLevel1.
+- [AI method 0x37 Zunft Aufruhr](ai-method-zunft-aufruhr.md): Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to amt_ExecUseEhrenamtLevel2.
+- [AI method 0x38 Zunft Level 3](ai-method-zunft-level3.md): Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_ExecUseEhrenamtLevel3.
 - [AI method 0x39 Upgrade Zunft (pick)](ai-start-upgrade-zunft.md): Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay a repair or an extension first; when they fall short the master donates from his treasury above a reserve of 80000. For a furnishing the test is reversed: the purchase is delegated when the price reaches the fund value, and the master donates when it is lower.
 - [AI method 0x3a Berufsausbildung (pick)](ai-start-berufsausbildung.md): Pick callback of computer player method 0x3a: give a child a vocational training (Berufsausbildung). It picks the oldest eligible child, checks the treasury against six times the fee and chooses the profession.
 - [AI method 0x3b Studium (pick)](ai-start-studium.md): Pick callback of computer player method 0x3b: send a child to university (Studium). It picks the living child with a profession and the highest profession type, rates three study offers and needs ten times the tuition in the treasury.
@@ -179,11 +179,11 @@ stateDiagram-v2
 - [Run: upgrade the Zunft (guild house)](ai-run-upgrade-zunft.md): Executes method 0x39. Either the character donates money to the guild fund, or, as a guild leader with an inventory record in hand, has the guild house upgraded for 30 percent of its type value from that fund.
 - [Run: use a special object (six methods)](ai-run-use-special-object.md): Six run routines share one body: find the object named in the first order in the character's inventory, look up its special object definition, call ob_UseObject and scale the method's stored effect by the object's strength (field 3 of the definition). They differ in the method id returned, in whether a target from the second order is passed, and in the factor used when request field +0xc reads -1, a value no recovered code writes.
 - [Run: Verpruegeln (beat up)](ai-run-beat-up.md): Executes method 0x18: the character has a victim beaten up. An action message of kind 0x1a (HE_PRUEGEL) is sent with the victim at +0x60, a building picked by gm_SelectRandomEntityCandidate at +0x58 (the victim's home or current building, or a random building of a fixed type list) and the order's value +0x10 at +0x84.
-- [Search for eligible target persons](ai-target-search.md): ai_CollectEligibleEntities gathers up to 'count' persons that an action of the given kind may target. The current feud target is taken first if it passes the filter, without the favor window and office level tests. The rest are found by probing the 768 entity slots from a random start with a random step, at most 768 probes per person. A person must pass gm_MatchesTargetFilter, lie inside the favor window if one is given, and have an office level (amt_GetRoleLevel of byte +0x166) within 'range' of the searcher's.
+- [Search for eligible target persons](ai-target-search.md): ai_CollectEligibleEntities gathers up to 'count' persons that an action of the given kind may target. The current feud target is taken first if it passes the filter, without the favor window and office level tests. The rest are found by probing the 768 entity slots from a random start with a random step, at most 768 probes per person. A person must pass gm_MatchesTargetFilter, lie inside the favor window if one is given, and have an office level (amt_GetLevelOfAmt of byte +0x166) within 'range' of the searcher's.
 
 ## Notes
 
 - Scheduling (ai-entity-turn-scheduler) and the rest of the turn, hiring masters and the feud update (ai-entity-turn), are documented separately and only named here.
 - The decision has no explicit cancel step. A plan is dropped only by being overwritten in the next selection; ai_SelectEntityMethod skips the method whose id equals saved_method, so the same step is not planned twice in a row.
-- ai_UpdateEntityTurn compares the byte at +0x132 (saved_method in both ENTITY_RECORD views; current_method is +0x131) before and after selection. The guard is modeled as 'saved_method changed or method flag 0x200'.
+- ai_CalcNPC compares the byte at +0x132 (saved_method in both ENTITY_RECORD views; current_method is +0x131) before and after selection. The guard is modeled as 'saved_method changed or method flag 0x200'.
 - A start routine that lacks a prerequisite asks the other methods for help, see ai-sub-method-selection.

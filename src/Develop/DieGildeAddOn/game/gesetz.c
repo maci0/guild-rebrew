@@ -211,8 +211,8 @@ int gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
 float gm_RandomFloat01(void);
 int ob_PotionActive(char* entity, int objId);
 void io_sprintf(void*, int, ...);
-/* he_StartHandlungSearch and cm_StepCommandQueue have no header declaration. */
-char* he_StartHandlungSearch(int a1, int a2, int a3);
+/* he_ff_Handlung and cm_StepCommandQueue have no header declaration. */
+char* he_ff_Handlung(int a1, int a2, int a3);
 void cm_StepCommandQueue(void);
 
 #if !defined(REBREW_GOLD)
@@ -223,7 +223,7 @@ void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void cm_SendCopyEntityData(char*);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
-int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
+int amt_GetAmtByPlayer(unsigned char*, void*, void*);
 int amt_RequestSetAmtInst(unsigned char, int, int, int, int);
 extern unsigned short* gm_ff_Objekt(int, int, ...);
 extern void cm_RequestChangeBits(int, int, int, int, int);
@@ -1074,7 +1074,7 @@ void cm_PruneCompletedStraftaten(void)
 			count++;
 		}
 		else if (gesetz_Storage.cm_CrimeRecords[i].state > 1) {
-			if (he_StartHandlungSearch(1, 1, gesetz_Storage.cm_CrimeRecords[i].state) == 0) {
+			if (he_ff_Handlung(1, 1, gesetz_Storage.cm_CrimeRecords[i].state) == 0) {
 				handle = cm_SendRemoveStraftat(gesetz_Storage.cm_CrimeRecords[i].id, 1);
 				count++;
 			}
@@ -2108,7 +2108,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 			pkt[0x26] = 0xa2;
 		}
 		cm_EnqueueStagedPacket(pkt);
-		if (srv_GetEntityOfficeSlot((unsigned char*) entity, b9 + 0x12c, b9) == 0) {
+		if (amt_GetAmtByPlayer((unsigned char*) entity, b9 + 0x12c, b9) == 0) {
 			return;
 		}
 		amt_RequestSetAmtInst(*(int*) b9, 0, 0, 3, 0xff);

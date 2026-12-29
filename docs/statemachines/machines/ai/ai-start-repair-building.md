@@ -98,4 +98,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The first and third arguments are unused, so the callback also answers the nested calls (parent id 0xf, request code 0) from am_PssblBaumeister, am_PssblBuergermeister, am_PssblBuergermeisterKerker, am_PssblBuergermeisterRathaus and ai_StartUpgradeZunft, which preset the building and repair percent and pass a budget in treasury_request+8 (ai_StartUpgradeZunft: the value of guild fund object 0x142).
+- The first and third arguments are unused, so the callback also answers the nested calls (parent id 0xf, request code 0) from am_PssblBaumeister, am_PssblBuergermeister, am_PssblBuergermeisterKerker, am_PssblBuergermeisterRathaus and am_PssblUpgradeZunft, which preset the building and repair percent and pass a budget in treasury_request+8 (am_PssblUpgradeZunft: the value of guild fund object 0x142).

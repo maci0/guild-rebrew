@@ -151,7 +151,7 @@
         "gm_GetEntityAge",
         "gm_CalcPersonWealth",
         "gm_LookupEntityRecordById",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_ShowTxt",
         "d2_DrawSkillBar"
       ],

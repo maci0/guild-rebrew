@@ -329,7 +329,7 @@
     "machine": "ai-run-unconditional-methods"
   },
   {
-    "functions": ["ai_RunResourceMaster"],
+    "functions": ["ai_CalcMeisterMine"],
     "verdict": "machine",
     "machine": "ai-run-resource-master",
     "reason": "Raw material Meister pass. Read from native code. Also source of the setup latch, plant latch and flag 0x10 micro machines."
@@ -476,10 +476,10 @@
     "machine": "ai-sub-method-selection"
   },
   {
-    "functions": ["ai_CalcMeisterLager"],
+    "functions": ["ai_CalcMeisterFern"],
     "verdict": "part-of",
     "machine": "ai-meister-trade",
-    "reason": "ai_CalcMeisterLager:78-96 chooses between ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe. Only that choice is used here; the rest belongs to its owner's machine."
+    "reason": "ai_CalcMeisterFern:78-96 chooses between ai_MeisterTradeFernEinkauf and ai_MeisterTradeFernEinkaufByRecipe. Only that choice is used here; the rest belongs to its owner's machine."
   },
   {
     "functions": ["ai_GetMaxActiveTradeActions"],

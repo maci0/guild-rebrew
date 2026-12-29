@@ -53,7 +53,7 @@ stateDiagram-v2
 | 1 | Going through the list | next | `party < 5 \|\| (party == 5 && count >= 6)` | Checking one party | The next party is looked up. |  | `gm_LookupEntityRecordById` | `cut_ChkProzess:35` |
 | 2 | Going through the list | next |  | Parties summoned | All can come and the summonses go out. |  | `he_SendCmdMessage` | `cut_ChkProzess:136` |
 | 3 | Checking one party | automatic | `missing` | Trial cancelled | This party is gone, dead (health 0) or in entity state 15, so the trial cannot go ahead. | `error = party < 4 ? party + 1 : party` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_ChkProzess:169` |
-| 4 | Checking one party | automatic | `blocked && action_3d` | Trial cancelled | This party cannot come because kidnappers hold it (action 0x3d). | `error = 6` | `he_StartHandlungSearch` `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_ChkProzess:45` |
+| 4 | Checking one party | automatic | `blocked && action_3d` | Trial cancelled | This party cannot come because kidnappers hold it (action 0x3d). | `error = 6` | `he_ff_Handlung` `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_ChkProzess:45` |
 | 5 | Checking one party | automatic | `blocked` | Trial cancelled | This party is blocked. | `error = 7` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_ChkProzess:41` |
 | 6 | Checking one party | automatic |  | Going through the list | This party can come. | `party++` |  | `cut_ChkProzess:56` |
 

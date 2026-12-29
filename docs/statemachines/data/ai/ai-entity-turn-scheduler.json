@@ -9,21 +9,21 @@
   "stateVar": "ai_NextTurnEntityIndex",
   "sources": [
     {
-      "function": "ai_StepEntityTurns",
+      "function": "ai_UpdateNPCS",
       "module": "GOLDTL",
       "va": "0x0047da10",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "ai_UpdateEntityTurn",
+      "function": "ai_CalcNPC",
       "module": "GOLDTL",
       "va": "0x0047d810",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "function": "ai_InitContextAndGoodsLists",
+      "function": "ai_Open",
       "module": "GOLDTL",
       "va": "0x0047ce90",
       "status": "RELOC",
@@ -84,12 +84,12 @@
   "events": [
     {
       "id": "tick",
-      "label": "ai_StepEntityTurns()",
+      "label": "ai_UpdateNPCS()",
       "doc": "Called once per game tick from cm_ExAdvanceGameTick while ai_TickEnabled is set."
     },
     {
       "id": "init",
-      "label": "ai_InitContextAndGoodsLists()",
+      "label": "ai_Open()",
       "doc": "AI start-up at program start: resets the scheduler before the method table is built."
     }
   ],
@@ -132,27 +132,27 @@
         "gm_GetElapsedMinutes"
       ],
       "doc": "A game tick arrives. The difficulty factors are refreshed from gm_DifficultyLevel on every call.",
-      "src": "ai_StepEntityTurns:13"
+      "src": "ai_UpdateNPCS:13"
     },
     {
       "from": "gate",
       "to": "waiting",
       "guard": "minutes <= 0 || hour > 0x16 || hour < 6",
       "doc": "No game time has passed, or it is night: nobody takes a turn.",
-      "src": "ai_StepEntityTurns:18"
+      "src": "ai_UpdateNPCS:18"
     },
     {
       "from": "gate",
       "to": "waiting",
       "guard": "new_day",
       "doc": "The saved timestamp is from an earlier day. It is set to now and the turns resume with the next tick.",
-      "src": "ai_StepEntityTurns:22"
+      "src": "ai_UpdateNPCS:22"
     },
     {
       "from": "gate",
       "to": "budget",
       "doc": "Daytime and time has passed, so slots are scheduled.",
-      "src": "ai_StepEntityTurns:26"
+      "src": "ai_UpdateNPCS:26"
     },
     {
       "from": "budget",
@@ -162,7 +162,7 @@
         "visited = 0x300"
       ],
       "doc": "More than an hour has passed. One full round of 768 slots runs but the saved timestamp advances by only one hour, so the following ticks work off the backlog.",
-      "src": "ai_StepEntityTurns:26"
+      "src": "ai_UpdateNPCS:26"
     },
     {
       "from": "budget",
@@ -173,7 +173,7 @@
         "carry5 = carry5 + (minutes * 64) % 5 - 5"
       ],
       "doc": "12.8 slots per minute. The fractional rest has added up to a whole slot, which is visited now.",
-      "src": "ai_StepEntityTurns:33"
+      "src": "ai_UpdateNPCS:33"
     },
     {
       "from": "budget",
@@ -183,7 +183,7 @@
         "carry5 = carry5 + (minutes * 64) % 5"
       ],
       "doc": "12.8 slots per minute. The fractional rest is carried to the next tick.",
-      "src": "ai_StepEntityTurns:32"
+      "src": "ai_UpdateNPCS:32"
     },
     {
       "from": "visit",
@@ -193,12 +193,12 @@
       ],
       "calls": [
         "ai_RepairMeisterObjects",
-        "ai_UpdateEntityTurn",
-        "gm_IsLocalSimEntity",
+        "ai_CalcNPC",
+        "ai_IsNPCActive",
         "cm_RequestChangeAttribute"
       ],
       "doc": "Every visited slot in use is processed and the cursor is saved for the next tick. An entity gets a decision turn only between hour 7 and 21, outside client mode flag 0x80, and for kinds other than 5 only when its id parity matches the hour.",
-      "src": "ai_StepEntityTurns:47"
+      "src": "ai_UpdateNPCS:47"
     },
     {
       "from": "*",
@@ -212,13 +212,13 @@
         "sim_SetSyncParams",
         "am_Open"
       ],
-      "src": "ai_InitContextAndGoodsLists:3",
+      "src": "GOLDTL.ai_Open:3",
       "doc": "The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and sim_SetSyncParams(6, 0, 0)."
     }
   ],
   "notes": [
-    "The wrap test at ai_StepEntityTurns:68 (cursor == 0x300) can never be true because the loop reduces the cursor modulo 0x300. The hour increment and carry reset behind it are dead code.",
-    "After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns:56-62), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity:216) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cmb_PlayerDead:24,28), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect:61). The step is the slow healing of wounds.",
+    "The wrap test at ai_UpdateNPCS:68 (cursor == 0x300) can never be true because the loop reduces the cursor modulo 0x300. The hour increment and carry reset behind it are dead code.",
+    "After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_UpdateNPCS:56-62), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity:216) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cmb_PlayerDead:24,28), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect:61). The step is the slow healing of wounds.",
     "The debug strings 'Player count: ...' and 'Next Player: %i' are formatted into a local buffer and not shown.",
     "ai_DifficultyFactor = gm_DifficultyLevel and ai_DifficultyRate = gm_DifficultyLevel * 0.0625 + 0.5 are written on every call, also at night.",
     "ls_SaveGame writes and ls_WaitAndLoadNetSave reads 0x18 bytes starting at ai_NextTurnEntityIndex (ls_SaveGame:23, ls_WaitAndLoadNetSave:38), so the cursor and the neighbouring scheduler state are restored from a save; which fields the 0x18 bytes cover besides the cursor was not checked."

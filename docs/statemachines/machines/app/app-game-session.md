@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Mode check |  | initial, choice | The game looks at what the player chose in the menu: new city, savegame or network game. For mode bit 0x01 with argument 0, srv_InitBuildingTypeTable first resets the table of public offices. nt_ServerDllHandle is zeroed. |  |
+| Mode check |  | initial, choice | The game looks at what the player chose in the menu: new city, savegame or network game. For mode bit 0x01 with argument 0, amt_Open first resets the table of public offices. nt_ServerDllHandle is zeroed. |  |
 | Host: disc check |  | choice | A hosting player must have the game disc in the drive before the server is started. |  |
 | Host: start server DLL |  | normal | The host starts the game server inside its own process by loading the server DLL. | [Host server DLL handle](app-server-dll.md) |
 | nt_InitTCP(host, port) |  | normal | The client opens the TCP connection to the server named in game.INI or on the command line. A host connects to its own server. |  |

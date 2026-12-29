@@ -390,7 +390,7 @@
   "size": 86,
   "verdict": "twin",
   "twin": "GOLDTL 0x0047d240",
-  "function": "ai_IsEntityTurnActive",
+  "function": "ai_IsNPC",
   "reason": "Same calls and constants."
  },
  {
@@ -444,7 +444,7 @@
   "size": 1568,
   "verdict": "twin",
   "twin": "GOLDTL 0x00498670",
-  "function": "ai_StartBetriebBauen",
+  "function": "am_PssblBetriebBauen",
   "reason": "Same calls and constants."
  },
  {
@@ -471,7 +471,7 @@
   "size": 542,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049a590",
-  "function": "ai_StartUseObjectAps",
+  "function": "am_PssblUseObjAPS",
   "reason": "Same calls and constants."
  },
  {
@@ -1045,7 +1045,7 @@
   "size": 270,
   "verdict": "twin",
   "twin": "GOLDTL 0x00545670",
-  "function": "d2_CreateActionPopupSlot",
+  "function": "he_OpenForm",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1108,7 +1108,7 @@
   "size": 691,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054c240",
-  "function": "he_StartPamphlet",
+  "function": "he_AllocPamphlet",
   "reason": "Same instructions; only the addresses of globals differ. GOLD names the crime call gm_TryRecordCrime, GOLDTL gm_TryRecordCrime (same size, 424 bytes)."
  },
  {
@@ -2851,7 +2851,7 @@
   "size": 86,
   "verdict": "twin",
   "twin": "GOLD 0x0047dd80",
-  "function": "ai_IsEntityTurnActive",
+  "function": "ai_IsNPC",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -2878,7 +2878,7 @@
   "size": 1568,
   "verdict": "twin",
   "twin": "GOLD 0x00498c60",
-  "function": "ai_StartBetriebBauen",
+  "function": "am_PssblBetriebBauen",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3129,7 +3129,7 @@
   "size": 270,
   "verdict": "twin",
   "twin": "GOLD 0x0053d950",
-  "function": "d2_CreateActionPopupSlot",
+  "function": "he_OpenForm",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3156,7 +3156,7 @@
   "size": 691,
   "verdict": "twin",
   "twin": "GOLD 0x005442c0",
-  "function": "he_StartPamphlet",
+  "function": "he_AllocPamphlet",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {

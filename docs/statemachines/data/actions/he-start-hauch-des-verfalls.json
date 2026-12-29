@@ -115,7 +115,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "io_sprintf",
         "he_PostEntityMessage",
@@ -135,7 +135,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "he_FreeHandlungsEinheit"
       ],
@@ -151,7 +151,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime",
         "gm_ModifyHealth",

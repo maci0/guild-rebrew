@@ -158,7 +158,7 @@
       ],
       "doc": "The kidnapping cannot go ahead: the hideout is in use, or the victim is already targeted or held. Writes -1 to +0x70 (he_AllocEntfuehren:15,19), then sets +0x52 to now + 1 second.",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",

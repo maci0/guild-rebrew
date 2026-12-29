@@ -164,7 +164,7 @@
    "event": "call",
    "guard": "planned",
    "calls": [
-    "he_StartHandlungSearch",
+    "he_ff_Handlung",
     "gm_LookupEntityRecordById",
     "gm_ResolveDinnerParty"
    ],
@@ -176,7 +176,7 @@
    "to": "option1",
    "event": "call",
    "calls": [
-    "he_StartHandlungSearch",
+    "he_ff_Handlung",
     "gm_ff_Objekt",
     "d2_LoadForm"
    ],

@@ -471,7 +471,7 @@
         "action_state = mode"
       ],
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "A peer broadcast a negative mode: the action was aborted or ended by its own logic (create handlers send -1 for invalid targets; he_AssignActionSlot sends -1 for kinds 20, 21 and 140 and for kinds 72, 73, 117 and 161 when the last participant leaves).",
       "src": "cm_ExSetHE:19"
@@ -484,7 +484,7 @@
         "action_state = mode"
       ],
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "doc": "The driving peer announced the next phase. Every peer copies the three timestamps and the 0xa0 byte payload and takes the mode as the new action_state, which keeps all clients in step.",
       "src": "cm_ExSetHE:19"
@@ -544,7 +544,7 @@
         "action_state = -2"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "he_CancelInvalidBuildingAction"
       ],
@@ -560,6 +560,6 @@
     "The state 'scheduled' links to action-queued-dispatch, the pass for records in the active list. The timed pass and the round pass have the same shape and are covered by the transitions here.",
     "he_FreeHandlungsEinheit returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeHandlungsEinheit:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_AllocHandlungsEinheit:40-49, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeHandlungsEinheit itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.",
     "The two transitions taken from he_AssignActionSlot were read from GOLDTL native code at 0x00529160; see action-slot-assignment.",
-    "he_FreeActionsByKind is named after its use; it frees nothing itself, only calling he_CancelInvalidBuildingAction on each record that he_StartHandlungSearch(1, 2, id) returns."
+    "he_FreeActionsByKind is named after its use; it frees nothing itself, only calling he_CancelInvalidBuildingAction on each record that he_ff_Handlung(1, 2, id) returns."
   ]
 }

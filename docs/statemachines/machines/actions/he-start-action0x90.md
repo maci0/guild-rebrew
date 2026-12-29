@@ -45,8 +45,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAction0x90:7` |
-| 1 | Record filled, action_state 0 | create | `other_exists` | -1 Cancel requested | Only one action of this kind may run per building; the newcomer is cancelled. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` | `he_StartAction0x90:11` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested | The cast goes ahead: the caster pays action points and cm_SendCopyEntityData requests the companion action, kind 0x91 (run by he_UpdateNecromancerFog), with code 0xa, this action's serial and f_b0. The exact spell name is not confirmed. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90:17` |
+| 1 | Record filled, action_state 0 | create | `other_exists` | -1 Cancel requested | Only one action of this kind may run per building; the newcomer is cancelled. | `requested_state = -1` | `he_ff_Handlung` `he_fn_Handlung` `cm_SendSetHE` | `he_StartAction0x90:11` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested | The cast goes ahead: the caster pays action points and cm_SendCopyEntityData requests the companion action, kind 0x91 (run by he_UpdateNecromancerFog), with code 0xa, this action's serial and f_b0. The exact spell name is not confirmed. | `requested_state = 0` | `he_ff_Handlung` `he_fn_Handlung` `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90:17` |
 
 ## Events
 

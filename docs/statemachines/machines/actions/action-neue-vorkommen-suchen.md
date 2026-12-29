@@ -45,7 +45,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Open popup | tick |  | 1 Wait for dismiss | The player is shown the message that a deposit of the named resource was found. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_Text` | `he_RunNeueVorkommenSuchen:11` |
+| 0 | 0 Open popup | tick |  | 1 Wait for dismiss | The player is shown the message that a deposit of the named resource was found. |  | `he_OpenForm` `d2_SetForm` `io_Text` | `he_RunNeueVorkommenSuchen:11` |
 | 1 | 1 Wait for dismiss | tick | `prompt_active && button == 2` | Freed | The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunNeueVorkommenSuchen:23` |
 | 2 | 1 Wait for dismiss | tick |  | 1 Wait for dismiss | The player has not dismissed the message yet, so it stays open. |  |  | `he_RunNeueVorkommenSuchen:14` |
 | 3 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunNeueVorkommenSuchen:20` |

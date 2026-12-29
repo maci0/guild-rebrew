@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Select page | The player asks about the Meisterpruefung (master examination) at home. | `page = 0`<br>`sent = 0`<br>`warned = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `gm_CalcActionCompletionTime` `he_StartHandlungSearch` | `d2_RunMeisterpruefungDialog:17` |
+| 0 | Not running | enter |  | Select page | The player asks about the Meisterpruefung (master examination) at home. | `page = 0`<br>`sent = 0`<br>`warned = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `gm_CalcActionCompletionTime` `he_ff_Handlung` | `d2_RunMeisterpruefungDialog:17` |
 | 1 | Select page | automatic | `!exam_pending && grade_ok && rank <= 6` | Dialog loop | The player has enough experience for the next title and may take the examination. Text 0x15c0 is added when the rank is odd. | `page = 1` |  | `d2_RunMeisterpruefungDialog:26` |
 | 2 | Select page | automatic | `exam_pending` | Dialog loop | An examination is already scheduled. The dialog only reminds the player. | `page = 2` |  | `d2_RunMeisterpruefungDialog:39` |
 | 3 | Select page | automatic | `rank >= 7` | Dialog loop | The player already holds the highest title. The dialog says no further examination exists. | `page = 3` |  | `d2_RunMeisterpruefungDialog:52` |
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `exam_pending` | input | bool | 0 |  | he_StartHandlungSearch(2, 2, local slot, 0, 0x26) found a passed exam whose diploma is still on its way. |
+| `exam_pending` | input | bool | 0 |  | he_ff_Handlung(2, 2, local slot, 0, 0x26) found a passed exam whose diploma is still on its way. |
 | `grade_ok` | input | bool | 1 |  | gm_CalcActionCompletionTime(local slot) is at least 1.0. |
 | `rank` | input | int | 3 | 1..8 | gm_GetOppositeStatIndex(occupation_code) + 1. 7 and above means no further title. |
 | `points_ok` | input | bool | 1 |  | The player has at least 4 action points (slot field +0x194). |

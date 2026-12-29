@@ -180,7 +180,7 @@
       "guard": "fires_active",
       "doc": "Houses lit by this fire are still burning. The controller looks again in 10 minutes (+0x52 = now + 10 minutes).",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_AddTime"
       ],
@@ -196,7 +196,7 @@
       ],
       "doc": "d3snd_QueueSound(-8, 0, \"Brand_Ende\", -1, 100), he_FreeHandlungsEinheit.",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "d3snd_QueueSound",
         "he_FreeHandlungsEinheit"

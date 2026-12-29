@@ -147,11 +147,11 @@ int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* value
 void io_sprintf(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 int amt_GetAmtProtByAmtType(int, rec18*);
-void amt_AdjustOfficeHoldersFavor(ENTITY_RECORD*, int, int);
+void amt_ChangeGunstInKammer(ENTITY_RECORD*, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void cm_SendCopyEntityData(struct msg*);
 void gm_ModifyHealth(int, int);
-HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_ff_Handlung(int, int, int, int, int);
 extern int gm_AllEntitiesControllable;
 int gm_GetBuildingBonusTier(int);
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
@@ -338,10 +338,10 @@ void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
 	int id;
 
 	if (amt_GetAmtProtByAmtType(b->role_flags[1], &r) != 0 && (p = r.id) != 0) {
-		amt_AdjustOfficeHoldersFavor(b, p, -20 - gm_RandomMod(0x10));
+		amt_ChangeGunstInKammer(b, p, -20 - gm_RandomMod(0x10));
 	}
 	else if (b->entity_state != 6 && b->entity_state != 7 && b->entity_state != 5) {
-		amt_AdjustOfficeHoldersFavor(b, gm_RandomMod(3) + 1, gm_RandomMod(0x10) + 0x14);
+		amt_ChangeGunstInKammer(b, gm_RandomMod(3) + 1, gm_RandomMod(0x10) + 0x14);
 	}
 	else {
 		d = -20 - gm_RandomMod(0x10);
@@ -641,7 +641,7 @@ int he_RunAction0x9f(int* event)
 /* ADDRESS: GOLDDE 0x005740f0 */
 int he_HasZigeunerAction0x9f(ENTITY_SLOT* entity)
 {
-	return he_StartHandlungSearch(2, 0, 0x9f, 2, entity->entity_index.u16) != 0;
+	return he_ff_Handlung(2, 0, 0x9f, 2, entity->entity_index.u16) != 0;
 }
 
 /* ADDRESS: GOLDDETL 0x00562750 */
@@ -668,7 +668,7 @@ void he_InitEvent0a0(char* o)
 /* ADDRESS: GOLDDE 0x005741d0 */
 void he_HasActiveAction0xa0(char* entity)
 {
-	he_StartHandlungSearch(2, 0, 0xa0, 3, *(int*) (entity + 1));
+	he_ff_Handlung(2, 0, 0xa0, 3, *(int*) (entity + 1));
 }
 
 /* ADDRESS: GOLD 0x005744b0 */

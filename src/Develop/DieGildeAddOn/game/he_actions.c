@@ -64,7 +64,7 @@ void* he_TradeCartSearchList = 0;
 /* Unified declarations for consolidated he_*.c sections */
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void* cut_FindCutsceneById(int);
-int d2_CreateActionPopupSlot(void*, int, int, void*, int);
+int he_OpenForm(void*, int, int, void*, int);
 int d2_SetForm(int, int);
 int d3snd_QueueSound(int, int, void*, int, int);
 int evt_RunScriptWithCommandline(void*, int, ...);
@@ -124,7 +124,7 @@ int gm_TryRecordCrime(int, int, int, int, int);
 void he_FreeHandlungsEinheit(void*);
 int he_MessageBoxQuickjump(int, int, void*, int, int, int, int, void*, void*);
 int he_PostEntityMessage(int, int, void*, unsigned char, int, void*);
-void* he_StartHandlungSearch(int, ...);
+void* he_ff_Handlung(int, ...);
 void* he_fn_Handlung(void);
 int init_GetGebaeudeUniverse(void*);
 int io_Text(void*, ...);
@@ -160,7 +160,7 @@ void he_ClearEntityActions(char* h)
 	if (h == 0 || *(unsigned short*) h == 0xffff) {
 		return;
 	}
-	for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 		if ((((struct bits*) (e + 0x78))->a || ((struct bits*) (e + 0x78))->b)) {
 			if (((HE_ACTION_RECORD*) e)->f_ac.s32 == *(int*) (h + 4)) {
 				gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
@@ -172,7 +172,7 @@ void he_ClearEntityActions(char* h)
 			}
 		}
 	}
-	for (e = he_StartHandlungSearch(1, 0, 0x6f); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0x6f); e != 0; e = he_fn_Handlung()) {
 		if ((((struct bits*) (e + 0x78))->a || ((struct bits*) (e + 0x78))->b)) {
 			if (((HE_ACTION_RECORD*) e)->f_ac.s32 == *(int*) (h + 4)) {
 				gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
@@ -184,7 +184,7 @@ void he_ClearEntityActions(char* h)
 			}
 		}
 	}
-	for (e = he_StartHandlungSearch(1, 0, 0x45); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0x45); e != 0; e = he_fn_Handlung()) {
 		if ((((struct bits*) (e + 0x78))->a || ((struct bits*) (e + 0x78))->b)) {
 			if (((HE_ACTION_RECORD*) e)->f_ac.s32 == *(int*) (h + 4)) {
 				gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
@@ -196,7 +196,7 @@ void he_ClearEntityActions(char* h)
 			}
 		}
 	}
-	for (e = he_StartHandlungSearch(1, 0, 0x2c); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0x2c); e != 0; e = he_fn_Handlung()) {
 		if ((((struct bits*) (e + 0x78))->a || ((struct bits*) (e + 0x78))->b)) {
 			if (((HE_ACTION_RECORD*) e)->f_ac.s32 == *(int*) (h + 4) ||
 				((HE_ACTION_RECORD*) e)->f_b4.s32 == *(int*) (h + 4) ||
@@ -214,20 +214,20 @@ void he_ClearEntityActions(char* h)
 			}
 		}
 	}
-	for (e = he_StartHandlungSearch(1, 0, 0x47); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0x47); e != 0; e = he_fn_Handlung()) {
 		if ((((struct bits*) (e + 0x78))->a || ((struct bits*) (e + 0x78))->b) &&
 			(((HE_ACTION_RECORD*) e)->f_ac.s32 == *(int*) (h + 4) ||
 			 ((HE_ACTION_RECORD*) e)->f_b0 == *(int*) (h + 4))) {
 			he_AbortActionIfFlag2(e);
 		}
 	}
-	for (e = he_StartHandlungSearch(1, 0, 0x5e); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0x5e); e != 0; e = he_fn_Handlung()) {
 		if ((((struct bits*) (e + 0x78))->a || ((struct bits*) (e + 0x78))->b) &&
 			((HE_ACTION_RECORD*) e)->f_ac.s32 == *(int*) (h + 4)) {
 			he_AbortActionIfFlag2(e);
 		}
 	}
-	for (e = he_StartHandlungSearch(1, 0, 0x5f); e != 0; e = he_fn_Handlung()) {
+	for (e = he_ff_Handlung(1, 0, 0x5f); e != 0; e = he_fn_Handlung()) {
 		if ((((struct bits*) (e + 0x78))->a || ((struct bits*) (e + 0x78))->b) &&
 			((HE_ACTION_RECORD*) e)->f_ac.s32 == *(int*) (h + 4)) {
 			he_AbortActionIfFlag2(e);
@@ -266,7 +266,7 @@ int he_DetectNearbyPatrolAction(struct search* query)
 	if (query->who == 0 || *(char**) (query->who + 0x61) == 0) {
 		return 0;
 	}
-	for (patrol = he_StartHandlungSearch(1, 0, 0x43); patrol != 0; patrol = he_fn_Handlung()) {
+	for (patrol = he_ff_Handlung(1, 0, 0x43); patrol != 0; patrol = he_fn_Handlung()) {
 		if (found != 0) {
 			break;
 		}
@@ -320,7 +320,7 @@ int he_HasNoActiveAction0x62(char* a)
 	HE_ACTION_RECORD* r;
 
 	if (a != 0) {
-		for (r = he_StartHandlungSearch(1, 0, 0x62); r != 0; r = he_fn_Handlung()) {
+		for (r = he_ff_Handlung(1, 0, 0x62); r != 0; r = he_fn_Handlung()) {
 			if (r->f_b0 == *(int*) (a + 1) && r->f_b8 == 1) {
 				return 0;
 			}
@@ -337,7 +337,7 @@ int he_HasNoActiveAction0x2e(char* a, char* b)
 {
 	HE_ACTION_RECORD* r;
 
-	for (r = he_StartHandlungSearch(1, 0, 0x2e); r != 0; r = he_fn_Handlung()) {
+	for (r = he_ff_Handlung(1, 0, 0x2e); r != 0; r = he_fn_Handlung()) {
 		if (*(int*) (b + 4) == r->f_ac.s32 && r->f_b0 == *(int*) (a + 4)) {
 			return 0;
 		}
@@ -353,7 +353,7 @@ int he_HasNoActiveEvent04b(char* a, char* b)
 {
 	HE_ACTION_RECORD* r;
 
-	for (r = he_StartHandlungSearch(1, 0, 0x4b); r != 0; r = he_fn_Handlung()) {
+	for (r = he_ff_Handlung(1, 0, 0x4b); r != 0; r = he_fn_Handlung()) {
 		if (*(int*) (b + 4) == r->f_b0 && *(int*) (a + 4) == r->f_ac.s32) {
 			return 0;
 		}
@@ -371,7 +371,7 @@ int he_CountEntityActions(unsigned short* e, char* b, int* out)
 	HE_ACTION_RECORD* r;
 
 	n = 0;
-	r = he_StartHandlungSearch(2, 2, *e, n, 0x35);
+	r = he_ff_Handlung(2, 2, *e, n, 0x35);
 	while (r != 0) {
 		if (*(int*) (b + 4) == r->f_bc) {
 			return 0;
@@ -391,7 +391,7 @@ int he_HasNoActiveBuildingAction0x18(unsigned short* e, char* b)
 {
 	HE_ACTION_RECORD* r;
 
-	for (r = he_StartHandlungSearch(2, 2, *e, 0, 0x18); r != 0; r = he_fn_Handlung()) {
+	for (r = he_ff_Handlung(2, 2, *e, 0, 0x18); r != 0; r = he_fn_Handlung()) {
 		if (*(int*) (b + 4) == r->f_c4.s32) {
 			return 0;
 		}
@@ -1199,7 +1199,7 @@ void he_AllocTransport(char* action)
 			if (best != second) {
 				type = ((HE_ACTION_RECORD*) action)->f_f4;
 				if (type != 0 && type != -1) {
-					rec = he_StartHandlungSearch(1, 1, type);
+					rec = he_ff_Handlung(1, 1, type);
 					if (rec != 0) {
 						for (i = 0; i < 3; i++) {
 							node = rec + 0xb8 + i * 4;
@@ -2615,10 +2615,10 @@ void he_RunMessageBox(char* e)
 		if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 2) {
 			win = 0;
 			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 1) {
-				d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_QJ_BIG", ((HE_ACTION_RECORD*) e)->f_ac.s32);
+				he_OpenForm(e, 0, 0, "misc\\EventMessagebox_QJ_BIG", ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			}
 			else {
-				d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_QJ", ((HE_ACTION_RECORD*) e)->f_ac.s32);
+				he_OpenForm(e, 0, 0, "misc\\EventMessagebox_QJ", ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			}
 			if (*(int*) (e + 0x74) == 0) {
 				he_FreeHandlungsEinheit(e);
@@ -2641,7 +2641,7 @@ void he_RunMessageBox(char* e)
 			}
 		}
 		else if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 1) {
-			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_BIG", ((HE_ACTION_RECORD*) e)->f_ac.s32);
+			he_OpenForm(e, 0, 0, "misc\\EventMessagebox_BIG", ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			if (*(int*) (e + 0x74) == 0) {
 				goto done;
 			}
@@ -2649,7 +2649,7 @@ void he_RunMessageBox(char* e)
 			io_Text((void*) 0x1ba3);
 		}
 		else if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x20) {
-			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMsgbox_History", ((HE_ACTION_RECORD*) e)->f_ac.s32);
+			he_OpenForm(e, 0, 0, "misc\\EventMsgbox_History", ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			if (*(int*) (e + 0x74) == 0) {
 				goto done;
 			}
@@ -2657,13 +2657,13 @@ void he_RunMessageBox(char* e)
 			io_Text((void*) 0x1ba3);
 		}
 		else if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
-			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_Cutscenes", ((HE_ACTION_RECORD*) e)->f_ac.s32);
+			he_OpenForm(e, 0, 0, "misc\\EventMessagebox_Cutscenes", ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		}
 		else if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
-			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_Help", ((HE_ACTION_RECORD*) e)->f_ac.s32);
+			he_OpenForm(e, 0, 0, "misc\\EventMessagebox_Help", ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		}
 		else {
-			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox", ((HE_ACTION_RECORD*) e)->f_ac.s32);
+			he_OpenForm(e, 0, 0, "misc\\EventMessagebox", ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			if (*(int*) (e + 0x74) == 0) {
 				goto done;
 			}
@@ -4023,7 +4023,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			break;
 		}
 		building = gm_StartFilteredEntitySearch(1, 1, action->f_ac.s32);
-		patrol = he_StartHandlungSearch(1, 1, action->f_cc.s32);
+		patrol = he_ff_Handlung(1, 1, action->f_cc.s32);
 		if (building == 0 || patrol == 0 || patrol->f_d4 != action->serial || action->f_c8.s32 == -1) {
 			action->action_state = -1;
 			break;
@@ -4038,7 +4038,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 		break;
 	}
 	case 8:
-		patrol = he_StartHandlungSearch(1, 1, action->f_cc.s32);
+		patrol = he_ff_Handlung(1, 1, action->f_cc.s32);
 		if (patrol == 0) {
 			action->action_state = -1;
 			break;
@@ -4358,7 +4358,7 @@ void he_AllocSpionage(char* u)
 	((HE_ACTION_RECORD*) u)->f_b4.s32 = -1;
 	*(pos14_7f4c00*) (u + 0x52) = gm_ClockTimestampNow;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-	for (e = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x18); e != 0; e = (HE_ACTION_RECORD*) he_fn_Handlung()) {
+	for (e = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x18); e != 0; e = (HE_ACTION_RECORD*) he_fn_Handlung()) {
 		if (((HE_ACTION_RECORD*) u)->house == e->house && e->serial != ((HE_ACTION_RECORD*) u)->serial &&
 			e->f_c4.s32 == ((HE_ACTION_RECORD*) u)->f_c4.s32) {
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
@@ -4782,7 +4782,7 @@ void he_RunPruegel(int eventCursor)
 			return;
 		}
 		target_building = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) (eventBase + 0xac));
-		patrol_action = (int) he_StartHandlungSearch(1, 1, *(int*) (eventBase + 0xd4));
+		patrol_action = (int) he_ff_Handlung(1, 1, *(int*) (eventBase + 0xd4));
 		if (target_building != 0 && patrol_action != 0 && *(int*) (patrol_action + 0xd4) == *(int*) (eventBase + 4) &&
 			*(int*) (eventBase + 0xcc) != -1) {
 			patrol_entity = (int) gm_LookupEntityRecordById(*(int*) (eventBase + 0xd4));
@@ -4797,7 +4797,7 @@ void he_RunPruegel(int eventCursor)
 		*(int*) (eventBase + 0x70) = -1;
 		return;
 	case 9:
-		patrol_action = (int) he_StartHandlungSearch(1, 1, *(int*) (eventBase + 0xd4));
+		patrol_action = (int) he_ff_Handlung(1, 1, *(int*) (eventBase + 0xd4));
 		if (patrol_action == 0) {
 			*(int*) (eventBase + 0x70) = -1;
 			return;
@@ -5670,7 +5670,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 		type = *(unsigned char*) (p->owner_slot_index.u16 * 0x21c +
 								  (char*) ((GM_SLOT_TABLE_KIND*) ((char*) spiel_ActorSlots.gm_EntitySlotTable + 0x2)));
 		if (type == 6 || type == 7) {
-			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_NULL", 0x5ec);
+			he_OpenForm(e, 0, 0, "misc\\EventMessagebox_NULL", 0x5ec);
 			d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
 			io_Text((char*) (0x17e8), q->entity_index.u16, p, ((HE_ACTION_RECORD*) e)->f_b0);
 			((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
@@ -6123,7 +6123,7 @@ void he_RunMeisterPruefungMsg(char* u)
 	}
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
-		d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5fd);
+		he_OpenForm(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5fd);
 		if (*(char**) (u + 0x74) == 0) {
 			he_FreeHandlungsEinheit(u);
 			return;
@@ -6191,7 +6191,7 @@ void he_AllocMeisterBestanden(char* action)
 	HE_ACTION_RECORD* found;
 
 	gm_LookupEntityRecordById(*(int*) (action + 0xac));
-	found = he_StartHandlungSearch(2, 2, *(unsigned short*) (action + 8), 0, 0x25);
+	found = he_ff_Handlung(2, 2, *(unsigned short*) (action + 8), 0, 0x25);
 	if (found != 0) {
 		found->action_state = -1;
 	}
@@ -6246,7 +6246,7 @@ void he_RunMeisterBestanden(int action)
 	}
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
-		d2_CreateActionPopupSlot((char*) action, 0, 0, "Berufe\\Meisterpruefung_BESTANDEN", 0x5ec);
+		he_OpenForm((char*) action, 0, 0, "Berufe\\Meisterpruefung_BESTANDEN", 0x5ec);
 		if (!*(int*) (action + 0x74)) {
 			he_FreeHandlungsEinheit((char*) action);
 			return;
@@ -6834,7 +6834,7 @@ void he_AllocBefoerdern(char* o)
 	char* p;
 	char* e;
 
-	for (p = he_StartHandlungSearch(1, 0, 0x32); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 0, 0x32); p != 0; p = he_fn_Handlung()) {
 		if (p != o && ((HE_ACTION_RECORD*) o)->f_ac.s32 == ((HE_ACTION_RECORD*) p)->f_ac.s32) {
 			he_FreeHandlungsEinheit(o);
 			return;
@@ -7338,7 +7338,7 @@ void he_RunCaptiveReleaseOffer(int action)
 	state = ((HE_ACTION_RECORD*) action)->action_state;
 	switch (state) {
 	case 0:
-		d2_CreateActionPopupSlot((void*) action, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
+		he_OpenForm((void*) action, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		entityId = a->entity_index.u16;
 		io_Text((char*) (0x19b2), entityId, ((HE_ACTION_RECORD*) action)->f_b4.s32, entityId, entityId);
@@ -8540,7 +8540,7 @@ void he_AllocEntfuehren(char* o)
 	char* e;
 	char* x;
 
-	for (p = he_StartHandlungSearch(1, 0, 0x3c); p != 0; p = he_fn_Handlung()) {
+	for (p = he_ff_Handlung(1, 0, 0x3c); p != 0; p = he_fn_Handlung()) {
 		if (p != o && (((HE_ACTION_RECORD*) p)->f_b4.s32 == *(int*) (o + 0xb4) ||
 					   ((HE_ACTION_RECORD*) p)->f_ac.s32 == *(int*) (o + 0xac))) {
 			break;
@@ -9043,7 +9043,7 @@ void he_RunLoesegeld(char* action)
 		}
 		switch (((HE_ACTION_RECORD*) action)->action_state) {
 		case 0:
-			d2_CreateActionPopupSlot(action, 0, 0, "locations\\diebesgilde\\Diebesgilde_Loesegeld_Msg", 0x5ec);
+			he_OpenForm(action, 0, 0, "locations\\diebesgilde\\Diebesgilde_Loesegeld_Msg", 0x5ec);
 			d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 			io_Text((char*) (0x19cb), ((HE_ACTION_RECORD*) action)->f_b4.s32);
 			(((HE_ACTION_RECORD*) action)->action_state)++;
@@ -9218,7 +9218,7 @@ void he_RunLoesegeld(char* action)
 			he_FreeHandlungsEinheit(action);
 			return;
 		case 3:
-			building_or_hostage_action = (int) he_StartHandlungSearch(1, 0, 0x3d);
+			building_or_hostage_action = (int) he_ff_Handlung(1, 0, 0x3d);
 			if (building_or_hostage_action != 0) {
 				while (*(int*) (building_or_hostage_action + 0xac) != ((HE_ACTION_RECORD*) action)->f_ac.s32) {
 					building_or_hostage_action = (int) he_fn_Handlung();
@@ -9271,7 +9271,7 @@ void he_AllocEinbruch(char* action)
 	pos14_7f4c00* clockPtr;
 	char* cur;
 
-	cur = (char*) he_StartHandlungSearch(1, 0, 0x3f);
+	cur = (char*) he_ff_Handlung(1, 0, 0x3f);
 	if (cur != 0) {
 		do {
 			if (cur != action && ((HE_ACTION_RECORD*) cur)->f_ac.s32 == *(int*) (action + 0xac)) {
@@ -9404,7 +9404,7 @@ void he_RunEinbruch(char* aktions_rec)
 			break;
 		}
 		gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
-		patrouille = he_StartHandlungSearch(1, 1, aktion->f_b8);
+		patrouille = he_ff_Handlung(1, 1, aktion->f_b8);
 		if (gebaeude == 0 || patrouille == 0 || patrouille->f_d4 != aktion->serial || aktion->f_b4.s32 == -1) {
 			aktion->action_state = -1;
 			break;
@@ -9424,7 +9424,7 @@ void he_RunEinbruch(char* aktions_rec)
 		HE_ACTION_RECORD* patrouille;
 		int betrag;
 
-		patrouille = he_StartHandlungSearch(1, 1, aktion->f_b8);
+		patrouille = he_ff_Handlung(1, 1, aktion->f_b8);
 		if (patrouille == 0) {
 			aktion->action_state = -1;
 			return;
@@ -10242,8 +10242,8 @@ check_raid_proximity:
 		}
 	nearby_done:
 		he_CharacterBehavior(obj, (int) &pos);
-		list[3] = he_StartHandlungSearch(1, 0, 0x51);
-		ent = he_StartHandlungSearch(1, 0, 0xf);
+		list[3] = he_ff_Handlung(1, 0, 0x51);
+		ent = he_ff_Handlung(1, 0, 0xf);
 		{
 			while (nearby && door != 0 && ent != 0 && count < 3) {
 				if (ent[0xf0] == 0 && *(unsigned short*) (ent + 8) != ((HE_ACTION_RECORD*) obj)->house &&
@@ -10903,7 +10903,7 @@ void he_RunEvtGrossBrand(char* action)
 		((HE_ACTION_RECORD*) action)->action_state += 1;
 		return;
 	case 3:
-		rec = he_StartHandlungSearch(1, zero, 0x4f);
+		rec = he_ff_Handlung(1, zero, 0x4f);
 		if (rec != (char*) zero) {
 			do {
 				if (*(int*) (rec + 0xf8) == ((HE_ACTION_RECORD*) action)->serial) {
@@ -11653,7 +11653,7 @@ void he_AllocKillPlayer(char* e)
 		he_FreeHandlungsEinheit(e);
 		return;
 	}
-	for (o = he_StartHandlungSearch(1, 0, 0x72); o != 0; o = he_fn_Handlung()) {
+	for (o = he_ff_Handlung(1, 0, 0x72); o != 0; o = he_fn_Handlung()) {
 		if (o != e && ((HE_ACTION_RECORD*) o)->f_ac.s32 == ((HE_ACTION_RECORD*) e)->f_ac.s32) {
 			he_FreeHandlungsEinheit(e);
 			return;
@@ -12178,7 +12178,7 @@ void he_RunRaubzug(char* actionRecord)
 			return;
 		}
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
-		anfrage = (int) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b8);
+		anfrage = (int) he_ff_Handlung(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b8);
 		if (rec1 && anfrage && *(int*) (anfrage + 0xd4) == ((HE_ACTION_RECORD*) actionRecord)->serial &&
 			((HE_ACTION_RECORD*) actionRecord)->f_b4.s32 != -1) {
 			raueber = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) actionRecord)->f_b8);
@@ -12197,7 +12197,7 @@ void he_RunRaubzug(char* actionRecord)
 		ENTITY_SLOT* raueber;
 		int wert;
 
-		anfrage = (int) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b8);
+		anfrage = (int) he_ff_Handlung(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b8);
 		if (!anfrage) {
 			((HE_ACTION_RECORD*) actionRecord)->action_state = -1;
 			return;
@@ -12732,7 +12732,7 @@ void he_InitEvent0x84Rumors(char* action)
 
 	ts = (pos14_7f4c00*) (action + 0x52);
 	*ts = gm_ClockTimestampNow;
-	if (he_StartHandlungSearch(1, 0, 0x83) != 0) {
+	if (he_ff_Handlung(1, 0, 0x83) != 0) {
 		ts->a = gm_ClockTimestampNow.a + 4;
 	}
 	else {

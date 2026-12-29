@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1052 1376" width="1052" height="1376" role="img" aria-labelledby="t d" data-machine="ai-method-zunft-aufruhr" data-key="a4347008e97c" data-body="0 74 1052 1302">
-<title id="t">AI method 0x37 Zunft Aufruhr</title><desc id="d">Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to gm_ExecZunftAufruhr.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1052 1376" width="1052" height="1376" role="img" aria-labelledby="t d" data-machine="ai-method-zunft-aufruhr" data-key="5c745dd1f3a9" data-body="0 74 1052 1302">
+<title id="t">AI method 0x37 Zunft Aufruhr</title><desc id="d">Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to amt_ExecUseEhrenamtLevel2.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

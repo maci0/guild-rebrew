@@ -146,7 +146,7 @@
     {
       "id": "scanning",
       "label": "Scanning slots of the group",
-      "doc": "The game looks for dismissals and vacant offices to decide in this group of city offices. amt_FindOfficeSlotsByKind(group, 6) returns copies of up to 6 slots."
+      "doc": "The game looks for dismissals and vacant offices to decide in this group of city offices. amt_GetAmtGroupByClass(group, 6) returns copies of up to 6 slots."
     },
     {
       "id": "group-end",

@@ -108,7 +108,7 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_StartFilteredEntitySearch",
         "evt_FindById",
         "he_FreeHandlungsEinheit"
@@ -122,7 +122,7 @@
       "event": "step",
       "guard": "load_ok",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_StartFilteredEntitySearch",
         "evt_FindById",
         "evt_OpenScript",
@@ -146,7 +146,7 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_StartFilteredEntitySearch",
         "evt_FindById",
         "d3_SelectUniverse",
@@ -170,7 +170,7 @@
       "event": "step",
       "guard": "load_ok",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_StartFilteredEntitySearch",
         "evt_FindById",
         "evt_OpenScript",

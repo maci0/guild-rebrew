@@ -78,7 +78,7 @@
       "role": "input",
       "type": "int",
       "init": 3,
-      "doc": "amt_GetRoleLevel(target office byte +0x166) / 3 + 2."
+      "doc": "amt_GetLevelOfAmt(target office byte +0x166) / 3 + 2."
     },
     {
       "name": "eligible",
@@ -272,7 +272,7 @@
       "to": "rejected",
       "guard": "target_cost + 2 > x194",
       "calls": [
-        "amt_GetRoleLevel"
+        "amt_GetLevelOfAmt"
       ],
       "returns": "0",
       "src": "ai_StartBlutrache:70",
@@ -282,7 +282,7 @@
       "from": "c-cost",
       "to": "c-allies",
       "calls": [
-        "amt_GetRoleLevel"
+        "amt_GetLevelOfAmt"
       ],
       "src": "ai_StartBlutrache:70",
       "doc": "This test is passed and the evaluation moves on to the next question."
@@ -312,7 +312,7 @@
       "to": "rejected",
       "guard": "joined == 0",
       "calls": [
-        "amt_GetRoleLevel"
+        "amt_GetLevelOfAmt"
       ],
       "returns": "0",
       "src": "ai_StartBlutrache:99",
@@ -326,7 +326,7 @@
         "ret = 0x44"
       ],
       "calls": [
-        "amt_GetRoleLevel"
+        "amt_GetLevelOfAmt"
       ],
       "doc": "The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4.",
       "src": "ai_StartBlutrache:102"

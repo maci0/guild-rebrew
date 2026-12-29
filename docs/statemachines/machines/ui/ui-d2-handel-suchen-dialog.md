@@ -54,7 +54,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Owner blocked? | The player opens the trade search in the building. |  | `gm_ff_Objekt` `sv_MeisterAktiv` | `0x0059ecfc` |
 | 1 | Owner blocked? | automatic | `owner_blocked` | Closed | The building owner has mask 1 set in field +0x1b4, so sv_MeisterAktiv shows text 0x78 in a message box and the function returns before any form is loaded. |  | `io_sprintf` `sv_MessageBox` | `0x0059ed06` |
-| 2 | Owner blocked? | automatic |  | Three goods shown | The form opens with title text 0x1806 and the three good buttons. | `sent = 0` | `he_StartHandlungSearch` `d2_LoadForm` `d2_AddElementToWindow` `d2_SyncWareProduktionSlotGrid` `d2_RefreshWorkshopInventoryGrids` | `0x0059ed6d` |
+| 2 | Owner blocked? | automatic |  | Three goods shown | The form opens with title text 0x1806 and the three good buttons. | `sent = 0` | `he_ff_Handlung` `d2_LoadForm` `d2_AddElementToWindow` `d2_SyncWareProduktionSlotGrid` `d2_RefreshWorkshopInventoryGrids` | `0x0059ed6d` |
 | 3 | Three goods shown | click-good |  | Anyone to send? | A request of kind 0x15 for the clicked good is filled in. |  |  | `0x0059f013` |
 | 4 | Anyone to send? | automatic | `marked > 0` | Waiting for command | The marked people acknowledge with a voice line and the order is sent. | `sent++` | `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` `cm_SendCopyEntityData` | `0x0059f0e7` |
 | 5 | Anyone to send? | automatic |  | Three goods shown | Nobody is marked; a message box (text pointer 0x14ab324) says so. |  | `sv_MessageBox` | `0x0059f127` |

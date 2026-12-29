@@ -48,7 +48,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No election round is running. |  |
-| Scanning slots of the group |  | normal | The game looks for dismissals and vacant offices to decide in this group of city offices. amt_FindOfficeSlotsByKind(group, 6) returns copies of up to 6 slots. |  |
+| Scanning slots of the group |  | normal | The game looks for dismissals and vacant offices to decide in this group of city offices. amt_GetAmtGroupByClass(group, 6) returns copies of up to 6 slots. |  |
 | Group result |  | choice | Decides whether the group needs the council session, an AI vote, or nothing. |  |
 | AI resolution |  | normal | Only reached while result is still 0. | [AI resolution of one office group](amt-office-application-resolve.md) |
 | Next group |  | choice | Moves to the next lower office group or ends the round. |  |

@@ -131,7 +131,7 @@
       ],
       "src": "0x005c2b86",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_ff_Objekt",
         "d2_LoadForm",
@@ -232,7 +232,7 @@
       "event": "frame",
       "src": "0x005c30af",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung",
         "gm_GetElapsedMinutes",
         "gm_ff_Objekt",

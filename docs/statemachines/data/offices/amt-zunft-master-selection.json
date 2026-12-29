@@ -286,8 +286,8 @@
       ],
       "calls": [
         "amt_RequestSetAmtInst",
-        "amt_NotifyOfficeLost",
-        "amt_NotifyOfficeAppointed"
+        "amt_NotifyLostEhrenamt",
+        "amt_NotifyGotEhrenamt"
       ],
       "doc": "A richer member replaces the current guild master. Players are told who lost and who got the office.",
       "src": "amt_calc_zuenfte:185"
@@ -301,7 +301,7 @@
       ],
       "calls": [
         "amt_RequestSetAmtInst",
-        "amt_NotifyOfficeAppointed"
+        "amt_NotifyGotEhrenamt"
       ],
       "doc": "The seat was empty and the richest member becomes guild master. Players are told.",
       "src": "amt_calc_zuenfte:190"

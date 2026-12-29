@@ -65,7 +65,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 6, 3, building id) finds a kind 6 action (worker search) of the building."
+      "doc": "he_ff_Handlung(2, 0, 6, 3, building id) finds a kind 6 action (worker search) of the building."
     },
     {
       "name": "away",
@@ -400,7 +400,7 @@
         "selected_slot = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_DispatchTutorialInput"
       ],
       "doc": "A worker search already runs for the building. The clicked place is added to that action (dword +0xb0 + slot * 4 set to 1), the options are cleared and the tutorial gets event 0x22.",
@@ -415,7 +415,7 @@
         "selected_slot = -1"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_CheckEntityType",
         "cm_SendCopyEntityData",
         "d2_DispatchTutorialInput"

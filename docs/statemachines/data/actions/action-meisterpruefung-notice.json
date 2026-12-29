@@ -33,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+      "doc": "he_OpenForm left a popup slot at +0x74."
     },
     {
       "name": "slot_alive",
@@ -156,7 +156,7 @@
       "event": "tick",
       "guard": "!popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "he_FreeHandlungsEinheit"
       ],
       "src": "he_RunMeisterPruefungMsg:17",
@@ -168,7 +168,7 @@
       "event": "tick",
       "guard": "popup_ok",
       "calls": [
-        "d2_CreateActionPopupSlot",
+        "he_OpenForm",
         "gm_LookupEntityRecordById",
         "sb_GetSampleBankHandle",
         "d3snd_QueueSound",
@@ -240,7 +240,7 @@
       "calls": [
         "he_AllocMeisterBestanden"
       ],
-      "doc": "The house has just received a master diploma, so the unread notice about training is withdrawn. he_AllocMeisterBestanden finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1.",
+      "doc": "The house has just received a master diploma, so the unread notice about training is withdrawn. he_AllocMeisterBestanden finds it with he_ff_Handlung(2, 2, house, 0, 0x25) and sets action_state = -1.",
       "src": "he_AllocMeisterBestanden:8"
     },
     {

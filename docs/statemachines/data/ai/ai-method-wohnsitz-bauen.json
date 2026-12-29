@@ -414,7 +414,7 @@
       "to": "rejected",
       "guard": "build_active",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ],
       "returns": "0",
       "src": "0x00497ec0",

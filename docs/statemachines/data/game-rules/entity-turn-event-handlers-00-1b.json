@@ -548,7 +548,7 @@
       ],
       "calls": [
         "amt_GetAmtClassByType",
-        "amt_FindOfficeSlotsByKind",
+        "amt_GetAmtGroupByClass",
         "cm_RequestTransferCurrencyNoKill",
         "he_PostEntityMessage"
       ],

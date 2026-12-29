@@ -39,18 +39,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | use-tier1 |  | At least one privilege used | Price manipulation is marked as used for this character. | `bits \|= 0x4000000` | `cm_RequestChangeBits` | `gm_ExecZunftPreismanipulation:111` |
-| 1 | any state | use-tier2 |  | At least one privilege used | The unrest privilege is marked as used for this character. | `bits \|= 0x8000000` | `cm_RequestChangeBits` | `gm_ExecZunftAufruhr:54` |
-| 2 | any state | use-tier3 |  | At least one privilege used | The office intrigue is marked as used, even when the attempt failed. | `bits \|= 0x10000000` | `cm_RequestChangeBits` | `amt_HandleOfficeAction:43` |
+| 0 | any state | use-tier1 |  | At least one privilege used | Price manipulation is marked as used for this character. | `bits \|= 0x4000000` | `cm_RequestChangeBits` | `amt_ExecUseEhrenamtLevel1:111` |
+| 1 | any state | use-tier2 |  | At least one privilege used | The unrest privilege is marked as used for this character. | `bits \|= 0x8000000` | `cm_RequestChangeBits` | `amt_ExecUseEhrenamtLevel2:54` |
+| 2 | any state | use-tier3 |  | At least one privilege used | The office intrigue is marked as used, even when the attempt failed. | `bits \|= 0x10000000` | `cm_RequestChangeBits` | `amt_ExecUseEhrenamtLevel3:43` |
 | 3 | any state | round-change |  | No privilege used | The round change ANDs +0x1c8 of every character with 0xe0874703, which clears all three marks, so each privilege can be used once per round (round-entity-flag-reset). | `bits = 0` |  | `gm_RunRoundUpdate:21` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `use-tier1` | gm_ExecZunftPreismanipulation() succeeds | Price manipulation changed at least one market price. |
-| `use-tier2` | gm_ExecZunftAufruhr() succeeds | The unrest was paid and carried out. |
-| `use-tier3` | amt_HandleOfficeAction() runs | The office intrigue was attempted, with or without success. |
+| `use-tier1` | amt_ExecUseEhrenamtLevel1() succeeds | Price manipulation changed at least one market price. |
+| `use-tier2` | amt_ExecUseEhrenamtLevel2() succeeds | The unrest was paid and carried out. |
+| `use-tier3` | amt_ExecUseEhrenamtLevel3() runs | The office intrigue was attempted, with or without success. |
 | `round-change` | gm_RunRoundUpdate() | The round change masks the flag words of all 768 characters. |
 
 ## Variables
@@ -63,10 +63,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ExecZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb3e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `gm_ExecZunftAufruhr` | C source | EXACT | GOLDTL `0x004eb780` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_HandleOfficeAction` | C source | EXACT | GOLDTL `0x004eba60` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecUseEhrenamtLevel1` | C source | EXACT | GOLDTL `0x004eb3e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecUseEhrenamtLevel2` | C source | EXACT | GOLDTL `0x004eb780` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ExecUseEhrenamtLevel3` | C source | EXACT | GOLDTL `0x004eba60` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_PossblUseEhrenamtLevel1` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gm_RunRoundUpdate` | C source | EXACT | GOLDTL `0x00543080` | [`main.c`](../../../../src/Develop/DieGildeAddOn/main/main.c) |
 
 ## Notes

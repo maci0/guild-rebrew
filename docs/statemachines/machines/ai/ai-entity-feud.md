@@ -62,7 +62,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No feud | turn | `!self_qualifies` | No feud | Only office holders and similar characters of standing start feuds. Others do nothing. | `ret = 0` |  | `0x0047d2a0` |
-| 1 | No feud | turn |  | Declare a feud? | The character scans the first 256 entity slots for the rival with the lowest relation score, weighted by how close their ranks are. |  | `gm_IsNpcEntityState` `amt_GetEffectiveRoleLevel` `gm_CalcEntityFavor` | `0x0047d2a0` |
+| 1 | No feud | turn |  | Declare a feud? | The character scans the first 256 entity slots for the rival with the lowest relation score, weighted by how close their ranks are. |  | `ai_IsSimulated` `amt_GetEffectiveRoleLevel` `gm_CalcEntityFavor` | `0x0047d2a0` |
 | 2 | Declare a feud? | automatic | `!enemy_found \|\| !hate_enough` | No feud | Nobody is disliked enough this turn. A random part of the threshold makes the moment of declaration vary. | `ret = 0` | `gm_RandomMod` | `0x0047d2a0` |
 | 3 | Declare a feud? | automatic |  | Feud declared, building up | The feud is declared: the enemy id, the current relation delta and the feud length are stored and both parties are notified. Harder difficulty gives longer feuds. | `counter = 0`<br>`length = new_length`<br>`ret = 0` | `cm_RequestCopyEntityData` `msg_RevengeWar` | `0x0047d2a0` |
 | 4 | Feud declared, building up | turn | `!self_qualifies \|\| !enemy_valid \|\| counter > length + 5` | No feud | The feud ends: one side lost its standing or is gone, or the cool-down ran out. All feud fields are cleared, and if the enemy still exists both are told the feud is over. | `counter = 0`<br>`length = 0`<br>`ret = 0` | `cm_RequestCopyEntityData` `msg_RevengePeace` | `0x0047d2a0` |
@@ -85,8 +85,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `turn` | ai_UpdateEntityFeud(entity) | Called from the character's turn update (ai_UpdateEntityTurn). |
-| `method-run` | am_ExecMethod(entity) | Called from ai_UpdateEntityTurn after ai_UpdateEntityFeud when the entity selected a method (+0x1b1 clear, ai_SelectEntityMethod nonzero, and the method changed or has flag 0x200). ai_FeudTargetEntity holds the value this routine returned and is cleared after the turn. |
+| `turn` | ai_CalcMainTarget(entity) | Called from the character's turn update (ai_CalcNPC). |
+| `method-run` | am_ExecMethod(entity) | Called from ai_CalcNPC after ai_CalcMainTarget when the entity selected a method (+0x1b1 clear, ai_SelectEntityMethod nonzero, and the method changed or has flag 0x200). ai_FeudTargetEntity holds the value this routine returned and is cleared after the turn. |
 
 ## Variables
 
@@ -101,19 +101,19 @@ stateDiagram-v2
 | `enemy_valid` | input | bool | 1 |  | The stored enemy still exists and holds an office, has +0x169 set, or is of kind 5, 6 or 7. |
 | `reconciled` | input | bool | 0 |  | delta[enemy][self] plus the base favour stored at +0x214 at declaration is above 0: the relation improved since the feud began. |
 | `roll` | input | int | 1 | 1..2 | gm_RandomMod(2) + 1, the build-up step. |
-| `run_inc` | input | int | 2 | 1 = 1 method ran, current and saved method differ, 2 = 2 method ran, current method equals saved method, 3 = 3 no saved method or its run callback returned 0 | Amount am_ExecMethod adds to the counter +0x215 when it is called in a turn where this routine returned the enemy (ai_FeudTargetEntity, GOLDTL 0x77261c, set by ai_UpdateEntityTurn) and the enemy id equals +0x210. |
+| `run_inc` | input | int | 2 | 1 = 1 method ran, current and saved method differ, 2 = 2 method ran, current method equals saved method, 3 = 3 no saved method or its run callback returned 0 | Amount am_ExecMethod adds to the counter +0x215 when it is called in a turn where this routine returned the enemy (ai_FeudTargetEntity, GOLDTL 0x77261c, set by ai_CalcNPC) and the enemy id equals +0x210. |
 | `ret` | output | int | 0 |  | Return value: 1 stands for the enemy entity pointer (feud active this turn), 0 for NULL. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_UpdateEntityFeud` | native disassembly | EXACT | GOLDTL `0x0047d2a0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
+| `ai_CalcMainTarget` | native disassembly | EXACT | GOLDTL `0x0047d2a0` | [`ai.c`](../../../../src/Develop/DieGildeAddOn/ai/ai.c) |
 | `am_ExecMethod` | C source | EXACT | GOLDTL `0x00495690` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 
 ## Notes
 
-- Transitions were read from the GOLDTL decompile at 0x0047d2a0; ai_UpdateEntityFeud agrees with it.
+- Transitions were read from the GOLDTL decompile at 0x0047d2a0; ai_CalcMainTarget agrees with it.
 - Field writes go through the packet helpers (begin at 0x004c4510, set 0x004c4570, add 0x004c4670, commit 0x004c5360), so they replicate to network peers.
 - Byte +0x218 (method_eligibility_mask) filters which methods the character may choose: ai_SelectEntityMethod (RELOC, ai_SelectEntityMethod:43) and ai_CalculateMatchingMethodEffects (RELOC, ai_CalculateMatchingMethodEffects:20) skip a method when (method flags & +0x218) is 0, and ai_SelectBestMethod turns 0 into 1. The method flags come from am_Open1 (RELOC): almost every method has bit 1, hostile ones add bits 0x40, 0x80 or 0x100 (Sabotieren 0x1c3, Verpruegeln 0x1c9, Beleidigen 0xc9, Erpressen 0xc9, UseObject (Gemeinheit) 0xc9). So 1 means ordinary behaviour. Byte +0x217 is the character's personal feud mask, drawn at creation from 0x3c, 0x3e, 0x4e, 0x56, 0x58, 0x5c and 0xc2 (gm_AllocClientSpieler:114-332), none with bit 1. On escalation +0x218 takes that mask, so while the feud lasts the character only considers the methods of its own feud style, and when the feud ends or cools down it returns to 1.
 - The candidate score is delta[candidate][self] (row candidate * 0x300 + self index, 0x0047d372) * (10 - 0.5 * |rank difference|) * 0.1, lower is worse. The rank values come from the function at 0x00508eb0.

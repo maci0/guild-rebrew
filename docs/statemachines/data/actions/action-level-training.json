@@ -135,7 +135,7 @@
       "event": "start",
       "guard": "duplicate",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE"
       ],
       "doc": "Another level training of this house exists: cm_SendSetHE(-1).",

@@ -76,8 +76,8 @@ stateDiagram-v2
 | 0 | Created | start | `!house_is_player` | Freed | The slot kind of the record's house is not 6. |  | `he_FreeHandlungsEinheit` | `he_AllocMessageBox:9` |
 | 1 | Created | start |  | 0 Open popup | A message for a human player is ready to be shown. action_state = 0, voice handle +0xec = 0. |  |  | `he_AllocMessageBox:3` |
 | 2 | 0 Open popup | step | `!local` | 0 Open popup | The message belongs to another player or the player is not in the world view, so nothing is shown yet. |  |  | `0x0055f5db` |
-| 3 | 0 Open popup | step | `!popup_ok` | Freed | The UI has no free popup slot. The message is dropped without being shown. |  | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `0x0055f7c0` |
-| 4 | 0 Open popup | step |  | 1 Wait for answer | Template by +0xf0 bits: 2 quickjump (with 1: big), 1 big, 0x20 history, 4 cutscene, 0x40 help, else plain. Writes the text at +0x7c, plays NeueMessage_s_01 unless gm_InWorldHud is 2, bit 8 highlights the control, bit 0x10 queues the voice whose name is the second string stored after the text at +0x7c. Timeout: 24 hours for a cutscene, else 8 hours, doubled when the word at +0x56 is below 6. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `io_Text` `sb_PlayByName` `d3snd_QueueSound` `gm_AddTime` | `0x0055f909` |
+| 3 | 0 Open popup | step | `!popup_ok` | Freed | The UI has no free popup slot. The message is dropped without being shown. |  | `he_OpenForm` `he_FreeHandlungsEinheit` | `0x0055f7c0` |
+| 4 | 0 Open popup | step |  | 1 Wait for answer | Template by +0xf0 bits: 2 quickjump (with 1: big), 1 big, 0x20 history, 4 cutscene, 0x40 help, else plain. Writes the text at +0x7c, plays NeueMessage_s_01 unless gm_InWorldHud is 2, bit 8 highlights the control, bit 0x10 queues the voice whose name is the second string stored after the text at +0x7c. Timeout: 24 hours for a cutscene, else 8 hours, doubled when the word at +0x56 is below 6. |  | `he_OpenForm` `d2_CenterDialogWindows` `io_Text` `sb_PlayByName` `d3snd_QueueSound` `gm_AddTime` | `0x0055f909` |
 | 5 | 1 Wait for answer | step | `!local` | 1 Wait for answer | Not the local player's message or the world view is not active: the popup is not serviced this call. |  |  | `0x0055f5db` |
 | 6 | 1 Wait for answer | step | `f_cut && !cut_found` | Answer check (state -1) | The event the player was invited to no longer exists, so the invitation ends. The cutscene record is gone: action_state = -1, then the answer check still runs. |  | `cut_FindCutsceneById` | `0x0055f93b` |
 | 7 | 1 Wait for answer | step | `f_cut && !cut_due` | Answer check (state 1) | A cutscene invitation whose cutscene has not started yet. Only the buttons are checked. |  | `cut_FindCutsceneById` `gm_CompareGameTime` | `0x0055f956` |
@@ -115,7 +115,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `house_is_player` | input | bool | 1 |  | Start handler: gm_SlotTableKindView[house].kind == 6. |
 | `local` | input | bool | 1 |  | gm_LocalPlayerSlot equals the record's house and gm_InWorldHud is nonzero. |
-| `popup_ok` | input | bool | 1 |  | d2_CreateActionPopupSlot filled the slot pointer at +0x74. |
+| `popup_ok` | input | bool | 1 |  | he_OpenForm filled the slot pointer at +0x74. |
 | `f_qj` | input | bool | 0 |  | +0xf0 bit 2: quickjump box with a building id in +0xb0. |
 | `f_cut` | input | bool | 0 |  | +0xf0 bit 4: cutscene invitation, cutscene id in +0xb8. |
 | `cut_found` | input | bool | 1 |  | cut_FindCutsceneById finds the cutscene. |

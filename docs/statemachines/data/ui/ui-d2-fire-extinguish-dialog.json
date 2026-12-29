@@ -147,7 +147,7 @@
       "calls": [
         "gm_ModifyHealth",
         "gm_RandomFloat01",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE",
         "sv_MessageBox"
       ],

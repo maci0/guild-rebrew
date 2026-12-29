@@ -62,8 +62,8 @@ stateDiagram-v2
 | 3 | 1 Popup open | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
 | 4 | -2 Cancelled | tick |  | Record freed | The demand is withdrawn and disappears from the screen. Closes the popup if +0x74 is set, then frees the record. | `result = 4` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_HandleDeathPactPrompt:13` |
 | 5 | 0 Open popup | tick | `!actor_found \|\| already_paid` | Record freed | The collector no longer exists or the player has already paid a pact, so the question is withdrawn: the handler writes -2 and frees the record in the same call. | `result = 4` | `he_FreeHandlungsEinheit` | `he_HandleDeathPactPrompt:9` |
-| 6 | 0 Open popup | tick | `!popup_ok` | Record freed | No popup slot could be created for the demand, so the record is freed without asking. | `result = 4` | `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_HandleDeathPactPrompt:26` |
-| 7 | 0 Open popup | tick |  | 1 Popup open | Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_QueueSound` | `he_HandleDeathPactPrompt:34` |
+| 6 | 0 Open popup | tick | `!popup_ok` | Record freed | No popup slot could be created for the demand, so the record is freed without asking. | `result = 4` | `he_OpenForm` `he_FreeHandlungsEinheit` | `he_HandleDeathPactPrompt:26` |
+| 7 | 0 Open popup | tick |  | 1 Popup open | Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09. |  | `he_OpenForm` `d2_CenterDialogWindows` `d2_SetForm` `io_Text` `d3snd_QueueSound` | `he_HandleDeathPactPrompt:34` |
 | 8 | 1 Popup open | tick | `!actor_found \|\| already_paid` | Record freed | The collector vanished or the pact got paid elsewhere while the popup was open; the popup is closed without an answer. | `result = 4` | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_HandleDeathPactPrompt:9` |
 | 9 | 1 Popup open | tick | `timed_out` | Record freed | The player did not answer in time. This counts as a refusal and the collector's owner is told so. | `result = 3` | `he_DeclineDeathPactPayment` `he_CloseForm` `he_FreeHandlungsEinheit` | `he_HandleDeathPactPrompt:37` |
 | 10 | 1 Popup open | tick | `popup_lost` | 0 Open popup | The popup slot is gone; state 0 recreates it on the next tick. |  |  | `he_HandleDeathPactPrompt:47` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `hour` | input | int | 12 | 0..23 | Hour word (+0x56) of the game time copied into the due time by the create handler. |
 | `actor_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the pact collector. |
 | `already_paid` | input | bool | 0 |  | Flag bit 0x1 of the byte at +0x1cc of the owner's slot: the pact was paid before. |
-| `popup_ok` | input | bool | 1 |  | d2_CreateActionPopupSlot produced a popup slot (+0x74 nonzero). |
+| `popup_ok` | input | bool | 1 |  | he_OpenForm produced a popup slot (+0x74 nonzero). |
 | `popup_lost` | input | bool | 0 |  | +0x74 is zero again while waiting in state 1. |
 | `timed_out` | input | bool | 0 |  | gm_CompareGameTime(gm_GameTime, +0x52) > 0: the deadline set by the create handler has passed (6 hours after creation, or 12:00 of the next day when created at hour 23). |
 | `prompt_active` | input | bool | 1 |  | he_ActivePromptActorId equals the dialog id of this popup. |

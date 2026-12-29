@@ -291,7 +291,7 @@ stateDiagram-v2
 - [Worker training and regeneration dialog](ui-d2-worker-training-dialog.md): Guard building dialog with three rows: two training kinds (action 0x16 with kind 2 and 3) and regeneration (action 0x6c). A row click assigns the selected workers, at most 3 trainees in total, or without a selection selects the workers already in that activity.
 - [Zigeuner Blutrache (gypsy blood feud) dialog](ui-d2-zigeuner-blutrache-dialog.md): Lets the player name a victim (card 0) and up to four people to set against them (cards 1 to 4). The action point cost grows with each chosen person's role level. The form redraws when a card changes and every 140 game ticks.
 - [Zunft (guild) level 2 Aufruhr dialog](ui-d2-zunft-level2-dialog.md): Guild action against a target building for a price of 1 percent of the player's wealth, at least the float constant flt_160_0. Returns 0 without a form when the player cannot pay, otherwise 1.
-- [Zunft Preismanipulation (guild price manipulation) dialog](ui-d2-zunft-preismanipulation-dialog.md): Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call gm_ExecZunftPreismanipulation with kind 3, the selected index plus 1 and direction 1 or -1.
+- [Zunft Preismanipulation (guild price manipulation) dialog](ui-d2-zunft-preismanipulation-dialog.md): Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call amt_ExecUseEhrenamtLevel1 with kind 3, the selected index plus 1 and direction 1 or -1.
 
 ## Notes
 

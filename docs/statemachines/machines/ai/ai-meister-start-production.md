@@ -1,10 +1,10 @@
-# Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)
+# Meister production pass, categories 0xe, 8 and 0x20 (ai_CalcMeisterKraut)
 
 Generated from [`data/ai/ai-meister-start-production.json`](../../data/ai/ai-meister-start-production.json). Do not edit.
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md)
 
-ai_StartMeisterProduction is the production pass of an AI Meister (workshop master) for a building of category 0xe, 8 or 0x20 (building names for these category ids were not looked up), called from ai_CalcMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.
+ai_CalcMeisterKraut is the production pass of an AI Meister (workshop master) for a building of category 0xe, 8 or 0x20 (building names for these category ids were not looked up), called from ai_CalcMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-start-production)
 
@@ -14,7 +14,7 @@ ai_StartMeisterProduction is the production pass of an AI Meister (workshop mast
 
 Reviewed: a second reader compared every transition with the code.
 
-![Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)](../../svg/ai/ai-meister-start-production.svg)
+![Meister production pass, categories 0xe, 8 and 0x20 (ai_CalcMeisterKraut)](../../svg/ai/ai-meister-start-production.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -103,7 +103,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `pass` | ai_StartMeisterProduction() | ai_CalcMeister runs the Meister of this building, once per AI tick after 06:30. |
+| `pass` | ai_CalcMeisterKraut() | ai_CalcMeister runs the Meister of this building, once per AI tick after 06:30. |
 
 ## Variables
 
@@ -131,12 +131,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartMeisterProduction` | native disassembly | EXACT | GOLDTL `0x0047ebc0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterKraut` | native disassembly | EXACT | GOLDTL `0x0047ebc0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
 ## Notes
 
-- Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047ebc0 and agree with ai_StartMeisterProduction.
-- Checked in the GOLDTL native code of ai_StartMeisterProduction, matching the C: when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x0047f374..0x0047f43a); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0047f451..0x0047f4d6); this variant also skips a worker whose current action (+0x17c) has kind 0x14 or 0x15 (0x0047f498..0x0047f4ac), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x0047f5a3..0x0047f646). The snapshots do not change the planning.
+- Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047ebc0 and agree with ai_CalcMeisterKraut.
+- Checked in the GOLDTL native code of ai_CalcMeisterKraut, matching the C: when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x0047f374..0x0047f43a); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0047f451..0x0047f4d6); this variant also skips a worker whose current action (+0x17c) has kind 0x14 or 0x15 (0x0047f498..0x0047f4ac), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x0047f5a3..0x0047f646). The snapshots do not change the planning.
 - ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.
 - The owner wish search covers all 0x20 table rows, the scans only ai_ProductionGoodsCount rows.
 - The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.

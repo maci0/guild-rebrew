@@ -862,16 +862,10 @@
     "reason": "When no start cell is given, picks the road cell (type 6 or 0xb) nearest to x,y, then runs pf_FindPath from it with a 0x400 node buffer. Native GOLDTL 0x004bdbe0 checked: matches the C."
   },
   {
-    "functions": ["ai_InitContextAndGoodsLists"],
+    "functions": ["ai_Open"],
     "verdict": "part-of",
     "machine": "ai-entity-turn-scheduler",
-    "reason": "Resets the turn cursor ai_NextTurnEntityIndex, the last turn time (06:00) and the carry, initialises the methods and fills the weapon and armor goods id lists."
-  },
-  {
-    "functions": ["ai_InitGoodsAndContext"],
-    "verdict": "part-of",
-    "machine": "ai-entity-turn-scheduler",
-    "reason": "GOLD twin of ai_InitContextAndGoodsLists with the turn cursor, last turn time and goods lists at raw addresses."
+    "reason": "Both client implementations reset the turn cursor ai_NextTurnEntityIndex, last turn time (06:00) and carry, initialise methods and fill the weapon and armor goods ID lists. The GOLD body uses raw addresses for the cursor, time and goods lists."
   },
   {
     "functions": ["ai_LoadHistoricalDfn"],

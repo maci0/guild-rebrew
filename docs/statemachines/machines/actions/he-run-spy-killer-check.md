@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - The caller treats 0 as keep hunting (state 7 again) and both 1 and -1 as go to assassin state 6.
-- The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction:219, he_RunSpyKillerCheck:20).
+- The caller passes f_c4 of the assassin action as the house filter of he_ff_Handlung and this function increments the same field as its attempt counter (he_RunAssassinAction:219, he_RunSpyKillerCheck:20).
 - After a catch the caller leaves state 7, so the final state stands for the end of the hunt, not for a stored value.

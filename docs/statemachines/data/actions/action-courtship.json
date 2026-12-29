@@ -283,7 +283,7 @@
       "event": "create",
       "guard": "creator && rival_action",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE"
       ],
       "doc": "Existing spouse entries of both entities are cleared first (he_AllocWerbung:19-32).",
@@ -302,7 +302,7 @@
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "ob_calc_WerbungsDauer",
         "he_RollTripletEventScores",
         "cm_SendSetHE"

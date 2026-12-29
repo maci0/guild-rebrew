@@ -76,9 +76,9 @@ stateDiagram-v2
 | 7 | Adjust tool object | automatic | `tool_role && !has_tool` | Tool object 0x154 allocated | The role is one of the six that carry a tool. |  | `gm_AllocObjekt` `cmb_SetPlayerEquipment` | `cm_ClientExEmployWorker:95` |
 | 8 | Adjust tool object | automatic | `!tool_role && has_tool` | Held tool object removed | The job needs no tool, so the tool from the earlier job is taken from the worker. |  | `gm_SubObjekt` `cmb_SetPlayerEquipment` | `cm_ClientExEmployWorker:102` |
 | 9 | Adjust tool object | automatic |  | Tool unchanged | The worker already has the right tool, or needs none and has none. |  |  | `cm_ClientExEmployWorker:106` |
-| 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ahm_ResetEntityState` | `cm_ClientExEmployWorker:106` |
-| 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ahm_ResetEntityState` | `cm_ClientExEmployWorker:106` |
-| 12 | Tool unchanged | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ahm_ResetEntityState` | `cm_ClientExEmployWorker:106` |
+| 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ai_InitMeister` | `cm_ClientExEmployWorker:106` |
+| 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ai_InitMeister` | `cm_ClientExEmployWorker:106` |
+| 12 | Tool unchanged | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_SetResidence` `ai_InitMeister` | `cm_ClientExEmployWorker:106` |
 | 13 | Worker attached, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker:122` |
 | 14 | No citizen, returns 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker:52` |
 | 15 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker:20` |

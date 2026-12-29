@@ -90,7 +90,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_PlanMasterProduction` | native disassembly | EXACT | GOLDTL `0x00483480` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
-| `ai_RunResourceMaster` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
+| `ai_CalcMeisterMine` | native disassembly | EXACT | GOLDTL `0x0047f6b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_PlanGoodIngredients` | native disassembly | EXACT | GOLDTL `0x004868d0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 | `ai_CollectBuildingGoodsPlan` | C source | EXACT | GOLDTL `0x004849b0` | [`ai_meister.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_meister.c) |
 
@@ -98,4 +98,4 @@ stateDiagram-v2
 
 - The prune loops test all four ingredient slots through the stock field of ai_ResourceRequests (0x100b0e8) indexed by the slot value, without skipping unused slots that hold -1 (0x00483ba4, 0x0047fe16). The C source does the same.
 - In a category 0xb building a chosen crop keeps flag 8 and also gets flag 0x10 (0x0047fdb9).
-- Reader outside the two passes: ai_ClearUnusedPlannedStorage tests flag 8 before clearing an empty storage slot. Other Meister functions (ai_StartMeisterProduction, ai_RunWorkshopMaster, ai_UpdateMeisterBuilding) are outside this assignment.
+- Reader outside the two passes: ai_ClearUnusedPlannedStorage tests flag 8 before clearing an empty storage slot. Other Meister functions (ai_CalcMeisterKraut, ai_RunWorkshopMaster, ai_CalcMeisterHandwerk) are outside this assignment.

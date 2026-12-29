@@ -55,7 +55,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Rebuild the grid | The player picked an office building in the chamber overview. The card grid frame is loaded and centered. |  | `d2_LoadForm` `d2_CenterDialogWindows` | `ob_AmtInfoOverwiew:21` |
 | 1 | Rebuild the grid | automatic | `!((office > 0 && office < 7) \|\| office == 8 \|\| office == 7)` | Returned | The office group number is not one the game knows (1 to 8). Nothing is shown. |  |  | `ob_AmtInfoOverwiew:60` |
 | 2 | Rebuild the grid | automatic | `candidate_count == 0` | Returned | Nobody holds or applies for an office in this group. Nothing is shown. |  |  | `ob_AmtInfoOverwiew:63` |
-| 3 | Rebuild the grid | automatic |  | Grid shown | The cards are filled with the current holders and candidates and their status lines. | `refresh = 0` | `d2_ClearWindowChildren` `amt_FindOfficeSlotsByKind` `amt_CollectOfficeGroup7` `he_StartHandlungSearch` `sim_GetPlayerHealth` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `ob_AmtInfoOverwiew:166` |
+| 3 | Rebuild the grid | automatic |  | Grid shown | The cards are filled with the current holders and candidates and their status lines. | `refresh = 0` | `d2_ClearWindowChildren` `amt_GetAmtGroupByClass` `amt_GetEhrenaemter` `he_ff_Handlung` `sim_GetPlayerHealth` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `ob_AmtInfoOverwiew:166` |
 | 4 | Grid shown | right-hold | `!has_selection && candidate_valid` | Rebuild the grid | The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others. | `has_selection = 1`<br>`refresh = 1` |  | `ob_AmtInfoOverwiew:182` |
 | 5 | Grid shown | right-release | `has_selection` | Rebuild the grid | The player lets go of the right button. The grid switches back to the player's own point of view. | `has_selection = 0`<br>`refresh = 1` |  | `ob_AmtInfoOverwiew:196` |
 | 6 | Grid shown | info-click |  | Office info dialog | The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens. |  | `d2_SetFormVisibility` `ob_AmtInfo` | `ob_AmtInfoOverwiew:211` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `office` | input | int | 1 | 0..9 | Office group of the building the player clicked in the chamber overview. |
-| `candidate_count` | input | int | 1 | 0..8 | Slots returned by amt_FindOfficeSlotsByKind or amt_CollectOfficeGroup7. |
+| `candidate_count` | input | int | 1 | 0..8 | Slots returned by amt_GetAmtGroupByClass or amt_GetEhrenaemter. |
 | `candidate_valid` | input | bool | 1 |  | The card under the cursor has a record whose slot is not 0xffff. |
 | `refresh` | internal | bool | 1 |  | refreshGrid: the card grid must be rebuilt on the next frame. |
 | `has_selection` | internal | bool | 0 |  | hasSelection: a focus person is active. |

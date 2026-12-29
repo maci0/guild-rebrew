@@ -54,8 +54,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Open popup | tick | `!started` | 0 Open popup | The offer is not shown yet because the start time at +0x44 has not come. |  |  | `he_RunMeisterpruefungExam:14` |
 | 1 | 1 Wait for answer | tick | `!started` | 1 Wait for answer | The popup is not serviced because the start time at +0x44 has not come. |  |  | `he_RunMeisterpruefungExam:14` |
-| 2 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungExam:26` |
-| 3 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is offered a share in a venture for 5 percent of the house's wealth. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `d2_SetForm` `io_Text` | `he_RunMeisterpruefungExam:32` |
+| 2 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `gm_CalcPersonWealth` `he_OpenForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungExam:26` |
+| 3 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is offered a share in a venture for 5 percent of the house's wealth. |  | `gm_CalcPersonWealth` `he_OpenForm` `d2_SetForm` `io_Text` | `he_RunMeisterpruefungExam:32` |
 | 4 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer within three hours. The offer is withdrawn and nothing is paid. |  | `he_CloseForm` `he_FreeHandlungsEinheit` | `he_RunMeisterpruefungExam:35` |
 | 5 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The offer popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened. |  |  | `he_RunMeisterpruefungExam:41` |
 | 6 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungExam:44` |
@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `popup_ok` | input | bool | 1 |  | d2_CreateActionPopupSlot left a popup slot at +0x74. |
+| `popup_ok` | input | bool | 1 |  | he_OpenForm left a popup slot at +0x74. |
 | `slot_alive` | input | bool | 1 |  | The popup slot pointer at +0x74 is still nonzero in the wait state. |
 | `prompt_active` | input | bool | 0 |  | he_ActivePromptActorId equals the popup's id (slot + 8). |
 | `button` | input | int | -1 | 0 = 0, 1 = 1 (decline / close), 2 = 2 (accept), -1 = none | d2_DialogButtonAction: -1 nothing pressed. 2 pays the stake, 1 declines. |

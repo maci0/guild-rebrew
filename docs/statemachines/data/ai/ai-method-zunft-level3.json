@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_HandleOfficeAction.",
+  "summary": "Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_ExecUseEhrenamtLevel3.",
   "sources": [
     {
       "function": "am_PssblZunftLevel3",
@@ -361,7 +361,7 @@
         "run_ret = 0x38"
       ],
       "calls": [
-        "amt_HandleOfficeAction"
+        "amt_ExecUseEhrenamtLevel3"
       ],
       "returns": "0x38",
       "doc": "Message {out+0x10, out+4, 0}.",

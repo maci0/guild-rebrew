@@ -6001,7 +6001,7 @@ typedef struct {
 	char pad188[0x21c - 0x188];
 } Ent525670;
 
-int he_StartHandlungSearch(int, int, int);
+int he_ff_Handlung(int, int, int);
 void he_UpdateBuildingSide(char*);
 
 /* Relink the world state after loading a savegame: the ids stored in the entity, object, action,
@@ -6053,7 +6053,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 				e->f17c = 0;
 			}
 			else {
-				e->f17c = he_StartHandlungSearch(1, 1, e->f17c);
+				e->f17c = he_ff_Handlung(1, 1, e->f17c);
 			}
 			e->f184 = 0;
 		}
@@ -6163,7 +6163,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 	d3_SelectUniverse(savedContext, 0);
 	for (i = 0; i < 0x100; i++) {
 		if (he_State.he_EventDeals[i].id != 0) {
-			he_State.he_EventDeals[i].id = he_StartHandlungSearch(1, 1, he_State.he_EventDeals[i].id);
+			he_State.he_EventDeals[i].id = he_ff_Handlung(1, 1, he_State.he_EventDeals[i].id);
 		}
 	}
 	for (i = 0; i < 0x8000; i++) {

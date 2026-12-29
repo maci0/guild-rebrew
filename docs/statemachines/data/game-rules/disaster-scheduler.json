@@ -87,7 +87,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(1, 0, kind) finds an action of the started disaster kind still active."
+      "doc": "he_ff_Handlung(1, 0, kind) finds an action of the started disaster kind still active."
     },
     {
       "name": "pick",

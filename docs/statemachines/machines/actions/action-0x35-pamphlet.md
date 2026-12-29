@@ -55,11 +55,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `replica` | Being created | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_StartPamphlet:7` |
-| 1 | Being created | create | `!target_found` | -1 Finished or cancelled | The person the pamphlet should attack no longer exists, so the campaign is cancelled at once. |  | `cm_SendSetHE` | `he_StartPamphlet:15` |
-| 2 | Being created | create | `too_many` | -1 Finished or cancelled | Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told. |  | `cm_SendSetHE` `msg_PamphletFault` | `he_StartPamphlet:26` |
-| 3 | Being created | create | `target_protected` | -1 Finished or cancelled | The owner still pays 1 action point and crime 3 is recorded. | `blocked_msg = 1` | `gm_ModifyHealth` `gm_TryRecordCrime` `cm_SendSetHE` `msg_PamphletSchutzkreutz` | `he_StartPamphlet:76` |
-| 4 | Being created | create |  | 0 Spreading | The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started. | `remaining = 768` | `gm_ModifyHealth` `gm_TryRecordCrime` `msg_PamphletTarget` `cm_SendSetHE` | `he_StartPamphlet:85` |
+| 0 | Being created | create | `replica` | Being created | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_AllocPamphlet:7` |
+| 1 | Being created | create | `!target_found` | -1 Finished or cancelled | The person the pamphlet should attack no longer exists, so the campaign is cancelled at once. |  | `cm_SendSetHE` | `he_AllocPamphlet:15` |
+| 2 | Being created | create | `too_many` | -1 Finished or cancelled | Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told. |  | `cm_SendSetHE` `msg_PamphletFault` | `he_AllocPamphlet:26` |
+| 3 | Being created | create | `target_protected` | -1 Finished or cancelled | The owner still pays 1 action point and crime 3 is recorded. | `blocked_msg = 1` | `gm_ModifyHealth` `gm_TryRecordCrime` `cm_SendSetHE` `msg_PamphletSchutzkreutz` | `he_AllocPamphlet:76` |
+| 4 | Being created | create |  | 0 Spreading | The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started. | `remaining = 768` | `gm_ModifyHealth` `gm_TryRecordCrime` `msg_PamphletTarget` `cm_SendSetHE` | `he_AllocPamphlet:85` |
 | 5 | 0 Spreading | tick | `replica \|\| !cmd_done` | 0 Spreading | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunPamphlet:18` |
 | 6 | 0 Spreading | tick | `!target_found` | -1 Finished or cancelled | The victim died or left during the campaign. The campaign ends. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunPamphlet:28` |
 | 7 | 0 Spreading | tick | `expired` | -1 Finished or cancelled | The 24 hours are over. A last group of townspeople is reached and the campaign ends. | `remaining = max(remaining - 16, 0)` | `cm_RequestCopyEntityData` `gm_AddTime` `cm_SendSetHE` | `he_RunPamphlet:69` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | he_StartPamphlet | Create handler, run once by he_AllocHandlungsEinheit. |
+| `create` | he_AllocPamphlet | Create handler, run once by he_AllocHandlungsEinheit. |
 | `tick` | he_Update dispatch | One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches or is dead: the framework writes action_state = -2 and due_time = now before the next dispatch. |
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunPamphlet` | C source | EXACT | GOLDTL `0x0054c500` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
-| `he_StartPamphlet` | C source | EXACT | GOLDTL `0x0054c240` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
+| `he_AllocPamphlet` | C source | EXACT | GOLDTL `0x0054c240` | [`he_events.c`](../../../../src/Develop/DieGildeAddOn/messages/he_events.c) |
 | `he_CancelInvalidBuildingAction` | C source | EXACT | GOLDTL `0x00546be0` | [`he.c`](../../../../src/Develop/DieGildeAddOn/messages/he.c) |
 
 ## Sub-machines

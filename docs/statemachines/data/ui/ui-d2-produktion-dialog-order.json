@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, 4, 3, building id) finds a type 4 action whose ware (+0xac) is this row's ware."
+      "doc": "he_ff_Handlung(2, 0, 4, 3, building id) finds a type 4 action whose ware (+0xac) is this row's ware."
     },
     {
       "name": "tutorial_ok",
@@ -220,7 +220,7 @@
       "to": "find-action",
       "src": "0x00594870",
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_fn_Handlung"
       ],
       "doc": "All ingredients are in stock."

@@ -101,7 +101,7 @@
     "machine": "ai-start-alchemistry-items"
   },
   {
-    "functions": ["ai_StartAmtsbewerbung"],
+    "functions": ["am_PssblAmtsbewerbung"],
     "verdict": "machine",
     "machine": "ai-start-amtsbewerbung"
   },
@@ -131,7 +131,7 @@
     "machine": "ai-start-bestechung"
   },
   {
-    "functions": ["ai_StartBetriebBauen"],
+    "functions": ["am_PssblBetriebBauen"],
     "verdict": "machine",
     "machine": "ai-start-betrieb-bauen"
   },
@@ -259,7 +259,7 @@
     "machine": "ai-start-kredit-nehmen"
   },
   {
-    "functions": ["ai_StartMeisterProduction"],
+    "functions": ["ai_CalcMeisterKraut"],
     "verdict": "machine",
     "machine": "ai-meister-start-production",
     "reason": "Its hour 8 and 13 reset code is also a source of ai-meister-building-update-hour-latch."
@@ -270,7 +270,7 @@
     "machine": "ai-start-objekt-kaufen"
   },
   {
-    "functions": ["ai_StartPamphlete"],
+    "functions": ["am_PssblPamphlet"],
     "verdict": "machine",
     "machine": "ai-start-pamphlete"
   },
@@ -285,7 +285,7 @@
     "machine": "ai-start-repair-building"
   },
   {
-    "functions": ["ai_StartSabotieren"],
+    "functions": ["am_PssblSabotieren"],
     "verdict": "machine",
     "machine": "ai-start-sabotieren"
   },
@@ -320,7 +320,7 @@
     "machine": "ai-start-theater"
   },
   {
-    "functions": ["ai_StartUpgradeZunft"],
+    "functions": ["am_PssblUpgradeZunft"],
     "verdict": "machine",
     "machine": "ai-start-upgrade-zunft"
   },
@@ -340,12 +340,12 @@
     "machine": "ai-start-use-object-ansehen"
   },
   {
-    "functions": ["ai_StartUseObjectAps"],
+    "functions": ["am_PssblUseObjAPS"],
     "verdict": "machine",
     "machine": "ai-method-use-object-aps"
   },
   {
-    "functions": ["ai_StartUseObjectGemeinheit"],
+    "functions": ["am_PssblUseObjGemeinheit"],
     "verdict": "machine",
     "machine": "ai-start-use-object-gemeinheit"
   },
@@ -411,42 +411,42 @@
     "machine": "ai-method-zunft-preismanipulation"
   },
   {
-    "functions": ["ai_StepEntityTurns"],
+    "functions": ["ai_UpdateNPCS"],
     "verdict": "machine",
     "machine": "ai-entity-turn-scheduler"
   },
   {
-    "functions": ["ai_UpdateAllEntityDrives"],
+    "functions": ["ai_BeduerfnisUpdate"],
     "verdict": "part-of",
     "machine": "ai-entity-drives",
     "reason": "Secondary source of the machine: the routine is one step or callback inside it."
   },
   {
-    "functions": ["ai_UpdateEntityDrives"],
+    "functions": ["ai_CalcBeduerfnisByTime"],
     "verdict": "machine",
     "machine": "ai-entity-drives"
   },
   {
-    "functions": ["ai_UpdateEntityFeud"],
+    "functions": ["ai_CalcMainTarget"],
     "verdict": "machine",
     "machine": "ai-entity-feud"
   },
   {
-    "functions": ["ai_UpdateEntityTurn"],
+    "functions": ["ai_CalcNPC"],
     "verdict": "machine",
     "machine": "ai-entity-turn",
     "reason": "Also a source of ai-entity-turn-scheduler."
   },
   {
-    "functions": ["ai_UpdateMeisterBuilding"],
+    "functions": ["ai_CalcMeisterHandwerk"],
     "verdict": "machine",
     "machine": "ai-meister-building-update",
     "reason": "Bit 0x100 is detailed in ai-meister-building-update-hour-latch."
   },
   {
-    "functions": ["ai_IsEntityTurnActive", "gm_IsNpcEntityState"],
+    "functions": ["ai_IsNPC", "ai_IsSimulated"],
     "verdict": "part-of",
     "machine": "ai-entity-turn",
-    "reason": "Holds ai_IsEntityTurnActive, the first test of the entity turn, and gm_IsNpcEntityState (kind byte 2 to 5), which entity-kind-lifecycle also uses."
+    "reason": "Holds ai_IsNPC, the first test of the entity turn, and ai_IsSimulated (kind byte 2 to 5), which entity-kind-lifecycle also uses."
   }
 ]

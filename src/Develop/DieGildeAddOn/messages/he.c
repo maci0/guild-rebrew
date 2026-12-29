@@ -773,7 +773,7 @@ int he_Open(void)
 	if (he_Register(1, (int) he_AllocDummyEvent, (int) he_RunDummyEvent) != 0) {
 		return 1;
 	}
-	if (he_RegisterEventHandlers() != 0) {
+	if (he_Open1() != 0) {
 		return 1;
 	}
 	if (he_Open2() != 0) {
@@ -902,7 +902,7 @@ unsigned int d2_EvictOldestActionPopupSlot(void)
 /* ADDRESS: GOLD 0x0053d950 */
 /* ADDRESS: GOLDDE 0x0053d6f0 */
 /* ADDRESS: GOLDDETL 0x0052bd20 */
-int d2_CreateActionPopupSlot(char* e, short x, short y, int form_path, int icon_id)
+int he_OpenForm(char* e, short x, short y, int form_path, int icon_id)
 {
 	int a;
 	int i;
@@ -1610,7 +1610,7 @@ HE_ACTION* he_fn_Handlung(void)
 
 /* ADDRESS: GOLDDETL 0x0052ca20 */
 /* ADDRESS: GOLDDE 0x0053e400 */
-HE_ACTION* he_StartHandlungSearch(int n, ...)
+HE_ACTION* he_ff_Handlung(int n, ...)
 {
 	va_list ap;
 	int i;
@@ -2069,7 +2069,7 @@ void he_FreeActionsByKind(unsigned short* record)
 {
 	void* entry;
 
-	entry = he_StartHandlungSearch(1, 2, *record);
+	entry = he_ff_Handlung(1, 2, *record);
 	while (entry != 0) {
 		he_CancelInvalidBuildingAction(entry);
 		entry = he_fn_Handlung();
@@ -2253,7 +2253,7 @@ void he_SupervisorEinwanderung(void)
 {
 	struct ACTION_MSG m;
 
-	if (he_StartHandlungSearch(1, 0, 0x6d) == 0) {
+	if (he_ff_Handlung(1, 0, 0x6d) == 0) {
 		memset(&m, 0, sizeof(m));
 		m.b4 = 0x6d;
 		m.fc = -1;
@@ -2270,7 +2270,7 @@ void he_SupervisorBarde(void)
 {
 	struct ACTION_MSG m;
 
-	if (he_StartHandlungSearch(1, 0, 0x6b) == 0) {
+	if (he_ff_Handlung(1, 0, 0x6b) == 0) {
 		memset(&m, 0, sizeof(m));
 		m.b4 = 0x6b;
 		m.fc = -1;
@@ -2287,7 +2287,7 @@ void he_SupervisorRunPoliticians(void)
 {
 	struct ACTION_MSG m;
 
-	if (he_StartHandlungSearch(1, 0, 0x7a) == 0) {
+	if (he_ff_Handlung(1, 0, 0x7a) == 0) {
 		memset(&m, 0, sizeof(m));
 		m.b4 = 0x7a;
 		m.fc = -1;
@@ -2310,8 +2310,7 @@ void he_SupervisorKirche(void)
 	found = 0;
 	memset(&m, 0, sizeof(m));
 	for (e = gm_StartFilteredEntitySearch(1, 5, 7); e != 0; e = gm_FindNextFilteredEntity()) {
-		for (p = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x2b); p != 0;
-			 p = (HE_ACTION_RECORD*) he_fn_Handlung()) {
+		for (p = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x2b); p != 0; p = (HE_ACTION_RECORD*) he_fn_Handlung()) {
 			if (p->f_10 == e->entity_id.s32) {
 				found = 1;
 				break;
@@ -2335,7 +2334,7 @@ void he_EnsureCityAction0x86And0xa2(void)
 {
 	struct msg_he_EnsureCityAction0x86And0xa2 m;
 
-	if (he_StartHandlungSearch(1, 0, 0x86) == 0) {
+	if (he_ff_Handlung(1, 0, 0x86) == 0) {
 		memset(&m, 0, sizeof(m));
 		m.b4 = 0x86;
 		m.f8 = *(int*) (gm_CityEntity + 4);
@@ -2344,7 +2343,7 @@ void he_EnsureCityAction0x86And0xa2(void)
 		m.pos = gm_ClockTimestampNow;
 		cm_SendCopyEntityData(&m);
 	}
-	if (he_StartHandlungSearch(1, 0, 0xa2) == 0) {
+	if (he_ff_Handlung(1, 0, 0xa2) == 0) {
 		memset(&m, 0, sizeof(m));
 		m.b4 = 0xa2;
 		m.f8 = *(int*) (gm_CityEntity + 4);
@@ -2366,7 +2365,7 @@ void he_EnsureAhmAction0x98(void)
 		AHM_ACTION_0X98_MSG msg;
 		char* slot;
 
-		if (he_StartHandlungSearch(2, 0, 0x98, 3, h->entity_id.s32) == 0 &&
+		if (he_ff_Handlung(2, 0, 0x98, 3, h->entity_id.s32) == 0 &&
 			(slot = ahm_GetWorkshopOwner((unsigned char*) h)) != 0) {
 			memset(&msg, 0, sizeof(msg));
 			msg.type = 0x98;
@@ -2388,8 +2387,7 @@ void he_TriggerCathedralEvent(void)
 
 	e = gm_StartFilteredEntitySearch(1, 5, 0xf);
 	if (e != 0 && e->slot_index.u16 != 0xffff) {
-		for (p = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x22); p != 0;
-			 p = (HE_ACTION_RECORD*) he_fn_Handlung()) {
+		for (p = (HE_ACTION_RECORD*) he_ff_Handlung(1, 0, 0x22); p != 0; p = (HE_ACTION_RECORD*) he_fn_Handlung()) {
 			if (p->f_10 == e->entity_id.s32) {
 				return;
 			}
@@ -3249,7 +3247,7 @@ void he_SupervisorPacht(void)
 	if (gm_RandomMod(4) != 0) {
 		return;
 	}
-	if (he_StartHandlungSearch(1, 0, 0x67) != 0) {
+	if (he_ff_Handlung(1, 0, 0x67) != 0) {
 		return;
 	}
 	a = (char*) gm_StartFilteredEntitySearch(1, 0, 0x20);
@@ -3394,7 +3392,7 @@ void he_MarktSupervisor(void)
 	struct msg_he_RestartMarktSupervisor m;
 	char* p;
 
-	p = (char*) he_StartHandlungSearch(1, 0, 0x3b);
+	p = (char*) he_ff_Handlung(1, 0, 0x3b);
 	if (p != 0) {
 		he_FreeHandlungsEinheit((HE_ACTION*) p);
 	}
@@ -3413,7 +3411,7 @@ void he_ClearActivePlayerActions(void)
 	struct msg_he_ClearActivePlayerActions m;
 	char* p;
 
-	p = (char*) he_StartHandlungSearch(1, 0, 0x73);
+	p = (char*) he_ff_Handlung(1, 0, 0x73);
 	if (p != 0) {
 		he_FreeHandlungsEinheit((HE_ACTION*) p);
 	}
@@ -3432,7 +3430,7 @@ void he_RestartAction0xa6(void)
 	struct msg_he_RestartAction0xa6 req_msg;
 	char* existing;
 
-	existing = (char*) he_StartHandlungSearch(1, 0, 0xa6);
+	existing = (char*) he_ff_Handlung(1, 0, 0xa6);
 	if (existing != 0) {
 		he_FreeHandlungsEinheit((HE_ACTION*) existing);
 	}

@@ -177,7 +177,7 @@
         "cm_RequestChangeAttribute",
         "cm_SendBlockCharacter",
         "ch_StartMovement",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "cm_SendSetHE",
         "he_PostEntityMessage",
         "sv_ZoomOut"

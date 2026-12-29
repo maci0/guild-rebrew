@@ -310,11 +310,11 @@
         "message_id = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_FreeHandlungsEinheit",
         "d3_FreeEventGfxSlot"
       ],
-      "doc": "The store can be used again, so work resumes and the warning disappears. The pending message action is freed (he_StartHandlungSearch(2, 0, 0x11, 3, serial)), +0xc8 cleared, the event gfx slot freed and last work time = due time. The same call continues with the due test of the working state.",
+      "doc": "The store can be used again, so work resumes and the warning disappears. The pending message action is freed (he_ff_Handlung(2, 0, 0x11, 3, serial)), +0xc8 cleared, the event gfx slot freed and last work time = due time. The same call continues with the due test of the working state.",
       "src": "0x00572267"
     }
   ],

@@ -57,7 +57,7 @@
       "init": 0,
       "min": 0,
       "max": 64,
-      "doc": "Result of he_CountActiveTradeActions."
+      "doc": "Result of ai_eval_CurrentTransporterCount."
     },
     {
       "name": "max_trades",
@@ -113,14 +113,14 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The entry test passed. Native returns 1 after the cart loop (0x48d5ee) and 0 when the entry test fails (0x48d5fc); ai_CalcMeisterLager ignores the value."
+      "doc": "The entry test passed. Native returns 1 after the cart loop (0x48d5ee) and 0 when the entry test fails (0x48d5fc); ai_CalcMeisterFern ignores the value."
     }
   ],
   "events": [
     {
       "id": "call",
       "label": "ai_MeisterTradeFernEinkaufByRecipe(o, req)",
-      "doc": "Called from ai_CalcMeisterLager."
+      "doc": "Called from ai_CalcMeisterFern."
     },
     {
       "id": "cart",
@@ -267,7 +267,7 @@
         "msg_skip = active_trades > max_trades"
       ],
       "calls": [
-        "he_CountActiveTradeActions",
+        "ai_eval_CurrentTransporterCount",
         "ai_GetMaxActiveTradeActions",
         "gm_CalcEntityInventoryStats",
         "gm_ff_Objekt"

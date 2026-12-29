@@ -633,7 +633,7 @@
         "ret = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_PostEntityMessage"
       ],
       "returns": "0",
@@ -687,7 +687,7 @@
         "ret = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_CalcPersonWealth",
         "cm_RequestTransferCurrencyNoKill",
         "he_PostEntityMessage"
@@ -743,7 +743,7 @@
         "ret = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_PostEntityMessage"
       ],
       "returns": "0",
@@ -786,7 +786,7 @@
         "ret = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_PostEntityMessage"
       ],
       "returns": "0",
@@ -840,7 +840,7 @@
         "ret = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "he_PostEntityMessage"
       ],
       "returns": "0",

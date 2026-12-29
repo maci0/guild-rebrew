@@ -65,10 +65,10 @@ stateDiagram-v2
 | 2 | Selected (returns 0x3a) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `am_PssblBerufsausbildung:1` |
 | 3 | Top-level call? | automatic | `pending != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `am_PssblBerufsausbildung:12` |
 | 4 | Top-level call? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `am_PssblBerufsausbildung:12` |
-| 5 | Partner record allows it? | automatic | `spouse_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `am_PssblBerufsausbildung:21` |
-| 6 | Partner record allows it? | automatic |  | Eligible child? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `am_PssblBerufsausbildung:21` |
-| 7 | Eligible child? | automatic | `!child_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `am_PssblBerufsausbildung:50` |
-| 8 | Eligible child? | automatic |  | Treasury >= 6 * fee? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `am_PssblBerufsausbildung:50` |
+| 5 | Partner record allows it? | automatic | `spouse_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `ai_IsSimulated` | `am_PssblBerufsausbildung:21` |
+| 6 | Partner record allows it? | automatic |  | Eligible child? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `ai_IsSimulated` | `am_PssblBerufsausbildung:21` |
+| 7 | Eligible child? | automatic | `!child_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `he_ff_Handlung` | `am_PssblBerufsausbildung:50` |
+| 8 | Eligible child? | automatic |  | Treasury >= 6 * fee? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `he_ff_Handlung` | `am_PssblBerufsausbildung:50` |
 | 9 | Treasury >= 6 * fee? | automatic | `treasury < fee * 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblBerufsausbildung:54` |
 | 10 | Treasury >= 6 * fee? | automatic |  | Choose profession | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `am_PssblBerufsausbildung:57` |
 | 11 | Choose profession | automatic | `kind5` | Selected (returns 0x3a) | Probes 16 slots at table entry +0x74 from a random start for a nonzero index with a zero byte; keeps the random 1..15 value when none is found. | `prof_source = 2`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetEntityTableEntry` `gm_RandomMod` `gm_GetRangeStatId` | `am_PssblBerufsausbildung:59` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `pending` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `busy` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `kind5` | input | bool | 0 |  | Entity byte +2 == 5. |
-| `spouse_blocks` | input | bool | 0 |  | Entity is not kind 5 and the record at +0x5c is kind 5, 6 or 7, or has byte +9 == 0 and gm_IsNpcEntityState != 0. |
+| `spouse_blocks` | input | bool | 0 |  | Entity is not kind 5 and the record at +0x5c is kind 5, 6 or 7, or has byte +9 == 0 and ai_IsSimulated != 0. |
 | `child_found` | input | bool | 1 |  | One of the five children at +0x68 is alive, has age + 4 >= float +0x20, has no profession (+0x164 == 0) and no active action 0x5e. |
 | `fee` | input | int | 300 |  | wealth * 0.015 (flt_0_015). |
 | `treasury` | input | int | 5000 |  | gm_GetSeasonTreasury(entity, active town). |

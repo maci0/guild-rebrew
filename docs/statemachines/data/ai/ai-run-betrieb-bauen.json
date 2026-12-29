@@ -108,7 +108,7 @@
         "msg = 0"
       ],
       "calls": [
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "gm_BuyBuilding"
       ],
       "returns": "0x13",
@@ -127,7 +127,7 @@
       "doc": "The sale was withdrawn or completed by someone else.",
       "src": "am_ExecBetriebBauen:8",
       "calls": [
-        "he_StartHandlungSearch"
+        "he_ff_Handlung"
       ]
     },
     {

@@ -45,7 +45,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 2, local slot, 0, 0x60) found a running training action."
+      "doc": "he_ff_Handlung(2, 2, local slot, 0, 0x60) found a running training action."
     },
     {
       "name": "points",

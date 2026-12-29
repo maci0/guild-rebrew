@@ -120,7 +120,7 @@
       "calls": [
         "d2_ClearWindowChildren",
         "gm_StartFilteredEntitySearch",
-        "he_StartHandlungSearch",
+        "he_ff_Handlung",
         "d2_GetWindowListItem"
       ],
       "doc": "The rows are filled with every building that is flagged for sale, so the list matches the current market.",
