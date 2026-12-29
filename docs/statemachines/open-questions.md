@@ -4324,7 +4324,7 @@ instruction, and edition differences.
 ### [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md)
 
 - Software drawing takes GOLD 0x0043b080 instead. It walks the same list from the end, calls a rasteriser per face through the table at 0x00fe75e0 and keeps no batch.
-- Single triangles of a clipped face are dropped again when they face away from the camera (0x0043afce).
+- Single triangles of a clipped face are dropped again when they face away from the camera (0x0043afce). The volatile read of the reversed-face bit preserves the native order of the winding check. DrawPolys_D3D verifies as RELOC in both DirectDraw editions.
 - Bit 0 of the texture flags at +0x68 makes the renderer take texture positions from the vertex (+0x20) instead of the face.
 - Texture scrolling adds table values from 0x00fb9120 and 0x00fb90a0, indexed by the texture bytes +0x69 and +0x6a, to the positions.
 

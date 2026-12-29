@@ -1788,8 +1788,8 @@ Game functions cited as the source of a machine.
 | `dd_StopDrawing` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
 | `dl1quant` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | EXACT |
 | `dl1quant` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | EXACT |
-| `DrawPolys_D3D` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NO_SOURCE |
-| `DrawPolys_D3D` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | NO_SOURCE |
+| `DrawPolys_D3D` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
+| `DrawPolys_D3D` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | RELOC |
 | `ecmd_AttachAnim` | [Missions, scripts and debug keys](machines/game-rules/map-game-rules-missions.md) | source | EXACT |
 | `ecmd_AttachAnim` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |
 | `ecmd_AttachAnimLooped` | [Script command ecmd_AttachAnim wait](machines/game-rules/script-attach-anim-wait.md) | source | EXACT |

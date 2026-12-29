@@ -2434,7 +2434,8 @@ void DrawPolys_D3D(void)
 					vertex = list[k + 1];
 					D3_EMIT_CLIPPED_VERTEX(next++, vertex);
 					count += 3;
-					if ((int) (triangle->one_sided - triangle->reversed - planes->mirrored) == 1 &&
+					if (triangle->one_sided - ((volatile D3_QUEUE_TRIANGLE*) triangle)->reversed - planes->mirrored ==
+							1 &&
 						(fan.y - third->y) * (fan.x - second->x) < (fan.y - second->y) * (fan.x - third->x)) {
 						next -= 3;
 						count -= 3;
