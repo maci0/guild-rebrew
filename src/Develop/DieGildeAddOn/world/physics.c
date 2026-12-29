@@ -179,52 +179,55 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 	int map, remain, n, x, y, nx, ny, hit;
 	gravity = flt_9_81 * flt_inv_74;
 	map = (*(int*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0));
-	if (obj->f_5c != 1) {
+	if (obj->state != 1) {
 		return 0;
 	}
-	remain = gm_GameTicks - obj->f_60;
+	remain = gm_GameTicks - obj->lastTick;
 	if (!d3sm_3D2SuperMap((float*) map, &obj->positionX, &x, &y, &height)) {
-		obj->f_5c = 3;
-		obj->f_58.s32 = 0;
+		obj->state = 3;
+		obj->impactEnergy.s32 = 0;
 		return 0;
 	}
-	fx = (((((obj->f_40 > 0.0f) ? 1.0f : -1.0f) * (obj->f_50 * obj->f_40 * obj->f_40)) * d3_ProjectileTimeScale) *
+	fx = (((((obj->windVelocityX > 0.0f) ? 1.0f : -1.0f) * (obj->dragArea * obj->windVelocityX * obj->windVelocityX)) *
+		   d3_ProjectileTimeScale) *
 		  flt_1_2) *
 		 0.5f;
-	fy = (((((obj->f_44 > 0.0f) ? 1.0f : -1.0f) * (obj->f_44 * obj->f_44 * obj->f_50)) * d3_ProjectileTimeScale) *
+	fy = (((((obj->windVelocityY > 0.0f) ? 1.0f : -1.0f) * (obj->windVelocityY * obj->windVelocityY * obj->dragArea)) *
+		   d3_ProjectileTimeScale) *
 		  flt_1_2) *
 		 0.5f;
-	fz = (((((obj->f_48 > 0.0f) ? 1.0f : -1.0f) * (obj->f_50 * obj->f_48 * obj->f_48)) * d3_ProjectileTimeScale) *
+	fz = (((((obj->windVelocityZ > 0.0f) ? 1.0f : -1.0f) * (obj->dragArea * obj->windVelocityZ * obj->windVelocityZ)) *
+		   d3_ProjectileTimeScale) *
 		  flt_1_2) *
 		 0.5f;
 	n = 0;
 	drag[0] = fx;
 	drag[1] = fy;
 	drag[2] = fz;
-	initial[0] = ((1.0f / obj->f_54) * drag[0]) * flt_inv_74;
-	initial[1] = ((1.0f / obj->f_54) * drag[1]) * flt_inv_74;
-	initial[2] = ((1.0f / obj->f_54) * drag[2]) * flt_inv_74;
+	initial[0] = ((1.0f / obj->mass) * drag[0]) * flt_inv_74;
+	initial[1] = ((1.0f / obj->mass) * drag[1]) * flt_inv_74;
+	initial[2] = ((1.0f / obj->mass) * drag[2]) * flt_inv_74;
 	while (n < remain) {
-		drag[3] = (((((obj->velocityX > 0.0f) ? 1.0f : -1.0f) * (obj->velocityX * obj->velocityX * obj->f_50)) *
+		drag[3] = (((((obj->velocityX > 0.0f) ? 1.0f : -1.0f) * (obj->velocityX * obj->velocityX * obj->dragArea)) *
 					d3_ProjectileTimeScale) *
 				   flt_1_2) *
 				  0.5f;
-		drag[4] = (((((obj->velocityY > 0.0f) ? 1.0f : -1.0f) * (obj->f_50 * obj->velocityY * obj->velocityY)) *
+		drag[4] = (((((obj->velocityY > 0.0f) ? 1.0f : -1.0f) * (obj->dragArea * obj->velocityY * obj->velocityY)) *
 					d3_ProjectileTimeScale) *
 				   flt_1_2) *
 				  0.5f;
 		gx = (obj->velocityZ > 0.0f) ? 1.0f : -1.0f;
-		drag[5] = obj->f_50;
+		drag[5] = obj->dragArea;
 		drag[5] = drag[5] * obj->velocityZ * obj->velocityZ * gx * (double) d3_ProjectileTimeScale;
 		drag[5] = drag[5] * flt_1_2 * 0.5f;
-		step[0] = 1.0f / obj->f_54 * drag[3] * (double) flt_inv_74;
-		step[1] = 1.0f / obj->f_54 * drag[4] * (double) flt_inv_74;
-		step[2] = (1.0f / obj->f_54 * drag[5]) * flt_inv_74;
+		step[0] = 1.0f / obj->mass * drag[3] * (double) flt_inv_74;
+		step[1] = 1.0f / obj->mass * drag[4] * (double) flt_inv_74;
+		step[2] = (1.0f / obj->mass * drag[5]) * flt_inv_74;
 		next[0] = obj->positionX;
 		next[1] = obj->positionY;
 		next[2] = obj->positionZ;
-		obj->f_60 += 1;
-		obj->f_64.s32 += 1;
+		obj->lastTick += 1;
+		obj->flightTicks.s32 += 1;
 		obj->velocityX += step[0];
 		obj->velocityX += initial[0];
 		obj->velocityY -= gravity;
@@ -239,16 +242,16 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 		next[1] = disp[1] + next[1];
 		next[2] = disp[2] + next[2];
 		if (d3_TraceTerrainSegment((void*) map, (VECTOR3*) &obj->positionX, (VECTOR3*) next, x, y, &nx, &ny) &&
-			obj->f_64.u32 > 0x32) {
+			obj->flightTicks.u32 > 0x32) {
 			obj->positionX = next[0];
-			obj->f_5c = 2;
+			obj->state = 2;
 			obj->positionY = next[1];
 			obj->positionZ = next[2];
-			obj->f_58.f32 = (((obj->velocityZ * obj->velocityZ + obj->velocityY * obj->velocityY) +
-							  obj->velocityX * obj->velocityX) *
-								 0.5f +
-							 100.0f) *
-							obj->f_54;
+			obj->impactEnergy.f32 = (((obj->velocityZ * obj->velocityZ + obj->velocityY * obj->velocityY) +
+									  obj->velocityX * obj->velocityX) *
+										 0.5f +
+									 100.0f) *
+									obj->mass;
 			return 0;
 		}
 		obj->positionX = next[0];
@@ -270,52 +273,55 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 	int map, remain, n, x, y, nx, ny, hit;
 	gravity = flt_9_81 * flt_inv_148;
 	map = (*(int*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0));
-	if (obj->f_5c != 1) {
+	if (obj->state != 1) {
 		return 0;
 	}
-	remain = gm_GameTicks - obj->f_60;
+	remain = gm_GameTicks - obj->lastTick;
 	if (!d3sm_3D2SuperMap((float*) map, &obj->positionX, &x, &y, &height)) {
-		obj->f_5c = 3;
-		obj->f_58.s32 = 0;
+		obj->state = 3;
+		obj->impactEnergy.s32 = 0;
 		return 0;
 	}
-	fx = (((((obj->f_40 > 0.0f) ? 1.0f : -1.0f) * (obj->f_50 * obj->f_40 * obj->f_40)) * d3_ProjectileTimeScale) *
+	fx = (((((obj->windVelocityX > 0.0f) ? 1.0f : -1.0f) * (obj->dragArea * obj->windVelocityX * obj->windVelocityX)) *
+		   d3_ProjectileTimeScale) *
 		  flt_1_2) *
 		 0.5f;
-	fy = (((((obj->f_44 > 0.0f) ? 1.0f : -1.0f) * (obj->f_44 * obj->f_44 * obj->f_50)) * d3_ProjectileTimeScale) *
+	fy = (((((obj->windVelocityY > 0.0f) ? 1.0f : -1.0f) * (obj->windVelocityY * obj->windVelocityY * obj->dragArea)) *
+		   d3_ProjectileTimeScale) *
 		  flt_1_2) *
 		 0.5f;
-	fz = (((((obj->f_48 > 0.0f) ? 1.0f : -1.0f) * (obj->f_50 * obj->f_48 * obj->f_48)) * d3_ProjectileTimeScale) *
+	fz = (((((obj->windVelocityZ > 0.0f) ? 1.0f : -1.0f) * (obj->dragArea * obj->windVelocityZ * obj->windVelocityZ)) *
+		   d3_ProjectileTimeScale) *
 		  flt_1_2) *
 		 0.5f;
 	n = 0;
 	drag[0] = fx;
 	drag[1] = fy;
 	drag[2] = fz;
-	initial[0] = ((1.0f / obj->f_54) * drag[0]) * flt_inv_148;
-	initial[1] = ((1.0f / obj->f_54) * drag[1]) * flt_inv_148;
-	initial[2] = ((1.0f / obj->f_54) * drag[2]) * flt_inv_148;
+	initial[0] = ((1.0f / obj->mass) * drag[0]) * flt_inv_148;
+	initial[1] = ((1.0f / obj->mass) * drag[1]) * flt_inv_148;
+	initial[2] = ((1.0f / obj->mass) * drag[2]) * flt_inv_148;
 	while (n < remain) {
-		drag[3] = (((((obj->velocityX > 0.0f) ? 1.0f : -1.0f) * (obj->velocityX * obj->velocityX * obj->f_50)) *
+		drag[3] = (((((obj->velocityX > 0.0f) ? 1.0f : -1.0f) * (obj->velocityX * obj->velocityX * obj->dragArea)) *
 					d3_ProjectileTimeScale) *
 				   flt_1_2) *
 				  0.5f;
-		drag[4] = (((((obj->velocityY > 0.0f) ? 1.0f : -1.0f) * (obj->f_50 * obj->velocityY * obj->velocityY)) *
+		drag[4] = (((((obj->velocityY > 0.0f) ? 1.0f : -1.0f) * (obj->dragArea * obj->velocityY * obj->velocityY)) *
 					d3_ProjectileTimeScale) *
 				   flt_1_2) *
 				  0.5f;
 		gx = (obj->velocityZ > 0.0f) ? 1.0f : -1.0f;
-		drag[5] = obj->f_50;
+		drag[5] = obj->dragArea;
 		drag[5] = drag[5] * obj->velocityZ * obj->velocityZ * gx * (double) d3_ProjectileTimeScale;
 		drag[5] = drag[5] * flt_1_2 * 0.5f;
-		step[0] = 1.0f / obj->f_54 * drag[3] * (double) flt_inv_148;
-		step[1] = 1.0f / obj->f_54 * drag[4] * (double) flt_inv_148;
-		step[2] = (1.0f / obj->f_54 * drag[5]) * flt_inv_148;
+		step[0] = 1.0f / obj->mass * drag[3] * (double) flt_inv_148;
+		step[1] = 1.0f / obj->mass * drag[4] * (double) flt_inv_148;
+		step[2] = (1.0f / obj->mass * drag[5]) * flt_inv_148;
 		next[0] = obj->positionX;
 		next[1] = obj->positionY;
 		next[2] = obj->positionZ;
-		obj->f_60 += 1;
-		obj->f_64.s32 += 1;
+		obj->lastTick += 1;
+		obj->flightTicks.s32 += 1;
 		obj->velocityX += step[0];
 		obj->velocityX += initial[0];
 		obj->velocityY -= gravity;
@@ -330,14 +336,14 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 		next[1] = disp[1] + next[1];
 		next[2] = disp[2] + next[2];
 		if (d3_TraceTerrainSegment((void*) map, (VECTOR3*) &obj->positionX, (VECTOR3*) next, x, y, &nx, &ny) &&
-			obj->f_64.u32 > 0x32) {
+			obj->flightTicks.u32 > 0x32) {
 			obj->positionX = next[0];
-			obj->f_5c = 2;
+			obj->state = 2;
 			obj->positionY = next[1];
 			obj->positionZ = next[2];
-			obj->f_58.f32 =
+			obj->impactEnergy.f32 =
 				(obj->velocityZ * obj->velocityZ + obj->velocityY * obj->velocityY + obj->velocityX * obj->velocityX) *
-				obj->f_54 * 0.5f;
+				obj->mass * 0.5f;
 			return 0;
 		}
 		obj->positionX = next[0];
@@ -378,29 +384,31 @@ int d3_StepBallisticProjectile(D3_PROJECTILE_ENTRY* entry)
 	obj = (D3_PROJECTILE_ENTRY*) entry;
 	map = (*(int*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0));
 	step = flt_9_81 * flt_inv_74;
-	inv = flt_inv_74 / obj->f_54;
-	if (obj->f_5c != 1) {
+	inv = flt_inv_74 / obj->mass;
+	if (obj->state != 1) {
 		return 0;
 	}
-	remain = gm_GameTicks - obj->f_60;
+	remain = gm_GameTicks - obj->lastTick;
 	if (d3sm_3D2SuperMap((float*) map, &obj->positionX, &ox, &oy, &h) == 0) {
-		obj->f_5c = 3;
-		obj->f_58.s32 = 0;
+		obj->state = 3;
+		obj->impactEnergy.s32 = 0;
 		return 0;
 	}
-	f.x = (obj->f_50 * obj->f_40 * obj->f_40 * (obj->f_40 > 0.0f ? 1.0f : -1.0f) * flt_1_2 * d3_ProjectileTimeScale) *
+	f.x = (obj->dragArea * obj->windVelocityX * obj->windVelocityX * (obj->windVelocityX > 0.0f ? 1.0f : -1.0f) *
+		   flt_1_2 * d3_ProjectileTimeScale) *
 		  0.5f;
-	f.y = ((obj->f_44 > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * obj->f_44 * obj->f_44 *
-		  0.5f;
-	f.z = (obj->f_50 * obj->f_48 * obj->f_48 * (obj->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * flt_1_2) *
+	f.y = ((obj->windVelocityY > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) *
+		  obj->windVelocityY * obj->windVelocityY * 0.5f;
+	f.z = (obj->dragArea * obj->windVelocityZ * obj->windVelocityZ * (obj->windVelocityZ > 0.0f ? 1.0f : -1.0f) *
+		   d3_ProjectileTimeScale * flt_1_2) *
 		  0.5f;
 	for (n = 0; n < remain; n++) {
 		v.x = obj->velocityX;
 		v.y = obj->velocityY;
 		v.z = obj->velocityZ;
-		q.x = ((v.x > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.x * v.x * 0.5f;
-		q.y = ((v.y > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.y * v.y * 0.5f;
-		q.z = ((v.z > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.z * v.z * 0.5f;
+		q.x = ((v.x > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.x * v.x * 0.5f;
+		q.y = ((v.y > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.y * v.y * 0.5f;
+		q.z = ((v.z > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.z * v.z * 0.5f;
 		m.x = q.x + f.x;
 		m.y = q.y + f.y;
 		m.z = q.z + f.z;
@@ -411,9 +419,9 @@ int d3_StepBallisticProjectile(D3_PROJECTILE_ENTRY* entry)
 		v.x = m.x + v.x;
 		v.y = m.y + v.y;
 		v.z = m.z + v.z;
-		q.x = ((v.x > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.x * v.x * 0.5f;
-		q.y = ((v.y > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.y * v.y * 0.5f;
-		q.z = (v.z > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2 * v.z * v.z * 0.5f;
+		q.x = ((v.x > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.x * v.x * 0.5f;
+		q.y = ((v.y > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.y * v.y * 0.5f;
+		q.z = (v.z > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2 * v.z * v.z * 0.5f;
 		t.x = q.x + f.x;
 		t.y = q.y + f.y;
 		t.z = q.z + f.z;
@@ -433,8 +441,8 @@ int d3_StepBallisticProjectile(D3_PROJECTILE_ENTRY* entry)
 		pf.x = obj->positionX;
 		pf.y = obj->positionY;
 		pf.z = obj->positionZ;
-		obj->f_60++;
-		obj->f_64.s32++;
+		obj->lastTick++;
+		obj->flightTicks.s32++;
 		d.x = obj->velocityX * flt_inches_per_meter * flt_inv_74;
 		d.y = obj->velocityY * flt_inches_per_meter * flt_inv_74;
 		d.z = obj->velocityZ * flt_inches_per_meter * flt_inv_74;
@@ -442,14 +450,14 @@ int d3_StepBallisticProjectile(D3_PROJECTILE_ENTRY* entry)
 		pf.y = d.y + pf.y;
 		pf.z = d.z + pf.z;
 		if (d3_TraceTerrainSegment((void*) map, (VECTOR3*) &obj->positionX, (VECTOR3*) &pf, ox, oy, &nx, &ny) != 0 &&
-			obj->f_64.u32 > 0x32) {
+			obj->flightTicks.u32 > 0x32) {
 			obj->positionX = pf.x;
-			obj->f_5c = 2;
+			obj->state = 2;
 			obj->positionY = pf.y;
 			obj->positionZ = pf.z;
-			obj->f_58.f32 =
+			obj->impactEnergy.f32 =
 				(obj->velocityZ * obj->velocityZ + obj->velocityY * obj->velocityY + obj->velocityX * obj->velocityX) *
-				obj->f_54 * 0.5f;
+				obj->mass * 0.5f;
 			return 0;
 		}
 		obj->positionX = pf.x;
@@ -487,29 +495,31 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 
 	map = (*(int*) ((char*) &d3_SceneCtxData.d3_Universes + 0xb0));
 	step = flt_9_81 * flt_inv_148;
-	inv = flt_inv_148 / obj->f_54;
-	if (obj->f_5c != 1) {
+	inv = flt_inv_148 / obj->mass;
+	if (obj->state != 1) {
 		return 0;
 	}
-	remain = gm_GameTicks - obj->f_60;
+	remain = gm_GameTicks - obj->lastTick;
 	if (d3sm_3D2SuperMap((float*) map, &obj->positionX, &ox, &oy, &h) == 0) {
-		obj->f_5c = 3;
-		obj->f_58.s32 = 0;
+		obj->state = 3;
+		obj->impactEnergy.s32 = 0;
 		return 0;
 	}
-	f.x = (obj->f_50 * obj->f_40 * obj->f_40) * (obj->f_40 > 0.0f ? 1.0f : -1.0f) * flt_1_2 * d3_ProjectileTimeScale;
+	f.x = (obj->dragArea * obj->windVelocityX * obj->windVelocityX) * (obj->windVelocityX > 0.0f ? 1.0f : -1.0f) *
+		  flt_1_2 * d3_ProjectileTimeScale;
 	f.x *= 0.5f;
-	f.y = ((obj->f_44 > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * obj->f_44 * obj->f_44 *
-		  0.5f;
-	f.z = (obj->f_50 * obj->f_48 * obj->f_48) * (obj->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * flt_1_2;
+	f.y = ((obj->windVelocityY > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) *
+		  obj->windVelocityY * obj->windVelocityY * 0.5f;
+	f.z = (obj->dragArea * obj->windVelocityZ * obj->windVelocityZ) * (obj->windVelocityZ > 0.0f ? 1.0f : -1.0f) *
+		  d3_ProjectileTimeScale * flt_1_2;
 	f.z *= 0.5f;
 	for (n = 0; n < remain; n++) {
 		v.x = obj->velocityX;
 		v.y = obj->velocityY;
 		v.z = obj->velocityZ;
-		q.x = ((v.x > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.x * v.x * 0.5f;
-		q.y = ((v.y > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.y * v.y * 0.5f;
-		q.z = ((v.z > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.z * v.z * 0.5f;
+		q.x = ((v.x > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.x * v.x * 0.5f;
+		q.y = ((v.y > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.y * v.y * 0.5f;
+		q.z = ((v.z > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.z * v.z * 0.5f;
 		m.x = q.x + f.x;
 		m.y = q.y + f.y;
 		m.z = q.z + f.z;
@@ -520,9 +530,9 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		v.x = m.x + v.x;
 		v.y = m.y + v.y;
 		v.z = m.z + v.z;
-		q.x = ((v.x > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.x * v.x * 0.5f;
-		q.y = ((v.y > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2) * v.y * v.y * 0.5f;
-		q.z = (v.z > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * flt_1_2 * v.z * v.z * 0.5f;
+		q.x = ((v.x > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.x * v.x * 0.5f;
+		q.y = ((v.y > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2) * v.y * v.y * 0.5f;
+		q.z = (v.z > 0.0f ? 1.0f : -1.0f) * obj->dragArea * d3_ProjectileTimeScale * flt_1_2 * v.z * v.z * 0.5f;
 		t.x = q.x + f.x;
 		t.y = q.y + f.y;
 		t.z = q.z + f.z;
@@ -542,8 +552,8 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		pf.x = obj->positionX;
 		pf.y = obj->positionY;
 		pf.z = obj->positionZ;
-		obj->f_60++;
-		obj->f_64.s32++;
+		obj->lastTick++;
+		obj->flightTicks.s32++;
 		d.x = obj->velocityX * flt_inches_per_meter * flt_inv_148;
 		d.y = obj->velocityY * flt_inches_per_meter * flt_inv_148;
 		d.z = obj->velocityZ * flt_inches_per_meter * flt_inv_148;
@@ -551,14 +561,14 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		pf.y = d.y + pf.y;
 		pf.z = d.z + pf.z;
 		if (d3_TraceTerrainSegment((void*) map, (VECTOR3*) &obj->positionX, (VECTOR3*) &pf.x, ox, oy, &nx, &ny) != 0 &&
-			obj->f_64.u32 > 0x32) {
-			obj->f_5c = 2;
+			obj->flightTicks.u32 > 0x32) {
+			obj->state = 2;
 			obj->positionX = pf.x;
 			obj->positionY = pf.y;
 			obj->positionZ = pf.z;
-			obj->f_58.f32 =
+			obj->impactEnergy.f32 =
 				(obj->velocityZ * obj->velocityZ + obj->velocityY * obj->velocityY + obj->velocityX * obj->velocityX) *
-				obj->f_54 * 0.5f;
+				obj->mass * 0.5f;
 			return 0;
 		}
 		obj->positionX = pf.x;

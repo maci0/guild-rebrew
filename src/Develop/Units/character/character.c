@@ -1247,7 +1247,7 @@ void ch_Updatelowpoly(char* obj)
 					return;
 				}
 				*(int*) (*(char**) (*(char**) (obj + 0x22c) + 0x1cc) + 0x328) = **(int**) (obj + 0x70);
-				((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
+				((D3_BUILDING_ANIM_SLOT*) anim)->update_interval.s32 = -1;
 				return;
 			}
 			if (*(char**) (obj + 0x70) == 0 && *(char**) (*(char**) (*(char**) (obj + 0x22c) + 0x1cc) + 0x390) != 0) {
@@ -1671,10 +1671,10 @@ char* ch_AttachMotion(char* obj, int kind)
 		}
 	}
 	if (d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)) == 0) {
-		((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
+		((D3_BUILDING_ANIM_SLOT*) anim)->update_interval.s32 = -1;
 	}
 	else {
-		((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = ch_AttachFrameValue;
+		((D3_BUILDING_ANIM_SLOT*) anim)->update_interval.s32 = ch_AttachFrameValue;
 	}
 	return anim;
 }
@@ -2160,11 +2160,11 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 			return 0;
 		}
 		if (d3t_GetUniverseByPtr((void*) *(int*) (obj + 0x88)) == 0) {
-			((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
+			((D3_BUILDING_ANIM_SLOT*) anim)->update_interval.s32 = -1;
 		}
 		else {
 			int frame = ch_AttachFrameValue;
-			((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = frame;
+			((D3_BUILDING_ANIM_SLOT*) anim)->update_interval.s32 = frame;
 		}
 	}
 	*(char**) (obj + 0x70) = anim;

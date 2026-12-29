@@ -116,8 +116,8 @@ void d3a_UpdateObjectManual(char* node, char* an, int t, int key, int flags)
 	float acc[4];
 
 	keylen = (*(struct AnimFrame**) (*(char**) ((an) + 0x68) + 0x15c))[key].len;
-	cur = ((D3_BUILDING_ANIM_SLOT*) an)->f_c;
-	curt = ((D3_BUILDING_ANIM_SLOT*) an)->f_10;
+	cur = ((D3_BUILDING_ANIM_SLOT*) an)->start_frame;
+	curt = ((D3_BUILDING_ANIM_SLOT*) an)->start_time;
 	curlen = (*(struct AnimFrame**) (*(char**) ((an) + 0x68) + 0x15c))[cur].len;
 	if (t == curt && key == cur) {
 		return;
@@ -175,8 +175,8 @@ void d3a_UpdateObjectManual(char* node, char* an, int t, int key, int flags)
 		d[2] += *(float*) (node + 0x54);
 		d3_SetObjectPosition(node, (int*) d);
 	}
-	((D3_BUILDING_ANIM_SLOT*) an)->f_c = key;
-	((D3_BUILDING_ANIM_SLOT*) an)->f_10 = t;
+	((D3_BUILDING_ANIM_SLOT*) an)->start_frame = key;
+	((D3_BUILDING_ANIM_SLOT*) an)->start_time = t;
 }
 
 /* --- d3a_UpdateDummyIndices.c --- */

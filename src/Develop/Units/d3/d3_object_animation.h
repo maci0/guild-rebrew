@@ -5,55 +5,55 @@
 #pragma pack(push, 1)
 /* SIZE 0x44 */
 typedef struct D3_OBJECT_ANIMATION {
-	int f_0; /* +0x000 */
-	int f_4; /* +0x004 */
-	int f_8; /* +0x008 */
-	int f_c; /* +0x00c */
-	union {  /* +0x010 */
+	int key_count;  /* +0x000 */
+	int frame;      /* +0x004 */
+	int next_frame; /* +0x008 */
+	int time;       /* +0x00c */
+	union {         /* +0x010 */
 		int s32;
 		unsigned int u32;
-	} f_10;
+	} update_interval;
 	union { /* +0x014 */
 		float f32;
 		int s32;
-	} f_14;
+	} position_x;
 	union { /* +0x018 */
 		float f32;
 		int s32;
-	} f_18;
+	} position_y;
 	union { /* +0x01c */
 		float f32;
 		int s32;
-	} f_1c;
+	} position_z;
 	union { /* +0x020 */
 		float f32;
 		int s32;
-	} f_20;
+	} rotation_x;
 	union { /* +0x024 */
 		float f32;
 		int s32;
-	} f_24;
+	} rotation_y;
 	union { /* +0x028 */
 		float f32;
 		int s32;
-	} f_28;
-	unsigned char f_2c;        /* +0x02c */
-	unsigned char f_2d;        /* +0x02d */
-	unsigned char pad_2e[0x6]; /* +0x02e */
-	unsigned char f_34;        /* +0x034 */
-	unsigned char pad_35[0x3]; /* +0x035 */
-	union {                    /* +0x038 */
+	} rotation_z;
+	unsigned char options_mode;        /* +0x02c */
+	unsigned char options_layer;       /* +0x02d */
+	unsigned char pad_2e[0x6];         /* +0x02e */
+	unsigned char options_blend_flags; /* +0x034 */
+	unsigned char pad_35[0x3];         /* +0x035 */
+	union {                            /* +0x038 */
 		float f32;
 		int s32;
-	} f_38;
+	} speed;
 	union { /* +0x03c */
 		float f32;
 		int s32;
-	} f_3c;
+	} time_rest;
 	union { /* +0x040 */
 		char* p;
 		int s32;
-	} f_40;
+	} keys;
 } D3_OBJECT_ANIMATION;
 #pragma pack(pop)
 

@@ -2455,31 +2455,32 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 			((unsigned char*) r)[0x34] =
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2) ^ ((unsigned char*) r)[0x34];
 			n = bio_rd_array_quick(h, 0x58, (void**) (r + 0x40));
-			if (n != ((D3_OBJECT_ANIMATION*) r)->f_0) {
+			if (n != ((D3_OBJECT_ANIMATION*) r)->key_count) {
 				err_Inform("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
 			}
-			*(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + (((D3_OBJECT_ANIMATION*) r)->f_0 - 1) * 0x58) =
-				*(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + (((D3_OBJECT_ANIMATION*) r)->f_0 - 2) * 0x58);
-			((D3_OBJECT_ANIMATION*) r)->f_14.s32 = *(int*) (object + 0x4c);
-			((D3_OBJECT_ANIMATION*) r)->f_18.s32 = *(int*) (object + 0x50);
-			((D3_OBJECT_ANIMATION*) r)->f_1c.s32 = *(int*) (object + 0x54);
-			((D3_OBJECT_ANIMATION*) r)->f_20.s32 = *(int*) (object + 0x84);
-			((D3_OBJECT_ANIMATION*) r)->f_24.s32 = *(int*) (object + 0x88);
-			((D3_OBJECT_ANIMATION*) r)->f_28.s32 = *(int*) (object + 0x8c);
-			for (i = 0; i < ((D3_OBJECT_ANIMATION*) r)->f_0; i++) {
-				*(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + i * 0x58) *= 3;
+			*(int*) (((D3_OBJECT_ANIMATION*) r)->keys.p + (((D3_OBJECT_ANIMATION*) r)->key_count - 1) * 0x58) =
+				*(int*) (((D3_OBJECT_ANIMATION*) r)->keys.p + (((D3_OBJECT_ANIMATION*) r)->key_count - 2) * 0x58);
+			((D3_OBJECT_ANIMATION*) r)->position_x.s32 = *(int*) (object + 0x4c);
+			((D3_OBJECT_ANIMATION*) r)->position_y.s32 = *(int*) (object + 0x50);
+			((D3_OBJECT_ANIMATION*) r)->position_z.s32 = *(int*) (object + 0x54);
+			((D3_OBJECT_ANIMATION*) r)->rotation_x.s32 = *(int*) (object + 0x84);
+			((D3_OBJECT_ANIMATION*) r)->rotation_y.s32 = *(int*) (object + 0x88);
+			((D3_OBJECT_ANIMATION*) r)->rotation_z.s32 = *(int*) (object + 0x8c);
+			for (i = 0; i < ((D3_OBJECT_ANIMATION*) r)->key_count; i++) {
+				*(int*) (((D3_OBJECT_ANIMATION*) r)->keys.p + i * 0x58) *= 3;
 			}
 			if (((unsigned char*) r)[0x2d] & 2) {
-				n = ((D3_OBJECT_ANIMATION*) r)->f_0;
+				n = ((D3_OBJECT_ANIMATION*) r)->key_count;
 				i = n - 1;
-				((D3_OBJECT_ANIMATION*) r)->f_4 = i;
-				((D3_OBJECT_ANIMATION*) r)->f_c = *(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + i * 0x58) - 1;
-				((D3_OBJECT_ANIMATION*) r)->f_8 = d3a_GetNextBaseFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
+				((D3_OBJECT_ANIMATION*) r)->frame = i;
+				((D3_OBJECT_ANIMATION*) r)->time = *(int*) (((D3_OBJECT_ANIMATION*) r)->keys.p + i * 0x58) - 1;
+				((D3_OBJECT_ANIMATION*) r)->next_frame =
+					d3a_GetNextBaseFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
 			}
 			else {
-				((D3_OBJECT_ANIMATION*) r)->f_8 = 1;
-				((D3_OBJECT_ANIMATION*) r)->f_4 = 0;
-				((D3_OBJECT_ANIMATION*) r)->f_c = 0;
+				((D3_OBJECT_ANIMATION*) r)->next_frame = 1;
+				((D3_OBJECT_ANIMATION*) r)->frame = 0;
+				((D3_OBJECT_ANIMATION*) r)->time = 0;
 			}
 		}
 		vfs_fclose(h);

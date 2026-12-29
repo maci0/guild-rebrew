@@ -352,8 +352,8 @@ native_size = 132
 extent = "allocation"
 evidence = "Native ch_GetPossibleEntryDummy clears a 132-byte stack result buffer. Its helper indexes 32 pointer slots and updates the count at offset 128. The character stub cleanup preserves this layout. Rebound 2026-12-30 after removing self-redundant and duplicate extern declarations; layout unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "4556a3741bfd01a35d1785738a2c3ed143d747385657845917521efa95197f6d"
-headers_hash = "60ec6e4f412fe1086813c25dd925efb759d9c83762941bce412657c8db87fa28"
+source_hash = "d090198258e2e0cbb339147bae8d765ec619a18bc6cf83eb15f899e8e8877728"
+headers_hash = "84217f98daa60951d33e286fa963a526a2eb95e4d7d1c59965a513a7b861d449"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -369,8 +369,8 @@ native_size = 132
 extent = "allocation"
 evidence = "Native ch_GetPossibleEntryDummy clears a 132-byte stack result buffer. Its helper indexes 32 pointer slots and updates the count at offset 128. The character stub cleanup preserves this layout. Rebound 2026-12-30 after removing self-redundant and duplicate extern declarations; layout unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "4556a3741bfd01a35d1785738a2c3ed143d747385657845917521efa95197f6d"
-headers_hash = "60ec6e4f412fe1086813c25dd925efb759d9c83762941bce412657c8db87fa28"
+source_hash = "d090198258e2e0cbb339147bae8d765ec619a18bc6cf83eb15f899e8e8877728"
+headers_hash = "84217f98daa60951d33e286fa963a526a2eb95e4d7d1c59965a513a7b861d449"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

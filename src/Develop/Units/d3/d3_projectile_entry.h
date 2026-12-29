@@ -14,22 +14,22 @@ typedef struct D3_PROJECTILE_ENTRY {
 	float positionY;            /* +0x034 */
 	float positionZ;            /* +0x038 */
 	unsigned char pad_3c[0x4];  /* +0x03c */
-	float f_40;                 /* +0x040 */
-	float f_44;                 /* +0x044 */
-	float f_48;                 /* +0x048 */
+	float windVelocityX;        /* +0x040 */
+	float windVelocityY;        /* +0x044 */
+	float windVelocityZ;        /* +0x048 */
 	unsigned char pad_4c[0x4];  /* +0x04c */
-	float f_50;                 /* +0x050 */
-	float f_54;                 /* +0x054 */
+	float dragArea;             /* +0x050 */
+	float mass;                 /* +0x054 */
 	union {                     /* +0x058 */
 		float f32;
 		int s32;
-	} f_58;
-	int f_5c; /* +0x05c */
-	int f_60; /* +0x060 */
-	union {   /* +0x064 */
+	} impactEnergy;
+	int state;    /* +0x05c */
+	int lastTick; /* +0x060 */
+	union {       /* +0x064 */
 		int s32;
 		unsigned int u32;
-	} f_64;
+	} flightTicks;
 } D3_PROJECTILE_ENTRY;
 #pragma pack(pop)
 

@@ -1128,6 +1128,15 @@ seed_params = [
 "0x30" = "positionX"
 "0x34" = "positionY"
 "0x38" = "positionZ"
+"0x40" = "windVelocityX"
+"0x44" = "windVelocityY"
+"0x48" = "windVelocityZ"
+"0x50" = "dragArea"
+"0x54" = "mass"
+"0x58" = "impactEnergy"
+"0x5c" = "state"
+"0x60" = "lastTick"
+"0x64" = "flightTicks"
 
 # Do not regenerate the header with --apply: its Gold padding (fields 8 bytes lower) is kept by hand.
 [records.d3_particle_emitter]
@@ -1963,6 +1972,25 @@ producer_functions = [
 tables = []
 seed_locals = ["d3_AdvanceSceneObjectAnimation:st", "d3_UpdateSceneObjectAnimCallback:st", "d3_LoadObjectAnim:r", "d3_CreateObjectAnimation:animation", "d3_CreateObjectKeyframeAnimation:animation"]
 
+[records.d3_object_animation.field_names]
+"0x0" = "key_count"
+"0x4" = "frame"
+"0x8" = "next_frame"
+"0xc" = "time"
+"0x10" = "update_interval"
+"0x14" = "position_x"
+"0x18" = "position_y"
+"0x1c" = "position_z"
+"0x20" = "rotation_x"
+"0x24" = "rotation_y"
+"0x28" = "rotation_z"
+"0x2c" = "options_mode"
+"0x2d" = "options_layer"
+"0x34" = "options_blend_flags"
+"0x38" = "speed"
+"0x3c" = "time_rest"
+"0x40" = "keys"
+
 [records.cm_cutscene_header]
 struct_name = "CM_CUTSCENE_HEADER"
 header = "src/Develop/DieGildeAddOn/command/cm_cutscene_header.h"
@@ -2242,6 +2270,36 @@ include = "Develop/Units/d3/d3_building_anim_slot.h"
 stride = 0x7c
 producer_functions = ["d3_AttachAnimationToContext"]
 seed_locals = ["d3_AdvanceSceneObjectAnimation:slot", "d3_UpdateSceneObjectAnimCallback:slot"]
+
+[records.d3_building_anim_slot.field_names]
+"0x0" = "frame"
+"0x4" = "next_frame"
+"0x8" = "time"
+"0xc" = "start_frame"
+"0x10" = "start_time"
+"0x14" = "grab_frame"
+"0x18" = "release_frame"
+"0x1c" = "track"
+"0x20" = "node_pos_x"
+"0x24" = "node_pos_y"
+"0x28" = "node_pos_z"
+"0x30" = "node"
+"0x34" = "fade_start"
+"0x38" = "fade_end"
+"0x3c" = "update_interval"
+"0x40" = "weight"
+"0x44" = "weight_from"
+"0x48" = "weight_to"
+"0x4c" = "target_x"
+"0x54" = "target_z"
+"0x5c" = "target_radius"
+"0x60" = "speed"
+"0x64" = "time_rest"
+"0x68" = "anim"
+"0x6c" = "options_mode"
+"0x6d" = "options_layer"
+"0x70" = "options_loop_flags"
+"0x74" = "options_blend_flags"
 
 [[records.ch_character_record.consumer_params]]
 function = "ch_DestroyCharacter"

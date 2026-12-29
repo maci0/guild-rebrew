@@ -971,9 +971,9 @@ char ecmd_AttachAnimLoopedToAllHelper(char* scene_object, char* motion_record)
 		options.loop = 1;
 		anim = d3a_Attach(*(char**) (object + 0x1cc), name, options);
 		if (anim != 0 && *(int*) (motion + 0xc4) != 0) {
-			frame = rand() % (*(int*) (((D3_BUILDING_ANIM_SLOT*) anim)->f_68.s32 + 0x148) - 1);
-			((D3_BUILDING_ANIM_SLOT*) anim)->f_0 = frame;
-			((D3_BUILDING_ANIM_SLOT*) anim)->f_4 = frame + 1;
+			frame = rand() % (*(int*) (((D3_BUILDING_ANIM_SLOT*) anim)->anim.s32 + 0x148) - 1);
+			((D3_BUILDING_ANIM_SLOT*) anim)->frame = frame;
+			((D3_BUILDING_ANIM_SLOT*) anim)->next_frame = frame + 1;
 		}
 	}
 	return 1;
