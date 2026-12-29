@@ -420,6 +420,14 @@ void he_FreeActionEvent154Thunk(void)
 }
 
 #endif
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0056f040 */
+void he_RunFreeAction(char* u)
+{
+	he_FreeHandlungsEinheit(u);
+}
+#endif
+
 /* ADDRESS: GOLD 0x0056f2e0 */
 /* ADDRESS: GOLDTL 0x00577730 */
 /* ADDRESS: GOLDDETL 0x0055d650 */

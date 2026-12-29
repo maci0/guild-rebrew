@@ -1247,9 +1247,8 @@ void he_ResolveAccidentOutcome(
 	}
 }
 
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLD 0x00541cb0 */
-/* ADDRESS: GOLDDE 0x0044ee40 */
 void d2_NoOp(int x, int y, int surface, char* data)
 {
 }
@@ -2163,13 +2162,14 @@ void he_StartFreeAction(void* u)
 
 #endif
 
+#if !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLD 0x005438e0 */
 /* ADDRESS: GOLDTL 0x0054b810 */
-/* ADDRESS: GOLDDE 0x0056f040 */
 void he_RunFreeAction(char* u)
 {
 	he_FreeHandlungsEinheit(u);
 }
+#endif
 /* ADDRESS: GOLD 0x005438f0 */
 /* ADDRESS: GOLDTL 0x0054b820 */
 /* ADDRESS: GOLDDETL 0x00531cc0 */

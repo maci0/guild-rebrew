@@ -709,6 +709,13 @@ void d3_ParseHasShadow(void)
 {
 }
 
+#if defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDE 0x0044ee40 */
+void d2_NoOp(int x, int y, int surface, char* data)
+{
+}
+#endif
+
 /* ADDRESS: GOLD 0x0044ee20 */
 /* ADDRESS: GOLDTL 0x0044d700 */
 /* ADDRESS: GOLDDETL 0x00443470 */
