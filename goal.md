@@ -2,7 +2,7 @@
 
 Recover the developers' likely readable C89 in one tree reproducing all 6 [binaries](README.md#status) byte-for-byte with original toolchains ([rebrew-project.toml](rebrew-project.toml), [references](docs/build.md#reference-inputs)). German target `server_de.dll` builds `server.dll`.
 
-**Priorities**: (1) Keep `server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe` byte-identical from clean pure-C89 links while finishing recovery; (2) then the other three from the same tree, recovering edition-specific code, data and build settings.
+**Priorities**: (1) Keep the three [identical files](README.md#status) byte-identical from clean pure-C89 links while finishing recovery; (2) then the other three from the same tree, recovering edition-specific code, data and build settings.
 
 **Acceptance**: a clean build's unmodified linker output matches the whole file (no copied bytes/postlink); every retained game function in faithful C89 (asm only with positive native evidence), full extent verified (all reachable blocks, embedded switch tables), object `EXACT` or linked `EXACT` at the reference VA, call/data operands resolved to intended targets; library origin/provider recorded, stock libs kept in archives; data owner, full extent (incl. zero-init), bytes, VA, and interior backing+offset verified; single shared def per common behavior with consistent declarations/types, edition differences only where native evidence requires (verified providers for placeholders; no invented padding/logs); EN server passes the [full gate](docs/build.md#run-the-server-gate), DE server load/exports & client structure/imports/resources verified against their references.
 

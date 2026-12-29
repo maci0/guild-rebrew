@@ -1,6 +1,6 @@
 # German targets (GOLDDETL, GOLDDE, SERVERDE)
 
-German v2.06 targets share `src/` via stacked `/* ADDRESS: ... */` anchors; DE-only diffs use `#if` guards or edition headers/TUs (no copies). Live status: `uv run --frozen rebrew status --all-targets --json`; open parity work: [TODO.md](../TODO.md).
+German v2.06 targets share `src/` via stacked `/* ADDRESS: ... */` anchors; DE-only diffs use `#if` guards or edition headers/TUs (no copies). Live status, open parity work: [TODO.md](../TODO.md).
 
 | Target (`MODULE`) | Reference (size, SHA-256) | Status |
 |---|---|---|

@@ -28,7 +28,7 @@ Layout follows solely from object order and file text. From these, section-group
   - GOLDTL: `0x6b5b20`, `0x6b6000`, `0x7763a0`
   - GOLDDETL: `0x65ee40`, `0x65f000`, `0x71f4c0`
 
-First `.bss` is `vfs_ConfigLineBuffer`; unit order ascends to CRT `_errno` (`0x6f2fa4` GOLD), then reverses at first COMMON (poker dialog, last `.text` unit): below: `static`/`= 0`; above: tentative globals. CL 6.0 quirk: depending on TU order and neighboring symbols, some >=`0x4000`B arrays emit COFF `val=0x4020` instead of `0x4000` (`d3_FloorBlendWeights64` in `d3_floor.c.obj`; 5-line repro).
+First `.bss` is `vfs_ConfigLineBuffer`; unit order ascends to CRT `_errno` (`0x6f2fa4` GOLD), then reverses at first COMMON (poker dialog, last `.text` unit): below: `static`/`= 0`; above: tentative globals. CL 6.0 quirk: depending on TU order and neighboring symbols, some >=`0x4000`B arrays emit COFF `val=0x4020` instead of `0x4000` (16,416B; `d3_FloorBlendWeights64` in `d3_floor.c.obj`; in a 5-line repro one of two identical `unsigned char x[16384]` got it).
 
 ### Order of COMMON variables in a file
 

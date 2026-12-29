@@ -4,4 +4,4 @@ Failed C variants prove only that those variants failed under those inputs, neve
 
 Before reopening a probe, check current source, native body, provenance, and original TU context. Reopen only with a new fact (corrected call/field/stack evidence, different compilation context, missing definition, or controlled compiler result; never local renames or repeated permutations).
 
-Log target/VA, inputs, tried variants, observed effect, limits, and replay receipt (1 record/family; append corrections, never overwrite; status lives in metadata; byte delta = effect, not cause). Use [C shapes](msvc6-c-shapes.md) and [allocator](msvc6-allocator.md); keep canonical whole-TU flags (diagnostic overrides never become production policy).
+Log target/VA, inputs, tried variants, observed effect, limits, and replay receipt (1 record/family; append corrections, never overwrite; status lives in metadata; byte delta = effect, not cause). Use [C shapes](msvc6-c-shapes.md) and [allocator](msvc6-allocator.md), under the [flag policy](../AGENTS.md#compiler-assembly-no-postlink-upstream-naming).

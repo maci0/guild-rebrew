@@ -346,7 +346,7 @@ Rules below survive `rebrew init --refresh-agents`.
 
 ## Local setup
 
-Use released, pinned Rebrew/Recoverage packages (editable checkouts need explicit tooling-development opt-in). Run `uv run --frozen rebrew` from root (default GoldTL; pass `--target` for others). Crane populates `unshare` cache (shared by GoldTL resources). Check dead casts with `--image-headers`. [Build](docs/build.md). Metadata reads SQLite first, writes SQLite + tracked TOML (clones read TOML until first write creates ignored `rebrew-metadata.sqlite3`).
+Recoverage is pinned too. Run `uv run --frozen rebrew` from root (default GoldTL; pass `--target` for others). Crane populates `unshare` cache (shared by GoldTL resources). Check dead casts against the pinned MSVC SDK with `--image-headers`. [Build](docs/build.md). Metadata reads SQLite first, writes SQLite + tracked TOML (clones read TOML until first write creates ignored `rebrew-metadata.sqlite3`).
 
 ## Commits
 
@@ -356,7 +356,7 @@ Commit/push each finished batch, merge, move or fix immediately. `main` gate: `E
 
 ## Matching edits
 
-C-only byte edits: measure before/after via `rebrew test FILE --source-targets --no-promote --json`. Keep only if no row's `graded_similarity` falls, no row's instruction diff (`target_instructions + candidate_instructions - 2 * graded.level_pairs[0]`) rises, and >=1 row's `graded_similarity` or status rises. Statuses may fall under this rule; record falls below `RELOC` in `docs/checkpoint-exceptions.txt` (`MODULE 0xVA reason`, old/new status).
+For C edits made only to move bytes closer to native, measure before/after via `rebrew test FILE --source-targets --no-promote --json`. Keep only if no row's `graded_similarity` falls, no row's instruction diff (`target_instructions + candidate_instructions - 2 * graded.level_pairs[0]`) rises, and >=1 row's `graded_similarity` or status rises. Statuses may fall under this rule; record falls below `RELOC` in `docs/checkpoint-exceptions.txt` (`MODULE 0xVA reason`, old/new status).
 
 ## Behaviour fixes
 
@@ -366,12 +366,12 @@ Gates: `uv run --frozen rebrew metadata checkpoint --base REV --exceptions docs/
 
 ## Brevity
 
-Apply to future Markdown/comment edits (affected scope only unless repo-wide requested): remove redundancy/filler without losing meaning, clarity, normative terms (`MUST`/`SHOULD`/`MAY`), qualifiers, conditions, order, invariants, exceptions, steps, paths, commands, refs, statuses, decisions, or tooling-sensitive code/comments. Leave concise or uncertain-equivalence text unchanged; accuracy beats brevity.
+Apply to Markdown/comment edits before finishing (affected scope only unless repo-wide requested): remove redundancy/filler without losing meaning, scope, precedence, dependencies, clarity, normative terms (`MUST`/`SHOULD`/`MAY`), qualifiers, conditions, order, invariants, exceptions, steps, paths, commands, refs, statuses, decisions, or tooling-sensitive code/comments. Leave concise or uncertain-equivalence text unchanged; add no assumptions; accuracy beats brevity.
 
 ## Compiler, assembly, no postlink, upstream, naming
 
-- **Compiler**: keep `__cdecl` implicit under `/Gd`; use `WINAPI`/`CALLBACK` for Win32 entry points/callbacks with `<windows.h>` (overrides scaffold). Use canonical whole-TU flags per target; per-fn searches are `--no-promote` diagnostics only, never production overrides; independently compiled libs/runtime keep own flags.
-- <a id="assembly-and-linker-gaps"></a>**Assembly & link gaps**: asm only for evidenced padding or positively evidenced original asm (byte match/failed C/blockers/`REBREW_ALLOW_NAKED` do not qualify); record per definition and target via `source document-assembly`. Whole-fn `source = "naked"` stays open regardless of byte verdict, excluded from C recovery/padding. Check object contributions, inputs, archive extraction, and `/OPT:REF` before explaining gaps, which prove neither missing source nor room for bytes. `RELOC` masks operands and cannot validate their symbols; `EXACT` validates bytes in scope; establish providers separately.
+- **Compiler**: keep `__cdecl` implicit under `/Gd`; use `WINAPI`/`CALLBACK` for Win32 entry points/callbacks with `<windows.h>` (overrides scaffold). Use canonical whole-TU flags per target (evidenced TU/library flags cover the whole TU); per-fn searches are `--no-promote` diagnostics only, never production overrides; independently compiled libs/runtime keep own flags.
+- <a id="assembly-and-linker-gaps"></a>**Assembly & link gaps**: asm only for evidenced padding or positively evidenced original asm (byte match/failed C/blockers/`REBREW_ALLOW_NAKED` do not qualify); record per definition and target via `source document-assembly`. Whole-fn `source = "naked"` stays open regardless of byte verdict, excluded from C recovery/padding. Check object contributions, inputs, archive extraction, and `/OPT:REF` before explaining gaps, which prove neither missing source nor room for bytes. `RELOC` masks operands and cannot validate their symbols; `EXACT` validates bytes in scope; [providers](#linking) are separate.
 - **No postlink**: images MUST come solely from compiler + linker: never patch images, copy reference bytes, run `rebrew build postlink`, or commit postlink data (`layout/**/*.hex`, `calls.txt`, `operands.txt`, `layout.fingerprint`) (overrides scaffold). Fix layout via source, objects, link order or linker options. `layout/` holds linker inputs/geometry.
 - <a id="upstream-rebrew"></a>**Upstream Rebrew** (`/home/maci/Desktop/Projects/relumea/repos/rebrew`): log missing features in upstream `docs/IDEAS-GUILD.md` (problem, capability, replay); fix tooling bugs upstream with regression test + green suite before resuming (workarounds or backlog entries do not close bugs); native evidence stays here.
-- **Naming & types**: [docs/naming_conventions.md](docs/naming_conventions.md) governs symbols/files. Keep Gold/AddOn layout & TU boundaries (earlier catalogs trace lineage; later native evidence settles placement). D3 types live in `src/Develop/Units/d3/d3_object.h`; after edits, review native evidence and rebind the same `rebrew-types.toml` IDs with `rebrew types bind`.
+- **Naming & types**: [docs/naming_conventions.md](docs/naming_conventions.md) governs symbols/files (keep compiler literals, layout spans, source objects distinct). Keep Gold/AddOn layout & TU boundaries (earlier catalogs trace lineage; later native evidence settles placement). D3 types live in `src/Develop/Units/d3/d3_object.h`; rebind [types](#source-addresses-and-metadata) after edits.

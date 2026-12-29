@@ -1,6 +1,6 @@
 # Assembly audit
 
-Policy: [AGENTS.md](../AGENTS.md#assembly-and-linker-gaps). Record reviewed asm per definition and target via `rebrew source document-assembly`; `test`/`verify` earn verdicts separately.
+Policy: [AGENTS.md](../AGENTS.md#assembly-and-linker-gaps). `test`/`verify` earn verdicts separately.
 
 **Qualifies**: only positive native evidence at that site (asm) or actual alignment bytes (padding). Earlier `.asm` names prove that build only: confirm each site in later editions before recording a receipt, keeping the historical label and file ([Gold blitters](handwritten-asm.md#gold-directdraw-rle-blitters)). Review source/context freshness and each target independently (Gold evidence never exempts GoldTL; an unchanged source hash validates neither receipt reasoning nor other inputs).
 

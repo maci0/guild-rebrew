@@ -21,4 +21,4 @@
 
 ## Evidence & maintenance
 
-VA lookup (verify target): [`source findings`](../README.md#contribute); [ledger](provenance.md). Add results to their topic's page. Keep attachments in `docs/assets/`, `.obsidian/` untracked. `rebrew init --refresh-agents` regenerates [AGENTS.md](../AGENTS.md), [PRINCIPLES.md](../PRINCIPLES.md), `.agents/skills/`; local rules go below the marker ([skills](../AGENTS.md#agent-skills)).
+VA lookup (verify target): [`source findings`](../README.md#contribute); [ledger](provenance.md). Add results to their topic's page. Keep attachments in `docs/assets/`, `.obsidian/` untracked. Generated instructions: [refresh rules](../AGENTS.md#agent-skills).

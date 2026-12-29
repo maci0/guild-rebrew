@@ -10,7 +10,7 @@ Embedded paths show one shared tree (case varies within a client by project refe
 
 `rebrew-project.toml`: EN server `msvc-6.0-sp5`, `/MT` (`LIBCMT.lib`); T&L/DE server `msvc-6.0-sp5-pp`, `/MT`; Gold/GoldDE `msvc-6.0-sp5-pp`, `/ML` (`LIBC.lib`). The images' CRTs agree.
 
-Same `CL.EXE` pairs with different `c2.dll` backends. Game-only x87 compares and same-source controls separate plain VC6 from Processor Pack (PP; round 1379: EN server plain, GoldTL game code outside the D3DX8 band PP; identical bodies occur, so 1 function never proves a profile; Rich also covers libs). Default game flags: `/O2 /Gd` (overrides in `rebrew-project.toml`/metadata; flag probes never override; external libs keep own flags).
+Same `CL.EXE` pairs with different `c2.dll` backends. Game-only x87 compares and same-source controls separate plain VC6 from Processor Pack (PP; round 1379: EN server plain, GoldTL game code outside the D3DX8 band PP; identical bodies occur, so 1 function never proves a profile; Rich also covers libs). Default game flags: `/O2 /Gd` ([policy](../AGENTS.md#compiler-assembly-no-postlink-upstream-naming)).
 
 ## Original toolchains and SDKs
 

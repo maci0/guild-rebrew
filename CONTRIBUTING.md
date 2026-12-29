@@ -25,4 +25,4 @@ make check
 - `make lint`: `ruff`, `black --check`, `ty`, C89 hygiene, `check_gate_configs.py`, `bash -n`/`shellcheck`, `cmake-lint` ([pin](docs/build.md#check-cmake-listfiles)); reports missing `shellcheck`/`pre-commit` first.
 - `make check`: `lint`, `fmt-c-check` (changed C/C++ vs `HEAD`), `test`; not commit-only hooks (`clang-tidy`, which cannot parse most MSVC TUs; `no-library-code`, which needs `original/` and images). `pre-commit run --all-files` fails by design on untouched C; use `make lint`.
 - Hooks/CI: `.pre-commit-config.yaml`, `.githooks/pre-push` ([figures](docs/status.md#refresh--dashboard)), `statemachine-atlas.yml` (deploys the atlas from `main`), `onboarding.yml` (`workflow_dispatch`). Native gate ([gate.sh](docs/build.md#run-the-server-gate)) is outside `make check`.
-- Log deliverables and reversals in append-only [docs/provenance.md](docs/provenance.md); edit `rebrew-{functions,data}.toml` only via `rebrew` CLI.
+- Log deliverables and reversals in append-only [docs/provenance.md](docs/provenance.md); edit metadata only through [Rebrew](AGENTS.md#source-addresses-and-metadata).

@@ -1,6 +1,6 @@
 # Git and BinSync
 
-Use narrow branches/worktrees, agree file/layout ownership before parallel edits, and separate build dirs or one linker writer (metadata locks protect neither source edits nor links). Submit affected-target checks; edit metadata via Rebrew writers only.
+Use narrow branches/worktrees, agree file/layout ownership before parallel edits, and separate build dirs or one linker writer (metadata locks protect neither source edits nor links). Submit affected-target checks ([metadata rules](../AGENTS.md#source-addresses-and-metadata)).
 
 Optional BinSync exchanges reviewed names, prototypes, comments, locals, globals, and types, never `STATUS`, compiler flags, or byte claims; it never replaces source review.
 

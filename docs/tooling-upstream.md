@@ -19,4 +19,4 @@ BSS/data-lead generators removed 2026-11-12 (outputs `src/bss_layout/*.c` stay c
 
 ## Open gaps
 
-Log gaps and fix bugs upstream first ([rules](../AGENTS.md#upstream-rebrew)). Preview `data layout fill` and review target paths/ownership before applying. `src/crt_region/{crt_imports,data_globals,rdata_restore,section_spans}.c` are historical experiments, excluded by CMake (see metadata support purposes).
+[Upstream rules](../AGENTS.md#upstream-rebrew). Preview `data layout fill` and review target paths/ownership before applying. `src/crt_region/{crt_imports,data_globals,rdata_restore,section_spans}.c` are historical experiments, excluded by CMake (see metadata support purposes).

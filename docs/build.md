@@ -68,7 +68,7 @@ git clone --branch v1.21.0 https://github.com/maci0/recompile-toolchains.git ../
 uv run --frozen rebrew toolchain build msvc-6.0-sp5 && uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp && uv run --frozen rebrew toolchain build msvc-6.0-sp5-crt
 ```
 
-Targets compile with their VC6 image (EN server, T&L `/MT` LIBCMT; Gold/GoldDE `/ML` LIBC; `rebrew-project.toml`) and link with `msvc-6.0-sp5-crt` ([Microsoft's `qsort`](directx-inputs.md#library-order), [facts](general-knowledge.md#configured-build)). `-docker.cmake` names are historical (`unshare` backend); `-DCMAKE_TOOLCHAIN_FILE` matches `--toolchain` (CMake 3.21+).
+Targets compile with their VC6 image ([runtimes, facts](general-knowledge.md#configured-build)) and link with `msvc-6.0-sp5-crt` ([Microsoft's `qsort`](directx-inputs.md#library-order)). `-docker.cmake` names are historical (`unshare` backend); `-DCMAKE_TOOLCHAIN_FILE` matches `--toolchain` (CMake 3.21+).
 
 ## Build trees
 
