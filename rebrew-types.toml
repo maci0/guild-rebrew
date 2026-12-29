@@ -1197,15 +1197,15 @@ position = 4
 rotation = 20
 unknown_20 = 32
 [types."main.graphics_config.gold".GOLD]
-file = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
-symbol = "MAIN_GRAPHICS_CONFIG"
+file = "src/Develop/DieGildeAddOn/main/main.c"
+symbol = "D3_WINDOW_GFX_CONFIG"
 size = 96
 native_size = 96
 extent = "allocation"
-evidence = "Gold 0x531fc7..0x532042 sets up the 96-byte graphics configuration. The move preserves the structure and field offsets. Rebound after each edit of the owning file through 2026-12-24; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after d2_gui.h gained prototypes and a struct tag, and after edits of the owning files on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after prototypes in ch_action.h and d2_gui.h changed on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files Rebound 2026-12-25: only comments changed."
+evidence = "Native Gold main_OpenGfxEngine prepares the 96-byte graphics config at 0x531fc7 through 0x532042. The same configuration is declared in main.c."
 cflags = "/O2 /Gd"
-source_hash = "16ed11e46ae20c8aa319675a9a4e3d4a6e567ebaf5e0083b422a6727d495e733"
-headers_hash = "341ca0a3b43235c623d67f25a5fbae7fe6de7f694ad86fc8e4b7edd3d57ffe0d"
+source_hash = "a56397b0b9021ec5b7df0ce7b1f996604a19fba1f1271692f0257d51e2800726"
+headers_hash = "55b6bc0530d7e671daaf53b9e6c927e942f9a454c31110572a66fb51fa68a209"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

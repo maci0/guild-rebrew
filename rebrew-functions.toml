@@ -1402930,19 +1402930,19 @@ evidence = "The German GildeGold.exe body at 0x0051aff0 equals Gold 0x0051b020 o
 source_hash = "e2b0ba9ac2a06cd82fb2571c8436c91310e1dba0e3c0d3276463e5c03d8c798a"
 evidence = "Native GOLDTL at 0x00525e80 executes INT3 (CC) and RET (C3). MSVC 6.0 SP5 Processor Pack /O2 /Gd /Oi emits a REL32 external transfer for __debugbreak and an IAT transfer for DebugBreak. The native two-byte function contains neither transfer (docs/handwritten-asm.md, int 3 checks)."
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDTL]
-source_hash = "16db78368e3bbfaeedf0bb127da90a35f4a7d33a656c20dffdc4d2b2705a8fc3"
+source_hash = "cc374e2758d6876c5731d136587f83e9ea7e4b5565f17eac3017f910782ded6e"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x592719, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLD]
-source_hash = "16db78368e3bbfaeedf0bb127da90a35f4a7d33a656c20dffdc4d2b2705a8fc3"
+source_hash = "cc374e2758d6876c5731d136587f83e9ea7e4b5565f17eac3017f910782ded6e"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x58a209, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDDE]
-source_hash = "16db78368e3bbfaeedf0bb127da90a35f4a7d33a656c20dffdc4d2b2705a8fc3"
+source_hash = "cc374e2758d6876c5731d136587f83e9ea7e4b5565f17eac3017f910782ded6e"
 evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x589f39, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDDETL]
-source_hash = "16db78368e3bbfaeedf0bb127da90a35f4a7d33a656c20dffdc4d2b2705a8fc3"
+source_hash = "cc374e2758d6876c5731d136587f83e9ea7e4b5565f17eac3017f910782ded6e"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5783c9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".hp_AddProdSetting.GOLD]
