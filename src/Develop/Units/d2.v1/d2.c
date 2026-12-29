@@ -3087,7 +3087,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		if (!(flags & 0x20)) {
 			/* 0x46b035: end mark hit test */
 			if (d2_CurrentElementId == e->id) {
-				if (e->f_40.s32 && *(int*) (e->f_40.p + 0x198)) {
+				if (e->owner_form.s32 && *(int*) (e->owner_form.p + 0x198)) {
 					mx = d2_CaptureOfs.d2_SliderCaptureX;
 				}
 				else {
@@ -3170,13 +3170,13 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				tx = (int) (e->x + fill + cap->width.u16 - (knob->width.u16 >> 1));
 				ty = e->y + (knob->height.u16 >> 1) - d2_LineMetricSpan / 2 + 2;
 				if (flags & 0x1000) {
-					sprintf(buf, "%i%%", e->f_2e4 * value);
+					sprintf(buf, "%i%%", e->value_scale * value);
 				}
 				else if (flags & 0x800) {
 					sprintf(buf, "%i%%", (int) (value * 100.0f / max + 0.5));
 				}
 				else {
-					sprintf(buf, "%i", e->f_2e4 * value);
+					sprintf(buf, "%i", e->value_scale * value);
 				}
 				d2_DrawWordWrappedText(tx, ty, knob->width.u16, knob->height.u16, surface, buf, 8);
 				d2_AddDirtyRect(tx, ty, d2_LastTextWidth, d2_LastTextHeight);
@@ -3194,8 +3194,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			else {
 				d2_SelectFont(d2_DefaultFontId + 1);
 			}
-			if (e->f_64) {
-				itoa(e->f_2e4 * value, num, 10);
+			if (e->show_value_label) {
+				itoa(e->value_scale * value, num, 10);
 				shp_SetClipping(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight);
 				d2_DrawDefaultFontText((int) (e->x + fill), e->y - 0x10, surface, num, 0);
 				d2_AddDirtyRect((int) (e->x + fill), e->y - 0x10, d2_LastTextWidth, d2_LastTextHeight);
@@ -3291,7 +3291,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		if (!(flags & 0x20)) {
 			/* 0x46b93b: end mark hit test */
 			if (d2_CurrentElementId == e->id) {
-				if (e->f_40.s32 && *(int*) (e->f_40.p + 0x198)) {
+				if (e->owner_form.s32 && *(int*) (e->owner_form.p + 0x198)) {
 					my = d2_CaptureOfs.d2_SliderCaptureY;
 				}
 				else {
@@ -3346,7 +3346,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				3
 			);
 		}
-		if ((flags & 4) && e->f_64 && !(flags & 8)) {
+		if ((flags & 4) && e->show_value_label && !(flags & 8)) {
 			itoa(value, num, 10);
 			shp_SetClipping(0, 0, d2_ViewportWidth, d2_BoundsBlock.d2_ScreenHeight);
 			d2_SelectFont(d2_DefaultFontId + 1);
@@ -3355,7 +3355,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		}
 	}
 
-	e->f_64 = 0;
+	e->show_value_label = 0;
 }
 
 /* --- d2_SetValueGaugeLabel.c --- */
@@ -5848,7 +5848,7 @@ void d2_RenderAllElements(void)
 		e = (D2_CONTROL_VIEW_GOLD*) d2_ZOrderStack[i];
 		x = e->x;
 		y = e->y;
-		if ((!e->f_40.s32 || !*(int*) (e->f_40.p + 0x198)) && e->used && !e->f_38) {
+		if ((!e->owner_form.s32 || !*(int*) (e->owner_form.p + 0x198)) && e->used && !e->invisible) {
 			left = e->clip_left;
 			right = e->clip_right;
 			top = e->clip_top;
@@ -5856,7 +5856,7 @@ void d2_RenderAllElements(void)
 			for (win = (GOLD_GUI_WINDOW*) e->parent.p; win; win = (GOLD_GUI_WINDOW*) frame->parent.p) {
 				bx = 0;
 				by = 0;
-				if ((win->window_flags & 4) && !e->f_6e) {
+				if ((win->window_flags & 4) && !e->ignore_parent_border) {
 					SHP_SHAPE_HEADER* shape;
 
 					bank = d2_GetResourceData(win->border_resource_id);
@@ -5901,18 +5901,18 @@ void d2_RenderAllElements(void)
 					);
 				}
 				if (e->flags & 2) {
-					if ((&((D2_CONTROL_VIEW_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] == e || e->f_28) &&
+					if ((&((D2_CONTROL_VIEW_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] == e || e->focused) &&
 						!e->hidden) {
 						if (e->flags & 1) {
-							e->f_2c = 1;
+							e->highlighted = 1;
 						}
 					}
 					else if (e->flags & 1) {
-						e->f_2c = 0;
+						e->highlighted = 0;
 					}
 				}
 				if (e->scale != 0 && e->scale != 1 && e->scale != -1) {
-					if (e->f_2c) {
+					if (e->highlighted) {
 						shp_ShowShapeScaled(x, y, (char*) d2_ScreenSurface, e->data.p, 0, e->scale, 1);
 					}
 					else {
@@ -5920,20 +5920,20 @@ void d2_RenderAllElements(void)
 					}
 				}
 				else {
-					if (e->f_44) {
+					if (e->drop_shadow) {
 						shp_ShowShadowFromBank(x + e->pad_6c[0], y + e->pad_6c[1], d2_ScreenSurface, e->data.vp, 0);
 					}
-					if (!e->f_58) {
+					if (!e->grayed) {
 						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data.p, 0);
 					}
-					if (e->f_2c) {
+					if (e->highlighted) {
 						d2_DrawShapeFrameHighlighted(x, y, d2_ScreenSurface, e->data.p, 0);
 					}
-					else if (e->f_58) {
+					else if (e->grayed) {
 						((int (*)(int, int, void*, void*, unsigned char))
 							 shp_ShowShapeFromBankGrayed)(x, y, (void*) d2_ScreenSurface, e->data.vp, 0);
 					}
-					else if (e->f_50) {
+					else if (e->dimmed) {
 						shp_ShowShadowFromBank(x, y, d2_ScreenSurface, e->data.vp, 0);
 					}
 				}
@@ -5975,16 +5975,16 @@ void d2_RenderAllElements(void)
 						*(unsigned char*) &d2_ResourceOffset
 					);
 				}
-				if (&((D2_CONTROL_VIEW_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] != e && !e->f_28) {
+				if (&((D2_CONTROL_VIEW_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] != e && !e->focused) {
 					if (e->flags & 1) {
-						e->f_2c = 0;
+						e->highlighted = 0;
 					}
 				}
 				else if (e->flags & 1) {
-					e->f_2c = 1;
+					e->highlighted = 1;
 				}
 				if (e->scale != 0 && e->scale != 1 && e->scale != -1) {
-					if (e->f_2c) {
+					if (e->highlighted) {
 						shp_ShowShapeScaled(x, y, (char*) d2_ScreenSurface, e->data.p, e->f_78.s32, e->scale, 1);
 					}
 					else {
@@ -5992,7 +5992,7 @@ void d2_RenderAllElements(void)
 					}
 				}
 				else {
-					if (e->f_44) {
+					if (e->drop_shadow) {
 						shp_ShowShadowFromBank(
 							x + e->pad_6c[0],
 							y + e->pad_6c[1],
@@ -6001,11 +6001,11 @@ void d2_RenderAllElements(void)
 							e->f_78.s32
 						);
 					}
-					if (!e->f_58) {
+					if (!e->grayed) {
 						((int (*)(int, int, int, void*, unsigned char))
 							 d2_DrawSpriteFromSet)(x, y, d2_ScreenSurface, e->data.p, (unsigned char) e->f_78.s32);
 					}
-					if (e->f_2c) {
+					if (e->highlighted) {
 						if (e->flags & 0x80) {
 							((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)(
 								x,
@@ -6019,7 +6019,7 @@ void d2_RenderAllElements(void)
 							d2_DrawShapeFrameHighlighted(x, y, d2_ScreenSurface, e->data.p, e->f_78.s32);
 						}
 					}
-					else if (e->f_58) {
+					else if (e->grayed) {
 						((int (*)(int, int, void*, void*, unsigned char)) shp_ShowShapeFromBankGrayed)(
 							x,
 							y,
@@ -6028,12 +6028,12 @@ void d2_RenderAllElements(void)
 							(unsigned char) e->f_78.s32
 						);
 					}
-					else if (e->f_50 && e->f_1e4 == 0.0f) {
+					else if (e->dimmed && e->progress == 0.0f) {
 						shp_ShowShadowFromBank(x, y, d2_ScreenSurface, e->data.vp, e->f_78.s32);
 					}
-					if (e->f_1e4 != 0.0f) {
+					if (e->progress != 0.0f) {
 						data = e->data.p;
-						split = (int) ((1.0f - e->f_1e4) * e->height + y);
+						split = (int) ((1.0f - e->progress) * e->height + y);
 						if (bottom < split) {
 							split = bottom;
 						}
@@ -6041,7 +6041,7 @@ void d2_RenderAllElements(void)
 						shp_ShowShadowFromBank(x, y, d2_ScreenSurface, data, e->f_78.s32);
 						shp_SetClipping(left, top, right, bottom);
 						if (d2_CurrentElementId != e->id) {
-							sprintf(buf, "%i%%", (int) ((e->f_1e4 > 1.0 ? 1.0 : e->f_1e4) * 100.0));
+							sprintf(buf, "%i%%", (int) ((e->progress > 1.0 ? 1.0 : e->progress) * 100.0));
 							d2_SelectFont(d2_DefaultFontId + 1);
 							d2_DrawWordWrappedText(
 								e->x,
@@ -6066,36 +6066,36 @@ void d2_RenderAllElements(void)
 						shp_SetClipping(0, 0, 800, 600);
 					}
 					flags = 0;
-					if (e->f_2c) {
+					if (e->highlighted) {
 						flags = 2;
 					}
-					else if (e->f_50) {
+					else if (e->dimmed) {
 						flags = 1;
 					}
-					if (e->f_5c) {
+					if (e->centered) {
 						flags |= 8;
 					}
-					if (e->f_60) {
+					if (e->right_aligned) {
 						flags |= 0x10;
 					}
 					d2_QueryElementResourceSize(e->id, &w2, &h2);
-					if (e->f_1cc != -1) {
-						tx = e->x + e->f_1cc;
+					if (e->label_offset_x != -1) {
+						tx = e->x + e->label_offset_x;
 						width = e->width;
 					}
 					else {
 						tx = e->x + w2 + 6;
 						width = e->width;
 					}
-					if (e->f_1d0 != -1) {
-						ty = e->y + e->f_1d0;
+					if (e->label_offset_y != -1) {
+						ty = e->y + e->label_offset_y;
 					}
 					else {
 						ty = e->y - 1;
 					}
 					d2_DrawWordWrappedText(tx, ty, width, e->height, d2_ScreenSurface, &e->f_7c.c, flags);
 				}
-				if (e->f_bc) {
+				if (e->tooltip_text_first_char) {
 					if (&((D2_CONTROL_VIEW_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] == e &&
 						!tp_d2_SelectedControl && !(e->flags & 0x40)) {
 						d2_TooltipTargetElement = (int) e;
@@ -6103,7 +6103,7 @@ void d2_RenderAllElements(void)
 					}
 				}
 				if (!e->parent.s32) {
-					if (e->f_44) {
+					if (e->drop_shadow) {
 						d2_AddDirtyRect(x, y, d2_LastDrawnShapeWidth + 8, d2_LastDrawnShapeHeight + 8);
 					}
 					else {
@@ -6140,15 +6140,15 @@ void d2_RenderAllElements(void)
 				d2_DrawField(e->f_78.s32, d2_ScreenSurface);
 				break;
 			case 0x43:
-				if (e->mode > 0 && !e->f_68) {
+				if (e->mode > 0 && !e->text_hidden) {
 					if (e->flags & 2) {
-						if (&((D2_CONTROL_VIEW_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] != e && !e->f_28) {
+						if (&((D2_CONTROL_VIEW_GOLD*) d2_GuiElementTable)[d2_CurrentElementId] != e && !e->focused) {
 							if (e->flags & 1) {
-								e->f_2c = 0;
+								e->highlighted = 0;
 							}
 						}
 						else if (e->flags & 1) {
-							e->f_2c = 1;
+							e->highlighted = 1;
 						}
 					}
 					if (e->mode == 2) {
@@ -6157,19 +6157,19 @@ void d2_RenderAllElements(void)
 					font = d2_CurrentFont;
 					d2_SelectFont(e->font);
 					flags = 0;
-					if (e->f_2c) {
+					if (e->highlighted) {
 						flags = 2;
 					}
-					else if (e->f_50) {
+					else if (e->dimmed) {
 						flags = 1;
 					}
-					if (e->f_5c) {
+					if (e->centered) {
 						flags |= 8;
 					}
-					if (e->f_60) {
+					if (e->right_aligned) {
 						flags |= 0x10;
 					}
-					if (e->f_44) {
+					if (e->drop_shadow) {
 						flags |= 4;
 					}
 					if (e->f_7c.c) {

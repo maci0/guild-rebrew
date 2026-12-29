@@ -14,7 +14,7 @@ typedef struct D2_WIN_VIEW_TL {
 	union {           /* +0x014 */
 		unsigned int u32;
 		unsigned char u8;
-	} f_14;
+	} flags;
 	unsigned char pad_18[0x10]; /* +0x018 */
 	union {                     /* +0x028 */
 		int* ip;
@@ -29,15 +29,15 @@ typedef struct D2_WIN_VIEW_TL {
 	unsigned char pad_3c[0x234]; /* +0x03c */
 	char scroll_step;            /* +0x270 */
 	unsigned char pad_271[0x3];  /* +0x271 */
-	int f_274;                   /* +0x274 */
+	int scroll_page_height;      /* +0x274 */
 	unsigned char pad_278[0x4];  /* +0x278 */
 	int slot;                    /* +0x27c */
-	int f_280;                   /* +0x280 */
+	int redraw_pending;          /* +0x280 */
 	unsigned char pad_284[0x4];  /* +0x284 */
 	union {                      /* +0x288 */
 		int s32;
 		unsigned int u32;
-	} f_288;
+	} border_resource_id;
 	int default_font_id;          /* +0x28c */
 	int active;                   /* +0x290 */
 	unsigned char pad_294[0x10c]; /* +0x294 */

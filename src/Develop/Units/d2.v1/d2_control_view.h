@@ -25,30 +25,30 @@ typedef struct D2_CONTROL_VIEW_GOLD {
 	short clip_top;            /* +0x022 */
 	short clip_bottom;         /* +0x024 */
 	unsigned char pad_26[0x2]; /* +0x026 */
-	int f_28;                  /* +0x028 */
-	int f_2c;                  /* +0x02c */
+	int focused;               /* +0x028 */
+	int highlighted;           /* +0x02c */
 	union {                    /* +0x030 */
 		char* p;
 		int s32;
 	} parent;
 	unsigned char pad_34[0x4]; /* +0x034 */
-	int f_38;                  /* +0x038 */
+	int invisible;             /* +0x038 */
 	int hidden;                /* +0x03c */
 	union {                    /* +0x040 */
 		char* p;
 		int s32;
-	} f_40;
-	int f_44;                  /* +0x044 */
+	} owner_form;
+	int drop_shadow;           /* +0x044 */
 	unsigned char pad_48[0x8]; /* +0x048 */
-	int f_50;                  /* +0x050 */
+	int dimmed;                /* +0x050 */
 	unsigned char pad_54[0x4]; /* +0x054 */
-	int f_58;                  /* +0x058 */
-	int f_5c;                  /* +0x05c */
-	int f_60;                  /* +0x060 */
-	int f_64;                  /* +0x064 */
-	int f_68;                  /* +0x068 */
+	int grayed;                /* +0x058 */
+	int centered;              /* +0x05c */
+	int right_aligned;         /* +0x060 */
+	int show_value_label;      /* +0x064 */
+	int text_hidden;           /* +0x068 */
 	unsigned char pad_6c[0x2]; /* +0x06c */
-	char f_6e;                 /* +0x06e */
+	char ignore_parent_border; /* +0x06e */
 	unsigned char pad_6f[0x1]; /* +0x06f */
 	int scale;                 /* +0x070 */
 	short font;                /* +0x074 */
@@ -69,12 +69,12 @@ typedef struct D2_CONTROL_VIEW_GOLD {
 	unsigned char pad_94[0x4];      /* +0x094 */
 	int f_98;                       /* +0x098 */
 	unsigned char pad_9c[0x20];     /* +0x09c */
-	char f_bc;                      /* +0x0bc */
+	char tooltip_text_first_char;   /* +0x0bc */
 	unsigned char pad_bd[0x103];    /* +0x0bd */
 	int flags;                      /* +0x1c0 */
 	unsigned char pad_1c4[0x8];     /* +0x1c4 */
-	int f_1cc;                      /* +0x1cc */
-	int f_1d0;                      /* +0x1d0 */
+	int label_offset_x;             /* +0x1cc */
+	int label_offset_y;             /* +0x1d0 */
 	int overlay_sprite_resource_id; /* +0x1d4 */
 	int overlay_sprite_offset_x;    /* +0x1d8 */
 	int overlay_sprite_offset_y;    /* +0x1dc */
@@ -82,9 +82,9 @@ typedef struct D2_CONTROL_VIEW_GOLD {
 	unsigned char f_1e1;            /* +0x1e1 */
 	unsigned char f_1e2;            /* +0x1e2 */
 	unsigned char pad_1e3[0x1];     /* +0x1e3 */
-	float f_1e4;                    /* +0x1e4 */
+	float progress;                 /* +0x1e4 */
 	unsigned char pad_1e8[0xfc];    /* +0x1e8 */
-	int f_2e4;                      /* +0x2e4 */
+	int value_scale;                /* +0x2e4 */
 	unsigned char pad_2e8[0x4];     /* +0x2e8 */
 } D2_CONTROL_VIEW_GOLD;
 #pragma pack(pop)

@@ -23,11 +23,11 @@ typedef struct D3_MESH {
 	union {                      /* +0x1e8 */
 		int s32;
 		unsigned int u32;
-	} f_1e8;
+	} textureSetCount;
 	unsigned char pad_1ec[0xc];  /* +0x1ec */
 	int f_1f8;                   /* +0x1f8 */
 	int f_1fc;                   /* +0x1fc */
-	void* f_200;                 /* +0x200 */
+	void* textureNameTable;      /* +0x200 */
 	unsigned char pad_204[0x60]; /* +0x204 */
 	char* originalMesh;          /* +0x264 */
 	char* blendedMesh;           /* +0x268 */
@@ -41,7 +41,7 @@ typedef struct D3_MESH {
 	void* vertexIdPairs;         /* +0x294 */
 	void* meshVertexData;        /* +0x298 */
 	void* cellVertexCounts;      /* +0x29c */
-	char f_2a0;                  /* +0x2a0 */
+	char dummyCount;             /* +0x2a0 */
 	unsigned char flags;         /* +0x2a1 */
 	unsigned char pad_2a2[0x2];  /* +0x2a2 */
 } D3_MESH;

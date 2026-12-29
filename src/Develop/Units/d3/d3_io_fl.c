@@ -28,10 +28,10 @@ typedef struct FAST_CHUNK_MESH {
 	union {
 		int s32;
 		unsigned int u32;
-	} f_1e8;
+	} textureSetCount;
 	unsigned char pad_1e8[0x1c];
-	void* f_200;
-	char f_2a0;
+	void* textureNameTable;
+	char dummyCount;
 	unsigned char pad_209[3];
 } FAST_CHUNK_MESH;
 #else
@@ -425,13 +425,13 @@ int d3_LoadFastChunk(
 			}
 		}
 		if (texture_name_table != 0 && texture_name_stride > 0 && texture_name_count == chunk->textureCount) {
-			chunk->f_1e8.s32 = texture_name_stride;
-			chunk->f_200 = (void*) texture_name_table;
+			chunk->textureSetCount.s32 = texture_name_stride;
+			chunk->textureNameTable = (void*) texture_name_table;
 			uses_shared_texture_names = 1;
 		}
 		else {
-			chunk->f_1e8.s32 = 1;
-			chunk->f_200 = m_alloc(chunk->textureCount * 64, "d3_io_fl:LoadFastChunk(texset)");
+			chunk->textureSetCount.s32 = 1;
+			chunk->textureNameTable = m_alloc(chunk->textureCount * 64, "d3_io_fl:LoadFastChunk(texset)");
 		}
 		for (i = 0; i < chunk->textureCount; i++) {
 			char* loaded_texture;
@@ -463,14 +463,14 @@ int d3_LoadFastChunk(
 			if (texture.flagged_name[0] != 0) {
 				if (!uses_shared_texture_names) {
 					source = texture.flagged_name;
-					target = ((char (*)[64]) chunk->f_200)[i];
+					target = ((char (*)[64]) chunk->textureNameTable)[i];
 					do {
 						c = *source++;
 						*target++ = c;
 					} while (c != 0);
 				}
 				loaded_texture = (char*) ts_LoadBMP(
-					((char (*)[64]) chunk->f_200)[i],
+					((char (*)[64]) chunk->textureNameTable)[i],
 					*(unsigned int*) &texture_tint,
 					(unsigned char) ((((texture.flag_bit_6 << 4 | texture.flag_nibble) << 1 | texture.flag_bit_1)
 									  << 1) |
@@ -481,14 +481,14 @@ int d3_LoadFastChunk(
 			else if (texture.primary_name[0] != 0) {
 				if (!uses_shared_texture_names) {
 					source = texture.primary_name;
-					target = ((char (*)[64]) chunk->f_200)[i];
+					target = ((char (*)[64]) chunk->textureNameTable)[i];
 					do {
 						c = *source++;
 						*target++ = c;
 					} while (c != 0);
 				}
 				loaded_texture = (char*) ts_LoadBMP(
-					((char (*)[64]) chunk->f_200)[i],
+					((char (*)[64]) chunk->textureNameTable)[i],
 					*(unsigned int*) &texture_tint,
 					(unsigned char) (((texture.flag_bit_6 << 4 | texture.flag_nibble) << 1 | texture.flag_bit_1) << 1),
 					(unsigned char) (texture.control_high << 4 | texture.control_low)
@@ -497,7 +497,7 @@ int d3_LoadFastChunk(
 			else if (texture.fallback_name[0] != 0) {
 				if (!uses_shared_texture_names) {
 					source = texture.fallback_name;
-					target = ((char (*)[64]) chunk->f_200)[i];
+					target = ((char (*)[64]) chunk->textureNameTable)[i];
 					do {
 						c = *source++;
 						*target++ = c;
@@ -520,7 +520,7 @@ int d3_LoadFastChunk(
 			}
 		}
 		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &count);
-		chunk->f_2a0 = (char) count;
+		chunk->dummyCount = (char) count;
 		for (j = 0; j < count; j++) {
 			bio_rd_string(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].name);
 			bio_rd_vec(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].position);
