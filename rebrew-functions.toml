@@ -355237,7 +355237,7 @@ kind = "LIBRARY"
 ["GOLD.0x005dea0b"]
 size = 45
 status = "RELOC"
-note = "Complete compatible stock crt0dat.obj component: external _cinit45 plus private _initterm26. All native bytes and typed operands agree; rejecting controls pass. .scratch/goal22/reconstruction/crt-init-stock-native-proof.json. Client raw-link provider is not yet verified. Historical local C comparison receipts retained; copied CRT bodies retired."
+note = "Complete compatible stock crt0dat.obj component: external _cinit45 plus private _initterm26. All native bytes and typed operands agree; rejecting controls pass. .scratch/goal22/reconstruction/crt-init-stock-native-proof.json. The Gold raw link selects LIBC:crt0dat.obj at the native VA and matches the full body byte for byte. Historical local C comparison receipts retained; copied CRT bodies retired."
 updated_by = "rehome"
 updated_at = "2026-11-21T19:17:56+00:00"
 file = "src/library_libc.h"
@@ -355262,6 +355262,27 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-10-13T20:50:55+00:00"
 
+["GOLD.0x005dea0b".native_identity]
+symbol = "__cinit"
+size = 45
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+object_hash = "504247d0604a9c66a298475b1479768796e9d9cd2cd130acd15af1710e6aed54"
+reason = "The selected stock crt0dat.obj defines __cinit and private __initterm. Both complete bodies and all typed operands agree in the unmodified Gold link at their native VAs."
+reviewed_at = "2026-12-29T07:16:50.264101+00:00"
+
+["GOLD.0x005dea0b".native_identity.bindings]
+__FPinit = 6479480
+___xi_z = 6230040
+___xi_a = 6230024
+__initterm = 6154995
+___xc_z = 6230020
+___xc_a = 6230016
+
+["GOLD.0x005dea0b".native_identity.claim]
+file = "src/library_libc.h"
+symbol = "__cinit"
+name = "_cinit"
+kind = "LIBRARY"
 ["GOLD.0x005dea38"]
 size = 17
 updated_by = "rehome"
@@ -355454,7 +355475,7 @@ kind = "LIBRARY"
 
 ["GOLD.0x005deaf3"]
 size = 26
-note = "Complete compatible stock crt0dat.obj component: external _cinit45 plus private _initterm26. All native bytes and typed operands agree; rejecting controls pass. .scratch/goal22/reconstruction/crt-init-stock-native-proof.json. Client raw-link provider is not yet verified. Historical local C comparison receipts retained; copied CRT bodies retired."
+note = "Complete compatible stock crt0dat.obj component: external _cinit45 plus private _initterm26. All native bytes and typed operands agree; rejecting controls pass. .scratch/goal22/reconstruction/crt-init-stock-native-proof.json. The Gold raw link selects LIBC:crt0dat.obj at the native VA and matches the full body byte for byte. Historical local C comparison receipts retained; copied CRT bodies retired."
 updated_by = "rehome"
 updated_at = "2026-12-24T19:23:59+00:00"
 file = "src/library_libc.h"
@@ -355534,6 +355555,22 @@ status = "SIZE_MISMATCH"
 measured_at = "2026-10-13T20:50:55+00:00"
 
 ["GOLD.0x005deaf3".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__initterm"
+name = "_initterm"
+kind = "LIBRARY"
+
+["GOLD.0x005deaf3".native_identity]
+symbol = "__initterm"
+size = 26
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+object_hash = "504247d0604a9c66a298475b1479768796e9d9cd2cd130acd15af1710e6aed54"
+reason = "The stock crt0dat.obj private init-table walker is selected at its Gold native VA and all 26 bytes agree in the raw link and reference."
+reviewed_at = "2026-12-29T07:16:43.237820+00:00"
+
+["GOLD.0x005deaf3".native_identity.bindings]
+
+["GOLD.0x005deaf3".native_identity.claim]
 file = "src/library_libc.h"
 symbol = "__initterm"
 name = "_initterm"

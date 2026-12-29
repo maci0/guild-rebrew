@@ -246,6 +246,11 @@ catalog ranges extend past the bytes indexed by these routines.
 
 ### Runtime units
 
+Gold links `_cinit` and `_initterm` from stock `LIBC:crt0dat.obj`.
+`crt0init.obj` owns the four C and C++ initializer sentinels, and `fpinit.obj`
+owns the floating-point initializer pointer. The five data slots and both
+complete function bodies agree with the native image.
+
 Base and Gold registry helpers retain the `Software\Ahead Entertainment\`
 root, access modes and numeric fallback paths. Broadcast discovery retains
 the client bind address and destination socket roles. The English server

@@ -224884,3 +224884,108 @@ file = "src/Develop/Units/net/net.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:34:39+00:00"
 
+["GOLD.0x005f1000"]
+storage_kind = "object"
+link_symbol = "___xc_a"
+type = "void *[1]"
+name = "__xc_a"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "Start sentinel for C++ initializers. Selected LIBC:crt0init.obj .CRT$XCA, four zero bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x005f1000".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "363074e68091b8159dc8acef2a71288669f4f4c2a75583296528982004b13027"
+definition_hash = "51e23bf2293be72a0baaef5065b4d2d3f1e34f88d7bf13e04ccc5fba61cedbc5"
+built_va = "0x5f1000"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
+["GOLD.0x005f1004"]
+storage_kind = "object"
+link_symbol = "___xc_z"
+type = "void *[1]"
+name = "__xc_z"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "End sentinel for C++ initializers. Selected LIBC:crt0init.obj .CRT$XCZ, four zero bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x005f1004".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "4923c60c235a923abc1e09656f82be6967721fcc4db437e6b98c633a73804a5f"
+definition_hash = "dedcd78c3754ca833ab49aa1a37232f3b8c566decd972828b77c56f04641e240"
+built_va = "0x5f1004"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
+["GOLD.0x005f1008"]
+storage_kind = "object"
+link_symbol = "___xi_a"
+type = "void *[1]"
+name = "__xi_a"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "Start sentinel for C initializers. Selected LIBC:crt0init.obj .CRT$XIA, four zero bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x005f1008".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "4070acfa3aed9aeb5bba7db0abbe64f293479a9a7c9d1fcd80a1f71e378a577e"
+definition_hash = "07c5c5a0caace96d88bdc37bf7cbbb6337ed5575b9b37b249cc77b1782e10274"
+built_va = "0x5f1008"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
+["GOLD.0x005f1018"]
+storage_kind = "object"
+link_symbol = "___xi_z"
+type = "void *[1]"
+name = "__xi_z"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "End sentinel for C initializers. Selected LIBC:crt0init.obj .CRT$XIZ, four zero bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x005f1018".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "3930ab79bb3cf5e14ad29ba5805fda8972f3b52ac14455b442fd51d7c9b0b2b6"
+definition_hash = "447bfcb031fb226ff5c25dea566baa07315653fecba0aeab9b9ccc884ca2be31"
+built_va = "0x5f1018"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
+["GOLD.0x0062de78"]
+storage_kind = "object"
+link_symbol = "__FPinit"
+type = "void *"
+name = "_FPinit"
+size = 4
+section = ".data"
+kind = "DATA"
+note = "Floating-point initializer pointer. Selected LIBC:fpinit.obj .data at offset 8."
+updated_by = "verify"
+updated_at = "2026-12-29T07:17:28+00:00"
+status = "EXACT"
+
+["GOLD.0x0062de78".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "c588cbed40f5682fa27187c95c10927e1a9a05da25046691e760ec8469682f9f"
+definition_hash = "0ea21335523ba7abad86a437dcf903f779b35434c3e6b168f0641d416eef064a"
+built_va = "0x62de78"
+placement_method = "link-symbol"
+measured_at = "2026-12-29T07:17:28+00:00"
