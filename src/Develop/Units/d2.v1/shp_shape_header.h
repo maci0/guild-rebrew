@@ -8,70 +8,70 @@ typedef struct SHP_SHAPE_HEADER {
 	union { /* +0x000 */
 		int s32;
 		unsigned int u32;
-	} f_0;
+	} byte_size;
 	union { /* +0x004 */
 		short s16;
 		unsigned short u16;
-	} f_4;
+	} min_x;
 	union { /* +0x006 */
 		short s16;
 		unsigned short u16;
-	} f_6;
+	} width;
 	union { /* +0x008 */
 		short s16;
 		unsigned short u16;
-	} f_8;
+	} min_y;
 	union { /* +0x00a */
 		short s16;
 		unsigned short u16;
-	} f_a;
-	unsigned char f_c; /* +0x00c */
-	char f_d;          /* +0x00d */
-	union {            /* +0x00e */
+	} height;
+	unsigned char pixel_format; /* +0x00c */
+	char sprite_mode;           /* +0x00d */
+	union {                     /* +0x00e */
 		short s16;
 		unsigned short u16;
-	} f_e;
+	} clip_left;
 	union { /* +0x010 */
 		short s16;
 		unsigned short u16;
-	} f_10;
+	} clip_top;
 	union { /* +0x012 */
 		short s16;
 		unsigned short u16;
-	} f_12;
+	} clip_right;
 	union { /* +0x014 */
 		short s16;
 		unsigned short u16;
-	} f_14;
+	} clip_bottom;
 	union { /* +0x016 */
 		short s16;
 		unsigned short u16;
-	} f_16;
+	} marker_left;
 	union { /* +0x018 */
 		short s16;
 		unsigned short u16;
-	} f_18;
+	} marker_top;
 	union { /* +0x01a */
 		short s16;
 		unsigned short u16;
-	} f_1a;
+	} marker_right;
 	union { /* +0x01c */
 		short s16;
 		unsigned short u16;
-	} f_1c;
+	} marker_bottom;
 	unsigned char pad_1e[0x8]; /* +0x01e */
 	union {                    /* +0x026 */
 		int s32;
 		unsigned int u32;
-	} f_26;
+	} run_count;
 	union { /* +0x02a */
 		int s32;
 		unsigned int u32;
-	} f_2a;
+	} row_table_offset;
 	union { /* +0x02e */
 		int s32;
 		unsigned int u32;
-	} f_2e;
+	} pixel_count;
 } SHP_SHAPE_HEADER;
 #pragma pack(pop)
 

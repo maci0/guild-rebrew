@@ -2040,6 +2040,26 @@ stride = 0x32
 producer_functions = ["shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS", "shp_Convert24To16", "shp_Convert8To16", "shp_EncodeSpriteBlock", "shp_GrabBit8", "d2_GetResourceBankEntry"]
 seed_locals = ["shp_EncodeSpriteBlock:b", "shp_GrabBit16:shapeBuf", "shp_GrabBit24:buf", "shp_GrabBit24NoRS:v6", "shp_GrabBit8:v7", "shp_Convert24To16:res", "shp_Convert8To16:res", "shp_Convert8To16:src"]
 
+[records.shp_shape_header.field_names]
+"0x0" = "byte_size"
+"0x4" = "min_x"
+"0x6" = "width"
+"0x8" = "min_y"
+"0xa" = "height"
+"0xc" = "pixel_format"
+"0xd" = "sprite_mode"
+"0xe" = "clip_left"
+"0x10" = "clip_top"
+"0x12" = "clip_right"
+"0x14" = "clip_bottom"
+"0x16" = "marker_left"
+"0x18" = "marker_top"
+"0x1a" = "marker_right"
+"0x1c" = "marker_bottom"
+"0x26" = "run_count"
+"0x2a" = "row_table_offset"
+"0x2e" = "pixel_count"
+
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.d3_particle_system]
 struct_name = "D3_PARTICLE_SYSTEM"
@@ -2097,6 +2117,30 @@ include = "Develop/Units/d2.v1/d2_surface_record.h"
 stride = 0x5c
 producer_functions = ["d2_CreateSurface"]
 seed_locals = ["d2_CreateSurface:tex"]
+
+[[records.d2_surface_record.name_sources]]
+header = "src/Develop/Units/d2.v1/gfx_surface.h"
+struct = "GFX_SURFACE"
+
+[records.d2_surface_record.field_names]
+"0x0" = "flags"
+"0x4" = "width"
+"0x8" = "height"
+"0x10" = "pitch"
+"0x14" = "bpp"
+"0x1c" = "bits"
+"0x20" = "handle"
+"0x24" = "level"
+"0x28" = "format"
+"0x2c" = "clip_left"
+"0x30" = "clip_top"
+"0x34" = "clip_right"
+"0x38" = "clip_bottom"
+"0x40" = "borrowed"
+"0x4c" = "bytes"
+"0x50" = "valid"
+"0x54" = "texture_width"
+"0x58" = "texture_height"
 
 [records.he_message_envelope]
 struct_name = "HE_MESSAGE_ENVELOPE"

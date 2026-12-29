@@ -2973,12 +2973,12 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		if (rest > 0.0f && !(flags & 8)) {
 			gfx_CopySurface(
 				(int) fill,
-				tile->f_a.u16,
+				tile->height.u16,
 				(int) (rest + 1.0f),
-				tile->f_a.u16,
+				tile->height.u16,
 				e->f_98,
-				(int) (e->x + cap->f_6.u16 + fill),
-				e->y + (knob->f_a.u16 - tile->f_a.u16) / 2,
+				(int) (e->x + cap->width.u16 + fill),
+				e->y + (knob->height.u16 - tile->height.u16) / 2,
 				surface
 			);
 		}
@@ -2988,12 +2988,12 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			if ((flags & 0x10) && limit > 0.0f) {
 				gfx_CopySurface(
 					0,
-					tile->f_a.u16 * 2,
+					tile->height.u16 * 2,
 					(int) limit,
-					tile->f_a.u16,
+					tile->height.u16,
 					e->f_98,
-					e->x + cap->f_6.u16,
-					e->y + (knob->f_a.u16 - tile->f_a.u16) / 2,
+					e->x + cap->width.u16,
+					e->y + (knob->height.u16 - tile->height.u16) / 2,
 					surface
 				);
 			}
@@ -3004,22 +3004,22 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 						0,
 						0,
 						(int) fill,
-						tile->f_a.u16,
+						tile->height.u16,
 						e->f_98,
-						e->x + cap->f_6.u16,
-						e->y + (knob->f_a.u16 - tile->f_a.u16) / 2,
+						e->x + cap->width.u16,
+						e->y + (knob->height.u16 - tile->height.u16) / 2,
 						surface
 					);
 				}
 				else {
 					gfx_CopySurface(
 						0,
-						tile->f_a.u16,
+						tile->height.u16,
 						(int) fill,
-						tile->f_a.u16,
+						tile->height.u16,
 						e->f_98,
-						e->x + cap->f_6.u16,
-						e->y + (knob->f_a.u16 - tile->f_a.u16) / 2,
+						e->x + cap->width.u16,
+						e->y + (knob->height.u16 - tile->height.u16) / 2,
 						surface
 					);
 				}
@@ -3047,8 +3047,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 						packed = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
 									  dd_Colword)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
 						gfx_FastPlot(
-							e->x + cap->f_6.u16 + x,
-							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
+							e->x + cap->width.u16 + x,
+							e->y + (knob->height.u16 - tile->height.u16) / 2 + row,
 							packed,
 							surface
 						);
@@ -3061,8 +3061,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 						packed = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
 									  dd_Colword)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
 						gfx_FastPlotClipped(
-							e->x + cap->f_6.u16 + x,
-							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
+							e->x + cap->width.u16 + x,
+							e->y + (knob->height.u16 - tile->height.u16) / 2 + row,
 							packed,
 							surface
 						);
@@ -3071,11 +3071,11 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 
 			/* 0x46af27: tick marks */
-			shp_SetClipping(e->x, ((int*) surface)[0xa], e->x + cap->f_6.u16 + page, ((int*) surface)[0xc]);
-			for (i = 0; i < page / tile->f_6.u16 + 0.5; i++) {
+			shp_SetClipping(e->x, ((int*) surface)[0xa], e->x + cap->width.u16 + page, ((int*) surface)[0xc]);
+			for (i = 0; i < page / tile->width.u16 + 0.5; i++) {
 				d2_DrawSpriteFromSet(
-					e->x + cap->f_6.u16 + tile->f_6.u16 * i,
-					e->y + (knob->f_a.u16 - tile->f_a.u16) / 2,
+					e->x + cap->width.u16 + tile->width.u16 * i,
+					e->y + (knob->height.u16 - tile->height.u16) / 2,
 					surface,
 					(void*) bank,
 					1
@@ -3093,29 +3093,35 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				else {
 					mx = d2_CursorScreenX;
 				}
-				if (mx >= e->x && mx < e->x + arrow->f_6.u16) {
+				if (mx >= e->x && mx < e->x + arrow->width.u16) {
 					left = 1;
 				}
-				else if (mx >= e->x + e->width - arrow->f_6.u16 && mx < e->x + e->width) {
+				else if (mx >= e->x + e->width - arrow->width.u16 && mx < e->x + e->width) {
 					right = 1;
 				}
 			}
 			*((char*) e + 0x2e0) = left;
 			*((char*) e + 0x2e1) = right;
-			d2_DrawSpriteFromSet(e->x, e->y + (knob->f_a.u16 - cap->f_a.u16) / 2, surface, (void*) bank, 0);
+			d2_DrawSpriteFromSet(e->x, e->y + (knob->height.u16 - cap->height.u16) / 2, surface, (void*) bank, 0);
 			if (left) {
-				d2_DrawShapeFrameHighlighted(e->x, e->y + (knob->f_a.u16 - cap->f_a.u16) / 2, surface, (char*) bank, 6);
+				d2_DrawShapeFrameHighlighted(
+					e->x,
+					e->y + (knob->height.u16 - cap->height.u16) / 2,
+					surface,
+					(char*) bank,
+					6
+				);
 			}
 			if (!d2_DrawSpriteFromSet(
-					e->x + cap->f_6.u16 + page,
-					e->y + (knob->f_a.u16 - cap->f_a.u16) / 2,
+					e->x + cap->width.u16 + page,
+					e->y + (knob->height.u16 - cap->height.u16) / 2,
 					surface,
 					(void*) bank,
 					5
 				)) {
 				d2_DrawSpriteFromSet(
-					e->x + cap->f_6.u16 + page,
-					e->y + (knob->f_a.u16 - cap->f_a.u16) / 2,
+					e->x + cap->width.u16 + page,
+					e->y + (knob->height.u16 - cap->height.u16) / 2,
 					surface,
 					(void*) bank,
 					0
@@ -3123,8 +3129,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 			if (right) {
 				d2_DrawShapeFrameHighlighted(
-					e->x + e->width - arrow->f_6.u16,
-					e->y + (knob->f_a.u16 - cap->f_a.u16) / 2,
+					e->x + e->width - arrow->width.u16,
+					e->y + (knob->height.u16 - cap->height.u16) / 2,
 					surface,
 					(char*) bank,
 					7
@@ -3135,7 +3141,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		/* 0x46b1f9: knob and its label */
 		if (!(flags & 0x48)) {
 			d2_DrawSpriteFromSet(
-				(int) (e->x + fill + cap->f_6.u16 - (knob->f_6.u16 >> 1) + 0.5f),
+				(int) (e->x + fill + cap->width.u16 - (knob->width.u16 >> 1) + 0.5f),
 				e->y,
 				surface,
 				(void*) bank,
@@ -3149,9 +3155,9 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				else {
 					d2_SelectFont(d2_DefaultFontId + 1);
 				}
-				labelX = (int) (e->x + fill + cap->f_6.u16 - (knob->f_6.u16 >> 1));
-				labelY = e->y + (knob->f_a.u16 >> 1) - d2_LineMetricSpan / 2 + 1;
-				d2_DrawWordWrappedText(labelX, labelY, knob->f_6.u16, knob->f_a.u16, surface, buf, 8);
+				labelX = (int) (e->x + fill + cap->width.u16 - (knob->width.u16 >> 1));
+				labelY = e->y + (knob->height.u16 >> 1) - d2_LineMetricSpan / 2 + 1;
+				d2_DrawWordWrappedText(labelX, labelY, knob->width.u16, knob->height.u16, surface, buf, 8);
 				d2_AddDirtyRect(labelX, labelY, d2_LastTextWidth, d2_LastTextHeight);
 			}
 			else {
@@ -3161,8 +3167,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				else {
 					d2_SelectFont(d2_DefaultFontId + 1);
 				}
-				tx = (int) (e->x + fill + cap->f_6.u16 - (knob->f_6.u16 >> 1));
-				ty = e->y + (knob->f_a.u16 >> 1) - d2_LineMetricSpan / 2 + 2;
+				tx = (int) (e->x + fill + cap->width.u16 - (knob->width.u16 >> 1));
+				ty = e->y + (knob->height.u16 >> 1) - d2_LineMetricSpan / 2 + 2;
 				if (flags & 0x1000) {
 					sprintf(buf, "%i%%", e->f_2e4 * value);
 				}
@@ -3172,7 +3178,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				else {
 					sprintf(buf, "%i", e->f_2e4 * value);
 				}
-				d2_DrawWordWrappedText(tx, ty, knob->f_6.u16, knob->f_a.u16, surface, buf, 8);
+				d2_DrawWordWrappedText(tx, ty, knob->width.u16, knob->height.u16, surface, buf, 8);
 				d2_AddDirtyRect(tx, ty, d2_LastTextWidth, d2_LastTextHeight);
 			}
 		}
@@ -3195,7 +3201,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				d2_AddDirtyRect((int) (e->x + fill), e->y - 0x10, d2_LastTextWidth, d2_LastTextHeight);
 			}
 			sprintf(num, "%i", min);
-			n = (d2_LineMetricSpan - cap->f_a.u16) / 2 - 1;
+			n = (d2_LineMetricSpan - cap->height.u16) / 2 - 1;
 			d2_DrawDefaultFontText(e->x - d2_MeasureTextWidth(num, d2_CurrentFont) - 4, e->y - n, surface, num, 0);
 			d2_AddDirtyRect(e->x - 0x16, e->y + n, d2_LastTextWidth, d2_LastTextHeight);
 			sprintf(num, "%i", max);
@@ -3231,26 +3237,26 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		rest = total - fill;
 		if (rest > 0.0f && !(flags & 8)) {
 			gfx_CopySurface(
-				tile->f_6.u16,
+				tile->width.u16,
 				0,
-				tile->f_6.u16,
+				tile->width.u16,
 				(int) (rest + 1.0f + 1.5),
 				e->f_98,
-				e->x + (knob->f_6.u16 - tile->f_6.u16) / 2,
-				e->y + cap->f_a.u16,
+				e->x + (knob->width.u16 - tile->width.u16) / 2,
+				e->y + cap->height.u16,
 				surface
 			);
 		}
 		/* 0x46b755: the limit run */
 		if ((flags & 0x10) && limit > 0.0f) {
 			gfx_CopySurface(
-				tile->f_6.u16 * 2,
+				tile->width.u16 * 2,
 				(int) (total - limit + 1.0f + 0.5),
-				tile->f_6.u16,
+				tile->width.u16,
 				(int) (limit + 1.5),
 				e->f_98,
-				e->x + (knob->f_6.u16 - tile->f_6.u16) / 2,
-				(int) (e->y + e->height - limit - cap->f_a.u16 + 0.5),
+				e->x + (knob->width.u16 - tile->width.u16) / 2,
+				(int) (e->y + e->height - limit - cap->height.u16 + 0.5),
 				surface
 			);
 		}
@@ -3260,23 +3266,23 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				gfx_CopySurface(
 					0,
 					(int) (rest + 1.0f + 0.5),
-					tile->f_6.u16,
+					tile->width.u16,
 					(int) (fill + 1.5),
 					e->f_98,
-					e->x + (knob->f_6.u16 - tile->f_6.u16) / 2,
-					(int) (e->y + e->height - fill - cap->f_a.u16 + 0.5),
+					e->x + (knob->width.u16 - tile->width.u16) / 2,
+					(int) (e->y + e->height - fill - cap->height.u16 + 0.5),
 					surface
 				);
 			}
 			else {
 				gfx_CopySurface(
-					tile->f_6.u16,
+					tile->width.u16,
 					0,
-					tile->f_6.u16,
+					tile->width.u16,
 					(int) (fill + 1.5),
 					e->f_98,
-					e->x + (knob->f_6.u16 - tile->f_6.u16) / 2,
-					(int) (e->y + e->height - fill - cap->f_a.u16 + 0.5),
+					e->x + (knob->width.u16 - tile->width.u16) / 2,
+					(int) (e->y + e->height - fill - cap->height.u16 + 0.5),
 					surface
 				);
 			}
@@ -3291,38 +3297,38 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				else {
 					my = d2_CursorScreenY;
 				}
-				if (my >= e->y && my < e->y + arrow->f_a.u16) {
+				if (my >= e->y && my < e->y + arrow->height.u16) {
 					left = 1;
 				}
-				else if (my >= e->y + e->height - arrow->f_a.u16 && my < e->y + e->height) {
+				else if (my >= e->y + e->height - arrow->height.u16 && my < e->y + e->height) {
 					right = 1;
 				}
 			}
 			*((char*) e + 0x2e0) = left;
 			*((char*) e + 0x2e1) = right;
-			d2_DrawSpriteFromSet(e->x + (knob->f_6.u16 - cap->f_6.u16) / 2, e->y, surface, (void*) bank, 0);
+			d2_DrawSpriteFromSet(e->x + (knob->width.u16 - cap->width.u16) / 2, e->y, surface, (void*) bank, 0);
 			if (!d2_DrawSpriteFromSet(
-					e->x + (knob->f_6.u16 - cap->f_6.u16) / 2,
-					e->y + cap->f_a.u16 + page,
+					e->x + (knob->width.u16 - cap->width.u16) / 2,
+					e->y + cap->height.u16 + page,
 					surface,
 					(void*) bank,
 					5
 				)) {
 				d2_DrawSpriteFromSet(
-					e->x + (knob->f_6.u16 - cap->f_6.u16) / 2,
-					e->y + cap->f_a.u16 + page,
+					e->x + (knob->width.u16 - cap->width.u16) / 2,
+					e->y + cap->height.u16 + page,
 					surface,
 					(void*) bank,
 					0
 				);
 			}
 			if (left) {
-				d2_DrawSpriteFromSet(e->x + (knob->f_6.u16 - cap->f_6.u16) / 2, e->y, surface, (void*) bank, 6);
+				d2_DrawSpriteFromSet(e->x + (knob->width.u16 - cap->width.u16) / 2, e->y, surface, (void*) bank, 6);
 			}
 			if (right) {
 				d2_DrawSpriteFromSet(
-					e->x + (knob->f_6.u16 - cap->f_6.u16) / 2,
-					e->y + cap->f_a.u16 + page,
+					e->x + (knob->width.u16 - cap->width.u16) / 2,
+					e->y + cap->height.u16 + page,
 					surface,
 					(void*) bank,
 					7
@@ -3334,7 +3340,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		if (!(flags & 8) && !(flags & 0x40)) {
 			d2_DrawSpriteFromSet(
 				e->x,
-				(int) (e->y + e->height - cap->f_a.u16 - fill - (knob->f_a.u16 >> 1)),
+				(int) (e->y + e->height - cap->height.u16 - fill - (knob->height.u16 >> 1)),
 				surface,
 				(void*) bank,
 				3
@@ -5242,8 +5248,8 @@ int d2_CreateGuiElement(int x, int y, int type)
 		s->bild_offset = d2_ResourceOffset;
 		resource = (*(GuiEnt**) (&d2_GuiElementTable))[id].data;
 		shape = shp_GetShapePointer(resource, (*(GuiEnt**) (&d2_GuiElementTable))[id].bild_offset);
-		s->w = ((SHP_SHAPE_HEADER*) shape)->f_6.s16;
-		s->f16 = ((SHP_SHAPE_HEADER*) shape)->f_a.s16;
+		s->w = ((SHP_SHAPE_HEADER*) shape)->width.s16;
+		s->f16 = ((SHP_SHAPE_HEADER*) shape)->height.s16;
 		*(int*) ((char*) s + 0x1cc) = -1;
 		*(int*) ((char*) s + 0x1d0) = -1;
 		*(int*) ((char*) s + 0x1c4) = *(unsigned short*) (resource + 0x2c);
@@ -5855,9 +5861,9 @@ void d2_RenderAllElements(void)
 
 					bank = d2_GetResourceData(win->border_resource_id);
 					shape = (SHP_SHAPE_HEADER*) shp_GetShapePointer(bank, 4);
-					by = shape->f_a.u16;
+					by = shape->height.u16;
 					shape = (SHP_SHAPE_HEADER*) shp_GetShapePointer(bank, 6);
-					bx = shape->f_6.u16;
+					bx = shape->width.u16;
 				}
 				/* Stays unset for an element without a parent; the text clip below tests it. */
 				frame = &((D2_CONTROL_VIEW_GOLD*) d2_GuiElementTable)[win->id];
@@ -12254,8 +12260,8 @@ void d2_SetControlText(int id, char* text)
 		data = (int) entry->data;
 		left = (char*) shp_GetShapePointer((void*) data, 0);
 		right = (char*) shp_GetShapePointer((void*) data, 1);
-		id = d2_MeasureTextWidth(text, d2_DefaultFontId) + ((SHP_SHAPE_HEADER*) right)->f_6.u16 + 4 +
-			 ((SHP_SHAPE_HEADER*) left)->f_6.u16;
+		id = d2_MeasureTextWidth(text, d2_DefaultFontId) + ((SHP_SHAPE_HEADER*) right)->width.u16 + 4 +
+			 ((SHP_SHAPE_HEADER*) left)->width.u16;
 		strncpy((char*) entry + 0x7c, text, 0x3f);
 		d2_GuiElementTable[idx].w = id;
 		return;

@@ -796,8 +796,8 @@ native_size = 972
 extent = "allocation"
 evidence = "GoldTL d2_ShowTxt at 0x46fac0 uses a 0x3cc-byte window stride, with the children at 0x28, count at 0x2c, and active flag at 0x290. Rebound 2026-12-30 after removing self-redundant and duplicate extern declarations; layout unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "71912036d3b1340277044c605c46aba8a57338959f884e7e589adac7036e0dbe"
-headers_hash = "ba4eac51d00421e5072219faaa58515a78c42c076e4217d6df81f3ed634b0e83"
+source_hash = "6b4d54229c7209d32758618424f8a67d5c472aad970f522158963547c23dab28"
+headers_hash = "3b7ce4afcb0bdccfaac15cd27d94b044e1b933c0106208dac91d4c69908949d0"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
