@@ -205235,19 +205235,44 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x009b4bc0"]
 name = "g_9b4bc0"
-type = "int[32]"
-size = 128
+type = "char[4]"
+size = 4
 storage_kind = "alias"
 backing = "gm_SmallEntityTable"
-updated_by = "data"
-updated_at = "2026-12-24T02:42:18+00:00"
+updated_by = "verify"
+updated_at = "2026-12-29T13:03:36+00:00"
+note = "Opaque prefix of the first combat status overlay at offset 0x180 in gm_SmallEntityTable. The object pointer starts four bytes later, and overlays repeat every 0x21c bytes."
+section = ".data"
+status = "EXACT"
 
+["GOLDTL.0x009b4bc0".verification]
+status = "EXACT"
+writer = "verify"
+definition_hash = "2c39ec920dd38019a1fdd76a4c26c8e8b3a3bdc5e4c64b57c4dc049e04bcfad6"
+input_hash = "edaca31ec3cda5a0bb09c0be85f60b7b50dc4417f396025f0e81db561d5c3e82"
+built_va = "0x9b4bc0"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T13:03:36+00:00"
 ["GOLDTL.0x009b4bc4"]
 name = "g_9b4bc4"
 storage_kind = "alias"
-backing = "g_9b4bc0"
-type = "char[]"
+backing = "gm_SmallEntityTable"
+type = "char *"
+size = 4
+note = "First combat status overlay object pointer at offset 0x184 in gm_SmallEntityTable. Native cut_ClearStatusOverlaySlots loads this pointer and advances by 0x21c bytes."
+updated_by = "verify"
+updated_at = "2026-12-29T13:03:36+00:00"
+section = ".data"
+status = "EXACT"
 
+["GOLDTL.0x009b4bc4".verification]
+status = "EXACT"
+writer = "verify"
+definition_hash = "785f904594876a9791b2c327253d420ab84c1d89774ed83e9aeec9fbcb30ff01"
+input_hash = "18615af22c7dc3bd87693a292d3271f98240a487993ba27ae89bfc8a82bec7e9"
+built_va = "0x9b4bc4"
+placement_method = "backing-offset"
+measured_at = "2026-12-29T13:03:36+00:00"
 ["GOLDTL.0x009baa08"]
 name = "g_9baa08"
 type = "int"

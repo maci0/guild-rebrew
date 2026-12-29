@@ -3314,6 +3314,7 @@ instruction, and edition differences.
 
 ### [Selecting fighters with the mouse](machines/cutscenes/cut-combat-selection-box.md)
 
+- Gold T&L clears the flags through 32 combat status overlays at a 0x21c stride. The first overlay's object pointer is at offset 0x184 in gm_SmallEntityTable.
 - Which fighters the frame catches is decided in the frame drawing code, not here; the count is an input of the model.
 - The recovered name io_LeftButtonDoubleClicked is misleading: the code uses the flag as the held button.
 
