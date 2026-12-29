@@ -6847,10 +6847,10 @@ void ch_WalkToRandomDummy(char* ev)
 /* --- ch_WalkToDummyAndRotate.c --- */
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_object_view.h"
-#define SCENE_CONTEXT(object) (((D3_OBJECT_VIEW_GOLD*) (object))->f_208)
+#define SCENE_CONTEXT(object) (((D3_OBJECT_VIEW_GOLD*) (object))->universe)
 #else
 #include "Develop/Units/d3/d3_object_view.h"
-#define SCENE_CONTEXT(object) (((D3_OBJECT_VIEW_TL*) (object))->f_20c.p)
+#define SCENE_CONTEXT(object) (((D3_OBJECT_VIEW_TL*) (object))->universe.p)
 #endif
 
 /* ADDRESS: GOLDTL 0x0040b920 */

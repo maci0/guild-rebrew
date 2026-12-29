@@ -143,7 +143,7 @@
 #define KREDIT_REGIONS ((char*) ((char*) gm_TownBaseBlock.gm_TownTable + 0x54))
 #define LAYOUT_WINDOWS ((int) ((Win_1015f40*) (&d2_FramePool.d2_Windows)))
 #define MEISTER_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
-#define NEXT_OBJECT(object) (((D3_OBJECT_VIEW_GOLD*) (object))->f_1f0.p)
+#define NEXT_OBJECT(object) (((D3_OBJECT_VIEW_GOLD*) (object))->naechstes.p)
 #define NODE_FLAG_BIT 0x02
 #define OBJECT_ENTITY_OFF 0x200
 #define OBJECT_PARENT_OFF 0x1f8

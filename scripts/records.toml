@@ -1036,6 +1036,13 @@ seed_params = [
 "0x1d8" = "lightVectorX"
 "0x1dc" = "lightVectorY"
 "0x1e0" = "lightVectorZ"
+"0x48" = "prototypeTag"
+"0x1d0" = "pathAnimation"
+"0x1d4" = "eventTable"
+"0x1e8" = "lightInfo"
+"0x204" = "userData"
+"0x20c" = "universe"
+"0x210" = "soundSource"
 
 [[records.d3_object_tl.name_sources]]
 header = "src/Develop/Units/d3/d3_object.h"
@@ -1110,6 +1117,32 @@ seed_params = [
 "0x1b0" = "transformZY"
 "0x1b4" = "transformZZ"
 "0x88" = "rotationY"
+"0x0" = "nameFirstChar"
+"0x5c" = "lightColorRed"
+"0x60" = "lightColorGreen"
+"0x64" = "lightColorBlue"
+"0x84" = "rotationX"
+"0x8c" = "rotationZ"
+"0x90" = "lightRange"
+"0x94" = "lightIntensity"
+"0x98" = "lightAttenuationScale"
+"0x1cc" = "kontext"
+"0x1d0" = "pathAnimation"
+"0x1d4" = "eventTable"
+"0x1e8" = "lightInfo"
+"0x1ec" = "zeichendaten"
+"0x1f0" = "naechstes"
+"0x1f4" = "voriges"
+"0x1fc" = "kinder"
+"0x200" = "userData"
+"0x208" = "universe"
+"0x20c" = "soundSource"
+"0x210" = "flags0"
+"0x211" = "zusatz_flag"
+"0x212" = "darstellungsflag"
+"0x213" = "rest2"
+"0x218" = "objectKind"
+"0x21c" = "savedObjectKind"
 
 [records.d3_projectile_entry]
 access_views = true
@@ -1494,6 +1527,35 @@ seed_params = [
 ]
 
 [records.d3_universe_gold.field_records]
+
+[records.d3_universe_gold.field_names]
+"0x80" = "objectListHead"
+"0x84" = "objectListTail"
+"0x88" = "megaCamera"
+"0x8c" = "cameraPosX"
+"0x90" = "cameraPosY"
+"0x94" = "cameraPosZ"
+"0x98" = "cameraRotX"
+"0x9c" = "cameraRotY"
+"0xa0" = "cameraRotZ"
+"0xa4" = "particleListHead"
+"0xa8" = "particleListTail"
+"0xac" = "currentFloor"
+"0xb0" = "supermap"
+"0xb8" = "activeSky"
+"0xbc" = "ambientColorR"
+"0xc0" = "ambientColorG"
+"0xc4" = "ambientColorB"
+"0xc8" = "lightingVecX"
+"0xcc" = "lightingVecY"
+"0xd0" = "lightingVecZ"
+"0xd4" = "defaultPaletteColor"
+"0xd8" = "defaultPaletteParam1"
+"0xdc" = "defaultPaletteParam2"
+"0x3cc" = "fogMode"
+"0x3d0" = "fogFlags"
+"0x3d8" = "stateFlags"
+"0x3dc" = "hardwareRendering"
 
 [records.d2_shape_bank]
 seed_locals = ["shp_ConvertShapeBank:n"]

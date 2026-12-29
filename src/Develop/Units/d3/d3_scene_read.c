@@ -148,8 +148,8 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				}
 			}
 			object = d3_SpawnObject(kind, name);
-			kind = ((D3_OBJECT_VIEW_GOLD*) object)->f_218.s32;
-			((D3_OBJECT_VIEW_GOLD*) object)->f_200 = aux_a;
+			kind = ((D3_OBJECT_VIEW_GOLD*) object)->objectKind.s32;
+			((D3_OBJECT_VIEW_GOLD*) object)->userData = aux_a;
 			((D3_OBJECT_VIEW_GOLD*) object)->scene_kind = aux_b;
 			((D3_OBJECT_VIEW_GOLD*) object)->parent.p = parent;
 			if (parent != 0) {
@@ -304,14 +304,14 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 						bio_rd_int(stream, object + 0x8c);
 					}
 					else {
-						((D3_OBJECT_VIEW_GOLD*) object)->f_8c = 0x3f800000;
+						((D3_OBJECT_VIEW_GOLD*) object)->rotationZ = 0x3f800000;
 					}
-					((D3_OBJECT_VIEW_GOLD*) object)->f_90 = ((D3_OBJECT_VIEW_GOLD*) object)->f_84;
-					((D3_OBJECT_VIEW_GOLD*) object)->f_94 = ((D3_OBJECT_VIEW_GOLD*) object)->rotationY.s32;
-					((D3_OBJECT_VIEW_GOLD*) object)->f_98 = ((D3_OBJECT_VIEW_GOLD*) object)->f_8c;
-					((D3_OBJECT_VIEW_GOLD*) object)->f_84 = 0;
+					((D3_OBJECT_VIEW_GOLD*) object)->lightRange = ((D3_OBJECT_VIEW_GOLD*) object)->rotationX;
+					((D3_OBJECT_VIEW_GOLD*) object)->lightIntensity = ((D3_OBJECT_VIEW_GOLD*) object)->rotationY.s32;
+					((D3_OBJECT_VIEW_GOLD*) object)->lightAttenuationScale = ((D3_OBJECT_VIEW_GOLD*) object)->rotationZ;
+					((D3_OBJECT_VIEW_GOLD*) object)->rotationX = 0;
 					((D3_OBJECT_VIEW_GOLD*) object)->rotationY.s32 = 0;
-					((D3_OBJECT_VIEW_GOLD*) object)->f_8c = 0;
+					((D3_OBJECT_VIEW_GOLD*) object)->rotationZ = 0;
 					bio_rd_vec(stream, object + 0x5c);
 					bio_rd_vec(stream, object + 0x4c);
 					if (version >= 0x3a6c00a1u) {
@@ -333,21 +333,28 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					}
 					else {
 						for (i = 0; i < 7; i++) {
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x28) = ((D3_OBJECT_VIEW_GOLD*) object)->f_90;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x24) = ((D3_OBJECT_VIEW_GOLD*) object)->f_94;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x2c) = ((D3_OBJECT_VIEW_GOLD*) object)->f_98;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x28) = ((D3_OBJECT_VIEW_GOLD*) object)->lightRange;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x24) =
+								((D3_OBJECT_VIEW_GOLD*) object)->lightIntensity;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x2c) =
+								((D3_OBJECT_VIEW_GOLD*) object)->lightAttenuationScale;
 							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x00) =
 								((D3_OBJECT_VIEW_GOLD*) object)->positionX.s32;
 							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x04) =
 								((D3_OBJECT_VIEW_GOLD*) object)->positionY.s32;
 							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x08) =
 								((D3_OBJECT_VIEW_GOLD*) object)->positionZ.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x18) = ((D3_OBJECT_VIEW_GOLD*) object)->f_5c;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x1c) = ((D3_OBJECT_VIEW_GOLD*) object)->f_60;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x20) = ((D3_OBJECT_VIEW_GOLD*) object)->f_64;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x0c) = ((D3_OBJECT_VIEW_GOLD*) object)->f_90;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x10) = ((D3_OBJECT_VIEW_GOLD*) object)->f_94;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x14) = ((D3_OBJECT_VIEW_GOLD*) object)->f_98;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x18) =
+								((D3_OBJECT_VIEW_GOLD*) object)->lightColorRed;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x1c) =
+								((D3_OBJECT_VIEW_GOLD*) object)->lightColorGreen;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x20) =
+								((D3_OBJECT_VIEW_GOLD*) object)->lightColorBlue;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x0c) = ((D3_OBJECT_VIEW_GOLD*) object)->lightRange;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x10) =
+								((D3_OBJECT_VIEW_GOLD*) object)->lightIntensity;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x14) =
+								((D3_OBJECT_VIEW_GOLD*) object)->lightAttenuationScale;
 						}
 					}
 				}
@@ -402,8 +409,9 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			d3_ReadObjectEvents(stream, object);
 		}
 		if (object != 0) {
-			if (((D3_OBJECT_VIEW_GOLD*) object)->f_218.s32 != 0 && ((D3_OBJECT_VIEW_GOLD*) object)->scene_kind != 4 &&
-				((D3_OBJECT_VIEW_GOLD*) object)->scene_kind != 3 && ((D3_OBJECT_VIEW_GOLD*) object)->scene_kind != 2) {
+			if (((D3_OBJECT_VIEW_GOLD*) object)->objectKind.s32 != 0 &&
+				((D3_OBJECT_VIEW_GOLD*) object)->scene_kind != 4 && ((D3_OBJECT_VIEW_GOLD*) object)->scene_kind != 3 &&
+				((D3_OBJECT_VIEW_GOLD*) object)->scene_kind != 2) {
 				((D3_OBJECT_VIEW_GOLD*) object)->pick_mask = 0;
 			}
 			else {
@@ -522,7 +530,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			}
 			object = d3_SpawnObject(kind, name);
 			kind = ((D3_OBJECT_VIEW_TL*) object)->flags2.s32;
-			((D3_OBJECT_VIEW_TL*) object)->f_204.s32 = aux_a;
+			((D3_OBJECT_VIEW_TL*) object)->userData.s32 = aux_a;
 			((D3_OBJECT_VIEW_TL*) object)->scene_kind = aux_b;
 			((D3_OBJECT_VIEW_TL*) object)->eltern.p = parent;
 			if (parent != 0) {

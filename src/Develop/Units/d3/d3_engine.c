@@ -1525,9 +1525,9 @@ char* d3_GetActiveLOD(D3_OBJECT_VIEW_GOLD* object)
 	char* model;
 
 	page = 0;
-	model = object->f_1ec.p;
+	model = object->zeichendaten.p;
 	if (model != 0 && *(unsigned char*) (model + 0x96c) > 0) {
-		if ((object->f_213.u8 & 0x30) == 0 && d3_ActiveCamera != 0) {
+		if ((object->rest2.u8 & 0x30) == 0 && d3_ActiveCamera != 0) {
 			struct {
 				float x;
 				float y;
@@ -1544,7 +1544,7 @@ char* d3_GetActiveLOD(D3_OBJECT_VIEW_GOLD* object)
 			D3C_30_delta.x -= *(float*) (d3_ActiveCamera + 0x4c);
 			D3C_30_delta.y -= *(float*) (d3_ActiveCamera + 0x50);
 			D3C_30_delta.z -= *(float*) (d3_ActiveCamera + 0x54);
-			count = *(unsigned char*) (object->f_1ec.p + 0x96c);
+			count = *(unsigned char*) (object->zeichendaten.p + 0x96c);
 			lod_count = (float) count;
 			level = (float) sqrt(
 				D3C_30_delta.z * D3C_30_delta.z + D3C_30_delta.y * D3C_30_delta.y + D3C_30_delta.x * D3C_30_delta.x
@@ -1565,15 +1565,15 @@ char* d3_GetActiveLOD(D3_OBJECT_VIEW_GOLD* object)
 			int selected;
 			int index;
 
-			selected = ((object->f_213.u8 >> 4) & 3) - 1;
+			selected = ((object->rest2.u8 >> 4) & 3) - 1;
 			index = __max(0, __min(*(unsigned char*) (model + 0x96c) - 1, selected));
 			page = model + 0xf4 + index * 0x198;
 		}
 		if (*(int*) (page + 8) == 0 || *(int*) (page + 0xc) == 0) {
 			page = 0;
 		}
-		else if (page != object->f_1cc.p || d3_LightingUpdatePending) {
-			object->f_210.c |= 0x40;
+		else if (page != object->kontext.p || d3_LightingUpdatePending) {
+			object->flags0.c |= 0x40;
 			return page;
 		}
 	}
@@ -4459,40 +4459,40 @@ char* d3_SpawnObject(int kind, char* name)
 
 	o = m_alloc(0x228, "d3:SpawnObject");
 	if (kind >= 5) {
-		((D3_OBJECT_VIEW_GOLD*) o)->f_1e8.p = m_alloc(0x1ac, "d3:SpawnObject(lightinfo)");
+		((D3_OBJECT_VIEW_GOLD*) o)->lightInfo.p = m_alloc(0x1ac, "d3:SpawnObject(lightinfo)");
 	}
 	ResetObject(o);
 	if (kind >= 5) {
 		switch (name[0]) {
 		case 'p':
-			((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = 7;
+			((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32 = 7;
 			break;
 		case 'r':
-			((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = 6;
+			((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32 = 6;
 			break;
 		case 's':
-			((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = 8;
+			((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32 = 8;
 			break;
 		default:
-			((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = 5;
+			((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32 = 5;
 			break;
 		}
-		if (d3_EditorModeEnabled != 0 && ((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 == 6) {
-			((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = 5;
+		if (d3_EditorModeEnabled != 0 && ((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32 == 6) {
+			((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32 = 5;
 		}
 	}
 	else {
-		((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = kind;
+		((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32 = kind;
 	}
-	switch (((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32) {
+	switch (((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32) {
 	case 6:
-		*(int*) (((D3_OBJECT_VIEW_GOLD*) o)->f_1e8.p + 0x194) = 0;
+		*(int*) (((D3_OBJECT_VIEW_GOLD*) o)->lightInfo.p + 0x194) = 0;
 		break;
 	case 8:
 		o[0x211] |= 4;
 		break;
 	}
-	((D3_OBJECT_VIEW_GOLD*) o)->f_21c = ((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32;
+	((D3_OBJECT_VIEW_GOLD*) o)->savedObjectKind = ((D3_OBJECT_VIEW_GOLD*) o)->objectKind.s32;
 	strncpy(o, name, 0x40);
 	*(int*) (o + 0x208) = (int) d3_ActiveScene;
 	return o;
@@ -4551,8 +4551,8 @@ char* d3_SpawnObject(int kind, char* name)
 
 	o = m_alloc(0x228, "d3:SpawnObject");
 	if (kind >= 5) {
-		((D3_OBJECT_VIEW_TL*) o)->f_1e8.p = m_alloc(0x1ac, "d3:SpawnObject(lightinfo)");
-		*(float*) (((D3_OBJECT_VIEW_TL*) o)->f_1e8.p + 0x1a0) = 1.0f;
+		((D3_OBJECT_VIEW_TL*) o)->lightInfo.p = m_alloc(0x1ac, "d3:SpawnObject(lightinfo)");
+		*(float*) (((D3_OBJECT_VIEW_TL*) o)->lightInfo.p + 0x1a0) = 1.0f;
 	}
 	ResetObject(o);
 	if (kind >= 5) {
@@ -4579,7 +4579,7 @@ char* d3_SpawnObject(int kind, char* name)
 	}
 	switch (((D3_OBJECT_VIEW_TL*) o)->flags2.s32) {
 	case 6:
-		*(int*) (((D3_OBJECT_VIEW_TL*) o)->f_1e8.p + 0x194) = 0;
+		*(int*) (((D3_OBJECT_VIEW_TL*) o)->lightInfo.p + 0x194) = 0;
 		break;
 	case 8:
 		o[0x215] |= 1;
@@ -4587,7 +4587,7 @@ char* d3_SpawnObject(int kind, char* name)
 	}
 	((D3_OBJECT_VIEW_TL*) o)->art = ((D3_OBJECT_VIEW_TL*) o)->flags2.s32;
 	strncpy(o, name, 0x40);
-	((D3_OBJECT_VIEW_TL*) o)->f_20c.s32 = d3_ActiveScene;
+	((D3_OBJECT_VIEW_TL*) o)->universe.s32 = d3_ActiveScene;
 	return o;
 }
 #endif
@@ -4607,7 +4607,7 @@ void d3_ClearObject(D3_OBJECT_VIEW_GOLD* o)
 	if (o == 0) {
 		return;
 	}
-	scene = o->f_208;
+	scene = o->universe;
 	if (*(char**) d3_MirrorClipContext == ((char*) o)) {
 		if (d3_SceneResourceTable != 0) {
 			m_free_debug(d3_SceneResourceTable);
@@ -4616,27 +4616,27 @@ void d3_ClearObject(D3_OBJECT_VIEW_GOLD* o)
 		*(char**) d3_MirrorClipContext = 0;
 		d3_SceneResourceCount = 0;
 	}
-	if (o->f_218.s32 == 1 && o->f_21c != 1) {
-		o->f_218.s32 = o->f_21c;
+	if (o->objectKind.s32 == 1 && o->savedObjectKind != 1) {
+		o->objectKind.s32 = o->savedObjectKind;
 	}
-	if (o->f_1ec.p != 0 && *(int*) (o->f_1ec.p + 0x968) != 0) {
-		if (*(void**) (o->f_1ec.p + 0x960) != 0) {
-			m_free_debug(*(void**) (o->f_1ec.p + 0x960));
-			*(void**) (o->f_1ec.p + 0x960) = 0;
+	if (o->zeichendaten.p != 0 && *(int*) (o->zeichendaten.p + 0x968) != 0) {
+		if (*(void**) (o->zeichendaten.p + 0x960) != 0) {
+			m_free_debug(*(void**) (o->zeichendaten.p + 0x960));
+			*(void**) (o->zeichendaten.p + 0x960) = 0;
 		}
-		if (*(void**) (o->f_1ec.p + 0x964) != 0) {
-			m_free_debug(*(void**) (o->f_1ec.p + 0x964));
-			*(void**) (o->f_1ec.p + 0x964) = 0;
+		if (*(void**) (o->zeichendaten.p + 0x964) != 0) {
+			m_free_debug(*(void**) (o->zeichendaten.p + 0x964));
+			*(void**) (o->zeichendaten.p + 0x964) = 0;
 		}
 	}
-	if (o->f_218.s32 == 6 || (o->f_218.s32 == 5 && o->f_0 == 'r')) {
+	if (o->objectKind.s32 == 6 || (o->objectKind.s32 == 5 && o->nameFirstChar == 'r')) {
 		d3l_FreeRandomData((char*) o, 0);
 	}
 	d3_EnumObjectsUniverse(scene, 0, 7, (char (*)(char*, void*)) d3l_FreeRandomData, o);
-	if (o->f_218.s32 == 8) {
+	if (o->objectKind.s32 == 8) {
 		d3_EnumObjectsUniverse(scene, 0, 0x40, (char (*)(char*, void*)) d3s_RemoveLightHelper, o);
 	}
-	if ((o->f_211.c & 4) != 0) {
+	if ((o->zusatz_flag.c & 4) != 0) {
 		d3s_DeleteAllTextures((D3_OBJECT*) o);
 	}
 	FreeObjectMemory((D3_OBJECT*) o);
@@ -4652,7 +4652,7 @@ void d3_ClearObject(D3_OBJECT_VIEW_TL* o)
 	if (o == 0) {
 		return;
 	}
-	h = o->f_20c.s32;
+	h = o->universe.s32;
 	if (o->flags2.s32 == 1 && o->art != d3_OBJECT_HIDDEN) {
 		o->flags2.s32 = o->art;
 	}
@@ -4694,7 +4694,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		return;
 	}
 	saved = d3_CurrentContextIndex;
-	u = obj->f_208;
+	u = obj->universe;
 	idx = -1;
 	if (*(char**) &d3_ActiveScene != u) {
 		sprintf(msg, "d3_DisposeObject(): invalid universe by object %s", obj);
@@ -4704,12 +4704,12 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
 		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
 	}
-	if (obj->f_1d4.vp != 0) {
-		m_free_debug(obj->f_1d4.vp);
-		obj->f_1d4.vp = 0;
+	if (obj->eventTable.vp != 0) {
+		m_free_debug(obj->eventTable.vp);
+		obj->eventTable.vp = 0;
 	}
-	if (obj->f_218.s32 == 1 && obj->f_21c != 1) {
-		obj->f_218.s32 = obj->f_21c;
+	if (obj->objectKind.s32 == 1 && obj->savedObjectKind != 1) {
+		obj->objectKind.s32 = obj->savedObjectKind;
 	}
 	if (*(char**) d3_MirrorClipContext == ((char*) obj)) {
 		p = *(char**) &d3_SceneResourceTable;
@@ -4726,44 +4726,44 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 			d3ps_Delete(p);
 		}
 	}
-	if (obj->f_1d0 != 0) {
+	if (obj->pathAnimation != 0) {
 		d3a_DeleteObject((char*) obj);
 	}
-	if (obj->f_210.u8 & 2) {
+	if (obj->flags0.u8 & 2) {
 		d3_UnregisterObject((D3_OBJECT*) obj);
 	}
-	if (obj->f_1ec.p != 0 && *(int*) (obj->f_1ec.p + 0x968) != 0) {
-		if (*(void**) (obj->f_1ec.p + 0x960) != 0) {
-			m_free_debug(*(void**) (obj->f_1ec.p + 0x960));
-			*(void**) (obj->f_1ec.p + 0x960) = 0;
+	if (obj->zeichendaten.p != 0 && *(int*) (obj->zeichendaten.p + 0x968) != 0) {
+		if (*(void**) (obj->zeichendaten.p + 0x960) != 0) {
+			m_free_debug(*(void**) (obj->zeichendaten.p + 0x960));
+			*(void**) (obj->zeichendaten.p + 0x960) = 0;
 		}
-		if (*(void**) (obj->f_1ec.p + 0x964) != 0) {
-			m_free_debug(*(void**) (obj->f_1ec.p + 0x964));
-			*(void**) (obj->f_1ec.p + 0x964) = 0;
+		if (*(void**) (obj->zeichendaten.p + 0x964) != 0) {
+			m_free_debug(*(void**) (obj->zeichendaten.p + 0x964));
+			*(void**) (obj->zeichendaten.p + 0x964) = 0;
 		}
 	}
-	state = obj->f_218.s32;
-	if (state == 6 || (state == 5 && obj->f_0 == 'r')) {
+	state = obj->objectKind.s32;
+	if (state == 6 || (state == 5 && obj->nameFirstChar == 'r')) {
 		d3l_FreeRandomData((char*) obj, 0);
 	}
 	d3_EnumObjectsUniverse(u, 0, 0x87, (char (*)(char*, void*)) d3l_FreeRandomData, obj);
-	if (obj->f_218.s32 == 8) {
+	if (obj->objectKind.s32 == 8) {
 		d3_EnumObjectsUniverse(u, 0, 0xc0, (char (*)(char*, void*)) d3s_RemoveLightHelper, obj);
 	}
-	if (obj->f_211.u8 & 4) {
+	if (obj->zusatz_flag.u8 & 4) {
 		d3s_DeleteAllTextures((D3_OBJECT*) obj);
 	}
-	if (obj->f_1e8.vp != 0) {
-		m_free_debug(obj->f_1e8.vp);
-		obj->f_1e8.vp = 0;
+	if (obj->lightInfo.vp != 0) {
+		m_free_debug(obj->lightInfo.vp);
+		obj->lightInfo.vp = 0;
 	}
-	if (obj->f_1fc.p != 0) {
-		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) obj->f_1fc.p);
+	if (obj->kinder.p != 0) {
+		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) obj->kinder.p);
 	}
-	if (obj->f_1f0.p != 0 && !(*(unsigned char*) (obj->f_1f0.p + 0x210) & 1)) {
-		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) obj->f_1f0.p);
+	if (obj->naechstes.p != 0 && !(*(unsigned char*) (obj->naechstes.p + 0x210) & 1)) {
+		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) obj->naechstes.p);
 	}
-	d3snd_DisposalUpdate(obj->f_20c);
+	d3snd_DisposalUpdate(obj->soundSource);
 	FreeObjectMemory((D3_OBJECT*) obj);
 	m_free_debug(obj);
 	if (idx != -1) {
@@ -4787,7 +4787,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 		return;
 	}
 	saved = d3_CurrentContextIndex;
-	u = obj->f_20c.p;
+	u = obj->universe.p;
 	idx = -1;
 	if (((char*) d3_ActiveScene) != u) {
 		sprintf(msg, "d3_DisposeObject(): invalid universe by object %s", obj);
@@ -4797,9 +4797,9 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
 		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
 	}
-	if (obj->f_1d4.vp != 0) {
-		m_free_debug(obj->f_1d4.vp);
-		obj->f_1d4.vp = 0;
+	if (obj->eventTable.vp != 0) {
+		m_free_debug(obj->eventTable.vp);
+		obj->eventTable.vp = 0;
 	}
 	if (obj->flags2.s32 == 1 && obj->art != d3_OBJECT_HIDDEN) {
 		obj->flags2.s32 = obj->art;
@@ -4810,7 +4810,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 			d3ps_Delete(p);
 		}
 	}
-	if (obj->f_1d0.s32 != 0) {
+	if (obj->pathAnimation.s32 != 0) {
 		d3a_DeleteObject((char*) obj);
 	}
 	if (obj->flags0.u8 & 2) {
@@ -4822,9 +4822,9 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (obj->zusatz_flag.u8 & 1) {
 		d3s_DeleteAllTextures((D3_OBJECT*) (obj));
 	}
-	if (obj->f_1e8.vp != 0) {
-		m_free_debug(obj->f_1e8.vp);
-		obj->f_1e8.vp = 0;
+	if (obj->lightInfo.vp != 0) {
+		m_free_debug(obj->lightInfo.vp);
+		obj->lightInfo.vp = 0;
 	}
 	if (obj->kinder.p != 0) {
 		d3_DisposeObject((D3_OBJECT_VIEW_TL*) obj->kinder.p);
@@ -4832,7 +4832,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (obj->naechstes.p != 0 && !(*(unsigned char*) (obj->naechstes.p + 0x214) & 1)) {
 		d3_DisposeObject((D3_OBJECT_VIEW_TL*) obj->naechstes.p);
 	}
-	d3snd_DisposalUpdate(obj->f_210.s32);
+	d3snd_DisposalUpdate(obj->soundSource.s32);
 	FreeObjectMemory((D3_OBJECT*) (obj));
 	m_free_debug(obj);
 	if (idx != -1) {
@@ -5296,28 +5296,28 @@ void AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
 {
 	int i;
 
-	if (o->f_1ec.p == 0) {
-		o->f_1ec.p = m_alloc(0x970, "d3:AddObjectDrawData");
+	if (o->zeichendaten.p == 0) {
+		o->zeichendaten.p = m_alloc(0x970, "d3:AddObjectDrawData");
 		for (i = 0; i <= 3; ++i) {
-			ResetObjData((unsigned char*) (o->f_1ec.p + i * 0x198 + 0xf4), (int) o);
+			ResetObjData((unsigned char*) (o->zeichendaten.p + i * 0x198 + 0xf4), (int) o);
 		}
 		for (i = 0; i < 4; ++i) {
-			*(int*) (o->f_1ec.p + i * 0x80 + 0x76c) = 0;
-			*(int*) (o->f_1ec.p + i * 0x80 + 0x770) = 0;
-			*(int*) (o->f_1ec.p + i * 0x80 + 0x774) = 0;
-			*(int*) (o->f_1ec.p + i * 0x80 + 0x758) = 0;
-			*(int*) (o->f_1ec.p + i * 0x80 + 0x754) = 0;
+			*(int*) (o->zeichendaten.p + i * 0x80 + 0x76c) = 0;
+			*(int*) (o->zeichendaten.p + i * 0x80 + 0x770) = 0;
+			*(int*) (o->zeichendaten.p + i * 0x80 + 0x774) = 0;
+			*(int*) (o->zeichendaten.p + i * 0x80 + 0x758) = 0;
+			*(int*) (o->zeichendaten.p + i * 0x80 + 0x754) = 0;
 		}
-		*(unsigned char*) (o->f_1ec.p + 0x96c) = 0;
-		*o->f_1ec.ip = 0;
-		*(int*) (o->f_1ec.p + 0x960) = 0;
-		*(int*) (o->f_1ec.p + 0x964) = 0;
-		*(int*) (o->f_1ec.p + 0x968) = 0;
-		*(int*) (o->f_1ec.p + 0x954) = 0;
-		*(float*) (o->f_1ec.p + 0x958) = 1.0f;
-		*(int*) (o->f_1ec.p + 0x95c) = 0;
-		*(int*) (o->f_1ec.p + 0xb0) = -1;
-		*(unsigned char*) (o->f_1ec.p + 0x96d) |= 0x40;
+		*(unsigned char*) (o->zeichendaten.p + 0x96c) = 0;
+		*o->zeichendaten.ip = 0;
+		*(int*) (o->zeichendaten.p + 0x960) = 0;
+		*(int*) (o->zeichendaten.p + 0x964) = 0;
+		*(int*) (o->zeichendaten.p + 0x968) = 0;
+		*(int*) (o->zeichendaten.p + 0x954) = 0;
+		*(float*) (o->zeichendaten.p + 0x958) = 1.0f;
+		*(int*) (o->zeichendaten.p + 0x95c) = 0;
+		*(int*) (o->zeichendaten.p + 0xb0) = -1;
+		*(unsigned char*) (o->zeichendaten.p + 0x96d) |= 0x40;
 	}
 }
 #else

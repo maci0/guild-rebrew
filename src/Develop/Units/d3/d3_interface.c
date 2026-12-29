@@ -1254,7 +1254,7 @@ char d3_InitUniverse(D3_UNIVERSE_VIEW_GOLD* level)
 	int n;
 	int i;
 	char flags, glow;
-	if (!level || level->f_80 || level->f_a4) {
+	if (!level || level->objectListHead || level->particleListHead) {
 		return 0;
 	}
 	camera = d3_SpawnObject(3, "MegaCam");
@@ -1271,25 +1271,25 @@ char d3_InitUniverse(D3_UNIVERSE_VIEW_GOLD* level)
 	*(void**) (camera + 0x1f0) = ((void*) d3_RootData.d3_SceneRootSentinel);
 	*(void**) (camera + 0x1f4) = (void*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel));
 	camera[0x210] = flags | 3;
-	level->f_80 = level->f_84 = level->f_88 = camera;
-	level->f_a4 = ((void*) d3_particle_Storage.d3ps_Tail);
-	level->f_a8 = (void*) &d3_SceneRenderListHeadSentinel;
+	level->objectListHead = level->objectListTail = level->megaCamera = camera;
+	level->particleListHead = ((void*) d3_particle_Storage.d3ps_Tail);
+	level->particleListTail = (void*) &d3_SceneRenderListHeadSentinel;
 	glow = *(char*) &d3_HardwareRendering;
-	level->f_3d8 = 0;
-	level->f_3dc = glow;
+	level->stateFlags = 0;
+	level->hardwareRendering = glow;
 	*(int*) (((char*) level) + 0xbc) = 0x43480000;
 	*(int*) (((char*) level) + 0xc0) = 0x43480000;
 	*(int*) (((char*) level) + 0xc4) = 0x43480000;
-	level->f_ac = 0;
-	level->f_b8 = 0;
+	level->currentFloor = 0;
+	level->activeSky = 0;
 	level->f_b4 = 0;
-	level->f_b0 = 0;
-	level->f_c8 = 0;
-	level->f_cc = 0;
-	level->f_d0 = 0;
-	level->f_d4 = 0;
-	level->f_dc = 0;
-	level->f_d8 = 0;
+	level->supermap = 0;
+	level->lightingVecX = 0;
+	level->lightingVecY = 0;
+	level->lightingVecZ = 0;
+	level->defaultPaletteColor = 0;
+	level->defaultPaletteParam2 = 0;
+	level->defaultPaletteParam1 = 0;
 	slot = ((char*) level) + 0xe4;
 	for (i = 0; i < 6; ++i) {
 		*(int*) (slot - 4) = *(int*) (((char*) level) + 0xd4);
@@ -1347,8 +1347,8 @@ char d3_InitUniverse(D3_UNIVERSE_VIEW_GOLD* level)
 		}
 		slot += 0x60;
 	}
-	level->f_3cc = 4;
-	level->f_3d0 = 15;
+	level->fogMode = 4;
+	level->fogFlags = 15;
 	return 1;
 }
 #else

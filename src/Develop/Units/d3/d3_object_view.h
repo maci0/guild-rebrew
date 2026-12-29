@@ -6,7 +6,7 @@
 #pragma pack(push, 1)
 /* SIZE 0x228 */
 typedef struct D3_OBJECT_VIEW_GOLD {
-	char f_0;                  /* +0x000 */
+	char nameFirstChar;        /* +0x000 */
 	unsigned char pad_1[0x3f]; /* +0x001 */
 	int f_40;                  /* +0x040 */
 	int f_44;                  /* +0x044 */
@@ -24,9 +24,9 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 		int s32;
 	} positionZ;
 	unsigned char pad_58[0x4]; /* +0x058 */
-	int f_5c;                  /* +0x05c */
-	int f_60;                  /* +0x060 */
-	int f_64;                  /* +0x064 */
+	int lightColorRed;         /* +0x05c */
+	int lightColorGreen;       /* +0x060 */
+	int lightColorBlue;        /* +0x064 */
 	unsigned char pad_68[0x4]; /* +0x068 */
 	union {                    /* +0x06c */
 		float f32;
@@ -52,15 +52,15 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 		float f32;
 		int s32;
 	} positionOffsetZ;
-	int f_84; /* +0x084 */
-	union {   /* +0x088 */
+	int rotationX; /* +0x084 */
+	union {        /* +0x088 */
 		float f32;
 		int s32;
 	} rotationY;
-	int f_8c;                   /* +0x08c */
-	int f_90;                   /* +0x090 */
-	int f_94;                   /* +0x094 */
-	int f_98;                   /* +0x098 */
+	int rotationZ;              /* +0x08c */
+	int lightRange;             /* +0x090 */
+	int lightIntensity;         /* +0x094 */
+	int lightAttenuationScale;  /* +0x098 */
 	unsigned char pad_9c[0xf0]; /* +0x09c */
 	float transformXX;          /* +0x18c */
 	float transformXY;          /* +0x190 */
@@ -91,56 +91,56 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 		char* p;
 		int s32;
 		void* vp;
-	} f_1cc;
-	int f_1d0; /* +0x1d0 */
-	union {    /* +0x1d4 */
+	} kontext;
+	int pathAnimation; /* +0x1d0 */
+	union {            /* +0x1d4 */
 		int s32;
 		void* vp;
-	} f_1d4;
+	} eventTable;
 	unsigned char pad_1d8[0x10]; /* +0x1d8 */
 	union {                      /* +0x1e8 */
 		char* p;
 		void* vp;
-	} f_1e8;
+	} lightInfo;
 	union { /* +0x1ec */
 		float f32;
 		int* ip;
 		char* p;
 		unsigned char u8;
-	} f_1ec;
+	} zeichendaten;
 	union { /* +0x1f0 */
 		char* p;
 		int s32;
-	} f_1f0;
-	int f_1f4; /* +0x1f4 */
-	union {    /* +0x1f8 */
+	} naechstes;
+	int voriges; /* +0x1f4 */
+	union {      /* +0x1f8 */
 		char* p;
 		int s32;
 	} parent;
 	union { /* +0x1fc */
 		char* p;
 		int s32;
-	} f_1fc;
-	int f_200;   /* +0x200 */
-	int f_204;   /* +0x204 */
-	char* f_208; /* +0x208 */
-	int f_20c;   /* +0x20c */
-	union {      /* +0x210 */
+	} kinder;
+	int userData;    /* +0x200 */
+	int f_204;       /* +0x204 */
+	char* universe;  /* +0x208 */
+	int soundSource; /* +0x20c */
+	union {          /* +0x210 */
 		char c;
 		unsigned char u8;
-	} f_210;
+	} flags0;
 	union { /* +0x211 */
 		char c;
 		unsigned char u8;
-	} f_211;
+	} zusatz_flag;
 	union { /* +0x212 */
 		char c;
 		unsigned char u8;
-	} f_212;
+	} darstellungsflag;
 	union { /* +0x213 */
 		char c;
 		unsigned char u8;
-	} f_213;
+	} rest2;
 	union { /* +0x214..+0x217 */
 		int s32;
 		char c[4];
@@ -149,10 +149,10 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 	union { /* +0x218..+0x21b */
 		int s32;
 		unsigned char u8[4];
-	} f_218;
-	int f_21c;      /* +0x21c */
-	int scene_kind; /* +0x220 */
-	int pick_mask;  /* +0x224 */
+	} objectKind;
+	int savedObjectKind; /* +0x21c */
+	int scene_kind;      /* +0x220 */
+	int pick_mask;       /* +0x224 */
 } D3_OBJECT_VIEW_GOLD;
 #pragma pack(pop)
 
@@ -180,7 +180,7 @@ typedef struct D3_OBJECT_VIEW_TL {
 	union {                     /* +0x048..+0x04b */
 		unsigned int u32;
 		char c[4];
-	} f_48;
+	} prototypeTag;
 	union { /* +0x04c */
 		float f32;
 		int s32;
@@ -281,11 +281,11 @@ typedef struct D3_OBJECT_VIEW_TL {
 	union { /* +0x1d0 */
 		int* ip;
 		int s32;
-	} f_1d0;
+	} pathAnimation;
 	union { /* +0x1d4 */
 		int s32;
 		void* vp;
-	} f_1d4;
+	} eventTable;
 	float lightVectorX; /* +0x1d8 */
 	float lightVectorY; /* +0x1dc */
 	float lightVectorZ; /* +0x1e0 */
@@ -294,7 +294,7 @@ typedef struct D3_OBJECT_VIEW_TL {
 		char* p;
 		int s32;
 		void* vp;
-	} f_1e8;
+	} lightInfo;
 	union { /* +0x1ec */
 		float f32;
 		int* ip;
@@ -324,7 +324,7 @@ typedef struct D3_OBJECT_VIEW_TL {
 		char* p;
 		int s32;
 		unsigned int u32;
-	} f_204;
+	} userData;
 	union { /* +0x208 */
 		char* p;
 		int s32;
@@ -332,12 +332,12 @@ typedef struct D3_OBJECT_VIEW_TL {
 	union { /* +0x20c */
 		char* p;
 		int s32;
-	} f_20c;
+	} universe;
 	union { /* +0x210..+0x213 */
 		int s32;
 		char c[4];
 		unsigned char u8[4];
-	} f_210;
+	} soundSource;
 	union { /* +0x214 */
 		char c;
 		unsigned char u8;

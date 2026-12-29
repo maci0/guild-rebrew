@@ -1662,8 +1662,8 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 			D3DXVec3TransformCoord(&light.Position, &light.Position, m4);
 		}
 		light.Range = ((D3_OBJECT_VIEW_TL*) e)->lightRange.f32;
-		if (((D3_OBJECT_VIEW_TL*) e)->f_1e8.vp != 0) {
-			power = *(float*) (((D3_OBJECT_VIEW_TL*) e)->f_1e8.p + 0x1a0) *
+		if (((D3_OBJECT_VIEW_TL*) e)->lightInfo.vp != 0) {
+			power = *(float*) (((D3_OBJECT_VIEW_TL*) e)->lightInfo.p + 0x1a0) *
 					((D3_OBJECT_VIEW_TL*) e)->lightIntensity.f32 * d3_PointLightPowerScale;
 		}
 		else {

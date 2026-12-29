@@ -258,7 +258,7 @@ unsigned char d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int fl
 		*size = 0;
 		if (flags & 1) {
 			*size = 0x228;
-			if (o->f_1e8.s32 != 0) {
+			if (o->lightInfo.s32 != 0) {
 				*size = 0x3d4;
 			}
 		}
@@ -309,11 +309,11 @@ unsigned char d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int fl
 				}
 			}
 		}
-		if ((flags & 0x20) && o->f_1d0.ip != 0) {
+		if ((flags & 0x20) && o->pathAnimation.ip != 0) {
 			*size += 0x44;
-			*size += *o->f_1d0.ip * 0x58;
+			*size += *o->pathAnimation.ip * 0x58;
 		}
-		if ((flags & 0x40) && o->f_1d4.s32 != 0) {
+		if ((flags & 0x40) && o->eventTable.s32 != 0) {
 			*size += 0x39c;
 		}
 		r = 1;

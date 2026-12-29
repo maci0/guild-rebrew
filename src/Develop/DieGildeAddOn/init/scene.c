@@ -4449,7 +4449,7 @@ void init_SetObjectVisible(char* record)
 	float buf[4];
 
 	slot = 0;
-	id = ((SLOT_RECORD_VIEW*) record)->f_48.u32 & 0xffffff;
+	id = ((SLOT_RECORD_VIEW*) record)->prototypeTag.u32 & 0xffffff;
 	k0 = record[0x4b];
 	if (scn_ActiveEntity != 0) {
 		list = (char*) *(int*) (scn_ActiveEntity + 0x14);
@@ -4475,7 +4475,7 @@ void init_SetObjectVisible(char* record)
 		slot->f_18.u32 = 0;
 		table = ((SLOT_RECORD_VIEW*) record)->eltern.p;
 		if (table != 0) {
-			id2 = ((SLOT_RECORD_VIEW*) table)->f_48.u32 & 0xffffff;
+			id2 = ((SLOT_RECORD_VIEW*) table)->prototypeTag.u32 & 0xffffff;
 			k1 = table[0x4b];
 			if (k1 == 1) {
 				unsigned short* other;
@@ -4483,7 +4483,7 @@ void init_SetObjectVisible(char* record)
 				other = gm_ff_Objekt((int) list, 1, 0, id2);
 				if (other != 0) {
 					d3_SetObjectTreeVisible(record, 1);
-					((SLOT_RECORD_VIEW*) record)->f_204.p = (char*) slot;
+					((SLOT_RECORD_VIEW*) record)->userData.p = (char*) slot;
 					((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 					slot->f_18.p = record;
 					if (gm_IsRawItem(slot->type.u16) != 0) {
@@ -4535,12 +4535,12 @@ void init_SetObjectVisible(char* record)
 				}
 				else {
 					d3_SetObjectTreeVisible(record, 0);
-					((SLOT_RECORD_VIEW*) record)->f_204.u32 = 0;
+					((SLOT_RECORD_VIEW*) record)->userData.u32 = 0;
 				}
 			}
 			else {
 				d3_SetObjectTreeVisible(record, 1);
-				((SLOT_RECORD_VIEW*) record)->f_204.p = (char*) slot;
+				((SLOT_RECORD_VIEW*) record)->userData.p = (char*) slot;
 				((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 				slot->f_18.p = record;
 				if (gm_IsRawItem(slot->type.u16) != 0) {
@@ -4557,7 +4557,7 @@ void init_SetObjectVisible(char* record)
 		else {
 			proto = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id];
 			d3_SetObjectTreeVisible(record, 1);
-			((SLOT_RECORD_VIEW*) record)->f_204.p = (char*) slot;
+			((SLOT_RECORD_VIEW*) record)->userData.p = (char*) slot;
 			if (*proto != 0x1d) {
 				((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 			}
@@ -4578,7 +4578,7 @@ void init_SetObjectVisible(char* record)
 			slot = gm_ff_Objekt((int) *(void**) (scene_Globals.d3_ViewedBuildingRecord + 0x5d), 2, 6, 0, id);
 			if (slot != 0) {
 				d3_SetObjectTreeVisible(record, 1);
-				((SLOT_RECORD_VIEW*) record)->f_204.p = (char*) slot;
+				((SLOT_RECORD_VIEW*) record)->userData.p = (char*) slot;
 				if ((*entry == 6 || *entry == 2) && d2_InteriorBuilding != 0) {
 					if (((int (*)(int a, void* table, void* record, int mode))
 							 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, scene_Globals.d3_ViewedBuildingRecord, slot, 0) &
@@ -4598,7 +4598,7 @@ void init_SetObjectVisible(char* record)
 	hide_unoccupied_slot:
 		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x1d &&
 			((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x21) {
-			((SLOT_RECORD_VIEW*) record)->f_204.u32 = 0;
+			((SLOT_RECORD_VIEW*) record)->userData.u32 = 0;
 			if (((SLOT_RECORD_VIEW*) record)->flags2.s32 != 1) {
 				d3_SetObjectTreeVisible(record, 0);
 			}
