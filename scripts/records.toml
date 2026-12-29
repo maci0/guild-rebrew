@@ -1187,6 +1187,18 @@ seed_params = [
 "0xc8" = "fadeOutStartAge"
 "0xcc" = "lifetimeEndAge"
 "0xd8" = "particleCapacity"
+"0x40" = "spanReciprocal"
+"0x44" = "endToStartRadiusRatio"
+"0x68" = "shapeExtentX"
+"0x6c" = "shapeExtentY"
+"0x70" = "shapeExtentZ"
+"0x74" = "radialSpeedX"
+"0x78" = "radialSpeedY"
+"0x7c" = "radialSpeedZ"
+"0xd4" = "animationAndSpawnFlags"
+"0xd5" = "completionAndSpawnFlags"
+"0xdc" = "textureInfo"
+"0xe4" = "basePointSize"
 
 [records.video_list_node]
 struct_name = "VIDEO_LIST_NODE"
@@ -2036,6 +2048,22 @@ include = "Develop/Units/d3/d3_particle_system.h"
 stride = 0x31c
 producer_functions = ["d3_CreateParticleSystem"]
 seed_locals = ["d3_CreateParticleSystem:s"]
+
+[records.d3_particle_system.field_names]
+"0x28" = "particles"
+"0x2c" = "tex_indices"
+"0x30" = "part_indices"
+"0xd5" = "completion_and_spawn_flags"
+"0xd8" = "particle_count"
+"0xdc" = "texture"
+"0xe0" = "texture_index"
+"0xe4" = "initial_point_size"
+"0x2e4" = "parent_node"
+"0x2f4" = "scene_node"
+"0x2ff" = "object_flags"
+"0x310" = "update_callback"
+"0x314" = "next"
+"0x318" = "prev"
 
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.d2_book_record]

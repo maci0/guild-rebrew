@@ -101,14 +101,14 @@ typedef struct D3_PARTICLE_SYSTEM_d3_CreateParticleSystem {
 	union {
 		char* p;
 		int s32;
-	} f_28;
+	} particles;
 	unsigned char pad_2c[0xa4];
 	union {
 		int s32;
 		unsigned int u32;
-	} f_d0;
-	int f_d4;
-	int f_d8;
+	} particle_count;
+	int texture;
+	int texture_index;
 	char* particle_points;
 	char* particle_polygons;
 	union {
@@ -116,15 +116,15 @@ typedef struct D3_PARTICLE_SYSTEM_d3_CreateParticleSystem {
 		int s32;
 	} initial_point_size;
 	unsigned char pad_e8[0x1f8];
-	int f_2e0;
+	int parent_node;
 	unsigned char pad_2e4[0xc];
-	int f_2f0;
+	int scene_node;
 	unsigned char pad_2f4[7];
-	unsigned char f_2fb;
+	unsigned char object_flags;
 	unsigned char pad_2fc[0x14];
-	int f_310;
-	char* f_314;
-	char* f_318;
+	int update_callback;
+	char* next;
+	char* prev;
 } D3_PARTICLE_SYSTEM_d3_CreateParticleSystem;
 
 #endif
@@ -591,15 +591,15 @@ char* d3ps_Create(
 		if (assetHandle != 0) {
 			ts_Validate(assetHandle);
 			s = m_alloc(0x31c, "d3_par:ParticleSystem");
-			s->f_dc = assetHandle;
+			s->texture = assetHandle;
 			i = (assetHandle - (int) d3_TextureBank) / 0x70;
-			s->f_d8.s32 = entryCount;
-			s->f_e4.f32 = particleParameter;
-			s->f_e0 = i;
-			s->f_310 = updateCallback;
-			s->f_28.p = m_alloc(s->f_d8.u32 * 0x54, "d3_par:Particles");
-			s->f_2c = m_alloc(s->f_d8.u32 * 4, "d3_par:TexIndices");
-			s->f_30 = m_alloc(s->f_d8.u32 * 4, "d3_par:PartIndices");
+			s->particle_count.s32 = entryCount;
+			s->initial_point_size.f32 = particleParameter;
+			s->texture_index = i;
+			s->update_callback = updateCallback;
+			s->particles.p = m_alloc(s->particle_count.u32 * 0x54, "d3_par:Particles");
+			s->tex_indices = m_alloc(s->particle_count.u32 * 4, "d3_par:TexIndices");
+			s->part_indices = m_alloc(s->particle_count.u32 * 4, "d3_par:PartIndices");
 			s->f_0 = 0;
 			s->f_4.s32 = 0;
 			s->f_8 = 0;
@@ -611,26 +611,26 @@ char* d3ps_Create(
 			s->f_24 = 0;
 			s->f_20 = 0;
 			stamp = gm_GameTicks;
-			for (i = 0; i < s->f_d8.s32; i++) {
+			for (i = 0; i < s->particle_count.s32; i++) {
 
-				*(int*) (s->f_28.p + i * 0x54 + 0x38) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0x3c) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0x40) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 4) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 8) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0x30) = stamp;
-				*(int*) (s->f_28.p + i * 0x54 + 0x48) = s->f_e4.s32;
-				*(unsigned char*) (s->f_28.p + i * 0x54 + 0x51) &= 0xfe;
-				*(unsigned char*) (s->f_28.p + i * 0x54 + 0x50) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0x4c) = -1;
+				*(int*) (s->particles.p + i * 0x54 + 0x38) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0x3c) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0x40) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 4) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 8) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0x30) = stamp;
+				*(int*) (s->particles.p + i * 0x54 + 0x48) = s->initial_point_size.s32;
+				*(unsigned char*) (s->particles.p + i * 0x54 + 0x51) &= 0xfe;
+				*(unsigned char*) (s->particles.p + i * 0x54 + 0x50) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0x4c) = -1;
 			}
-			s->f_2ff |= 2;
+			s->object_flags |= 2;
 			ResetObject(((char*) s) + 0xe8);
-			s->f_2e4 = parentNode;
-			s->f_2f4 = d3_ActiveScene;
-			s->f_318 = (*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318));
-			s->f_314 = d3_particle_Storage.d3ps_Tail;
+			s->parent_node = parentNode;
+			s->scene_node = d3_ActiveScene;
+			s->prev = (*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318));
+			s->next = d3_particle_Storage.d3ps_Tail;
 			*(char**) ((*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)) + 0x314) = (char*) s;
 			(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)) = (char*) s;
 		}
@@ -663,15 +663,15 @@ char* d3ps_Create(
 		if (assetHandle != 0) {
 			ts_Validate((SCENE_RESOURCE*) assetHandle, 0);
 			s = (D3_PARTICLE_SYSTEM_d3_CreateParticleSystem*) m_alloc(0x31c, "d3_par:ParticleSystem");
-			s->f_d4 = assetHandle;
+			s->texture = assetHandle;
 			i = (assetHandle - d3_TextureBank) >> 7;
-			s->f_d8 = i;
-			s->f_d0.s32 = entryCount;
+			s->texture_index = i;
+			s->particle_count.s32 = entryCount;
 			s->initial_point_size.f32 = initialPointSize;
-			s->f_310 = updateCallback;
-			s->f_28.p = m_alloc(s->f_d0.u32 * 0x54, "d3_par:Particles");
-			s->particle_points = m_alloc(s->f_d0.u32 * 0x140, "d3_par:ParticlePoints");
-			s->particle_polygons = m_alloc(s->f_d0.u32 * 0x50, "d3_par:ParticlePolys");
+			s->update_callback = updateCallback;
+			s->particles.p = m_alloc(s->particle_count.u32 * 0x54, "d3_par:Particles");
+			s->particle_points = m_alloc(s->particle_count.u32 * 0x140, "d3_par:ParticlePoints");
+			s->particle_polygons = m_alloc(s->particle_count.u32 * 0x50, "d3_par:ParticlePolys");
 			s->f_0 = 0;
 			s->f_4.s32 = 0;
 			s->f_8 = 0;
@@ -683,25 +683,25 @@ char* d3ps_Create(
 			s->f_24 = 0;
 			s->f_20 = 0;
 			stamp = gm_GameTicks;
-			for (i = 0; i < s->f_d0.s32; i++) {
-				*(int*) (s->f_28.p + i * 0x54 + 0x38) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0x3c) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0x40) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 4) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 8) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0x30) = stamp;
-				*(int*) (s->f_28.p + i * 0x54 + 0x48) = s->initial_point_size.s32;
-				*(unsigned char*) (s->f_28.p + i * 0x54 + 0x51) &= 0xfe;
-				*(unsigned char*) (s->f_28.p + i * 0x54 + 0x50) = 0;
-				*(int*) (s->f_28.p + i * 0x54 + 0x4c) = -1;
+			for (i = 0; i < s->particle_count.s32; i++) {
+				*(int*) (s->particles.p + i * 0x54 + 0x38) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0x3c) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0x40) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 4) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 8) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0x30) = stamp;
+				*(int*) (s->particles.p + i * 0x54 + 0x48) = s->initial_point_size.s32;
+				*(unsigned char*) (s->particles.p + i * 0x54 + 0x51) &= 0xfe;
+				*(unsigned char*) (s->particles.p + i * 0x54 + 0x50) = 0;
+				*(int*) (s->particles.p + i * 0x54 + 0x4c) = -1;
 			}
-			s->f_2fb |= 8;
+			s->object_flags |= 8;
 			ResetObject(((char*) s) + 0xe8);
-			s->f_2e0 = parentNode;
-			s->f_2f0 = d3_ActiveScene;
-			s->f_318 = (*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318));
-			s->f_314 = d3_particle_Storage.d3ps_Tail;
+			s->parent_node = parentNode;
+			s->scene_node = d3_ActiveScene;
+			s->prev = (*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318));
+			s->next = d3_particle_Storage.d3ps_Tail;
 			*(char**) ((*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)) + 0x314) = (char*) s;
 			(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)) = (char*) s;
 		}
@@ -1323,12 +1323,12 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 		return 1;
 	}
 	direction_length = sqrt(
-		((D3_PARTICLE_EMITTER*) emitter)->f_74 * ((D3_PARTICLE_EMITTER*) emitter)->f_74 +
-		((D3_PARTICLE_EMITTER*) emitter)->f_78 * ((D3_PARTICLE_EMITTER*) emitter)->f_78 +
-		((D3_PARTICLE_EMITTER*) emitter)->f_7c * ((D3_PARTICLE_EMITTER*) emitter)->f_7c
+		((D3_PARTICLE_EMITTER*) emitter)->radialSpeedX * ((D3_PARTICLE_EMITTER*) emitter)->radialSpeedX +
+		((D3_PARTICLE_EMITTER*) emitter)->radialSpeedY * ((D3_PARTICLE_EMITTER*) emitter)->radialSpeedY +
+		((D3_PARTICLE_EMITTER*) emitter)->radialSpeedZ * ((D3_PARTICLE_EMITTER*) emitter)->radialSpeedZ
 	);
 	drift_speed = direction_length;
-	if (((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x80) {
+	if (((D3_PARTICLE_EMITTER*) emitter)->animationAndSpawnFlags & 0x80) {
 		spawn_limit =
 			((float) ((D3_PARTICLE_EMITTER*) emitter)->particleCapacity *
 			 ((D3_PARTICLE_EMITTER*) emitter)->particleCapacityFraction);
@@ -1336,17 +1336,17 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 	else {
 		spawn_limit = ((D3_PARTICLE_EMITTER*) emitter)->particleCapacity;
 	}
-	if ((int) ((D3_PARTICLE_EMITTER*) emitter)->f_dc != 0 &&
-		*(unsigned char*) ((int) ((D3_PARTICLE_EMITTER*) emitter)->f_dc + TEXTURE_FRAME_COUNT) > 0) {
-		frame_count = *(unsigned char*) ((int) ((D3_PARTICLE_EMITTER*) emitter)->f_dc + TEXTURE_FRAME_COUNT);
+	if ((int) ((D3_PARTICLE_EMITTER*) emitter)->textureInfo != 0 &&
+		*(unsigned char*) ((int) ((D3_PARTICLE_EMITTER*) emitter)->textureInfo + TEXTURE_FRAME_COUNT) > 0) {
+		frame_count = *(unsigned char*) ((int) ((D3_PARTICLE_EMITTER*) emitter)->textureInfo + TEXTURE_FRAME_COUNT);
 	}
 	((D3_PARTICLE_EMITTER*) emitter)->fadeInReciprocal = 1.0f / (float) ((D3_PARTICLE_EMITTER*) emitter)->fadeInEndAge;
 	((D3_PARTICLE_EMITTER*) emitter)->fadeOutReciprocal =
 		1.0f /
 		(float) (((D3_PARTICLE_EMITTER*) emitter)->lifetimeEndAge - ((D3_PARTICLE_EMITTER*) emitter)->fadeOutStartAge);
-	((D3_PARTICLE_EMITTER*) emitter)->f_40 = 1.0f / ((D3_PARTICLE_EMITTER*) emitter)->f_70;
-	((D3_PARTICLE_EMITTER*) emitter)->f_44 =
-		((D3_PARTICLE_EMITTER*) emitter)->f_6c / ((D3_PARTICLE_EMITTER*) emitter)->f_68;
+	((D3_PARTICLE_EMITTER*) emitter)->spanReciprocal = 1.0f / ((D3_PARTICLE_EMITTER*) emitter)->shapeExtentZ;
+	((D3_PARTICLE_EMITTER*) emitter)->endToStartRadiusRatio =
+		((D3_PARTICLE_EMITTER*) emitter)->shapeExtentY / ((D3_PARTICLE_EMITTER*) emitter)->shapeExtentX;
 	particle = ((D3_PARTICLE_EMITTER*) emitter)->particles;
 	spawned_count = 0;
 	for (slot_index = 0; slot_index < ((D3_PARTICLE_EMITTER*) emitter)->particleCapacity;
@@ -1355,7 +1355,8 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 			if (spawned_count >= spawn_limit) {
 				continue;
 			}
-			if (((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x80 && !(((D3_PARTICLE_EMITTER*) emitter)->f_d5 & 2)) {
+			if (((D3_PARTICLE_EMITTER*) emitter)->animationAndSpawnFlags & 0x80 &&
+				!(((D3_PARTICLE_EMITTER*) emitter)->completionAndSpawnFlags & 2)) {
 				continue;
 			}
 			spawned_count++;
@@ -1380,24 +1381,24 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 			scratch_vector[1] = RANDOM_UNIT() - 0.5f;
 			scratch_vector[2] = 0.0f;
 			vNormalize(scratch_vector);
-			if (!(((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x60)) {
+			if (!(((D3_PARTICLE_EMITTER*) emitter)->animationAndSpawnFlags & 0x60)) {
 				((D3_EMITTER_PARTICLE*) particle)->birthTick.u32 = tick;
-				spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->f_68);
+				spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->shapeExtentX);
 				((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * spawn_scale;
 				((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * spawn_scale;
 				((D3_EMITTER_PARTICLE*) particle)->positionZ = scratch_vector[2] * spawn_scale;
-				if (((D3_PARTICLE_EMITTER*) emitter)->f_68 != 0.0f) {
-					spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->f_44;
+				if (((D3_PARTICLE_EMITTER*) emitter)->shapeExtentX != 0.0f) {
+					spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->endToStartRadiusRatio;
 				}
 				else {
 					((D3_EMITTER_PARTICLE*) particle)->positionX = 0.0f;
 					((D3_EMITTER_PARTICLE*) particle)->positionY = 0.0f;
 					((D3_EMITTER_PARTICLE*) particle)->positionZ = 0.0f;
-					spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->f_6c);
+					spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->shapeExtentY);
 				}
 				scratch_vector[0] = scratch_vector[0] * spawn_scale;
 				scratch_vector[1] = scratch_vector[1] * spawn_scale;
-				scratch_vector[2] = ((D3_PARTICLE_EMITTER*) emitter)->f_70;
+				scratch_vector[2] = ((D3_PARTICLE_EMITTER*) emitter)->shapeExtentZ;
 				scratch_vector[0] -= ((D3_EMITTER_PARTICLE*) particle)->positionX;
 				scratch_vector[1] -= ((D3_EMITTER_PARTICLE*) particle)->positionY;
 				scratch_vector[2] -= ((D3_EMITTER_PARTICLE*) particle)->positionZ;
@@ -1407,22 +1408,22 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->velocityZ = scratch_vector[2] * drift_speed;
 			}
 			else {
-				if (((D3_PARTICLE_EMITTER*) emitter)->f_68 != 0.0f) {
-					spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->f_68);
+				if (((D3_PARTICLE_EMITTER*) emitter)->shapeExtentX != 0.0f) {
+					spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->shapeExtentX);
 					((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * spawn_scale;
 					((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * spawn_scale;
 					((D3_EMITTER_PARTICLE*) particle)->positionZ = scratch_vector[2] * spawn_scale;
-					spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->f_44;
+					spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->endToStartRadiusRatio;
 				}
 				else {
 					((D3_EMITTER_PARTICLE*) particle)->positionX = 0.0f;
 					((D3_EMITTER_PARTICLE*) particle)->positionY = 0.0f;
 					((D3_EMITTER_PARTICLE*) particle)->positionZ = 0.0f;
-					spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->f_6c);
+					spawn_scale = RANDOM_SCALED(((D3_PARTICLE_EMITTER*) emitter)->shapeExtentY);
 				}
 				scratch_vector[0] = scratch_vector[0] * spawn_scale;
 				scratch_vector[1] = scratch_vector[1] * spawn_scale;
-				scratch_vector[2] = ((D3_PARTICLE_EMITTER*) emitter)->f_70;
+				scratch_vector[2] = ((D3_PARTICLE_EMITTER*) emitter)->shapeExtentZ;
 				scratch_vector[0] -= ((D3_EMITTER_PARTICLE*) particle)->positionX;
 				scratch_vector[1] -= ((D3_EMITTER_PARTICLE*) particle)->positionY;
 				scratch_vector[2] -= ((D3_EMITTER_PARTICLE*) particle)->positionZ;
@@ -1430,7 +1431,7 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 				spawn_scale = RANDOM_UNIT();
 				((D3_EMITTER_PARTICLE*) particle)->birthTick.s32 =
 					((double) tick - (float) ((D3_PARTICLE_EMITTER*) emitter)->lifetimeEndAge * spawn_scale);
-				spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->f_70;
+				spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->shapeExtentZ;
 				((D3_EMITTER_PARTICLE*) particle)->positionX += scratch_vector[0] * spawn_scale;
 				((D3_EMITTER_PARTICLE*) particle)->positionY += scratch_vector[1] * spawn_scale;
 				((D3_EMITTER_PARTICLE*) particle)->positionZ += scratch_vector[2] * spawn_scale;
@@ -1462,7 +1463,7 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->positionZ;
 			((D3_EMITTER_PARTICLE*) particle)->pointSize =
 				scratch_vector[3] * ((D3_PARTICLE_EMITTER*) emitter)->sizeAmplitude +
-				((D3_PARTICLE_EMITTER*) emitter)->f_e4.f32;
+				((D3_PARTICLE_EMITTER*) emitter)->basePointSize.f32;
 			((D3_EMITTER_PARTICLE*) particle)->flags |= 1;
 		}
 		else {
@@ -1477,9 +1478,9 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 			}
 			age = (tick - ((D3_EMITTER_PARTICLE*) particle)->birthTick.u32);
 			((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick = tick;
-			if (((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x1f) {
+			if (((D3_PARTICLE_EMITTER*) emitter)->animationAndSpawnFlags & 0x1f) {
 				((D3_EMITTER_PARTICLE*) particle)->animationFrame =
-					((age / (((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x1f)) % frame_count);
+					((age / (((D3_PARTICLE_EMITTER*) emitter)->animationAndSpawnFlags & 0x1f)) % frame_count);
 			}
 			((D3_EMITTER_PARTICLE*) particle)->positionPhaseX +=
 				elapsed_ticks * ((D3_PARTICLE_EMITTER*) emitter)->positionPhaseRateX;
@@ -1532,7 +1533,7 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->positionZ;
 			((D3_EMITTER_PARTICLE*) particle)->pointSize =
 				scratch_vector[3] * ((D3_PARTICLE_EMITTER*) emitter)->sizeAmplitude +
-				((D3_PARTICLE_EMITTER*) emitter)->f_e4.f32;
+				((D3_PARTICLE_EMITTER*) emitter)->basePointSize.f32;
 			((D3_EMITTER_PARTICLE*) particle)->opacity =
 				((D3_PARTICLE_EMITTER*) emitter)->opacityAmplitude *
 					(float) sin(((D3_EMITTER_PARTICLE*) particle)->opacityPhase) +
@@ -1575,14 +1576,15 @@ char d3ps_UpdEmitterCylinder(void* emitter_arg, unsigned int tick)
 			}
 		}
 	}
-	if (((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x20) {
-		((D3_PARTICLE_EMITTER*) emitter)->f_d4 &= 0xdf;
+	if (((D3_PARTICLE_EMITTER*) emitter)->animationAndSpawnFlags & 0x20) {
+		((D3_PARTICLE_EMITTER*) emitter)->animationAndSpawnFlags &= 0xdf;
 	}
-	if (((D3_PARTICLE_EMITTER*) emitter)->f_d5 & 2) {
-		((D3_PARTICLE_EMITTER*) emitter)->f_d5 &= 0xfd;
+	if (((D3_PARTICLE_EMITTER*) emitter)->completionAndSpawnFlags & 2) {
+		((D3_PARTICLE_EMITTER*) emitter)->completionAndSpawnFlags &= 0xfd;
 	}
 	((D3_PARTICLE_EMITTER*) emitter)->tickOrColor.u32 = tick;
-	return (((D3_PARTICLE_EMITTER*) emitter)->f_d5 & 1) && ((D3_PARTICLE_EMITTER*) emitter)->f_20.s32 >= spawn_limit
+	return (((D3_PARTICLE_EMITTER*) emitter)->completionAndSpawnFlags & 1) &&
+				   ((D3_PARTICLE_EMITTER*) emitter)->f_20.s32 >= spawn_limit
 			   ? 0
 			   : 1;
 }
@@ -1618,14 +1620,14 @@ unsigned char d3ps_UpdEmitterBox(void* emitterArg, unsigned int tick)
 	if (emitter->tickOrColor.s32 == tick) {
 		return 1;
 	}
-	if (emitter->f_d4 & 0x80) {
+	if (emitter->animationAndSpawnFlags & 0x80) {
 		spawn_limit = ((float) emitter->particleCapacity * emitter->particleCapacityFraction);
 	}
 	else {
 		spawn_limit = emitter->particleCapacity;
 	}
-	if (emitter->f_dc != 0 && *(unsigned char*) (emitter->f_dc + TEXTURE_FRAME_COUNT) > 0) {
-		frame_count = *(unsigned char*) (emitter->f_dc + TEXTURE_FRAME_COUNT);
+	if (emitter->textureInfo != 0 && *(unsigned char*) (emitter->textureInfo + TEXTURE_FRAME_COUNT) > 0) {
+		frame_count = *(unsigned char*) (emitter->textureInfo + TEXTURE_FRAME_COUNT);
 	}
 	emitter->fadeInReciprocal = 1.0f / (float) emitter->fadeInEndAge;
 	emitter->fadeOutReciprocal = 1.0f / (float) (emitter->lifetimeEndAge - emitter->fadeOutStartAge);
@@ -1634,7 +1636,8 @@ unsigned char d3ps_UpdEmitterBox(void* emitterArg, unsigned int tick)
 	slot_index = 0;
 	while (slot_index < emitter->particleCapacity) {
 		if (!(((D3_EMITTER_PARTICLE*) particle)->flags & 1)) {
-			if (spawned_count < spawn_limit && (!(emitter->f_d4 & 0x80) || emitter->f_d5 & 2)) {
+			if (spawned_count < spawn_limit &&
+				(!(emitter->animationAndSpawnFlags & 0x80) || emitter->completionAndSpawnFlags & 2)) {
 				spawned_count++;
 				((D3_EMITTER_PARTICLE*) particle)->positionPhaseX =
 					TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT);
@@ -1659,10 +1662,10 @@ unsigned char d3ps_UpdEmitterBox(void* emitterArg, unsigned int tick)
 				scratch_vector[0] = 2.0f * ((float) rand() * RAND_TO_UNIT_FLOAT) - 1.0f;
 				scratch_vector[1] = 2.0f * ((float) rand() * RAND_TO_UNIT_FLOAT) - 1.0f;
 				scratch_vector[2] = 2.0f * ((float) rand() * RAND_TO_UNIT_FLOAT) - 1.0f;
-				((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * emitter->f_68;
-				((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * emitter->f_6c;
-				((D3_EMITTER_PARTICLE*) particle)->positionZ = scratch_vector[2] * emitter->f_70;
-				if (emitter->f_d4 & 0x40) {
+				((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * emitter->shapeExtentX;
+				((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * emitter->shapeExtentY;
+				((D3_EMITTER_PARTICLE*) particle)->positionZ = scratch_vector[2] * emitter->shapeExtentZ;
+				if (emitter->animationAndSpawnFlags & 0x40) {
 					random_age_fraction = (float) rand() * RAND_TO_UNIT_FLOAT;
 					((D3_EMITTER_PARTICLE*) particle)->birthTick.s32 =
 						((float) tick - random_age_fraction * (float) emitter->lifetimeEndAge);
@@ -1687,10 +1690,10 @@ unsigned char d3ps_UpdEmitterBox(void* emitterArg, unsigned int tick)
 				elapsed_ticks = 0.0f;
 			}
 			((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick = tick;
-			if (emitter->f_d4 & 0x1f) {
+			if (emitter->animationAndSpawnFlags & 0x1f) {
 				((D3_EMITTER_PARTICLE*) particle)->animationFrame =
-					((int) (tick - ((D3_EMITTER_PARTICLE*) particle)->birthTick.u32) / (emitter->f_d4 & 0x1f) %
-					 frame_count);
+					((int) (tick - ((D3_EMITTER_PARTICLE*) particle)->birthTick.u32) /
+					 (emitter->animationAndSpawnFlags & 0x1f) % frame_count);
 			}
 			((D3_EMITTER_PARTICLE*) particle)->positionPhaseX += elapsed_ticks * emitter->positionPhaseRateX;
 			((D3_EMITTER_PARTICLE*) particle)->positionPhaseY += elapsed_ticks * emitter->positionPhaseRateY;
@@ -1728,7 +1731,7 @@ unsigned char d3ps_UpdEmitterBox(void* emitterArg, unsigned int tick)
 			((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.f32 =
 				emitter->positionAmplitudeZ * scratch_vector[2] + ((D3_EMITTER_PARTICLE*) particle)->positionZ;
 			((D3_EMITTER_PARTICLE*) particle)->pointSize =
-				emitter->sizeAmplitude * scratch_vector[3] + emitter->f_e4.f32;
+				emitter->sizeAmplitude * scratch_vector[3] + emitter->basePointSize.f32;
 			((D3_EMITTER_PARTICLE*) particle)->opacity =
 				emitter->opacityAmplitude * (float) sin(((D3_EMITTER_PARTICLE*) particle)->opacityPhase) +
 				emitter->baseOpacity;
@@ -1761,14 +1764,14 @@ unsigned char d3ps_UpdEmitterBox(void* emitterArg, unsigned int tick)
 		slot_index++;
 		particle += PARTICLE_STRIDE;
 	}
-	if (emitter->f_d4 & 0x20) {
-		emitter->f_d4 &= 0xdf;
+	if (emitter->animationAndSpawnFlags & 0x20) {
+		emitter->animationAndSpawnFlags &= 0xdf;
 	}
-	if (emitter->f_d5 & 2) {
-		emitter->f_d5 &= 0xfd;
+	if (emitter->completionAndSpawnFlags & 2) {
+		emitter->completionAndSpawnFlags &= 0xfd;
 	}
 	emitter->tickOrColor.u32 = tick;
-	return (emitter->f_d5 & 1) && emitter->f_20.s32 >= spawn_limit ? 0 : 1;
+	return (emitter->completionAndSpawnFlags & 1) && emitter->f_20.s32 >= spawn_limit ? 0 : 1;
 }
 
 #pragma optimize("y", off)

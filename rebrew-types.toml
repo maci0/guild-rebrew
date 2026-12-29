@@ -1186,8 +1186,8 @@ native_size = 88
 extent = "stride"
 evidence = "Gold413a46/413a8a advance frame rotation pointer by 0x58, 413a59 addresses position 4 and 413a79 writes prior duration 0. Gold413960 allocates/zeros 64 frames 1600B; unobserved tail 20..57 is a byte view. Rebound 2026-12-25 after unit consolidation moved D3_FLIGHT_KEYFRAME to src/Develop/Units/d3_tools/d3_tools.c. Rebound 2026-12-30 after renaming g_<hex> storage members and globals; layout unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "aac34ca03f9220c077f6a65ffe76611d9e75a02a4513b9197c935722ad61ef3b"
-headers_hash = "d4fdc08ae1f03abf53ca94d49c0a9808a5a131d43b17eed31741cf31592bb862"
+source_hash = "39dc9da972e31f1dbc09a7ac9db01ae0118b3c1ece36af92ec06505b45332192"
+headers_hash = "6ae4738620e1d7fd30bb15e084e13ccff659c879a547123baafdd4e6350f7e15"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

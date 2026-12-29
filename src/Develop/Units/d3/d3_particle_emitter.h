@@ -5,7 +5,7 @@
 #if !defined(REBREW_SERVER)
 #pragma pack(push, 1)
 /* SIZE 0xe8. The offsets are those of the T&L clients; the Gold clients keep
- * fadeInReciprocal through f_dc 8 bytes lower. */
+ * fadeInReciprocal through textureInfo 8 bytes lower. */
 typedef struct D3_PARTICLE_EMITTER {
 	float f_0;  /* +0x000 */
 	float f_4;  /* +0x004 */
@@ -31,8 +31,8 @@ typedef struct D3_PARTICLE_EMITTER {
 #endif
 	float fadeInReciprocal;      /* +0x038 */
 	float fadeOutReciprocal;     /* +0x03c */
-	float f_40;                  /* +0x040 */
-	float f_44;                  /* +0x044 */
+	float spanReciprocal;        /* +0x040 */
+	float endToStartRadiusRatio; /* +0x044 */
 	float positionAmplitudeX;    /* +0x048 */
 	float positionAmplitudeY;    /* +0x04c */
 	float positionAmplitudeZ;    /* +0x050 */
@@ -41,12 +41,12 @@ typedef struct D3_PARTICLE_EMITTER {
 	float positionPhaseRateY;    /* +0x05c */
 	float positionPhaseRateZ;    /* +0x060 */
 	float sizePhaseRate;         /* +0x064 */
-	float f_68;                  /* +0x068 */
-	float f_6c;                  /* +0x06c */
-	float f_70;                  /* +0x070 */
-	float f_74;                  /* +0x074 */
-	float f_78;                  /* +0x078 */
-	float f_7c;                  /* +0x07c */
+	float shapeExtentX;          /* +0x068 */
+	float shapeExtentY;          /* +0x06c */
+	float shapeExtentZ;          /* +0x070 */
+	float radialSpeedX;          /* +0x074 */
+	float radialSpeedY;          /* +0x078 */
+	float radialSpeedZ;          /* +0x07c */
 	float baseVelocityX;         /* +0x080 */
 	float baseVelocityY;         /* +0x084 */
 	float baseVelocityZ;         /* +0x088 */
@@ -74,11 +74,11 @@ typedef struct D3_PARTICLE_EMITTER {
 		int s32;
 		unsigned char u8[4];
 	} colorBaseAndRandomMask;
-	unsigned char f_d4;        /* +0x0d4 */
-	unsigned char f_d5;        /* +0x0d5 */
-	unsigned char pad_d6[0x2]; /* +0x0d6 */
-	int particleCapacity;      /* +0x0d8 */
-	unsigned char* f_dc;       /* +0x0dc */
+	unsigned char animationAndSpawnFlags;  /* +0x0d4 */
+	unsigned char completionAndSpawnFlags; /* +0x0d5 */
+	unsigned char pad_d6[0x2];             /* +0x0d6 */
+	int particleCapacity;                  /* +0x0d8 */
+	unsigned char* textureInfo;            /* +0x0dc */
 #ifdef REBREW_GOLD
 	unsigned char pad_e0[0xc];
 #else
@@ -87,7 +87,7 @@ typedef struct D3_PARTICLE_EMITTER {
 	union { /* +0x0e4 */
 		float f32;
 		int s32;
-	} f_e4;
+	} basePointSize;
 } D3_PARTICLE_EMITTER;
 #pragma pack(pop)
 

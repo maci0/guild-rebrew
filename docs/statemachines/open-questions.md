@@ -3665,21 +3665,21 @@ instruction, and edition differences.
 - If more than 150 ticks passed since the particle's last update, birthTick is pushed forward by the gap and the elapsed time is treated as 0, so the particle does not age across the pause (d3ps_UpdEmitterSphere:111).
 - When positionLimitZ is nonzero and the rendered z crosses it (below a negative limit, above a positive one), z is clamped to the limit and the velocity is multiplied by limitVelocityScale (d3ps_UpdEmitterSphere:148-154).
 - Bits 0x1f of +0xd4 give an animation frame period: frame = (age / period) % frameCount.
-- The drift variant runs the same phases at d3ps_UpdEmitterCylinder:248-252.
+- The drift variant runs the same phases at d3ps_UpdEmitterCylinder:249-253.
 - Gold only: SetEmitterTimeAndAlpha is a script call that writes three ints at emitter+0xbc, +0xc0, +0xc4 and a float at +0xb8. Gold's emitter layout is 8 bytes shorter before these fields, so they are the fade ages and the base opacity. That mapping is inferred from the offset shift, not from a Gold struct definition.
 
 ### [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md)
 
 - fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.
-- The same statements appear for the drift emitter at d3ps_UpdEmitterCylinder:180-187.
+- The same statements appear for the drift emitter at d3ps_UpdEmitterCylinder:181-188.
 
 ### [Emitter particle slot life](machines/engine3d/d3-emitter-particle-slot.md)
 
 - Return value: 0 when the emitter is one-shot (bit 0 of f_d5) and f_20 reached the spawn limit, otherwise 1. A return of 0 ends the whole effect through d3-particle-effect-lifecycle.
-- After the slot loop the call clears mask 0x20 of f_d4 and the burst mask 2 of f_d5 (d3ps_UpdEmitterBox:168-173), so a burst request lasts one step.
-- The call returns 1 at once without touching any slot when the emitter was already stepped at this tick (d3ps_UpdEmitterBox:22). A live particle whose last update lies more than 150 ticks back has its birth tick moved forward by the gap and moves 0 this step (d3ps_UpdEmitterBox:87-92), so particles of an emitter that was not stepped for a while do not age or jump.
-- Mask 0x40 of f_d4 gives new particles a random age so a fresh emitter does not start with all particles in phase (d3ps_UpdEmitterBox:69). The low five bits of f_d4 select a texture frame from the particle age (d3ps_UpdEmitterBox:94).
-- d3ps_UpdEmitterBox:139-148 (RELOC body): only the z axis is limited. When the emitter's positionLimitZ is negative and the particle's drawn z falls below it, or positive and the drawn z rises above it, the drawn z is set to the limit and the particle velocity is multiplied per axis by limitVelocityScaleX/Y/Z (+0xa4 to +0xac). The particle stays alive; its stored position is not changed.
+- After the slot loop the call clears mask 0x20 of f_d4 and the burst mask 2 of f_d5 (d3ps_UpdEmitterBox:169-174), so a burst request lasts one step.
+- The call returns 1 at once without touching any slot when the emitter was already stepped at this tick (d3ps_UpdEmitterBox:22). A live particle whose last update lies more than 150 ticks back has its birth tick moved forward by the gap and moves 0 this step (d3ps_UpdEmitterBox:88-93), so particles of an emitter that was not stepped for a while do not age or jump.
+- Mask 0x40 of f_d4 gives new particles a random age so a fresh emitter does not start with all particles in phase (d3ps_UpdEmitterBox:70). The low five bits of f_d4 select a texture frame from the particle age (d3ps_UpdEmitterBox:95).
+- d3ps_UpdEmitterBox:140-149 (RELOC body): only the z axis is limited. When the emitter's positionLimitZ is negative and the particle's drawn z falls below it, or positive and the drawn z rises above it, the drawn z is set to the limit and the particle velocity is multiplied per axis by limitVelocityScaleX/Y/Z (+0xa4 to +0xac). The particle stays alive; its stored position is not changed.
 - GOLDDETL twin at 0x00449630. No GOLD address is listed.
 - This is the stepped callback (settings word 2) of d3-particle-emitter-lifecycle; the directed and drift callbacks are in d3-emitter-particle-life.
 
@@ -3903,7 +3903,7 @@ instruction, and edition differences.
 - Emitter creation copies its settings with a destination-aligned byte, dword and tail sequence in all four client editions.
 - Both callbacks return 1 without any work when the tick equals the stored last update tick (+0x24).
 - The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.
-- d3ps_UpdEmitterCylinder (d3ps_UpdEmitterCylinder:1) has the same flag handling as the directed variant (d3ps_UpdEmitterCylinder:18,54,274-284). It differs only in spawn geometry.
+- d3ps_UpdEmitterCylinder (d3ps_UpdEmitterCylinder:1) has the same flag handling as the directed variant (d3ps_UpdEmitterCylinder:18,275-286 and d3ps_UpdEmitterCylinder:54). It differs only in spawn geometry.
 - Mode 2 uses d3ps_UpdEmitterBox and is modeled separately.
 - Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in TriggerEmitter).
 - TriggerEmitter (GOLDTL 0x004107b0, RELOC) sets the trigger bit for scripts after checking the handle with m_is_valid_ptr. The update callback is the +0x310 callback of the particle system, so a 0 return makes d3ps_Add2DrawingQueue free the system itself (call at 0x00452ba5, see d3-particle-effect-lifecycle).

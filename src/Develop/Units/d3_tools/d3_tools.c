@@ -4239,11 +4239,14 @@ unsigned char d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)
 				const double cq = 0.25;
 
 				*(float*) (rec + 0x38) =
-					(obj->f_e4.f32 * c7 + obj->f_e4.f32 * c7) * (rand() * 3.051851e-5f) - obj->f_e4.f32 * c7;
+					(obj->basePointSize.f32 * c7 + obj->basePointSize.f32 * c7) * (rand() * 3.051851e-5f) -
+					obj->basePointSize.f32 * c7;
 				*(float*) (rec + 0x3c) =
-					(obj->f_e4.f32 * c9 + obj->f_e4.f32 * c9) * (rand() * 3.051851e-5f) - obj->f_e4.f32 * c9;
+					(obj->basePointSize.f32 * c9 + obj->basePointSize.f32 * c9) * (rand() * 3.051851e-5f) -
+					obj->basePointSize.f32 * c9;
 				*(float*) (rec + 0x40) =
-					(obj->f_e4.f32 * c7 + obj->f_e4.f32 * c7) * (rand() * 3.051851e-5f) - obj->f_e4.f32 * c7;
+					(obj->basePointSize.f32 * c7 + obj->basePointSize.f32 * c7) * (rand() * 3.051851e-5f) -
+					obj->basePointSize.f32 * c7;
 				*(float*) rec = (obj->f_0 * cq + obj->f_0 * cq) * (rand() * 3.051851e-5f) - obj->f_0 * cq;
 				*(float*) (rec + 4) = rand() * 3.051851e-5f - 0.5 + obj->f_0;
 				*(float*) (rec + 8) = (obj->f_0 * cq + obj->f_0 * cq) * (rand() * 3.051851e-5f) - obj->f_0 * cq;
@@ -4251,8 +4254,8 @@ unsigned char d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)
 				*(unsigned char*) (rec + 0x4d) = rand() & 0x3f;
 				*(unsigned char*) (rec + 0x4c) = rand() & 0x3f;
 				*(float*) (rec + 0x10) = (float) (rand() & 0x3f);
-				fv = obj->f_e4.f32 - 2.0f;
-				*(float*) (rec + 0x48) = (fv + fv) * (rand() * 3.051851e-5f) - fv + obj->f_e4.f32;
+				fv = obj->basePointSize.f32 - 2.0f;
+				*(float*) (rec + 0x48) = (fv + fv) * (rand() * 3.051851e-5f) - fv + obj->basePointSize.f32;
 				*(int*) (rec + 0x30) = now;
 				*(unsigned char*) (rec + 0x51) |= 1;
 			}
@@ -4368,7 +4371,7 @@ char d3t_PartUpdBlut(char* emitter, int timeNow)
 					((rec->position[1] - 55.0f) + rec->velocity[1]) * ((D3_PARTICLE_EMITTER*) emitter)->f_0 +
 					(float) rand() * 1.5259255e-6f + 0.4f;
 				rec->tick = timeNow;
-				rec->size = ((D3_PARTICLE_EMITTER*) emitter)->f_e4.f32;
+				rec->size = ((D3_PARTICLE_EMITTER*) emitter)->basePointSize.f32;
 				rec->direction[0] = rec->position[0];
 				rec->direction[1] = rec->position[1];
 				rec->direction[2] = rec->position[2];
@@ -4436,7 +4439,7 @@ int d3t_PartUpdExp(D3_PARTICLE_EMITTER* track, unsigned int tick)
 			keyframes[keyframe_index].position[0] = progress * keyframes[keyframe_index].direction[0];
 			keyframes[keyframe_index].position[1] = (keyframes[keyframe_index].direction[1] + track->f_8) * progress;
 			keyframes[keyframe_index].position[2] = progress * keyframes[keyframe_index].direction[2];
-			keyframes[keyframe_index].size = (progress * 0.4f + 1.0f) * track->f_e4.f32;
+			keyframes[keyframe_index].size = (progress * 0.4f + 1.0f) * track->basePointSize.f32;
 			keyframes[keyframe_index].alpha = ((1.0f - progress) * 255.0f);
 		}
 	}
@@ -4678,7 +4681,7 @@ int d3t_PartUpdExpSpray(char* obj, int now)
 		((D3_PARTICLE_EMITTER*) obj)->f_20.s32 = flags & ~1;
 		n = 1;
 		color = ((D3_PARTICLE_EMITTER*) obj)->tickOrColor.s32;
-		e = ((D3_PARTICLE_EMITTER*) obj)->f_dc;
+		e = ((D3_PARTICLE_EMITTER*) obj)->textureInfo;
 		mask = ((unsigned char*) &color)[3];
 #if defined(REBREW_GOLD)
 		if (e != 0 && (e[0x70]) > 0) {
@@ -4733,7 +4736,7 @@ int d3t_PartUpdExpSpray(char* obj, int now)
 					fb = *(unsigned char*) (p + 0x51);
 					nnow = now;
 					fv = ((float) r * 3.0518509e-05f) * (((D3_PARTICLE_EMITTER*) obj)->f_0 * 2.0f) -
-						 ((D3_PARTICLE_EMITTER*) obj)->f_0 + ((D3_PARTICLE_EMITTER*) obj)->f_e4.f32;
+						 ((D3_PARTICLE_EMITTER*) obj)->f_0 + ((D3_PARTICLE_EMITTER*) obj)->basePointSize.f32;
 					*(int*) (p + 0x30) = nnow;
 					*(unsigned char*) (p + 0x51) = (fb | 1);
 					*(float*) (p + 0x48) = fv;
