@@ -359,7 +359,7 @@ int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
 extern int tb_AnimationTicks;
 int gfx_CreateSurface(int* descriptor, int flags);
-int d2_GetResourceBankEntry(int bank, unsigned int index);
+int shp_GetShapePointer(int bank, unsigned int index);
 extern char* d2_MouseSoundBank;
 void d2_NoOp(int);
 int d2_UpdateSelectedControl(void);
@@ -1402,10 +1402,10 @@ void d2_HandleSliderInput(void)
 #endif
 		font = (*(char**) &s->data);
 #ifdef REBREW_GOLD
-		g = (Glyph*) d2_GetResourceBankEntry((int) font, 0);
-		d2_GetResourceBankEntry((int) font, 1);
-		d2_GetResourceBankEntry((int) font, 3);
-		bar = (Glyph*) d2_GetResourceBankEntry((int) font, 6);
+		g = (Glyph*) shp_GetShapePointer((int) font, 0);
+		shp_GetShapePointer((int) font, 1);
+		shp_GetShapePointer((int) font, 3);
+		bar = (Glyph*) shp_GetShapePointer((int) font, 6);
 #else
 		g = d2_GetBankEntry(font, 0);
 		d2_GetBankEntry(font, 1);

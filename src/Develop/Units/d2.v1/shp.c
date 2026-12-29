@@ -2909,7 +2909,7 @@ void shp_SetClipping(int left, int top, int right, int bottom)
 
 /* ADDRESS: GOLD 0x0047cb60 */
 /* ADDRESS: GOLDDE 0x0047cb70 */
-int d2_GetResourceBankEntry(int obj, unsigned int idx)
+int shp_GetShapePointer(int obj, unsigned int idx)
 {
 	if (obj == 0) {
 		return 0;
@@ -2929,7 +2929,7 @@ void shp_SetClipping(int left, int top, int right, int bottom)
 
 /* ADDRESS: GOLDTL 0x0047a070 */
 /* ADDRESS: GOLDDETL 0x00469320 */
-char* d2_GetShapeListEntry(char* p, int i)
+char* shp_GetShapePointer(char* p, int i)
 {
 	if (p == 0) {
 		return 0;

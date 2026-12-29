@@ -480,7 +480,11 @@ char* lb_GetFirstChatRecord(void);
 int d2_GetEntityGearIcons(char* entity, int* out);
 int d2_GetHudThemeResourceId(void);
 int d2_GetRadioGroupSelection(int a);
+#if defined(REBREW_GOLD)
 char* d2_GetShapeListEntry(char* p, int i);
+#else
+char* shp_GetShapePointer(char* p, int i);
+#endif
 void d2_GetValueGaugeStepLabel(int slot, int n, char* out);
 extern int d2_GrabpflegeTitleId;
 void d2_HandleEntityChooser(void);

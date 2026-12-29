@@ -197,7 +197,7 @@ extern int d2_ScreenHalfHeight;
 #endif
 
 int shp_OpenAnimation(int, int, void*, int);
-void* d2_GetResourceBankEntry(void*, unsigned short);
+void* shp_GetShapePointer(void*, unsigned short);
 int gfx_ClearRect(int, int, int, int, char*);
 void gfx_CopySurface(int, int, int, int, int, int, int, int);
 void shp_ShadeBox(int, int, int, int, int);
@@ -1423,7 +1423,7 @@ typedef struct {
 	char pad12[0x2ec - 0x12];
 } D2_POPUP_ELEMENT_GOLD;
 
-void* d2_GetResourceBankEntry(void* font, unsigned short c);
+void* shp_GetShapePointer(void* font, unsigned short c);
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, int c);
 void d2_AddDirtyRect(int x, int y, int w, int h);
 char* d2_SelectFont(int font);
@@ -1449,10 +1449,10 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 
 	e = &((D2_POPUP_ELEMENT_GOLD*) d2_GuiElementTable)[*(int*) (f + 0x134)];
 	font = d2_GetResourceData(d2_SliderInputResourceId);
-	g0 = d2_GetResourceBankEntry(font, 0);
-	g1 = d2_GetResourceBankEntry(font, 1);
-	g2 = d2_GetResourceBankEntry(font, 2);
-	g3 = d2_GetResourceBankEntry(font, 3);
+	g0 = shp_GetShapePointer(font, 0);
+	g1 = shp_GetShapePointer(font, 1);
+	g2 = shp_GetShapePointer(font, 2);
+	g3 = shp_GetShapePointer(font, 3);
 	x = e->x - 0x20;
 	y = *(int*) (f + 0x20) - g0->h - 0x64;
 	shp_SetClipping(0, 0, d2_ViewportWidth, (*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)));
@@ -1662,9 +1662,9 @@ void d2_DrawField(int idx, int surf)
 		if (f->def == -1) {
 			e = &((D2_FIELD_ENT_GOLD*) d2_GuiElementTable)[f->ent];
 			font = d2_GetResourceData(d2_ButtonPulldownResourceId);
-			g0 = d2_GetResourceBankEntry(font, 0);
-			g1 = d2_GetResourceBankEntry(font, 1);
-			g2 = d2_GetResourceBankEntry(font, 2);
+			g0 = shp_GetShapePointer(font, 0);
+			g1 = shp_GetShapePointer(font, 1);
+			g2 = shp_GetShapePointer(font, 2);
 			f->w = g0->w + f->digits * 14 + g1->w;
 			e->w = f->w;
 			e->x = f->x;
@@ -2903,7 +2903,7 @@ int d2_ComputeSliderThumbPos(int idx, int* out1, int* out2)
  * 0x4688d7 flag 0x01 gauge ends. */
 
 #if defined(REBREW_GOLD)
-void* d2_GetResourceBankEntry(void* bank, unsigned short idx);
+void* shp_GetShapePointer(void* bank, unsigned short idx);
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* bank, int idx);
 int d2_DrawShapeFrameHighlighted(int x, int y, int surf, char* bank, unsigned char idx);
 void gfx_CopySurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
@@ -2966,10 +2966,10 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	left = 0;
 	right = 0;
 	bank = e->data.s32;
-	tile = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((void*) bank, 1);
-	cap = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((void*) bank, 0);
-	knob = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((void*) bank, 3);
-	arrow = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((void*) bank, 6);
+	tile = (SHP_SHAPE_HEADER*) shp_GetShapePointer((void*) bank, 1);
+	cap = (SHP_SHAPE_HEADER*) shp_GetShapePointer((void*) bank, 0);
+	knob = (SHP_SHAPE_HEADER*) shp_GetShapePointer((void*) bank, 3);
+	arrow = (SHP_SHAPE_HEADER*) shp_GetShapePointer((void*) bank, 6);
 	value = e->f_7c.s32;
 	flags = e->f_88;
 	page = e->f_8c;
@@ -4147,9 +4147,9 @@ void d2_UpdateButton(int slotIndex, int surface)
 	}
 	d2_SelectFont(slot->font);
 	font = (char*) slot->data;
-	leftGlyph = d2_GetResourceBankEntry(font, 0);
-	rightGlyph = d2_GetResourceBankEntry(font, 1);
-	middleGlyph = d2_GetResourceBankEntry(font, 2);
+	leftGlyph = shp_GetShapePointer(font, 0);
+	rightGlyph = shp_GetShapePointer(font, 1);
+	middleGlyph = shp_GetShapePointer(font, 2);
 	innerWidth = (slot->width - rightGlyph->width) - leftGlyph->width;
 	if (slot->value_03c != 0) {
 		glyphBase = 3;
@@ -5265,7 +5265,7 @@ int d2_CreateGuiElement(int x, int y, int type)
 	case 8:
 		s->bild_offset = d2_ResourceOffset;
 		resource = (*(GuiEnt**) (&d2_GuiElementTable))[id].data;
-		shape = d2_GetResourceBankEntry(resource, (*(GuiEnt**) (&d2_GuiElementTable))[id].bild_offset);
+		shape = shp_GetShapePointer(resource, (*(GuiEnt**) (&d2_GuiElementTable))[id].bild_offset);
 		s->w = ((SHP_SHAPE_HEADER*) shape)->f_6.s16;
 		s->f16 = ((SHP_SHAPE_HEADER*) shape)->f_a.s16;
 		*(int*) ((char*) s + 0x1cc) = -1;
@@ -5810,7 +5810,7 @@ extern short d2_LastDrawnShapeHeight;
 
 void shp_SetClipping(int left, int top, int right, int bottom);
 void shp_ShowShadowFromBank(int x, int y, int surface, void* bank, unsigned char idx);
-void* d2_GetResourceBankEntry(void* obj, unsigned short idx);
+void* shp_GetShapePointer(void* obj, unsigned short idx);
 int d2_FindResourceByName(const char* name);
 void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
 void d2_AddDirtyRect();
@@ -5879,9 +5879,9 @@ void d2_RenderAllElements(void)
 					SHP_SHAPE_HEADER* shape;
 
 					bank = d2_GetResourceData(win->border_resource_id);
-					shape = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry(bank, 4);
+					shape = (SHP_SHAPE_HEADER*) shp_GetShapePointer(bank, 4);
 					by = shape->f_a.u16;
-					shape = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry(bank, 6);
+					shape = (SHP_SHAPE_HEADER*) shp_GetShapePointer(bank, 6);
 					bx = shape->f_6.u16;
 				}
 				/* Stays unset for an element without a parent; the text clip below tests it. */
@@ -7486,10 +7486,10 @@ void d2_ClearScreen(void)
 /* --- d2_MeasureTextWidth.c --- */
 
 /* Entry of a character in a font bank: offsets of the overlap with the character before and of the width. */
-#define GLYPH_ENTRY(bank, character) ((char*) d2_GetResourceBankEntry((void*) (bank), character))
+#define GLYPH_ENTRY(bank, character) ((char*) shp_GetShapePointer((void*) (bank), character))
 #define GLYPH_OVERLAP 0x16
 #define GLYPH_WIDTH 0x1a
-void* d2_GetResourceBankEntry(void* bank, unsigned short character);
+void* shp_GetShapePointer(void* bank, unsigned short character);
 #else
 
 void gfx_KillSurface(void* surf);
@@ -7720,7 +7720,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, unsigned char);
 #define MARKUP_SKIP(t) (*(int*) ((char*) (t) + 0x68))
 #define MARKUP_LENGTH(text) strlen(text)
 #define MARKUP_TOKEN(i) (&((D2_67_D2_MARKUP_TOKEN*) d2_MarkupTokens)[i])
-#define MARKUP_GLYPH(bank, index) ((D2_MARKUP_GLYPH*) d2_GetResourceBankEntry((void*) (bank), (index)))
+#define MARKUP_GLYPH(bank, index) ((D2_MARKUP_GLYPH*) shp_GetShapePointer((void*) (bank), (index)))
 #define MARKUP_DRAW_PLAIN ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
 #define MARKUP_DRAW_COLORED shp_ShowColoredShapeFromBank
 #define MARKUP_DRAW_HIGHLIGHT ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
@@ -7991,7 +7991,7 @@ out:
 
 #define DEFAULT_FONT_BANK d2_CurrentFontBank
 #define DEFAULT_FONT_DATA ((char*) d2_GetResourceData(d2_FindResourceByName("_FONT")))
-#define DEFAULT_FONT_GLYPH(c) ((char*) d2_GetResourceBankEntry((void*) DEFAULT_FONT_BANK, (c)))
+#define DEFAULT_FONT_GLYPH(c) ((char*) shp_GetShapePointer((void*) DEFAULT_FONT_BANK, (c)))
 #define DEFAULT_FONT_HEIGHT_OFFSET 0x2e
 #define DEFAULT_FONT_BEARING_OFFSET 0x16
 #define DEFAULT_FONT_ADVANCE_OFFSET 0x1a
@@ -8100,8 +8100,8 @@ int d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
 #define WRAP_DRAW_PLAIN ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
 #define WRAP_GLYPH_OVERLAP(glyph) (*(unsigned short*) ((char*) (glyph) + 0x16))
 #define WRAP_GLYPH_ADVANCE(glyph) (*(unsigned short*) ((char*) (glyph) + 0x1a))
-#define WRAP_GET_GLYPH(bank, c) ((D2_SHAPE_ENTRY*) d2_GetResourceBankEntry(bank, c))
-void* d2_GetResourceBankEntry(void* bank, unsigned short c);
+#define WRAP_GET_GLYPH(bank, c) ((D2_SHAPE_ENTRY*) shp_GetShapePointer(bank, c))
+void* shp_GetShapePointer(void* bank, unsigned short c);
 char d3_Transparency(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
 void shp_ShowShadowFromBank(int x, int y, int surface, void* bank, unsigned char c);
 int shp_ShowColoredShapeFromBank(int x, int y, int surface, void* bank, unsigned char c);
@@ -9805,9 +9805,9 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 			clipBottom = d2_ClipBottom;
 			if ((*(unsigned char*) (rec + 0xc) & 4) != 0) {
 				obj = (int) d2_GetResourceData(*(int*) (rec + 0x278));
-				entry = (char*) d2_GetResourceBankEntry((void*) obj, 4);
+				entry = (char*) shp_GetShapePointer((void*) obj, 4);
 				h = *(unsigned short*) (entry + 0xa);
-				entry = (char*) d2_GetResourceBankEntry((void*) obj, 6);
+				entry = (char*) shp_GetShapePointer((void*) obj, 6);
 				w = *(unsigned short*) (entry + 6);
 			}
 			shp_SetClipping(
@@ -11440,8 +11440,8 @@ void d2_GetWindowBorderSize(void* context, int* width, int* height)
 
 	if (*((unsigned char*) context + 0xc) & 4) {
 		font = (int) d2_GetResourceData(*(int*) ((char*) context + 0x278));
-		*height = *(unsigned short*) ((char*) d2_GetResourceBankEntry((void*) font, 4) + 0xa);
-		*width = *(unsigned short*) ((char*) d2_GetResourceBankEntry((void*) font, 6) + 6);
+		*height = *(unsigned short*) ((char*) shp_GetShapePointer((void*) font, 4) + 0xa);
+		*width = *(unsigned short*) ((char*) shp_GetShapePointer((void*) font, 6) + 6);
 		return;
 	}
 	*height = 0;
@@ -12280,8 +12280,8 @@ void d2_SetControlText(int id, char* text)
 	entry = &d2_GuiElementTable[idx];
 	if (entry->kind == d2_CONTROL_TEXT_BUTTON) {
 		data = (int) entry->data;
-		left = (char*) d2_GetResourceBankEntry((void*) data, 0);
-		right = (char*) d2_GetResourceBankEntry((void*) data, 1);
+		left = (char*) shp_GetShapePointer((void*) data, 0);
+		right = (char*) shp_GetShapePointer((void*) data, 1);
 		id = d2_MeasureTextWidth(text, d2_DefaultFontId) + ((SHP_SHAPE_HEADER*) right)->f_6.u16 + 4 +
 			 ((SHP_SHAPE_HEADER*) left)->f_6.u16;
 		strncpy((char*) entry + 0x7c, text, 0x3f);
@@ -16566,7 +16566,7 @@ typedef struct D2_144_VfsEntry {
 /* SIZE 0x54 */
 
 #if defined(REBREW_GOLD)
-#define d2_GetBankEntry(p, i) d2_GetResourceBankEntry((p), (unsigned short) (i))
+#define d2_GetBankEntry(p, i) shp_GetShapePointer((p), (unsigned short) (i))
 #else
 void* d2_GetBankEntry(char* p, int i);
 #endif

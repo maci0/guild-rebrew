@@ -32020,7 +32020,7 @@
   {
     "va": 4694128,
     "size": 22,
-    "name": "fcn.0047a070",
+    "name": "shp_GetShapePointer",
     "extent_history": [
       {
         "old_size": 32,

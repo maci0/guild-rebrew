@@ -784,7 +784,7 @@ char* d2_BuildShapeBank(char* list)
 			int w;
 			int h;
 
-			shape = (D2_SHAPE_DIMS*) d2_GetShapeListEntry(list, i);
+			shape = (D2_SHAPE_DIMS*) shp_GetShapePointer(list, i);
 			w = shape->f_6;
 			if (w > maxw) {
 				maxw = w;
@@ -822,7 +822,7 @@ char* d2_BuildShapeBank(char* list)
 			int rows;
 			int y;
 
-			shape = (D2_SHAPE_DIMS*) d2_GetShapeListEntry(list, i);
+			shape = (D2_SHAPE_DIMS*) shp_GetShapePointer(list, i);
 			sz = d2_NextPowerOfTwo(shape->f_6 < shape->f_a ? shape->f_6 : shape->f_a);
 			if (sz >= d2_MaxTextureSize) {
 				sz = d2_MaxTextureSize;
@@ -980,7 +980,7 @@ char* d2_BuildShapeBank(char* list)
 					int left = bank->width * (j % cols);
 					int top = bank->height * (j / cols);
 
-					shape = (D2_SHAPE_DIMS*) d2_GetShapeListEntry(list, x);
+					shape = (D2_SHAPE_DIMS*) shp_GetShapePointer(list, x);
 					if (d2_DefaultShapeSurfaceFmt == 0x15) {
 						d2_DrawShapeToArgbSurface(left, top, (char*) shape, (Surface*) surface);
 					}

@@ -433,7 +433,7 @@
     "reason": "Getter that returns the selected item word of radio group a (record stride 140 bytes)."
   },
   {
-    "functions": ["d2_GetResourceBankEntry"],
+    "functions": ["GOLD.shp_GetShapePointer"],
     "verdict": "lookup",
     "reason": "GOLD: returns the address of entry idx of a shape bank from its offset table at +0x45, or 0 for a null bank."
   },
@@ -443,7 +443,7 @@
     "reason": "Classifies a resource file header: SHAPBANK variants give kinds 1, 4, 5, 7 or 8, a record whose third byte is 2 gives kind 0x11, anything else 0."
   },
   {
-    "functions": ["d2_GetShapeListEntry"],
+    "functions": ["shp_GetShapePointer"],
     "verdict": "lookup",
     "reason": "Returns the address of entry i of a shape list from its offset table at +0x45, or 0 for a null list."
   },
