@@ -7032,7 +7032,7 @@ void d3_Advance(unsigned int flags, char force, unsigned int mode, char deep)
 		}
 		frames = ++d3_SceneFrameCount;
 		elapsed = now - d3_SceneLastFrameTick;
-		node = (char*) tb_TimerDelay;
+		node = (char*) tb_Period;
 		if (elapsed > 60 && elapsed > 0) { /* NOLINT(misc-redundant-expression) */
 			d3_SceneFrameCount = 0;
 			d3_SceneLastFrameTick = now;

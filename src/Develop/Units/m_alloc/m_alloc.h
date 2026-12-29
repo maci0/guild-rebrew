@@ -156,7 +156,7 @@ extern char str_main[5];
 
 #ifndef REBREW_SERVER
 extern char* sb_Voices;
-extern unsigned int tb_TimeCaps[2];
+extern unsigned int tb_TimerCaps[2];
 extern int tb_TimerId;
 #endif
 

@@ -50,7 +50,7 @@ stateDiagram-v2
 | 0 | Idle | tick | `busy` | Idle | Dropped: a tick is still running. |  |  | `tb_TimerEvent:6` |
 | 1 | Idle | tick |  | In callback | A clock tick arrives and is counted, whether the game is paused or not. | `timer_ticks++`<br>`rearmed = 0` |  | `tb_TimerEvent:11` |
 | 2 | In callback | automatic | `paused` | Rearm | The game is paused (pause menu, modal message box, lost window focus): no callbacks run and game time stands still. |  |  | `tb_TimerEvent:12` |
-| 3 | In callback | automatic |  | Advance game tick | Everything timed in the game is called: every slot of tb_TimerCallbacks whose function is set, whose period divides gm_GameTicks and that is not paused. Then the animation tick is counted on every third game tick and the half rate tick on odd game ticks. | `anim_ticks += (game_ticks % 3) == 0`<br>`half_ticks += game_ticks & 1` |  | `tb_TimerEvent:13` |
+| 3 | In callback | automatic |  | Advance game tick | Everything timed in the game is called: every slot of tb_Function whose function is set, whose period divides gm_GameTicks and that is not paused. Then the animation tick is counted on every third game tick and the half rate tick on odd game ticks. | `anim_ticks += (game_ticks % 3) == 0`<br>`half_ticks += game_ticks & 1` |  | `tb_TimerEvent:13` |
 | 4 | Advance game tick | automatic | `slow_motion && ((sub_ticks + 1) % 20) == 0` | Rearm | Slow motion: game time moves one step on every 20th clock tick, so the game runs at one twentieth of normal speed. | `sub_ticks++`<br>`game_ticks++` |  | `tb_TimerEvent:29` |
 | 5 | Advance game tick | automatic | `slow_motion` | Rearm | Slow motion between two steps: the clock tick is counted but game time does not move. | `sub_ticks++` |  | `tb_TimerEvent:27` |
 | 6 | Advance game tick | automatic |  | Rearm | Normal speed: game time moves one step per clock tick. | `game_ticks++` |  | `tb_TimerEvent:33` |
@@ -69,7 +69,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `busy` | input | bool | 0 |  | tb_TimerInCallback is set by a tick that has not returned yet. |
 | `paused` | input | bool | 0 |  | tb_TimerPaused. Set by the pause menu, modal message boxes, tutorial cues and window deactivation. |
-| `slow_motion` | input | bool | 0 |  | tb_SlowMotionEnabled. |
+| `slow_motion` | input | bool | 0 |  | tb_SlowDown. |
 | `oneshot` | input | bool | 0 |  | tb_TimerOneshot. |
 | `timer_ticks` | internal | int | 0 |  | tb_TimerTicks. |
 | `game_ticks` | internal | int | 0 |  | gm_GameTicks. |
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Time base callback slot](runtime-tb-callback-slots.md): One of the 32 entries of tb_TimerCallbacks (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_PauseFunction toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.
+- [Time base callback slot](runtime-tb-callback-slots.md): One of the 32 entries of tb_Function (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_PauseFunction toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.
 
 ## Notes
 

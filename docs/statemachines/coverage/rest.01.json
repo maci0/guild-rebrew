@@ -214,7 +214,7 @@
   {
     "functions": ["ecmd_GetTime"],
     "verdict": "stateless",
-    "reason": "Returns gm_GameTicks times tb_TimerDelay."
+    "reason": "Returns gm_GameTicks times tb_Period."
   },
   {
     "functions": ["GetUp"],

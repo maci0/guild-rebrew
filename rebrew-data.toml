@@ -4510,12 +4510,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00fe7a80"]
 file = "src/Develop/Units/timebase/timebase.c"
-name = "tb_TimeCaps"
+name = "tb_TimerCaps"
 kind = "GLOBAL"
 type = "unsigned int[2]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:21:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:31+00:00"
 size = 8
 moved_from = "src/Develop/Units/timer/timer.c"
 
@@ -4529,12 +4529,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-21T08:32:18+00:00"
 ["GOLD.0x00fe7a88"]
 file = "src/Develop/Units/timebase/timebase.c"
-name = "tb_TimerDelay"
+name = "tb_Period"
 kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-28T04:21:48+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:38+00:00"
 size = 4
 moved_from = "src/Develop/Units/timer/timer.c"
 
@@ -4548,23 +4548,23 @@ placement_method = "link-symbol"
 measured_at = "2026-12-21T08:32:18+00:00"
 ["GOLD.0x00fe7aa0"]
 file = "src/Develop/DieGildeAddOn/game/client_timer.h"
-name = "tb_TimerCallbacks"
+name = "tb_Function"
 kind = "GLOBAL"
 type = "TIMER_CALLBACK_SLOT[32]"
 section = ".data"
 size = 384
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T05:50:30+00:00"
+status = "EXACT"
 
 ["GOLD.0x00fe7aa0".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "0aa23b54bdb4148be506532de9613990d4923f3858037db3c24f40c6d6c7aba4"
+input_hash = "2fe368e62069f93bb4233f9609a1991cb91133a13515fab96ec8086ea6670fff"
 definition_hash = "69a2d114540ff3b3da32eb42c6fbc96ee9f1dce262861adff12149bbce80af5d"
-built_va = "0x1cf0818"
+built_va = "0xfe7aa0"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:07+00:00"
+measured_at = "2026-12-29T05:50:30+00:00"
 ["GOLD.0x01432028"]
 file = "src/Develop/Units/text/text.c"
 name = "txt_TextBankBuffers"
@@ -9217,12 +9217,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01052c48"]
 file = "src/Develop/Units/timebase/timebase.c"
-name = "tb_TimeCaps"
+name = "tb_TimerCaps"
 kind = "GLOBAL"
 type = "unsigned int[2]"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T04:23:55+00:00"
+updated_at = "2026-12-29T05:50:30+00:00"
 size = 8
 moved_from = "src/Develop/Units/timer/timer.c"
 status = "EXACT"
@@ -9237,12 +9237,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01052c50"]
 file = "src/Develop/Units/timebase/timebase.c"
-name = "tb_TimerDelay"
+name = "tb_Period"
 kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T04:23:55+00:00"
+updated_at = "2026-12-29T05:50:30+00:00"
 size = 4
 moved_from = "src/Develop/Units/timer/timer.c"
 status = "EXACT"
@@ -35233,12 +35233,12 @@ moved_from = "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c"
 
 ["GOLDDETL.0x00ff7b50"]
 kind = "GLOBAL"
-name = "tb_TimerDelay"
+name = "tb_Period"
 type = "unsigned int"
 section = ".data"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:38+00:00"
 
 ["GOLDDETL.0x006611b8"]
 kind = "GLOBAL"
@@ -36197,12 +36197,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDETL.0x00ff7b48"]
 kind = "GLOBAL"
-name = "tb_TimeCaps"
+name = "tb_TimerCaps"
 type = "unsigned int[2]"
 section = ".data"
 size = 8
-updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:31+00:00"
 
 ["GOLDDETL.0x00661308"]
 kind = "GLOBAL"
@@ -92482,21 +92482,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006333e8"]
 type = "volatile char"
-name = "tb_SlowMotionEnabled"
+name = "tb_SlowDown"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_at = "2026-12-29T05:50:30+00:00"
+status = "EXACT"
 
 ["GOLD.0x006333e8".verification]
-status = "DISPLACED"
+status = "EXACT"
 writer = "verify"
-input_hash = "378f2bd1613d8fb2ed2b8544af9d4f3c118d78e07390903f6aa8b1a8ea203c56"
+input_hash = "1546557d1c9f70b8a9d1f1b86ee3d7dee297ff897f5c7efd9ca30942cdcf78bf"
 definition_hash = "21d41c23140d1ba03cac7da2e6c9255c423656e262dc2715f1c2ec395a6a7dfe"
-built_va = "0x1cf0804"
+built_va = "0x6333e8"
 placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+measured_at = "2026-12-29T05:50:30+00:00"
 ["GOLD.0x006333ec"]
 type = "volatile int"
 name = "tb_SlowMotionSubTicks"
@@ -117360,11 +117360,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x006b7fc8"]
 type = "volatile char"
-name = "tb_SlowMotionEnabled"
+name = "tb_SlowDown"
 size = 1
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:50:30+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x006b7fc8".verification]
@@ -135713,11 +135713,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x006612e8"]
 type = "volatile char"
-name = "tb_SlowMotionEnabled"
+name = "tb_SlowDown"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:47+00:00"
 
 ["GOLDDETL.0x006612ec"]
 type = "volatile int"
@@ -157317,8 +157317,8 @@ note = "Native txt_FindTextBank GOLDDETL 0x4275d9 mov esi,0x1442080; stride 0x74
 ["GOLDTL.0x01052c60"]
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
-name = "tb_TimerCallbacks"
+updated_at = "2026-12-29T05:50:30+00:00"
+name = "tb_Function"
 note = "Inferred callback-table label from the native timer dispatcher at 0x42dcd0 and the address-anchored declaration in client_timer.h. No change to this row's extent or storage owner."
 size = 384
 status = "EXACT"
@@ -186249,12 +186249,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006333e8"]
-name = "tb_SlowMotionEnabled"
+name = "tb_SlowDown"
 type = "volatile char"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:47+00:00"
 
 ["GOLDDE.0x006333ec"]
 name = "tb_SlowMotionSubTicks"
@@ -193186,31 +193186,31 @@ size = 96
 file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe7a80"]
-name = "tb_TimeCaps"
+name = "tb_TimerCaps"
 type = "unsigned int[2]"
 size = 8
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:31+00:00"
 
 ["GOLDDE.0x00fe7a88"]
-name = "tb_TimerDelay"
+name = "tb_Period"
 type = "unsigned int"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:38+00:00"
 
 ["GOLDDE.0x00fe7aa0"]
-name = "tb_TimerCallbacks"
+name = "tb_Function"
 type = "TIMER_CALLBACK_SLOT[32]"
 size = 384
 section = ".data"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-29T05:49:42+00:00"
 
 ["GOLDDE.0x00fe7c20"]
 name = "hst_CommandlineErrorFlag"
@@ -217893,12 +217893,12 @@ updated_by = "data"
 updated_at = "2026-12-25T16:01:48+00:00"
 
 ["GOLDDETL.0x00ff7b60"]
-name = "tb_TimerCallbacks"
+name = "tb_Function"
 type = "TIMER_CALLBACK_SLOT[32]"
 size = 384
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-28T20:54:25+00:00"
+updated_at = "2026-12-29T05:50:30+00:00"
 status = "EXACT"
 
 ["GOLDDETL.0x00ff7b60".verification]

@@ -44,6 +44,9 @@ Base `Units/pathfind/pathfind.c` supplies the four inherited pathfinding names.
 Gold keeps the separate `RunForwardPathSearch` in that unit alongside them.
 Base `Units/timebase/timebase.c` supplies the timer unit name. All seven
 routines retain their order in Gold and use the same callback slot layout.
+The four clients define `tb_TimerCaps`, `tb_Period` and `tb_Function` as
+COMMONs of 8, 4 and 384 bytes. The callback array holds 32 slots.
+`tb_SlowDown` is a one-byte definition in `timebase.c`.
 
 Base `Units/tracker/tracker.c` supplies `tr_startup`, `tr_shutdown`, `tr_log`
 and `tr_Character`. Gold T&L retains the `0x84`-byte stack record stride

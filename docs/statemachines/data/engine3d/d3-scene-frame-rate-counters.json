@@ -5,7 +5,7 @@
   "parent": "d3-scene-update-cycle",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "Two frame counters kept by d3_Advance. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_TimerDelay) and restarts.",
+  "summary": "Two frame counters kept by d3_Advance. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_Period) and restarts.",
   "sources": [
     {
       "function": "d3_Advance",
@@ -38,7 +38,7 @@
       "type": "int",
       "init": 1,
       "min": 1,
-      "doc": "tb_TimerDelay (0x1052c50)."
+      "doc": "tb_Period (0x1052c50)."
     },
     {
       "name": "frames_long",
