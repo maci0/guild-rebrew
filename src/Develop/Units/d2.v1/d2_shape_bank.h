@@ -6,14 +6,14 @@
 /* SIZE 0x845 */
 typedef struct D2_SHAPE_BANK {
 	unsigned char pad_0[0x2a];   /* +0x000 */
-	unsigned short f_2a;         /* +0x02a */
+	unsigned short shape_count;  /* +0x02a */
 	unsigned char pad_2c[0x4];   /* +0x02c */
-	int f_30;                    /* +0x030 */
-	unsigned char f_34;          /* +0x034 */
+	int data_size;               /* +0x030 */
+	unsigned char pixel_format;  /* +0x034 */
 	unsigned char pad_35[0x9];   /* +0x035 */
-	int f_3e;                    /* +0x03e */
+	int anim_table_offset;       /* +0x03e */
 	unsigned char pad_42[0x1];   /* +0x042 */
-	unsigned short f_43;         /* +0x043 */
+	unsigned short anim_count;   /* +0x043 */
 	unsigned char pad_45[0x800]; /* +0x045 */
 } D2_SHAPE_BANK;
 #pragma pack(pop)

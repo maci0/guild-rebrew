@@ -855,6 +855,18 @@ seed_params = [
     "d2_QueueScaledQuad:2",
 ]
 
+[records.d2_shape_entry.field_names]
+"0x0" = "min_x"
+"0x2" = "width"
+"0x4" = "min_y"
+"0x6" = "height"
+"0x11" = "glyph_overlap"
+"0x15" = "glyph_advance"
+"0x28" = "surfaces"
+"0x2c" = "tile_count"
+"0x30" = "tiles"
+"0x34" = "tile_size"
+
 [records.d2_shape_entry.field_records]
 
 [records.d2_file_obj]
@@ -871,6 +883,15 @@ table_struct_types = [
     "fcn_004659c0_Def",
 ]
 producer_functions = []
+
+[records.d2_file_obj.field_names]
+"0x30" = "offset"
+"0x34" = "data"
+"0x38" = "size"
+"0x3c" = "kind"
+"0x4c" = "link"
+"0x50" = "width"
+"0x52" = "height"
 
 [records.d2_file_obj.field_records]
 
@@ -1576,6 +1597,13 @@ skip_files = [
     "src/Develop/Units/d2.v1/shp_surface.c",
 ]
 
+[records.d2_shape_bank.field_names]
+"0x2a" = "shape_count"
+"0x30" = "data_size"
+"0x34" = "pixel_format"
+"0x3e" = "anim_table_offset"
+"0x43" = "anim_count"
+
 [records.d2_shape_bank.field_records]
 
 [records.cm_sell_objekt_cmd]
@@ -2206,6 +2234,17 @@ stride = 0x274
 producer_functions = ["d2_OpenBook", "sv_OpenBook"]
 seed_locals = ["d2_OpenBook:book"]
 
+[records.d2_book_record.field_names]
+"0x0" = "book_object"
+"0x4" = "replaced_object"
+"0x228" = "page_form_0"
+"0x230" = "page_form_2"
+"0x268" = "next_button_id"
+"0x26c" = "prev_button_id"
+"0x270" = "current_page"
+"0x271" = "page_count"
+"0x272" = "saved_wbuffer_enabled"
+
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.sb_sample_block_header]
 struct_name = "SB_SAMPLE_BLOCK_HEADER"
@@ -2334,6 +2373,13 @@ targets = ["GOLDTL", "GOLDDETL"]
 [[records.d3_draw_part_tl.name_sources]]
 type_id = "d3.draw_part"
 
+[records.d3_draw_part_tl.field_names]
+"0x300" = "centerX"
+"0x304" = "centerY"
+"0x308" = "centerZ"
+"0x310" = "vertexCount"
+"0x314" = "faceCount"
+
 [records.d3_draw_part_gold]
 access_views = true
 struct_name = "D3_DRAW_PART_GOLD"
@@ -2345,6 +2391,9 @@ seed_locals = []
 targets = ["GOLD"]
 [[records.d3_draw_part_gold.name_sources]]
 type_id = "d3.draw_part"
+
+[records.d3_draw_part_gold.field_names]
+"0x10" = "mesh"
 
 [records.d3_building_anim_slot]
 access_views = true
@@ -2397,6 +2446,18 @@ stride = 0x34
 access_views = true
 producer_functions = ["d3sm_CreateMap", "d3sm_GetObjectSuperMap", "d3sm_GetSceneSuperMap"]
 seed_locals = ["d3sm_CreateMap:g"]
+
+[records.d3sm_map_record.field_names]
+"0x0" = "origin_x"
+"0x4" = "origin_y"
+"0x8" = "origin_z"
+"0x10" = "step_x"
+"0x14" = "height_scale"
+"0x18" = "step_z"
+"0x20" = "grid_size"
+"0x24" = "entries"
+"0x28" = "heights"
+"0x30" = "mode"
 [[records.d3sm_map_record.consumer_params]]
 function = "d3sm_Rebuild"
 param_index = 0

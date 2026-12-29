@@ -1867,8 +1867,8 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 	if (transformObject != 0) {
 		p = *(int*) (o + 0x1ec);
 		d3_FrameDepthBuffers.d3_FrameFaceCount =
-			d3_FrameDepthBuffers.d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->f_314;
-		D3_FRAME_VERTEX_COUNT = D3_FRAME_VERTEX_COUNT + ((D3_DRAW_PART_TL*) transformObject)->f_310;
+			d3_FrameDepthBuffers.d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->faceCount;
+		D3_FRAME_VERTEX_COUNT = D3_FRAME_VERTEX_COUNT + ((D3_DRAW_PART_TL*) transformObject)->vertexCount;
 		sel = ((ObjFlags214*) (o + 0x214))->moved;
 		*(int*) (o + 0x1cc) = transformObject;
 		((ObjFlags214*) (o + 0x214))->moved_last = sel;
@@ -1882,20 +1882,23 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 				D3C_29_Res fr = ObjectRemove(o, (char*) transformObject, *(int*) (o + 0x1ec) + 0x48);
 				*(unsigned char*) (p + 0x163d) = *(unsigned char*) &fr;
 			}
-			((D3_DRAW_PART_TL*) transformObject)->f_300.f32 = 0.0f;
-			((D3_DRAW_PART_TL*) transformObject)->f_304.f32 = 0.0f;
-			((D3_DRAW_PART_TL*) transformObject)->f_308.f32 = 0.0f;
+			((D3_DRAW_PART_TL*) transformObject)->centerX.f32 = 0.0f;
+			((D3_DRAW_PART_TL*) transformObject)->centerY.f32 = 0.0f;
+			((D3_DRAW_PART_TL*) transformObject)->centerZ.f32 = 0.0f;
 			for (i = 0; i < 8; i++) {
 				((float*) (transformObject + 0x284))[i * 4] = ((float*) (transformObject + 4))[i * 20];
 				((float*) (transformObject + 0x280))[i * 4] = ((float*) transformObject)[i * 20];
 				((float*) (transformObject + 0x288))[i * 4] = ((float*) (transformObject + 8))[i * 20];
-				((D3_DRAW_PART_TL*) transformObject)->f_300.f32 += ((float*) (transformObject + 0x280))[i * 4];
-				((D3_DRAW_PART_TL*) transformObject)->f_304.f32 += *(float*) (transformObject + 0x284 + i * 16);
-				((D3_DRAW_PART_TL*) transformObject)->f_308.f32 += ((float*) (transformObject + 0x288))[i * 4];
+				((D3_DRAW_PART_TL*) transformObject)->centerX.f32 += ((float*) (transformObject + 0x280))[i * 4];
+				((D3_DRAW_PART_TL*) transformObject)->centerY.f32 += *(float*) (transformObject + 0x284 + i * 16);
+				((D3_DRAW_PART_TL*) transformObject)->centerZ.f32 += ((float*) (transformObject + 0x288))[i * 4];
 			}
-			((D3_DRAW_PART_TL*) transformObject)->f_300.f32 = ((D3_DRAW_PART_TL*) transformObject)->f_300.f32 * 0.125f;
-			((D3_DRAW_PART_TL*) transformObject)->f_304.f32 = ((D3_DRAW_PART_TL*) transformObject)->f_304.f32 * 0.125f;
-			((D3_DRAW_PART_TL*) transformObject)->f_308.f32 = ((D3_DRAW_PART_TL*) transformObject)->f_308.f32 * 0.125f;
+			((D3_DRAW_PART_TL*) transformObject)->centerX.f32 =
+				((D3_DRAW_PART_TL*) transformObject)->centerX.f32 * 0.125f;
+			((D3_DRAW_PART_TL*) transformObject)->centerY.f32 =
+				((D3_DRAW_PART_TL*) transformObject)->centerY.f32 * 0.125f;
+			((D3_DRAW_PART_TL*) transformObject)->centerZ.f32 =
+				((D3_DRAW_PART_TL*) transformObject)->centerZ.f32 * 0.125f;
 		}
 		return *(unsigned char*) (p + 0x163d);
 	}
@@ -5903,7 +5906,7 @@ void d3_FillCameCoordObject(void* obj)
 			0,
 			(float*) buf1
 		);
-		((method_t) (*(void**) (((D3_DRAW_PART_GOLD*) r)->f_10 + 0x1f0)))(obj, r, buf1);
+		((method_t) (*(void**) (((D3_DRAW_PART_GOLD*) r)->mesh + 0x1f0)))(obj, r, buf1);
 		*(unsigned char*) ((char*) obj + 0x210) |= 4;
 	}
 }

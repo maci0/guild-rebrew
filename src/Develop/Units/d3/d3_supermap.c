@@ -23,8 +23,8 @@
 #define SUPERMAP ((D3_SUPERMAP*) dstMap)
 #else
 #define FLOOR ((D3_FLOOR_TL*) floor)
-#define HEIGHT(record, x, y) ((record)->f_28.up[(y) * count + (x)])
-#define ENTRY(record, x, y) (((SM_ENTRY*) (record)->f_24.vp)[(y) * count + (x)])
+#define HEIGHT(record, x, y) ((record)->heights.up[(y) * count + (x)])
+#define ENTRY(record, x, y) (((SM_ENTRY*) (record)->entries.vp)[(y) * count + (x)])
 #endif
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -637,9 +637,9 @@ void DrawFloor2SuperMap(int* floor, int* map)
 	float ratio;
 
 	width = FLOOR->heightGridSide;
-	count = MAP->f_20;
+	count = MAP->grid_size;
 	/* Parentheses preserve MSVC 6 expression tie-breaking for byte-exact match. */
-	ratio = (1.0f / MAP->f_14);
+	ratio = (1.0f / MAP->height_scale);
 	step = count / width;
 	if (step == 0) {
 		D3SM_MAP_RECORD* target = MAP;
@@ -652,7 +652,7 @@ void DrawFloor2SuperMap(int* floor, int* map)
 				for (yy = y * size; yy < y * size + size; yy++) {
 					for (xx = x * size; xx < x * size + size; xx++) {
 						sum += (int) ((FLOOR->heightMap.up[yy * width + xx] * FLOOR->cellZAxisY.f32 +
-									   FLOOR->floorOriginY.f32 - MAP->f_4) *
+									   FLOOR->floorOriginY.f32 - MAP->origin_y) *
 									  ratio);
 					}
 				}
@@ -725,7 +725,7 @@ void DrawFloor2SuperMap(int* floor, int* map)
 	for (y = 0; y < width; y++) {
 		for (x = 0; x < width; x++) {
 			HEIGHT(MAP, x * step, y * step) = (int) ((FLOOR->heightMap.up[y * width + x] * FLOOR->cellZAxisY.f32 +
-													  FLOOR->floorOriginY.f32 - MAP->f_4) *
+													  FLOOR->floorOriginY.f32 - MAP->origin_y) *
 													 ratio);
 			ENTRY(MAP, x * step, y * step).material = FloorEntry2Type(x, y, floor);
 		}
@@ -1536,16 +1536,16 @@ char* d3sm_Create(int* floor, int n, int mode)
 	map = 0;
 	if (n != 0) {
 		map = m_alloc(0x34, "d3_sm:Create");
-		map->f_30 = mode;
-		map->f_20 = abs(n);
-		map->f_28.vp = m_alloc(map->f_20 * map->f_20, "d3_sm:CreateHeight");
+		map->mode = mode;
+		map->grid_size = abs(n);
+		map->heights.vp = m_alloc(map->grid_size * map->grid_size, "d3_sm:CreateHeight");
 		if (n > 0) {
-			map->f_24.vp = m_alloc(map->f_20 * map->f_20 * 0x1c, "d3_sm:CreateEntries");
+			map->entries.vp = m_alloc(map->grid_size * map->grid_size * 0x1c, "d3_sm:CreateEntries");
 		}
 		else {
-			map->f_24.vp = 0;
+			map->entries.vp = 0;
 		}
-		if (map->f_28.vp != 0) {
+		if (map->heights.vp != 0) {
 			d3sm_Update((int*) map, (unsigned char*) floor);
 		}
 #ifdef REBREW_GOLD
@@ -1607,7 +1607,7 @@ char d3sm_FindUnblocked(int grid, int startCol, int startRow, int* outCol, int* 
 	if (grid == 0) {
 		return 0;
 	}
-	base = ((D3SM_MAP_RECORD*) grid)->f_24.ip;
+	base = ((D3SM_MAP_RECORD*) grid)->entries.ip;
 	if (base == 0) {
 		return 0;
 	}
@@ -1617,7 +1617,7 @@ char d3sm_FindUnblocked(int grid, int startCol, int startRow, int* outCol, int* 
 	if (outRow == 0) {
 		return 0;
 	}
-	n = ((D3SM_MAP_RECORD*) grid)->f_20;
+	n = ((D3SM_MAP_RECORD*) grid)->grid_size;
 	for (; i < n; i++) {
 		rowEnd = (n - 1 < i + startRow) ? n - 1 : i + startRow;
 		row = (startRow - i < 0) ? 0 : startRow - i;
@@ -1627,7 +1627,7 @@ char d3sm_FindUnblocked(int grid, int startCol, int startRow, int* outCol, int* 
 			col = (startCol - span < 0) ? 0 : startCol - span;
 			while (col <= colEnd) {
 				if (row >= 0 && row < n && col >= 0 && col < n) {
-					type = base[(((D3SM_MAP_RECORD*) grid)->f_20 * row + col) * 7];
+					type = base[(((D3SM_MAP_RECORD*) grid)->grid_size * row + col) * 7];
 					if (type != 0 && type != 0x0d) {
 						*outCol = col;
 						*outRow = row;

@@ -2316,21 +2316,21 @@ void* shp_ConvertShapeBank(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 	int size;
 	int sum = 0;
 
-	size = bank->f_30;
+	size = bank->data_size;
 	if (size == 0) {
 		return 0;
 	}
-	for (i = 0; i < bank->f_2a; i++) {
+	for (i = 0; i < bank->shape_count; i++) {
 		sum += *(int*) ((char*) bank + ((int*) bank->pad_45)[i] + 0x2e);
 	}
-	/* Both branches choose the size by f_34 again: that use gives size its native register. */
-	if (bank->f_34 == 2 && mode == 1) {
-		n = m_alloc(bank->f_34 == 2 ? size - sum : size + sum, "d2:shp:NewBank");
+	/* Both branches choose the size by pixel_format again: that use gives size its native register. */
+	if (bank->pixel_format == 2 && mode == 1) {
+		n = m_alloc(bank->pixel_format == 2 ? size - sum : size + sum, "d2:shp:NewBank");
 		memcpy(n, bank, sizeof(D2_SHAPE_BANK));
-		n->f_30 = 0;
-		n->f_34 = 1;
-		n->f_2a = 0;
-		for (i = 0; i < bank->f_2a; i++) {
+		n->data_size = 0;
+		n->pixel_format = 1;
+		n->shape_count = 0;
+		for (i = 0; i < bank->shape_count; i++) {
 			shape = (char*) bank + ((int*) bank->pad_45)[i];
 			p = (char*) shp_ConvertShape(shape, 1);
 			shp_AddShapeToBank((Shape_d2_SetShapeBankPalette*) p, (Bank_d2_SetShapeBankPalette*) n);
@@ -2338,22 +2338,22 @@ void* shp_ConvertShapeBank(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 				m_free_debug(p);
 			}
 		}
-		if (bank->f_3e != 0) {
-			n->f_3e = n->f_30;
-			memcpy((char*) n + n->f_30, (char*) bank + bank->f_3e, bank->f_43 * 8);
+		if (bank->anim_table_offset != 0) {
+			n->anim_table_offset = n->data_size;
+			memcpy((char*) n + n->data_size, (char*) bank + bank->anim_table_offset, bank->anim_count * 8);
 		}
 		if (keepOriginal == 0) {
 			m_free_debug(bank);
 		}
 		return n;
 	}
-	if (bank->f_34 == 0 && mode == 1) {
-		n = m_alloc(bank->f_34 == 2 ? size - sum : size + sum, "d2:shp:NewBank");
+	if (bank->pixel_format == 0 && mode == 1) {
+		n = m_alloc(bank->pixel_format == 2 ? size - sum : size + sum, "d2:shp:NewBank");
 		memcpy(n, bank, sizeof(D2_SHAPE_BANK));
-		n->f_30 = 0;
-		n->f_34 = 1;
-		n->f_2a = 0;
-		for (i = 0; i < bank->f_2a; i++) {
+		n->data_size = 0;
+		n->pixel_format = 1;
+		n->shape_count = 0;
+		for (i = 0; i < bank->shape_count; i++) {
 			shape = (char*) bank + ((int*) bank->pad_45)[i];
 			p = (char*) shp_ConvertShape(shape, 1);
 			shp_AddShapeToBank((Shape_d2_SetShapeBankPalette*) p, (Bank_d2_SetShapeBankPalette*) n);
@@ -2361,9 +2361,9 @@ void* shp_ConvertShapeBank(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 				m_free_debug(p);
 			}
 		}
-		if (bank->f_3e != 0) {
-			n->f_3e = n->f_30;
-			memcpy((char*) n + n->f_30, (char*) bank + bank->f_3e, bank->f_43 * 8);
+		if (bank->anim_table_offset != 0) {
+			n->anim_table_offset = n->data_size;
+			memcpy((char*) n + n->data_size, (char*) bank + bank->anim_table_offset, bank->anim_count * 8);
 		}
 		if (keepOriginal == 0) {
 			m_free_debug(bank);
@@ -2968,7 +2968,7 @@ void shp_Timer(void)
 		}
 		p[1] += (char) delta;
 		frames = obj + *(int*) (obj + 0x3e);
-		frame_count = &((D2_SHAPE_BANK*) obj)->f_43;
+		frame_count = &((D2_SHAPE_BANK*) obj)->anim_count;
 		if ((unsigned char) p[1] <= (unsigned char) frames[*(signed char*) p * 8 + 1]) {
 			continue;
 		}

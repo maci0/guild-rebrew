@@ -8,38 +8,38 @@ typedef struct D2_SHAPE_ENTRY {
 	union { /* +0x000 */
 		short s16;
 		unsigned short u16;
-	} f_0;
+	} min_x;
 	union { /* +0x002 */
 		short s16;
 		unsigned short u16;
-	} f_2;
+	} width;
 	union { /* +0x004 */
 		short s16;
 		unsigned short u16;
-	} f_4;
+	} min_y;
 	union { /* +0x006 */
 		short s16;
 		unsigned short u16;
-	} f_6;
-	unsigned char pad_8[0x9];   /* +0x008 */
-	unsigned short f_11;        /* +0x011 */
-	unsigned char pad_13[0x2];  /* +0x013 */
-	unsigned short f_15;        /* +0x015 */
-	unsigned char pad_17[0x11]; /* +0x017 */
-	union {                     /* +0x028 */
+	} height;
+	unsigned char pad_8[0x9];     /* +0x008 */
+	unsigned short glyph_overlap; /* +0x011 */
+	unsigned char pad_13[0x2];    /* +0x013 */
+	unsigned short glyph_advance; /* +0x015 */
+	unsigned char pad_17[0x11];   /* +0x017 */
+	union {                       /* +0x028 */
 		int* ip;
 		int s32;
-	} f_28;
-	int f_2c; /* +0x02c */
-	union {   /* +0x030 */
+	} surfaces;
+	int tile_count; /* +0x02c */
+	union {         /* +0x030 */
 		int* ip;
 		char* p;
 		int s32;
-	} f_30;
+	} tiles;
 	union { /* +0x034 */
 		int s32;
 		unsigned int u32;
-	} f_34;
+	} tile_size;
 } D2_SHAPE_ENTRY;
 #pragma pack(pop)
 

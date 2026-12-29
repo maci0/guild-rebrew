@@ -1589,7 +1589,7 @@ void ch_UpdateTransport(char* obj, unsigned char force)
 	rotation[1] += angle;
 	d3_SetObjectAngle(attachment, rotation);
 	if (d3sm_3D2SuperMap((float*) map, (float*) (attachment + 0x4c), &col, &row, &height)) {
-		cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
+		cell = *(int*) (((D3SM_MAP_RECORD*) map)->entries.p + (((D3SM_MAP_RECORD*) map)->grid_size * row + col) * 0x1c);
 		if ((cell == 0 || cell == 13) && *(char**) (*(char**) (obj + 0x88) + 0xac) == 0) {
 			goto cache_position;
 		}
@@ -2491,7 +2491,8 @@ int ch_UpdateCharacterHeight(void* object, int force)
 		*(int*) &pos[1] = *(int*) (node + 0x50);
 		*(int*) &pos[2] = *(int*) (node + 0x54);
 		if (d3sm_3D2SuperMap((float*) map, pos, &col, &row, &height)) {
-			cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
+			cell = *(int*) (((D3SM_MAP_RECORD*) map)->entries.p +
+							(((D3SM_MAP_RECORD*) map)->grid_size * row + col) * 0x1c);
 			if (force != 0 || (cell != 0 && cell != 0xd)) {
 				if (*(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
 					d3fl_Project(*(char**) (*(char**) (obj + 0x88) + 0xac), pos, 1, &col, &row, &height);
@@ -4071,7 +4072,8 @@ int ch_SetCharacterHeight(char* ev)
 		pos[1] = *(float*) (node + 0x50);
 		pos[2] = *(float*) (node + 0x54);
 		if (d3sm_3D2SuperMap((float*) map, pos, &col, &row, &height)) {
-			cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
+			cell = *(int*) (((D3SM_MAP_RECORD*) map)->entries.p +
+							(((D3SM_MAP_RECORD*) map)->grid_size * row + col) * 0x1c);
 			if ((cell != 0 && cell != 0xd) || *(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
 				node = *(char**) (obj + 0x34);
 				if (*(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
@@ -5478,16 +5480,16 @@ unsigned int ch_WalkOnPathInit(int rec, int gridContext)
 			start_column = 1;
 		}
 		else {
-			if (start_column > ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2) {
-				start_column = ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2;
+			if (start_column > ((D3SM_MAP_RECORD*) gridContext)->grid_size - 2) {
+				start_column = ((D3SM_MAP_RECORD*) gridContext)->grid_size - 2;
 			}
 		}
 		if (start_row < 1) {
 			start_row = 1;
 		}
 		else {
-			if (start_row > ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2) {
-				start_row = ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2;
+			if (start_row > ((D3SM_MAP_RECORD*) gridContext)->grid_size - 2) {
+				start_row = ((D3SM_MAP_RECORD*) gridContext)->grid_size - 2;
 			}
 		}
 		if (*(unsigned char*) (obj + 4) & 4) {
@@ -5731,7 +5733,7 @@ int ch_WalkOnPathAttachAni(char* ev, char* step)
 	else {
 		(*(struct anim_409ae0**) (obj + 0x70))->speed = 15.0f;
 	}
-	scale = 50.0f / ((D3SM_MAP_RECORD*) step)->f_10;
+	scale = 50.0f / ((D3SM_MAP_RECORD*) step)->step_x;
 	if (2.0f < scale) {
 		scale = 2.0f;
 	}

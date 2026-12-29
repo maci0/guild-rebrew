@@ -849,13 +849,13 @@ char* d2_BuildShapeBank(char* list)
 				}
 			}
 			node = ((D2_SHAPE_ENTRY * (*)(int, int) ) d2_AllocShapeBuffer)(sheets, split);
-			node->f_2.u16 = shape->f_6;
-			node->f_6.u16 = shape->f_a;
-			node->f_0.u16 = 0;
-			node->f_4.u16 = 0;
-			((SHAPE_PACK_TEXTURE*) node->f_30.p)[0].u = 0;
-			((SHAPE_PACK_TEXTURE*) node->f_30.p)[0].v = 0;
-			node->f_34.u32 = sz;
+			node->width.u16 = shape->f_6;
+			node->height.u16 = shape->f_a;
+			node->min_x.u16 = 0;
+			node->min_y.u16 = 0;
+			((SHAPE_PACK_TEXTURE*) node->tiles.p)[0].u = 0;
+			((SHAPE_PACK_TEXTURE*) node->tiles.p)[0].v = 0;
+			node->tile_size.u32 = sz;
 			memset(hdr, 0, sizeof(hdr));
 			hdr[1] = sz > shape->f_6 ? sz : shape->f_6;
 			hdr[2] = sz > shape->f_a ? sz : shape->f_a;
@@ -910,9 +910,9 @@ char* d2_BuildShapeBank(char* list)
 							-1,
 							0xff000000
 						);
-						((SHAPE_PACK_TEXTURE*) node->f_30.p)[y].u = (float) left / (float) surf->texture_width;
-						((SHAPE_PACK_TEXTURE*) node->f_30.p)[y].v = (float) top / (float) surf->texture_height;
-						((SHAPE_PACK_TEXTURE*) node->f_30.p)[y].surface = surf;
+						((SHAPE_PACK_TEXTURE*) node->tiles.p)[y].u = (float) left / (float) surf->texture_width;
+						((SHAPE_PACK_TEXTURE*) node->tiles.p)[y].v = (float) top / (float) surf->texture_height;
+						((SHAPE_PACK_TEXTURE*) node->tiles.p)[y].surface = surf;
 					}
 				}
 				else {
@@ -926,18 +926,18 @@ char* d2_BuildShapeBank(char* list)
 						-1,
 						0xff000000
 					);
-					((SHAPE_PACK_TEXTURE*) node->f_30.p)[j].u = 0;
-					((SHAPE_PACK_TEXTURE*) node->f_30.p)[j].v = 0;
-					((SHAPE_PACK_TEXTURE*) node->f_30.p)[j].surface = surf;
+					((SHAPE_PACK_TEXTURE*) node->tiles.p)[j].u = 0;
+					((SHAPE_PACK_TEXTURE*) node->tiles.p)[j].v = 0;
+					((SHAPE_PACK_TEXTURE*) node->tiles.p)[j].surface = surf;
 				}
-				node->f_28.ip[j] = (int) surf;
+				node->surfaces.ip[j] = (int) surf;
 				d2_UpdateTextureBytes((char*) surf);
 				d2_TextureMemoryBytes += surf->bytes;
 				d2_TextureSurfaceCount++;
 			}
 			d2_AppendShapeNode((D2_SHAPE_NODE*) node, (D2_SHAPE_BANK_d2_AppendShapeNode*) bank);
-			for (k = 0; k < node->f_2c; k++) {
-				if (((SHAPE_PACK_TEXTURE*) node->f_30.p)[k].surface == 0) {
+			for (k = 0; k < node->tile_count; k++) {
+				if (((SHAPE_PACK_TEXTURE*) node->tiles.p)[k].surface == 0) {
 					__asm {
 						int 3 ; breakpoint trap
 					}
@@ -988,16 +988,16 @@ char* d2_BuildShapeBank(char* list)
 						d2_BlitRgb24ShapeToSurface(left, top, (char*) shape, (char*) surface);
 					}
 					node = ((D2_SHAPE_ENTRY * (*)(int, int) ) d2_AllocShapeBuffer)(1, 1);
-					node->f_0.u16 = shape->f_4;
-					node->f_2.u16 = shape->f_6;
-					node->f_4.u16 = shape->f_8;
-					node->f_6.u16 = shape->f_a;
+					node->min_x.u16 = shape->f_4;
+					node->width.u16 = shape->f_6;
+					node->min_y.u16 = shape->f_8;
+					node->height.u16 = shape->f_a;
 					*(SHAPE_PACK_HDR*) ((char*) node + 9) = *(SHAPE_PACK_HDR*) ((char*) shape + 0xe);
-					*node->f_28.ip = (int) surface;
-					((SHAPE_PACK_TEXTURE*) node->f_30.p)[0].u = (float) left / (float) sz;
-					((SHAPE_PACK_TEXTURE*) node->f_30.p)[0].v = (float) top / (float) sz;
-					((SHAPE_PACK_TEXTURE*) node->f_30.p)[0].surface = surface;
-					node->f_34.u32 = shape->f_6;
+					*node->surfaces.ip = (int) surface;
+					((SHAPE_PACK_TEXTURE*) node->tiles.p)[0].u = (float) left / (float) sz;
+					((SHAPE_PACK_TEXTURE*) node->tiles.p)[0].v = (float) top / (float) sz;
+					((SHAPE_PACK_TEXTURE*) node->tiles.p)[0].surface = surface;
+					node->tile_size.u32 = shape->f_6;
 					d2_AppendShapeNode((D2_SHAPE_NODE*) node, (D2_SHAPE_BANK_d2_AppendShapeNode*) bank);
 				}
 				gfx_UnlockSurface((char*) surface);
@@ -1014,8 +1014,8 @@ char* d2_BuildShapeBank(char* list)
 					for (k = firstShape; k < x; k++) {
 						D2_SHAPE_ENTRY* entry = (D2_SHAPE_ENTRY*) d2_GetBankEntry((char*) bank, k);
 
-						*entry->f_28.ip = (int) base;
-						(*(int*) (*entry->f_28.ip + 0x48))++;
+						*entry->surfaces.ip = (int) base;
+						(*(int*) (*entry->surfaces.ip + 0x48))++;
 					}
 					gfx_KillSurface((char*) surface);
 					d2_UpdateTextureBytes((char*) base);
@@ -1233,8 +1233,8 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 	ox = 0.0f;
 	oy = 0.0f;
 	if (image != 0) {
-		w = image->f_2.u16;
-		h = image->f_6.u16;
+		w = image->width.u16;
+		h = image->height.u16;
 
 		if (d2_QueuedQuadCount >= 0x400) {
 			d2_FlushQueuedQuads(0, 0, 0);
@@ -1253,13 +1253,13 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		if (x < d2_ClipLeft) {
 			ox = (float) (d2_ClipLeft - x);
 			x = d2_ClipLeft;
-			w = (int) ((float) image->f_2.u16 - ox);
+			w = (int) ((float) image->width.u16 - ox);
 		}
 
 		if (y < d2_ClipTop) {
 			oy = (float) (d2_ClipTop - y);
 			y = d2_ClipTop;
-			h = (int) ((float) image->f_6.u16 - oy);
+			h = (int) ((float) image->height.u16 - oy);
 		}
 
 		if ((float) w * scale + (float) x > (float) d2_ClipRight) {
@@ -1281,8 +1281,8 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 			return 0;
 		}
 
-		rec->tex = ((int*) *image->f_28.ip)[8];
-		tw = ((int*) *image->f_28.ip)[1];
+		rec->tex = ((int*) *image->surfaces.ip)[8];
+		tw = ((int*) *image->surfaces.ip)[1];
 
 		ox = ox / (float) tw;
 		oy = oy / (float) tw;
@@ -1292,35 +1292,35 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		rec->v[0].z = z;
 		rhw = term + 0.01f;
 		rec->v[0].rhw = rhw;
-		rec->v[0].u = ox + *(float*) image->f_30.ip;
-		rec->v[0].v = oy + ((float*) image->f_30.ip)[1];
+		rec->v[0].u = ox + *(float*) image->tiles.ip;
+		rec->v[0].v = oy + ((float*) image->tiles.ip)[1];
 
 		rec->v[1].z = z;
 		rec->v[1].rhw = rhw;
 		fw = (float) w / (float) tw;
-		rec->v[1].u = ox + (fw + *(float*) image->f_30.ip);
-		rec->v[1].v = oy + ((float*) image->f_30.ip)[1];
+		rec->v[1].u = ox + (fw + *(float*) image->tiles.ip);
+		rec->v[1].v = oy + ((float*) image->tiles.ip)[1];
 
 		rec->v[2].z = z;
 		rec->v[2].rhw = rhw;
-		rec->v[2].u = ox + *(float*) image->f_30.ip;
+		rec->v[2].u = ox + *(float*) image->tiles.ip;
 		fh = (float) h / (float) tw;
-		rec->v[2].v = fh + ((float*) image->f_30.ip)[1] + oy;
+		rec->v[2].v = fh + ((float*) image->tiles.ip)[1] + oy;
 
 		rec->v[3].z = z;
 		rec->v[3].rhw = rhw;
-		rec->v[3].u = fw + *(float*) image->f_30.ip + ox;
-		rec->v[3].v = oy + ((float*) image->f_30.ip)[1];
+		rec->v[3].u = fw + *(float*) image->tiles.ip + ox;
+		rec->v[3].v = oy + ((float*) image->tiles.ip)[1];
 
 		rec->v[4].z = z;
 		rec->v[4].rhw = rhw;
-		rec->v[4].u = fw + *(float*) image->f_30.ip + ox;
-		rec->v[4].v = fh + ((float*) image->f_30.ip)[1] + oy;
+		rec->v[4].u = fw + *(float*) image->tiles.ip + ox;
+		rec->v[4].v = fh + ((float*) image->tiles.ip)[1] + oy;
 
 		rec->v[5].z = z;
 		rec->v[5].rhw = rhw;
-		rec->v[5].u = ox + *(float*) image->f_30.ip;
-		rec->v[5].v = fh + ((float*) image->f_30.ip)[1] + oy;
+		rec->v[5].u = ox + *(float*) image->tiles.ip;
+		rec->v[5].v = fh + ((float*) image->tiles.ip)[1] + oy;
 
 		d2_SetQuadVertexColor((int*) rec, 200, 200, 200);
 

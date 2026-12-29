@@ -12329,27 +12329,27 @@ char* sv_OpenBook(int model, char* parent, signed char count, ...)
 		return 0;
 	}
 	object = (char*) d3t_FindObject(model, 1);
-	book->f_0 = object;
+	book->book_object = object;
 	if (object == 0) {
 		m_free_debug(book);
 		return 0;
 	}
 	if (parent != 0) {
 		d3_SetObjectVisible(object, 0);
-		book->f_4.p = book->f_0;
-		object = book->f_0;
-		book->f_0 = (char*)
+		book->replaced_object.p = book->book_object;
+		object = book->book_object;
+		book->book_object = (char*)
 			d3_CreateObject(*(char**) (object + 0x1f8), (float*) (object + 0x4c), (float*) (object + 0x84), parent);
 	}
 	else {
-		book->f_4.s32 = 0;
+		book->replaced_object.s32 = 0;
 	}
-	*(unsigned char*) (book->f_0 + 0x210) &= 0xdf;
-	d3l_CalcObject(book->f_0);
-	book->f_271 = count;
-	book->f_270 = 0;
-	book->f_268 = -1;
-	book->f_26c = -1;
+	*(unsigned char*) (book->book_object + 0x210) &= 0xdf;
+	d3l_CalcObject(book->book_object);
+	book->page_count = count;
+	book->current_page = 0;
+	book->next_button_id = -1;
+	book->prev_button_id = -1;
 	va_start(ap, count);
 	for (i = 0; i < count; i++) {
 		page = d2_CreateRenderableForm(0, 0, va_arg(ap, int));
@@ -12373,7 +12373,7 @@ char* sv_OpenBook(int model, char* parent, signed char count, ...)
 
 		flag = d3_WBufferEnabled;
 		if (flag != 0) {
-			book->f_272 = flag;
+			book->saved_wbuffer_enabled = flag;
 			d3d_SetWBufferMode(0);
 		}
 	}

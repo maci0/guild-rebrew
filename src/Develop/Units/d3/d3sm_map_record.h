@@ -5,27 +5,27 @@
 #pragma pack(push, 1)
 /* SIZE 0x34 */
 typedef struct D3SM_MAP_RECORD {
-	float f_0;                 /* +0x000 */
-	float f_4;                 /* +0x004 */
-	float f_8;                 /* +0x008 */
+	float origin_x;            /* +0x000 */
+	float origin_y;            /* +0x004 */
+	float origin_z;            /* +0x008 */
 	unsigned char pad_c[0x4];  /* +0x00c */
-	float f_10;                /* +0x010 */
-	float f_14;                /* +0x014 */
-	float f_18;                /* +0x018 */
+	float step_x;              /* +0x010 */
+	float height_scale;        /* +0x014 */
+	float step_z;              /* +0x018 */
 	unsigned char pad_1c[0x4]; /* +0x01c */
-	int f_20;                  /* +0x020 */
+	int grid_size;             /* +0x020 */
 	union {                    /* +0x024 */
 		int* ip;
 		char* p;
 		int s32;
 		void* vp;
-	} f_24;
+	} entries;
 	union { /* +0x028 */
 		unsigned char* up;
 		void* vp;
-	} f_28;
+	} heights;
 	unsigned char pad_2c[0x4]; /* +0x02c */
-	int f_30;                  /* +0x030 */
+	int mode;                  /* +0x030 */
 } D3SM_MAP_RECORD;
 #pragma pack(pop)
 

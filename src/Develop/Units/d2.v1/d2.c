@@ -2621,35 +2621,35 @@ int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int reso
 	p0 = (D2_FILE_OBJ*) (d2_FileObjTable + resourceId * 0x54);
 	p3 = (D2_FILE_OBJ*) (d2_FileObjTable + (resourceId + 3) * 0x54);
 	if (flags & 1) {
-		segs = barLength / p1->f_52;
-		if (barLength % p1->f_52 != 0) {
+		segs = barLength / p1->height;
+		if (barLength % p1->height != 0) {
 			segs++;
 		}
-		surfH = p1->f_52 * segs + p0->f_52 * 2;
-		f2 = p1->f_50;
-		f3 = p0->f_50;
+		surfH = p1->height * segs + p0->height * 2;
+		f2 = p1->width;
+		f3 = p0->width;
 		surfW = f2 > f3 ? f2 : f3;
-		f1 = p3->f_50;
+		f1 = p3->width;
 		if (surfW <= f1) {
 			surfW = f1;
 		}
 		*(short*) ((char*) &d2_GuiElementTable[id] + 0x14) = surfW;
-		*(short*) ((char*) &d2_GuiElementTable[id] + 0x16) = (barLength + p0->f_52 * 2);
+		*(short*) ((char*) &d2_GuiElementTable[id] + 0x16) = (barLength + p0->height * 2);
 	}
 	else if (flags & 2) {
-		segs = barLength / p1->f_50;
-		if (barLength % p1->f_50 != 0) {
+		segs = barLength / p1->width;
+		if (barLength % p1->width != 0) {
 			segs++;
 		}
-		surfW = p1->f_50 * segs + p0->f_50 * 2;
-		f2 = p1->f_52;
-		f3 = p0->f_52;
+		surfW = p1->width * segs + p0->width * 2;
+		f2 = p1->height;
+		f3 = p0->height;
 		surfH = f2 > f3 ? f2 : f3;
-		f1 = p3->f_52;
+		f1 = p3->height;
 		if (surfH <= f1) {
 			surfH = f1;
 		}
-		*(short*) ((char*) &d2_GuiElementTable[id] + 0x14) = (barLength + p0->f_50 * 2);
+		*(short*) ((char*) &d2_GuiElementTable[id] + 0x14) = (barLength + p0->width * 2);
 		*(short*) ((char*) &d2_GuiElementTable[id] + 0x16) = surfH;
 	}
 	*(int*) ((char*) &d2_GuiElementTable[id] + 0x18) = 0x45;
@@ -2683,34 +2683,34 @@ int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int reso
 	gfx_LockSurface(*(void**) ((char*) &d2_GuiElementTable[id] + 0x98));
 	for (i = 0; i < segs; i++) {
 		if (flags & 2) {
-			d2_DrawSpriteFromSet(p1->f_50 * i, 0, (int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98), res, 2);
+			d2_DrawSpriteFromSet(p1->width * i, 0, (int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98), res, 2);
 			d2_DrawSpriteFromSet(
-				p1->f_50 * i,
-				p1->f_52,
+				p1->width * i,
+				p1->height,
 				(int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98),
 				res,
 				1
 			);
 			d2_DrawSpriteFromSet(
-				p1->f_50 * i,
-				p1->f_52 * 2,
+				p1->width * i,
+				p1->height * 2,
 				(int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98),
 				res,
 				4
 			);
 		}
 		else if (flags & 1) {
-			d2_DrawSpriteFromSet(0, p1->f_52 * i, (int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98), res, 2);
+			d2_DrawSpriteFromSet(0, p1->height * i, (int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98), res, 2);
 			d2_DrawSpriteFromSet(
-				p1->f_50,
-				p1->f_52 * i,
+				p1->width,
+				p1->height * i,
 				(int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98),
 				res,
 				1
 			);
 			d2_DrawSpriteFromSet(
-				p1->f_50 * 2,
-				p1->f_52 * i,
+				p1->width * 2,
+				p1->height * i,
 				(int) *(void**) ((char*) &d2_GuiElementTable[id] + 0x98),
 				res,
 				4
@@ -2735,26 +2735,26 @@ int d2_OpenSlider(int x, int y, int barLength, int value, int maxValue, int reso
 	p0 = (D2_FILE_OBJ*) (d2_FileObjTable + resourceId * 0x54);
 	p3 = (D2_FILE_OBJ*) (d2_FileObjTable + (resourceId + 3) * 0x54);
 	if (flags & 1) {
-		f2 = p1->f_50;
-		f3 = p0->f_50;
+		f2 = p1->width;
+		f3 = p0->width;
 		m = f2 > f3 ? f2 : f3;
-		f1 = p3->f_50;
+		f1 = p3->width;
 		if (m <= f1) {
 			m = f1;
 		}
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].width)) = m;
-		v = barLength + p0->f_52 * 2;
+		v = barLength + p0->height * 2;
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].height)) = v;
 	}
 	else if (flags & 2) {
-		f2 = p1->f_52;
-		f3 = p0->f_52;
+		f2 = p1->height;
+		f3 = p0->height;
 		m = f2 > f3 ? f2 : f3;
-		f1 = p3->f_52;
+		f1 = p3->height;
 		if (m <= f1) {
 			m = f1;
 		}
-		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].width)) = barLength + p0->f_50 * 2;
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].width)) = barLength + p0->width * 2;
 		v = m;
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_GuiElementTable)[id].height)) = v;
 	}
@@ -2862,7 +2862,7 @@ int d2_ComputeSliderThumbPos(int idx, int* out1, int* out2)
 	q = ((D2_CONTROL_TL*) d2_GuiElementTable)[idx].payload.fields.value_08c -
 		((D2_CONTROL_TL*) d2_GuiElementTable)[idx].payload.fields.value_090;
 	v = ((float) ((D2_CONTROL_TL*) d2_GuiElementTable)[idx].payload.fields.value_09c / d * q);
-	r = v - (((unsigned short) hi->f_2.s16) >> 1) + (unsigned short) lo->f_2.s16 +
+	r = v - (((unsigned short) hi->width.s16) >> 1) + (unsigned short) lo->width.s16 +
 		((D2_CONTROL_TL*) d2_GuiElementTable)[idx].x;
 	*out1 = r;
 	*out2 = ((D2_CONTROL_TL*) d2_GuiElementTable)[idx].y;
@@ -5170,8 +5170,8 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 		*&slot->value_088 = d2_ResourceOffset;
 		tp = (char*) *(int*) &((D2_CONTROL_TL*) d2_GuiElementTable)[idx].data;
 		r = d2_GetBankEntry((char*) tp, *&((D2_CONTROL_TL*) d2_GuiElementTable)[idx].value_088);
-		*&slot->width = r->f_2.u16;
-		*&slot->height = r->f_6.u16;
+		*&slot->width = r->width.u16;
+		*&slot->height = r->height.u16;
 		*&slot->value_1dc = -1;
 		*&slot->value_1e0 = -1;
 		*&slot->value_1d4 = *(unsigned short*) (tp + 6);
@@ -8090,8 +8090,8 @@ int gfx_UnlockSurface(void* surface);
 #define WRAP_LENGTH(s) ((int) strlen(s))
 #define WRAP_DRAW_COLORED d2_DrawBankSpriteColored
 #define WRAP_DRAW_PLAIN d2_DrawSpriteFromSet
-#define WRAP_GLYPH_OVERLAP(glyph) ((glyph)->f_11)
-#define WRAP_GLYPH_ADVANCE(glyph) ((glyph)->f_15)
+#define WRAP_GLYPH_OVERLAP(glyph) ((glyph)->glyph_overlap)
+#define WRAP_GLYPH_ADVANCE(glyph) ((glyph)->glyph_advance)
 #define WRAP_GET_GLYPH d2_GetBankEntry
 #endif
 /* ADDRESS: GOLDTL 0x0046bd20 */
@@ -12326,7 +12326,7 @@ void d2_SetControlText(int idx, char* text)
 		c = *(int*) &((D2_CONTROL_TL*) e)->data;
 		p0 = d2_GetBankEntry((char*) c, 0);
 		p1 = d2_GetBankEntry((char*) c, 1);
-		w = d2_MeasureTextWidth(text, d2_DefaultFontId) + p1->f_2.u16 + p0->f_2.u16 + 4;
+		w = d2_MeasureTextWidth(text, d2_DefaultFontId) + p1->width.u16 + p0->width.u16 + 4;
 		strncpy((char*) e + 0x8c, text, 0x3f);
 		((D2_CONTROL_TL*) d2_GuiElementTable)[idx].width = w;
 		return;
@@ -16572,8 +16572,8 @@ int d2_LoadResourceFile(char* path, char* name)
 	if (kind == 1 || kind == 5 || kind == 4 || kind == 8) {
 		D2_SHAPE_ENTRY* p;
 		p = d2_GetBankEntry(buf, 0);
-		((D2_144_VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
-		((D2_144_VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
+		((D2_144_VfsEntry*) d2_FileObjTable)[index].w50 = p->width.s16;
+		((D2_144_VfsEntry*) d2_FileObjTable)[index].w52 = p->height.s16;
 		((D2_144_VfsEntry*) d2_FileObjTable)[index].parent = index;
 	}
 	if (kind == 0x11) {
@@ -16593,8 +16593,8 @@ int d2_LoadResourceFile(char* path, char* name)
 			((D2_144_VfsEntry*) d2_FileObjTable)[index].offset = 0;
 			strcpy(((D2_144_VfsEntry*) d2_FileObjTable)[index].name, "...");
 			p = d2_GetBankEntry(buf, size + 1);
-			((D2_144_VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
-			((D2_144_VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
+			((D2_144_VfsEntry*) d2_FileObjTable)[index].w50 = p->width.s16;
+			((D2_144_VfsEntry*) d2_FileObjTable)[index].w52 = p->height.s16;
 			((D2_144_VfsEntry*) d2_FileObjTable)[index].kind = ((D2_144_VfsEntry*) d2_FileObjTable)[base].kind;
 			((D2_144_VfsEntry*) d2_FileObjTable)[index].parent = base;
 		}

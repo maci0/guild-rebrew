@@ -7,7 +7,7 @@
 /* SIZE 0x198 */
 typedef struct D3_DRAW_PART_GOLD {
 	unsigned char pad_0[0x10];   /* +0x000 */
-	char* f_10;                  /* +0x010 */
+	char* mesh;                  /* +0x010 */
 	unsigned char pad_14[0x184]; /* +0x014 */
 } D3_DRAW_PART_GOLD;
 #pragma pack(pop)
@@ -23,18 +23,18 @@ typedef struct D3_DRAW_PART_TL {
 	union {                      /* +0x300 */
 		float f32;
 		int s32;
-	} f_300;
+	} centerX;
 	union { /* +0x304 */
 		float f32;
 		int s32;
-	} f_304;
+	} centerY;
 	union { /* +0x308 */
 		float f32;
 		int s32;
-	} f_308;
+	} centerZ;
 	unsigned char pad_30c[0x4];   /* +0x30c */
-	int f_310;                    /* +0x310 */
-	int f_314;                    /* +0x314 */
+	int vertexCount;              /* +0x310 */
+	int faceCount;                /* +0x314 */
 	unsigned char pad_318[0x18c]; /* +0x318 */
 } D3_DRAW_PART_TL;
 #pragma pack(pop)
