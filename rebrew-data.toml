@@ -196268,10 +196268,10 @@ updated_at = "2026-12-26T12:25:23+00:00"
 
 ["GOLD.0x00fe73f8"]
 type = "int"
-name = "g_fe73f8"
+name = "d3_InitConfig_polyCount"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-24T02:42:08+00:00"
+updated_at = "2026-12-29T20:10:55+00:00"
 storage_kind = "alias"
 backing = "d3_InitConfig"
 
@@ -196361,10 +196361,10 @@ updated_at = "2026-12-26T12:25:23+00:00"
 
 ["GOLDDE.0x00fe73f8"]
 type = "int"
-name = "g_fe73f8"
+name = "d3_InitConfig_polyCount"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-24T02:42:22+00:00"
+updated_at = "2026-12-29T20:10:57+00:00"
 storage_kind = "alias"
 backing = "d3_InitConfig"
 

@@ -1665,7 +1665,6 @@ char d3l_CalcObject(char* object);
 void d3s_CalculateHelper(char* object);
 void d3_PrepareMirrorData(char* object, char* context);
 
-#if defined(REBREW_GOLD)
 extern int d3_FrameTestedObjectCount;
 extern int d3_FrameVisibleObjectCount;
 extern int d3_SineTableReady;
@@ -1675,16 +1674,6 @@ int d3_FrameSubmittedFaceCount;
 int d3_FrameVisibleVertexCount;
 int d3_PolyListCount;
 int d3_TextureSwitchCount;
-#else
-extern int d3_FrameTestedObjectCount;
-extern int d3_FrameVisibleObjectCount;
-extern int d3_SineTableReady;
-extern int d3_FrameSubmittedVertexCount;
-extern int* d3_PolyListWritePtr;
-extern int d3_FrameSubmittedFaceCount;
-extern int g_fe73f8;
-extern int d3_FrameVisibleVertexCount;
-#endif
 
 /* ADDRESS: GOLD 0x0043a160 */
 /* ADDRESS: GOLDDE 0x0043a160 */
@@ -1773,11 +1762,7 @@ char d3_AddObject2DrawingQueue(char* object, void* context)
 			if (object == (char*) D3_FRAME_VERTEX_COUNT || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
 				sort_base = 0x4000;
 			}
-#if defined(REBREW_GOLD)
 			count = (*(int*) ((char*) d3_SceneCtxData.d3_InitConfig + 0x18)) - d3_PolyListCount;
-#else
-			count = g_fe73f8 - d3_PolyListCount;
-#endif
 			if (*(int*) (mesh + 0xc) < count) {
 				count = *(int*) (mesh + 0xc);
 			}
@@ -2487,11 +2472,7 @@ void DrawPolys_Software(void)
 	dd_StartDrawingNoSysLock();
 	for (i = d3_PolyListCount - 1; i >= 0; i--) {
 		mode = 4;
-#if defined(REBREW_GOLD)
 		triangle = ((D3_QUEUE_ENTRY*) d3_PolyList1)[i].triangle;
-#else
-		triangle = g_fc2de0[i].triangle;
-#endif
 		environment = 0;
 		texture = triangle->texture;
 		planes = triangle->planes;
@@ -3112,11 +3093,7 @@ void d3_DrawPolys(void)
 	d3_FrameSubmittedFaceCount = 0;
 	d3_FrameSubmittedVertexCount = 0;
 	d3_FrameVisibleVertexCount = 0;
-#if defined(REBREW_GOLD)
 	d3_PolyListWritePtr = (int*) d3_PolyList1;
-#else
-	d3_PolyListWritePtr = (int*) g_fc2de0;
-#endif
 }
 #endif
 

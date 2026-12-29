@@ -134,14 +134,7 @@ float d3_ReflectionPlaneNormalY;
 float d3_ReflectionPlaneOffset;
 extern int* d3_PolyListWritePtr;
 extern int d3_PolyListCount;
-#if !defined(REBREW_GOLD)
-extern int g_fe73f8;
-#endif
-#if defined(REBREW_GOLD)
 extern void* d3_MirrorObject;
-#else
-void* d3_MirrorObject;
-#endif
 
 void m_free_debug(void* block);
 unsigned char d3_ObjectMirrorVisible(char* object, char* context);
@@ -791,11 +784,7 @@ char HandleMirror(char* object, char* context)
 				d3_FrameDepthBuffers.d3_FrameMaxDepth = max(d3_FrameDepthBuffers.d3_FrameMaxDepth, to->z);
 			}
 		}
-#if defined(REBREW_GOLD)
 		count = (*(int*) ((char*) d3_SceneCtxData.d3_InitConfig + 0x18)) - d3_PolyListCount;
-#else
-		count = g_fe73f8 - d3_PolyListCount;
-#endif
 		if (*(int*) (mesh + 0xc) < count) {
 			count = *(int*) (mesh + 0xc);
 		}

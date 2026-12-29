@@ -74,11 +74,7 @@ typedef struct D3_QUEUE_ENTRY {
 } D3_QUEUE_ENTRY;
 
 extern int d3_PolyListCount;
-#if defined(REBREW_GOLD)
 extern void* d3_PolyList1;
-#else
-extern D3_QUEUE_ENTRY* g_fc2de0;
-#endif
 extern int d3_TextureSwitchCount;
 extern int d3_ClippedTriangleCount;
 extern unsigned int d3_ClipInputCount;

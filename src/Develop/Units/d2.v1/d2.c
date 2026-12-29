@@ -16356,7 +16356,7 @@ void d2_SweepFadeOverlays(void)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00476890 */
 /* ADDRESS: GOLDDE 0x004768a0 */
-int d2_UpdateFade(void* spriteArg, char* surface)
+void d2_UpdateFade(void* spriteArg, char* surface)
 {
 	OVERLAY_SPRITE* sprite = (OVERLAY_SPRITE*) spriteArg;
 	float elapsed;
