@@ -672,7 +672,7 @@
     ],
     "verdict": "part-of",
     "machine": "dd-gold-frame-present",
-    "reason": "Gold d3d_Clear clears the depth and target buffers unless the per frame cleared flags at 0x00631222/0x00631223 are already set and then sets both; the file also has texture precache helpers, d3d_EndScene and d3d_SetRenderStates, which only issues render state changes when the cached blend, additive and alpha test bytes 0x0063342e..0x00633431 differ."
+    "reason": "Gold d3d_Clear clears the depth and target buffers once per frame using flags 0x00631222 and 0x00631223. d3d_SetRenderStates applies changes when the cached blend, additive, or alpha-test bytes at 0x0063342e through 0x00633431 differ. Format enumeration, renderer setup, and texture preparation retain the native aligned copy and fill blocks in both DirectDraw editions."
   },
   {
     "functions": ["DoFloodFill"],

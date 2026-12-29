@@ -66,6 +66,8 @@ routine. Its three short shape entry points have separate implementations.
 - Native: `mov edi, p; mov ebx, n; xor eax, eax; lea ecx, [edi+edi*2]; and ecx, 3; sub ebx, ecx; jle L; rep stosb; mov ecx, ebx; and ebx, 3; shr ecx, 2; rep stosd; L: add ecx, ebx; rep stosb` (copy: `esi` + `movs`). Stack-homed operands + callee-saved `ebx` scratch match two-variable `__asm` (`d2_ShowHistoryScrollDialog` Gold `0x4b36dd-0x4b3741`); no `memset`/`memcpy` matches (probes listed above `m_pool_alloc` in `m_alloc.c`). Three sites (`d3_InflateObject`, `ts_LoadBMP` x2) replicate fill byte via `mov ah, al; shl eax, 16`.
 - Unchanged bytes; standardized comments across copies. `NOASM`: positive-count byte loop (native negative counts run huge `rep stosb`; `NOASM` no-ops).
 
+Both DirectDraw editions use the prelude in 11 `d3_d3d.c` routines for format enumeration, renderer setup, and texture preparation. All 24 blocks per edition retain their byte, dword, and tail operations.
+
 ## d3_FloatToInt
 
 - 64 sites in 12 Gold functions, 20 in 3 GoldTL functions (e.g., `d3fl_Draw` Gold `0x4439e0` x30, `d3fl_CalcLight` GoldTL `0x43ef20` x13, `AdvanceRandomLight` Gold `0x451f00` x7).

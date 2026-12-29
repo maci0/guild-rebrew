@@ -1402473,92 +1402473,92 @@ source_hash = "278e622c9585a771a6f0b6133a27affb078b9891254365b2982d2e88f6d8c66c"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ce6df, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_EnumTextureFormatsCallback.GOLD]
-source_hash = "17484da6d108c21b3b3c1c79c012ac26fa4464a6e8b4e507bbfbabb13aa025c0"
-evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435a49, 0x435b0f, 0x435c1a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "23e25d1bbf2e89e5b27c4aebd39088111c4d63e42461c8dae8b0cb0c151c21c0"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00435a49, 0x00435b0f, 0x00435c1a. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_EnumTextureFormatsCallback.GOLDDE]
-source_hash = "17484da6d108c21b3b3c1c79c012ac26fa4464a6e8b4e507bbfbabb13aa025c0"
-evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435a49, 0x435b0f, 0x435c1a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "23e25d1bbf2e89e5b27c4aebd39088111c4d63e42461c8dae8b0cb0c151c21c0"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00435a49, 0x00435b0f, 0x00435c1a. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitTextures.GOLD]
-source_hash = "c4cbb701fa26b849571953e33c2301eeecd3693d30d0a01956655ff7984d6c2b"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435c67, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "34a9ab37712668928a8ba1ca4a9c334640898a220e9d3791fb2af153eb0ec133"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00435c67. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitTextures.GOLDDE]
-source_hash = "c4cbb701fa26b849571953e33c2301eeecd3693d30d0a01956655ff7984d6c2b"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435c67, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "34a9ab37712668928a8ba1ca4a9c334640898a220e9d3791fb2af153eb0ec133"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00435c67. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_Use3DHardware.GOLD]
-source_hash = "4f6ec6f9886afc1409d5a9bf0d2ef0817f385168ab9d16c03d6f18b0a67ccc75"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435f4b, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "28ddf37f5f77dde14a003a20e42cd93e6f8217c630fe7d57fe469db01d8e461a"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00435f4b. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_Use3DHardware.GOLDDE]
-source_hash = "4f6ec6f9886afc1409d5a9bf0d2ef0817f385168ab9d16c03d6f18b0a67ccc75"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435f4b, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "28ddf37f5f77dde14a003a20e42cd93e6f8217c630fe7d57fe469db01d8e461a"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00435f4b. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_EnumZBufferFormatsCallback.GOLD]
-source_hash = "32bc6fcbc539420356cca299429e865783c43a63765994f61f2d8170801651c3"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4360b6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "bfb33857526833182e3784acfa743a9bc8dc31768bc80878404e8fa9ddf85a2a"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004360b6. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_EnumZBufferFormatsCallback.GOLDDE]
-source_hash = "32bc6fcbc539420356cca299429e865783c43a63765994f61f2d8170801651c3"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4360b6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "bfb33857526833182e3784acfa743a9bc8dc31768bc80878404e8fa9ddf85a2a"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004360b6. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitDirect3D.GOLD]
-source_hash = "958f2dde67ce39c48f9921f262d03214fc3877d20b77e6480b8b3593780880dc"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43624a, 0x4362a6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "7a35f8813f88f24dc7df71212637fdea130af5a3f3fbc41355f06d22c0bd6eb1"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x0043624a, 0x004362a6. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitDirect3D.GOLDDE]
-source_hash = "958f2dde67ce39c48f9921f262d03214fc3877d20b77e6480b8b3593780880dc"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43624a, 0x4362a6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "7a35f8813f88f24dc7df71212637fdea130af5a3f3fbc41355f06d22c0bd6eb1"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x0043624a, 0x004362a6. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitD3DRenderState.GOLD]
-source_hash = "34f6b20e101528ddd10802cc624bded0ee511effc97ae81a119c48c5b3e3edde"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4368a8, 0x436db3, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "41e93626b50639612b1c912108e1795d06cca36b62268a83a9fdc58b52c2d88a"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004368a8, 0x00436db3. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_InitD3DRenderState.GOLDDE]
-source_hash = "34f6b20e101528ddd10802cc624bded0ee511effc97ae81a119c48c5b3e3edde"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4368a8, 0x436db3, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "41e93626b50639612b1c912108e1795d06cca36b62268a83a9fdc58b52c2d88a"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004368a8, 0x00436db3. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewport.GOLD]
-source_hash = "db91b17ea01ff8896d05324ddd5b666e51547747a39741eef4800778daab6bd7"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x436e5c, 0x436f5c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "ba835de65ed24f23d819b103e17e5c6b1741daa1d2c2ad62369b1eca761d2268"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00436e5c, 0x00436f5c. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewport.GOLDDE]
-source_hash = "db91b17ea01ff8896d05324ddd5b666e51547747a39741eef4800778daab6bd7"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x436e5c, 0x436f5c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "ba835de65ed24f23d819b103e17e5c6b1741daa1d2c2ad62369b1eca761d2268"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00436e5c, 0x00436f5c. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetMipMaps.GOLD]
-source_hash = "c75f9a36300e85a1e932219770a68e1a480add22902517492acd41eeaceda379"
-evidence = "Gold native 0x437228 to 0x437240 and 0x4372a1 to 0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
+source_hash = "7d52e0f2ec2d8a69d9085c0ba356b52f4e5271379ee1ea452cb51e532446b174"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00437228, 0x004372a1. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetMipMaps.GOLDDE]
-source_hash = "c75f9a36300e85a1e932219770a68e1a480add22902517492acd41eeaceda379"
-evidence = "The German GildeGold.exe body at 0x004371d0 equals Gold 0x004371d0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x437228, 0x4372a1. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
+source_hash = "7d52e0f2ec2d8a69d9085c0ba356b52f4e5271379ee1ea452cb51e532446b174"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00437228, 0x004372a1. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTexture.GOLD]
-source_hash = "e259beb438b4e3c537b667de7f26fbcdb3a9c7bc2bd5156a72b53439931e9ddb"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4373f7, 0x43742a, 0x4374f6, 0x437569, 0x43761c, 0x4376a4, 0x43788b, 0x437dbe, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "068cf73f1932557e3f3c82dc5f2cfa6027447fe319856240a95bfdf709be358e"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004373f7, 0x0043742a, 0x004374f6, 0x00437569, 0x0043761c, 0x004376a4, 0x0043788b, 0x00437dbe. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTexture.GOLDDE]
-source_hash = "e259beb438b4e3c537b667de7f26fbcdb3a9c7bc2bd5156a72b53439931e9ddb"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4373f7, 0x43742a, 0x4374f6, 0x437569, 0x43761c, 0x4376a4, 0x43788b, 0x437dbe, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "068cf73f1932557e3f3c82dc5f2cfa6027447fe319856240a95bfdf709be358e"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x004373f7, 0x0043742a, 0x004374f6, 0x00437569, 0x0043761c, 0x004376a4, 0x0043788b, 0x00437dbe. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_PrepSurface.GOLD]
-source_hash = "20947a08bf082eb2c26047a4a58537836590d6a76c23ff62a85d8157b37fc4d7"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438223, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "3d3c2b28ba75e4035fdbd923410b6eddca9d176a72c708b80c06c7801ed5e955"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00438223. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_PrepSurface.GOLDDE]
-source_hash = "20947a08bf082eb2c26047a4a58537836590d6a76c23ff62a85d8157b37fc4d7"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438223, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "3d3c2b28ba75e4035fdbd923410b6eddca9d176a72c708b80c06c7801ed5e955"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00438223. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateTexture.GOLD]
-source_hash = "6ad0ba94cc71b25c7bf117791427eda7df4e879c1a4fbdefcc11f755ec2b7f56"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438449, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "26d9f956959fd326c4e81c51fb49bfd22aa99c58938fec9a944d847bcbaa24fa"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00438449. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateTexture.GOLDDE]
-source_hash = "6ad0ba94cc71b25c7bf117791427eda7df4e879c1a4fbdefcc11f755ec2b7f56"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x438449, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+source_hash = "26d9f956959fd326c4e81c51fb49bfd22aa99c58938fec9a944d847bcbaa24fa"
+evidence = "The native block fill or copy uses LEA ECX,[EDI+EDI*2], AND ECX,3, then SUB EBX,ECX at 0x00438449. Its byte, dword, and tail REP operations match the inline blocks. Pinned MSVC 6 memset and memcpy probes do not emit this prelude (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_scene_read.c".rd_floor.GOLDTL]
 source_hash = "0f874cbe4844d93e4908eedd9dad6ae8983dbe951cefd26273437d7f6fb482f6"
