@@ -354,7 +354,14 @@ SCENE_RESOURCE* ts_LoadBMP(const char* name, unsigned int style, unsigned char f
 void ts_Validate(SCENE_RESOURCE* resource, int selector);
 int bio_rd_int(void* a, void* b);
 void d3r_MakeMatrix(char* source, char* view, int flags, float* out);
-char* d3ps_Create(unsigned int entryCount, char* assetName, unsigned int a2, float initialPointSize, int a4, int a5);
+char* d3ps_Create(
+	unsigned int entryCount,
+	char* assetName,
+	unsigned int textureFlags,
+	float initialPointSize,
+	int parentNode,
+	int updateCallback
+);
 #else
 #if defined(REBREW_GOLDDETL)
 #define d3_TextureBank (*(char**) &d3_TextureBankState.bank)

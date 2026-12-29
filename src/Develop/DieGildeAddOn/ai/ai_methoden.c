@@ -626,7 +626,7 @@ int amt_CollectOfficeCandidates(int, int, void*);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 extern int amt_SelectOfficeCandidates(char* who, int n, OFFICE_PICK* picks);
-extern int ai_SelectPrivilegeAction(int a1, int e, int a3, void* in, void* out);
+extern int ai_SelectPrivilegeAction(int unused0, int e, int unused2, void* in, void* out);
 void* gm_FindObjektById(unsigned int);
 void* gm_SearchTable67(unsigned int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);

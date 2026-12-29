@@ -1570,7 +1570,7 @@ int cm_GetCommandResult(int);
 void gm_CollectTradeItemsByKind(char*);
 int gm_GetMsgField(void*, void*);
 void d2_SetLabelText(int, char*);
-int d2_SyncWareProduktionSlotGrid(char* building, char* a1);
+int d2_SyncWareProduktionSlotGrid(char* building, char* productionState);
 void d2_DispatchTutorialInput(int, int, int, int);
 void d2_SetOverlayAnimation(int, int);
 int gm_eval_SlotVoll(int, int, int);
@@ -1584,7 +1584,7 @@ int d2_CreateChildWindow(short x, short y, short width, short height, int flags,
 int d2_AddElementToWindow(short x, short y, int image, int window);
 #else
 int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win);
-int d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_AddElementToWindow(int x, int y, int image, int win);
 #endif
 int gm_time_DeltaTime(void* a, void* b);
 
@@ -1668,7 +1668,7 @@ void gm_TechTreeSetStatus(char*, char*);
 float eval_ObjektPreis2Credits(int, int);
 char* gm_GetORGAKasseByGebaeude(char*);
 void cm_RequestMoveCredits(int, int, char, int);
-void d2_RunTechTreeDialog(char* a0, int a1);
+void d2_RunTechTreeDialog(char* building, int category);
 void d2_OpenMeisterbriefDialog(int);
 void ob_Personalbuch(int, char*);
 void d2_RunSoeldnerbuchDialog();
@@ -1709,13 +1709,13 @@ int ain_WS_AIEvalCommand();
 int ain_WS_UpdateStatus();
 int gm_AmountToUnits(int amount, unsigned char type);
 void d2_ShowWirtshausDiceStep(
-	unsigned char* a0,
-	unsigned char* a1,
+	unsigned char* playerEntity,
+	unsigned char* opponentEntity,
 	int mode,
 	int windowId,
 	int formId,
 	int duration,
-	int a6
+	int isPlayerTurn
 );
 int d2_ShowWirtshausRoundResult();
 int d2_ShowWirtshausRoundResultTail();
@@ -1724,13 +1724,13 @@ int d3a_DeleteObject();
 void d2_RunStammtischDialog(int gebaeude, int* objekt);
 int cm_RequestRegularsTableAction(int*);
 void d2_RunPlayerStammtischDialog(int building, int table);
-int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
+int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* outAmount, short* outEntityId, int* outCode);
 void d2_ShowWrappedText(char* buf, int x, int y, int a, int b);
 void cm_RequestElectionOrTrade(void* msg);
 
 #if !defined(REBREW_GOLD)
 #else
-int d2_AddTradeGoodPriceTile(int x, int y, int layer, int itemId, int a5);
+int d2_AddTradeGoodPriceTile(int x, int y, int layer, int itemId, int priceMode);
 #endif
 
 #if !defined(REBREW_GOLDDETL)

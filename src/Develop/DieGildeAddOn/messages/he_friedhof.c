@@ -317,7 +317,7 @@ char* gm_FindBuildingPrimarySlot(char*);
 char* gm_fn_Objekt(void);
 void he_StartAction0x88(char* u);
 void he_RunHauchDesVerfalls(char* event);
-void he_StartDeathPactPrompt(char* a0);
+void he_StartDeathPactPrompt(char* event);
 void he_AcceptDeathPactPayment(void* recipient, void* entity);
 void he_DeclineDeathPactPayment(void* recipient, void* entity);
 void he_StartRohstoffsuchen(char* event);

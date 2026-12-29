@@ -856,7 +856,7 @@ int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, const char*);
 float gm_RandomFloat01Squared(void);
 int gm_IsEntityAtBuilding(void* a, void* b);
-void msg_PestEvent(char* a1, char* a2);
+void msg_PestEvent(char* recipient, char* action_record);
 int gm_FindBuildingOwner(int);
 int gm_AccumulateTyped2(int);
 void snd_SpeechQueued(int a, int b, char* name, int c, int d);

@@ -9,9 +9,9 @@ int ecmd_AttachAnimLooped(char** character, char** animation, int* kind);
 
 int CallUserFunction(int** pp, int** pp2);
 
-int ecmd_CameraFlight(int* a1, int* a2, int* a3);
+int ecmd_CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_name_2);
 
-int ecmd_CreateObjectAtDummy(int* a1, char** dummy);
+int ecmd_CreateObjectAtDummy(int* name, char** dummy);
 
 int ecmd_DeleteRain(int* arg);
 int GetSampleHandle(int* a, int* b);
@@ -32,7 +32,7 @@ int evt_ParseLine(char* g);
 int evt_ProcessElse(void);
 
 #ifndef REBREW_SERVER
-int evt_DefaultHandler(int a1, int a2, int script_name);
+int evt_DefaultHandler(int unused1, int unused2, int script_name);
 #endif
 
 #ifndef REBREW_SERVER

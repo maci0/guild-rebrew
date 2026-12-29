@@ -197,37 +197,46 @@ void d3_SetObjectPosition(char*, int*);
 
 void d3r_World(char* obj, float* in, float* out);
 int d3t_PartCreateExpSmoke(
-	int a1,
-	float* pos,
-	int n,
-	float a4,
-	float a5,
-	float a6,
-	float a7,
-	float a8,
-	float a9,
-	float* a10,
-	int a11,
-	int a12,
-	CANNON_FX_COLOR a13
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float base_particle_scale,
+	float unused_particle_parameter,
+	float vertical_peak_reference,
+	float initial_vertical_direction,
+	float intensity_scale,
+	float direction_jitter_width,
+	float* direction,
+	int duration_ticks,
+	int spawn_interval_ticks,
+	CANNON_FX_COLOR color
 );
 int d3t_PartCreateExpSpray(
-	int a1,
-	float* pos,
-	int n,
-	float a4,
-	float a5,
-	float a6,
-	float a7,
-	float a8,
-	float a9,
-	float a10,
-	float a11,
-	CANNON_FX_COLOR a12
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float base_particle_scale,
+	float particle_scale_variation,
+	float gravity,
+	float opacity_fade_rate,
+	float bounce_floor_height,
+	float horizontal_launch_speed,
+	float minimum_vertical_launch_speed,
+	float vertical_launch_speed_spread,
+	CANNON_FX_COLOR packed_particle_color
 );
-int* d3t_PartCreateExp(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
+int* d3t_PartCreateExp(
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float radial_extent,
+	float vertical_extent,
+	float third_shape_parameter,
+	float base_particle_scale,
+	int duration_ticks
+);
 char* sb_GetHandle(int bank, char* name);
-void d3snd_PlayOnce(int a1, int a2, int a3, float a4);
+void d3snd_PlayOnce(int voice, int object, int volume, float range);
 void cm_SendCopyEntityData(char* packet);
 void cm_BeginPacketFieldDelta(char* src, int id);
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);

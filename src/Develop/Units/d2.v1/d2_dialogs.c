@@ -1463,9 +1463,9 @@ typedef struct {
 } D2_PERSON_TILE_SEL;
 
 #if defined(REBREW_GOLD)
-int d2_AddElementToWindow(short x, short y, int a3, int win);
+int d2_AddElementToWindow(short x, short y, int image, int win);
 #else
-int d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_AddElementToWindow(int x, int y, int image, int win);
 #endif
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_SetElementEnabled(int i, int flag);
@@ -5862,7 +5862,7 @@ int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char
 }
 
 /* --- d2_DispatchLawTargetDialog.c --- */
-int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, void (*cb)(int, int));
+int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* filter, int titleTextId, void (*cb)(int, int));
 
 /* Sibling arm of d2_RunLawTargetSelectDialog with the same signature. MSVC
  * tail-jumps to it from d2_DispatchLawTargetDialog only when it is defined
@@ -8310,7 +8310,7 @@ typedef short D2_TEXT_COORD;
 
 extern unsigned char gm_ActiveTownIndex;
 
-int d2_TutorialAllowsFlag(int a1);
+int d2_TutorialAllowsFlag(int mask);
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 float gm_GetCityStatsSummary(char* p);

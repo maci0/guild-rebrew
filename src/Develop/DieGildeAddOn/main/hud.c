@@ -3843,7 +3843,7 @@ int ch_IsEntityNearBuildingDoor(OBJECT_INSTANCE* actor, unsigned char* building)
 
 /* --- d2_UpdateBuildingWorkerSlots.c --- */
 
-int d2_CreateChildWindow(D2_COORD x, D2_COORD y, D2_COORD cx, D2_COORD cy, int a5, int win);
+int d2_CreateChildWindow(D2_COORD x, D2_COORD y, D2_COORD cx, D2_COORD cy, int flags, int win);
 void d2_CloseWindow(int id);
 int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
 /* removed dup: void d2_SetLabelText(int id, char* text); */
@@ -11693,7 +11693,7 @@ typedef struct BarImg {
 
 /* removed conflicting: int d2_AddElementToWindow(short x, short y, int a3, int win); */
 #ifndef REBREW_GOLD
-int d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_AddElementToWindow(int x, int y, int image, int win);
 #endif
 
 /* ADDRESS: GOLDDETL 0x0051cb00 */

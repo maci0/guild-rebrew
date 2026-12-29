@@ -343,7 +343,7 @@ extern int d2_ExtraSymbolsResourceId;
 extern int d2_MouseCursorResourceId;
 void shp_SetClipping(int, int, int, int);
 int d2_FindResourceByName(const char* name);
-int shp_OpenAnimation(short x, short y, void* img, int a4);
+int shp_OpenAnimation(short x, short y, void* img, int flag);
 extern int d2_HoverWheelWindow;
 void gfx_KillSurface(void* p);
 extern int d2_HitWindowResult;

@@ -165,7 +165,7 @@ void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
 float gm_GetTileDistance(int x0, int y0, int x1, int y1);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
-int prv_EvalPriv(int index, char* a2, int a3);
+int prv_EvalPriv(int index, char* entity, int context);
 GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key);
 
 /* Dice value and stage that go together. */

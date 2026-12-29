@@ -174,7 +174,7 @@ void* gm_fn_Objekt(void);
 
 #if !defined(REBREW_GOLD)
 OBJECT_INSTANCE* gm_fn_Objekt(void);
-unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned int a2);
+unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int unused, unsigned int default_good);
 #endif
 void d2_SetControlText(int, int);
 extern void d2_RunRoutingSettingsDialog(char* p, int* town);

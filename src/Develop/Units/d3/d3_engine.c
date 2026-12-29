@@ -1865,7 +1865,7 @@ typedef struct {
 } ObjFlags214;
 
 /* forward decls removed: d3_GetActiveLOD and d3_UpdateObjectMatrices defined above */
-D3C_29_Res ObjectRemove(char* a0, char* a1, int a2);
+D3C_29_Res ObjectRemove(char* object, char* model, int context);
 
 /* ADDRESS: GOLDTL 0x00438450 */
 /* ADDRESS: GOLDDETL 0x004316a0 */
@@ -3643,8 +3643,8 @@ typedef struct {
 
 void d2_NoOp(void);
 int rand(void);
-char dd_CreateDD(int mode, int driver, int a2, int a3);
-char dd_Init(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags);
+char dd_CreateDD(int mode, int dialog_argument, int owner, int dialog_option);
+char dd_Init(unsigned int w, unsigned int h, int driver, int mode, int window, int unused, unsigned char flags);
 void dd_SetClippingWindow(int x0, int y0, int x1, int y1);
 void d3l_Init(int count, int lights);
 void d3fl_Init(int a, unsigned int b, unsigned char c, unsigned char d);

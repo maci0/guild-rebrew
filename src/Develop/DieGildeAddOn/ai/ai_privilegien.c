@@ -196,7 +196,7 @@ BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 OBJECT_INSTANCE* gm_ff_Objekt(int container_id, int arg_count, int filter_kind, int filter_word_2);
 void gm_ModifyHealth(int id, int v);
 int gm_AccumulateTyped2(void*);
-int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
+int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* outAmount, short* outEntityId, int* outCode);
 void cm_RequestElectionOrTrade(void* msg);
 void cm_RequestLinkEvidence(int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);

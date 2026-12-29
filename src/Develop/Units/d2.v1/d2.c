@@ -214,7 +214,7 @@ void d2_PositionControl(D2_COORD x, D2_COORD y, int id);
 void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short height, short mode);
 int d2_DrawSpriteFromSet(int, int, int, void*, int);
 int gfx_LockSurface(void* surface);
-char d3_Transparency(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
+char d3_Transparency(char* texture, int x, int y, int angleArg, float sx, float sy, float alpha);
 #endif
 
 /* --- vfs_ShutdownResources.c --- */
@@ -5615,7 +5615,7 @@ int d2_DrawResource(int x, int y, int idx, int surface)
 #if defined(REBREW_GOLD)
 int gfx_LockSurface(void* s);
 int gfx_UnlockSurface(void* obj);
-char d3_Transparency(char* tex, int x, int y, int a4, float sx, float sy, float alpha);
+char d3_Transparency(char* tex, int x, int y, int angleArg, float sx, float sy, float alpha);
 #else
 
 char* d2_SelectFont(int font);
@@ -5814,7 +5814,7 @@ void* shp_GetShapePointer(void* obj, unsigned short idx);
 int d2_FindResourceByName(const char* name);
 void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
 void d2_AddDirtyRect();
-void d2_DrawWindow(int a0, int a1);
+void d2_DrawWindow(int windowIndex, int destinationSurface);
 void d2_XFadeUpdate(void* s);
 #else
 
@@ -5826,7 +5826,7 @@ void shp_SetClipping(int left, int top, int right, int bottom);
 int d2_DrawDimmedSpriteFrame(int x, int y, int surf, void* font, int c);
 int d2_DrawHighlightSprite(int x, int y, int surf, void* font, int c);
 int d2_FindResourceByName(const char* name);
-void d2_DrawWindow(int a0, int a1);
+void d2_DrawWindow(int windowIndex, int destinationSurface);
 int d2_GetElementResourceSize(int a, int* w, int* h);
 #endif
 
@@ -8102,7 +8102,7 @@ int d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
 #define WRAP_GLYPH_ADVANCE(glyph) (*(unsigned short*) ((char*) (glyph) + 0x1a))
 #define WRAP_GET_GLYPH(bank, c) ((D2_SHAPE_ENTRY*) shp_GetShapePointer(bank, c))
 void* shp_GetShapePointer(void* bank, unsigned short c);
-char d3_Transparency(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
+char d3_Transparency(char* texture, int x, int y, int angleArg, float sx, float sy, float alpha);
 void shp_ShowShadowFromBank(int x, int y, int surface, void* bank, unsigned char c);
 int shp_ShowColoredShapeFromBank(int x, int y, int surface, void* bank, unsigned char c);
 int gfx_UnlockSurface(void* surface);

@@ -212,7 +212,7 @@ float gm_RandomFloat01(void);
 int ob_PotionActive(char* entity, int objId);
 void io_sprintf(void*, int, ...);
 /* he_ff_Handlung and cm_StepCommandQueue have no header declaration. */
-char* he_ff_Handlung(int a1, int a2, int a3);
+char* he_ff_Handlung(int filter_count, int filter_kind, int filter_value);
 void cm_StepCommandQueue(void);
 
 #if !defined(REBREW_GOLD)
@@ -230,7 +230,7 @@ extern void cm_RequestChangeBits(int, int, int, int, int);
 extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 /* gm_UpdateAllTitles -- for(i=0;i<0x300;i++) gm_AdvanceTitle(i). */
 void gm_AdvanceTitle(unsigned int);
-int gm_FormatLawName(void* buf, int a2);
+int gm_FormatLawName(void* buf, int law_id);
 #if !defined(REBREW_SERVER)
 const int gm_TitleWealthThresholds[10] =
 	{0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000};

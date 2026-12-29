@@ -218,14 +218,14 @@ void d2_SetElementFont(int, int);
 void io_sprintf(char*, char*, ...);
 int gm_GetSeasonTreasury(char*, unsigned char);
 int gm_SendCannonVolleys(
-	char* a0,
-	char* a1,
-	unsigned int* a2,
-	unsigned int* a3,
-	unsigned int* a4,
-	float a5,
-	int a6,
-	unsigned int a7
+	char* building,
+	char* payer,
+	unsigned int* firstPayload,
+	unsigned int* secondPayload,
+	unsigned int* thirdPayload,
+	float priority,
+	int hpDelta,
+	unsigned int goldCost
 );
 int d3_SpawnPhysicsParticle(Particle* o, Vec3* pos, Vec3* dir, float speed, float b, float a);
 int evt_OpenScript(const char* name);
@@ -238,8 +238,8 @@ int d2_AddElementToWindow(short x, short y, int image, int window);
 int d2_LoadForm(short x, short y, char* name);
 #else
 void d2_PositionControl(int x, int y, int id);
-int d2_AddElementToWindow(int x, int y, int a3, int win);
-int d2_LoadForm(int a0, int a1, char* text);
+int d2_AddElementToWindow(int x, int y, int image, int win);
+int d2_LoadForm(int x, int y, char* text);
 #endif
 void d2_CenterForm(int k, int flags);
 void d2_SetValueGaugeLabel(int id, int value);

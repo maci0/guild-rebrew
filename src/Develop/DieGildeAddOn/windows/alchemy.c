@@ -209,7 +209,7 @@ int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
 void sv_MessageBoxGreen(void*, char*, int);
 void* ahm_GetWorkshopOwner(struct BUILDING_RECORD* building);
 int sv_CompareSpielerWaehrung(void* tbl, int amount, char item_id);
-int sv_MessageBox(void* buf, int a2);
+int sv_MessageBox(void* buf, int flags);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 extern char* d2_CurrentWindow;
 void d2_UpdateRadioGroup(int);

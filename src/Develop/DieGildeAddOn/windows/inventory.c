@@ -5777,7 +5777,7 @@ struct s_1015f4c {
 #include "Develop/Units/d2.v1/d2_window.h"
 #endif
 
-int prv_EvalPriv(int index, char* a2, int a3);
+int prv_EvalPriv(int index, char* entity, int context);
 
 void d2_CenterDialogWindows(int h);
 void d2_DestroyForm(int h);
@@ -7342,7 +7342,7 @@ void ob_PamphletBrett(void)
 /* --- d2_ShowBardPoemDialog.c --- */
 
 BARD_EVENT* lr_GetEntry(unsigned short);
-void lr_Exec(unsigned char* entity, int a2, int a3);
+void lr_Exec(unsigned char* entity, int cost, int event_id);
 
 /* ADDRESS: GOLDTL 0x005c1490 */
 /* ADDRESS: GOLDDETL 0x005a38d0 */
@@ -9006,7 +9006,7 @@ void cm_SendCopyEntityData(void* msg);
 void cm_SendSetGebBesitzer(int a, int b, int c);
 void gm_GebaeudeKaufen(int a, int b, int c, int d, int e);
 
-void d2_RunTechTreeDialog(char* a0, int a1);
+void d2_RunTechTreeDialog(char* building, int category);
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
 void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry);
 
@@ -12216,9 +12216,9 @@ typedef struct {
 } House5c80;
 
 #ifdef REBREW_GOLD
-int d2_AddElementToWindow(short x, short y, int a3, int win);
+int d2_AddElementToWindow(short x, short y, int image, int win);
 #else
-int d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_AddElementToWindow(int x, int y, int image, int win);
 #endif
 
 int cm_RequestSysMessage(int, void*);

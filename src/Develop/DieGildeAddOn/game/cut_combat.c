@@ -426,7 +426,7 @@ int d2_AddElementToWindow(short x, short y, int image, int window);
 void d2_SetLabelText(int index, char* text);
 int d2_DrawSpriteFromSet(int, int, int, void*, int);
 #else
-int d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_AddElementToWindow(int x, int y, int image, int win);
 void d2_SetLabelText(int i, const char* s);
 int d2_DrawSpriteFromSet(int, int, int, int, int);
 void d2_SetSlotVisibility(int slot, int flag);

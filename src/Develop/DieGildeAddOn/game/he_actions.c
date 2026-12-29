@@ -4663,7 +4663,7 @@ void he_AllocPruegel(char* action)
 }
 
 /* --- he_RunPruegel.c --- */
-int gm_EvalSkill3PrivilegeCheck(int a0, int a1, int a2);
+int gm_EvalSkill3PrivilegeCheck(int actor, int entity, int level_out);
 /* ADDRESS: GOLDTL 0x00562ba0 */
 /* ADDRESS: GOLDDETL 0x00548d70 */
 /* ADDRESS: GOLD 0x0055a980 */

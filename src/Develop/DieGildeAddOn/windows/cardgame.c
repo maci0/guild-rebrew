@@ -196,7 +196,7 @@ int d2_GetControlValue(int);
 
 #if defined(REBREW_GOLD)
 void d2_CloseExpelWorkersWindow(void);
-int gm_ReplacePlayerCardSlot(int a1);
+int gm_ReplacePlayerCardSlot(int slotIdx);
 #else
 #endif
 extern const int d2_CardSpriteBaseOffset;

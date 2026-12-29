@@ -144,7 +144,7 @@ D3_TEX_STATUSDATA d3_tex_StatusData;
 extern volatile int gm_GameTicks;
 extern unsigned char d3_TextureMipSkip;
 
-int vfs_TFindFileName(int path, int root, int a3, int a4);
+int vfs_TFindFileName(int path, int root, int stop, int out);
 struct VFS_DIR* vfs_TFindDir(char* path, struct VFS_DIR* root);
 
 void ts_Delete(D3_TEXTURE* texture);
