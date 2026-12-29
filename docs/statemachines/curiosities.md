@@ -1056,7 +1056,7 @@ Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Ev
 
 `d2_UpdateKanoneDialog` writes settings locally to shared cache (`0x009a921c`), not via command.
 
-Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:101` · Basis: byte-verified C source
+Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog:107` · Basis: byte-verified C source
 
 ### Skipping birth skips RNG draws
 

@@ -348,7 +348,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	*(u8*) ((int) &control_QueueBuffers.ctr_KeyDown + 0x2f) = 0;
 	memset(S, 0, sizeof(S));
 	flags |= 0x80;
-	S_record->f_68.s32 = gm_GameTicks;
+	S_record->prev_frame_tick.s32 = gm_GameTicks;
 	if (obj->scene_object.s32 == 0) {
 		return;
 	}
@@ -473,54 +473,54 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 
 	d3r_World((char*) obj->scene_object.s32, (float*) (obj->scene_object.p + 0x4c), (float*) S);
 	dt = (f1[1] - f0[1]) * 0.800000012f;
-	S_record->f_10.s32 = d2_ActiveCannonUiState[2];
-	S_record->f_14.s32 = d2_ActiveCannonUiState[3];
-	S_record->f_18.s32 = d2_ActiveCannonUiState[4];
-	S_record->f_4 += dt;
+	S_record->pitch.s32 = d2_ActiveCannonUiState[2];
+	S_record->yaw.s32 = d2_ActiveCannonUiState[3];
+	S_record->roll.s32 = d2_ActiveCannonUiState[4];
+	S_record->pos_y += dt;
 	{
 		float anchor[3];
-		anchor[1] = S_record->f_14.f32;
-		anchor[2] = S_record->f_18.f32;
+		anchor[1] = S_record->yaw.f32;
+		anchor[2] = S_record->roll.f32;
 		anchor[0] = 0.0f;
-		S_record->f_98 = d3_CreateObject(0, d3_ZeroVec4, anchor, (char*) "KANONE_UNTERBAU_Aa");
+		S_record->carriage_obj = d3_CreateObject(0, d3_ZeroVec4, anchor, (char*) "KANONE_UNTERBAU_Aa");
 	}
 	*(char**) ((char*) S + 0x8c) = d3_CreateObject(
-		(int) S_record->f_98,
+		(int) S_record->carriage_obj,
 		d3_ZeroVec4,
 		(float*) ((int) d3_ZeroRotationVec4),
 		(char*) "KANONE_ROHR_Aa"
 	);
-	S_record->f_90.p = d3_CreateObject(
-		(int) S_record->f_98,
+	S_record->barrel_double_obj.p = d3_CreateObject(
+		(int) S_record->carriage_obj,
 		d3_ZeroVec4,
 		(float*) ((int) d3_ZeroRotationVec4),
 		(char*) "KANONE_DOPPEL_ROHR_Aa"
 	);
-	S_record->f_94.p = d3_CreateObject(
-		(int) S_record->f_98,
+	S_record->barrel_triple_obj.p = d3_CreateObject(
+		(int) S_record->carriage_obj,
 		d3_ZeroVec4,
 		(float*) ((int) d3_ZeroRotationVec4),
 		(char*) "KANONE_DREIFACH_ROHR_Aa"
 	);
-	S_record->f_a0 = d2_ActiveCannonUiState[7];
-	S_record->f_20 = 0.0f;
-	d3_SetObjectPosition(S_record->f_98, (float*) S);
-	d3_SetObjectAngle(S_record->f_98, (float*) ((char*) S + 0x10));
-	S_record->f_9c = d3_CreateObject(
-		(int) S_record->f_98,
+	S_record->barrel_mode = d2_ActiveCannonUiState[7];
+	S_record->zoom_factor = 0.0f;
+	d3_SetObjectPosition(S_record->carriage_obj, (float*) S);
+	d3_SetObjectAngle(S_record->carriage_obj, (float*) ((char*) S + 0x10));
+	S_record->pennant_obj = d3_CreateObject(
+		(int) S_record->carriage_obj,
 		(float*) ((int) d2_CannonBarrelBasePos),
 		(float*) ((int) d3_ZeroRotationVec4),
 		(char*) "AO_KANONE_WIMPEL_Aa"
 	);
-	d3t_StartAnimation(S_record->f_9c, (char*) "_ADDON\\AO_KANONE_WIMPEL_Aa.baf", 1);
+	d3t_StartAnimation(S_record->pennant_obj, (char*) "_ADDON\\AO_KANONE_WIMPEL_Aa.baf", 1);
 #if defined(REBREW_GOLD)
-	*(u8*) (S_record->f_9c + 0x212) = (((u8) (S_record->f_9c)[0x212] & 0xf7) | 4);
-	*(u8*) (S_record->f_9c + 0x212) |= 0x40;
-	*(u8*) (S_record->f_9c + 0x211) &= 0xfd;
+	*(u8*) (S_record->pennant_obj + 0x212) = (((u8) (S_record->pennant_obj)[0x212] & 0xf7) | 4);
+	*(u8*) (S_record->pennant_obj + 0x212) |= 0x40;
+	*(u8*) (S_record->pennant_obj + 0x211) &= 0xfd;
 #else
-	*(u8*) (S_record->f_9c + 0x216) = (((u8) (S_record->f_9c)[0x216] & 0xfd) | 1);
-	*(u8*) (S_record->f_9c + 0x216) |= 0x10;
-	*(u8*) (S_record->f_9c + 0x214) &= 0x7f;
+	*(u8*) (S_record->pennant_obj + 0x216) = (((u8) (S_record->pennant_obj)[0x216] & 0xfd) | 1);
+	*(u8*) (S_record->pennant_obj + 0x216) |= 0x10;
+	*(u8*) (S_record->pennant_obj + 0x214) &= 0x7f;
 #endif
 	gfx_Clear((void*) d2_ScreenSurface);
 	MASTER(0, 0x86);
@@ -538,13 +538,13 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	);
 	d2_CreateCannonControls(S_record, (int) res);
 	d2_UpdateKanoneDialog((char*) obj, S_record, res);
-	if (S_record->f_a0 > S_record->f_dc) {
-		S_record->f_a0 = S_record->f_dc;
+	if (S_record->barrel_mode > S_record->max_barrel_mode) {
+		S_record->barrel_mode = S_record->max_barrel_mode;
 	}
 	for (i = 0; i < 3; i++) {
 		d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + i * 4), 0);
 	}
-	d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + S_record->f_a0 * 4), 1);
+	d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + S_record->barrel_mode * 4), 1);
 	d3_SetObjectTreeVisible(obj->scene_object.s32, 0);
 	he_SetGfxInfoEnabledByKey(obj->scene_object.s32, 0);
 	d2_MouseInputTables.d2_DialogButtonAction = -1;
@@ -554,12 +554,12 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	*(int*) (d2_kanone_Storage.d2_KanoneHitTable + 0x0) = -1;
 	while (MASTER((int) d2_RunKanoneUI, 0x2656c7)) {
 		d2_UpdateHudVisibility(0);
-		S_record->f_6c.u32 = gm_GameTicks;
-		elapsedTicks = S_record->f_6c.u32 - S_record->f_68.u32;
+		S_record->cur_frame_tick.u32 = gm_GameTicks;
+		elapsedTicks = S_record->cur_frame_tick.u32 - S_record->prev_frame_tick.u32;
 		dt = (float) elapsedTicks * 0.013513514f;
 		if (*(int*) (res + 4) == 0 &&
 			((*(int*) ((char*) &io_MouseTable.io_ActiveCursorX + 0x20)) != 0 ||
-			 (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == S_record->f_bc))) {
+			 (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == S_record->close_button_id))) {
 			d2_DialogCloseRequested = 1;
 		}
 		else {
@@ -569,13 +569,13 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 			d2_UpdateDealSummaryLog((char*) S);
 			if (*(int*) (res + 4) == 0) {
 				if (d2_MouseInputTables.d2_DialogButtonAction != -1) {
-					if (d2_CurrentElementId == S_record->f_c8) {
+					if (d2_CurrentElementId == S_record->single_barrel_btn_id) {
 						d2_SwitchKanoneMode((int) obj, S_record, (int) res, 0, 0x2656c7);
 					}
-					else if (d2_CurrentElementId == S_record->f_cc) {
+					else if (d2_CurrentElementId == S_record->double_barrel_btn_id) {
 						d2_SwitchKanoneMode((int) obj, S_record, (int) res, 1, 0x2656c7);
 					}
-					else if (d2_CurrentElementId == S_record->f_d0) {
+					else if (d2_CurrentElementId == S_record->triple_barrel_btn_id) {
 						d2_SwitchKanoneMode((int) obj, S_record, (int) res, 2, 0x2656c7);
 					}
 				}
@@ -587,7 +587,7 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 				}
 			}
 		}
-		S_record->f_68.s32 = S_record->f_6c.s32;
+		S_record->prev_frame_tick.s32 = S_record->cur_frame_tick.s32;
 	}
 
 	d2_ShowStatusBanner("");
@@ -603,25 +603,25 @@ void d2_RunKanoneUI(BUILDING_RECORD* obj)
 	while (!(*(u8*) sp & 4)) {
 		MASTER(0, flags);
 	}
-	d2_DestroyForm(S_record->f_a4);
-	d2_DestroyForm(S_record->f_c0);
-	d2_DestroyForm(S_record->f_74);
-	d2_DestroyElement(S_record->f_d4);
-	d2_DestroyElement(S_record->f_d8);
-	if (S_record->f_8c != 0) {
-		d3_KillObject((D3_OBJECT*) S_record->f_8c);
+	d2_DestroyForm(S_record->bottom_form_id);
+	d2_DestroyForm(S_record->top_form_id);
+	d2_DestroyForm(S_record->result_form_id);
+	d2_DestroyElement(S_record->top_frame_elem_id);
+	d2_DestroyElement(S_record->bottom_frame_elem_id);
+	if (S_record->barrel_single_obj != 0) {
+		d3_KillObject((D3_OBJECT*) S_record->barrel_single_obj);
 	}
-	if (S_record->f_90.s32 != 0) {
-		d3_KillObject((D3_OBJECT*) S_record->f_90.s32);
+	if (S_record->barrel_double_obj.s32 != 0) {
+		d3_KillObject((D3_OBJECT*) S_record->barrel_double_obj.s32);
 	}
-	if (S_record->f_94.s32 != 0) {
-		d3_KillObject((D3_OBJECT*) S_record->f_94.s32);
+	if (S_record->barrel_triple_obj.s32 != 0) {
+		d3_KillObject((D3_OBJECT*) S_record->barrel_triple_obj.s32);
 	}
-	if (S_record->f_9c != 0) {
-		d3_KillObject((D3_OBJECT*) S_record->f_9c);
+	if (S_record->pennant_obj != 0) {
+		d3_KillObject((D3_OBJECT*) S_record->pennant_obj);
 	}
-	if (S_record->f_98 != 0) {
-		d3_KillObject((D3_OBJECT*) S_record->f_98);
+	if (S_record->carriage_obj != 0) {
+		d3_KillObject((D3_OBJECT*) S_record->carriage_obj);
 	}
 	d3_SetObjectTreeVisible(obj->scene_object.s32, 1);
 	he_SetGfxInfoEnabledByKey(obj->scene_object.s32, 1);
@@ -867,15 +867,15 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		float rot[4];
 		void** p;
 
-		rot[1] = o->f_14.f32;
+		rot[1] = o->yaw.f32;
 		rot[2] = 0.0f;
 		rot[0] = 0.0f;
-		d3_SetObjectAngle(o->f_98, rot);
+		d3_SetObjectAngle(o->carriage_obj, rot);
 
-		rot[0] = o->f_10.f32;
+		rot[0] = o->pitch.f32;
 		rot[2] = 0.0f;
 		rot[1] = 0.0f;
-		p = (void**) &o->f_8c;
+		p = (void**) &o->barrel_single_obj;
 		i = 3;
 		do {
 			d3_SetObjectAngle(*p, rot);
@@ -890,55 +890,55 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		void* c;
 
 		c = d3_GetDefaultParticleColor();
-		TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
-		rot[1] = vGetYAngleBetween((int) d3_UnitAxisVectors, (int) c) - 1.5707964f - o->f_14.f32;
+		TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix);
+		rot[1] = vGetYAngleBetween((int) d3_UnitAxisVectors, (int) c) - 1.5707964f - o->yaw.f32;
 		rot[0] = rot[2] = 0.0f;
-		d3_SetObjectAngle(o->f_9c, rot);
+		d3_SetObjectAngle(o->pennant_obj, rot);
 	}
 
-	if (o->f_7c == 0) {
+	if (o->recoil_active == 0) {
 		d3_UpdateCannonAimMatrices((char*) o);
 	}
 
 	{
 		float v[4];
 
-		pos[0] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[0] * d3_UnitAxisVectors[0] +
-				 ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[4] * d3_UnitAxisVectors[1] +
-				 ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[8] * d3_UnitAxisVectors[2];
-		pos[1] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[1] * d3_UnitAxisVectors[0] +
-				 ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[5] * d3_UnitAxisVectors[1] +
-				 ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[9] * d3_UnitAxisVectors[2];
-		pos[2] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[2] * d3_UnitAxisVectors[0] +
-				 ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[6] * d3_UnitAxisVectors[1] +
-				 ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[10] * d3_UnitAxisVectors[2];
+		pos[0] = ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[0] * d3_UnitAxisVectors[0] +
+				 ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[4] * d3_UnitAxisVectors[1] +
+				 ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[8] * d3_UnitAxisVectors[2];
+		pos[1] = ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[1] * d3_UnitAxisVectors[0] +
+				 ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[5] * d3_UnitAxisVectors[1] +
+				 ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[9] * d3_UnitAxisVectors[2];
+		pos[2] = ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[2] * d3_UnitAxisVectors[0] +
+				 ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[6] * d3_UnitAxisVectors[1] +
+				 ((struct D3_CANNON_CAMERA_NODE*) o->carriage_obj)->worldMatrix[10] * d3_UnitAxisVectors[2];
 		vNormalize(pos);
 
 		v[0] = pos[0] * 30.0f;
 		v[1] = pos[1] * 30.0f;
 		v[2] = pos[2] * 30.0f;
-		pos[0] = o->f_10.f32;
-		pos[1] = o->f_14.f32;
-		pos[2] = o->f_18.f32;
-		v[0] = o->f_0 - v[0];
-		v[1] = o->f_4 - v[1];
-		v[2] = o->f_8 - v[2];
+		pos[0] = o->pitch.f32;
+		pos[1] = o->yaw.f32;
+		pos[2] = o->roll.f32;
+		v[0] = o->pos_x - v[0];
+		v[1] = o->pos_y - v[1];
+		v[2] = o->pos_z - v[2];
 		v[1] = v[1] + 20.0f;
 
 		d1 = (pos[0] - d3_CannonPitchMin) / (d3_CannonPitchMax - d3_CannonPitchMin);
 		f = (pos[0] - flt_neg_twelfth_pi) / (flt_quarter_pi - flt_neg_twelfth_pi);
-		iv_scale = (float) d2_GetControlValue(o->f_b4) * 0.01f;
+		iv_scale = (float) d2_GetControlValue(o->powder_gauge_id) * 0.01f;
 		u = (0.5f - 0.25f * iv_scale) * f;
-		v[1] = (u * o->f_20 + d1) * 30.0f + v[1];
-		u = 1.0f - o->f_20;
+		v[1] = (u * o->zoom_factor + d1) * 30.0f + v[1];
+		u = 1.0f - o->zoom_factor;
 		u = (float) sqrt(u) * 0.3f + u * 0.7f;
-		u = u + iv_scale * o->f_20 * 0.5f;
+		u = u + iv_scale * o->zoom_factor * 0.5f;
 		pos[0] = u * (d3_CannonPitchRest - d3_CannonPitchMin) * f + d3_CannonPitchMin;
 
-		delta[0] = o->f_24;
-		delta[1] = o->f_28;
-		delta[2] = o->f_2c;
-		vec_scale(delta, delta, (f * ((iv_scale * f * 0.5f + 1.0f) * 1450.0f) + 50.0f) * o->f_20);
+		delta[0] = o->aim_dir_x;
+		delta[1] = o->aim_dir_y;
+		delta[2] = o->aim_dir_z;
+		vec_scale(delta, delta, (f * ((iv_scale * f * 0.5f + 1.0f) * 1450.0f) + 50.0f) * o->zoom_factor);
 		v[0] = delta[0] + v[0];
 		v[1] = delta[1] + v[1];
 		v[2] = delta[2] + v[2];
@@ -946,39 +946,39 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		d3_SetObjectAngle(d3_ActiveCamera, pos);
 	}
 
-	if (o->f_7c == 0) {
+	if (o->recoil_active == 0) {
 		d3_UpdateCannonAimMatrices((char*) o);
 	}
-	if (o->f_7c != 0) {
-		if (o->f_78.u32 + 0x54 <= o->f_6c.u32) {
-			o->f_78.s32 = o->f_7c = 0;
-			d3_SetObjectPosition(o->f_9c, (float*) base);
+	if (o->recoil_active != 0) {
+		if (o->recoil_start_tick.u32 + 0x54 <= o->cur_frame_tick.u32) {
+			o->recoil_start_tick.s32 = o->recoil_active = 0;
+			d3_SetObjectPosition(o->pennant_obj, (float*) base);
 		}
 		else {
 			float w[4];
 
-			if (o->f_78.u32 + 4 > o->f_6c.u32) {
-				f = (float) (o->f_6c.u32 - o->f_78.u32) * 0.25f;
+			if (o->recoil_start_tick.u32 + 4 > o->cur_frame_tick.u32) {
+				f = (float) (o->cur_frame_tick.u32 - o->recoil_start_tick.u32) * 0.25f;
 			}
 			else {
-				u = 1.0f - (float) (o->f_6c.u32 - o->f_78.u32 - 4) * 0.0125f;
+				u = 1.0f - (float) (o->cur_frame_tick.u32 - o->recoil_start_tick.u32 - 4) * 0.0125f;
 				f = u * u;
 			}
-			pos[0] = o->f_24;
-			pos[2] = o->f_2c;
+			pos[0] = o->aim_dir_x;
+			pos[2] = o->aim_dir_z;
 			pos[1] = 0.0f;
 			vNormalize(pos);
 			u = 1.0f;
-			if (o->f_10.f32 > 0.0f) {
-				u = 1.0f - o->f_10.f32 / d3_CannonPitchMax;
+			if (o->pitch.f32 > 0.0f) {
+				u = 1.0f - o->pitch.f32 / d3_CannonPitchMax;
 			}
 			pos[0] = (float) (u * f * 50.0f) * pos[0];
 			pos[1] = (float) (u * f * 50.0f) * pos[1];
 			pos[2] = (float) (u * f * 50.0f) * pos[2];
-			pos[0] = o->f_0 - pos[0];
-			pos[1] = o->f_4 - pos[1];
-			pos[2] = o->f_8 - pos[2];
-			d3_SetObjectPosition(o->f_98, pos);
+			pos[0] = o->pos_x - pos[0];
+			pos[1] = o->pos_y - pos[1];
+			pos[2] = o->pos_z - pos[2];
+			d3_SetObjectPosition(o->carriage_obj, pos);
 			w[0] = d3_UnitAxisVectors[0];
 			w[1] = d3_UnitAxisVectors[1];
 			w[2] = d3_UnitAxisVectors[2];
@@ -986,11 +986,11 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 			w[1] = (float) (u * f * 50.0f) * w[1];
 			w[2] = (float) (u * f * 50.0f) * w[2];
 			vec_add(w, base);
-			d3_SetObjectPosition(o->f_9c, w);
+			d3_SetObjectPosition(o->pennant_obj, w);
 			return;
 		}
 	}
-	d3_SetObjectPosition(o->f_98, (float*) o);
+	d3_SetObjectPosition(o->carriage_obj, (float*) o);
 }
 
 /* ADDRESS: GOLDDETL 0x0056dc00 */
@@ -1006,17 +1006,17 @@ void d3_UpdateCannonAimMatrices(char* obj)
 /* ADDRESS: GOLDDE 0x0057f620 */
 int d2_CheckKanoneFireInput(D2_CANNON_STATE* o)
 {
-	if (o->f_7c == 0 && !(o->f_20 > 0.01f)) {
-		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == o->f_b8) {
+	if (o->recoil_active == 0 && !(o->zoom_factor > 0.01f)) {
+		if (d2_MouseInputTables.d2_DialogButtonAction != -1 && d2_CurrentElementId == o->fire_button_id) {
 			(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x32)) = 0;
-			o->f_78.s32 = o->f_6c.s32;
-			o->f_7c = 1;
+			o->recoil_start_tick.s32 = o->cur_frame_tick.s32;
+			o->recoil_active = 1;
 			return 1;
 		}
 		if ((*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x32)) != 0) {
 			(*(char*) ((char*) control_QueueBuffers.ctr_KeyDown + 0x32)) = 0;
-			o->f_78.s32 = o->f_6c.s32;
-			o->f_7c = 1;
+			o->recoil_start_tick.s32 = o->cur_frame_tick.s32;
+			o->recoil_active = 1;
 			return 1;
 		}
 	}
@@ -1092,8 +1092,7 @@ void d2_UpdateDealSummaryLog(char* w)
 }
 
 #if defined(REBREW_GOLD)
-/* Refreshes the portrait graphics of one animation object: three slot frames,
-   bars, the two counter labels and the position/displacement fields. */
+/* Updates the artillery UI gauges, barrel-mode buttons, and cost/treasury text. */
 /* ADDRESS: GOLD 0x0057fb50 */
 /* ADDRESS: GOLDDE 0x0057f890 */
 void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
@@ -1108,39 +1107,45 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	float f;
 	char text[64];
 
-	level = d2_GetControlValue(panel->f_b0);
-	percent = d2_GetControlValue(panel->f_b4);
+	level = d2_GetControlValue(panel->ammo_gauge_id);
+	percent = d2_GetControlValue(panel->powder_gauge_id);
 	f = gm_CalcArtilleryVolleyCost(level, percent, 1);
 	gm_GetArtilleryLimits(obj, (int*) (((char*) panel) + 0xdc), (int*) (((char*) panel) + 0xe0));
-	max = panel->f_e0;
+	max = panel->max_ammo_level;
 	if (max < level) {
 		level = max;
 	}
-	d2_SetElementValue(panel->f_b0, 0, max, level);
-	d2_SetElementEnabled(panel->f_cc, 1 <= panel->f_dc);
-	d2_SetElementEnabled(panel->f_d0, 2 <= panel->f_dc);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_c8].value_03c = panel->f_a0 == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_cc].value_03c = panel->f_a0 == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_d0].value_03c = panel->f_a0 == 2;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_c8].value_038 = panel->f_a0 == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_cc].value_038 = panel->f_a0 == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_d0].value_038 = panel->f_a0 == 2;
+	d2_SetElementValue(panel->ammo_gauge_id, 0, max, level);
+	d2_SetElementEnabled(panel->double_barrel_btn_id, 1 <= panel->max_barrel_mode);
+	d2_SetElementEnabled(panel->triple_barrel_btn_id, 2 <= panel->max_barrel_mode);
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].value_03c = panel->barrel_mode == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].value_03c = panel->barrel_mode == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].value_03c = panel->barrel_mode == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].value_038 = panel->barrel_mode == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].value_038 = panel->barrel_mode == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].value_038 = panel->barrel_mode == 2;
 	rec = gm_CanFireCannonShot(
 		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 		level,
 		percent,
-		panel->f_a0 + 1,
+		panel->barrel_mode + 1,
 		(int*) &ap_cost,
 		(int*) &gold_cost
 	);
-	show = panel->f_20 <= 0.01f && rec != 0 && *(float*) (cannon + 8 + panel->f_a0 * 4) >= f &&
+	show = panel->zoom_factor <= 0.01f && rec != 0 && *(float*) (cannon + 8 + panel->barrel_mode * 4) >= f &&
 		   (*(unsigned char*) (cannon + 4) & 2) == 0;
-	d2_SetElementEnabled(panel->f_b8, show);
-	d2_SetElementEnabled(panel->f_bc, (~*(unsigned int*) (cannon + 4) >> 1) & 1);
-	d2_SetElementValue(panel->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
-	d2_SetElementValue(panel->f_ac, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
-	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (cannon + 8 + panel->f_a0 * 4) * 100.0f), 1);
-	d2_SetForm(panel->f_c0, 2);
+	d2_SetElementEnabled(panel->fire_button_id, show);
+	d2_SetElementEnabled(panel->close_button_id, (~*(unsigned int*) (cannon + 4) >> 1) & 1);
+	d2_SetElementValue(panel->wind_gauge_id, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
+	d2_SetElementValue(panel->elevation_gauge_id, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
+	d2_SetElementValue(
+		panel->reload_gauge_id,
+		0,
+		100,
+		(int) (*(float*) (cannon + 8 + panel->barrel_mode * 4) * 100.0f),
+		1
+	);
+	d2_SetForm(panel->top_form_id, 2);
 	io_Text((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
@@ -1198,14 +1203,13 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementFont(rec, 0x54);
 	d2_ActiveCannonUiState[5] = level;
 	d2_ActiveCannonUiState[6] = percent;
-	d2_ActiveCannonUiState[7] = panel->f_a0;
-	d2_ActiveCannonUiState[2] = panel->f_10.s32;
-	d2_ActiveCannonUiState[3] = panel->f_14.s32;
-	d2_ActiveCannonUiState[4] = panel->f_18.s32;
+	d2_ActiveCannonUiState[7] = panel->barrel_mode;
+	d2_ActiveCannonUiState[2] = panel->pitch.s32;
+	d2_ActiveCannonUiState[3] = panel->yaw.s32;
+	d2_ActiveCannonUiState[4] = panel->roll.s32;
 }
 #else
-/* Refreshes the portrait graphics of one animation object: three slot frames,
-   bars, the two counter labels and the position/displacement fields. */
+/* Updates the artillery UI gauges, barrel-mode buttons, and cost/treasury text. */
 /* ADDRESS: GOLDTL 0x00588200 */
 /* ADDRESS: GOLDDETL 0x0056dec0 */
 void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
@@ -1220,39 +1224,45 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	float f;
 	char text[64];
 
-	level = d2_GetControlValue(panel->f_b0);
-	percent = d2_GetControlValue(panel->f_b4);
+	level = d2_GetControlValue(panel->ammo_gauge_id);
+	percent = d2_GetControlValue(panel->powder_gauge_id);
 	f = gm_CalcArtilleryVolleyCost(level, percent, 1);
 	gm_GetArtilleryLimits(obj, (int*) (((char*) panel) + 0xdc), (int*) (((char*) panel) + 0xe0));
-	max = panel->f_e0;
+	max = panel->max_ammo_level;
 	if (max < level) {
 		level = max;
 	}
-	d2_SetElementValue(panel->f_b0, 0, max, level);
-	d2_SetElementEnabled(panel->f_cc, 1 <= panel->f_dc);
-	d2_SetElementEnabled(panel->f_d0, 2 <= panel->f_dc);
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_c8].value_03c = panel->f_a0 == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_cc].value_03c = panel->f_a0 == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_d0].value_03c = panel->f_a0 == 2;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_c8].value_038 = panel->f_a0 == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_cc].value_038 = panel->f_a0 == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->f_d0].value_038 = panel->f_a0 == 2;
+	d2_SetElementValue(panel->ammo_gauge_id, 0, max, level);
+	d2_SetElementEnabled(panel->double_barrel_btn_id, 1 <= panel->max_barrel_mode);
+	d2_SetElementEnabled(panel->triple_barrel_btn_id, 2 <= panel->max_barrel_mode);
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].value_03c = panel->barrel_mode == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].value_03c = panel->barrel_mode == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].value_03c = panel->barrel_mode == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->single_barrel_btn_id].value_038 = panel->barrel_mode == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->double_barrel_btn_id].value_038 = panel->barrel_mode == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[panel->triple_barrel_btn_id].value_038 = panel->barrel_mode == 2;
 	rec = gm_CanFireCannonShot(
 		(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) ((char (*)[])(&spiel_ActorSlots.gm_EntitySlotTable))),
 		level,
 		percent,
-		panel->f_a0 + 1,
+		panel->barrel_mode + 1,
 		(int*) &ap_cost,
 		(int*) &gold_cost
 	);
-	show = panel->f_20 <= 0.01f && rec != 0 && *(float*) (cannon + 8 + panel->f_a0 * 4) >= f &&
+	show = panel->zoom_factor <= 0.01f && rec != 0 && *(float*) (cannon + 8 + panel->barrel_mode * 4) >= f &&
 		   (*(unsigned char*) (cannon + 4) & 2) == 0;
-	d2_SetElementEnabled(panel->f_b8, show);
-	d2_SetElementEnabled(panel->f_bc, (~*(unsigned int*) (cannon + 4) >> 1) & 1);
-	d2_SetElementValue(panel->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
-	d2_SetElementValue(panel->f_ac, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
-	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (cannon + 8 + panel->f_a0 * 4) * 100.0f), 1);
-	d2_SetForm(panel->f_c0, 2);
+	d2_SetElementEnabled(panel->fire_button_id, show);
+	d2_SetElementEnabled(panel->close_button_id, (~*(unsigned int*) (cannon + 4) >> 1) & 1);
+	d2_SetElementValue(panel->wind_gauge_id, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
+	d2_SetElementValue(panel->elevation_gauge_id, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
+	d2_SetElementValue(
+		panel->reload_gauge_id,
+		0,
+		100,
+		(int) (*(float*) (cannon + 8 + panel->barrel_mode * 4) * 100.0f),
+		1
+	);
+	d2_SetForm(panel->top_form_id, 2);
 	io_Text((char*) ((int) &str_dollar_C));
 	rec = d2_ShowTxt(0, 0xf, txt_TextTable.txt_TextEntries[16488], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_GuiElementTable))[rec].value_06c = 1;
@@ -1310,10 +1320,10 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* cannon)
 	d2_SetElementFont(rec, 0x54);
 	d2_ActiveCannonUiState[5] = level;
 	d2_ActiveCannonUiState[6] = percent;
-	d2_ActiveCannonUiState[7] = panel->f_a0;
-	d2_ActiveCannonUiState[2] = panel->f_10.s32;
-	d2_ActiveCannonUiState[3] = panel->f_14.s32;
-	d2_ActiveCannonUiState[4] = panel->f_18.s32;
+	d2_ActiveCannonUiState[7] = panel->barrel_mode;
+	d2_ActiveCannonUiState[2] = panel->pitch.s32;
+	d2_ActiveCannonUiState[3] = panel->yaw.s32;
+	d2_ActiveCannonUiState[4] = panel->roll.s32;
 }
 #endif
 
@@ -1349,7 +1359,7 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 	float factor;
 	int i;
 
-	if (selectedIndex == state->f_a0 || selectedIndex > state->f_dc) {
+	if (selectedIndex == state->barrel_mode || selectedIndex > state->max_barrel_mode) {
 		return;
 	}
 	while (MASTER((int) d2_SwitchKanoneMode, loopMask) != 0) {
@@ -1359,8 +1369,8 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 		}
 		else {
 			f = (float) ((unsigned int) gm_GameTicks - start) / flt_90_0;
-			vec[0] = state->f_24;
-			vec[2] = state->f_2c;
+			vec[0] = state->aim_dir_x;
+			vec[2] = state->aim_dir_z;
 			vec[1] = 0.0f;
 			vNormalize(vec);
 			factor = flt_100_0_d2;
@@ -1368,10 +1378,10 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			vec[0] *= factor;
 			vec[1] *= factor;
 			vec[2] *= factor;
-			vec[0] = state->f_0 - vec[0];
-			vec[1] = state->f_4 - vec[1];
-			vec[2] = state->f_8 - vec[2];
-			d3_SetObjectPosition((char*) state->f_98, vec);
+			vec[0] = state->pos_x - vec[0];
+			vec[1] = state->pos_y - vec[1];
+			vec[2] = state->pos_z - vec[2];
+			d3_SetObjectPosition((char*) state->carriage_obj, vec);
 			pos[0] = d3_UnitAxisVectors[0];
 			pos[1] = d3_UnitAxisVectors[1];
 			pos[2] = d3_UnitAxisVectors[2];
@@ -1381,14 +1391,14 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			pos[0] = d2_CannonBarrelBasePos[0] + pos[0];
 			pos[1] = d2_CannonBarrelBasePos[1] + pos[1];
 			pos[2] = d2_CannonBarrelBasePos[2] + pos[2];
-			d3_SetObjectPosition((char*) state->f_9c, pos);
+			d3_SetObjectPosition((char*) state->pennant_obj, pos);
 		}
 	}
 	for (i = 0; i != 3; i++) {
 		d3_SetObjectVisible((char*) *(int*) (((int) state) + 0x8c + i * 4), 0);
 	}
 	d3_SetObjectVisible((char*) *(int*) (((int) state) + 0x8c + selectedIndex * 4), 1);
-	state->f_a0 = selectedIndex;
+	state->barrel_mode = selectedIndex;
 	start = gm_GameTicks;
 	while (MASTER((int) d2_SwitchKanoneMode, loopMask) != 0) {
 		d2_UpdateKanoneDialog((char*) obj, state, (char*) res);
@@ -1397,8 +1407,8 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 		}
 		else {
 			f = (float) ((unsigned int) gm_GameTicks - start) / flt_90_0;
-			vec[0] = state->f_24;
-			vec[2] = state->f_2c;
+			vec[0] = state->aim_dir_x;
+			vec[2] = state->aim_dir_z;
 			vec[1] = 0.0f;
 			f = 1.0f - f;
 			vNormalize(vec);
@@ -1407,10 +1417,10 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			vec[0] *= factor;
 			vec[1] *= factor;
 			vec[2] *= factor;
-			vec[0] = state->f_0 - vec[0];
-			vec[1] = state->f_4 - vec[1];
-			vec[2] = state->f_8 - vec[2];
-			d3_SetObjectPosition((char*) state->f_98, vec);
+			vec[0] = state->pos_x - vec[0];
+			vec[1] = state->pos_y - vec[1];
+			vec[2] = state->pos_z - vec[2];
+			d3_SetObjectPosition((char*) state->carriage_obj, vec);
 			pos[0] = d3_UnitAxisVectors[0];
 			pos[1] = d3_UnitAxisVectors[1];
 			pos[2] = d3_UnitAxisVectors[2];
@@ -1420,10 +1430,10 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			pos[0] = d2_CannonBarrelBasePos[0] + pos[0];
 			pos[1] = d2_CannonBarrelBasePos[1] + pos[1];
 			pos[2] = d2_CannonBarrelBasePos[2] + pos[2];
-			d3_SetObjectPosition((char*) state->f_9c, pos);
+			d3_SetObjectPosition((char*) state->pennant_obj, pos);
 		}
 	}
-	state->f_6c.s32 = gm_GameTicks;
+	state->cur_frame_tick.s32 = gm_GameTicks;
 }
 
 /* ADDRESS: GOLDTL 0x00588aa0 */
@@ -1730,39 +1740,39 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 		id2 = 0x7d0;
 	}
 #if defined(REBREW_GOLD)
-	w->f_d4 = d2_CreateElement(0, 0, id);
-	w->f_d8 = ((int (*)(short, short, int)) d2_CreateElement)(
+	w->top_frame_elem_id = d2_CreateElement(0, 0, id);
+	w->bottom_frame_elem_id = ((int (*)(short, short, int)) d2_CreateElement)(
 		0,
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe,
 		id2
 	);
 #else
-	w->f_d4 = d2_CreateElement(0, 0, id);
-	w->f_d8 = d2_CreateElement(
+	w->top_frame_elem_id = d2_CreateElement(0, 0, id);
+	w->bottom_frame_elem_id = d2_CreateElement(
 		0,
 		(*(D2_SCREEN_DIMENSION*) (&d2_BoundsBlock.d2_ScreenHeight)) - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe,
 		id2
 	);
 #endif
-	w->f_a4 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_bottom");
+	w->bottom_form_id = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_bottom");
 	one = 1;
-	d2_CenterForm(w->f_a4, one);
-	d2_SetForm(w->f_a4, 0);
+	d2_CenterForm(w->bottom_form_id, one);
+	d2_SetForm(w->bottom_form_id, 0);
 	win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	d2_PositionControl(win->left, v - 0x19, win->slot);
-	d2_SetForm(w->f_a4, 2);
-	w->f_b8 = d2_AddElementToWindow(0x59, 0xf, 0x7d5, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_b8].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_b8].flags_1d0) = 3;
-	w->f_bc = d2_AddElementToWindow(0x9b, 0xf, 0x7d4, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_bc].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_bc].flags_1d0) = 3;
-	d2_SetForm(w->f_a4, one);
-	w->f_b0 = d2_AddWindowValueGauge(0x140, 0x14, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_b0, 0, 4, *(int*) ((int) d2_ActiveCannonUiState + 0x14), one);
-	d2_SetValueGaugeLabel(w->f_b0, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10184));
+	d2_SetForm(w->bottom_form_id, 2);
+	w->fire_button_id = d2_AddElementToWindow(0x59, 0xf, 0x7d5, *&d2_CurrentWindowId);
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->fire_button_id].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->fire_button_id].flags_1d0) = 3;
+	w->close_button_id = d2_AddElementToWindow(0x9b, 0xf, 0x7d4, *&d2_CurrentWindowId);
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->close_button_id].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->close_button_id].flags_1d0) = 3;
+	d2_SetForm(w->bottom_form_id, one);
+	w->ammo_gauge_id = d2_AddWindowValueGauge(0x140, 0x14, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
+	d2_SetElementValue(w->ammo_gauge_id, 0, 4, *(int*) ((int) d2_ActiveCannonUiState + 0x14), one);
+	d2_SetValueGaugeLabel(w->ammo_gauge_id, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10184));
 	d2_SetValueGaugeStepLabels(
-		w->f_b0,
+		w->ammo_gauge_id,
 		5,
 		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x1018c),
 		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x10190),
@@ -1770,37 +1780,37 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int cannon)
 		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x10198),
 		*(int*) ((int) txt_TextTable.txt_TextEntries + 0x1019c)
 	);
-	w->f_b4 = d2_AddWindowValueGauge(0x140, 0x32, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_b4, 0, 100, *(int*) ((int) d2_ActiveCannonUiState + 0x18), one);
-	d2_SetValueGaugeLabel(w->f_b4, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10188));
-	w->f_c8 = d2_AddElementToWindow(0x14, 0x17, 0x7d3, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_c8].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_c8].flags_1d0) = 3;
-	w->f_cc = d2_AddElementToWindow(0x56, 0x17, 0x7d1, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_cc].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_cc].flags_1d0) = 3;
-	w->f_d0 = d2_AddElementToWindow(0x98, 0x17, 0x7d2, *&d2_CurrentWindowId);
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_d0].value_05c) = one;
-	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->f_d0].flags_1d0) = 3;
-	w->f_c0 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_top");
-	d2_CenterForm(w->f_c0, one);
-	d2_SetForm(w->f_c0, 0);
+	w->powder_gauge_id = d2_AddWindowValueGauge(0x140, 0x32, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
+	d2_SetElementValue(w->powder_gauge_id, 0, 100, *(int*) ((int) d2_ActiveCannonUiState + 0x18), one);
+	d2_SetValueGaugeLabel(w->powder_gauge_id, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10188));
+	w->single_barrel_btn_id = d2_AddElementToWindow(0x14, 0x17, 0x7d3, *&d2_CurrentWindowId);
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->single_barrel_btn_id].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->single_barrel_btn_id].flags_1d0) = 3;
+	w->double_barrel_btn_id = d2_AddElementToWindow(0x56, 0x17, 0x7d1, *&d2_CurrentWindowId);
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->double_barrel_btn_id].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->double_barrel_btn_id].flags_1d0) = 3;
+	w->triple_barrel_btn_id = d2_AddElementToWindow(0x98, 0x17, 0x7d2, *&d2_CurrentWindowId);
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->triple_barrel_btn_id].value_05c) = one;
+	(*&((D2_CONTROL_TL*) d2_GuiElementTable)[w->triple_barrel_btn_id].flags_1d0) = 3;
+	w->top_form_id = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_top");
+	d2_CenterForm(w->top_form_id, one);
+	d2_SetForm(w->top_form_id, 0);
 	win = &((D2_WIN*) ((Win_1015f40*) d2_FramePool.d2_Windows))[d2_CurrentWindowId];
 	d2_PositionControl(win->left, half - 0x4b, win->slot);
-	d2_SetForm(w->f_c0, one);
-	w->f_a8 = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_a8, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10178));
-	w->f_ac = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_ac, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_ac, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x1017c));
-	w->f_c4 = d2_AddWindowValueGauge(0x96, 0x33, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_c4, 0, 100, (int) (*(float*) (cannon + w->f_a0 * 4 + 8) * 100.0f), one);
-	d2_SetValueGaugeLabel(w->f_c4, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10180));
-	w->f_74 = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_res");
-	d2_CenterForm(w->f_74, 3);
-	d2_SetFormVisibility(w->f_74, 0);
-	w->f_70 = *&gm_GameTicks;
+	d2_SetForm(w->top_form_id, one);
+	w->wind_gauge_id = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
+	d2_SetElementValue(w->wind_gauge_id, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
+	d2_SetValueGaugeLabel(w->wind_gauge_id, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10178));
+	w->elevation_gauge_id = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
+	d2_SetElementValue(w->elevation_gauge_id, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
+	d2_SetValueGaugeLabel(w->elevation_gauge_id, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x1017c));
+	w->reload_gauge_id = d2_AddWindowValueGauge(0x96, 0x33, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
+	d2_SetElementValue(w->reload_gauge_id, 0, 100, (int) (*(float*) (cannon + w->barrel_mode * 4 + 8) * 100.0f), one);
+	d2_SetValueGaugeLabel(w->reload_gauge_id, *(int*) ((int) txt_TextTable.txt_TextEntries + 0x10180));
+	w->result_form_id = d2_LoadForm(0, 0, (char*) "Locations\\domizil\\cannon_res");
+	d2_CenterForm(w->result_form_id, 3);
+	d2_SetFormVisibility(w->result_form_id, 0);
+	w->last_result_log_tick = *&gm_GameTicks;
 }
 
 D2_KANONE_STORAGE d2_kanone_Storage;
