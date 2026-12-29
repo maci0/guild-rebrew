@@ -414,7 +414,6 @@ void* d3_PolyList2;
 extern volatile float d3_FogVertexDistSquared;
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 extern char d3_MirrorClipContext[];
-extern void* d3_PolyList1;
 extern void* d3_PolyList2;
 #endif
 

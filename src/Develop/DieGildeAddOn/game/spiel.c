@@ -56,10 +56,11 @@ extern unsigned char* gm_FilterCursor;
 #include "Develop/DieGildeAddOn/game/character_stat_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
-#include "Develop/DieGildeAddOn/game/currency_units.h"
+#define GM_FIRST_CURRENCY_TYPE 61
+/* Value of one unit, by object type from GM_FIRST_CURRENCY_TYPE. */
+extern int gm_CurrencyUnitValues[16];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"

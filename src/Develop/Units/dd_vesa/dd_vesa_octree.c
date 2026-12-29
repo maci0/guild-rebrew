@@ -1,7 +1,27 @@
 /* clang-format off */
 #include <stdlib.h>
 #include <string.h>
-#include "Develop/Units/d3/octree.h"
+/* Colour quantiser: d3_OctreeLevelNodes[level] points to that level's nodes
+ * (8^level of them), d3_OctreeHeap is a heap of node references ordered by key,
+ * and the palette it builds is d3_OctreePalette[3][0x100] (r, g, b planes). */
+typedef struct {
+	unsigned int r;
+	unsigned int g;
+	unsigned int b;
+	unsigned int count;
+	unsigned int key;
+	unsigned char mask;
+	unsigned char idx;
+	char pad[2];
+} COLOR_OCTREE_NODE;
+/* SIZE 0x18 */
+
+typedef struct {
+	unsigned char lvl;
+	char pad;
+	unsigned short idx;
+} OctRef;
+/* SIZE 0x4 */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
@@ -49,7 +69,7 @@ int dl1quant(void* dst, void* src, int w, int h, int mode, int pitch, int fmt)
 		return 0;
 	}
 	d3_FreeOctreeNodes();
-	d3_CopyOctreePalette(fmt);
+	d3_CopyOctreePalette((char*) fmt);
 	return 1;
 }
 

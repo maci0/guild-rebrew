@@ -15,7 +15,7 @@
 #include <stdlib.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
-#include "Develop/Units/d2.v1/d2_ui_fields.h"
+#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/Units/d2.v1/text_log_record.h"
 #include "Develop/Units/vfs/txt_text_ids.h"

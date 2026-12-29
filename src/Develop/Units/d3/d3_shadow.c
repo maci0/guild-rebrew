@@ -7,7 +7,16 @@
 #include <math.h>
 #include "Units/d3/d3_storage.h"
 #include <string.h>
-#include "Develop/Units/d3/d3_shadow_textures.h"
+typedef struct {
+	int f00;
+	int f04;
+	unsigned int stamp;
+	unsigned int key;
+	char b;
+	char pad11[0x14 - 0x11];
+} D3_SHADOW_TEX_CACHE_SLOT;
+
+extern D3_SHADOW_TEX_CACHE_SLOT* d3s_ShadowCacheEntries;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_floor.h"

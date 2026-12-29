@@ -311,13 +311,13 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	bio_rd_int(stream, &f);
 	bio_rd_int(stream, &n);
 	if (n != count) {
-		((int (*)(char*, int, int)) vfs_fseek)(stream, n * *(int*) &f, 1);
+		vfs_fseek(stream, n * *(int*) &f, 1);
 		*out = 0;
 		err_Inform("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;
 	}
 	*out = m_alloc(*(int*) &f * count, "bio:bio_rd_array_quick");
-	((int (*)(void*, int, int, void*)) vfs_fread)(*out, count, *(int*) &f, stream);
+	vfs_fread(*out, count, *(int*) &f, stream);
 	return *(int*) &f;
 }
 #else
@@ -331,7 +331,7 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	vfs_ReadDwordTL(f, &size);
 	vfs_ReadDwordTL(f, &n);
 	if (n != count) {
-		((int (*)(char*, int, int)) vfs_fseek)(f, n * size, 1);
+		vfs_fseek(f, n * size, 1);
 		*out = 0;
 		err_Inform("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;

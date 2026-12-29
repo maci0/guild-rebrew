@@ -381,9 +381,9 @@ int d3_LoadFastChunk(
 	if (inputStream != 0) {
 		chunk = m_alloc(sizeof(FAST_CHUNK_MESH), "d3_io_fl:LoadFastChunk(obj)");
 		strncpy((char*) chunk, (char*) chunkName, 0x3f);
-		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->textureCount);
-		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->vertexCount);
-		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &chunk->triangleCount);
+		vfs_ReadDwordTL(inputStream, &chunk->textureCount);
+		vfs_ReadDwordTL(inputStream, &chunk->vertexCount);
+		vfs_ReadDwordTL(inputStream, &chunk->triangleCount);
 		if (chunk->vertexCount > 0) {
 			chunk->vertices = (int) m_alloc((chunk->vertexCount + 8) * 0x18, "d3_io_fl:LoadFastChunk(poi)");
 			for (i = 0; i < chunk->vertexCount + 8; i++) {
@@ -394,12 +394,9 @@ int d3_LoadFastChunk(
 		bio_rd_int(inputStream, &chunk->boundingRadius);
 		chunk->faces = (int) m_alloc(chunk->triangleCount * 0x38, "d3_io_fl:LoadFastChunk(pol)");
 		for (j = 0; j < chunk->triangleCount; j++) {
-			((void (*)(void*, void*))
-				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[0]);
-			((void (*)(void*, void*))
-				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[1]);
-			((void (*)(void*, void*))
-				 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[2]);
+			vfs_ReadDwordTL(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[0]);
+			vfs_ReadDwordTL(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[1]);
+			vfs_ReadDwordTL(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].corner[2]);
 			bio_rd_vec(inputStream, vec);
 			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].uv[0][0] = vec[0];
 			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].uv[1][0] = vec[1];
@@ -411,8 +408,7 @@ int d3_LoadFastChunk(
 			bio_rd_vec(inputStream, ((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].normal);
 			((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_bank_index = -1;
 			if (chunk->textureCount > 0xfe) {
-				((void (*)(void*, void*))
-					 vfs_ReadDwordTL)(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_index);
+				vfs_ReadDwordTL(inputStream, &((D3_FAST_CHUNK_POLYGON*) chunk->faces)[j].texture_index);
 			}
 			else {
 				bio_rd_byte(inputStream, &compact_texture_index);
@@ -519,7 +515,7 @@ int d3_LoadFastChunk(
 				}
 			}
 		}
-		((void (*)(void*, void*)) vfs_ReadDwordTL)(inputStream, &count);
+		vfs_ReadDwordTL(inputStream, &count);
 		chunk->dummyCount = (char) count;
 		for (j = 0; j < count; j++) {
 			bio_rd_string(inputStream, ((D3_FAST_CHUNK_RECORD*) chunk->pad_74)[j].name);

@@ -4,7 +4,23 @@
 #include "Units/d3/d3_storage.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/display_adapter_info.h"
+/* Display adapter and mode records enumerated by d3_EnumerateDisplayAdapters. */
+typedef struct {
+	int width;
+	int height;
+	int depth_stencil_format; /* D3DFORMAT; reuses D3DDISPLAYMODE.RefreshRate slot */
+	int format;               /* D3DFORMAT */
+} DISPLAY_MODE_INFO;
+/* SIZE 0x10 */
+
+typedef struct {
+	char pad0[0x418];
+	unsigned long guid[4];
+	char pad428[0x500 - 0x428];
+	unsigned int mode_count;
+	DISPLAY_MODE_INFO* modes;
+} DISPLAY_ADAPTER_INFO;
+/* SIZE 0x508 */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <math.h>

@@ -8,7 +8,15 @@
 #include <stdlib.h>
 #include <string.h>
 #ifndef REBREW_SERVER
-#include "memtrack.h"
+/* m_TrackedSlotArray holds m_TrackedSlotCapacity records. Each block points
+ * to its allocation group. */
+typedef struct {
+	struct ALLOC_GROUP_NODE* pool;
+	char* tag;
+	void* ptr;
+	int size;
+} TRACKED_MEMORY_BLOCK;
+/* SIZE 0x10 */
 #endif
 
 /* Both servers hold the root group in bss_late.c. */
@@ -35,13 +43,15 @@ struct ALLOC_GROUP_NODE m_groups;
 #pragma intrinsic(memset, strcmp, strcpy)
 
 void err_DoMessage(char*, unsigned int, char*);
-void err_Inform(char* msg);
+void err_Inform(const char* msg);
 
 void free(void* ptr);
 void m_print_statistics(const char* toggle);
 void* m_alloc(unsigned int size, const char* file_and_line);
 void m_free_debug(void*);
+#if !defined(REBREW_SERVERDE)
 extern void err_DoLog(const char*, int, const char*, int);
+#endif
 
 /* Allocates memory through malloc and records its group and source tag. */
 

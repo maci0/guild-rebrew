@@ -32,7 +32,6 @@
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
 #include "Develop/DieGildeAddOn/game/special_object_offer.h"
 #include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"

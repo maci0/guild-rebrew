@@ -2,7 +2,20 @@
 #define PostMessageA PostMessageA_in_header
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-#include "Develop/Units/Msx/msx_dig_driver.h"
+/* SIZE 0x1c */
+typedef struct MSX_DIG_DRIVER {
+	int driver_handle;
+	short format_tag;
+	short channels;
+	int samples_per_sec;
+	int avg_bytes_per_sec;
+	short block_align;
+	short bits_per_sample;
+	int active_handle_count;
+	int sample_handle_limit;
+} MSX_DIG_DRIVER;
+
+typedef char MSX_DIG_DRIVER_size_check[(sizeof(MSX_DIG_DRIVER) == 0x1c) ? 1 : -1];
 #include "Develop/Units/m_alloc/m_alloc.h"
 #undef PostMessageA
 /* clang-format on */
@@ -292,11 +305,11 @@ int sfx_CloseDigOutput(int* wave_driver)
 	if (msx_Initialized != release_result &&
 		(driver_index = msx_FindWaveDriverIndex((int) wave_driver)) >= release_result) {
 		AIL_waveOutClose(((MSX_DIG_DRIVER*) wave_driver)->driver_handle);
-		if (sfx_ppSamples[driver_index] != release_result) {
+		if (sfx_ppSamples[driver_index] != (int*) release_result) {
 			m_free_debug(sfx_ppSamples[driver_index]);
 			sfx_ppSamples[driver_index] = (int*) release_result;
 		}
-		if (sfx_ppStreams[driver_index] != release_result) {
+		if (sfx_ppStreams[driver_index] != (int*) release_result) {
 			m_free_debug(sfx_ppStreams[driver_index]);
 			sfx_ppStreams[driver_index] = (int*) release_result;
 		}
@@ -366,7 +379,7 @@ int sfx_TempReleaseAllDigOutputs(void)
 
 	if (msx_Initialized != 0) {
 		for (a = (int) sfx_pOutputDevs; a < (int) (sfx_pOutputDevs + 16); a += 4) {
-			if (*(int*) a != 0 && sfx_TempReleaseDigOutput(*(int*) a) != 0) {
+			if (*(int*) a != 0 && sfx_TempReleaseDigOutput((int*) *(int*) a) != 0) {
 				r = -1;
 			}
 		}
@@ -400,7 +413,7 @@ void sfx_ReacquireAllDigOutputs(int window, int message)
 	if (msx_Initialized != 0) {
 		for (driverCursor = (int) sfx_pOutputDevs; driverCursor < (int) (sfx_pOutputDevs + 16); driverCursor += 4) {
 			if (*(int*) driverCursor != 0) {
-				sfx_ReacquireDigOutput(*(int*) driverCursor, window, message);
+				sfx_ReacquireDigOutput((int*) *(int*) driverCursor, window, message);
 			}
 		}
 	}
@@ -459,7 +472,7 @@ int sfx_CreateSample(int* wave_driver, int* out_handle)
 	int sample_slot_index;
 
 	if (msx_Initialized != 0 && (driver_index = msx_FindWaveDriverIndex((int) wave_driver)) >= 0 &&
-		(sample_slot_index = getFreeSampleSlot(wave_driver)) >= 0 &&
+		(sample_slot_index = getFreeSampleSlot((char*) wave_driver)) >= 0 &&
 		(*out_handle = AIL_allocate_sample_handle(((MSX_DIG_DRIVER*) wave_driver)->driver_handle)) != 0) {
 		((MSX_DIG_DRIVER*) wave_driver)->active_handle_count++;
 		sfx_ppSamples[driver_index][sample_slot_index] = *out_handle;
@@ -1026,8 +1039,8 @@ int sfx_OpenStream(int* wave_driver, int filename, int* out_handle)
 	int wave_driver_index;
 	int stream_slot_index;
 
-	if (msx_Initialized != 0 && (wave_driver_index = msx_FindWaveDriverIndex(wave_driver)) >= 0 &&
-		(stream_slot_index = getFreeStreamSlot(wave_driver)) >= 0) {
+	if (msx_Initialized != 0 && (wave_driver_index = msx_FindWaveDriverIndex((int) wave_driver)) >= 0 &&
+		(stream_slot_index = getFreeStreamSlot((char*) wave_driver)) >= 0) {
 		*out_handle = AIL_open_stream(((MSX_DIG_DRIVER*) wave_driver)->driver_handle, filename, result);
 		if (*out_handle != 0) {
 			sfx_ppStreams[wave_driver_index][stream_slot_index] = *out_handle;
@@ -1074,7 +1087,7 @@ int msx_CloseWaveStreams(int* wave_driver)
 	int stream_index;
 	int stream_handle;
 
-	if (msx_Initialized != 0 && (driver_index = msx_FindWaveDriverIndex(wave_driver)) >= 0) {
+	if (msx_Initialized != 0 && (driver_index = msx_FindWaveDriverIndex((int) wave_driver)) >= 0) {
 		for (stream_index = 0; stream_index < ((MSX_DIG_DRIVER*) wave_driver)->sample_handle_limit; stream_index++) {
 			stream_handle = (sfx_ppStreams[driver_index])[stream_index];
 			if (stream_handle != 0 && sfx_CloseStream(stream_handle) != 0) {
@@ -1389,7 +1402,7 @@ int sfx_GetStreamMsLength(int streamHandle, int outLengthMs)
 
 	if (*&msx_Initialized != 0) {
 		if (getStreamSlotByHandle(streamHandle) >= 0) {
-			AIL_stream_ms_position(streamHandle, outLengthMs, 0);
+			AIL_stream_ms_position(streamHandle, (int*) outLengthMs, 0);
 		}
 		else {
 			result = -1;
@@ -1462,7 +1475,7 @@ int getFreeSampleSlot(char* wave_driver)
 	int wave_driver_index;
 	int sample_slot_index;
 
-	wave_driver_index = msx_FindWaveDriverIndex(wave_driver);
+	wave_driver_index = msx_FindWaveDriverIndex((int) wave_driver);
 	if (wave_driver_index >= 0 &&
 		((MSX_DIG_DRIVER*) wave_driver)->active_handle_count < ((MSX_DIG_DRIVER*) wave_driver)->sample_handle_limit) {
 		for (sample_slot_index = 0; sample_slot_index < ((MSX_DIG_DRIVER*) wave_driver)->sample_handle_limit;
@@ -1484,7 +1497,7 @@ int getFreeStreamSlot(char* wave_driver)
 	int wave_driver_index;
 	int stream_slot_index;
 
-	wave_driver_index = msx_FindWaveDriverIndex(wave_driver);
+	wave_driver_index = msx_FindWaveDriverIndex((int) wave_driver);
 	if (wave_driver_index >= 0 &&
 		((MSX_DIG_DRIVER*) wave_driver)->active_handle_count < ((MSX_DIG_DRIVER*) wave_driver)->sample_handle_limit) {
 		for (stream_slot_index = 0; stream_slot_index < ((MSX_DIG_DRIVER*) wave_driver)->sample_handle_limit;

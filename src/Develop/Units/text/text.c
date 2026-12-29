@@ -8,7 +8,7 @@
 #include "Develop/Units/Error/error_message.h"
 #include <windows.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/Units/vfs/txt_text_buffer.h"
+extern char* txt_TextBuffer;
 /* clang-format on */
 
 char main_IniLanguage[64] = "german";

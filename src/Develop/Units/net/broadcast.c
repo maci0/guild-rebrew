@@ -4,7 +4,14 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/Units/net/net.h"
-#include "Develop/Units/net/nt_sockaddr_in.h"
+/* sockaddr_in layout; GOLDTL 0x1552000 is the UDP broadcast destination,
+ * 0x1552010 the bound local address. */
+struct NT_SOCKADDR_IN {
+	short family;
+	unsigned short port;
+	unsigned long addr;
+	char zero[8];
+};
 #include "Develop/Units/d2.v1/render_quad.h"
 
 RENDER_QUAD d2_QueuedQuads[0x400];

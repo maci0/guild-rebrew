@@ -1113,8 +1113,6 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 void cm_AppendCommandSyncField(int, int, int, char*);
 void cm_SendSetObjektRoute(int, void*);
 extern int d2_CityScrollMapDragEnabled;
-void cm_AppendCommandSyncField(int, int, int, char*);
-void cm_SendSetObjektRoute(int, void*);
 void cm_SendClearObjektResources(int);
 void d2_LayoutCenteredButtonRow(int, int, void*, int, int, int, int);
 void d2_BuildCityScrollMap(void*);
