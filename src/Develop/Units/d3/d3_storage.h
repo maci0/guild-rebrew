@@ -140,12 +140,12 @@ extern D3_SCAN_STORAGE d3_scan_Storage;
 #endif
 
 typedef struct D3_PARTICLE_STORAGE {
-	char d3_SceneRenderListTailSentinel[796];
+	char d3ps_Tail[796];
 	void* tp_d3_RenderVertexBuffer;
 } D3_PARTICLE_STORAGE;
 typedef char check_d3_particle_Storage_size[sizeof(D3_PARTICLE_STORAGE) == 800 ? 1 : -1];
 typedef char check_d3_particle_Storage_d3_SceneRenderListTailSentinel_off
-	[offsetof(D3_PARTICLE_STORAGE, d3_SceneRenderListTailSentinel) == 0 ? 1 : -1];
+	[offsetof(D3_PARTICLE_STORAGE, d3ps_Tail) == 0 ? 1 : -1];
 typedef char check_d3_particle_Storage_tp_d3_RenderVertexBuffer_off
 	[offsetof(D3_PARTICLE_STORAGE, tp_d3_RenderVertexBuffer) == 796 ? 1 : -1];
 extern D3_PARTICLE_STORAGE d3_particle_Storage;

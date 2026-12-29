@@ -4476,7 +4476,7 @@ instruction, and edition differences.
 - The division branch has no zero check in the code; n == 0 with a pending slash divides by zero natively. The model leaves that case to the last transition instead.
 - Float literals (token kind 6) are read but not evaluated, and float, void and unknown typed variables keep the previous operand value.
 - Before each token the evaluator searches ahead (evt_SearchOperator) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.
-- String operands are copied to the shared buffer evt_StringResult; the integer value is the buffer or element address.
+- String operands are copied to the shared buffer evt_StringBuffer; the integer value is the buffer or element address.
 - An opening parenthesis (delimiter 12) is treated as an operand: the recursive result is combined by the pending operator at once (case 0xc of the first switch).
 - Delimiter ids are the positions in the 5 byte delimiter table filled by evt_Open (order taken from the slot constants in the C file).
 - GOLD compiles the same routine as evt_ParseExpression (0x00429f30). Its native code is instruction for instruction equal to GOLDTL evt_ParseExpression (0x00428800, RELOC) once addresses are masked: the same 22 calls in the same order (the self calls, and the formatter 0x005de7a2 in place of 0x0064d41a); only the 8 trailing padding bytes differ.

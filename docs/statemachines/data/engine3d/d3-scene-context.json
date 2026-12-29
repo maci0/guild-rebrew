@@ -247,7 +247,7 @@
         "d3_KickScene"
       ],
       "doc": "Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags reset, the four scene cameras recreated and the slot bytes +0, +0x3d4 and +0x3d5 zeroed. The slot stays current.",
-      "src": "d3_DeleteUniverse:67"
+      "src": "d3_DeleteUniverse:66"
     },
     {
       "from": "free",

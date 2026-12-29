@@ -104,7 +104,7 @@
         "cursor = 0"
       ],
       "src": "d3_AllocRenderVertexBuffer:11",
-      "doc": "A new buffer is created with capacity times stride bytes (usage 0x248) and the cursor is reset; d3_InitRenderVertexBuffer:23 does the same."
+      "doc": "A new buffer is created with capacity times stride bytes (usage 0x248) and the cursor is reset; d3_InitRenderVertexBuffer:22 does the same."
     },
     {
       "from": "start",

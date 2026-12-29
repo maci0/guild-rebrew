@@ -1137,7 +1137,7 @@ void d3_KickScene(void)
 		   &(*d3_RootData.d3_SceneRootSentinel)) {
 		d3_DisposeObject((*(void**) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))));
 	}
-	while (((void*) d3_SceneRenderListHeadSentinel.next) != &(*d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
+	while (((void*) d3_SceneRenderListHeadSentinel.next) != &(*d3_particle_Storage.d3ps_Tail)) {
 		d3ps_Delete((char*) d3_SceneRenderListHeadSentinel.next);
 	}
 	if (d3_CurrentFloor != 0) {
@@ -1272,7 +1272,7 @@ char d3_InitUniverse(D3_UNIVERSE_VIEW_GOLD* level)
 	*(void**) (camera + 0x1f4) = (void*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel));
 	camera[0x210] = flags | 3;
 	level->f_80 = level->f_84 = level->f_88 = camera;
-	level->f_a4 = ((void*) d3_particle_Storage.d3_SceneRenderListTailSentinel);
+	level->f_a4 = ((void*) d3_particle_Storage.d3ps_Tail);
 	level->f_a8 = (void*) &d3_SceneRenderListHeadSentinel;
 	glow = *(char*) &d3_HardwareRendering;
 	level->f_3d8 = 0;
@@ -1384,7 +1384,7 @@ char d3_InitUniverse(Level_d3_InitSceneLevel* lv)
 	lv->e88 = e;
 	lv->e84 = e;
 	lv->e80 = e;
-	lv->xa4 = &(*d3_particle_Storage.d3_SceneRenderListTailSentinel);
+	lv->xa4 = &(*d3_particle_Storage.d3ps_Tail);
 	lv->xa8 = (char*) &d3_SceneRenderListHeadSentinel;
 	lv->x3d8 = 0;
 	lv->xac = 0;
@@ -1571,11 +1571,11 @@ char d3_SelectUniverse(int index, char force)
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa4 =
 			d3_SceneRenderListHeadSentinel.next;
 		((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa8 =
-			(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318));
+			(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318));
 		if (((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa4 ==
-				d3_particle_Storage.d3_SceneRenderListTailSentinel &&
+				d3_particle_Storage.d3ps_Tail &&
 			((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa8 ==
-				d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+				d3_particle_Storage.d3ps_Tail) {
 			((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa8 = 0;
 			((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[d3_CurrentContextIndex].fa4 = 0;
 		}
@@ -1715,7 +1715,7 @@ char d3_SelectUniverse(int index, char force)
 		(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)) =
 			((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].f84;
 		d3_SceneRenderListHeadSentinel.next = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fa4;
-		(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)) =
+		(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)) =
 			((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fa8;
 		d3_CurrentFloor = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fac;
 		d3_ActiveSky = ((SceneCtx4432d0*) d3_SceneCtxData.d3_Universes)[index].fb8;
@@ -1909,8 +1909,7 @@ char d3_DeleteUniverse(int idx)
 					d3_DisposeObject(((*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))));
 				}
 #endif
-				while (((void*) d3_SceneRenderListHeadSentinel.next) !=
-					   &(*d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
+				while (((void*) d3_SceneRenderListHeadSentinel.next) != &(*d3_particle_Storage.d3ps_Tail)) {
 					d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 				}
 				if (d3_CurrentFloor != 0) {
@@ -1968,7 +1967,7 @@ unsigned char d3_RefreshObjectEffects(int obj, int* pair)
 	d3_EnumObjectsUniverse((char*) *pair, 0, 7, (char (*)(char*, void*)) d3l_FreeRandomData, (void*) obj);
 	*(int*) (obj + 0x208) = pair[1];
 	p = *(int*) (*pair + 0xa4);
-	while (p != ((int) d3_particle_Storage.d3_SceneRenderListTailSentinel)) {
+	while (p != ((int) d3_particle_Storage.d3ps_Tail)) {
 		n = *(int*) (p + 0x314);
 		if (*(int*) (p + 0x2e0) == obj) {
 			d3ps_Delete((char*) p);
@@ -1987,7 +1986,7 @@ char DeletePSystemHelper(char* node, char** moveCtx)
 
 	*(int*) (node + 0x20c) = (int) moveCtx[1];
 	p = *(char**) (moveCtx[0] + 0xa4);
-	while (p != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+	while (p != d3_particle_Storage.d3ps_Tail) {
 		n = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e4) == node) {
 			d3ps_Delete(p);
@@ -2021,7 +2020,7 @@ char d3_MoveObject2Universe(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* t
 #endif
 		from->tail = (*(D3_SCENE_OBJ**) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)));
 		from->fa4 = (*(void**) &d3_SceneRenderListHeadSentinel.next);
-		from->fa8 = (*(void**) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)));
+		from->fa8 = (*(void**) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)));
 	}
 	for (p = from->head; p != &(*(D3_SCENE_OBJ*) d3_RootData.d3_SceneRootSentinel); p = p->next) {
 		if (p == o) {
@@ -2051,7 +2050,7 @@ char d3_MoveObject2Universe(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* t
 #endif
 		(*(D3_SCENE_OBJ**) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8))) = from->tail;
 		(*(void**) &d3_SceneRenderListHeadSentinel.next) = from->fa4;
-		(*(void**) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318))) = from->fa8;
+		(*(void**) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318))) = from->fa8;
 	}
 	ctx.from = from;
 	ctx.to = to;
@@ -2061,7 +2060,7 @@ char d3_MoveObject2Universe(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* t
 		to->head = *(D3_SCENE_OBJ**) ((char*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)) + 0x1f0);
 		to->tail = (*(D3_SCENE_OBJ**) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)));
 		to->fa4 = (*(void**) &d3_SceneRenderListHeadSentinel.next);
-		to->fa8 = (*(void**) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)));
+		to->fa8 = (*(void**) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)));
 	}
 	else if (to->head == 0) {
 		d3_InitUniverse((D3_UNIVERSE_VIEW_GOLD*) to);
@@ -2072,7 +2071,7 @@ char d3_MoveObject2Universe(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* t
 		to->head = (*(D3_SCENE_OBJ**) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 		to->tail = (*(D3_SCENE_OBJ**) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)));
 		to->fa4 = (*(void**) &d3_SceneRenderListHeadSentinel.next);
-		to->fa8 = (*(void**) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)));
+		to->fa8 = (*(void**) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)));
 	}
 	else if (to->head == 0) {
 		d3_InitUniverse((Level_d3_InitSceneLevel*) to);
@@ -2089,14 +2088,14 @@ char d3_MoveObject2Universe(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* t
 		*(D3_SCENE_OBJ**) ((char*) &(*(char*) (&d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel)) + 0x1f0) = to->head;
 		(*(D3_SCENE_OBJ**) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8))) = to->tail;
 		(*(void**) &d3_SceneRenderListHeadSentinel.next) = to->fa4;
-		(*(void**) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318))) = to->fa8;
+		(*(void**) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318))) = to->fa8;
 	}
 #else
 	if (to == ((D3_SCENE_CTX*) d3_ActiveScene)) {
 		(*(D3_SCENE_OBJ**) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4))) = to->head;
 		(*(D3_SCENE_OBJ**) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8))) = to->tail;
 		(*(void**) &d3_SceneRenderListHeadSentinel.next) = to->fa4;
-		(*(void**) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318))) = to->fa8;
+		(*(void**) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318))) = to->fa8;
 	}
 #endif
 	return 1;

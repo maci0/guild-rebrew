@@ -341,8 +341,7 @@ char(d3_EnumObjectsUniverse)(char* scene, char* node, unsigned int flags, char (
 				*(int*) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4));
 			*(int*) (scene + 0x84) = *(int*) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8));
 			*(int*) (scene + 0xa4) = *(int*) &d3_SceneRenderListHeadSentinel.next;
-			*(int*) (scene + 0xa8) =
-				*(int*) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318));
+			*(int*) (scene + 0xa8) = *(int*) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318));
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_RootData.d3_SceneRootSentinel;
 			 n = *(char**) (n + OBJECT_NEXT)) {
@@ -390,8 +389,7 @@ char d3_EnumObjectsUniverseNoUserData(char* scene, char* node, unsigned int flag
 				(*(int*) &(*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 			*(int*) (scene + 0x84) = (*(int*) &(*(char**) ((char*) d3_RootData.d3_SceneRootSentinel + 0x1f8)));
 			*(int*) (scene + 0xa4) = (*(int*) &d3_SceneRenderListHeadSentinel.next);
-			*(int*) (scene + 0xa8) =
-				(*(int*) &(*(char**) ((char*) d3_particle_Storage.d3_SceneRenderListTailSentinel + 0x318)));
+			*(int*) (scene + 0xa8) = (*(int*) &(*(char**) ((char*) d3_particle_Storage.d3ps_Tail + 0x318)));
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_RootData.d3_SceneRootSentinel;
 			 n = *(char**) (n + OBJECT_NEXT)) {
@@ -4181,7 +4179,7 @@ void d3_ResetScene(void)
 				d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 			}
 			d3_MegaCamera = 0;
-			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3ps_Tail) {
 				d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 			}
 			if (d3_CurrentFloor != 0) {
@@ -4285,7 +4283,7 @@ void d3_Close(void)
 				d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) temp);
 			}
 			d3_MegaCamera = 0;
-			while ((temp = d3_SceneRenderListHead) != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+			while ((temp = d3_SceneRenderListHead) != d3_particle_Storage.d3ps_Tail) {
 				d3ps_Delete(temp);
 			}
 			temp = (char*) d3_CurrentFloor;
@@ -4397,7 +4395,7 @@ void d3_Close(void)
 				d3_DisposeObject((void*) (*(char**) ((char*) d3_FrameDepthBuffers.d3_SceneObjectHeadSentinel + 0x1f4)));
 			}
 			d3_MegaCamera = 0;
-			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+			while (d3_SceneRenderListHeadSentinel.next != d3_particle_Storage.d3ps_Tail) {
 				d3ps_Delete(d3_SceneRenderListHeadSentinel.next);
 			}
 			if (d3_CurrentFloor != 0) {
@@ -4749,7 +4747,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		*(void**) d3_MirrorClipContext = 0;
 		*(void**) &d3_SceneResourceCount = 0;
 	}
-	for (p = *(char**) (u + 0xa4); p != (char*) d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
+	for (p = *(char**) (u + 0xa4); p != (char*) d3_particle_Storage.d3ps_Tail; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e0) == ((char*) obj)) {
 			d3ps_Delete(p);
@@ -4833,7 +4831,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (obj->flags2.s32 == 1 && obj->art != d3_OBJECT_HIDDEN) {
 		obj->flags2.s32 = obj->art;
 	}
-	for (p = *(char**) (u + 0xa4); p != d3_particle_Storage.d3_SceneRenderListTailSentinel; p = next) {
+	for (p = *(char**) (u + 0xa4); p != d3_particle_Storage.d3ps_Tail; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e4) == ((char*) obj)) {
 			d3ps_Delete(p);
@@ -6730,12 +6728,12 @@ void d3_Draw(unsigned int pass, int overlay)
 		d3_AddObject2DrawingQueue(object, 0);
 	}
 	p = d3_SceneRenderListHeadSentinel.next;
-	if (p != d3_particle_Storage.d3_SceneRenderListTailSentinel) {
+	if (p != d3_particle_Storage.d3ps_Tail) {
 		do {
 			next = *(char**) (p + 0x314);
 			d3ps_Add2DrawingQueue(p);
 			p = next;
-		} while (next != d3_particle_Storage.d3_SceneRenderListTailSentinel);
+		} while (next != d3_particle_Storage.d3ps_Tail);
 	}
 	if (d3_ActiveSky) {
 		d3sky_Draw((void*) d3_ActiveSky);

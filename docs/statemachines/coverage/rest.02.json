@@ -732,7 +732,7 @@
     "functions": ["cut_DestroyAllActiveCharacters"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
-    "reason": "Destroys every character in the 16 cut_CutsceneSpectators slots through the skip-mode aware destroy wrapper."
+    "reason": "Destroys every character in the 16 cut_CreatedPlayer slots through the skip-mode aware destroy wrapper."
   },
   {
     "functions": ["cut_DestroyAllCharacters"],
@@ -935,7 +935,7 @@
     "functions": ["cut_SpawnCutsceneSpectator"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
-    "reason": "Creates a spectator at dummy <prefix>_<nn> using the entity's head set model or a random citizen model, stores it in cut_CutsceneSpectators[idx] and names it sp_<id>; no caller in the source tree."
+    "reason": "Creates a spectator at dummy <prefix>_<nn> using the entity's head set model or a random citizen model, stores it in cut_CreatedPlayer[idx] and names it sp_<id>; no caller in the source tree."
   },
   {
     "functions": ["cut_TriggerUnitCollapse"],

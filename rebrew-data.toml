@@ -29737,11 +29737,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cb8e0"]
 type = "struct EVT_VARIABLE_TABLE"
-name = "evt_GlobalVariables"
+name = "evt_GlobalSymbols"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 size = 12
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
@@ -29761,20 +29761,20 @@ name = "evt_GlobalVariableCount"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 size = 4
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 status = "EXACT"
 
 ["GOLDTL.0x014cb8e4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "772f2887ff32d12ede2db1263fcb68fb990099e9f8badaac0ed432e6b8d1c667"
-definition_hash = "86e4006a2decfb558e96a3c4601bf98d94218361772aea9fde7310fdd6c1c357"
+input_hash = "aed526f267637c38d3218a56f82b7cc694875933d5baeec91dbb5e83c1aa1e71"
+definition_hash = "54e1aad8512f29ba51a33ba5808dd6d62abcaeca75de5d2063fd6b9d8c28d31b"
 built_va = "0x14cb8e4"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-29T05:31:31+00:00"
 ["GOLD.0x006332d8"]
 type = "char *"
 name = "evt_MemberScopeScript"
@@ -29797,7 +29797,7 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014607a0"]
 type = "struct EVT_VARIABLE_TABLE"
-name = "evt_GlobalVariables"
+name = "evt_GlobalSymbols"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
@@ -29823,7 +29823,7 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:43+00:00"
 size = 4
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLD.0x014607a4".verification]
 status = "DISPLACED"
@@ -36033,11 +36033,11 @@ size = 4
 updated_by = "data"
 updated_at = "2026-12-24T23:36:50+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLDDETL.0x01470860"]
 kind = "GLOBAL"
-name = "evt_GlobalVariables"
+name = "evt_GlobalSymbols"
 type = "struct EVT_VARIABLE_TABLE"
 section = ".bss"
 size = 12
@@ -97849,11 +97849,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0092ca80"]
 type = "char *[16]"
-name = "cut_CutsceneSpectators"
+name = "cut_CreatedPlayer"
 size = 64
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_at = "2026-12-29T05:31:33+00:00"
 status = "VERIFIED"
 
 ["GOLD.0x0092ca80".verification]
@@ -99190,21 +99190,21 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00fb9280"]
 type = "char[796]"
-name = "d3_SceneRenderListTailSentinel"
+name = "d3ps_Tail"
 size = 796
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_at = "2026-12-29T05:31:37+00:00"
 status = "DISPLACED"
 
 ["GOLD.0x00fb9280".verification]
 status = "DISPLACED"
 writer = "verify"
-input_hash = "cd0125a65d03c51c6e78af9212cab05b61e4d991cb2abf0d92b26a3e2c2177fd"
 definition_hash = "81d711fecce9115c1c21331b60d224a41832565d5df24ffa3e54ea7e069e7536"
-built_va = "0x6212e8"
-placement_method = "link-symbol"
-measured_at = "2026-12-17T23:57:08+00:00"
+input_hash = "b81930b25cb07b7b55a743932810cdea22c4f7b076b8b5cc0659e7db04f18dfd"
+built_va = "0xfb92a0"
+placement_method = "aggregate-member-offset"
+measured_at = "2026-12-29T05:31:37+00:00"
 ["GOLD.0x00fb9940"]
 type = "float[1024]"
 name = "d3l_ACosTable"
@@ -99886,7 +99886,7 @@ section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:43+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLD.0x014607a8".verification]
 status = "DISPLACED"
@@ -124052,11 +124052,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x009b0dc0"]
 type = "char *[16]"
-name = "cut_CutsceneSpectators"
+name = "cut_CreatedPlayer"
 size = 64
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:33+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x009b0dc0".verification]
@@ -125716,11 +125716,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x01040640"]
 type = "char[796]"
-name = "d3_SceneRenderListTailSentinel"
+name = "d3ps_Tail"
 size = 796
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:33+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x01040640".verification]
@@ -126877,11 +126877,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014c93a0"]
 type = "int[2048]"
-name = "evt_NormalizeDebugOffsets"
+name = "DebugInfo"
 size = 8192
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 status = "EXACT"
@@ -126919,19 +126919,19 @@ name = "evt_GlobalVariableCapacity"
 size = 4
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 status = "EXACT"
 
 ["GOLDTL.0x014cb8e8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "847bf78a372c6fa12580c355d69af03f273f3197fbced44e90c383b3d79de6f7"
-definition_hash = "d332287f62a278c2bd3ffc9f7a94c42b834ad7a9ea9139b8289a03c1fae2245b"
+input_hash = "c77976393bb31cf7a2cef1385810e12e8fc0e7a7b1bb8689f18ce2ea359228a7"
+definition_hash = "0ccd04207499737e24b396440c6034eed908884bf695c114d382965ae07903e3"
 built_va = "0x14cb8e8"
 placement_method = "identical-image"
-measured_at = "2026-12-27T09:46:26+00:00"
+measured_at = "2026-12-29T05:31:31+00:00"
 ["GOLDTL.0x014cb8ec"]
 type = "int"
 name = "evt_NativeMathResultBits"
@@ -138878,7 +138878,7 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00958c40"]
 type = "char *[16]"
-name = "cut_CutsceneSpectators"
+name = "cut_CreatedPlayer"
 size = 64
 section = ".data"
 updated_by = "data"
@@ -139680,7 +139680,7 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00fe5a80"]
 type = "char[796]"
-name = "d3_SceneRenderListTailSentinel"
+name = "d3ps_Tail"
 size = 796
 section = ".data"
 updated_by = "data"
@@ -140222,7 +140222,7 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x0146e320"]
 type = "int[2048]"
-name = "evt_NormalizeDebugOffsets"
+name = "DebugInfo"
 size = 8192
 section = ".bss"
 updated_by = "data"
@@ -140248,7 +140248,7 @@ section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:50+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLDDETL.0x0147086c"]
 type = "int"
@@ -191258,7 +191258,7 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0092ca80"]
-name = "cut_CutsceneSpectators"
+name = "cut_CreatedPlayer"
 type = "char *[16]"
 size = 64
 section = ".data"
@@ -192747,7 +192747,7 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00fb9280"]
-name = "d3_SceneRenderListTailSentinel"
+name = "d3ps_Tail"
 type = "char[796]"
 size = 796
 section = ".data"
@@ -193509,7 +193509,7 @@ storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x014607a0"]
-name = "evt_GlobalVariables"
+name = "evt_GlobalSymbols"
 type = "struct EVT_VARIABLE_TABLE"
 size = 12
 section = ".bss"
@@ -193528,7 +193528,7 @@ kind = "GLOBAL"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:46+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLDDE.0x014607a8"]
 name = "evt_GlobalVariableCapacity"
@@ -193538,7 +193538,7 @@ section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:46+00:00"
 storage_kind = "alias"
-backing = "evt_GlobalVariables"
+backing = "evt_GlobalSymbols"
 
 ["GOLDDE.0x014607ac"]
 name = "evt_NativeMathResultBits"
@@ -199601,7 +199601,7 @@ updated_at = "2026-12-23T22:52:58+00:00"
 ["GOLD.0x00fb9594"]
 name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "int"
 size = 4
 updated_by = "data"
@@ -199610,7 +199610,7 @@ updated_at = "2026-12-26T04:58:00+00:00"
 ["GOLD.0x00fb9598"]
 name = "d3_SceneRenderListTail"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "char *"
 size = 4
 updated_by = "data"
@@ -202392,7 +202392,7 @@ backing = "evt_Keywords"
 type = "char[]"
 
 ["GOLD.0x01460300"]
-name = "evt_StringResult"
+name = "evt_StringBuffer"
 type = "char[256]"
 storage_kind = "object"
 size = 256
@@ -202402,7 +202402,7 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:43+00:00"
 
 ["GOLD.0x01460400"]
-name = "evt_StringArguments"
+name = "evt_CommandLineStr"
 type = "char[8][96]"
 size = 768
 updated_by = "data"
@@ -205072,12 +205072,12 @@ updated_by = "data"
 updated_at = "2026-12-27T02:30:40+00:00"
 
 ["GOLDTL.0x009afe00"]
-name = "gm_ShuffledIndices"
+name = "cut_RndVal"
 type = "int[128]"
 size = 512
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:33+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x009afe00".verification]
@@ -205700,7 +205700,7 @@ size = 60
 ["GOLDTL.0x01040954"]
 name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "int"
 size = 4
 updated_by = "data"
@@ -205709,7 +205709,7 @@ updated_at = "2026-12-26T04:58:04+00:00"
 ["GOLDTL.0x01040958"]
 name = "d3_SceneRenderListTail"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "char *"
 size = 4
 
@@ -208309,14 +208309,14 @@ backing = "evt_Keywords"
 type = "char[]"
 
 ["GOLDTL.0x014cb440"]
-name = "evt_StringResult"
+name = "evt_StringBuffer"
 type = "char[256]"
 storage_kind = "object"
 size = 256
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 status = "EXACT"
 
 ["GOLDTL.0x014cb440".verification]
@@ -208328,12 +208328,12 @@ built_va = "0x14cb440"
 placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDTL.0x014cb540"]
-name = "evt_StringArguments"
+name = "evt_CommandLineStr"
 type = "char[8][96]"
 size = 768
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 status = "EXACT"
@@ -211894,7 +211894,7 @@ updated_at = "2026-12-23T22:54:02+00:00"
 ["GOLDDE.0x00fb9594"]
 name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "int"
 size = 4
 updated_by = "data"
@@ -211903,7 +211903,7 @@ updated_at = "2026-12-26T04:58:02+00:00"
 ["GOLDDE.0x00fb9598"]
 name = "d3_SceneRenderListTail"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "char *"
 size = 4
 updated_by = "data"
@@ -214685,7 +214685,7 @@ backing = "evt_Keywords"
 type = "char[]"
 
 ["GOLDDE.0x01460300"]
-name = "evt_StringResult"
+name = "evt_StringBuffer"
 type = "char[256]"
 storage_kind = "object"
 size = 256
@@ -214695,7 +214695,7 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:46+00:00"
 
 ["GOLDDE.0x01460400"]
-name = "evt_StringArguments"
+name = "evt_CommandLineStr"
 type = "char[8][96]"
 size = 768
 updated_by = "data"
@@ -217018,7 +217018,7 @@ type = "char *"
 size = 4
 
 ["GOLDDETL.0x00957e80"]
-name = "gm_ShuffledIndices"
+name = "cut_RndVal"
 type = "int[128]"
 size = 512
 section = ".bss"
@@ -217697,7 +217697,7 @@ size = 60
 ["GOLDDETL.0x00fe5d94"]
 name = "d3_SceneRenderListTailNext"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "int"
 size = 4
 updated_by = "data"
@@ -217706,7 +217706,7 @@ updated_at = "2026-12-26T04:58:12+00:00"
 ["GOLDDETL.0x00fe5d98"]
 name = "d3_SceneRenderListTail"
 storage_kind = "alias"
-backing = "d3_SceneRenderListTailSentinel"
+backing = "d3ps_Tail"
 type = "char *"
 size = 4
 
@@ -220350,7 +220350,7 @@ backing = "evt_Keywords"
 type = "char[]"
 
 ["GOLDDETL.0x014703c0"]
-name = "evt_StringResult"
+name = "evt_StringBuffer"
 type = "char[256]"
 storage_kind = "object"
 size = 256
@@ -220360,7 +220360,7 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:50+00:00"
 
 ["GOLDDETL.0x014704c0"]
-name = "evt_StringArguments"
+name = "evt_CommandLineStr"
 type = "char[8][96]"
 size = 768
 section = ".bss"
@@ -221848,7 +221848,7 @@ updated_at = "2026-12-23T22:52:53+00:00"
 
 ["GOLD.0x0092bcc0"]
 type = "int[128]"
-name = "gm_ShuffledIndices"
+name = "cut_RndVal"
 size = 512
 section = ".bss"
 updated_by = "data"
@@ -222840,7 +222840,7 @@ updated_at = "2026-12-23T22:53:57+00:00"
 
 ["GOLDDE.0x0092bcc0"]
 type = "int[128]"
-name = "gm_ShuffledIndices"
+name = "cut_RndVal"
 size = 512
 section = ".bss"
 updated_by = "data"
@@ -224473,7 +224473,7 @@ updated_at = "2026-12-24T23:37:20+00:00"
 type = "unsigned int"
 ["GOLD.0x01460700"]
 kind = "GLOBAL"
-name = "evt_Delimiters"
+name = "evt_Operators"
 type = "char[30][5]"
 size = 150
 section = ".bss"
@@ -224485,7 +224485,7 @@ file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x01460700"]
 kind = "GLOBAL"
-name = "evt_Delimiters"
+name = "evt_Operators"
 type = "char[30][5]"
 size = 150
 section = ".bss"
@@ -224497,13 +224497,13 @@ file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x014cb840"]
 kind = "GLOBAL"
-name = "evt_Delimiters"
+name = "evt_Operators"
 type = "char[30][5]"
 size = 150
 section = ".bss"
 moved_from = "0x14cb845"
 updated_by = "verify"
-updated_at = "2026-12-27T09:46:26+00:00"
+updated_at = "2026-12-29T05:31:31+00:00"
 storage_kind = "object"
 file = "src/Develop/Units/script/script.c"
 status = "EXACT"
@@ -224518,7 +224518,7 @@ placement_method = "identical-image"
 measured_at = "2026-12-27T09:46:26+00:00"
 ["GOLDDETL.0x014707c0"]
 kind = "GLOBAL"
-name = "evt_Delimiters"
+name = "evt_Operators"
 type = "char[30][5]"
 size = 150
 section = ".bss"
@@ -224548,7 +224548,7 @@ updated_at = "2026-12-24T23:36:43+00:00"
 
 ["GOLD.0x0145e260"]
 storage_kind = "object"
-name = "evt_NormalizeDebugOffsets"
+name = "DebugInfo"
 size = 8192
 section = ".bss"
 file = "src/Develop/Units/script/script.c"
@@ -224575,7 +224575,7 @@ updated_at = "2026-12-24T23:36:46+00:00"
 
 ["GOLDDE.0x0145e260"]
 storage_kind = "object"
-name = "evt_NormalizeDebugOffsets"
+name = "DebugInfo"
 size = 8192
 section = ".bss"
 file = "src/Develop/Units/script/script.c"

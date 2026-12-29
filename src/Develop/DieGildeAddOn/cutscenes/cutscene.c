@@ -150,7 +150,7 @@ void cut_SkipCombatCutscene(void* p, void* q)
 /* ADDRESS: GOLDDETL 0x004c6e80 */
 void cut_ResetCharacterSlots(void)
 {
-	memset(cutscene_Workspace.cut_CutsceneSpectators, 0, 0x40);
+	memset(cutscene_Workspace.cut_CreatedPlayer, 0, 0x40);
 }
 
 /* --- d2_DrawElapsedTimer.c --- */
@@ -194,8 +194,7 @@ void cut_DestroyAllActiveCharacters(void)
 	int a;
 	int v;
 
-	for (a = (int) &cutscene_Workspace.cut_CutsceneSpectators;
-		 a < ((int) &cutscene_Workspace.cut_CutsceneSpectators + 0x40);
+	for (a = (int) &cutscene_Workspace.cut_CreatedPlayer; a < ((int) &cutscene_Workspace.cut_CreatedPlayer + 0x40);
 		 a += 4) {
 		v = *(int*) a;
 		if (v != 0) {
@@ -210,8 +209,7 @@ void cut_DestroyAllCharacters(void)
 {
 	int p;
 
-	for (p = (int) &cutscene_Workspace.cut_CutsceneSpectators;
-		 p < ((int) &cutscene_Workspace.cut_CutsceneSpectators + 0x40);
+	for (p = (int) &cutscene_Workspace.cut_CreatedPlayer; p < ((int) &cutscene_Workspace.cut_CreatedPlayer + 0x40);
 		 p += 4) {
 		if (*(int*) p != 0) {
 			cut_DestroyActiveCharacter(*(int*) p);
@@ -271,7 +269,7 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 #else
 	o = cut_CreateCharacterAtPosition(name, pos);
 #endif
-	cutscene_Workspace.cut_CutsceneSpectators[idx] = o;
+	cutscene_Workspace.cut_CreatedPlayer[idx] = o;
 	if (o != 0) {
 		ch_MoveToDummy(o, w);
 		sprintf(name, "sp_%i", *(int*) (entity + 2));
@@ -3136,7 +3134,7 @@ int gm_CheckDuelKnockout(char* e)
 /* ADDRESS: GOLDDE 0x004de5e0 */
 void cut_InitShufflePool(int count)
 {
-	gm_GenerateShuffledIndices(count, cutscene_Workspace.gm_ShuffledIndices);
+	gm_GenerateShuffledIndices(count, cutscene_Workspace.cut_RndVal);
 	*(int*) cut_ShufflePoolLimit = count;
 	cut_ShufflePoolPos = 0;
 }
@@ -3151,7 +3149,7 @@ int gm_NextCyclicShuffledIndex(int a)
 {
 	int out;
 
-	out = cutscene_Workspace.gm_ShuffledIndices[cut_ShufflePoolPos % (*(int*) cut_ShufflePoolLimit)] % a;
+	out = cutscene_Workspace.cut_RndVal[cut_ShufflePoolPos % (*(int*) cut_ShufflePoolLimit)] % a;
 	cut_ShufflePoolPos++;
 	return out;
 }
@@ -6994,7 +6992,7 @@ void cut_ExecuteCutscene(int* event)
 	a = 0x480;
 #ifdef NOASM
 	{
-		char* fill_dst_ = cutscene_Workspace.cut_SceneScratchBuffer;
+		char* fill_dst_ = cutscene_Workspace.cut_PlayerBackup;
 		int fill_len_ = (int) (a);
 
 		while (fill_len_-- > 0) {

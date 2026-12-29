@@ -294,6 +294,13 @@ Gold storage aggregates carry the former `d3_universes` and
 uses the attested `ResetObjData` spelling. Keep `d3_ResetMorphExt` for the
 T&L counterpart because both definitions compile in DirectDraw.
 
+Base `d3ps_Head` identifies the 796-byte `d3_SceneRenderListHeadSentinel`
+COMMON in `Units/d3/d3_particle.c`. Both DirectDraw clients place it at
+raw `0x00fb9600`, with native placement at `0x00fb95e0`. The current
+spelling hashes to bucket 909. The Base spelling hashes to 699 and would
+cross twelve four-byte UV COMMONs. Keep the shared spelling for DirectDraw
+placement. A T&L-only rename remains untested.
+
 ### D3 tools
 
 Base `Units/d3_tools/d3_tools.c` names the scene-slot, camera-flight, terrain
