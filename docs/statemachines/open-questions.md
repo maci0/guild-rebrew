@@ -1614,6 +1614,7 @@ instruction, and edition differences.
 ### [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md)
 
 - ai_CalcAngriff: GOLDTL 0x00480c60, 1861 bytes. The whole native body was read and agrees with the C: scoring, report quality test (byte +0x37 below gm_RandomMod(50) + 50 means spy again), limits of 8 and 3 men, message kinds and the places that write ai_target_entity_id (0x00480f06 sets it, 0x0048134d clears it).
+- The DirectDraw editions initialize both tile coordinates to eight before scanning the crime grid. Their remaining byte differences are in the ordering of these stores and the grid pointer load.
 - When no rival building qualifies at all, the original reads the id through a null pointer at 0x00480f06 and would crash. A town normally has rival buildings, so the case stays hidden. The model shows it as 'no target'.
 - After choosing a new target the same call continues with the report test; the model stops at 'targeted' and needs a second event for the spy mission.
 - The attack is only sent, and the target only cleared, when at least one man was found. Otherwise the function returns 1 without a message (0x00481395). The spy message has no such test and is sent with an empty member list (0x0048113b).

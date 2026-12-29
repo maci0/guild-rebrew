@@ -2312,9 +2312,14 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int free_hits)
 	if (attackerRec->ai_target_entity_id == -1) {
 		fmax = 0.0f;
 		n = 8;
+#if defined(REBREW_GOLD)
+		b = a = n;
+		row = (unsigned short*) ((int) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid)) + 0x2);
+#else
 		a = n;
 		row = (unsigned short*) ((int) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid)) + 0x2);
 		b = n;
+#endif
 		for (; (int) row < ((int) ((CRIME_GRID_CELL(*)[8])(&sim_Globals.gm_CrimeGrid)) + 0xc2); row += 12) {
 			for (n = 8, pc = row; n != 0; n--, pc += 96) {
 				/* pc walks the supply words; demand is pc[-1] */
@@ -3244,11 +3249,9 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 			);
 			fmax = 0.0f;
 #if defined(REBREW_GOLD)
-			coord_y = 8;
+			coord_x = coord_y = 8;
 			j = 8;
-			coord_x = 8;
 			p = (char*) ai_CRIME_GRID_BASE + 2;
-			coord_x = 8;
 #else
 			coord_y = 8;
 			j = 8;
