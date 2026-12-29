@@ -113,6 +113,8 @@ debug catalog supplies the function name.
 
 34 blocks across 9 files (e.g., `ai_meister.c`, `debug_dump.c`, `ch_AssertValidCharacterSlot`, `ch_ValidateQueueSlotPointers`, `evt_AllocVar`): lone `cc` -> commented `__asm { int 3 }` (no MSVC6 intrinsic). `NOASM`: block-scoped `DebugBreak()`.
 
+Gold T&L `main_ReturnFromDebugBreak` executes `INT3` then `RET` at `0x00525e80`. Both DirectDraw editions use reachable `INT3` guards in `he_OpenForm`, `he_CloseForm`, and `ai_MeisterTradeFernEinkauf`. With MSVC 6.0 SP5 Processor Pack `/O2 /Gd /Oi`, `__debugbreak()` emits an external jump and `DebugBreak()` emits an import jump. Inline assembly emits the native breakpoint instruction.
+
 ## ls_AssignSavegameSlot (plain C, checked)
 
 Gold `0x5d3b50`, GoldDE `0x5d3a00`, GoldTL `0x5e0090`, GoldDETL `0x5c15f0`: ordinary compiler code, no asm evidence. Now matched in plain C across all 4 client targets (`EXACT` 161B GoldTL, `RELOC` 161B Gold/GoldDE/GoldDETL). No asm added.

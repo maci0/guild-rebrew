@@ -113,7 +113,7 @@
     "functions": ["ai_MeisterTradeFernEinkauf"],
     "verdict": "machine",
     "machine": "ai-meister-trade-fern-einkauf",
-    "reason": "Purchase led cart loop of the Lager master, read from GOLDTL 0x0048c5b0."
+    "reason": "Purchase cart loop of the Lager master, read from GOLDTL 0x0048c5b0. Both DirectDraw editions trigger a breakpoint when the purchase counter exceeds three."
   },
   {
     "functions": ["ai_IsParentStockGood", "ai_PlanGoodIngredients"],

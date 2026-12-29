@@ -120,7 +120,7 @@
     "functions": ["he_CloseForm"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
-    "reason": "Secondary source of ui-d2-action-popup-focus."
+    "reason": "Destroys popup controls and compacts the slots. Both DirectDraw editions trigger breakpoints for a missing button or a moved slot with an entity but no button."
   },
   {
     "functions": ["d2_CloseAllEntityStatusPopups"],

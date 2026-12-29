@@ -737,7 +737,7 @@
   {
     "functions": ["main_ReturnFromDebugBreak"],
     "verdict": "stateless",
-    "reason": "Empty function (one ret byte, EXACT in GoldTL)."
+    "reason": "Triggers a breakpoint and returns if execution resumes. The Gold T&L body contains INT3 and RET."
   },
   {
     "functions": ["main_SetLanguageByName"],

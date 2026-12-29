@@ -921,7 +921,7 @@
     "functions": ["he_OpenForm"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
-    "reason": "Claims a free HUD action popup slot (evicting the oldest when full), adds its button and loads its hidden form, linking it to the entity at +0x74."
+    "reason": "Claims a HUD action popup slot, evicting the oldest when full. Adds a button, loads a hidden form, and links the slot at entity offset 0x74. Both DirectDraw editions trigger breakpoints for missing button or form IDs."
   },
   {
     "functions": ["d2_CreateBitmapElement", "fill0"],
