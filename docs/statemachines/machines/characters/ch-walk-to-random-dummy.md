@@ -65,5 +65,6 @@ stateDiagram-v2
 
 ## Notes
 
+- The Gold and Gold T&L entry selector uses a 132-byte result buffer with 32 pointers followed by the count at offset 128.
 - A call with a call counter other than 0 returns at once (ch_WalkToRandomDummy:13). Every path of the first call removes the entry, so that case was not reached in the traced code.
 - ch_InsertAction can return 0 (no free queue entry, or a target cell it rejects); ch_WalkToRandomDummy:29 then writes through the null pointer. That path is not modelled.
